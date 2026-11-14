@@ -33,7 +33,8 @@ service cloud.firestore {
       allow read: if isStaff();
     }
     match /familyRooms/{code} {
-      allow read, write: if authed() && code.size() == 6;
+      allow get: if authed() && code.size() == 6;
+      allow create, update: if authed() && code.size() == 6 && request.resource.data.keys().hasOnly(['logs','updatedAt']);
     }
     match /events/{id} {
       allow create: if authed() && request.resource.data.keys().hasOnly(['p','ts','u']);

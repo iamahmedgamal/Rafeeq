@@ -1,18 +1,22 @@
-import {useEffect,useState} from 'react'
+import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
 import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,query,serverTimestamp,setDoc,where} from 'firebase/firestore'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup} from 'firebase/auth'
-import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,MessageSquare,HelpCircle,Bell,Home,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X} from 'lucide-react'
+import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
+import {SCHOOLS,SCHOOL_PORTALS} from './data/schools'
+import {EMBASSIES} from './data/abroad'
+import {SURAHS} from './data/worship'
+import {METRO_STATIONS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import Admin,{useAuthRole} from './Admin'
-import Vault from './components/Vault'
-import Family from './components/Family'
-import Transit from './components/Transit'
-import Worship from './components/Worship'
-import Schools from './components/Schools'
-import Abroad from './components/Abroad'
+const Vault=lazy(()=>import('./components/Vault'))
+const Family=lazy(()=>import('./components/Family'))
+const Transit=lazy(()=>import('./components/Transit'))
+const Worship=lazy(()=>import('./components/Worship'))
+const Schools=lazy(()=>import('./components/Schools'))
+const Abroad=lazy(()=>import('./components/Abroad'))
 
 const ls={
   get:k=>{try{return localStorage.getItem(k)}catch{return null}},
@@ -368,7 +372,35 @@ const HOME_CARDS=[
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
-function HomeHub({openPortal,visited,openTour}){
+const norm=t=>(t||'').toString().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim()
+
+function GlobalSearch({openPortal,openService}){
+  const [q,setQ]=useState('')
+  const index=useMemo(()=>[
+    ...BUILTIN.map(x=>({t:x.name,k:'خدمة حكومية',go:()=>openService(x.id),s:norm(x.name+' '+(x.docs||[]).join(' '))})),
+    ...SCHOOL_PORTALS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name)})),
+    ...SCHOOLS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name+' '+(x.area||'')+' '+(x.type||''))})),
+    ...EMBASSIES.map(x=>({t:x.country,k:'سفارة',go:()=>openPortal('abroad'),s:norm(x.country)})),
+    ...SURAHS.map(x=>({t:'سورة '+x[1],k:'مصحف',go:()=>openPortal('worship'),s:norm(x[1])})),
+    ...METRO_STATIONS.map(x=>({t:'محطة '+x.name,k:'مترو',go:()=>openPortal('transit'),s:norm(x.name)})),
+    ...HOME_CARDS.map(x=>({t:x.t,k:'قسم',go:()=>openPortal(x.id),s:norm(x.t+' '+x.d)}))
+  ],[])
+  const n=norm(q)
+  const res=n.length<2?[]:index.filter(r=>r.s.includes(n)).slice(0,8)
+  return <div className="relative">
+    <div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-sm dark:bg-slate-800">
+      <Search size={17} className="text-slate-400"/>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="دوّر على خدمة أو مدرسة أو محطة أو سورة..." className="w-full bg-transparent text-sm outline-none"/>
+      {q&&<button onClick={()=>setQ('')} aria-label="مسح"><X size={15}/></button>}
+    </div>
+    {n.length>=2&&<div className="mt-2 space-y-1 rounded-2xl bg-white p-2 shadow-sm dark:bg-slate-800">
+      {res.map((r,i)=><button key={i} onClick={()=>{r.go();setQ('')}} className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm hover:bg-slate-50 dark:hover:bg-slate-700"><span className="font-semibold">{r.t}</span><span className="shrink-0 rounded-lg bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-[#047857] dark:text-emerald">{r.k}</span></button>)}
+      {!res.length&&<p className="px-3 py-2 text-xs text-slate-500">مفيش نتيجة. جرّب كلمة تانية أو ابعت لنا اقتراح من "تواصل معانا".</p>}
+    </div>}
+  </div>
+}
+
+function HomeHub({openPortal,openService,visited,openTour}){
   const [order,setOrder]=useState(()=>ls.getJson('rafeeq_home_order',DEFAULT_ORDER))
   const [editMode,setEditMode]=useState(false)
   const [dragId,setDragId]=useState(null)
@@ -390,6 +422,7 @@ function HomeHub({openPortal,visited,openTour}){
   }
 
   return <div className="space-y-4">
+    <GlobalSearch openPortal={openPortal} openService={openService}/>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h2 className="text-base font-bold">عايز تخلص إيه النهارده؟</h2>
@@ -534,8 +567,8 @@ function SuperApp({theme,setTheme}){
 
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
-    <div key={tab}>
-      {tab==='home'&&<HomeHub openPortal={openPortal} visited={visited} openTour={()=>setTour(true)}/>}
+    <div key={tab}><Suspense fallback={<p className="py-10 text-center text-sm text-slate-500">جاري التحميل...</p>}>
+      {tab==='home'&&<HomeHub openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)}/>}
       {tab==='transit'&&<Transit/>}
       {tab==='family'&&<Family/>}
@@ -547,7 +580,7 @@ function SuperApp({theme,setTheme}){
       {tab==='emergency'&&<Emergency/>}
       {tab==='suggest'&&<Suggest/>}
       {tab==='profile'&&<><Profile theme={theme} setTheme={setTheme} showPush={true}/><Inbox/></>}
-    </div>
+    </Suspense></div>
 
     <nav className="fixed inset-x-4 bottom-4 mx-auto flex max-w-md justify-around rounded-[28px] bg-white/80 p-2 shadow-lg backdrop-blur dark:bg-slate-800/80">
       {tabs.map(([k,l,I])=>{

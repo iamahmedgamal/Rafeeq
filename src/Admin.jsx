@@ -157,7 +157,7 @@ const sendMessage=async()=>{
         const tSnap=target==='all'?await getDocs(col('fcmTokens')):await getDocs(query(col('fcmTokens'),where('email','==',target)))
         const tokens=tSnap.docs.map(x=>x.data().token).filter(Boolean)
         if(tokens.length){
-          const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tokens,title:m.title.trim()||'رفيق',body:m.body.trim()})})
+          const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await auth.currentUser.getIdToken()},body:JSON.stringify({tokens,title:m.title.trim()||'رفيق',body:m.body.trim()})})
           const j=await r.json().catch(()=>({}))
           pushNote=j.sent?` · تم إرسال إشعار Push (${j.sent} جهاز)`:' · حُفظت داخل التطبيق'
         }else{pushNote=' · حُفظت داخل التطبيق (لا توجد أجهزة مفعلة للـ Push لهذا الهدف)'}
@@ -214,7 +214,7 @@ return shell(<div>
 {tab==='radar'&&can(s,'services')&&<div className="space-y-3">
   <div className={card+' flex flex-wrap items-center justify-between gap-2'}>
     <div><h2 className="font-bold">رادار التحديثات (مراجعة قبل النشر)</h2><p className="text-xs text-slate-500">يجلب أحدث أخبار الرسوم والمواصلات والمدارس لتراجعها وتحدّث الخدمات بضغطة واحدة.</p></div>
-    <button className={btn+' bg-[#047857] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar');const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
+    <button className={btn+' bg-[#047857] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar',{headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}});const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
   </div>
   {radar.checkedAt&&<p className="text-xs text-slate-500">آخر فحص: {radar.checkedAt.slice(0,16).replace('T',' ')}</p>}
   {radar.items.map((it,i)=><div key={i} className={card+' space-y-1.5'}>
