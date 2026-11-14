@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { CalendarClock, FileWarning, Pill, Syringe, ChevronLeft } from 'lucide-react'
-import { VACCINES } from '../data/family'
+import { FAMILY_VACCINES } from '../data/family'
 
 function readJson(key, fb) {
   try {
@@ -16,26 +16,28 @@ export default function LifeTimeline({ onNavigate }) {
     const list = []
     const now = Date.now()
 
-    // 1. Vault expiring documents (within 60 days)
+    // 1. Vault expiring documents (if stored in localStorage summary)
     const vaultDocs = readJson('rafeeq_vault_items', [])
-    vaultDocs.forEach(d => {
-      if (!d.expiry) return
-      const days = Math.ceil((new Date(d.expiry).getTime() - now) / 86400000)
-      if (days <= 60) {
-        list.push({
-          id: 'vault-' + d.id,
-          type: 'vault',
-          title: d.title || 'مستند في الخزنة',
-          sub: days < 0 ? 'منتهي الصلاحية — يُنصح بالتجديد' : `متبقي ${days} يوم على الانتهاء`,
-          urgent: days <= 14,
-          target: 'vault'
-        })
-      }
-    })
+    if (Array.isArray(vaultDocs)) {
+      vaultDocs.forEach(d => {
+        if (!d?.expiry) return
+        const days = Math.ceil((new Date(d.expiry).getTime() - now) / 86400000)
+        if (days <= 60) {
+          list.push({
+            id: 'vault-' + d.id,
+            type: 'vault',
+            title: d.title || 'مستند في الخزنة',
+            sub: days < 0 ? 'منتهي الصلاحية — يُنصح بالتجديد' : `متبقي ${days} يوم على الانتهاء`,
+            urgent: days <= 14,
+            target: 'vault'
+          })
+        }
+      })
+    }
 
     // 2. Active family medications (count only — no sensitive drug names exposed on Home)
-    const meds = readJson('rafeeq_meds', [])
-    const activeMeds = meds.filter(m => (m.taken || 0) < (m.total || 0))
+    const meds = readJson('rfq_fam_meds', [])
+    const activeMeds = Array.isArray(meds) ? meds.filter(m => (m.taken || 0) < (m.total || 0)) : []
     if (activeMeds.length > 0) {
       list.push({
         id: 'meds-active',
@@ -48,18 +50,24 @@ export default function LifeTimeline({ onNavigate }) {
     }
 
     // 3. Pending MOH mandatory vaccines for registered children
-    const members = readJson('rafeeq_family', [])
-    const vacsDone = readJson('rafeeq_vacs', {})
-    const children = members.filter(m => m.rel === 'طفل' && m.birth)
+    const members = readJson('rfq_fam_members', [])
+    const children = Array.isArray(members) ? members.filter(m => m.relation === 'طفل' && m.birthDate) : []
     if (children.length > 0) {
       const child = children[0]
-      const doneSet = vacsDone[child.id] || {}
-      const pendingMoh = VACCINES.filter(v => v.moh && !doneSet[v.id])
-      if (pendingMoh.length > 0) {
+      const doneArr = Array.isArray(child.vaccines) ? child.vaccines : []
+      let nextVac = null
+      for (const st of FAMILY_VACCINES) {
+        const pending = (st.mandatory || []).find(v => !doneArr.includes(v.id))
+        if (pending) {
+          nextVac = { stage: st.label, name: pending.name }
+          break
+        }
+      }
+      if (nextVac) {
         list.push({
           id: 'vac-next-' + child.id,
           type: 'vac',
-          title: `تطعيم قادم (${pendingMoh[0].age}): ${pendingMoh[0].name}`,
+          title: `تطعيم قادم (${nextVac.stage}): ${nextVac.name}`,
           sub: `${child.name} · تطعيم وزارة الصحة`,
           urgent: false,
           target: 'family'
