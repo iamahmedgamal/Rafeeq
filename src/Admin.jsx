@@ -48,8 +48,10 @@ const [tab,setTab]=useState('home'),[msg,setMsg]=useState('')
 const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
 const [f,setF]=useState(empty),[eid,setEid]=useState(null)
 const [m,setM]=useState({to:'',title:'',body:'',push:true}),[a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState('')
+const [lang,setLang]=useState('ar')
 const [tFilter,setTFilter]=useState('all'),[tSearch,setTSearch]=useState(''),[replyDraft,setReplyDraft]=useState({})
 const [cSearch,setCSearch]=useState('')
+const [radar,setRadar]=useState({loading:false,items:[],checkedAt:''})
 
 const loadStatic=async()=>{try{
 const st={
@@ -61,7 +63,6 @@ const st={
   worship:await cnt(query(col('events'),where('p','==','worship'))),
   vault:await cnt(query(col('events'),where('p','==','vault'))),
   schools:await cnt(query(col('events'),where('p','==','schools'))),
-  contracts:await cnt(query(col('events'),where('p','==','contracts'))),
   abroad:await cnt(query(col('events'),where('p','==','abroad'))),
   emergency:await cnt(query(col('events'),where('p','==','emergency')))
 }
@@ -104,7 +105,7 @@ if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">ه�
 const top=role==='owner'||role==='superadmin'
 const openCount=d.tickets.filter(x=>x.status==='open').length
 const answeredCount=d.tickets.filter(x=>x.status==='answered').length
-const tabs=[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]
+const tabs=[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['radar','رادار التحديثات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]
 const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
 const saveSvc=()=>run(async()=>{if(!f.name.trim())throw new Error('اكتب اسم الخدمة')
 await setDoc(doc(db,'services',eid||'s'+Date.now()),{name:f.name,online:f.online,docs:lines(f.docs),steps:lines(f.steps),
@@ -169,9 +170,10 @@ const sendMessage=async()=>{
 
 return shell(<div>
 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-  <div><h1 className="text-xl font-bold">لوحة إدارة رفيق (مباشر)</h1><p className="text-xs" dir="ltr">{user.email} · {role}</p></div>
+  <div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق (مباشر)':'Rafeeq Admin Console (Live)'}</h1><p className="text-xs" dir="ltr">{user.email} · {role}</p></div>
   <div className="flex gap-2">
-    <button className={btn+' bg-white shadow-sm'} onClick={loadStatic}>تحديث الإحصائيات</button>
+    <button className={btn+' bg-white shadow-sm'} onClick={()=>setLang(l=>l==='ar'?'en':'ar')}>{lang==='ar'?'EN':'عربي'}</button>
+    <button className={btn+' bg-white shadow-sm'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
     <button className={btn+' bg-slate-200'} onClick={()=>signOut(auth)}>خروج</button>
   </div>
 </div>
@@ -209,6 +211,22 @@ return shell(<div>
 {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-emerald" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-600" onClick={()=>confirm('حذف الخدمة؟')&&run(()=>deleteDoc(doc(db,'services',x.id)))}>حذف</button></div>}</div>)}
 {!d.services.length&&<p className="text-sm">لا توجد خدمات بعد. اضغط "رفع الخدمات الأساسية".</p>}</div>}
 
+{tab==='radar'&&can(s,'services')&&<div className="space-y-3">
+  <div className={card+' flex flex-wrap items-center justify-between gap-2'}>
+    <div><h2 className="font-bold">رادار التحديثات (مراجعة قبل النشر)</h2><p className="text-xs text-slate-500">يجلب أحدث أخبار الرسوم والمواصلات والمدارس لتراجعها وتحدّث الخدمات بضغطة واحدة.</p></div>
+    <button className={btn+' bg-[#047857] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar');const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
+  </div>
+  {radar.checkedAt&&<p className="text-xs text-slate-500">آخر فحص: {radar.checkedAt.slice(0,16).replace('T',' ')}</p>}
+  {radar.items.map((it,i)=><div key={i} className={card+' space-y-1.5'}>
+    <div className="flex items-center justify-between text-xs text-slate-500"><span className="rounded-lg bg-emerald/15 px-2 py-0.5 font-bold text-[#047857]">{it.cat}</span><span>{it.source}</span></div>
+    <p className="text-sm font-semibold">{it.title}</p>
+    <div className="flex flex-wrap gap-3 pt-1 text-xs">
+      {it.link&&<a href={it.link} target="_blank" rel="noreferrer" className="font-bold text-emerald underline">اقرأ المصدر</a>}
+      <button onClick={()=>setTab('services')} className="font-bold text-navy underline">تعديل خدمة بناءً على الخبر</button>
+    </div>
+  </div>)}
+  {!radar.items.length&&!radar.loading&&<p className="text-sm text-slate-500">اضغط "فحص التحديثات الآن" لجلب آخر الأخبار والتعديلات.</p>}
+</div>}
 {tab==='tickets'&&<div className="space-y-3">
 <div className={card+' space-y-2'}>
 <input className={inp} placeholder="بحث فوري (الاسم، البريد، النص، IP)..." value={tSearch} onChange={e=>setTSearch(e.target.value)}/>

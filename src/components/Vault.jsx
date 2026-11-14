@@ -1,345 +1,255 @@
 import {useEffect,useState} from 'react'
-import {Lock,Unlock,Fingerprint,Plus,Trash2,Eye,Share2,Printer,ShieldCheck,X,Image as ImageIcon} from 'lucide-react'
+import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
 
-const DB_NAME='rafeeq_vault_db',STORE_NAME='docs'
-const CATEGORIES=[
-  {id:'id-card',label:'بطاقة الرقم القومي (وجه وظهر)',dual:true},
-  {id:'passport',label:'جواز السفر',dual:false},
-  {id:'license',label:'رخصة القيادة / السيارة',dual:true},
-  {id:'birth',label:'شهادة الميلاد',dual:false},
-  {id:'other',label:'أوراق أخرى',dual:false}
+const DB_NAME='rafeeq_vault_db',STORE='docs'
+const CATS=[
+  'بطاقة الرقم القومي (وجه وظهر)',
+  'جواز السفر',
+  'رخصة القيادة',
+  'رخصة السيارة',
+  'شهادة الميلاد',
+  'كارنيه التأمين الصحي / النقابة',
+  'أوراق أخرى'
 ]
 
 function openVaultDB(){
   return new Promise((res,rej)=>{
     const req=indexedDB.open(DB_NAME,1)
-    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE_NAME))req.result.createObjectStore(STORE_NAME,{keyPath:'id'})}
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id'})}
     req.onsuccess=()=>res(req.result)
     req.onerror=()=>rej(req.error)
   })
 }
+
 async function dbGetAll(){
   const db=await openVaultDB()
   return new Promise((res,rej)=>{
-    const tx=db.transaction(STORE_NAME,'readonly'),req=tx.objectStore(STORE_NAME).getAll()
+    const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).getAll()
     req.onsuccess=()=>res((req.result||[]).sort((a,b)=>b.createdAt-a.createdAt))
     req.onerror=()=>rej(req.error)
   })
 }
+
 async function dbPut(item){
   const db=await openVaultDB()
   return new Promise((res,rej)=>{
-    const tx=db.transaction(STORE_NAME,'readwrite')
-    tx.objectStore(STORE_NAME).put(item)
+    const tx=db.transaction(STORE,'readwrite')
+    tx.objectStore(STORE).put(item)
     tx.oncomplete=()=>res()
     tx.onerror=()=>rej(tx.error)
   })
 }
-async function dbDelete(id){
+
+async function dbDel(id){
   const db=await openVaultDB()
   return new Promise((res,rej)=>{
-    const tx=db.transaction(STORE_NAME,'readwrite')
-    tx.objectStore(STORE_NAME).delete(id)
+    const tx=db.transaction(STORE,'readwrite')
+    tx.objectStore(STORE).delete(id)
     tx.oncomplete=()=>res()
     tx.onerror=()=>rej(tx.error)
   })
 }
 
-async function hashPin(pin){
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rfq_v52_'+pin))
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')
+async function sha256(str){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str))
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')
 }
 
-function readAndCompressImage(file,maxDim=1400){
+function compressImg(file){
   return new Promise((res,rej)=>{
     const r=new FileReader()
     r.onload=()=>{
       const img=new Image()
       img.onload=()=>{
-        const scale=Math.min(1,maxDim/Math.max(img.width,img.height))
+        const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height))
         const c=document.createElement('canvas')
-        c.width=Math.round(img.width*scale)
-        c.height=Math.round(img.height*scale)
-        const ctx=c.getContext('2d')
-        ctx.drawImage(img,0,0,c.width,c.height)
-        res(c.toDataURL('image/jpeg',0.85))
+        c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale)
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+        res(c.toDataURL('image/jpeg',0.82))
       }
-      img.onerror=rej
-      img.src=r.result
+      img.onerror=rej;img.src=r.result
     }
-    r.onerror=rej
-    r.readAsDataURL(file)
+    r.onerror=rej;r.readAsDataURL(file)
   })
 }
 
-function renderWatermarkedBlob(frontUrl,backUrl,watermarkText){
-  return new Promise((res)=>{
-    const loadImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=src})
-    Promise.all([loadImg(frontUrl),backUrl?loadImg(backUrl):Promise.resolve(null)]).then(([fImg,bImg])=>{
-      const w=Math.max(fImg.width,bImg?bImg.width:0)
-      const h=fImg.height+(bImg?bImg.height+24:0)
-      const c=document.createElement('canvas')
-      c.width=w;c.height=h
-      const ctx=c.getContext('2d')
-      ctx.fillStyle='#FFFFFF'
-      ctx.fillRect(0,0,w,h)
-      ctx.drawImage(fImg,Math.round((w-fImg.width)/2),0)
-      if(bImg)ctx.drawImage(bImg,Math.round((w-bImg.width)/2),fImg.height+24)
-      if(watermarkText&&watermarkText.trim()){
-        const text=watermarkText.trim()
-        ctx.save()
-        ctx.fillStyle='rgba(15, 23, 42, 0.24)'
-        ctx.font=`bold ${Math.max(22,Math.round(w/22))}px Cairo, Tahoma, sans-serif`
-        ctx.textAlign='center'
-        ctx.textBaseline='middle'
-        const stepY=Math.max(120,Math.round(h/5))
-        const stepX=Math.max(220,Math.round(w/2.2))
-        for(let y=60;y<h+120;y+=stepY){
-          for(let x=0;x<w+200;x+=stepX){
-            ctx.save()
-            ctx.translate(x,y)
-            ctx.rotate(-0.42)
-            ctx.fillText(text,0,0)
-            ctx.restore()
-          }
-        }
-        ctx.restore()
-      }
-      c.toBlob(blob=>res(blob),'image/png',0.92)
-    })
-  })
-}
-
-function openPrintPdfWindow(docItem,watermarkText){
-  const win=window.open('','_blank','width=850,height=700')
-  if(!win){window.print();return}
-  const wm=(watermarkText||'').trim()
-  const wmLayer=wm?`<div style="position:fixed;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:70px;pointer-events:none;z-index:10;overflow:hidden;">${Array.from({length:12}).map(()=>`<span style="transform:rotate(-28deg);font-size:24px;font-weight:700;color:rgba(15,23,42,0.22);white-space:nowrap;">${wm}</span>`).join('')}</div>`:''
-  win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${docItem.title}</title>
-  <style>@page{size:A4;margin:14mm}body{font-family:Cairo,Tahoma,sans-serif;text-align:center;color:#0F172A;position:relative;margin:0;padding:16px}
-  img{max-width:100%;max-height:44vh;object-fit:contain;border:1px solid #CBD5E1;border-radius:10px;margin:10px auto;display:block}
-  h2{margin:0 0 6px;font-size:18px}.meta{font-size:12px;color:#475569;margin-bottom:12px}</style></head>
-  <body>${wmLayer}<h2>${docItem.title}</h2><div class="meta">${docItem.categoryLabel}${docItem.expiry?' · الانتهاء: '+docItem.expiry:''}</div>
-  ${docItem.frontImage?`<img src="${docItem.frontImage}" alt="الوجه"/>`:''}
-  ${docItem.backImage?`<img src="${docItem.backImage}" alt="الظهر"/>`:''}
-  <script>window.onload=function(){setTimeout(function(){window.print()},300)}</script></body></html>`)
-  win.document.close()
+function printAllPdf(doc){
+  const imgs=doc.images||[doc.front,doc.back].filter(Boolean)
+  const w=window.open('','_blank')
+  if(!w)return
+  const html=`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/><title>${doc.title}</title>
+  <style>body{font-family:Arial,sans-serif;padding:24px;text-align:center}img{max-width:95%;max-height:46vh;margin:10px auto;display:block;border:1px solid #cbd5e1;border-radius:8px}@media print{button{display:none}}</style></head>
+  <body><h2>${doc.title} (${doc.cat})</h2>${doc.expiry?`<p>تاريخ الانتهاء: ${doc.expiry}</p>`:''}
+  ${imgs.map(s=>`<img src="${s}"/>`).join('')}
+  <button onclick="window.print()" style="margin-top:16px;padding:10px 24px;font-size:16px">طباعة / حفظ كـ PDF</button></body></html>`
+  w.document.write(html);w.document.close()
 }
 
 export default function Vault(){
-  const [pinHash,setPinHash]=useState(()=>{try{return localStorage.getItem('rafeeq_vault_pin')||''}catch{return ''}})
-  const [unlocked,setUnlocked]=useState(false)
-  const [pinInput,setPinInput]=useState('')
-  const [pinConfirm,setPinConfirm]=useState('')
-  const [pinErr,setPinErr]=useState('')
-  const [bioCredId,setBioCredId]=useState(()=>{try{return localStorage.getItem('rafeeq_vault_bio')||''}catch{return ''}})
+  const [pinHash,setPinHash]=useState(()=>{try{return localStorage.getItem('rfq_vault_pin')||''}catch{return ''}})
+  const [bioId,setBioId]=useState(()=>{try{return localStorage.getItem('rfq_vault_bio')||''}catch{return ''}})
+  const [unlocked,setUnlocked]=useState(()=>!localStorage.getItem('rfq_vault_pin'))
+  const [pinIn,setPinIn]=useState(''),[pinSet,setPinSet]=useState(''),[err,setErr]=useState('')
+
   const [docs,setDocs]=useState([])
-  const [showAdd,setShowAdd]=useState(false)
-  const [catId,setCatId]=useState('id-card')
-  const [title,setTitle]=useState('')
-  const [expiry,setExpiry]=useState('')
-  const [frontImg,setFrontImg]=useState('')
-  const [backImg,setBackImg]=useState('')
+  const [adding,setAdding]=useState(false)
+  const [cat,setCat]=useState(CATS[0]),[title,setTitle]=useState(''),[expiry,setExpiry]=useState('')
+  const [imgs,setImgs]=useState([])
   const [saving,setSaving]=useState(false)
-  const [activeDoc,setActiveDoc]=useState(null)
-  const [watermark,setWatermark]=useState('')
-  const [shareNote,setShareNote]=useState('')
 
-  useEffect(()=>{if(unlocked){dbGetAll().then(setDocs).catch(()=>{})}},[unlocked])
+  const [view,setView]=useState(null)
 
-  const handleSetPin=async(e)=>{
-    e.preventDefault();setPinErr('')
-    if(pinInput.length<4){setPinErr('الرمز يجب أن يكون 4 أرقام على الأقل');return}
-    if(pinInput!==pinConfirm){setPinErr('الرمزان غير متطابقين');return}
-    const h=await hashPin(pinInput)
-    try{localStorage.setItem('rafeeq_vault_pin',h)}catch{}
-    setPinHash(h);setUnlocked(true);setPinInput('');setPinConfirm('')
+  useEffect(()=>{if(unlocked)dbGetAll().then(setDocs).catch(()=>{})},[unlocked])
+
+  const unlockPin=async()=>{
+    setErr('')
+    if((await sha256(pinIn.trim()))===pinHash){setUnlocked(true);setPinIn('')}
+    else setErr('الرقم السري غير صحيح')
   }
 
-  const handleVerifyPin=async(e)=>{
-    e.preventDefault();setPinErr('')
-    const h=await hashPin(pinInput)
-    if(h===pinHash){setUnlocked(true);setPinInput('')}
-    else setPinErr('الرمز غير صحيح')
+  const saveNewPin=async()=>{
+    if(pinSet.trim().length<4){setErr('اختر 4 أرقام على الأقل');return}
+    const h=await sha256(pinSet.trim())
+    localStorage.setItem('rfq_vault_pin',h);setPinHash(h);setPinSet('');setErr('')
   }
 
-  const handleEnableBiometric=async()=>{
-    setPinErr('')
-    if(!window.PublicKeyCredential){setPinErr('المتصفح لا يدعم البصمة');return}
+  const removePin=()=>{localStorage.removeItem('rfq_vault_pin');localStorage.removeItem('rfq_vault_bio');setPinHash('');setBioId('');setErr('')}
+
+  const registerBio=async()=>{
     try{
-      const challenge=new Uint8Array(32);crypto.getRandomValues(challenge)
-      const cred=await navigator.credentials.create({
-        publicKey:{
-          challenge,
-          rp:{name:'رفيق - الخزنة المحلية'},
-          user:{id:new Uint8Array([1,2,3,4]),name:'rafeeq-vault',displayName:'مستخدم رفيق'},
-          pubKeyCredParams:[{type:'public-key',alg:-7}],
-          authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},
-          timeout:60000
-        }
-      })
-      const idStr=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))
-      localStorage.setItem('rafeeq_vault_bio',idStr)
-      setBioCredId(idStr)
-    }catch{
-      setPinErr('تعذر تفعيل بصمة الجهاز على هذا المتصفح')
-    }
+      if(!window.PublicKeyCredential){setErr('البصمة غير مدعومة على هذا المتصفح');return}
+      const cred=await navigator.credentials.create({publicKey:{
+        challenge:crypto.getRandomValues(new Uint8Array(16)),
+        rp:{name:'رفيق'},
+        user:{id:new Uint8Array(16),name:'vault',displayName:'خزنة رفيق'},
+        pubKeyCredParams:[{type:'public-key',alg:-7}],
+        authenticatorSelection:{userVerification:'required'},timeout:30000
+      }})
+      const id=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))
+      localStorage.setItem('rfq_vault_bio',id);setBioId(id);setErr('تم ربط بصمة الجهاز بنجاح')
+    }catch{setErr('لم يتم تفعيل البصمة')}
   }
 
-  const handleBiometricUnlock=async()=>{
-    setPinErr('')
-    if(!bioCredId||!window.PublicKeyCredential)return
+  const unlockBio=async()=>{
     try{
-      const challenge=new Uint8Array(32);crypto.getRandomValues(challenge)
-      const rawId=Uint8Array.from(atob(bioCredId),c=>c.charCodeAt(0))
-      await navigator.credentials.get({
-        publicKey:{challenge,allowCredentials:[{type:'public-key',id:rawId}],userVerification:'required',timeout:60000}
-      })
-      setUnlocked(true)
-    }catch{
-      setPinErr('لم تكتمل مصادقة البصمة، استخدم رمز الـ PIN')
-    }
+      const raw=Uint8Array.from(atob(bioId),c=>c.charCodeAt(0))
+      await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),allowCredentials:[{id:raw,type:'public-key'}],userVerification:'required',timeout:30000}})
+      setUnlocked(true);setErr('')
+    }catch{setErr('فشل التحقق بالبصمة، استخدم الرقم السري')}
   }
 
-  const currentCat=CATEGORIES.find(c=>c.id===catId)||CATEGORIES[0]
-
-  const handleFilePick=async(e,side)=>{
-    const f=e.target.files?.[0];if(!f)return
-    const dataUrl=await readAndCompressImage(f)
-    if(side==='front')setFrontImg(dataUrl)
-    else setBackImg(dataUrl)
+  const addImageFiles=async fileList=>{
+    const arr=[...(fileList||[])]
+    if(!arr.length)return
+    const out=[]
+    for(const f of arr)out.push(await compressImg(f))
+    setImgs(prev=>[...prev,...out])
   }
 
-  const handleSaveDoc=async(e)=>{
-    e.preventDefault()
-    if(!frontImg)return
-    setSaving(true)
-    const item={
-      id:'vlt_'+Date.now(),
-      categoryId:currentCat.id,
-      categoryLabel:currentCat.label,
-      title:title.trim()||currentCat.label,
-      expiry:expiry||'',
-      frontImage:frontImg,
-      backImage:currentCat.dual?backImg:'',
-      createdAt:Date.now()
-    }
-    await dbPut(item)
-    setDocs(prev=>[item,...prev])
-    setTitle('');setExpiry('');setFrontImg('');setBackImg('');setShowAdd(false);setSaving(false)
+  const saveDoc=async()=>{
+    if(!imgs.length){setErr('أضف صورة واحدة على الأقل');return}
+    if(cat==='أوراق أخرى'&&!title.trim()){setErr('اكتب اسم المستند (إجباري عند اختيار أوراق أخرى)');return}
+    setSaving(true);setErr('')
+    try{
+      const item={id:'v_'+Date.now(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:Date.now()}
+      await dbPut(item)
+      setDocs([item,...docs])
+      setAdding(false);setTitle('');setExpiry('');setImgs([])
+    }catch{setErr('تعذر الحفظ على الجهاز')}
+    setSaving(false)
   }
 
-  const handleShareWatermarked=async(docItem)=>{
-    setShareNote('')
-    const blob=await renderWatermarkedBlob(docItem.frontImage,docItem.backImage,watermark)
-    const file=new File([blob],`${docItem.id}.png`,{type:'image/png'})
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:docItem.title});return}catch{}
-    }
-    const url=URL.createObjectURL(blob)
-    const a=document.createElement('a')
-    a.href=url;a.download=`${docItem.title}.png`
-    document.body.appendChild(a);a.click();document.body.removeChild(a)
-    URL.revokeObjectURL(url)
-    setShareNote('تم حفظ الصورة بالعلامة المائية على جهازك، يمكنك إرسالها عبر واتساب الآن.')
+  const shareDoc=async doc=>{
+    try{
+      const list=doc.images||[doc.front,doc.back].filter(Boolean)
+      const files=await Promise.all(list.map(async(src,idx)=>{
+        const b=await (await fetch(src)).blob()
+        return new File([b],`rafeeq-${doc.id}-${idx+1}.jpg`,{type:'image/jpeg'})
+      }))
+      if(navigator.canShare&&navigator.canShare({files})){
+        await navigator.share({files,title:doc.title})
+        return
+      }
+    }catch{}
+    printAllPdf(doc)
   }
 
-  if(!pinHash){
-    return <div className="rounded-3xl bg-white p-6 shadow-sm dark:bg-slate-800 space-y-4">
-      <div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald/15 text-emerald"><ShieldCheck size={22}/></div>
-      <div><h2 className="font-bold text-base">إنشاء قفل الخزنة المحلية</h2><p className="text-xs text-slate-500 dark:text-slate-400">كل مستنداتك تُحفظ على جهازك فقط ولا تُرفع لأي سيرفر.</p></div></div>
-      <form onSubmit={handleSetPin} className="space-y-3">
-        <input type="password" inputMode="numeric" value={pinInput} onChange={e=>setPinInput(e.target.value)} placeholder="أدخل رمز PIN جديد (4 أرقام أو أكثر)" className="w-full rounded-2xl border border-slate-300 bg-[#FAF9F6] p-3 text-sm dark:border-slate-700 dark:bg-slate-900"/>
-        <input type="password" inputMode="numeric" value={pinConfirm} onChange={e=>setPinConfirm(e.target.value)} placeholder="تأكيد رمز الـ PIN" className="w-full rounded-2xl border border-slate-300 bg-[#FAF9F6] p-3 text-sm dark:border-slate-700 dark:bg-slate-900"/>
-        {pinErr&&<p className="text-xs font-semibold text-red-600">{pinErr}</p>}
-        <button type="submit" className="w-full rounded-2xl bg-[#047857] py-3 font-bold text-white text-sm">حفظ القفل وفتح الخزنة</button>
-      </form>
-    </div>
-  }
+  if(!unlocked)return <div className="mx-auto max-w-sm rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-slate-800 space-y-4">
+    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-[#047857]"><Lock size={26}/></div>
+    <h2 className="text-lg font-bold">الخزنة مقفولة</h2>
+    <p className="text-xs text-slate-500">كل مستنداتك محفوظة محلياً على جهازك فقط.</p>
+    <input type="password" inputMode="numeric" value={pinIn} onChange={e=>setPinIn(e.target.value)} placeholder="أدخل الرقم السري" className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-3 text-center text-base tracking-widest dark:border-slate-700 dark:bg-slate-900"/>
+    <button onClick={unlockPin} className="w-full rounded-2xl bg-[#047857] py-3 text-sm font-bold text-white">فتح الخزنة</button>
+    {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>فتح ببصمة الجهاز</button>}
+    {err&&<p className="text-xs text-red-600">{err}</p>}
+  </div>
 
-  if(!unlocked){
-    return <div className="rounded-3xl bg-white p-6 shadow-sm dark:bg-slate-800 space-y-4 text-center">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-[#FBBF24]"><Lock size={26}/></div>
-      <h2 className="font-bold text-lg">الخزنة مقفولة</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400">أدخل رمز الـ PIN لفتح مستنداتك المحفوظة محلياً.</p>
-      <form onSubmit={handleVerifyPin} className="space-y-3">
-        <input type="password" inputMode="numeric" value={pinInput} onChange={e=>setPinInput(e.target.value)} placeholder="رمز الـ PIN" className="w-full rounded-2xl border border-slate-300 bg-[#FAF9F6] p-3 text-center text-base tracking-widest dark:border-slate-700 dark:bg-slate-900"/>
-        {pinErr&&<p className="text-xs font-semibold text-red-600">{pinErr}</p>}
-        <button type="submit" className="w-full rounded-2xl bg-[#047857] py-3 font-bold text-white text-sm">فتح الخزنة</button>
-      </form>
-      {bioCredId&&<button type="button" onClick={handleBiometricUnlock} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold text-navy dark:bg-slate-700 dark:text-white"><Fingerprint size={18}/>فتح ببصمة الجهاز</button>}
-    </div>
-  }
+  const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 
   return <div className="space-y-4">
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
-      <div><h2 className="font-bold text-base">الخزنة المحلية</h2><p className="text-xs text-slate-500 dark:text-slate-400">محفوظة على هذا الجهاز فقط ({docs.length} مستند)</p></div>
-      <div className="flex items-center gap-2">
-        {!bioCredId&&window.PublicKeyCredential&&<button onClick={handleEnableBiometric} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-navy dark:bg-slate-700 dark:text-white"><Fingerprint size={15}/>تفعيل البصمة</button>}
-        <button onClick={()=>setUnlocked(false)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-navy dark:bg-slate-700 dark:text-white"><Unlock size={15}/>قفل</button>
-        <button onClick={()=>setShowAdd(!showAdd)} className="inline-flex items-center gap-1 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة مستند</button>
+    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div><h2 className="font-bold text-base">الخزنة المحلية</h2><p className="text-xs text-slate-500 dark:text-slate-400">محفوظة على جهازك فقط · بدون رفع على السيرفر</p></div>
+        <button onClick={()=>{setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-[#047857] px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة مستند</button>
       </div>
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        {!pinHash?<div className="flex flex-1 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (4+ أرقام)" className="flex-1 rounded-xl border border-slate-300 bg-[#FAF9F6] px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900"/><button onClick={saveNewPin} className="rounded-xl bg-navy px-3 py-1.5 font-bold text-white">حفظ القفل</button></div>
+        :<><button onClick={()=>setUnlocked(false)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>قفل الآن</button>
+        {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>تفعيل البصمة</button>}
+        <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>إلغاء القفل</button></>}
+      </div>
+      {err&&<p className="text-xs text-red-600">{err}</p>}
     </div>
-    {pinErr&&<p className="text-xs font-semibold text-red-600 px-2">{pinErr}</p>}
 
-    {showAdd&&<form onSubmit={handleSaveDoc} className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800 space-y-3">
-      <h3 className="font-bold text-sm">إضافة مستند للخزنة</h3>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <select value={catId} onChange={e=>setCatId(e.target.value)} className="rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 text-sm dark:border-slate-700 dark:bg-slate-900">
-          {CATEGORIES.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
-        </select>
-        <input type="text" value={title} onChange={e=>setTitle(e.target.value)} placeholder="اسم مميز للمستند (اختياري)" className="rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 text-sm dark:border-slate-700 dark:bg-slate-900"/>
-      </div>
-      <div><label className="block text-xs text-slate-500 mb-1">تاريخ الانتهاء (اختياري للتذكير)</label>
-      <input type="date" value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 text-sm dark:border-slate-700 dark:bg-slate-900"/></div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emerald/40 bg-emerald/5 p-4 text-xs font-bold text-emerald">
-          <ImageIcon size={20}/><span>{frontImg?'تم اختيار صورة الوجه':'ارفع صورة الوجه / المستند'}</span>
-          <input type="file" accept="image/*" onChange={e=>handleFilePick(e,'front')} className="hidden"/>
-        </label>
-        {currentCat.dual&&<label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emerald/40 bg-emerald/5 p-4 text-xs font-bold text-emerald">
-          <ImageIcon size={20}/><span>{backImg?'تم اختيار صورة الظهر':'ارفع صورة الظهر'}</span>
-          <input type="file" accept="image/*" onChange={e=>handleFilePick(e,'back')} className="hidden"/>
-        </label>}
-      </div>
-      <button type="submit" disabled={!frontImg||saving} className="w-full rounded-2xl bg-[#047857] py-3 text-sm font-bold text-white disabled:opacity-40">{saving?'جاري الحفظ...':'حفظ في الخزنة'}</button>
-    </form>}
-
-    {docs.length===0?<div className="rounded-3xl bg-white p-8 text-center text-sm text-slate-500 dark:bg-slate-800">لا توجد مستندات محفوظة بعد. اضغط "إضافة مستند" لحفظ بطاقتك أو جوازك محلياً.</div>
-    :<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      {docs.map(d=>{
-        const daysLeft=d.expiry?Math.ceil((new Date(d.expiry).getTime()-Date.now())/86400000):null
-        return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3">
-          {d.frontImage&&<img src={d.frontImage} alt={d.title} onClick={()=>{setActiveDoc(d);setWatermark('');setShareNote('')}} className="h-36 w-full cursor-pointer rounded-2xl object-cover border border-slate-200 dark:border-slate-700"/>}
-          <div className="flex items-start justify-between gap-2">
-            <div><h3 className="font-bold text-sm">{d.title}</h3><p className="text-xs text-slate-500 dark:text-slate-400">{d.categoryLabel}</p></div>
-            <button onClick={async()=>{await dbDelete(d.id);setDocs(docs.filter(x=>x.id!==d.id))}} className="p-1 text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
-          </div>
-          {d.expiry&&<p className={'text-xs font-semibold '+(daysLeft!==null&&daysLeft<=30?'text-red-600':'text-slate-500')}>ينتهي: {d.expiry}{daysLeft!==null?(daysLeft<0?' (منتهي)':` (باقي ${daysLeft} يوم)`):''}</p>}
-          <button onClick={()=>{setActiveDoc(d);setWatermark('');setShareNote('')}} className="inline-flex w-full items-center justify-center gap-1 rounded-2xl bg-[#047857] py-2.5 text-xs font-bold text-white"><Eye size={15}/>فتح / مشاركة بعلامة مائية / طباعة</button>
-        </div>
-      })}
+    {!!expiring.length&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 dark:bg-amber-900/30 dark:border-amber-700 dark:text-amber-200 flex items-center gap-2">
+      <AlertTriangle size={16} className="shrink-0"/><span>مستندات قربت تنتهي أو انتهت: {expiring.map(d=>`${d.title} (${d.expiry})`).join(' · ')}</span>
     </div>}
 
-    {activeDoc&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 overflow-y-auto">
-      <div className="w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-slate-800 space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-700">
-          <div><h3 className="font-bold text-base">{activeDoc.title}</h3><p className="text-xs text-slate-500">{activeDoc.categoryLabel}</p></div>
-          <button onClick={()=>setActiveDoc(null)} className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700"><X size={18}/></button>
+    {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3 text-xs">
+      <h3 className="font-bold text-sm">مستند جديد</h3>
+      <select value={cat} onChange={e=>setCat(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 dark:border-slate-700 dark:bg-slate-900">
+        {CATS.map(c=><option key={c} value={c}>{c}</option>)}
+      </select>
+      <input type="text" value={title} onChange={e=>setTitle(e.target.value)} placeholder={cat==='أوراق أخرى'?'اسم المستند (إجباري)':'اسم أو وصف للمستند (اختياري)'} className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 dark:border-slate-700 dark:bg-slate-900"/>
+      <div><label className="block mb-1 text-slate-500">تاريخ الانتهاء للتذكير (اختياري):</label><input type="date" value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 dark:border-slate-700 dark:bg-slate-900"/></div>
+      <div className="space-y-2">
+        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-[#047857] bg-emerald/10 px-4 py-2.5 font-bold text-[#047857]">
+          <Plus size={15}/>{imgs.length?`إضافة صورة أخرى (تم اختيار ${imgs.length})`:'رفع صور المستند (صورة أو أكثر)'}
+          <input type="file" accept="image/*" multiple className="hidden" onChange={e=>addImageFiles(e.target.files)}/>
+        </label>
+        {!!imgs.length&&<div className="flex flex-wrap gap-2">{imgs.map((src,idx)=><div key={idx} className="relative">
+          <img src={src} alt="" className="h-20 w-20 rounded-xl object-cover border border-slate-200"/>
+          <button onClick={()=>setImgs(imgs.filter((_,i)=>i!==idx))} className="absolute -top-1.5 -left-1.5 rounded-full bg-red-600 p-0.5 text-white"><X size={12}/></button>
+        </div>)}</div>}
+      </div>
+      <div className="flex gap-2">
+        <button disabled={saving} onClick={saveDoc} className="flex-1 rounded-2xl bg-[#047857] py-2.5 font-bold text-white">{saving?'جاري الحفظ...':'حفظ في الخزنة'}</button>
+        <button onClick={()=>{setAdding(false);setImgs([])}} className="rounded-2xl bg-slate-100 px-4 py-2.5 font-bold dark:bg-slate-700">إلغاء</button>
+      </div>
+    </div>}
+
+    {docs.map(d=>{
+      const list=d.images||[d.front,d.back].filter(Boolean)
+      return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${d.expiry}`:''}</p></div>
+          <button onClick={()=>{if(confirm('حذف المستند من الجهاز؟'))dbDel(d.id).then(()=>setDocs(docs.filter(x=>x.id!==d.id)))}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
-        <div className="space-y-3 max-h-[45vh] overflow-y-auto">
-          {activeDoc.frontImage&&<img src={activeDoc.frontImage} alt="الوجه" className="w-full rounded-2xl border border-slate-200 dark:border-slate-700"/>}
-          {activeDoc.backImage&&<img src={activeDoc.backImage} alt="الظهر" className="w-full rounded-2xl border border-slate-200 dark:border-slate-700"/>}
+        <div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-slate-700"/>)}</div>
+        <div className="flex flex-wrap gap-2 text-xs">
+          <button onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>
+          <button onClick={()=>shareDoc(d)} className="inline-flex items-center gap-1 rounded-xl bg-[#047857] px-3 py-1.5 font-bold text-white"><Share2 size={13}/>مشاركة / واتساب</button>
+          <button onClick={()=>printAllPdf(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Printer size={13}/>طباعة / PDF</button>
         </div>
-        <div>
-          <label className="block text-xs font-bold mb-1">علامة مائية للحماية قبل المشاركة أو الطباعة (اختياري)</label>
-          <input type="text" value={watermark} onChange={e=>setWatermark(e.target.value)} placeholder="مثال: للاستخدام في الشهر العقاري فقط" className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 text-xs dark:border-slate-700 dark:bg-slate-900"/>
-        </div>
-        {shareNote&&<p className="text-xs font-semibold text-emerald">{shareNote}</p>}
-        <div className="grid grid-cols-2 gap-2">
-          <button onClick={()=>handleShareWatermarked(activeDoc)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#047857] py-3 text-xs font-bold text-white"><Share2 size={15}/>مشاركة صورة (واتساب)</button>
-          <button onClick={()=>openPrintPdfWindow(activeDoc,watermark)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-navy py-3 text-xs font-bold text-white dark:bg-slate-700"><Printer size={15}/>طباعة / حفظ PDF</button>
-        </div>
+      </div>
+    })}
+
+    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-slate-800">الخزنة فاضية. اضغط "إضافة مستند" لحفظ بطاقتك أو أوراقك على جهازك بأمان.</div>}
+
+    {view&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-slate-800 space-y-3" onClick={e=>e.stopPropagation()}>
+        <div className="flex items-center justify-between"><h3 className="font-bold">{view.title}</h3><button onClick={()=>setView(null)}><X size={20}/></button></div>
+        {(view.images||[view.front,view.back].filter(Boolean)).map((src,i)=><img key={i} src={src} alt="" className="w-full rounded-xl"/>)}
       </div>
     </div>}
   </div>

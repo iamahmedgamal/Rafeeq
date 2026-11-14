@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
 import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,query,serverTimestamp,setDoc,where} from 'firebase/firestore'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup} from 'firebase/auth'
-import {Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,FileText,Globe,MessageSquare,HelpCircle,Bell,Home,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X} from 'lucide-react'
+import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,MessageSquare,HelpCircle,Bell,Home,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
@@ -12,7 +12,6 @@ import Family from './components/Family'
 import Transit from './components/Transit'
 import Worship from './components/Worship'
 import Schools from './components/Schools'
-import Contracts from './components/Contracts'
 import Abroad from './components/Abroad'
 
 const ls={
@@ -148,35 +147,65 @@ const SVC_CATS={
 }
 const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد عائلي','family-record'],['زواج','marriage-doc'],['وفاة','death-cert'],['فيش','criminal-record'],['تجنيد','military-cert'],['جيش','military-cert'],['تأمين','insurance'],['جواز','passport'],['رخصة','driving']]
 
-function Services(){
-  const [items,setItems]=useState(BUILTIN),[open,setOpen]=useState(null),[q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[depModal,setDepModal]=useState(null),[feePick,setFeePick]=useState({})
+function Services({initialId,onClearInitial}){
+  const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[depModal,setDepModal]=useState(null),[feePick,setFeePick]=useState({}),[docHave,setDocHave]=useState({}),[showBasket,setShowBasket]=useState(false)
+  useEffect(()=>{if(initialId){setOpenId(initialId);onClearInitial?.()}},[initialId])
   useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty)setItems(s.docs.map(d=>({...d.data(),id:d.id})))}).catch(()=>{})},[])
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
   const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!q.trim()||s.name.includes(q.trim())))
   const findDep=(docTxt,curId)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==curId&&docTxt.includes(kw));return m?items.find(x=>x.id===m[1]):null}
+  const curSvc=items.find(x=>x.id===openId)
+  const missingDocs=curSvc?(curSvc.docs||[]).filter((_,i)=>!docHave[`${curSvc.id}_${i}`]):[]
+  const pickedFee=curSvc&&curSvc.fees?.length?(curSvc.fees[feePick[curSvc.id]||0]||curSvc.fees[0]):null
+
+  if(curSvc)return <div className="space-y-4">
+    <div className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+      <button onClick={()=>setOpenId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع للمصالح</button>
+      <h2 className="flex-1 text-sm font-bold">{curSvc.name}</h2>
+      <button onClick={()=>setShowBasket(v=>!v)} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-[#047857] dark:text-emerald">
+        <ShoppingBag size={14}/>النواقص ({missingDocs.length})
+      </button>
+    </div>
+
+    {showBasket&&<div className="rounded-3xl border border-emerald/40 bg-white p-4 shadow-sm dark:bg-slate-800 space-y-2 text-xs">
+      <h3 className="font-bold text-sm">سلة النواقص وحساب المشوار</h3>
+      <p className="font-semibold">التكلفة المختارة: <span className="text-[#047857] dark:text-emerald">{pickedFee?`${pickedFee.label}: ${pickedFee.price} ج`:'راجع الرسوم بالأسفل'}</span></p>
+      {missingDocs.length?<div><p className="font-bold mb-1">الأوراق اللي لسه ناقصاك ({missingDocs.length}):</p><ul className="list-disc pr-4 space-y-1">{missingDocs.map((d,i)=><li key={i}>{d}</li>)}</ul></div>:<p className="font-bold text-emerald">كل الأوراق المطلوبة جاهزة معاك!</p>}
+    </div>}
+
+    <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800 space-y-4 text-sm leading-7">
+      <p className="rounded-xl bg-emerald/10 p-3">{curSvc.online}</p>
+      {!!curSvc.fees?.length&&<div><h3 className="mb-1.5 font-bold">1. اختار نوع الطلب / الفئة (جنيه):</h3>{curSvc.fees.map((x,i)=>{const picked=(feePick[curSvc.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[curSvc.id]:i}))} className={'mb-1.5 flex w-full justify-between rounded-xl border px-3 py-2.5 text-xs font-semibold '+(picked?'border-[#047857] bg-emerald/10':'border-slate-200 dark:border-slate-700')}><span>{x.label}</span><span className="font-bold text-[#047857] dark:text-emerald">{x.price}</span></button>})}</div>}
+      {!!curSvc.docs?.length&&<div><h3 className="mb-1.5 font-bold">2. الأوراق المطلوبة (علّم على اللي معاك):</h3><div className="space-y-1.5">{curSvc.docs.map((d,i)=>{const dk=`${curSvc.id}_${i}`,have=!!docHave[dk],dep=findDep(d,curSvc.id);return <div key={dk} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs dark:bg-slate-700/50"><button onClick={()=>setDocHave(p=>({...p,[dk]:!p[dk]}))} className="flex items-center gap-2 text-right">{have?<CheckSquare size={15} className="shrink-0 text-[#047857]"/>:<Square size={15} className="shrink-0 text-slate-400"/>}<span className={have?'line-through text-slate-400':'font-semibold'}>{d}</span></button>{!have&&dep&&<button onClick={()=>setDepModal(dep)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#047857] underline dark:text-emerald">أستخرجها إزاي ومنين؟</button>}</div>})}</div></div>}
+      {!!curSvc.steps?.length&&<div><h3 className="font-bold">3. الخطوات</h3><ol className="list-decimal pr-5">{curSvc.steps.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
+      <Places id={curSvc.id}/>
+      {curSvc.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{curSvc.note}</p>}
+      <p className="text-xs text-slate-500 dark:text-slate-400">المصدر: {curSvc.source||'—'} · آخر مراجعة: {curSvc.verifiedAt||'—'}</p>
+      <Report s={curSvc}/>
+      {curSvc.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={curSvc.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
+    </div>
+
+    {depModal&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
+      <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-slate-800 space-y-3 text-sm">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-700"><h3 className="font-bold">{depModal.name}</h3><button onClick={()=>setDepModal(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700"><X size={16}/></button></div>
+        <p className="rounded-xl bg-emerald/10 p-2.5 text-xs">{depModal.online}</p>
+        {!!depModal.fees?.length&&<div><h4 className="font-bold text-xs mb-1">الرسوم:</h4>{depModal.fees.map((x,i)=><div key={i} className="flex justify-between text-xs border-b border-slate-100 py-1 dark:border-slate-700"><span>{x.label}</span><span className="font-bold">{x.price}</span></div>)}</div>}
+        {!!depModal.steps?.length&&<div><h4 className="font-bold text-xs mb-1">الخطوات:</h4><ol className="list-decimal pr-4 text-xs space-y-1">{depModal.steps.map((x,i)=><li key={i}>{x}</li>)}</ol></div>}
+        <Places id={depModal.id}/>
+      </div>
+    </div>}
+  </div>
+
   return <div className="space-y-3">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-2.5">
       <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="دور على المصلحة أو الورقة..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#047857] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
 
-    {filtered.map(s=><div key={s.id} className="rounded-3xl bg-white shadow-sm dark:bg-slate-800">
-      <button className="flex w-full items-center justify-between p-4 text-right font-bold" onClick={()=>setOpen(open===s.id?null:s.id)}>
-        <span>{s.name}</span>
-        <ChevronDown size={18} className={'transition-transform '+(open===s.id?'rotate-180':'')}/>
-      </button>
-      {open===s.id&&<div className="space-y-4 px-4 pb-4 text-sm leading-7">
-        <p className="rounded-xl bg-emerald/10 p-3">{s.online}</p>
-        {!!s.docs?.length&&<div><h3 className="font-bold">الأوراق المطلوبة</h3><ul className="space-y-1.5 pr-4 list-disc">{s.docs.map((d,i)=>{const dep=findDep(d,s.id);return <li key={i}><span>{d}</span>{dep&&<button onClick={()=>setDepModal(dep)} className="mr-2 inline-block rounded-lg bg-emerald/15 px-2 py-0.5 text-[11px] font-bold text-[#047857] underline dark:text-emerald">تفاصيل ورسوم الورقة</button>}</li>})}</ul></div>}
-        {!!s.steps?.length&&<div><h3 className="font-bold">الخطوات</h3><ol className="list-decimal pr-5">{s.steps.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
-        {!!s.fees?.length&&<div><h3 className="mb-1 font-bold">اختار الفئة والرسوم (جنيه)</h3>{s.fees.map((x,i)=>{const picked=feePick[s.id]===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[s.id]:i}))} className={'mb-1 flex w-full justify-between rounded-xl border px-3 py-2 text-xs font-semibold '+(picked?'border-[#047857] bg-emerald/10':'border-slate-200 dark:border-slate-700')}><span>{x.label}</span><span className="font-bold text-[#047857] dark:text-emerald">{x.price}</span></button>})}</div>}
-        <Places id={s.id}/>
-        {s.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{s.note}</p>}
-        <p className="text-xs text-slate-500 dark:text-slate-400">المصدر: {s.source||'—'} · آخر مراجعة: {s.verifiedAt||'—'}</p>
-        <Report s={s}/>
-        {s.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={s.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
-      </div>}
-    </div>)}
+    {filtered.map(s=><button key={s.id} onClick={()=>setOpenId(s.id)} className="flex w-full items-center justify-between rounded-3xl bg-white p-4 text-right font-bold shadow-sm dark:bg-slate-800">
+      <span>{s.name}</span>
+      <span className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-[#047857] dark:text-emerald">افتح</span>
+    </button>)}
 
     {depModal&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
       <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-slate-800 space-y-3 text-sm">
@@ -333,7 +362,6 @@ const HOME_CARDS=[
   {id:'worship',t:'العبادات والمصحف',d:'مصحف، مواقيت صلاة، وأذكار',I:BookOpen},
   {id:'vault',t:'الخزنة المحلية',d:'مستنداتك بقفل وعلامة مائية',I:Lock},
   {id:'schools',t:'المدارس والتقديم',d:'بوابات التقديم ومواقع المدارس',I:GraduationCap},
-  {id:'contracts',t:'العقود الاسترشادية',d:'إيجار، بيع سيارة، وإقرار مع طباعة',I:FileText},
   {id:'abroad',t:'المصريين بالخارج',d:'السفارات ومواقيت الصلاة بالخارج',I:Globe},
   {id:'emergency',t:'أرقام الطوارئ',d:'النجدة، الإسعاف، والخطوط الساخنة',I:Siren},
   {id:'suggest',t:'تواصل معانا',d:'اقترح خدمة أو ابعت استفسارك',I:MessageSquare}
@@ -412,6 +440,7 @@ function HomeHub({openPortal,visited,openTour}){
 
 function SuperApp({theme,setTheme}){
   const [tab,setTab]=useState('home')
+  const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
   const [tour,setTour]=useState(false)
   const [notice,setNotice]=useState('')
@@ -472,7 +501,11 @@ function SuperApp({theme,setTheme}){
   return <div className="mx-auto max-w-xl px-4 pb-28 pt-6">
     <header className="mb-5 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3"><Logo/><h1 className="text-xl font-bold">رفيق</h1></div>
-      {!isHome&&<button onClick={()=>setTab('home')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800">الرجوع للرئيسية</button>}
+      <div className="flex items-center gap-1.5">
+        <button onClick={()=>openPortal('profile')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800" aria-label="الإشعارات"><Bell size={17} className="text-emerald"/></button>
+        <button onClick={()=>openPortal('suggest')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#047857] dark:text-emerald"/></button>
+        {!isHome&&<button onClick={()=>setTab('home')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800">الرئيسية</button>}
+      </div>
     </header>
 
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-[#047857] p-3.5 text-xs text-white shadow-sm">
@@ -503,13 +536,13 @@ function SuperApp({theme,setTheme}){
 
     <div key={tab}>
       {tab==='home'&&<HomeHub openPortal={openPortal} visited={visited} openTour={()=>setTour(true)}/>}
-      {tab==='services'&&<Services/>}
+      {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)}/>}
       {tab==='transit'&&<Transit/>}
       {tab==='family'&&<Family/>}
       {tab==='worship'&&<Worship/>}
       {tab==='vault'&&<Vault/>}
-      {tab==='schools'&&<Schools/>}
-      {tab==='contracts'&&<Contracts/>}
+      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}}/>}
+      
       {tab==='abroad'&&<Abroad/>}
       {tab==='emergency'&&<Emergency/>}
       {tab==='suggest'&&<Suggest/>}
