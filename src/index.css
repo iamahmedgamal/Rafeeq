@@ -22,14 +22,14 @@
 html, body, #root { min-height: 100%; }
 
 body {
-  font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  font-family: 'Alexandria', system-ui, sans-serif;
   background: var(--rf-bg);
   color: var(--rf-ink);
   -webkit-tap-highlight-color: transparent;
 }
 
 h1, h2, .font-display {
-  font-family: 'Alexandria', 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  font-family: 'Alexandria', system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {

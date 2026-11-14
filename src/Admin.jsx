@@ -7,6 +7,8 @@ import {BUILTIN} from './data/services'
 import AdminDesk from './AdminDesk'
 import AdminAudience from './AdminAudience'
 import AdminPrices from './AdminPrices'
+import AdminHealth from './AdminHealth'
+import {audit} from './audit'
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
   catalog:'المدارس والمواصلات',
@@ -108,7 +110,7 @@ if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">ه�
 const top=role==='owner'||role==='superadmin'
 const openCount=d.tickets.filter(x=>x.status==='open').length
 const answeredCount=d.tickets.filter(x=>x.status==='answered').length
-const tabs=[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار الأخبار']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]
+const tabs=[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار الأخبار']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]
 const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
 const saveSvc=()=>run(async()=>{if(!f.name.trim())throw new Error('اكتب اسم الخدمة')
 await setDoc(doc(db,'services',eid||'s'+Date.now()),{name:f.name,online:f.online,docs:lines(f.docs),steps:lines(f.steps),
@@ -199,7 +201,7 @@ return shell(<div>
     {stat(d.st.vault,'الخزنة المحلية')}
   </div>
   <div className={card+' flex flex-wrap gap-2'}>
-    <button className={btn+' bg-[#168B78] text-white'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','IP','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.ip,x.device]))}>تصدير التذاكر (CSV)</button>
+    <button className={btn+' bg-[#0F7A68] text-white'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','IP','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.ip,x.device]))}>تصدير التذاكر (CSV)</button>
     <button className={btn+' bg-slate-100'} onClick={()=>exportCsv(`rafeeq-customers-${today()}.csv`,['الاسم','البريد','UID','IP','الجهاز','عدد التذاكر'],customers.map(c=>[c.name,c.email,c.uid,c.ip,c.device,c.tickets.length]))}>تصدير العملاء (CSV)</button>
   </div>
 </div>}
@@ -207,7 +209,7 @@ return shell(<div>
 {tab==='services'&&<div className="space-y-3">
 {can(s,'services')&&<div className={card+' space-y-2'}><h2 className="font-bold">{eid?'تعديل خدمة':'إضافة خدمة'}</h2>
 {fld('name','اسم الخدمة')}{fld('online','هل تتم أونلاين؟')}{fld('docs','الأوراق (سطر لكل ورقة)',3)}{fld('steps','الخطوات (سطر لكل خطوة)',3)}{fld('fees','الرسوم (البند:السعر في كل سطر)',3)}{fld('link','الرابط الرسمي')}{fld('source','المصدر')}{fld('note','ملاحظة')}
-<div className="flex flex-wrap gap-2"><button className={btn+' bg-[#168B78] text-white'} onClick={saveSvc}>حفظ</button>
+<div className="flex flex-wrap gap-2"><button className={btn+' bg-[#0F7A68] text-white'} onClick={saveSvc}>حفظ</button>
 {eid&&<button className={btn+' bg-slate-200'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
 <button className={btn+' bg-slate-200'} onClick={()=>run(async()=>{for(const x of BUILTIN)await setDoc(doc(db,'services',x.id),x)})}>رفع الخدمات الأساسية</button></div></div>}
 {d.services.map(x=><div key={x.id} className={card+' flex items-center justify-between'}><div><p className="font-semibold">{x.name}</p><p className="text-xs text-slate-500">آخر مراجعة: {x.verifiedAt||'—'}</p></div>
@@ -217,11 +219,11 @@ return shell(<div>
 {tab==='radar'&&can(s,'services')&&<div className="space-y-3">
   <div className={card+' flex flex-wrap items-center justify-between gap-2'}>
     <div><h2 className="font-bold">رادار التحديثات (مراجعة قبل النشر)</h2><p className="text-xs text-slate-500">أخبار للمراجعة فقط. لو لقيت تغيير سعر حقيقي من مصدر موثوق، سجّله من تبويب أسعار الخدمات بالسعر القديم والجديد.</p></div>
-    <button className={btn+' bg-[#168B78] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar',{headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}});const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
+    <button className={btn+' bg-[#0F7A68] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar',{headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}});const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
   </div>
   {radar.checkedAt&&<p className="text-xs text-slate-500">آخر فحص: {radar.checkedAt.slice(0,16).replace('T',' ')}</p>}
   {radar.items.map((it,i)=><div key={i} className={card+' space-y-1.5'}>
-    <div className="flex items-center justify-between text-xs text-slate-500"><span className="rounded-lg bg-emerald/15 px-2 py-0.5 font-bold text-[#168B78]">{it.cat}</span><span>{it.source}</span></div>
+    <div className="flex items-center justify-between text-xs text-slate-500"><span className="rounded-lg bg-emerald/15 px-2 py-0.5 font-bold text-[#0F7A68]">{it.cat}</span><span>{it.source}</span></div>
     <p className="text-sm font-semibold">{it.title}</p>
     <div className="flex flex-wrap gap-3 pt-1 text-xs">
       {it.link&&<a href={it.link} target="_blank" rel="noreferrer" className="font-bold text-emerald underline">اقرأ المصدر</a>}
@@ -233,18 +235,19 @@ return shell(<div>
 {tab==='tickets'&&can(s,'tickets')&&<AdminDesk/>}
 {tab==='msgs'&&can(s,'outbound')&&<AdminAudience/>}
 {tab==='prices'&&can(s,'services')&&<AdminPrices/>}
+{tab==='health'&&top&&<AdminHealth/>}
 
 {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
 <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="moderator">Moderator</option></select>
 {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500">قوالب جاهزة:</span>
 {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
 <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}
-<button className={btn+' bg-[#168B78] text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});await loadStatic()})}>حفظ المشرف</button></div>
+<button className={btn+' bg-[#0F7A68] text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});audit('إضافة أو تعديل مشرف',a.email+' · '+a.role);await loadStatic()})}>حفظ المشرف</button></div>
 {d.staff.map(x=><div key={x.email} className={card+' flex items-center justify-between'}><span dir="ltr" className="text-sm">{x.email} · {x.role}</span>
-<button className="text-sm text-red-600" onClick={()=>run(async()=>{await deleteDoc(doc(db,'admins',x.email));await loadStatic()})}>حذف</button></div>)}</div>}
+<button className="text-sm text-red-600" onClick={()=>run(async()=>{await deleteDoc(doc(db,'admins',x.email));audit('حذف مشرف',x.email);await loadStatic()})}>حذف</button></div>)}</div>}
 
 {tab==='set'&&can(s,'settings')&&<div className={card+' space-y-3'}>
 <div><h2 className="mb-1 font-bold">رابط تحميل الـ APK</h2><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://..."/></div>
 <div><h2 className="mb-1 font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</h2><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
-<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),notice:notice.trim()},{merge:true}))}>حفظ الإعدادات</button></div>}
+<button className={btn+' bg-[#0F7A68] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),notice:notice.trim()},{merge:true}))}>حفظ الإعدادات</button></div>}
 </div>)}

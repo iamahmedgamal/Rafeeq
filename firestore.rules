@@ -32,6 +32,7 @@ service cloud.firestore {
       allow create, update: if authed() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['email','name','device','platform','firstSeen','lastSeen','push','standalone']);
       allow read: if can('outbound') || can('tickets') || (authed() && request.auth.uid == uid);
     }
+    match /auditLog/{id} { allow create: if isStaff(); allow read: if isOwner() || isSuper(); }
     match /priceLog/{id} { allow read, write: if can('services'); }
     match /messages/{id} {
       allow create: if can('outbound');

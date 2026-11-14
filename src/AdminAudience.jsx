@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {addDoc,collection,getDocs,limit,orderBy,query,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from './firebase'
+import {audit} from './audit'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm'
 const card='rounded-2xl bg-white p-4 shadow-sm'
@@ -37,7 +38,7 @@ export default function AdminAudience(){
       if(m.push){const list=mode==='all'?Object.values(tokens):targets.map(x=>tokens[x.uid]).filter(Boolean)
         const auth_='Bearer '+await auth.currentUser.getIdToken()
         for(let i=0;i<list.length;i+=100){try{const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:auth_},body:JSON.stringify({tokens:list.slice(i,i+100),title:d.title,body:d.body})});sent+=(await r.json()).sent||0}catch{}}}
-      setSt(`تم الإرسال${m.push?` · Push وصل لـ ${sent} جهاز`:''}`);setM({...m,title:'',body:''});load()
+      audit('إرسال رسالة',(mode==='all'?'للجميع':targets.length+' مستخدم')+' · '+m.kind+' · '+d.title);setSt(`تم الإرسال${m.push?` · Push وصل لـ ${sent} جهاز`:''}`);setM({...m,title:'',body:''});load()
     }catch(e){setSt('فشل: '+e.message)}}
   const o=open?users.find(u=>u.uid===open):null
   const oT=o?tickets.filter(t=>t.uid===o.uid):[]
@@ -46,7 +47,7 @@ export default function AdminAudience(){
       <div className="flex items-center justify-between"><h2 className="font-bold">العملاء ({users.length})</h2><button className="text-xs underline" onClick={load}>تحديث</button></div>
       <p className="text-xs text-slate-500">البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
-      <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.uid} onClick={()=>setOpen(u.uid===open?null:u.uid)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.uid?'border-[#168B78] bg-emerald/10':'border-slate-200')}>
+      <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.uid} onClick={()=>setOpen(u.uid===open?null:u.uid)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.uid?'border-[#0F7A68] bg-emerald/10':'border-slate-200')}>
         <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500" dir="ltr">{u.email}</span></span><span className="text-slate-500">{ago(u.lastSeen)}</span></div>
         <p className="text-slate-500">{u.platform||'—'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · Push مفعّل':''} · رسائل: {tickets.filter(t=>t.uid===u.uid).length}</p></button>)}
         {!shown.length&&<p className="text-xs text-slate-500">مفيش عملاء مسجلين لسه (بيظهروا بعد ما يفتحوا النسخة الجديدة).</p>}</div>
@@ -55,7 +56,7 @@ export default function AdminAudience(){
         <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {o.firstSeen?.slice(0,10)||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
         <p className="font-bold">تاريخ الدعم ({oT.length})</p>
         {oT.map(t=><p key={t.id} className="rounded-lg bg-white p-2">{(t.status||'open')==='open'?'[مفتوحة] ':(t.status==='answered'?'[تم الرد] ':'[مغلقة] ')}{(t.text||'').slice(0,120)}</p>)}
-        <button className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-[#168B78]" onClick={()=>{setMode('selected');setPicked(p=>p.includes(o.uid)?p:[...p,o.uid])}}>ضيفه لمجموعة الإرسال</button></div>}
+        <button className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-[#0F7A68]" onClick={()=>{setMode('selected');setPicked(p=>p.includes(o.uid)?p:[...p,o.uid])}}>ضيفه لمجموعة الإرسال</button></div>}
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">إرسال رسالة أو إشعار</h2>
@@ -72,7 +73,7 @@ export default function AdminAudience(){
       <input className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
       <textarea className={inp} rows={3} placeholder="نص الرسالة" value={m.body} onChange={e=>setM({...m,body:e.target.value})}/>
       <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={m.push} onChange={e=>setM({...m,push:e.target.checked})}/>أبعت كمان إشعار Push</label>
-      <button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-semibold text-white" onClick={send}>إرسال</button>
+      <button className="rounded-xl bg-[#0F7A68] px-5 py-2 text-sm font-semibold text-white" onClick={send}>إرسال</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>
     {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}

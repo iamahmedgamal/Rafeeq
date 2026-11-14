@@ -1,0 +1,8 @@
+{
+  "appId": "eg.rafeeq.app",
+  "appName": "رفيق",
+  "webDir": "dist",
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#123F46" }
+  }
+}

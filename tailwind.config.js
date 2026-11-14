@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["'IBM Plex Sans Arabic'", "'Cairo'", 'system-ui', 'sans-serif'],
-        display: ["'Alexandria'", "'IBM Plex Sans Arabic'", "'Cairo'", 'sans-serif']
+        sans: ["'Alexandria'", 'system-ui', 'sans-serif'],
+        display: ["'Alexandria'", 'system-ui', 'sans-serif']
       },
       colors: {
         navy: '#123F46',
