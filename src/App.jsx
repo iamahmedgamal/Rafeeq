@@ -5,6 +5,7 @@ import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
+import {VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {SCHOOLS,SCHOOL_PORTALS} from './data/schools'
 import {EMBASSIES} from './data/abroad'
 import {SURAHS} from './data/worship'
@@ -149,80 +150,104 @@ const SVC_CATS={
   'جوازات وتجنيد':['passport','passport-renew','military-cert','travel-permit'],
   'تأمينات وتموين':['insurance','work-stub','ration-card','integrated-card']
 }
-const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد عائلي','family-record'],['زواج','marriage-doc'],['وفاة','death-cert'],['فيش','criminal-record'],['تجنيد','military-cert'],['جيش','military-cert'],['تأمين','insurance'],['جواز','passport'],['رخصة','driving']]
+const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد عائلي','family-record'],['زواج','marriage-doc'],['وفاة','death-cert'],['فيش','criminal-record'],['تجنيد','military-cert'],['جيش','military-cert'],['تأمين','insurance'],['جواز','passport'],['رخصة','driving'],['تموين','ration-card'],['إقامة','address-change']]
+
+const lsJ=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}}
+const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
+const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800'
 
 function Services({initialId,onClearInitial}){
-  const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[depModal,setDepModal]=useState(null),[feePick,setFeePick]=useState({}),[docHave,setDocHave]=useState({}),[showBasket,setShowBasket]=useState(false)
-  useEffect(()=>{if(initialId){setOpenId(initialId);onClearInitial?.()}},[initialId])
+  const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
+  const [q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[feePick,setFeePick]=useState({})
+  const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>lsJ('rfq_trips',[]))
+  useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
   useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty)setItems(s.docs.map(d=>({...d.data(),id:d.id})))}).catch(()=>{})},[])
+  useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
+  const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
-  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!q.trim()||s.name.includes(q.trim())))
-  const findDep=(docTxt,curId)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==curId&&docTxt.includes(kw));return m?items.find(x=>x.id===m[1]):null}
-  const curSvc=items.find(x=>x.id===openId)
-  const missingDocs=curSvc?(curSvc.docs||[]).filter((_,i)=>!docHave[`${curSvc.id}_${i}`]):[]
-  const pickedFee=curSvc&&curSvc.fees?.length?(curSvc.fees[feePick[curSvc.id]||0]||curSvc.fees[0]):null
-
-  if(curSvc)return <div className="space-y-4">
-    <div className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
-      <button onClick={()=>setOpenId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع للمصالح</button>
-      <h2 className="flex-1 text-sm font-bold">{curSvc.name}</h2>
-      <button onClick={()=>setShowBasket(v=>!v)} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-[#047857] dark:text-emerald">
-        <ShoppingBag size={14}/>النواقص ({missingDocs.length})
-      </button>
-    </div>
-
-    {showBasket&&<div className="rounded-3xl border border-emerald/40 bg-white p-4 shadow-sm dark:bg-slate-800 space-y-2 text-xs">
-      <h3 className="font-bold text-sm">سلة النواقص وحساب المشوار</h3>
-      <p className="font-semibold">التكلفة المختارة: <span className="text-[#047857] dark:text-emerald">{pickedFee?`${pickedFee.label}: ${pickedFee.price} ج`:'راجع الرسوم بالأسفل'}</span></p>
-      {missingDocs.length?<div><p className="font-bold mb-1">الأوراق اللي لسه ناقصاك ({missingDocs.length}):</p><ul className="list-disc pr-4 space-y-1">{missingDocs.map((d,i)=><li key={i}>{d}</li>)}</ul></div>:<p className="font-bold text-emerald">كل الأوراق المطلوبة جاهزة معاك!</p>}
+  const nq=norm(q)
+  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||norm(s.name).includes(nq)||(VARIANTS[s.id]||[]).some(v=>norm(v.name).includes(nq))))
+  const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
+  const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
+  const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
+  const varsOf=s=>VARIANTS[s.id]||[]
+  const curVarOf=s=>varsOf(s).find(v=>v.id===varPick[s.id])
+  const docsOf=(s,v)=>(v&&v.docs)||s.docs||[],stepsOf=(s,v)=>(v&&v.steps)||s.steps||[],feesOf=(s,v)=>(v&&v.fees)||s.fees||[]
+  const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${i}`
+  const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
+  const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
+  const toggleTrip=(s,v)=>setTrips(t=>inTrip(s,v)?t.filter(x=>x.k!==tripKey(s,v)):[...t,{k:tripKey(s,v),svc:s.id,v:v?v.id:null,fee:feePick[s.id]||0}])
+  const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
+    return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-700">
+      <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
+      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-[#047857] dark:text-emerald">إزاي أطلعها؟</button>}
     </div>}
 
-    <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800 space-y-4 text-sm leading-7">
-      <p className="rounded-xl bg-emerald/10 p-3">{curSvc.online}</p>
-      {!!curSvc.fees?.length&&<div><h3 className="mb-1.5 font-bold">1. اختار نوع الطلب / الفئة (جنيه):</h3>{curSvc.fees.map((x,i)=>{const picked=(feePick[curSvc.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[curSvc.id]:i}))} className={'mb-1.5 flex w-full justify-between rounded-xl border px-3 py-2.5 text-xs font-semibold '+(picked?'border-[#047857] bg-emerald/10':'border-slate-200 dark:border-slate-700')}><span>{x.label}</span><span className="font-bold text-[#047857] dark:text-emerald">{x.price}</span></button>})}</div>}
-      {!!curSvc.docs?.length&&<div><h3 className="mb-1.5 font-bold">2. الأوراق المطلوبة (علّم على اللي معاك):</h3><div className="space-y-1.5">{curSvc.docs.map((d,i)=>{const dk=`${curSvc.id}_${i}`,have=!!docHave[dk],dep=findDep(d,curSvc.id);return <div key={dk} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs dark:bg-slate-700/50"><button onClick={()=>setDocHave(p=>({...p,[dk]:!p[dk]}))} className="flex items-center gap-2 text-right">{have?<CheckSquare size={15} className="shrink-0 text-[#047857]"/>:<Square size={15} className="shrink-0 text-slate-400"/>}<span className={have?'line-through text-slate-400':'font-semibold'}>{d}</span></button>{!have&&dep&&<button onClick={()=>setDepModal(dep)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#047857] underline dark:text-emerald">أستخرجها إزاي ومنين؟</button>}</div>})}</div></div>}
-      {!!curSvc.steps?.length&&<div><h3 className="font-bold">3. الخطوات</h3><ol className="list-decimal pr-5">{curSvc.steps.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
-      <Places id={curSvc.id}/>
-      {curSvc.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{curSvc.note}</p>}
-      <p className="text-xs text-slate-500 dark:text-slate-400">المصدر: {curSvc.source||'—'} · آخر مراجعة: {curSvc.verifiedAt||'—'}</p>
-      <Report s={curSvc}/>
-      {curSvc.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={curSvc.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
-    </div>
+  if(view==='trips'){
+    const rows=trips.map(t=>({t,s:byId(t.svc)})).filter(r=>r.s).map(r=>({...r,v:varsOf(r.s).find(x=>x.id===r.t.v)}))
+    const missing={}
+    rows.forEach(({s,v})=>docsOf(s,v).forEach((d,i)=>{if(!docHave[dk(s,v,i)]){(missing[d]=missing[d]||[]).push(s)}}))
+    let total=0,unknown=0
+    rows.forEach(({t,s,v})=>{const f=feesOf(s,v)[t.fee]||feesOf(s,v)[0];const n=f?feeNum(f.price):null;if(n===null)unknown++;else total+=n})
+    return <div className="space-y-3">
+      <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2></div>
+      {!rows.length&&<p className={cardCls+' text-sm text-slate-500'}>مفيش مشاوير لسه. افتح أي مصلحة، اختار اللي عايز تعمله، واضغط "ضيف لمشاويري".</p>}
+      {rows.map(({t,s,v})=>{const ds=docsOf(s,v),done=ds.filter((_,i)=>docHave[dk(s,v,i)]).length,f=feesOf(s,v)[t.fee]||feesOf(s,v)[0]
+        return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
+          <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
+          <p className="text-xs text-slate-500">الأوراق: {done} من {ds.length}{f?` · الرسوم: ${f.label} ${f.price} ج`:''}</p>
+          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-[#047857] dark:text-emerald">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
+        </div>})}
+      {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
+        <p className="text-sm font-bold">إجمالي الرسوم المتوقعة: {total} ج{unknown?` + ${unknown} رسوم غير محددة`:''}</p>
+        <p className="text-slate-500">الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.</p>
+        <div><p className="mb-1 text-sm font-bold">الأوراق الناقصة ({Object.keys(missing).length})</p>
+          {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
+            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ss.length>1?` (مطلوبة في ${ss.length} مشاوير)`:''}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-[#047857] dark:text-emerald">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">كل الأوراق جاهزة معاك.</p>}
+        </div></div>}
+    </div>}
 
-    {depModal&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
-      <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-slate-800 space-y-3 text-sm">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-700"><h3 className="font-bold">{depModal.name}</h3><button onClick={()=>setDepModal(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700"><X size={16}/></button></div>
-        <p className="rounded-xl bg-emerald/10 p-2.5 text-xs">{depModal.online}</p>
-        {!!depModal.fees?.length&&<div><h4 className="font-bold text-xs mb-1">الرسوم:</h4>{depModal.fees.map((x,i)=><div key={i} className="flex justify-between text-xs border-b border-slate-100 py-1 dark:border-slate-700"><span>{x.label}</span><span className="font-bold">{x.price}</span></div>)}</div>}
-        {!!depModal.steps?.length&&<div><h4 className="font-bold text-xs mb-1">الخطوات:</h4><ol className="list-decimal pr-4 text-xs space-y-1">{depModal.steps.map((x,i)=><li key={i}>{x}</li>)}</ol></div>}
-        <Places id={depModal.id}/>
+  const cur=openId?byId(openId):null
+  if(cur){
+    const vs=varsOf(cur),v=curVarOf(cur)
+    const ds=docsOf(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
+    return <div className="space-y-4">
+      <div className={cardCls+' flex items-center justify-between gap-2'}>
+        <button onClick={back} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button>
+        <h2 className="flex-1 text-sm font-bold">{cur.name}</h2>
+        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-[#047857] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
+      </div>
+      <div className={cardCls+' space-y-4 text-sm leading-7'}>
+        <p className="rounded-xl bg-emerald/10 p-3">{cur.online}</p>
+        {!!vs.length&&<div><h3 className="mb-1.5 font-bold">{v?'نوع الطلب':'عايز تعمل إيه بالظبط؟'}</h3>
+          <div className="space-y-1.5">{vs.map(x=><button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-right '+(v&&v.id===x.id?'border-[#047857] bg-emerald/10 font-bold':'border-slate-200 dark:border-slate-700')}><span>{x.name}</span>{x.goto&&<span className="text-[11px] font-bold text-[#047857] dark:text-emerald">صفحة مستقلة</span>}</button>)}</div></div>}
+        {(!vs.length||v)&&<>
+          {!!fs.length&&<div><h3 className="mb-1.5 font-bold">سرعة الاستخراج والرسوم (جنيه)</h3>{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'mb-1.5 flex w-full justify-between rounded-xl border px-3 py-2.5 '+(on?'border-[#047857] bg-emerald/10 font-bold':'border-slate-200 dark:border-slate-700')}><span>{x.label}</span><span>{x.price}</span></button>})}</div>}
+          {!!ds.length&&<div><h3 className="mb-1.5 font-bold">الأوراق المطلوبة (علّم على اللي معاك)</h3><div className="space-y-1.5">{ds.map((d,i)=>doc(d,i,false,cur,v))}</div></div>}
+          {!!st.length&&<div><h3 className="font-bold">الخطوات</h3><ol className="list-decimal pr-5">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
+          <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-sm font-bold '+(inTrip(cur,v)?'bg-slate-100 dark:bg-slate-700':'bg-[#047857] text-white')}>{inTrip(cur,v)?'شيل من مشاويري':'ضيف لمشاويري'}</button>
+          <Places id={cur.id}/>
+          {v&&v.note&&<p className="text-xs text-amber-700 dark:text-amber-300">{v.note}</p>}
+          {vs.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{VARIANTS_NOTE}</p>}
+          {cur.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{cur.note}</p>}
+          <p className="text-xs text-slate-500 dark:text-slate-400">المصدر: {cur.source||'—'} · آخر مراجعة: {cur.verifiedAt||'—'}</p>
+          <Report s={cur}/>
+          {cur.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
+        </>}
       </div>
     </div>}
-  </div>
 
   return <div className="space-y-3">
-    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-2.5">
-      <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="دور على المصلحة أو الورقة..." value={q} onChange={e=>setQ(e.target.value)}/>
+    <div className={cardCls+' space-y-2.5'}>
+      <div className="flex gap-2"><input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="دور على المصلحة أو نوع الطلب..." value={q} onChange={e=>setQ(e.target.value)}/>
+        <button onClick={()=>setView('trips')} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald/15 px-3 text-xs font-bold text-[#047857] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button></div>
       <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#047857] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
-
-    {filtered.map(s=><button key={s.id} onClick={()=>setOpenId(s.id)} className="flex w-full items-center justify-between rounded-3xl bg-white p-4 text-right font-bold shadow-sm dark:bg-slate-800">
-      <span>{s.name}</span>
+    {filtered.map(s=><button key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full items-center justify-between text-right font-bold'}>
+      <span>{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</span>
       <span className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-[#047857] dark:text-emerald">افتح</span>
     </button>)}
-
-    {depModal&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
-      <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-slate-800 space-y-3 text-sm">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-700">
-          <h3 className="font-bold">{depModal.name}</h3>
-          <button onClick={()=>setDepModal(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700"><X size={16}/></button>
-        </div>
-        <p className="rounded-xl bg-emerald/10 p-2.5 text-xs">{depModal.online}</p>
-        {!!depModal.fees?.length&&<div><h4 className="font-bold text-xs mb-1">الرسوم:</h4>{depModal.fees.map((x,i)=><div key={i} className="flex justify-between text-xs border-b border-slate-100 py-1 dark:border-slate-700"><span>{x.label}</span><span className="font-bold">{x.price}</span></div>)}</div>}
-        {!!depModal.steps?.length&&<div><h4 className="font-bold text-xs mb-1">الخطوات:</h4><ol className="list-decimal pr-4 text-xs space-y-1">{depModal.steps.map((x,i)=><li key={i}>{x}</li>)}</ol></div>}
-        <Places id={depModal.id}/>
-      </div>
-    </div>}
   </div>
 }
 

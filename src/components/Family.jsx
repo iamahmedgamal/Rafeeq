@@ -41,7 +41,7 @@ export default function Family(){
   const [notice,setNotice]=useState('')
 
   // Add member
-  const [showAddMem,setShowAddMem]=useState(false)
+  const [showAddMem,setShowAddMem]=useState(false),[editId,setEditId]=useState(null)
   const [mName,setMName]=useState(''),[mRel,setMRel]=useState('طفل'),[mBirth,setMBirth]=useState('')
 
   // Medications (manual input only — no AI prescription reading)
@@ -86,8 +86,17 @@ export default function Family(){
     setTimeout(()=>setNotice(''),3000)
   }
 
+  const startEdit=()=>{if(!active)return;setEditId(active.id);setMName(active.name);setMRel(active.relation);setMBirth(active.birthDate);setShowAddMem(true)}
+  const delMember=()=>{
+    if(!active||members.length<2)return
+    if(!window.confirm('هتمسح '+active.name+' وكل بياناته (تطعيمات، أدوية، نمو، تحاليل). متأكد؟'))return
+    const id=active.id,rest=members.filter(m=>m.id!==id)
+    setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))
+    setMembers(rest);setSelId(rest[0].id)
+  }
   const addMember=(e)=>{
     e.preventDefault();if(!mName.trim())return
+    if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
@@ -126,7 +135,7 @@ export default function Family(){
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">بوابة الأسرة (على الجهاز فقط)</h2><p className="text-xs text-slate-500 dark:text-slate-400">بيانات أطفالك محفوظة محلياً بدون حساب.</p></div>
-        <button onClick={()=>setShowAddMem(!showAddMem)} className="inline-flex items-center gap-1 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
+        <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex items-center gap-1 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
@@ -135,6 +144,11 @@ export default function Family(){
         </button>)}
       </div>
 
+      {active&&<div className="flex gap-2 text-xs">
+        <button onClick={startEdit} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">تعديل بيانات {active.name}</button>
+        <button onClick={delMember} disabled={members.length<2} className="rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 disabled:opacity-40 dark:bg-red-950/40 dark:text-red-300">حذف</button>
+      </div>}
+
       {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
         <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder="اللقب العائلي (مثال: الطفل الثاني)" className="rounded-xl border border-slate-300 bg-[#FAF9F6] p-2 text-xs dark:border-slate-700 dark:bg-slate-900"/>
         <select value={mRel} onChange={e=>setMRel(e.target.value)} className="rounded-xl border border-slate-300 bg-[#FAF9F6] p-2 text-xs dark:border-slate-700 dark:bg-slate-900">
@@ -142,7 +156,7 @@ export default function Family(){
         </select>
         <div className="flex gap-2">
           <input type="date" value={mBirth} onChange={e=>setMBirth(e.target.value)} className="flex-1 rounded-xl border border-slate-300 bg-[#FAF9F6] p-2 text-xs dark:border-slate-700 dark:bg-slate-900"/>
-          <button type="submit" className="rounded-xl bg-[#047857] px-4 text-xs font-bold text-white">حفظ</button>
+          <button type="submit" className="rounded-xl bg-[#047857] px-4 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>
         </div>
       </form>}
     </div>
