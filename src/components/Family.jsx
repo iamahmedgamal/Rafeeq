@@ -65,6 +65,8 @@ export default function Family(){
   useEffect(()=>{ls.set('rfq_fam_labs',labs)},[labs])
 
   const active=members.find(m=>m.id===selId)||members[0]
+  const dueVaccines=FAMILY_VACCINES.filter(g=>g.ageMonths<= (calcAge(active?.birthDate).months||0) && g.items.some(i=>!(active?.vaccines||[]).includes(i.id))).length
+  useEffect(()=>{const k='rfq_auto_fam_notified_'+new Date().toISOString().slice(0,10);if((dueVaccines>0||meds.length>0)&&!localStorage.getItem(k)&&'Notification' in window&&Notification.permission==='granted'){localStorage.setItem(k,'1');sendLocalNotice('تذكير الأسرة — رفيق',`عندك ${dueVaccines} تطعيم مستحق و ${meds.length} دواء متابع لـ ${active?.name||'الطفل'}`)}},[dueVaccines,meds.length,active?.name])
   const age=calcAge(active?.birthDate)
 
   const toggleVac=(vid)=>{

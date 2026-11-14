@@ -1,26 +1,35 @@
 import {initializeApp} from 'firebase/app'
 import {getAuth,signInAnonymously} from 'firebase/auth'
 import {addDoc,collection,doc,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,serverTimestamp,setDoc} from 'firebase/firestore'
-import {getMessaging,getToken,isSupported} from 'firebase/messaging'
+import {getMessaging,getToken,isSupported,onMessage} from 'firebase/messaging'
 const app=initializeApp({apiKey:'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8',authDomain:'rafeeq-22196.firebaseapp.com',projectId:'rafeeq-22196',storageBucket:'rafeeq-22196.firebasestorage.app',messagingSenderId:'734830815787',appId:'1:734830815787:web:3f4352b81a7b3a6a40986e',measurementId:'G-J6B6YKFM8P'})
 export const auth=getAuth(app)
 export const db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})
 export const ensureAuth=async()=>auth.currentUser||(await signInAnonymously(auth)).user
 export const log=async p=>{try{const u=await ensureAuth();await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
 export const enablePush=async vapidKey=>{
-  if(!('Notification' in window))return{ok:false,msg:'المتصفح لا يدعم الإشعارات'}
+  if(!('Notification' in window))return{ok:false,state:'unsupported',msg:'المتصفح مش بيدعم الإشعارات'}
+  if(Notification.permission==='denied')return{ok:false,state:'denied',msg:'الإشعارات مقفولة من إعدادات الموبايل أو المتصفح. افتح إعدادات الموقع واسمح بالإشعارات.'}
   const perm=await Notification.requestPermission()
-  if(perm!=='granted')return{ok:false,msg:'لم يتم منح إذن الإشعارات'}
-  if(!vapidKey)return{ok:true,msg:'تم تفعيل التذكيرات المحلية بنجاح'}
+  if(perm!=='granted')return{ok:false,state:perm,msg:'لو معملتش Allow مش هتوصلك تذكيرات الأدوية أو تجديد الورق.'}
+  if(!vapidKey)return{ok:true,state:'local',msg:'تم تفعيل التذكيرات المحلية (مفتاح السيرفر لسه مش مضاف)'}
   try{
-    if(!(await isSupported()))return{ok:true,msg:'تم تفعيل التذكيرات المحلية'}
+    if(!(await isSupported()))return{ok:true,state:'local',msg:'تم تفعيل التذكيرات المحلية'}
     const reg=await navigator.serviceWorker.register('/firebase-messaging-sw.js')
     const token=await getToken(getMessaging(app),{vapidKey,serviceWorkerRegistration:reg})
     if(token){
       const u=await ensureAuth()
-      await setDoc(doc(db,'fcmTokens',u.uid),{token,email:(u.email||'').toLowerCase(),ts:serverTimestamp()},{merge:true})
-      return{ok:true,msg:'تم تفعيل إشعارات التطبيق بنجاح'}
+      await setDoc(doc(db,'fcmTokens',u.uid),{token,email:(u.email||'').toLowerCase(),device:navigator.userAgent.slice(0,120),ts:serverTimestamp()},{merge:true})
+      return{ok:true,state:'fcm',msg:'تم تفعيل الإشعارات وربط جهازك بنجاح'}
     }
-  }catch{}
-  return{ok:true,msg:'تم تفعيل التذكيرات المحلية بنجاح'}
+    return{ok:false,state:'no-token',msg:'تم السماح بالإشعارات لكن تعذر استلام رمز الجهاز، جرب تاني.'}
+  }catch(e){
+    return{ok:false,state:'error',msg:'تعذر ربط الإشعارات: '+(e?.message||'تأكد من قواعد Firestore')}
+  }
+}
+export const onForegroundPush=async cb=>{
+  try{
+    if(!(await isSupported()))return()=>{}
+    return onMessage(getMessaging(app),payload=>cb(payload))
+  }catch{return()=>{}}
 }

@@ -9,7 +9,12 @@ const civil=[
 {name:'سجل مدني بولاق الدكرور',lat:30.02742,lng:31.20010,hours:'السبت إلى الخميس 9 ص - 4 م'},
 {name:'سجل مدني الدقي النموذجي',lat:30.03845,lng:31.21182,hours:'السبت إلى الخميس 8 ص - 3 م'},
 {name:'سجل مدني مول العرب النموذجي (6 أكتوبر)',lat:30.00682,lng:30.97421,hours:'يومياً 10 ص - 8 م'},
-{name:'سجل مدني كايرو فيستيفال سيتي (التجمع الخامس)',lat:30.02781,lng:31.40852,hours:'يومياً 10 ص - 8 م'}]
+{name:'سجل مدني كايرو فيستيفال سيتي (التجمع الخامس)',lat:30.02781,lng:31.40852,hours:'يومياً 10 ص - 8 م'},
+{name:'سجل مدني المعادي',lat:29.96744,lng:31.26356,hours:'السبت إلى الخميس 8 ص - 3 م'},
+{name:'السجل المدني - حلوان',lat:29.84519,lng:31.32494,hours:'السبت إلى الخميس 8 ص - 3 م'},
+{name:'السجل المدني - شبرا',lat:30.06669,lng:31.24656,hours:'السبت إلى الخميس 8 ص - 3 م'},
+{name:'سجل مدني الساحل',lat:30.09056,lng:31.23481,hours:'السبت إلى الخميس 8 ص - 3 م'},
+{name:'السجل المدني - النزهة',lat:30.10744,lng:31.34069,hours:'السبت إلى الخميس 8 ص - 3 م'}]
 const passports=[
 {name:'الإدارة العامة للجوازات والهجرة والجنسية (العباسية)',lat:30.06660,lng:31.28608,hours:'السبت إلى الخميس 8 ص - 2:30 م'},
 {name:'قسم جوازات الجيزة (ميدان الجيزة)',lat:30.01182,lng:31.21054,hours:'السبت إلى الخميس 8 ص - 2:30 م'},
@@ -25,8 +30,15 @@ const recruitment=[
 {name:'منطقة تجنيد وتعبئة حلمية الزيتون',lat:30.10733,lng:31.32476,hours:'يومياً 7 ص - 2 م'},
 {name:'منطقة تجنيد وتعبئة القاهرة (الهايكستب)',lat:30.15678,lng:31.42815,hours:'يومياً 7 ص - 2 م'},
 {name:'منطقة تجنيد وتعبئة الجيزة (الرماية - الهرم)',lat:29.98824,lng:31.12865,hours:'يومياً 7 ص - 2 م'}]
+const insurance=[
+{name:'التأمينات الاجتماعية - المركز الرئيسي (الألفي)',lat:30.05394,lng:31.24569,hours:'الأحد إلى الخميس 8:30 ص - 2 م'},
+{name:'التأمينات الاجتماعية - الدقي',lat:30.03731,lng:31.20619,hours:'الأحد إلى الخميس 8:30 ص - 2 م'},
+{name:'التأمينات الاجتماعية - مدينة نصر 1',lat:30.07356,lng:31.33594,hours:'الأحد إلى الخميس 8:30 ص - 2 م'},
+{name:'مكتب تأمينات فيصل',lat:30.00169,lng:31.16669,hours:'الأحد إلى الخميس 8:30 ص - 2 م'}]
 export const PLACES_BY_SERVICE={
-'id-card':civil,'birth-cert':civil,'death-cert':civil,'family-record':civil,'id-lost':civil,'marriage-doc':civil,'address-change':civil,
+'id-card':civil,'birth-cert':civil,'death-cert':civil,'family-record':civil,'id-lost':civil,'marriage-doc':civil,'address-change':civil,'criminal-record':civil,
 'passport':passports,'passport-renew':passports,
 'driving':traffic,'driving-renew':traffic,
-'military-cert':recruitment,'travel-permit':recruitment}
+'military-cert':recruitment,'travel-permit':recruitment,
+'insurance':insurance
+}

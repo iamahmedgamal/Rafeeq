@@ -28,6 +28,13 @@ service cloud.firestore {
       allow read, write: if authed() && request.auth.uid == uid;
       allow read: if can('outbound');
     }
+    match /presence/{uid} {
+      allow write: if authed() && request.auth.uid == uid;
+      allow read: if isStaff();
+    }
+    match /familyRooms/{code} {
+      allow read, write: if authed() && code.size() == 6;
+    }
     match /events/{id} {
       allow create: if authed() && request.resource.data.keys().hasOnly(['p','ts','u']);
       allow read: if isStaff();

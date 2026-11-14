@@ -1,8 +1,8 @@
 import {useEffect,useState} from 'react'
-import {addDoc,collection,doc,getDoc,getDocs,query,serverTimestamp,where} from 'firebase/firestore'
+import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,query,serverTimestamp,setDoc,where} from 'firebase/firestore'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup} from 'firebase/auth'
-import {Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,LayoutGrid,GraduationCap,FileText,Globe,MessageSquare,HelpCircle,Bell} from 'lucide-react'
-import {auth,db,enablePush,ensureAuth,log} from './firebase'
+import {Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,FileText,Globe,MessageSquare,HelpCircle,Bell,Home,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X} from 'lucide-react'
+import {auth,db,enablePush,ensureAuth,log,onForegroundPush} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
@@ -14,148 +14,530 @@ import Worship from './components/Worship'
 import Schools from './components/Schools'
 import Contracts from './components/Contracts'
 import Abroad from './components/Abroad'
-const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}}
+
+const ls={
+  get:k=>{try{return localStorage.getItem(k)}catch{return null}},
+  set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},
+  getJson:(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch{return fb}}
+}
+
 function useTheme(){
-const [theme,setTheme]=useState(ls.get('theme')||'light')
-useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');ls.set('theme',theme)},[theme])
-return {theme,setTheme}}
+  const [theme,setTheme]=useState(ls.get('theme')||'light')
+  useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');ls.set('theme',theme)},[theme])
+  return {theme,setTheme}
+}
+
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="رفيق" className="rounded-[28%]"/>}
-function Landing(){const [apk,setApk]=useState(APK_URL);useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>d.exists()&&d.data().apkUrl&&setApk(d.data().apkUrl)).catch(()=>{})},[]);return <div className="mx-auto max-w-xl px-5 py-12 text-center">
-<div className="mb-5 flex justify-center"><Logo s={88}/></div>
-<h1 className="mb-3 text-3xl font-bold">رفيق</h1>
-<p className="mb-8 leading-8">دليلك للمصالح الحكومية في القاهرة والجيزة: الأوراق المطلوبة، الخطوات، الرسوم، وهل تقدر تخلصها أونلاين. مبادرة فردية مجانية.</p>
-{apk?<a href={apk} className="inline-flex items-center gap-2 rounded-2xl bg-emerald px-6 py-3 font-bold text-white"><Download size={18}/>تحميل التطبيق للأندرويد</a>:<p className="rounded-2xl bg-white p-3 text-sm dark:bg-slate-800">رابط التحميل سيُضاف قريباً</p>}
-<div className="mt-10 rounded-3xl bg-white p-5 text-right dark:bg-slate-800"><h2 className="mb-3 font-bold">طريقة التثبيت على أندرويد</h2>
-<ol className="list-decimal space-y-2 pr-5 text-sm leading-7"><li>حمّل ملف التطبيق من الزر أعلاه.</li><li>افتح الملف واسمح بالتثبيت من هذا المصدر.</li><li>افتح رفيق من شاشة الهاتف.</li></ol></div>
-<div className="mt-8 space-y-1 text-sm"><p>Designed &amp; Developed by {DEV_NAME}</p><div className="flex flex-wrap justify-center gap-2 pt-2"><a className="rounded-2xl bg-[#047857] px-4 py-2 font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">ادعم عبر إنستا باي</a><a className="rounded-2xl bg-slate-100 px-4 py-2 font-bold text-navy" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a></div></div></div>}
-function Places({id}){const list=PLACES_BY_SERVICE[id];if(!list?.length)return null
-return <div><h3 className="font-bold">الأماكن (القاهرة والجيزة)</h3>{list.map((p,i)=><div key={i} className="flex items-center justify-between gap-3 border-b border-slate-200 py-2 dark:border-slate-700"><div><p>{p.name}</p><p className="text-xs text-slate-500 dark:text-slate-400">{p.hours}</p></div>
-<a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white" href={'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng} target="_blank" rel="noreferrer"><MapPin size={14}/>الموقع</a></div>)}
-<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">الدبابيس والمواعيد من خرائط جوجل وقد تتغير، تأكد قبل الذهاب.</p></div>}
+
+function Landing(){
+  const [apk,setApk]=useState(APK_URL)
+  const [showPrivacy,setShowPrivacy]=useState(false)
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>d.exists()&&d.data().apkUrl&&setApk(d.data().apkUrl)).catch(()=>{})},[])
+  return <div className="mx-auto max-w-2xl px-5 py-10 text-right" dir="rtl">
+    <div className="text-center">
+      <div className="mb-4 flex justify-center"><Logo s={88}/></div>
+      <h1 className="mb-2 text-3xl font-bold">رفيق</h1>
+      <p className="mx-auto mb-6 max-w-lg text-sm leading-7 text-slate-600 dark:text-slate-300">
+        دليلك المصري للمصالح الحكومية وحياتك اليومية: الأوراق المطلوبة، الرسوم، أقرب مكتب بالخرائط، المترو والقطارات، ملف الأسرة، المصحف، وخزنة مستنداتك. مبادرة فردية مجانية 100%.
+      </p>
+      {apk
+        ?<a href={apk} className="inline-flex items-center gap-2 rounded-2xl bg-[#047857] px-6 py-3 font-bold text-white"><Download size={18}/>تحميل التطبيق للأندرويد (APK)</a>
+        :<p className="inline-block rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold shadow-sm dark:bg-slate-800">رابط تحميل الـ APK هيُضاف قريباً (تقدر تثبته الآن من متصفح Chrome)</p>}
+    </div>
+
+    <div className="mt-10 space-y-3">
+      <h2 className="text-lg font-bold">إيه اللي جوه تطبيق رفيق؟ (أمثلة عملية)</h2>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Landmark size={18}/>المصالح الحكومية (18 خدمة)</div>
+          <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">مثال: عايز تطلع بطاقة أو فيش أو جواز سفر؟ هتلاقي الأوراق المطلوبة، الرسوم بالجنيه، وهل تقدر تخلصها أونلاين، مع زرار الخرائط لأقرب مكتب.</p>
+          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">مثال رسوم البطاقة: عادية 50 ج · مستعجلة 120 ج · VIP 305 ج</div>
+        </div>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Train size={18}/>المواصلات والمترو والقطارات</div>
+          <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">اختار محطة البداية والنهاية أو خلي الـ GPS يحدد أقرب محطة ليك، وهيطلعلك عدد المحطات، محطة التبديل، وسعر التذكرة.</p>
+          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">89 محطة مترو عاملة + الخط الرابع + LRT + المونوريل + السكة الحديد</div>
+        </div>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Baby size={18}/>بوابة الأسرة والأطفال</div>
+          <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">سجل أولادك على جهازك من غير حساب: جدول تطعيمات وزارة الصحة وVACSERA، الأدوية والجرعات، متابعة النمو، وأسئلة تربوية حسب السن.</p>
+          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">بيانات الأسرة محفوظة على جهازك فقط لخصوصيتك</div>
+        </div>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Lock size={18}/>الخزنة المحلية + العبادات + العقود</div>
+          <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">احفظ صور بطاقتك وجوازك برقم سري على جهازك وشاركها بعلامة مائية، واقرأ المصحف، وجهز عقود إيجار أو بيع سيارة استرشادية.</p>
+          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">وكمان: دليل المدارس + سفارات المصريين بالخارج + أرقام الطوارئ</div>
+        </div>
+      </div>
+    </div>
+
+    <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+      <h2 className="mb-3 font-bold">إزاي تثبت رفيق على موبايلك الأندرويد دلوقتي؟</h2>
+      <ol className="list-decimal space-y-2 pr-5 text-sm leading-7 text-slate-700 dark:text-slate-300">
+        <li>لو متوفر ملف APK من الزر فوق: حمّله وافتحه واسمح بالتثبيت.</li>
+        <li>أو افتح الرابط ده من متصفح <strong>Google Chrome</strong> على الموبايل &gt; اضغط الثلاث نقط فوق &gt; اختار <strong>Add to Home screen (الإضافة للشاشة الرئيسية)</strong> &gt; <strong>Install</strong>.</li>
+        <li>افتح أيقونة <strong>رفيق</strong> من شاشة الموبايل وهيفتح معاك التطبيق كامل.</li>
+      </ol>
+    </div>
+
+    <div className="mt-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+      <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
+        <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>سياسة الخصوصية وإخلاء المسؤولية</span>
+        <ChevronDown size={16} className={'transition-transform '+(showPrivacy?'rotate-180':'')}/>
+      </button>
+      {showPrivacy&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
+        <p><strong>إخلاء مسؤولية:</strong> رفيق مبادرة شخصية مجانية ولا يمثل أي جهة حكومية أو رسمية في مصر. راجع الجهة المختصة دائماً قبل أي إجراء.</p>
+        <p><strong>الخصوصية:</strong> مستندات الخزنة وبيانات الأسرة تُحفظ محلياً على جهازك فقط ولا تُرفع لخوادمنا. عند إرسال رسالة دعم فني أو اقتراح، يُحفظ الاسم والبريد ونص الرسالة ونوع الجهاز للرد عليك وحل المشكلات فقط.</p>
+      </div>}
+    </div>
+
+    <div className="mt-8 space-y-2 text-center text-sm">
+      <p className="text-slate-600 dark:text-slate-400">Designed &amp; Developed by {DEV_NAME}</p>
+      <div className="flex flex-wrap justify-center gap-2 pt-1">
+        <a className="rounded-2xl bg-[#047857] px-5 py-2.5 font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">ادعم المشروع عبر إنستا باي</a>
+        <a className="rounded-2xl bg-slate-100 px-5 py-2.5 font-bold text-navy dark:bg-slate-800 dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
+      </div>
+    </div>
+  </div>
+}
+
+function distKm(a,b,c,d){const r=x=>(x*Math.PI)/180,dl=r(c-a),dn=r(d-b),k=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(k),Math.sqrt(1-k))}
+
+function Places({id}){
+  const list=PLACES_BY_SERVICE[id]
+  const [nearest,setNearest]=useState(null)
+  const [locBusy,setLocBusy]=useState(false)
+  const [showAll,setShowAll]=useState(false)
+  if(!list?.length)return null
+  const locate=()=>{
+    setLocBusy(true)
+    const pick=(lat,lng,fb)=>{
+      let best=list[0],min=Infinity
+      list.forEach(p=>{const d=distKm(lat,lng,p.lat,p.lng);if(d<min){min=d;best=p}})
+      setNearest({p:best,km:min.toFixed(1),fb});setLocBusy(false)
+    }
+    if('geolocation' in navigator){navigator.geolocation.getCurrentPosition(pos=>pick(pos.coords.latitude,pos.coords.longitude,false),()=>pick(30.0444,31.2357,true),{enableHighAccuracy:true,timeout:6000})}
+    else pick(30.0444,31.2357,true)
+  }
+  return <div className="space-y-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-900/50">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="font-bold">أقرب مكتب ليك</h3>
+      <button onClick={locate} disabled={locBusy} className="inline-flex items-center gap-1.5 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white">
+        <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'وجّهني لأقرب مكتب لموقعي الآن'}
+      </button>
+    </div>
+    {nearest&&<div className="flex items-center justify-between gap-2 rounded-xl border border-emerald/40 bg-emerald/10 p-2.5 text-xs">
+      <div><p className="font-bold">{nearest.p.name} ({nearest.km} كم)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours}{nearest.fb?' · (تم التقدير من وسط البلد لتعذر الـ GPS)':''}</p></div>
+      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#047857] px-3 py-2 font-bold text-white" href={`https://www.google.com/maps/dir/?api=1&destination=${nearest.p.lat},${nearest.p.lng}`} target="_blank" rel="noreferrer"><MapPin size={13}/>ابدأ المسار</a>
+    </div>}
+    <button onClick={()=>setShowAll(v=>!v)} className="text-xs font-bold text-[#047857] underline dark:text-emerald">{showAll?'إخفاء باقي الفروع':`عرض كل المكاتب المسجلة (${list.length})`}</button>
+    {showAll&&<div className="space-y-1">{list.map((p,i)=><div key={i} className="flex items-center justify-between gap-3 border-b border-slate-200 py-2 dark:border-slate-700">
+      <div><p className="text-xs font-semibold">{p.name}</p><p className="text-[11px] text-slate-500 dark:text-slate-400">{p.hours}</p></div>
+      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold shadow-sm dark:bg-slate-800" href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`} target="_blank" rel="noreferrer"><MapPin size={12}/>الموقع</a>
+    </div>)}</div>}
+    <p className="text-[11px] text-slate-500 dark:text-slate-400">الدبابيس والمواعيد من خرائط جوجل وممكن تتغير، اتأكد قبل ما تتحرك.</p>
+  </div>
+}
+
+const SVC_PRIORITY=['id-card','birth-cert','criminal-record','passport','driving','driving-renew','family-record','marriage-doc','military-cert','passport-renew','id-lost','address-change','death-cert','insurance','travel-permit','work-stub','ration-card','integrated-card']
+const SVC_CATS={
+  'أحوال مدنية':['id-card','birth-cert','family-record','marriage-doc','death-cert','id-lost','address-change','criminal-record'],
+  'مرور':['driving','driving-renew'],
+  'جوازات وتجنيد':['passport','passport-renew','military-cert','travel-permit'],
+  'تأمينات وتموين':['insurance','work-stub','ration-card','integrated-card']
+}
+const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد عائلي','family-record'],['زواج','marriage-doc'],['وفاة','death-cert'],['فيش','criminal-record'],['تجنيد','military-cert'],['جيش','military-cert'],['تأمين','insurance'],['جواز','passport'],['رخصة','driving']]
+
 function Services(){
-const [items,setItems]=useState(BUILTIN),[open,setOpen]=useState(null)
-useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty)setItems(s.docs.map(d=>({...d.data(),id:d.id})))}).catch(()=>{})},[])
-return <div className="space-y-3">{items.map(s=><div key={s.id} className="rounded-3xl bg-white shadow-sm dark:bg-slate-800">
-<button className="flex w-full items-center justify-between p-4 text-right font-bold" onClick={()=>setOpen(open===s.id?null:s.id)}>{s.name}
-<ChevronDown size={18} className={'transition-transform '+(open===s.id?'rotate-180':'')}/></button>
-{open===s.id&&<div className="space-y-4 px-4 pb-4 text-sm leading-7">
-<p className="rounded-xl bg-emerald/10 p-3">{s.online}</p>
-{!!s.docs?.length&&<div><h3 className="font-bold">الأوراق</h3><ul className="list-disc pr-5">{s.docs.map((d,i)=><li key={i}>{d}</li>)}</ul></div>}
-{!!s.steps?.length&&<div><h3 className="font-bold">الخطوات</h3><ol className="list-decimal pr-5">{s.steps.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
-{!!s.fees?.length&&<div><h3 className="font-bold">الرسوم (جنيه)</h3>{s.fees.map((x,i)=><div key={i} className="flex justify-between border-b border-slate-200 py-1 dark:border-slate-700"><span>{x.label}</span><span>{x.price}</span></div>)}</div>}
-<Places id={s.id}/>
-{s.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{s.note}</p>}<p className="text-xs text-slate-500 dark:text-slate-400">المصدر: {s.source||'—'} · آخر مراجعة: {s.verifiedAt||'—'}</p><Report s={s}/>
-{s.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={s.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}</div>}</div>)}</div>}
-function Emergency(){return <div className="grid grid-cols-2 gap-3">{EMERGENCY.map(([n,p])=><a key={p} href={'tel:'+p} className="flex items-center justify-between rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800"><span className="font-semibold">{n}</span><span className="flex items-center gap-1 font-bold text-emerald" dir="ltr"><Phone size={16}/>{p}</span></a>)}</div>}
+  const [items,setItems]=useState(BUILTIN),[open,setOpen]=useState(null),[q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[depModal,setDepModal]=useState(null),[feePick,setFeePick]=useState({})
+  useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty)setItems(s.docs.map(d=>({...d.data(),id:d.id})))}).catch(()=>{})},[])
+  const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
+  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!q.trim()||s.name.includes(q.trim())))
+  const findDep=(docTxt,curId)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==curId&&docTxt.includes(kw));return m?items.find(x=>x.id===m[1]):null}
+  return <div className="space-y-3">
+    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-2.5">
+      <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="دور على المصلحة أو الورقة..." value={q} onChange={e=>setQ(e.target.value)}/>
+      <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#047857] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
+    </div>
+
+    {filtered.map(s=><div key={s.id} className="rounded-3xl bg-white shadow-sm dark:bg-slate-800">
+      <button className="flex w-full items-center justify-between p-4 text-right font-bold" onClick={()=>setOpen(open===s.id?null:s.id)}>
+        <span>{s.name}</span>
+        <ChevronDown size={18} className={'transition-transform '+(open===s.id?'rotate-180':'')}/>
+      </button>
+      {open===s.id&&<div className="space-y-4 px-4 pb-4 text-sm leading-7">
+        <p className="rounded-xl bg-emerald/10 p-3">{s.online}</p>
+        {!!s.docs?.length&&<div><h3 className="font-bold">الأوراق المطلوبة</h3><ul className="space-y-1.5 pr-4 list-disc">{s.docs.map((d,i)=>{const dep=findDep(d,s.id);return <li key={i}><span>{d}</span>{dep&&<button onClick={()=>setDepModal(dep)} className="mr-2 inline-block rounded-lg bg-emerald/15 px-2 py-0.5 text-[11px] font-bold text-[#047857] underline dark:text-emerald">تفاصيل ورسوم الورقة</button>}</li>})}</ul></div>}
+        {!!s.steps?.length&&<div><h3 className="font-bold">الخطوات</h3><ol className="list-decimal pr-5">{s.steps.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
+        {!!s.fees?.length&&<div><h3 className="mb-1 font-bold">اختار الفئة والرسوم (جنيه)</h3>{s.fees.map((x,i)=>{const picked=feePick[s.id]===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[s.id]:i}))} className={'mb-1 flex w-full justify-between rounded-xl border px-3 py-2 text-xs font-semibold '+(picked?'border-[#047857] bg-emerald/10':'border-slate-200 dark:border-slate-700')}><span>{x.label}</span><span className="font-bold text-[#047857] dark:text-emerald">{x.price}</span></button>})}</div>}
+        <Places id={s.id}/>
+        {s.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{s.note}</p>}
+        <p className="text-xs text-slate-500 dark:text-slate-400">المصدر: {s.source||'—'} · آخر مراجعة: {s.verifiedAt||'—'}</p>
+        <Report s={s}/>
+        {s.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={s.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
+      </div>}
+    </div>)}
+
+    {depModal&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
+      <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-slate-800 space-y-3 text-sm">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-700">
+          <h3 className="font-bold">{depModal.name}</h3>
+          <button onClick={()=>setDepModal(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700"><X size={16}/></button>
+        </div>
+        <p className="rounded-xl bg-emerald/10 p-2.5 text-xs">{depModal.online}</p>
+        {!!depModal.fees?.length&&<div><h4 className="font-bold text-xs mb-1">الرسوم:</h4>{depModal.fees.map((x,i)=><div key={i} className="flex justify-between text-xs border-b border-slate-100 py-1 dark:border-slate-700"><span>{x.label}</span><span className="font-bold">{x.price}</span></div>)}</div>}
+        {!!depModal.steps?.length&&<div><h4 className="font-bold text-xs mb-1">الخطوات:</h4><ol className="list-decimal pr-4 text-xs space-y-1">{depModal.steps.map((x,i)=><li key={i}>{x}</li>)}</ol></div>}
+        <Places id={depModal.id}/>
+      </div>
+    </div>}
+  </div>
+}
+
+function Emergency(){
+  return <div className="grid grid-cols-2 gap-3">{EMERGENCY.map(([n,p])=><a key={p} href={'tel:'+p} className="flex items-center justify-between rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800"><span className="font-semibold">{n}</span><span className="flex items-center gap-1 font-bold text-emerald" dir="ltr"><Phone size={16}/>{p}</span></a>)}</div>
+}
+
 function Profile({theme,setTheme,showPush}){
-const [pushSt,setPushSt]=useState('')
-return <div className="rounded-3xl bg-white p-5 dark:bg-slate-800"><h2 className="mb-3 font-bold">المظهر</h2>
-<div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-emerald text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
-{showPush&&<div className="mt-5"><h2 className="mb-2 font-bold">الإشعارات والتذكيرات</h2><button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2.5 text-sm font-semibold dark:bg-slate-700"><Bell size={16} className="text-emerald"/>تفعيل إشعارات التطبيق</button>{pushSt&&<p className="mt-2 text-xs text-emerald">{pushSt}</p>}</div>}
-<h2 className="mb-2 mt-5 font-bold">ادعم المشروع</h2><p className="mb-2 text-sm text-slate-500 dark:text-slate-400">رفيق مجاني وغير رسمي. دعمك يساعد على تطويره.</p><div className="flex gap-2"><a className="flex-1 rounded-2xl bg-[#047857] py-3 text-center font-semibold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">إنستا باي</a><a className="flex-1 rounded-2xl bg-slate-100 py-3 text-center font-semibold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a></div></div>}
+  const [pushSt,setPushSt]=useState('')
+  const perm='Notification' in window?Notification.permission:'unsupported'
+  return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+    <h2 className="mb-3 font-bold">شكل التطبيق</h2>
+    <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-[#047857] text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
+    {showPush&&<div className="mt-5">
+      <h2 className="mb-2 font-bold">الإشعارات والتذكيرات</h2>
+      <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+        الحالة الحالية: {perm==='granted'?'مفعّلة':perm==='denied'?'مقفولة من إعدادات الموبايل/المتصفح':'لسه مش مفعّلة'}
+      </p>
+      {perm!=='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-[#047857] px-4 py-2.5 text-sm font-bold text-white"><Bell size={16}/>تفعيل الإشعارات</button>}
+      {perm==='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700"><Bell size={15} className="text-emerald"/>تحديث ربط الإشعارات</button>}
+      {pushSt&&<p className="mt-2 text-xs font-semibold text-emerald">{pushSt}</p>}
+    </div>}
+    <h2 className="mb-2 mt-5 font-bold">ادعم المشروع</h2>
+    <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">رفيق مجاني وغير رسمي. دعمك بيساعدنا نكمله ونطوره.</p>
+    <div className="flex gap-2">
+      <a className="flex-1 rounded-2xl bg-[#047857] py-3 text-center font-semibold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">إنستا باي</a>
+      <a className="flex-1 rounded-2xl bg-slate-100 py-3 text-center font-semibold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
+    </div>
+  </div>
+}
+
 function Report({s}){
-const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
-const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',status:'open',ts:serverTimestamp()});setSt('تم الإرسال، شكراً');setT('');setO(false)}catch{setSt('تعذر الإرسال، تأكد من الإنترنت')}}
-return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن خطأ في المعلومة</button>}
-{open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="ما الخطأ؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-emerald px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
-{st&&<p className="text-xs">{st}</p>}</div>}
+  const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
+  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='';try{const r=await fetch('/api/ip');ip=(await r.json()).ip||''}catch{}await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,device:navigator.userAgent.slice(0,120),status:'open',ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
+  return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
+    {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-[#047857] px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
+    {st&&<p className="text-xs">{st}</p>}</div>
+}
+
 function Suggest(){
-const [t,setT]=useState(''),[st,setSt]=useState('')
-const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:'suggestion',serviceName:'اقتراح أو تواصل',uid:u.uid,email:u.email||'',status:'open',ts:serverTimestamp()});setSt('وصلت رسالتك، شكراً لمشاركتك');setT('')}catch{setSt('تعذر الإرسال، تأكد من الإنترنت')}}
-return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800"><h3 className="mb-2 flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>اقترح أو تواصل معنا</h3>
-<p className="mb-3 text-xs text-slate-500 dark:text-slate-400">عندك اقتراح لخدمة جديدة أو ميزة تحب إضافتها؟ اكتب لنا هنا.</p>
-<textarea className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm dark:border-slate-600 dark:bg-slate-700" rows={3} maxLength={900} placeholder="اكتب اقتراحك أو استفسارك..." value={t} onChange={e=>setT(e.target.value)}/>
-<button className="mt-2 rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white" onClick={send}>إرسال</button>
-{st&&<p className="mt-2 text-xs text-emerald">{st}</p>}</div>}
+  const u=auth.currentUser
+  const [name,setName]=useState(u?.displayName||'')
+  const [email,setEmail]=useState(u?.email||'')
+  const [t,setT]=useState(''),[st,setSt]=useState('')
+  useEffect(()=>{if(u?.displayName&&!name)setName(u.displayName);if(u?.email&&!email)setEmail(u.email)},[u])
+  const send=async()=>{
+    if(!name.trim()||!email.trim().includes('@')||!t.trim()){setSt('من فضلك اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
+    try{
+      const cur=await ensureAuth()
+      let ip='';try{const r=await fetch('/api/ip');ip=(await r.json()).ip||''}catch{}
+      await addDoc(collection(db,'tickets'),{
+        text:t.trim(),
+        serviceId:'suggestion',
+        serviceName:'اقتراح أو تواصل',
+        uid:cur.uid,
+        name:name.trim(),
+        email:email.trim().toLowerCase(),
+        ip,
+        device:navigator.userAgent.slice(0,140),
+        status:'open',
+        ts:serverTimestamp()
+      })
+      setSt('رسالتك وصلت، شكراً لمشاركتك! الرد هيوصلك هنا في حسابي.')
+      setT('')
+    }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}
+  }
+  return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+    <h3 className="mb-1 flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>اقترح أو تواصل معانا</h3>
+    <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">عندك اقتراح لخدمة جديدة أو مشكلة واجهتك؟ اكتب بياناتك ورسالتك وهنرد عليك جوه التطبيق.</p>
+    <div className="space-y-2.5">
+      <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="اسمك (إجباري)" value={name} onChange={e=>setName(e.target.value)}/>
+      <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" dir="ltr" placeholder="البريد الإلكتروني (إجباري)" value={email} onChange={e=>setEmail(e.target.value)}/>
+      <textarea className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm dark:border-slate-600 dark:bg-slate-700" rows={3} maxLength={900} placeholder="اكتب رسالتك أو اقتراحك..." value={t} onChange={e=>setT(e.target.value)}/>
+      <button className="rounded-xl bg-[#047857] px-5 py-2.5 text-xs font-bold text-white" onClick={send}>إرسال الرسالة</button>
+    </div>
+    {st&&<p className="mt-2 text-xs font-semibold text-emerald">{st}</p>}
+  </div>
+}
+
 function Inbox(){
-const [u,setU]=useState(auth.currentUser),[m,setM]=useState([]),[tk,setTk]=useState([]),[err,setErr]=useState('')
-useEffect(()=>onAuthStateChanged(auth,setU),[])
-useEffect(()=>{
-  getDocs(query(collection(db,'messages'),where('to','==','all'))).then(allSnap=>{
-    const pub=allSnap.docs.map(d=>({...d.data(),id:d.id}))
-    if(!u?.email){setM(pub);return}
-    getDocs(query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))).then(x=>setM([...x.docs.map(d=>({...d.data(),id:d.id})),...pub])).catch(()=>setM(pub))
-  }).catch(()=>{})
-  if(u?.uid){getDocs(query(collection(db,'tickets'),where('uid','==',u.uid))).then(x=>setTk(x.docs.map(d=>({...d.data(),id:d.id})))).catch(()=>{})}else setTk([])
-},[u])
-return <div className="mt-4 space-y-4">
-<div className="rounded-3xl bg-white p-5 dark:bg-slate-800"><h2 className="mb-3 font-bold">الرسائل والإشعارات</h2>
-{!u?.email&&<button className="mb-3 rounded-2xl bg-navy px-5 py-3 text-sm font-semibold text-white dark:bg-emerald" onClick={()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setErr(e.message))}>سجّل الدخول بـ Google لعرض رسائلك الخاصة</button>}
-{m.length?m.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2 dark:border-slate-700"><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>):<p className="text-sm text-slate-500">لا توجد رسائل.</p>}
-{err&&<p className="mt-2 text-xs text-red-600">{err}</p>}</div>
-{!!tk.length&&<div className="rounded-3xl bg-white p-5 dark:bg-slate-800"><h2 className="mb-3 font-bold">ردود خدمة العملاء على طلباتك</h2>
-{tk.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2.5 text-sm dark:border-slate-700">
-<p className="text-xs text-slate-500">{x.serviceName||'عام'} · {x.status==='answered'?'تم الرد':x.status==='closed'?'مُغلقة':'قيد المراجعة'}</p>
-<p className="mt-1">{x.text}</p>
-{x.reply&&<p className="mt-1.5 rounded-xl bg-emerald/10 p-2 font-semibold text-[#047857] dark:text-emerald">رد الإدارة: {x.reply}</p>}
-</div>)}</div>}
-</div>}
+  const [u,setU]=useState(auth.currentUser),[m,setM]=useState([]),[tk,setTk]=useState([]),[err,setErr]=useState('')
+  useEffect(()=>onAuthStateChanged(auth,setU),[])
+  useEffect(()=>{
+    let pub=[],priv=[]
+    const sync=()=>setM([...priv,...pub])
+    const u1=onSnapshot(query(collection(db,'messages'),where('to','==','all')),s=>{pub=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
+    const u2=u?.email?onSnapshot(query(collection(db,'messages'),where('to','==',u.email.toLowerCase())),s=>{priv=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{}):()=>{}
+    const u3=u?.uid?onSnapshot(query(collection(db,'tickets'),where('uid','==',u.uid)),s=>setTk(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{}):()=>{setTk([]);return()=>{}}
+    return()=>{u1();u2();u3()}
+  },[u])
+  return <div className="mt-4 space-y-4">
+    <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+      <h2 className="mb-3 font-bold">الرسائل والإشعارات</h2>
+      {!u?.email&&<button className="mb-3 rounded-2xl bg-navy px-5 py-3 text-sm font-semibold text-white dark:bg-emerald" onClick={()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setErr(e.message))}>سجّل دخولك بـ Google عشان تشوف رسائلك الخاصة</button>}
+      {m.length?m.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2 dark:border-slate-700"><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>):<p className="text-sm text-slate-500">مفيش رسائل دلوقتي.</p>}
+      {err&&<p className="mt-2 text-xs text-red-600">{err}</p>}
+    </div>
+    {!!tk.length&&<div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+      <h2 className="mb-3 font-bold">ردود خدمة العملاء على رسائلك</h2>
+      {tk.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2.5 text-sm dark:border-slate-700">
+        <p className="text-xs text-slate-500">{x.serviceName||'عام'} · {x.status==='answered'?'تم الرد':x.status==='closed'?'مُغلقة':'تحت المراجعة'}</p>
+        <p className="mt-1">{x.text}</p>
+        {x.reply&&<p className="mt-1.5 rounded-xl bg-emerald/10 p-2 font-semibold text-[#047857] dark:text-emerald">رد الإدارة: {x.reply}</p>}
+      </div>)}
+    </div>}
+  </div>
+}
+
 const TOUR_STEPS=[
-{t:'الخدمات الحكومية',d:'الأوراق والخطوات والرسوم وأقرب مكتب بإحداثيات الخرائط لـ 18 مصلحة حكومية.'},
-{t:'المواصلات',d:'خطة رحلتك بالمترو (89 محطة + الخط الرابع)، والقطار الخفيف LRT، والمونوريل، والسكك الحديدية.'},
-{t:'الأسرة والعبادات',d:'ملف تطعيمات وأدوية الأسرة محلياً، والمصحف بالرسم العثماني، ومواقيت الصلاة، وصلوات الأطفال.'},
-{t:'الخزنة والمزيد',d:'خزنة مستنداتك بقفل محلي، والمدارس، و3 عقود استرشادية، ودليل المصريين بالخارج، وأرقام الطوارئ.'}
+  {t:'أهلاً بيك في رفيق',d:'من الشاشة الرئيسية تقدر تدخل على أي خدمة بضغطة واحدة، وكمان تقدر ترتب الكروت حسب أولوياتك.'},
+  {t:'المصالح الحكومية والمواصلات',d:'الأوراق والرسوم وأقرب مكتب بالخرائط لـ 18 مصلحة، وخطة رحلتك بالمترو والقطارات والمونوريل.'},
+  {t:'ملف الأسرة والعبادات',d:'تطعيمات وأدوية أولادك على جهازك، والمصحف، ومواقيت الصلاة، وجدول صلوات الأطفال.'},
+  {t:'الخزنة والمدارس والعقود',d:'خزنة مستنداتك بقفل محلي وعلامة مائية، وبوابات المدارس، و3 عقود جاهزة، وسفارات المصريين بالخارج.'},
+  {t:'تواصل معانا والإشعارات',d:'لو لقيت أي معلومة محتاجة تحديث أو عندك اقتراح، ابعتلنا من "تواصل معانا" والرد هيوصلك جوه التطبيق.'}
 ]
+
 function Tour({onClose}){
-const [step,setStep]=useState(0),cur=TOUR_STEPS[step]
-return <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5">
-<div className="w-full max-w-sm rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-slate-800">
-<p className="mb-1 text-xs font-bold text-emerald">الجولة التفاعلية ({step+1} / {TOUR_STEPS.length})</p>
-<h3 className="mb-2 text-lg font-bold">{cur.t}</h3>
-<p className="mb-5 text-sm leading-7 text-slate-600 dark:text-slate-300">{cur.d}</p>
-<div className="flex items-center justify-between gap-2">
-<button onClick={onClose} className="text-xs font-semibold text-slate-500">تخطي</button>
-<div className="flex gap-2">
-{step>0&&<button onClick={()=>setStep(s=>s-1)} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">السابق</button>}
-{step<TOUR_STEPS.length-1?<button onClick={()=>setStep(s=>s+1)} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">التالي</button>
-:<button onClick={onClose} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">ابدأ الاستخدام</button>}
-</div></div></div></div>}
-function MoreHub({setTab,openTour}){
-const cards=[
-['vault','الخزنة المحلية','بطاقة، جواز، رخصة بقفل محلي',Lock],
-['schools','المدارس','بوابات التقديم ومواقع المدارس',GraduationCap],
-['contracts','العقود','3 نماذج استرشادية مع طباعة',FileText],
-['abroad','المصريين بالخارج','السفارات ومواقيت الصلاة بالخارج',Globe],
-['emergency','الطوارئ','أرقام النجدة والإسعاف والخطوط الساخنة',Siren]
+  const [step,setStep]=useState(0),cur=TOUR_STEPS[step]
+  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5">
+    <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-slate-800">
+      <p className="mb-1 text-xs font-bold text-emerald">جولة سريعة ({step+1} / {TOUR_STEPS.length})</p>
+      <h3 className="mb-2 text-lg font-bold">{cur.t}</h3>
+      <p className="mb-5 text-sm leading-7 text-slate-600 dark:text-slate-300">{cur.d}</p>
+      <div className="flex items-center justify-between gap-2">
+        <button onClick={onClose} className="text-xs font-semibold text-slate-500">تخطي</button>
+        <div className="flex gap-2">
+          {step>0&&<button onClick={()=>setStep(s=>s-1)} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">اللي فات</button>}
+          {step<TOUR_STEPS.length-1
+            ?<button onClick={()=>setStep(s=>s+1)} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">التالي</button>
+            :<button onClick={onClose} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">يلا نبدأ</button>}
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+const HOME_CARDS=[
+  {id:'services',t:'المصالح الحكومية',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark},
+  {id:'transit',t:'المواصلات',d:'مترو، LRT، مونوريل، وقطارات',I:Train},
+  {id:'family',t:'الأسرة والأطفال',d:'تطعيمات، أدوية، ونمو على جهازك',I:Baby},
+  {id:'worship',t:'العبادات والمصحف',d:'مصحف، مواقيت صلاة، وأذكار',I:BookOpen},
+  {id:'vault',t:'الخزنة المحلية',d:'مستنداتك بقفل وعلامة مائية',I:Lock},
+  {id:'schools',t:'المدارس والتقديم',d:'بوابات التقديم ومواقع المدارس',I:GraduationCap},
+  {id:'contracts',t:'العقود الاسترشادية',d:'إيجار، بيع سيارة، وإقرار مع طباعة',I:FileText},
+  {id:'abroad',t:'المصريين بالخارج',d:'السفارات ومواقيت الصلاة بالخارج',I:Globe},
+  {id:'emergency',t:'أرقام الطوارئ',d:'النجدة، الإسعاف، والخطوط الساخنة',I:Siren},
+  {id:'suggest',t:'تواصل معانا',d:'اقترح خدمة أو ابعت استفسارك',I:MessageSquare}
 ]
-return <div className="space-y-4">
-<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-{cards.map(([k,t,d,I])=><button key={k} onClick={()=>setTab(k)} className="flex items-start gap-3 rounded-3xl bg-white p-4 text-right shadow-sm dark:bg-slate-800">
-<div className="rounded-2xl bg-emerald/15 p-2.5 text-[#047857] dark:text-emerald"><I size={20}/></div>
-<div><p className="font-bold">{t}</p><p className="text-xs text-slate-500 dark:text-slate-400">{d}</p></div>
-</button>)}
-<button onClick={openTour} className="flex items-start gap-3 rounded-3xl bg-white p-4 text-right shadow-sm dark:bg-slate-800">
-<div className="rounded-2xl bg-emerald/15 p-2.5 text-[#047857] dark:text-emerald"><HelpCircle size={20}/></div>
-<div><p className="font-bold">الجولة التفاعلية</p><p className="text-xs text-slate-500 dark:text-slate-400">شرح سريع لأقسام التطبيق</p></div>
-</button>
-</div>
-<Suggest/>
-</div>}
+const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
+
+function HomeHub({openPortal,visited,openTour}){
+  const [order,setOrder]=useState(()=>ls.getJson('rafeeq_home_order',DEFAULT_ORDER))
+  const [editMode,setEditMode]=useState(false)
+  const [dragId,setDragId]=useState(null)
+
+  const orderedCards=[...order.map(id=>HOME_CARDS.find(c=>c.id===id)).filter(Boolean),...HOME_CARDS.filter(c=>!order.includes(c.id))]
+
+  const saveOrder=next=>{setOrder(next);ls.set('rafeeq_home_order',JSON.stringify(next))}
+  const move=(id,dir)=>{
+    const ids=orderedCards.map(c=>c.id),i=ids.indexOf(id),j=i+dir
+    if(j<0||j>=ids.length)return
+    const copy=[...ids];[copy[i],copy[j]]=[copy[j],copy[i]];saveOrder(copy)
+  }
+  const onDrop=targetId=>{
+    if(!dragId||dragId===targetId)return
+    const ids=orderedCards.map(c=>c.id),from=ids.indexOf(dragId),to=ids.indexOf(targetId)
+    if(from<0||to<0)return
+    const copy=[...ids];const [item]=copy.splice(from,1);copy.splice(to,0,item)
+    saveOrder(copy);setDragId(null)
+  }
+
+  return <div className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 className="text-base font-bold">عايز تخلص إيه النهارده؟</h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">اختار القسم المناسب، وتقدر ترتب الكروت براحتك</p>
+      </div>
+      <div className="flex gap-1.5">
+        <button onClick={openTour} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800"><HelpCircle size={14} className="text-emerald"/>الجولة</button>
+        <button onClick={()=>setEditMode(v=>!v)} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm '+(editMode?'bg-[#047857] text-white':'bg-white dark:bg-slate-800')}>
+          <ArrowUpDown size={14}/>{editMode?'خلصت ترتيب':'رتّب الكروت'}
+        </button>
+      </div>
+    </div>
+
+    {editMode&&<div className="flex items-center justify-between rounded-2xl bg-emerald/10 px-3 py-2 text-xs font-semibold text-[#047857] dark:text-emerald">
+      <span>اسحب الكارت أو استخدم الأسهم لتغيير الترتيب</span>
+      <button onClick={()=>saveOrder(DEFAULT_ORDER)} className="underline">رجّع الافتراضي</button>
+    </div>}
+
+    <div className="grid grid-cols-2 gap-3">
+      {orderedCards.map(c=>{
+        const Icon=c.I,isNew=!visited.includes(c.id)
+        return <div
+          key={c.id}
+          draggable={editMode}
+          onDragStart={()=>setDragId(c.id)}
+          onDragOver={e=>editMode&&e.preventDefault()}
+          onDrop={()=>editMode&&onDrop(c.id)}
+          onClick={()=>!editMode&&openPortal(c.id)}
+          className={'relative flex flex-col justify-between rounded-3xl bg-white p-4 text-right shadow-sm transition '+(editMode?'cursor-move border-2 border-dashed border-emerald':'cursor-pointer active:scale-[0.98]')+' dark:bg-slate-800'}
+        >
+          <div className="mb-3 flex items-start justify-between gap-2">
+            <div className="rounded-2xl bg-emerald/15 p-2.5 text-[#047857] dark:text-emerald"><Icon size={22}/></div>
+            {!editMode&&isNew&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">جديد</span>}
+            {editMode&&<div className="flex gap-1">
+              <button onClick={e=>{e.stopPropagation();move(c.id,-1)}} className="rounded-lg bg-slate-100 p-1 dark:bg-slate-700" aria-label="تقديم"><ArrowUp size={13}/></button>
+              <button onClick={e=>{e.stopPropagation();move(c.id,1)}} className="rounded-lg bg-slate-100 p-1 dark:bg-slate-700" aria-label="تأخير"><ArrowDown size={13}/></button>
+            </div>}
+          </div>
+          <div>
+            <p className="text-sm font-bold">{c.t}</p>
+            <p className="mt-0.5 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{c.d}</p>
+          </div>
+        </div>
+      })}
+    </div>
+  </div>
+}
+
 function SuperApp({theme,setTheme}){
-const [tab,setTab]=useState('services'),[ok,setOk]=useState(ls.get('disclaimer')==='1'),[tour,setTour]=useState(false),[notice,setNotice]=useState('')
-useEffect(()=>{log(tab)},[tab])
-useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>d.exists()&&d.data().notice&&setNotice(d.data().notice)).catch(()=>{})},[])
-const tabs=[['services','الخدمات',Landmark],['transit','المواصلات',Train],['family','الأسرة',Baby],['worship','العبادات',BookOpen],['more','المزيد',LayoutGrid],['profile','حسابي',User]]
-const subTabs=['vault','schools','contracts','abroad','emergency']
-if(!ok)return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-center"><div className="mb-4 flex justify-center"><Logo s={72}/></div>
-<p className="mb-6 leading-8">رفيق مبادرة ومجهود فردي مجاني لتسهيل الوصول للمعلومات، ولا يمثل أي جهة حكومية أو رسمية. راجع الجهة المختصة قبل أي إجراء.</p>
-<Profile theme={theme} setTheme={setTheme}/>
-<button className="mt-5 rounded-2xl bg-navy px-6 py-3 font-bold text-white dark:bg-emerald" onClick={()=>{ls.set('disclaimer','1');setOk(true);if(ls.get('tour_done')!=='1')setTour(true)}}>موافق، ابدأ</button></div>
-return <div className="mx-auto max-w-xl px-4 pb-28 pt-6"><header className="mb-5 flex items-center justify-between gap-3"><div className="flex items-center gap-3"><Logo/><h1 className="text-xl font-bold">رفيق</h1></div>{subTabs.includes(tab)&&<button onClick={()=>setTab('more')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800">رجوع للمزيد</button>}</header>
-{notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
-{tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
-<div key={tab}>{tab==='services'&&<Services/>}{tab==='transit'&&<Transit/>}{tab==='family'&&<Family/>}{tab==='worship'&&<Worship/>}{tab==='more'&&<MoreHub setTab={setTab} openTour={()=>setTour(true)}/>}{tab==='vault'&&<Vault/>}{tab==='schools'&&<Schools/>}{tab==='contracts'&&<Contracts/>}{tab==='abroad'&&<Abroad/>}{tab==='emergency'&&<Emergency/>}{tab==='profile'&&<><Profile theme={theme} setTheme={setTheme} showPush={true}/><Inbox/></>}</div>
-<nav className="fixed inset-x-4 bottom-4 mx-auto flex max-w-md justify-around rounded-[28px] bg-white/80 p-2 shadow-lg backdrop-blur dark:bg-slate-800/80">
-{tabs.map(([k,l,I])=>{const active=tab===k||(k==='more'&&subTabs.includes(tab));return <button key={k} onClick={()=>setTab(k)} className={'flex flex-col items-center gap-1 rounded-2xl px-2.5 py-2 text-[11px] font-semibold '+(active?'bg-emerald text-white':'')}><I size={20}/>{l}</button>})}</nav></div>}
-function Preview({theme,setTheme}){const {role,loading}=useAuthRole()
-if(loading)return <p className="p-8 text-center">...</p>
-return role?<SuperApp theme={theme} setTheme={setTheme}/>:<Landing/>}
+  const [tab,setTab]=useState('home')
+  const [ok,setOk]=useState(ls.get('disclaimer')==='1')
+  const [tour,setTour]=useState(false)
+  const [notice,setNotice]=useState('')
+  const [pushBanner,setPushBanner]=useState(null)
+  const [pushPrompt,setPushPrompt]=useState(false)
+  const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
+  const [visited,setVisited]=useState(()=>ls.getJson('rafeeq_visited_tabs',[]))
+
+  useEffect(()=>{log(tab)},[tab])
+  useEffect(()=>{
+    const ping=async()=>{try{const u=await ensureAuth();await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
+    ping();const iv=setInterval(ping,60000)
+    const onInst=()=>log('install')
+    addEventListener('appinstalled',onInst)
+    return()=>{clearInterval(iv);removeEventListener('appinstalled',onInst)}
+  },[tab])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>d.exists()&&d.data().notice&&setNotice(d.data().notice)).catch(()=>{})},[])
+  useEffect(()=>{
+    let unsub=()=>{}
+    onForegroundPush(p=>{
+      const title=p?.notification?.title||'إشعار جديد من رفيق'
+      const body=p?.notification?.body||''
+      if(body||title)setPushBanner({title,body})
+    }).then(fn=>{unsub=fn})
+    return()=>unsub()
+  },[])
+
+  const openPortal=id=>{
+    if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
+    setTab(id)
+  }
+
+  const handleDisclaimerAgree=()=>{
+    ls.set('disclaimer','1');setOk(true)
+    if(ls.get('tour_done')!=='1')setTour(true)
+    if('Notification' in window){
+      if(Notification.permission==='default')setPushPrompt(true)
+      else if(Notification.permission==='denied'&&ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true)
+    }
+  }
+
+  const askSystemPush=async()=>{
+    setPushPrompt(false)
+    const r=await enablePush(VAPID_KEY)
+    if(r.state==='denied')setPushDeniedHelp(true)
+  }
+
+  const tabs=[['home','الرئيسية',Home],['services','الخدمات',Landmark],['transit','المواصلات',Train],['family','الأسرة',Baby],['profile','حسابي',User]]
+  const isHome=tab==='home'
+
+  if(!ok)return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-center">
+    <div className="mb-4 flex justify-center"><Logo s={72}/></div>
+    <p className="mb-6 leading-8">رفيق مبادرة فردية مجانية لتسهيل الوصول للمعلومات، ومش بيمثل أي جهة حكومية أو رسمية. اتأكد من الجهة المختصة قبل أي إجراء.</p>
+    <Profile theme={theme} setTheme={setTheme}/>
+    <button className="mt-5 rounded-2xl bg-navy px-6 py-3 font-bold text-white dark:bg-emerald" onClick={handleDisclaimerAgree}>موافق، يلا نبدأ</button>
+  </div>
+
+  return <div className="mx-auto max-w-xl px-4 pb-28 pt-6">
+    <header className="mb-5 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3"><Logo/><h1 className="text-xl font-bold">رفيق</h1></div>
+      {!isHome&&<button onClick={()=>setTab('home')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800">الرجوع للرئيسية</button>}
+    </header>
+
+    {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-[#047857] p-3.5 text-xs text-white shadow-sm">
+      <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
+      <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>
+    </div>}
+
+    {notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
+
+    {pushPrompt&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+      <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>تفعيل إشعارات رفيق</h3>
+      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.</p>
+      <div className="flex gap-2">
+        <button onClick={askSystemPush} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">سماح بالإشعارات</button>
+        <button onClick={()=>{setPushPrompt(false);setPushDeniedHelp(true)}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700">مش دلوقتي</button>
+      </div>
+    </div>}
+
+    {pushDeniedHelp&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
+      <div className="flex items-start justify-between gap-2">
+        <p className="font-bold">الإشعارات مش مفعّلة على موبايلك</p>
+        <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
+      </div>
+      <p className="mt-1">عشان توصلك تذكيرات الأدوية ومواعيد المستندات: افتح إعدادات المتصفح أو التطبيق على الموبايل &gt; الإشعارات (Notifications) &gt; واختار Allow. وتقدر تفعلها في أي وقت من تبويب "حسابي".</p>
+    </div>}
+
+    {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
+
+    <div key={tab}>
+      {tab==='home'&&<HomeHub openPortal={openPortal} visited={visited} openTour={()=>setTour(true)}/>}
+      {tab==='services'&&<Services/>}
+      {tab==='transit'&&<Transit/>}
+      {tab==='family'&&<Family/>}
+      {tab==='worship'&&<Worship/>}
+      {tab==='vault'&&<Vault/>}
+      {tab==='schools'&&<Schools/>}
+      {tab==='contracts'&&<Contracts/>}
+      {tab==='abroad'&&<Abroad/>}
+      {tab==='emergency'&&<Emergency/>}
+      {tab==='suggest'&&<Suggest/>}
+      {tab==='profile'&&<><Profile theme={theme} setTheme={setTheme} showPush={true}/><Inbox/></>}
+    </div>
+
+    <nav className="fixed inset-x-4 bottom-4 mx-auto flex max-w-md justify-around rounded-[28px] bg-white/80 p-2 shadow-lg backdrop-blur dark:bg-slate-800/80">
+      {tabs.map(([k,l,I])=>{
+        const active=tab===k
+        return <button key={k} onClick={()=>openPortal(k)} className={'flex flex-col items-center gap-1 rounded-2xl px-2.5 py-2 text-[11px] font-semibold '+(active?'bg-emerald text-white':'')}><I size={20}/>{l}</button>
+      })}
+    </nav>
+  </div>
+}
+
+function Preview({theme,setTheme}){
+  const {role,loading}=useAuthRole()
+  if(loading)return <p className="p-8 text-center">...</p>
+  return role?<SuperApp theme={theme} setTheme={setTheme}/>:<Landing/>
+}
+
 export default function App(){
-const [hash,setHash]=useState(location.hash),{theme,setTheme}=useTheme()
-useEffect(()=>{const f=()=>setHash(location.hash);addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
-const preview=new URLSearchParams(location.search).get('admin_preview')==='1'
-if(hash==='#admin')return <Admin/>
-if(standalone)return <SuperApp theme={theme} setTheme={setTheme}/>
-if(preview)return <Preview theme={theme} setTheme={setTheme}/>
-return <Landing/>}
+  const [hash,setHash]=useState(location.hash),{theme,setTheme}=useTheme()
+  useEffect(()=>{const f=()=>setHash(location.hash);addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+  const preview=new URLSearchParams(location.search).get('admin_preview')==='1'
+  if(hash==='#admin')return <Admin/>
+  if(standalone)return <SuperApp theme={theme} setTheme={setTheme}/>
+  if(preview)return <Preview theme={theme} setTheme={setTheme}/>
+  return <Landing/>
+}
