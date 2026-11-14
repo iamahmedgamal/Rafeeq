@@ -12,7 +12,7 @@ service cloud.firestore {
     function can(p) { return isOwner() || isSuper() || (hasStaff() && staffDoc().perms[p] == true); }
 
     match /services/{id} { allow read: if true; allow write: if can('services'); }
-    match /settings/{id} { allow read: if true; allow write: if isOwner() || isSuper(); }
+    match /settings/{id} { allow read: if true; allow write: if isOwner() || isSuper() || can('settings'); }
     match /tickets/{id} {
       allow create: if authed() && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'open'
@@ -22,7 +22,11 @@ service cloud.firestore {
     }
     match /messages/{id} {
       allow create: if can('outbound');
-      allow read: if can('outbound') || (verified() && resource.data.to == email());
+      allow read: if can('outbound') || resource.data.to == 'all' || (verified() && resource.data.to == email());
+    }
+    match /fcmTokens/{uid} {
+      allow read, write: if authed() && request.auth.uid == uid;
+      allow read: if can('outbound');
     }
     match /events/{id} {
       allow create: if authed() && request.resource.data.keys().hasOnly(['p','ts','u']);
