@@ -1,0 +1,5 @@
+export const OWNER_EMAIL='iamahmedgamal.ag@gmail.com'
+export const DEV_NAME='Ahmed Gamal'
+export const INSTAPAY='https://ipn.eg/S/iamahmedgamal/instapay/7vhhFI'
+export const PAYPAL='https://paypal.me/iamahmedgamal'
+export const APK_URL=''

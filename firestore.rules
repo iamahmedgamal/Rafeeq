@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function authed() { return request.auth != null; }
+    function verified() { return authed() && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function isOwner() { return verified() && email() == 'iamahmedgamal.ag@gmail.com'; }
+    function hasStaff() { return verified() && exists(/databases/$(database)/documents/admins/$(email())); }
+    function staffDoc() { return get(/databases/$(database)/documents/admins/$(email())).data; }
+    function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
+    function isStaff() { return isOwner() || hasStaff(); }
+    function can(p) { return isOwner() || isSuper() || (hasStaff() && staffDoc().perms[p] == true); }
+
+    match /services/{id} { allow read: if true; allow write: if can('services'); }
+    match /settings/{id} { allow read: if true; allow write: if isOwner() || isSuper(); }
+    match /tickets/{id} {
+      allow create: if authed() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.text is string && request.resource.data.text.size() < 1000;
+      allow read: if can('tickets') || (authed() && resource.data.uid == request.auth.uid);
+      allow update: if can('tickets');
+    }
+    match /messages/{id} {
+      allow create: if can('outbound');
+      allow read: if can('outbound') || (verified() && resource.data.to == email());
+    }
+    match /events/{id} {
+      allow create: if authed() && request.resource.data.keys().hasOnly(['p','ts','u']);
+      allow read: if isStaff();
+    }
+    match /admins/{id} {
+      allow read: if isStaff() || (verified() && id == email());
+      allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com');
+      allow update: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator'] && request.resource.data.role in ['admin','moderator']);
+      allow delete: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator']);
+    }
+  }
+}

@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html,body,#root{min-height:100%}
+body{font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;background:#FAF9F6;color:#0F172A;-webkit-tap-highlight-color:transparent}
+.dark body{background:#0F172A;color:#F1F5F9}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
