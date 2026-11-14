@@ -26,7 +26,8 @@ async function getAccessToken(sa) {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
-  const a = await requireStaff(req, 'outbound')
+  let a = await requireStaff(req, 'outbound')
+  if (!a.ok) a = await requireStaff(req, 'tickets')
   if (!a.ok) return res.status(a.status).json({ error: a.error })
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT
   if (!raw) return res.status(200).json({ sent: 0, skipped: true, reason: 'FIREBASE_SERVICE_ACCOUNT not set on Vercel' })

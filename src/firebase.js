@@ -33,3 +33,6 @@ export const onForegroundPush=async cb=>{
     return onMessage(getMessaging(app),payload=>cb(payload))
   }catch{return()=>{}}
 }
+export const syncUser=async()=>{try{const u=await ensureAuth();const ua=navigator.userAgent;const platform=/android/i.test(ua)?'android':/iphone|ipad/i.test(ua)?'ios':'desktop'
+let first=localStorage.getItem('rfq_first');if(!first){first=new Date().toISOString();localStorage.setItem('rfq_first',first)}
+await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',device:ua.slice(0,120),platform,firstSeen:first,lastSeen:serverTimestamp(),push:('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}

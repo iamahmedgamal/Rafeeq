@@ -18,11 +18,24 @@ service cloud.firestore {
         && request.resource.data.status == 'open'
         && request.resource.data.text is string && request.resource.data.text.size() < 1000;
       allow read: if can('tickets') || (authed() && resource.data.uid == request.auth.uid);
-      allow update: if can('tickets');
+      allow update: if can('tickets') || (authed() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','lastBy','updatedAt','unreadUser'])
+        && request.resource.data.status == 'open');
+      match /thread/{mid} {
+        allow read: if can('tickets') || (authed() && get(/databases/$(database)/documents/tickets/$(id)).data.uid == request.auth.uid);
+        allow create: if (can('tickets') && request.resource.data.by == 'staff')
+          || (authed() && get(/databases/$(database)/documents/tickets/$(id)).data.uid == request.auth.uid
+              && request.resource.data.by == 'user' && request.resource.data.text is string && request.resource.data.text.size() < 1000);
+      }
     }
+    match /users/{uid} {
+      allow create, update: if authed() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['email','name','device','platform','firstSeen','lastSeen','push','standalone']);
+      allow read: if can('outbound') || can('tickets') || (authed() && request.auth.uid == uid);
+    }
+    match /priceLog/{id} { allow read, write: if can('services'); }
     match /messages/{id} {
       allow create: if can('outbound');
-      allow read: if can('outbound') || resource.data.to == 'all' || (verified() && resource.data.to == email());
+      allow read: if can('outbound') || resource.data.to == 'all' || (verified() && resource.data.to == email()) || (authed() && request.auth.uid in resource.data.toUids);
     }
     match /fcmTokens/{uid} {
       allow read, write: if authed() && request.auth.uid == uid;

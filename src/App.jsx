@@ -1,8 +1,8 @@
 import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
-import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,query,serverTimestamp,setDoc,where} from 'firebase/firestore'
-import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup} from 'firebase/auth'
+import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
+import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
 import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X} from 'lucide-react'
-import {auth,db,enablePush,ensureAuth,log,onForegroundPush} from './firebase'
+import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
 import {VARIANTS,VARIANTS_NOTE} from './data/variants'
@@ -162,7 +162,7 @@ function Services({initialId,onClearInitial}){
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[feePick,setFeePick]=useState({})
   const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>lsJ('rfq_trips',[]))
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
-  useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty)setItems(s.docs.map(d=>({...d.data(),id:d.id})))}).catch(()=>{})},[])
+  useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty){const fs=s.docs.map(d=>({...d.data(),id:d.id}));setItems([...BUILTIN.map(b=>({...b,...(fs.find(x=>x.id===b.id)||{})})),...fs.filter(x=>!BUILTIN.some(b=>b.id===x.id))])}}).catch(()=>{})},[])
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
@@ -258,7 +258,17 @@ function Emergency(){
 function Profile({theme,setTheme,showPush}){
   const [pushSt,setPushSt]=useState('')
   const perm='Notification' in window?Notification.permission:'unsupported'
+  const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState('')
+  useEffect(()=>onAuthStateChanged(auth,setAu),[])
   return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+    {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-slate-700">
+      <h2 className="mb-1 font-bold">حسابك</h2>
+      {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
+        <button onClick={()=>signOut(auth)} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button></>
+      :<><p className="mb-3 text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز.</p>
+        <button onClick={()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setAerr(e.message))} className="rounded-2xl bg-navy px-5 py-2.5 text-sm font-bold text-white dark:bg-emerald">سجّل دخولك بجوجل</button></>}
+      {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
+    </div>}
     <h2 className="mb-3 font-bold">شكل التطبيق</h2>
     <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-[#047857] text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
     {showPush&&<div className="mt-5">
@@ -270,8 +280,8 @@ function Profile({theme,setTheme,showPush}){
       {perm==='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700"><Bell size={15} className="text-emerald"/>تحديث ربط الإشعارات</button>}
       {pushSt&&<p className="mt-2 text-xs font-semibold text-emerald">{pushSt}</p>}
     </div>}
-    <h2 className="mb-2 mt-5 font-bold">ادعم المشروع</h2>
-    <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">رفيق مجاني وغير رسمي. دعمك بيساعدنا نكمله ونطوره.</p>
+    <h2 className="mb-1 mt-5 font-bold">شاركنا في الرحلة</h2>
+    <p className="mb-3 text-sm leading-7 text-slate-500 dark:text-slate-400">رفيق اتعمل عشان يوفّر عليك وقت ومشاوير. لو فادك وحبّيت تكون جزء من استمراره، أي دعم بسيط بيفرق معانا قوي، ولو مش قادر فدعوة حلوة ونشره لصحابك كفاية جداً.</p>
     <div className="flex gap-2">
       <a className="flex-1 rounded-2xl bg-[#047857] py-3 text-center font-semibold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">إنستا باي</a>
       <a className="flex-1 rounded-2xl bg-slate-100 py-3 text-center font-semibold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
@@ -281,78 +291,92 @@ function Profile({theme,setTheme,showPush}){
 
 function Report({s}){
   const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
-  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='';try{const r=await fetch('/api/ip');ip=(await r.json()).ip||''}catch{}await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,device:navigator.userAgent.slice(0,120),status:'open',ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
+  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='';try{const r=await fetch('/api/ip');ip=(await r.json()).ip||''}catch{}await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,device:navigator.userAgent.slice(0,120),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
   return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
     {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-[#047857] px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
     {st&&<p className="text-xs">{st}</p>}</div>
 }
 
-function Suggest(){
+const secs=t=>t?.seconds||0
+const tAgo=t=>{const d=Date.now()/1000-secs(t);return !secs(t)?'':d<60?'دلوقتي':d<3600?Math.floor(d/60)+' د':d<86400?Math.floor(d/3600)+' س':new Date(secs(t)*1000).toLocaleDateString('ar-EG')}
+
+function useMyTickets(){
+  const [u,setU]=useState(auth.currentUser),[tk,setTk]=useState([])
+  useEffect(()=>onAuthStateChanged(auth,setU),[])
+  useEffect(()=>{if(!u?.uid){setTk([]);return}
+    return onSnapshot(query(collection(db,'tickets'),where('uid','==',u.uid)),s=>setTk(s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))),()=>{})},[u?.uid])
+  return tk
+}
+function useInbox(){
+  const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
+  useEffect(()=>onAuthStateChanged(auth,setU),[])
+  useEffect(()=>{
+    const parts={a:[],b:[],c:[]};const sync=()=>setM([...parts.a,...parts.b,...parts.c].sort((x,y)=>secs(y.ts)-secs(x.ts)))
+    const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
+    const subs=[sub('a',query(collection(db,'messages'),where('to','==','all')))]
+    if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
+    if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
+    return()=>subs.forEach(f=>f())
+  },[u?.uid,u?.email])
+  return m
+}
+
+function Support({tickets}){
+  const [sel,setSel]=useState(null),[nw,setNw]=useState(false),[thread,setThread]=useState([]),[draft,setDraft]=useState('')
   const u=auth.currentUser
-  const [name,setName]=useState(u?.displayName||'')
-  const [email,setEmail]=useState(u?.email||'')
-  const [t,setT]=useState(''),[st,setSt]=useState('')
-  useEffect(()=>{if(u?.displayName&&!name)setName(u.displayName);if(u?.email&&!email)setEmail(u.email)},[u])
-  const send=async()=>{
-    if(!name.trim()||!email.trim().includes('@')||!t.trim()){setSt('من فضلك اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
-    try{
-      const cur=await ensureAuth()
-      let ip='';try{const r=await fetch('/api/ip');ip=(await r.json()).ip||''}catch{}
-      await addDoc(collection(db,'tickets'),{
-        text:t.trim(),
-        serviceId:'suggestion',
-        serviceName:'اقتراح أو تواصل',
-        uid:cur.uid,
-        name:name.trim(),
-        email:email.trim().toLowerCase(),
-        ip,
-        device:navigator.userAgent.slice(0,140),
-        status:'open',
-        ts:serverTimestamp()
-      })
-      setSt('رسالتك وصلت، شكراً لمشاركتك! الرد هيوصلك هنا في حسابي.')
-      setT('')
-    }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}
-  }
-  return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
-    <h3 className="mb-1 flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>اقترح أو تواصل معانا</h3>
-    <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">عندك اقتراح لخدمة جديدة أو مشكلة واجهتك؟ اكتب بياناتك ورسالتك وهنرد عليك جوه التطبيق.</p>
-    <div className="space-y-2.5">
-      <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="اسمك (إجباري)" value={name} onChange={e=>setName(e.target.value)}/>
-      <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" dir="ltr" placeholder="البريد الإلكتروني (إجباري)" value={email} onChange={e=>setEmail(e.target.value)}/>
-      <textarea className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm dark:border-slate-600 dark:bg-slate-700" rows={3} maxLength={900} placeholder="اكتب رسالتك أو اقتراحك..." value={t} onChange={e=>setT(e.target.value)}/>
-      <button className="rounded-xl bg-[#047857] px-5 py-2.5 text-xs font-bold text-white" onClick={send}>إرسال الرسالة</button>
+  const [f,setF]=useState({kind:'اقتراح خدمة',name:u?.displayName||'',email:u?.email||'',text:''}),[st,setSt]=useState('')
+  const cur=tickets.find(x=>x.id===sel)
+  useEffect(()=>{if(!sel){setThread([]);return}
+    return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','asc')),s=>setThread(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{})},[sel])
+  useEffect(()=>{if(cur?.unreadUser)updateDoc(doc(db,'tickets',cur.id),{unreadUser:false}).catch(()=>{})},[cur?.unreadUser,sel])
+  const create=async()=>{
+    if(!f.name.trim()||!f.email.includes('@')||!f.text.trim()){setSt('اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
+    try{const c=await ensureAuth();let ip='';try{ip=(await (await fetch('/api/ip')).json()).ip||''}catch{}
+      const r=await addDoc(collection(db,'tickets'),{text:f.text.trim(),kind:f.kind,serviceId:'suggestion',serviceName:f.kind,uid:c.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),ip,device:navigator.userAgent.slice(0,140),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()})
+      setF({...f,text:''});setNw(false);setSt('');setSel(r.id)
+    }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}}
+  const reply=async()=>{const t=draft.trim();if(!t||!cur)return;setDraft('')
+    try{await addDoc(collection(db,'tickets',cur.id,'thread'),{by:'user',text:t,ts:serverTimestamp()})
+      await updateDoc(doc(db,'tickets',cur.id),{status:'open',lastBy:'user',updatedAt:serverTimestamp()})}catch{setDraft(t)}}
+  const box='rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700 w-full'
+  if(cur)return <div className="space-y-3">
+    <div className={cardCls+' flex items-center gap-2'}><button onClick={()=>setSel(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?'بلاغ: '+cur.serviceName:(cur.kind||'رسالة')}</h2></div>
+    <div className={cardCls+' flex flex-col gap-2'}>
+      {[{by:'user',text:cur.text,ts:cur.ts},...(cur.reply?[{by:'staff',text:cur.reply}]:[]),...thread].map((x,i)=><div key={x.id||i} className={'flex max-w-[85%] flex-col gap-0.5 '+(x.by==='staff'?'self-start':'self-end')}>
+        <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(x.by==='staff'?'bg-slate-100 dark:bg-slate-700':'bg-[#047857] text-white')}>{x.text}</div>
+        <span className="px-1 text-[10px] text-slate-500">{x.by==='staff'?'فريق رفيق':'أنت'} {tAgo(x.ts)}</span></div>)}
+      {cur.status==='closed'&&<p className="text-center text-xs text-slate-500">المحادثة دي اتقفلت. لو كتبت رسالة جديدة هتتفتح تاني.</p>}
     </div>
-    {st&&<p className="mt-2 text-xs font-semibold text-emerald">{st}</p>}
+    <div className="flex gap-2"><input className={box} placeholder="اكتب رسالتك..." value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button onClick={reply} className="shrink-0 rounded-xl bg-[#047857] px-5 text-sm font-bold text-white">إرسال</button></div>
+  </div>
+  return <div className="space-y-3">
+    <div className={cardCls+' flex items-center justify-between gap-2'}>
+      <div><h2 className="flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>تواصل معانا</h2><p className="text-xs text-slate-500 dark:text-slate-400">اقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.</p></div>
+      <button onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>
+    </div>
+    {nw&&<div className={cardCls+' space-y-2.5'}>
+      <select className={box} value={f.kind} onChange={e=>setF({...f,kind:e.target.value})}>{['اقتراح خدمة','مشكلة في التطبيق','معلومة غلط','استفسار','أخرى'].map(k=><option key={k}>{k}</option>)}</select>
+      <input className={box} placeholder="اسمك" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>
+      <input className={box} dir="ltr" placeholder="البريد الإلكتروني" value={f.email} onChange={e=>setF({...f,email:e.target.value})}/>
+      <textarea className={box} rows={4} maxLength={900} placeholder="اكتب رسالتك..." value={f.text} onChange={e=>setF({...f,text:e.target.value})}/>
+      <button onClick={create} className="rounded-xl bg-[#047857] px-5 py-2.5 text-xs font-bold text-white">إرسال</button>
+      {st&&<p className="text-xs font-semibold text-red-600">{st}</p>}
+    </div>}
+    {tickets.map(x=><button key={x.id} onClick={()=>setSel(x.id)} className={cardCls+' flex w-full items-start justify-between gap-2 text-right'}>
+      <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind||'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
+      <div className="shrink-0 text-left text-[10px] text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
+    </button>)}
+    {!tickets.length&&!nw&&<p className={cardCls+' text-sm text-slate-500'}>لسه مفيش محادثات. اضغط "رسالة جديدة" وابعتلنا أي حاجة على بالك.</p>}
   </div>
 }
 
-function Inbox(){
-  const [u,setU]=useState(auth.currentUser),[m,setM]=useState([]),[tk,setTk]=useState([]),[err,setErr]=useState('')
+function Inbox({msgs}){
+  const [u,setU]=useState(auth.currentUser),[err,setErr]=useState('')
   useEffect(()=>onAuthStateChanged(auth,setU),[])
-  useEffect(()=>{
-    let pub=[],priv=[]
-    const sync=()=>setM([...priv,...pub])
-    const u1=onSnapshot(query(collection(db,'messages'),where('to','==','all')),s=>{pub=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
-    const u2=u?.email?onSnapshot(query(collection(db,'messages'),where('to','==',u.email.toLowerCase())),s=>{priv=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{}):()=>{}
-    const u3=u?.uid?onSnapshot(query(collection(db,'tickets'),where('uid','==',u.uid)),s=>setTk(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{}):()=>{setTk([]);return()=>{}}
-    return()=>{u1();u2();u3()}
-  },[u])
-  return <div className="mt-4 space-y-4">
-    <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
-      <h2 className="mb-3 font-bold">الرسائل والإشعارات</h2>
-      {!u?.email&&<button className="mb-3 rounded-2xl bg-navy px-5 py-3 text-sm font-semibold text-white dark:bg-emerald" onClick={()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setErr(e.message))}>سجّل دخولك بـ Google عشان تشوف رسائلك الخاصة</button>}
-      {m.length?m.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2 dark:border-slate-700"><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>):<p className="text-sm text-slate-500">مفيش رسائل دلوقتي.</p>}
-      {err&&<p className="mt-2 text-xs text-red-600">{err}</p>}
-    </div>
-    {!!tk.length&&<div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
-      <h2 className="mb-3 font-bold">ردود خدمة العملاء على رسائلك</h2>
-      {tk.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2.5 text-sm dark:border-slate-700">
-        <p className="text-xs text-slate-500">{x.serviceName||'عام'} · {x.status==='answered'?'تم الرد':x.status==='closed'?'مُغلقة':'تحت المراجعة'}</p>
-        <p className="mt-1">{x.text}</p>
-        {x.reply&&<p className="mt-1.5 rounded-xl bg-emerald/10 p-2 font-semibold text-[#047857] dark:text-emerald">رد الإدارة: {x.reply}</p>}
-      </div>)}
-    </div>}
+  return <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+    <h2 className="mb-3 font-bold">رسائل وإشعارات من رفيق</h2>
+    {msgs.length?msgs.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2 dark:border-slate-700"><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p><p className="text-[10px] text-slate-500">{tAgo(x.ts)}</p></div>):<p className="text-sm text-slate-500">مفيش رسائل دلوقتي.</p>}
+    {err&&<p className="mt-2 text-xs text-red-600">{err}</p>}
   </div>
 }
 
@@ -393,7 +417,7 @@ const HOME_CARDS=[
   {id:'schools',t:'المدارس والتقديم',d:'بوابات التقديم ومواقع المدارس',I:GraduationCap},
   {id:'abroad',t:'المصريين بالخارج',d:'السفارات ومواقيت الصلاة بالخارج',I:Globe},
   {id:'emergency',t:'أرقام الطوارئ',d:'النجدة، الإسعاف، والخطوط الساخنة',I:Siren},
-  {id:'suggest',t:'تواصل معانا',d:'اقترح خدمة أو ابعت استفسارك',I:MessageSquare}
+  {id:'suggest',t:'تواصل معانا',d:'كلّم فريق رفيق وتابع ردودنا',I:MessageSquare}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
@@ -506,6 +530,10 @@ function SuperApp({theme,setTheme}){
   const [pushPrompt,setPushPrompt]=useState(false)
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
   const [visited,setVisited]=useState(()=>ls.getJson('rafeeq_visited_tabs',[]))
+  const myTickets=useMyTickets(),inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>ls.getJson('rfq_seen_pop',[]))
+  const unread=myTickets.filter(x=>x.unreadUser).length
+  const popup=ok?inbox.find(x=>x.kind==='popup'&&!seenPop.includes(x.id)):null
+  useEffect(()=>onAuthStateChanged(auth,()=>{syncUser()}),[])
 
   useEffect(()=>{log(tab)},[tab])
   useEffect(()=>{
@@ -561,7 +589,7 @@ function SuperApp({theme,setTheme}){
       <div className="flex items-center gap-3"><Logo/><h1 className="text-xl font-bold">رفيق</h1></div>
       <div className="flex items-center gap-1.5">
         <button onClick={()=>openPortal('profile')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800" aria-label="الإشعارات"><Bell size={17} className="text-emerald"/></button>
-        <button onClick={()=>openPortal('suggest')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#047857] dark:text-emerald"/></button>
+        <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#047857] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
         {!isHome&&<button onClick={()=>setTab('home')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800">الرئيسية</button>}
       </div>
     </header>
@@ -590,6 +618,8 @@ function SuperApp({theme,setTheme}){
       <p className="mt-1">عشان توصلك تذكيرات الأدوية ومواعيد المستندات: افتح إعدادات المتصفح أو التطبيق على الموبايل &gt; الإشعارات (Notifications) &gt; واختار Allow. وتقدر تفعلها في أي وقت من تبويب "حسابي".</p>
     </div>}
 
+    {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-slate-800"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-[#047857] py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
+
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
     <div key={tab}><Suspense fallback={<p className="py-10 text-center text-sm text-slate-500">جاري التحميل...</p>}>
@@ -603,8 +633,8 @@ function SuperApp({theme,setTheme}){
       
       {tab==='abroad'&&<Abroad/>}
       {tab==='emergency'&&<Emergency/>}
-      {tab==='suggest'&&<Suggest/>}
-      {tab==='profile'&&<><Profile theme={theme} setTheme={setTheme} showPush={true}/><Inbox/></>}
+      {tab==='suggest'&&<Support tickets={myTickets}/>}
+      {tab==='profile'&&<><Profile theme={theme} setTheme={setTheme} showPush={true}/><Inbox msgs={inbox}/></>}
     </Suspense></div>
 
     <nav className="fixed inset-x-4 bottom-4 mx-auto flex max-w-md justify-around rounded-[28px] bg-white/80 p-2 shadow-lg backdrop-blur dark:bg-slate-800/80">

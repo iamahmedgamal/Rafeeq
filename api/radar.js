@@ -1,9 +1,9 @@
 import { requireStaff } from './_auth.js'
 
 const TOPICS = [
-  { cat: 'رسوم', q: 'رسوم استخراج بطاقة جواز سفر رخصة مصر' },
-  { cat: 'مواصلات', q: 'أسعار تذاكر المترو القطار مصر' },
-  { cat: 'مدارس', q: 'التقديم للمدارس وزارة التربية والتعليم مصر' }
+  { cat: 'رسوم', q: 'زيادة رسوم استخراج جواز السفر مصر' },
+  { cat: 'رسوم', q: 'رسوم بطاقة الرقم القومي ورخصة القيادة الجديدة' },
+  { cat: 'مواصلات', q: 'زيادة أسعار تذاكر المترو والقطار' }
 ]
 const dec = s => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim()
 const pick = (x, tag) => { const m = x.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)); return m ? dec(m[1]) : '' }

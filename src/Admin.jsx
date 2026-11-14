@@ -4,6 +4,9 @@ import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,limit,
 import {auth,db} from './firebase'
 import {OWNER_EMAIL} from './config'
 import {BUILTIN} from './data/services'
+import AdminDesk from './AdminDesk'
+import AdminAudience from './AdminAudience'
+import AdminPrices from './AdminPrices'
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
   catalog:'المدارس والمواصلات',
@@ -105,7 +108,7 @@ if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">ه�
 const top=role==='owner'||role==='superadmin'
 const openCount=d.tickets.filter(x=>x.status==='open').length
 const answeredCount=d.tickets.filter(x=>x.status==='answered').length
-const tabs=[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['radar','رادار التحديثات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]
+const tabs=[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار الأخبار']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]
 const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
 const saveSvc=()=>run(async()=>{if(!f.name.trim())throw new Error('اكتب اسم الخدمة')
 await setDoc(doc(db,'services',eid||'s'+Date.now()),{name:f.name,online:f.online,docs:lines(f.docs),steps:lines(f.steps),
@@ -213,7 +216,7 @@ return shell(<div>
 
 {tab==='radar'&&can(s,'services')&&<div className="space-y-3">
   <div className={card+' flex flex-wrap items-center justify-between gap-2'}>
-    <div><h2 className="font-bold">رادار التحديثات (مراجعة قبل النشر)</h2><p className="text-xs text-slate-500">يجلب أحدث أخبار الرسوم والمواصلات والمدارس لتراجعها وتحدّث الخدمات بضغطة واحدة.</p></div>
+    <div><h2 className="font-bold">رادار التحديثات (مراجعة قبل النشر)</h2><p className="text-xs text-slate-500">أخبار للمراجعة فقط. لو لقيت تغيير سعر حقيقي من مصدر موثوق، سجّله من تبويب أسعار الخدمات بالسعر القديم والجديد.</p></div>
     <button className={btn+' bg-[#047857] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar',{headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}});const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
   </div>
   {radar.checkedAt&&<p className="text-xs text-slate-500">آخر فحص: {radar.checkedAt.slice(0,16).replace('T',' ')}</p>}
@@ -222,56 +225,14 @@ return shell(<div>
     <p className="text-sm font-semibold">{it.title}</p>
     <div className="flex flex-wrap gap-3 pt-1 text-xs">
       {it.link&&<a href={it.link} target="_blank" rel="noreferrer" className="font-bold text-emerald underline">اقرأ المصدر</a>}
-      <button onClick={()=>setTab('services')} className="font-bold text-navy underline">تعديل خدمة بناءً على الخبر</button>
+      <button onClick={()=>setTab('prices')} className="font-bold text-navy underline">سجّل تغيير سعر</button>
     </div>
   </div>)}
   {!radar.items.length&&!radar.loading&&<p className="text-sm text-slate-500">اضغط "فحص التحديثات الآن" لجلب آخر الأخبار والتعديلات.</p>}
 </div>}
-{tab==='tickets'&&<div className="space-y-3">
-<div className={card+' space-y-2'}>
-<input className={inp} placeholder="بحث فوري (الاسم، البريد، النص، IP)..." value={tSearch} onChange={e=>setTSearch(e.target.value)}/>
-<div className="flex flex-wrap gap-2">{[['all','الكل'],['open',`مفتوحة (${openCount})`],['answered','مُجاب عليها'],['closed','مُغلقة'],['bug','بلاغات أخطاء'],['suggestion','اقتراحات وتواصل']].map(([k,l])=><button key={k} onClick={()=>setTFilter(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(tFilter===k?'bg-navy text-white':'bg-slate-100')}>{l}</button>)}</div>
-</div>
-{filteredTickets.map(x=><div key={x.id} className={card+' space-y-2 border-r-4 '+(x.status==='open'?'border-emerald':'border-slate-200')}>
-<div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-  <span><strong>{x.name||'زائر'}</strong> · {x.email||'بدون بريد'} · {x.serviceName||'عام'}</span>
-  <span className={'rounded-lg px-2 py-0.5 font-bold '+(x.status==='open'?'bg-emerald/15 text-[#047857]':'bg-slate-100')}>{x.status==='open'?'جديد':x.status==='answered'?'تم الرد':'مغلق'}</span>
-</div>
-{(x.ip||x.device)&&<p className="text-[11px] text-slate-400" dir="ltr">{x.ip?`IP: ${x.ip} · `:''}{x.device||''}</p>}
-<p className="text-sm">{x.text}</p>
-{x.reply&&<p className="rounded-xl bg-emerald/10 p-2.5 text-sm">الرد: {x.reply}</p>}
-<div className="flex flex-wrap gap-2 pt-1">
-<input className="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-sm" placeholder="اكتب الرد (يظهر للعميل لحظياً)..." value={replyDraft[x.id]??''} onChange={e=>setReplyDraft({...replyDraft,[x.id]:e.target.value})}/>
-<button className="rounded-xl bg-[#047857] px-3 py-1.5 text-xs font-bold text-white" onClick={()=>{const r=(replyDraft[x.id]||'').trim();r&&run(async()=>{await updateDoc(doc(db,'tickets',x.id),{reply:r,status:'answered'});setReplyDraft(p=>({...p,[x.id]:''}))})}}>إرسال الرد</button>
-{x.status!=='closed'&&<button className="rounded-xl bg-slate-200 px-3 py-1.5 text-xs font-bold" onClick={()=>run(()=>updateDoc(doc(db,'tickets',x.id),{status:'closed'}))}>إغلاق</button>}
-{x.email&&can(s,'outbound')&&<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold" onClick={()=>{setM({to:x.email,title:'رد بخصوص: '+(x.serviceName||'رفيق'),body:'',push:true});setTab('msgs')}}>رسالة/Push</button>}
-</div></div>)}
-{!filteredTickets.length&&<p className="text-sm">لا توجد تذاكر مطابقة.</p>}</div>}
-
-{tab==='msgs'&&<div className="space-y-3">
-<div className={card+' space-y-2'}>
-<h2 className="font-bold">البحث في العملاء (بيانات، جهاز، IP، تذاكر)</h2>
-<input className={inp} placeholder="ابحث بالاسم أو البريد أو UID أو IP..." value={cSearch} onChange={e=>setCSearch(e.target.value)}/>
-<div className="max-h-56 space-y-2 overflow-y-auto pt-1">
-  {customers.map(c=><div key={c.key} className="rounded-xl border border-slate-200 p-2.5 text-xs">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="font-bold">{c.name||'زائر'} · <span dir="ltr">{c.email||c.uid}</span></span>
-      {c.email&&<button onClick={()=>setM({...m,to:c.email})} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-[#047857]">اختيار للإرسال</button>}
-    </div>
-    <p className="mt-1 text-slate-500" dir="ltr">{c.ip?`IP: ${c.ip} · `:''}تذاكر: {c.tickets.length} · رسائل: {c.msgs.length} · {c.device||''}</p>
-  </div>)}
-  {!customers.length&&<p className="text-xs text-slate-500">لا يوجد عملاء مطابقين.</p>}
-</div>
-</div>
-<div className={card+' space-y-2'}>
-<div className="flex items-center justify-between gap-2"><h2 className="font-bold">إرسال رسالة أو إشعار Push فوري</h2><button className="rounded-xl bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900" onClick={()=>setM({...m,to:'all'})}>تحديد كل المستخدمين</button></div>
-<input className={inp} dir="ltr" placeholder="بريد العميل أو all للجميع" value={m.to} onChange={e=>setM({...m,to:e.target.value})}/>
-<input className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
-<textarea className={inp} rows={3} placeholder="نص الرسالة أو الإشعار" value={m.body} onChange={e=>setM({...m,body:e.target.value})}/>
-<label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={m.push} onChange={e=>setM({...m,push:e.target.checked})}/>إرسال إشعار Push لحظي للأجهزة المفعلة (عبر Vercel)</label>
-<button className={btn+' bg-[#047857] text-white'} onClick={sendMessage}>إرسال الآن</button>
-</div>
-{d.msgs.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500" dir="ltr">{x.to==='all'?'إشعار عام للجميع':x.to}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}</div>}
+{tab==='tickets'&&can(s,'tickets')&&<AdminDesk/>}
+{tab==='msgs'&&can(s,'outbound')&&<AdminAudience/>}
+{tab==='prices'&&can(s,'services')&&<AdminPrices/>}
 
 {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
 <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="moderator">Moderator</option></select>
