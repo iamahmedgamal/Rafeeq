@@ -174,12 +174,12 @@ export default function Vault(){
     printAllPdf(doc)
   }
 
-  if(!unlocked)return <div className="mx-auto max-w-sm rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-slate-800 space-y-4">
-    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-[#047857]"><Lock size={26}/></div>
+  if(!unlocked)return <div className="mx-auto max-w-sm rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-[#103238] space-y-4">
+    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-[#168B78]"><Lock size={26}/></div>
     <h2 className="text-lg font-bold">الخزنة مقفولة</h2>
     <p className="text-xs text-slate-500">كل مستنداتك محفوظة محلياً على جهازك فقط.</p>
-    <input type="password" inputMode="numeric" value={pinIn} onChange={e=>setPinIn(e.target.value)} placeholder="أدخل الرقم السري" className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-3 text-center text-base tracking-widest dark:border-slate-700 dark:bg-slate-900"/>
-    <button onClick={unlockPin} className="w-full rounded-2xl bg-[#047857] py-3 text-sm font-bold text-white">فتح الخزنة</button>
+    <input type="password" inputMode="numeric" value={pinIn} onChange={e=>setPinIn(e.target.value)} placeholder="أدخل الرقم السري" className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-3 text-center text-base tracking-widest dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+    <button onClick={unlockPin} className="w-full rounded-2xl bg-[#168B78] py-3 text-sm font-bold text-white">فتح الخزنة</button>
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>فتح ببصمة الجهاز</button>}
     {err&&<p className="text-xs text-red-600">{err}</p>}
   </div>
@@ -187,13 +187,13 @@ export default function Vault(){
   const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 
   return <div className="space-y-4">
-    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3">
+    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">الخزنة المحلية</h2><p className="text-xs text-slate-500 dark:text-slate-400">محفوظة على جهازك فقط · بدون رفع على السيرفر</p></div>
-        <button onClick={()=>{setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-[#047857] px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة مستند</button>
+        <button onClick={()=>{setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة مستند</button>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        {!pinHash?<div className="flex flex-1 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (4+ أرقام)" className="flex-1 rounded-xl border border-slate-300 bg-[#FAF9F6] px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900"/><button onClick={saveNewPin} className="rounded-xl bg-navy px-3 py-1.5 font-bold text-white">حفظ القفل</button></div>
+        {!pinHash?<div className="flex flex-1 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (4+ أرقام)" className="flex-1 rounded-xl border border-slate-300 bg-[#F7F8F4] px-3 py-1.5 dark:border-[#1E4D54] dark:bg-[#0B2529]"/><button onClick={saveNewPin} className="rounded-xl bg-navy px-3 py-1.5 font-bold text-white">حفظ القفل</button></div>
         :<><button onClick={()=>setUnlocked(false)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>قفل الآن</button>
         {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>تفعيل البصمة</button>}
         <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>إلغاء القفل</button></>}
@@ -205,15 +205,15 @@ export default function Vault(){
       <AlertTriangle size={16} className="shrink-0"/><span>مستندات قربت تنتهي أو انتهت: {expiring.map(d=>`${d.title} (${d.expiry})`).join(' · ')}</span>
     </div>}
 
-    {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3 text-xs">
+    {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3 text-xs">
       <h3 className="font-bold text-sm">مستند جديد</h3>
-      <select value={cat} onChange={e=>setCat(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 dark:border-slate-700 dark:bg-slate-900">
+      <select value={cat} onChange={e=>setCat(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 dark:border-[#1E4D54] dark:bg-[#0B2529]">
         {CATS.map(c=><option key={c} value={c}>{c}</option>)}
       </select>
-      <input type="text" value={title} onChange={e=>setTitle(e.target.value)} placeholder={cat==='أوراق أخرى'?'اسم المستند (إجباري)':'اسم أو وصف للمستند (اختياري)'} className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 dark:border-slate-700 dark:bg-slate-900"/>
-      <div><label className="block mb-1 text-slate-500">تاريخ الانتهاء للتذكير (اختياري):</label><input type="date" value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-[#FAF9F6] p-2.5 dark:border-slate-700 dark:bg-slate-900"/></div>
+      <input type="text" value={title} onChange={e=>setTitle(e.target.value)} placeholder={cat==='أوراق أخرى'?'اسم المستند (إجباري)':'اسم أو وصف للمستند (اختياري)'} className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+      <div><label className="block mb-1 text-slate-500">تاريخ الانتهاء للتذكير (اختياري):</label><input type="date" value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 dark:border-[#1E4D54] dark:bg-[#0B2529]"/></div>
       <div className="space-y-2">
-        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-[#047857] bg-emerald/10 px-4 py-2.5 font-bold text-[#047857]">
+        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-[#168B78] bg-emerald/10 px-4 py-2.5 font-bold text-[#168B78]">
           <Plus size={15}/>{imgs.length?`إضافة صورة أخرى (تم اختيار ${imgs.length})`:'رفع صور المستند (صورة أو أكثر)'}
           <input type="file" accept="image/*" multiple className="hidden" onChange={e=>addImageFiles(e.target.files)}/>
         </label>
@@ -223,31 +223,31 @@ export default function Vault(){
         </div>)}</div>}
       </div>
       <div className="flex gap-2">
-        <button disabled={saving} onClick={saveDoc} className="flex-1 rounded-2xl bg-[#047857] py-2.5 font-bold text-white">{saving?'جاري الحفظ...':'حفظ في الخزنة'}</button>
+        <button disabled={saving} onClick={saveDoc} className="flex-1 rounded-2xl bg-[#168B78] py-2.5 font-bold text-white">{saving?'جاري الحفظ...':'حفظ في الخزنة'}</button>
         <button onClick={()=>{setAdding(false);setImgs([])}} className="rounded-2xl bg-slate-100 px-4 py-2.5 font-bold dark:bg-slate-700">إلغاء</button>
       </div>
     </div>}
 
     {docs.map(d=>{
       const list=d.images||[d.front,d.back].filter(Boolean)
-      return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 space-y-3">
+      return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${d.expiry}`:''}</p></div>
           <button onClick={()=>{if(confirm('حذف المستند من الجهاز؟'))dbDel(d.id).then(()=>setDocs(docs.filter(x=>x.id!==d.id)))}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
-        <div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-slate-700"/>)}</div>
+        <div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-[#1E4D54]"/>)}</div>
         <div className="flex flex-wrap gap-2 text-xs">
           <button onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>
-          <button onClick={()=>shareDoc(d)} className="inline-flex items-center gap-1 rounded-xl bg-[#047857] px-3 py-1.5 font-bold text-white"><Share2 size={13}/>مشاركة / واتساب</button>
+          <button onClick={()=>shareDoc(d)} className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white"><Share2 size={13}/>مشاركة / واتساب</button>
           <button onClick={()=>printAllPdf(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Printer size={13}/>طباعة / PDF</button>
         </div>
       </div>
     })}
 
-    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-slate-800">الخزنة فاضية. اضغط "إضافة مستند" لحفظ بطاقتك أو أوراقك على جهازك بأمان.</div>}
+    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-[#103238]">الخزنة فاضية. اضغط "إضافة مستند" لحفظ بطاقتك أو أوراقك على جهازك بأمان.</div>}
 
     {view&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-slate-800 space-y-3" onClick={e=>e.stopPropagation()}>
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-[#103238] space-y-3" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between"><h3 className="font-bold">{view.title}</h3><button onClick={()=>setView(null)}><X size={20}/></button></div>
         {(view.images||[view.front,view.back].filter(Boolean)).map((src,i)=><img key={i} src={src} alt="" className="w-full rounded-xl"/>)}
       </div>

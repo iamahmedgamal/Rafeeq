@@ -1,5 +1,37 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-html,body,#root{min-height:100%}
-body{font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;background:#FAF9F6;color:#0F172A;-webkit-tap-highlight-color:transparent}
-.dark body{background:#0F172A;color:#F1F5F9}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rf-teal: #123F46;
+  --rf-emerald: #168B78;
+  --rf-mint: #BDE5D9;
+  --rf-bg: #F7F8F4;
+  --rf-surface: #FFFFFF;
+  --rf-border: #E9EEE9;
+  --rf-ink: #263A3C;
+}
+
+.dark {
+  --rf-bg: #0B2529;
+  --rf-surface: #103238;
+  --rf-border: #1E4D54;
+  --rf-ink: #E9EEE9;
+}
+
+html, body, #root { min-height: 100%; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  background: var(--rf-bg);
+  color: var(--rf-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, .font-display {
+  font-family: 'Alexandria', 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {addDoc,collection,doc,getDocs,limit,orderBy,query,serverTimestamp,setDoc} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
+import {getServiceGovernance,isStaleRecord} from './data/governance'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm'
 const card='rounded-2xl bg-white p-4 shadow-sm'
@@ -23,7 +24,29 @@ export default function AdminPrices(){
       for(const c of changed)await addDoc(collection(db,'priceLog'),{svc:id,svcName:svc.name,label:c.label,old:String(c.old),new:c.price,source:src.trim(),by:auth.currentUser.email,ts:serverTimestamp()})
       setVals({});setSrc('');setSt('تم تحديث السعر وتسجيله');load()
     }catch(e){setSt('فشل: '+e.message)}}
+  const reviewList = BUILTIN.map(x => {
+    const merged = { ...x, ...(over[x.id] || {}) }
+    const g = getServiceGovernance(x.id)
+    const last = merged.verifiedAt || g.lastVerified
+    return { id: x.id, name: x.name, last, stale: isStaleRecord(last, 90), sourceUrl: g.sourceUrl }
+  })
+  const staleCount = reviewList.filter(r => r.stale).length
+
   return <div className="space-y-3">
+    <div className={card+' space-y-2'}>
+      <div className="flex items-center justify-between">
+        <h2 className="font-bold">حوكمة المحتوى وحالة المراجعة</h2>
+        <span className={'rounded-full px-2.5 py-0.5 text-xs font-bold '+(staleCount?'bg-coral/15 text-coral':'bg-mint/50 text-navy')}>{staleCount?`${staleCount} تحتاج مراجعة (>90 يوم)`:'كل الخدمات محدثة'}</span>
+      </div>
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+        {reviewList.slice(0, 6).map(r => (
+          <div key={r.id} className="flex items-center justify-between rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
+            <span className="truncate font-semibold">{r.name}</span>
+            <span className={r.stale ? 'font-bold text-coral' : 'text-slate-500'} dir="ltr">{r.last}</span>
+          </div>
+        ))}
+      </div>
+    </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">تحديث سعر</h2>
       <p className="text-xs text-slate-500">لما تلاقي تغيير سعر حقيقي (من مصدر رسمي أو خبر موثوق)، اختار الخدمة وعدّل الرقم واكتب المصدر. التغيير بيتسجل بالسعر القديم والجديد.</p>
@@ -31,7 +54,7 @@ export default function AdminPrices(){
       {fees.map((f,i)=><div key={i} className="flex items-center gap-2 text-sm"><span className="flex-1">{f.label}</span><span className="text-slate-500">{f.price}</span><span>←</span><input className="w-24 rounded-lg border border-slate-300 px-2 py-1" dir="ltr" placeholder={String(f.price)} value={vals[i]??''} onChange={e=>setVals({...vals,[i]:e.target.value})}/></div>)}
       {!fees.length&&<p className="text-xs text-slate-500">الخدمة دي مفيهاش رسوم.</p>}
       <input className={inp} dir="ltr" placeholder="رابط أو اسم المصدر" value={src} onChange={e=>setSrc(e.target.value)}/>
-      <button className="rounded-xl bg-[#047857] px-5 py-2 text-sm font-semibold text-white" onClick={save}>حفظ التغيير</button>
+      <button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-semibold text-white" onClick={save}>حفظ التغيير</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>
     <h3 className="text-sm font-bold">سجل تغييرات الأسعار</h3>

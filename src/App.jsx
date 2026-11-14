@@ -12,6 +12,9 @@ import {SURAHS} from './data/worship'
 import {METRO_STATIONS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import Admin,{useAuthRole} from './Admin'
+import LifeTimeline from './components/LifeTimeline'
+import {fetchCairoWeather} from './utils/freeApis'
+import {getServiceGovernance} from './data/governance'
 const Vault=lazy(()=>import('./components/Vault'))
 const Family=lazy(()=>import('./components/Family'))
 const Transit=lazy(()=>import('./components/Transit'))
@@ -45,37 +48,37 @@ function Landing(){
         دليلك المصري للمصالح الحكومية وحياتك اليومية: الأوراق المطلوبة، الرسوم، أقرب مكتب بالخرائط، المترو والقطارات، ملف الأسرة، المصحف، وخزنة مستنداتك. مبادرة فردية مجانية 100%.
       </p>
       {apk
-        ?<a href={apk} className="inline-flex items-center gap-2 rounded-2xl bg-[#047857] px-6 py-3 font-bold text-white"><Download size={18}/>تحميل التطبيق للأندرويد (APK)</a>
-        :<p className="inline-block rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold shadow-sm dark:bg-slate-800">رابط تحميل الـ APK هيُضاف قريباً (تقدر تثبته الآن من متصفح Chrome)</p>}
+        ?<a href={apk} className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-6 py-3 font-bold text-white"><Download size={18}/>تحميل التطبيق للأندرويد (APK)</a>
+        :<p className="inline-block rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold shadow-sm dark:bg-[#103238]">رابط تحميل الـ APK هيُضاف قريباً (تقدر تثبته الآن من متصفح Chrome)</p>}
     </div>
 
     <div className="mt-10 space-y-3">
       <h2 className="text-lg font-bold">إيه اللي جوه تطبيق رفيق؟ (أمثلة عملية)</h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
-          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Landmark size={18}/>المصالح الحكومية (18 خدمة)</div>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#168B78] dark:text-emerald"><Landmark size={18}/>المصالح الحكومية (18 خدمة)</div>
           <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">مثال: عايز تطلع بطاقة أو فيش أو جواز سفر؟ هتلاقي الأوراق المطلوبة، الرسوم بالجنيه، وهل تقدر تخلصها أونلاين، مع زرار الخرائط لأقرب مكتب.</p>
           <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">مثال رسوم البطاقة: عادية 50 ج · مستعجلة 120 ج · VIP 305 ج</div>
         </div>
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
-          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Train size={18}/>المواصلات والمترو والقطارات</div>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#168B78] dark:text-emerald"><Train size={18}/>المواصلات والمترو والقطارات</div>
           <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">اختار محطة البداية والنهاية أو خلي الـ GPS يحدد أقرب محطة ليك، وهيطلعلك عدد المحطات، محطة التبديل، وسعر التذكرة.</p>
           <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">89 محطة مترو عاملة + الخط الرابع + LRT + المونوريل + السكة الحديد</div>
         </div>
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
-          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Baby size={18}/>بوابة الأسرة والأطفال</div>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#168B78] dark:text-emerald"><Baby size={18}/>بوابة الأسرة والأطفال</div>
           <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">سجل أولادك على جهازك من غير حساب: جدول تطعيمات وزارة الصحة وVACSERA، الأدوية والجرعات، متابعة النمو، وأسئلة تربوية حسب السن.</p>
           <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">بيانات الأسرة محفوظة على جهازك فقط لخصوصيتك</div>
         </div>
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
-          <div className="mb-2 flex items-center gap-2 font-bold text-[#047857] dark:text-emerald"><Lock size={18}/>الخزنة المحلية + العبادات + العقود</div>
-          <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">احفظ صور بطاقتك وجوازك برقم سري على جهازك وشاركها بعلامة مائية، واقرأ المصحف، وجهز عقود إيجار أو بيع سيارة استرشادية.</p>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+          <div className="mb-2 flex items-center gap-2 font-bold text-[#168B78] dark:text-emerald"><Lock size={18}/>الخزنة المحلية + العبادات + التعليم</div>
+          <p className="mb-2 text-xs leading-6 text-slate-600 dark:text-slate-300">احفظ صور بطاقتك وجوازك برقم سري على جهازك، اقرأ المصحف بنظام الصفحات، وتابع المدارس والمصريين بالخارج.</p>
           <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] dark:bg-slate-700/60">وكمان: دليل المدارس + سفارات المصريين بالخارج + أرقام الطوارئ</div>
         </div>
       </div>
     </div>
 
-    <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+    <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238]">
       <h2 className="mb-3 font-bold">إزاي تثبت رفيق على موبايلك الأندرويد دلوقتي؟</h2>
       <ol className="list-decimal space-y-2 pr-5 text-sm leading-7 text-slate-700 dark:text-slate-300">
         <li>لو متوفر ملف APK من الزر فوق: حمّله وافتحه واسمح بالتثبيت.</li>
@@ -84,7 +87,7 @@ function Landing(){
       </ol>
     </div>
 
-    <div className="mt-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+    <div className="mt-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
       <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
         <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>سياسة الخصوصية وإخلاء المسؤولية</span>
         <ChevronDown size={16} className={'transition-transform '+(showPrivacy?'rotate-180':'')}/>
@@ -98,8 +101,8 @@ function Landing(){
     <div className="mt-8 space-y-2 text-center text-sm">
       <p className="text-slate-600 dark:text-slate-400">Designed &amp; Developed by {DEV_NAME}</p>
       <div className="flex flex-wrap justify-center gap-2 pt-1">
-        <a className="rounded-2xl bg-[#047857] px-5 py-2.5 font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">ادعم المشروع عبر إنستا باي</a>
-        <a className="rounded-2xl bg-slate-100 px-5 py-2.5 font-bold text-navy dark:bg-slate-800 dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
+        <a className="rounded-2xl bg-[#168B78] px-5 py-2.5 font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">ادعم المشروع عبر إنستا باي</a>
+        <a className="rounded-2xl bg-slate-100 px-5 py-2.5 font-bold text-navy dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
       </div>
     </div>
   </div>
@@ -123,21 +126,21 @@ function Places({id}){
     if('geolocation' in navigator){navigator.geolocation.getCurrentPosition(pos=>pick(pos.coords.latitude,pos.coords.longitude,false),()=>pick(30.0444,31.2357,true),{enableHighAccuracy:true,timeout:6000})}
     else pick(30.0444,31.2357,true)
   }
-  return <div className="space-y-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-900/50">
+  return <div className="space-y-2 rounded-2xl bg-slate-50 p-3 dark:bg-[#0B2529]/50">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="font-bold">أقرب مكتب ليك</h3>
-      <button onClick={locate} disabled={locBusy} className="inline-flex items-center gap-1.5 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white">
+      <button onClick={locate} disabled={locBusy} className="inline-flex items-center gap-1.5 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white">
         <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'وجّهني لأقرب مكتب لموقعي الآن'}
       </button>
     </div>
     {nearest&&<div className="flex items-center justify-between gap-2 rounded-xl border border-emerald/40 bg-emerald/10 p-2.5 text-xs">
       <div><p className="font-bold">{nearest.p.name} ({nearest.km} كم)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours}{nearest.fb?' · (تم التقدير من وسط البلد لتعذر الـ GPS)':''}</p></div>
-      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#047857] px-3 py-2 font-bold text-white" href={`https://www.google.com/maps/dir/?api=1&destination=${nearest.p.lat},${nearest.p.lng}`} target="_blank" rel="noreferrer"><MapPin size={13}/>ابدأ المسار</a>
+      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 font-bold text-white" href={`https://www.google.com/maps/dir/?api=1&destination=${nearest.p.lat},${nearest.p.lng}`} target="_blank" rel="noreferrer"><MapPin size={13}/>ابدأ المسار</a>
     </div>}
-    <button onClick={()=>setShowAll(v=>!v)} className="text-xs font-bold text-[#047857] underline dark:text-emerald">{showAll?'إخفاء باقي الفروع':`عرض كل المكاتب المسجلة (${list.length})`}</button>
-    {showAll&&<div className="space-y-1">{list.map((p,i)=><div key={i} className="flex items-center justify-between gap-3 border-b border-slate-200 py-2 dark:border-slate-700">
+    <button onClick={()=>setShowAll(v=>!v)} className="text-xs font-bold text-[#168B78] underline dark:text-emerald">{showAll?'إخفاء باقي الفروع':`عرض كل المكاتب المسجلة (${list.length})`}</button>
+    {showAll&&<div className="space-y-1">{list.map((p,i)=><div key={i} className="flex items-center justify-between gap-3 border-b border-slate-200 py-2 dark:border-[#1E4D54]">
       <div><p className="text-xs font-semibold">{p.name}</p><p className="text-[11px] text-slate-500 dark:text-slate-400">{p.hours}</p></div>
-      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold shadow-sm dark:bg-slate-800" href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`} target="_blank" rel="noreferrer"><MapPin size={12}/>الموقع</a>
+      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold shadow-sm dark:bg-[#103238]" href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`} target="_blank" rel="noreferrer"><MapPin size={12}/>الموقع</a>
     </div>)}</div>}
     <p className="text-[11px] text-slate-500 dark:text-slate-400">الدبابيس والمواعيد من خرائط جوجل وممكن تتغير، اتأكد قبل ما تتحرك.</p>
   </div>
@@ -155,7 +158,7 @@ const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد ع
 const lsJ=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}}
 const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
-const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800'
+const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]'
 
 function Services({initialId,onClearInitial}){
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
@@ -179,9 +182,9 @@ function Services({initialId,onClearInitial}){
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
   const toggleTrip=(s,v)=>setTrips(t=>inTrip(s,v)?t.filter(x=>x.k!==tripKey(s,v)):[...t,{k:tripKey(s,v),svc:s.id,v:v?v.id:null,fee:feePick[s.id]||0}])
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
-    return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-700">
+    return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-[#1E4D54]">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
-      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-[#047857] dark:text-emerald">إزاي أطلعها؟</button>}
+      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-[#168B78] dark:text-emerald">إزاي أطلعها؟</button>}
     </div>}
 
   if(view==='trips'){
@@ -197,14 +200,14 @@ function Services({initialId,onClearInitial}){
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
           <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
           <p className="text-xs text-slate-500">الأوراق: {done} من {ds.length}{f?` · الرسوم: ${f.label} ${f.price} ج`:''}</p>
-          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-[#047857] dark:text-emerald">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
+          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-[#168B78] dark:text-emerald">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
         <p className="text-sm font-bold">إجمالي الرسوم المتوقعة: {total} ج{unknown?` + ${unknown} رسوم غير محددة`:''}</p>
         <p className="text-slate-500">الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.</p>
         <div><p className="mb-1 text-sm font-bold">الأوراق الناقصة ({Object.keys(missing).length})</p>
           {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
-            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ss.length>1?` (مطلوبة في ${ss.length} مشاوير)`:''}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-[#047857] dark:text-emerald">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">كل الأوراق جاهزة معاك.</p>}
+            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ss.length>1?` (مطلوبة في ${ss.length} مشاوير)`:''}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-[#168B78] dark:text-emerald">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">كل الأوراق جاهزة معاك.</p>}
         </div></div>}
     </div>}
 
@@ -216,22 +219,32 @@ function Services({initialId,onClearInitial}){
       <div className={cardCls+' flex items-center justify-between gap-2'}>
         <button onClick={back} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button>
         <h2 className="flex-1 text-sm font-bold">{cur.name}</h2>
-        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-[#047857] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
+        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-[#168B78] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
       </div>
       <div className={cardCls+' space-y-4 text-sm leading-7'}>
         <p className="rounded-xl bg-emerald/10 p-3">{cur.online}</p>
         {!!vs.length&&<div><h3 className="mb-1.5 font-bold">{v?'نوع الطلب':'عايز تعمل إيه بالظبط؟'}</h3>
-          <div className="space-y-1.5">{vs.map(x=><button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-right '+(v&&v.id===x.id?'border-[#047857] bg-emerald/10 font-bold':'border-slate-200 dark:border-slate-700')}><span>{x.name}</span>{x.goto&&<span className="text-[11px] font-bold text-[#047857] dark:text-emerald">صفحة مستقلة</span>}</button>)}</div></div>}
+          <div className="space-y-1.5">{vs.map(x=><button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-right '+(v&&v.id===x.id?'border-[#168B78] bg-emerald/10 font-bold':'border-slate-200 dark:border-[#1E4D54]')}><span>{x.name}</span>{x.goto&&<span className="text-[11px] font-bold text-[#168B78] dark:text-emerald">صفحة مستقلة</span>}</button>)}</div></div>}
         {(!vs.length||v)&&<>
-          {!!fs.length&&<div><h3 className="mb-1.5 font-bold">سرعة الاستخراج والرسوم (جنيه)</h3>{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'mb-1.5 flex w-full justify-between rounded-xl border px-3 py-2.5 '+(on?'border-[#047857] bg-emerald/10 font-bold':'border-slate-200 dark:border-slate-700')}><span>{x.label}</span><span>{x.price}</span></button>})}</div>}
+          {!!fs.length&&<div><h3 className="mb-1.5 font-bold">سرعة الاستخراج والرسوم (جنيه)</h3>{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'mb-1.5 flex w-full justify-between rounded-xl border px-3 py-2.5 '+(on?'border-[#168B78] bg-emerald/10 font-bold':'border-slate-200 dark:border-[#1E4D54]')}><span>{x.label}</span><span>{x.price}</span></button>})}</div>}
           {!!ds.length&&<div><h3 className="mb-1.5 font-bold">الأوراق المطلوبة (علّم على اللي معاك)</h3><div className="space-y-1.5">{ds.map((d,i)=>doc(d,i,false,cur,v))}</div></div>}
           {!!st.length&&<div><h3 className="font-bold">الخطوات</h3><ol className="list-decimal pr-5">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
-          <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-sm font-bold '+(inTrip(cur,v)?'bg-slate-100 dark:bg-slate-700':'bg-[#047857] text-white')}>{inTrip(cur,v)?'شيل من مشاويري':'ضيف لمشاويري'}</button>
+          <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-sm font-bold '+(inTrip(cur,v)?'bg-slate-100 dark:bg-slate-700':'bg-[#168B78] text-white')}>{inTrip(cur,v)?'شيل من مشاويري':'ضيف لمشاويري'}</button>
           <Places id={cur.id}/>
           {v&&v.note&&<p className="text-xs text-amber-700 dark:text-amber-300">{v.note}</p>}
           {vs.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{VARIANTS_NOTE}</p>}
           {cur.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{cur.note}</p>}
-          <p className="text-xs text-slate-500 dark:text-slate-400">المصدر: {cur.source||'—'} · آخر مراجعة: {cur.verifiedAt||'—'}</p>
+          {(() => { const g = getServiceGovernance(cur.id); return (
+            <div className="rounded-xl border border-softgray bg-cream p-3 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold text-ink dark:text-softgray">المصدر: {cur.source || g.sourceLabel}</span>
+                <span className="rounded-full bg-mint/50 px-2 py-0.5 text-[10px] font-bold text-navy dark:bg-emerald/20 dark:text-mint">
+                  {g.feeType === 'official' ? 'رسوم رسمية' : 'تقدير استرشادي — راجع الجهة'}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">آخر مراجعة: {cur.verifiedAt || g.lastVerified} · المراجعة القادمة: {g.nextReview}</p>
+            </div>
+          ) })()}
           <Report s={cur}/>
           {cur.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
         </>}
@@ -241,18 +254,18 @@ function Services({initialId,onClearInitial}){
   return <div className="space-y-3">
     <div className={cardCls+' space-y-2.5'}>
       <div className="flex gap-2"><input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="دور على المصلحة أو نوع الطلب..." value={q} onChange={e=>setQ(e.target.value)}/>
-        <button onClick={()=>setView('trips')} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald/15 px-3 text-xs font-bold text-[#047857] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button></div>
-      <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#047857] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
+        <button onClick={()=>setView('trips')} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald/15 px-3 text-xs font-bold text-[#168B78] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button></div>
+      <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {filtered.map(s=><button key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full items-center justify-between text-right font-bold'}>
       <span>{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</span>
-      <span className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-[#047857] dark:text-emerald">افتح</span>
+      <span className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-[#168B78] dark:text-emerald">افتح</span>
     </button>)}
   </div>
 }
 
 function Emergency(){
-  return <div className="grid grid-cols-2 gap-3">{EMERGENCY.map(([n,p])=><a key={p} href={'tel:'+p} className="flex items-center justify-between rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800"><span className="font-semibold">{n}</span><span className="flex items-center gap-1 font-bold text-emerald" dir="ltr"><Phone size={16}/>{p}</span></a>)}</div>
+  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{EMERGENCY.map(([n,p,d])=><a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]"><div><p className="font-bold text-sm">{n}</p>{d&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-[#168B78] dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>)}</div>
 }
 
 function Profile({theme,setTheme,showPush}){
@@ -260,8 +273,8 @@ function Profile({theme,setTheme,showPush}){
   const perm='Notification' in window?Notification.permission:'unsupported'
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState('')
   useEffect(()=>onAuthStateChanged(auth,setAu),[])
-  return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
-    {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-slate-700">
+  return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238]">
+    {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54]">
       <h2 className="mb-1 font-bold">حسابك</h2>
       {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
         <button onClick={()=>signOut(auth)} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button></>
@@ -270,20 +283,20 @@ function Profile({theme,setTheme,showPush}){
       {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
     </div>}
     <h2 className="mb-3 font-bold">شكل التطبيق</h2>
-    <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-[#047857] text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
+    <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
     {showPush&&<div className="mt-5">
       <h2 className="mb-2 font-bold">الإشعارات والتذكيرات</h2>
       <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
         الحالة الحالية: {perm==='granted'?'مفعّلة':perm==='denied'?'مقفولة من إعدادات الموبايل/المتصفح':'لسه مش مفعّلة'}
       </p>
-      {perm!=='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-[#047857] px-4 py-2.5 text-sm font-bold text-white"><Bell size={16}/>تفعيل الإشعارات</button>}
+      {perm!=='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-4 py-2.5 text-sm font-bold text-white"><Bell size={16}/>تفعيل الإشعارات</button>}
       {perm==='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700"><Bell size={15} className="text-emerald"/>تحديث ربط الإشعارات</button>}
       {pushSt&&<p className="mt-2 text-xs font-semibold text-emerald">{pushSt}</p>}
     </div>}
     <h2 className="mb-1 mt-5 font-bold">شاركنا في الرحلة</h2>
     <p className="mb-3 text-sm leading-7 text-slate-500 dark:text-slate-400">رفيق اتعمل عشان يوفّر عليك وقت ومشاوير. لو فادك وحبّيت تكون جزء من استمراره، أي دعم بسيط بيفرق معانا قوي، ولو مش قادر فدعوة حلوة ونشره لصحابك كفاية جداً.</p>
     <div className="flex gap-2">
-      <a className="flex-1 rounded-2xl bg-[#047857] py-3 text-center font-semibold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">إنستا باي</a>
+      <a className="flex-1 rounded-2xl bg-[#168B78] py-3 text-center font-semibold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">إنستا باي</a>
       <a className="flex-1 rounded-2xl bg-slate-100 py-3 text-center font-semibold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
     </div>
   </div>
@@ -293,7 +306,7 @@ function Report({s}){
   const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
   const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='';try{const r=await fetch('/api/ip');ip=(await r.json()).ip||''}catch{}await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,device:navigator.userAgent.slice(0,120),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
   return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
-    {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-[#047857] px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
+    {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-[#168B78] px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
     {st&&<p className="text-xs">{st}</p>}</div>
 }
 
@@ -343,23 +356,23 @@ function Support({tickets}){
     <div className={cardCls+' flex items-center gap-2'}><button onClick={()=>setSel(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?'بلاغ: '+cur.serviceName:(cur.kind||'رسالة')}</h2></div>
     <div className={cardCls+' flex flex-col gap-2'}>
       {[{by:'user',text:cur.text,ts:cur.ts},...(cur.reply?[{by:'staff',text:cur.reply}]:[]),...thread].map((x,i)=><div key={x.id||i} className={'flex max-w-[85%] flex-col gap-0.5 '+(x.by==='staff'?'self-start':'self-end')}>
-        <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(x.by==='staff'?'bg-slate-100 dark:bg-slate-700':'bg-[#047857] text-white')}>{x.text}</div>
+        <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(x.by==='staff'?'bg-slate-100 dark:bg-slate-700':'bg-[#168B78] text-white')}>{x.text}</div>
         <span className="px-1 text-[10px] text-slate-500">{x.by==='staff'?'فريق رفيق':'أنت'} {tAgo(x.ts)}</span></div>)}
       {cur.status==='closed'&&<p className="text-center text-xs text-slate-500">المحادثة دي اتقفلت. لو كتبت رسالة جديدة هتتفتح تاني.</p>}
     </div>
-    <div className="flex gap-2"><input className={box} placeholder="اكتب رسالتك..." value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button onClick={reply} className="shrink-0 rounded-xl bg-[#047857] px-5 text-sm font-bold text-white">إرسال</button></div>
+    <div className="flex gap-2"><input className={box} placeholder="اكتب رسالتك..." value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button onClick={reply} className="shrink-0 rounded-xl bg-[#168B78] px-5 text-sm font-bold text-white">إرسال</button></div>
   </div>
   return <div className="space-y-3">
     <div className={cardCls+' flex items-center justify-between gap-2'}>
       <div><h2 className="flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>تواصل معانا</h2><p className="text-xs text-slate-500 dark:text-slate-400">اقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.</p></div>
-      <button onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-[#047857] px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>
+      <button onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>
     </div>
     {nw&&<div className={cardCls+' space-y-2.5'}>
       <select className={box} value={f.kind} onChange={e=>setF({...f,kind:e.target.value})}>{['اقتراح خدمة','مشكلة في التطبيق','معلومة غلط','استفسار','أخرى'].map(k=><option key={k}>{k}</option>)}</select>
       <input className={box} placeholder="اسمك" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>
       <input className={box} dir="ltr" placeholder="البريد الإلكتروني" value={f.email} onChange={e=>setF({...f,email:e.target.value})}/>
       <textarea className={box} rows={4} maxLength={900} placeholder="اكتب رسالتك..." value={f.text} onChange={e=>setF({...f,text:e.target.value})}/>
-      <button onClick={create} className="rounded-xl bg-[#047857] px-5 py-2.5 text-xs font-bold text-white">إرسال</button>
+      <button onClick={create} className="rounded-xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white">إرسال</button>
       {st&&<p className="text-xs font-semibold text-red-600">{st}</p>}
     </div>}
     {tickets.map(x=><button key={x.id} onClick={()=>setSel(x.id)} className={cardCls+' flex w-full items-start justify-between gap-2 text-right'}>
@@ -373,9 +386,9 @@ function Support({tickets}){
 function Inbox({msgs}){
   const [u,setU]=useState(auth.currentUser),[err,setErr]=useState('')
   useEffect(()=>onAuthStateChanged(auth,setU),[])
-  return <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+  return <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238]">
     <h2 className="mb-3 font-bold">رسائل وإشعارات من رفيق</h2>
-    {msgs.length?msgs.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2 dark:border-slate-700"><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p><p className="text-[10px] text-slate-500">{tAgo(x.ts)}</p></div>):<p className="text-sm text-slate-500">مفيش رسائل دلوقتي.</p>}
+    {msgs.length?msgs.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2 dark:border-[#1E4D54]"><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p><p className="text-[10px] text-slate-500">{tAgo(x.ts)}</p></div>):<p className="text-sm text-slate-500">مفيش رسائل دلوقتي.</p>}
     {err&&<p className="mt-2 text-xs text-red-600">{err}</p>}
   </div>
 }
@@ -391,7 +404,7 @@ const TOUR_STEPS=[
 function Tour({onClose}){
   const [step,setStep]=useState(0),cur=TOUR_STEPS[step]
   return <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5">
-    <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-slate-800">
+    <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-[#103238]">
       <p className="mb-1 text-xs font-bold text-emerald">جولة سريعة ({step+1} / {TOUR_STEPS.length})</p>
       <h3 className="mb-2 text-lg font-bold">{cur.t}</h3>
       <p className="mb-5 text-sm leading-7 text-slate-600 dark:text-slate-300">{cur.d}</p>
@@ -400,8 +413,8 @@ function Tour({onClose}){
         <div className="flex gap-2">
           {step>0&&<button onClick={()=>setStep(s=>s-1)} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">اللي فات</button>}
           {step<TOUR_STEPS.length-1
-            ?<button onClick={()=>setStep(s=>s+1)} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">التالي</button>
-            :<button onClick={onClose} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">يلا نبدأ</button>}
+            ?<button onClick={()=>setStep(s=>s+1)} className="rounded-xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">التالي</button>
+            :<button onClick={onClose} className="rounded-xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">يلا نبدأ</button>}
         </div>
       </div>
     </div>
@@ -437,13 +450,13 @@ function GlobalSearch({openPortal,openService}){
   const n=norm(q)
   const res=n.length<2?[]:index.filter(r=>r.s.includes(n)).slice(0,8)
   return <div className="relative">
-    <div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-sm dark:bg-slate-800">
+    <div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-sm dark:bg-[#103238]">
       <Search size={17} className="text-slate-400"/>
       <input value={q} onChange={e=>setQ(e.target.value)} placeholder="دوّر على خدمة أو مدرسة أو محطة أو سورة..." className="w-full bg-transparent text-sm outline-none"/>
       {q&&<button onClick={()=>setQ('')} aria-label="مسح"><X size={15}/></button>}
     </div>
-    {n.length>=2&&<div className="mt-2 space-y-1 rounded-2xl bg-white p-2 shadow-sm dark:bg-slate-800">
-      {res.map((r,i)=><button key={i} onClick={()=>{r.go();setQ('')}} className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm hover:bg-slate-50 dark:hover:bg-slate-700"><span className="font-semibold">{r.t}</span><span className="shrink-0 rounded-lg bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-[#047857] dark:text-emerald">{r.k}</span></button>)}
+    {n.length>=2&&<div className="mt-2 space-y-1 rounded-2xl bg-white p-2 shadow-sm dark:bg-[#103238]">
+      {res.map((r,i)=><button key={i} onClick={()=>{r.go();setQ('')}} className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm hover:bg-slate-50 dark:hover:bg-slate-700"><span className="font-semibold">{r.t}</span><span className="shrink-0 rounded-lg bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-[#168B78] dark:text-emerald">{r.k}</span></button>)}
       {!res.length&&<p className="px-3 py-2 text-xs text-slate-500">مفيش نتيجة. جرّب كلمة تانية أو ابعت لنا اقتراح من "تواصل معانا".</p>}
     </div>}
   </div>
@@ -453,6 +466,8 @@ function HomeHub({openPortal,openService,visited,openTour}){
   const [order,setOrder]=useState(()=>ls.getJson('rafeeq_home_order',DEFAULT_ORDER))
   const [editMode,setEditMode]=useState(false)
   const [dragId,setDragId]=useState(null)
+  const [weather,setWeather]=useState(null)
+  useEffect(()=>{fetchCairoWeather().then(w=>w&&setWeather(w))},[])
 
   const orderedCards=[...order.map(id=>HOME_CARDS.find(c=>c.id===id)).filter(Boolean),...HOME_CARDS.filter(c=>!order.includes(c.id))]
 
@@ -471,21 +486,26 @@ function HomeHub({openPortal,openService,visited,openTour}){
   }
 
   return <div className="space-y-4">
+    {weather&&<div className="flex items-center justify-between rounded-2xl border border-softgray bg-white px-3.5 py-2 text-xs shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+      <span className="font-semibold text-ink dark:text-softgray">{weather.city}: {weather.label}</span>
+      <span className="font-bold text-emerald" dir="ltr">{weather.temp}°C</span>
+    </div>}
     <GlobalSearch openPortal={openPortal} openService={openService}/>
+    <LifeTimeline onNavigate={openPortal}/>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h2 className="text-base font-bold">عايز تخلص إيه النهارده؟</h2>
         <p className="text-xs text-slate-500 dark:text-slate-400">اختار القسم المناسب، وتقدر ترتب الكروت براحتك</p>
       </div>
       <div className="flex gap-1.5">
-        <button onClick={openTour} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800"><HelpCircle size={14} className="text-emerald"/>الجولة</button>
-        <button onClick={()=>setEditMode(v=>!v)} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm '+(editMode?'bg-[#047857] text-white':'bg-white dark:bg-slate-800')}>
+        <button onClick={openTour} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]"><HelpCircle size={14} className="text-emerald"/>الجولة</button>
+        <button onClick={()=>setEditMode(v=>!v)} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm '+(editMode?'bg-[#168B78] text-white':'bg-white dark:bg-[#103238]')}>
           <ArrowUpDown size={14}/>{editMode?'خلصت ترتيب':'رتّب الكروت'}
         </button>
       </div>
     </div>
 
-    {editMode&&<div className="flex items-center justify-between rounded-2xl bg-emerald/10 px-3 py-2 text-xs font-semibold text-[#047857] dark:text-emerald">
+    {editMode&&<div className="flex items-center justify-between rounded-2xl bg-emerald/10 px-3 py-2 text-xs font-semibold text-[#168B78] dark:text-emerald">
       <span>اسحب الكارت أو استخدم الأسهم لتغيير الترتيب</span>
       <button onClick={()=>saveOrder(DEFAULT_ORDER)} className="underline">رجّع الافتراضي</button>
     </div>}
@@ -500,10 +520,10 @@ function HomeHub({openPortal,openService,visited,openTour}){
           onDragOver={e=>editMode&&e.preventDefault()}
           onDrop={()=>editMode&&onDrop(c.id)}
           onClick={()=>!editMode&&openPortal(c.id)}
-          className={'relative flex flex-col justify-between rounded-3xl bg-white p-4 text-right shadow-sm transition '+(editMode?'cursor-move border-2 border-dashed border-emerald':'cursor-pointer active:scale-[0.98]')+' dark:bg-slate-800'}
+          className={'relative flex flex-col justify-between rounded-3xl bg-white p-4 text-right shadow-sm transition '+(editMode?'cursor-move border-2 border-dashed border-emerald':'cursor-pointer active:scale-[0.98]')+' dark:bg-[#103238]'}
         >
           <div className="mb-3 flex items-start justify-between gap-2">
-            <div className="rounded-2xl bg-emerald/15 p-2.5 text-[#047857] dark:text-emerald"><Icon size={22}/></div>
+            <div className="rounded-2xl bg-emerald/15 p-2.5 text-[#168B78] dark:text-emerald"><Icon size={22}/></div>
             {!editMode&&isNew&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">جديد</span>}
             {editMode&&<div className="flex gap-1">
               <button onClick={e=>{e.stopPropagation();move(c.id,-1)}} className="rounded-lg bg-slate-100 p-1 dark:bg-slate-700" aria-label="تقديم"><ArrowUp size={13}/></button>
@@ -588,24 +608,24 @@ function SuperApp({theme,setTheme}){
     <header className="mb-5 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3"><Logo/><h1 className="text-xl font-bold">رفيق</h1></div>
       <div className="flex items-center gap-1.5">
-        <button onClick={()=>openPortal('profile')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800" aria-label="الإشعارات"><Bell size={17} className="text-emerald"/></button>
-        <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#047857] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
-        {!isHome&&<button onClick={()=>setTab('home')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-slate-800">الرئيسية</button>}
+        <button onClick={()=>openPortal('profile')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات"><Bell size={17} className="text-emerald"/></button>
+        <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
+        {!isHome&&<button onClick={()=>setTab('home')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]">الرئيسية</button>}
       </div>
     </header>
 
-    {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-[#047857] p-3.5 text-xs text-white shadow-sm">
+    {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-[#168B78] p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>
     </div>}
 
     {notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
 
-    {pushPrompt&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800">
+    {pushPrompt&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>تفعيل إشعارات رفيق</h3>
       <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.</p>
       <div className="flex gap-2">
-        <button onClick={askSystemPush} className="rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white">سماح بالإشعارات</button>
+        <button onClick={askSystemPush} className="rounded-xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">سماح بالإشعارات</button>
         <button onClick={()=>{setPushPrompt(false);setPushDeniedHelp(true)}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700">مش دلوقتي</button>
       </div>
     </div>}
@@ -618,7 +638,7 @@ function SuperApp({theme,setTheme}){
       <p className="mt-1">عشان توصلك تذكيرات الأدوية ومواعيد المستندات: افتح إعدادات المتصفح أو التطبيق على الموبايل &gt; الإشعارات (Notifications) &gt; واختار Allow. وتقدر تفعلها في أي وقت من تبويب "حسابي".</p>
     </div>}
 
-    {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-slate-800"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-[#047857] py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
+    {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-[#103238]"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-[#168B78] py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
@@ -637,7 +657,7 @@ function SuperApp({theme,setTheme}){
       {tab==='profile'&&<><Profile theme={theme} setTheme={setTheme} showPush={true}/><Inbox msgs={inbox}/></>}
     </Suspense></div>
 
-    <nav className="fixed inset-x-4 bottom-4 mx-auto flex max-w-md justify-around rounded-[28px] bg-white/80 p-2 shadow-lg backdrop-blur dark:bg-slate-800/80">
+    <nav className="fixed inset-x-4 bottom-4 mx-auto flex max-w-md justify-around rounded-[28px] bg-white/80 p-2 shadow-lg backdrop-blur dark:bg-[#103238]/80">
       {tabs.map(([k,l,I])=>{
         const active=tab===k
         return <button key={k} onClick={()=>openPortal(k)} className={'flex flex-col items-center gap-1 rounded-2xl px-2.5 py-2 text-[11px] font-semibold '+(active?'bg-emerald text-white':'')}><I size={20}/>{l}</button>

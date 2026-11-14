@@ -27,7 +27,7 @@ export default function AdminDesk(){
     }catch(e){setMsg('فشل الإرسال: '+e.message)}}
   const setStatus=s=>updateDoc(doc(db,'tickets',cur.id),{status:s,updatedAt:serverTimestamp()}).catch(e=>setMsg('فشل: '+e.message))
   const Bubble=({by,text,ts,staff})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
-    <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-[#047857] text-white':'bg-slate-100')}>{text}</div>
+    <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-[#168B78] text-white':'bg-slate-100')}>{text}</div>
     <span className="px-1 text-[10px] text-slate-500">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span></div>
 
   return <div className="grid gap-3 md:grid-cols-[320px_1fr]">
@@ -35,7 +35,7 @@ export default function AdminDesk(){
       <div className="flex flex-wrap gap-1.5">{[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']].map(([k,l])=><button key={k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-navy text-white':'bg-white shadow-sm')}>{l}{k!=='all'?` (${cnt(k)})`:''}</button>)}</div>
       <input className={inp} placeholder="بحث بالاسم أو البريد أو النص..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="max-h-[70vh] space-y-1.5 overflow-y-auto">
-        {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} onClick={()=>setSel(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-[#047857]':'bg-white')}>
+        {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} onClick={()=>setSel(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-[#168B78]':'bg-white')}>
           <div className="flex items-center justify-between gap-2"><span className="truncate text-sm font-bold">{x.name||x.email||'زائر'}</span><span className="shrink-0 text-[10px] text-slate-500">{when(x.updatedAt||x.ts)}</span></div>
           <p className="truncate text-xs text-slate-500">{subj(x)}</p>
           <p className="truncate text-xs">{x.lastBy==='staff'?'أنت: ':''}{x.lastReply&&x.lastBy==='staff'?x.lastReply:x.text}</p>
@@ -60,7 +60,7 @@ export default function AdminDesk(){
         </div>
         <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} onClick={()=>setDraft(c)} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px]">{c.slice(0,26)}...</button>)}</div>
         <textarea className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
-        <div className="flex items-center gap-3"><button className="rounded-xl bg-[#047857] px-5 py-2 text-sm font-bold text-white" onClick={send}>إرسال الرد</button>{msg&&<span className="text-xs text-red-600">{msg}</span>}</div>
+        <div className="flex items-center gap-3"><button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-bold text-white" onClick={send}>إرسال الرد</button>{msg&&<span className="text-xs text-red-600">{msg}</span>}</div>
       </div>}
     </div>
   </div>
