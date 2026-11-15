@@ -1,5 +1,74 @@
 import { requireStaff } from './_auth.js'
 
+export const VERIFIED_SOURCES = [
+  {
+    sourceId: 'digital_egypt',
+    sourceName: 'بوابة مصر الرقمية',
+    domain: 'digital.gov.eg',
+    officialUrl: 'https://digital.gov.eg',
+    sourceType: 'official',
+    isVerified: true,
+    verificationMethod: 'domain_allowlist',
+    lastVerifiedAt: '2026-11-15',
+    notes: 'البوابة الرسمية للخدمات الحكومية الرقمية في مصر'
+  },
+  {
+    sourceId: 'sis_egypt',
+    sourceName: 'الهيئة العامة للاستعلامات',
+    domain: 'sis.gov.eg',
+    officialUrl: 'https://www.sis.gov.eg',
+    sourceType: 'official',
+    isVerified: true,
+    verificationMethod: 'domain_allowlist',
+    lastVerifiedAt: '2026-11-15',
+    notes: 'بوابة المعلومات الحكومية الرسمية'
+  },
+  {
+    sourceId: 'cabinet_egypt',
+    sourceName: 'رئاسة مجلس الوزراء المصري',
+    domain: 'cabinet.gov.eg',
+    officialUrl: 'https://www.cabinet.gov.eg',
+    sourceType: 'official',
+    isVerified: true,
+    verificationMethod: 'domain_allowlist',
+    lastVerifiedAt: '2026-11-15',
+    notes: 'الموقع الرسمي لمجلس الوزراء'
+  },
+  {
+    sourceId: 'moi_egypt',
+    sourceName: 'وزارة الداخلية المصرية',
+    domain: 'moi.gov.eg',
+    officialUrl: 'https://moi.gov.eg',
+    sourceType: 'official',
+    isVerified: true,
+    verificationMethod: 'domain_allowlist',
+    lastVerifiedAt: '2026-11-15',
+    notes: 'خدمات الأحوال المدنية والمرور والجوازات'
+  },
+  {
+    sourceId: 'moj_egypt',
+    sourceName: 'وزارة العدل المصرية',
+    domain: 'jp.gov.eg',
+    officialUrl: 'https://www.jp.gov.eg',
+    sourceType: 'official',
+    isVerified: true,
+    verificationMethod: 'domain_allowlist',
+    lastVerifiedAt: '2026-11-15',
+    notes: 'خدمات الشهر العقاري والتوثيق'
+  },
+  {
+    sourceId: 'egypt_gov',
+    sourceName: 'بوابة الحكومة المصرية',
+    domain: 'egypt.gov.eg',
+    officialUrl: 'https://www.egypt.gov.eg',
+    sourceType: 'official',
+    isVerified: true,
+    verificationMethod: 'domain_allowlist',
+    lastVerifiedAt: '2026-11-15',
+    notes: 'بوابة الحكومة المركزية'
+  }
+]
+
 const TOPICS = [
   { cat: 'fees', catAr: 'رسوم ومصاريف', q: 'زيادة رسوم استخراج جواز السفر مصر' },
   { cat: 'documents', catAr: 'أوراق ومستندات', q: 'الأوراق المطلوبة بطاقة الرقم القومي ورخصة القيادة مصر' },
@@ -25,8 +94,44 @@ const pick = (x, tag) => {
   return m ? dec(m[1]) : ''
 }
 
-const isOfficialSource = (source = '', link = '') =>
-  /gov\.eg|sis\.gov\.eg|cabinet|رئاسة|الداخلية|العدل|الخارجية|التربية/i.test(source + ' ' + link)
+export function classifyRadarSource(link = '') {
+  try {
+    const hostname = new URL(link).hostname.toLowerCase().replace(/^www\./, '')
+    const matched = VERIFIED_SOURCES.find(
+      s => hostname === s.domain || hostname.endsWith(`.${s.domain}`)
+    )
+    if (matched) {
+      return {
+        sourceType: matched.sourceType,
+        confidence: 'high',
+        isVerifiedSource: true,
+        matchedSourceId: matched.sourceId,
+        workflowStage: 'detected',
+        verificationStatus: 'verified_domain'
+      }
+    }
+    if (hostname.endsWith('.gov.eg')) {
+      return {
+        sourceType: 'official',
+        confidence: 'medium',
+        isVerifiedSource: true,
+        matchedSourceId: null,
+        workflowStage: 'needs_verification',
+        verificationStatus: 'gov_domain_unlisted'
+      }
+    }
+  } catch {
+    // invalid URL falls through to unverified third_party
+  }
+  return {
+    sourceType: 'third_party',
+    confidence: 'low',
+    isVerifiedSource: false,
+    matchedSourceId: null,
+    workflowStage: 'needs_verification',
+    verificationStatus: 'needs_manual_review'
+  }
+}
 
 export default async function handler(req, res) {
   const a = await requireStaff(req, 'services')
@@ -56,12 +161,12 @@ export default async function handler(req, res) {
             const pubDate = pick(x, 'pubDate')
             if (!title || seen.has(title)) return
             seen.add(title)
+            const cls = classifyRadarSource(link)
             items.push({
               cat: t.cat,
               catAr: t.catAr,
               source,
-              sourceType: isOfficialSource(source, link) ? 'official' : 'third_party',
-              confidence: isOfficialSource(source, link) ? 'high' : 'medium',
+              ...cls,
               title,
               link,
               pubDate
@@ -73,5 +178,10 @@ export default async function handler(req, res) {
     })
   )
 
-  res.status(200).json({ items, checkedAt: new Date().toISOString(), topicCount: TOPICS.length })
+  res.status(200).json({
+    items,
+    verifiedSources: VERIFIED_SOURCES,
+    checkedAt: new Date().toISOString(),
+    topicCount: TOPICS.length
+  })
 }

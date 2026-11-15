@@ -1,11 +1,41 @@
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 
-const RATE_WINDOW_MS = 15000
-const lastAttemptByUid = new Map()
+export const RATE_WINDOW_MS = 15000
+export const HOURLY_WINDOW_MS = 3600000
+export const HOURLY_MAX_ATTEMPTS = 12
 
-function cleanCode(c) {
+export function cleanCode(c) {
   return String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '')
+}
+
+export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
+  if (!record) {
+    return { allowed: true, nextWindowStart: nowMs, nextCount: 1 }
+  }
+  const lastAttemptMs = Number(record.lastAttemptMs || 0)
+  if (nowMs - lastAttemptMs < RATE_WINDOW_MS) {
+    return {
+      allowed: false,
+      reason: 'cooldown',
+      retryAfterSec: Math.ceil((RATE_WINDOW_MS - (nowMs - lastAttemptMs)) / 1000)
+    }
+  }
+  const windowStart = Number(record.windowStart || 0)
+  const inWindow = nowMs - windowStart < HOURLY_WINDOW_MS
+  const currentCount = inWindow ? Number(record.count || 0) : 0
+  if (currentCount >= HOURLY_MAX_ATTEMPTS) {
+    return {
+      allowed: false,
+      reason: 'hourly_cap',
+      retryAfterSec: Math.ceil((HOURLY_WINDOW_MS - (nowMs - windowStart)) / 1000)
+    }
+  }
+  return {
+    allowed: true,
+    nextWindowStart: inWindow ? windowStart : nowMs,
+    nextCount: currentCount + 1
+  }
 }
 
 export default async function handler(req, res) {
@@ -24,17 +54,43 @@ export default async function handler(req, res) {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
       const now = Date.now()
-      if (now - (lastAttemptByUid.get(user.uid) || 0) < RATE_WINDOW_MS) {
-        return res.status(429).json({ error: 'محاولات سريعة جداً، انتظر ثواني وحاول تاني' })
+      const nowIso = new Date(now).toISOString()
+
+      // Persistent Firestore-backed rate limiting across serverless instances
+      const rlId = `promo_${user.uid}`
+      const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
+      const rlRecord = rlRes.ok ? fromFsDoc(await rlRes.json()) : null
+      const rlEval = evaluatePromoRateLimit(rlRecord, now)
+      if (!rlEval.allowed) {
+        return res.status(429).json({
+          error: rlEval.reason === 'hourly_cap'
+            ? 'تم تجاوز الحد الأقصى لمحاولات تفعيل الأكواد، حاول لاحقاً'
+            : 'محاولات سريعة جداً، انتظر ثواني وحاول تاني',
+          retryAfterSec: rlEval.retryAfterSec
+        })
       }
-      lastAttemptByUid.set(user.uid, now)
+
+      await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: {
+            uid: toFsValue(user.uid),
+            windowStart: toFsValue(rlEval.nextWindowStart),
+            count: toFsValue(rlEval.nextCount),
+            lastAttemptMs: toFsValue(now),
+            updatedAt: toFsValue(nowIso)
+          }
+        })
+      })
 
       const code = cleanCode(req.body.code)
       if (code.length < 4 || code.length > 32) return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
 
       const promoRes = await fetch(`${base}/promoCodes/${encodeURIComponent(code)}`, { headers: fsHeaders })
       if (!promoRes.ok) return res.status(404).json({ error: 'كود الخصم غير موجود' })
-      const promo = fromFsDoc(await promoRes.json())
+      const promoDoc = await promoRes.json()
+      const promo = fromFsDoc(promoDoc)
 
       if (!promo.active || promo.paused || promo.revoked) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
       if (promo.startsAt && new Date(promo.startsAt).getTime() > now) return res.status(400).json({ error: 'الكود لم يبدأ تفعيله بعد' })
@@ -49,12 +105,13 @@ export default async function handler(req, res) {
       const curSub = subRes.ok ? fromFsDoc(await subRes.json()) : null
       const days = Math.max(1, Number(promo.durationDays || 30))
       const baseStart = curSub?.expiresAt && new Date(curSub.expiresAt).getTime() > now ? new Date(curSub.expiresAt).getTime() : now
-      const startsAt = curSub?.startsAt && new Date(curSub.expiresAt || 0).getTime() > now ? curSub.startsAt : new Date(now).toISOString()
+      const startsAt = curSub?.startsAt && new Date(curSub.expiresAt || 0).getTime() > now ? curSub.startsAt : nowIso
       const expiresAt = new Date(baseStart + days * 86400000).toISOString()
 
       const commitBody = {
         writes: [
           {
+            currentDocument: { updateTime: promoDoc.updateTime },
             update: {
               name: `projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`,
               fields: {
@@ -73,7 +130,7 @@ export default async function handler(req, res) {
                 email: toFsValue(user.email),
                 packageName: toFsValue(promo.packageName || 'Pro'),
                 durationDays: toFsValue(days),
-                redeemedAt: toFsValue(new Date(now).toISOString())
+                redeemedAt: toFsValue(nowIso)
               }
             }
           },
@@ -89,7 +146,7 @@ export default async function handler(req, res) {
                 startsAt: toFsValue(startsAt),
                 expiresAt: toFsValue(expiresAt),
                 lastCode: toFsValue(code),
-                updatedAt: toFsValue(new Date(now).toISOString())
+                updatedAt: toFsValue(nowIso)
               }
             }
           }

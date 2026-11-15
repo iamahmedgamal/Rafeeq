@@ -1,42 +1,45 @@
-# رفيق (Rafeeq) — v9.0
+# رفيق (Rafeeq) — V12.1.0 (Build 121)
 
-تطبيق PWA مجاني وغير رسمي، مع إعدادات جاهزة لتغليفه كـ Android APK عبر Capacitor لتسهيل المصالح الحكومية والحياة اليومية في مصر.
+تطبيق PWA + Android APK (عبر Capacitor 6) مجاني وغير رسمي لتسهيل الخدمات الحكومية، المواصلات، متابعة الأسرة، العبادات، والخزنة المحلية في مصر — بدعم كامل للغة العربية (RTL) والإنجليزية (LTR) والوضع الليلي والنهاري.
 
-## البوابات المتاحة
-1. **الخدمات الحكومية** (18 خدمة + إحداثيات المكاتب + بلاغات الأخطاء).
-2. **المواصلات** (89 محطة مترو عاملة + الخط الرابع، القطار الخفيف LRT، المونوريل، والسكك الحديدية).
-3. **الأسرة** (تطعيمات وزارة الصحة وVACSERA، أدوية وجرعات يدوية وتذكيرات، نمو، تحاليل، أسئلة وأجوبة).
-4. **العبادات** (المصحف بالرسم العثماني الموثوق، مواقيت الصلاة، متابعة صلوات الأطفال، الأذكار، إذاعة القرآن).
-5. **الخزنة المحلية** (حفظ المستندات محلياً على الجهاز بقفل PIN/بصمة مع علامة مائية).
-6. **المدارس** (بوابات التقديم الرسمية + مدارس النيل واليابانية وSTEM بالإحداثيات).
-7. **الأهداف والإنجازات** لمتابعة الخطط الشخصية محلياً على الجهاز.
-8. **المصريين بالخارج** (إحداثيات 10 بعثات دبلوماسية + مواقيت الصلاة + الروابط الرسمية).
-9. **لوحة الإدارة (`/#admin`)** (إحصائيات، تذاكر وخدمة عملاء، بحث المستخدمين، رسائل وإشعارات، صلاحيات المشرفين).
+## الأقسام الرئيسية
+1. **الخدمات الحكومية (`Services`)**: 21 خدمة حكومية + 14 رقم طوارئ + خرائط ومواقع المكاتب (`places.js`) + حاسبة الفواتير + بلاغات الأخطاء.
+2. **المواصلات (`Transit`)**: 99 محطة مترو + 30 محطة BRT + القطار الخفيف LRT والمونوريل + السكك الحديدية + خطوط المواصلات المجتمعية (`CommunityTransit`).
+3. **الأسرة (`Family`)**: الملف الشخصي الافتراضي + متابعة الأطفال والتطعيمات والأدوية + الأسرة المشتركة (`Family Pro`).
+4. **العبادات (`Worship`)**: المصحف بالرسم العثماني مع التحميل المسبق للعمل أوفلاين (`mushafCache.js`)، مواقيت الصلاة، بوصلة القبلة، المسبحة، 61 ذِكر، وإذاعة القرآن الكريم.
+5. **الخزنة المحلية (`Vault`)**: حفظ المستندات محلياً بقفل PIN / بصمة مع علامة مائية.
+6. **المدارس (`Schools`)**: 14 مدرسة ونموذج + 15 بوابة تقديم رسمية.
+7. **المصريون بالخارج (`Abroad`)**: إحداثيات البعثات الدبلوماسية ومواقيت الصلاة والروابط الرسمية.
+8. **لوحة الإدارة (`/#admin`)**: إحصائيات، تذاكر دعم، رادار التغييرات الحكومية، إدارة الأكواد والاشتراكات، الإشعارات، وصلاحيات المشرفين.
 
-## التشغيل والرفع
-1. محلياً: `npm install && npm run build` (أو ارفع المشروع مباشرة على GitHub المتصل بـ Vercel، Framework: Vite).
-2. Firebase Console:
-   - Authentication > Sign-in method: فعّل Google وAnonymous، وأضف نطاق Vercel في Authorized domains.
-   - Firestore Database > Rules: انسخ محتوى `firestore.rules` واضغط Publish.
-   - عند أول نشر: افتح `/#admin` ثم تبويب "الخدمات" واضغط "رفع الخدمات الأساسية".
-3. تفعيل إشعارات Push المجانية (اختياري):
-   - في Firebase Console > Project Settings > Cloud Messaging: أنشئ Web Push certificate وضع المفتاح في `VAPID_KEY` داخل `src/config.js`.
-   - في Vercel > Settings > Environment Variables: أضف `FIREBASE_SERVICE_ACCOUNT` (محتوى JSON لحساب الخدمة من Firebase) ليتم الإرسال عبر `/api/notify`.
-
-
-## Rafeeq v9.0
-
-This release uses the approved Option 1 R-path logo, Alexandria typography, a responsive public landing page, and a local goals/achievements area. See `PROJECT_SUMMARY_v9_0.md`, `RAFEEQ_BRAND_GUIDE_v9.md`, and `RELEASE_NOTES_v9_0.md` for the release details and validation limitations.
-
-### Local setup
-
+## التشغيل المحلي (Local Setup)
 ```bash
-npm ci
+cp .env.example .env
+npm install
 npm run dev
 ```
 
-Production bundle check:
-
+فحص البناء للإنتاج:
 ```bash
 npm run build
 ```
+
+تشغيل الاختبارات:
+```bash
+npm test
+```
+
+## النشر والأمان (Firebase & Vercel)
+- **Vercel Serverless Endpoints (`api/`)**:
+  - `POST /api/family`: قبول دعوات الأسرة بشكل ذري عبر Admin SDK والتحقق من صلاحية الدعوة ومنع تكرار العضوية.
+  - `POST /api/transit`: تصويت وبلاغات خطوط المواصلات المجتمعية بشكل ذري مع منع التكرار وحدود الطلبات.
+  - `POST /api/promo`: تفعيل أكواد الخصم واشتراكات Pro بحدود طلبات دائمة في Firestore (`rateLimits/promo_${uid}`).
+  - `GET /api/radar`: رادار التغييرات الحكومية باستخدام سجل المصادر الموثوقة (`VERIFIED_SOURCES`) والتحقق من النطاق.
+  - `POST /api/notify`, `GET /api/health`, `GET /api/ip`.
+- **متغيرات البيئة**: راجع `.env.example` (لا تضع أي مفاتيح سرية أو ملفات `service_account` داخل الكود أو المستودع).
+- **Firestore Rules**: انسخ محتوى `firestore.rules` إلى Firebase Console > Firestore Database > Rules واضغط Publish.
+
+## بناء تطبيق Android (APK)
+- يتم البناء عبر GitHub Actions (`.github/workflows/android-apk.yml`) باستخدام `npm install` و`npm run build` و`npx cap sync android` وGradle.
+- **ملاحظة العمل أوفلاين**: يعتمد المصحف أوفلاين على Cache Storage (`rafeeq-mushaf-v12_1`) بإصدار CDN مثبت (`v1.0.0`) مع معالجة امتلاء المساحة (`QuotaExceededError`).
+- **القيود المعروفة**: لا تتوفر بيئة Firebase Emulator أو Android SDK داخل بيئة الاختبار الآلي المعزولة؛ اختبارات Node تغطي المنطق الخلفي وقواعد التحقق من البيانات وحماية القواعد.

@@ -81,7 +81,7 @@ service cloud.firestore {
       allow delete: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator']);
     }
 
-    // Pro Subscriptions & Promo Codes (writes restricted to backend Admin SDK / staff)
+    // Pro Subscriptions, Promo Codes & Backend Rate Limits (server-authoritative)
     match /subscriptions/{uid} {
       allow read: if (authed() && request.auth.uid == uid) || can('settings');
       allow write: if false;
@@ -95,44 +95,63 @@ service cloud.firestore {
       allow read: if can('settings') || (authed() && resource.data.uid == request.auth.uid);
       allow write: if false;
     }
+    match /rateLimits/{id} {
+      allow read, write: if false;
+    }
 
-    // Family Pro (strict household isolation & role validation)
+    // Family Pro (strict household isolation, field-level protection & server-side invite acceptance)
     match /families/{fid} {
-      allow create: if isProUser() && request.resource.data.ownerUid == request.auth.uid
-        && request.auth.uid in request.resource.data.memberUids;
+      allow create: if isProUser()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.auth.uid in request.resource.data.memberUids
+        && !('subscription' in request.resource.data)
+        && !('pro' in request.resource.data)
+        && !('tier' in request.resource.data);
       allow read: if isFamilyMember(fid);
-      allow update: if isFamilyMember(fid) || (isProUser() && resource.data.ownerUid == request.auth.uid);
+      allow update: if (isProUser()
+          && resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids','members','name','updatedAt']))
+        || (isFamilyMember(fid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','updatedAt']));
+      allow delete: if false;
       match /medLogs/{lid} {
         allow read, create: if isFamilyMember(fid);
         allow update, delete: if false;
       }
       match /audit/{aid} {
         allow read, create: if isFamilyMember(fid);
+        allow update, delete: if false;
       }
     }
     match /familyInvites/{code} {
-      allow get: if isProUser();
-      allow create: if isProUser() && isFamilyMember(request.resource.data.familyId);
-      allow update: if isProUser() && resource.data.used == false;
+      allow get: if authed();
+      allow list: if false;
+      allow create: if isProUser()
+        && isFamilyMember(request.resource.data.familyId)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.used == false;
+      allow update, delete: if false;
     }
 
-    // Community Transit & Moderation
+    // Community Transit & Moderation (votes/reports/counters enforced via /api/transit)
     match /transitRoutes/{rid} {
       allow read: if true;
       allow create: if authed()
         && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.status == 'unconfirmed'
-        && request.resource.data.version == 1;
-      allow update: if can('catalog') || (authed() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmCount','reportCount','status','updatedAt']));
+        && request.resource.data.version == 1
+        && request.resource.data.confirmCount == 0
+        && request.resource.data.reportCount == 0;
+      allow update, delete: if can('catalog');
     }
     match /transitVotes/{vid} {
       allow read: if authed();
-      allow create: if authed() && request.resource.data.uid == request.auth.uid;
-      allow update, delete: if false;
+      allow write: if false;
     }
     match /transitReports/{repId} {
       allow read: if can('catalog') || (authed() && resource.data.uid == request.auth.uid);
-      allow create: if authed() && request.resource.data.uid == request.auth.uid;
+      allow create, delete: if false;
       allow update: if can('catalog');
     }
   }
