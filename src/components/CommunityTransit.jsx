@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { addDoc, collection, doc, increment, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
-import { CheckCircle2, Flag, Plus, ThumbsUp, Bus } from 'lucide-react'
+import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore'
+import { Flag, Plus, ThumbsUp, Bus } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
-import { canSubmitTransitAction, computeNextRouteStatus, makeVoteId, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
+import { canSubmitTransitAction, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
 import { EmptyState, StatusBadge } from './ui/StateViews'
 
 export default function CommunityTransit() {
@@ -62,19 +62,24 @@ export default function CommunityTransit() {
     if (!canSubmitTransitAction(lastActionMs, 5000)) return
     try {
       const u = await ensureAuth()
-      const voteId = makeVoteId(r.id, r.version || 1, u.uid)
-      await setDoc(doc(db, 'transitVotes', voteId), { routeId: r.id, version: r.version || 1, uid: u.uid, ts: serverTimestamp() })
-      const nextConf = (r.confirmCount || 0) + 1
-      const nextStatus = computeNextRouteStatus(r.status, nextConf, r.reportCount || 0)
-      await updateDoc(doc(db, 'transitRoutes', r.id), {
-        confirmCount: increment(1),
-        status: nextStatus,
-        updatedAt: serverTimestamp()
+      const token = await u.getIdToken()
+      const res = await fetch('/api/transit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ action: 'vote', routeId: r.id })
       })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.ok) {
+        setMsg(data.error || 'سجّلت تأكيدك على هذا الإصدار من قبل أو تعذر الاتصال.')
+        return
+      }
       setLastActionMs(Date.now())
       setMsg('تم تسجيل تأكيدك للخط.')
     } catch {
-      setMsg('سجّلت تأكيدك على هذا الإصدار من قبل أو تعذر الاتصال.')
+      setMsg('تعذر الاتصال بالخادم لتسجيل التأكيد.')
     }
   }
 
@@ -85,29 +90,31 @@ export default function CommunityTransit() {
     }
     try {
       const u = await ensureAuth()
-      await addDoc(collection(db, 'transitReports'), {
-        routeId: r.id,
-        routeName: r.name,
-        version: r.version || 1,
-        reason: reportReason,
-        note: reportNote.trim(),
-        uid: u.uid,
-        status: 'open',
-        ts: serverTimestamp()
+      const token = await u.getIdToken()
+      const res = await fetch('/api/transit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          action: 'report',
+          routeId: r.id,
+          reason: reportReason,
+          note: reportNote.trim()
+        })
       })
-      const nextRep = (r.reportCount || 0) + 1
-      const nextStatus = computeNextRouteStatus(r.status, r.confirmCount || 0, nextRep)
-      await updateDoc(doc(db, 'transitRoutes', r.id), {
-        reportCount: increment(1),
-        status: nextStatus,
-        updatedAt: serverTimestamp()
-      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.ok) {
+        setMsg(data.error || 'تعذر إرسال البلاغ.')
+        return
+      }
       setLastActionMs(Date.now())
       setReportId(null)
       setReportNote('')
       setMsg('تم إرسال البلاغ للمراجعة دون حذف البيانات السابقة.')
     } catch {
-      setMsg('تعذر إرسال البلاغ.')
+      setMsg('تعذر الاتصال بالخادم لإرسال البلاغ.')
     }
   }
 

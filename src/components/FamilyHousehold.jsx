@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { addDoc, arrayRemove, arrayUnion, collection, doc, getDoc, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import { addDoc, arrayRemove, collection, doc, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
-import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES, isInviteValid } from '../utils/familySafety'
+import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES } from '../utils/familySafety'
 
 function genInviteCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -91,23 +91,26 @@ export default function FamilyHousehold({ activeChild, meds = [], onNotice }) {
     if (code.length < 6) return
     try {
       const u = await ensureAuth()
-      const invRef = doc(db, 'familyInvites', code)
-      const invSnap = await getDoc(invRef)
-      if (!invSnap.exists()) { onNotice?.('كود الدعوة غير موجود.'); return }
-      const inv = invSnap.data()
-      const check = isInviteValid(inv)
-      if (!check.ok) { onNotice?.(check.reason); return }
-      await updateDoc(doc(db, 'families', inv.familyId), {
-        memberUids: arrayUnion(u.uid),
-        [`members.${u.uid}`]: { role: inv.role, label: FAMILY_ROLES[inv.role]?.label || inv.role, joinedAt: new Date().toISOString() }
+      const token = await u.getIdToken()
+      const res = await fetch('/api/family', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ action: 'accept_invite', code })
       })
-      await updateDoc(invRef, { used: true, usedBy: u.uid, usedAt: new Date().toISOString() })
-      setFamilyId(inv.familyId)
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.ok) {
+        onNotice?.(data.error || 'تعذر قبول الدعوة.')
+        return
+      }
+      setFamilyId(data.familyId)
       setJoinCode('')
-      try { localStorage.setItem('rfq_family_id', inv.familyId) } catch {}
-      onNotice?.('تم الانضمام للأسرة المشتركة بنجاح.')
+      try { localStorage.setItem('rfq_family_id', data.familyId) } catch {}
+      onNotice?.(data.alreadyMember ? 'أنت عضو في هذه الأسرة بالفعل.' : 'تم الانضمام للأسرة المشتركة بنجاح.')
     } catch {
-      onNotice?.('تعذر قبول الدعوة.')
+      onNotice?.('تعذر قبول الدعوة — تأكد من اتصالك بالإنترنت.')
     }
   }
 
