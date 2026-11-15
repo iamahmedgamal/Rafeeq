@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react'
+import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
 
 const DB_NAME='rafeeq_vault_db',STORE='docs'
