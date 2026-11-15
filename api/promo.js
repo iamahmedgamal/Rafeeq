@@ -194,12 +194,14 @@ export default async function handler(req, res) {
 
     if (action === 'admin_extend') {
       const { uid, addDays = 30 } = req.body
+      const daysNum = Number(addDays)
       if (!uid) return res.status(400).json({ error: 'uid مطلوب' })
+      if (!Number.isInteger(daysNum) || daysNum < 1 || daysNum > 365) return res.status(400).json({ error: 'عدد الأيام يجب أن يكون بين 1 و 365' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
       const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
       const now = Date.now()
       const baseTime = cur.expiresAt && new Date(cur.expiresAt).getTime() > now ? new Date(cur.expiresAt).getTime() : now
-      const expiresAt = new Date(baseTime + Number(addDays) * 86400000).toISOString()
+      const expiresAt = new Date(baseTime + daysNum * 86400000).toISOString()
       const startsAt = cur.startsAt || new Date(now).toISOString()
       await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, {
         method: 'PATCH',
@@ -218,6 +220,18 @@ export default async function handler(req, res) {
           }
         })
       })
+      await fetch(`${base}/auditLog`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: {
+            action: toFsValue('promo_extend'),
+            detail: toFsValue(`${uid} (+${daysNum}d)`),
+            by: toFsValue(staff.email),
+            ts: toFsValue(new Date(now).toISOString())
+          }
+        })
+      }).catch(() => {})
       return res.status(200).json({ ok: true, expiresAt })
     }
 

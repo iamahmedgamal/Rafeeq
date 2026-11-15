@@ -110,11 +110,12 @@ export function classifyRadarSource(link = '') {
         verificationStatus: 'verified_domain'
       }
     }
+    // An unlisted *.gov.eg host is NOT trusted: it stays unverified until staff review it.
     if (hostname.endsWith('.gov.eg')) {
       return {
-        sourceType: 'official',
-        confidence: 'medium',
-        isVerifiedSource: true,
+        sourceType: 'third_party',
+        confidence: 'low',
+        isVerifiedSource: false,
         matchedSourceId: null,
         workflowStage: 'needs_verification',
         verificationStatus: 'gov_domain_unlisted'

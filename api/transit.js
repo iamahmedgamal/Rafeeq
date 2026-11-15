@@ -15,6 +15,8 @@ export function computeNextRouteStatus(currentStatus, confirmCount = 0, reportCo
   return 'unconfirmed'
 }
 
+export const reportDocId = (routeId, version, uid) => `rep_${routeId}_v${version}_${uid}`
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
@@ -60,8 +62,14 @@ export default async function handler(req, res) {
       }
     }
 
+    // One vote and one report per user per route version (deterministic doc ids)
+    const exists = async path => (await fetch(`${base}/${path}`, { headers: fsHeaders })).ok
+
     if (action === 'vote') {
       const voteId = `${routeId}_v${version}_${user.uid}`
+      if (await exists(`transitVotes/${encodeURIComponent(voteId)}`)) {
+        return res.status(409).json({ error: 'سجّلت تأكيدك على هذا الإصدار من قبل', code: 'already_voted' })
+      }
       const nextConf = (Number(route.confirmCount) || 0) + 1
       const nextStatus = computeNextRouteStatus(route.status, nextConf, Number(route.reportCount) || 0)
 
@@ -101,7 +109,7 @@ export default async function handler(req, res) {
         body: JSON.stringify(commitBody)
       })
       if (!commitRes.ok) {
-        return res.status(409).json({ error: 'سجّلت تأكيدك على هذا الإصدار من قبل' })
+        return res.status(409).json({ error: 'حصل تعارض لحظي مع تحديث تاني على الخط. جرّب تاني.', code: 'conflict' })
       }
       return res.status(200).json({ ok: true, confirmCount: nextConf, status: nextStatus })
     }
@@ -109,9 +117,12 @@ export default async function handler(req, res) {
     if (!ALLOWED_REPORT_REASONS.has(reason)) {
       return res.status(400).json({ error: 'سبب البلاغ غير صالح' })
     }
+    const reportId = reportDocId(routeId, version, user.uid)
+    if (await exists(`transitReports/${encodeURIComponent(reportId)}`)) {
+      return res.status(409).json({ error: 'بلّغت عن الخط ده قبل كده، ومش هيتحسب بلاغ تاني.', code: 'already_reported' })
+    }
     const nextRep = (Number(route.reportCount) || 0) + 1
     const nextStatus = computeNextRouteStatus(route.status, Number(route.confirmCount) || 0, nextRep)
-    const reportId = `rep_${routeId}_${user.uid}_${now}`
 
     const commitBody = {
       writes: [
@@ -153,7 +164,7 @@ export default async function handler(req, res) {
       body: JSON.stringify(commitBody)
     })
     if (!commitRes.ok) {
-      return res.status(409).json({ error: 'تعذر تسجيل البلاغ، حاول مرة أخرى' })
+      return res.status(409).json({ error: 'حصل تعارض لحظي مع تحديث تاني على الخط. جرّب تاني.', code: 'conflict' })
     }
     return res.status(200).json({ ok: true, reportCount: nextRep, status: nextStatus })
   } catch (e) {

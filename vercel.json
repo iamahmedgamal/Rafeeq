@@ -1,1 +1,9 @@
-{"rewrites":[{"source":"/privacy","destination":"/privacy.html"},{"source":"/((?!api/|privacy\\.html).*)","destination":"/index.html"}]}
+{
+  "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/((?!api/|privacy\\.html).*)", "destination": "/index.html" }
+  ],
+  "crons": [
+    { "path": "/api/sync-schools", "schedule": "0 3 * * *" }
+  ]
+}

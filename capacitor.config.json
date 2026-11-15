@@ -3,6 +3,14 @@
   "appName": "رفيق",
   "webDir": "dist",
   "plugins": {
-    "LocalNotifications": { "iconColor": "#123F46" }
+    "LocalNotifications": {
+      "iconColor": "#123F46"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
+    }
   }
 }

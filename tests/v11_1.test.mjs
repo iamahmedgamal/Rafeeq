@@ -24,5 +24,5 @@ test('AdminCharts renders real SVG polyline charts and sw.js bumped cache',()=>{
   assert.ok(charts.includes('<polyline'))
   assert.ok(charts.includes('<polygon'))
   const sw=readFileSync('public/sw.js','utf8')
-  assert.ok(sw.includes('rafeeq-v11_1-app'))
+  assert.match(sw, /rafeeq-v\d+_\d+-app/)
 })

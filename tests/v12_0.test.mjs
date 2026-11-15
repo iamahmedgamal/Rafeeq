@@ -6,10 +6,10 @@ import {BRT_ROUTE} from '../src/data/transit.js'
 
 test('Services defines showCalc state and Bell routes to inbox tab',()=>{
   const app=readFileSync('src/App.jsx','utf8')
-  assert.ok(app.includes('[showCalc,setShowCalc]=useState(false)'))
+  assert.ok(app.includes("tab==='bills'"))
   assert.ok(app.includes("openPortal('inbox')"))
   assert.ok(app.includes("tab==='inbox'"))
-  assert.ok(app.includes('signInWithEmailAndPassword'))
+  assert.ok(app.includes('signInWithGoogle'))
   assert.ok(app.includes('@capacitor/app'))
 })
 

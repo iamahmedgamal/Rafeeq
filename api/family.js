@@ -12,11 +12,27 @@ export function cleanInviteCode(code) {
   return String(code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
 }
 
+export const INVITE_WINDOW_MS = 15 * 60 * 1000
+export const INVITE_MAX_ATTEMPTS = 8
+
+// Anti-guessing: at most INVITE_MAX_ATTEMPTS invite attempts per user per 15 minutes
+export function evaluateInviteAttemptLimit(record, nowMs = Date.now()) {
+  const windowStart = Number(record?.windowStart || 0)
+  const inWindow = !!record && nowMs - windowStart < INVITE_WINDOW_MS
+  const count = inWindow ? Number(record.count || 0) : 0
+  if (count >= INVITE_MAX_ATTEMPTS) {
+    return { allowed: false, retryAfterSec: Math.ceil((INVITE_WINDOW_MS - (nowMs - windowStart)) / 1000) }
+  }
+  return { allowed: true, nextWindowStart: inWindow ? windowStart : nowMs, nextCount: count + 1 }
+}
+
 export function validateInviteRecord(inv, nowMs = Date.now()) {
   if (!inv) return { ok: false, status: 404, error: 'كود الدعوة غير موجود' }
   if (inv.revoked) return { ok: false, status: 400, error: 'تم إلغاء كود الدعوة' }
   if (inv.used) return { ok: false, status: 409, error: 'تم استخدام كود الدعوة بالفعل' }
-  if (inv.expiresAt && new Date(inv.expiresAt).getTime() <= nowMs) {
+  // An invite with no (or unreadable) expiry is treated as expired, never as "valid forever"
+  const expMs = inv.expiresAt ? new Date(inv.expiresAt).getTime() : NaN
+  if (!Number.isFinite(expMs) || expMs <= nowMs) {
     return { ok: false, status: 410, error: 'انتهت صلاحية كود الدعوة' }
   }
   if (!inv.familyId) return { ok: false, status: 400, error: 'بيانات الدعوة غير مكتملة' }
@@ -34,6 +50,8 @@ export default async function handler(req, res) {
   const { action } = req.body || {}
   if (action !== 'accept_invite') return res.status(400).json({ error: 'Unknown action' })
 
+  const nowForLimit = Date.now()
+  const rlId = `family_${user.uid}`
   const code = cleanInviteCode(req.body?.code)
   if (code.length < 6 || code.length > 16) return res.status(400).json({ error: 'صيغة كود الدعوة غير صحيحة' })
 
@@ -41,6 +59,25 @@ export default async function handler(req, res) {
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+
+    const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
+    const rlRecord = rlRes.ok ? fromFsDoc(await rlRes.json()) : null
+    const rl = evaluateInviteAttemptLimit(rlRecord, nowForLimit)
+    if (!rl.allowed) {
+      return res.status(429).json({ error: 'محاولات كتير لكود الدعوة. استنى شوية وجرّب تاني.', retryAfterSec: rl.retryAfterSec })
+    }
+    await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, {
+      method: 'PATCH',
+      headers: fsHeaders,
+      body: JSON.stringify({
+        fields: {
+          uid: toFsValue(user.uid),
+          windowStart: toFsValue(rl.nextWindowStart),
+          count: toFsValue(rl.nextCount),
+          updatedAt: toFsValue(new Date(nowForLimit).toISOString())
+        }
+      })
+    })
 
     const invRes = await fetch(`${base}/familyInvites/${encodeURIComponent(code)}`, { headers: fsHeaders })
     if (!invRes.ok) return res.status(404).json({ error: 'كود الدعوة غير موجود' })

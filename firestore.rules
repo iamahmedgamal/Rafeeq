@@ -10,11 +10,17 @@ service cloud.firestore {
     function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
     function isStaff() { return isOwner() || hasStaff(); }
     function can(p) { return isOwner() || isSuper() || (hasStaff() && staffDoc().perms[p] == true); }
+    // Pro = tier pro + active + NOT expired (expiresAt is an ISO string written by /api/promo)
+    function subIsLive(sub) {
+      return sub.tier == 'pro'
+        && sub.status == 'active'
+        && ((sub.expiresAt is timestamp && sub.expiresAt > request.time)
+          || (sub.expiresAt is string && timestamp.value(sub.expiresAt) > request.time));
+    }
     function isProUser() {
       return authed()
         && exists(/databases/$(database)/documents/subscriptions/$(request.auth.uid))
-        && get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.tier == 'pro'
-        && get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.status == 'active';
+        && subIsLive(get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data);
     }
     function isFamilyMember(fid) {
       return authed()
@@ -23,6 +29,7 @@ service cloud.firestore {
     }
 
     match /services/{id} { allow read: if true; allow write: if can('services'); }
+    match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
     match /serviceVersions/{id} { allow read: if true; allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} { allow read: if true; allow write: if isOwner() || isSuper() || can('settings'); }
@@ -130,7 +137,8 @@ service cloud.firestore {
       allow create: if isProUser()
         && isFamilyMember(request.resource.data.familyId)
         && request.resource.data.createdBy == request.auth.uid
-        && request.resource.data.used == false;
+        && request.resource.data.used == false
+        && request.resource.data.expiresAt is string;
       allow update, delete: if false;
     }
 
@@ -153,6 +161,32 @@ service cloud.firestore {
       allow read: if can('catalog') || (authed() && resource.data.uid == request.auth.uid);
       allow create, delete: if false;
       allow update: if can('catalog');
+    }
+
+    // Community Rooms, Profiles, Votes & Reports (all writes enforced via /api/community)
+    match /communityPosts/{pid} {
+      allow read: if true;
+      allow write: if false;
+      match /comments/{cid} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+    match /communityProfiles/{uid} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /communityVotes/{vid} {
+      allow read: if authed();
+      allow write: if false;
+    }
+    match /communityReports/{rid} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+    match /communityModerationLogs/{lid} {
+      allow read: if isStaff();
+      allow write: if false;
     }
   }
 }

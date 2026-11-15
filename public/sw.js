@@ -1,5 +1,6 @@
-const APP_CACHE = 'rafeeq-v11_1-app'
-const MUSHAF_CACHE = 'rafeeq-mushaf-v10'
+const APP_CACHE = 'rafeeq-v13_1-app'
+// Must match MUSHAF_CACHE_NAME in src/utils/mushafCache.js
+const MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'
 
 self.addEventListener('install', e => {
   e.waitUntil(

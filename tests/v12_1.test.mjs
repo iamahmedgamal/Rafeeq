@@ -83,7 +83,7 @@ test('V12.1 api/radar.js classifies strictly by verified domain registry', () =>
 test('V12.1 mushafCache.js uses pinned CDN ref and strict SVG validation', () => {
   assert.notEqual(MUSHAF_CDN_REF, 'main')
   assert.match(MUSHAF_CACHE_NAME, /v12_1/)
-  assert.match(mushafSvgUrl(1), new RegExp(`@${MUSHAF_CDN_REF}/svg/001\\.svg$`))
+  assert.match(mushafSvgUrl(1), new RegExp(`@${MUSHAF_CDN_REF}/SVG%20V1\\.01/001\\.svg$`))
   assert.equal(isValidMushafSvg('<svg>' + 'a'.repeat(450) + '</svg>'), true)
   assert.equal(isValidMushafSvg('<svg>short</svg>'), false)
   assert.equal(isValidMushafSvg('<html>not svg</html>'), false)
