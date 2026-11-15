@@ -1,0 +1,74 @@
+const KAABA={lat:21.4225,lng:39.8262}
+
+export function calcQiblaAngle(lat,lng){
+  const r=d=>(d*Math.PI)/180
+  const deg=rad=>(rad*180)/Math.PI
+  const dLng=r(KAABA.lng-lng)
+  const phi1=r(lat),phi2=r(KAABA.lat)
+  const y=Math.sin(dLng)*Math.cos(phi2)
+  const x=Math.cos(phi1)*Math.sin(phi2)-Math.sin(phi1)*Math.cos(phi2)*Math.cos(dLng)
+  const brng=Math.round((deg(Math.atan2(y,x))+360)%360)
+  const dirs=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب']
+  const dirLabel=dirs[Math.round(brng/45)%8]
+  return{degrees:brng,dirLabel}
+}
+
+export function getFastingReminder(hijriDateStr='',now=new Date()){
+  const parts=String(hijriDateStr||'').split('-').map(Number)
+  const hDay=parts[0]||0,hMonth=parts[1]||0
+  const wd=now.getDay() // 0=Sun, 1=Mon, 3=Wed, 4=Thu
+
+  if(hMonth===9)return{title:'شهر رمضان المبارك',detail:'نسأل الله أن يتقبل صيامكم وقيامكم.',kind:'ramadan'}
+  if(hMonth===12&&hDay===9)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
+  if(hMonth===1&&hDay===10)return{title:'صيام يوم عاشوراء',detail:'يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه.',kind:'ashura'}
+  if(hMonth===1&&hDay===9)return{title:'تاسوعاء (وغداً عاشوراء)',detail:'فرصة لصيام يومي تاسوعاء وعاشوراء.',kind:'ashura'}
+  if([13,14,15].includes(hDay))return{title:`الأيام البيض (${hDay} هجرياً)`,detail:'من صيام ثلاثة أيام من كل شهر، كصيام الدهر.',kind:'white'}
+  if(hDay===12)return{title:'غداً بداية الأيام البيض (13 هجرياً)',detail:'ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري.',kind:'white'}
+  if(wd===1||wd===4)return{title:wd===1?'صيام الاثنين':'صيام الخميس',detail:'تُعرض الأعمال يومي الاثنين والخميس.',kind:'sunnah'}
+  if(wd===0||wd===3)return{title:wd===0?'غداً الاثنين':'غداً الخميس',detail:'سُنة مستحبة — انوِ الصيام قبل الفجر.',kind:'sunnah'}
+  return null
+}
+
+const PRAYER_LIST=[
+  ['Fajr','الفجر'],
+  ['Dhuhr','الظهر'],
+  ['Asr','العصر'],
+  ['Maghrib','المغرب'],
+  ['Isha','العشاء']
+]
+
+function parseMins(hhmm){
+  const m=String(hhmm||'').match(/(\d{1,2}):(\d{2})/)
+  if(!m)return null
+  return Number(m[1])*60+Number(m[2])
+}
+
+export function getNextPrayer(timings,now=new Date()){
+  if(!timings)return null
+  const cur=now.getHours()*60+now.getMinutes()
+  for(const [k,label] of PRAYER_LIST){
+    const pm=parseMins(timings[k])
+    if(pm!==null&&pm>cur)return{key:k,label,time:timings[k],minsLeft:pm-cur}
+  }
+  const fajr=parseMins(timings.Fajr)
+  if(fajr!==null)return{key:'Fajr',label:'الفجر',time:timings.Fajr,minsLeft:(24*60-cur)+fajr}
+  return null
+}
+
+export function formatDateKey(d=new Date()){
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0')
+  return `${y}-${m}-${day}`
+}
+
+export function getMonthPrayerCalendar(log={},year,month){
+  const first=new Date(year,month,1)
+  const daysInMonth=new Date(year,month+1,0).getDate()
+  const cells=[]
+  for(let d=1;d<=daysInMonth;d++){
+    const key=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`
+    const dayObj=log[key]||{}
+    const done=PRAYER_LIST.filter(([k])=>!!dayObj[k]).length
+    cells.push({day:d,key,done,total:5})
+  }
+  return{startWeekday:first.getDay(),cells}
+}

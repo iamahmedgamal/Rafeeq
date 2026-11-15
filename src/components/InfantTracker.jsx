@@ -1,0 +1,112 @@
+import { useEffect, useState } from 'react'
+import { Baby, Clock, Moon, Thermometer, Droplets, Play, Square, Trash2 } from 'lucide-react'
+
+const KEY = 'rfq_fam_infant_logs_v1'
+const readLogs = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } }
+
+export default function InfantTracker({ activeChild }) {
+  const [logs, setLogs] = useState(readLogs)
+  const [feedStart, setFeedStart] = useState(null)
+  const [elapsedSec, setElapsedSec] = useState(0)
+  const [tempVal, setTempVal] = useState('')
+  const [note, setNote] = useState('')
+
+  useEffect(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(logs)) } catch {}
+  }, [logs])
+
+  useEffect(() => {
+    if (!feedStart) { setElapsedSec(0); return }
+    const iv = setInterval(() => setElapsedSec(Math.floor((Date.now() - feedStart) / 1000)), 1000)
+    return () => clearInterval(iv)
+  }, [feedStart])
+
+  if (!activeChild) return null
+
+  const childLogs = logs.filter(l => l.childId === activeChild.id)
+  const last24h = childLogs.filter(l => Date.now() - l.ts <= 86400000)
+  const feedCount = last24h.filter(l => l.type === 'feed').length
+  const diaperCount = last24h.filter(l => l.type === 'diaper').length
+  const sleepCount = last24h.filter(l => l.type === 'sleep').length
+
+  const addLog = (type, detail) => {
+    setLogs(prev => [{ id: 'inf_' + Date.now(), childId: activeChild.id, type, detail, ts: Date.now() }, ...prev].slice(0, 200))
+    setNote('')
+  }
+
+  const stopFeedTimer = () => {
+    const mins = Math.max(1, Math.round((Date.now() - feedStart) / 60000))
+    addLog('feed', `رضاعة (${mins} دقيقة)${note ? ' · ' + note : ''}`)
+    setFeedStart(null)
+  }
+
+  const logTemp = e => {
+    e.preventDefault()
+    if (!tempVal.trim()) return
+    addLog('temp', `حرارة: ${tempVal.trim()}°`)
+    setTempVal('')
+  }
+
+  const fmtTimer = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+  const labelFor = type => ({ feed: 'رضاعة', diaper: 'حفاضة', sleep: 'نوم', temp: 'حرارة' }[type] || type)
+
+  return (
+    <div className="space-y-3 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+      <div className="flex items-center justify-between">
+        <h3 className="flex items-center gap-2 text-sm font-bold text-ink dark:text-softgray">
+          <Baby size={17} className="text-coral" /> المتابعة اليومية السريعة ({activeChild.name})
+        </h3>
+        <span className="text-[11px] font-bold text-slate-500">آخر 24 ساعة</span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 text-center text-xs">
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-[#0B2529]"><p className="text-base font-bold text-coral">{feedCount}</p><p className="text-[10px] text-slate-500">رضعة</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-[#0B2529]"><p className="text-base font-bold text-emerald">{diaperCount}</p><p className="text-[10px] text-slate-500">حفاضة</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-[#0B2529]"><p className="text-base font-bold text-lavender">{sleepCount}</p><p className="text-[10px] text-slate-500">قيلولة/نوم</p></div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 text-xs">
+        {!feedStart ? (
+          <button onClick={() => setFeedStart(Date.now())} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-coral px-3 py-2.5 font-bold text-white">
+            <Play size={14} /> بدء مؤقت رضاعة
+          </button>
+        ) : (
+          <button onClick={stopFeedTimer} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-navy px-3 py-2.5 font-bold text-white">
+            <Square size={14} /> إيقاف وحفظ ({fmtTimer(elapsedSec)})
+          </button>
+        )}
+        <button onClick={() => addLog('feed', 'رضاعة سريعة / ببرونة')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-[#0B2529] dark:text-softgray">
+          <Clock size={14} className="text-coral" /> تسجيل رضعة فوراً
+        </button>
+        <button onClick={() => addLog('diaper', 'تغيير حفاضة')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-[#0B2529] dark:text-softgray">
+          <Droplets size={14} className="text-emerald" /> حفاضة
+        </button>
+        <button onClick={() => addLog('sleep', 'وقت نوم')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-[#0B2529] dark:text-softgray">
+          <Moon size={14} className="text-lavender" /> نوم
+        </button>
+      </div>
+
+      <form onSubmit={logTemp} className="flex gap-2 text-xs">
+        <div className="relative flex-1">
+          <Thermometer size={14} className="absolute right-3 top-2.5 text-slate-400" />
+          <input type="number" step="0.1" min="34" max="43" value={tempVal} onChange={e => setTempVal(e.target.value)} placeholder="تسجيل درجة الحرارة (مثال: 37.2)" className="w-full rounded-xl border border-softgray bg-cream py-2 pl-3 pr-8 outline-none dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+        </div>
+        <button type="submit" className="rounded-xl bg-[#168B78] px-4 font-bold text-white">حفظ</button>
+      </form>
+
+      {!!childLogs.length && (
+        <div className="space-y-1.5 border-t border-softgray pt-2.5 dark:border-[#1E4D54]">
+          {childLogs.slice(0, 5).map(l => (
+            <div key={l.id} className="flex items-center justify-between rounded-xl bg-cream px-3 py-1.5 text-[11px] dark:bg-[#0B2529]">
+              <span><strong>{labelFor(l.type)}:</strong> {l.detail}</span>
+              <div className="flex items-center gap-2 text-slate-500">
+                <span>{new Date(l.ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span>
+                <button onClick={() => setLogs(prev => prev.filter(x => x.id !== l.id))} aria-label="حذف"><Trash2 size={12} /></button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

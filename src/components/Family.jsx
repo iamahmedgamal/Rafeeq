@@ -3,6 +3,8 @@ import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check} fr
 import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
 import {FAMILY_VACCINES,WHO_GROWTH,PARENTING_QA} from '../data/family'
 import FamilyHousehold from './FamilyHousehold'
+import InfantTracker from './InfantTracker'
+import {useSubscription} from '../utils/pro'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
@@ -47,6 +49,7 @@ function buildFamilyItems(members,meds,showNames){
 }
 
 export default function Family(){
+  const {isPro}=useSubscription()
   const [members,setMembers]=useState(()=>ls.get('rfq_fam_members',[{id:'m1',name:'الطفل الأول',relation:'طفل',birthDate:new Date(Date.now()-86400000*125).toISOString().slice(0,10),vaccines:[],vacMeta:{}}]))
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
   const [tab,setTab]=useState('vaccines')
@@ -115,6 +118,7 @@ export default function Family(){
     e.preventDefault();if(!mName.trim())return
     if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
+    if(!isPro&&members.length>=1){setNotice('الباقة المجانية تدعم ملف طفل واحد محلياً. فعّل باقة Pro لإضافة أكثر من طفل والمشاركة بين الزوجين.');return}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
 
@@ -147,7 +151,8 @@ export default function Family(){
 
   return <div className="space-y-4">
     {notice&&<div className="rounded-2xl bg-[#168B78] p-3 text-xs font-bold text-white">{notice}</div>}
-    <FamilyHousehold activeChild={active} meds={meds} onNotice={setNotice}/>
+    <InfantTracker activeChild={active}/>
+    {isPro?<FamilyHousehold activeChild={active} meds={meds} onNotice={setNotice}/>:<div className="rounded-2xl border border-gold/40 bg-gold/10 p-3 text-xs text-ink dark:text-softgray"><strong>ميزة Family Pro:</strong> مشاركة ملف الطفل بين الزوج والزوجة ومنع تكرار الجرعات وتعدد الأطفال متاحة بعد تفعيل كود Pro من تبويب «حسابي».</div>}
 
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-[#103238]">
       <div className="flex items-center justify-between gap-2">

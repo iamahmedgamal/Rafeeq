@@ -86,6 +86,7 @@ function printAllPdf(doc){
 }
 
 export default function Vault(){
+  const {isPro}=useSubscription()
   const [pinHash,setPinHash]=useState(()=>{try{return localStorage.getItem('rfq_vault_pin')||''}catch{return ''}})
   const [bioId,setBioId]=useState(()=>{try{return localStorage.getItem('rfq_vault_bio')||''}catch{return ''}})
   const [unlocked,setUnlocked]=useState(()=>!localStorage.getItem('rfq_vault_pin'))
@@ -147,6 +148,7 @@ export default function Vault(){
   }
 
   const saveDoc=async()=>{
+    if(!isPro&&docs.length>=2){setErr('الباقة المجانية تدعم حفظ مستندين محلياً. فعّل Pro من «حسابي» لحفظ مستندات غير محدودة.');return}
     if(!imgs.length){setErr('أضف صورة واحدة على الأقل');return}
     if(cat==='أوراق أخرى'&&!title.trim()){setErr('اكتب اسم المستند (إجباري عند اختيار أوراق أخرى)');return}
     setSaving(true);setErr('')

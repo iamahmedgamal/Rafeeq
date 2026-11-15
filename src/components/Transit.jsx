@@ -1,6 +1,8 @@
 import {useState} from 'react'
-import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket} from 'lucide-react'
+import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp} from 'lucide-react'
 import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES} from '../data/transit'
+import {haptic} from '../utils/haptics'
+import CommunityTransit from './CommunityTransit'
 
 function distKm(lat1,lng1,lat2,lng2){
   const r=d=>(d*Math.PI)/180,dLat=r(lat2-lat1),dLng=r(lng2-lng1)
@@ -20,10 +22,17 @@ function findNearest(list,cb){
 }
 
 const LINE_STYLE={
-  line1:{label:'الخط الأول',dot:'bg-blue-600',badge:'bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300'},
-  line2:{label:'الخط الثاني',dot:'bg-red-600',badge:'bg-red-50 text-red-800 dark:bg-red-950/50 dark:text-red-300'},
-  line3:{label:'الخط الثالث',dot:'bg-emerald',badge:'bg-emerald/15 text-[#168B78] dark:text-emerald'},
-  line4:{label:'الخط الرابع',dot:'bg-amber-600',badge:'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'}
+  line1:{label:'الخط الأول',color:'#2563EB',dot:'bg-blue-600',badge:'bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300'},
+  line2:{label:'الخط الثاني',color:'#DC2626',dot:'bg-red-600',badge:'bg-red-50 text-red-800 dark:bg-red-950/50 dark:text-red-300'},
+  line3:{label:'الخط الثالث',color:'#168B78',dot:'bg-[#168B78]',badge:'bg-emerald/15 text-[#168B78] dark:text-[#BDE5D9]'},
+  line4:{label:'الخط الرابع',color:'#D97706',dot:'bg-amber-600',badge:'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'}
+}
+
+function ticketTier(count){
+  if(count<=9)return{name:'تذكرة صفراء',cls:'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200'}
+  if(count<=16)return{name:'تذكرة خضراء',cls:'bg-emerald/15 text-[#123F46] dark:bg-emerald/25 dark:text-[#BDE5D9]'}
+  if(count<=23)return{name:'تذكرة حمراء',cls:'bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-200'}
+  return{name:'تذكرة ذهبية',cls:'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-200'}
 }
 
 export default function Transit(){
@@ -33,13 +42,16 @@ export default function Transit(){
   const [incLine4,setIncLine4]=useState(false)
   const [nearest,setNearest]=useState(null)
   const [trainQ,setTrainQ]=useState('')
+  const [showAllSteps,setShowAllSteps]=useState(false)
   const [saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]')}catch{return []}})
 
   const route=solveMetroRoute(fromSt,toSt,incLine4)
   const visibleStations=incLine4?METRO_STATIONS:METRO_STATIONS.filter(s=>!(s.lines.length===1&&s.lines[0]==='line4'))
+  const tier=route?ticketTier(route.count):null
 
   const saveTrip=()=>{
     if(!route)return
+    haptic(12)
     const id=`${route.from}_${route.to}`
     if(saved.some(x=>x.id===id))return
     const next=[{id,from:route.from,to:route.to,count:route.count,fare:route.fare},...saved]
@@ -51,10 +63,12 @@ export default function Transit(){
     return !q||t.no.includes(q)||t.type.toLowerCase().includes(q)||t.line.toLowerCase().includes(q)||t.stops.some(s=>s.toLowerCase().includes(q))
   })
 
+  const timelineSteps=route?.steps?((showAllSteps||route.steps.length<=7)?route.steps:route.steps.filter((st,idx)=>idx===0||idx===route.steps.length-1||route.interchanges.some(ic=>ic.station===st.station))):[]
+
   return <div className="space-y-4">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex flex-wrap items-center justify-between gap-2">
       <div><h2 className="font-bold text-base">المواصلات والمترو والقطارات</h2><p className="text-xs text-slate-500 dark:text-slate-400">89 محطة مترو عاملة + الخط الرابع وLRT والمونوريل والسكة الحديد</p></div>
-      <button onClick={()=>findNearest(METRO_STATIONS,r=>{setNearest(r);if(r.item)setFromSt(r.item.name)})} className="inline-flex items-center gap-1.5 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white"><Compass size={15}/>أقرب محطة ليا</button>
+      <button onClick={()=>{haptic(10);findNearest(METRO_STATIONS,r=>{setNearest(r);if(r.item)setFromSt(r.item.name)})}} className="inline-flex items-center gap-1.5 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform"><Compass size={15}/>أقرب محطة ليا</button>
     </div>
 
     {nearest&&nearest.item&&<div className="rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
@@ -64,7 +78,7 @@ export default function Transit(){
 
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {[['metro','المترو',Navigation],['lrt','LRT والمونوريل',Train],['trains','القطارات',Search],['community','المجتمع',MapPin]].map(([k,l,I])=>
-        <button key={k} onClick={()=>setSub(k)} className={'inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-xs font-bold '+(sub===k?'bg-navy text-white dark:bg-[#168B78]':'bg-white shadow-sm dark:bg-[#103238]')}>
+        <button key={k} onClick={()=>{haptic(8);setSub(k)}} className={'inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-xs font-bold transition-all active:scale-[0.98] '+(sub===k?'bg-navy text-white dark:bg-[#168B78] shadow-sm':'bg-white shadow-sm dark:bg-[#103238]')}>
           <I size={15}/>{l}
         </button>
       )}
@@ -76,7 +90,7 @@ export default function Transit(){
           <select value={fromSt} onChange={e=>setFromSt(e.target.value)} className="sm:col-span-5 rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
             {visibleStations.map(s=><option key={'f_'+s.name} value={s.name}>هتركب من: {s.name}</option>)}
           </select>
-          <button onClick={()=>{const t=fromSt;setFromSt(toSt);setToSt(t)}} className="sm:col-span-1 flex justify-center p-2 rounded-xl bg-slate-100 dark:bg-slate-700" aria-label="تبديل"><ArrowUpDown size={15}/></button>
+          <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="sm:col-span-1 flex justify-center p-2 rounded-xl bg-slate-100 dark:bg-slate-700 active:scale-95 transition-transform" aria-label="تبديل"><ArrowUpDown size={15}/></button>
           <select value={toSt} onChange={e=>setToSt(e.target.value)} className="sm:col-span-5 rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
             {visibleStations.map(s=><option key={'t_'+s.name} value={s.name}>هتنزل في: {s.name}</option>)}
           </select>
@@ -87,74 +101,65 @@ export default function Transit(){
         </label>
       </div>
 
-      {route&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
-        <div className="grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="rounded-2xl bg-[#F7F8F4] p-3 dark:bg-[#0B2529]">
-            <p className="flex items-center justify-center gap-1 text-slate-500"><Ticket size={13}/>التذكرة</p>
-            <p className="mt-1 text-base font-bold text-[#168B78]">{route.fare} ج</p>
+      {route&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            {tier&&<span className={'inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-extrabold '+tier.cls}><Ticket size={12}/>{tier.name} · {route.fare} ج.م</span>}
+            <span className="rounded-full bg-[#F7F8F4] px-3 py-1 text-[11px] font-bold dark:bg-[#0B2529]">{route.count} محطة</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#F7F8F4] px-3 py-1 text-[11px] font-bold dark:bg-[#0B2529]"><Clock size={11}/>{route.minutes} د</span>
           </div>
-          <div className="rounded-2xl bg-[#F7F8F4] p-3 dark:bg-[#0B2529]">
-            <p className="text-slate-500">المحطات</p>
-            <p className="mt-1 text-base font-bold">{route.count}</p>
-          </div>
-          <div className="rounded-2xl bg-[#F7F8F4] p-3 dark:bg-[#0B2529]">
-            <p className="flex items-center justify-center gap-1 text-slate-500"><Clock size={13}/>الوقت</p>
-            <p className="mt-1 text-base font-bold">{route.minutes} د</p>
-          </div>
+          <button onClick={saveTrip} className="inline-flex items-center gap-1 rounded-xl bg-[#E5F2EE] px-3 py-1.5 text-[11px] font-bold text-[#123F46] dark:bg-[#168B78]/20 dark:text-[#BDE5D9] active:scale-95 transition-transform"><Bookmark size={13}/>حفظ</button>
         </div>
 
-        {!!route.interchanges.length&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-semibold text-amber-950 dark:bg-amber-950/30 dark:border-amber-800 dark:text-amber-200">
+        {!!route.interchanges.length&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-semibold text-amber-950 dark:bg-amber-950/30 dark:border-amber-800 dark:text-amber-200 space-y-1">
           {route.interchanges.map((ic,i)=><p key={i}>تبديل في محطة <strong>{ic.station}</strong> ({LINE_STYLE[ic.from]?.label} ← {LINE_STYLE[ic.to]?.label})</p>)}
         </div>}
 
-        <div className="flex flex-wrap justify-between items-center gap-2">
-          <button onClick={saveTrip} className="inline-flex items-center gap-1 text-xs font-bold text-[#168B78]"><Bookmark size={14}/>حفظ المشوار</button>
-          <div className="flex gap-2">
-            {[{lbl:'محطة الركوب',st:route.from},{lbl:'محطة النزول',st:route.to}].map((x,i)=>{
-              const obj=METRO_STATIONS.find(m=>m.name===x.st)
-              return obj?<a key={i} href={`https://www.google.com/maps/dir/?api=1&destination=${obj.lat},${obj.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold dark:bg-slate-700"><MapPin size={12}/>{x.lbl}</a>:null
-            })}
-          </div>
+        <div className="flex flex-wrap gap-2">
+          {[{lbl:'اتجاه محطة الركوب',st:route.from},{lbl:'اتجاه محطة النزول',st:route.to}].map((x,i)=>{
+            const obj=METRO_STATIONS.find(m=>m.name===x.st)
+            return obj?<a key={i} href={`https://www.google.com/maps/dir/?api=1&destination=${obj.lat},${obj.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#F7F8F4] border border-softgray px-3 py-1.5 text-[11px] font-bold dark:bg-[#0B2529] dark:border-[#1E4D54]"><MapPin size={12} className="text-[#168B78]"/>{x.lbl}</a>:null
+          })}
         </div>
 
-                {!!route.steps?.length&&<div className="rounded-2xl bg-[#F7F8F4] p-3 dark:bg-[#0B2529]">
-          <div className="mb-3 flex items-center justify-between gap-2"><p className="text-[11px] font-bold text-slate-600 dark:text-slate-300">خريطة مشوارك</p><span className="text-[10px] text-slate-500">من {route.from} إلى {route.to}</span></div>
-          <div className="overflow-x-auto pb-2" dir="rtl"><div className="flex min-w-max items-center gap-0 px-1">
-            {route.steps.map((step,idx)=>{
-              const style=LINE_STYLE[step.line]||LINE_STYLE.line1
-              const interchange=route.interchanges.some(ic=>ic.station===step.station)
-              const edge=idx===0||idx===route.steps.length-1
-              const lineColor=step.line==='line1'?'#2563EB':step.line==='line2'?'#DC2626':step.line==='line3'?'#168B78':'#D97706'
-              return <div key={`${step.station}_${idx}`} className="flex items-center">
-                {idx>0&&<span className="h-1 w-5 sm:w-8" style={{backgroundColor:lineColor}}/>}
-                <div className={'flex min-h-[62px] min-w-[88px] flex-col items-center justify-center rounded-xl border px-2 py-2 text-center '+(interchange?'border-amber-400 bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100':edge?'border-[#168B78]/40 bg-white text-[#123F46] dark:bg-[#103238] dark:text-white':'border-[#E9EEE9] bg-white/80 text-slate-600 dark:border-[#1E4D54] dark:bg-[#103238] dark:text-slate-300')}>
-                  <span className={'mb-1 h-2.5 w-2.5 rounded-full '+style.dot}/><span className="max-w-[100px] text-[10px] font-bold leading-4">{step.station}</span><span className="mt-0.5 text-[9px] text-slate-400">{idx===0?'ركوب':idx===route.steps.length-1?'نزول':interchange?'تبديل':style.label}</span>
+        {!!route.steps?.length&&<div className="rounded-2xl bg-[#F7F8F4] p-3.5 dark:bg-[#0B2529]">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-xs font-extrabold text-[#123F46] dark:text-white">مسار الرحلة البصري</p>
+            {route.steps.length>7&&<button onClick={()=>setShowAllSteps(v=>!v)} className="inline-flex items-center gap-1 text-[11px] font-bold text-[#168B78]">
+              {showAllSteps?<>طي المحطات<ChevronUp size={13}/></>:<>عرض كل المحطات ({route.steps.length})<ChevronDown size={13}/></>}
+            </button>}
+          </div>
+          <div className="space-y-0 pr-1">
+            {timelineSteps.map((s,idx)=>{
+              const st=LINE_STYLE[s.line]||LINE_STYLE.line1
+              const isFirst=s.station===route.from&&idx===0
+              const isLast=s.station===route.to&&idx===timelineSteps.length-1
+              const isXfer=route.interchanges.some(ic=>ic.station===s.station)
+              const hasNext=idx<timelineSteps.length-1
+              const hiddenBetween=!showAllSteps&&route.steps.length>7&&hasNext
+              return <div key={`${s.station}_${idx}`} className="flex items-stretch gap-3">
+                <div className="flex flex-col items-center w-5 shrink-0">
+                  <span className={'mt-1.5 h-3.5 w-3.5 rounded-full shrink-0 border-2 border-white dark:border-[#0B2529] '+(isFirst?'animate-pulse ring-4 ring-[#168B78]/25 ':isXfer?'ring-4 ring-amber-400/30 ':'')+st.dot}/>
+                  {hasNext&&<span className="w-0.5 flex-1 my-0.5 rounded-full" style={{backgroundColor:st.color,minHeight:hiddenBetween?'22px':'16px',opacity:hiddenBetween?0.55:0.9}}/>}
+                </div>
+                <div className="flex-1 pb-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p className={'text-xs '+(isFirst||isLast||isXfer?'font-extrabold text-[#123F46] dark:text-white':'font-medium text-slate-700 dark:text-slate-300')}>{s.station}</p>
+                    {hiddenBetween&&<p className="text-[10px] text-slate-400 mt-0.5">اضغط «عرض كل المحطات» لمتابعة المحطات البينية</p>}
+                  </div>
+                  <span className={'rounded-lg px-2 py-0.5 text-[10px] font-bold shrink-0 '+(isXfer?'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200':st.badge)}>
+                    {isFirst?'ركوب':isLast?'نزول':isXfer?'تبديل':st.label}
+                  </span>
                 </div>
               </div>
             })}
-          </div></div>
-          <p className="mt-1 text-[10px] text-slate-500">اسحب يمين وشمال لمشاهدة كل محطات الرحلة. محطات التبديل مميزة باللون الذهبي.</p>
+          </div>
         </div>}
-
-        <div className="relative space-y-2 pt-3 border-t border-slate-200 dark:border-[#1E4D54] max-h-80 overflow-y-auto pr-2">
-          {route.steps.map((s,idx)=>{
-            const st=LINE_STYLE[s.line]||LINE_STYLE.line1
-            const isEdge=idx===0||idx===route.steps.length-1
-            const isXfer=route.interchanges.some(ic=>ic.station===s.station)
-            return <div key={idx} className="flex items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2.5">
-                <span className={'h-3 w-3 rounded-full shrink-0 '+(isEdge?'ring-4 ring-emerald/25 ':'')+st.dot}/>
-                <span className={isEdge||isXfer?'font-bold':'font-medium'}>{idx+1}. {s.station}</span>
-              </div>
-              <span className={'rounded-lg px-2 py-0.5 text-[10px] font-bold '+st.badge}>{isXfer?'تبديل':st.label}</span>
-            </div>
-          })}
-        </div>
       </div>}
 
       {!!saved.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2">
         <p className="text-xs font-bold">مشاويرك المحفوظة:</p>
-        {saved.map(t=><div key={t.id} onClick={()=>{setFromSt(t.from);setToSt(t.to)}} className="flex justify-between items-center rounded-2xl bg-[#F7F8F4] p-3 text-xs cursor-pointer dark:bg-[#0B2529]">
+        {saved.map(t=><div key={t.id} onClick={()=>{haptic(8);setFromSt(t.from);setToSt(t.to)}} className="flex justify-between items-center rounded-2xl bg-[#F7F8F4] p-3 text-xs cursor-pointer dark:bg-[#0B2529] active:scale-[0.99] transition-transform">
           <span className="font-semibold">{t.from} ← {t.to} ({t.fare} ج · {t.count} محطة)</span>
           <button onClick={e=>{e.stopPropagation();const nx=saved.filter(x=>x.id!==t.id);setSaved(nx);localStorage.setItem('rfq_metro_saved',JSON.stringify(nx))}} className="text-slate-400 hover:text-red-600"><Trash2 size={14}/></button>
         </div>)}
@@ -165,7 +170,10 @@ export default function Transit(){
 
     {sub==='lrt'&&<div className="space-y-3">
       {LRT_AND_MONORAIL.map(n=><div key={n.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5 text-xs">
-        <h3 className="font-bold text-sm">{n.name}</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-bold text-sm">{n.name}</h3>
+          <span className="rounded-full bg-[#E5F2EE] px-2.5 py-0.5 text-[10px] font-bold text-[#123F46] dark:bg-[#168B78]/20 dark:text-[#BDE5D9]">{n.stations.length} محطة</span>
+        </div>
         <p className="text-[#168B78] font-bold">{n.fares}</p>
         <div className="flex flex-wrap gap-1.5">{n.stations.map((s,i)=><a key={i} href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#F7F8F4] border border-slate-200 px-2.5 py-1.5 font-semibold dark:bg-[#0B2529] dark:border-[#1E4D54]"><MapPin size={12} className="text-[#168B78]"/>{s.name}</a>)}</div>
       </div>)}

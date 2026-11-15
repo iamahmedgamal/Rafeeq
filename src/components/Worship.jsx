@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight } from 'lucide-react'
-import { ADHKAR, RECITERS, SURAHS, WORSHIP_META } from '../data/worship'
+import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Compass, Radio, Sparkles, CheckCircle2, Circle } from 'lucide-react'
+import { ADHKAR, ADHKAR_CATS, RECITERS, SURAHS, WORSHIP_META } from '../data/worship'
 import {
   clearMushafCache,
   countCachedMushafPages,
@@ -8,6 +8,9 @@ import {
   fetchAndCacheMushafPage,
   JUZ_START_PAGES
 } from '../utils/mushafCache'
+import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer } from '../utils/worshipHelpers'
+import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { haptic } from '../utils/haptics'
 
 const ls = {
   get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch { return null } },
@@ -29,6 +32,7 @@ export default function Worship() {
   const [searchQ, setSearchQ] = useState('')
   const [jumpInput, setJumpInput] = useState('')
   const [juzPick, setJuzPick] = useState(1)
+  const [showTools, setShowTools] = useState(false)
 
   const [cachedCount, setCachedCount] = useState(0)
   const [dlState, setDlState] = useState({ busy: false, done: 0, total: 0, failed: 0 })
@@ -41,9 +45,22 @@ export default function Worship() {
   const [city, setCity] = useState(() => ls.get('rafeeq_prayer_city') || 'Cairo')
   const [prayers, setPrayers] = useState(() => ls.get('rafeeq_prayer_times') || null)
   const [loadingPrayers, setLoadingPrayers] = useState(false)
+  const [prayerLog, setPrayerLog] = useState(() => ls.get('rfq_prayer_log') || {})
 
+  // Qibla compass state
+  const [qibla, setQibla] = useState(() => calcQiblaAngle(30.0444, 31.2357))
+  const [heading, setHeading] = useState(null)
+
+  // Adhkar & Tasbeeh state
+  const [dhikrCat, setDhikrCat] = useState(ADHKAR_CATS[0])
+  const [dhikrQ, setDhikrQ] = useState('')
   const [dhikrCounts, setDhikrCounts] = useState({})
+  const [tasbeeh, setTasbeeh] = useState(() => ls.get('rfq_tasbeeh_count') || 0)
+  const [tasbeehTarget, setTasbeehTarget] = useState(33)
+
+  // Radio state
   const [radioOn, setRadioOn] = useState(false)
+  const [radioErr, setRadioErr] = useState('')
   const radioRef = useRef(null)
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
@@ -118,10 +135,7 @@ export default function Worship() {
     }
   }, [page, readingOpen, pageRetry])
 
-  const openPageFullScreen = pNum => {
-    setPage(pNum)
-    setReadingOpen(true)
-  }
+  const openPageFullScreen = pNum => { setPage(pNum); setReadingOpen(true) }
 
   const toggleBookmark = pNum => {
     const exists = bookmarks.includes(pNum)
@@ -142,11 +156,7 @@ export default function Worship() {
 
   const toggleSurahAudio = () => {
     const sNum = pageMeta?.surahNum || lastSurah?.num || 1
-    if (playingAudio) {
-      quranAudioRef.current?.pause()
-      setPlayingAudio(false)
-      return
-    }
+    if (playingAudio) { quranAudioRef.current?.pause(); setPlayingAudio(false); return }
     if (quranAudioRef.current) {
       quranAudioRef.current.src = `${WORSHIP_META.audioCdn}/${reciter}/${sNum}.mp3`
       quranAudioRef.current.play().then(() => setPlayingAudio(true)).catch(() => setPlayingAudio(false))
@@ -169,21 +179,98 @@ export default function Worship() {
           }
           setPrayers(payload)
           ls.set('rafeeq_prayer_times', payload)
+          scheduleWorshipNotifications(payload.timings).catch(() => {})
         }
       })
       .catch(() => {})
       .finally(() => setLoadingPrayers(false))
   }, [sub, city])
 
+  // Qibla sensor & geolocation when in prayers tab
+  useEffect(() => {
+    if (sub !== 'prayers') return
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        pos => setQibla(calcQiblaAngle(pos.coords.latitude, pos.coords.longitude)),
+        () => {},
+        { timeout: 5000 }
+      )
+    }
+    const onOrient = e => {
+      const h = typeof e.webkitCompassHeading === 'number'
+        ? e.webkitCompassHeading
+        : (typeof e.alpha === 'number' ? (360 - e.alpha) % 360 : null)
+      if (h !== null && !Number.isNaN(h)) setHeading(Math.round(h))
+    }
+    window.addEventListener('deviceorientationabsolute', onOrient, true)
+    window.addEventListener('deviceorientation', onOrient, true)
+    return () => {
+      window.removeEventListener('deviceorientationabsolute', onOrient, true)
+      window.removeEventListener('deviceorientation', onOrient, true)
+    }
+  }, [sub])
+
   const toggleRadio = () => {
     if (!radioRef.current) return
-    if (radioOn) { radioRef.current.pause(); setRadioOn(false) }
-    else { radioRef.current.play().then(() => setRadioOn(true)).catch(() => setRadioOn(false)) }
+    setRadioErr('')
+    haptic(10)
+    if (radioOn) {
+      radioRef.current.pause()
+      setRadioOn(false)
+      return
+    }
+    radioRef.current.play()
+      .then(() => {
+        setRadioOn(true)
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: 'إذاعة القرآن الكريم — القاهرة',
+              artist: 'بث مباشر · تطبيق رفيق',
+              artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
+            })
+            navigator.mediaSession.setActionHandler('play', () => radioRef.current?.play().then(() => setRadioOn(true)).catch(() => {}))
+            navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false) })
+          } catch {}
+        }
+      })
+      .catch(() => {
+        setRadioOn(false)
+        setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت.')
+      })
   }
+
+  const todayKey = formatDateKey()
+  const todayPrayers = prayerLog[todayKey] || {}
+  const togglePrayerDone = k => {
+    haptic(8)
+    const nextDay = { ...todayPrayers, [k]: !todayPrayers[k] }
+    const next = { ...prayerLog, [todayKey]: nextDay }
+    setPrayerLog(next)
+    ls.set('rfq_prayer_log', next)
+  }
+
+  const now = new Date()
+  const cal = getMonthPrayerCalendar(prayerLog, now.getFullYear(), now.getMonth())
+  const fasting = getFastingReminder(prayers?.hijri, now)
+  const nextPrayer = getNextPrayer(prayers?.timings, now)
 
   const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
   const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
+  const fardNames = [['Fajr', 'الفجر'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
   const isBookmarked = bookmarks.includes(page)
+
+  const filteredAdhkar = ADHKAR.filter(a => {
+    if (dhikrQ.trim()) return a.text.includes(dhikrQ.trim()) || (a.ref || '').includes(dhikrQ.trim()) || a.cat.includes(dhikrQ.trim())
+    return a.cat === dhikrCat
+  })
+
+  const bumpTasbeeh = () => {
+    haptic(10)
+    const next = tasbeeh + 1
+    setTasbeeh(next)
+    ls.set('rfq_tasbeeh_count', next)
+  }
 
   if (readingOpen) {
     return (
@@ -248,18 +335,18 @@ export default function Worship() {
     )
   }
 
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
-        <div className="flex gap-1.5">
-          {[['quran', 'المصحف'], ['prayers', 'المواقيت'], ['adhkar', 'الأذكار']].map(([k, l]) => (
-            <button key={k} onClick={() => setSub(k)} className={'rounded-2xl px-3.5 py-2 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>{l}</button>
+      <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-[#103238]">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          {[['quran', 'المصحف'], ['prayers', 'الصلاة والقبلة'], ['adhkar', 'الأذكار والمسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
+            <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rounded-2xl px-3 py-2.5 text-xs font-bold transition-all ' + (sub === k ? 'bg-[#168B78] text-white shadow-sm' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-200')}>
+              {l}
+            </button>
           ))}
         </div>
-        <button onClick={toggleRadio} className={'inline-flex items-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-bold ' + (radioOn ? 'bg-amber-600 text-white' : 'bg-slate-100 dark:bg-slate-700')}>
-          {radioOn ? <Volume2 size={15} /> : <VolumeX size={15} />} إذاعة القرآن
-        </button>
-        <audio ref={radioRef} src={WORSHIP_META.radioUrl} />
+        <audio ref={radioRef} src={WORSHIP_META.radioStream} preload="none" />
       </div>
 
       {sub === 'quran' && (
@@ -270,18 +357,21 @@ export default function Worship() {
                 <p className="text-xs text-slate-500">استكمال القراءة</p>
                 <p className="text-sm font-bold">{lastSurah?.name || 'الفاتحة'} · صفحة {lastPage}</p>
               </div>
-              <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">متابعة القراءة</button>
+              <div className="flex gap-2">
+                <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
+                <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">متابعة القراءة</button>
+              </div>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-[#1E4D54]">
+            {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-[#1E4D54]">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
                 {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
               </select>
               <input value={jumpInput} onChange={e => setJumpInput(e.target.value)} type="number" min="1" max="604" placeholder="صفحة 1-604" className="w-24 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
               <button onClick={() => { const n = Number(jumpInput); if (n >= 1 && n <= 604) { setJumpInput(''); openPageFullScreen(n) } }} className="rounded-xl bg-navy px-3 py-2 text-xs font-bold text-white">فتح</button>
-            </div>
+            </div>}
           </div>
 
-          <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+          {showTools && <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-bold">التحميل للقراءة بدون إنترنت</span>
               <span className="text-[11px] font-bold text-emerald">{cachedCount} / 604 صفحة محفوظة</span>
@@ -319,7 +409,7 @@ export default function Worship() {
                 <p className="text-[11px] text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? `(تعذر ${dlState.failed})` : ''}</p>
               </div>
             )}
-          </div>
+          </div>}
 
           {!!bookmarks.length && (
             <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-3 shadow-sm dark:bg-[#103238]">
@@ -348,41 +438,135 @@ export default function Worship() {
       )}
 
       {sub === 'prayers' && (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
-            <select value={city} onChange={e => setCity(e.target.value)} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
-              {[['Cairo', 'القاهرة'], ['Giza', 'الجيزة'], ['Alexandria', 'الإسكندرية'], ['Mansoura', 'المنصورة'], ['Aswan', 'أسوان']].map(([v, l]) => (
-                <option key={v} value={v}>{l}</option>
-              ))}
-            </select>
+        <div className="space-y-3">
+          {fasting && (
+            <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
+              <p className="flex items-center gap-1.5 font-extrabold text-amber-900 dark:text-amber-200"><Sparkles size={15} />{fasting.title}</p>
+              <p className="mt-1 text-amber-800 dark:text-amber-300">{fasting.detail}</p>
+            </div>
+          )}
+
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <div>
+                <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
+                {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-[#168B78]">الصلاة القادمة: {nextPrayer.label} ({nextPrayer.time})</p>}
+              </div>
+              <select value={city} onChange={e => setCity(e.target.value)} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                {[['Cairo', 'القاهرة'], ['Giza', 'الجيزة'], ['Alexandria', 'الإسكندرية'], ['Mansoura', 'المنصورة'], ['Aswan', 'أسوان']].map(([v, l]) => (
+                  <option key={v} value={v}>{l}</option>
+                ))}
+              </select>
+            </div>
+            {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
+            {prayers && (
+              <div className="space-y-2">
+                {prayers.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayers.hijri} · {prayers.date}</p>}
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {prayerNames.map(([k, label]) => (
+                    <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.key === k ? 'border border-[#168B78]/40 bg-[#E5F2EE] dark:bg-[#168B78]/20' : 'bg-cream dark:bg-[#0B2529]')}>
+                      <span className="font-bold">{label}</span>
+                      <span className="font-bold text-[#168B78] dark:text-emerald" dir="ltr">{prayers.timings[k]}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-          {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
-          {prayers && (
-            <div className="space-y-2">
-              {prayers.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayers.hijri} · {prayers.date}</p>}
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {prayerNames.map(([k, label]) => (
-                  <div key={k} className="flex items-center justify-between rounded-2xl bg-cream px-3 py-2.5 text-xs dark:bg-[#0B2529]">
-                    <span className="font-bold">{label}</span>
-                    <span className="font-bold text-[#168B78] dark:text-emerald" dir="ltr">{prayers.timings[k]}</span>
+
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold text-sm">متابعة صلوات اليوم</h3>
+              <span className="rounded-full bg-[#E5F2EE] px-2.5 py-0.5 text-[11px] font-bold text-[#123F46] dark:bg-[#168B78]/20 dark:text-[#BDE5D9]">
+                {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
+              </span>
+            </div>
+            <div className="grid grid-cols-5 gap-1.5">
+              {fardNames.map(([k, label]) => {
+                const done = !!todayPrayers[k]
+                return (
+                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border p-2 text-[11px] font-bold transition-all active:scale-95 ' + (done ? 'border-[#168B78] bg-[#168B78] text-white' : 'border-softgray bg-cream text-slate-600 dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-slate-300')}>
+                    {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
+                    <span>{label}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div>
+              <p className="mb-2 text-[11px] font-bold text-slate-500">سجل الشهر الحالي</p>
+              <div className="grid grid-cols-7 gap-1 text-center text-[10px]">
+                {Array.from({ length: cal.startWeekday }).map((_, i) => <span key={'e' + i} />)}
+                {cal.cells.map(c => (
+                  <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-[#168B78] text-white' : c.done > 0 ? 'bg-[#BDE5D9] text-[#123F46] dark:bg-[#168B78]/35 dark:text-[#BDE5D9]' : 'bg-cream text-slate-400 dark:bg-[#0B2529]')}>
+                    {c.day}
                   </div>
                 ))}
               </div>
             </div>
-          )}
+          </div>
+
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="flex items-center gap-1.5 font-bold text-sm"><Compass size={17} className="text-[#168B78]" />بوصلة القبلة</h3>
+              <p className="text-xs font-bold text-[#168B78]" dir="ltr">{qibla.degrees}° ({qibla.dirLabel})</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                {heading !== null ? `اتجاه الموبايل الحالي: ${heading}° — وجّه السهم للأعلى` : 'وجّه الهاتف أفقياً؛ لو جهازك لا يدعم البوصلة اعتمد على الزاوية بالدرجات.'}
+              </p>
+            </div>
+            <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-full border-2 border-[#168B78]/30 bg-cream dark:bg-[#0B2529]">
+              <div className="transition-transform duration-200" style={{ transform: `rotate(${heading !== null ? (qibla.degrees - heading) : qibla.degrees}deg)` }}>
+                <div className="mx-auto h-7 w-1 rounded-full bg-[#168B78]" />
+                <div className="mx-auto -mt-1 h-2.5 w-2.5 rounded-full bg-[#F4B942]" />
+              </div>
+              <span className="absolute bottom-1 text-[9px] font-bold text-slate-400">الكعبة</span>
+            </div>
+          </div>
         </div>
       )}
 
       {sub === 'adhkar' && (
         <div className="space-y-3">
-          {ADHKAR.map(item => {
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs text-slate-500">المسبحة الإلكترونية</p>
+              <p className="text-lg font-extrabold text-[#168B78]">{tasbeeh} <span className="text-xs font-semibold text-slate-400">/ هدف {tasbeehTarget}</span></p>
+            </div>
+            <div className="flex items-center gap-2">
+              <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                <option value={33}>33</option>
+                <option value={100}>100</option>
+                <option value={1000}>1000</option>
+              </select>
+              <button onClick={bumpTasbeeh} className="rounded-2xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white active:scale-95 transition-transform">سبّح</button>
+              <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-2 text-slate-500 dark:bg-slate-700" aria-label="تصفير"><RotateCcw size={14} /></button>
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238] space-y-2.5">
+            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <Search size={15} className="text-slate-400" />
+              <input value={dhikrQ} onChange={e => setDhikrQ(e.target.value)} placeholder="ابحث في الأذكار أو الاستخارة أو السفر..." className="w-full bg-transparent text-xs outline-none" />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {ADHKAR_CATS.map(c => (
+                <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'rounded-full px-3 py-1 text-[11px] font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-cream text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredAdhkar.map(item => {
             const rem = dhikrCounts[item.id] ?? item.count
             return (
               <div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
-                <p className="mb-2 text-sm leading-7">{item.text}</p>
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                  <span className="font-bold text-[#168B78]">{item.cat}</span>
+                  <span>{item.ref}</span>
+                </div>
+                <p className="mb-3 text-sm leading-8">{item.text}</p>
                 <div className="flex items-center justify-between">
-                  <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) }))} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white ' + (rem === 0 ? 'bg-slate-400' : 'bg-[#168B78]')}>
+                  <button onClick={() => { haptic(8); setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) })) }} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-all active:scale-95 ' + (rem === 0 ? 'bg-slate-400' : 'bg-[#168B78]')}>
                     {rem === 0 ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `متبقي ${rem}`}
                   </button>
                   <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: item.count }))} className="text-slate-400" aria-label="إعادة"><RotateCcw size={14} /></button>
@@ -390,6 +574,22 @@ export default function Worship() {
               </div>
             )
           })}
+        </div>
+      )}
+
+      {sub === 'radio' && (
+        <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] space-y-4 text-center">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#E5F2EE] text-[#168B78] dark:bg-[#168B78]/20">
+            <Radio size={28} className={radioOn ? 'animate-pulse' : ''} />
+          </div>
+          <div>
+            <h3 className="text-base font-extrabold">إذاعة القرآن الكريم من القاهرة</h3>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
+          </div>
+          <button onClick={toggleRadio} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-[#168B78]')}>
+            {radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
+          </button>
+          {radioErr && <p className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}
     </div>

@@ -11,6 +11,7 @@ import AdminHealth from './AdminHealth'
 import AdminPromos from './AdminPromos'
 import AdminRadar from './AdminRadar'
 import AdminTransit from './AdminTransit'
+import AdminCharts from './AdminCharts'
 import {audit} from './audit'
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
@@ -37,9 +38,9 @@ set({user:u,role,perms,loading:false})}),[])
 return s}
 const col=n=>collection(db,n)
 const cnt=async q=>{try{return (await getCountFromServer(q)).data().count}catch{return 0}}
-const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm'
+const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm dark:border-[#1E4D54] dark:bg-[#0B2529]'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
-const card='rounded-2xl bg-white p-4 shadow-sm'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
 const empty={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)
@@ -53,9 +54,9 @@ const exportCsv=(filename,headers,rows)=>{
 export default function Admin(){
 const s=useAuthRole(),{user,role,loading}=s
 const [tab,setTab]=useState('home'),[msg,setMsg]=useState('')
-const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
+const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
 const [f,setF]=useState(empty),[eid,setEid]=useState(null)
-const [m,setM]=useState({to:'',title:'',body:'',push:true}),[a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState('')
+const [m,setM]=useState({to:'',title:'',body:'',push:true}),[a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(false),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
 const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
 const [tFilter,setTFilter]=useState('all'),[tSearch,setTSearch]=useState(''),[replyDraft,setReplyDraft]=useState({})
 const [cSearch,setCSearch]=useState('')
@@ -76,12 +77,16 @@ const st={
 }
 const ap=await getDoc(doc(db,'settings','app'))
 const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
-setApk(apkUrl);setNotice(appNotice)
+const apd=ap.exists()?ap.data():{};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026')
 let staff=[]
 if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
 let tokensCount=0
+let users=[],events=[],redemptions=[]
+try{users=(await getDocs(query(col('users'),limit(100)))).docs.map(x=>x.data())}catch{}
+try{events=(await getDocs(query(col('events'),orderBy('ts','desc'),limit(200)))).docs.map(x=>x.data())}catch{}
+try{redemptions=(await getDocs(query(col('promoRedemptions'),limit(100)))).docs.map(x=>x.data())}catch{}
 if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
-setD(prev=>({...prev,st,staff,apk:apkUrl,notice:appNotice,tokensCount}))
+setD(prev=>({...prev,st,staff,users,events,redemptions,apk:apkUrl,notice:appNotice,tokensCount}))
 }catch(e){setMsg('تعذر التحميل: '+e.message)}}
 
 useEffect(()=>{
@@ -104,7 +109,7 @@ useEffect(()=>{
 },[role])
 
 const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ')}catch(e){setMsg('فشل: '+e.message)}}
-const shell=c=><div className="min-h-screen bg-cream p-4 text-navy" dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-4xl">{c}</div></div>
+const shell=c=><div className={(adminDark?'dark ':'')+"min-h-screen bg-cream p-4 text-navy dark:bg-[#0B2529] dark:text-[#E9EEE9]"} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-4xl">{c}</div></div>
 const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
 if(loading)return shell(<p>جاري التحميل...</p>)
 if(!user||!user.email)return shell(<div className="mt-24 text-center"><h1 className="mb-2 text-2xl font-bold">لوحة إدارة رفيق</h1><p className="mb-6 text-sm">للمصرّح لهم فقط</p>
@@ -179,15 +184,26 @@ return shell(<div>
 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
   <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs" dir="ltr">{user.email} · {role}</p></div></div>
   <div className="flex gap-2">
-    <button className={btn+' bg-white shadow-sm'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
+    <button className={btn+' bg-white shadow-sm dark:bg-[#103238]'} onClick={()=>setAdminDark(v=>!v)}>{adminDark?'نهاري':'ليلي'}</button>
+    <button className={btn+' bg-white shadow-sm dark:bg-[#103238]'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
     <button className={btn+' bg-white shadow-sm'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
     <button className={btn+' bg-slate-200'} onClick={()=>signOut(auth)}>{lang==='ar'?'خروج':'Sign out'}</button>
   </div>
 </div>
-<div className="mb-4 flex flex-wrap gap-2">{tabs.map(([k,l])=><button key={k} onClick={()=>setTab(k)} className={btn+(tab===k?' bg-navy text-white':' bg-white shadow-sm')}>{l}</button>)}</div>
+<div className="mb-4 grid grid-cols-1 gap-2 rounded-2xl border border-softgray bg-white p-2.5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] sm:grid-cols-2">
+  {[['التشغيل والدعم',['home','tickets','msgs']],['المحتوى والرادار',['services','prices','radar','transit']],['النمو والاشتراكات',['promos']],['النظام والأمان',['health','staff','set']]].map(([grp,keys])=>{
+    const items=tabs.filter(([k])=>keys.includes(k));
+    if(!items.length)return null;
+    return <div key={grp} className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]">
+      <p className="mb-1.5 px-1 text-[10px] font-bold text-slate-500">{grp}</p>
+      <div className="flex flex-wrap gap-1">{items.map(([k,l])=><button key={k} onClick={()=>setTab(k)} className={'rounded-lg px-2.5 py-1 text-xs font-bold transition '+(tab===k?'bg-[#123F46] text-white dark:bg-[#168B78]':'text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-[#103238]')}>{l}</button>)}</div>
+    </div>
+  })}
+</div>
 {msg&&<p className="mb-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold shadow-sm">{msg}</p>}
 
 {tab==='home'&&<div className="space-y-4">
+  <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions}/>
   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
     {stat(d.onlineCount,'متصلين الآن (آخر 3 دقائق)')}
     {stat(openCount,'تذكرة غير مقروءة / مفتوحة')}
@@ -236,7 +252,18 @@ return shell(<div>
 <button className="text-sm text-red-600" onClick={()=>run(async()=>{await deleteDoc(doc(db,'admins',x.email));audit('حذف مشرف',x.email);await loadStatic()})}>حذف</button></div>)}</div>}
 
 {tab==='set'&&can(s,'settings')&&<div className={card+' space-y-3'}>
-<div><h2 className="mb-1 font-bold">رابط تحميل الـ APK</h2><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://..."/></div>
-<div><h2 className="mb-1 font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</h2><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
-<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),notice:notice.trim()},{merge:true}))}>حفظ الإعدادات</button></div>}
+<h2 className="font-bold">إعدادات التطبيق والتحكم عن بُعد (Remote Config)</h2>
+<div><label className="mb-1 block text-xs font-bold">رابط تحميل الـ APK المباشر (GitHub Releases)</label><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
+<div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
+<div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
+<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+  <input className={inp} dir="ltr" value={fbUrl} onChange={e=>setFbUrl(e.target.value)} placeholder="رابط فيسبوك (اختياري)"/>
+  <input className={inp} dir="ltr" value={igUrl} onChange={e=>setIgUrl(e.target.value)} placeholder="رابط إنستجرام (اختياري)"/>
+  <input className={inp} dir="ltr" value={ttUrl} onChange={e=>setTtUrl(e.target.value)} placeholder="رابط تيك توك (اختياري)"/>
+  <input className={inp} dir="ltr" value={ytUrl} onChange={e=>setYtUrl(e.target.value)} placeholder="رابط يوتيوب (اختياري)"/>
+</div>
+<div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 110)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
+<div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
+<label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
+<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026'},{merge:true}))}>حفظ الإعدادات</button></div>}
 </div>)}

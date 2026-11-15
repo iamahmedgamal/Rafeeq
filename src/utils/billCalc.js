@@ -1,0 +1,83 @@
+// تعريفة الكهرباء المنزلية (تطبيق أغسطس 2026) - المصدر: وزارة الكهرباء / المصري اليوم
+export const DEFAULT_ELECTRICITY_SLABS=[
+  {from:0,to:50,rate:0.68,label:'الشريحة 1 (0–50 ك.و.س)'},
+  {from:50,to:100,rate:0.87,label:'الشريحة 2 (51–100 ك.و.س)'},
+  {from:100,to:200,rate:1.00,label:'الشريحة 3 (0–200 ك.و.س)'},
+  {from:200,to:350,rate:1.73,label:'الشريحة 4 (201–350 ك.و.س)'},
+  {from:350,to:650,rate:2.18,label:'الشريحة 5 (351–650 ك.و.س)'},
+  {from:650,to:1000,rate:2.35,label:'الشريحة 6 (0–1000 ك.و.س)'},
+  {from:1000,to:Infinity,rate:2.89,label:'الشريحة 7 (أكثر من 1000 ك.و.س)'}
+]
+
+// تعريفة مياه الشرب المنزلية 2026 - المصدر: الشركة القابضة لمياه الشرب والصرف الصحي
+export const DEFAULT_WATER_SLABS=[
+  {from:0,to:10,rate:2.00,label:'الشريحة 1 (0–10 م³)'},
+  {from:10,to:20,rate:3.00,label:'الشريحة 2 (11–20 م³)'},
+  {from:20,to:30,rate:4.00,label:'الشريحة 3 (21–30 م³)'},
+  {from:30,to:Infinity,rate:4.50,label:'الشريحة 4 (أكثر من 30 م³)'}
+]
+
+export function calcElectricityBill(kwhInput,slabs=DEFAULT_ELECTRICITY_SLABS){
+  const kwh=Math.max(0,Number(kwhInput)||0)
+  if(kwh===0)return{kwh:0,slabIndex:0,slabLabel:slabs[0].label,energyCost:0,customerFee:0,total:0}
+
+  let energyCost=0,slabIndex=0,customerFee=1
+  if(kwh<=100){
+    const s1=Math.min(kwh,50),s2=Math.max(0,kwh-50)
+    energyCost=s1*slabs[0].rate+s2*slabs[1].rate
+    slabIndex=kwh<=50?0:1
+    customerFee=kwh<=50?1:2
+  }else if(kwh<=650){
+    const s3=Math.min(kwh,200)
+    const s4=Math.max(0,Math.min(kwh,350)-200)
+    const s5=Math.max(0,kwh-350)
+    energyCost=s3*slabs[2].rate+s4*slabs[3].rate+s5*slabs[4].rate
+    slabIndex=kwh<=200?2:kwh<=350?3:4
+    customerFee=kwh<=200?6:kwh<=350?11:15
+  }else if(kwh<=1000){
+    energyCost=kwh*slabs[5].rate
+    slabIndex=5
+    customerFee=25
+  }else{
+    energyCost=kwh*slabs[6].rate
+    slabIndex=6
+    customerFee=40
+  }
+
+  return{
+    kwh,
+    slabIndex,
+    slabLabel:slabs[slabIndex]?.label||'',
+    energyCost:Number(energyCost.toFixed(2)),
+    customerFee,
+    total:Number((energyCost+customerFee).toFixed(2))
+  }
+}
+
+export function calcWaterBill(m3Input,withSewage=true,slabs=DEFAULT_WATER_SLABS){
+  const m3=Math.max(0,Number(m3Input)||0)
+  if(m3===0)return{m3:0,slabIndex:0,slabLabel:slabs[0].label,waterCost:0,sewageCost:0,serviceFee:0,total:0}
+
+  let rem=m3,waterCost=0,slabIndex=0
+  for(let i=0;i<slabs.length;i++){
+    const cap=slabs[i].to===Infinity?Infinity:(slabs[i].to-slabs[i].from)
+    const used=Math.min(rem,cap)
+    if(used>0){waterCost+=used*slabs[i].rate;rem-=used;slabIndex=i}
+    if(rem<=0)break
+  }
+
+  // الصرف الصحي ورسوم الاستدامة تقديرية حسب المعلن من القابضة للمياه
+  const sewageCost=withSewage?waterCost*0.80:0
+  const serviceFee=m3<=10?5:m3<=20?10:15
+  const total=waterCost+sewageCost+serviceFee
+
+  return{
+    m3,
+    slabIndex,
+    slabLabel:slabs[slabIndex]?.label||'',
+    waterCost:Number(waterCost.toFixed(2)),
+    sewageCost:Number(sewageCost.toFixed(2)),
+    serviceFee,
+    total:Number(total.toFixed(2))
+  }
+}

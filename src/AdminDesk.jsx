@@ -60,6 +60,7 @@ export default function AdminDesk(){
         </div>
         <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} onClick={()=>setDraft(c)} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px]">{c.slice(0,26)}...</button>)}</div>
         <textarea className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
+        <div className="flex flex-wrap gap-1.5">{CANNED_REPLIES.map((cr,idx)=><button key={idx} onClick={()=>setDraft(cr)} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-200">{cr.slice(0,28)}...</button>)}</div>
         <div className="flex items-center gap-3"><button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-bold text-white" onClick={send}>إرسال الرد</button>{msg&&<span className="text-xs text-red-600">{msg}</span>}</div>
       </div>}
     </div>
