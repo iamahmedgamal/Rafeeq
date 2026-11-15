@@ -1,9 +1,9 @@
-const APP_CACHE = 'rafeeq-v10-app'
+const APP_CACHE = 'rafeeq-v11_1-app'
 const MUSHAF_CACHE = 'rafeeq-mushaf-v10'
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(APP_CACHE).then(c => c.addAll(['/', '/icon.svg', '/brand-lockup.svg', '/manifest.json']))
+    caches.open(APP_CACHE).then(c => c.addAll(['/', '/icon.svg', '/manifest.json']))
   )
   self.skipWaiting()
 })
@@ -22,7 +22,6 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return
   const url = new URL(r.url)
 
-  // Cache-first for Mushaf SVG pages from jsDelivr so downloaded pages work 100% offline
   if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('MushafDatabase-Ligature-Based-SVG')) {
     e.respondWith(
       caches.open(MUSHAF_CACHE).then(async cache => {
@@ -41,8 +40,10 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(r)
       .then(res => {
-        const cp = res.clone()
-        caches.open(APP_CACHE).then(c => c.put(r, cp))
+        if (res && res.ok) {
+          const cp = res.clone()
+          caches.open(APP_CACHE).then(c => c.put(r, cp))
+        }
         return res
       })
       .catch(() => caches.match(r).then(m => m || caches.match('/')))
