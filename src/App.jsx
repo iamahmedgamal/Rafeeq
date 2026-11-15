@@ -22,19 +22,20 @@ import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs} from './utils/inboxFilter'
-import {applyOtaOrStoreUpdate,checkForAppUpdate} from './utils/updater'
+import {APP_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate} from './utils/updater'
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
 import {isNative} from './utils/reminders'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import {useAppLang} from './utils/i18n'
-import {getNotifPrefs,saveNotifPrefs} from './utils/notificationPrefs'
+import {ADHAN_STYLES,MUEZZINS,getNotifPrefs,previewAdhanSound,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
-import {AVATARS,BADGE_DEFS,GENDERS,getTierForPoints,pickDefaultAvatar} from './utils/communityProfile'
+import {APP_THEMES,AVATARS,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial from './components/SectionTutorial'
 import LandingMockups from './components/LandingMockups'
+import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
 const Family=lazy(()=>import('./components/Family'))
 const Community=lazy(()=>import('./components/Community'))
@@ -189,6 +190,20 @@ function Landing({theme="light",setTheme=()=>{}}){
       </div>
     </div>
 
+    <div className="mt-8 rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] space-y-3">
+      <h3 className="text-center text-sm font-extrabold text-[#123F46] dark:text-white">{isEn?'6 Gradient Themes (Pro)':'6 ثيمات ألوان متدرجة في رفيق'}</h3>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {APP_THEMES.map(th=><div key={th.id} className="flex items-center gap-2 rounded-2xl bg-[#F7F8F4] p-2.5 text-xs font-bold dark:bg-[#0B2529]"><span className="h-6 w-6 shrink-0 rounded-full" style={{background:th.preview}}/><span>{th.label}</span></div>)}
+      </div>
+    </div>
+    <div className="mt-6 rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] space-y-2.5">
+      <h3 className="text-sm font-extrabold text-[#123F46] dark:text-white">{isEn?'Frequently Asked Questions':'الأسئلة الشائعة (FAQ)'}</h3>
+      <div className="space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
+        <p><strong>• هل التطبيق مجاني؟</strong> نعم، كل الخدمات الحكومية (29+ مصلحة)، المواصلات، المصحف أوفلاين، الأذكار، والمدارس مجانية بالكامل.</p>
+        <p><strong>• إزاي أفعل باقة رفيق برو؟</strong> من تبويب «حسابي» عبر إدخال كود البرومو، أو بالتواصل معنا في الدعم.</p>
+        <p><strong>• هل مستندات الخزنة بتترفع على الإنترنت؟</strong> لا، كل صور ومستندات الخزنة بتتحفظ محلياً على جهازك فقط.</p>
+      </div>
+    </div>
     <div className="mt-6 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
       <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
         <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>{t('privacyTitle')}</span>
@@ -203,8 +218,8 @@ function Landing({theme="light",setTheme=()=>{}}){
     <div className="mt-8 space-y-3 text-center text-sm">
       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · Designed &amp; Developed by {DEV_NAME}</p>
       <div className="flex flex-wrap justify-center gap-2">
-        <a className="rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
-        <a className="rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
+        <a className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
+        <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
       </div>
       {!!socials.length&&<div className="flex flex-wrap justify-center gap-2 pt-2">
         {socials.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#103238] dark:text-softgray">{label}</a>)}
@@ -437,7 +452,7 @@ function Emergency(){
   return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{EMERGENCY.map(([n,p,d])=><a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]"><div><p className="font-bold text-sm">{n}</p>{d&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-[#168B78] dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>)}</div>
 }
 
-function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",setLang=()=>{}}){
+function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{}}){
   const [pushSt,setPushSt]=useState('')
   const perm='Notification' in window?Notification.permission:'unsupported'
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
@@ -448,13 +463,18 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
   const [cGen,setCGen]=useState('unspecified')
   const [cMsg,setCMsg]=useState('')
   const [cBusy,setCBusy]=useState(false)
-  const [cStats,setCStats]=useState({points:0,badges:[]})
+  const [cStats,setCStats]=useState({points:0,badges:[],customTag:null})
+  const [cUsername,setCUsername]=useState('')
+  const [cColor,setCColor]=useState('')
+  const [profEditOpen,setProfEditOpen]=useState(false)
+  const [testMsg,setTestMsg]=useState('')
+  const [previewPlaying,setPreviewPlaying]=useState(false)
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
-        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCStats({points:d.points||0,badges:d.badges||[]})}
+        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||'');setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null})}
         else{setCName(u.displayName||u.email?.split('@')[0]||'');setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
       }).catch(()=>{})
     }
@@ -464,9 +484,9 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
     setCBusy(true);setCMsg('')
     try{
       const tok=await au.getIdToken()
-      const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,avatarId:cAv,gender:cGen})})
+      const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,gender:cGen,nameColor:cColor})})
       const j=await r.json().catch(()=>({}))
-      setCMsg(r.ok&&j.ok?'تم حفظ اسمك وأفاتارك في المجتمع بنجاح.':(j.error||'تعذر الحفظ'))
+      if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');setProfEditOpen(false)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
   }
   return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238]">
@@ -474,17 +494,36 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
       <h2 className="mb-1 font-bold">حسابك</h2>
       {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
         <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button>
-        <form onSubmit={saveCommunityProf} className="mt-4 space-y-3 rounded-2xl bg-[#F7F8F4] p-3.5 dark:bg-[#0B2529]">
-          <div className="flex items-center gap-2.5">
-            <AvatarSvg avatarId={cAv} isPro={profIsPro} size="sm"/>
-            <div className="flex-1"><div className="flex flex-wrap items-center gap-1"><p className="text-xs font-bold">ملفك في المجتمع</p>{(()=>{const tr=getTierForPoints(cStats.points||0);return <span className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+tr.bg+' '+tr.text}>{tr.label} · {cStats.points||0} ن</span>})()}</div><p className="text-[10px] text-slate-500 dark:text-slate-400">اختر الاسم الظاهر والأفاتار والنوع</p>{!!cStats.badges.length&&<div className="mt-1 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}</div>
+        <div className="mt-4 space-y-3 rounded-2xl bg-[#F7F8F4] p-3.5 dark:bg-[#0B2529]">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <AvatarSvg avatarId={cAv} isPro={profIsPro} size="sm"/>
+              <div>
+                <div className="flex flex-wrap items-center gap-1">
+                  <p className={'text-xs font-bold '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:undefined}>{cName||'ملفك في المجتمع'}</p>
+                  {cUsername&&<span className="text-[10px] text-slate-400" dir="ltr">@{cUsername}</span>}
+                  {(()=>{const tr=getTierForPoints(cStats.points||0);return <span className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+tr.bg+' '+tr.text}>{tr.label} · {cStats.points||0} ن</span>})()}
+                </div>
+                {!!cStats.badges.length&&<div className="mt-1 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
+              </div>
+            </div>
+            <button type="button" onClick={()=>setProfEditOpen(v=>!v)} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-[#168B78] shadow-sm dark:bg-[#103238] dark:text-[#BDE5D9]">{profEditOpen?'إغلاق':'تعديل الملف'}</button>
           </div>
-          <input value={cName} onChange={e=>setCName(e.target.value)} placeholder="الاسم الظاهر للناس" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#103238]"/>
-          <div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(cGen===g.id?'bg-[#123F46] text-white dark:bg-[#168B78]':'bg-white dark:bg-[#103238]')}>{g.label}</button>)}</div>
-          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-8">{AVATARS.map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'ring-2 ring-[#168B78] scale-105':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-[#123F46] px-1 text-[8px] font-bold text-[#F4B942]">PRO</span>}</button>})}</div>
-          <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-[#168B78] py-2 text-xs font-bold text-white">{cBusy?'جاري الحفظ...':'حفظ ملف المجتمع'}</button>
           {cMsg&&<p className="text-[11px] font-bold text-[#168B78] dark:text-[#BDE5D9]">{cMsg}</p>}
-        </form></>
+          {profEditOpen&&<form onSubmit={saveCommunityProf} className="space-y-3 border-t border-softgray pt-3 dark:border-[#1E4D54]">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <input value={cName} onChange={e=>setCName(e.target.value)} placeholder="الاسم الظاهر للناس" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#103238]"/>
+              <input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username (بدون مسافات)" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#103238]"/>
+            </div>
+            <div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(cGen===g.id?'rf-grad-btn':'bg-white dark:bg-[#103238]')}>{g.label}</button>)}</div>
+            {profIsPro&&<div>
+              <p className="mb-1 text-[11px] font-bold">لون الاسم المتوهج (Pro):</p>
+              <div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl px-2.5 py-1 text-[10px] font-bold bg-white dark:bg-[#103238] '+(cColor===nc.hex?'ring-2 ring-[#168B78]':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div>
+            </div>}
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">{AVATARS.filter(a=>!a.vipOnly||a.id===cAv).map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'ring-2 ring-[#168B78] scale-105':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-[#123F46] px-1 text-[8px] font-bold text-[#F4B942]">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+            <button type="submit" disabled={cBusy} className="rf-grad-btn w-full rounded-xl py-2 text-xs font-bold">{cBusy?'جاري الحفظ...':'حفظ ملف المجتمع'}</button>
+          </form>}
+        </div></>
       :<><p className="mb-3 text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز.</p>
         <button disabled={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-white py-3.5 text-base font-extrabold text-[#123F46] shadow-sm ring-1 ring-slate-300 active:scale-[0.98] disabled:opacity-60 dark:bg-[#0B2529] dark:text-white dark:ring-[#1E4D54]">
           <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
@@ -494,7 +533,7 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
       {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
     </div>}
     <div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54] space-y-3">
-      <h2 className="font-bold">إعدادات الإشعارات والأذان</h2>
+      <div className="flex items-center justify-between gap-2"><h2 className="font-bold">إعدادات الإشعارات والأذان</h2><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="rounded-xl bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم كل الأذان</button></div>
       <p className="text-xs text-slate-500 dark:text-slate-400">اختر نوع التنبيه لكل صلاة (صوت أذان، تنبيه صامت، أو إيقاف) وفعل تنبيهات الصيام والأسرة.</p>
       <div className="space-y-1.5">
         {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
@@ -507,6 +546,25 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
             </div>
           </div>
         ))}
+      </div>
+      <div className="grid grid-cols-1 gap-2 pt-1 text-xs sm:grid-cols-2">
+        <div>
+          <p className="mb-1 text-[11px] font-bold">طول صوت الأذان:</p>
+          <div className="flex flex-wrap gap-1">{ADHAN_STYLES.map(st=><button type="button" key={st.id} onClick={()=>updPref({...nprefs,adhanStyle:st.id})} className={'rounded-xl px-2.5 py-1.5 text-[11px] font-bold '+(nprefs.adhanStyle===st.id?'rf-grad-btn':'bg-[#F7F8F4] dark:bg-[#0B2529]')}>{st.label}</button>)}</div>
+        </div>
+        <div>
+          <p className="mb-1 text-[11px] font-bold">صوت المؤذن:</p>
+          <div className="flex gap-1.5">
+            <select value={nprefs.muezzin} onChange={e=>updPref({...nprefs,muezzin:e.target.value})} className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-2 py-1.5 text-[11px] dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              {MUEZZINS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}
+            </select>
+            <button type="button" onClick={()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}else{previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle);setPreviewPlaying(true)}}} className="rounded-xl bg-[#F7F8F4] px-3 py-1.5 text-[11px] font-bold text-[#168B78] dark:bg-[#0B2529]">{previewPlaying?'إيقاف':'استماع'}</button>
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" onClick={async()=>{const r=await scheduleTestNotification();setTestMsg(r.msg)}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold">جرّب إشعار الأذان بعد 5 ثواني</button>
+        {testMsg&&<span className="text-[11px] font-bold text-[#168B78] dark:text-[#BDE5D9]">{testMsg}</span>}
       </div>
       <div className="space-y-2 pt-1 text-xs">
         {[['fasting','تنبيهات الصيام والنوافل (الاثنين والخميس والأيام البيض)'],['family','تذكيرات أدوية وتطعيمات الأسرة'],['general','إشعارات التحديثات والرسائل العامة']].map(([k,lbl])=>(
@@ -526,6 +584,16 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
     </div>
     <h2 className="mb-3 font-bold">{lang==='en'?'Appearance':'شكل التطبيق'}</h2>
     <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
+    <div className="mt-4">
+      <p className="mb-2 text-xs font-bold">ثيمات الألوان ({profIsPro?'مفتوحة لك':'5 ثيمات حصرية لـ Pro'}):</p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {APP_THEMES.map(th=>{const lk=th.proOnly&&!profIsPro;return <button type="button" key={th.id} disabled={lk} onClick={()=>setAppTheme(th.id)} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-[#168B78] ring-2 ring-[#168B78]/40':'border-softgray dark:border-[#1E4D54]')+(lk?' opacity-50':'')}>
+          <span className="h-5 w-5 shrink-0 rounded-full" style={{background:th.preview}}/>
+          <span className="truncate flex-1">{th.label}</span>
+          {th.proOnly&&!profIsPro&&<span className="rounded bg-[#123F46] px-1 text-[8px] text-[#F4B942]">PRO</span>}
+        </button>})}
+      </div>
+    </div>
     {showPush&&!isNative()&&<div className="mt-5">
       <h2 className="mb-2 font-bold">الإشعارات والتذكيرات</h2>
       <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
@@ -535,12 +603,12 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
       {perm==='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700"><Bell size={15} className="text-emerald"/>تحديث ربط الإشعارات</button>}
       {pushSt&&<p className="mt-2 text-xs font-semibold text-emerald">{pushSt}</p>}
     </div>}
-    {onOpenSupport&&<div className="mt-5 border-t border-softgray pt-4 dark:border-[#1E4D54]"><button onClick={onOpenSupport} className="flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-ink dark:bg-[#0B2529] dark:text-softgray"><span className="flex items-center gap-2"><MessageSquare size={16} className="text-[#168B78]"/>تواصل معانا والرسائل</span><span className="text-xs text-[#168B78]">افتح</span></button></div>}
+    {onOpenSupport&&<div className="mt-5 border-t border-softgray pt-4 dark:border-[#1E4D54]"><button onClick={onOpenSupport} className="flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-ink dark:bg-[#0B2529] dark:text-softgray"><span className="flex items-center gap-2"><MessageSquare size={16} className="text-[#168B78]"/>تواصل معانا والرسائل</span><span className="text-xs text-[#168B78]">افتح {unreadSupport>0?`(${unreadSupport})`:''}</span></button></div>}
     <h2 className="mb-1 mt-5 font-bold">شاركنا في الرحلة</h2>
     <p className="mb-3 text-sm leading-7 text-slate-500 dark:text-slate-400">رفيق اتعمل عشان يوفّر عليك وقت ومشاوير. لو فادك وحبّيت تكون جزء من استمراره، أي دعم بسيط بيفرق معانا قوي، ولو مش قادر فدعوة حلوة ونشره لصحابك كفاية جداً.</p>
     <div className="flex gap-2">
-      <a className="flex-1 rounded-2xl bg-[#168B78] py-3 text-center text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">إنستا باي</a>
-      <a className="flex-1 rounded-2xl bg-slate-100 py-3 text-center text-xs font-bold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
+      <a className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#168B78] py-3 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>إنستا باي</a>
+      <a className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-xs font-bold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
     </div>
     {(()=>{const soc=[['فيسبوك',remoteCfg.fbUrl],['إنستجرام',remoteCfg.igUrl],['تيك توك',remoteCfg.ttUrl],['يوتيوب',remoteCfg.ytUrl]].filter(([,u])=>u);return soc.length?<div className="mt-5 border-t border-softgray pt-4 dark:border-[#1E4D54]"><p className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">تابع رفيق</p><div className="flex flex-wrap gap-2">{soc.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-cream px-3 py-1.5 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-softgray">{l}</a>)}</div></div>:null})()}
   </div>
@@ -673,12 +741,12 @@ function Tour({onClose}){
 }
 
 const HOME_CARDS=[
-  {id:'services',t:'المصالح الحكومية',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
-  {id:'transit',t:'المواصلات',d:'مترو، قطارات، وخطوط المجتمع',I:Train,core:true},
-  {id:'family',t:'الأسرة والأطفال',d:'تطعيمات، أدوية، ومتابعة صحية',I:Baby,core:true},
-  {id:'worship',t:'العبادات والمصحف',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
-  {id:'community',t:'مجتمع رفيق',d:'أسئلة ونقاط وبادجات',I:Users,core:false},
-  {id:'bills',t:'فواتير الكهرباء والمياه',d:'حاسبة الشرائح',I:Zap,core:false},
+  {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
+  {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
+  {id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true},
+  {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
+  {id:'community',t:'اسأل مجرّب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
+  {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
   {id:'vault',t:'الخزنة المحلية',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'المدارس',d:'بوابات ومواقع',I:GraduationCap,core:false},
   {id:'abroad',t:'بالخارج',d:'سفارات وقنصلية',I:Globe,core:false},
@@ -780,6 +848,8 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
 
 function SuperApp({theme,setTheme}){
   const {isPro:appIsPro}=useSubscription()
+  const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
+  useEffect(()=>{document.documentElement.setAttribute('data-theme',appIsPro?appTheme:'classic');try{localStorage.setItem('rfq_app_theme',appTheme)}catch{}},[appTheme,appIsPro])
   const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile','community','bills','inbox']
   const [tab,setTab]=useState('home')
@@ -818,7 +888,7 @@ function SuperApp({theme,setTheme}){
       if(v>=5&&(Date.now()-dis)>30*86400000)setRateOpen(true)
     }catch{}
   },[])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>120)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>APP_BUILD)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{
@@ -881,7 +951,7 @@ function SuperApp({theme,setTheme}){
 
   return <div className="mx-auto max-w-xl px-4 pb-28 pt-6">
     <header className="mb-5 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-3"><Logo/><div><div className="flex items-center gap-1.5"><h1 className="text-xl font-bold leading-tight">رفيق</h1>{appIsPro&&<span className="rounded-full bg-[#123F46] px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942] dark:bg-[#F4B942] dark:text-[#123F46]">رفيق برو</span>}</div><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">معاك في كل خطوة</p></div></div>
+      <div className="flex items-center gap-3"><Logo/><div><div className="flex items-center gap-1.5"><h1 className="text-xl font-bold leading-tight">رفيق</h1>{appIsPro&&<span className="rf-pro-shimmer rounded-full px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942]">رفيق برو</span>}</div><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">معاك في كل خطوة</p></div></div>
       <div className="flex items-center gap-1.5">
         <button onClick={()=>openPortal('inbox')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات والأخبار"><Bell size={17} className="text-emerald"/>{unreadInbox>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#168B78]"/>}</button>
         <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
@@ -934,7 +1004,7 @@ function SuperApp({theme,setTheme}){
       {tab==='emergency'&&<Emergency/>}
       {tab==='inbox'&&<div className="space-y-3"><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]"><h2 className="font-bold text-sm">الإشعارات وآخر الأخبار</h2></div><Inbox msgs={inbox}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
-      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex items-center justify-between gap-2"><div><p className="font-bold text-sm">الرسائل وتذاكر الدعم</p><p className="text-[11px] text-slate-500 dark:text-slate-400">تابع ردود الإدارة أو ابعت استفسار جديد</p></div><button onClick={()=>openPortal('suggest')} className="rounded-xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white">فتح الدعم {unread>0?`(${unread})`:``}</button></div><Inbox msgs={inbox}/></div>}
+      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
 
     <nav className="fixed inset-x-4 bottom-3 mx-auto flex max-w-md justify-around rounded-3xl border border-softgray bg-white/95 p-1.5 shadow-sm backdrop-blur dark:border-[#1E4D54] dark:bg-[#103238]/95">

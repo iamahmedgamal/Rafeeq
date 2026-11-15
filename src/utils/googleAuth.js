@@ -18,7 +18,7 @@ export const googleErrorText=e=>{
   if(/cancel|closed-by-user|popup-closed/i.test(m))return ''
   if(/network/i.test(m))return 'مفيش اتصال بالإنترنت، جرّب تاني.'
   if(/12500|10:|developer|DEVELOPER_ERROR|sha/i.test(m))return 'إعداد الدخول بجوجل في التطبيق لسه ناقص (SHA-1 أو ملف google-services.json). راجع ملف README_GOOGLE_SIGNIN.md.'
-  return 'تعذر تسجيل الدخول بجوجل. جرّب تاني أو استخدم البريد الإلكتروني.'
+  return 'تعذر تسجيل الدخول بجوجل. حاول مرة أخرى.'
 }
 
 export async function signInWithGoogle(){

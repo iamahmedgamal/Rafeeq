@@ -1,7 +1,7 @@
 export const COMMUNITY_ROOMS = [
-  { id: 'services', label: 'المصالح الحكومية', desc: 'اسأل عن الأوراق والخطوات وتجارب المكاتب' },
-  { id: 'transit', label: 'المواصلات والطرق', desc: 'أروح منين لفين، الزحمة، وتحديثات الأجرة' },
-  { id: 'family', label: 'الأسرة والأطفال', desc: 'تجارب أولياء الأمور (ليست بديلاً عن الطبيب)' }
+  { id: 'services', label: 'سألت في المصلحة؟', desc: 'اسأل عن الأوراق والخطوات وتجارب المكاتب' },
+  { id: 'transit', label: 'الشارع والمواصلات', desc: 'أروح منين لفين، الزحمة، وتحديثات الأجرة' },
+  { id: 'family', label: 'الأهالي والتربية', desc: 'تجارب أولياء الأمور (ليست بديلاً عن الطبيب)' }
 ]
 
 export const POST_TAGS = [
@@ -11,7 +11,33 @@ export const POST_TAGS = [
   { id: 'fee_update', label: 'تحديث رسوم', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' }
 ]
 
-// 16 unified vector-style avatars: 12 cute animals/characters (zero pigs) + 4 exclusive Pro avatars
+export const APP_THEMES = [
+  { id: 'classic', label: 'رفيق الكلاسيكي', preview: 'linear-gradient(135deg, #123F46, #168B78)', proOnly: false },
+  { id: 'royal_gold', label: 'ذهبي ملكي', preview: 'linear-gradient(135deg, #123F46, #B45309, #F4B942)', proOnly: true },
+  { id: 'emerald_night', label: 'زمردي مشرق', preview: 'linear-gradient(135deg, #064E3B, #10B981)', proOnly: true },
+  { id: 'midnight_indigo', label: 'نيلي عصري', preview: 'linear-gradient(135deg, #1E3A8A, #0284C7)', proOnly: true },
+  { id: 'burgundy_velvet', label: 'عنابي فاخر', preview: 'linear-gradient(135deg, #4C0519, #E11D48)', proOnly: true },
+  { id: 'royal_violet', label: 'بنفسجي ملكي', preview: 'linear-gradient(135deg, #3B0764, #7C3AED)', proOnly: true }
+]
+
+export const PRO_NAME_COLORS = [
+  { id: 'default', label: 'افتراضي', hex: '' },
+  { id: 'gold', label: 'ذهبي متوهج', hex: '#D97706' },
+  { id: 'emerald', label: 'زمردي مشع', hex: '#10B981' },
+  { id: 'sky', label: 'أزرق سماوي', hex: '#0EA5E9' },
+  { id: 'rose', label: 'وردي متوهج', hex: '#F43F5E' },
+  { id: 'violet', label: 'بنفسجي نيون', hex: '#8B5CF6' }
+]
+
+export const STAFF_TAG_SUGGESTIONS = [
+  { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' },
+  { label: 'مؤسس رفيق', bg: '#7C2D12', text: '#FDE68A' },
+  { label: 'مشرف المجتمع', bg: '#1E3A8A', text: '#BAE6FD' },
+  { label: 'خبير معتمد', bg: '#065F46', text: '#A7F3D0' },
+  { label: 'VIP داعم', bg: '#4C1D95', text: '#DDD6FE' }
+]
+
+// 26 unified vector avatars: 12 free cute animals + 8 animated Pro + 6 hidden Admin-only VIP
 export const AVATARS = [
   { id: 'av_1', label: 'قطة لطيفة', gender: 'unspecified', bg: '#E5F2EE', fg: '#123F46', accent: '#168B78', shape: 'cat', proOnly: false },
   { id: 'av_2', label: 'كلب وفي', gender: 'unspecified', bg: '#FEF3C7', fg: '#78350F', accent: '#D97706', shape: 'dog', proOnly: false },
@@ -25,11 +51,22 @@ export const AVATARS = [
   { id: 'av_10', label: 'بطريق ظريف', gender: 'unspecified', bg: '#E0F2FE', fg: '#0C4A6E', accent: '#0284C7', shape: 'penguin', proOnly: false },
   { id: 'av_11', label: 'غزال رشيق', gender: 'female', bg: '#FFE4E6', fg: '#881337', accent: '#F43F5E', shape: 'deer', proOnly: false },
   { id: 'av_12', label: 'دب ودود', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#22C55E', shape: 'bear', proOnly: false },
-  // Pro-exclusive avatars
-  { id: 'av_pro_1', label: 'تاج ذهبي', gender: 'unspecified', bg: '#123F46', fg: '#F4B942', accent: '#BDE5D9', shape: 'crown', proOnly: true },
-  { id: 'av_pro_2', label: 'درع برو', gender: 'male', bg: '#0B2529', fg: '#F4B942', accent: '#168B78', shape: 'shield', proOnly: true },
-  { id: 'av_pro_3', label: 'ماسة برو', gender: 'female', bg: '#1E293B', fg: '#F4B942', accent: '#F472B6', shape: 'gem', proOnly: true },
-  { id: 'av_pro_4', label: 'شعلة سفير', gender: 'unspecified', bg: '#123F46', fg: '#FFFFFF', accent: '#F4B942', shape: 'flame', proOnly: true }
+  // 8 Animated Pro-exclusive avatars
+  { id: 'av_pro_1', label: 'شعلة العنقاء', gender: 'unspecified', bg: '#123F46', fg: '#F4B942', accent: '#F97316', shape: 'flame', anim: 'flame', proOnly: true },
+  { id: 'av_pro_2', label: 'تاج ملكي', gender: 'unspecified', bg: '#0B2529', fg: '#F4B942', accent: '#BDE5D9', shape: 'crown', anim: 'pulse', proOnly: true },
+  { id: 'av_pro_3', label: 'ماسة سماوية', gender: 'female', bg: '#1E293B', fg: '#38BDF8', accent: '#F4B942', shape: 'gem', anim: 'float', proOnly: true },
+  { id: 'av_pro_4', label: 'أسد النور', gender: 'male', bg: '#451A03', fg: '#FDE68A', accent: '#F59E0B', shape: 'lion', anim: 'pulse', proOnly: true },
+  { id: 'av_pro_5', label: 'هلال مضيء', gender: 'unspecified', bg: '#064E3B', fg: '#FDE68A', accent: '#34D399', shape: 'crescent', anim: 'float', proOnly: true },
+  { id: 'av_pro_6', label: 'درع الأسطورة', gender: 'male', bg: '#1E3A8A', fg: '#F4B942', accent: '#38BDF8', shape: 'shield', anim: 'pulse', proOnly: true },
+  { id: 'av_pro_7', label: 'برق ذهبي', gender: 'unspecified', bg: '#3B0764', fg: '#FDE047', accent: '#C084FC', shape: 'bolt', anim: 'flame', proOnly: true },
+  { id: 'av_pro_8', label: 'صقر متوهج', gender: 'male', bg: '#4C0519', fg: '#FDE68A', accent: '#FB7185', shape: 'falcon', anim: 'float', proOnly: true },
+  // 6 Hidden Admin-only VIP avatars (not shown in public picker unless assigned by Admin)
+  { id: 'av_vip_1', label: 'تنين الزمرد (VIP)', gender: 'unspecified', bg: '#022C22', fg: '#34D399', accent: '#F4B942', shape: 'flame', anim: 'flame', proOnly: true, vipOnly: true },
+  { id: 'av_vip_2', label: 'نجم المجرة (VIP)', gender: 'unspecified', bg: '#0F172A', fg: '#E879F9', accent: '#38BDF8', shape: 'star', anim: 'float', proOnly: true, vipOnly: true },
+  { id: 'av_vip_3', label: 'تاج السفير (VIP)', gender: 'unspecified', bg: '#450A0A', fg: '#FDE047', accent: '#FB7185', shape: 'crown', anim: 'flame', proOnly: true, vipOnly: true },
+  { id: 'av_vip_4', label: 'سيف العدالة (VIP)', gender: 'unspecified', bg: '#172554', fg: '#93C5FD', accent: '#F4B942', shape: 'shield', anim: 'pulse', proOnly: true, vipOnly: true },
+  { id: 'av_vip_5', label: 'جوهرة القمر (VIP)', gender: 'unspecified', bg: '#2E1065', fg: '#F0ABFC', accent: '#FDE68A', shape: 'gem', anim: 'float', proOnly: true, vipOnly: true },
+  { id: 'av_vip_6', label: 'شعار رفيق الذهبي (VIP)', gender: 'unspecified', bg: '#123F46', fg: '#F4B942', accent: '#FFFFFF', shape: 'star', anim: 'pulse', proOnly: true, vipOnly: true }
 ]
 
 export const GENDERS = [
@@ -52,10 +89,10 @@ export const BADGE_DEFS = {
   best_answer: { id: 'best_answer', label: 'إجابة معتمدة', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' },
   liked_10: { id: 'liked_10', label: 'محبوب المجتمع', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
   top_expert: { id: 'top_expert', label: 'خبير 200+', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200' },
-  pro_supporter: { id: 'pro_supporter', label: 'رفيق برو', color: 'bg-[#123F46] text-[#F4B942] dark:bg-[#F4B942] dark:text-[#123F46]' }
+  pro_supporter: { id: 'pro_supporter', label: 'رفيق برو', color: 'bg-[#123F46] text-[#F4B942] dark:bg-[#F4B942] dark:text-[#123F46]' },
+  vip_founder: { id: 'vip_founder', label: 'VIP مميز', color: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' }
 }
 
-// Balanced anti-farming point rules
 export const POINTS_RULES = {
   post: 1,
   comment: 1,
@@ -64,8 +101,12 @@ export const POINTS_RULES = {
   bestAnswer: 20
 }
 
+export function normalizeUsername(raw = '') {
+  return String(raw || '').trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '').slice(0, 20)
+}
+
 export function pickDefaultAvatar(uid = '') {
-  const free = AVATARS.filter(a => !a.proOnly)
+  const free = AVATARS.filter(a => !a.proOnly && !a.vipOnly)
   let sum = 0
   for (let i = 0; i < uid.length; i++) sum += uid.charCodeAt(i)
   return free[sum % free.length]
@@ -83,12 +124,12 @@ export function getTierForPoints(points = 0) {
 }
 
 export function computeEarnedBadges(stats = {}) {
-  const out = []
-  if ((stats.postsCount || 0) >= 1) out.push('first_post')
-  if ((stats.commentsCount || 0) >= 5) out.push('helper_5')
-  if ((stats.bestAnswersCount || 0) >= 1) out.push('best_answer')
-  if ((stats.likesReceived || 0) >= 10) out.push('liked_10')
-  if ((stats.points || 0) >= 200) out.push('top_expert')
-  if (stats.isPro) out.push('pro_supporter')
+  const out = Array.isArray(stats.manualBadges) ? [...stats.manualBadges] : []
+  if ((stats.postsCount || 0) >= 1 && !out.includes('first_post')) out.push('first_post')
+  if ((stats.commentsCount || 0) >= 5 && !out.includes('helper_5')) out.push('helper_5')
+  if ((stats.bestAnswersCount || 0) >= 1 && !out.includes('best_answer')) out.push('best_answer')
+  if ((stats.likesReceived || 0) >= 10 && !out.includes('liked_10')) out.push('liked_10')
+  if ((stats.points || 0) >= 200 && !out.includes('top_expert')) out.push('top_expert')
+  if (stats.isPro && !out.includes('pro_supporter')) out.push('pro_supporter')
   return out
 }

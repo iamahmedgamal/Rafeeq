@@ -182,3 +182,59 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-tap:active {
   transform: scale(0.98);
 }
+
+/* V13.3: 6 Cohesive Gradient Themes & Discord/Pro Micro-animations */
+:root, [data-theme="classic"] {
+  --rf-teal: #123F46;
+  --rf-emerald: #168B78;
+  --rf-grad: linear-gradient(135deg, #123F46 0%, #168B78 100%);
+  --rf-accent-soft: rgba(22, 139, 120, 0.14);
+}
+[data-theme="royal_gold"] {
+  --rf-teal: #1B2A38;
+  --rf-emerald: #C88A1E;
+  --rf-grad: linear-gradient(135deg, #123F46 0%, #B45309 65%, #F4B942 100%);
+  --rf-accent-soft: rgba(244, 185, 66, 0.16);
+}
+[data-theme="emerald_night"] {
+  --rf-teal: #064E3B;
+  --rf-emerald: #059669;
+  --rf-grad: linear-gradient(135deg, #064E3B 0%, #10B981 100%);
+  --rf-accent-soft: rgba(16, 185, 129, 0.15);
+}
+[data-theme="midnight_indigo"] {
+  --rf-teal: #1E3A8A;
+  --rf-emerald: #0284C7;
+  --rf-grad: linear-gradient(135deg, #1E3A8A 0%, #0284C7 100%);
+  --rf-accent-soft: rgba(2, 132, 199, 0.15);
+}
+[data-theme="burgundy_velvet"] {
+  --rf-teal: #4C0519;
+  --rf-emerald: #E11D48;
+  --rf-grad: linear-gradient(135deg, #4C0519 0%, #BE123C 65%, #FB7185 100%);
+  --rf-accent-soft: rgba(225, 29, 72, 0.14);
+}
+[data-theme="royal_violet"] {
+  --rf-teal: #3B0764;
+  --rf-emerald: #7C3AED;
+  --rf-grad: linear-gradient(135deg, #3B0764 0%, #7C3AED 100%);
+  --rf-accent-soft: rgba(124, 58, 237, 0.14);
+}
+
+.rf-grad-btn { background: var(--rf-grad) !important; color: #fff !important; }
+.rf-theme-text { color: var(--rf-emerald); }
+@keyframes rf-flame { 0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 4px rgba(244,185,66,.6)); } 50% { transform: scale(1.07) translateY(-1.5px); filter: drop-shadow(0 0 9px rgba(249,115,22,.9)); } }
+@keyframes rf-pulse-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(244,185,66,.55); } 50% { box-shadow: 0 0 0 5px rgba(244,185,66,0); } }
+@keyframes rf-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(3deg); } }
+.rf-av-flame { animation: rf-flame 1.9s ease-in-out infinite; }
+.rf-av-pulse { animation: rf-pulse-ring 2s ease-in-out infinite; }
+.rf-av-float { animation: rf-float 2.6s ease-in-out infinite; }
+.rf-pro-shimmer {
+  background: linear-gradient(110deg, #123F46 15%, #1f5f69 35%, #123F46 55%);
+  background-size: 200% 100%;
+  animation: rf-shimmer 2.8s infinite linear;
+}
+.rf-glow-name {
+  text-shadow: 0 0 8px currentColor;
+  font-weight: 800;
+}

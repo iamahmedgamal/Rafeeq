@@ -69,6 +69,7 @@ export default function Admin(){
   const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
   const [radioOverride,setRadioOverride]=useState('')
   const [schoolImportText,setSchoolImportText]=useState('')
+  const [patchJson,setPatchJson]=useState('')
 
   const loadStatic=async()=>{
     try{
@@ -171,6 +172,20 @@ export default function Admin(){
     }
     setSchoolImportText('')
     setMsg(`تم استيراد ${saved} مدرسة بنجاح إلى دليل المدارس`)
+  })
+
+  const applyJsonPatch=()=>run(async()=>{
+    const parsed=JSON.parse(patchJson.trim())
+    const colName=parsed.collection||'services'
+    const items=Array.isArray(parsed)?parsed:(parsed.items||[parsed])
+    let n=0
+    for(const it of items.slice(0,200)){
+      const docId=it.id||`p_${Date.now()}_${n}`
+      await setDoc(doc(db,colName,docId),{...it,id:docId,updatedAt:today()},{merge:true})
+      n++
+    }
+    setPatchJson('')
+    setMsg(`تم تطبيق ${n} تحديث في ${colName} لحظياً على التطبيق والويبسايت!`)
   })
 
   const customerMap={}
@@ -282,6 +297,13 @@ export default function Admin(){
                 <textarea rows={4} className={inp} dir="ltr" value={schoolImportText} onChange={e=>setSchoolImportText(e.target.value)} placeholder={'[{"name":"مدرسة النيل","gov":"القاهرة","area":"المعادي","type":"لغات","fees":"25000"}]'}/>
               </div>
               <button className={btn+' bg-[#168B78] text-white'} onClick={importSchools}>استيراد المدارس إلى قاعدة البيانات</button>
+            </div>
+
+            <div className={card+' space-y-2.5'}>
+              <h3 className="font-bold">تحديث البيانات المباشر (JSON Patcher — بدون APK جديد)</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">الصق كود JSON لتحديث الخدمات أو الأسعار أو المدارس فوراً على موبايلات كل المستخدمين.</p>
+              <textarea rows={4} className={inp} dir="ltr" value={patchJson} onChange={e=>setPatchJson(e.target.value)} placeholder='{"collection":"services","items":[{"id":"id-card","note":"تحديث فوري"}]}'/>
+              <button className={btn+' bg-[#123F46] text-white dark:bg-[#168B78]'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button>
             </div>
           </div>}
         </ErrorBoundary>

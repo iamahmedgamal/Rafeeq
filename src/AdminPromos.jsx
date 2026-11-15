@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { collection, doc, getDocs, limit, orderBy, query, updateDoc } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, updateDoc } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 
@@ -14,9 +14,30 @@ function randCode(prefix = 'RFQ') {
   return out
 }
 
+export function exportPromoCodesCsv(codes = []) {
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`
+  const headers = ['Code', 'Package', 'DurationDays', 'MaxUses', 'UsedCount', 'ExpiresAt', 'Status']
+  const rows = codes.map(c => [
+    c.code,
+    c.packageName || 'Rafeeq Pro',
+    c.durationDays || 30,
+    c.maxUses || 1,
+    c.usedCount || 0,
+    c.expiresAt || '',
+    c.revoked ? 'revoked' : c.paused ? 'paused' : 'active'
+  ])
+  const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+  a.download = `rafeeq-promos-${new Date().toISOString().slice(0, 10)}.csv`
+  a.click()
+}
+
 export default function AdminPromos() {
   const [codes, setCodes] = useState([])
   const [redemptions, setRedemptions] = useState([])
+  const [payReqs, setPayReqs] = useState([])
+  const [reqFilter, setReqFilter] = useState('pending')
   const [pkg, setPkg] = useState('Rafeeq Pro')
   const [days, setDays] = useState(30)
   const [maxUses, setMaxUses] = useState(1)
@@ -26,20 +47,128 @@ export default function AdminPromos() {
   const [extendUid, setExtendUid] = useState('')
   const [extendDays, setExtendDays] = useState(30)
   const [searchQ, setSearchQ] = useState('')
+  const [pricing, setPricing] = useState({
+    showPlans: false,
+    monthlyEgp: 49,
+    quarterlyEgp: 129,
+    yearlyEgp: 399,
+    monthlyUsd: 1.5,
+    quarterlyUsd: 3.5,
+    yearlyUsd: 9.9,
+    instapayHandle: 'instapay.me/rafeeq',
+    paypalUrl: '',
+    paymentEmails: 'iamahmedgamal.ag@gmail.com',
+    note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
+  })
   const [msg, setMsg] = useState('')
 
   const load = async () => {
     try {
-      const cSnap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'), limit(60)))
+      const cSnap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'), limit(80)))
       setCodes(cSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
     try {
       const rSnap = await getDocs(query(collection(db, 'promoRedemptions'), orderBy('redeemedAt', 'desc'), limit(40)))
       setRedemptions(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
+    try {
+      const pSnap = await getDoc(doc(db, 'settings', 'pricing'))
+      if (pSnap.exists()) setPricing(p => ({ ...p, ...pSnap.data() }))
+    } catch {}
+    try {
+      const prSnap = await getDocs(query(collection(db, 'paymentRequests'), orderBy('createdAt', 'desc'), limit(60)))
+      setPayReqs(prSnap.docs.map(d => ({ id: d.id, ...d.data() })))
+    } catch {}
   }
 
   useEffect(() => { load() }, [])
+
+  const savePricing = async e => {
+    e.preventDefault()
+    setMsg('')
+    try {
+      await setDoc(doc(db, 'settings', 'pricing'), {
+        showPlans: !!pricing.showPlans,
+        monthlyEgp: Number(pricing.monthlyEgp) || 49,
+        quarterlyEgp: Number(pricing.quarterlyEgp) || 129,
+        yearlyEgp: Number(pricing.yearlyEgp) || 399,
+        monthlyUsd: Number(pricing.monthlyUsd) || 1.5,
+        quarterlyUsd: Number(pricing.quarterlyUsd) || 3.5,
+        yearlyUsd: Number(pricing.yearlyUsd) || 9.9,
+        instapayHandle: String(pricing.instapayHandle || '').trim(),
+        paypalUrl: String(pricing.paypalUrl || '').trim(),
+        paymentEmails: String(pricing.paymentEmails || '').trim(),
+        note: String(pricing.note || '').trim(),
+        updatedAt: new Date().toISOString()
+      }, { merge: true })
+      await audit('pricing_update', `show=${!!pricing.showPlans}, ${pricing.monthlyEgp}/${pricing.quarterlyEgp}/${pricing.yearlyEgp} EGP`)
+      setMsg('تم حفظ خطط الأسعار وإيميلات الاستلام بنجاح.')
+    } catch (err) {
+      setMsg('فشل حفظ الأسعار: ' + err.message)
+    }
+  }
+
+  const handlePayRequest = async (reqItem, mode) => {
+    setMsg('')
+    try {
+      const tok = await auth.currentUser.getIdToken()
+      const dCount = Number(reqItem.days) || 30
+      if (mode === 'activate') {
+        const res = await fetch('/api/community', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+          body: JSON.stringify({ action: 'admin_grant_pro', targetUid: reqItem.uid, days: dCount })
+        })
+        const j = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(j.error || 'فشل التفعيل')
+        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
+          status: 'activated',
+          delivered: true,
+          handledBy: auth.currentUser.email,
+          handledAt: new Date().toISOString()
+        })
+        setMsg(`تم تفعيل رفيق برو للطلب ${reqItem.requestId} (${dCount} يوم).`)
+      } else if (mode === 'send_code') {
+        const newCode = randCode('PRO')
+        const cRes = await fetch('/api/promo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+          body: JSON.stringify({ action: 'admin_create', codes: [newCode], packageName: `Rafeeq Pro (${reqItem.plan || 'Pro'})`, durationDays: dCount, maxUses: 1 })
+        })
+        if (!cRes.ok) throw new Error('تعذر توليد الكود')
+        await fetch('/api/community', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+          body: JSON.stringify({
+            action: 'admin_dm_user',
+            targetUid: reqItem.uid,
+            targetEmail: reqItem.email || '',
+            targetName: reqItem.displayName || '',
+            body: `تم تأكيد الدفع لطلبك (${reqItem.requestId}). كود تفعيل رفيق برو (${dCount} يوم): ${newCode}`
+          })
+        })
+        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
+          status: 'code_sent',
+          delivered: true,
+          sentCode: newCode,
+          handledBy: auth.currentUser.email,
+          handledAt: new Date().toISOString()
+        })
+        setMsg(`تم توليد الكود ${newCode} وإرساله للعميل في الدعم.`)
+      } else if (mode === 'reject') {
+        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
+          status: 'rejected',
+          delivered: false,
+          handledBy: auth.currentUser.email,
+          handledAt: new Date().toISOString()
+        })
+        setMsg(`تم رفض الطلب ${reqItem.requestId}.`)
+      }
+      load()
+    } catch (err) {
+      setMsg('خطأ: ' + err.message)
+    }
+  }
 
   const generate = async e => {
     e.preventDefault()
@@ -58,7 +187,7 @@ export default function AdminPromos() {
       if (!res.ok) throw new Error(j.error || 'فشل الإنشاء')
       await audit('promo_create', `${j.created} codes (${pkg}, ${days}d)`)
       setCustomCode('')
-      setMsg(`تم إنشاء ${j.created} كود بنجاح`)
+      setMsg(`تم إنشاء ${j.created} كود بنجاح — يمكنك تصديرها الآن كملف CSV / Excel.`)
       load()
     } catch (err) {
       setMsg('خطأ: ' + err.message)
@@ -98,57 +227,94 @@ export default function AdminPromos() {
 
   const nq = searchQ.trim().toLowerCase()
   const filteredCodes = codes.filter(c => !nq || `${c.code || ''} ${c.packageName || ''}`.toLowerCase().includes(nq))
+  const filteredReqs = payReqs.filter(r => reqFilter === 'all' || (r.status || 'pending') === reqFilter)
 
   return (
     <div className="space-y-4">
       {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-[#BDE5D9]">{msg}</p>}
 
+      <div className={card + ' space-y-3'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold">طلبات الدفع والتفعيل — Checklist ({payReqs.filter(r => (r.status || 'pending') === 'pending').length} جديد)</h2>
+          <div className="flex flex-wrap gap-1">
+            {[['pending', 'بانتظار المراجعة'], ['activated', 'تم التفعيل'], ['code_sent', 'تم إرسال الكود'], ['rejected', 'مرفوض'], ['all', 'الكل']].map(([k, l]) => (
+              <button key={k} type="button" onClick={() => setReqFilter(k)} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 dark:bg-[#0B2529]')}>{l}</button>
+            ))}
+          </div>
+        </div>
+        {filteredReqs.map(rq => (
+          <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="font-extrabold text-[#168B78]" dir="ltr">{rq.requestId || rq.id}</span>
+                {' · '}
+                <span className="font-bold">{rq.displayName || 'مستخدم'}</span>
+                {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
+              </div>
+              <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-[#168B78]' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
+                {rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة'}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
+              {rq.email} · UID: {rq.uid} · {rq.plan} ({rq.days}d) · {rq.method} ({rq.amount})
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-[#168B78] px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-[#123F46] px-3 py-1.5 font-bold text-[#F4B942]">توليد وإرسال كود</button>
+              <button type="button" onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+            </div>
+          </div>
+        ))}
+        {!filteredReqs.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد طلبات دفع في هذا التصنيف حالياً.</p>}
+      </div>
+
+      <form onSubmit={savePricing} className={card + ' space-y-3'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
+          <label className="flex items-center gap-2 rounded-xl bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold dark:bg-[#0B2529]">
+            <input type="checkbox" checked={!!pricing.showPlans} onChange={e => setPricing(p => ({ ...p, showPlans: e.target.checked }))} />
+            إظهار الأسعار وطرق الدفع للمستخدمين
+          </label>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /></div>
+          <div><label className={lbl}>رابط PayPal للدفع بالدولار</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /></div>
+        </div>
+        <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
+        <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
+        <button type="submit" className="rounded-xl bg-[#123F46] px-5 py-2 text-xs font-bold text-white dark:bg-[#168B78]">حفظ الإعدادات</button>
+      </form>
+
       <form onSubmit={generate} className={card + ' space-y-3'}>
         <h2 className="font-bold">توليد أكواد البرومو والاشتراكات</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div>
-            <label className={lbl}>اسم الباقة</label>
-            <input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" />
-          </div>
-          <div>
-            <label className={lbl}>مدة الاشتراك (أيام)</label>
-            <input className={inp} type="number" min="1" value={days} onChange={e => setDays(e.target.value)} />
-          </div>
-          <div>
-            <label className={lbl}>أقصى عدد استخدامات</label>
-            <input className={inp} type="number" min="1" value={maxUses} onChange={e => setMaxUses(e.target.value)} />
-          </div>
-          <div>
-            <label className={lbl}>عدد الأكواد (1-50)</label>
-            <input className={inp} type="number" min="1" max="50" value={count} onChange={e => setCount(Number(e.target.value))} />
-          </div>
+          <div><label className={lbl}>اسم الباقة</label><input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" /></div>
+          <div><label className={lbl}>مدة الاشتراك (أيام)</label><input className={inp} type="number" min="1" value={days} onChange={e => setDays(e.target.value)} /></div>
+          <div><label className={lbl}>أقصى عدد استخدامات</label><input className={inp} type="number" min="1" value={maxUses} onChange={e => setMaxUses(e.target.value)} /></div>
+          <div><label className={lbl}>عدد الأكواد (1-50)</label><input className={inp} type="number" min="1" max="50" value={count} onChange={e => setCount(Number(e.target.value))} /></div>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {count === 1 && (
-            <div>
-              <label className={lbl}>كود مخصص (اختياري)</label>
-              <input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" />
-            </div>
-          )}
-          <div>
-            <label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label>
-            <input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} />
-          </div>
+          {count === 1 && <div><label className={lbl}>كود مخصص (اختياري — مثل WELCOME7)</label><input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" /></div>}
+          <div><label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label><input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
         </div>
         <button type="submit" className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-bold text-white">إنشاء الأكواد</button>
       </form>
 
       <form onSubmit={extendSub} className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">تمديد اشتراك مستخدم (UID)</h3>
+        <h3 className="text-sm font-bold">تفعيل / تمديد اشتراك مستخدم (UID)</h3>
         <div className="flex flex-wrap items-end gap-2">
-          <div className="flex-1 min-w-[200px]">
-            <label className={lbl}>معرّف المستخدم (UID)</label>
-            <input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" />
-          </div>
-          <div className="w-28">
-            <label className={lbl}>أيام إضافية</label>
-            <input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} />
-          </div>
+          <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم (UID)</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" /></div>
+          <div className="w-28"><label className={lbl}>أيام إضافية</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
           <button type="submit" className="rounded-xl bg-[#123F46] px-4 py-2.5 text-xs font-bold text-white dark:bg-[#168B78]">تمديد</button>
         </div>
       </form>
@@ -156,7 +322,10 @@ export default function AdminPromos() {
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-bold">الأكواد الحالية ({filteredCodes.length})</h3>
-          <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
+          <div className="flex flex-wrap gap-2">
+            <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
+            <button type="button" onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
+          </div>
         </div>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">

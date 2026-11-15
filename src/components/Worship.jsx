@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Compass, Radio, Sparkles, CheckCircle2, Circle } from 'lucide-react'
+import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight,  Radio, Sparkles, CheckCircle2, Circle } from 'lucide-react'
 import { ADHKAR, ADHKAR_CATS, RECITERS, SURAHS, WORSHIP_META } from '../data/worship'
 import {
   clearMushafCache,
@@ -11,7 +11,7 @@ import {
   juzForPage,
   surahForPage
 } from '../utils/mushafCache'
-import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer } from '../utils/worshipHelpers'
+import { formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer } from '../utils/worshipHelpers'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
@@ -51,10 +51,7 @@ export default function Worship({ remoteCfg = {} }) {
   const [loadingPrayers, setLoadingPrayers] = useState(false)
   const [prayerLog, setPrayerLog] = useState(() => ls.get('rfq_prayer_log') || {})
 
-  // Qibla compass state
-  const [qibla, setQibla] = useState(() => calcQiblaAngle(30.0444, 31.2357))
-  const [heading, setHeading] = useState(null)
-  const smoothHeadingRef = useRef(null)
+
   const touchXRef = useRef(null)
 
   // Adhkar & Tasbeeh state
@@ -68,6 +65,7 @@ export default function Worship({ remoteCfg = {} }) {
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
+  const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
@@ -212,35 +210,7 @@ export default function Worship({ remoteCfg = {} }) {
   }, [sub, city])
 
   // Qibla sensor & geolocation when in prayers tab
-  useEffect(() => {
-    if (sub !== 'prayers') return
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        pos => setQibla(calcQiblaAngle(pos.coords.latitude, pos.coords.longitude)),
-        () => {},
-        { timeout: 5000 }
-      )
-    }
-    const onOrient = e => {
-      const raw = typeof e.webkitCompassHeading === 'number'
-        ? e.webkitCompassHeading
-        : (typeof e.alpha === 'number' ? (360 - e.alpha) % 360 : null)
-      if (raw === null || Number.isNaN(raw)) return
-      if (smoothHeadingRef.current === null) {
-        smoothHeadingRef.current = raw
-      } else {
-        const diff = ((raw - smoothHeadingRef.current + 540) % 360) - 180
-        smoothHeadingRef.current = (smoothHeadingRef.current + diff * 0.18 + 360) % 360
-      }
-      setHeading(Math.round(smoothHeadingRef.current))
-    }
-    window.addEventListener('deviceorientationabsolute', onOrient, true)
-    window.addEventListener('deviceorientation', onOrient, true)
-    return () => {
-      window.removeEventListener('deviceorientationabsolute', onOrient, true)
-      window.removeEventListener('deviceorientation', onOrient, true)
-    }
-  }, [sub])
+
 
   const radioUrlsRef = useRef(null)
   const loadRadioUrls = async () => {
@@ -576,22 +546,7 @@ export default function Worship({ remoteCfg = {} }) {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex items-center justify-between gap-4">
-            <div className="space-y-1">
-              <h3 className="flex items-center gap-1.5 font-bold text-sm"><Compass size={17} className="text-[#168B78]" />بوصلة القبلة</h3>
-              <p className="text-xs font-bold text-[#168B78]" dir="ltr">{qibla.degrees}° ({qibla.dirLabel})</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {heading !== null ? `اتجاه الموبايل الحالي: ${heading}° — وجّه السهم للأعلى` : 'وجّه الهاتف أفقياً؛ لو جهازك لا يدعم البوصلة اعتمد على الزاوية بالدرجات.'}
-              </p>
-            </div>
-            <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-full border-2 border-[#168B78]/30 bg-cream dark:bg-[#0B2529]">
-              <div className="transition-transform duration-200" style={{ transform: `rotate(${heading !== null ? (qibla.degrees - heading) : qibla.degrees}deg)` }}>
-                <div className="mx-auto h-7 w-1 rounded-full bg-[#168B78]" />
-                <div className="mx-auto -mt-1 h-2.5 w-2.5 rounded-full bg-[#F4B942]" />
-              </div>
-              <span className="absolute bottom-1 text-[9px] font-bold text-slate-400">الكعبة</span>
-            </div>
-          </div>
+
         </div>
       )}
 
@@ -665,6 +620,7 @@ export default function Worship({ remoteCfg = {} }) {
           <button onClick={toggleRadio} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-[#168B78]')}>
             {radioLoading ? 'جاري الاتصال...' : radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
           </button>
+          <button type="button" onClick={() => { setRadioIdx(i => i + 1); if (radioOn) { toggleRadio().then(() => toggleRadio()) } }} className="rounded-2xl bg-[#F7F8F4] px-4 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]">تبديل السيرفر</button>
           {radioErr && <p className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}

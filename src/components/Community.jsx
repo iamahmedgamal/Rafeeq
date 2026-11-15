@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
-import { Award, BadgeCheck, Bookmark, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, X } from 'lucide-react'
+import { Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, WifiOff, X } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { OWNER_EMAIL } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
@@ -18,7 +18,16 @@ const REPORT_REASONS = [
   ['personal_info', 'نشر أرقام هواتف أو بيانات شخصية']
 ]
 
-export default function Community({ initialRoom = 'services', onOpenProfile }) {
+function renderMentionText(text = '') {
+  const parts = String(text || '').split(/(@[a-zA-Z0-9_]{3,20})/g)
+  return parts.map((pt, i) =>
+    pt.startsWith('@')
+      ? <span key={i} className="mx-0.5 rounded bg-[#168B78]/15 px-1 font-bold text-[#168B78] dark:text-[#BDE5D9]" dir="ltr">{pt}</span>
+      : <span key={i}>{pt}</span>
+  )
+}
+
+export default function Community({ initialRoom = 'services' }) {
   const { isPro } = useSubscription()
   const [user, setUser] = useState(auth.currentUser)
   const [isAdminUser, setIsAdminUser] = useState(false)
@@ -32,6 +41,7 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
   const [lastDoc, setLastDoc] = useState(null)
   const [hasMore, setHasMore] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [offline, setOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false)
   const [muted, setMuted] = useState(() => isSoundMuted())
   const [msg, setMsg] = useState('')
 
@@ -46,19 +56,25 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
   const [openPostId, setOpenPostId] = useState(null)
   const [commentsByPost, setCommentsByPost] = useState({})
   const [commentDraft, setCommentDraft] = useState({})
+  const [replyTarget, setReplyTarget] = useState(null) // { postId, parentId, username }
   const [myVotes, setMyVotes] = useState({})
   const [reportTarget, setReportTarget] = useState(null)
   const [reportReason, setReportReason] = useState('spam')
   const [profileModal, setProfileModal] = useState(null)
 
   useEffect(() => {
-    if (initialRoom) setRoom(initialRoom)
-  }, [initialRoom])
+    const onOn = () => setOffline(false)
+    const onOff = () => setOffline(true)
+    window.addEventListener('online', onOn)
+    window.addEventListener('offline', onOff)
+    return () => { window.removeEventListener('online', onOn); window.removeEventListener('offline', onOff) }
+  }, [])
 
+  useEffect(() => { if (initialRoom) setRoom(initialRoom) }, [initialRoom])
   useEffect(() => onAuthStateChanged(auth, u => setUser(u)), [])
 
   useEffect(() => {
-    if (!user || !user.email) { setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); return }
+    if (!user || !user.email) { setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); setPosts([]); return }
     const em = user.email.toLowerCase()
     if (em === OWNER_EMAIL) setIsAdminUser(true)
     else getDoc(doc(db, 'admins', em)).then(s => setIsAdminUser(s.exists())).catch(() => setIsAdminUser(false))
@@ -68,6 +84,7 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
       else setProfile({
         uid: user.uid,
         displayName: user.displayName || user.email.split('@')[0],
+        username: '',
         avatarId: pickDefaultAvatar(user.uid).id,
         points: 0,
         badges: []
@@ -80,6 +97,7 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
   }, [user])
 
   const loadFeed = async (reset = true) => {
+    if (!user?.email) return
     setLoading(true)
     try {
       const q = reset || !lastDoc
@@ -105,16 +123,17 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
   }
 
   useEffect(() => {
+    if (!user?.email) return
     if (viewMode === 'feed') loadFeed(true)
     else {
       getDocs(query(collection(db, 'communityProfiles'), orderBy('points', 'desc'), limit(20)))
         .then(s => setLeaders(s.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => !x.banned)))
         .catch(() => {})
     }
-  }, [room, viewMode])
+  }, [room, viewMode, user])
 
   const openUserModal = async (uid, fallbackName = '', fallbackAvatar = 'av_1', fallbackIsPro = false) => {
-    if (!uid) return
+    if (!uid || !user?.email) return
     setProfileModal({ loading: true, uid, displayName: fallbackName, avatarId: fallbackAvatar, isPro: fallbackIsPro, posts: [] })
     try {
       const [pSnap, uPostsSnap] = await Promise.all([
@@ -190,23 +209,25 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
     if (openPostId === postId) { setOpenPostId(null); return }
     setOpenPostId(postId)
     try {
-      const snap = await getDocs(query(collection(db, 'communityPosts', postId, 'comments'), orderBy('createdAt', 'asc'), limit(50)))
+      const snap = await getDocs(query(collection(db, 'communityPosts', postId, 'comments'), orderBy('createdAt', 'asc'), limit(80)))
       setCommentsByPost(p => ({ ...p, [postId]: snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active') }))
     } catch {}
   }
 
-  const submitComment = async postId => {
-    const body = (commentDraft[postId] || '').trim()
+  const submitComment = async (postId, parentId = '', replyToUsername = '') => {
+    const key = parentId ? `reply_${parentId}` : postId
+    const body = (commentDraft[key] || '').trim()
     if (body.length < 2) { setMsg('اكتب تعليقاً لا يقل عن حرفين.'); return }
     if (busy) return
     setBusy(true); setMsg('')
-    const res = await callApi({ action: 'create_comment', postId, body, asOfficialRafeeq: isAdminUser && asOfficial })
+    const res = await callApi({ action: 'create_comment', postId, body, parentCommentId: parentId, replyToUsername, asOfficialRafeeq: isAdminUser && asOfficial })
     setBusy(false)
     if (res?.comment) {
       haptic(10); playReplySound()
       setCommentsByPost(p => ({ ...p, [postId]: [...(p[postId] || []), res.comment] }))
       setPosts(p => p.map(x => x.id === postId ? { ...x, commentsCount: (x.commentsCount || 0) + 1 } : x))
-      setCommentDraft(d => ({ ...d, [postId]: '' }))
+      setCommentDraft(d => ({ ...d, [key]: '' }))
+      if (parentId) setReplyTarget(null)
       setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
     }
   }
@@ -269,17 +290,44 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
   const bodyLen = newBody.trim().length
   const postReady = titleLen >= 4 && bodyLen >= 6
 
+  // Strict Google Login Gate (even for viewing posts & comments)
+  if (!user?.email) {
+    return (
+      <div className="space-y-3">
+        <div className="rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-[#103238] space-y-3">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#E5F2EE] text-[#168B78] dark:bg-[#0B2529]">
+            <Lock size={26} />
+          </div>
+          <h2 className="text-base font-extrabold text-[#123F46] dark:text-white">مجتمع رفيق (اسأل مجرّب)</h2>
+          <p className="mx-auto max-w-sm text-xs leading-6 text-slate-600 dark:text-slate-300">
+            للحفاظ على خصوصية الأعضاء وجودة النقاشات، تصفح المشاركات والتعليقات والنشر متاح فقط بعد تسجيل الدخول بحساب Google.
+          </p>
+          <button onClick={() => signInWithGoogle().catch(e => setMsg(googleErrorText(e)))} className="rf-grad-btn inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-xs font-bold shadow-sm">
+            تسجيل الدخول بحساب Google للمتابعة
+          </button>
+          {msg && <p className="text-xs font-bold text-red-600">{msg}</p>}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-3">
+      {offline && (
+        <div className="flex items-center gap-2 rounded-2xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <WifiOff size={15} />أنت بدون إنترنت حالياً — قد لا تظهر المشاركات الجديدة.
+        </div>
+      )}
+
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-[#123F46] dark:text-white">مجتمع رفيق</h2>
+            <h2 className="text-base font-bold text-[#123F46] dark:text-white">اسأل مجرّب — مجتمع رفيق</h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">اسأل، ساعد الناس بتجربتك، واكسب نقاط ورتب</p>
           </div>
           <div className="flex items-center gap-1.5">
             <button onClick={toggleMute} aria-label="كتم الصوت" className="rounded-xl bg-[#F7F8F4] p-2 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300">
-              {muted ? <VolumeX size={16} /> : <Volume2 size={16} className="text-[#168B78]" />}
+              {muted ? <VolumeX size={16} /> : <Volume2 size={16} className="rf-theme-text" />}
             </button>
             <button onClick={() => setViewMode(v => v === 'feed' ? 'leaderboard' : 'feed')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold ' + (viewMode === 'leaderboard' ? 'bg-[#F4B942] text-[#123F46]' : 'bg-[#F7F8F4] text-[#123F46] dark:bg-[#0B2529] dark:text-white')}>
               <Trophy size={14} />{viewMode === 'leaderboard' ? 'الرجوع للغرف' : 'الأكثر مساعدة'}
@@ -289,7 +337,7 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
 
         <div className="grid grid-cols-3 gap-1.5">
           {COMMUNITY_ROOMS.map(r => (
-            <button key={r.id} onClick={() => { setRoom(r.id); setViewMode('feed') }} className={'rounded-2xl px-2 py-2 text-xs font-bold transition ' + (room === r.id && viewMode === 'feed' ? 'bg-[#168B78] text-white' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-300')}>
+            <button key={r.id} onClick={() => { setRoom(r.id); setViewMode('feed') }} className={'rounded-2xl px-2 py-2 text-xs font-bold transition ' + (room === r.id && viewMode === 'feed' ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-300')}>
               {r.label}
             </button>
           ))}
@@ -297,55 +345,49 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
 
         {viewMode === 'feed' && (
           <div className="flex flex-wrap gap-1.5">
-            <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>الكل</button>
+            <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>الكل</button>
             {POST_TAGS.map(tg => (
-              <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{tg.label}</button>
+              <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{tg.label}</button>
             ))}
-            {user?.email && (
-              <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-[#F4B942] text-[#123F46]' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
-                <Bookmark size={11} />المحفوظات ({bookmarkedIds.length})
-              </button>
-            )}
+            <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-[#F4B942] text-[#123F46]' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
+              <Bookmark size={11} />المحفوظات ({bookmarkedIds.length})
+            </button>
           </div>
         )}
         <p className="text-[11px] text-slate-500 dark:text-slate-400">{curRoomObj.desc}</p>
       </div>
 
-      {!user?.email ? (
-        <div className="rounded-3xl border border-[#168B78]/30 bg-white p-4 text-center shadow-sm dark:bg-[#103238] space-y-2.5">
-          <p className="text-xs font-bold text-[#123F46] dark:text-white">التصفح متاح للجميع — سجّل دخول بجوجل لنشر سؤال أو مساعدة غيرك وكسب النقاط</p>
-          <button onClick={() => signInWithGoogle().catch(e => setMsg(googleErrorText(e)))} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white">
-            المتابعة بجوجل
-          </button>
-        </div>
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238]">
-          <button onClick={() => openUserModal(user.uid, profile?.displayName, profile?.avatarId, isPro)} className="flex items-center gap-2.5 text-right">
-            <AvatarSvg avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
-            <div>
-              <div className="flex flex-wrap items-center gap-1">
-                <span className="text-xs font-bold">{profile?.displayName || user.displayName || 'مستخدم رفيق'}</span>
-                {isPro && <span className="rounded-full bg-[#123F46] px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942]">PRO</span>}
-                {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profile?.points || 0} ن</span> })()}
-              </div>
-              {onOpenProfile && (
-                <span onClick={e => { e.stopPropagation(); onOpenProfile() }} className="text-[11px] font-bold text-[#168B78] underline">تعديل الاسم والأفاتار من حسابي</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238]">
+        <button onClick={() => openUserModal(user.uid, profile?.displayName, profile?.avatarId, isPro)} className="flex items-center gap-2.5 text-right">
+          <AvatarSvg avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
+          <div>
+            <div className="flex flex-wrap items-center gap-1">
+              <span className={'text-xs font-bold ' + (isPro && profile?.nameColor ? 'rf-glow-name' : '')} style={isPro && profile?.nameColor ? { color: profile.nameColor } : undefined}>
+                {profile?.displayName || user.displayName || 'مستخدم رفيق'}
+              </span>
+              {profile?.username && <span className="text-[10px] text-slate-400" dir="ltr">@{profile.username}</span>}
+              {isPro && <span className="rounded-full bg-[#123F46] px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942]">PRO</span>}
+              {profile?.customTag?.label && (
+                <span className="rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: profile.customTag.bg || '#123F46', color: profile.customTag.text || '#F4B942' }}>
+                  {profile.customTag.label}
+                </span>
               )}
+              {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profile?.points || 0} ن</span> })()}
             </div>
-          </button>
-          <button onClick={() => setShowNew(v => !v)} className="inline-flex items-center gap-1 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white">
-            <Plus size={14} />{showNew ? 'إلغاء' : 'بوست جديد'}
-          </button>
-        </div>
-      )}
+          </div>
+        </button>
+        <button onClick={() => setShowNew(v => !v)} className="rf-grad-btn inline-flex items-center gap-1 rounded-2xl px-3.5 py-2 text-xs font-bold">
+          <Plus size={14} />{showNew ? 'إلغاء' : 'بوست جديد'}
+        </button>
+      </div>
 
       {msg && <div className="rounded-2xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">{msg}</div>}
 
-      {showNew && user?.email && (
+      {showNew && (
         <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
             {POST_TAGS.map(tg => (
-              <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (newTag === tg.id ? 'bg-[#168B78] text-white' : 'bg-[#F7F8F4] dark:bg-[#0B2529]')}>{tg.label}</button>
+              <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-[#F7F8F4] dark:bg-[#0B2529]')}>{tg.label}</button>
             ))}
           </div>
           <div>
@@ -368,7 +410,7 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
               النشر كحساب «رفيق» الرسمي الموثّق
             </label>
           )}
-          <button type="submit" disabled={busy || !postReady} className="w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white disabled:opacity-45">{busy ? 'جاري النشر...' : 'نشر في الغرفة'}</button>
+          <button type="submit" disabled={busy || !postReady} className="rf-grad-btn w-full rounded-2xl py-2.5 text-xs font-bold disabled:opacity-45">{busy ? 'جاري النشر...' : 'نشر في الغرفة'}</button>
         </form>
       )}
 
@@ -383,7 +425,11 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
                   <span className="w-5 text-center text-xs font-extrabold text-[#168B78]">#{idx + 1}</span>
                   <AvatarSvg avatarId={l.avatarId} isPro={l.isPro} size="sm" />
                   <div>
-                    <p className="text-xs font-bold">{l.displayName || 'مستخدم رفيق'} {l.isPro && <span className="rounded bg-[#123F46] px-1.5 py-0.5 text-[9px] text-[#F4B942]">PRO</span>}</p>
+                    <p className="text-xs font-bold">
+                      <span className={l.isPro && l.nameColor ? 'rf-glow-name' : ''} style={l.isPro && l.nameColor ? { color: l.nameColor } : undefined}>{l.displayName || 'مستخدم رفيق'}</span>
+                      {l.username && <span className="mr-1 text-[10px] font-normal text-slate-400" dir="ltr">@{l.username}</span>}
+                      {l.isPro && <span className="mr-1 rounded bg-[#123F46] px-1.5 py-0.5 text-[9px] text-[#F4B942]">PRO</span>}
+                    </p>
                     <div className="mt-0.5 flex flex-wrap gap-1">
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>
                       {(l.badges || []).slice(0, 2).map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
@@ -410,7 +456,13 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
             const myV = myVotes[`post_${p.id}`] || 0
             const isOwner = user?.uid === p.uid
             const isSaved = bookmarkedIds.includes(p.id)
-            const cmts = commentsByPost[p.id] || []
+            const allCmts = commentsByPost[p.id] || []
+            const topCmts = allCmts.filter(c => !c.parentCommentId)
+            const repliesMap = {}
+            allCmts.filter(c => c.parentCommentId).forEach(r => {
+              ;(repliesMap[r.parentCommentId] = repliesMap[r.parentCommentId] || []).push(r)
+            })
+
             return (
               <div key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5 ' + (p.pinned ? 'border-[#F4B942]' : 'border-softgray dark:border-[#1E4D54]')}>
                 <div className="flex items-start justify-between gap-2">
@@ -418,9 +470,15 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
                     <AvatarSvg avatarId={p.authorAvatar} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                     <div>
                       <div className="flex flex-wrap items-center gap-1">
-                        <span className="text-xs font-bold hover:underline">{p.authorName}</span>
-                        {p.isOfficialRafeeq && <span className="inline-flex items-center gap-0.5 rounded-full bg-[#123F46] px-2 py-0.5 text-[10px] font-bold text-[#F4B942]"><BadgeCheck size={12} />موثّق</span>}
+                        <span className={'text-xs font-bold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
+                        {p.isOfficialRafeeq && <BadgeCheck size={15} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
+                        {p.authorUsername && <span className="text-[10px] text-slate-400" dir="ltr">@{p.authorUsername}</span>}
                         {!p.isOfficialRafeeq && p.authorIsPro && <span className="rounded-full bg-[#123F46] px-1.5 py-0.5 text-[9px] font-extrabold text-[#F4B942]">PRO</span>}
+                        {p.authorCustomTag?.label && (
+                          <span className="rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
+                            {p.authorCustomTag.label}
+                          </span>
+                        )}
                         {!p.isOfficialRafeeq && <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
                       </div>
                       <span className="text-[10px] text-slate-400">{p.createdAt ? new Date(p.createdAt).toLocaleString('ar-EG') : ''}</span>
@@ -444,19 +502,19 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
                     <input value={editingPost.title} onChange={e => setEditingPost(x => ({ ...x, title: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#103238]" />
                     <textarea rows={3} value={editingPost.body} onChange={e => setEditingPost(x => ({ ...x, body: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#103238]" />
                     <div className="flex gap-2">
-                      <button onClick={saveOwnEdit} disabled={busy} className="rounded-xl bg-[#168B78] px-3 py-1.5 text-xs font-bold text-white">حفظ</button>
+                      <button onClick={saveOwnEdit} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-xs font-bold">حفظ</button>
                       <button onClick={() => setEditingPost(null)} className="rounded-xl bg-slate-200 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">إلغاء</button>
                     </div>
                   </div>
                 ) : (
                   <div>
-                    <h4 className="text-sm font-bold text-[#123F46] dark:text-white">{p.title}</h4>
-                    <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300 whitespace-pre-line">{p.body}</p>
+                    <h4 className="text-sm font-extrabold text-[#123F46] dark:text-white">{p.title}</h4>
+                    <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300 whitespace-pre-line">{renderMentionText(p.body)}</p>
                   </div>
                 )}
 
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                  <button onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === 1 ? 'bg-[#168B78] text-white' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
+                  <button onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === 1 ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
                     <ThumbsUp size={13} />{p.likesCount || 0}
                   </button>
                   <button onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === -1 ? 'bg-red-600 text-white' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
@@ -470,43 +528,109 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
 
                 {openPostId === p.id && (
                   <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-[#1E4D54]">
-                    {cmts.map(c => {
+                    {topCmts.map(c => {
                       const cVote = myVotes[`comment_${c.id}`] || 0
                       const isBest = p.acceptedCommentId === c.id || c.isAccepted
+                      const children = repliesMap[c.id] || []
+                      const replyKey = `reply_${c.id}`
+                      const isReplying = replyTarget?.postId === p.id && replyTarget?.parentId === c.id
                       return (
-                        <div key={c.id} className={'rounded-2xl p-3 text-xs space-y-1.5 ' + (isBest ? 'border border-[#168B78] bg-emerald/10' : 'bg-[#F7F8F4] dark:bg-[#0B2529]')}>
-                          <div className="flex items-center justify-between gap-2">
-                            <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro)} className="flex items-center gap-1.5 text-right">
-                              <AvatarSvg avatarId={c.authorAvatar} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
-                              <span className="font-bold hover:underline">{c.authorName}</span>
-                              {c.isOfficialRafeeq && <span className="inline-flex items-center gap-0.5 rounded-full bg-[#123F46] px-1.5 py-0.5 text-[9px] font-bold text-[#F4B942]"><BadgeCheck size={10} />موثّق</span>}
-                              {!c.isOfficialRafeeq && c.authorIsPro && <span className="rounded-full bg-[#123F46] px-1.5 py-0.5 text-[9px] font-bold text-[#F4B942]">PRO</span>}
-                              {isBest && <span className="rounded-full bg-[#168B78] px-2 py-0.5 text-[9px] font-bold text-white">أفضل إجابة ✓</span>}
-                            </button>
-                            <div className="flex items-center gap-1">
-                              {(user?.uid === c.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, c.id)} className="text-red-500"><Trash2 size={12} /></button>}
-                              <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id })} className="text-slate-400"><Flag size={12} /></button>
+                        <div key={c.id} className="space-y-1.5">
+                          <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-[11px] space-y-1 ' + (isBest ? 'border-[#168B78] bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
+                            <div className="flex items-center justify-between gap-2">
+                              <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro)} className="flex items-center gap-1.5 text-right">
+                                <AvatarSvg avatarId={c.authorAvatar} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
+                                <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
+                                {c.isOfficialRafeeq && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
+                                {c.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{c.authorUsername}</span>}
+                                {!c.isOfficialRafeeq && c.authorIsPro && <span className="rounded-full bg-[#123F46] px-1.5 py-0.5 text-[8px] font-bold text-[#F4B942]">PRO</span>}
+                                {c.authorCustomTag?.label && (
+                                  <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
+                                    {c.authorCustomTag.label}
+                                  </span>
+                                )}
+                                {isBest && <span className="rounded-full bg-[#168B78] px-2 py-0.5 text-[9px] font-bold text-white">أفضل إجابة ✓</span>}
+                              </button>
+                              <div className="flex items-center gap-1">
+                                {(user?.uid === c.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, c.id)} className="text-red-500"><Trash2 size={12} /></button>}
+                                <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id })} className="text-slate-400"><Flag size={12} /></button>
+                              </div>
+                            </div>
+                            <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body)}</p>
+                            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                              <button onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-[#103238]')}>
+                                <ThumbsUp size={10} />{c.likesCount || 0}
+                              </button>
+                              <button onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-[#103238]')}>
+                                <ThumbsDown size={10} />{c.dislikesCount || 0}
+                              </button>
+                              {!p.locked && (
+                                <button
+                                  onClick={() => {
+                                    const uname = c.authorUsername || c.authorName
+                                    setReplyTarget(isReplying ? null : { postId: p.id, parentId: c.id, username: uname })
+                                    if (!isReplying && c.authorUsername) setCommentDraft(d => ({ ...d, [replyKey]: `@${c.authorUsername} ` }))
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-[#168B78] dark:bg-[#103238]"
+                                >
+                                  <CornerDownLeft size={10} />رد
+                                </button>
+                              )}
+                              {(isOwner || isAdminUser) && !isBest && (
+                                <button onClick={() => markBest(p.id, c.id)} className="rounded-lg bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">أفضل إجابة (+20 ن)</button>
+                              )}
                             </div>
                           </div>
-                          <p className="leading-6">{c.body}</p>
-                          <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                            <button onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold ' + (cVote === 1 ? 'bg-[#168B78] text-white' : 'bg-white dark:bg-[#103238]')}>
-                              <ThumbsUp size={11} />{c.likesCount || 0}
-                            </button>
-                            <button onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-[#103238]')}>
-                              <ThumbsDown size={11} />{c.dislikesCount || 0}
-                            </button>
-                            {(isOwner || isAdminUser) && !isBest && (
-                              <button onClick={() => markBest(p.id, c.id)} className="rounded-lg bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-900">تعيين كأفضل إجابة (+20 نقطة)</button>
-                            )}
-                          </div>
+
+                          {/* Nested Replies */}
+                          {children.map(rc => {
+                            const rVote = myVotes[`comment_${rc.id}`] || 0
+                            return (
+                              <div key={rc.id} className="mr-7 rounded-2xl border-r-2 border-amber-400/60 bg-white/80 p-2 text-[10px] shadow-sm dark:bg-[#0D2A2F] space-y-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro)} className="flex items-center gap-1.5 text-right">
+                                    <AvatarSvg avatarId={rc.authorAvatar} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
+                                    <span className={'font-bold hover:underline ' + (rc.authorIsPro && rc.authorNameColor ? 'rf-glow-name' : '')} style={rc.authorIsPro && rc.authorNameColor ? { color: rc.authorNameColor } : undefined}>{rc.authorName}</span>
+                                    {rc.isOfficialRafeeq && <BadgeCheck size={12} className="fill-sky-500 text-white" />}
+                                    {rc.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{rc.authorUsername}</span>}
+                                  </button>
+                                  <div className="flex items-center gap-1">
+                                    {(user?.uid === rc.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, rc.id)} className="text-red-500"><Trash2 size={11} /></button>}
+                                    <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: rc.id })} className="text-slate-400"><Flag size={11} /></button>
+                                  </div>
+                                </div>
+                                <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.body)}</p>
+                                <div className="flex items-center gap-2">
+                                  <button onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-[#F7F8F4] dark:bg-[#103238]')}>
+                                    <ThumbsUp size={10} />{rc.likesCount || 0}
+                                  </button>
+                                  <button onClick={() => handleVote('comment', p.id, rc.id, -1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === -1 ? 'bg-red-600 text-white' : 'bg-[#F7F8F4] dark:bg-[#103238]')}>
+                                    <ThumbsDown size={10} />{rc.dislikesCount || 0}
+                                  </button>
+                                </div>
+                              </div>
+                            )
+                          })}
+
+                          {isReplying && (
+                            <div className="mr-7 flex gap-1.5">
+                              <input
+                                value={commentDraft[replyKey] || ''}
+                                onChange={e => setCommentDraft(d => ({ ...d, [replyKey]: e.target.value }))}
+                                placeholder={`رد على ${replyTarget.username}...`}
+                                className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-2.5 py-1.5 text-[11px] dark:border-[#1E4D54] dark:bg-[#0B2529]"
+                              />
+                              <button onClick={() => submitComment(p.id, c.id, c.authorUsername || '')} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-[11px] font-bold">رد</button>
+                            </div>
+                          )}
                         </div>
                       )
                     })}
-                    {user?.email && !p.locked && (
-                      <div className="flex gap-2">
-                        <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب ردك أو نصيحتك..." className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
-                        <button onClick={() => submitComment(p.id)} disabled={busy} className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white"><Send size={13} />رد</button>
+
+                    {!p.locked && (
+                      <div className="flex gap-2 pt-1">
+                        <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب تعليقك أو منشن @username..." className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+                        <button onClick={() => submitComment(p.id)} disabled={busy} className="rf-grad-btn inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold"><Send size={13} />رد</button>
                       </div>
                     )}
                     {p.locked && <p className="text-[11px] font-bold text-slate-500">تم إغلاق التعليقات على هذه المشاركة.</p>}
@@ -526,7 +650,11 @@ export default function Community({ initialRoom = 'services', onOpenProfile }) {
               <div className="flex items-center gap-3">
                 <AvatarSvg avatarId={profileModal.avatarId} isPro={profileModal.isPro} size="lg" />
                 <div>
-                  <h3 className="flex items-center gap-1.5 text-sm font-bold">{profileModal.displayName || 'مستخدم رفيق'} {profileModal.isPro && <span className="rounded bg-[#123F46] px-1.5 py-0.5 text-[9px] text-[#F4B942]">PRO</span>}</h3>
+                  <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
+                    <span className={profileModal.isPro && profileModal.nameColor ? 'rf-glow-name' : ''} style={profileModal.isPro && profileModal.nameColor ? { color: profileModal.nameColor } : undefined}>{profileModal.displayName || 'مستخدم رفيق'}</span>
+                    {profileModal.isPro && <span className="rounded bg-[#123F46] px-1.5 py-0.5 text-[9px] text-[#F4B942]">PRO</span>}
+                  </h3>
+                  {profileModal.username && <p className="text-[11px] text-slate-400" dir="ltr">@{profileModal.username}</p>}
                   {(() => { const tr = getTierForPoints(profileModal.points || 0); return <span className={`mt-1 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profileModal.points || 0} نقطة</span> })()}
                 </div>
               </div>

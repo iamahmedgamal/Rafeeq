@@ -140,6 +140,12 @@ function ShapeGlyph({ shape, fg, accent }) {
           <ellipse cx="20" cy="24" rx="2" ry="1.3" fill={fg} />
         </g>
       )
+    case 'crescent':
+      return <path d="M24 10a10 10 0 100 20 8 8 0 010-20z" fill={fg} stroke={accent} strokeWidth="1.5" />
+    case 'bolt':
+      return <path d="M22 8L12 22h7l-1 10 10-14h-7l1-10z" fill={fg} stroke={accent} strokeWidth="1.4" strokeLinejoin="round" />
+    case 'star':
+      return <path d="M20 9l3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1L20 9z" fill={fg} stroke={accent} strokeWidth="1.4" strokeLinejoin="round" />
     case 'crown':
       return <path d="M10 26l2-10 5 5 3-7 3 7 5-5 2 10H10z" fill={fg} stroke={accent} strokeWidth="1.5" strokeLinejoin="round" />
     case 'shield':
@@ -168,9 +174,10 @@ export default function AvatarSvg({ avatarId, isOfficial = false, isPro = false,
     )
   }
   const av = getAvatarById(avatarId)
+  const animCls = av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
   return (
     <div
-      className={`${dim} shrink-0 overflow-hidden rounded-2xl shadow-sm ` + (isPro ? 'ring-2 ring-[#F4B942]' : 'ring-1 ring-black/5 dark:ring-white/10')}
+      className={`${dim} shrink-0 overflow-hidden rounded-2xl shadow-sm ${animCls} ` + (av.vipOnly ? 'ring-2 ring-fuchsia-400' : isPro ? 'ring-2 ring-[#F4B942]' : 'ring-1 ring-black/5 dark:ring-white/10')}
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >
