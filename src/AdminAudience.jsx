@@ -73,7 +73,7 @@ export default function AdminAudience(){
       <input className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
       <textarea className={inp} rows={3} placeholder="نص الرسالة" value={m.body} onChange={e=>setM({...m,body:e.target.value})}/>
       <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={m.push} onChange={e=>setM({...m,push:e.target.checked})}/>أبعت كمان إشعار Push</label>
-      <button className="rounded-xl bg-[#0F7A68] px-5 py-2 text-sm font-semibold text-white" onClick={send}>إرسال</button>
+      <button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-semibold text-white" onClick={send}>إرسال</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>
     {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}

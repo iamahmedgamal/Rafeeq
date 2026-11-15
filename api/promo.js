@@ -1,0 +1,171 @@
+import { requireStaff } from './_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+
+const RATE_WINDOW_MS = 15000
+const lastAttemptByUid = new Map()
+
+function cleanCode(c) {
+  return String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '')
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  const sa = getServiceAccount()
+  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+
+  const { action } = req.body || {}
+  const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+
+  try {
+    const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+    const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+
+    if (action === 'redeem') {
+      const user = await verifyUserToken(req)
+      if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+      const now = Date.now()
+      if (now - (lastAttemptByUid.get(user.uid) || 0) < RATE_WINDOW_MS) {
+        return res.status(429).json({ error: 'محاولات سريعة جداً، انتظر ثواني وحاول تاني' })
+      }
+      lastAttemptByUid.set(user.uid, now)
+
+      const code = cleanCode(req.body.code)
+      if (code.length < 4 || code.length > 32) return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
+
+      const promoRes = await fetch(`${base}/promoCodes/${encodeURIComponent(code)}`, { headers: fsHeaders })
+      if (!promoRes.ok) return res.status(404).json({ error: 'كود الخصم غير موجود' })
+      const promo = fromFsDoc(await promoRes.json())
+
+      if (!promo.active || promo.paused || promo.revoked) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
+      if (promo.startsAt && new Date(promo.startsAt).getTime() > now) return res.status(400).json({ error: 'الكود لم يبدأ تفعيله بعد' })
+      if (promo.expiresAt && new Date(promo.expiresAt).getTime() < now) return res.status(400).json({ error: 'انتهت صلاحية هذا الكود' })
+      if ((promo.usedCount || 0) >= (promo.maxUses || 1)) return res.status(400).json({ error: 'تم استنفاد الحد الأقصى لاستخدام الكود' })
+
+      const redId = `${code}_${user.uid}`
+      const redCheck = await fetch(`${base}/promoRedemptions/${encodeURIComponent(redId)}`, { headers: fsHeaders })
+      if (redCheck.ok) return res.status(400).json({ error: 'لقد استخدمت هذا الكود من قبل' })
+
+      const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
+      const curSub = subRes.ok ? fromFsDoc(await subRes.json()) : null
+      const days = Math.max(1, Number(promo.durationDays || 30))
+      const baseStart = curSub?.expiresAt && new Date(curSub.expiresAt).getTime() > now ? new Date(curSub.expiresAt).getTime() : now
+      const startsAt = curSub?.startsAt && new Date(curSub.expiresAt || 0).getTime() > now ? curSub.startsAt : new Date(now).toISOString()
+      const expiresAt = new Date(baseStart + days * 86400000).toISOString()
+
+      const commitBody = {
+        writes: [
+          {
+            update: {
+              name: `projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`,
+              fields: {
+                ...Object.fromEntries(Object.entries(promo).map(([k, v]) => [k, toFsValue(v)])),
+                usedCount: toFsValue((promo.usedCount || 0) + 1)
+              }
+            }
+          },
+          {
+            currentDocument: { exists: false },
+            update: {
+              name: `projects/${sa.project_id}/databases/(default)/documents/promoRedemptions/${redId}`,
+              fields: {
+                code: toFsValue(code),
+                uid: toFsValue(user.uid),
+                email: toFsValue(user.email),
+                packageName: toFsValue(promo.packageName || 'Pro'),
+                durationDays: toFsValue(days),
+                redeemedAt: toFsValue(new Date(now).toISOString())
+              }
+            }
+          },
+          {
+            update: {
+              name: `projects/${sa.project_id}/databases/(default)/documents/subscriptions/${user.uid}`,
+              fields: {
+                uid: toFsValue(user.uid),
+                email: toFsValue(user.email),
+                tier: toFsValue('pro'),
+                packageName: toFsValue(promo.packageName || 'Pro'),
+                status: toFsValue('active'),
+                startsAt: toFsValue(startsAt),
+                expiresAt: toFsValue(expiresAt),
+                lastCode: toFsValue(code),
+                updatedAt: toFsValue(new Date(now).toISOString())
+              }
+            }
+          }
+        ]
+      }
+
+      const commitRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify(commitBody) })
+      if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
+      return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
+    }
+
+    // Staff actions
+    const staff = await requireStaff(req, 'settings')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+
+    if (action === 'admin_create') {
+      const { codes = [], packageName = 'Rafeeq Pro', durationDays = 30, maxUses = 1, startsAt = '', expiresAt = '' } = req.body
+      const cleanList = codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32).slice(0, 50)
+      if (!cleanList.length) return res.status(400).json({ error: 'لا توجد أكواد صالحة' })
+      const nowIso = new Date().toISOString()
+      const writes = cleanList.map(code => ({
+        currentDocument: { exists: false },
+        update: {
+          name: `projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`,
+          fields: {
+            code: toFsValue(code),
+            packageName: toFsValue(packageName),
+            durationDays: toFsValue(Number(durationDays) || 30),
+            maxUses: toFsValue(Number(maxUses) || 1),
+            usedCount: toFsValue(0),
+            active: toFsValue(true),
+            paused: toFsValue(false),
+            revoked: toFsValue(false),
+            startsAt: toFsValue(startsAt || nowIso),
+            expiresAt: toFsValue(expiresAt || ''),
+            createdBy: toFsValue(staff.email),
+            createdAt: toFsValue(nowIso)
+          }
+        }
+      }))
+      const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
+      if (!r.ok) return res.status(400).json({ error: 'فشل حفظ الأكواد (ربما يوجد كود مكرر)' })
+      return res.status(200).json({ ok: true, created: cleanList.length })
+    }
+
+    if (action === 'admin_extend') {
+      const { uid, addDays = 30 } = req.body
+      if (!uid) return res.status(400).json({ error: 'uid مطلوب' })
+      const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
+      const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
+      const now = Date.now()
+      const baseTime = cur.expiresAt && new Date(cur.expiresAt).getTime() > now ? new Date(cur.expiresAt).getTime() : now
+      const expiresAt = new Date(baseTime + Number(addDays) * 86400000).toISOString()
+      const startsAt = cur.startsAt || new Date(now).toISOString()
+      await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: {
+            uid: toFsValue(uid),
+            email: toFsValue(cur.email || ''),
+            tier: toFsValue('pro'),
+            packageName: toFsValue(cur.packageName || 'Pro (Admin Extended)'),
+            status: toFsValue('active'),
+            startsAt: toFsValue(startsAt),
+            expiresAt: toFsValue(expiresAt),
+            updatedAt: toFsValue(new Date(now).toISOString()),
+            extendedBy: toFsValue(staff.email)
+          }
+        })
+      })
+      return res.status(200).json({ ok: true, expiresAt })
+    }
+
+    return res.status(400).json({ error: 'Unknown action' })
+  } catch (e) {
+    return res.status(500).json({ error: e.message || 'Server error' })
+  }
+}

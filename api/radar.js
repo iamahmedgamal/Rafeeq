@@ -1,12 +1,13 @@
 import { requireStaff } from './_auth.js'
 
 const TOPICS = [
-  { cat: 'رسوم', q: 'زيادة رسوم استخراج جواز السفر مصر' },
-  { cat: 'رسوم', q: 'رسوم بطاقة الرقم القومي ورخصة القيادة مصر' },
-  { cat: 'مواصلات', q: 'أسعار تذاكر المترو والقطار والأتوبيس الترددي مصر' },
-  { cat: 'تعليم', q: 'تنسيق المدارس اليابانية والنيل ورياض الأطفال مصر' },
-  { cat: 'إجازات', q: 'الإجازات الرسمية مصر مجلس الوزراء' },
-  { cat: 'خارج', q: 'تسهيلات المصريين بالخارج وزارة الخارجية الهجرة' }
+  { cat: 'fees', catAr: 'رسوم ومصاريف', q: 'زيادة رسوم استخراج جواز السفر مصر' },
+  { cat: 'documents', catAr: 'أوراق ومستندات', q: 'الأوراق المطلوبة بطاقة الرقم القومي ورخصة القيادة مصر' },
+  { cat: 'steps', catAr: 'إجراءات وخطوات', q: 'خطوات استخراج فيش جنائي وشهادة ميلاد مصر الرقمية' },
+  { cat: 'official_urls', catAr: 'بوابات رسمية', q: 'تحديث بوابة مصر الرقمية خدمات إلكترونية' },
+  { cat: 'working_hours', catAr: 'مواعيد العمل', q: 'مواعيد عمل السجل المدني والمرور والشهر العقاري مصر' },
+  { cat: 'new_services', catAr: 'خدمات جديدة', q: 'إطلاق خدمة حكومية جديدة وزارة الداخلية العدل مصر' },
+  { cat: 'availability', catAr: 'إتاحة وتوقف', q: 'توقف أو إجازة مكاتب الأحوال المدنية والمرور مصر' }
 ]
 
 const dec = s =>
@@ -23,6 +24,9 @@ const pick = (x, tag) => {
   const m = x.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))
   return m ? dec(m[1]) : ''
 }
+
+const isOfficialSource = (source = '', link = '') =>
+  /gov\.eg|sis\.gov\.eg|cabinet|رئاسة|الداخلية|العدل|الخارجية|التربية/i.test(source + ' ' + link)
 
 export default async function handler(req, res) {
   const a = await requireStaff(req, 'services')
@@ -48,9 +52,20 @@ export default async function handler(req, res) {
           .forEach(x => {
             const title = pick(x, 'title')
             const link = pick(x, 'link')
+            const source = pick(x, 'source') || 'أخبار'
+            const pubDate = pick(x, 'pubDate')
             if (!title || seen.has(title)) return
             seen.add(title)
-            items.push({ cat: t.cat, source: pick(x, 'source') || 'أخبار', title, link })
+            items.push({
+              cat: t.cat,
+              catAr: t.catAr,
+              source,
+              sourceType: isOfficialSource(source, link) ? 'official' : 'third_party',
+              confidence: isOfficialSource(source, link) ? 'high' : 'medium',
+              title,
+              link,
+              pubDate
+            })
           })
       } catch {
         clearTimeout(timer)

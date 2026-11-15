@@ -1,5 +1,5 @@
-const API_KEY = 'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8'
-const PROJECT = 'rafeeq-22196'
+const API_KEY = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8'
+const PROJECT = process.env.FIREBASE_PROJECT_ID || 'rafeeq-22196'
 const OWNER = 'iamahmedgamal.ag@gmail.com'
 
 // يتحقق إن اللي بينادي مشرف مسجّل وعنده الصلاحية المطلوبة
