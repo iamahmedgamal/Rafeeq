@@ -21,6 +21,8 @@ jobs:
           npm run build
       - name: Create Android project
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          IMG_CMD=$(command -v convert || command -v magick)
           npx cap add android
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />#' "$M"
@@ -29,7 +31,7 @@ jobs:
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             d=${pair%%:*}; s=${pair##*:}
             for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
-              convert public/icon-512.png -resize ${s}x${s} $R/mipmap-$d/$n.png
+              $IMG_CMD public/icon-512.png -resize ${s}x${s} $R/mipmap-$d/$n.png
             done
           done
           npx cap sync android
