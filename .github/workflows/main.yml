@@ -16,7 +16,7 @@ jobs:
           java-version: 17
       - name: Install and build web app
         run: |
-          npm ci
+          npm install
           npm test
           npm run build
       - name: Create Android project
