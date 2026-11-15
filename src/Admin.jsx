@@ -114,7 +114,7 @@ const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e
 if(loading)return shell(<p>جاري التحميل...</p>)
 if(!user||!user.email)return shell(<div className="mt-24 text-center"><h1 className="mb-2 text-2xl font-bold">لوحة إدارة رفيق</h1><p className="mb-6 text-sm">للمصرّح لهم فقط</p>
 <button className={btn+' bg-navy text-white'} onClick={login}>تسجيل الدخول بحساب Google</button>{msg&&<p className="mt-3 text-sm text-red-600">{msg}</p>}</div>)
-if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
+if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 const top=role==='owner'||role==='superadmin'
 const openCount=d.tickets.filter(x=>x.status==='open').length
 const answeredCount=d.tickets.filter(x=>x.status==='answered').length
@@ -184,10 +184,10 @@ return shell(<div>
 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
   <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs" dir="ltr">{user.email} · {role}</p></div></div>
   <div className="flex gap-2">
-    <button className={btn+' bg-white shadow-sm dark:bg-[#103238]'} onClick={()=>setAdminDark(v=>!v)}>{adminDark?'نهاري':'ليلي'}</button>
+    <button className={btn+' bg-white shadow-sm dark:bg-[#103238]'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
     <button className={btn+' bg-white shadow-sm dark:bg-[#103238]'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
-    <button className={btn+' bg-white shadow-sm'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
-    <button className={btn+' bg-slate-200'} onClick={()=>signOut(auth)}>{lang==='ar'?'خروج':'Sign out'}</button>
+    <button className={btn+' bg-white shadow-sm dark:bg-[#103238] dark:text-[#E9EEE9]'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
+    <button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>signOut(auth)}>{lang==='ar'?'خروج':'Sign out'}</button>
   </div>
 </div>
 <div className="mb-4 grid grid-cols-1 gap-2 rounded-2xl border border-softgray bg-white p-2.5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] sm:grid-cols-2">
@@ -203,7 +203,7 @@ return shell(<div>
 {msg&&<p className="mb-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold shadow-sm">{msg}</p>}
 
 {tab==='home'&&<div className="space-y-4">
-  <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions}/>
+  <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions} lang={lang}/>
   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
     {stat(d.onlineCount,'متصلين الآن (آخر 3 دقائق)')}
     {stat(openCount,'تذكرة غير مقروءة / مفتوحة')}
@@ -219,8 +219,8 @@ return shell(<div>
     {stat(d.st.vault,'الخزنة المحلية')}
   </div>
   <div className={card+' flex flex-wrap gap-2'}>
-    <button className={btn+' bg-[#168B78] text-white'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>تصدير التذاكر (CSV)</button>
-    <button className={btn+' bg-slate-100'} onClick={()=>exportCsv(`rafeeq-customers-${today()}.csv`,['الاسم','البريد','UID','الجهاز','عدد التذاكر'],customers.map(c=>[c.name,c.email,c.uid,c.device,c.tickets.length]))}>تصدير العملاء (CSV)</button>
+    <button className={btn+' bg-[#168B78] text-white'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>{lang==='en'?'Export Tickets (CSV)':'تصدير التذاكر (CSV)'}</button>
+    <button className={btn+' bg-slate-100 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-customers-${today()}.csv`,['الاسم','البريد','UID','الجهاز','عدد التذاكر'],customers.map(c=>[c.name,c.email,c.uid,c.device,c.tickets.length]))}>{lang==='en'?'Export Customers (CSV)':'تصدير العملاء (CSV)'}</button>
   </div>
 </div>}
 
@@ -228,8 +228,8 @@ return shell(<div>
 {can(s,'services')&&<div className={card+' space-y-2'}><h2 className="font-bold">{eid?'تعديل خدمة':'إضافة خدمة'}</h2>
 {fld('name','اسم الخدمة')}{fld('online','هل تتم أونلاين؟')}{fld('docs','الأوراق (سطر لكل ورقة)',3)}{fld('steps','الخطوات (سطر لكل خطوة)',3)}{fld('fees','الرسوم (البند:السعر في كل سطر)',3)}{fld('link','الرابط الرسمي')}{fld('source','المصدر')}{fld('note','ملاحظة')}
 <div className="flex flex-wrap gap-2"><button className={btn+' bg-[#168B78] text-white'} onClick={saveSvc}>حفظ</button>
-{eid&&<button className={btn+' bg-slate-200'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
-<button className={btn+' bg-slate-200'} onClick={()=>run(async()=>{for(const x of BUILTIN)await setDoc(doc(db,'services',x.id),x)})}>رفع الخدمات الأساسية</button></div></div>}
+{eid&&<button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
+<button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>run(async()=>{for(const x of BUILTIN)await setDoc(doc(db,'services',x.id),x)})}>رفع الخدمات الأساسية</button></div></div>}
 {d.services.map(x=><div key={x.id} className={card+' flex items-center justify-between'}><div><p className="font-semibold">{x.name}</p><p className="text-xs text-slate-500">آخر مراجعة: {x.verifiedAt||'—'}</p></div>
 {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-emerald" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-600" onClick={()=>confirm('حذف الخدمة؟')&&run(()=>deleteDoc(doc(db,'services',x.id)))}>حذف</button></div>}</div>)}
 {!d.services.length&&<p className="text-sm">لا توجد خدمات بعد. اضغط "رفع الخدمات الأساسية".</p>}</div>}
@@ -245,14 +245,14 @@ return shell(<div>
 {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
 <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="moderator">Moderator</option></select>
 {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500">قوالب جاهزة:</span>
-{[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
+{[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 dark:bg-[#1E4D54] dark:text-[#E9EEE9] px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
 <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}
 <button className={btn+' bg-[#168B78] text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});audit('إضافة أو تعديل مشرف',a.email+' · '+a.role);await loadStatic()})}>حفظ المشرف</button></div>
 {d.staff.map(x=><div key={x.email} className={card+' flex items-center justify-between'}><span dir="ltr" className="text-sm">{x.email} · {x.role}</span>
 <button className="text-sm text-red-600" onClick={()=>run(async()=>{await deleteDoc(doc(db,'admins',x.email));audit('حذف مشرف',x.email);await loadStatic()})}>حذف</button></div>)}</div>}
 
 {tab==='set'&&can(s,'settings')&&<div className={card+' space-y-3'}>
-<h2 className="font-bold">إعدادات التطبيق والتحكم عن بُعد (Remote Config)</h2>
+<h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
 <div><label className="mb-1 block text-xs font-bold">رابط تحميل الـ APK المباشر (GitHub Releases)</label><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
 <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
 <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
@@ -265,5 +265,5 @@ return shell(<div>
 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 110)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
 <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
 <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
-<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026'},{merge:true}))}>حفظ الإعدادات</button></div>}
+<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026'},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button></div>}
 </div>)}

@@ -25,6 +25,8 @@ import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
 import {isNative} from './utils/reminders'
+import ErrorBoundary from './components/ui/ErrorBoundary'
+import {useAppLang} from './utils/i18n'
 import {getNotifPrefs,saveNotifPrefs} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
 const Vault=lazy(()=>import('./components/Vault'))
@@ -52,94 +54,124 @@ function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شع
 function Landing(){
   const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:''})
   const [showPrivacy,setShowPrivacy]=useState(false)
+  const {lang,setLang,t}=useAppLang()
+  const isEn=lang==='en'
   useEffect(()=>{
-    try{
-      const v=Number(ls.get('rfq_visits_count')||0)+1;ls.set('rfq_visits_count',String(v))
-      const dis=Number(ls.get('rfq_rate_dismissed_at')||0)
-      if(v>=5&&(Date.now()-dis)>30*86400000)setRateOpen(true)
-    }catch{}
+    try{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();setCfg(c=>({...c,...x,apkUrl:x.apkUrl||APK_URL}))}}).catch(()=>{})}catch{}
   },[])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();setCfg(c=>({...c,...x,apkUrl:x.apkUrl||APK_URL}))}}).catch(()=>{})},[])
   const dlUrl=cfg.playStoreUrl||cfg.apkUrl
-  const dlLabel=cfg.playStoreUrl?'حمّل التطبيق من Google Play':'تحميل التطبيق للأندرويد (APK)'
-  const socials=[['فيسبوك',cfg.fbUrl],['إنستجرام',cfg.igUrl],['تيك توك',cfg.ttUrl],['يوتيوب',cfg.ytUrl]].filter(([,u])=>u)
+  const dlLabel=cfg.playStoreUrl?t('downloadPlay'):t('downloadApk')
+  const socials=[[isEn?'Facebook':'فيسبوك',cfg.fbUrl],[isEn?'Instagram':'إنستجرام',cfg.igUrl],[isEn?'TikTok':'تيك توك',cfg.ttUrl],[isEn?'YouTube':'يوتيوب',cfg.ytUrl]].filter(([,u])=>u)
 
-  return <div className="mx-auto max-w-3xl px-5 py-10 text-right" dir="rtl">
-    <div className="rounded-[28px] bg-[#123F46] p-7 text-center text-white shadow-sm">
-      <div className="mb-4 flex justify-center"><Logo s={84}/></div>
-      <h1 className="mb-1 text-3xl font-bold">رفيق</h1>
-      <p className="mb-3 text-xs font-bold text-[#BDE5D9]">معاك في كل خطوة</p>
-      <p className="mx-auto mb-6 max-w-lg text-sm leading-7 text-white/85">
-        تطبيقك المصري المجاني للمصالح الحكومية (20+ خدمة)، حاسبة شرائح الكهرباء والمياه، دليل التجنيد والتأمينات، المترو والقطارات، ملف الأسرة وتطعيمات الأطفال، المصحف أوفلاين، وخزنة مستنداتك — في مكان واحد.
-      </p>
-      {dlUrl
-        ?<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-6 py-3.5 text-sm font-bold text-white shadow-sm"><Download size={18}/>{dlLabel}</a>
-        :<p className="inline-block rounded-2xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white">رابط تحميل التطبيق (APK / Google Play) هيظهر هنا فور إضافته من لوحة الإدارة</p>}
+  return <div className="mx-auto max-w-4xl px-5 py-8" dir={isEn?'ltr':'rtl'}>
+    <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-[#1E4D54] dark:bg-[#103238]/90">
+      <div className="flex items-center gap-2.5">
+        <Logo s={38}/>
+        <div><p className="text-sm font-extrabold text-[#123F46] dark:text-white">{t('appName')}</p><p className="text-[10px] font-semibold text-[#168B78]">{t('tagline')}</p></div>
+      </div>
+      <div className="flex items-center gap-2">
+        <button onClick={()=>setLang(isEn?'ar':'en')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]">{isEn?'عربي':'EN'}</button>
+        {dlUrl&&<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-[#168B78] px-3.5 py-1.5 text-xs font-bold text-white"><Download size={14}/>{isEn?'Get App':'تحميل'}</a>}
+      </div>
+    </div>
+
+    <div className="relative overflow-hidden rounded-[28px] bg-[#123F46] p-7 text-center text-white shadow-sm">
+      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#168B78]/25"/>
+      <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-[#BDE5D9]/10"/>
+      <div className="relative z-10">
+        <div className="mb-4 flex justify-center"><Logo s={84}/></div>
+        <h1 className="mb-1 text-3xl font-extrabold">{t('appName')}</h1>
+        <p className="mb-3 text-xs font-bold text-[#BDE5D9]">{t('tagline')}</p>
+        <p className="mx-auto mb-6 max-w-xl text-sm leading-7 text-white/90">{t('landingHero')}</p>
+        {dlUrl
+          ?<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-6 py-3.5 text-sm font-bold text-white shadow-sm"><Download size={18}/>{dlLabel}</a>
+          :<p className="inline-block rounded-2xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white">{isEn?'APK / Google Play link will appear here once published from Admin':'رابط تحميل التطبيق (APK / Google Play) هيظهر هنا فور إضافته من لوحة الإدارة'}</p>}
+      </div>
+    </div>
+
+    <div className="mt-8">
+      <h2 className="mb-3 text-center text-base font-extrabold text-[#123F46] dark:text-white">{isEn?'Inside the App — Live Previews':'لمحة من داخل التطبيق'}</h2>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#8175AD]"><span>{isEn?'Metro Route Timeline':'خط سير المترو البصري'}</span><Train size={16}/></div>
+          <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
+            <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#168B78]"/><span className="font-bold">{isEn?'Adly Mansour':'عدلي منصور'}</span></div>
+            <div className="mr-1 h-3 w-0.5 bg-[#168B78]"/><div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-amber-500"/><span className="font-bold">{isEn?'Attaba (Transfer)':'العتبة (تبديل)'}</span></div>
+            <div className="mr-1 h-3 w-0.5 bg-red-600"/><div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-red-600"/><span className="font-bold">{isEn?'Sadat':'السادات'}</span></div>
+          </div>
+        </div>
+        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#168B78]"><span>{isEn?'Electricity & Water Calc':'حاسبة الكهرباء والمياه'}</span><Zap size={16}/></div>
+          <div className="space-y-2 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
+            <div className="flex justify-between font-bold"><span>220 kWh</span><span className="text-[#168B78]">{isEn?'Tier 4':'الشريحة 4'}</span></div>
+            <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full w-3/5 rounded-full bg-[#168B78]"/></div>
+            <p className="text-[10px] text-slate-500">{isEn?'Official 2026 Egypt tariff slabs':'تقدير فوري وفق أحدث تعريفة رسمية 2026'}</p>
+          </div>
+        </div>
+        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#B18A43]"><span>{isEn?'Worship, Qibla & Adhkar':'العبادات والقبلة والأذكار'}</span><BookOpen size={16}/></div>
+          <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
+            <div className="flex justify-between font-bold"><span>{isEn?'Hisn Al-Muslim':'حصن المسلم'}</span><span className="text-[#168B78]">43+</span></div>
+            <div className="flex justify-between text-slate-500"><span>{isEn?'Offline Mushaf':'المصحف أوفلاين'}</span><span>604 {isEn?'pages':'صفحة'}</span></div>
+            <div className="flex justify-between text-slate-500"><span>{isEn?'Qibla + Radio':'القبلة + الإذاعة'}</span><span className="text-[#168B78]">✓</span></div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Landmark size={18}/>المصالح الحكومية + حاسبة الفواتير</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">أكثر من 20 خدمة حكومية (تجنيد، تأمينات، بريد، سموم) وحاسبة شرائح الكهرباء والمياه، مع 110+ مكتب موثق بالخرائط.</p>
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Landmark size={18}/>{isEn?'Gov Services + Bill Calculator':'المصالح الحكومية + حاسبة الفواتير'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'20+ services (military, insurance, post, poison centers), bill calculator, and 110+ verified offices.':'أكثر من 20 خدمة حكومية (تجنيد، تأمينات، بريد، سموم) وحاسبة شرائح الكهرباء والمياه، مع 110+ مكتب موثق بالخرائط.'}</p>
       </div>
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#8175AD]"><Train size={18}/>خريطة المواصلات والخطوط المطوّرة</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">خط زمني بصري لمحطات المترو والتبديل، شارات التذاكر، المونوريل، القطارات، وخطوط المجتمع.</p>
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#8175AD]"><Train size={18}/>{isEn?'Visual Metro & Transit Guide':'خريطة المواصلات والخطوط المطوّرة'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Visual metro timeline, colored ticket tiers, LRT, Monorail, trains, and community routes.':'خط زمني بصري لمحطات المترو والتبديل، شارات التذاكر، المونوريل، القطارات، وخطوط المجتمع.'}</p>
       </div>
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#D77E6D]"><Baby size={18}/>الأسرة والأطفال وتذكيرات أوفلاين</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">تطعيمات وزارة الصحة، مواعيد الأدوية أوفلاين، ومنع تكرار الجرعات بين الزوجين.</p>
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#D77E6D]"><Baby size={18}/>{isEn?'Family Health & Offline Reminders':'الأسرة والأطفال وتذكيرات أوفلاين'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Ministry of Health vaccines, offline medication schedules, and duplicate-dose protection.':'تطعيمات وزارة الصحة، مواعيد الأدوية أوفلاين، ومنع تكرار الجرعات بين الزوجين.'}</p>
       </div>
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#B18A43]"><BookOpen size={18}/>المصحف أوفلاين + الخزنة + التعليم</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">مصحف المدينة 604 صفحة أوفلاين، أذكار حصن المسلم، بوصلة القبلة، إذاعة القرآن، خزنة مستنداتك بقفل، والمدارس والمصريين بالخارج.</p>
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#B18A43]"><BookOpen size={18}/>{isEn?'Worship, Vault & Education':'العبادات + الخزنة + التعليم'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Offline Madinah Mushaf, full Adhkar, Qibla compass, Quran Radio, encrypted local Vault, and schools.':'مصحف المدينة أوفلاين، أذكار حصن المسلم، بوصلة القبلة، إذاعة القرآن، خزنة مستنداتك، والمدارس.'}</p>
       </div>
     </div>
 
     <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">الباقة المجانية (لكل الناس)</h3>
+        <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• كل الـ 20+ خدمة حكومية وحاسبة الكهرباء والمياه والمواصلات والمدارس</li>
-          <li>• المصحف الشريف أوفلاين ومواقيت الصلاة والأذكار</li>
-          <li>• طفل واحد في ملف الأسرة + مستندين في الخزنة محلياً</li>
+          <li>• {isEn?'All 20+ gov services, bill calculator, transit, schools & abroad':'كل الـ 20+ خدمة حكومية وحاسبة الكهرباء والمياه والمواصلات والمدارس'}</li>
+          <li>• {isEn?'Offline Mushaf, full Adhkar, Qibla compass & prayer checklist':'المصحف الشريف أوفلاين وأذكار حصن المسلم والقبلة وتشيك ليست الصلاة'}</li>
+          <li>• {isEn?'1 local child profile + 2 local Vault documents':'طفل واحد في ملف الأسرة + مستندين في الخزنة محلياً'}</li>
         </ul>
       </div>
       <div className="rounded-3xl border border-[#168B78]/40 bg-white p-5 shadow-sm dark:bg-[#103238]">
-        <h3 className="mb-2 text-sm font-bold text-[#168B78]">رفيق Pro (عبر كود التفعيل)</h3>
+        <h3 className="mb-2 text-sm font-bold text-[#168B78]">{t('proPlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة</li>
-          <li>• تعدد ملفات الأطفال + منع تكرار الجرعات + مستندات خزنة مفتوحة</li>
-          <li>• إزالة أي إعلانات مستقبلية + أولوية الدعم</li>
+          <li>• {isEn?'Real-time shared family household between spouses':'مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة'}</li>
+          <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + مستندات خزنة مفتوحة'}</li>
+          <li>• {isEn?'Ad-free experience + priority support':'إزالة أي إعلانات مستقبلية + أولوية الدعم'}</li>
         </ul>
-      </div>
-    </div>
-
-    <div className="mt-6 rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-      <h2 className="mb-3 text-sm font-bold text-ink dark:text-softgray">أسئلة شائعة</h2>
-      <div className="space-y-2.5 text-xs leading-6 text-slate-600 dark:text-slate-300">
-        <div><p className="font-bold text-ink dark:text-softgray">هل التطبيق مجاني؟</p><p>نعم، كل الخدمات الحكومية والمواصلات والمصحف مجانية 100%، مع باقة Pro لمشاركة الأسرة بين الزوجين وتعدد الأطفال.</p></div>
-        <div><p className="font-bold text-ink dark:text-softgray">هل مستندات الخزنة بتترفع على السيرفر؟</p><p>لا، مستندات الخزنة تُحفظ محلياً على جهازك فقط لخصوصيتك الكاملة.</p></div>
-        <div><p className="font-bold text-ink dark:text-softgray">هل يشتغل بدون إنترنت؟</p><p>نعم، الخدمات، الأوراق، المترو، التذكيرات، وأجزاء المصحف المحملة بتشتغل أوفلاين جوه تطبيق الأندرويد.</p></div>
-        <div><p className="font-bold text-ink dark:text-softgray">إزاي أفعّل باقة Pro؟</p><p>من تبويب «حسابي» جوه التطبيق بتدخل كود التفعيل اللي بيوصلك.</p></div>
       </div>
     </div>
 
     <div className="mt-6 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
       <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
-        <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>سياسة الخصوصية وإخلاء المسؤولية</span>
+        <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>{t('privacyTitle')}</span>
         <ChevronDown size={16} className={'transition-transform '+(showPrivacy?'rotate-180':'')}/>
       </button>
       {showPrivacy&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
-        <p><strong>إخلاء مسؤولية:</strong> رفيق مبادرة شخصية مجانية ولا يمثل أي جهة حكومية أو رسمية في مصر. راجع الجهة المختصة دائماً قبل أي إجراء.</p>
-        <p><strong>الخصوصية:</strong> مستندات الخزنة وبيانات الأسرة المحلية تُحفظ على جهازك فقط. عند التواصل مع الدعم، تُحفظ الرسالة للرد عليك وحل المشكلات فقط.</p>
+        <p>{isEn?'Disclaimer: Rafeeq is an independent initiative and does not represent any Egyptian government entity. Always verify official portals before proceeding.':'إخلاء مسؤولية: رفيق مبادرة شخصية ولا يمثل أي جهة حكومية أو رسمية في مصر. راجع الجهة المختصة دائماً قبل أي إجراء.'}</p>
+        <p>{isEn?'Privacy: Vault documents and local family records remain strictly on your device.':'الخصوصية: مستندات الخزنة وبيانات الأسرة المحلية تُحفظ على جهازك فقط.'}</p>
       </div>}
     </div>
 
     <div className="mt-8 space-y-3 text-center text-sm">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">ساعد في استمرار رفيق مجاناً · Designed &amp; Developed by {DEV_NAME}</p>
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · Designed &amp; Developed by {DEV_NAME}</p>
       <div className="flex flex-wrap justify-center gap-2">
-        <a className="rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">ادعم المشروع عبر إنستا باي</a>
+        <a className="rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer">{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
         <a className="rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer">PayPal</a>
       </div>
       {!!socials.length&&<div className="flex flex-wrap justify-center gap-2 pt-2">
@@ -263,9 +295,10 @@ const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]'
 function Services({initialId,onClearInitial,remoteCfg={}}){
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
-  const [favs,setFavs]=useState(()=>ls.getJson('rafeeq_fav_services',[]))
-  const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))},[feePick,setFeePick]=useState({})
-  const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>lsJ('rfq_trips',[]))
+  const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
+  const [feePick,setFeePick]=useState({})
+  const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
+  const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>{const v=lsJ('rfq_trips',[]);return Array.isArray(v)?v:[]})
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
   useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty){const fs=s.docs.map(d=>({...d.data(),id:d.id}));setItems([...BUILTIN.map(b=>({...b,...(fs.find(x=>x.id===b.id)||{})})),...fs.filter(x=>!BUILTIN.some(b=>b.id===x.id))])}}).catch(()=>{})},[])
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
@@ -377,7 +410,7 @@ function Emergency(){
   return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{EMERGENCY.map(([n,p,d])=><a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]"><div><p className="font-bold text-sm">{n}</p>{d&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-[#168B78] dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>)}</div>
 }
 
-function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={}}){
+function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",setLang=()=>{}}){
   const [pushSt,setPushSt]=useState('')
   const perm='Notification' in window?Notification.permission:'unsupported'
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState('')
@@ -417,7 +450,14 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={}}){
         ))}
       </div>
     </div>
-    <h2 className="mb-3 font-bold">شكل التطبيق</h2>
+    <div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54]">
+      <h2 className="mb-2 font-bold">{lang==='en'?'Language / اللغة':'اللغة / Language'}</h2>
+      <div className="flex gap-2">
+        <button onClick={()=>{haptic(6);setLang('ar')}} className={'flex-1 rounded-2xl py-2.5 text-xs font-bold '+(lang==='ar'?'bg-[#168B78] text-white':'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-200')}>العربية</button>
+        <button onClick={()=>{haptic(6);setLang('en')}} className={'flex-1 rounded-2xl py-2.5 text-xs font-bold '+(lang==='en'?'bg-[#168B78] text-white':'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-200')}>English</button>
+      </div>
+    </div>
+    <h2 className="mb-3 font-bold">{lang==='en'?'Appearance':'شكل التطبيق'}</h2>
     <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
     {showPush&&!isNative()&&<div className="mt-5">
       <h2 className="mb-2 font-bold">الإشعارات والتذكيرات</h2>
@@ -538,11 +578,11 @@ function Inbox({msgs}){
 }
 
 const TOUR_STEPS=[
-  {t:'أهلاً بيك في رفيق',d:'من الشاشة الرئيسية تقدر تدخل على أي خدمة بضغطة واحدة، وكمان تقدر ترتب الكروت حسب أولوياتك.'},
-  {t:'المصالح الحكومية والمواصلات',d:'الأوراق والرسوم وأقرب مكتب بالخرائط لـ 18 مصلحة، وخطة رحلتك بالمترو والقطارات والمونوريل.'},
-  {t:'ملف الأسرة والعبادات',d:'تطعيمات وأدوية أولادك على جهازك، والمصحف، ومواقيت الصلاة، ومزامنة الأسرة المشتركة في Pro.'},
-  {t:'الخزنة والمدارس والمصريين بالخارج',d:'خزنة مستنداتك على جهازك، ودليل المدارس وبوابات التقديم، والخدمات القنصلية والسفارات.'},
-  {t:'تواصل معانا والإشعارات',d:'لو لقيت أي معلومة محتاجة تحديث أو عندك اقتراح، ابعتلنا من "تواصل معانا" والرد هيوصلك جوه التطبيق.'}
+  {t:'أهلاً بيك في رفيق',d:'من الشاشة الرئيسية تقدر تدخل على أي خدمة بضغطة واحدة، وتبدّل بين العربي والإنجليزي والوضع الليلي من حسابي.'},
+  {t:'المصالح الحكومية وحاسبة الفواتير',d:'أكثر من 20 خدمة حكومية بأوراقها ورسومها و110+ مكتب بالخرائط، مع حاسبة شرائح الكهرباء والمياه بأحدث تعريفة.'},
+  {t:'خريطة المواصلات والخطوط',d:'خط سير المترو البصري مع نقاط التبديل، ألوان التذاكر، المونوريل، القطارات، وخطوط المجتمع.'},
+  {t:'العبادات والمصحف والأذكار',d:'مصحف المدينة أوفلاين، موسوعة أذكار حصن المسلم، بوصلة القبلة، تشيك ليست وتقويم الصلاة، وإذاعة القرآن.'},
+  {t:'الأسرة والخزنة والتواصل',d:'ملف تطعيمات وأدوية أولادك، خزنة مستنداتك بقفل محلي، ولو عندك أي اقتراح ابعتلنا من "تواصل معانا".'}
 ]
 
 function Tour({onClose}){
@@ -665,7 +705,9 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
 }
 
 function SuperApp({theme,setTheme}){
-  const [tab,setTab]=useState(()=>ls.get('rfq_last_tab')||'home')
+  const {lang,setLang,t}=useAppLang()
+  const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile']
+  const [tab,setTab]=useState(()=>{const saved=ls.get('rfq_last_tab');return VALID_TABS.includes(saved)?saved:'home'})
   const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
   const [tour,setTour]=useState(false)
@@ -676,8 +718,8 @@ function SuperApp({theme,setTheme}){
   const [pushBanner,setPushBanner]=useState(null)
   const [pushPrompt,setPushPrompt]=useState(false)
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
-  const [visited,setVisited]=useState(()=>ls.getJson('rafeeq_visited_tabs',[]))
-  const myTickets=useMyTickets(),inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>ls.getJson('rfq_seen_pop',[]))
+  const [visited,setVisited]=useState(()=>{const v=ls.getJson('rafeeq_visited_tabs',[]);return Array.isArray(v)?v:[]})
+  const myTickets=useMyTickets(),inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
   const unread=myTickets.filter(x=>x.unreadUser).length
   const popup=ok?inbox.find(x=>x.kind==='popup'&&!seenPop.includes(x.id)):null
   useEffect(()=>onAuthStateChanged(auth,()=>{syncUser()}),[])
@@ -698,7 +740,7 @@ function SuperApp({theme,setTheme}){
       if(v>=5&&(Date.now()-dis)>30*86400000)setRateOpen(true)
     }catch{}
   },[])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>110)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>111)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{
@@ -709,7 +751,8 @@ function SuperApp({theme,setTheme}){
     return()=>unsub()
   },[])
 
-  const openPortal=id=>{
+  useEffect(()=>{const onPop=()=>{setTab(cur=>{if(cur!=='home'){ls.set('rfq_last_tab','home');return 'home'}return cur})};addEventListener('popstate',onPop);return()=>removeEventListener('popstate',onPop)},[])
+  const openPortal=id=>{if(id!=='home'){try{history.pushState({rfqTab:id},'')}catch{}}
     if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
     setTab(id);ls.set('rfq_last_tab',id)
   }
@@ -752,7 +795,7 @@ function SuperApp({theme,setTheme}){
       <div className="flex items-center gap-1.5">
         <button onClick={()=>openPortal('profile')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات"><Bell size={17} className="text-emerald"/></button>
         <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
-        {!isHome&&<button onClick={()=>setTab('home')} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]">الرئيسية</button>}
+        {!isHome&&<button onClick={()=>{setTab('home');ls.set('rfq_last_tab','home')}} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]">{t('backHome')}</button>}
       </div>
     </header>
 
@@ -785,7 +828,7 @@ function SuperApp({theme,setTheme}){
 
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
-    <div key={tab}><Suspense fallback={<LoadingState text="جاري تحميل القسم..."/>}>
+    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab}><Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {tab==='home'&&<HomeHub openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg}/>}
       {tab==='transit'&&<Transit/>}
@@ -798,8 +841,8 @@ function SuperApp({theme,setTheme}){
       {tab==='goals'&&<Goals/>}
       {tab==='emergency'&&<Emergency/>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
-      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} remoteCfg={remoteCfg}/><Inbox msgs={inbox}/></div>}
-    </Suspense></div>
+      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/><Inbox msgs={inbox}/></div>}
+    </Suspense></div></ErrorBoundary>
 
     <nav className="fixed inset-x-4 bottom-3 mx-auto flex max-w-md justify-around rounded-3xl border border-softgray bg-white/95 p-1.5 shadow-sm backdrop-blur dark:border-[#1E4D54] dark:bg-[#103238]/95">
       {tabs.map(([k,l,I])=>{
@@ -813,7 +856,7 @@ function SuperApp({theme,setTheme}){
 function Preview({theme,setTheme}){
   const {role,loading}=useAuthRole()
   if(loading)return <p className="p-8 text-center">...</p>
-  return role?<SuperApp theme={theme} setTheme={setTheme}/>:<Landing/>
+  return role?<ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>:<Landing/>
 }
 
 export default function App(){
@@ -822,7 +865,7 @@ export default function App(){
   const nativeApk=isNative()
   const preview=new URLSearchParams(location.search).get('admin_preview')==='1'
   if(hash==='#admin')return <Admin/>
-  if(nativeApk)return <SuperApp theme={theme} setTheme={setTheme}/>
+  if(nativeApk)return <ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>
   if(preview)return <Preview theme={theme} setTheme={setTheme}/>
   return <Landing/>
 }
