@@ -29,7 +29,7 @@ export default function Abroad() {
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-[#123F46] dark:text-white"><Coins size={16} className="text-[#F4B942]" />أسعار الصرف مقابل الجنيه المصري</h3>
-            <span className="text-[10px] text-slate-400">تحديث: {rates.date}</span>
+            <span className="text-[10px] text-slate-400">تحديث: {(rates.updatedAt || "").slice(0, 10)}</span>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {Object.entries(rates.rates).map(([k, v]) => (

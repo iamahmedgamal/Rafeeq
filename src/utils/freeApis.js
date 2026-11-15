@@ -93,3 +93,5 @@ export async function fetchExchangeRates() {
     return cached ? { ...cached, fromCache: true, stale: true } : null
   }
 }
+
+export const fetchRatesToEgp = fetchExchangeRates
