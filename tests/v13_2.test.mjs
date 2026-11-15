@@ -62,3 +62,6 @@ test('V13.2 SectionTutorial covers all core sections & LandingMockups exists in 
   assert.ok(appSrc.includes('<SectionTutorial tab={tab}/>'))
   assert.ok(appSrc.includes('setInterval(()=>setTick(x=>x+1),60000)'))
 })
+
+import { fetchRatesToEgp, fetchExchangeRates } from '../src/utils/freeApis.js'
+test('V13.2 freeApis exports fetchRatesToEgp alias', () => { assert.equal(fetchRatesToEgp, fetchExchangeRates) })
