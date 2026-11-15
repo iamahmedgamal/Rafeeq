@@ -344,12 +344,12 @@ export default function Worship({ remoteCfg = {} }) {
             if (dx > 50) setPage(p => Math.min(604, p + 1))
             else if (dx < -50) setPage(p => Math.max(1, p - 1))
           }}
-          className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white px-1 py-1 select-none touch-pan-y"
+          className="flex min-h-[65vh] flex-1 items-center justify-center overflow-y-auto bg-[#FFFDF7] px-2 py-2 select-none touch-pan-y"
         >
           {loadingPage ? (
             <p className="text-sm text-slate-500">جاري تحميل الصفحة...</p>
           ) : !svgFailed && blobUrl ? (
-            <img src={blobUrl} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="h-full w-full max-w-2xl object-contain" />
+            <img src={blobUrl} onError={() => setSvgFailed(true)} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="max-h-[78vh] w-full max-w-2xl object-contain" />
           ) : pageMeta?.ayahs?.length ? (
             <div className="mx-auto max-w-xl rounded-2xl border-4 border-double border-[#B18A43]/60 bg-[#FFFDF7] p-5 text-right leading-10 shadow-sm" style={{ fontFamily: "'Amiri', serif" }}>
               <div className="mb-3 flex items-center justify-between rounded-xl border border-[#B18A43]/40 bg-[#FBF6E9] px-3 py-1.5 text-xs font-bold text-[#123F46]">

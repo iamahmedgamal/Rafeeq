@@ -3,8 +3,8 @@ import {addDoc,collection,getDocs,limit,orderBy,query,serverTimestamp} from 'fir
 import {auth,db} from './firebase'
 import {audit} from './audit'
 
-const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm'
-const card='rounded-2xl bg-white p-4 shadow-sm'
+const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#E9EEE9]'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
 const days=t=>t?.seconds?(Date.now()/1000-t.seconds)/86400:9999
 const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'—'}
 const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
@@ -45,13 +45,13 @@ export default function AdminAudience(){
   return <div className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">العملاء ({users.length})</h2><button className="text-xs underline" onClick={load}>تحديث</button></div>
-      <p className="text-xs text-slate-500">البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
-      <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.uid} onClick={()=>setOpen(u.uid===open?null:u.uid)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.uid?'border-[#168B78] bg-emerald/10':'border-slate-200')}>
-        <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500" dir="ltr">{u.email}</span></span><span className="text-slate-500">{ago(u.lastSeen)}</span></div>
-        <p className="text-slate-500">{u.platform||'—'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · Push مفعّل':''} · رسائل: {tickets.filter(t=>t.uid===u.uid).length}</p></button>)}
-        {!shown.length&&<p className="text-xs text-slate-500">مفيش عملاء مسجلين لسه (بيظهروا بعد ما يفتحوا النسخة الجديدة).</p>}</div>
-      {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 p-3 text-xs">
+      <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.uid} onClick={()=>setOpen(u.uid===open?null:u.uid)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.uid?'border-[#168B78] bg-emerald/10':'border-slate-200 dark:border-[#1E4D54]')}>
+        <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500 dark:text-slate-400" dir="ltr">{u.email}</span></span><span className="text-slate-500 dark:text-slate-400">{ago(u.lastSeen)}</span></div>
+        <p className="text-slate-500 dark:text-slate-400">{u.platform||'—'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · Push مفعّل':''} · رسائل: {tickets.filter(t=>t.uid===u.uid).length}</p></button>)}
+        {!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش عملاء مسجلين لسه (بيظهروا بعد ما يفتحوا النسخة الجديدة).</p>}</div>
+      {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-[#0B2529] p-3 text-xs">
         <p className="text-sm font-bold">{o.name||'زائر'}</p>
         <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {o.firstSeen?.slice(0,10)||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
         <p className="font-bold">تاريخ الدعم ({oT.length})</p>
@@ -60,14 +60,14 @@ export default function AdminAudience(){
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">إرسال رسالة أو إشعار</h2>
-      <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100')}>{l}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]')}>{l}</button>)}</div>
       {mode==='filter'&&<div className="grid grid-cols-2 gap-2">
         <Sel v={flt.auth} set={v=>setFlt({...flt,auth:v})} opts={[['any','الحساب: الكل'],['yes','مسجل بجوجل'],['no','زائر']]}/>
         <Sel v={flt.push} set={v=>setFlt({...flt,push:v})} opts={[['any','Push: الكل'],['on','Push مفعّل فقط']]}/>
         <Sel v={flt.platform} set={v=>setFlt({...flt,platform:v})} opts={[['any','الجهاز: الكل'],['android','أندرويد'],['ios','آيفون'],['desktop','كمبيوتر']]}/>
         <Sel v={flt.active} set={v=>setFlt({...flt,active:v})} opts={[['any','النشاط: أي وقت'],['1','آخر يوم'],['7','آخر 7 أيام'],['30','آخر 30 يوم']]}/>
         <Sel v={flt.installed} set={v=>setFlt({...flt,installed:v})} opts={[['any','التثبيت: الكل'],['yes','مثبّت كتطبيق']]}/></div>}
-      {mode==='selected'&&<p className="text-xs text-slate-500">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
+      {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
       <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">هيوصل لـ {mode==='all'?'كل المستخدمين':targets.length+' مستخدم'} · Push لـ {pushCount} جهاز</p>
       <Sel v={m.kind} set={v=>setM({...m,kind:v})} opts={[['inbox','رسالة في صندوق التطبيق'],['popup','نافذة منبثقة تظهر مرة واحدة']]}/>
       <input className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
@@ -76,6 +76,6 @@ export default function AdminAudience(){
       <button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-semibold text-white" onClick={send}>إرسال</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>
-    {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
+    {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
   </div>
 }

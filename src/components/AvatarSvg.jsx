@@ -2,19 +2,142 @@ import { getAvatarById } from '../utils/communityProfile'
 
 function ShapeGlyph({ shape, fg, accent }) {
   switch (shape) {
-    case 'glasses':
+    case 'cat':
       return (
-        <g stroke={fg} strokeWidth="2.2" fill="none" strokeLinecap="round">
-          <circle cx="15" cy="18" r="4" fill={accent} fillOpacity="0.2" />
-          <circle cx="25" cy="18" r="4" fill={accent} fillOpacity="0.2" />
-          <path d="M19 18h2M11 26c2.5 3 15.5 3 18 0" />
+        <g>
+          <polygon points="10,18 12,9 18,14" fill={accent} />
+          <polygon points="30,18 28,9 22,14" fill={accent} />
+          <circle cx="20" cy="22" r="10" fill={fg} />
+          <circle cx="16.5" cy="21" r="1.5" fill="#fff" />
+          <circle cx="23.5" cy="21" r="1.5" fill="#fff" />
+          <polygon points="19,24 21,24 20,25.5" fill="#F4B942" />
+          <path d="M17.5 27c1.5 1.3 3.5 1.3 5 0" stroke="#fff" strokeWidth="1.4" fill="none" strokeLinecap="round" />
         </g>
       )
-    case 'hijab':
+    case 'dog':
       return (
-        <g fill="none" stroke={fg} strokeWidth="2.2" strokeLinecap="round">
-          <path d="M11 29c0-9 3-17 9-17s9 8 9 17" fill={accent} fillOpacity="0.22" />
-          <circle cx="20" cy="19" r="5" fill="#fff" fillOpacity="0.6" />
+        <g>
+          <ellipse cx="10.5" cy="21" rx="3.5" ry="7" fill={fg} />
+          <ellipse cx="29.5" cy="21" rx="3.5" ry="7" fill={fg} />
+          <circle cx="20" cy="21" r="9.5" fill={accent} />
+          <circle cx="16.5" cy="19.5" r="1.5" fill={fg} />
+          <circle cx="23.5" cy="19.5" r="1.5" fill={fg} />
+          <ellipse cx="20" cy="23.5" rx="2.4" ry="1.6" fill={fg} />
+          <path d="M18 26.5c1.3 1.2 2.7 1.2 4 0" stroke={fg} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'panda':
+      return (
+        <g>
+          <circle cx="11.5" cy="12" r="4" fill={fg} />
+          <circle cx="28.5" cy="12" r="4" fill={fg} />
+          <circle cx="20" cy="21.5" r="10" fill="#fff" stroke={fg} strokeWidth="1.5" />
+          <ellipse cx="15.8" cy="20" rx="3" ry="3.5" fill={fg} />
+          <ellipse cx="24.2" cy="20" rx="3" ry="3.5" fill={fg} />
+          <circle cx="16" cy="19.8" r="1.1" fill="#fff" />
+          <circle cx="24" cy="19.8" r="1.1" fill="#fff" />
+          <ellipse cx="20" cy="24.5" rx="2" ry="1.3" fill={fg} />
+        </g>
+      )
+    case 'owl':
+      return (
+        <g>
+          <circle cx="20" cy="21.5" r="10.5" fill={fg} />
+          <polygon points="11,13 15,10 16,15" fill={accent} />
+          <polygon points="29,13 25,10 24,15" fill={accent} />
+          <circle cx="15.8" cy="20" r="4" fill="#fff" />
+          <circle cx="24.2" cy="20" r="4" fill="#fff" />
+          <circle cx="16" cy="20" r="1.6" fill={fg} />
+          <circle cx="24" cy="20" r="1.6" fill={fg} />
+          <polygon points="18.5,23 21.5,23 20,26" fill="#F4B942" />
+        </g>
+      )
+    case 'fox':
+      return (
+        <g>
+          <polygon points="9,19 12,8 18,14" fill={accent} />
+          <polygon points="31,19 28,8 22,14" fill={accent} />
+          <path d="M10 20c0-5.5 4.5-9 10-9s10 3.5 10 9l-10 11L10 20z" fill={accent} />
+          <path d="M11.5 22l8.5 9 8.5-9c-2.5 1.5-5.5 2-8.5 2s-6-.5-8.5-2z" fill="#fff" />
+          <circle cx="16.2" cy="19.5" r="1.4" fill={fg} />
+          <circle cx="23.8" cy="19.5" r="1.4" fill={fg} />
+          <circle cx="20" cy="29.5" r="1.6" fill={fg} />
+        </g>
+      )
+    case 'lion':
+      return (
+        <g>
+          <circle cx="20" cy="21" r="12.5" fill={accent} />
+          <circle cx="20" cy="21.5" r="8.5" fill="#FEF3C7" />
+          <circle cx="16.8" cy="20" r="1.4" fill={fg} />
+          <circle cx="23.2" cy="20" r="1.4" fill={fg} />
+          <polygon points="18.5,22.5 21.5,22.5 20,24.5" fill={fg} />
+          <path d="M17.5 26c1.5 1.3 3.5 1.3 5 0" stroke={fg} strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'rabbit':
+      return (
+        <g>
+          <ellipse cx="15" cy="13" rx="2.8" ry="7.5" fill="#fff" stroke={accent} strokeWidth="1.5" />
+          <ellipse cx="25" cy="13" rx="2.8" ry="7.5" fill="#fff" stroke={accent} strokeWidth="1.5" />
+          <circle cx="20" cy="24" r="9" fill="#fff" stroke={accent} strokeWidth="1.5" />
+          <circle cx="16.5" cy="22.5" r="1.4" fill={fg} />
+          <circle cx="23.5" cy="22.5" r="1.4" fill={fg} />
+          <ellipse cx="20" cy="25.5" rx="1.8" ry="1.2" fill={accent} />
+        </g>
+      )
+    case 'koala':
+      return (
+        <g>
+          <circle cx="10.5" cy="18" r="5" fill={accent} />
+          <circle cx="29.5" cy="18" r="5" fill={accent} />
+          <circle cx="20" cy="22" r="9.5" fill="#E2E8F0" stroke={fg} strokeWidth="1.3" />
+          <circle cx="16" cy="20.5" r="1.4" fill={fg} />
+          <circle cx="24" cy="20.5" r="1.4" fill={fg} />
+          <ellipse cx="20" cy="24" rx="2.2" ry="3.2" fill={fg} />
+        </g>
+      )
+    case 'falcon':
+      return (
+        <g>
+          <circle cx="20" cy="21" r="10.5" fill={fg} />
+          <path d="M11 20c3-4 15-4 18 0l-9 9-9-9z" fill="#fff" />
+          <circle cx="16.2" cy="19" r="1.5" fill={fg} />
+          <circle cx="23.8" cy="19" r="1.5" fill={fg} />
+          <polygon points="18,22 22,22 20,27" fill="#F4B942" />
+        </g>
+      )
+    case 'penguin':
+      return (
+        <g>
+          <circle cx="20" cy="21.5" r="10.5" fill={fg} />
+          <path d="M13 21.5c0-4 3-6 7-6s7 2 7 6c0 4.5-3 8-7 8s-7-3.5-7-8z" fill="#fff" />
+          <circle cx="16.8" cy="19.5" r="1.4" fill={fg} />
+          <circle cx="23.2" cy="19.5" r="1.4" fill={fg} />
+          <polygon points="18,22.5 22,22.5 20,25.5" fill="#F59E0B" />
+        </g>
+      )
+    case 'deer':
+      return (
+        <g>
+          <path d="M13 13l-3-5M13 11l2-3M27 13l3-5M27 11l-2-3" stroke={fg} strokeWidth="2" strokeLinecap="round" />
+          <circle cx="20" cy="22" r="9.5" fill={accent} />
+          <ellipse cx="20" cy="25.5" rx="4.5" ry="3.2" fill="#FFF1F2" />
+          <circle cx="16.5" cy="20" r="1.4" fill={fg} />
+          <circle cx="23.5" cy="20" r="1.4" fill={fg} />
+          <circle cx="20" cy="24.5" r="1.5" fill={fg} />
+        </g>
+      )
+    case 'bear':
+      return (
+        <g>
+          <circle cx="12" cy="13" r="4" fill={fg} />
+          <circle cx="28" cy="13" r="4" fill={fg} />
+          <circle cx="20" cy="22" r="10" fill={accent} />
+          <ellipse cx="20" cy="25" rx="4.5" ry="3.5" fill="#F0FDF4" />
+          <circle cx="16.5" cy="19.5" r="1.4" fill={fg} />
+          <circle cx="23.5" cy="19.5" r="1.4" fill={fg} />
+          <ellipse cx="20" cy="24" rx="2" ry="1.3" fill={fg} />
         </g>
       )
     case 'crown':
@@ -25,19 +148,6 @@ function ShapeGlyph({ shape, fg, accent }) {
       return <path d="M14 12h12l4 6-10 12L10 18l4-6z" fill={accent} fillOpacity="0.35" stroke={fg} strokeWidth="2" strokeLinejoin="round" />
     case 'flame':
       return <path d="M21 9c3 4 6 7 6 12a7 7 0 11-14 0c0-3 2-6 4-8 0 3 2 4 3 4 0-3 1-6 1-8z" fill={accent} stroke={fg} strokeWidth="1.5" />
-    case 'star':
-      return <path d="M20 10l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z" fill={accent} fillOpacity="0.4" stroke={fg} strokeWidth="1.8" strokeLinejoin="round" />
-    case 'heart':
-      return <path d="M20 29s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0128 18c0 6-8 11-8 11z" fill={accent} fillOpacity="0.45" stroke={fg} strokeWidth="1.8" />
-    case 'compass':
-      return (
-        <g stroke={fg} strokeWidth="2" fill="none">
-          <circle cx="20" cy="20" r="9" />
-          <polygon points="20,13 23,20 20,27 17,20" fill={accent} />
-        </g>
-      )
-    case 'code':
-      return <path d="M16 15l-5 5 5 5M24 15l5 5-5 5M21 13l-2 14" stroke={fg} strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     default:
       return (
         <g fill="none" stroke={fg} strokeWidth="2.2" strokeLinecap="round">

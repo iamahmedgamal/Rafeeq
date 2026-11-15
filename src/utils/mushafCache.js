@@ -17,6 +17,7 @@ export const JUZ_START_PAGES = [
 export const pad3 = n => String(n).padStart(3, '0')
 export const mushafSvgUrl = p => `${MUSHAF_CDN_BASE}/${pad3(p)}.svg`
 export const mushafSvgFallbackUrl = p => `${MUSHAF_RAW_BASE}/${pad3(p)}.svg`
+export const mushafPngUrl = p => `https://cdn.islamic.network/quran/images/high-resolution/page${pad3(p)}.png`
 
 // First page of each surah in the Madinah Mushaf (index 0 = surah 1)
 export const SURAH_START_PAGES = [
@@ -74,6 +75,20 @@ export async function fetchAndCacheMushafPage(page, signal) {
 
   let text = ''
   let lastErr = null
+  // Prefer high-res PNG page image first (renders cleanly everywhere without font issues), with SVG fallback
+  try {
+    const pngRes = await fetch(mushafPngUrl(page), { signal })
+    if (pngRes.ok) {
+      const pngBlob = await pngRes.blob()
+      if (pngBlob.size >= 5000) {
+        if (typeof caches !== 'undefined') {
+          try { const cache = await caches.open(MUSHAF_CACHE_NAME); await cache.put(url, new Response(pngBlob, { status: 200, headers: { 'Content-Type': 'image/png' } })) } catch {}
+        }
+        return { ok: true, blobUrl: URL.createObjectURL(pngBlob), fromCache: false, cachedStored: true, topSurah: 0 }
+      }
+    }
+  } catch (e) { if (signal?.aborted) throw e }
+
   for (const u of [url, mushafSvgFallbackUrl(page)]) {
     try {
       const res = await fetch(u, { signal })

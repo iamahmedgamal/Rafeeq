@@ -3,8 +3,9 @@ import { collection, doc, getDocs, limit, orderBy, query, updateDoc } from 'fire
 import { auth, db } from './firebase'
 import { audit } from './audit'
 
-const card = 'rounded-2xl bg-white p-4 shadow-sm'
-const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm'
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
+const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#E9EEE9]'
+const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300'
 
 function randCode(prefix = 'RFQ') {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -24,11 +25,12 @@ export default function AdminPromos() {
   const [expiresAt, setExpiresAt] = useState('')
   const [extendUid, setExtendUid] = useState('')
   const [extendDays, setExtendDays] = useState(30)
+  const [searchQ, setSearchQ] = useState('')
   const [msg, setMsg] = useState('')
 
   const load = async () => {
     try {
-      const cSnap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'), limit(40)))
+      const cSnap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'), limit(60)))
       setCodes(cSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
     try {
@@ -94,58 +96,92 @@ export default function AdminPromos() {
     }
   }
 
+  const nq = searchQ.trim().toLowerCase()
+  const filteredCodes = codes.filter(c => !nq || `${c.code || ''} ${c.packageName || ''}`.toLowerCase().includes(nq))
+
   return (
     <div className="space-y-4">
-      {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy">{msg}</p>}
+      {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-[#BDE5D9]">{msg}</p>}
 
-      <form onSubmit={generate} className={card + ' space-y-2.5'}>
+      <form onSubmit={generate} className={card + ' space-y-3'}>
         <h2 className="font-bold">توليد أكواد البرومو والاشتراكات</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="اسم الباقة" />
-          <input className={inp} type="number" min="1" value={days} onChange={e => setDays(e.target.value)} placeholder="المدة بالأيام" />
-          <input className={inp} type="number" min="1" value={maxUses} onChange={e => setMaxUses(e.target.value)} placeholder="أقصى استخدام" />
-          <input className={inp} type="number" min="1" max="50" value={count} onChange={e => setCount(Number(e.target.value))} placeholder="العدد (1-50)" />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div>
+            <label className={lbl}>اسم الباقة</label>
+            <input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" />
+          </div>
+          <div>
+            <label className={lbl}>مدة الاشتراك (أيام)</label>
+            <input className={inp} type="number" min="1" value={days} onChange={e => setDays(e.target.value)} />
+          </div>
+          <div>
+            <label className={lbl}>أقصى عدد استخدامات</label>
+            <input className={inp} type="number" min="1" value={maxUses} onChange={e => setMaxUses(e.target.value)} />
+          </div>
+          <div>
+            <label className={lbl}>عدد الأكواد (1-50)</label>
+            <input className={inp} type="number" min="1" max="50" value={count} onChange={e => setCount(Number(e.target.value))} />
+          </div>
         </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {count === 1 && <input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="كود مخصص (اختياري — اتركه للتوليد التلقائي)" />}
-          <input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} aria-label="تاريخ انتهاء الكود" />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {count === 1 && (
+            <div>
+              <label className={lbl}>كود مخصص (اختياري)</label>
+              <input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" />
+            </div>
+          )}
+          <div>
+            <label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label>
+            <input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} />
+          </div>
         </div>
         <button type="submit" className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-bold text-white">إنشاء الأكواد</button>
       </form>
 
       <form onSubmit={extendSub} className={card + ' space-y-2'}>
         <h3 className="text-sm font-bold">تمديد اشتراك مستخدم (UID)</h3>
-        <div className="flex flex-wrap gap-2">
-          <input className={inp + ' flex-1'} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" />
-          <input className="w-24 rounded-xl border border-slate-300 px-3 py-2 text-sm" type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} />
-          <button type="submit" className="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white">تمديد</button>
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="flex-1 min-w-[200px]">
+            <label className={lbl}>معرّف المستخدم (UID)</label>
+            <input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" />
+          </div>
+          <div className="w-28">
+            <label className={lbl}>أيام إضافية</label>
+            <input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} />
+          </div>
+          <button type="submit" className="rounded-xl bg-[#123F46] px-4 py-2.5 text-xs font-bold text-white dark:bg-[#168B78]">تمديد</button>
         </div>
       </form>
 
-      <div className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">الأكواد الحالية ({codes.length})</h3>
-        {codes.map(c => (
-          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs">
+      <div className={card + ' space-y-2.5'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold">الأكواد الحالية ({filteredCodes.length})</h3>
+          <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
+        </div>
+        {filteredCodes.map(c => (
+          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
             <div>
               <span className="font-bold" dir="ltr">{c.code}</span>
-              <span className="mr-2 text-slate-500">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
+              <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
             </div>
             <div className="flex gap-1.5">
-              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
-              <button onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">{c.revoked ? 'ملغى' : 'إلغاء'}</button>
+              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-[#103238] dark:text-[#E9EEE9]">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'ملغى' : 'إلغاء'}</button>
             </div>
           </div>
         ))}
+        {!filteredCodes.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أكواد مطابقة.</p>}
       </div>
 
       <div className={card + ' space-y-2'}>
         <h3 className="text-sm font-bold">سجل التفعيلات ({redemptions.length})</h3>
         {redemptions.map(r => (
-          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs">
+          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
             <span dir="ltr">{r.code} · {r.email || r.uid}</span>
-            <span className="text-slate-500">{(r.redeemedAt || '').slice(0, 10)}</span>
+            <span className="text-slate-500 dark:text-slate-400">{(r.redeemedAt || '').slice(0, 10)}</span>
           </div>
         ))}
+        {!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
     </div>
   )

@@ -11,20 +11,20 @@ export const POST_TAGS = [
   { id: 'fee_update', label: 'تحديث رسوم', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' }
 ]
 
-// 16 unified vector-style avatars (12 free + 4 exclusive Pro avatars)
+// 16 unified vector-style avatars: 12 cute animals/characters (zero pigs) + 4 exclusive Pro avatars
 export const AVATARS = [
-  { id: 'av_1', label: 'كلاسيك تيل', gender: 'male', bg: '#E5F2EE', fg: '#123F46', accent: '#168B78', shape: 'glasses', proOnly: false },
-  { id: 'av_2', label: 'حجاب وردي', gender: 'female', bg: '#FCE7F3', fg: '#831843', accent: '#EC4899', shape: 'hijab', proOnly: false },
-  { id: 'av_3', label: 'أب مصري', gender: 'male', bg: '#DBEAFE', fg: '#1E3A8A', accent: '#3B82F6', shape: 'beard', proOnly: false },
-  { id: 'av_4', label: 'أم مصرية', gender: 'female', bg: '#FEF3C7', fg: '#78350F', accent: '#F59E0B', shape: 'smile', proOnly: false },
-  { id: 'av_5', label: 'شاب نشط', gender: 'male', bg: '#DCFCE7', fg: '#14532D', accent: '#22C55E', shape: 'cap', proOnly: false },
-  { id: 'av_6', label: 'نجمة هادئة', gender: 'female', bg: '#F3E8FF', fg: '#581C87', accent: '#A855F7', shape: 'spark', proOnly: false },
-  { id: 'av_7', label: 'طالب جامعي', gender: 'male', bg: '#E0E7FF', fg: '#312E81', accent: '#6366F1', shape: 'grad', proOnly: false },
-  { id: 'av_8', label: 'طالبة مجتهدة', gender: 'female', bg: '#FFE4E6', fg: '#881337', accent: '#F43F5E', shape: 'book', proOnly: false },
-  { id: 'av_9', label: 'مهندس تقني', gender: 'male', bg: '#CCFBF1', fg: '#134E4A', accent: '#14B8A6', shape: 'code', proOnly: false },
-  { id: 'av_10', label: 'رعاية طبية', gender: 'female', bg: '#ECFDF5', fg: '#064E3B', accent: '#10B981', shape: 'heart', proOnly: false },
-  { id: 'av_11', label: 'دليل الطريق', gender: 'unspecified', bg: '#FEF9C3', fg: '#713F12', accent: '#EAB308', shape: 'compass', proOnly: false },
-  { id: 'av_12', label: 'مساعد رفيق', gender: 'unspecified', bg: '#F1F5F9', fg: '#0F172A', accent: '#168B78', shape: 'star', proOnly: false },
+  { id: 'av_1', label: 'قطة لطيفة', gender: 'unspecified', bg: '#E5F2EE', fg: '#123F46', accent: '#168B78', shape: 'cat', proOnly: false },
+  { id: 'av_2', label: 'كلب وفي', gender: 'unspecified', bg: '#FEF3C7', fg: '#78350F', accent: '#D97706', shape: 'dog', proOnly: false },
+  { id: 'av_3', label: 'باندا هادئ', gender: 'unspecified', bg: '#F1F5F9', fg: '#0F172A', accent: '#168B78', shape: 'panda', proOnly: false },
+  { id: 'av_4', label: 'بومة حكيمة', gender: 'unspecified', bg: '#EDE9FE', fg: '#4C1D95', accent: '#8B5CF6', shape: 'owl', proOnly: false },
+  { id: 'av_5', label: 'ثعلب ذكي', gender: 'unspecified', bg: '#FFEDD5', fg: '#9A3412', accent: '#F97316', shape: 'fox', proOnly: false },
+  { id: 'av_6', label: 'أسد شجاع', gender: 'male', bg: '#FEF9C3', fg: '#713F12', accent: '#EAB308', shape: 'lion', proOnly: false },
+  { id: 'av_7', label: 'أرنب مرح', gender: 'female', bg: '#FCE7F3', fg: '#831843', accent: '#EC4899', shape: 'rabbit', proOnly: false },
+  { id: 'av_8', label: 'كوالا لطيف', gender: 'unspecified', bg: '#DBEAFE', fg: '#1E3A8A', accent: '#3B82F6', shape: 'koala', proOnly: false },
+  { id: 'av_9', label: 'صقر مصري', gender: 'male', bg: '#CCFBF1', fg: '#134E4A', accent: '#14B8A6', shape: 'falcon', proOnly: false },
+  { id: 'av_10', label: 'بطريق ظريف', gender: 'unspecified', bg: '#E0F2FE', fg: '#0C4A6E', accent: '#0284C7', shape: 'penguin', proOnly: false },
+  { id: 'av_11', label: 'غزال رشيق', gender: 'female', bg: '#FFE4E6', fg: '#881337', accent: '#F43F5E', shape: 'deer', proOnly: false },
+  { id: 'av_12', label: 'دب ودود', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#22C55E', shape: 'bear', proOnly: false },
   // Pro-exclusive avatars
   { id: 'av_pro_1', label: 'تاج ذهبي', gender: 'unspecified', bg: '#123F46', fg: '#F4B942', accent: '#BDE5D9', shape: 'crown', proOnly: true },
   { id: 'av_pro_2', label: 'درع برو', gender: 'male', bg: '#0B2529', fg: '#F4B942', accent: '#168B78', shape: 'shield', proOnly: true },

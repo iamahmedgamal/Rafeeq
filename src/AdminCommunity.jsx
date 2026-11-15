@@ -22,6 +22,7 @@ export default function AdminCommunity() {
   const [editTitle, setEditTitle] = useState('')
   const [editBody, setEditBody] = useState('')
   const [selectedUid, setSelectedUid] = useState('')
+  const [postFilter, setPostFilter] = useState('all')
   const [msg, setMsg] = useState('')
 
   const loadAll = async () => {
@@ -80,6 +81,7 @@ export default function AdminCommunity() {
 
   const nq = q.trim().toLowerCase()
   const filteredPosts = posts.filter(p =>
+    (postFilter === 'all' || p.status === postFilter) &&
     (!selectedUid || p.uid === selectedUid) &&
     (!nq || `${p.title || ''} ${p.body || ''} ${p.authorName || ''} ${p.uid || ''}`.toLowerCase().includes(nq))
   )
@@ -118,6 +120,11 @@ export default function AdminCommunity() {
 
       {sub === 'posts' && (
         <div className="space-y-2.5">
+          <div className="flex flex-wrap gap-1.5">
+            {[['all', 'كل البوستات'], ['hold', 'معلّق للمراجعة (' + posts.filter(p => p.status === 'hold').length + ')'], ['active', 'منشور'], ['hidden', 'مخفي']].map(([fk, fl]) => (
+              <button key={fk} onClick={() => setPostFilter(fk)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold ' + (postFilter === fk ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-white text-slate-600 dark:bg-[#103238] dark:text-slate-300')}>{fl}</button>
+            ))}
+          </div>
           {filteredPosts.map(p => (
             <div key={p.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex flex-wrap items-center justify-between gap-2">

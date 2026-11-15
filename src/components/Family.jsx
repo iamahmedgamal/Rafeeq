@@ -48,7 +48,7 @@ function buildFamilyItems(members,meds,showNames){
   return items
 }
 
-export default function Family(){
+export default function Family({onOpenCommunity}){
   const {isPro}=useSubscription()
   const [members,setMembers]=useState(()=>{const v=ls.get('rfq_fam_members',[{id:'self',name:'أنا (ملفي الشخصي)',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}}]);return Array.isArray(v)?v:[]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')

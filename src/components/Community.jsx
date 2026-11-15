@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
-import { Award, BadgeCheck, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, X } from 'lucide-react'
+import { Award, BadgeCheck, Bookmark, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, X } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { OWNER_EMAIL } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
 import { useSubscription } from '../utils/pro'
-import { AVATARS, BADGE_DEFS, COMMUNITY_ROOMS, GENDERS, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
+import { BADGE_DEFS, COMMUNITY_ROOMS, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
 import { isSoundMuted, playLikeSound, playPostSound, playReplySound, setSoundMuted } from '../utils/soundFx'
 import { haptic } from '../utils/haptics'
 import AvatarSvg from './AvatarSvg'
@@ -18,7 +18,7 @@ const REPORT_REASONS = [
   ['personal_info', 'نشر أرقام هواتف أو بيانات شخصية']
 ]
 
-export default function Community({ initialRoom = 'services' }) {
+export default function Community({ initialRoom = 'services', onOpenProfile }) {
   const { isPro } = useSubscription()
   const [user, setUser] = useState(auth.currentUser)
   const [isAdminUser, setIsAdminUser] = useState(false)
@@ -28,6 +28,7 @@ export default function Community({ initialRoom = 'services' }) {
   const [viewMode, setViewMode] = useState('feed')
   const [posts, setPosts] = useState([])
   const [leaders, setLeaders] = useState([])
+  const [bookmarkedIds, setBookmarkedIds] = useState([])
   const [lastDoc, setLastDoc] = useState(null)
   const [hasMore, setHasMore] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -48,36 +49,34 @@ export default function Community({ initialRoom = 'services' }) {
   const [myVotes, setMyVotes] = useState({})
   const [reportTarget, setReportTarget] = useState(null)
   const [reportReason, setReportReason] = useState('spam')
-
   const [profileModal, setProfileModal] = useState(null)
-  const [setupOpen, setSetupOpen] = useState(false)
-  const [setupName, setSetupName] = useState('')
-  const [setupAvatar, setSetupAvatar] = useState('av_1')
-  const [setupGender, setSetupGender] = useState('unspecified')
+
+  useEffect(() => {
+    if (initialRoom) setRoom(initialRoom)
+  }, [initialRoom])
 
   useEffect(() => onAuthStateChanged(auth, u => setUser(u)), [])
 
   useEffect(() => {
-    if (!user || !user.email) { setProfile(null); setIsAdminUser(false); return }
+    if (!user || !user.email) { setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); return }
     const em = user.email.toLowerCase()
     if (em === OWNER_EMAIL) setIsAdminUser(true)
     else getDoc(doc(db, 'admins', em)).then(s => setIsAdminUser(s.exists())).catch(() => setIsAdminUser(false))
 
     getDoc(doc(db, 'communityProfiles', user.uid)).then(s => {
-      if (s.exists()) {
-        const d = s.data()
-        setProfile(d)
-        setSetupName(d.displayName || user.displayName || '')
-        setSetupAvatar(d.avatarId || pickDefaultAvatar(user.uid).id)
-        setSetupGender(d.gender || 'unspecified')
-      } else {
-        const defAv = pickDefaultAvatar(user.uid)
-        setSetupName(user.displayName || user.email.split('@')[0])
-        setSetupAvatar(defAv.id)
-        setSetupGender('unspecified')
-        setSetupOpen(true)
-      }
+      if (s.exists()) setProfile(s.data())
+      else setProfile({
+        uid: user.uid,
+        displayName: user.displayName || user.email.split('@')[0],
+        avatarId: pickDefaultAvatar(user.uid).id,
+        points: 0,
+        badges: []
+      })
     }).catch(() => {})
+
+    getDocs(query(collection(db, 'communityBookmarks'), where('uid', '==', user.uid), limit(50)))
+      .then(s => setBookmarkedIds(s.docs.map(d => d.data().postId).filter(Boolean)))
+      .catch(() => {})
   }, [user])
 
   const loadFeed = async (reset = true) => {
@@ -149,21 +148,22 @@ export default function Community({ initialRoom = 'services' }) {
     return j
   }
 
-  const saveProfileSetup = async e => {
-    e.preventDefault()
-    setBusy(true); setMsg('')
-    const res = await callApi({ action: 'update_profile', displayName: setupName, avatarId: setupAvatar, gender: setupGender })
-    setBusy(false)
-    if (res?.profile) {
-      setProfile(res.profile)
-      setSetupOpen(false)
-      setMsg('تم حفظ ملفك الشخصي في الكوميونيتي.')
-    }
+  const toggleBookmark = async postId => {
+    const res = await callApi({ action: 'bookmark', postId })
+    if (!res) return
+    haptic(6)
+    setBookmarkedIds(prev => res.bookmarked ? [...new Set([...prev, postId])] : prev.filter(id => id !== postId))
   }
 
   const submitPost = async e => {
     e.preventDefault()
     if (busy) return
+    const tLen = newTitle.trim().length
+    const bLen = newBody.trim().length
+    if (tLen < 4 || bLen < 6) {
+      setMsg(`اكتب عنواناً (4 أحرف على الأقل — الحالي ${tLen}) وتفاصيل واضحة (6 أحرف على الأقل — الحالي ${bLen}).`)
+      return
+    }
     setBusy(true); setMsg('')
     const res = await callApi({ action: 'create_post', room, tag: newTag, title: newTitle, body: newBody, asOfficialRafeeq: isAdminUser && asOfficial })
     setBusy(false)
@@ -197,7 +197,8 @@ export default function Community({ initialRoom = 'services' }) {
 
   const submitComment = async postId => {
     const body = (commentDraft[postId] || '').trim()
-    if (!body || busy) return
+    if (body.length < 2) { setMsg('اكتب تعليقاً لا يقل عن حرفين.'); return }
+    if (busy) return
     setBusy(true); setMsg('')
     const res = await callApi({ action: 'create_comment', postId, body, asOfficialRafeeq: isAdminUser && asOfficial })
     setBusy(false)
@@ -248,7 +249,7 @@ export default function Community({ initialRoom = 'services' }) {
     if (!reportTarget) return
     const res = await callApi({ action: 'report', ...reportTarget, reason: reportReason })
     setReportTarget(null)
-    if (res?.ok) setMsg(res.autoHidden ? 'تم إرسال البلاغ وإخفاء المحتوى مؤقتاً للمراجعة.' : 'تم إرسال البلاغ للإدارة بنجاح.')
+    if (res?.ok) setMsg(res.autoHidden ? 'تم إرسال البلاغ وتعليق المحتوى للمراجعة.' : 'تم إرسال البلاغ للإدارة بنجاح.')
   }
 
   const toggleMute = () => {
@@ -258,7 +259,15 @@ export default function Community({ initialRoom = 'services' }) {
   }
 
   const curRoomObj = COMMUNITY_ROOMS.find(r => r.id === room) || COMMUNITY_ROOMS[0]
-  const visiblePosts = tagFilter === 'all' ? posts : posts.filter(p => (p.tag || 'question') === tagFilter)
+  const visiblePosts = tagFilter === 'all'
+    ? posts
+    : tagFilter === 'saved'
+      ? posts.filter(p => bookmarkedIds.includes(p.id))
+      : posts.filter(p => (p.tag || 'question') === tagFilter)
+
+  const titleLen = newTitle.trim().length
+  const bodyLen = newBody.trim().length
+  const postReady = titleLen >= 4 && bodyLen >= 6
 
   return (
     <div className="space-y-3">
@@ -292,6 +301,11 @@ export default function Community({ initialRoom = 'services' }) {
             {POST_TAGS.map(tg => (
               <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{tg.label}</button>
             ))}
+            {user?.email && (
+              <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-[#F4B942] text-[#123F46]' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
+                <Bookmark size={11} />المحفوظات ({bookmarkedIds.length})
+              </button>
+            )}
           </div>
         )}
         <p className="text-[11px] text-slate-500 dark:text-slate-400">{curRoomObj.desc}</p>
@@ -306,15 +320,17 @@ export default function Community({ initialRoom = 'services' }) {
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238]">
-          <button onClick={() => openUserModal(user.uid, profile?.displayName || setupName, profile?.avatarId || setupAvatar, isPro)} className="flex items-center gap-2.5 text-right">
-            <AvatarSvg avatarId={profile?.avatarId || setupAvatar} isPro={isPro} />
+          <button onClick={() => openUserModal(user.uid, profile?.displayName, profile?.avatarId, isPro)} className="flex items-center gap-2.5 text-right">
+            <AvatarSvg avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
             <div>
               <div className="flex flex-wrap items-center gap-1">
-                <span className="text-xs font-bold">{profile?.displayName || setupName}</span>
+                <span className="text-xs font-bold">{profile?.displayName || user.displayName || 'مستخدم رفيق'}</span>
                 {isPro && <span className="rounded-full bg-[#123F46] px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942]">PRO</span>}
                 {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profile?.points || 0} ن</span> })()}
               </div>
-              <span onClick={e => { e.stopPropagation(); setSetupOpen(v => !v) }} className="text-[11px] font-bold text-[#168B78] underline">تعديل الاسم والأفاتار والنوع</span>
+              {onOpenProfile && (
+                <span onClick={e => { e.stopPropagation(); onOpenProfile() }} className="text-[11px] font-bold text-[#168B78] underline">تعديل الاسم والأفاتار من حسابي</span>
+              )}
             </div>
           </button>
           <button onClick={() => setShowNew(v => !v)} className="inline-flex items-center gap-1 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white">
@@ -325,36 +341,6 @@ export default function Community({ initialRoom = 'services' }) {
 
       {msg && <div className="rounded-2xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">{msg}</div>}
 
-      {setupOpen && user?.email && (
-        <form onSubmit={saveProfileSetup} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
-          <h3 className="text-sm font-bold">إعداد بروفايلك في المجتمع</h3>
-          <input value={setupName} onChange={e => setSetupName(e.target.value)} placeholder="الاسم الظاهر للناس (مثلاً: أحمد جمال)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
-          <div>
-            <p className="mb-1.5 text-xs font-bold">النوع:</p>
-            <div className="flex flex-wrap gap-1.5">
-              {GENDERS.map(g => (
-                <button type="button" key={g.id} onClick={() => setSetupGender(g.id)} className={'rounded-xl px-3 py-1.5 text-xs font-bold ' + (setupGender === g.id ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-[#F7F8F4] dark:bg-[#0B2529]')}>{g.label}</button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mb-1.5 text-xs font-bold">اختار أفاتارك (12 مجاني + 4 حصرية لبرو):</p>
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
-              {AVATARS.map(a => {
-                const locked = a.proOnly && !isPro
-                return (
-                  <button type="button" key={a.id} disabled={locked} onClick={() => setSetupAvatar(a.id)} className={'relative flex flex-col items-center gap-1 rounded-2xl p-1 transition ' + (setupAvatar === a.id ? 'ring-2 ring-[#168B78] scale-105' : '') + (locked ? ' opacity-45' : '')}>
-                    <AvatarSvg avatarId={a.id} isPro={a.proOnly} size="sm" />
-                    {a.proOnly && <span className="rounded bg-[#123F46] px-1 text-[8px] font-bold text-[#F4B942]">PRO</span>}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-          <button type="submit" disabled={busy} className="w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white">حفظ البروفايل</button>
-        </form>
-      )}
-
       {showNew && user?.email && (
         <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
@@ -362,15 +348,27 @@ export default function Community({ initialRoom = 'services' }) {
               <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (newTag === tg.id ? 'bg-[#168B78] text-white' : 'bg-[#F7F8F4] dark:bg-[#0B2529]')}>{tg.label}</button>
             ))}
           </div>
-          <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="عنوان واضح (مثال: أروح التجمع الخامس من رمسيس إزاي؟)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]" />
-          <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب التفاصيل..." className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+          <div>
+            <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="عنوان واضح (مثال: أروح التجمع الخامس من رمسيس إزاي؟)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+            <div className="mt-1 flex justify-between text-[10px]">
+              <span className={titleLen >= 4 ? 'text-[#168B78] font-bold' : 'text-amber-700 dark:text-amber-300'}>العنوان: {titleLen} / 4 أحرف على الأقل</span>
+              <span className="text-slate-400">{titleLen}/120</span>
+            </div>
+          </div>
+          <div>
+            <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب التفاصيل..." className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+            <div className="mt-1 flex justify-between text-[10px]">
+              <span className={bodyLen >= 6 ? 'text-[#168B78] font-bold' : 'text-amber-700 dark:text-amber-300'}>التفاصيل: {bodyLen} / 6 أحرف على الأقل</span>
+              <span className="text-slate-400">{bodyLen}/1500</span>
+            </div>
+          </div>
           {isAdminUser && (
             <label className="flex items-center gap-2 text-xs font-bold text-[#123F46] dark:text-[#BDE5D9]">
               <input type="checkbox" checked={asOfficial} onChange={e => setAsOfficial(e.target.checked)} />
               النشر كحساب «رفيق» الرسمي الموثّق
             </label>
           )}
-          <button type="submit" disabled={busy} className="w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white">{busy ? 'جاري النشر...' : 'نشر في الغرفة'}</button>
+          <button type="submit" disabled={busy || !postReady} className="w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white disabled:opacity-45">{busy ? 'جاري النشر...' : 'نشر في الغرفة'}</button>
         </form>
       )}
 
@@ -411,6 +409,7 @@ export default function Community({ initialRoom = 'services' }) {
             const tagObj = POST_TAGS.find(t => t.id === (p.tag || 'question')) || POST_TAGS[0]
             const myV = myVotes[`post_${p.id}`] || 0
             const isOwner = user?.uid === p.uid
+            const isSaved = bookmarkedIds.includes(p.id)
             const cmts = commentsByPost[p.id] || []
             return (
               <div key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5 ' + (p.pinned ? 'border-[#F4B942]' : 'border-softgray dark:border-[#1E4D54]')}>
@@ -431,6 +430,9 @@ export default function Community({ initialRoom = 'services' }) {
                     {p.pinned && <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900"><Pin size={10} />مثبت</span>}
                     {p.locked && <span className="inline-flex items-center gap-0.5 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700"><Lock size={10} />مغلق</span>}
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
+                    <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-[#F4B942]' : 'text-slate-400 hover:text-[#168B78]')}>
+                      <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
+                    </button>
                     {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-[#168B78]"><Edit3 size={14} /></button>}
                     {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
                     <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>

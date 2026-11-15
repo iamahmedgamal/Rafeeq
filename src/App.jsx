@@ -31,6 +31,10 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import {useAppLang} from './utils/i18n'
 import {getNotifPrefs,saveNotifPrefs} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
+import {AVATARS,BADGE_DEFS,GENDERS,getTierForPoints,pickDefaultAvatar} from './utils/communityProfile'
+import AvatarSvg from './components/AvatarSvg'
+import SectionTutorial from './components/SectionTutorial'
+import LandingMockups from './components/LandingMockups'
 const Vault=lazy(()=>import('./components/Vault'))
 const Family=lazy(()=>import('./components/Family'))
 const Community=lazy(()=>import('./components/Community'))
@@ -54,7 +58,7 @@ function useTheme(){
 
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-[#1E4D54]"/>}
 
-function Landing(){
+function Landing({theme="light",setTheme=()=>{}}){
   const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:''})
   const [showPrivacy,setShowPrivacy]=useState(false)
   const {lang,setLang,t}=useAppLang()
@@ -73,7 +77,7 @@ function Landing(){
         <div><p className="text-sm font-extrabold text-[#123F46] dark:text-white">{t('appName')}</p><p className="text-[10px] font-semibold text-[#168B78]">{t('tagline')}</p></div>
       </div>
       <div className="flex items-center gap-2">
-        <button onClick={()=>setLang(isEn?'ar':'en')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]">{isEn?'عربي':'EN'}</button>
+        <button onClick={()=>setTheme(theme==='dark'?'light':'dark')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-2.5 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]" aria-label="تغيير المظهر">{theme==='dark'?(isEn?'Light':'نهاري'):(isEn?'Dark':'ليلي')}</button><button onClick={()=>setLang(isEn?'ar':'en')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]">{isEn?'عربي':'EN'}</button>
         {dlUrl&&<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-[#168B78] px-3.5 py-1.5 text-xs font-bold text-white"><Download size={14}/>{isEn?'Get App':'تحميل'}</a>}
       </div>
     </div>
@@ -92,6 +96,7 @@ function Landing(){
       </div>
     </div>
 
+    <LandingMockups isEn={isEn}/>
     <div className="mt-8">
       <h2 className="mb-3 text-center text-base font-extrabold text-[#123F46] dark:text-white">{isEn?'Inside the App — Live Previews':'لمحة من داخل التطبيق'}</h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -146,6 +151,22 @@ function Landing(){
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
         <div className="mb-1.5 flex items-center gap-2 font-bold text-[#B18A43]"><BookOpen size={18}/>{isEn?'Worship, Vault & Education':'العبادات + الخزنة + التعليم'}</div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Offline Madinah Mushaf, full Adhkar, Qibla compass, Quran Radio, encrypted local Vault, and schools.':'مصحف المدينة أوفلاين، أذكار حصن المسلم، بوصلة القبلة، إذاعة القرآن، خزنة مستنداتك، والمدارس.'}</p>
+        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Globe size={18}/>{isEn?'Egyptians Abroad & Exchange Rates':'المصريين بالخارج (20 بعثة) والصرف'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'20 embassies & consulates with consular service guides plus live Arabic currency rates & quick converter.':'20 سفارة وقنصلية بخدماتها القنصلية، مع أسعار العملات بالعربية وحاسبة تحويل فورية في أعلى الصفحة.'}</p>
+      </div>
+      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#F4B942]"><Users size={18}/>{isEn?'Rafeeq Community, Points & Promo Codes':'مجتمع رفيق + النقاط وأكواد البرومو'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'3 interactive rooms, 12 cute animal avatars + 4 Pro gold avatars, balanced tiers/badges, and instant Promo Code Pro activation.':'3 غرف تفاعلية، 12 أفاتار حيوانات لطيفة + 4 أفاتارات Pro، نظام رتب وبادجات، وتفعيل فوري لرفيق برو بأكواد البرومو.'}</p>
+      </div>
+    </div>
+      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Globe size={18}/>{isEn?'Egyptians Abroad & Exchange Rates':'المصريين بالخارج (20 بعثة) والصرف'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'20 embassies & consulates with consular service guides plus live Arabic currency rates & quick converter.':'20 سفارة وقنصلية بخدماتها القنصلية، مع أسعار العملات بالعربية وحاسبة تحويل فورية في أعلى الصفحة.'}</p>
+      </div>
+      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#F4B942]"><Users size={18}/>{isEn?'Rafeeq Community, Points & Promo Codes':'مجتمع رفيق + النقاط وأكواد البرومو'}</div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'3 interactive rooms, 12 cute animal avatars + 4 Pro gold avatars, balanced tiers/badges, and instant Promo Code Pro activation.':'3 غرف تفاعلية، 12 أفاتار حيوانات لطيفة + 4 أفاتارات Pro، نظام رتب وبادجات، وتفعيل فوري لرفيق برو بأكواد البرومو.'}</p>
       </div>
     </div>
 
@@ -303,7 +324,7 @@ const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]'
 
-function Services({initialId,onClearInitial,remoteCfg={}}){
+function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
@@ -401,7 +422,7 @@ function Services({initialId,onClearInitial,remoteCfg={}}){
   return <div className="space-y-3">
     <div className={cardCls+' space-y-2.5'}>
       <div className="flex gap-2"><input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="دور على المصلحة أو نوع الطلب..." value={q} onChange={e=>setQ(e.target.value)}/>
-        <button onClick={()=>setView('trips')} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald/15 px-3 text-xs font-bold text-[#168B78] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button></div>
+        <button onClick={()=>setView('trips')} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald/15 px-3 text-xs font-bold text-[#168B78] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>{onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#F7F8F4] px-2.5 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]'>غرفة المصالح</button>}</div>
       <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
@@ -421,13 +442,49 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
   const perm='Notification' in window?Notification.permission:'unsupported'
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
+  const {isPro:profIsPro}=useSubscription()
+  const [cName,setCName]=useState('')
+  const [cAv,setCAv]=useState('av_1')
+  const [cGen,setCGen]=useState('unspecified')
+  const [cMsg,setCMsg]=useState('')
+  const [cBusy,setCBusy]=useState(false)
+  const [cStats,setCStats]=useState({points:0,badges:[]})
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
-  useEffect(()=>onAuthStateChanged(auth,setAu),[])
+  useEffect(()=>onAuthStateChanged(auth,u=>{
+    setAu(u)
+    if(u?.uid){
+      getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
+        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCStats({points:d.points||0,badges:d.badges||[]})}
+        else{setCName(u.displayName||u.email?.split('@')[0]||'');setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
+      }).catch(()=>{})
+    }
+  }),[])
+  const saveCommunityProf=async e=>{
+    e.preventDefault();if(!au?.email||cBusy)return
+    setCBusy(true);setCMsg('')
+    try{
+      const tok=await au.getIdToken()
+      const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,avatarId:cAv,gender:cGen})})
+      const j=await r.json().catch(()=>({}))
+      setCMsg(r.ok&&j.ok?'تم حفظ اسمك وأفاتارك في المجتمع بنجاح.':(j.error||'تعذر الحفظ'))
+    }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
+  }
   return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238]">
     {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54]">
       <h2 className="mb-1 font-bold">حسابك</h2>
       {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
-        <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button></>
+        <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button>
+        <form onSubmit={saveCommunityProf} className="mt-4 space-y-3 rounded-2xl bg-[#F7F8F4] p-3.5 dark:bg-[#0B2529]">
+          <div className="flex items-center gap-2.5">
+            <AvatarSvg avatarId={cAv} isPro={profIsPro} size="sm"/>
+            <div className="flex-1"><div className="flex flex-wrap items-center gap-1"><p className="text-xs font-bold">ملفك في المجتمع</p>{(()=>{const tr=getTierForPoints(cStats.points||0);return <span className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+tr.bg+' '+tr.text}>{tr.label} · {cStats.points||0} ن</span>})()}</div><p className="text-[10px] text-slate-500 dark:text-slate-400">اختر الاسم الظاهر والأفاتار والنوع</p>{!!cStats.badges.length&&<div className="mt-1 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}</div>
+          </div>
+          <input value={cName} onChange={e=>setCName(e.target.value)} placeholder="الاسم الظاهر للناس" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#103238]"/>
+          <div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(cGen===g.id?'bg-[#123F46] text-white dark:bg-[#168B78]':'bg-white dark:bg-[#103238]')}>{g.label}</button>)}</div>
+          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-8">{AVATARS.map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'ring-2 ring-[#168B78] scale-105':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-[#123F46] px-1 text-[8px] font-bold text-[#F4B942]">PRO</span>}</button>})}</div>
+          <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-[#168B78] py-2 text-xs font-bold text-white">{cBusy?'جاري الحفظ...':'حفظ ملف المجتمع'}</button>
+          {cMsg&&<p className="text-[11px] font-bold text-[#168B78] dark:text-[#BDE5D9]">{cMsg}</p>}
+        </form></>
       :<><p className="mb-3 text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز.</p>
         <button disabled={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-white py-3.5 text-base font-extrabold text-[#123F46] shadow-sm ring-1 ring-slate-300 active:scale-[0.98] disabled:opacity-60 dark:bg-[#0B2529] dark:text-white dark:ring-[#1E4D54]">
           <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
@@ -592,7 +649,7 @@ const TOUR_STEPS=[
   {t:'المصالح الحكومية وفواتيرك',d:'21 خدمة حكومية بالأوراق والرسوم ومشاويري، وقسم مستقل على الرئيسية لحاسبة شرائح الكهرباء والمياه.'},
   {t:'المواصلات (مترو وBRT وقطارات)',d:'خط سير المترو البصري، 30 محطة أتوبيس ترددي (BRT)، المونوريل، القطارات، وخطوط المجتمع.'},
   {t:'العبادات والمصحف أوفلاين',d:'مصحف المدينة بملء الشاشة مع التقليب بالسحب، 61 ذِكر، بوصلة القبلة، مواقيت الصلاة، وإذاعة القرآن.'},
-  {t:'مجتمع رفيق وحسابي',d:'شارك في غرف المصالح والمواصلات والأسرة، اختار أفاتار وبروفايلك، واكسب نقاط وبادجات مع حساب رفيق الموثق.'}
+  {t:'مجتمع رفيق، البرومو، والتوتوريال الذكي',d:'اختار أفاتارك واسمك من حسابي، وفعّل باقة رفيق برو بأكواد البرومو، وكل قسم جديد تفتحه هتلاقي فيه شرح سريع يوجّهك.'}
 ]
 
 function Tour({onClose}){
@@ -661,14 +718,19 @@ function GlobalSearch({openPortal,openService}){
 
 function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
   const [weather,setWeather]=useState(null)
+  const [,setTick]=useState(0)
+  useEffect(()=>{const iv=setInterval(()=>setTick(x=>x+1),60000);return()=>clearInterval(iv)},[])
   useEffect(()=>{fetchCairoWeather().then(w=>w&&setWeather(w))},[])
   const orderedCards=HOME_CARDS
 
   return <div className="space-y-4">
     <GlobalSearch openPortal={openPortal} openService={openService}/>
-    {(()=>{const pt=ls.getJson('rafeeq_prayer_times',null);const np=pt?.timings?getNextPrayer(pt.timings):null;const fr=pt?.hijri?getFastingReminder(pt.hijri):null;if(!np&&!fr)return null;return <button onClick={()=>openPortal('worship')} className="flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-softgray bg-white px-3.5 py-2.5 text-right text-xs shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-      {np&&<span className="font-bold text-[#123F46] dark:text-white">الصلاة القادمة: <span className="text-[#168B78]">{np.label} ({np.time})</span></span>}
-      {fr&&<span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{fr.title}</span>}
+    {(()=>{const pt=ls.getJson('rafeeq_prayer_times',null);const np=pt?.timings?getNextPrayer(pt.timings):null;const fr=pt?.hijri?getFastingReminder(pt.hijri):null;if(!np&&!fr)return null;const hrs=np?Math.floor(np.minsLeft/60):0;const mins=np?np.minsLeft%60:0;const pct=np?Math.max(8,Math.min(100,Math.round(100-(np.minsLeft/360)*100))):0;return <button onClick={()=>openPortal('worship')} className="w-full space-y-2 rounded-2xl border border-softgray bg-white px-3.5 py-3 text-right text-xs shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {np&&<span className="font-bold text-[#123F46] dark:text-white">الصلاة القادمة: <span className="text-[#168B78]">{np.label} ({np.time})</span> · باقي {hrs?hrs+' س و ':''}{mins} د</span>}
+        {fr&&<span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{fr.title} — {fr.detail}</span>}
+      </div>
+      {np&&<div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-[#0B2529]"><div className="h-full rounded-full bg-[#168B78] transition-all" style={{width:pct+'%'}}/></div>}
     </button>})()}
     <LifeTimeline onNavigate={openPortal}/>
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -719,7 +781,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
 function SuperApp({theme,setTheme}){
   const {isPro:appIsPro}=useSubscription()
   const {lang,setLang,t}=useAppLang()
-  const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile']
+  const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile','community','bills','inbox']
   const [tab,setTab]=useState('home')
   const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
@@ -733,6 +795,9 @@ function SuperApp({theme,setTheme}){
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
   const [visited,setVisited]=useState(()=>{const v=ls.getJson('rafeeq_visited_tabs',[]);return Array.isArray(v)?v:[]})
   const myTickets=useMyTickets(),inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
+  const [communityRoom,setCommunityRoom]=useState('services')
+  const [seenInbox,setSeenInbox]=useState(()=>{const v=ls.getJson('rfq_seen_inbox',[]);return Array.isArray(v)?v:[]})
+  const unreadInbox=inbox.filter(x=>!seenInbox.includes(x.id)).length
   const unread=myTickets.filter(x=>x.unreadUser).length
   const popup=ok?inbox.find(x=>x.kind==='popup'&&!seenPop.includes(x.id)):null
   useEffect(()=>onAuthStateChanged(auth,()=>{syncUser()}),[])
@@ -777,8 +842,10 @@ function SuperApp({theme,setTheme}){
   },[])
   const openPortal=id=>{if(id!=='home'){try{history.pushState({rfqTab:id},'')}catch{}}
     if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
+    if(id==='inbox'&&inbox.length){const ids=[...new Set([...seenInbox,...inbox.map(x=>x.id)])];setSeenInbox(ids);ls.set('rfq_seen_inbox',JSON.stringify(ids))}
     setTab(id);ls.set('rfq_last_tab',id)
   }
+  const openCommunityRoom=r=>{setCommunityRoom(r);openPortal('community')}
 
   const handleDisclaimerAgree=()=>{
     ls.set('disclaimer','1');setOk(true)
@@ -816,7 +883,7 @@ function SuperApp({theme,setTheme}){
     <header className="mb-5 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3"><Logo/><div><div className="flex items-center gap-1.5"><h1 className="text-xl font-bold leading-tight">رفيق</h1>{appIsPro&&<span className="rounded-full bg-[#123F46] px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942] dark:bg-[#F4B942] dark:text-[#123F46]">رفيق برو</span>}</div><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">معاك في كل خطوة</p></div></div>
       <div className="flex items-center gap-1.5">
-        <button onClick={()=>openPortal('inbox')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات والأخبار"><Bell size={17} className="text-emerald"/>{inbox.length>0&&<span className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-[#168B78]"/>}</button>
+        <button onClick={()=>openPortal('inbox')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات والأخبار"><Bell size={17} className="text-emerald"/>{unreadInbox>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#168B78]"/>}</button>
         <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
         {!isHome&&<button onClick={()=>{setTab('home');ls.set('rfq_last_tab','home')}} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]">{t('backHome')}</button>}
       </div>
@@ -851,14 +918,14 @@ function SuperApp({theme,setTheme}){
 
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
-    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter"><Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
+    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {tab==='home'&&<HomeHub openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)}/>}
-      {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg}/>}
-      {tab==='transit'&&<Transit/>}
-      {tab==='family'&&<Family/>}
+      {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')}/>}
+      {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')}/>}
+      {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg}/>}
-      {tab==='community'&&<Community/>}
+      {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')}/>}
       {tab==='vault'&&<Vault/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}}/>}
       
@@ -882,7 +949,7 @@ function SuperApp({theme,setTheme}){
 function Preview({theme,setTheme}){
   const {role,loading}=useAuthRole()
   if(loading)return <p className="p-8 text-center">...</p>
-  return role?<ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>:<Landing/>
+  return role?<ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>:<Landing theme={theme} setTheme={setTheme}/>
 }
 
 export default function App(){
@@ -893,5 +960,5 @@ export default function App(){
   if(hash==='#admin')return <Admin/>
   if(nativeApk)return <ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>
   if(preview)return <Preview theme={theme} setTheme={setTheme}/>
-  return <Landing/>
+  return <Landing theme={theme} setTheme={setTheme}/>
 }

@@ -35,7 +35,7 @@ function ticketTier(count){
   return{name:'تذكرة ذهبية',cls:'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-200'}
 }
 
-export default function Transit(){
+export default function Transit({onOpenCommunity}){
   const [sub,setSub]=useState('metro')
   const [fromSt,setFromSt]=useState('عدلي منصور')
   const [toSt,setToSt]=useState('السادات')
@@ -78,7 +78,7 @@ export default function Transit(){
   return <div className="space-y-4">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex flex-wrap items-center justify-between gap-2">
       <div><h2 className="font-bold text-base">المواصلات والمترو والترددي والقطارات</h2><p className="text-xs text-slate-500 dark:text-slate-400">89 محطة مترو + الأتوبيس الترددي (30 محطة) + LRT والمونوريل</p></div>
-      <button onClick={()=>{haptic(10);findNearest(METRO_STATIONS,r=>{setNearest(r);if(r.item)setFromSt(r.item.name)})}} className="inline-flex items-center gap-1.5 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform"><Compass size={15}/>أقرب محطة ليا</button>
+      <div className='flex flex-wrap gap-1.5'>{onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex items-center gap-1 rounded-2xl bg-[#F7F8F4] px-3 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]'>غرفة المواصلات</button>}<button onClick={()=>{haptic(10);findNearest(METRO_STATIONS,r=>{setNearest(r);if(r.item)setFromSt(r.item.name)})}} className='inline-flex items-center gap-1.5 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform'><Compass size={15}/>أقرب محطة ليا</button></div>
     </div>
 
     {nearest&&nearest.item&&<div className="rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">

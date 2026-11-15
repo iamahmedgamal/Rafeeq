@@ -5,8 +5,8 @@ import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
 import { audit } from './audit'
 
-const card = 'rounded-2xl bg-white p-4 shadow-sm'
-const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm'
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
+const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#E9EEE9]'
 
 export default function AdminRadar() {
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
@@ -96,7 +96,7 @@ export default function AdminRadar() {
           </button>
         </div>
         {rss.items.map((x, i) => (
-          <div key={i} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-2 text-xs">
+          <div key={i} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-[#1E4D54] p-2 text-xs">
             <div>
               <span className="font-bold">[{x.catAr}]</span> {x.title}
               <span className={"mr-2 rounded px-1.5 py-0.5 text-[10px] font-bold " + (x.isVerifiedSource ? "bg-emerald/15 text-[#168B78]" : "bg-amber-100 text-amber-900")}>{x.isVerifiedSource ? 'نطاق رسمي موثق' : 'يحتاج مراجعة يدوية'}</span>
@@ -137,7 +137,7 @@ export default function AdminRadar() {
       <div className={card + ' space-y-2'}>
         <h3 className="text-sm font-bold">قائمة التغييرات ({staged.length})</h3>
         {staged.map(item => (
-          <div key={item.id} className="space-y-1.5 rounded-xl border border-slate-200 p-3 text-xs">
+          <div key={item.id} className="space-y-1.5 rounded-xl border border-slate-200 dark:border-[#1E4D54] p-3 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-bold">{item.serviceName} · {RADAR_CATEGORIES.find(c => c.id === item.category)?.label}</span>
               <span className="font-bold">{RADAR_REVIEW_STATUSES[item.reviewStatus]?.label || item.reviewStatus}</span>
