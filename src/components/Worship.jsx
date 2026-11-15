@@ -11,7 +11,7 @@ const ls = {
 
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` }
 const pad3 = n => String(n).padStart(3, '0')
-const mushafSvgUrl = p => `https://cdn.jsdelivr.net/gh/mushafdatabase/MushafDatabase-Ligature-Based-SVG@main/svg/${pad3(p)}.svg`
+const mushafSvgUrl = p => `https://cdn.jsdelivr.net/gh/mushafdatabase/MushafDatabase-Ligature-Based-SVG@ae5786ab08597f8123575dec4e774f1eca195e0f/SVG%20V1.01/${pad3(p)}.svg`
 
 export default function Worship() {
   const [sub, setSub] = useState('quran')
@@ -231,7 +231,7 @@ export default function Worship() {
               <BookOpen size={25} className="mx-auto text-[#B18A43]" />
               <p className="mt-2 text-sm font-bold text-[#123F46]">مش قادرين نحمّل صورة الصفحة دلوقتي</p>
               <p className="mt-1 text-xs leading-6 text-slate-500">اتأكد من اتصال الإنترنت وحاول تاني. عرض المصحف بيكون بصورة الصفحة الأصلية.</p>
-              <button onClick={() => { setSvgFailed(false); setLoadingPage(true); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
+              <button onClick={() => { setSvgFailed(false); setLoadingPage(true); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-[#0F7A68] px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
             </div>
           )}
         </div>
@@ -241,7 +241,7 @@ export default function Worship() {
             <ChevronRight size={14} />السابقة
           </button>
           <div className="flex items-center gap-2">
-            <button onClick={toggleSurahAudio} className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white">
+            <button onClick={toggleSurahAudio} className="inline-flex items-center gap-1 rounded-xl bg-[#0F7A68] px-3 py-1.5 font-bold text-white">
               {playingAudio ? <Pause size={13} /> : <Play size={13} />}
               {playingAudio ? 'إيقاف' : 'استماع'}
             </button>
@@ -260,7 +260,7 @@ export default function Worship() {
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
         <div className="flex flex-wrap gap-2">
           {[['quran', 'المصحف'], ['prayers', 'المواقيت'], ['kids', 'صلوات الأطفال'], ['adhkar', 'الأذكار']].map(([k, l]) => (
-            <button key={k} onClick={() => setSub(k)} className={'rounded-2xl px-3.5 py-2 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>{l}</button>
+            <button key={k} onClick={() => setSub(k)} className={'rounded-2xl px-3.5 py-2 text-xs font-bold ' + (sub === k ? 'bg-[#0F7A68] text-white' : 'bg-slate-100 dark:bg-slate-700')}>{l}</button>
           ))}
         </div>
         <button onClick={toggleRadio} className={'inline-flex items-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-bold ' + (radioOn ? 'bg-navy text-amber-400' : 'bg-slate-100 dark:bg-slate-700')}>
@@ -277,7 +277,7 @@ export default function Worship() {
                 <h3 className="flex items-center gap-2 font-bold"><BookOpen size={18} className="text-emerald" />مصحف المدينة (604 صفحة)</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">آخر قراءة: {lastSurah?.name || 'الفاتحة'} — صفحة {lastPage}</p>
               </div>
-              <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">
+              <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-[#0F7A68] px-4 py-2 text-xs font-bold text-white">
                 استكمال من صفحة {lastPage}
               </button>
             </div>
@@ -299,7 +299,7 @@ export default function Worship() {
                 placeholder="انتقل لصفحة (1 - 604)"
                 className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-600 dark:bg-slate-700"
               />
-              <button onClick={() => { const n = Number(jumpInput); if (n >= 1 && n <= 604) { setJumpInput(''); openPageFullScreen(n) } }} className="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-[#168B78]">فتح الصفحة</button>
+              <button onClick={() => { const n = Number(jumpInput); if (n >= 1 && n <= 604) { setJumpInput(''); openPageFullScreen(n) } }} className="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-[#0F7A68]">فتح الصفحة</button>
             </div>
 
             <div className="relative">
@@ -362,12 +362,12 @@ export default function Worship() {
           <div className="mb-4 rounded-2xl bg-slate-50 p-3 text-xs dark:bg-slate-700/50 space-y-2">
             <p className="font-bold">مشاركة العائلة (عشان صلوات الطفل تظهر للأب والأم لحظياً):</p>
             {famCode ? <div className="flex items-center justify-between gap-2"><span>كود الأسرة الحالي: <strong dir="ltr" className="text-[#168B78] dark:text-emerald">{famCode}</strong></span><button onClick={() => { setFamCode(''); ls.set('rafeeq_fam_prayer_code', '') }} className="text-red-600 underline">فصل</button></div>
-              : <div className="flex flex-wrap gap-2"><button onClick={createFamilyRoom} className="rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white">إنشاء كود أسرة</button><input value={joinInput} onChange={e => setJoinInput(e.target.value)} maxLength={6} placeholder="كود من 6 حروف" className="w-28 rounded-xl border border-slate-300 bg-white px-2 py-1 text-center dark:bg-[#103238]" dir="ltr" /><button onClick={joinFamilyRoom} className="rounded-xl bg-slate-200 px-3 py-1.5 font-bold dark:bg-slate-600">انضمام</button></div>}
+              : <div className="flex flex-wrap gap-2"><button onClick={createFamilyRoom} className="rounded-xl bg-[#0F7A68] px-3 py-1.5 font-bold text-white">إنشاء كود أسرة</button><input value={joinInput} onChange={e => setJoinInput(e.target.value)} maxLength={6} placeholder="كود من 6 حروف" className="w-28 rounded-xl border border-slate-300 bg-white px-2 py-1 text-center dark:bg-[#103238]" dir="ltr" /><button onClick={joinFamilyRoom} className="rounded-xl bg-slate-200 px-3 py-1.5 font-bold dark:bg-slate-600">انضمام</button></div>}
           </div>
           <div className="space-y-2">
             {DAILY_PRAYERS.map(p => {
               const checked = !!todayChecked[p.id]
-              return <button key={p.id} onClick={() => toggleKidPrayer(p.id)} className={'flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold ' + (checked ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>
+              return <button key={p.id} onClick={() => toggleKidPrayer(p.id)} className={'flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold ' + (checked ? 'bg-[#0F7A68] text-white' : 'bg-slate-100 dark:bg-slate-700')}>
                 <span>{p.name}</span>
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">{checked && <Check size={15} />}</span>
               </button>
@@ -387,7 +387,7 @@ export default function Worship() {
                   <span className="text-xs text-slate-500 dark:text-slate-400">{item.ref}</span>
                   <div className="flex items-center gap-2">
                     <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: item.count }))} className="rounded-xl bg-slate-100 p-2 text-slate-600 dark:bg-slate-700 dark:text-slate-300" aria-label="إعادة العداد"><RotateCcw size={14} /></button>
-                    <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) }))} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white ' + (rem === 0 ? 'bg-slate-400' : 'bg-[#168B78]')}>
+                    <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) }))} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white ' + (rem === 0 ? 'bg-slate-400' : 'bg-[#0F7A68]')}>
                       {rem === 0 ? 'تم' : `المتبقي: ${rem}`}
                     </button>
                   </div>

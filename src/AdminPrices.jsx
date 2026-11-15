@@ -55,7 +55,7 @@ export default function AdminPrices(){
       {fees.map((f,i)=><div key={i} className="flex items-center gap-2 text-sm"><span className="flex-1">{f.label}</span><span className="text-slate-500">{f.price}</span><span>←</span><input className="w-24 rounded-lg border border-slate-300 px-2 py-1" dir="ltr" placeholder={String(f.price)} value={vals[i]??''} onChange={e=>setVals({...vals,[i]:e.target.value})}/></div>)}
       {!fees.length&&<p className="text-xs text-slate-500">الخدمة دي مفيهاش رسوم.</p>}
       <input className={inp} dir="ltr" placeholder="رابط أو اسم المصدر" value={src} onChange={e=>setSrc(e.target.value)}/>
-      <button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-semibold text-white" onClick={save}>حفظ التغيير</button>
+      <button className="rounded-xl bg-[#0F7A68] px-5 py-2 text-sm font-semibold text-white" onClick={save}>حفظ التغيير</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>
     <h3 className="text-sm font-bold">سجل تغييرات الأسعار</h3>
