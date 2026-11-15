@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle } from 'lucide-react'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS } from '../data/schools'
+import { getGovernorate } from '../utils/placeStatus'
 
 const SCHOOL_FLOWS = [
   {
@@ -72,15 +73,17 @@ export default function Schools({ onOpenService }) {
   const [sub, setSub] = useState('wizard')
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
+  const [region, setRegion] = useState('الكل')
   const [q, setQ] = useState('')
   const [checkedDocs, setCheckedDocs] = useState({})
-  const types = ['الكل', 'مدارس النيل', 'المصرية اليابانية', 'STEM للمتفوقين']
+  const types = ['الكل', 'مدارس النيل', 'المدارس اليابانية', 'مدارس المتفوقين STEM', 'مدارس التكنولوجيا التطبيقية']
+  const regions = ['الكل', 'القاهرة', 'الجيزة و6 أكتوبر', 'الإسكندرية', 'الدلتا والقناة', 'الصعيد']
 
   const curFlow = SCHOOL_FLOWS.find(f => f.id === flowId) || SCHOOL_FLOWS[0]
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
   const list = SCHOOLS.filter(s =>
-    (filter === 'الكل' || s.type === filter) &&
+    (filter === 'الكل' || s.type === filter) && (region === 'الكل' || getGovernorate(s.area + ' ' + s.name) === region) &&
     (!q.trim() || s.name.includes(q.trim()) || s.area.includes(q.trim()) || s.address.includes(q.trim()))
   )
 
@@ -160,7 +163,9 @@ export default function Schools({ onOpenService }) {
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
             <input type="text" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالمنطقة أو اسم المدرسة..." className="mb-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" />
             <div className="flex flex-wrap gap-2">
-              {types.map(t => (
+              {regions.map(r => (<button key={r} onClick={() => setRegion(r)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{r}</button>))}
+          </div>
+          <div className="flex flex-wrap gap-1.5">{types.map(t => (
                 <button key={t} onClick={() => setFilter(t)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (filter === t ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>{t}</button>
               ))}
             </div>

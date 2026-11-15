@@ -1,6 +1,6 @@
 import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
 import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
-import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
+import {GoogleAuthProvider,createUserWithEmailAndPassword,onAuthStateChanged,signInWithEmailAndPassword,signInWithPopup,signOut} from 'firebase/auth'
 import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
@@ -91,7 +91,7 @@ function Landing(){
 
     <div className="mt-8">
       <h2 className="mb-3 text-center text-base font-extrabold text-[#123F46] dark:text-white">{isEn?'Inside the App — Live Previews':'لمحة من داخل التطبيق'}</h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
           <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#8175AD]"><span>{isEn?'Metro Route Timeline':'خط سير المترو البصري'}</span><Train size={16}/></div>
           <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
@@ -114,6 +114,14 @@ function Landing(){
             <div className="flex justify-between font-bold"><span>{isEn?'Hisn Al-Muslim':'حصن المسلم'}</span><span className="text-[#168B78]">43+</span></div>
             <div className="flex justify-between text-slate-500"><span>{isEn?'Offline Mushaf':'المصحف أوفلاين'}</span><span>604 {isEn?'pages':'صفحة'}</span></div>
             <div className="flex justify-between text-slate-500"><span>{isEn?'Qibla + Radio':'القبلة + الإذاعة'}</span><span className="text-[#168B78]">✓</span></div>
+          </div>
+        </div>
+        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#D77E6D]"><span>{isEn?'Family & Encrypted Vault':'الأسرة والخزنة المشفّرة'}</span><Lock size={16}/></div>
+          <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
+            <div className="flex justify-between font-bold"><span>{isEn?'Biometric Lock':'قفل البصمة'}</span><span className="text-[#168B78]">✓</span></div>
+            <div className="flex justify-between text-slate-500"><span>{isEn?'Health & Vaccines':'التطعيمات والأدوية'}</span><span className="text-[#168B78]">✓</span></div>
+            <div className="flex justify-between text-slate-500"><span>{isEn?'110+ Gov Offices':'110+ مصلحة ومدرسة'}</span><span className="text-[#168B78]">✓</span></div>
           </div>
         </div>
       </div>
@@ -293,6 +301,7 @@ const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNa
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]'
 
 function Services({initialId,onClearInitial,remoteCfg={}}){
+  const [showCalc,setShowCalc]=useState(false)
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
@@ -340,7 +349,7 @@ function Services({initialId,onClearInitial,remoteCfg={}}){
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
         <p className="text-sm font-bold">إجمالي الرسوم المتوقعة: {total} ج{unknown?` + ${unknown} رسوم غير محددة`:''}</p>
         <p className="text-slate-500">الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.</p>
-        <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+total+' ج\nالأوراق الناقصة: '+(Object.keys(missing).length?Object.keys(missing).join('، '):'كل الأوراق جاهزة');window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>مشاركة مشواري واتساب</button>
+        <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+total+' ج\nالأوراق الناقصة: '+(Object.keys(missing).length?Object.keys(missing).join('، '):'كل الأوراق جاهزة');if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:'مشاويري من رفيق',text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>مشاركة مشواري واتساب</button>
         <div><p className="mb-1 text-sm font-bold">الأوراق الناقصة ({Object.keys(missing).length})</p>
           {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
             return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ss.length>1?` (مطلوبة في ${ss.length} مشاوير)`:''}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-[#168B78] dark:text-emerald">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">كل الأوراق جاهزة معاك.</p>}
@@ -413,7 +422,7 @@ function Emergency(){
 function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",setLang=()=>{}}){
   const [pushSt,setPushSt]=useState('')
   const perm='Notification' in window?Notification.permission:'unsupported'
-  const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState('')
+  const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[emIn,setEmIn]=useState(''),[pwIn,setPwIn]=useState('')
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
   useEffect(()=>onAuthStateChanged(auth,setAu),[])
@@ -423,7 +432,14 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
       {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
         <button onClick={()=>signOut(auth)} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button></>
       :<><p className="mb-3 text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز.</p>
-        {isNative()?<p className="text-xs text-slate-500">تسجيل الدخول بجوجل متاح حالياً من نسخة الويب.</p>:<button onClick={()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setAerr(e.message))} className="rounded-2xl bg-navy px-5 py-2.5 text-sm font-bold text-white dark:bg-emerald">سجّل دخولك بجوجل</button>}</>}
+        {isNative()?<div className="space-y-2">
+          <input type="email" dir="ltr" value={emIn} onChange={e=>setEmIn(e.target.value)} placeholder="البريد الإلكتروني" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+          <input type="password" dir="ltr" value={pwIn} onChange={e=>setPwIn(e.target.value)} placeholder="كلمة المرور (6+ أحرف)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+          <div className="flex gap-2">
+            <button onClick={()=>{setAerr('');signInWithEmailAndPassword(auth,emIn.trim(),pwIn).catch(e=>setAerr(e.message))}} className="flex-1 rounded-2xl bg-[#168B78] py-2 text-xs font-bold text-white">تسجيل دخول</button>
+            <button onClick={()=>{setAerr('');createUserWithEmailAndPassword(auth,emIn.trim(),pwIn).catch(e=>setAerr(e.message))}} className="flex-1 rounded-2xl bg-[#123F46] py-2 text-xs font-bold text-white">حساب جديد</button>
+          </div>
+        </div>:<button onClick={()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setAerr(e.message))} className="rounded-2xl bg-navy px-5 py-2.5 text-sm font-bold text-white dark:bg-emerald">سجّل دخولك بجوجل</button>}</>}
       {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
     </div>}
     <div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54] space-y-3">
@@ -608,7 +624,7 @@ function Tour({onClose}){
 const HOME_CARDS=[
   {id:'services',t:'المصالح الحكومية',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
   {id:'transit',t:'المواصلات',d:'مترو، قطارات، وخطوط المجتمع',I:Train,core:true},
-  {id:'family',t:'الأسرة والأطفال',d:'تطعيمات، أدوية، ونمو على جهازك',I:Baby,core:true},
+  {id:'family',t:'الأسرة والأطفال',d:'تطعيمات، أدوية، ومتابعة صحية',I:Baby,core:true},
   {id:'worship',t:'العبادات والمصحف',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
   {id:'vault',t:'الخزنة المحلية',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'المدارس',d:'بوابات ومواقع',I:GraduationCap,core:false},
@@ -707,7 +723,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
 function SuperApp({theme,setTheme}){
   const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile']
-  const [tab,setTab]=useState(()=>{const saved=ls.get('rfq_last_tab');return VALID_TABS.includes(saved)?saved:'home'})
+  const [tab,setTab]=useState('home')
   const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
   const [tour,setTour]=useState(false)
@@ -740,7 +756,7 @@ function SuperApp({theme,setTheme}){
       if(v>=5&&(Date.now()-dis)>30*86400000)setRateOpen(true)
     }catch{}
   },[])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>111)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>120)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{
@@ -751,7 +767,17 @@ function SuperApp({theme,setTheme}){
     return()=>unsub()
   },[])
 
-  useEffect(()=>{const onPop=()=>{setTab(cur=>{if(cur!=='home'){ls.set('rfq_last_tab','home');return 'home'}return cur})};addEventListener('popstate',onPop);return()=>removeEventListener('popstate',onPop)},[])
+  useEffect(()=>{
+    const onPop=()=>{setTab(cur=>cur!=='home'?'home':cur)}
+    addEventListener('popstate',onPop)
+    let capHandle=null
+    if(isNative()){
+      import('@capacitor/app').then(({App})=>App.addListener('backButton',()=>{
+        setTab(cur=>{if(cur!=='home')return 'home';App.exitApp();return cur})
+      })).then(h=>{capHandle=h}).catch(()=>{})
+    }
+    return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
+  },[])
   const openPortal=id=>{if(id!=='home'){try{history.pushState({rfqTab:id},'')}catch{}}
     if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
     setTab(id);ls.set('rfq_last_tab',id)
@@ -793,7 +819,7 @@ function SuperApp({theme,setTheme}){
     <header className="mb-5 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3"><Logo/><div><h1 className="text-xl font-bold leading-tight">رفيق</h1><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">معاك في كل خطوة</p></div></div>
       <div className="flex items-center gap-1.5">
-        <button onClick={()=>openPortal('profile')} className="rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات"><Bell size={17} className="text-emerald"/></button>
+        <button onClick={()=>openPortal('inbox')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات والأخبار"><Bell size={17} className="text-emerald"/>{inbox.length>0&&<span className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-[#168B78]"/>}</button>
         <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
         {!isHome&&<button onClick={()=>{setTab('home');ls.set('rfq_last_tab','home')}} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]">{t('backHome')}</button>}
       </div>
@@ -840,6 +866,7 @@ function SuperApp({theme,setTheme}){
       {tab==='abroad'&&<Abroad/>}
       {tab==='goals'&&<Goals/>}
       {tab==='emergency'&&<Emergency/>}
+      {tab==='inbox'&&<div className="space-y-3"><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]"><h2 className="font-bold text-sm">الإشعارات وآخر الأخبار</h2></div><Inbox msgs={inbox}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
       {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/><Inbox msgs={inbox}/></div>}
     </Suspense></div></ErrorBoundary>

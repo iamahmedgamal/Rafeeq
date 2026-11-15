@@ -1,6 +1,6 @@
 import {useState} from 'react'
-import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp} from 'lucide-react'
-import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES} from '../data/transit'
+import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp,Bus,X} from 'lucide-react'
+import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE} from '../data/transit'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
 
@@ -42,11 +42,20 @@ export default function Transit(){
   const [incLine4,setIncLine4]=useState(false)
   const [nearest,setNearest]=useState(null)
   const [trainQ,setTrainQ]=useState('')
+  const [brtQ,setBrtQ]=useState('')
   const [showAllSteps,setShowAllSteps]=useState(false)
-  const [saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]')}catch{return []}})
+  const [picker,setPicker]=useState(null) // 'from' | 'to' | null
+  const [stQ,setStQ]=useState('')
+  const [stLine,setStLine]=useState('all')
+  const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
 
   const route=solveMetroRoute(fromSt,toSt,incLine4)
   const visibleStations=incLine4?METRO_STATIONS:METRO_STATIONS.filter(s=>!(s.lines.length===1&&s.lines[0]==='line4'))
+  const pickerStations=visibleStations.filter(s=>{
+    if(stLine!=='all'&&!s.lines.includes(stLine))return false
+    if(stQ.trim()&&!s.name.includes(stQ.trim()))return false
+    return true
+  })
   const tier=route?ticketTier(route.count):null
 
   const saveTrip=()=>{
@@ -63,11 +72,12 @@ export default function Transit(){
     return !q||t.no.includes(q)||t.type.toLowerCase().includes(q)||t.line.toLowerCase().includes(q)||t.stops.some(s=>s.toLowerCase().includes(q))
   })
 
+  const filteredBrt=BRT_ROUTE.stations.filter(s=>!brtQ.trim()||s.includes(brtQ.trim()))
   const timelineSteps=route?.steps?((showAllSteps||route.steps.length<=7)?route.steps:route.steps.filter((st,idx)=>idx===0||idx===route.steps.length-1||route.interchanges.some(ic=>ic.station===st.station))):[]
 
   return <div className="space-y-4">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex flex-wrap items-center justify-between gap-2">
-      <div><h2 className="font-bold text-base">المواصلات والمترو والقطارات</h2><p className="text-xs text-slate-500 dark:text-slate-400">89 محطة مترو عاملة + الخط الرابع وLRT والمونوريل والسكة الحديد</p></div>
+      <div><h2 className="font-bold text-base">المواصلات والمترو والترددي والقطارات</h2><p className="text-xs text-slate-500 dark:text-slate-400">89 محطة مترو + الأتوبيس الترددي (30 محطة) + LRT والمونوريل</p></div>
       <button onClick={()=>{haptic(10);findNearest(METRO_STATIONS,r=>{setNearest(r);if(r.item)setFromSt(r.item.name)})}} className="inline-flex items-center gap-1.5 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform"><Compass size={15}/>أقرب محطة ليا</button>
     </div>
 
@@ -76,9 +86,9 @@ export default function Transit(){
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {[['metro','المترو',Navigation],['lrt','LRT والمونوريل',Train],['trains','القطارات',Search],['community','المجتمع',MapPin]].map(([k,l,I])=>
-        <button key={k} onClick={()=>{haptic(8);setSub(k)}} className={'inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-xs font-bold transition-all active:scale-[0.98] '+(sub===k?'bg-navy text-white dark:bg-[#168B78] shadow-sm':'bg-white shadow-sm dark:bg-[#103238]')}>
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {[['metro','المترو',Navigation],['brt','الترددي BRT',Bus],['lrt','LRT والمونوريل',Train],['trains','القطارات',Search],['community','المجتمع',MapPin]].map(([k,l,I])=>
+        <button key={k} onClick={()=>{haptic(8);setSub(k)}} className={'inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-xs font-bold transition-all active:scale-[0.98] '+(sub===k?'bg-[#123F46] text-white dark:bg-[#168B78] shadow-sm':'bg-white shadow-sm dark:bg-[#103238]')}>
           <I size={15}/>{l}
         </button>
       )}
@@ -87,13 +97,15 @@ export default function Transit(){
     {sub==='metro'&&<div className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
-          <select value={fromSt} onChange={e=>setFromSt(e.target.value)} className="sm:col-span-5 rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
-            {visibleStations.map(s=><option key={'f_'+s.name} value={s.name}>هتركب من: {s.name}</option>)}
-          </select>
-          <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="sm:col-span-1 flex justify-center p-2 rounded-xl bg-slate-100 dark:bg-slate-700 active:scale-95 transition-transform" aria-label="تبديل"><ArrowUpDown size={15}/></button>
-          <select value={toSt} onChange={e=>setToSt(e.target.value)} className="sm:col-span-5 rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
-            {visibleStations.map(s=><option key={'t_'+s.name} value={s.name}>هتنزل في: {s.name}</option>)}
-          </select>
+          <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('from')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-[#F7F8F4] px-3.5 py-2.5 text-right dark:border-[#1E4D54] dark:bg-[#0B2529]">
+            <div><span className="block text-[10px] text-slate-500">محطة الركوب</span><span className="text-xs font-extrabold">{fromSt}</span></div>
+            <Search size={14} className="text-[#168B78]"/>
+          </button>
+          <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="sm:col-span-1 flex justify-center p-2.5 rounded-xl bg-slate-100 dark:bg-[#0B2529] active:scale-95 transition-transform" aria-label="تبديل"><ArrowUpDown size={15}/></button>
+          <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('to')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-[#F7F8F4] px-3.5 py-2.5 text-right dark:border-[#1E4D54] dark:bg-[#0B2529]">
+            <div><span className="block text-[10px] text-slate-500">محطة النزول</span><span className="text-xs font-extrabold">{toSt}</span></div>
+            <Search size={14} className="text-[#168B78]"/>
+          </button>
         </div>
         <label className="flex items-center gap-2 text-xs cursor-pointer">
           <input type="checkbox" checked={incLine4} onChange={e=>setIncLine4(e.target.checked)} className="accent-[#168B78]"/>
@@ -168,6 +180,32 @@ export default function Transit(){
       <p className="text-xs text-slate-500 px-2">المصدر: {TRANSIT_SOURCES.metro.source} · آخر مراجعة: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p>
     </div>}
 
+    {sub==='brt'&&<div className="space-y-3">
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-bold text-sm">{BRT_ROUTE.name}</h3>
+            <p className="text-[11px] text-slate-500">{BRT_ROUTE.stations.length} محطة · طول المسار {BRT_ROUTE.lengthKm} كم</p>
+          </div>
+          <span className="rounded-full bg-[#E5F2EE] px-2.5 py-1 text-[10px] font-bold text-[#123F46] dark:bg-[#168B78]/20 dark:text-[#BDE5D9]">5 – 35 ج</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {BRT_ROUTE.fares.map(f=><span key={f.label} className="rounded-xl bg-[#F7F8F4] px-2.5 py-1 text-[11px] font-bold dark:bg-[#0B2529]">{f.label}: <span className="text-[#168B78]">{f.price}</span></span>)}
+        </div>
+        <input value={brtQ} onChange={e=>setBrtQ(e.target.value)} placeholder="ابحث باسم محطة الأتوبيس الترددي (مثال: عدلي منصور، المعادي، المريوطية)..." className="w-full rounded-xl border border-softgray bg-[#F7F8F4] p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+      </div>
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-0">
+        {filteredBrt.map((s,idx)=><div key={s} className="flex items-stretch gap-3">
+          <div className="flex flex-col items-center w-4 shrink-0">
+            <span className="mt-1.5 h-3 w-3 rounded-full bg-[#168B78] shrink-0"/>
+            {idx<filteredBrt.length-1&&<span className="w-0.5 flex-1 my-0.5 bg-[#168B78]/40 min-h-[14px]"/>}
+          </div>
+          <p className="pb-2.5 text-xs font-semibold">{idx+1}. {s}</p>
+        </div>)}
+      </div>
+      <p className="text-xs text-slate-500 px-2">المصدر: {BRT_ROUTE.source}</p>
+    </div>}
+
     {sub==='lrt'&&<div className="space-y-3">
       {LRT_AND_MONORAIL.map(n=><div key={n.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5 text-xs">
         <div className="flex items-center justify-between gap-2">
@@ -195,6 +233,31 @@ export default function Transit(){
         <p className="font-bold">الأسعار التقريبية: {t.price}</p>
       </div>)}
       <p className="text-xs text-slate-500 px-2">المصدر: {TRANSIT_SOURCES.rail.source} · آخر مراجعة: {TRANSIT_SOURCES.rail.verifiedAt}. {TRANSIT_SOURCES.rail.note}</p>
+    </div>}
+
+    {picker&&<div onClick={()=>setPicker(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+      <div onClick={e=>e.stopPropagation()} className="rf-sheet-panel flex max-h-[82vh] w-full max-w-md flex-col rounded-t-3xl bg-white p-4 shadow-xl dark:bg-[#103238] sm:rounded-3xl space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-extrabold">{picker==='from'?'اختر محطة الركوب':'اختر محطة النزول'}</h3>
+          <button onClick={()=>setPicker(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-[#0B2529]" aria-label="إغلاق"><X size={16}/></button>
+        </div>
+        <div className="flex items-center gap-2 rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+          <Search size={15} className="text-slate-400"/>
+          <input autoFocus value={stQ} onChange={e=>setStQ(e.target.value)} placeholder="اكتب اسم المحطة..." className="w-full bg-transparent text-xs outline-none"/>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {[['all','الكل'],['line1','الخط 1'],['line2','الخط 2'],['line3','الخط 3'],...(incLine4?[['line4','الخط 4']]:[])].map(([lk,ll])=>
+            <button key={lk} onClick={()=>setStLine(lk)} className={'rounded-full px-3 py-1 text-[11px] font-bold '+(stLine===lk?'bg-[#168B78] text-white':'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{ll}</button>
+          )}
+        </div>
+        <div className="flex-1 overflow-y-auto space-y-1">
+          {pickerStations.map(s=><button key={s.name} onClick={()=>{haptic(8);if(picker==='from')setFromSt(s.name);else setToSt(s.name);setPicker(null)}} className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-right text-xs font-bold hover:bg-[#F7F8F4] dark:hover:bg-[#0B2529]">
+            <span>{s.name}</span>
+            <span className="flex gap-1">{s.lines.map(l=><span key={l} className={'h-2.5 w-2.5 rounded-full '+(LINE_STYLE[l]?.dot||'bg-slate-400')}/>)}</span>
+          </button>)}
+          {!pickerStations.length&&<p className="py-4 text-center text-xs text-slate-500">لا توجد محطة بهذا الاسم.</p>}
+        </div>
+      </div>
     </div>}
   </div>
 }

@@ -50,7 +50,7 @@ function buildFamilyItems(members,meds,showNames){
 
 export default function Family(){
   const {isPro}=useSubscription()
-  const [members,setMembers]=useState(()=>ls.get('rfq_fam_members',[{id:'m1',name:'الطفل الأول',relation:'طفل',birthDate:new Date(Date.now()-86400000*125).toISOString().slice(0,10),vaccines:[],vacMeta:{}}]))
+  const [members,setMembers]=useState(()=>{const v=ls.get('rfq_fam_members',[{id:'self',name:'أنا (ملفي الشخصي)',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}}]);return Array.isArray(v)?v:[]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
   const [tab,setTab]=useState('vaccines')
   const [notice,setNotice]=useState('')
@@ -151,7 +151,7 @@ export default function Family(){
 
   return <div className="space-y-4">
     {notice&&<div className="rounded-2xl bg-[#168B78] p-3 text-xs font-bold text-white">{notice}</div>}
-    <InfantTracker activeChild={active}/>
+    {active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {isPro?<FamilyHousehold activeChild={active} meds={meds} onNotice={setNotice}/>:<div className="rounded-2xl border border-gold/40 bg-gold/10 p-3 text-xs text-ink dark:text-softgray"><strong>ميزة Family Pro:</strong> مشاركة ملف الطفل بين الزوج والزوجة ومنع تكرار الجرعات وتعدد الأطفال متاحة بعد تفعيل كود Pro من تبويب «حسابي».</div>}
 
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-[#103238]">
@@ -184,7 +184,7 @@ export default function Family(){
 
       {active&&<div className="flex gap-2 text-xs">
         <button onClick={startEdit} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">تعديل بيانات {active.name}</button>
-        <button onClick={delMember} disabled={members.length<2} className="rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 disabled:opacity-40 dark:bg-red-950/40 dark:text-red-300">حذف</button>
+        <button onClick={delMember} disabled={members.length===0} className="rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 disabled:opacity-40 dark:bg-red-950/40 dark:text-red-300">حذف</button>
       </div>}
 
       {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-[#1E4D54]">

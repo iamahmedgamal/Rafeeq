@@ -50,6 +50,8 @@ export default function Worship() {
   // Qibla compass state
   const [qibla, setQibla] = useState(() => calcQiblaAngle(30.0444, 31.2357))
   const [heading, setHeading] = useState(null)
+  const smoothHeadingRef = useRef(null)
+  const touchXRef = useRef(null)
 
   // Adhkar & Tasbeeh state
   const [dhikrCat, setDhikrCat] = useState(ADHKAR_CATS[0])
@@ -159,7 +161,20 @@ export default function Worship() {
     if (playingAudio) { quranAudioRef.current?.pause(); setPlayingAudio(false); return }
     if (quranAudioRef.current) {
       quranAudioRef.current.src = `${WORSHIP_META.audioCdn}/${reciter}/${sNum}.mp3`
-      quranAudioRef.current.play().then(() => setPlayingAudio(true)).catch(() => setPlayingAudio(false))
+      quranAudioRef.current.play().then(() => {
+        setPlayingAudio(true)
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: pageMeta?.surahName || lastSurah?.name || 'تلاوة القرآن الكريم',
+              artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
+              artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
+            })
+            navigator.mediaSession.setActionHandler('play', () => quranAudioRef.current?.play().then(() => setPlayingAudio(true)).catch(() => {}))
+            navigator.mediaSession.setActionHandler('pause', () => { quranAudioRef.current?.pause(); setPlayingAudio(false) })
+          } catch {}
+        }
+      }).catch(() => setPlayingAudio(false))
     }
   }
 
@@ -197,10 +212,17 @@ export default function Worship() {
       )
     }
     const onOrient = e => {
-      const h = typeof e.webkitCompassHeading === 'number'
+      const raw = typeof e.webkitCompassHeading === 'number'
         ? e.webkitCompassHeading
         : (typeof e.alpha === 'number' ? (360 - e.alpha) % 360 : null)
-      if (h !== null && !Number.isNaN(h)) setHeading(Math.round(h))
+      if (raw === null || Number.isNaN(raw)) return
+      if (smoothHeadingRef.current === null) {
+        smoothHeadingRef.current = raw
+      } else {
+        const diff = ((raw - smoothHeadingRef.current + 540) % 360) - 180
+        smoothHeadingRef.current = (smoothHeadingRef.current + diff * 0.18 + 360) % 360
+      }
+      setHeading(Math.round(smoothHeadingRef.current))
     }
     window.addEventListener('deviceorientationabsolute', onOrient, true)
     window.addEventListener('deviceorientation', onOrient, true)
@@ -291,19 +313,40 @@ export default function Worship() {
           </div>
         </div>
 
-        <div className="flex flex-1 items-center justify-center overflow-y-auto px-2 py-2">
+        <div
+          onTouchStart={e => { touchXRef.current = e.touches?.[0]?.clientX ?? null }}
+          onTouchEnd={e => {
+            if (touchXRef.current === null) return
+            const dx = (e.changedTouches?.[0]?.clientX ?? touchXRef.current) - touchXRef.current
+            touchXRef.current = null
+            if (dx > 50) setPage(p => Math.min(604, p + 1))
+            else if (dx < -50) setPage(p => Math.max(1, p - 1))
+          }}
+          className="flex flex-1 items-center justify-center overflow-y-auto px-2 py-2 select-none"
+        >
           {loadingPage ? (
             <p className="text-sm text-slate-500">جاري تحميل الصفحة...</p>
           ) : !svgFailed && blobUrl ? (
-            <img src={blobUrl} alt={`صفحة ${page} من مصحف المدينة`} className="max-h-full w-auto max-w-full object-contain" />
+            <div className="relative mx-auto flex max-h-full max-w-xl flex-col items-center rounded-2xl border-2 border-[#B18A43]/50 bg-white p-2 shadow-sm">
+              <div className="mb-1 flex w-full items-center justify-between border-b border-[#B18A43]/30 px-2 pb-1 text-[10px] font-bold text-[#123F46]">
+                <span>{pageMeta?.surahName || lastSurah?.name || ''}</span>
+                <span>الجزء {pageMeta?.juz || '—'}</span>
+              </div>
+              <img src={blobUrl} alt={`صفحة ${page} من مصحف المدينة`} className="max-h-[75vh] w-auto max-w-full object-contain" />
+              <span className="mt-1 rounded-full border border-[#B18A43]/40 bg-[#FBF6E9] px-3 py-0.5 text-[10px] font-bold text-[#123F46]">{page}</span>
+            </div>
           ) : pageMeta?.ayahs?.length ? (
-            <div className="mx-auto max-w-xl rounded-2xl border border-amber-200 bg-white/90 p-5 text-right leading-9" style={{ fontFamily: "'Amiri', serif" }}>
-              <p className="mb-2 text-center text-xs font-bold text-[#B18A43]">وضع النص المحفوظ (صورة الصفحة غير محملة أوفلاين)</p>
-              <p className="text-lg">
+            <div className="mx-auto max-w-xl rounded-2xl border-4 border-double border-[#B18A43]/60 bg-[#FFFDF7] p-5 text-right leading-10 shadow-sm" style={{ fontFamily: "'Amiri', serif" }}>
+              <div className="mb-3 flex items-center justify-between rounded-xl border border-[#B18A43]/40 bg-[#FBF6E9] px-3 py-1.5 text-xs font-bold text-[#123F46]">
+                <span>{pageMeta.surahName}</span>
+                <span>الجزء {pageMeta.juz}</span>
+              </div>
+              <p className="text-lg text-[#1A1A1A]">
                 {pageMeta.ayahs.map((a, i) => (
-                  <span key={i}>{a.t} <span className="mx-1 text-xs font-bold text-[#168B78]">({a.n})</span> </span>
+                  <span key={i}>{a.t} <span className="mx-1 inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#B18A43]/50 text-[10px] font-bold text-[#168B78]">{a.n}</span> </span>
                 ))}
               </p>
+              <div className="mt-3 text-center"><span className="rounded-full border border-[#B18A43]/40 bg-[#FBF6E9] px-4 py-0.5 text-xs font-bold text-[#123F46]">{page}</span></div>
             </div>
           ) : (
             <div className="max-w-sm rounded-2xl border border-amber-200 bg-white/80 p-5 text-center">
@@ -420,19 +463,32 @@ export default function Worship() {
             </div>
           )}
 
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
-            <div className="mb-3 flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
+            <h3 className="text-xs font-extrabold text-[#123F46] dark:text-white">انتقال سريع للسورة أو الصفحة</h3>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <select onChange={e => { const p = Number(e.target.value); if (p) openPageFullScreen(p) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                <option value="" disabled>اختر السورة للفتح مباشرة...</option>
+                {SURAHS.map(s => <option key={s[0]} value={s[2]}>{s[0]}. {s[1]} (ص {s[2]})</option>)}
+              </select>
+              <select onChange={e => { const j = Number(e.target.value); if (j) openPageFullScreen(JUZ_START_PAGES[j - 1]) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                <option value="" disabled>اختر الجزء (1 – 30)...</option>
+                {JUZ_START_PAGES.map((p, idx) => <option key={idx} value={idx + 1}>الجزء {idx + 1} (ص {p})</option>)}
+              </select>
+            </div>
+            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
               <Search size={15} className="text-slate-400" />
-              <input value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="ابحث عن سورة..." className="w-full bg-transparent text-xs outline-none" />
+              <input value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="أو ابحث باسم السورة..." className="w-full bg-transparent text-xs outline-none" />
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {filteredSurahs.map(s => (
-                <button key={s[0]} onClick={() => openPageFullScreen(s[2])} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-[#1E4D54] dark:bg-[#0B2529]">
-                  <span>{s[0]}. {s[1]}</span>
-                  <span className="text-[10px] text-slate-500">ص {s[2]}</span>
-                </button>
-              ))}
-            </div>
+            {searchQ.trim() && (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {filteredSurahs.map(s => (
+                  <button key={s[0]} onClick={() => openPageFullScreen(s[2])} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                    <span>{s[0]}. {s[1]}</span>
+                    <span className="text-[10px] text-slate-500">ص {s[2]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -526,20 +582,25 @@ export default function Worship() {
 
       {sub === 'adhkar' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs text-slate-500">المسبحة الإلكترونية</p>
-              <p className="text-lg font-extrabold text-[#168B78]">{tasbeeh} <span className="text-xs font-semibold text-slate-400">/ هدف {tasbeehTarget}</span></p>
+          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] flex flex-col items-center gap-3 text-center">
+            <div className="flex w-full items-center justify-between">
+              <span className="text-xs font-bold text-slate-500">المسبحة الإلكترونية</span>
+              <div className="flex items-center gap-1.5">
+                <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                  <option value={33}>هدف 33</option>
+                  <option value={100}>هدف 100</option>
+                  <option value={1000}>هدف 1000</option>
+                </select>
+                <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-[#0B2529]" aria-label="تصفير"><RotateCcw size={14} /></button>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
-                <option value={33}>33</option>
-                <option value={100}>100</option>
-                <option value={1000}>1000</option>
-              </select>
-              <button onClick={bumpTasbeeh} className="rounded-2xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white active:scale-95 transition-transform">سبّح</button>
-              <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-2 text-slate-500 dark:bg-slate-700" aria-label="تصفير"><RotateCcw size={14} /></button>
-            </div>
+            <button onClick={bumpTasbeeh} className="grid h-28 w-28 place-items-center rounded-full border-4 border-[#BDE5D9] bg-[#168B78] text-white shadow-md transition-transform active:scale-95">
+              <div>
+                <span className="block text-2xl font-extrabold tabular-nums">{tasbeeh}</span>
+                <span className="text-[11px] font-bold text-[#BDE5D9]">اضغط للتسبيح</span>
+              </div>
+            </button>
+            <p className="text-[11px] text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
           </div>
 
           <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238] space-y-2.5">

@@ -119,7 +119,15 @@ export default function Vault(){
 
   const registerBio=async()=>{
     try{
-      if(!window.PublicKeyCredential){setErr('البصمة غير مدعومة على هذا المتصفح');return}
+      if(window.Capacitor?.isNativePlatform?.()){
+        const {BiometricAuth}=await import('@aparajita/capacitor-biometric-auth')
+        const info=await BiometricAuth.checkBiometry()
+        if(!info.isAvailable){setErr('بصمة الجهاز غير مفعلة في إعدادات الهاتف');return}
+        await BiometricAuth.authenticate({reason:'تفعيل بصمة الأمان لخزنة رفيق',allowDeviceCredential:true})
+        localStorage.setItem('rfq_vault_bio','native');setBioId('native');setErr('تم ربط بصمة الهاتف بنجاح')
+        return
+      }
+      if(!window.PublicKeyCredential){setErr('البصمة متاحة داخل تطبيق الأندرويد أو المتصفحات الداعمة فقط');return}
       const cred=await navigator.credentials.create({publicKey:{
         challenge:crypto.getRandomValues(new Uint8Array(16)),
         rp:{name:'رفيق'},
@@ -134,6 +142,12 @@ export default function Vault(){
 
   const unlockBio=async()=>{
     try{
+      if(bioId==='native'||window.Capacitor?.isNativePlatform?.()){
+        const {BiometricAuth}=await import('@aparajita/capacitor-biometric-auth')
+        await BiometricAuth.authenticate({reason:'فتح خزنة مستندات رفيق',allowDeviceCredential:true})
+        setUnlocked(true);setErr('')
+        return
+      }
       const raw=Uint8Array.from(atob(bioId),c=>c.charCodeAt(0))
       await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),allowCredentials:[{id:raw,type:'public-key'}],userVerification:'required',timeout:30000}})
       setUnlocked(true);setErr('')
@@ -180,7 +194,7 @@ export default function Vault(){
   if(!unlocked)return <div className="mx-auto max-w-sm rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-[#103238] space-y-4">
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-[#168B78]"><Lock size={26}/></div>
     <h2 className="text-lg font-bold">الخزنة مقفولة</h2>
-    <p className="text-xs text-slate-500">كل مستنداتك محفوظة محلياً على جهازك فقط.</p>
+    <p className="text-xs text-slate-500">مستنداتك محفوظة ومشفّرة بخصوصية تامة.</p>
     <input type="password" inputMode="numeric" value={pinIn} onChange={e=>setPinIn(e.target.value)} placeholder="أدخل الرقم السري" className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-3 text-center text-base tracking-widest dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
     <button onClick={unlockPin} className="w-full rounded-2xl bg-[#168B78] py-3 text-sm font-bold text-white">فتح الخزنة</button>
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>فتح ببصمة الجهاز</button>}
@@ -192,7 +206,7 @@ export default function Vault(){
   return <div className="space-y-4">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div><h2 className="font-bold text-base">الخزنة المحلية</h2><p className="text-xs text-slate-500 dark:text-slate-400">محفوظة على جهازك فقط · بدون رفع على السيرفر</p></div>
+        <div><h2 className="font-bold text-base">الخزنة المحلية</h2><p className="text-xs text-slate-500 dark:text-slate-400">محفوظة بخصوصية تامة · بدون رفع على السيرفر</p></div>
         <button onClick={()=>{setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة مستند</button>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
