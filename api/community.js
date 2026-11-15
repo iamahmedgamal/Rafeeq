@@ -7,6 +7,7 @@ export const ALLOWED_ROOMS = new Set(['services', 'transit', 'family'])
 export const ALLOWED_TAGS = new Set(['question', 'experience', 'warning', 'fee_update'])
 export const ALLOWED_GENDERS = new Set(['male', 'female', 'unspecified'])
 export const ALLOWED_REPORT_REASONS = new Set(['spam', 'abuse', 'misleading', 'personal_info'])
+export const ALLOWED_MOD_STATUSES = new Set(['active', 'hold', 'hidden', 'deleted'])
 
 // Balanced anti-farming points
 export const POINTS = { post: 1, comment: 1, like: 5, dislike: -2, bestAnswer: 20 }
@@ -134,8 +135,32 @@ export default async function handler(req, res) {
     }
 
     const blk = isUserBlocked(curProf, now)
-    if (blk.blocked && !action.startsWith('admin_')) {
+    if (blk.blocked && !String(action || '').startsWith('admin_')) {
       return res.status(403).json({ error: blk.error })
+    }
+
+    if (action === 'bookmark') {
+      const { postId } = req.body || {}
+      if (!postId) return res.status(400).json({ error: 'postId مطلوب' })
+      const bmId = `${user.uid}_${postId}`
+      const bmRef = `${base}/communityBookmarks/${encodeURIComponent(bmId)}`
+      const existing = await fetch(bmRef, { headers: fsHeaders })
+      if (existing.ok) {
+        await fetch(bmRef, { method: 'DELETE', headers: fsHeaders })
+        return res.status(200).json({ ok: true, bookmarked: false })
+      }
+      await fetch(bmRef, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: {
+            uid: toFsValue(user.uid),
+            postId: toFsValue(postId),
+            createdAt: toFsValue(nowIso)
+          }
+        })
+      })
+      return res.status(200).json({ ok: true, bookmarked: true })
     }
 
     if (action === 'create_post') {
@@ -145,7 +170,7 @@ export default async function handler(req, res) {
       const cleanTitle = String(title || '').trim().slice(0, 120)
       const cleanBody = String(body || '').trim().slice(0, 1500)
       if (cleanTitle.length < 4 || cleanBody.length < 6) {
-        return res.status(400).json({ error: 'اكتب عنواناً وتفاصيل واضحة للمشاركة' })
+        return res.status(400).json({ error: 'اكتب عنواناً (4 أحرف على الأقل) وتفاصيل (6 أحرف على الأقل) للمشاركة' })
       }
 
       const modCfg = await getModerationConfig(base, fsHeaders)
@@ -450,7 +475,7 @@ export default async function handler(req, res) {
 
       const repId = `rep_${targetType}_${commentId || postId}_${user.uid}`
       const nextCount = (Number(target.reportCount) || 0) + 1
-      const nextStatus = nextCount >= 3 ? 'hidden' : (target.status || 'active')
+      const nextStatus = nextCount >= 3 ? 'hold' : (target.status || 'active')
 
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
@@ -486,7 +511,7 @@ export default async function handler(req, res) {
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'أبلغت عن هذا المحتوى من قبل' })
-      return res.status(200).json({ ok: true, autoHidden: nextStatus === 'hidden' })
+      return res.status(200).json({ ok: true, autoHidden: nextStatus === 'hold' || nextStatus === 'hidden' })
     }
 
     // Staff / Admin full control actions
@@ -537,11 +562,12 @@ export default async function handler(req, res) {
 
     if (action === 'admin_moderate') {
       const { targetType, postId, commentId, status = 'active', reportId } = req.body || {}
+      const nextStatus = ALLOWED_MOD_STATUSES.has(status) ? status : 'active'
       const targetPath = targetType === 'post' ? `communityPosts/${postId}` : `communityPosts/${postId}/comments/${commentId}`
       await fetch(`${base}/${targetPath}`, {
         method: 'PATCH',
         headers: fsHeaders,
-        body: JSON.stringify({ fields: { status: toFsValue(status), updatedAt: toFsValue(nowIso) } })
+        body: JSON.stringify({ fields: { status: toFsValue(nextStatus), updatedAt: toFsValue(nowIso) } })
       })
       if (reportId) {
         await fetch(`${base}/communityReports/${encodeURIComponent(reportId)}`, {

@@ -163,7 +163,7 @@ service cloud.firestore {
       allow update: if can('catalog');
     }
 
-    // Community Rooms, Profiles, Votes & Reports (all writes enforced via /api/community)
+    // Community Rooms, Profiles, Votes, Bookmarks & Reports (all writes enforced via /api/community)
     match /communityPosts/{pid} {
       allow read: if true;
       allow write: if false;
@@ -178,6 +178,10 @@ service cloud.firestore {
     }
     match /communityVotes/{vid} {
       allow read: if authed();
+      allow write: if false;
+    }
+    match /communityBookmarks/{bid} {
+      allow read: if authed() && resource.data.uid == request.auth.uid;
       allow write: if false;
     }
     match /communityReports/{rid} {
