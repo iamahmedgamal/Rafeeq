@@ -45,6 +45,11 @@ export default function SubscriptionCard() {
         </span>
       </div>
 
+      <div className="mb-3 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] leading-6 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300">
+        <p className="font-bold text-[#123F46] dark:text-white">مزايا رفيق Pro (تُفعّل بالبرومو كود):</p>
+        <p>• شارة «رفيق برو» + إطار ذهبي و4 أفاتارات حصرية وتعديل منشوراتك في المجتمع.</p>
+        <p>• الأسرة المشتركة بين الزوجين + تعدد ملفات الأطفال + خزنة مستندات مفتوحة.</p>
+      </div>
       {isPro ? (
         <div className="mb-4 space-y-1.5 rounded-2xl border border-softgray bg-cream p-3.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
           <div className="flex justify-between">

@@ -12,6 +12,8 @@ import AdminPromos from './AdminPromos'
 import AdminRadar from './AdminRadar'
 import AdminTransit from './AdminTransit'
 import AdminCharts from './AdminCharts'
+import AdminCommunity from './AdminCommunity'
+import ErrorBoundary from './components/ui/ErrorBoundary'
 import {audit} from './audit'
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
@@ -61,6 +63,7 @@ const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_la
 const [tFilter,setTFilter]=useState('all'),[tSearch,setTSearch]=useState(''),[replyDraft,setReplyDraft]=useState({})
 const [cSearch,setCSearch]=useState('')
 const [radar,setRadar]=useState({loading:false,items:[],checkedAt:''})
+const [radioOverride,setRadioOverride]=useState('')
 
 const loadStatic=async()=>{try{
 const st={
@@ -77,7 +80,7 @@ const st={
 }
 const ap=await getDoc(doc(db,'settings','app'))
 const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
-const apd=ap.exists()?ap.data():{};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026')
+const apd=ap.exists()?ap.data():{};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'')
 let staff=[]
 if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
 let tokensCount=0
@@ -118,7 +121,7 @@ if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">ه�
 const top=role==='owner'||role==='superadmin'
 const openCount=d.tickets.filter(x=>x.status==='open').length
 const answeredCount=d.tickets.filter(x=>x.status==='answered').length
-const tabs=lang==='ar'?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار التغييرات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['set','الإعدادات']]:[])]:[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Gov Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['set','Settings']]:[])]
+const tabs=lang==='ar'?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار التغييرات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['set','الإعدادات']]:[])]:[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Gov Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['set','Settings']]:[])]
 const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
 const saveSvc=()=>run(async()=>{if(!f.name.trim())throw new Error('اكتب اسم الخدمة')
 await setDoc(doc(db,'services',eid||'s'+Date.now()),{name:f.name,online:f.online,docs:lines(f.docs),steps:lines(f.steps),
@@ -191,7 +194,7 @@ return shell(<div>
   </div>
 </div>
 <div className="mb-4 grid grid-cols-1 gap-2 rounded-2xl border border-softgray bg-white p-2.5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] sm:grid-cols-2">
-  {[['التشغيل والدعم',['home','tickets','msgs']],['المحتوى والرادار',['services','prices','radar','transit']],['النمو والاشتراكات',['promos']],['النظام والأمان',['health','staff','set']]].map(([grp,keys])=>{
+  {[['التشغيل والدعم',['home','tickets','community','msgs']],['المحتوى والرادار',['services','prices','radar','transit']],['النمو والاشتراكات',['promos']],['النظام والأمان',['health','staff','set']]].map(([grp,keys])=>{
     const items=tabs.filter(([k])=>keys.includes(k));
     if(!items.length)return null;
     return <div key={grp} className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]">
@@ -202,7 +205,7 @@ return shell(<div>
 </div>
 {msg&&<p className="mb-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold shadow-sm">{msg}</p>}
 
-{tab==='home'&&<div className="space-y-4">
+<ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>{tab==='home'&&<div className="space-y-4">
   <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions} lang={lang}/>
   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
     {stat(d.onlineCount,'متصلين الآن (آخر 3 دقائق)')}
@@ -238,6 +241,7 @@ return shell(<div>
 {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
 {tab==='promos'&&can(s,'settings')&&<AdminPromos/>}
 {tab==='tickets'&&can(s,'tickets')&&<AdminDesk/>}
+{tab==='community'&&<AdminCommunity/>}
 {tab==='msgs'&&can(s,'outbound')&&<AdminAudience/>}
 {tab==='prices'&&can(s,'services')&&<AdminPrices/>}
 {tab==='health'&&top&&<AdminHealth/>}
@@ -264,6 +268,8 @@ return shell(<div>
 </div>
 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 110)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
 <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
+<div><button className={btn+" bg-[#123F46] text-white mb-2"} onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/sync-schools',{method:'POST',headers:{Authorization:'Bearer '+tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشلت المزامنة');setMsg(`تمت مزامنة ${j.count} مدرسة من EgyptSchools.info`)})}>مزامنة دليل المدارس الآن (EgyptSchools.info)</button></div>
+<div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (Remote Config — اختياري)</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
 <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
-<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026'},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button></div>}
+<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim()},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button></div>}</ErrorBoundary>
 </div>)}

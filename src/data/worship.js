@@ -3,7 +3,15 @@ export const WORSHIP_META = {
   quranEdition: 'quran-uthmani',
   audioCdn: 'https://cdn.islamic.network/quran/audio-surah/128',
   prayerApi: 'https://api.aladhan.com/v1/timingsByCity',
-  radioStream: 'https://n0a.radiojar.com/8s5u5tpdtwzuv',
+  radioStream: 'https://stream.radiojar.com/8s5u5tpdtwzuv',
+  // Tried in order if the main stream fails (free mp3quran / qurango live streams)
+  radioFallbacks: [
+    'https://n0a.radiojar.com/8s5u5tpdtwzuv',
+    'https://backup.qurango.net/radio/tarateel',
+    'https://backup.qurango.net/radio/mix'
+  ],
+  // mp3quran.net public API: used to look up the current Cairo station URL
+  radioApi: 'https://www.mp3quran.net/api/v3/radios?language=ar',
   source: 'مجمع الملك فهد لطباعة المصحف الشريف (عبر AlQuran Cloud) · الهيئة المصرية العامة للمساحة (عبر AlAdhan) · حصن المسلم',
   verifiedAt: '2026-11-14'
 }

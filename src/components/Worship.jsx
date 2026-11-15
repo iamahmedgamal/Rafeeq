@@ -6,7 +6,10 @@ import {
   countCachedMushafPages,
   downloadMushafRange,
   fetchAndCacheMushafPage,
-  JUZ_START_PAGES
+  firstSurahInSvg,
+  JUZ_START_PAGES,
+  juzForPage,
+  surahForPage
 } from '../utils/mushafCache'
 import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer } from '../utils/worshipHelpers'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
@@ -17,7 +20,7 @@ const ls = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 }
 
-export default function Worship() {
+export default function Worship({ remoteCfg = {} }) {
   const [sub, setSub] = useState('quran')
   const [lastPage, setLastPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
   const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
@@ -25,6 +28,7 @@ export default function Worship() {
   const [readingOpen, setReadingOpen] = useState(false)
   const [page, setPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
   const [pageMeta, setPageMeta] = useState(null)
+  const [topSurah, setTopSurah] = useState(0)
   const [blobUrl, setBlobUrl] = useState(null)
   const [svgFailed, setSvgFailed] = useState(false)
   const [loadingPage, setLoadingPage] = useState(false)
@@ -63,6 +67,7 @@ export default function Worship() {
   // Radio state
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
+  const [radioLoading, setRadioLoading] = useState(false)
   const radioRef = useRef(null)
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
@@ -81,6 +86,7 @@ export default function Worship() {
     ls.set('rafeeq_last_mushaf_page', pNum)
     setLastPage(pNum)
     setSvgFailed(false)
+    setTopSurah(0)
     setLoadingPage(true)
 
     let activeUrl = null
@@ -92,6 +98,10 @@ export default function Worship() {
         activeUrl = res.blobUrl
         setBlobUrl(res.blobUrl)
         setSvgFailed(false)
+        if (res.topSurah) setTopSurah(res.topSurah)
+        else fetch(res.blobUrl).then(r => r.text()).then(t => { const n = firstSurahInSvg(t); if (n && !ctrl.signal.aborted) setTopSurah(n) }).catch(() => {})
+        // warm the next page so swiping feels instant
+        if (pNum < 604) fetchAndCacheMushafPage(pNum + 1).then(r => r?.blobUrl && URL.revokeObjectURL(r.blobUrl)).catch(() => {})
       })
       .catch(() => {
         if (!ctrl.signal.aborted) {
@@ -232,18 +242,36 @@ export default function Worship() {
     }
   }, [sub])
 
-  const toggleRadio = () => {
-    if (!radioRef.current) return
+  const radioUrlsRef = useRef(null)
+  const loadRadioUrls = async () => {
+    if (radioUrlsRef.current) return radioUrlsRef.current
+    const list = [remoteCfg?.radioStreamOverride, WORSHIP_META.radioStream, ...WORSHIP_META.radioFallbacks].filter(Boolean)
+    try {
+      const ctrl = new AbortController()
+      const t = setTimeout(() => ctrl.abort(), 4000)
+      const j = await fetch(WORSHIP_META.radioApi, { signal: ctrl.signal }).then(r => r.json())
+      clearTimeout(t)
+      const hit = (j?.radios || []).find(x => /القاهرة/.test(x?.name || '') && /^https:/.test(x?.url || ''))
+      if (hit && !list.includes(hit.url)) list.splice(1, 0, hit.url)
+    } catch {}
+    radioUrlsRef.current = list
+    return list
+  }
+
+  const toggleRadio = async () => {
+    const a = radioRef.current
+    if (!a) return
     setRadioErr('')
     haptic(10)
-    if (radioOn) {
-      radioRef.current.pause()
-      setRadioOn(false)
-      return
-    }
-    radioRef.current.play()
-      .then(() => {
+    if (radioOn) { a.pause(); a.removeAttribute('src'); a.load(); setRadioOn(false); return }
+    setRadioLoading(true)
+    const urls = await loadRadioUrls()
+    for (const u of urls) {
+      try {
+        a.src = u
+        await Promise.race([a.play(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 9000))])
         setRadioOn(true)
+        setRadioLoading(false)
         if ('mediaSession' in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
@@ -255,21 +283,12 @@ export default function Worship() {
             navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false) })
           } catch {}
         }
-      })
-      .catch(() => {
-        setRadioOn(false)
-        setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت.')
-      })
-  }
-
-  const todayKey = formatDateKey()
-  const todayPrayers = prayerLog[todayKey] || {}
-  const togglePrayerDone = k => {
-    haptic(8)
-    const nextDay = { ...todayPrayers, [k]: !todayPrayers[k] }
-    const next = { ...prayerLog, [todayKey]: nextDay }
-    setPrayerLog(next)
-    ls.set('rfq_prayer_log', next)
+        return
+      } catch {}
+    }
+    setRadioLoading(false)
+    setRadioOn(false)
+    setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت وجرّب بعد شوية.')
   }
 
   const now = new Date()
@@ -281,6 +300,9 @@ export default function Worship() {
   const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
   const fardNames = [['Fajr', 'الفجر'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
   const isBookmarked = bookmarks.includes(page)
+  const curSurahNum = topSurah || pageMeta?.surahNum || surahForPage(page)
+  const curSurahName = (SURAHS.find(x => x[0] === curSurahNum) || [])[1] || pageMeta?.surahName || 'المصحف الشريف'
+  const curJuz = juzForPage(page)
 
   const filteredAdhkar = ADHKAR.filter(a => {
     if (dhikrQ.trim()) return a.text.includes(dhikrQ.trim()) || (a.ref || '').includes(dhikrQ.trim()) || a.cat.includes(dhikrQ.trim())
@@ -302,14 +324,14 @@ export default function Worship() {
             <ArrowRight size={15} />رجوع
           </button>
           <div className="text-center">
-            <span className="block text-sm font-extrabold text-[#123F46]">{pageMeta?.surahName || lastSurah?.name || 'المصحف الشريف'}</span>
-            <span className="mt-0.5 block text-[10px] font-medium text-slate-500">الجزء {pageMeta?.juz || '—'}</span>
+            <span className="block text-sm font-extrabold text-[#123F46]">{curSurahName}</span>
+            <span className="mt-0.5 block text-[10px] font-medium text-slate-500">الجزء {curJuz} · صفحة {page}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <button onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1.5 ' + (isBookmarked ? 'border-[#B18A43] bg-[#B18A43]/15 text-[#B18A43]' : 'border-amber-200 bg-white text-slate-500')}>
               <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
             </button>
-            <span className="rounded-lg border border-amber-200 bg-white px-2.5 py-1.5 tabular-nums">صفحة {page} / 604</span>
+            <span className="rounded-lg border border-amber-200 bg-white px-2.5 py-1.5 tabular-nums">{page} / 604</span>
           </div>
         </div>
 
@@ -322,24 +344,17 @@ export default function Worship() {
             if (dx > 50) setPage(p => Math.min(604, p + 1))
             else if (dx < -50) setPage(p => Math.max(1, p - 1))
           }}
-          className="flex flex-1 items-center justify-center overflow-y-auto px-2 py-2 select-none"
+          className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white px-1 py-1 select-none touch-pan-y"
         >
           {loadingPage ? (
             <p className="text-sm text-slate-500">جاري تحميل الصفحة...</p>
           ) : !svgFailed && blobUrl ? (
-            <div className="relative mx-auto flex max-h-full max-w-xl flex-col items-center rounded-2xl border-2 border-[#B18A43]/50 bg-white p-2 shadow-sm">
-              <div className="mb-1 flex w-full items-center justify-between border-b border-[#B18A43]/30 px-2 pb-1 text-[10px] font-bold text-[#123F46]">
-                <span>{pageMeta?.surahName || lastSurah?.name || ''}</span>
-                <span>الجزء {pageMeta?.juz || '—'}</span>
-              </div>
-              <img src={blobUrl} alt={`صفحة ${page} من مصحف المدينة`} className="max-h-[75vh] w-auto max-w-full object-contain" />
-              <span className="mt-1 rounded-full border border-[#B18A43]/40 bg-[#FBF6E9] px-3 py-0.5 text-[10px] font-bold text-[#123F46]">{page}</span>
-            </div>
+            <img src={blobUrl} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="h-full w-full max-w-2xl object-contain" />
           ) : pageMeta?.ayahs?.length ? (
             <div className="mx-auto max-w-xl rounded-2xl border-4 border-double border-[#B18A43]/60 bg-[#FFFDF7] p-5 text-right leading-10 shadow-sm" style={{ fontFamily: "'Amiri', serif" }}>
               <div className="mb-3 flex items-center justify-between rounded-xl border border-[#B18A43]/40 bg-[#FBF6E9] px-3 py-1.5 text-xs font-bold text-[#123F46]">
-                <span>{pageMeta.surahName}</span>
-                <span>الجزء {pageMeta.juz}</span>
+                <span>{curSurahName}</span>
+                <span>الجزء {curJuz}</span>
               </div>
               <p className="text-lg text-[#1A1A1A]">
                 {pageMeta.ayahs.map((a, i) => (
@@ -352,7 +367,7 @@ export default function Worship() {
             <div className="max-w-sm rounded-2xl border border-amber-200 bg-white/80 p-5 text-center">
               <BookOpen size={25} className="mx-auto text-[#B18A43]" />
               <p className="mt-2 text-sm font-bold text-[#123F46]">تعذر تحميل الصفحة بدون إنترنت</p>
-              <p className="mt-1 text-xs leading-6 text-slate-500">نزّل الجزء أو الصفحات من قائمة المصحف أثناء توفر الإنترنت لقراءتها أوفلاين لاحقاً.</p>
+              <p className="mt-1 text-xs leading-6 text-slate-500">تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
               <button onClick={() => { setSvgFailed(false); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
             </div>
           )}
@@ -389,7 +404,7 @@ export default function Worship() {
             </button>
           ))}
         </div>
-        <audio ref={radioRef} src={WORSHIP_META.radioStream} preload="none" />
+        <audio ref={radioRef} preload="none" onError={() => {}} />
       </div>
 
       {sub === 'quran' && (
@@ -648,7 +663,7 @@ export default function Worship() {
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
           <button onClick={toggleRadio} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-[#168B78]')}>
-            {radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
+            {radioLoading ? 'جاري الاتصال...' : radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
           </button>
           {radioErr && <p className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>

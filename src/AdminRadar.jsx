@@ -99,7 +99,7 @@ export default function AdminRadar() {
           <div key={i} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-2 text-xs">
             <div>
               <span className="font-bold">[{x.catAr}]</span> {x.title}
-              <span className="mr-2 rounded bg-slate-100 px-1.5 py-0.5 text-[10px]">{x.sourceType === 'official' ? 'مصدر رسمي' : 'تقرير إخباري'}</span>
+              <span className={"mr-2 rounded px-1.5 py-0.5 text-[10px] font-bold " + (x.isVerifiedSource ? "bg-emerald/15 text-[#168B78]" : "bg-amber-100 text-amber-900")}>{x.isVerifiedSource ? 'نطاق رسمي موثق' : 'يحتاج مراجعة يدوية'}</span>
             </div>
             <button onClick={() => setForm(f => ({ ...f, category: x.cat, newInfo: x.title, officialSourceUrl: x.link, sourceAuthority: x.source, sourceType: x.sourceType }))} className="shrink-0 rounded-lg bg-navy px-2.5 py-1 font-bold text-white">تجهيز للمراجعة</button>
           </div>

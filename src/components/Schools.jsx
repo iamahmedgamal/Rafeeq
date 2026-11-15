@@ -1,7 +1,12 @@
-import { useState } from 'react'
-import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { doc, getDoc } from 'firebase/firestore'
+import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search } from 'lucide-react'
+import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS } from '../data/schools'
 import { getGovernorate } from '../utils/placeStatus'
+
+const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
+const PAGE_SIZE = 25
 
 const SCHOOL_FLOWS = [
   {
@@ -74,23 +79,76 @@ export default function Schools({ onOpenService }) {
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
   const [region, setRegion] = useState('الكل')
+  const [areaFilter, setAreaFilter] = useState('الكل')
   const [q, setQ] = useState('')
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [checkedDocs, setCheckedDocs] = useState({})
-  const types = ['الكل', 'مدارس النيل', 'المدارس اليابانية', 'مدارس المتفوقين STEM', 'مدارس التكنولوجيا التطبيقية']
+  const [syncedSchools, setSyncedSchools] = useState(() => {
+    try {
+      const raw = localStorage.getItem(SCHOOLS_CACHE_KEY)
+      return raw ? JSON.parse(raw) : { items: [], syncedAt: '' }
+    } catch {
+      return { items: [], syncedAt: '' }
+    }
+  })
+
+  useEffect(() => {
+    getDoc(doc(db, 'schoolsCatalog', 'egyptschools_info'))
+      .then(snap => {
+        if (snap.exists()) {
+          const d = snap.data()
+          if (Array.isArray(d.items) && d.items.length) {
+            const payload = { items: d.items, syncedAt: d.syncedAt || '' }
+            setSyncedSchools(payload)
+            try { localStorage.setItem(SCHOOLS_CACHE_KEY, JSON.stringify(payload)) } catch {}
+          }
+        }
+      })
+      .catch(() => {})
+  }, [])
+
+  const allSchools = useMemo(() => {
+    const map = new Map()
+    for (const s of SCHOOLS) map.set(s.name, s)
+    for (const s of (syncedSchools.items || [])) {
+      if (s?.name && !map.has(s.name)) map.set(s.name, s)
+    }
+    return [...map.values()]
+  }, [syncedSchools])
+
+  const types = useMemo(() => {
+    const set = new Set(['مدارس النيل', 'المدارس اليابانية', 'مدارس المتفوقين STEM', 'مدارس التكنولوجيا التطبيقية'])
+    allSchools.forEach(s => { if (s.type) set.add(s.type) })
+    return ['الكل', ...set]
+  }, [allSchools])
+
   const regions = ['الكل', 'القاهرة', 'الجيزة و6 أكتوبر', 'الإسكندرية', 'الدلتا والقناة', 'الصعيد']
+
+  const areas = useMemo(() => {
+    const set = new Set()
+    allSchools.forEach(s => { if (s.area) set.add(s.area) })
+    return ['الكل', ...[...set].slice(0, 40)]
+  }, [allSchools])
 
   const curFlow = SCHOOL_FLOWS.find(f => f.id === flowId) || SCHOOL_FLOWS[0]
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
-  const list = SCHOOLS.filter(s =>
-    (filter === 'الكل' || s.type === filter) && (region === 'الكل' || getGovernorate(s.area + ' ' + s.name) === region) &&
-    (!q.trim() || s.name.includes(q.trim()) || s.area.includes(q.trim()) || s.address.includes(q.trim()))
-  )
+  const list = useMemo(() => {
+    const nq = q.trim().toLowerCase()
+    return allSchools.filter(s =>
+      (filter === 'الكل' || s.type === filter) &&
+      (region === 'الكل' || getGovernorate(`${s.area || ''} ${s.name || ''} ${s.address || ''}`) === region) &&
+      (areaFilter === 'الكل' || s.area === areaFilter) &&
+      (!nq || `${s.name || ''} ${s.area || ''} ${s.address || ''} ${s.type || ''}`.toLowerCase().includes(nq))
+    )
+  }, [allSchools, filter, region, areaFilter, q])
+
+  const shown = list.slice(0, visibleCount)
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2">
-        {[['wizard', 'عايز تعمل إيه؟'], ['portals', 'بوابات التقديم'], ['dir', 'دليل المدارس']].map(([k, l]) => (
+        {[['wizard', 'عايز تعمل إيه؟'], ['portals', 'بوابات التقديم'], ['dir', `دليل المدارس (${allSchools.length})`]].map(([k, l]) => (
           <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-white shadow-sm dark:bg-[#103238]')}>
             {l}
           </button>
@@ -160,36 +218,58 @@ export default function Schools({ onOpenService }) {
 
       {sub === 'dir' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
-            <input type="text" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالمنطقة أو اسم المدرسة..." className="mb-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" />
-            <div className="flex flex-wrap gap-2">
-              {regions.map(r => (<button key={r} onClick={() => setRegion(r)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{r}</button>))}
-          </div>
-          <div className="flex flex-wrap gap-1.5">{types.map(t => (
-                <button key={t} onClick={() => setFilter(t)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (filter === t ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>{t}</button>
-              ))}
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700">
+              <Search size={15} className="text-slate-400" />
+              <input type="text" value={q} onChange={e => { setQ(e.target.value); setVisibleCount(PAGE_SIZE) }} placeholder="ابحث باسم المدرسة أو المنطقة أو العنوان..." className="w-full bg-transparent text-sm outline-none" />
             </div>
+            <div className="flex flex-wrap gap-1.5">
+              {regions.map(r => (<button key={r} onClick={() => { setRegion(r); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{r}</button>))}
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <select value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
+                <option value="الكل">كل المناطق ({areas.length - 1})</option>
+                {areas.filter(a => a !== 'الكل').map(a => <option key={a} value={a}>{a}</option>)}
+              </select>
+              <select value={filter} onChange={e => { setFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
+                {types.map(t => <option key={t} value={t}>{t === 'الكل' ? 'كل أنواع المدارس' : t}</option>)}
+              </select>
+            </div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">عرض {shown.length} من أصل {list.length} مدرسة</p>
           </div>
 
-          {list.map((s, i) => (
-            <div key={i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+          {shown.map((s, i) => (
+            <div key={s.id || i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
               <div className="mb-1 flex items-start justify-between gap-2">
-                <h4 className="font-bold">{s.name}</h4>
+                <div>
+                  <h4 className="font-bold">{s.name}</h4>
+                  {s.type && <span className="mt-0.5 inline-block text-[11px] font-semibold text-[#168B78]">{s.type}</span>}
+                </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#168B78] dark:text-emerald">{s.area}</span>
               </div>
-              <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>
+              {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
+              {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات التقديرية: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
               <div className="flex flex-wrap gap-2">
-                <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
+                {s.lat != null && s.lng != null && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
                 {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}</a>}
-                {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />الموقع الرسمي</a>}
+                {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
+                <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-[#168B78] dark:text-emerald">شروط التقديم والأوراق</button>
               </div>
             </div>
           ))}
+
+          {shown.length < list.length && (
+            <button onClick={() => setVisibleCount(c => c + PAGE_SIZE)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-[#168B78] shadow-sm dark:bg-[#103238]">
+              عرض المزيد ({list.length - shown.length} مدرسة متبقية)
+            </button>
+          )}
         </div>
       )}
 
-      <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-        {SCHOOLS_META.note}<br />المصدر: {SCHOOLS_META.source} · آخر مراجعة: {SCHOOLS_META.verifiedAt}
+      <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">
+        {SCHOOLS_META.note}<br />
+        المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-[#168B78] underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
+        {syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · آخر مراجعة: ${SCHOOLS_META.verifiedAt}`}
       </p>
     </div>
   )

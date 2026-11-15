@@ -1,6 +1,10 @@
 export const MUSHAF_CACHE_NAME = 'rafeeq-mushaf-v12_1'
-export const MUSHAF_CDN_REF = 'v1.0.0'
-export const MUSHAF_CDN_BASE = `https://cdn.jsdelivr.net/gh/mushafdatabase/MushafDatabase-Ligature-Based-SVG@${MUSHAF_CDN_REF}/svg`
+// Pinned to an exact commit of the open-license MushafDatabase repo (folder "SVG V1.01").
+export const MUSHAF_CDN_REF = 'ae5786ab08597f8123575dec4e774f1eca195e0f'
+export const MUSHAF_FOLDER = 'SVG%20V1.01'
+export const MUSHAF_CDN_BASE = `https://cdn.jsdelivr.net/gh/mushafdatabase/MushafDatabase-Ligature-Based-SVG@${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
+// Fallback if jsDelivr is blocked or refuses a large repo
+export const MUSHAF_RAW_BASE = `https://raw.githubusercontent.com/mushafdatabase/MushafDatabase-Ligature-Based-SVG/${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
 export const MIN_SVG_BYTES = 400
 
 // Official Madinah Mushaf 604-page Juz starting pages
@@ -12,6 +16,33 @@ export const JUZ_START_PAGES = [
 
 export const pad3 = n => String(n).padStart(3, '0')
 export const mushafSvgUrl = p => `${MUSHAF_CDN_BASE}/${pad3(p)}.svg`
+export const mushafSvgFallbackUrl = p => `${MUSHAF_RAW_BASE}/${pad3(p)}.svg`
+
+// First page of each surah in the Madinah Mushaf (index 0 = surah 1)
+export const SURAH_START_PAGES = [
+  1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312,
+  322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467,
+  477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549,
+  551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585,
+  586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599,
+  600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604
+]
+export const surahForPage = p => {
+  let n = 1
+  for (let i = 0; i < SURAH_START_PAGES.length; i++) if (SURAH_START_PAGES[i] <= p) n = i + 1
+  return n
+}
+export const juzForPage = p => {
+  let j = 1
+  for (let i = 0; i < JUZ_START_PAGES.length; i++) if (JUZ_START_PAGES[i] <= p) j = i + 1
+  return j
+}
+// The SVG words carry data-surah; the first one is the surah at the top of the page.
+export const firstSurahInSvg = text => {
+  const m = /data-surah="(\d+)"/.exec(text || '')
+  const n = m ? Number(m[1]) : 0
+  return n >= 1 && n <= 114 ? n : 0
+}
 
 export function isValidMushafSvg(text) {
   if (typeof text !== 'string') return false
@@ -41,12 +72,22 @@ export async function fetchAndCacheMushafPage(page, signal) {
   const cached = await getCachedMushafBlobUrl(page)
   if (cached) return { ok: true, blobUrl: cached, fromCache: true, cachedStored: true }
 
-  const res = await fetch(url, { signal })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const text = await res.text()
-  if (!isValidMushafSvg(text)) {
-    throw new Error('ملف الصفحة تالف أو غير مكتمل')
+  let text = ''
+  let lastErr = null
+  for (const u of [url, mushafSvgFallbackUrl(page)]) {
+    try {
+      const res = await fetch(u, { signal })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const t = await res.text()
+      if (!isValidMushafSvg(t)) throw new Error('ملف الصفحة تالف أو غير مكتمل')
+      text = t
+      break
+    } catch (e) {
+      if (signal?.aborted) throw e
+      lastErr = e
+    }
   }
+  if (!text) throw lastErr || new Error('تعذر تحميل الصفحة')
   const blob = new Blob([text], { type: 'image/svg+xml' })
   let cachedStored = false
   let quotaExceeded = false
@@ -61,7 +102,7 @@ export async function fetchAndCacheMushafPage(page, signal) {
       }
     }
   }
-  return { ok: true, blobUrl: URL.createObjectURL(blob), fromCache: false, cachedStored, quotaExceeded }
+  return { ok: true, blobUrl: URL.createObjectURL(blob), fromCache: false, cachedStored, quotaExceeded, topSurah: firstSurahInSvg(text) }
 }
 
 export async function downloadMushafRange(startPage, endPage, onProgress, signal) {

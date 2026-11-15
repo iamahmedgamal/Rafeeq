@@ -1,0 +1,55 @@
+export const DEFAULT_BLOCKED_WORDS = [
+  // Arabic profanity & abuse (normalized)
+  'كس', 'كسم', 'احا', 'شرموط', 'شرموطه', 'عرص', 'خول', 'متناك', 'منيوك', 'قحب', 'لبوه', 'وسخ', 'زباله', 'ابن الكلب', 'ابن الحرام', 'يلعن', 'عاهر',
+  // English profanity & abuse
+  'fuck', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'pussy', 'slut', 'whore', 'cunt', 'nigger', 'faggot'
+]
+
+export function normalizeModerationText(text = '') {
+  return String(text || '')
+    .toLowerCase()
+    // Remove Arabic diacritics & tatweel
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    // Normalize Arabic letters
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    // Replace common symbol obfuscations
+    .replace(/[*_.\-~`|/\\@#$%^&+=!?،؛]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function checkProfanity(text = '', { blockedWords = DEFAULT_BLOCKED_WORDS, whitelistWords = [] } = {}) {
+  const normText = normalizeModerationText(text)
+  if (!normText) return { ok: true, matchedWord: null }
+
+  const wlSet = new Set((whitelistWords || []).map(w => normalizeModerationText(w)).filter(Boolean))
+  // Strip whitelisted phrases from text before scanning
+  let scanText = normText
+  for (const w of wlSet) {
+    if (w) scanText = scanText.split(w).join(' ')
+  }
+
+  const tokens = scanText.split(' ').filter(Boolean)
+  const collapsed = scanText.replace(/\s+/g, '')
+
+  for (const rawWord of (blockedWords || [])) {
+    const w = normalizeModerationText(rawWord)
+    if (!w || wlSet.has(w)) continue
+    if (w.includes(' ')) {
+      if (scanText.includes(w)) return { ok: false, matchedWord: rawWord }
+    } else {
+      if (tokens.includes(w)) return { ok: false, matchedWord: rawWord }
+      // Catch obfuscated spacing for longer words (>= 3 chars)
+      if (w.length >= 3 && collapsed.includes(w) && !wlSet.has(w)) {
+        // Avoid false positive when w is an English substring unless exact or clear Arabic root
+        const isAscii = /^[a-z]+$/.test(w)
+        if (!isAscii || tokens.some(tk => tk.includes(w) && tk.length <= w.length + 3)) {
+          return { ok: false, matchedWord: rawWord }
+        }
+      }
+    }
+  }
+  return { ok: true, matchedWord: null }
+}

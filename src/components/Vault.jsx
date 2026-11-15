@@ -90,6 +90,7 @@ export default function Vault(){
   const {isPro}=useSubscription()
   const [pinHash,setPinHash]=useState(()=>{try{return localStorage.getItem('rfq_vault_pin')||''}catch{return ''}})
   const [bioId,setBioId]=useState(()=>{try{return localStorage.getItem('rfq_vault_bio')||''}catch{return ''}})
+  const [introDone,setIntroDone]=useState(()=>{try{return !!localStorage.getItem('rfq_vault_intro')||!!localStorage.getItem('rfq_vault_pin')}catch{return true}})
   const [unlocked,setUnlocked]=useState(()=>!localStorage.getItem('rfq_vault_pin'))
   const [pinIn,setPinIn]=useState(''),[pinSet,setPinSet]=useState(''),[err,setErr]=useState('')
 
@@ -190,6 +191,17 @@ export default function Vault(){
     }catch{}
     printAllPdf(doc)
   }
+
+  if(!introDone)return <div className="mx-auto max-w-md rounded-3xl border border-softgray bg-white p-6 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] space-y-4 text-right">
+    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#168B78]/15 text-[#168B78]"><Lock size={26}/></div>
+    <div className="text-center"><h2 className="text-lg font-bold text-[#123F46] dark:text-white">أهلاً بيك في الخزنة المحلية</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">مكان آمن لحفظ صور مستنداتك المهمة على جهازك فقط</p></div>
+    <div className="space-y-2 rounded-2xl bg-[#F7F8F4] p-4 text-xs leading-6 text-slate-700 dark:bg-[#0B2529] dark:text-slate-300">
+      <p>• احفظ صور البطاقة، جواز السفر، الرخص، وشهادات الميلاد مع تنبيه قبل انتهاء الصلاحية.</p>
+      <p>• كل المستندات بتتحفظ محلياً جوه تليفونك ومش بتترفع على أي سيرفر.</p>
+      <p>• تقدر تقفل الخزنة برقم سري (PIN) وتربطها ببصمة الجهاز في الخطوة الجاية.</p>
+    </div>
+    <button onClick={()=>{try{localStorage.setItem('rfq_vault_intro','1')}catch{};setIntroDone(true)}} className="w-full rounded-2xl bg-[#168B78] py-3 text-sm font-bold text-white">ابدأ إعداد الخزنة</button>
+  </div>
 
   if(!unlocked)return <div className="mx-auto max-w-sm rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-[#103238] space-y-4">
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-[#168B78]"><Lock size={26}/></div>

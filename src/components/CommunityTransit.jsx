@@ -73,7 +73,7 @@ export default function CommunityTransit() {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        setMsg(data.error || 'سجّلت تأكيدك على هذا الإصدار من قبل أو تعذر الاتصال.')
+        setMsg(data.error || 'تعذر الاتصال بالسيرفر، جرّب تاني.')
         return
       }
       setLastActionMs(Date.now())

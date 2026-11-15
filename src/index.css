@@ -167,3 +167,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background-size: 200% 100%;
   animation: rf-shimmer 1.4s infinite linear;
 }
+
+/* V12.4 UI polish: smooth screen transitions & tap micro-interactions */
+@keyframes rf-page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rf-page-enter {
+  animation: rf-page-enter .22s cubic-bezier(.22,1,.36,1) both;
+}
+.rf-tap {
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.rf-tap:active {
+  transform: scale(0.98);
+}

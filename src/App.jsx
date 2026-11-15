@@ -1,7 +1,8 @@
 import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
 import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
-import {GoogleAuthProvider,createUserWithEmailAndPassword,onAuthStateChanged,signInWithEmailAndPassword,signInWithPopup,signOut} from 'firebase/auth'
-import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart} from 'lucide-react'
+import {onAuthStateChanged} from 'firebase/auth'
+import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
+import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
@@ -19,6 +20,7 @@ import {canReplyToTicket,getTicketStatusMeta} from './utils/tickets'
 import {LoadingState,StatusBadge} from './components/ui/StateViews'
 import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
+import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs} from './utils/inboxFilter'
 import {applyOtaOrStoreUpdate,checkForAppUpdate} from './utils/updater'
 import BillCalculator from './components/BillCalculator'
@@ -31,6 +33,7 @@ import {getNotifPrefs,saveNotifPrefs} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
 const Vault=lazy(()=>import('./components/Vault'))
 const Family=lazy(()=>import('./components/Family'))
+const Community=lazy(()=>import('./components/Community'))
 const Transit=lazy(()=>import('./components/Transit'))
 const Worship=lazy(()=>import('./components/Worship'))
 const Schools=lazy(()=>import('./components/Schools'))
@@ -111,7 +114,7 @@ function Landing(){
         <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
           <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#B18A43]"><span>{isEn?'Worship, Qibla & Adhkar':'العبادات والقبلة والأذكار'}</span><BookOpen size={16}/></div>
           <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
-            <div className="flex justify-between font-bold"><span>{isEn?'Hisn Al-Muslim':'حصن المسلم'}</span><span className="text-[#168B78]">43+</span></div>
+            <div className="flex justify-between font-bold"><span>{isEn?'Hisn Al-Muslim':'حصن المسلم'}</span><span className="text-[#168B78]">61</span></div>
             <div className="flex justify-between text-slate-500"><span>{isEn?'Offline Mushaf':'المصحف أوفلاين'}</span><span>604 {isEn?'pages':'صفحة'}</span></div>
             <div className="flex justify-between text-slate-500"><span>{isEn?'Qibla + Radio':'القبلة + الإذاعة'}</span><span className="text-[#168B78]">✓</span></div>
           </div>
@@ -121,7 +124,7 @@ function Landing(){
           <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
             <div className="flex justify-between font-bold"><span>{isEn?'Biometric Lock':'قفل البصمة'}</span><span className="text-[#168B78]">✓</span></div>
             <div className="flex justify-between text-slate-500"><span>{isEn?'Health & Vaccines':'التطعيمات والأدوية'}</span><span className="text-[#168B78]">✓</span></div>
-            <div className="flex justify-between text-slate-500"><span>{isEn?'110+ Gov Offices':'110+ مصلحة ومدرسة'}</span><span className="text-[#168B78]">✓</span></div>
+            <div className="flex justify-between text-slate-500"><span>{isEn?'Community + Badges':'مجتمع رفيق + بادجات'}</span><span className="text-[#168B78]">✓</span></div>
           </div>
         </div>
       </div>
@@ -130,11 +133,11 @@ function Landing(){
     <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
         <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Landmark size={18}/>{isEn?'Gov Services + Bill Calculator':'المصالح الحكومية + حاسبة الفواتير'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'20+ services (military, insurance, post, poison centers), bill calculator, and 110+ verified offices.':'أكثر من 20 خدمة حكومية (تجنيد، تأمينات، بريد، سموم) وحاسبة شرائح الكهرباء والمياه، مع 110+ مكتب موثق بالخرائط.'}</p>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'21 verified gov services, My Trips planner, standalone bill calculator, and 400+ mapped offices.':'21 خدمة حكومية (تجنيد، تأمينات، بريد، سموم) مع قائمة مشاويري، وحاسبة شرائح الكهرباء والمياه المستقلة، و400+ موقع موثق.'}</p>
       </div>
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
         <div className="mb-1.5 flex items-center gap-2 font-bold text-[#8175AD]"><Train size={18}/>{isEn?'Visual Metro & Transit Guide':'خريطة المواصلات والخطوط المطوّرة'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Visual metro timeline, colored ticket tiers, LRT, Monorail, trains, and community routes.':'خط زمني بصري لمحطات المترو والتبديل، شارات التذاكر، المونوريل، القطارات، وخطوط المجتمع.'}</p>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Visual metro timeline (99 stations), 30-station BRT, LRT, Monorail, trains, and community routes.':'خط زمني بصري لـ 99 محطة مترو و30 محطة BRT، مع القطار الخفيف والمونوريل والقطارات وخطوط المجتمع.'}</p>
       </div>
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
         <div className="mb-1.5 flex items-center gap-2 font-bold text-[#D77E6D]"><Baby size={18}/>{isEn?'Family Health & Offline Reminders':'الأسرة والأطفال وتذكيرات أوفلاين'}</div>
@@ -160,7 +163,7 @@ function Landing(){
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
           <li>• {isEn?'Real-time shared family household between spouses':'مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة'}</li>
           <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + مستندات خزنة مفتوحة'}</li>
-          <li>• {isEn?'Ad-free experience + priority support':'إزالة أي إعلانات مستقبلية + أولوية الدعم'}</li>
+          <li>• {isEn?'Pro gold frame, 4 exclusive Community avatars & post editing':'إطار ذهبي و4 أفاتارات حصرية وتعديل المنشورات في المجتمع + تفعيل فوري بالبرومو كود'}</li>
         </ul>
       </div>
     </div>
@@ -301,7 +304,6 @@ const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNa
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]'
 
 function Services({initialId,onClearInitial,remoteCfg={}}){
-  const [showCalc,setShowCalc]=useState(false)
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
@@ -402,11 +404,6 @@ function Services({initialId,onClearInitial,remoteCfg={}}){
         <button onClick={()=>setView('trips')} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald/15 px-3 text-xs font-bold text-[#168B78] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button></div>
       <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
-    <button onClick={()=>{haptic(8);setShowCalc(v=>!v)}} className={cardCls+' flex w-full items-center justify-between gap-2 text-right transition-all active:scale-[0.99]'}>
-      <span className="flex items-center gap-2 font-bold text-sm text-[#123F46] dark:text-white"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#E5F2EE] text-[#168B78] dark:bg-[#168B78]/20"><Zap size={16}/></span>حاسبة شرائح الكهرباء والمياه<span className="block text-[11px] font-normal text-slate-500">احسب فاتورتك التقديرية بأحدث تعريفة 2026</span></span>
-      <ChevronDown size={16} className={'transition-transform '+(showCalc?'rotate-180':'')}/>
-    </button>
-    {showCalc&&<BillCalculator remoteCfg={remoteCfg}/>}
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
       <span className="flex-1">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</span>
       <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-1.5 '+(isFav?'text-gold':'text-slate-300 dark:text-slate-600')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
@@ -422,7 +419,7 @@ function Emergency(){
 function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",setLang=()=>{}}){
   const [pushSt,setPushSt]=useState('')
   const perm='Notification' in window?Notification.permission:'unsupported'
-  const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[emIn,setEmIn]=useState(''),[pwIn,setPwIn]=useState('')
+  const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
   useEffect(()=>onAuthStateChanged(auth,setAu),[])
@@ -430,16 +427,13 @@ function Profile({theme,setTheme,showPush,onOpenSupport,remoteCfg={},lang="ar",s
     {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54]">
       <h2 className="mb-1 font-bold">حسابك</h2>
       {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
-        <button onClick={()=>signOut(auth)} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button></>
+        <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button></>
       :<><p className="mb-3 text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز.</p>
-        {isNative()?<div className="space-y-2">
-          <input type="email" dir="ltr" value={emIn} onChange={e=>setEmIn(e.target.value)} placeholder="البريد الإلكتروني" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
-          <input type="password" dir="ltr" value={pwIn} onChange={e=>setPwIn(e.target.value)} placeholder="كلمة المرور (6+ أحرف)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
-          <div className="flex gap-2">
-            <button onClick={()=>{setAerr('');signInWithEmailAndPassword(auth,emIn.trim(),pwIn).catch(e=>setAerr(e.message))}} className="flex-1 rounded-2xl bg-[#168B78] py-2 text-xs font-bold text-white">تسجيل دخول</button>
-            <button onClick={()=>{setAerr('');createUserWithEmailAndPassword(auth,emIn.trim(),pwIn).catch(e=>setAerr(e.message))}} className="flex-1 rounded-2xl bg-[#123F46] py-2 text-xs font-bold text-white">حساب جديد</button>
-          </div>
-        </div>:<button onClick={()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setAerr(e.message))} className="rounded-2xl bg-navy px-5 py-2.5 text-sm font-bold text-white dark:bg-emerald">سجّل دخولك بجوجل</button>}</>}
+        <button disabled={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-white py-3.5 text-base font-extrabold text-[#123F46] shadow-sm ring-1 ring-slate-300 active:scale-[0.98] disabled:opacity-60 dark:bg-[#0B2529] dark:text-white dark:ring-[#1E4D54]">
+          <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          {gBusy?'جاري الدخول...':'المتابعة بجوجل'}
+        </button>
+        </>} 
       {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
     </div>}
     <div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54] space-y-3">
@@ -594,11 +588,11 @@ function Inbox({msgs}){
 }
 
 const TOUR_STEPS=[
-  {t:'أهلاً بيك في رفيق',d:'من الشاشة الرئيسية تقدر تدخل على أي خدمة بضغطة واحدة، وتبدّل بين العربي والإنجليزي والوضع الليلي من حسابي.'},
-  {t:'المصالح الحكومية وحاسبة الفواتير',d:'أكثر من 20 خدمة حكومية بأوراقها ورسومها و110+ مكتب بالخرائط، مع حاسبة شرائح الكهرباء والمياه بأحدث تعريفة.'},
-  {t:'خريطة المواصلات والخطوط',d:'خط سير المترو البصري مع نقاط التبديل، ألوان التذاكر، المونوريل، القطارات، وخطوط المجتمع.'},
-  {t:'العبادات والمصحف والأذكار',d:'مصحف المدينة أوفلاين، موسوعة أذكار حصن المسلم، بوصلة القبلة، تشيك ليست وتقويم الصلاة، وإذاعة القرآن.'},
-  {t:'الأسرة والخزنة والتواصل',d:'ملف تطعيمات وأدوية أولادك، خزنة مستنداتك بقفل محلي، ولو عندك أي اقتراح ابعتلنا من "تواصل معانا".'}
+  {t:'أهلاً بيك في رفيق',d:'شريط سفلي بسيط من 5 أقسام (الرئيسية، الخدمات، العبادة، الأسرة، حسابي) مع بحث سريع في كل الخدمات والمحطات.'},
+  {t:'المصالح الحكومية وفواتيرك',d:'21 خدمة حكومية بالأوراق والرسوم ومشاويري، وقسم مستقل على الرئيسية لحاسبة شرائح الكهرباء والمياه.'},
+  {t:'المواصلات (مترو وBRT وقطارات)',d:'خط سير المترو البصري، 30 محطة أتوبيس ترددي (BRT)، المونوريل، القطارات، وخطوط المجتمع.'},
+  {t:'العبادات والمصحف أوفلاين',d:'مصحف المدينة بملء الشاشة مع التقليب بالسحب، 61 ذِكر، بوصلة القبلة، مواقيت الصلاة، وإذاعة القرآن.'},
+  {t:'مجتمع رفيق وحسابي',d:'شارك في غرف المصالح والمواصلات والأسرة، اختار أفاتار وبروفايلك، واكسب نقاط وبادجات مع حساب رفيق الموثق.'}
 ]
 
 function Tour({onClose}){
@@ -626,6 +620,8 @@ const HOME_CARDS=[
   {id:'transit',t:'المواصلات',d:'مترو، قطارات، وخطوط المجتمع',I:Train,core:true},
   {id:'family',t:'الأسرة والأطفال',d:'تطعيمات، أدوية، ومتابعة صحية',I:Baby,core:true},
   {id:'worship',t:'العبادات والمصحف',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
+  {id:'community',t:'مجتمع رفيق',d:'أسئلة ونقاط وبادجات',I:Users,core:false},
+  {id:'bills',t:'فواتير الكهرباء والمياه',d:'حاسبة الشرائح',I:Zap,core:false},
   {id:'vault',t:'الخزنة المحلية',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'المدارس',d:'بوابات ومواقع',I:GraduationCap,core:false},
   {id:'abroad',t:'بالخارج',d:'سفارات وقنصلية',I:Globe,core:false},
@@ -721,6 +717,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
 }
 
 function SuperApp({theme,setTheme}){
+  const {isPro:appIsPro}=useSubscription()
   const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile']
   const [tab,setTab]=useState('home')
@@ -798,7 +795,7 @@ function SuperApp({theme,setTheme}){
     if(r.state==='denied')setPushDeniedHelp(true)
   }
 
-  const tabs=[['home','الرئيسية',Home],['services','الخدمات',Landmark],['transit','المواصلات',Train],['family','الأسرة',Baby],['profile','حسابي',User]]
+  const tabs=[['home','الرئيسية',Home],['services','الخدمات',Landmark],['worship','العبادة',BookOpen],['family','الأسرة',Baby],['profile','حسابي',User]]
   const isHome=tab==='home'
 
   if(!ok)return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-right" dir="rtl">
@@ -817,7 +814,7 @@ function SuperApp({theme,setTheme}){
 
   return <div className="mx-auto max-w-xl px-4 pb-28 pt-6">
     <header className="mb-5 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-3"><Logo/><div><h1 className="text-xl font-bold leading-tight">رفيق</h1><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">معاك في كل خطوة</p></div></div>
+      <div className="flex items-center gap-3"><Logo/><div><div className="flex items-center gap-1.5"><h1 className="text-xl font-bold leading-tight">رفيق</h1>{appIsPro&&<span className="rounded-full bg-[#123F46] px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942] dark:bg-[#F4B942] dark:text-[#123F46]">رفيق برو</span>}</div><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">معاك في كل خطوة</p></div></div>
       <div className="flex items-center gap-1.5">
         <button onClick={()=>openPortal('inbox')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات والأخبار"><Bell size={17} className="text-emerald"/>{inbox.length>0&&<span className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-[#168B78]"/>}</button>
         <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
@@ -854,12 +851,14 @@ function SuperApp({theme,setTheme}){
 
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
-    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab}><Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
+    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter"><Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {tab==='home'&&<HomeHub openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg}/>}
       {tab==='transit'&&<Transit/>}
       {tab==='family'&&<Family/>}
-      {tab==='worship'&&<Worship/>}
+      {tab==='worship'&&<Worship remoteCfg={remoteCfg}/>}
+      {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg}/>}
+      {tab==='community'&&<Community/>}
       {tab==='vault'&&<Vault/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}}/>}
       
@@ -868,7 +867,7 @@ function SuperApp({theme,setTheme}){
       {tab==='emergency'&&<Emergency/>}
       {tab==='inbox'&&<div className="space-y-3"><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]"><h2 className="font-bold text-sm">الإشعارات وآخر الأخبار</h2></div><Inbox msgs={inbox}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
-      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/><Inbox msgs={inbox}/></div>}
+      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] flex items-center justify-between gap-2"><div><p className="font-bold text-sm">الرسائل وتذاكر الدعم</p><p className="text-[11px] text-slate-500 dark:text-slate-400">تابع ردود الإدارة أو ابعت استفسار جديد</p></div><button onClick={()=>openPortal('suggest')} className="rounded-xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white">فتح الدعم {unread>0?`(${unread})`:``}</button></div><Inbox msgs={inbox}/></div>}
     </Suspense></div></ErrorBoundary>
 
     <nav className="fixed inset-x-4 bottom-3 mx-auto flex max-w-md justify-around rounded-3xl border border-softgray bg-white/95 p-1.5 shadow-sm backdrop-blur dark:border-[#1E4D54] dark:bg-[#103238]/95">
