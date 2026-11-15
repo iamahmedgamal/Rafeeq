@@ -163,14 +163,18 @@ service cloud.firestore {
       allow update: if can('catalog');
     }
 
-    // Community Rooms, Profiles, Votes, Bookmarks & Reports (all writes enforced via /api/community)
+    // Community Rooms, Profiles, Usernames, Votes, Bookmarks & Reports (login required to read posts/comments)
     match /communityPosts/{pid} {
-      allow read: if true;
+      allow read: if authed() && request.auth.token.email != null;
       allow write: if false;
       match /comments/{cid} {
-        allow read: if true;
+        allow read: if authed() && request.auth.token.email != null;
         allow write: if false;
       }
+    }
+    match /usernames/{uname} {
+      allow read: if true;
+      allow write: if false;
     }
     match /communityProfiles/{uid} {
       allow read: if true;
@@ -191,6 +195,11 @@ service cloud.firestore {
     match /communityModerationLogs/{lid} {
       allow read: if isStaff();
       allow write: if false;
+    }
+    match /paymentRequests/{rid} {
+      allow create: if authed() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending';
+      allow read: if can('settings') || can('tickets') || (authed() && resource.data.uid == request.auth.uid);
+      allow update: if can('settings') || can('tickets');
     }
   }
 }

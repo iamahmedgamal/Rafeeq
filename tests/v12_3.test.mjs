@@ -14,14 +14,14 @@ test('V12.3 enforces Google-only login without email/password form', () => {
 test('V12.3 uses 5-tab bottom bar (home, services, worship, family, profile) and unified account hub', () => {
   const app = readFileSync('src/App.jsx', 'utf8')
   assert.ok(app.includes("['home','الرئيسية',Home],['services','الخدمات',Landmark],['worship','العبادة',BookOpen],['family','الأسرة',Baby],['profile','حسابي',User]"))
-  assert.ok(app.includes('الرسائل وتذاكر الدعم'))
+  assert.ok(app.includes('تواصل معانا والرسائل'))
 })
 
 test('V12.3 separates BillCalculator into standalone bills section with tariff update date', () => {
   const app = readFileSync('src/App.jsx', 'utf8')
   const calc = readFileSync('src/components/BillCalculator.jsx', 'utf8')
   assert.equal(app.includes('[showCalc,setShowCalc]'), false)
-  assert.ok(app.includes("{id:'bills',t:'فواتير الكهرباء والمياه'"))
+  assert.ok(app.includes("{id:'bills',t:'فاتورتك بكام؟'"))
   assert.ok(app.includes("tab==='bills'&&<BillCalculator"))
   assert.ok(calc.includes('آخر تحديث للتعريفة:'))
 })
