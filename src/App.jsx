@@ -24,6 +24,7 @@ import {applyOtaOrStoreUpdate,checkForAppUpdate} from './utils/updater'
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
+import {isNative} from './utils/reminders'
 import {getNotifPrefs,saveNotifPrefs} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
 const Vault=lazy(()=>import('./components/Vault'))
