@@ -35,3 +35,113 @@ h1, h2, .font-display {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Rafeeq v9 — shared component foundation */
+:root {
+  color-scheme: light;
+  --rf-gold: #F4B942;
+  --rf-coral: #D77E6D;
+  --rf-blue: #6488B9;
+  --rf-lavender: #8175AD;
+  --rf-shadow: 0 12px 34px rgba(18, 63, 70, .07);
+}
+.dark { color-scheme: dark; --rf-shadow: 0 12px 34px rgba(0, 0, 0, .18); }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--rf-emerald); outline-offset: 3px; }
+::selection { background: var(--rf-mint); color: var(--rf-teal); }
+
+/* Public website */
+.rf-landing { min-height: 100vh; overflow: hidden; background: var(--rf-bg); color: var(--rf-ink); }
+.rf-site-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: auto; padding: 14px 24px; background: color-mix(in srgb, var(--rf-bg) 92%, transparent); backdrop-filter: blur(16px); }
+.rf-site-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--rf-teal); font-size: 18px; font-weight: 800; }
+.rf-site-brand img { width: 38px; height: 38px; border-radius: 12px; }
+.rf-site-nav a:not(.rf-nav-cta) { text-decoration: none; }
+.rf-nav-cta { border-radius: 13px; padding: 10px 16px; background: var(--rf-teal); color: white; font-size: 12px; font-weight: 700; text-decoration: none; }
+.rf-hero { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 56px; max-width: 1180px; min-height: 570px; margin: auto; padding: 64px 24px 74px; }
+.rf-hero-copy { max-width: 570px; }
+.rf-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--rf-emerald); font-size: 12px; font-weight: 800; letter-spacing: .01em; }
+.rf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rf-gold); box-shadow: 0 0 0 5px rgba(244,185,66,.14); }
+.rf-hero h1 { margin: 22px 0 18px; color: var(--rf-teal); font-size: clamp(38px, 5vw, 62px); font-weight: 800; line-height: 1.35; letter-spacing: -.04em; }
+.rf-hero h1 em { color: var(--rf-emerald); font-style: normal; }
+.rf-hero-copy > p { max-width: 520px; color: #657477; font-size: 15px; line-height: 2.1; }
+.dark .rf-hero-copy > p { color: #B5C8C5; }
+.rf-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 27px; }
+.rf-primary, .rf-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: 15px; padding: 12px 18px; font-size: 12px; font-weight: 800; text-decoration: none; }
+.rf-primary { background: var(--rf-emerald); color: white; box-shadow: 0 8px 20px rgba(22,139,120,.18); }
+.rf-secondary { border: 1px solid var(--rf-border); background: var(--rf-surface); color: var(--rf-teal); }
+.rf-proof { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: #708083; font-size: 11px; }
+.rf-proof span { display: inline-flex; align-items: center; gap: 7px; }
+.rf-proof svg { color: var(--rf-emerald); }
+.rf-hero-art { position: relative; display: flex; align-items: center; justify-content: center; min-height: 350px; border: 1px solid #DDE5E0; border-radius: 36px; background: #EEF3EF; padding: 22px; }
+.rf-hero-art > img { display: block; width: 100%; max-width: 560px; height: auto; filter: drop-shadow(0 15px 25px rgba(18,63,70,.07)); }
+.rf-art-note { position: absolute; right: -14px; bottom: 22px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--rf-border); border-radius: 16px; background: var(--rf-surface); padding: 11px 14px; box-shadow: var(--rf-shadow); }
+.rf-note-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: #E2F1EC; color: var(--rf-emerald); }
+.rf-art-note b, .rf-art-note small { display: block; }
+.rf-art-note b { color: var(--rf-teal); font-size: 11px; }
+.rf-art-note small { margin-top: 3px; color: #778689; font-size: 9px; }
+.rf-intro-strip { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1132px; margin: 0 auto 76px; border: 1px solid var(--rf-border); border-radius: 20px; background: var(--rf-surface); padding: 17px 22px; }
+.rf-intro-strip div { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.rf-intro-strip b { color: var(--rf-teal); font-size: 12px; }
+.rf-intro-strip span { color: #718083; font-size: 11px; line-height: 1.8; }
+.rf-strip-mark { display: grid; flex: 0 0 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--rf-teal); color: white !important; font-weight: 800; }
+.rf-section { max-width: 1132px; margin: auto; padding: 0 24px 86px; }
+.rf-section-heading { margin-bottom: 28px; text-align: center; }
+.rf-section-heading h2, .rf-how h2, .rf-install h2 { margin: 10px 0 8px; color: var(--rf-teal); font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
+.rf-section-heading p, .rf-how > div:first-child p, .rf-install p { color: #718083; font-size: 12px; line-height: 2; }
+.rf-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.rf-feature { position: relative; min-height: 190px; overflow: hidden; border: 1px solid var(--rf-border); border-radius: 23px; background: var(--rf-surface); padding: 20px; transition: transform .2s ease, box-shadow .2s ease; }
+.rf-feature:hover { transform: translateY(-3px); box-shadow: var(--rf-shadow); }
+.rf-feature-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; color: var(--rf-emerald); background: #E5F2EE; }
+.rf-tone-1 { color: #8175AD; background: #F0EDF7; } .rf-tone-2 { color: #D77E6D; background: #FAEEEA; } .rf-tone-3 { color: #B18A43; background: #F7F1E4; } .rf-tone-4 { color: #6488B9; background: #EDF2F8; } .rf-tone-5 { color: #4F8C70; background: #EAF2EC; }
+.rf-feature h3 { margin-top: 15px; color: var(--rf-teal); font-size: 13px; font-weight: 800; }
+.rf-feature p { margin-top: 7px; color: #718083; font-size: 11px; line-height: 1.9; }
+.rf-feature-index { position: absolute; left: 16px; bottom: 10px; color: #DDE5E0; font-size: 22px; font-weight: 800; }
+.rf-how { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; background: #EAF1ED; padding: 64px max(24px, calc((100% - 1084px)/2)); }
+.rf-steps { display: grid; gap: 11px; }
+.rf-steps > div { display: flex; align-items: center; gap: 15px; border: 1px solid #DDE5E0; border-radius: 17px; background: #F9FBF8; padding: 14px 16px; }
+.rf-steps > div > b { color: var(--rf-emerald); font-size: 18px; }
+.rf-steps strong, .rf-steps small { display: block; }
+.rf-steps strong { color: var(--rf-teal); font-size: 12px; }
+.rf-steps small { margin-top: 4px; color: #718083; font-size: 10px; }
+.rf-install { display: flex; align-items: center; justify-content: space-between; gap: 35px; max-width: 1084px; margin: auto; padding: 76px 24px; }
+.rf-install > div:first-child { max-width: 610px; }
+.rf-install .rf-primary { margin-top: 18px; }
+.rf-install-card { display: flex; min-width: 185px; flex-direction: column; align-items: center; border: 1px solid var(--rf-border); border-radius: 24px; background: var(--rf-surface); padding: 22px; box-shadow: var(--rf-shadow); }
+.rf-install-card img { width: 76px; height: 76px; border-radius: 21px; }
+.rf-install-card strong { margin-top: 10px; color: var(--rf-teal); font-size: 16px; }
+.rf-install-card span { margin-top: 4px; color: var(--rf-emerald); font-size: 10px; font-weight: 700; }
+.rf-install-card small { margin-top: 12px; color: #849194; font-size: 9px; }
+.rf-privacy { max-width: 1084px; margin: 0 auto 65px; border: 1px solid var(--rf-border); border-radius: 22px; background: var(--rf-surface); padding: 20px; }
+.rf-privacy > div:first-child { display: flex; align-items: flex-start; gap: 13px; }
+.rf-privacy > div:first-child > svg { flex: 0 0 auto; color: var(--rf-emerald); }
+.rf-privacy h2 { color: var(--rf-teal); font-size: 13px; font-weight: 800; }
+.rf-privacy p { margin-top: 6px; color: #718083; font-size: 11px; line-height: 1.9; }
+.rf-privacy > button { display: inline-flex; align-items: center; gap: 7px; margin: 14px 34px 0; color: var(--rf-emerald); font-size: 11px; font-weight: 800; }
+.rf-privacy-detail { margin-top: 12px; border-top: 1px solid var(--rf-border); padding-top: 12px; }
+.rf-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--rf-border); padding: 25px max(24px, calc((100% - 1084px)/2)); }
+.rf-footer-brand { display: flex; align-items: center; gap: 9px; }
+.rf-footer-brand img { width: 38px; height: 38px; border-radius: 12px; }
+.rf-footer-brand b, .rf-footer-brand small { display: block; }
+.rf-footer-brand b { color: var(--rf-teal); font-size: 13px; }
+.rf-footer-brand small { margin-top: 3px; color: #718083; font-size: 9px; }
+.rf-footer-links { display: flex; gap: 16px; font-size: 10px; font-weight: 700; }
+.rf-footer-links a { color: var(--rf-emerald); text-decoration: none; }
+.rf-footer > p { width: 100%; color: #879396; font-size: 9px; }
+@media (max-width: 760px) {
+  .rf-hero { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding-top: 40px; }
+  .rf-hero h1 { font-size: clamp(36px, 10vw, 48px); }
+  .rf-hero-art { min-height: 220px; border-radius: 25px; padding: 12px; }
+  .rf-art-note { right: 8px; bottom: -15px; }
+  .rf-intro-strip { margin: 22px 16px 55px; padding: 14px; }
+  .rf-intro-strip div { display: block; }
+  .rf-intro-strip div span { display: block; margin-top: 5px; }
+  .rf-feature-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  .rf-feature { min-height: 185px; padding: 14px; border-radius: 18px; }
+  .rf-how { grid-template-columns: 1fr; gap: 24px; padding: 48px 22px; }
+  .rf-install { padding: 54px 22px; }
+  .rf-install-card { min-width: 120px; padding: 14px; }
+  .rf-install-card img { width: 58px; height: 58px; }
+  .rf-privacy { margin: 0 16px 45px; }
+  .rf-footer { padding: 22px; }
+}
+@media (max-width: 390px) { .rf-install { align-items: flex-start; flex-direction: column; } .rf-feature { min-height: 200px; } }

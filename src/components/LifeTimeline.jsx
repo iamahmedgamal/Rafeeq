@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CalendarClock, FileWarning, Pill, Syringe, ChevronLeft } from 'lucide-react'
 import { FAMILY_VACCINES } from '../data/family'
 
@@ -11,13 +11,32 @@ function readJson(key, fb) {
   }
 }
 
+async function readVaultSummaries() {
+  if (!('indexedDB' in window)) return []
+  return new Promise(resolve => {
+    try {
+      const req = indexedDB.open('rafeeq_vault_db', 1)
+      req.onerror = () => resolve([])
+      req.onsuccess = () => {
+        const db = req.result
+        if (!db.objectStoreNames.contains('docs')) { db.close(); resolve([]); return }
+        const tx = db.transaction('docs', 'readonly')
+        const get = tx.objectStore('docs').getAll()
+        get.onsuccess = () => { resolve(get.result || []); db.close() }
+        get.onerror = () => { resolve([]); db.close() }
+      }
+    } catch { resolve([]) }
+  })
+}
+
 export default function LifeTimeline({ onNavigate }) {
+  const [vaultDocs, setVaultDocs] = useState([])
+  useEffect(() => { let live = true; readVaultSummaries().then(rows => { if (live) setVaultDocs(rows) }); return () => { live = false } }, [])
   const items = useMemo(() => {
     const list = []
     const now = Date.now()
 
-    // 1. Vault expiring documents (if stored in localStorage summary)
-    const vaultDocs = readJson('rafeeq_vault_items', [])
+    // 1. Vault expiry summaries read locally from the vault IndexedDB database
     if (Array.isArray(vaultDocs)) {
       vaultDocs.forEach(d => {
         if (!d?.expiry) return
@@ -76,7 +95,7 @@ export default function LifeTimeline({ onNavigate }) {
     }
 
     return list.slice(0, 4)
-  }, [])
+  }, [vaultDocs])
 
   if (items.length === 0) return null
 

@@ -14,7 +14,7 @@ export default function AdminDesk(){
   useEffect(()=>{if(!sel){setThread([]);return}return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','asc')),s=>setThread(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{})},[sel])
   const cnt=k=>rows.filter(x=>(x.status||'open')===k).length
   const nq=q.trim().toLowerCase()
-  const list=rows.filter(x=>(f==='all'||(x.status||'open')===f)&&(!nq||[x.text,x.email,x.name,x.serviceName,x.ip].some(v=>(v||'').toLowerCase().includes(nq)))).sort((a,b)=>((b.updatedAt||b.ts)?.seconds||0)-((a.updatedAt||a.ts)?.seconds||0))
+  const list=rows.filter(x=>(f==='all'||(x.status||'open')===f)&&(!nq||[x.text,x.email,x.name,x.serviceName].some(v=>(v||'').toLowerCase().includes(nq)))).sort((a,b)=>((b.updatedAt||b.ts)?.seconds||0)-((a.updatedAt||a.ts)?.seconds||0))
   const cur=rows.find(x=>x.id===sel)
   const history=cur?rows.filter(x=>x.uid===cur.uid):[]
   const send=async()=>{const t=draft.trim();if(!t||!cur)return;setMsg('')
@@ -27,7 +27,7 @@ export default function AdminDesk(){
     }catch(e){setMsg('فشل الإرسال: '+e.message)}}
   const setStatus=s=>updateDoc(doc(db,'tickets',cur.id),{status:s,updatedAt:serverTimestamp()}).catch(e=>setMsg('فشل: '+e.message))
   const Bubble=({by,text,ts,staff})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
-    <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-[#0F7A68] text-white':'bg-slate-100')}>{text}</div>
+    <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-[#168B78] text-white':'bg-slate-100')}>{text}</div>
     <span className="px-1 text-[10px] text-slate-500">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span></div>
 
   return <div className="grid gap-3 md:grid-cols-[320px_1fr]">
@@ -49,7 +49,7 @@ export default function AdminDesk(){
         <div className="flex items-start justify-between gap-2">
           <div><button className="mb-1 text-xs underline md:hidden" onClick={()=>setSel(null)}>رجوع للقائمة</button>
             <h2 className="font-bold">{cur.name||'زائر'} <span className="text-xs font-normal text-slate-500" dir="ltr">{cur.email}</span></h2>
-            <p className="text-xs text-slate-500" dir="ltr">{cur.device||''}{cur.ip?` · ${cur.ip}`:''}</p>
+            <p className="text-xs text-slate-500" dir="ltr">{cur.device||''}</p>
             <p className="text-xs text-slate-500">{subj(cur)} · إجمالي رسائل العميل: {history.length}</p></div>
           <div className="flex gap-1.5">{cur.status==='closed'?<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold" onClick={()=>setStatus('open')}>إعادة فتح</button>:<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold" onClick={()=>setStatus('closed')}>إغلاق</button>}</div>
         </div>
@@ -60,7 +60,7 @@ export default function AdminDesk(){
         </div>
         <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} onClick={()=>setDraft(c)} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px]">{c.slice(0,26)}...</button>)}</div>
         <textarea className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
-        <div className="flex items-center gap-3"><button className="rounded-xl bg-[#0F7A68] px-5 py-2 text-sm font-bold text-white" onClick={send}>إرسال الرد</button>{msg&&<span className="text-xs text-red-600">{msg}</span>}</div>
+        <div className="flex items-center gap-3"><button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-bold text-white" onClick={send}>إرسال الرد</button>{msg&&<span className="text-xs text-red-600">{msg}</span>}</div>
       </div>}
     </div>
   </div>

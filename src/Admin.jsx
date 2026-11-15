@@ -53,7 +53,7 @@ const [tab,setTab]=useState('home'),[msg,setMsg]=useState('')
 const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
 const [f,setF]=useState(empty),[eid,setEid]=useState(null)
 const [m,setM]=useState({to:'',title:'',body:'',push:true}),[a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState('')
-const [lang,setLang]=useState('ar')
+const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
 const [tFilter,setTFilter]=useState('all'),[tSearch,setTSearch]=useState(''),[replyDraft,setReplyDraft]=useState({})
 const [cSearch,setCSearch]=useState('')
 const [radar,setRadar]=useState({loading:false,items:[],checkedAt:''})
@@ -101,7 +101,7 @@ useEffect(()=>{
 },[role])
 
 const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ')}catch(e){setMsg('فشل: '+e.message)}}
-const shell=c=><div className="min-h-screen bg-cream p-4 text-navy" dir="rtl"><div className="mx-auto max-w-4xl">{c}</div></div>
+const shell=c=><div className="min-h-screen bg-cream p-4 text-navy" dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-4xl">{c}</div></div>
 const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
 if(loading)return shell(<p>جاري التحميل...</p>)
 if(!user||!user.email)return shell(<div className="mt-24 text-center"><h1 className="mb-2 text-2xl font-bold">لوحة إدارة رفيق</h1><p className="mb-6 text-sm">للمصرّح لهم فقط</p>
@@ -110,7 +110,7 @@ if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">ه�
 const top=role==='owner'||role==='superadmin'
 const openCount=d.tickets.filter(x=>x.status==='open').length
 const answeredCount=d.tickets.filter(x=>x.status==='answered').length
-const tabs=[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار الأخبار']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]
+const tabs=lang==='ar'?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','مصادر للمراجعة']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'settings')?[['set','الإعدادات']]:[])]:[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Review sources']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`]]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'settings')?[['set','Settings']]:[])]
 const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
 const saveSvc=()=>run(async()=>{if(!f.name.trim())throw new Error('اكتب اسم الخدمة')
 await setDoc(doc(db,'services',eid||'s'+Date.now()),{name:f.name,online:f.online,docs:lines(f.docs),steps:lines(f.steps),
@@ -122,22 +122,21 @@ const stat=(n,l)=><div className={card}><p className="text-2xl font-bold text-em
 const customerMap={}
 d.tickets.forEach(t=>{
   const key=(t.email||t.uid||'unknown').toLowerCase()
-  if(!customerMap[key])customerMap[key]={key,name:t.name||'',email:t.email||'',uid:t.uid||'',device:t.device||'',ip:t.ip||'',tickets:[],msgs:[]}
+  if(!customerMap[key])customerMap[key]={key,name:t.name||'',email:t.email||'',uid:t.uid||'',device:t.device||'',tickets:[],msgs:[]}
   if(!customerMap[key].name&&t.name)customerMap[key].name=t.name
   if(!customerMap[key].device&&t.device)customerMap[key].device=t.device
-  if(!customerMap[key].ip&&t.ip)customerMap[key].ip=t.ip
   customerMap[key].tickets.push(t)
 })
 d.msgs.forEach(x=>{
   if(x.to&&x.to!=='all'){
     const key=x.to.toLowerCase()
-    if(!customerMap[key])customerMap[key]={key,name:'',email:key,uid:'',device:'',ip:'',tickets:[],msgs:[]}
+    if(!customerMap[key])customerMap[key]={key,name:'',email:key,uid:'',device:'',tickets:[],msgs:[]}
     customerMap[key].msgs.push(x)
   }
 })
 const customers=Object.values(customerMap).filter(c=>{
   const q=cSearch.trim().toLowerCase()
-  return !q||c.name.toLowerCase().includes(q)||c.email.toLowerCase().includes(q)||c.uid.toLowerCase().includes(q)||(c.ip||'').includes(q)
+  return !q||c.name.toLowerCase().includes(q)||c.email.toLowerCase().includes(q)||c.uid.toLowerCase().includes(q)
 })
 
 const filteredTickets=d.tickets.filter(x=>{
@@ -146,7 +145,7 @@ const filteredTickets=d.tickets.filter(x=>{
   if(tFilter==='closed'&&x.status!=='closed')return false
   if(tFilter==='suggestion'&&x.serviceId!=='suggestion')return false
   if(tFilter==='bug'&&x.serviceId==='suggestion')return false
-  if(tSearch.trim()){const q=tSearch.trim().toLowerCase();return (x.text||'').toLowerCase().includes(q)||(x.email||'').toLowerCase().includes(q)||(x.name||'').toLowerCase().includes(q)||(x.serviceName||'').toLowerCase().includes(q)||(x.ip||'').includes(q)}
+  if(tSearch.trim()){const q=tSearch.trim().toLowerCase();return (x.text||'').toLowerCase().includes(q)||(x.email||'').toLowerCase().includes(q)||(x.name||'').toLowerCase().includes(q)||(x.serviceName||'').toLowerCase().includes(q)}
   return true
 })
 
@@ -175,11 +174,11 @@ const sendMessage=async()=>{
 
 return shell(<div>
 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-  <div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق (مباشر)':'Rafeeq Admin Console (Live)'}</h1><p className="text-xs" dir="ltr">{user.email} · {role}</p></div>
+  <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs" dir="ltr">{user.email} · {role}</p></div></div>
   <div className="flex gap-2">
-    <button className={btn+' bg-white shadow-sm'} onClick={()=>setLang(l=>l==='ar'?'en':'ar')}>{lang==='ar'?'EN':'عربي'}</button>
+    <button className={btn+' bg-white shadow-sm'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
     <button className={btn+' bg-white shadow-sm'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
-    <button className={btn+' bg-slate-200'} onClick={()=>signOut(auth)}>خروج</button>
+    <button className={btn+' bg-slate-200'} onClick={()=>signOut(auth)}>{lang==='ar'?'خروج':'Sign out'}</button>
   </div>
 </div>
 <div className="mb-4 flex flex-wrap gap-2">{tabs.map(([k,l])=><button key={k} onClick={()=>setTab(k)} className={btn+(tab===k?' bg-navy text-white':' bg-white shadow-sm')}>{l}</button>)}</div>
@@ -201,15 +200,15 @@ return shell(<div>
     {stat(d.st.vault,'الخزنة المحلية')}
   </div>
   <div className={card+' flex flex-wrap gap-2'}>
-    <button className={btn+' bg-[#0F7A68] text-white'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','IP','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.ip,x.device]))}>تصدير التذاكر (CSV)</button>
-    <button className={btn+' bg-slate-100'} onClick={()=>exportCsv(`rafeeq-customers-${today()}.csv`,['الاسم','البريد','UID','IP','الجهاز','عدد التذاكر'],customers.map(c=>[c.name,c.email,c.uid,c.ip,c.device,c.tickets.length]))}>تصدير العملاء (CSV)</button>
+    <button className={btn+' bg-[#168B78] text-white'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>تصدير التذاكر (CSV)</button>
+    <button className={btn+' bg-slate-100'} onClick={()=>exportCsv(`rafeeq-customers-${today()}.csv`,['الاسم','البريد','UID','الجهاز','عدد التذاكر'],customers.map(c=>[c.name,c.email,c.uid,c.device,c.tickets.length]))}>تصدير العملاء (CSV)</button>
   </div>
 </div>}
 
 {tab==='services'&&<div className="space-y-3">
 {can(s,'services')&&<div className={card+' space-y-2'}><h2 className="font-bold">{eid?'تعديل خدمة':'إضافة خدمة'}</h2>
 {fld('name','اسم الخدمة')}{fld('online','هل تتم أونلاين؟')}{fld('docs','الأوراق (سطر لكل ورقة)',3)}{fld('steps','الخطوات (سطر لكل خطوة)',3)}{fld('fees','الرسوم (البند:السعر في كل سطر)',3)}{fld('link','الرابط الرسمي')}{fld('source','المصدر')}{fld('note','ملاحظة')}
-<div className="flex flex-wrap gap-2"><button className={btn+' bg-[#0F7A68] text-white'} onClick={saveSvc}>حفظ</button>
+<div className="flex flex-wrap gap-2"><button className={btn+' bg-[#168B78] text-white'} onClick={saveSvc}>حفظ</button>
 {eid&&<button className={btn+' bg-slate-200'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
 <button className={btn+' bg-slate-200'} onClick={()=>run(async()=>{for(const x of BUILTIN)await setDoc(doc(db,'services',x.id),x)})}>رفع الخدمات الأساسية</button></div></div>}
 {d.services.map(x=><div key={x.id} className={card+' flex items-center justify-between'}><div><p className="font-semibold">{x.name}</p><p className="text-xs text-slate-500">آخر مراجعة: {x.verifiedAt||'—'}</p></div>
@@ -218,19 +217,19 @@ return shell(<div>
 
 {tab==='radar'&&can(s,'services')&&<div className="space-y-3">
   <div className={card+' flex flex-wrap items-center justify-between gap-2'}>
-    <div><h2 className="font-bold">رادار التحديثات (مراجعة قبل النشر)</h2><p className="text-xs text-slate-500">أخبار للمراجعة فقط. لو لقيت تغيير سعر حقيقي من مصدر موثوق، سجّله من تبويب أسعار الخدمات بالسعر القديم والجديد.</p></div>
-    <button className={btn+' bg-[#0F7A68] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar',{headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}});const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
+    <div><h2 className="font-bold">رادار التحديثات (مراجعة قبل النشر)</h2><p className="text-xs text-slate-500">النتائج روابط ومؤشرات بحث وليست تغييرات أسعار مؤكدة أو بيانات رسمية. راجع المصدر الأصلي بنفسك، وبعد التأكد سجّل السعر القديم والجديد من تبويب أسعار الخدمات.</p></div>
+    <button className={btn+' bg-[#168B78] text-white'} disabled={radar.loading} onClick={async()=>{setRadar(r=>({...r,loading:true}));try{const r=await fetch('/api/radar',{headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}});const j=await r.json();setRadar({loading:false,items:j.items||[],checkedAt:j.checkedAt||''})}catch{setRadar(r=>({...r,loading:false}))}}}>{radar.loading?'جاري الفحص...':'فحص التحديثات الآن'}</button>
   </div>
   {radar.checkedAt&&<p className="text-xs text-slate-500">آخر فحص: {radar.checkedAt.slice(0,16).replace('T',' ')}</p>}
   {radar.items.map((it,i)=><div key={i} className={card+' space-y-1.5'}>
-    <div className="flex items-center justify-between text-xs text-slate-500"><span className="rounded-lg bg-emerald/15 px-2 py-0.5 font-bold text-[#0F7A68]">{it.cat}</span><span>{it.source}</span></div>
+    <div className="flex items-center justify-between text-xs text-slate-500"><span className="rounded-lg bg-emerald/15 px-2 py-0.5 font-bold text-[#168B78]">{it.cat}</span><span>{it.source}</span></div>
     <p className="text-sm font-semibold">{it.title}</p>
     <div className="flex flex-wrap gap-3 pt-1 text-xs">
       {it.link&&<a href={it.link} target="_blank" rel="noreferrer" className="font-bold text-emerald underline">اقرأ المصدر</a>}
       <button onClick={()=>setTab('prices')} className="font-bold text-navy underline">سجّل تغيير سعر</button>
     </div>
   </div>)}
-  {!radar.items.length&&!radar.loading&&<p className="text-sm text-slate-500">اضغط "فحص التحديثات الآن" لجلب آخر الأخبار والتعديلات.</p>}
+  {!radar.items.length&&!radar.loading&&<p className="text-sm text-slate-500">اضغط "فحص التحديثات الآن" لجلب مصادر مرشحة للمراجعة فقط.</p>}
 </div>}
 {tab==='tickets'&&can(s,'tickets')&&<AdminDesk/>}
 {tab==='msgs'&&can(s,'outbound')&&<AdminAudience/>}
@@ -242,12 +241,12 @@ return shell(<div>
 {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500">قوالب جاهزة:</span>
 {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
 <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}
-<button className={btn+' bg-[#0F7A68] text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});audit('إضافة أو تعديل مشرف',a.email+' · '+a.role);await loadStatic()})}>حفظ المشرف</button></div>
+<button className={btn+' bg-[#168B78] text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});audit('إضافة أو تعديل مشرف',a.email+' · '+a.role);await loadStatic()})}>حفظ المشرف</button></div>
 {d.staff.map(x=><div key={x.email} className={card+' flex items-center justify-between'}><span dir="ltr" className="text-sm">{x.email} · {x.role}</span>
 <button className="text-sm text-red-600" onClick={()=>run(async()=>{await deleteDoc(doc(db,'admins',x.email));audit('حذف مشرف',x.email);await loadStatic()})}>حذف</button></div>)}</div>}
 
 {tab==='set'&&can(s,'settings')&&<div className={card+' space-y-3'}>
 <div><h2 className="mb-1 font-bold">رابط تحميل الـ APK</h2><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://..."/></div>
 <div><h2 className="mb-1 font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</h2><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
-<button className={btn+' bg-[#0F7A68] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),notice:notice.trim()},{merge:true}))}>حفظ الإعدادات</button></div>}
+<button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),notice:notice.trim()},{merge:true}))}>حفظ الإعدادات</button></div>}
 </div>)}

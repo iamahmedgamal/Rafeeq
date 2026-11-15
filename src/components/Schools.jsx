@@ -88,7 +88,7 @@ export default function Schools({ onOpenService }) {
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2">
         {[['wizard', 'عايز تعمل إيه؟'], ['portals', 'بوابات التقديم'], ['dir', 'دليل المدارس']].map(([k, l]) => (
-          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-[#0F7A68] text-white' : 'bg-white shadow-sm dark:bg-[#103238]')}>
+          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-white shadow-sm dark:bg-[#103238]')}>
             {l}
           </button>
         ))}
@@ -100,7 +100,7 @@ export default function Schools({ onOpenService }) {
             <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />اختار حالتك عشان تشوف الشروط والورق المطلوب:</h3>
             <div className="flex flex-wrap gap-1.5">
               {SCHOOL_FLOWS.map(f => (
-                <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-[#0F7A68] text-white' : 'bg-slate-100 dark:bg-slate-700')}>
+                <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>
                   {f.label}
                 </button>
               ))}
@@ -124,11 +124,11 @@ export default function Schools({ onOpenService }) {
                   return (
                     <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs dark:bg-slate-700/50">
                       <button onClick={() => toggleDoc(key)} className="flex items-center gap-2 text-right">
-                        {done ? <CheckSquare size={15} className="shrink-0 text-[#0F7A68]" /> : <Square size={15} className="shrink-0 text-slate-400" />}
+                        {done ? <CheckSquare size={15} className="shrink-0 text-[#168B78]" /> : <Square size={15} className="shrink-0 text-slate-400" />}
                         <span className={done ? 'line-through text-slate-400' : 'font-semibold'}>{d.label}</span>
                       </button>
                       {!done && d.serviceId && onOpenService && (
-                        <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#0F7A68] underline dark:text-emerald">
+                        <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#168B78] underline dark:text-emerald">
                           أستخرجها منين؟
                         </button>
                       )}
@@ -161,7 +161,7 @@ export default function Schools({ onOpenService }) {
             <input type="text" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالمنطقة أو اسم المدرسة..." className="mb-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" />
             <div className="flex flex-wrap gap-2">
               {types.map(t => (
-                <button key={t} onClick={() => setFilter(t)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (filter === t ? 'bg-[#0F7A68] text-white' : 'bg-slate-100 dark:bg-slate-700')}>{t}</button>
+                <button key={t} onClick={() => setFilter(t)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (filter === t ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>{t}</button>
               ))}
             </div>
           </div>
@@ -170,11 +170,11 @@ export default function Schools({ onOpenService }) {
             <div key={i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
               <div className="mb-1 flex items-start justify-between gap-2">
                 <h4 className="font-bold">{s.name}</h4>
-                <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#0F7A68] dark:text-emerald">{s.area}</span>
+                <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#168B78] dark:text-emerald">{s.area}</span>
               </div>
               <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>
               <div className="flex flex-wrap gap-2">
-                <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#0F7A68] px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
+                <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
                 {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}</a>}
                 {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />الموقع الرسمي</a>}
               </div>

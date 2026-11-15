@@ -39,13 +39,16 @@ export async function ensurePermission() {
 // items: [{key,title,body,at:Date}]. بيستبدل كل تذكيرات المجموعة بالقائمة الجديدة.
 export async function syncGroup(group, items) {
   const now = Date.now()
-  const list = items.filter(i => i.at.getTime() > now + 2000).sort((a, b) => a.at - b.at).slice(0, 150)
+  const list = (Array.isArray(items) ? items : []).filter(i => i?.at instanceof Date && Number.isFinite(i.at.getTime()) && i.at.getTime() > now + 2000).sort((a, b) => a.at - b.at).slice(0, 150)
   if (isNative()) {
     const p = await ln()
     const prev = lsGet('rfq_rem_ids', {})
     try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
     const notifs = list.map(i => ({ id: hash(group + ':' + i.key), title: i.title, body: i.body, schedule: { at: i.at, allowWhileIdle: true } }))
-    if (notifs.length) { try { await p.schedule({ notifications: notifs }) } catch {} }
+    if (notifs.length) {
+      try { await p.schedule({ notifications: notifs }) }
+      catch (e) { throw new Error('تعذر جدولة التذكيرات على الجهاز. راجع إذن الإشعارات وتوفير البطارية. ' + (e?.message || '')) }
+    }
     prev[group] = notifs.map(n => n.id); lsSet('rfq_rem_ids', prev)
     return notifs.length
   }
