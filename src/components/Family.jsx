@@ -1,3 +1,4 @@
+import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
 import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check} from 'lucide-react'
 import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
@@ -53,6 +54,7 @@ export default function Family({onOpenCommunity}){
   const [members,setMembers]=useState(()=>{const v=ls.get('rfq_fam_members',[{id:'self',name:'أنا (ملفي الشخصي)',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}}]);return Array.isArray(v)?v:[]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
   const [tab,setTab]=useState('vaccines')
+  const [delMemberId,setDelMemberId]=useState(null)
   const [notice,setNotice]=useState('')
   const [remOn,setRemOn]=useState(()=>ls.get('rfq_rem_on',false)),[showNames,setShowNames]=useState(()=>ls.get('rfq_rem_names',false)),[remCount,setRemCount]=useState(0),[remMsg,setRemMsg]=useState('')
 
@@ -109,7 +111,7 @@ export default function Family({onOpenCommunity}){
   const startEdit=()=>{if(!active)return;setEditId(active.id);setMName(active.name);setMRel(active.relation);setMBirth(active.birthDate);setShowAddMem(true)}
   const delMember=()=>{
     if(!active||members.length<2)return
-    if(!window.confirm('هتمسح '+active.name+' وكل بياناته (تطعيمات، أدوية، نمو، تحاليل). متأكد؟'))return
+    setDelMemberId(id);return
     const id=active.id,rest=members.filter(m=>m.id!==id)
     setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))
     setMembers(rest);setSelId(rest[0].id)
@@ -149,7 +151,7 @@ export default function Family({onOpenCommunity}){
   const qaAges=['الكل','0-3 شهور','3-6 شهور','6-12 شهر','1-3 سنوات','3-6 سنوات','6-12 سنة']
   const filteredQa=PARENTING_QA.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
-  return <div className="space-y-4">
+  return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setActiveId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
     {notice&&<div className="rounded-2xl bg-[#168B78] p-3 text-xs font-bold text-white">{notice}</div>}
     {active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {isPro?<FamilyHousehold activeChild={active} meds={meds} onNotice={setNotice}/>:<div className="rounded-2xl border border-gold/40 bg-gold/10 p-3 text-xs text-ink dark:text-softgray"><strong>ميزة Family Pro:</strong> مشاركة ملف الطفل بين الزوج والزوجة ومنع تكرار الجرعات وتعدد الأطفال متاحة بعد تفعيل كود Pro من تبويب «حسابي».</div>}
@@ -201,7 +203,7 @@ export default function Family({onOpenCommunity}){
 
     {/* Sub-navigation */}
     <div className="flex gap-2 overflow-x-auto pb-1">
-      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].map(([k,l,I])=>
+      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].filter(([k])=>!(active?.role==='adult'&&k==='vaccines')).map(([k,l,I])=>
         <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-[#168B78] text-white':'bg-white dark:bg-[#103238]')}>
           <I size={15}/>{l}
         </button>
@@ -254,7 +256,7 @@ export default function Family({onOpenCommunity}){
             <option value="6">كل 6 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option><option value="24">كل 24 ساعة</option>
           </select>
           <label className="col-span-1 text-[11px] font-bold text-slate-500 sm:col-span-2">ميعاد أول جرعة<input type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs font-normal dark:border-[#1E4D54] dark:bg-[#0B2529]"/></label>
-          <input type="number" min="1" max="60" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="المدة بالأيام" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+          <div className="space-y-1"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام (مثلاً 5 أيام مضاد حيوي)</label><input type="number" min="1" max="60" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/></div>
         </div>
         <button type="submit" className="w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white">حفظ الدواء</button>
       </form>
@@ -277,6 +279,12 @@ export default function Family({onOpenCommunity}){
 
     {/* 3. Growth */}
     {tab==='growth'&&<div className="space-y-4">
+      {mGrowth.length>=2&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+        <p className="mb-2 text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">منحنى تطور الوزن ({active?.name})</p>
+        <svg viewBox="0 0 280 80" className="h-24 w-full overflow-visible">
+          {(()=>{const pts=mGrowth.slice().reverse().slice(-8);const maxW=Math.max(1,...pts.map(p=>p.w||0));const coords=pts.map((p,i)=>`${15+(i*(250/Math.max(1,pts.length-1)))},${68-((p.w||0)/maxW)*52}`).join(' ');return <><polyline fill="none" stroke="#0F7566" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={coords}/>{pts.map((p,i)=>{const cx=15+(i*(250/Math.max(1,pts.length-1)));const cy=68-((p.w||0)/maxW)*52;return <g key={p.id}><circle cx={cx} cy={cy} r="4" fill="#F4B942"/><text x={cx} y={cy-7} textAnchor="middle" fontSize="9" fill="#0F7566" fontWeight="bold">{p.w}ك</text></g>})}</>})()}
+        </svg>
+      </div>}
       <div className="rounded-2xl bg-white p-3 text-xs dark:bg-[#103238]">
         النطاق الاسترشادي لعمر الطفل (WHO): الوزن <strong>{whoRef.w[0]} - {whoRef.w[1]} كجم</strong> · الطول <strong>{whoRef.h[0]} - {whoRef.h[1]} سم</strong>
       </div>

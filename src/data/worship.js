@@ -1,7 +1,7 @@
 export const WORSHIP_META = {
   quranApi: 'https://api.alquran.cloud/v1',
   quranEdition: 'quran-uthmani',
-  audioCdn: 'https://cdn.islamic.network/quran/audio-surah/128',
+  audioCdn: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy',
   prayerApi: 'https://api.aladhan.com/v1/timingsByCity',
   radioStream: 'https://stream.radiojar.com/8s5u5tpdtwzuv',
   // Tried in order if the main stream fails (free mp3quran / qurango live streams)
@@ -16,12 +16,17 @@ export const WORSHIP_META = {
   verifiedAt: '2026-11-14'
 }
 
+export const RECITER_URLS = {
+  'ar.husary': 'https://server13.mp3quran.net/husr',
+  'ar.minshawi': 'https://server10.mp3quran.net/minsh',
+  'ar.abdulbasit': 'https://server7.mp3quran.net/basit',
+  'ar.alafasy': 'https://server8.mp3quran.net/afs'
+}
 export const RECITERS = [
   { id: 'ar.husary', name: 'محمود خليل الحصري (مرتل — مناسب للتعليم)' },
   { id: 'ar.minshawi', name: 'محمد صديق المنشاوي (مرتل)' },
   { id: 'ar.abdulbasit', name: 'عبد الباسط عبد الصمد (مرتل)' },
-  { id: 'ar.hudhaify', name: 'علي عبد الرحمن الحذيفي (مرتل)' },
-  { id: 'ar.muhammadayoub', name: 'محمد أيوب (مرتل)' }
+  { id: 'ar.alafasy', name: 'مشاري راشد العفاسي (مرتل)' }
 ]
 
 export const DAILY_PRAYERS = [

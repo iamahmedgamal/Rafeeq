@@ -1,17 +1,10 @@
 export function InstaPayLogo({ className = 'h-5 w-5' }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="ipGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#5B2D90" />
-          <stop offset="55%" stopColor="#C2185B" />
-          <stop offset="100%" stopColor="#F57C00" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="8" fill="url(#ipGrad)" />
-      <path d="M17.5 6.5L10 17h6l-1.5 8.5L22 15h-6l1.5-8.5z" fill="#fff" />
-      <circle cx="24" cy="24" r="2.5" fill="#00E5C3" />
-    </svg>
+    <img
+      src="/instapay-logo.png"
+      alt="InstaPay"
+      className={`${className} rounded-md bg-white object-contain p-0.5`}
+    />
   )
 }
 

@@ -56,6 +56,7 @@ export default function Community({ initialRoom = 'services' }) {
   const [openPostId, setOpenPostId] = useState(null)
   const [commentsByPost, setCommentsByPost] = useState({})
   const [commentDraft, setCommentDraft] = useState({})
+  const [commentOfficial, setCommentOfficial] = useState(false)
   const [replyTarget, setReplyTarget] = useState(null) // { postId, parentId, username }
   const [myVotes, setMyVotes] = useState({})
   const [reportTarget, setReportTarget] = useState(null)
@@ -232,7 +233,7 @@ export default function Community({ initialRoom = 'services' }) {
     if (body.length < 2) { setMsg('اكتب تعليقاً لا يقل عن حرفين.'); return }
     if (busy) return
     setBusy(true); setMsg('')
-    const res = await callApi({ action: 'create_comment', postId, body, parentCommentId: parentId, replyToUsername, asOfficialRafeeq: isAdminUser && asOfficial })
+    const res = await callApi({ action: 'create_comment', postId, body, parentCommentId: parentId, replyToUsername, asOfficialRafeeq: isAdminUser && commentOfficial })
     setBusy(false)
     if (res?.comment) {
       haptic(10); playReplySound()
@@ -297,13 +298,13 @@ export default function Community({ initialRoom = 'services' }) {
     : tagFilter === 'saved'
       ? posts.filter(p => bookmarkedIds.includes(p.id))
       : posts.filter(p => (p.tag || 'question') === tagFilter))
-    .filter(p => !blockedUids.includes(p.uid))
+    .filter(p => !blockedUids.includes(p.uid) && !p.deletedByUser && p.status !== 'deleted_by_user')
     .slice()
     .sort((a, b) => sortBy === 'helpful' ? ((b.likesCount || 0) - (a.likesCount || 0)) : 0)
 
   const titleLen = newTitle.trim().length
   const bodyLen = newBody.trim().length
-  const postReady = titleLen >= 4 && bodyLen >= 6
+  const postReady = bodyLen >= 4
 
   // Strict Google Login Gate (even for viewing posts & comments)
   if (!user?.email) {
@@ -515,6 +516,13 @@ export default function Community({ initialRoom = 'services' }) {
                       <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                     </button>
                     {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-[#168B78]"><Edit3 size={14} /></button>}
+                    {isAdminUser && (
+                      <>
+                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
+                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
+                        <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
+                      </>
+                    )}
                     {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
                     <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
                   </div>
@@ -651,9 +659,17 @@ export default function Community({ initialRoom = 'services' }) {
                     })}
 
                     {!p.locked && (
-                      <div className="flex gap-2 pt-1">
-                        <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب تعليقك أو منشن @username..." className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
-                        <button onClick={() => submitComment(p.id)} disabled={busy} className="rf-grad-btn inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold"><Send size={13} />رد</button>
+                      <div className="space-y-1.5 pt-1">
+                        {isAdminUser && (
+                          <label className="flex items-center gap-2 text-[11px] font-bold text-[#123F46] dark:text-[#BDE5D9]">
+                            <input type="checkbox" checked={commentOfficial} onChange={e => setCommentOfficial(e.target.checked)} />
+                            الرد كحساب «رفيق» الرسمي الموثّق
+                          </label>
+                        )}
+                        <div className="flex gap-2">
+                          <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب تعليقك أو منشن @username..." className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+                          <button onClick={() => submitComment(p.id)} disabled={busy} className="rf-grad-btn inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold"><Send size={13} />رد</button>
+                        </div>
                       </div>
                     )}
                     {p.locked && <p className="text-[11px] font-bold text-slate-500">تم إغلاق التعليقات على هذه المشاركة.</p>}

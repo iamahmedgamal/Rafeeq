@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight,  Radio, Sparkles, CheckCircle2, Circle } from 'lucide-react'
-import { ADHKAR, ADHKAR_CATS, RECITERS, SURAHS, WORSHIP_META } from '../data/worship'
+import { ADHKAR, ADHKAR_CATS, RECITER_URLS, RECITERS, SURAHS, WORSHIP_META } from '../data/worship'
 import {
   clearMushafCache,
   countCachedMushafPages,
@@ -26,6 +26,7 @@ export default function Worship({ remoteCfg = {} }) {
   const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
   const [bookmarks, setBookmarks] = useState(() => ls.get('rafeeq_mushaf_bookmarks') || [])
   const [readingOpen, setReadingOpen] = useState(false)
+  const [readerControls, setReaderControls] = useState(false)
   const [page, setPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
   const [pageMeta, setPageMeta] = useState(null)
   const [topSurah, setTopSurah] = useState(0)
@@ -168,7 +169,7 @@ export default function Worship({ remoteCfg = {} }) {
     const sNum = pageMeta?.surahNum || lastSurah?.num || 1
     if (playingAudio) { quranAudioRef.current?.pause(); setPlayingAudio(false); return }
     if (quranAudioRef.current) {
-      quranAudioRef.current.src = `${WORSHIP_META.audioCdn}/${reciter}/${sNum}.mp3`
+      const baseUrl = RECITER_URLS[reciter]; quranAudioRef.current.src = baseUrl ? `${baseUrl}/${String(sNum).padStart(3, "0")}.mp3` : `${WORSHIP_META.audioCdn}/${sNum}.mp3`
       quranAudioRef.current.play().then(() => {
         setPlayingAudio(true)
         if ('mediaSession' in navigator) {
@@ -301,7 +302,7 @@ export default function Worship({ remoteCfg = {} }) {
   if (readingOpen) {
     return (
       <div className="fixed inset-0 z-50 flex flex-col bg-[#FBF6E9] text-[#1A1A1A]" dir="rtl">
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-amber-200/70 bg-white/90 px-3 py-2 text-xs font-bold">
+        {readerControls && <div className="fixed inset-x-0 top-0 z-10 grid grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-amber-200/70 bg-white/95 px-3 py-2 text-xs font-bold backdrop-blur">
           <button onClick={() => setReadingOpen(false)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 text-slate-700">
             <ArrowRight size={15} />رجوع
           </button>
@@ -315,7 +316,7 @@ export default function Worship({ remoteCfg = {} }) {
             </button>
             <span className="rounded-lg border border-amber-200 bg-white px-2.5 py-1.5 tabular-nums">{page} / 604</span>
           </div>
-        </div>
+        </div>}
 
         <div
           onTouchStart={e => { touchXRef.current = e.touches?.[0]?.clientX ?? null }}
@@ -326,12 +327,12 @@ export default function Worship({ remoteCfg = {} }) {
             if (dx > 50) setPage(p => Math.min(604, p + 1))
             else if (dx < -50) setPage(p => Math.max(1, p - 1))
           }}
-          className="flex min-h-[65vh] flex-1 items-center justify-center overflow-y-auto bg-[#FFFDF7] px-2 py-2 select-none touch-pan-y"
+          onClick={() => setReaderControls(v => !v)} className="flex h-dvh w-screen flex-1 items-center justify-center overflow-hidden bg-[#FFFDF7] select-none"
         >
           {loadingPage ? (
             <p className="text-sm text-slate-500">جاري تحميل الصفحة...</p>
           ) : !svgFailed && blobUrl ? (
-            <img src={blobUrl} onError={() => setSvgFailed(true)} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="max-h-[78vh] w-full max-w-2xl object-contain" />
+            <img src={blobUrl} onError={() => setSvgFailed(true)} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="h-dvh w-screen object-contain" />
           ) : pageMeta?.ayahs?.length ? (
             <div className="mx-auto max-w-xl rounded-2xl border-4 border-double border-[#B18A43]/60 bg-[#FFFDF7] p-5 text-right leading-10 shadow-sm" style={{ fontFamily: "'Amiri', serif" }}>
               <div className="mb-3 flex items-center justify-between rounded-xl border border-[#B18A43]/40 bg-[#FBF6E9] px-3 py-1.5 text-xs font-bold text-[#123F46]">
@@ -355,7 +356,7 @@ export default function Worship({ remoteCfg = {} }) {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-amber-200/70 bg-white/80 px-3 py-2 text-xs">
+        {readerControls && <div className="fixed inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 border-t border-amber-200/70 bg-white/95 px-3 py-2 text-xs backdrop-blur">
           <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 font-bold shadow-sm disabled:opacity-40">
             <ChevronRight size={14} />السابقة
           </button>
@@ -369,7 +370,7 @@ export default function Worship({ remoteCfg = {} }) {
           <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 font-bold shadow-sm disabled:opacity-40">
             التالية<ChevronLeft size={14} />
           </button>
-        </div>
+        </div>}
         <audio ref={quranAudioRef} onEnded={() => setPlayingAudio(false)} />
       </div>
     )
@@ -380,7 +381,7 @@ export default function Worship({ remoteCfg = {} }) {
     <div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-[#103238]">
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-          {[['quran', 'المصحف'], ['prayers', 'مواقيت الصلاة'], ['adhkar', 'الأذكار والمسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
+          {[['quran', 'المصحف'], ['prayers', 'مواقيت الصلاة'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
             <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rounded-2xl px-3 py-2.5 text-xs font-bold transition-all ' + (sub === k ? 'bg-[#168B78] text-white shadow-sm' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-200')}>
               {l}
             </button>
@@ -506,7 +507,7 @@ export default function Worship({ remoteCfg = {} }) {
                 {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-[#168B78]">الصلاة القادمة: {nextPrayer.label} ({nextPrayer.time})</p>}
               </div>
               <select value={city} onChange={e => setCity(e.target.value)} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
-                {[['Cairo', 'القاهرة'], ['Giza', 'الجيزة'], ['Alexandria', 'الإسكندرية'], ['Mansoura', 'المنصورة'], ['Aswan', 'أسوان']].map(([v, l]) => (
+                {[['Cairo','القاهرة'],['Giza','الجيزة'],['Alexandria','الإسكندرية'],['Dakahlia','الدقهلية (المنصورة)'],['Sharqia','الشرقية'],['Gharbia','الغربية'],['Menoufia','المنوفية'],['Beheira','البحيرة'],['Kafr El Sheikh','كفر الشيخ'],['Qalyubia','القليوبية'],['Damietta','دمياط'],['Port Said','بورسعيد'],['Ismailia','الإسماعيلية'],['Suez','السويس'],['Faiyum','الفيوم'],['Beni Suef','بني سويف'],['Minya','المنيا'],['Asyut','أسيوط'],['Sohag','سوهاج'],['Qena','قنا'],['Luxor','الأقصر'],['Aswan','أسوان'],['Red Sea','البحر الأحمر'],['New Valley','الوادي الجديد'],['Matrouh','مطروح'],['North Sinai','شمال سيناء'],['South Sinai','جنوب سيناء']].map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
               </select>
@@ -597,6 +598,11 @@ export default function Worship({ remoteCfg = {} }) {
             )
           })}
 
+        </div>
+      )}
+
+      {sub === 'tasbih' && (
+        <div className="space-y-3">
           <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] flex flex-col items-center gap-3 text-center">
             <div className="flex w-full items-center justify-between">
               <span className="text-xs font-bold text-slate-500">المسبحة الإلكترونية</span>
@@ -617,6 +623,7 @@ export default function Worship({ remoteCfg = {} }) {
             </button>
             <p className="text-[11px] text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
           </div>
+
 
         </div>
       )}

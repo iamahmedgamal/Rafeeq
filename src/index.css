@@ -189,36 +189,60 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   --rf-emerald: #168B78;
   --rf-grad: linear-gradient(135deg, #123F46 0%, #168B78 100%);
   --rf-accent-soft: rgba(22, 139, 120, 0.14);
+  --rf-surface: #F7F8F4;
+  --rf-surface-dark: #0B2529;
+  --rf-card: #FFFFFF;
+  --rf-card-dark: #103238;
 }
 [data-theme="royal_gold"] {
   --rf-teal: #1B2A38;
   --rf-emerald: #C88A1E;
   --rf-grad: linear-gradient(135deg, #123F46 0%, #B45309 65%, #F4B942 100%);
   --rf-accent-soft: rgba(244, 185, 66, 0.16);
+  --rf-surface: linear-gradient(180deg, #FDF8EC 0%, #F7EFE0 100%);
+  --rf-surface-dark: linear-gradient(180deg, #141B24 0%, #1E242B 100%);
+  --rf-card: #FFFDF7;
+  --rf-card-dark: #1B2430;
 }
 [data-theme="emerald_night"] {
   --rf-teal: #064E3B;
   --rf-emerald: #059669;
   --rf-grad: linear-gradient(135deg, #064E3B 0%, #10B981 100%);
   --rf-accent-soft: rgba(16, 185, 129, 0.15);
+  --rf-surface: linear-gradient(180deg, #ECFDF5 0%, #E2F8EE 100%);
+  --rf-surface-dark: linear-gradient(180deg, #04241B 0%, #073226 100%);
+  --rf-card: #FFFFFF;
+  --rf-card-dark: #0A3A2D;
 }
 [data-theme="midnight_indigo"] {
   --rf-teal: #1E3A8A;
   --rf-emerald: #0284C7;
   --rf-grad: linear-gradient(135deg, #1E3A8A 0%, #0284C7 100%);
   --rf-accent-soft: rgba(2, 132, 199, 0.15);
+  --rf-surface: linear-gradient(180deg, #EFF6FF 0%, #E5EFFD 100%);
+  --rf-surface-dark: linear-gradient(180deg, #0C1836 0%, #11224D 100%);
+  --rf-card: #FFFFFF;
+  --rf-card-dark: #152957;
 }
 [data-theme="burgundy_velvet"] {
   --rf-teal: #4C0519;
   --rf-emerald: #E11D48;
   --rf-grad: linear-gradient(135deg, #4C0519 0%, #BE123C 65%, #FB7185 100%);
   --rf-accent-soft: rgba(225, 29, 72, 0.14);
+  --rf-surface: linear-gradient(180deg, #FFF1F2 0%, #FFE4E8 100%);
+  --rf-surface-dark: linear-gradient(180deg, #240711 0%, #360B1A 100%);
+  --rf-card: #FFFFFF;
+  --rf-card-dark: #3B0E1E;
 }
 [data-theme="royal_violet"] {
   --rf-teal: #3B0764;
   --rf-emerald: #7C3AED;
   --rf-grad: linear-gradient(135deg, #3B0764 0%, #7C3AED 100%);
   --rf-accent-soft: rgba(124, 58, 237, 0.14);
+  --rf-surface: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%);
+  --rf-surface-dark: linear-gradient(180deg, #1A082E 0%, #270D45 100%);
+  --rf-card: #FFFFFF;
+  --rf-card-dark: #2B104A;
 }
 
 .rf-grad-btn { background: var(--rf-grad) !important; color: #fff !important; }
@@ -266,3 +290,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .text-\[\#168B78\] { color: #0F7566; }
 html.dark .text-\[\#168B78\] { color: #5EEAD4; }
 .text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.45 !important; }
+
+
+[data-theme] body { background: var(--rf-surface) !important; background-attachment: fixed !important; }
+html.dark[data-theme] body { background: var(--rf-surface-dark) !important; background-attachment: fixed !important; }
+[data-theme]:not([data-theme="classic"]) .bg-\[\#F7F8F4\],
+[data-theme]:not([data-theme="classic"]) .bg-cream { background: var(--rf-accent-soft) !important; }
+html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#0B2529\] { background: rgba(0, 0, 0, 0.24) !important; }
+[data-theme]:not([data-theme="classic"]) .bg-white { background-color: var(--rf-card) !important; }
+html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#103238\] { background-color: var(--rf-card-dark) !important; }

@@ -188,7 +188,7 @@ export default function AdminCommunity() {
                 </div>
               ) : (
                 <>
-                  <p className="font-bold text-sm">{p.title}</p>
+                  <p className="font-bold text-sm">{p.deletedByUser && <span className="ml-1 rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700">حذفه المستخدم ({String(p.deletedAt||"").slice(0,10)})</span>}{p.title}</p>
                   <p className="text-slate-600 dark:text-slate-300">{p.body}</p>
                 </>
               )}

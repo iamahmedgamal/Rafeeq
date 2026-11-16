@@ -63,6 +63,7 @@ function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شع
 function Landing({theme="light",setTheme=()=>{}}){
   const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:'',landingTitle:'',landingSubtitle:'',landingBadge:''})
   const [showPrivacy,setShowPrivacy]=useState(false)
+  const [openFaq,setOpenFaq]=useState(false)
   const {lang,setLang,t}=useAppLang()
   const isEn=lang==='en'
   useEffect(()=>{
@@ -72,112 +73,65 @@ function Landing({theme="light",setTheme=()=>{}}){
   const dlLabel=cfg.playStoreUrl?t('downloadPlay'):t('downloadApk')
   const socials=[[isEn?'Facebook':'فيسبوك',cfg.fbUrl],[isEn?'Instagram':'إنستجرام',cfg.igUrl],[isEn?'TikTok':'تيك توك',cfg.ttUrl],[isEn?'YouTube':'يوتيوب',cfg.ytUrl]].filter(([,u])=>u)
 
-  return <div className="mx-auto max-w-4xl px-5 py-8" dir={isEn?'ltr':'rtl'}>
-    <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-[#1E4D54] dark:bg-[#103238]/90">
+  const visualFeatures=[
+    {img:'/landing/transit.jpg',title:isEn?'Gov Services & Smart Transit':'المصالح والمواصلات في مكان واحد',desc:isEn?'29+ gov guides, 99 metro stations, 30-station BRT & bill calculator.':'29+ خدمة حكومية، خريطة المترو والترددي BRT، وحاسبة الفواتير.'},
+    {img:'/landing/worship.jpg',title:isEn?'Offline Mushaf & Worship':'المصحف أوفلاين والعبادات',desc:isEn?'604-page Madinah Mushaf, 27 governorates prayer times & Tasbih.':'مصحف 604 صفحة أوفلاين، مواقيت 27 محافظة، وأذكار ومسبحة.'},
+    {img:'/landing/family.jpg',title:isEn?'Family Care & Encrypted Vault':'رعاية الأسرة والخزنة المشفّرة',desc:isEn?'Vaccines, medication alerts, growth chart & local biometric Vault.':'تطعيمات، تذكيرات الأدوية، منحنى النمو، وخزنة مستندات محلية.'}
+  ]
+
+  return <div className="mx-auto max-w-4xl px-5 py-8 space-y-8" dir={isEn?'ltr':'rtl'}>
+    <div className="flex items-center justify-between gap-3 rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-[#1E4D54] dark:bg-[#103238]/90">
       <div className="flex items-center gap-2.5">
         <Logo s={38}/>
-        <div><p className="text-sm font-extrabold text-[#123F46] dark:text-white">{t('appName')}</p><p className="text-[10px] font-semibold text-[#168B78]">{t('tagline')}</p></div>
+        <div><p className="text-sm font-extrabold text-[#123F46] dark:text-white">{t('appName')}</p><p className="text-xs font-semibold text-[#168B78]">{t('tagline')}</p></div>
       </div>
       <div className="flex items-center gap-2">
-        <button onClick={()=>setTheme(theme==='dark'?'light':'dark')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-2.5 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]" aria-label="تغيير المظهر">{theme==='dark'?(isEn?'Light':'نهاري'):(isEn?'Dark':'ليلي')}</button><button onClick={()=>setLang(isEn?'ar':'en')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]">{isEn?'عربي':'EN'}</button>
-        {dlUrl&&<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-[#168B78] px-3.5 py-1.5 text-xs font-bold text-white"><Download size={14}/>{isEn?'Get App':'تحميل'}</a>}
+        <button onClick={()=>setTheme(theme==='dark'?'light':'dark')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-2.5 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]" aria-label="تغيير المظهر">{theme==='dark'?(isEn?'Light':'نهاري'):(isEn?'Dark':'ليلي')}</button>
+        <button onClick={()=>setLang(isEn?'ar':'en')} className="rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold text-[#123F46] dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#BDE5D9]">{isEn?'عربي':'EN'}</button>
+        {dlUrl&&<a href={dlUrl} target="_blank" rel="noreferrer" className="rf-grad-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold"><Download size={14}/>{isEn?'Get App':'تحميل'}</a>}
       </div>
     </div>
 
-    <div className="relative overflow-hidden rounded-[28px] bg-[#123F46] p-7 text-center text-white shadow-sm">
-      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#168B78]/25"/>
-      <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-[#BDE5D9]/10"/>
-      <div className="relative z-10">
-        <div className="mb-4 flex justify-center"><Logo s={84}/></div>
-        <h1 className="mb-1 text-3xl font-extrabold">{cfg.landingTitle||t('appName')}</h1>
-        <p className="mb-3 text-xs font-bold text-[#BDE5D9]">{cfg.landingSubtitle||t('tagline')} · v{APP_VERSION}</p>
-        <p className="mx-auto mb-6 max-w-xl text-sm leading-7 text-white/90">{t('landingHero')}</p>
-        {dlUrl
-          ?<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-6 py-3.5 text-sm font-bold text-white shadow-sm"><Download size={18}/>{dlLabel}</a>
-          :<p className="inline-block rounded-2xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white">{isEn?'APK / Google Play link will appear here once published from Admin':'رابط تحميل التطبيق (APK / Google Play) هيظهر هنا فور إضافته من لوحة الإدارة'}</p>}
+    <div className="relative overflow-hidden rounded-[28px] bg-[#123F46] p-6 sm:p-8 text-white shadow-sm">
+      <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
+        <div className="space-y-3 text-center md:text-start">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#BDE5D9]">
+            <Logo s={22}/><span>v{APP_VERSION} · Build {APP_BUILD}</span>
+          </div>
+          <h1 className="text-3xl font-extrabold">{cfg.landingTitle||t('appName')}</h1>
+          <p className="text-sm leading-7 text-white/90">{cfg.landingSubtitle||t('landingHero')}</p>
+          <div className="pt-1">
+            {dlUrl
+              ?<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-95"><Download size={18}/>{dlLabel}</a>
+              :<p className="inline-block rounded-2xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white">{isEn?'APK / Google Play link will appear once published':'رابط التحميل هيظهر هنا فور النشر من الإدارة'}</p>}
+          </div>
+        </div>
+        <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-md">
+          <img src="/landing/hero.jpg" alt={t('appName')} className="h-56 w-full object-cover sm:h-64" loading="eager"/>
+        </div>
       </div>
+    </div>
+
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {visualFeatures.map((f,i)=>(
+        <div key={i} className="overflow-hidden rounded-3xl border border-softgray bg-white shadow-sm transition hover:-translate-y-0.5 dark:border-[#1E4D54] dark:bg-[#103238]">
+          <img src={f.img} alt={f.title} className="h-44 w-full object-cover" loading="lazy"/>
+          <div className="p-4 space-y-1">
+            <h2 className="text-sm font-extrabold text-[#123F46] dark:text-white">{f.title}</h2>
+            <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{f.desc}</p>
+          </div>
+        </div>
+      ))}
     </div>
 
     <LandingMockups isEn={isEn}/>
-    <div className="mt-8">
-      <h2 className="mb-3 text-center text-base font-extrabold text-[#123F46] dark:text-white">{isEn?'Inside the App — Live Previews':'لمحة من داخل التطبيق'}</h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#8175AD]"><span>{isEn?'Metro Route Timeline':'خط سير المترو البصري'}</span><Train size={16}/></div>
-          <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
-            <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#168B78]"/><span className="font-bold">{isEn?'Adly Mansour':'عدلي منصور'}</span></div>
-            <div className="mr-1 h-3 w-0.5 bg-[#168B78]"/><div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-amber-500"/><span className="font-bold">{isEn?'Attaba (Transfer)':'العتبة (تبديل)'}</span></div>
-            <div className="mr-1 h-3 w-0.5 bg-red-600"/><div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-red-600"/><span className="font-bold">{isEn?'Sadat':'السادات'}</span></div>
-          </div>
-        </div>
-        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#168B78]"><span>{isEn?'Electricity & Water Calc':'حاسبة الكهرباء والمياه'}</span><Zap size={16}/></div>
-          <div className="space-y-2 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
-            <div className="flex justify-between font-bold"><span>220 kWh</span><span className="text-[#168B78]">{isEn?'Tier 4':'الشريحة 4'}</span></div>
-            <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full w-3/5 rounded-full bg-[#168B78]"/></div>
-            <p className="text-[10px] text-slate-500">{isEn?'Official 2026 Egypt tariff slabs':'تقدير فوري وفق أحدث تعريفة رسمية 2026'}</p>
-          </div>
-        </div>
-        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#B18A43]"><span>{isEn?'Worship, Qibla & Adhkar':'العبادات والقبلة والأذكار'}</span><BookOpen size={16}/></div>
-          <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
-            <div className="flex justify-between font-bold"><span>{isEn?'Hisn Al-Muslim':'حصن المسلم'}</span><span className="text-[#168B78]">61</span></div>
-            <div className="flex justify-between text-slate-500"><span>{isEn?'Offline Mushaf':'المصحف أوفلاين'}</span><span>604 {isEn?'pages':'صفحة'}</span></div>
-            <div className="flex justify-between text-slate-500"><span>{isEn?'Qibla + Radio':'القبلة + الإذاعة'}</span><span className="text-[#168B78]">✓</span></div>
-          </div>
-        </div>
-        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#D77E6D]"><span>{isEn?'Family & Encrypted Vault':'الأسرة والخزنة المشفّرة'}</span><Lock size={16}/></div>
-          <div className="space-y-1.5 rounded-2xl bg-[#F7F8F4] p-3 text-[11px] dark:bg-[#0B2529]">
-            <div className="flex justify-between font-bold"><span>{isEn?'Biometric Lock':'قفل البصمة'}</span><span className="text-[#168B78]">✓</span></div>
-            <div className="flex justify-between text-slate-500"><span>{isEn?'Health & Vaccines':'التطعيمات والأدوية'}</span><span className="text-[#168B78]">✓</span></div>
-            <div className="flex justify-between text-slate-500"><span>{isEn?'Community + Badges':'مجتمع رفيق + بادجات'}</span><span className="text-[#168B78]">✓</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Landmark size={18}/>{isEn?'Gov Services + Bill Calculator':'المصالح الحكومية + حاسبة الفواتير'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'21 verified gov services, My Trips planner, standalone bill calculator, and 400+ mapped offices.':'21 خدمة حكومية (تجنيد، تأمينات، بريد، سموم) مع قائمة مشاويري، وحاسبة شرائح الكهرباء والمياه المستقلة، و400+ موقع موثق.'}</p>
-      </div>
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#8175AD]"><Train size={18}/>{isEn?'Visual Metro & Transit Guide':'خريطة المواصلات والخطوط المطوّرة'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Visual metro timeline (99 stations), 30-station BRT, LRT, Monorail, trains, and community routes.':'خط زمني بصري لـ 99 محطة مترو و30 محطة BRT، مع القطار الخفيف والمونوريل والقطارات وخطوط المجتمع.'}</p>
-      </div>
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#D77E6D]"><Baby size={18}/>{isEn?'Family Health & Offline Reminders':'الأسرة والأطفال وتذكيرات أوفلاين'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Ministry of Health vaccines, offline medication schedules, and duplicate-dose protection.':'تطعيمات وزارة الصحة، مواعيد الأدوية أوفلاين، ومنع تكرار الجرعات بين الزوجين.'}</p>
-      </div>
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#B18A43]"><BookOpen size={18}/>{isEn?'Worship, Vault & Education':'العبادات + الخزنة + التعليم'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'Offline Madinah Mushaf, full Adhkar, Qibla compass, Quran Radio, encrypted local Vault, and schools.':'مصحف المدينة أوفلاين، أذكار حصن المسلم، بوصلة القبلة، إذاعة القرآن، خزنة مستنداتك، والمدارس.'}</p>
-        <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Globe size={18}/>{isEn?'Egyptians Abroad & Exchange Rates':'المصريين بالخارج (20 بعثة) والصرف'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'20 embassies & consulates with consular service guides plus live Arabic currency rates & quick converter.':'20 سفارة وقنصلية بخدماتها القنصلية، مع أسعار العملات بالعربية وحاسبة تحويل فورية في أعلى الصفحة.'}</p>
-      </div>
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#F4B942]"><Users size={18}/>{isEn?'Rafeeq Community, Points & Promo Codes':'مجتمع رفيق + النقاط وأكواد البرومو'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'3 interactive rooms, 12 cute animal avatars + 4 Pro gold avatars, balanced tiers/badges, and instant Promo Code Pro activation.':'3 غرف تفاعلية، 12 أفاتار حيوانات لطيفة + 4 أفاتارات Pro، نظام رتب وبادجات، وتفعيل فوري لرفيق برو بأكواد البرومو.'}</p>
-      </div>
-    </div>
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#168B78]"><Globe size={18}/>{isEn?'Egyptians Abroad & Exchange Rates':'المصريين بالخارج (20 بعثة) والصرف'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'20 embassies & consulates with consular service guides plus live Arabic currency rates & quick converter.':'20 سفارة وقنصلية بخدماتها القنصلية، مع أسعار العملات بالعربية وحاسبة تحويل فورية في أعلى الصفحة.'}</p>
-      </div>
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-        <div className="mb-1.5 flex items-center gap-2 font-bold text-[#F4B942]"><Users size={18}/>{isEn?'Rafeeq Community, Points & Promo Codes':'مجتمع رفيق + النقاط وأكواد البرومو'}</div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isEn?'3 interactive rooms, 12 cute animal avatars + 4 Pro gold avatars, balanced tiers/badges, and instant Promo Code Pro activation.':'3 غرف تفاعلية، 12 أفاتار حيوانات لطيفة + 4 أفاتارات Pro، نظام رتب وبادجات، وتفعيل فوري لرفيق برو بأكواد البرومو.'}</p>
-      </div>
-    </div>
-
-    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
         <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• {isEn?'All 20+ gov services, bill calculator, transit, schools & abroad':'كل الـ 20+ خدمة حكومية وحاسبة الكهرباء والمياه والمواصلات والمدارس'}</li>
-          <li>• {isEn?'Offline Mushaf, full Adhkar, Qibla compass & prayer checklist':'المصحف الشريف أوفلاين وأذكار حصن المسلم والقبلة وتشيك ليست الصلاة'}</li>
+          <li>• {isEn?'29+ gov services, bill calculator, transit, schools & abroad':'29+ خدمة حكومية وحاسبة الفواتير والمواصلات والمدارس'}</li>
+          <li>• {isEn?'604-page Offline Mushaf, Adhkar, Tasbih & 27 governorates':'المصحف أوفلاين (604 صفحة) والأذكار والمسبحة ومواقيت 27 محافظة'}</li>
           <li>• {isEn?'1 local child profile + 2 local Vault documents':'طفل واحد في ملف الأسرة + مستندين في الخزنة محلياً'}</li>
         </ul>
       </div>
@@ -185,50 +139,49 @@ function Landing({theme="light",setTheme=()=>{}}){
         <h3 className="mb-2 text-sm font-bold text-[#168B78]">{t('proPlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
           <li>• {isEn?'Real-time shared family household between spouses':'مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة'}</li>
-          <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + مستندات خزنة مفتوحة'}</li>
-          <li>• {isEn?'Pro gold frame, 4 exclusive Community avatars & post editing':'إطار ذهبي و4 أفاتارات حصرية وتعديل المنشورات في المجتمع + تفعيل فوري بالبرومو كود'}</li>
+          <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + خزنة مفتوحة'}</li>
+          <li>• {isEn?'6 Gradient Themes, Pro gold frame & exclusive Community avatars':'6 سمات ألوان متدرجة + إطار ذهبي وأفاتارات حصرية بالمجتمع'}</li>
         </ul>
       </div>
     </div>
 
-    <div className="mt-8 rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] space-y-3">
-      <h3 className="text-center text-sm font-extrabold text-[#123F46] dark:text-white">{isEn?'6 Gradient Themes (Pro)':'6 ثيمات ألوان متدرجة في رفيق'}</h3>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {APP_THEMES.map(th=><div key={th.id} className="flex items-center gap-2 rounded-2xl bg-[#F7F8F4] p-2.5 text-xs font-bold dark:bg-[#0B2529]"><span className="h-6 w-6 shrink-0 rounded-full" style={{background:th.preview}}/><span>{th.label}</span></div>)}
+    <div className="space-y-2.5">
+      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+        <button onClick={()=>setOpenFaq(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
+          <span>{isEn?'Frequently Asked Questions':'الأسئلة الشائعة (FAQ)'}</span>
+          <ChevronDown size={16} className={'transition-transform '+(openFaq?'rotate-180':'')}/>
+        </button>
+        {openFaq&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
+          <p><strong>• هل التطبيق مجاني؟</strong> نعم، كل الخدمات الأساسية (29+ مصلحة، المواصلات، المصحف أوفلاين، الأذكار، المدارس) مجانية بالكامل.</p>
+          <p><strong>• إزاي أفعل باقة رفيق برو؟</strong> من تبويب «حسابي» عبر إدخال كود البرومو أو إرسال طلب التفعيل.</p>
+          <p><strong>• هل مستندات الخزنة بتترفع على الإنترنت؟</strong> لا، كل صور ومستندات الخزنة بتتحفظ محلياً على جهازك فقط.</p>
+        </div>}
       </div>
-    </div>
-    <div className="mt-6 rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] space-y-2.5">
-      <h3 className="text-sm font-extrabold text-[#123F46] dark:text-white">{isEn?'Frequently Asked Questions':'الأسئلة الشائعة (FAQ)'}</h3>
-      <div className="space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
-        <p><strong>• هل التطبيق مجاني؟</strong> نعم، كل الخدمات الحكومية (29+ مصلحة)، المواصلات، المصحف أوفلاين، الأذكار، والمدارس مجانية بالكامل.</p>
-        <p><strong>• إزاي أفعل باقة رفيق برو؟</strong> من تبويب «حسابي» عبر إدخال كود البرومو، أو بالتواصل معنا في الدعم.</p>
-        <p><strong>• هل مستندات الخزنة بتترفع على الإنترنت؟</strong> لا، كل صور ومستندات الخزنة بتتحفظ محلياً على جهازك فقط.</p>
+
+      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+        <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
+          <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>{t('privacyTitle')}</span>
+          <ChevronDown size={16} className={'transition-transform '+(showPrivacy?'rotate-180':'')}/>
+        </button>
+        {showPrivacy&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
+          <p>{isEn?'Disclaimer: Rafeeq is an independent initiative and does not represent any Egyptian government entity.':'إخلاء مسؤولية: رفيق مبادرة مستقلة ولا يمثل أي جهة حكومية في مصر. راجع الجهة المختصة دائماً قبل أي إجراء.'}</p>
+          <p>{isEn?'Privacy: Vault documents and local family records remain strictly on your device.':'الخصوصية: مستندات الخزنة وبيانات الأسرة المحلية تُحفظ على جهازك فقط.'}</p>
+        </div>}
       </div>
-    </div>
-    <div className="mt-6 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-      <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
-        <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>{t('privacyTitle')}</span>
-        <ChevronDown size={16} className={'transition-transform '+(showPrivacy?'rotate-180':'')}/>
-      </button>
-      {showPrivacy&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
-        <p>{isEn?'Disclaimer: Rafeeq is an independent initiative and does not represent any Egyptian government entity. Always verify official portals before proceeding.':'إخلاء مسؤولية: رفيق مبادرة شخصية ولا يمثل أي جهة حكومية أو رسمية في مصر. راجع الجهة المختصة دائماً قبل أي إجراء.'}</p>
-        <p>{isEn?'Privacy: Vault documents and local family records remain strictly on your device.':'الخصوصية: مستندات الخزنة وبيانات الأسرة المحلية تُحفظ على جهازك فقط.'}</p>
-      </div>}
     </div>
 
-    <div className="mt-8 space-y-3 text-center text-sm">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق · v{APP_VERSION}</p>
+    <div className="space-y-3 text-center text-sm">
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق · v{APP_VERSION} (Build {APP_BUILD})</p>
       <div className="flex flex-wrap justify-center gap-2">
         <a className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
         <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
       </div>
-      {!!socials.length&&<div className="flex flex-wrap justify-center gap-2 pt-2">
+      {!!socials.length&&<div className="flex flex-wrap justify-center gap-2 pt-1">
         {socials.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#103238] dark:text-softgray">{label}</a>)}
       </div>}
     </div>
   </div>
 }
-
 function distKm(a,b,c,d){const r=x=>(x*Math.PI)/180,dl=r(c-a),dn=r(d-b),k=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(k),Math.sqrt(1-k))}
 
 function Places({id}){
@@ -598,7 +551,11 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <button onClick={()=>{haptic(6);setLang('en')}} className={'flex-1 rounded-2xl py-2.5 text-xs font-bold '+(lang==='en'?'bg-[#168B78] text-white':'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-200')}>English</button>
       </div>
     </div>
-    <h2 className="mb-3 font-bold">{lang==='en'?'Appearance':'شكل التطبيق'}</h2>
+    <button type="button" onClick={()=>setOpenAppearance(v=>!v)} className="mb-3 flex w-full items-center justify-between font-bold text-right">
+      <span>{lang==='en'?'Appearance & Themes':'شكل التطبيق والسمات (6 ألوان)'}</span>
+      <ChevronDown size={16} className={'transition-transform '+(openAppearance?'rotate-180':'')}/>
+    </button>
+    {openAppearance&&<div>
     <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
     <div className="mt-4">
       <p className="mb-2 text-xs font-bold">ثيمات الألوان ({profIsPro?'مفتوحة لك':'5 ثيمات حصرية لـ Pro'}):</p>
@@ -610,6 +567,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </button>})}
       </div>
     </div>
+    </div>}
     {showPush&&!isNative()&&<div className="mt-5">
       <h2 className="mb-2 font-bold">الإشعارات والتذكيرات</h2>
       <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">

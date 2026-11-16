@@ -185,7 +185,7 @@ export default function Transit({onOpenCommunity}){
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-bold text-sm">{BRT_ROUTE.name}</h3>
-            <p className="text-[11px] text-slate-500">{BRT_ROUTE.stations.length} محطة · طول المسار {BRT_ROUTE.lengthKm} كم</p>
+            <p className="text-[11px] text-slate-500">{BRT_ROUTE.stations.length} محطة · طول المسار {BRT_ROUTE.lengthKm} كم · يومياً 6 ص – 12 م (كل 5–10 د)</p>
           </div>
           <span className="rounded-full bg-[#E5F2EE] px-2.5 py-1 text-[10px] font-bold text-[#123F46] dark:bg-[#168B78]/20 dark:text-[#BDE5D9]">5 – 35 ج</span>
         </div>
@@ -200,7 +200,7 @@ export default function Transit({onOpenCommunity}){
             <span className="mt-1.5 h-3 w-3 rounded-full bg-[#168B78] shrink-0"/>
             {idx<filteredBrt.length-1&&<span className="w-0.5 flex-1 my-0.5 bg-[#168B78]/40 min-h-[14px]"/>}
           </div>
-          <p className="pb-2.5 text-xs font-semibold">{idx+1}. {s}</p>
+          <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><p className="text-xs font-semibold">{idx+1}. {s}</p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("محطة الأتوبيس الترددي " + s + " الدائري القاهرة")}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-[#F7F8F4] px-2 py-0.5 text-[11px] font-bold text-[#0F7566] dark:bg-[#0B2529]">موقعها ↗</a></div>
         </div>)}
       </div>
       <p className="text-xs text-slate-500 px-2">المصدر: {BRT_ROUTE.source}</p>

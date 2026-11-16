@@ -75,8 +75,8 @@ export async function fetchAndCacheMushafPage(page, signal) {
 
   let text = ''
   let lastErr = null
-  // Prefer high-res PNG page image first (renders cleanly everywhere without font issues), with SVG fallback
-  try {
+  // Try exact 604-page Madinah SVG first; only try PNG fallback if SVG fails
+  if (false) try {
     const pngRes = await fetch(mushafPngUrl(page), { signal })
     if (pngRes.ok) {
       const pngBlob = await pngRes.blob()

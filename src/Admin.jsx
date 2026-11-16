@@ -28,6 +28,7 @@ export const PERMS={
 }
 const ROLE_PRESETS={
   support:{tickets:true,outbound:true,analytics:true},
+  community_mod:{tickets:true,analytics:true},
   editor:{services:true,catalog:true,analytics:true},
   full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,settings:true}
 }
@@ -76,6 +77,9 @@ export default function Admin(){
   const [patchJson,setPatchJson]=useState('')
   const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
+  const [u360Edit,setU360Edit]=useState(null)
+  const [u360Posts,setU360Posts]=useState([])
+  const [openSet,setOpenSet]=useState({dashTools:false,remote:true,schools:false,patcher:false})
   const [confirmDlg,setConfirmDlg]=useState(null)
 
   const loadStatic=async()=>{
@@ -265,16 +269,38 @@ export default function Admin(){
           <div><h3 className="font-extrabold text-base">User 360 — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · {user360.u.uid}</p></div>
           <button onClick={()=>setUser360(null)} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold dark:bg-[#0B2529]">إغلاق</button>
         </div>
-        <div className="grid grid-cols-3 gap-2 text-center text-xs">
+        <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold text-[#168B78]">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.cp?.points||0}</p><p className="text-[10px] text-slate-500">نقاط المجتمع</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.u.platform||'web'}</p><p className="text-[10px] text-slate-500">الجهاز</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion} (${user360.u.appBuild||'—'})`:'—'}</p><p className="text-[10px] text-slate-500">الإصدار والـ Build</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
+        {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-[#0B2529]" dir="ltr">{user360.u.device}</p>}
+        {u360Edit&&<div className="space-y-2 rounded-2xl border border-softgray p-3 dark:border-[#1E4D54]">
+          <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">تخصيص الحساب (الاسم، اللقب، اليوزرنيم، الأفاتار، البادجات)</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <input className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder="الاسم الظاهر"/>
+            <input className={inp} dir="ltr" value={u360Edit.username} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="@username"/>
+            <input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="لقب مخصص (مثال: مؤسس، خبير)"/>
+            <input className={inp} dir="ltr" value={u360Edit.avatarId} onChange={e=>setU360Edit({...u360Edit,avatarId:e.target.value})} placeholder="معرّف الأفاتار (مثال: av_1)"/>
+          </div>
+          <input className={inp} value={u360Edit.badges} onChange={e=>setU360Edit({...u360Edit,badges:e.target.value})} placeholder="بادجات إضافية مفصولة بفاصلة (مثال: pioneer, helper)"/>
+          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:u360Edit.customTag||null,avatarId:u360Edit.avatarId,manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?{...x,cp:j.profile}:null);setMsg('تم تحديث بيانات المستخدم بنجاح ✓');await loadStatic()})} className={btn+' w-full bg-[#168B78] text-white'}>حفظ تعديلات المستخدم</button>
+        </div>}
+        {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم ({u360Posts.length}):</p>
+          {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-[#0B2529]">
+            <span className="truncate flex-1">[{p.status||'active'}] {p.title||p.body?.slice(0,55)}</span>
+            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'delete_item',targetType:'post',postId:p.id})});setU360Posts(ps=>ps.filter(x=>x.id!==p.id));setMsg('تم حذف المنشور')})} className="text-rose-600 font-bold shrink-0">حذف</button>
+          </div>)}
+        </div>}
         <div><p className="text-xs font-bold mb-1">طلبات الدفع ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
           {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><p key={r.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">{r.id} · {r.planLabel} · {r.amount} {r.currency} · {r.status}</p>)}
         </div>
         <div><p className="text-xs font-bold mb-1">التذاكر ({(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length}):</p>
           {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
+        </div>
+        <div className="pt-2 border-t border-softgray dark:border-[#1E4D54]">
+          <button type="button" onClick={()=>setConfirmDlg({title:'حذف بيانات المستخدم',message:`هل تريد حذف سجل ${user360.u.email||user360.u.uid} من الداشبورد؟`,danger:true,onConfirm:()=>run(async()=>{await deleteDoc(doc(db,'users',user360.u.uid)).catch(()=>{});await deleteDoc(doc(db,'communityProfiles',user360.u.uid)).catch(()=>{});await deleteDoc(doc(db,'fcmTokens',user360.u.uid)).catch(()=>{});setUser360(null);await loadStatic()})})} className="w-full rounded-xl bg-rose-50 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف بيانات المستخدم</button>
         </div>
       </div>
     </div>}
@@ -289,9 +315,9 @@ export default function Admin(){
               </div>
               <input className={inp} value={dbQ} onChange={e=>setDbQ(e.target.value)} placeholder="ابحث عن أي مستخدم في قاعدة البيانات..."/>
               {dbNeedle&&<div className="space-y-1.5 pt-1">
-                {dbMatches.map(u=>{const cp=(d.cProfs||[]).find(c=>c.uid===u.uid);return <div key={u.uid} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                {dbMatches.map(u=>{const cp=(d.cProfs||[]).find(c=>c.uid===u.uid);return <div key={u.uid} onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="cursor-pointer flex flex-wrap items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 text-xs hover:border-[#0F7566] dark:border-[#1E4D54] dark:bg-[#0B2529]">
                   <div><span className="font-bold">{cp?.displayName||u.name||'زائر'}</span> {cp?.username&&<span dir="ltr" className="text-[#168B78]">@{cp.username}</span>} <span dir="ltr" className="text-slate-400">{u.email||'—'}</span></div>
-                  <div className="flex items-center gap-2"><span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold dark:bg-[#103238]">{cp?.isPro?'PRO':'مجاني'}</span><button type="button" onClick={()=>setUser360({u,cp})} className="rounded bg-[#168B78] px-2 py-0.5 text-[10px] font-bold text-white">User 360</button></div>
+                  <div className="flex items-center gap-2"><span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold dark:bg-[#103238]">{cp?.isPro?'PRO':'مجاني'}</span><button type="button" onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="rounded bg-[#168B78] px-2 py-0.5 text-[10px] font-bold text-white">User 360</button></div>
                 </div>})}
                 {!dbMatches.length&&<p className="text-xs text-slate-400">لا توجد نتائج مطابقة.</p>}
               </div>}
@@ -307,13 +333,18 @@ export default function Admin(){
 
             <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions} lang={lang}/>
 
-            <div className={card+' flex flex-wrap gap-2'}>
+            <div className={card}>
+              <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-[#123F46] dark:text-[#BDE5D9]">
+                <span>أدوات التصدير (JSON / CSV) وتصفير التجارب</span>
+                <span className="text-xs text-[#168B78]">{openSet.dashTools?'إخفاء ▲':'فتح ▼'}</span>
+              </button>
+              {openSet.dashTools&&<div className="mt-3 flex flex-wrap gap-2">
               <button className={btn+' bg-[#168B78] text-white'} onClick={exportFullDashboardJson}>تصدير الداشبورد كاملة (JSON)</button>
               <button className={btn+' bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['UID','الاسم','البريد','المنصة','PWA'],(d.users||[]).map(u=>[u.uid,u.name,u.email,u.platform,u.standalone?'yes':'no']))}>تصدير المستخدمين (CSV)</button>
               <button className={btn+' bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['ID','المستخدم','البريد','الباقة','الطريقة','المبلغ','العملة','الحالة'],(d.payReqs||[]).map(r=>[r.id,r.username,r.email,r.planLabel,r.method,r.amount,r.currency,r.status]))}>تصدير المدفوعات (CSV)</button>
               <button className={btn+' bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>تصدير التذاكر (CSV)</button>
               <button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>تصفير الإحصائيات التجريبية</button>
-            </div>
+            </div>}</div>
           </div>}
 
           {tab==='services'&&<div className="space-y-3">
@@ -337,7 +368,7 @@ export default function Admin(){
           {tab==='health'&&top&&<AdminHealth/>}
 
           {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
-            <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="moderator">Moderator</option></select>
+            <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="community_mod">أدمن مجتمع (Community Admin)</option><option value="moderator">Moderator</option></select>
             {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">قوالب جاهزة:</span>
               {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9] px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
               <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}
@@ -365,20 +396,28 @@ export default function Admin(){
             </div>
 
             <div className={card+' space-y-2.5'}>
-              <h3 className="font-bold">دليل المدارس — المزامنة والاستيراد</h3>
+              <button type="button" onClick={()=>setOpenSet(o=>({...o,schools:!o.schools}))} className="flex w-full items-center justify-between font-bold text-sm">
+                <span>دليل المدارس — المزامنة والاستيراد</span>
+                <span className="text-xs text-[#168B78]">{openSet.schools?'إخفاء ▲':'فتح ▼'}</span>
+              </button>
+              {openSet.schools&&<div className="space-y-2.5 pt-2">
               <button className={btn+' bg-[#123F46] text-white dark:bg-[#168B78]'} onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/sync-schools',{method:'POST',headers:{Authorization:'Bearer '+tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشلت المزامنة');setMsg(`تمت مزامنة ${j.count} مدرسة من EgyptSchools.info`)})}>مزامنة دليل المدارس الآن (EgyptSchools.info)</button>
               <div>
                 <label className="mb-1 block text-xs font-bold">استيراد مدارس من JSON أو CSV (name,gov,area,type,fees)</label>
                 <textarea rows={4} className={inp} dir="ltr" value={schoolImportText} onChange={e=>setSchoolImportText(e.target.value)} placeholder={'[{"name":"مدرسة النيل","gov":"القاهرة","area":"المعادي","type":"لغات","fees":"25000"}]'}/>
               </div>
-              <button className={btn+' bg-[#168B78] text-white'} onClick={importSchools}>استيراد المدارس إلى قاعدة البيانات</button>
+              <button className={btn+' bg-[#168B78] text-white'} onClick={importSchools}>استيراد المدارس إلى قاعدة البيانات</button></div>}
             </div>
 
             <div className={card+' space-y-2.5'}>
-              <h3 className="font-bold">تحديث البيانات المباشر (JSON Patcher — بدون APK جديد)</h3>
+              <button type="button" onClick={()=>setOpenSet(o=>({...o,patcher:!o.patcher}))} className="flex w-full items-center justify-between font-bold text-sm">
+                <span>تحديث البيانات المباشر (JSON Patcher — بدون APK جديد)</span>
+                <span className="text-xs text-[#168B78]">{openSet.patcher?'إخفاء ▲':'فتح ▼'}</span>
+              </button>
+              {openSet.patcher&&<div className="space-y-2.5 pt-2">
               <p className="text-xs text-slate-500 dark:text-slate-400">الصق كود JSON لتحديث الخدمات أو الأسعار أو المدارس فوراً على موبايلات كل المستخدمين.</p>
               <textarea rows={4} className={inp} dir="ltr" value={patchJson} onChange={e=>setPatchJson(e.target.value)} placeholder='{"collection":"services","items":[{"id":"id-card","note":"تحديث فوري"}]}'/>
-              <button className={btn+' bg-[#123F46] text-white dark:bg-[#168B78]'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button>
+              <button className={btn+' bg-[#123F46] text-white dark:bg-[#168B78]'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button></div>}
             </div>
           </div>}
         </ErrorBoundary>
