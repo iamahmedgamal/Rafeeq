@@ -287,7 +287,7 @@ function calcDailyCappedPoints(prof, addPts) {
       const cleanTag = ALLOWED_TAGS.has(tag) ? tag : 'question'
       const cleanTitle = String(title || '').trim().slice(0, 120)
       const cleanBody = String(body || '').trim().slice(0, 1500)
-      if (cleanTitle.length < 4 || cleanBody.length < 6) {
+      if (cleanBody.length < 4) {
         return res.status(400).json({ error: 'اكتب عنواناً (4 أحرف على الأقل) وتفاصيل (6 أحرف على الأقل) للمشاركة' })
       }
 
@@ -323,7 +323,7 @@ function calcDailyCappedPoints(prof, addPts) {
         room,
         tag: cleanTag,
         uid: user.uid,
-        authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
+        authorName: (typeof cOfficial !== 'undefined' ? cOfficial : official) ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
         authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
         authorGender: curProf.gender || 'unspecified',
@@ -392,6 +392,7 @@ function calcDailyCappedPoints(prof, addPts) {
     }
 
     if (action === 'create_comment') {
+      const cOfficial = req.body?.asOfficialRafeeq ? await isStaffOrOwner(base, fsHeaders, user.email) : false
       if (!(await isStaffOrOwner(base, fsHeaders, user.email)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل التعليق في المجتمع.' })
       const { postId, body, parentCommentId = '', replyToUsername = '', asOfficialRafeeq = false } = req.body || {}
       const cleanBody = String(body || '').trim().slice(0, 1000)
@@ -445,7 +446,7 @@ function calcDailyCappedPoints(prof, addPts) {
         parentCommentId: String(parentCommentId || '').slice(0, 80),
         replyToUsername: String(replyToUsername || '').slice(0, 30),
         uid: user.uid,
-        authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
+        authorName: (typeof cOfficial !== 'undefined' ? cOfficial : official) ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
         authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
@@ -563,10 +564,12 @@ function calcDailyCappedPoints(prof, addPts) {
       const staffOk = await isStaffOrOwner(base, fsHeaders, user.email)
       if (target.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'غير مسموح بالحذف' })
 
+      const isUserSelfDelete = target.uid === user.uid
+      const delStatus = isUserSelfDelete ? 'deleted_by_user' : 'deleted'
       await fetch(`${base}/${targetPath}`, {
         method: 'PATCH',
         headers: fsHeaders,
-        body: JSON.stringify({ fields: { status: toFsValue('deleted'), updatedAt: toFsValue(nowIso) } })
+        body: JSON.stringify({ fields: { status: toFsValue(delStatus), deletedByUser: toFsValue(isUserSelfDelete), updatedAt: toFsValue(nowIso) } })
       })
       return res.status(200).json({ ok: true })
     }

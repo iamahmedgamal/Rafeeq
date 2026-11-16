@@ -90,6 +90,13 @@ const FAMILY_TOPICS = [
   { cat: 'family_6_12m', ageGroup: '6-12 شهر', catAr: 'طفل 6-12 شهر', q: 'وجبات وتطعيمات ومهارات الطفل من 6 إلى 12 شهر' }
 ]
 
+const CURATED_FAMILY_TIPS = [
+  { mode: 'family', ageGroup: '0-3 شهور', cat: 'family_0_3m', catAr: 'رضيع 0-3 شهور', title: 'الرضاعة الطبيعية وتنظيم النوم من 0 إلى 3 شهور', source: 'دليل صحة الطفل — وزارة الصحة', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
+  { mode: 'family', ageGroup: '3-6 شهور', cat: 'family_3_6m', catAr: 'رضيع 3-6 شهور', title: 'متابعة تطعيم الشهر الرابع والسادس وبداية التسنين', source: 'جدول التطعيمات المصري', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
+  { mode: 'family', ageGroup: '6-12 شهر', cat: 'family_6_12m', catAr: 'طفل 6-12 شهر', title: 'إدخال الطعام المهروس تدريجياً من الشهر السادس (خضار وفواكه مسلوقة)', source: 'إرشادات تغذية الرضع', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
+  { mode: 'family', ageGroup: '1-3 سنوات', cat: 'family_1_3y', catAr: 'طفل 1-3 سنوات', title: 'تنمية المهارات اللغوية والحركية ومتابعة فحص الهيموجلوبين', source: 'دليل نمو الطفل', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' }
+]
+
 const dec = s =>
   s
     .replace(/<!\[CDATA\[|\]\]>/g, '')
@@ -153,10 +160,35 @@ export default async function handler(req, res) {
   }
 
   const mode = String(req.query?.mode || 'gov')
-  const activeTopics = mode === 'schools' ? SCHOOLS_TOPICS : mode === 'family' ? FAMILY_TOPICS : TOPICS
   const items = []
   const seen = new Set()
 
+  if (mode === 'family') {
+    return res.status(200).json({ items: CURATED_FAMILY_TIPS, verifiedSources: VERIFIED_SOURCES, checkedAt: new Date().toISOString(), mode, topicCount: CURATED_FAMILY_TIPS.length })
+  }
+
+  if (mode === 'schools') {
+    try {
+      const ctrl = new AbortController()
+      const t = setTimeout(() => ctrl.abort(), 6000)
+      const r = await fetch('https://egyptschools.info/wp-json/wp/v2/school?per_page=12&_fields=title,link,date', {
+        signal: ctrl.signal,
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RafeeqBot/1.1)', 'Accept': 'application/json' }
+      })
+      clearTimeout(t)
+      if (r.ok) {
+        const list = await r.json()
+        for (const s of (Array.isArray(list) ? list : [])) {
+          const title = dec(s?.title?.rendered || '')
+          if (!title) continue
+          items.push({ mode: 'schools', cat: 'schools', catAr: 'دليل المدارس', source: 'EgyptSchools', isVerifiedSource: true, title, link: s.link || 'https://egyptschools.info', pubDate: s.date || '' })
+        }
+      }
+    } catch {}
+    return res.status(200).json({ items, verifiedSources: VERIFIED_SOURCES, checkedAt: new Date().toISOString(), mode, topicCount: items.length })
+  }
+
+  const activeTopics = TOPICS
   await Promise.all(
     activeTopics.map(async t => {
       const ctrl = new AbortController()
