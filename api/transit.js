@@ -1,4 +1,4 @@
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 
 export const ALLOWED_REPORT_REASONS = new Set([
   'inaccurate',
@@ -24,9 +24,11 @@ export default async function handler(req, res) {
 
   const user = await verifyUserToken(req)
   if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+  // Anonymous sessions are free to create, so they cannot vote or report (prevents mass fake confirmations).
+  if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تأكد أو تبلّغ عن خط', code: 'login_required' })
 
   const { action, routeId, reason, note = '' } = req.body || {}
-  if (!routeId || typeof routeId !== 'string') return res.status(400).json({ error: 'معرّف الخط مطلوب' })
+  if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
   if (action !== 'vote' && action !== 'report') return res.status(400).json({ error: 'Unknown action' })
 
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
@@ -90,18 +92,7 @@ export default async function handler(req, res) {
               }
             }
           },
-          {
-            currentDocument: { updateTime: routeDoc.updateTime },
-            update: {
-              name: `projects/${sa.project_id}/databases/(default)/documents/transitRoutes/${routeId}`,
-              fields: {
-                ...Object.fromEntries(Object.entries(route).map(([k, v]) => [k, toFsValue(v)])),
-                confirmCount: toFsValue(nextConf),
-                status: toFsValue(nextStatus),
-                updatedAt: toFsValue(nowIso)
-              }
-            }
-          }
+          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/transitRoutes/${routeId}`, { confirmCount: nextConf, status: nextStatus, updatedAt: nowIso }, { updateTime: routeDoc.updateTime })
         ]
       }
 
@@ -145,18 +136,7 @@ export default async function handler(req, res) {
             }
           }
         },
-        {
-          currentDocument: { updateTime: routeDoc.updateTime },
-          update: {
-            name: `projects/${sa.project_id}/databases/(default)/documents/transitRoutes/${routeId}`,
-            fields: {
-              ...Object.fromEntries(Object.entries(route).map(([k, v]) => [k, toFsValue(v)])),
-              reportCount: toFsValue(nextRep),
-              status: toFsValue(nextStatus),
-              updatedAt: toFsValue(nowIso)
-            }
-          }
-        }
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/transitRoutes/${routeId}`, { reportCount: nextRep, status: nextStatus, updatedAt: nowIso }, { updateTime: routeDoc.updateTime })
       ]
     }
 
@@ -170,6 +150,6 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ ok: true, reportCount: nextRep, status: nextStatus })
   } catch (e) {
-    return res.status(500).json({ error: e.message || 'Server error' })
+    return serverError(res, e)
   }
 }

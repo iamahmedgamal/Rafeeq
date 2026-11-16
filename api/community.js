@@ -1,6 +1,5 @@
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
-const toFsDoc = obj => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k, toFsValue(v)]))
+import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
 import { computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
 
@@ -17,6 +16,22 @@ export const POINTS = { post: 1, comment: 1, like: 5, dislike: -2, bestAnswer: 2
 
 export { computeEarnedBadges }
 
+export const POST_RATE_MS = 60000
+export const REPORT_TRUST_MIN_AGE_MS = 3 * 86400000
+
+// Validated Firestore path of a post or comment. Throws 400 on a bad type or unsafe id.
+export function targetPathOf(targetType, postId, commentId) {
+  if (targetType === 'post') return docPath('communityPosts', postId)
+  if (targetType === 'comment') return docPath('communityPosts', postId, 'comments', commentId)
+  throw Object.assign(new Error('Invalid target'), { status: 400 })
+}
+
+// A reporter only counts toward auto-hide when the account is established (age + username).
+export function isTrustedReporter(profile, nowMs = Date.now()) {
+  const created = Date.parse(profile?.createdAt || '')
+  return !!profile?.username && Number.isFinite(created) && nowMs - created >= REPORT_TRUST_MIN_AGE_MS && !profile?.banned
+}
+
 export function computeNextVoteState(prevVote = 0, requestedVote = 1) {
   const prev = prevVote === 1 ? 1 : prevVote === -1 ? -1 : 0
   const req = requestedVote === 1 ? 1 : -1
@@ -27,7 +42,10 @@ export function computeNextVoteState(prevVote = 0, requestedVote = 1) {
   return { prevVote: prev, nextVote, likeDelta, dislikeDelta, authorPointsDelta }
 }
 
-async function isStaffOrOwner(base, fsHeaders, email) {
+// Staff = owner or an entry in /admins — and ONLY for a verified email (an unverified
+// email/password account using the owner's address must never pass).
+async function isStaffOrOwner(base, fsHeaders, user) {
+  const email = user && user.emailVerified ? user.email : ''
   if (!email) return false
   if (OWNERS.has(email.toLowerCase())) return true
   const r = await fetch(`${base}/admins/${encodeURIComponent(email.toLowerCase())}`, { headers: fsHeaders })
@@ -90,13 +108,7 @@ async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
       if (!row?.document?.name) continue
       const docData = fromFsDoc(row.document)
       if (docData.isOfficialRafeeq) continue
-      const updated = { ...docData, ...fields }
-      writes.push({
-        update: {
-          name: row.document.name,
-          fields: Object.fromEntries(Object.entries(updated).map(([k, v]) => [k, toFsValue(v)]))
-        }
-      })
+      writes.push(partialUpdateWrite(row.document.name, fields, { exists: true }))
     }
     if (writes.length) {
       await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: writes.slice(0, 50) }) }).catch(() => {})
@@ -140,7 +152,7 @@ export default async function handler(req, res) {
 
   const user = await verifyUserToken(req)
   if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول بجوجل أولاً' })
-  if (!user.email) return res.status(403).json({ error: 'المشاركة متاحة للحسابات المسجلة بجوجل فقط' })
+  if (!user.email || user.isAnonymous || !user.emailVerified) return res.status(403).json({ error: 'المشاركة متاحة للحسابات المسجلة بجوجل فقط' })
 
   const { action } = req.body || {}
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
@@ -153,9 +165,11 @@ export default async function handler(req, res) {
     const isPro = await checkUserIsPro(base, fsHeaders, user.uid, now)
 
     const profRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
-    const curProf = profRes.ok ? fromFsDoc(await profRes.json()) : {
+    const profRaw = profRes.ok ? await profRes.json() : null
+    const curProf = profRaw ? fromFsDoc(profRaw) : {
       uid: user.uid,
-      displayName: user.email.split('@')[0],
+      // Never derive the public name from the email address (it would leak the address publicly)
+      displayName: `عضو رفيق ${user.uid.slice(-4)}`,
       username: '',
       avatarId: 'av_1',
       gender: 'unspecified',
@@ -172,6 +186,15 @@ export default async function handler(req, res) {
       banned: false,
       mutedUntil: '',
       createdAt: nowIso
+    }
+
+    // Own-profile write: an existing profile only gets the changed fields (guarded against concurrent
+    // vote/point updates); a brand-new profile is written in full.
+    const ownProfileWrite = changes => {
+      const name = `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`
+      return profRaw
+        ? partialUpdateWrite(name, changes, { updateTime: profRaw.updateTime })
+        : { currentDocument: { exists: false }, update: { name, fields: toFsDoc({ ...curProf, ...changes }) } }
     }
 
     if (action === 'update_profile') {
@@ -214,6 +237,7 @@ export default async function handler(req, res) {
           writes.push({ delete: `projects/${sa.project_id}/databases/(default)/documents/usernames/${curProf.username}` })
         }
         writes.push({
+          currentDocument: uRes.ok ? undefined : { exists: false },
           update: {
             name: `projects/${sa.project_id}/databases/(default)/documents/usernames/${rawUsername}`,
             fields: { uid: toFsValue(user.uid), updatedAt: toFsValue(nowIso) }
@@ -224,13 +248,9 @@ export default async function handler(req, res) {
       const badges = computeEarnedBadges({ ...curProf, isPro })
       const safeFrame = (frameId.startsWith('vip_') && curProf.frameId !== frameId) ? (curProf.frameId || 'default') : (!isPro && (frameId === 'gold' || frameId === 'flame') ? 'default' : frameId)
       const safeEmote = (emoteId.startsWith('vip_') && curProf.emoteId !== emoteId) ? (curProf.emoteId || 'none') : (!isPro && (emoteId === 'crown' || emoteId === 'flame') ? 'none' : emoteId)
-      const updated = { ...curProf, uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, isPro, badges, updatedAt: nowIso }
-      writes.push({
-        update: {
-          name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`,
-          fields: Object.fromEntries(Object.entries(updated).map(([k, v]) => [k, toFsValue(v)]))
-        }
-      })
+      const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, isPro, badges, updatedAt: nowIso }
+      const updated = { ...curProf, ...changes }
+      writes.push(ownProfileWrite(changes))
 
       const wr = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!wr.ok) return res.status(409).json({ error: 'تعذر حفظ البروفايل، حاول مرة أخرى' })
@@ -252,7 +272,7 @@ export default async function handler(req, res) {
 
     if (action === 'bookmark') {
       const { postId } = req.body || {}
-      if (!postId) return res.status(400).json({ error: 'postId مطلوب' })
+      if (!isSafeId(postId)) return res.status(400).json({ error: 'postId مطلوب' })
       const bmId = `${user.uid}_${postId}`
       const bmRef = `${base}/communityBookmarks/${encodeURIComponent(bmId)}`
       const existing = await fetch(bmRef, { headers: fsHeaders })
@@ -281,9 +301,16 @@ function calcDailyCappedPoints(prof, addPts) {
 }
 
     if (action === 'create_post') {
-      if (!(await isStaffOrOwner(base, fsHeaders, user.email)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
+      if (!(await isStaffOrOwner(base, fsHeaders, user)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
       const { room, title, body, tag = 'question', asOfficialRafeeq = false } = req.body || {}
       if (!ALLOWED_ROOMS.has(room)) return res.status(400).json({ error: 'الغرفة غير صالحة' })
+      const postRlId = `post_${user.uid}`
+      const postRlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(postRlId)}`, { headers: fsHeaders })
+      const postRlRaw = postRlRes.ok ? await postRlRes.json() : null
+      const postRl = postRlRaw ? fromFsDoc(postRlRaw) : null
+      if (postRl && now - Number(postRl.lastAttemptMs || 0) < POST_RATE_MS) {
+        return res.status(429).json({ error: 'استنى دقيقة بين كل منشور والتاني' })
+      }
       const cleanTag = ALLOWED_TAGS.has(tag) ? tag : 'question'
       const cleanTitle = String(title || '').trim().slice(0, 120)
       const cleanBody = String(body || '').trim().slice(0, 1500)
@@ -311,7 +338,7 @@ function calcDailyCappedPoints(prof, addPts) {
         return res.status(400).json({ error: 'النص يحتوي على كلمات مخالفة لقواعد المجتمع، يرجى التعديل.' })
       }
 
-      const official = asOfficialRafeeq ? await isStaffOrOwner(base, fsHeaders, user.email) : false
+      const official = asOfficialRafeeq ? await isStaffOrOwner(base, fsHeaders, user) : false
       const postId = `post_${now}_${user.uid.slice(0, 6)}`
       const capP = calcDailyCappedPoints(curProf, POINTS.post)
       const nextPoints = capP.nextPoints
@@ -323,7 +350,7 @@ function calcDailyCappedPoints(prof, addPts) {
         room,
         tag: cleanTag,
         uid: user.uid,
-        authorName: (typeof cOfficial !== 'undefined' ? cOfficial : official) ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
+        authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
         authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
         authorGender: curProf.gender || 'unspecified',
@@ -346,14 +373,15 @@ function calcDailyCappedPoints(prof, addPts) {
         updatedAt: nowIso
       }
 
-      const profFields = { ...curProf, isPro, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { isPro, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({
           writes: [
+            { currentDocument: postRlRaw?.updateTime ? { updateTime: postRlRaw.updateTime } : { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${postRlId}`, fields: toFsDoc({ uid: user.uid, lastAttemptMs: now, updatedAt: nowIso }) } },
             { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries(postFields).map(([k, v]) => [k, toFsValue(v)])) } },
-            { update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`, fields: Object.fromEntries(Object.entries(profFields).map(([k, v]) => [k, toFsValue(v)])) } }
+            ownProfileWrite(profFields)
           ]
         })
       })
@@ -363,10 +391,11 @@ function calcDailyCappedPoints(prof, addPts) {
 
     if (action === 'edit_own_post') {
       const { postId, title, body, tag } = req.body || {}
+      if (!isSafeId(postId)) return res.status(400).json({ error: 'postId غير صالح' })
       const postRes = await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}`, { headers: fsHeaders })
       if (!postRes.ok) return res.status(404).json({ error: 'المشاركة غير موجودة' })
       const post = fromFsDoc(await postRes.json())
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user.email)
+      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
       if (post.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'غير مسموح بالتعديل' })
       if (!isPro && !staffOk) return res.status(403).json({ error: 'تعديل المنشورات بعد النشر متاح لمشتركي رفيق برو' })
 
@@ -376,27 +405,22 @@ function calcDailyCappedPoints(prof, addPts) {
       const profCheck = checkProfanity(`${cleanTitle} ${cleanBody}`, modCfg)
       if (!profCheck.ok) return res.status(400).json({ error: 'النص يحتوي على كلمات مخالفة لقواعد المجتمع' })
 
-      await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            title: toFsValue(cleanTitle),
-            body: toFsValue(cleanBody),
-            tag: toFsValue(ALLOWED_TAGS.has(tag) ? tag : (post.tag || 'question')),
-            updatedAt: toFsValue(nowIso)
-          }
-        })
-      })
+      const er = await patchFields(base, docPath('communityPosts', postId), {
+        title: cleanTitle,
+        body: cleanBody,
+        tag: ALLOWED_TAGS.has(tag) ? tag : (post.tag || 'question'),
+        updatedAt: nowIso
+      }, fsHeaders)
+      if (!er.ok) return res.status(409).json({ error: 'تعذر حفظ التعديل' })
       return res.status(200).json({ ok: true, title: cleanTitle, body: cleanBody })
     }
 
     if (action === 'create_comment') {
-      const cOfficial = req.body?.asOfficialRafeeq ? await isStaffOrOwner(base, fsHeaders, user.email) : false
-      if (!(await isStaffOrOwner(base, fsHeaders, user.email)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل التعليق في المجتمع.' })
+      if (!(await isStaffOrOwner(base, fsHeaders, user)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل التعليق في المجتمع.' })
       const { postId, body, parentCommentId = '', replyToUsername = '', asOfficialRafeeq = false } = req.body || {}
       const cleanBody = String(body || '').trim().slice(0, 1000)
-      if (!postId || cleanBody.length < 2) return res.status(400).json({ error: 'اكتب تعليقاً واضحاً' })
+      if (!isSafeId(postId) || cleanBody.length < 2) return res.status(400).json({ error: 'اكتب تعليقاً واضحاً' })
+      if (parentCommentId && !isSafeId(parentCommentId)) return res.status(400).json({ error: 'بيانات الرد غير صالحة' })
 
       const modCfg = await getModerationConfig(base, fsHeaders)
       const profCheck = checkProfanity(cleanBody, modCfg)
@@ -420,7 +444,8 @@ function calcDailyCappedPoints(prof, addPts) {
 
       const rlId = `comm_${user.uid}`
       const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
-      const rl = rlRes.ok ? fromFsDoc(await rlRes.json()) : null
+      const rlRaw = rlRes.ok ? await rlRes.json() : null
+      const rl = rlRaw ? fromFsDoc(rlRaw) : null
       if (rl && now - Number(rl.lastAttemptMs || 0) < 4000) {
         return res.status(429).json({ error: 'انتظر 4 ثواني بين التعليقات' })
       }
@@ -430,7 +455,7 @@ function calcDailyCappedPoints(prof, addPts) {
       const postDoc = await postRes.json()
       const post = fromFsDoc(postDoc)
       if (post.status === 'deleted') return res.status(400).json({ error: 'تم حذف هذه المشاركة' })
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user.email)
+      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
       if (post.locked && !staffOk) return res.status(403).json({ error: 'تم قفل التعليقات على هذه المشاركة من الإدارة' })
 
       const official = asOfficialRafeeq ? staffOk : false
@@ -446,7 +471,7 @@ function calcDailyCappedPoints(prof, addPts) {
         parentCommentId: String(parentCommentId || '').slice(0, 80),
         replyToUsername: String(replyToUsername || '').slice(0, 30),
         uid: user.uid,
-        authorName: (typeof cOfficial !== 'undefined' ? cOfficial : official) ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
+        authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
         authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
@@ -463,16 +488,16 @@ function calcDailyCappedPoints(prof, addPts) {
         createdAt: nowIso
       }
 
-      const profFields = { ...curProf, isPro, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { isPro, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({
           writes: [
-            { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`, fields: { uid: toFsValue(user.uid), lastAttemptMs: toFsValue(now) } } },
+            { currentDocument: rlRaw?.updateTime ? { updateTime: rlRaw.updateTime } : { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`, fields: { uid: toFsValue(user.uid), lastAttemptMs: toFsValue(now) } } },
             { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}/comments/${commentId}`, fields: Object.fromEntries(Object.entries(cFields).map(([k, v]) => [k, toFsValue(v)])) } },
-            { currentDocument: { updateTime: postDoc.updateTime }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries({ ...post, commentsCount: (Number(post.commentsCount) || 0) + 1, updatedAt: nowIso }).map(([k, v]) => [k, toFsValue(v)])) } },
-            { update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`, fields: Object.fromEntries(Object.entries(profFields).map(([k, v]) => [k, toFsValue(v)])) } }
+            partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, { commentsCount: (Number(post.commentsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
+            ownProfileWrite(profFields)
           ]
         })
       })
@@ -482,8 +507,7 @@ function calcDailyCappedPoints(prof, addPts) {
 
     if (action === 'vote') {
       const { targetType, postId, commentId, vote } = req.body || {}
-      if (!postId || (targetType !== 'post' && targetType !== 'comment')) return res.status(400).json({ error: 'بيانات التصويت ناقصة' })
-      const targetPath = targetType === 'post' ? `communityPosts/${postId}` : `communityPosts/${postId}/comments/${commentId}`
+      const targetPath = targetPathOf(targetType, postId, commentId)
       const targetRes = await fetch(`${base}/${targetPath}`, { headers: fsHeaders })
       if (!targetRes.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
       const targetDoc = await targetRes.json()
@@ -492,25 +516,27 @@ function calcDailyCappedPoints(prof, addPts) {
 
       const voteId = `${targetType}_${commentId || postId}_${user.uid}`
       const voteRes = await fetch(`${base}/communityVotes/${encodeURIComponent(voteId)}`, { headers: fsHeaders })
-      const prevVoteDoc = voteRes.ok ? fromFsDoc(await voteRes.json()) : null
+      const voteRaw = voteRes.ok ? await voteRes.json() : null
+      const prevVoteDoc = voteRaw ? fromFsDoc(voteRaw) : null
       const evalVote = computeNextVoteState(prevVoteDoc?.vote || 0, vote)
 
       const nextLikes = Math.max(0, (Number(target.likesCount) || 0) + evalVote.likeDelta)
       const nextDislikes = Math.max(0, (Number(target.dislikesCount) || 0) + evalVote.dislikeDelta)
 
       const writes = [
-        { update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityVotes/${voteId}`, fields: { uid: toFsValue(user.uid), targetId: toFsValue(commentId || postId), vote: toFsValue(evalVote.nextVote), updatedAt: toFsValue(nowIso) } } },
-        { currentDocument: { updateTime: targetDoc.updateTime }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/${targetPath}`, fields: Object.fromEntries(Object.entries({ ...target, likesCount: nextLikes, dislikesCount: nextDislikes }).map(([k, v]) => [k, toFsValue(v)])) } }
+        { currentDocument: voteRaw?.updateTime ? { updateTime: voteRaw.updateTime } : { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityVotes/${voteId}`, fields: toFsDoc({ uid: user.uid, targetId: commentId || postId, vote: evalVote.nextVote, updatedAt: nowIso }) } },
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/${targetPath}`, { likesCount: nextLikes, dislikesCount: nextDislikes }, { updateTime: targetDoc.updateTime })
       ]
 
-      if (target.uid && evalVote.authorPointsDelta !== 0) {
+      if (target.uid && isSafeId(target.uid) && evalVote.authorPointsDelta !== 0) {
         const aRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(target.uid)}`, { headers: fsHeaders })
         if (aRes.ok) {
-          const aProf = fromFsDoc(await aRes.json())
+          const aRaw = await aRes.json()
+          const aProf = fromFsDoc(aRaw)
           const nextPts = Math.max(0, (Number(aProf.points) || 0) + evalVote.authorPointsDelta)
           const nextLikesRec = Math.max(0, (Number(aProf.likesReceived) || 0) + evalVote.likeDelta)
           const nextBadges = computeEarnedBadges({ ...aProf, points: nextPts, likesReceived: nextLikesRec })
-          writes.push({ update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${target.uid}`, fields: Object.fromEntries(Object.entries({ ...aProf, points: nextPts, likesReceived: nextLikesRec, badges: nextBadges }).map(([k, v]) => [k, toFsValue(v)])) } })
+          writes.push(partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${target.uid}`, { points: nextPts, likesReceived: nextLikesRec, badges: nextBadges }, { updateTime: aRaw.updateTime }))
         }
       }
 
@@ -521,33 +547,56 @@ function calcDailyCappedPoints(prof, addPts) {
 
     if (action === 'best_answer') {
       const { postId, commentId } = req.body || {}
-      const postRes = await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}`, { headers: fsHeaders })
+      const postPath = targetPathOf('post', postId)
+      const commentPath = targetPathOf('comment', postId, commentId)
+      const postRes = await fetch(`${base}/${postPath}`, { headers: fsHeaders })
       if (!postRes.ok) return res.status(404).json({ error: 'المشاركة غير موجودة' })
       const postDoc = await postRes.json()
       const post = fromFsDoc(postDoc)
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user.email)
+      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
       if (post.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'صاحب السؤال فقط يحدد أفضل إجابة' })
 
-      const cRes = await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(commentId)}`, { headers: fsHeaders })
+      const cRes = await fetch(`${base}/${commentPath}`, { headers: fsHeaders })
       if (!cRes.ok) return res.status(404).json({ error: 'التعليق غير موجود' })
       const cDoc = await cRes.json()
       const comment = fromFsDoc(cDoc)
       if (post.acceptedCommentId === commentId) return res.status(200).json({ ok: true, acceptedCommentId: commentId })
 
+      const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
       const writes = [
-        { currentDocument: { updateTime: postDoc.updateTime }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries({ ...post, acceptedCommentId: commentId, updatedAt: nowIso }).map(([k, v]) => [k, toFsValue(v)])) } },
-        { currentDocument: { updateTime: cDoc.updateTime }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}/comments/${commentId}`, fields: Object.fromEntries(Object.entries({ ...comment, isAccepted: true }).map(([k, v]) => [k, toFsValue(v)])) } }
+        partialUpdateWrite(docName(postPath), { acceptedCommentId: commentId, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
+        partialUpdateWrite(docName(commentPath), { isAccepted: true }, { updateTime: cDoc.updateTime })
       ]
-
-      if (comment.uid && comment.uid !== post.uid) {
-        const aRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(comment.uid)}`, { headers: fsHeaders })
-        if (aRes.ok) {
-          const aProf = fromFsDoc(await aRes.json())
-          const nextPts = (Number(aProf.points) || 0) + POINTS.bestAnswer
-          const nextBest = (Number(aProf.bestAnswersCount) || 0) + 1
-          const nextBadges = computeEarnedBadges({ ...aProf, points: nextPts, bestAnswersCount: nextBest })
-          writes.push({ update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${comment.uid}`, fields: Object.fromEntries(Object.entries({ ...aProf, points: nextPts, bestAnswersCount: nextBest, badges: nextBadges }).map(([k, v]) => [k, toFsValue(v)])) } })
+      // Points are tracked per author: switching the accepted answer moves the bonus instead of
+      // granting it again (prevents farming by toggling between two comments).
+      const pointDeltas = new Map()
+      const addDelta = (uid, pts, cnt) => {
+        if (!uid || uid === post.uid || !isSafeId(uid)) return
+        const cur = pointDeltas.get(uid) || { pts: 0, cnt: 0 }
+        pointDeltas.set(uid, { pts: cur.pts + pts, cnt: cur.cnt + cnt })
+      }
+      if (post.acceptedCommentId && isSafeId(post.acceptedCommentId)) {
+        const prevPath = targetPathOf('comment', postId, post.acceptedCommentId)
+        const pRes = await fetch(`${base}/${prevPath}`, { headers: fsHeaders })
+        if (pRes.ok) {
+          const pDoc = await pRes.json()
+          const prev = fromFsDoc(pDoc)
+          writes.push(partialUpdateWrite(docName(prevPath), { isAccepted: false }, { updateTime: pDoc.updateTime }))
+          addDelta(prev.uid, -POINTS.bestAnswer, -1)
         }
+      }
+      addDelta(comment.uid, POINTS.bestAnswer, 1)
+
+      for (const [uid, d] of pointDeltas) {
+        if (!d.pts && !d.cnt) continue
+        const aRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}`, { headers: fsHeaders })
+        if (!aRes.ok) continue
+        const aRaw = await aRes.json()
+        const aProf = fromFsDoc(aRaw)
+        const nextPts = Math.max(0, (Number(aProf.points) || 0) + d.pts)
+        const nextBest = Math.max(0, (Number(aProf.bestAnswersCount) || 0) + d.cnt)
+        const nextBadges = computeEarnedBadges({ ...aProf, points: nextPts, bestAnswersCount: nextBest })
+        writes.push(partialUpdateWrite(docName(`communityProfiles/${uid}`), { points: nextPts, bestAnswersCount: nextBest, badges: nextBadges }, { updateTime: aRaw.updateTime }))
       }
 
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
@@ -557,149 +606,155 @@ function calcDailyCappedPoints(prof, addPts) {
 
     if (action === 'delete_item') {
       const { targetType, postId, commentId } = req.body || {}
-      const targetPath = targetType === 'post' ? `communityPosts/${postId}` : `communityPosts/${postId}/comments/${commentId}`
+      const targetPath = targetPathOf(targetType, postId, commentId)
       const tRes = await fetch(`${base}/${targetPath}`, { headers: fsHeaders })
       if (!tRes.ok) return res.status(404).json({ error: 'غير موجود' })
       const target = fromFsDoc(await tRes.json())
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user.email)
+      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
       if (target.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'غير مسموح بالحذف' })
 
       const isUserSelfDelete = target.uid === user.uid
       const delStatus = isUserSelfDelete ? 'deleted_by_user' : 'deleted'
-      await fetch(`${base}/${targetPath}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { status: toFsValue(delStatus), deletedByUser: toFsValue(isUserSelfDelete), updatedAt: toFsValue(nowIso) } })
-      })
+      const r = await patchFields(base, targetPath, { status: delStatus, deletedByUser: isUserSelfDelete, updatedAt: nowIso }, fsHeaders)
+      if (!r.ok) return res.status(409).json({ error: 'تعذر الحذف' })
       return res.status(200).json({ ok: true })
     }
 
     if (action === 'report') {
-      fetch(`${base}/userReports`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { reporterUid: toFsValue(user.uid), postId: toFsValue(String(req.body?.postId||'')), commentId: toFsValue(String(req.body?.commentId||'')), reason: toFsValue(String(req.body?.reason||'مخالفة')), status: toFsValue('open'), createdAt: toFsValue(nowIso) } }) }).catch(() => {})
       const { targetType, postId, commentId, reason, note = '' } = req.body || {}
       if (!ALLOWED_REPORT_REASONS.has(reason)) return res.status(400).json({ error: 'سبب البلاغ غير صالح' })
-      const targetPath = targetType === 'post' ? `communityPosts/${postId}` : `communityPosts/${postId}/comments/${commentId}`
+      const targetPath = targetPathOf(targetType, postId, commentId)
       const tRes = await fetch(`${base}/${targetPath}`, { headers: fsHeaders })
       if (!tRes.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
       const tDoc = await tRes.json()
       const target = fromFsDoc(tDoc)
+      if (target.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك الإبلاغ عن محتواك' })
 
+      // Only established accounts move the auto-hide counter; every report is still stored for staff.
+      const counted = isTrustedReporter(curProf, now)
       const repId = `rep_${targetType}_${commentId || postId}_${user.uid}`
-      const nextCount = (Number(target.reportCount) || 0) + 1
-      const nextStatus = nextCount >= 3 ? 'hold' : (target.status || 'active')
+      const nextCount = (Number(target.reportCount) || 0) + (counted ? 1 : 0)
+      const nextStatus = counted && nextCount >= 3 && (target.status || 'active') === 'active' ? 'hold' : (target.status || 'active')
 
-      const r = await fetch(`${base}:commit`, {
-        method: 'POST',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          writes: [
-            {
-              currentDocument: { exists: false },
-              update: {
-                name: `projects/${sa.project_id}/databases/(default)/documents/communityReports/${repId}`,
-                fields: {
-                  targetType: toFsValue(targetType),
-                  postId: toFsValue(postId),
-                  commentId: toFsValue(commentId || ''),
-                  targetAuthorUid: toFsValue(target.uid || ''),
-                  preview: toFsValue(String(target.title || target.body || '').slice(0, 120)),
-                  reason: toFsValue(reason),
-                  note: toFsValue(String(note || '').slice(0, 300)),
-                  reporterUid: toFsValue(user.uid),
-                  status: toFsValue('open'),
-                  ts: toFsValue(nowIso)
-                }
-              }
-            },
-            {
-              currentDocument: { updateTime: tDoc.updateTime },
-              update: {
-                name: `projects/${sa.project_id}/databases/(default)/documents/${targetPath}`,
-                fields: Object.fromEntries(Object.entries({ ...target, reportCount: nextCount, status: nextStatus }).map(([k, v]) => [k, toFsValue(v)]))
-              }
-            }
-          ]
-        })
+      const writes = [
+        {
+          currentDocument: { exists: false },
+          update: {
+            name: `projects/${sa.project_id}/databases/(default)/documents/communityReports/${repId}`,
+            fields: toFsDoc({
+              targetType,
+              postId,
+              commentId: commentId || '',
+              targetAuthorUid: target.uid || '',
+              preview: String(target.title || target.body || '').slice(0, 120),
+              reason,
+              note: String(note || '').slice(0, 300),
+              reporterUid: user.uid,
+              counted,
+              status: 'open',
+              ts: nowIso
+            })
+          }
+        }
+      ]
+      // Mirror kept for the admin "user reports" list (written only after validation).
+      writes.push({
+        currentDocument: { exists: false },
+        update: {
+          name: `projects/${sa.project_id}/databases/(default)/documents/userReports/${repId}`,
+          fields: toFsDoc({ reporterUid: user.uid, postId, commentId: commentId || '', reason, status: 'open', createdAt: nowIso })
+        }
       })
+      if (counted) {
+        writes.push(partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/${targetPath}`, { reportCount: nextCount, status: nextStatus }, { updateTime: tDoc.updateTime }))
+      }
+      const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'أبلغت عن هذا المحتوى من قبل' })
       return res.status(200).json({ ok: true, autoHidden: nextStatus === 'hold' || nextStatus === 'hidden' })
     }
 
-    // Staff / Admin full control actions
-    const staff = await requireStaff(req)
+    // Staff / Admin actions. The community admin tab is shown to staff with the "tickets"
+    // permission, so moderation uses it; granting Pro needs "settings".
+    const staffPerm = action === 'admin_grant_pro' ? 'settings' : ['tickets', 'settings']
+    const staff = await requireStaff(req, staffPerm)
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
 
     if (action === 'admin_edit') {
       const { targetType, postId, commentId, title, body } = req.body || {}
-      const targetPath = targetType === 'post' ? `communityPosts/${postId}` : `communityPosts/${postId}/comments/${commentId}`
-      const fields = { updatedAt: toFsValue(nowIso), editedByAdmin: toFsValue(staff.email) }
-      if (targetType === 'post' && title !== undefined) fields.title = toFsValue(String(title).trim().slice(0, 120))
-      if (body !== undefined) fields.body = toFsValue(String(body).trim().slice(0, 1500))
-      await fetch(`${base}/${targetPath}`, { method: 'PATCH', headers: fsHeaders, body: JSON.stringify({ fields }) })
+      const targetPath = targetPathOf(targetType, postId, commentId)
+      const fields = { updatedAt: nowIso, editedByAdmin: staff.email }
+      if (targetType === 'post' && title !== undefined) fields.title = String(title).trim().slice(0, 120)
+      if (body !== undefined) fields.body = String(body).trim().slice(0, 1500)
+      const r = await patchFields(base, targetPath, fields, fsHeaders)
+      if (!r.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
       return res.status(200).json({ ok: true })
     }
 
     if (action === 'admin_pin_lock') {
       const { postId, pinned, locked } = req.body || {}
-      const fields = { updatedAt: toFsValue(nowIso) }
-      if (typeof pinned === 'boolean') fields.pinned = toFsValue(pinned)
-      if (typeof locked === 'boolean') fields.locked = toFsValue(locked)
-      await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}`, { method: 'PATCH', headers: fsHeaders, body: JSON.stringify({ fields }) })
+      const fields = { updatedAt: nowIso }
+      if (typeof pinned === 'boolean') fields.pinned = pinned
+      if (typeof locked === 'boolean') fields.locked = locked
+      const r = await patchFields(base, targetPathOf('post', postId), fields, fsHeaders)
+      if (!r.ok) return res.status(404).json({ error: 'المشاركة غير موجودة' })
       return res.status(200).json({ ok: true })
     }
 
     if (action === 'admin_update_moderation') {
       const { blockedWords = [], whitelistWords = [], reservedUsernames = DEFAULT_RESERVED_USERNAMES } = req.body || {}
-      const cleanBlocked = [...new Set((blockedWords || []).map(w => String(w).trim()).filter(Boolean))].slice(0, 500)
-      const cleanWhitelist = [...new Set((whitelistWords || []).map(w => String(w).trim()).filter(Boolean))].slice(0, 300)
-      const cleanReserved = [...new Set((reservedUsernames || []).map(w => normalizeUsername(w)).filter(Boolean))].slice(0, 200)
-      await fetch(`${base}/settings/moderation`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            blockedWords: toFsValue(cleanBlocked),
-            whitelistWords: toFsValue(cleanWhitelist),
-            reservedUsernames: toFsValue(cleanReserved),
-            updatedBy: toFsValue(staff.email),
-            updatedAt: toFsValue(nowIso)
-          }
-        })
-      })
+      const list = v => (Array.isArray(v) ? v : [])
+      const cleanBlocked = [...new Set(list(blockedWords).map(w => String(w).trim()).filter(Boolean))].slice(0, 500)
+      const cleanWhitelist = [...new Set(list(whitelistWords).map(w => String(w).trim()).filter(Boolean))].slice(0, 300)
+      const cleanReserved = [...new Set(list(reservedUsernames).map(w => normalizeUsername(w)).filter(Boolean))].slice(0, 200)
+      // Partial update: other moderation settings (e.g. customTags) are preserved.
+      await patchFields(base, 'settings/moderation', {
+        blockedWords: cleanBlocked,
+        whitelistWords: cleanWhitelist,
+        reservedUsernames: cleanReserved,
+        updatedBy: staff.email,
+        updatedAt: nowIso
+      }, fsHeaders, { mustExist: false })
       return res.status(200).json({ ok: true, blockedWords: cleanBlocked, whitelistWords: cleanWhitelist, reservedUsernames: cleanReserved })
     }
 
     if (action === 'admin_update_user') {
       const { targetUid, displayName, username, avatarId, frameId, emoteId, points, manualBadges, customTag, nameColor } = req.body || {}
-      if (!targetUid) return res.status(400).json({ error: 'targetUid مطلوب' })
+      if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       const pRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
       const cur = pRes.ok ? fromFsDoc(await pRes.json()) : { uid: targetUid, points: 0, badges: [] }
 
       const nextUsername = username !== undefined ? normalizeUsername(username) : (cur.username || '')
       const nextName = displayName !== undefined ? String(displayName).trim().slice(0, 40) : (cur.displayName || 'مستخدم')
-      const nextAv = avatarId !== undefined ? String(avatarId).trim() : (cur.avatarId || 'av_1')
-      const nextPts = points !== undefined ? Math.max(0, Number(points) || 0) : (Number(cur.points) || 0)
-      const nextManual = Array.isArray(manualBadges) ? manualBadges : (cur.manualBadges || [])
-      const nextTag = customTag !== undefined ? customTag : (cur.customTag || null)
-      const nextColor = nameColor !== undefined ? String(nameColor).trim() : (cur.nameColor || '')
+      const nextAv = avatarId !== undefined ? String(avatarId).trim().slice(0, 40) : (cur.avatarId || 'av_1')
+      const nextFrame = frameId !== undefined ? String(frameId).trim().slice(0, 40) : (cur.frameId || 'default')
+      const nextEmote = emoteId !== undefined ? String(emoteId).trim().slice(0, 40) : (cur.emoteId || 'none')
+      const nextPts = points !== undefined ? Math.max(0, Math.min(1e7, Number(points) || 0)) : (Number(cur.points) || 0)
+      const nextManual = Array.isArray(manualBadges) ? manualBadges.map(b => String(b).slice(0, 40)).slice(0, 30) : (cur.manualBadges || [])
+      const cleanTag = customTag && typeof customTag === 'object'
+        ? { label: String(customTag.label || '').slice(0, 30), bg: /^#[0-9a-fA-F]{6}$/.test(customTag.bg) ? customTag.bg : '#123F46', text: /^#[0-9a-fA-F]{6}$/.test(customTag.text) ? customTag.text : '#FFFFFF' }
+        : null
+      const nextTag = customTag !== undefined ? cleanTag : (cur.customTag || null)
+      const nextColor = nameColor !== undefined ? (/^#[0-9a-fA-F]{6}$/.test(String(nameColor).trim()) ? String(nameColor).trim() : '') : (cur.nameColor || '')
       const nextBadges = computeEarnedBadges({ ...cur, points: nextPts, manualBadges: nextManual })
 
       const writes = []
       if (nextUsername && nextUsername !== cur.username) {
-        if (cur.username) writes.push({ delete: `projects/${sa.project_id}/databases/(default)/documents/usernames/${cur.username}` })
-        writes.push({
-          update: {
-            name: `projects/${sa.project_id}/databases/(default)/documents/usernames/${nextUsername}`,
-            fields: { uid: toFsValue(targetUid), updatedAt: toFsValue(nowIso), assignedBy: toFsValue(staff.email) }
-          }
-        })
+        const uRes = await fetch(`${base}/usernames/${encodeURIComponent(nextUsername)}`, { headers: fsHeaders })
+        if (uRes.ok) {
+          const uDoc = fromFsDoc(await uRes.json())
+          if (uDoc.uid && uDoc.uid !== targetUid) return res.status(409).json({ error: `اسم المستخدم @${nextUsername} مستخدم بالفعل` })
+        }
+        if (cur.username) writes.push({ delete: docName(`usernames/${cur.username}`) })
+        writes.push({ update: { name: docName(`usernames/${nextUsername}`), fields: toFsDoc({ uid: targetUid, updatedAt: nowIso, assignedBy: staff.email }) } })
       }
-      const updated = {
-        ...cur,
+      const changes = {
         uid: targetUid,
         displayName: nextName,
         username: nextUsername,
         avatarId: nextAv,
+        frameId: nextFrame,
+        emoteId: nextEmote,
         points: nextPts,
         manualBadges: nextManual,
         badges: nextBadges,
@@ -707,13 +762,9 @@ function calcDailyCappedPoints(prof, addPts) {
         nameColor: nextColor,
         updatedAt: nowIso
       }
-      writes.push({
-        update: {
-          name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${targetUid}`,
-          fields: Object.fromEntries(Object.entries(updated).map(([k, v]) => [k, toFsValue(v)]))
-        }
-      })
-      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
+      writes.push(partialUpdateWrite(docName(`communityProfiles/${targetUid}`), changes))
+      const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
+      if (!r.ok) return res.status(409).json({ error: 'تعذر حفظ بيانات العضو' })
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, {
         authorName: nextName,
         authorUsername: nextUsername,
@@ -721,124 +772,123 @@ function calcDailyCappedPoints(prof, addPts) {
         authorNameColor: nextColor,
         authorCustomTag: nextTag
       })
-      return res.status(200).json({ ok: true, profile: updated })
+      return res.status(200).json({ ok: true, profile: { ...cur, ...changes } })
     }
 
     if (action === 'admin_grant_pro') {
       const { targetUid, days = 30 } = req.body || {}
-      if (!targetUid) return res.status(400).json({ error: 'targetUid مطلوب' })
-      const expIso = new Date(now + Math.max(1, Number(days) || 30) * 86400000).toISOString()
-      await fetch(`${base}:commit`, {
+      if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
+      const d = Math.max(1, Math.min(365, Math.floor(Number(days) || 30)))
+      const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
+      const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
+      const curExp = Date.parse(cur.expiresAt || '')
+      const baseTime = Number.isFinite(curExp) && curExp > now ? curExp : now
+      const expIso = new Date(baseTime + d * 86400000).toISOString()
+      const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({
           writes: [
-            {
-              update: {
-                name: `projects/${sa.project_id}/databases/(default)/documents/subscriptions/${targetUid}`,
-                fields: {
-                  uid: toFsValue(targetUid),
-                  tier: toFsValue('pro'),
-                  status: toFsValue('active'),
-                  packageName: toFsValue('Admin Grant'),
-                  expiresAt: toFsValue(expIso),
-                  grantedBy: toFsValue(staff.email),
-                  updatedAt: toFsValue(nowIso)
-                }
-              }
-            },
-            {
-              update: {
-                name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${targetUid}`,
-                fields: { isPro: toFsValue(true), updatedAt: toFsValue(nowIso) }
-              }
-            }
+            partialUpdateWrite(docName(`subscriptions/${targetUid}`), {
+              uid: targetUid,
+              tier: 'pro',
+              status: 'active',
+              packageName: 'Admin Grant',
+              startsAt: cur.startsAt || nowIso,
+              expiresAt: expIso,
+              grantedBy: staff.email,
+              updatedAt: nowIso
+            }),
+            // Only touch isPro on the profile (other profile fields are preserved).
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, updatedAt: nowIso })
           ]
         })
       })
+      if (!r.ok) return res.status(409).json({ error: 'تعذر منح الاشتراك' })
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: toFsDoc({ action: 'admin_grant_pro', uid: targetUid, by: staff.email, days: d, at: nowIso }) }) }).catch(() => {})
       return res.status(200).json({ ok: true, expiresAt: expIso })
     }
 
     if (action === 'admin_dm_user') {
       const { targetUid, targetEmail = '', targetName = '', body } = req.body || {}
       const cleanBody = String(body || '').trim().slice(0, 1000)
-      if (!targetUid || !cleanBody) return res.status(400).json({ error: 'targetUid والرسالة مطلوبان' })
+      if (!isSafeId(targetUid) || !cleanBody) return res.status(400).json({ error: 'targetUid والرسالة مطلوبان' })
       const ticketId = `dm_${now}_${targetUid.slice(0, 6)}`
-      await fetch(`${base}:commit`, {
+      const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({
-          writes: [
-            {
-              update: {
-                name: `projects/${sa.project_id}/databases/(default)/documents/tickets/${ticketId}`,
-                fields: {
-                  uid: toFsValue(targetUid),
-                  email: toFsValue(targetEmail),
-                  name: toFsValue(targetName),
-                  serviceId: toFsValue('admin_dm'),
-                  serviceName: toFsValue('رسالة من إدارة رفيق'),
-                  kind: toFsValue('رسالة من الإدارة'),
-                  text: toFsValue(cleanBody),
-                  reply: toFsValue(cleanBody),
-                  status: toFsValue('answered'),
-                  lastBy: toFsValue('staff'),
-                  lastReply: toFsValue(cleanBody),
-                  unreadUser: toFsValue(true),
-                  ts: toFsValue(nowIso),
-                  updatedAt: toFsValue(nowIso)
-                }
-              }
+          writes: [{
+            currentDocument: { exists: false },
+            update: {
+              name: docName(`tickets/${ticketId}`),
+              fields: toFsDoc({
+                uid: targetUid,
+                email: String(targetEmail).slice(0, 120),
+                name: String(targetName).slice(0, 80),
+                serviceId: 'admin_dm',
+                serviceName: 'رسالة من إدارة رفيق',
+                kind: 'رسالة من الإدارة',
+                text: cleanBody,
+                reply: cleanBody,
+                status: 'answered',
+                lastBy: 'staff',
+                lastReply: cleanBody,
+                unreadUser: true,
+                ts: nowIso,
+                updatedAt: nowIso,
+                sentBy: staff.email
+              })
             }
-          ]
+          }]
         })
       })
+      if (!r.ok) return res.status(409).json({ error: 'تعذر إرسال الرسالة' })
       return res.status(200).json({ ok: true, ticketId })
     }
 
     if (action === 'admin_moderate') {
       const { targetType, postId, commentId, status = 'active', reportId } = req.body || {}
       const nextStatus = ALLOWED_MOD_STATUSES.has(status) ? status : 'active'
-      const targetPath = targetType === 'post' ? `communityPosts/${postId}` : `communityPosts/${postId}/comments/${commentId}`
-      await fetch(`${base}/${targetPath}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { status: toFsValue(nextStatus), updatedAt: toFsValue(nowIso) } })
-      })
-      if (reportId) {
-        await fetch(`${base}/communityReports/${encodeURIComponent(reportId)}`, {
-          method: 'PATCH',
-          headers: fsHeaders,
-          body: JSON.stringify({ fields: { status: toFsValue('resolved'), resolvedBy: toFsValue(staff.email), resolvedAt: toFsValue(nowIso) } })
-        })
+      const targetPath = targetPathOf(targetType, postId, commentId)
+      // Only the status changes; title/body/author stay intact.
+      const r = await patchFields(base, targetPath, { status: nextStatus, updatedAt: nowIso, moderatedBy: staff.email }, fsHeaders)
+      if (!r.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
+      if (reportId && isSafeId(reportId)) {
+        await patchFields(base, `communityReports/${reportId}`, { status: 'resolved', resolvedBy: staff.email, resolvedAt: nowIso }, fsHeaders).catch(() => {})
       }
       return res.status(200).json({ ok: true })
     }
 
     if (action === 'admin_ban') {
       const { targetUid, mode = 'ban', reason = '' } = req.body || {}
-      if (!targetUid) return res.status(400).json({ error: 'targetUid مطلوب' })
-      const fields = {
-        banned: toFsValue(mode === 'ban'),
-        mutedUntil: toFsValue(
-          mode === 'mute_24h' ? new Date(now + 86400000).toISOString()
-            : mode === 'mute_7d' ? new Date(now + 7 * 86400000).toISOString()
-              : ''
-        ),
-        banReason: toFsValue(mode === 'unban' ? '' : String(reason || '').slice(0, 200)),
-        moderatedBy: toFsValue(staff.email),
-        updatedAt: toFsValue(nowIso)
-      }
-      await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, {
-        method: 'PATCH',
+      if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
+      if (!['ban', 'unban', 'mute_24h', 'mute_7d'].includes(mode)) return res.status(400).json({ error: 'نوع الإجراء غير صالح' })
+      const mutedUntil = mode === 'mute_24h' ? new Date(now + 86400000).toISOString()
+        : mode === 'mute_7d' ? new Date(now + 7 * 86400000).toISOString()
+          : ''
+      const r = await fetch(`${base}:commit`, {
+        method: 'POST',
         headers: fsHeaders,
-        body: JSON.stringify({ fields })
+        body: JSON.stringify({
+          writes: [
+            // Public profile keeps only the flags the app needs; the reason and moderator stay staff-only.
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { banned: mode === 'ban', mutedUntil, updatedAt: nowIso }),
+            {
+              update: {
+                name: docName(`communityModeration/${targetUid}`),
+                fields: toFsDoc({ uid: targetUid, mode, banReason: mode === 'unban' ? '' : String(reason || '').slice(0, 200), moderatedBy: staff.email, updatedAt: nowIso })
+              }
+            }
+          ]
+        })
       })
+      if (!r.ok) return res.status(409).json({ error: 'تعذر تنفيذ الإجراء' })
       return res.status(200).json({ ok: true })
     }
 
     return res.status(400).json({ error: 'Unknown action' })
   } catch (e) {
-    return res.status(500).json({ error: e.message || 'Server error' })
+    return serverError(res, e)
   }
 }

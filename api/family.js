@@ -1,4 +1,4 @@
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 
 const ROLE_LABELS = {
   husband: 'الزوج',
@@ -14,6 +14,7 @@ export function cleanInviteCode(code) {
 
 export const INVITE_WINDOW_MS = 15 * 60 * 1000
 export const INVITE_MAX_ATTEMPTS = 8
+export const MAX_FAMILY_MEMBERS = 12
 
 // Anti-guessing: at most INVITE_MAX_ATTEMPTS invite attempts per user per 15 minutes
 export function evaluateInviteAttemptLimit(record, nowMs = Date.now()) {
@@ -46,6 +47,7 @@ export default async function handler(req, res) {
 
   const user = await verifyUserToken(req)
   if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+  if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تنضم للأسرة', code: 'login_required' })
 
   const { action } = req.body || {}
   if (action !== 'accept_invite') return res.status(400).json({ error: 'Unknown action' })
@@ -97,6 +99,7 @@ export default async function handler(req, res) {
     const now = Date.now()
     const check = validateInviteRecord(inv, now)
     if (!check.ok) return res.status(check.status).json({ error: check.error })
+    if (!isSafeId(inv.familyId)) return res.status(400).json({ error: 'بيانات الدعوة غير مكتملة' })
 
     const famRes = await fetch(`${base}/families/${encodeURIComponent(inv.familyId)}`, { headers: fsHeaders })
     if (!famRes.ok) return res.status(404).json({ error: 'الأسرة المرتبطة بالدعوة غير موجودة' })
@@ -106,6 +109,10 @@ export default async function handler(req, res) {
     const currentMembers = Array.isArray(fam.memberUids) ? fam.memberUids : []
     if (currentMembers.includes(user.uid)) {
       return res.status(200).json({ ok: true, familyId: inv.familyId, alreadyMember: true })
+    }
+
+    if (currentMembers.length >= MAX_FAMILY_MEMBERS) {
+      return res.status(409).json({ error: 'الأسرة وصلت للحد الأقصى لعدد الأعضاء' })
     }
 
     const nowIso = new Date(now).toISOString()
@@ -123,30 +130,8 @@ export default async function handler(req, res) {
     const auditId = `join_${user.uid}_${now}`
     const commitBody = {
       writes: [
-        {
-          currentDocument: { updateTime: invDoc.updateTime },
-          update: {
-            name: `projects/${sa.project_id}/databases/(default)/documents/familyInvites/${code}`,
-            fields: {
-              ...Object.fromEntries(Object.entries(inv).map(([k, v]) => [k, toFsValue(v)])),
-              used: toFsValue(true),
-              usedBy: toFsValue(user.uid),
-              usedAt: toFsValue(nowIso)
-            }
-          }
-        },
-        {
-          currentDocument: { updateTime: famDoc.updateTime },
-          update: {
-            name: `projects/${sa.project_id}/databases/(default)/documents/families/${inv.familyId}`,
-            fields: {
-              ...Object.fromEntries(Object.entries(fam).map(([k, v]) => [k, toFsValue(v)])),
-              memberUids: toFsValue(nextMemberUids),
-              members: toFsValue(nextMembers),
-              updatedAt: toFsValue(nowIso)
-            }
-          }
-        },
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/familyInvites/${code}`, { used: true, usedBy: user.uid, usedAt: nowIso }, { updateTime: invDoc.updateTime }),
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/families/${inv.familyId}`, { memberUids: nextMemberUids, [`members.${user.uid}`]: nextMembers[user.uid], updatedAt: nowIso }, { updateTime: famDoc.updateTime }),
         {
           currentDocument: { exists: false },
           update: {
@@ -173,6 +158,6 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ ok: true, familyId: inv.familyId, role })
   } catch (e) {
-    return res.status(500).json({ error: e.message || 'Server error' })
+    return serverError(res, e)
   }
 }

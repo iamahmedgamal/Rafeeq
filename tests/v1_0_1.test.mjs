@@ -4,12 +4,16 @@ import { existsSync, readFileSync } from 'node:fs'
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 
 test('v1.0.1 firestore.rules calls only defined helper functions', () => {
-  const r = read('firestore.rules')
-  assert.ok(!r.includes('signedIn('))
-  assert.ok(!/[^.\w]uid\(\)/.test(r))
+  const r = read('firestore.rules').replace(/\/\/.*$/gm, '')
+  // every helper called in the rules must be defined in the rules (built-ins excluded)
+  const defined = new Set([...r.matchAll(/function\s+(\w+)\s*\(/g)].map(m => m[1]))
+  const builtins = new Set(['exists', 'get', 'getAfter', 'existsAfter', 'function', 'if', 'path', 'matches', 'size', 'keys', 'hasOnly', 'hasAll', 'hasAny', 'diff', 'affectedKeys', 'lower', 'value', 'string', 'int', 'float', 'list', 'map', 'timestamp', 'duration', 'math', 'in', 'is'])
+  const called = [...r.matchAll(/(?<![.\w])(\w+)\s*\(/g)].map(m => m[1]).filter(n => !builtins.has(n))
+  for (const n of called) assert.ok(defined.has(n), `rules call undefined function ${n}()`)
 })
 test('v1.0.1 community.js defines toFsDoc used by notifyMentions', () => {
-  assert.ok(read('api/community.js').includes('const toFsDoc'))
+  const src = read('api/community.js')
+  assert.ok(/import \{[^}]*\btoFsDoc\b[^}]*\} from '\.\/_firebaseAdmin\.js'/.test(src))
 })
 test('v1.0.1 promo.js audit logs use service-account headers and in-scope vars', () => {
   const p = read('api/promo.js')

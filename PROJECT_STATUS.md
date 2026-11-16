@@ -1,4 +1,7 @@
-# PROJECT_STATUS.md — Rafeeq V10
+# PROJECT_STATUS.md — Rafeeq v1.2.0 (Build 120)
+
+**Current:** security & data-integrity release — see `CHANGELOG.md` and `docs/DEPLOY_v1_2_0.md`.
+
 
 **Current Phase Completed:** All Phases (0 through 6) Implemented & Static/Unit-Tested  
 **Baseline:** `v9.0`  

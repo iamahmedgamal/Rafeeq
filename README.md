@@ -1,4 +1,4 @@
-# رفيق (Rafeeq) — V12.1.0 (Build 121)
+# رفيق (Rafeeq) — v1.2.0 (Build 120)
 
 تطبيق PWA + Android APK (عبر Capacitor 6) مجاني وغير رسمي لتسهيل الخدمات الحكومية، المواصلات، متابعة الأسرة، العبادات، والخزنة المحلية في مصر — بدعم كامل للغة العربية (RTL) والإنجليزية (LTR) والوضع الليلي والنهاري.
 
@@ -24,10 +24,14 @@ npm run dev
 npm run build
 ```
 
-تشغيل الاختبارات:
+تشغيل الفحص والاختبارات:
 ```bash
-npm test
+npm run lint
+npm test              # اختبارات الوحدة واختبارات أمان الخادم
+npm run test:rules    # اختبارات قواعد Firestore على المحاكي (تحتاج Java 11+)
 ```
+
+خطوات النشر لهذا الإصدار في `docs/DEPLOY_v1_2_0.md`.
 
 ## النشر والأمان (Firebase & Vercel)
 - **Vercel Serverless Endpoints (`api/`)**:
@@ -35,6 +39,7 @@ npm test
   - `POST /api/transit`: تصويت وبلاغات خطوط المواصلات المجتمعية بشكل ذري مع منع التكرار وحدود الطلبات.
   - `POST /api/promo`: تفعيل أكواد الخصم واشتراكات Pro بحدود طلبات دائمة في Firestore (`rateLimits/promo_${uid}`).
   - `GET /api/radar`: رادار التغييرات الحكومية باستخدام سجل المصادر الموثوقة (`VERIFIED_SOURCES`) والتحقق من النطاق.
+  - `POST /api/account`: حذف الحساب بالكامل (حساب الدخول وكل البيانات السحابية المرتبطة).
   - `POST /api/notify`, `GET /api/health`, `GET /api/ip`.
 - **متغيرات البيئة**: راجع `.env.example` (لا تضع أي مفاتيح سرية أو ملفات `service_account` داخل الكود أو المستودع).
 - **Firestore Rules**: انسخ محتوى `firestore.rules` إلى Firebase Console > Firestore Database > Rules واضغط Publish.

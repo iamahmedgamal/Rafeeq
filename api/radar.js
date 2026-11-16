@@ -107,6 +107,12 @@ const dec = s =>
     .replace(/&gt;/g, '>')
     .trim()
 
+// Google News items link to news.google.com redirect pages; the publisher's real site is in <source url="…">.
+export function pickSourceUrl(x) {
+  const m = String(x || '').match(/<source[^>]*\burl="([^"]+)"/i)
+  return m ? dec(m[1]) : ''
+}
+
 const pick = (x, tag) => {
   const m = x.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))
   return m ? dec(m[1]) : ''
@@ -153,7 +159,9 @@ export function classifyRadarSource(link = '') {
 }
 
 export default async function handler(req, res) {
-  const isCron = req.query?.cron === '1' && req.headers['x-vercel-cron']
+  // Scheduled calls must present the shared secret (Vercel sends "Authorization: Bearer $CRON_SECRET").
+  // A client-supplied header such as x-vercel-cron is NOT proof of a cron call.
+  const isCron = !!process.env.CRON_SECRET && req.headers.authorization === `Bearer ${process.env.CRON_SECRET}`
   if (!isCron) {
     const a = await requireStaff(req, 'services')
     if (!a.ok) return res.status(a.status).json({ error: a.error })
@@ -181,7 +189,7 @@ export default async function handler(req, res) {
         for (const s of (Array.isArray(list) ? list : [])) {
           const title = dec(s?.title?.rendered || '')
           if (!title) continue
-          items.push({ mode: 'schools', cat: 'schools', catAr: 'دليل المدارس', source: 'EgyptSchools', isVerifiedSource: true, title, link: s.link || 'https://egyptschools.info', pubDate: s.date || '' })
+          items.push({ mode: 'schools', cat: 'schools', catAr: 'دليل المدارس', source: 'EgyptSchools', isVerifiedSource: false, sourceType: 'third_party', workflowStage: 'needs_verification', verificationStatus: 'needs_manual_review', title, link: s.link || 'https://egyptschools.info', pubDate: s.date || '' })
         }
       }
     } catch {}
@@ -210,7 +218,8 @@ export default async function handler(req, res) {
             const pubDate = pick(x, 'pubDate')
             if (!title || seen.has(title)) return
             seen.add(title)
-            const cls = classifyRadarSource(link)
+            const sourceUrl = pickSourceUrl(x)
+            const cls = classifyRadarSource(sourceUrl || link)
             items.push({
               mode,
               ageGroup: t.ageGroup || '',
@@ -220,6 +229,7 @@ export default async function handler(req, res) {
               ...cls,
               title,
               link,
+              sourceUrl,
               pubDate
             })
           })

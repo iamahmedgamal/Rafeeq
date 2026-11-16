@@ -1,5 +1,5 @@
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 
 export const RATE_WINDOW_MS = 15000
 export const HOURLY_WINDOW_MS = 3600000
@@ -53,13 +53,16 @@ export default async function handler(req, res) {
     if (action === 'redeem') {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+      // Anonymous sessions are unlimited and free, so they would bypass the per-account attempt limit.
+      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول عشان تفعّل الكود', code: 'login_required' })
       const now = Date.now()
       const nowIso = new Date(now).toISOString()
 
       // Persistent Firestore-backed rate limiting across serverless instances
       const rlId = `promo_${user.uid}`
       const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
-      const rlRecord = rlRes.ok ? fromFsDoc(await rlRes.json()) : null
+      const rlRaw = rlRes.ok ? await rlRes.json() : null
+      const rlRecord = rlRaw ? fromFsDoc(rlRaw) : null
       const rlEval = evaluatePromoRateLimit(rlRecord, now)
       if (!rlEval.allowed) {
         return res.status(429).json({
@@ -70,19 +73,21 @@ export default async function handler(req, res) {
         })
       }
 
-      await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, {
-        method: 'PATCH',
+      // Atomic: two parallel requests cannot both pass the same window (precondition on the read version).
+      const rlCommit = await fetch(`${base}:commit`, {
+        method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({
-          fields: {
-            uid: toFsValue(user.uid),
-            windowStart: toFsValue(rlEval.nextWindowStart),
-            count: toFsValue(rlEval.nextCount),
-            lastAttemptMs: toFsValue(now),
-            updatedAt: toFsValue(nowIso)
-          }
+          writes: [{
+            currentDocument: rlRaw?.updateTime ? { updateTime: rlRaw.updateTime } : { exists: false },
+            update: {
+              name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`,
+              fields: toFsDoc({ uid: user.uid, windowStart: rlEval.nextWindowStart, count: rlEval.nextCount, lastAttemptMs: now, updatedAt: nowIso })
+            }
+          }]
         })
       })
+      if (!rlCommit.ok) return res.status(429).json({ error: 'محاولات متزامنة سريعة، انتظر لحظة وجرّب تاني' })
 
       const code = cleanCode(req.body.code)
       if (code.length < 4 || code.length > 32) return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
@@ -110,16 +115,7 @@ export default async function handler(req, res) {
 
       const commitBody = {
         writes: [
-          {
-            currentDocument: { updateTime: promoDoc.updateTime },
-            update: {
-              name: `projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`,
-              fields: {
-                ...Object.fromEntries(Object.entries(promo).map(([k, v]) => [k, toFsValue(v)])),
-                usedCount: toFsValue((promo.usedCount || 0) + 1)
-              }
-            }
-          },
+          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`, { usedCount: (promo.usedCount || 0) + 1 }, { updateTime: promoDoc.updateTime }),
           {
             currentDocument: { exists: false },
             update: {
@@ -165,6 +161,10 @@ export default async function handler(req, res) {
 
     if (action === 'admin_create') {
       const { codes = [], packageName = 'Rafeeq Pro', durationDays = 30, maxUses = 1, startsAt = '', expiresAt = '' } = req.body
+      if (!Array.isArray(codes)) return res.status(400).json({ error: 'قائمة الأكواد غير صالحة' })
+      const days = Math.max(1, Math.min(365, Math.floor(Number(durationDays) || 30)))
+      const uses = Math.max(1, Math.min(10000, Math.floor(Number(maxUses) || 1)))
+      const validIso = s => (s && Number.isFinite(Date.parse(s)) ? new Date(s).toISOString() : '')
       const cleanList = codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32).slice(0, 50)
       if (!cleanList.length) return res.status(400).json({ error: 'لا توجد أكواد صالحة' })
       const nowIso = new Date().toISOString()
@@ -174,15 +174,15 @@ export default async function handler(req, res) {
           name: `projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`,
           fields: {
             code: toFsValue(code),
-            packageName: toFsValue(packageName),
-            durationDays: toFsValue(Number(durationDays) || 30),
-            maxUses: toFsValue(Number(maxUses) || 1),
+            packageName: toFsValue(String(packageName || 'Rafeeq Pro').slice(0, 60)),
+            durationDays: toFsValue(days),
+            maxUses: toFsValue(uses),
             usedCount: toFsValue(0),
             active: toFsValue(true),
             paused: toFsValue(false),
             revoked: toFsValue(false),
-            startsAt: toFsValue(startsAt || nowIso),
-            expiresAt: toFsValue(expiresAt || ''),
+            startsAt: toFsValue(validIso(startsAt) || nowIso),
+            expiresAt: toFsValue(validIso(expiresAt)),
             createdBy: toFsValue(staff.email),
             createdAt: toFsValue(nowIso)
           }
@@ -197,7 +197,7 @@ export default async function handler(req, res) {
     if (action === 'admin_extend') {
       const { uid, addDays = 30 } = req.body
       const daysNum = Number(addDays)
-      if (!uid) return res.status(400).json({ error: 'uid مطلوب' })
+      if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
       if (!Number.isInteger(daysNum) || daysNum < 1 || daysNum > 365) return res.status(400).json({ error: 'عدد الأيام يجب أن يكون بين 1 و 365' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
       const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
@@ -240,6 +240,6 @@ export default async function handler(req, res) {
 
     return res.status(400).json({ error: 'Unknown action' })
   } catch (e) {
-    return res.status(500).json({ error: e.message || 'Server error' })
+    return serverError(res, e)
   }
 }

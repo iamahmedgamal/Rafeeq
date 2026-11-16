@@ -181,6 +181,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ ok: true, count: items.length, syncedAt: nowIso })
   } catch (e) {
-    return res.status(500).json({ error: e.message || 'Sync error' })
+    console.error('[sync-schools]', e)
+    return res.status(500).json({ error: 'Sync error' })
   }
 }

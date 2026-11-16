@@ -1,0 +1,103 @@
+// Firestore security-rules regression tests — run on the emulator:
+//   npm run test:rules
+import test from 'node:test'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing'
+import { doc, setDoc, getDoc, addDoc, collection, updateDoc } from 'firebase/firestore'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
+const env = await initializeTestEnvironment({
+  projectId: 'rafeeq-rules-test',
+  firestore: { rules: fs.readFileSync(path.join(ROOT, 'firestore.rules'), 'utf8'), host, port: Number(port) }
+})
+const anonCtx = uid => env.authenticatedContext(uid, { firebase: { sign_in_provider: 'anonymous' } }).firestore()
+const googleCtx = (uid, email = `${uid}@gmail.com`) => env.authenticatedContext(uid, { email, email_verified: true, firebase: { sign_in_provider: 'google.com' } }).firestore()
+const anon = anonCtx('anon1')
+const g1 = googleCtx('g1')
+const unauth = env.unauthenticatedContext().firestore()
+const future = new Date(Date.now() + 30 * 864e5).toISOString()
+const past = new Date(Date.now() - 864e5).toISOString()
+
+await env.withSecurityRulesDisabled(async c => {
+  const d = c.firestore()
+  await setDoc(doc(d, 'subscriptions', 'owner1'), { tier: 'pro', status: 'active', expiresAt: past })
+  await setDoc(doc(d, 'families', 'f1'), { ownerUid: 'owner1', memberUids: ['owner1', 'm2', 'm3'], members: {} })
+  await setDoc(doc(d, 'communityModeration', 'victim'), { banReason: 'internal' })
+  await setDoc(doc(d, 'familyInvites', 'ABC12345'), { familyId: 'f1', used: false, expiresAt: future })
+})
+
+const route = extra => ({ name: 'خط', description: '', origin: 'أ', destination: 'ب', stops: ['ج'], fare: '10', schedule: '', status: 'unconfirmed', version: 1, confirmCount: 0, reportCount: 0, history: [], createdBy: 'g1', createdAt: 1, updatedAt: 1, ...extra })
+const ticket = extra => ({ text: 'مشكلة', serviceId: 's1', serviceName: 'خدمة', uid: 'anon1', email: '', name: '', ip: '1.2.3.4', device: 'ua', status: 'open', lastBy: 'user', updatedAt: 1, ts: 1, ...extra })
+
+test('users: the app sync payload (version, build, IP) is accepted', async () => {
+  await assertSucceeds(setDoc(doc(anon, 'users', 'anon1'), { email: '', name: '', device: 'x', platform: 'android', appVersion: '1.2.0', appBuild: 120, lastIp: '1.2.3.4', firstSeen: 'x', lastSeen: 'x', push: false, standalone: false }, { merge: true }))
+})
+test('users: cannot store somebody else\'s email', async () => {
+  await assertFails(setDoc(doc(anon, 'users', 'anon1'), { email: 'iamahmedgamal.ag@gmail.com', name: 'Owner' }))
+})
+test('transitRoutes: anonymous session cannot create a route', async () => {
+  await assertFails(setDoc(doc(anon, 'transitRoutes', 'r1'), route({ createdBy: 'anon1' })))
+})
+test('transitRoutes: oversized / unknown fields rejected', async () => {
+  await assertFails(setDoc(doc(g1, 'transitRoutes', 'r2'), route({ name: 'x'.repeat(5000) })))
+  await assertFails(setDoc(doc(g1, 'transitRoutes', 'r3'), route({ junk: 1 })))
+})
+test('transitRoutes: a normal route from a Google account is accepted', async () => {
+  await assertSucceeds(setDoc(doc(g1, 'transitRoutes', 'r4'), route()))
+})
+test('tickets: injected staff fields rejected, normal ticket accepted', async () => {
+  await assertFails(addDoc(collection(anon, 'tickets'), ticket({ priority: 'urgent', reply: 'fake' })))
+  await assertSucceeds(addDoc(collection(anon, 'tickets'), ticket()))
+})
+test('events: oversized payload and foreign uid rejected', async () => {
+  await assertFails(addDoc(collection(anon, 'events'), { p: 'x'.repeat(5000), ts: 1, u: 'anon1' }))
+  await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'someone-else' }))
+  await assertSucceeds(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'anon1' }))
+})
+test('paymentRequests: extra fields rejected, real request accepted', async () => {
+  const base = { requestId: 'q1', uid: 'g1', email: 'g1@gmail.com', displayName: 'G', username: 'g', plan: 'شهري', days: 30, method: 'InstaPay', amount: '50 EGP', device: 'ua', status: 'pending', delivered: false, createdAt: 'x' }
+  await assertFails(setDoc(doc(g1, 'paymentRequests', 'q0'), { ...base, approved: true }))
+  await assertFails(setDoc(doc(anon, 'paymentRequests', 'q2'), { ...base, uid: 'anon1', email: '' }))
+  await assertSucceeds(setDoc(doc(g1, 'paymentRequests', 'q1'), base))
+})
+test('familyInvites: only signed-in (non-anonymous) users can look up a code', async () => {
+  await assertFails(getDoc(doc(anon, 'familyInvites', 'ABC12345')))
+  await assertSucceeds(getDoc(doc(g1, 'familyInvites', 'ABC12345')))
+})
+test('communityModeration: ban reasons are not public', async () => {
+  await assertFails(getDoc(doc(unauth, 'communityModeration', 'victim')))
+  await assertFails(getDoc(doc(g1, 'communityModeration', 'victim')))
+})
+test('medLogs: cannot log a dose as another caregiver', async () => {
+  const m2 = googleCtx('m2')
+  const dose = by => ({ childId: 'c', childName: 'x', medId: 'm', medName: 'y', prescribedDose: '5', actualDose: '5', administeredAt: 'now', administeredByUid: by, administeredByRole: 'r', notes: '' })
+  await assertFails(addDoc(collection(m2, 'families/f1/medLogs'), dose('owner1')))
+  await assertSucceeds(addDoc(collection(m2, 'families/f1/medLogs'), dose('m2')))
+})
+test('family audit: forged entries rejected', async () => {
+  const m2 = googleCtx('m2')
+  await assertFails(addDoc(collection(m2, 'families/f1/audit'), { action: 'member_removed', by: 'owner1', ts: 1 }))
+  await assertSucceeds(addDoc(collection(m2, 'families/f1/audit'), { action: 'invite_created', role: 'parent', by: 'm2', ts: 1 }))
+})
+test('families: owner with expired Pro can still remove members but not add', async () => {
+  const o = googleCtx('owner1')
+  await assertSucceeds(updateDoc(doc(o, 'families', 'f1'), { memberUids: ['owner1', 'm2'] }))
+  await assertFails(updateDoc(doc(o, 'families', 'f1'), { memberUids: ['owner1', 'm2', 'intruder'] }))
+})
+test('subscriptions are never client-writable', async () => {
+  await assertFails(setDoc(doc(g1, 'subscriptions', 'g1'), { tier: 'pro', status: 'active', expiresAt: future }))
+})
+test('non-members cannot read a family', async () => {
+  await assertFails(getDoc(doc(g1, 'families', 'f1')))
+})
+test('an unverified token with the owner email gets no staff access', async () => {
+  const fake = env.authenticatedContext('x', { email: 'iamahmedgamal.ag@gmail.com', email_verified: false }).firestore()
+  await assertFails(getDoc(doc(fake, 'radarChanges', 'a')))
+})
+test('rateLimits are locked to clients', async () => {
+  await assertFails(getDoc(doc(anon, 'rateLimits', 'promo_anon1')))
+})
+test.after(async () => { await env.cleanup() })
