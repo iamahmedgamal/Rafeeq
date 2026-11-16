@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "734830815787-2edmo1u95j0hmi2ru26rfdrc76rrv098.apps.googleusercontent.com",
+          "client_id": "734830815787-2913d2ffce4hcojt4aa53s8alperjq21.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "eg.rafeeq.app",
-            "certificate_hash": "81dcf462dc0ca46bfd04e7d788686624bdde59d8"
+            "certificate_hash": "fc790653ba1e689929a06676451015fa5c0f8533"
           }
         },
         {
