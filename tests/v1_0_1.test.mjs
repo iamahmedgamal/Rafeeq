@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 
 test('v1.0.1 firestore.rules calls only defined helper functions', () => {
@@ -21,7 +21,7 @@ test('v1.0.1 Worship defines todayPrayers and togglePrayerDone', () => {
   assert.ok(w.includes('const todayPrayers') && w.includes('const togglePrayerDone'))
 })
 test('v1.0.1 APK workflow puts adhan.mp3 inside the android res/raw folder', () => {
-  const y = read('.github/workflows/android-apk.yml')
+  const y = existsSync(new URL('../.github/workflows/android-apk.yml', import.meta.url)) ? read('.github/workflows/android-apk.yml') : read('.github/workflows/main.yml')
   assert.ok(!y.includes('mkdir -p /raw'))
   assert.ok(y.includes('$R/raw/adhan.mp3'))
 })
