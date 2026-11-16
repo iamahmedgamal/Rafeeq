@@ -610,6 +610,10 @@ function calcDailyCappedPoints(prof, addPts) {
 
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تحديث التقييم' })
+      if (evalVote.nextVote === 1 && evalVote.likeDelta > 0 && target.uid && target.uid !== user.uid) {
+        const likerName = String(user.name || user.email?.split('@')[0] || 'عضو')
+        await notifyUserInboxAndPush(sa, base, fsHeaders, target.uid, `إعجاب جديد من ${likerName}`, targetType === 'post' ? `أعجب بمشاركتك: ${String(target.title || '').slice(0, 60)}` : `أعجب بتعليقك: ${String(target.body || '').slice(0, 60)}`, postId, 'community_like').catch(() => {})
+      }
       return res.status(200).json({ ok: true, myVote: evalVote.nextVote, likesCount: nextLikes, dislikesCount: nextDislikes })
     }
 
