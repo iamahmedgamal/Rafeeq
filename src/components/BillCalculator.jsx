@@ -63,7 +63,7 @@ export default function BillCalculator({remoteCfg={}}){
       <a href="https://egyptera.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#168B78] hover:underline">
         <ExternalLink size={12}/>جهاز تنظيم مرفق الكهرباء وحماية المستهلك
       </a>
-    </div>:<div className="space-y-3">
+    </div>:mode==='water'?<div className="space-y-3">
       <div>
         <div className="flex items-center justify-between text-xs font-bold mb-1.5">
           <span>الاستهلاك الشهري (م³ — 25 م³ مجرد مثال افتراضي)</span>
@@ -91,6 +91,10 @@ export default function BillCalculator({remoteCfg={}}){
       <a href="https://dsp.hcww.com.eg/calcBill" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#168B78] hover:underline">
         <ExternalLink size={12}/>الحاسبة الرسمية للشركة القابضة للمياه
       </a>
+    </div>:<div className="space-y-3">
+      <div className="flex items-center justify-between text-xs"><span className="font-bold">استهلاك الغاز الطبيعي (م³)</span><span className="font-extrabold text-[#168B78]">{gasM3} م³</span></div>
+      <input type="range" min="1" max="150" value={gasM3} onChange={e=>setGasM3(Number(e.target.value))} className="w-full accent-[#168B78]"/>
+      <div className="rounded-2xl bg-[#F7F8F4] p-3 text-xs dark:bg-[#0B2529] flex items-center justify-between"><span>{gasRes.tier}</span><strong className="text-base text-[#168B78]">{gasRes.total} ج.م</strong></div>
     </div>}
 
         <div className="rounded-2xl border border-softgray bg-[#F7F8F4] p-3 text-[11px] leading-6 text-slate-600 dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-slate-300 space-y-1">
