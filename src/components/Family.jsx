@@ -160,6 +160,7 @@ export default function Family({onOpenCommunity}){
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-[#103238]">
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-sm font-bold"><Bell size={16} className="text-emerald"/>تذكيرات الأدوية والتطعيمات</h3>
+        <button type="button" onClick={async()=>{const r=await ensurePermission();if(!r.ok){setRemMsg(r.msg);return}await syncGroup('fam_test',[{key:'test5s',title:'تذكير دواء (تجربة)',body:'هذا تنبيه تجريبي لموعد دواء الأسرة من رفيق ✓',at:new Date(Date.now()+5000)}]);setRemMsg('تمت جدولة إشعار تجريبي — هيوصلك بعد 5 ثواني ✓')}} className="rounded-xl bg-[#F7F8F4] px-2.5 py-1.5 text-[11px] font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]">جرّب إشعار 5 ث</button>
         <button onClick={toggleRem} className={'rounded-xl px-3 py-1.5 font-bold '+(remOn?'bg-slate-100 dark:bg-slate-700':'bg-[#168B78] text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
       </div>
       <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>

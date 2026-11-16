@@ -160,7 +160,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   50% { transform: scale(1.03); }
   100% { transform: scale(1); }
 }
-.rf-sheet-panel { animation: rf-sheet-up .22s cubic-bezier(.22,1,.36,1) both; }
+.rf-sheet-panel, .rf-sheet-up { animation: rf-sheet-up .22s cubic-bezier(.22,1,.36,1) both; }
 .rf-pop { animation: rf-pop .28s ease-out both; }
 .rf-skeleton {
   background: linear-gradient(90deg, rgba(18,63,70,.06) 25%, rgba(22,139,120,.12) 50%, rgba(18,63,70,.06) 75%);

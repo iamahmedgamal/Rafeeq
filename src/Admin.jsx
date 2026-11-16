@@ -57,6 +57,7 @@ export default function Admin(){
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)
   const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(false),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
+  const [labelsCfg,setLabelsCfg]=useState({}),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('أغسطس 2026')
   const [peakLive,setPeakLive]=useState(()=>{try{return Number(localStorage.getItem('rfq_peak_live')||0)}catch{return 0}})
   const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
@@ -83,7 +84,7 @@ export default function Admin(){
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
       setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'')
-      if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive))
+      if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
       let tokensCount=0
@@ -384,7 +385,33 @@ export default function Admin(){
               <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (Remote Config — اختياري)</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
               <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
-              <button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),peakLive},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-[#1E4D54] dark:bg-[#0B2529]/50 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">تخصيص أسماء الأقسام والغرف (تعديل مباشر)</p>
+                  <button type="button" onClick={()=>setLabelsCfg({})} className="text-[11px] font-bold text-rose-600 underline">استعادة الافتراضي</button>
+                </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {[['services','قسم المصالح (افتراضي: خلّص ورقك / ورقك)'],['transit','قسم المواصلات (افتراضي: أروح إزاي؟)'],['worship','قسم العبادات (افتراضي: صلاتك ومصحفك)'],['family','قسم الأسرة (افتراضي: بيتك وولادك)'],['community','اسم المجتمع (افتراضي: المجتمع)'],['bills','قسم الفواتير (افتراضي: فواتيرك بكام؟)'],['vault','قسم الخزنة (افتراضي: خزنة أوراقك)'],['schools','قسم المدارس (افتراضي: مدارس ولادك)'],['abroad','قسم الخارج (افتراضي: السفر والعملات)'],['room_services','غرفة مجتمع المصالح'],['room_transit','غرفة مجتمع المواصلات'],['room_family','غرفة مجتمع الأسرة']].map(([k,ph])=>(
+                    <input key={k} className={inp} value={labelsCfg[k]||''} onChange={e=>setLabelsCfg(p=>({...p,[k]:e.target.value}))} placeholder={ph}/>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-[#1E4D54] dark:bg-[#0B2529]/50 space-y-2">
+                <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">نافذة التقييم والدعم الدورية (Feedback Popup)</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={fbOn} onChange={e=>setFbOn(e.target.checked)}/> تفعيل النافذة الدورية للمستخدمين</label>
+                  <select className={inp+' w-auto'} value={fbDays} onChange={e=>setFbDays(e.target.value)}>
+                    <option value="1">كل يوم (1 يوم)</option>
+                    <option value="2">كل يومين (2 يوم)</option>
+                    <option value="3">كل 3 أيام (افتراضي)</option>
+                    <option value="7">مرة أسبوعياً (7 أيام)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>

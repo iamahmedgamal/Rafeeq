@@ -27,7 +27,7 @@ function renderMentionText(text = '') {
   )
 }
 
-export default function Community({ initialRoom = 'services' }) {
+export default function Community({ initialRoom = 'services', remoteCfg = {}, lang = 'ar' }) {
   const { isPro } = useSubscription()
   const [user, setUser] = useState(auth.currentUser)
   const [isAdminUser, setIsAdminUser] = useState(false)
@@ -301,6 +301,13 @@ export default function Community({ initialRoom = 'services' }) {
     setSoundMuted(next)
   }
 
+  const EN_ROOMS = {
+    services: { label: 'Gov Services Q&A', desc: 'Ask about paperwork, fees & real office visits' },
+    transit: { label: 'Transit & Streets', desc: 'Routes, traffic & fare updates' },
+    family: { label: 'Parents & Family', desc: 'Parenting tips & shared experiences (not medical advice)' }
+  }
+  const getRoomLabel = r => (lang === 'ar' && remoteCfg?.labels?.['room_' + r.id]?.trim()) || (lang === 'en' ? (EN_ROOMS[r.id]?.label || r.label) : r.label)
+  const getRoomDesc = r => lang === 'en' ? (EN_ROOMS[r.id]?.desc || r.desc) : r.desc
   const curRoomObj = COMMUNITY_ROOMS.find(r => r.id === room) || COMMUNITY_ROOMS[0]
   const visiblePosts = (tagFilter === 'all'
     ? posts
@@ -363,7 +370,7 @@ export default function Community({ initialRoom = 'services' }) {
         <div className="grid grid-cols-3 gap-1.5">
           {COMMUNITY_ROOMS.map(r => (
             <button key={r.id} onClick={() => { setRoom(r.id); setViewMode('feed') }} className={'rounded-2xl px-2 py-2 text-xs font-bold transition ' + (room === r.id && viewMode === 'feed' ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-300')}>
-              {r.label}
+              {getRoomLabel(r)}
             </button>
           ))}
         </div>
@@ -379,7 +386,7 @@ export default function Community({ initialRoom = 'services' }) {
             </button>
           </div>
         )}
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">{curRoomObj.desc}</p>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">{getRoomDesc(curRoomObj)}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238]">

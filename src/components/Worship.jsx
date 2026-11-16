@@ -386,9 +386,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   return (
     <div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-[#103238]">
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
           {[['quran', 'المصحف'], ['prayers', 'مواقيت الصلاة'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
-            <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rounded-2xl px-3 py-2.5 text-xs font-bold transition-all ' + (sub === k ? 'bg-[#168B78] text-white shadow-sm' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-200')}>
+            <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rf-press shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all ' + (sub === k ? 'bg-[#123F46] text-white shadow-sm dark:bg-[#168B78]' : 'bg-[#F6F7F4] text-slate-700 dark:bg-[#0B1215] dark:text-slate-200')}>
               {l}
             </button>
           ))}

@@ -17,9 +17,16 @@ export function StatusBadge({ label, tone = 'neutral' }) {
 
 export function LoadingState({ text = 'جاري التحميل...' }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-8 text-center shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-      <Loader2 size={22} className="animate-spin text-emerald" />
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-300">{text}</p>
+    <div className="space-y-3">
+      <div className="flex items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-5 text-center shadow-sm dark:border-[#1E353D] dark:bg-[#111C21]">
+        <Loader2 size={18} className="animate-spin text-emerald" />
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-300">{text}</p>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rf-skeleton h-24 rounded-3xl" />
+        <div className="rf-skeleton h-24 rounded-3xl" />
+      </div>
+      <div className="rf-skeleton h-20 rounded-3xl" />
     </div>
   )
 }

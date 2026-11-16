@@ -154,6 +154,42 @@ function ShapeGlyph({ shape, fg, accent }) {
       return <path d="M14 12h12l4 6-10 12L10 18l4-6z" fill={accent} fillOpacity="0.35" stroke={fg} strokeWidth="2" strokeLinejoin="round" />
     case 'flame':
       return <path d="M21 9c3 4 6 7 6 12a7 7 0 11-14 0c0-3 2-6 4-8 0 3 2 4 3 4 0-3 1-6 1-8z" fill={accent} stroke={fg} strokeWidth="1.5" />
+    case 'camel':
+      return (
+        <g>
+          <path d="M12 29c0-6 2-11 4-11 1.5 0 2 2 3.5 2s2-4 4.5-4c2.5 0 4 4 4 13H12z" fill={accent} />
+          <circle cx="14.5" cy="14" r="3.5" fill={fg} />
+          <circle cx="13.5" cy="13.5" r="1" fill="#fff" />
+        </g>
+      )
+    case 'lotus':
+      return (
+        <g>
+          <path d="M20 9c3.5 4.5 3.5 11 0 16-3.5-5-3.5-11.5 0-16z" fill={accent} />
+          <path d="M12 14c4.5 2.5 7 6.5 7 11-4.5-1.5-7.5-5.5-7-11z" fill={fg} opacity="0.85" />
+          <path d="M28 14c-4.5 2.5-7 6.5-7 11 4.5-1.5 7.5-5.5 7-11z" fill={fg} opacity="0.85" />
+          <ellipse cx="20" cy="27.5" rx="8" ry="2" fill={accent} />
+        </g>
+      )
+    case 'astronaut':
+      return (
+        <g>
+          <circle cx="20" cy="20" r="11" fill="#fff" stroke={fg} strokeWidth="1.6" />
+          <rect x="13" y="14" width="14" height="9" rx="4.5" fill={fg} />
+          <circle cx="17" cy="17.5" r="1.4" fill="#38BDF8" />
+          <circle cx="23" cy="17.5" r="1.4" fill="#38BDF8" />
+          <path d="M14 28h12" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+      )
+    case 'compass':
+      return (
+        <g>
+          <circle cx="20" cy="20" r="10.5" fill="#fff" stroke={fg} strokeWidth="1.8" />
+          <polygon points="20,11 23,20 20,18.5 17,20" fill={accent} />
+          <polygon points="20,29 23,20 20,21.5 17,20" fill={fg} />
+          <circle cx="20" cy="20" r="1.8" fill="#F4B942" />
+        </g>
+      )
     default:
       return (
         <g fill="none" stroke={fg} strokeWidth="2.2" strokeLinecap="round">

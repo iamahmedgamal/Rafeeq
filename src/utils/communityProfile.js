@@ -51,6 +51,10 @@ export const AVATARS = [
   { id: 'av_10', label: 'بطريق ظريف', gender: 'unspecified', bg: '#E0F2FE', fg: '#0C4A6E', accent: '#0284C7', shape: 'penguin', proOnly: false },
   { id: 'av_11', label: 'غزال رشيق', gender: 'female', bg: '#FFE4E6', fg: '#881337', accent: '#F43F5E', shape: 'deer', proOnly: false },
   { id: 'av_12', label: 'دب ودود', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#22C55E', shape: 'bear', proOnly: false },
+  { id: 'av_13', label: 'جمل الصحراء', gender: 'male', bg: '#FEF3C7', fg: '#92400E', accent: '#F59E0B', shape: 'camel', proOnly: false },
+  { id: 'av_14', label: 'زهرة اللوتس', gender: 'female', bg: '#FCE7F3', fg: '#9D174D', accent: '#EC4899', shape: 'lotus', proOnly: false },
+  { id: 'av_15', label: 'رائد فضاء', gender: 'unspecified', bg: '#E0E7FF', fg: '#1E1B4B', accent: '#6366F1', shape: 'astronaut', proOnly: false },
+  { id: 'av_16', label: 'بوصلة المغامر', gender: 'unspecified', bg: '#CCFBF1', fg: '#115E59', accent: '#0D9488', shape: 'compass', proOnly: false },
   // 8 Animated Pro-exclusive avatars
   { id: 'av_pro_1', label: 'شعلة العنقاء', gender: 'unspecified', bg: '#123F46', fg: '#F4B942', accent: '#F97316', shape: 'flame', anim: 'flame', proOnly: true },
   { id: 'av_pro_2', label: 'تاج ملكي', gender: 'unspecified', bg: '#0B2529', fg: '#F4B942', accent: '#BDE5D9', shape: 'crown', anim: 'pulse', proOnly: true },

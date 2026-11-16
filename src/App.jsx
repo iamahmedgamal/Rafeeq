@@ -28,7 +28,8 @@ import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate} from './u
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
-import {isNative} from './utils/reminders'
+import {ensurePermission,isNative} from './utils/reminders'
+import {getCurrentCoords} from './utils/location'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
@@ -191,6 +192,7 @@ function Places({id}){
   const list=PLACES_BY_SERVICE[id]
   const [nearest,setNearest]=useState(null)
   const [locBusy,setLocBusy]=useState(false)
+  const [locErr,setLocErr]=useState('')
   const [showAll,setShowAll]=useState(false)
   const [gov,setGov]=useState('الكل')
   const [eveOnly,setEveOnly]=useState(false)
@@ -205,15 +207,13 @@ function Places({id}){
   },[sheet])
 
   if(!list?.length)return null
-  const locate=()=>{
-    haptic(10);setLocBusy(true)
-    const pick=(lat,lng,fb)=>{
-      let best=list[0],min=Infinity
-      list.forEach(p=>{const d=distKm(lat,lng,p.lat,p.lng);if(d<min){min=d;best=p}})
-      setNearest({p:best,km:min.toFixed(1),fb});setLocBusy(false)
-    }
-    if('geolocation' in navigator){navigator.geolocation.getCurrentPosition(pos=>pick(pos.coords.latitude,pos.coords.longitude,false),()=>pick(30.0444,31.2357,true),{enableHighAccuracy:true,timeout:6000})}
-    else pick(30.0444,31.2357,true)
+  const locate=async()=>{
+    haptic(10);setLocBusy(true);setLocErr('')
+    const res=await getCurrentCoords()
+    if(!res.ok){setLocErr(res.error);setLocBusy(false);return}
+    let best=list[0],min=Infinity
+    list.forEach(p=>{const d=distKm(res.lat,res.lng,p.lat,p.lng);if(d<min){min=d;best=p}})
+    setNearest({p:best,km:min.toFixed(1),fb:false});setLocBusy(false)
   }
 
   const govs=['الكل',...Array.from(new Set(list.map(p=>getGovernorate(p.name))))]
@@ -230,6 +230,7 @@ function Places({id}){
         <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'وجّهني لأقرب مكتب لموقعي الآن'}
       </button>
     </div>
+    {locErr&&<p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{locErr}</p>}
     {nearest&&<div className="flex items-center justify-between gap-2 rounded-xl border border-emerald/40 bg-emerald/10 p-2.5 text-xs">
       <div><p className="font-bold">{nearest.p.name} ({nearest.km} كم)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours}{nearest.fb?' · (تم التقدير من وسط البلد لتعذر الـ GPS)':''}</p></div>
       <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 font-bold text-white" href={`https://www.google.com/maps/dir/?api=1&destination=${nearest.p.lat},${nearest.p.lng}`} target="_blank" rel="noreferrer"><MapPin size={13}/>ابدأ المسار</a>
@@ -739,7 +740,7 @@ const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
 const norm=t=>(t||'').toString().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim()
 
-function GlobalSearch({openPortal,openService}){
+function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
   const [q,setQ]=useState('')
   const index=useMemo(()=>[
     ...BUILTIN.map(x=>({t:x.name,k:'خدمة حكومية',go:()=>openService(x.id),s:norm(x.name+' '+(x.docs||[]).join(' '))})),
@@ -756,75 +757,77 @@ function GlobalSearch({openPortal,openService}){
   return <div className="relative">
     <div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-sm dark:bg-[#103238]">
       <Search size={17} className="text-slate-400"/>
-      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="دوّر على خدمة أو مكتب أو محافظة أو مدرسة أو محطة..." className="w-full bg-transparent text-sm outline-none"/>
-      {q&&<button onClick={()=>setQ('')} aria-label="مسح"><X size={15}/></button>}
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder={t("searchPh")} className="w-full bg-transparent text-sm outline-none"/>
+      {q&&<button onClick={()=>setQ('')} aria-label={t("clearSearch")}><X size={15}/></button>}
     </div>
     {!q&&<div className="mt-2 flex flex-wrap gap-1.5">{['تجديد بطاقة','جواز سفر','فيش جنائي','الشهر العقاري'].map(chip=><button key={chip} onClick={()=>setQ(chip)} className="rounded-xl border border-softgray bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-[#1E4D54] dark:bg-[#103238] dark:text-slate-300">{chip}</button>)}</div>}
     {n.length>=2&&<div className="mt-2 space-y-1 rounded-2xl bg-white p-2 shadow-sm dark:bg-[#103238]">
       {res.map((r,i)=><button key={i} onClick={()=>{r.go();setQ('')}} className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm hover:bg-slate-50 dark:hover:bg-slate-700"><span className="font-semibold">{r.t}</span><span className="shrink-0 rounded-lg bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-[#168B78] dark:text-emerald">{r.k}</span></button>)}
-      {!res.length&&<p className="px-3 py-2 text-xs text-slate-500">مفيش نتيجة. جرّب كلمة تانية أو ابعت لنا اقتراح من "تواصل معانا".</p>}
+      {!res.length&&<p className="px-3 py-2 text-xs text-slate-500">{t("noResults")}</p>}
     </div>}
   </div>
 }
 
-function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{}}){
+function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
   const [weather,setWeather]=useState(null)
   const [,setTick]=useState(0)
   useEffect(()=>{const iv=setInterval(()=>setTick(x=>x+1),60000);return()=>clearInterval(iv)},[])
   useEffect(()=>{fetchCairoWeather().then(w=>w&&setWeather(w))},[])
+  const cardTitle=c=>(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
+  const cardDesc=c=>t('card_'+c.id+'_d')||c.d
   const orderedCards=HOME_CARDS
+  const quickTools=orderedCards.filter(c=>!c.core&&!(disabledTabs||[]).includes(c.id))
 
   return <div className="space-y-4">
-    <GlobalSearch openPortal={openPortal} openService={openService}/>
-    {(()=>{const pt=ls.getJson('rafeeq_prayer_times',null);const np=pt?.timings?getNextPrayer(pt.timings):null;const fr=pt?.hijri?getFastingReminder(pt.hijri):null;if(!np&&!fr)return null;const hrs=np?Math.floor(np.minsLeft/60):0;const mins=np?np.minsLeft%60:0;const pct=np?Math.max(8,Math.min(100,Math.round(100-(np.minsLeft/360)*100))):0;return <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className="w-full space-y-2 rounded-2xl border border-softgray bg-white px-3.5 py-3 text-right text-xs shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {np&&<span className="font-bold text-[#123F46] dark:text-white">الصلاة القادمة: <span className="text-[#168B78]">{np.label} ({np.time})</span> · باقي {hrs?hrs+' س و ':''}{mins} د</span>}
-        {fr&&<span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{fr.title} — {fr.detail}</span>}
-      </div>
-      {np&&<div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-[#0B2529]"><div className="h-full rounded-full bg-[#168B78] transition-all" style={{width:pct+'%'}}/></div>}
-    </button>})()}
-    <LifeTimeline onNavigate={openPortal}/>
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h2 className="text-base font-bold">عايز تخلص إيه النهارده؟</h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400">اختار القسم المناسب أو ابحث فوق مباشرة</p>
-      </div>
-      <div className="flex items-center gap-1.5">
-        {weather&&<span className="rounded-xl border border-softgray bg-white px-2.5 py-1.5 text-[11px] font-bold text-ink shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] dark:text-softgray" dir="ltr">{weather.temp}°C · {weather.city}</span>}
-        <button onClick={openTour} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]"><HelpCircle size={14} className="text-emerald"/>الجولة</button>
-      </div>
+    <GlobalSearch openPortal={openPortal} openService={openService} t={t} lang={lang} remoteCfg={remoteCfg}/>
+
+    {/* Quick Action Pill Strip */}
+    <div className="flex gap-2 overflow-x-auto pb-1">
+      {quickTools.map(c=>{const Icon=c.I;return <button key={c.id} onClick={()=>openPortal(c.id)} className="rf-press inline-flex shrink-0 items-center gap-1.5 rounded-full border border-softgray bg-white px-3.5 py-2 text-xs font-bold text-[#123F46] shadow-sm dark:border-[#1E353D] dark:bg-[#111C21] dark:text-[#BDE5D9]"><Icon size={14} className="text-[#168B78]"/><span>{cardTitle(c)}</span></button>})}
     </div>
 
-    <div className="grid grid-cols-2 gap-3">
+    {/* Today Hero Card (Next Prayer + Weather + Fasting) */}
+    {(()=>{const pt=ls.getJson('rafeeq_prayer_times',null);const np=pt?.timings?getNextPrayer(pt.timings):null;const fr=pt?.hijri?getFastingReminder(pt.hijri):null;const hrs=np?Math.floor(np.minsLeft/60):0;const mins=np?np.minsLeft%60:0;const pct=np?Math.max(10,Math.min(100,Math.round(100-(np.minsLeft/360)*100))):0;return <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className="rf-press relative w-full overflow-hidden rounded-[26px] bg-gradient-to-br from-[#123F46] via-[#0F5A53] to-[#0F7566] p-5 text-right text-white shadow-md">
+      <div className="flex items-start justify-between gap-3">
+        <div className={lang==='en'?'text-left':'text-right'}>
+          <p className="text-[11px] font-bold text-[#BDE5D9]">{t('todayInRafeeq')}</p>
+          {np?<p className="mt-1 text-lg font-extrabold">{np.label} · <span className="text-[#F4B942]">{np.time}</span></p>:<p className="mt-1 text-base font-extrabold">{t('tapForPrayer')}</p>}
+          {np&&<p className="mt-0.5 text-xs text-white/85">{t('remainingPrefix')} {hrs?hrs+' '+t('hourUnit')+' ':''}{mins} {t('minUnit')}</p>}
+        </div>
+        <div className="flex flex-col items-end gap-1.5">
+          {weather&&<span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold backdrop-blur" dir="ltr">{weather.temp}°C · {weather.city}</span>}
+          {fr&&<span className="rounded-full bg-[#F4B942]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#F4B942]">{fr.title}</span>}
+        </div>
+      </div>
+      {np&&<div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-[#F4B942] transition-all" style={{width:pct+'%'}}/></div>}
+    </button>})()}
+
+    <LifeTimeline onNavigate={openPortal}/>
+
+    <div className="flex items-center justify-between gap-2 pt-1">
+      <h2 className="text-base font-extrabold text-[#123F46] dark:text-white">{t('mainSections')}</h2>
+      <button onClick={openTour} className="inline-flex items-center gap-1 rounded-full border border-softgray bg-white px-3 py-1 text-xs font-bold shadow-sm dark:border-[#1E353D] dark:bg-[#111C21]"><HelpCircle size={13} className="text-[#168B78]"/>{t('tourBtn')}</button>
+    </div>
+
+    {/* 2x2 Bento Grid */}
+    <div className="grid grid-cols-2 gap-3.5">
       {orderedCards.filter(c=>c.core && !(disabledTabs||[]).includes(c.id)).map(c=>{
         const Icon=c.I,isNew=!visited.includes(c.id)
         return <button
           key={c.id}
           onClick={()=>openPortal(c.id)}
-          className="relative flex flex-col justify-between rounded-3xl border border-softgray bg-white p-4 text-right shadow-sm transition active:scale-[0.98] dark:border-[#1E4D54] dark:bg-[#103238]"
+          className={"rf-press relative flex flex-col justify-between rounded-[26px] border border-softgray bg-white p-4 shadow-sm dark:border-[#1E353D] dark:bg-[#111C21] "+(lang==='en'?'text-left':'text-right')}
         >
           <div className="mb-3 flex items-start justify-between gap-2">
-            <div className="rounded-2xl bg-emerald/15 p-2.5 text-[#168B78] dark:text-emerald"><Icon size={22}/></div>
-            {isNew&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">جديد</span>}
+            <div className="rounded-2xl bg-[#E5F2EE] p-3 text-[#0F7566] dark:bg-[#168B78]/20 dark:text-[#5EEAD4]"><Icon size={22}/></div>
+            {isNew&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">{t('newBadge')}</span>}
           </div>
           <div>
-            <p className="text-sm font-bold">{c.t}</p>
-            <p className="mt-0.5 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{c.d}</p>
+            <p className="text-sm font-extrabold text-[#123F46] dark:text-white">{cardTitle(c)}</p>
+            <p className="mt-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{cardDesc(c)}</p>
           </div>
         </button>
       })}
-    </div>
-    <div className="space-y-2 pt-1">
-      <p className="text-xs font-bold text-slate-500 dark:text-slate-400">أدوات إضافية</p>
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-        {orderedCards.filter(c=>!c.core && !(disabledTabs||[]).includes(c.id)).map(c=>{
-          const Icon=c.I
-          return <button key={c.id} onClick={()=>openPortal(c.id)} className="flex flex-col items-center gap-1.5 rounded-2xl border border-softgray bg-white p-3 text-center shadow-sm active:scale-[0.98] dark:border-[#1E4D54] dark:bg-[#103238]">
-            <Icon size={18} className="text-[#168B78]"/>
-            <span className="text-[11px] font-bold text-ink dark:text-softgray">{c.t}</span>
-          </button>
-        })}
-      </div>
     </div>
   </div>
 }
@@ -884,10 +887,17 @@ function SuperApp({theme,setTheme}){
   useEffect(()=>{
     try{
       const v=Number(ls.get('rfq_visits_count')||0)+1;ls.set('rfq_visits_count',String(v))
-      const dis=Number(ls.get('rfq_rate_dismissed_at')||0)
-      if(v>=5&&(Date.now()-dis)>30*86400000)setRateOpen(true)
+      if(ls.get('rfq_fb_never')==='1')return
+      if(remoteCfg?.feedbackEnabled===false)return
+      const days=Math.max(1,Number(remoteCfg?.feedbackIntervalDays||3))
+      const last=Number(ls.get('rfq_fb_last')||0)
+      if(!last){ls.set('rfq_fb_last',String(Date.now()));return}
+      if(v>=2&&(Date.now()-last)>=days*86400000){
+        const tm=setTimeout(()=>setRateOpen(true),2200)
+        return()=>clearTimeout(tm)
+      }
     }catch{}
-  },[])
+  },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
   useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>APP_BUILD)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
@@ -920,7 +930,8 @@ function SuperApp({theme,setTheme}){
   const handleDisclaimerAgree=()=>{
     ls.set('disclaimer','1');setOk(true)
     if(ls.get('tour_done')!=='1')setTour(true)
-    if(!isNative()&&'Notification' in window){
+    if(isNative()){ensurePermission().catch(()=>{})}
+    else if('Notification' in window){
       if(Notification.permission==='default')setPushPrompt(true)
       else if(Notification.permission==='denied'&&ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true)
     }
@@ -932,7 +943,8 @@ function SuperApp({theme,setTheme}){
     if(r.state==='denied')setPushDeniedHelp(true)
   }
 
-  const tabs=[['home','الرئيسية',Home],['services','ورقك',Landmark],['worship','صلاتك',BookOpen],['family','بيتك',Baby],['profile','حسابي',User]]
+  const lbl=(k,fb)=>(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
+  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]]
   const isHome=tab==='home'
 
   if(!ok){
@@ -959,10 +971,10 @@ function SuperApp({theme,setTheme}){
 
   return <div className="mx-auto max-w-xl px-4 pb-28 pt-6">
     <header className="mb-5 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-3"><Logo/><div><div className="flex items-center gap-1.5"><h1 className="text-xl font-bold leading-tight">رفيق</h1>{appIsPro&&<span className="rf-pro-shimmer rounded-full px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942]">رفيق برو</span>}</div><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">معاك في كل خطوة</p></div></div>
+      <div className="flex items-center gap-3"><Logo/><div><div className="flex items-center gap-1.5"><h1 className="text-xl font-bold leading-tight">{t('appName')}</h1>{appIsPro&&<span className="rf-pro-shimmer rounded-full px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942]">{t('proBadge')}</span>}</div><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">{t('tagline')}</p></div></div>
       <div className="flex items-center gap-1.5">
-        <button onClick={()=>openPortal('inbox')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الإشعارات والأخبار"><Bell size={17} className="text-emerald"/>{unreadInbox>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#168B78]"/>}</button>
-        <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label="الرسائل والدعم"><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
+        <button onClick={()=>openPortal('inbox')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label={t('notificationsAria')}><Bell size={17} className="text-emerald"/>{unreadInbox>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#168B78]"/>}</button>
+        <button onClick={()=>openPortal('suggest')} className="relative rounded-xl bg-white p-2 shadow-sm dark:bg-[#103238]" aria-label={t('supportAria')}><MessageSquare size={17} className="text-[#168B78] dark:text-emerald"/>{unread>0&&<span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"/>}</button>
         {!isHome&&<button onClick={()=>{setTab('home');ls.set('rfq_last_tab','home')}} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold shadow-sm dark:bg-[#103238]">{t('backHome')}</button>}
       </div>
     </header>
@@ -1004,15 +1016,33 @@ function SuperApp({theme,setTheme}){
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
+    {ok&&rateOpen&&!tour&&!needUname&&!popup&&<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
+      <div className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-[#111C21] "+(lang==='en'?'text-left':'text-right')}>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2"><Star size={20} className="text-[#F4B942]"/><h3 className="text-base font-extrabold text-[#123F46] dark:text-white">{t('fbTitle')}</h3></div>
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)}} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><X size={16}/></button>
+        </div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{t('fbBody')}</p>
+        <div className="grid grid-cols-1 gap-2">
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);if(remoteCfg?.playStoreUrl)window.open(remoteCfg.playStoreUrl,'_blank','noreferrer');else openPortal('suggest')}} className="rf-press w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white">{t('fbRate')}</button>
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);openPortal('suggest')}} className="rf-press w-full rounded-2xl border border-softgray bg-cream py-2.5 text-xs font-bold text-[#123F46] dark:border-[#1E353D] dark:bg-[#0B2529] dark:text-[#BDE5D9]">{t('fbContact')}</button>
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);openPortal('profile')}} className="rf-press w-full rounded-2xl border border-[#F4B942]/40 bg-[#F4B942]/10 py-2.5 text-xs font-bold text-amber-900 dark:text-[#F4B942]">{t('fbSupport')}</button>
+        </div>
+        <div className="flex items-center justify-between pt-1 text-[11px] font-semibold text-slate-500">
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)}} className="hover:underline">{t('fbLater')}</button>
+          <button onClick={()=>{ls.set('rfq_fb_never','1');setRateOpen(false)}} className="text-rose-500 hover:underline">{t('fbNever')}</button>
+        </div>
+      </div>
+    </div>}
 
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
-      {tab==='home'&&<HomeHub setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)}/>}
+      {tab==='home'&&<HomeHub setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')}/>}
       {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg}/>}
-      {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')}/>}
+      {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}}/>}
       
@@ -1024,10 +1054,10 @@ function SuperApp({theme,setTheme}){
       {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
 
-    <nav className="fixed inset-x-4 bottom-3 mx-auto flex max-w-md justify-around rounded-3xl border border-softgray bg-white/95 p-1.5 shadow-sm backdrop-blur dark:border-[#1E4D54] dark:bg-[#103238]/95">
+    <nav className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md justify-around rounded-full border border-softgray/80 bg-white/90 p-1.5 shadow-xl backdrop-blur-xl dark:border-[#1E353D] dark:bg-[#111C21]/92">
       {tabs.map(([k,l,I])=>{
         const active=tab===k
-        return <button key={k} onClick={()=>openPortal(k)} className={'flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-bold transition '+(active?'bg-[#123F46] text-white dark:bg-[#168B78]':'text-slate-500 dark:text-slate-300')}><I size={19}/>{l}</button>
+        return <button key={k} onClick={()=>openPortal(k)} className={'rf-press flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[11px] font-bold transition-all '+(active?'bg-[#123F46] text-white shadow-sm dark:bg-[#168B78]':'text-slate-500 dark:text-slate-300')}><I size={18}/>{l}</button>
       })}
     </nav>
   </div>

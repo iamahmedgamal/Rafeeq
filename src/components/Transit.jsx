@@ -1,3 +1,4 @@
+import { getCurrentCoords } from '../utils/location'
 import {useState} from 'react'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp,Bus,X} from 'lucide-react'
 import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE} from '../data/transit'
@@ -16,13 +17,10 @@ function findNearest(list,cb){
     list.forEach(item=>{const d=distKm(lat,lng,item.lat,item.lng);if(d<min){min=d;best=item}})
     cb({item:best,km:min.toFixed(1),url:`https://www.google.com/maps/dir/?api=1&destination=${best.lat},${best.lng}`,fb})
   }
-  if('geolocation' in navigator){
-    navigator.geolocation.getCurrentPosition(
-      p=>pick(p.coords.latitude,p.coords.longitude,false),
-      ()=>cb({error:'تعذر تحديد موقعك. فعّل الـ GPS واسمح للتطبيق بصلاحية الموقع من الإعدادات.'}),
-      {enableHighAccuracy:true,timeout:8000}
-    )
-  }else cb({error:'جهازك لا يدعم تحديد الموقع حالياً.'})
+  getCurrentCoords().then(res=>{
+    if(res.ok)pick(res.lat,res.lng,false)
+    else cb({error:res.error})
+  })
 }
 
 const LINE_STYLE={
