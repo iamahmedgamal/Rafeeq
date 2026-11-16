@@ -32,18 +32,8 @@ const ROLE_PRESETS={
   editor:{services:true,catalog:true,analytics:true},
   full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,settings:true}
 }
-export const can=(s,p)=>s.role==='owner'||s.role==='superadmin'||!!s.perms?.[p]
-export function useAuthRole(){
-  const [s,set]=useState({user:null,role:null,perms:{},loading:true})
-  useEffect(()=>onAuthStateChanged(auth,async u=>{
-    if(!u||!u.email){set({user:u,role:null,perms:{},loading:false});return}
-    const em=u.email.toLowerCase();let role=null,perms={}
-    if((em===OWNER_EMAIL||(OWNER_EMAILS||[]).includes(em))&&u.emailVerified)role='owner'
-    else if(u.emailVerified){try{const d=await getDoc(doc(db,'admins',em));if(d.exists()){role=d.data().role;perms=d.data().perms||{}}}catch{}}
-    set({user:u,role,perms,loading:false})
-  }),[])
-  return s
-}
+export {can,useAuthRole} from './adminAuth'
+import {can,useAuthRole} from './adminAuth'
 
 const col=n=>collection(db,n)
 const cnt=async q=>{try{return (await getCountFromServer(q)).data().count}catch{return 0}}

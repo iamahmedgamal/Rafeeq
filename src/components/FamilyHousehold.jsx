@@ -7,7 +7,8 @@ import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES } from '../
 function genInviteCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   let out = ''
-  for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)]
+  const bytes = crypto.getRandomValues(new Uint8Array(8))
+  for (const b of bytes) out += chars[b % chars.length]
   return out
 }
 

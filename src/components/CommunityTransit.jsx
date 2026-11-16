@@ -32,6 +32,10 @@ export default function CommunityTransit() {
     }
     try {
       const u = await ensureAuth()
+      if (u.isAnonymous) {
+        setMsg('سجّل الدخول بحساب جوجل الأول عشان تضيف خط جديد.')
+        return
+      }
       await addDoc(collection(db, 'transitRoutes'), {
         name: form.name.trim(),
         description: form.description.trim(),

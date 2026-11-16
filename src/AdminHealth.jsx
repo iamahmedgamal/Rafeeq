@@ -11,6 +11,7 @@ const daysSince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/86400000):999
 
 export default function AdminHealth(){
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
+  const [showSvcDates,setShowSvcDates]=useState(false)
   useEffect(()=>{getDocs(query(collection(db,'auditLog'),orderBy('ts','desc'),limit(40))).then(s=>setLog(s.docs.map(d=>({...d.data(),id:d.id})))).catch(()=>{})},[])
   const run=async()=>{
     setBusy(true);const out=[]

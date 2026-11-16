@@ -182,6 +182,12 @@ export default function Community({ initialRoom = 'services' }) {
     return j
   }
 
+  // Staff moderation shortcuts on a post (pin / lock / hold). The server checks staff permission.
+  const moderatePost = async (postId, action, extra = {}) => {
+    const res = await callApi({ action, targetType: 'post', postId, ...extra })
+    if (res) setMsg('تم تنفيذ إجراء الإشراف.')
+  }
+
   const toggleBookmark = async postId => {
     const res = await callApi({ action: 'bookmark', postId })
     if (!res) return

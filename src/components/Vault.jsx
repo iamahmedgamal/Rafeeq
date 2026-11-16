@@ -1,8 +1,9 @@
 import {useEffect,useState} from 'react'
 import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
+import {ATTEMPTS_KEY,LEGACY_PIN_KEY,VAULT_META_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
 
-const DB_NAME='rafeeq_vault_db',STORE='docs'
+const DB_NAME='rafeeq_vault_db',STORE='docs',KEYS='keys'
 const CATS=[
   'بطاقة الرقم القومي (وجه وظهر)',
   'جواز السفر',
@@ -13,48 +14,37 @@ const CATS=[
   'أوراق أخرى'
 ]
 
+// v2 adds a "keys" store that can hold the non-extractable vault key for biometric unlock.
 function openVaultDB(){
   return new Promise((res,rej)=>{
-    const req=indexedDB.open(DB_NAME,1)
-    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id'})}
+    const req=indexedDB.open(DB_NAME,2)
+    req.onupgradeneeded=()=>{
+      if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id'})
+      if(!req.result.objectStoreNames.contains(KEYS))req.result.createObjectStore(KEYS,{keyPath:'id'})
+    }
     req.onsuccess=()=>res(req.result)
     req.onerror=()=>rej(req.error)
   })
 }
 
-async function dbGetAll(){
-  const db=await openVaultDB()
-  return new Promise((res,rej)=>{
-    const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).getAll()
-    req.onsuccess=()=>res((req.result||[]).sort((a,b)=>b.createdAt-a.createdAt))
-    req.onerror=()=>rej(req.error)
-  })
+function tx(store,mode,fn){
+  return openVaultDB().then(db=>new Promise((res,rej)=>{
+    const t=db.transaction(store,mode),s=t.objectStore(store)
+    let out
+    const r=fn(s)
+    if(r)r.onsuccess=()=>{out=r.result}
+    t.oncomplete=()=>res(out)
+    t.onerror=()=>rej(t.error)
+  }))
 }
+const dbGetAll=()=>tx(STORE,'readonly',s=>s.getAll()).then(r=>(r||[]).sort((a,b)=>b.createdAt-a.createdAt))
+const dbPut=item=>tx(STORE,'readwrite',s=>{s.put(item)})
+const dbDel=id=>tx(STORE,'readwrite',s=>{s.delete(id)})
+const keyGet=()=>tx(KEYS,'readonly',s=>s.get('bio')).then(r=>r?.key||null).catch(()=>null)
+const keyPut=key=>tx(KEYS,'readwrite',s=>{s.put({id:'bio',key})})
+const keyDel=()=>tx(KEYS,'readwrite',s=>{s.delete('bio')}).catch(()=>{})
 
-async function dbPut(item){
-  const db=await openVaultDB()
-  return new Promise((res,rej)=>{
-    const tx=db.transaction(STORE,'readwrite')
-    tx.objectStore(STORE).put(item)
-    tx.oncomplete=()=>res()
-    tx.onerror=()=>rej(tx.error)
-  })
-}
-
-async function dbDel(id){
-  const db=await openVaultDB()
-  return new Promise((res,rej)=>{
-    const tx=db.transaction(STORE,'readwrite')
-    tx.objectStore(STORE).delete(id)
-    tx.oncomplete=()=>res()
-    tx.onerror=()=>rej(tx.error)
-  })
-}
-
-async function sha256(str){
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str))
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')
-}
+const readJSON=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
 
 function compressImg(file){
   return new Promise((res,rej)=>{
@@ -75,24 +65,29 @@ function compressImg(file){
 }
 
 function printAllPdf(doc){
-  const imgs=doc.images||[doc.front,doc.back].filter(Boolean)
+  // Only embedded images are allowed, and all text is escaped (a title could otherwise inject script).
+  const imgs=(doc.images||[doc.front,doc.back]).filter(s=>typeof s==='string'&&s.startsWith('data:image/'))
   const w=window.open('','_blank')
   if(!w)return
-  const html=`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/><title>${doc.title}</title>
+  const html=`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/><title>${escapeHtml(doc.title)}</title>
   <style>body{font-family:Arial,sans-serif;padding:24px;text-align:center}img{max-width:95%;max-height:46vh;margin:10px auto;display:block;border:1px solid #cbd5e1;border-radius:8px}@media print{button{display:none}}</style></head>
-  <body><h2>${doc.title} (${doc.cat})</h2>${doc.expiry?`<p>تاريخ الانتهاء: ${doc.expiry}</p>`:''}
-  ${imgs.map(s=>`<img src="${s}"/>`).join('')}
+  <body><h2>${escapeHtml(doc.title)} (${escapeHtml(doc.cat)})</h2>${doc.expiry?`<p>تاريخ الانتهاء: ${escapeHtml(doc.expiry)}</p>`:''}
+  ${imgs.map(s=>`<img src="${escapeHtml(s)}"/>`).join('')}
   <button onclick="window.print()" style="margin-top:16px;padding:10px 24px;font-size:16px">طباعة / حفظ كـ PDF</button></body></html>`
   w.document.write(html);w.document.close()
 }
 
 export default function Vault(){
   const {isPro}=useSubscription()
-  const [pinHash,setPinHash]=useState(()=>{try{return localStorage.getItem('rfq_vault_pin')||''}catch{return ''}})
+  const [meta,setMeta]=useState(()=>readJSON(VAULT_META_KEY,null))
+  const [legacyHash,setLegacyHash]=useState(()=>{try{return localStorage.getItem(LEGACY_PIN_KEY)||''}catch{return ''}})
+  const hasPin=!!meta||!!legacyHash
   const [bioId,setBioId]=useState(()=>{try{return localStorage.getItem('rfq_vault_bio')||''}catch{return ''}})
-  const [introDone,setIntroDone]=useState(()=>{try{return !!localStorage.getItem('rfq_vault_intro')||!!localStorage.getItem('rfq_vault_pin')}catch{return true}})
-  const [unlocked,setUnlocked]=useState(()=>!localStorage.getItem('rfq_vault_pin'))
+  const [introDone,setIntroDone]=useState(()=>{try{return !!localStorage.getItem('rfq_vault_intro')||!!localStorage.getItem(VAULT_META_KEY)||!!localStorage.getItem(LEGACY_PIN_KEY)}catch{return true}})
+  const [key,setKey]=useState(null)
+  const [unlocked,setUnlocked]=useState(()=>!readJSON(VAULT_META_KEY,null)&&!(()=>{try{return localStorage.getItem(LEGACY_PIN_KEY)}catch{return ''}})())
   const [pinIn,setPinIn]=useState(''),[pinSet,setPinSet]=useState(''),[err,setErr]=useState('')
+  const [busy,setBusy]=useState(false)
 
   const [docs,setDocs]=useState([])
   const [adding,setAdding]=useState(false)
@@ -102,29 +97,83 @@ export default function Vault(){
 
   const [view,setView]=useState(null)
 
-  useEffect(()=>{if(unlocked)dbGetAll().then(setDocs).catch(()=>{})},[unlocked])
+  // Loads all docs; with a key, decrypts them and seals any still-plain ones (migration).
+  const loadDocs=async k=>{
+    const raw=await dbGetAll()
+    if(!k){setDocs(raw.filter(d=>!d.enc));return}
+    const out=[]
+    for(const d of raw){
+      try{
+        if(!d.enc)await dbPut(await sealDoc(k,d))
+        out.push(await unsealDoc(k,d))
+      }catch{}
+    }
+    setDocs(out)
+  }
+  useEffect(()=>{if(unlocked)loadDocs(key).catch(()=>{})},[unlocked,key])
+
+  const finishUnlock=k=>{setKey(k);setUnlocked(true);setPinIn('');setErr('');try{localStorage.removeItem(ATTEMPTS_KEY)}catch{}}
+  const lock=()=>{setKey(null);setDocs([]);setView(null);setUnlocked(false)}
 
   const unlockPin=async()=>{
     setErr('')
-    if((await sha256(pinIn.trim()))===pinHash){setUnlocked(true);setPinIn('')}
-    else setErr('الرقم السري غير صحيح')
+    const st=readJSON(ATTEMPTS_KEY,{fails:0,lastFail:0})
+    const wait=lockoutRemainingMs(st)
+    if(wait>0){setErr(`محاولات خاطئة كتير. استنى ${Math.ceil(wait/1000)} ثانية وجرّب تاني.`);return}
+    setBusy(true)
+    try{
+      let k=null
+      if(meta)k=await openVault(pinIn.trim(),meta)
+      else if(legacyHash&&(await legacyPinHash(pinIn))===legacyHash){
+        // One-time upgrade from the old unencrypted vault: derive a real key and encrypt every document.
+        const {key:nk,meta:nm}=await createVaultMeta(pinIn.trim())
+        localStorage.setItem(VAULT_META_KEY,JSON.stringify(nm));localStorage.removeItem(LEGACY_PIN_KEY)
+        setMeta(nm);setLegacyHash('');k=nk
+      }
+      if(k)finishUnlock(k)
+      else{
+        localStorage.setItem(ATTEMPTS_KEY,JSON.stringify({fails:Number(st.fails||0)+1,lastFail:Date.now()}))
+        setErr('الرقم السري غير صحيح')
+      }
+    }finally{setBusy(false)}
   }
 
   const saveNewPin=async()=>{
-    if(pinSet.trim().length<4){setErr('اختر 4 أرقام على الأقل');return}
-    const h=await sha256(pinSet.trim())
-    localStorage.setItem('rfq_vault_pin',h);setPinHash(h);setPinSet('');setErr('')
+    const pin=pinSet.trim()
+    if(!/^\d{6,}$/.test(pin)){setErr('اختر رقم سري من 6 أرقام على الأقل');return}
+    setBusy(true)
+    try{
+      const {key:k,meta:m}=await createVaultMeta(pin)
+      for(const d of await dbGetAll())if(!d.enc)await dbPut(await sealDoc(k,d))
+      localStorage.setItem(VAULT_META_KEY,JSON.stringify(m));localStorage.removeItem(LEGACY_PIN_KEY)
+      setMeta(m);setLegacyHash('');setKey(k);setPinSet('');setErr('تم تشفير مستنداتك بالرقم السري')
+    }catch{setErr('تعذر تفعيل القفل')}
+    finally{setBusy(false)}
   }
 
-  const removePin=()=>{localStorage.removeItem('rfq_vault_pin');localStorage.removeItem('rfq_vault_bio');setPinHash('');setBioId('');setErr('')}
+  // Turning the lock off decrypts the documents back to plain storage (only possible while unlocked).
+  const removePin=async()=>{
+    if(!key&&meta){setErr('افتح الخزنة الأول');return}
+    if(!confirm('إلغاء القفل هيفك تشفير مستنداتك على الجهاز. متأكد؟'))return
+    setBusy(true)
+    try{
+      for(const d of await dbGetAll())if(d.enc)await dbPut(await unsealDoc(key,d))
+      localStorage.removeItem(VAULT_META_KEY);localStorage.removeItem(LEGACY_PIN_KEY);localStorage.removeItem('rfq_vault_bio')
+      await keyDel()
+      setMeta(null);setLegacyHash('');setBioId('');setKey(null);setErr('')
+    }catch{setErr('تعذر إلغاء القفل')}
+    finally{setBusy(false)}
+  }
 
   const registerBio=async()=>{
+    if(!key){setErr('افتح الخزنة بالرقم السري الأول');return}
     try{
       if(window.Capacitor?.isNativePlatform?.()){
         const {BiometricAuth}=await import('@aparajita/capacitor-biometric-auth')
         const info=await BiometricAuth.checkBiometry()
         if(!info.isAvailable){setErr('بصمة الجهاز غير مفعلة في إعدادات الهاتف');return}
         await BiometricAuth.authenticate({reason:'تفعيل بصمة الأمان لخزنة رفيق',allowDeviceCredential:true})
+        await keyPut(key)
         localStorage.setItem('rfq_vault_bio','native');setBioId('native');setErr('تم ربط بصمة الهاتف بنجاح')
         return
       }
@@ -132,10 +181,12 @@ export default function Vault(){
       const cred=await navigator.credentials.create({publicKey:{
         challenge:crypto.getRandomValues(new Uint8Array(16)),
         rp:{name:'رفيق'},
-        user:{id:new Uint8Array(16),name:'vault',displayName:'خزنة رفيق'},
+        user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'vault',displayName:'خزنة رفيق'},
         pubKeyCredParams:[{type:'public-key',alg:-7}],
         authenticatorSelection:{userVerification:'required'},timeout:30000
       }})
+      // The key is stored non-extractable on this device; biometric success releases it.
+      await keyPut(key)
       const id=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))
       localStorage.setItem('rfq_vault_bio',id);setBioId(id);setErr('تم ربط بصمة الجهاز بنجاح')
     }catch{setErr('لم يتم تفعيل البصمة')}
@@ -146,12 +197,13 @@ export default function Vault(){
       if(bioId==='native'||window.Capacitor?.isNativePlatform?.()){
         const {BiometricAuth}=await import('@aparajita/capacitor-biometric-auth')
         await BiometricAuth.authenticate({reason:'فتح خزنة مستندات رفيق',allowDeviceCredential:true})
-        setUnlocked(true);setErr('')
-        return
+      }else{
+        const raw=Uint8Array.from(atob(bioId),c=>c.charCodeAt(0))
+        await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),allowCredentials:[{id:raw,type:'public-key'}],userVerification:'required',timeout:30000}})
       }
-      const raw=Uint8Array.from(atob(bioId),c=>c.charCodeAt(0))
-      await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),allowCredentials:[{id:raw,type:'public-key'}],userVerification:'required',timeout:30000}})
-      setUnlocked(true);setErr('')
+      const k=await keyGet()
+      if(k&&meta&&(await checkKey(k,meta)))finishUnlock(k)
+      else setErr('البصمة محتاجة إعادة تفعيل. افتح بالرقم السري.')
     }catch{setErr('فشل التحقق بالبصمة، استخدم الرقم السري')}
   }
 
@@ -170,7 +222,7 @@ export default function Vault(){
     setSaving(true);setErr('')
     try{
       const item={id:'v_'+Date.now(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:Date.now()}
-      await dbPut(item)
+      await dbPut(key?await sealDoc(key,item):item)
       setDocs([item,...docs])
       setAdding(false);setTitle('');setExpiry('');setImgs([])
     }catch{setErr('تعذر الحفظ على الجهاز')}
@@ -222,8 +274,8 @@ export default function Vault(){
         <button onClick={()=>{setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة مستند</button>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        {!pinHash?<div className="flex flex-1 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (4+ أرقام)" className="flex-1 rounded-xl border border-slate-300 bg-[#F7F8F4] px-3 py-1.5 dark:border-[#1E4D54] dark:bg-[#0B2529]"/><button onClick={saveNewPin} className="rounded-xl bg-navy px-3 py-1.5 font-bold text-white">حفظ القفل</button></div>
-        :<><button onClick={()=>setUnlocked(false)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>قفل الآن</button>
+        {!hasPin?<div className="flex flex-1 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (6+ أرقام)" className="flex-1 rounded-xl border border-slate-300 bg-[#F7F8F4] px-3 py-1.5 dark:border-[#1E4D54] dark:bg-[#0B2529]"/><button onClick={saveNewPin} className="rounded-xl bg-navy px-3 py-1.5 font-bold text-white">حفظ القفل</button></div>
+        :<><button onClick={lock} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>قفل الآن</button>
         {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>تفعيل البصمة</button>}
         <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>إلغاء القفل</button></>}
       </div>

@@ -113,10 +113,8 @@ export default function Family({onOpenCommunity}){
   const startEdit=()=>{if(!active)return;setEditId(active.id);setMName(active.name);setMRel(active.relation);setMBirth(active.birthDate);setShowAddMem(true)}
   const delMember=()=>{
     if(!active||members.length<2)return
-    setDelMemberId(id);return
-    const id=active.id,rest=members.filter(m=>m.id!==id)
-    setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))
-    setMembers(rest);setSelId(rest[0].id)
+    // Opens the confirmation dialog; the actual removal happens in its onConfirm.
+    setDelMemberId(active.id)
   }
   const addMember=(e)=>{
     e.preventDefault();if(!mName.trim())return
@@ -153,7 +151,7 @@ export default function Family({onOpenCommunity}){
   const qaAges=['الكل','0-3 شهور','3-6 شهور','6-12 شهر','1-3 سنوات','3-6 سنوات','6-12 سنة']
   const filteredQa=PARENTING_QA.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
-  return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setActiveId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
+  return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
     {notice&&<div className="rounded-2xl bg-[#168B78] p-3 text-xs font-bold text-white">{notice}</div>}
     {active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {isPro?<FamilyHousehold activeChild={active} meds={meds} onNotice={setNotice}/>:<div className="rounded-2xl border border-gold/40 bg-gold/10 p-3 text-xs text-ink dark:text-softgray"><strong>ميزة Family Pro:</strong> مشاركة ملف الطفل بين الزوج والزوجة ومنع تكرار الجرعات وتعدد الأطفال متاحة بعد تفعيل كود Pro من تبويب «حسابي».</div>}

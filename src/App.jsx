@@ -2,6 +2,7 @@ import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
 import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
+import {wipeVault} from './utils/vaultCrypto'
 import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
@@ -12,7 +13,8 @@ import {EMBASSIES} from './data/abroad'
 import {SURAHS} from './data/worship'
 import {METRO_STATIONS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
-import Admin,{useAuthRole} from './Admin'
+import {useAuthRole} from './adminAuth'
+const Admin=lazy(()=>import('./Admin'))
 import LifeTimeline from './components/LifeTimeline'
 import {fetchCairoWeather} from './utils/freeApis'
 import {getServiceGovernance} from './data/governance'
@@ -456,7 +458,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <div className="flex flex-wrap gap-2">
           <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button>
           <button type="button" onClick={()=>setDelOpen(true)} className="rounded-2xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
-          <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);try{if(au?.uid){await deleteDoc(doc(db,'communityProfiles',au.uid)).catch(()=>{});await deleteDoc(doc(db,'fcmTokens',au.uid)).catch(()=>{});}try{localStorage.clear()}catch{};await signOutEverywhere();setCMsg('تم حذف بيانات الحساب وتسجيل الخروج.')}catch{window.open('/delete-account.html','_blank')}}}/>
+          <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
         </div>
         <div className="mt-4 space-y-3 rounded-2xl bg-[#F7F8F4] p-3.5 dark:bg-[#0B2529]">
           <div className="flex items-start justify-between gap-2">
@@ -765,7 +767,7 @@ function GlobalSearch({openPortal,openService}){
   </div>
 }
 
-function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
+function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{}}){
   const [weather,setWeather]=useState(null)
   const [,setTick]=useState(0)
   useEffect(()=>{const iv=setInterval(()=>setTick(x=>x+1),60000);return()=>clearInterval(iv)},[])
@@ -1004,7 +1006,7 @@ function SuperApp({theme,setTheme}){
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
-      {tab==='home'&&<HomeHub openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)}/>}
+      {tab==='home'&&<HomeHub setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')}/>}
       {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')}/>}
@@ -1042,7 +1044,7 @@ export default function App(){
   useEffect(()=>{const f=()=>setHash(location.hash);addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
   const nativeApk=isNative()
   const preview=new URLSearchParams(location.search).get('admin_preview')==='1'
-  if(hash==='#admin')return <ErrorBoundary><Admin/></ErrorBoundary>
+  if(hash==='#admin')return <ErrorBoundary><Suspense fallback={<div className="p-8 text-center text-sm">جاري تحميل لوحة الإدارة…</div>}><Admin/></Suspense></ErrorBoundary>
   if(nativeApk)return <ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>
   if(preview)return <Preview theme={theme} setTheme={setTheme}/>
   return <Landing theme={theme} setTheme={setTheme}/>

@@ -10,7 +10,9 @@ const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300
 function randCode(prefix = 'RFQ') {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   let out = prefix + '-'
-  for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)]
+  // Cryptographically secure, 10 characters from a 32-symbol alphabet (~50 bits); 256 % 32 === 0 so no bias.
+  const bytes = crypto.getRandomValues(new Uint8Array(10))
+  for (const b of bytes) out += chars[b % chars.length]
   return out
 }
 

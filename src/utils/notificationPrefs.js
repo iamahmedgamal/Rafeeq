@@ -1,10 +1,19 @@
 const KEY='rfq_notif_prefs'
 
+// NOTE: the bundled audio files are short placeholder tones, not adhan recordings.
+// Labels stay neutral until licensed recordings are added (see docs/AUDIO_ASSETS.md).
+// To ship real recordings: replace the files, keep the file names, and restore the reciter labels.
 export const MUEZZINS=[
-  {id:'cairo_abdulbasit',label:'القاهرة — الشيخ عبد الباسط',url:'/audio/adhan_cairo.mp3'},
-  {id:'makkah',label:'الحرم المكي الشريف',url:'/audio/adhan_makkah.mp3'},
-  {id:'husary',label:'القاهرة — الشيخ الحصري',url:'/audio/adhan_husary.mp3'}
+  {id:'cairo_abdulbasit',label:'نغمة تنبيه 1',url:'/audio/adhan_cairo.mp3',raw:'adhan_cairo'},
+  {id:'makkah',label:'نغمة تنبيه 2',url:'/audio/adhan_makkah.mp3',raw:'adhan_makkah'},
+  {id:'husary',label:'نغمة تنبيه 3',url:'/audio/adhan_husary.mp3',raw:'adhan_husary'}
 ]
+
+// Android plays a channel's sound, so each selectable sound gets its own channel.
+export function adhanChannelFor(muezzinId){
+  const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
+  return {id:`rafeeq_adhan_${m.raw}`,sound:`${m.raw}.mp3`}
+}
 
 export const ADHAN_STYLES=[
   {id:'full',label:'أذان كامل'},
@@ -90,6 +99,10 @@ async function ensureAdhanChannel(ln){
       sound:'adhan.mp3',
       vibration:true
     })
+    for(const m of MUEZZINS){
+      const ch=adhanChannelFor(m.id)
+      await ln.createChannel({id:ch.id,name:`مواقيت الصلاة — ${m.label}`,description:'تنبيهات مواقيت الصلاة في رفيق',importance:5,visibility:1,sound:ch.sound,vibration:true})
+    }
   }catch{}
 }
 
@@ -146,11 +159,11 @@ export async function scheduleWorshipNotifications(timings){
       const useAdhan=mode==='adhan'&&prefs.adhanStyle!=='silent'
       notifs.push({
         id,
-        channelId:useAdhan?'rafeeq_adhan_v1':undefined,
+        channelId:useAdhan?adhanChannelFor(prefs.muezzin).id:undefined,
         title:`حان الآن موعد صلاة ${label}`,
         body:useAdhan?(prefs.adhanStyle==='takbir'?'الله أكبر — أول الأذان':'حي على الصلاة — اضغط لفتح المواقيت والأذكار'):'تذكير هادئ بموعد الصلاة',
         schedule:{on:{hour:Number(m[1]),minute:Number(m[2])},repeats:true,allowWhileIdle:true},
-        sound:useAdhan?'adhan.mp3':undefined
+        sound:useAdhan?adhanChannelFor(prefs.muezzin).sound:undefined
       })
     }
     if(prefs.fasting){
