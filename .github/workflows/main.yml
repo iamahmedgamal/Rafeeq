@@ -34,33 +34,14 @@ jobs:
               $IMG_CMD public/icon-512.png -resize ${s}x${s} $R/mipmap-$d/$n.png
             done
           done
+          mkdir -p $R/raw
+          if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
+          if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
           npx cap sync android
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
-      - name: Build Signed Release APK (if Keystore secret is set)
-        working-directory: android
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.KEY_PASS }}
-        run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
-            ./gradlew assembleRelease \
-              -Pandroid.injected.signing.store.file=app/release.keystore \
-              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
-              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$KEY_PASS"
-          else
-            echo "Skipping signed release: ANDROID_KEYSTORE_BASE64 secret not set."
-          fi
       - uses: actions/upload-artifact@v4
         with:
           name: rafeeq-apk
-          path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/apk/release/app-release-unsigned.apk
-            android/app/build/outputs/apk/release/app-release.apk
-          if-no-files-found: ignore
+          path: android/app/build/outputs/apk/debug/app-debug.apk
