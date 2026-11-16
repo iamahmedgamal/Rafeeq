@@ -4,14 +4,14 @@ import fs from 'node:fs'
 import { AVATARS, AVATAR_FRAMES, getFrameById } from '../src/utils/communityProfile.js'
 import { APP_BUILD, APP_VERSION } from '../src/utils/updater.js'
 
-test('v1.3.0 bumps version to 1.3.0 and build 130 consistently', () => {
+test('version is consistent across package, version.json and updater (1.4.0 / 140)', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '1.3.0')
-  assert.equal(ver.version, '1.3.0')
-  assert.equal(ver.build, 130)
-  assert.equal(APP_VERSION, '1.3.0')
-  assert.equal(APP_BUILD, 130)
+  assert.equal(pkg.version, '1.4.0')
+  assert.equal(ver.version, '1.4.0')
+  assert.equal(ver.build, 140)
+  assert.equal(APP_VERSION, '1.4.0')
+  assert.equal(APP_BUILD, 140)
 })
 
 test('v1.3.0 adds 8 Egyptian/Arab character avatars (38 total) and circular frames', () => {
@@ -54,7 +54,7 @@ test('v1.3.0 fixes Worship SURAH_START_PAGES import, currency-isolated Subscript
   const adm = fs.readFileSync('src/Admin.jsx', 'utf8')
   assert.ok(w.includes('SURAH_START_PAGES') && w.slice(0, 600).includes('SURAH_START_PAGES'))
   assert.ok(sub.includes('INSTAPAY') && sub.includes('PAYPAL') && sub.includes("selMethod === 'paypal'"))
-  assert.ok(app.includes('pb-32') && !app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
+  assert.ok(app.includes('pb-28') && !app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
   assert.ok(prm.includes('admin_revoke_sub'))
   assert.ok(rad.includes('OFF_TOPIC_RE'))
   assert.ok(adm.includes('AVATARS.map') && adm.includes('BADGE_DEFS') && adm.includes('admin_revoke_sub'))

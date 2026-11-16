@@ -234,6 +234,11 @@ export default async function handler(req, res) {
           }
         })
       }).catch(() => {})
+      await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}?updateMask.fieldPaths=isPro&updateMask.fieldPaths=updatedAt`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({ fields: { isPro: toFsValue(true), updatedAt: toFsValue(new Date(now).toISOString()) } })
+      }).catch(() => {})
       await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_extend' }, uid: { stringValue: String(String(uid||'')) }, code: { stringValue: String('') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, expiresAt })
     }
