@@ -60,7 +60,7 @@ function useTheme(){
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-[#1E4D54]"/>}
 
 function Landing({theme="light",setTheme=()=>{}}){
-  const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:''})
+  const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:'',landingTitle:'',landingSubtitle:'',landingBadge:''})
   const [showPrivacy,setShowPrivacy]=useState(false)
   const {lang,setLang,t}=useAppLang()
   const isEn=lang==='en'
@@ -88,8 +88,8 @@ function Landing({theme="light",setTheme=()=>{}}){
       <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-[#BDE5D9]/10"/>
       <div className="relative z-10">
         <div className="mb-4 flex justify-center"><Logo s={84}/></div>
-        <h1 className="mb-1 text-3xl font-extrabold">{t('appName')}</h1>
-        <p className="mb-3 text-xs font-bold text-[#BDE5D9]">{t('tagline')}</p>
+        <h1 className="mb-1 text-3xl font-extrabold">{cfg.landingTitle||t('appName')}</h1>
+        <p className="mb-3 text-xs font-bold text-[#BDE5D9]">{cfg.landingSubtitle||t('tagline')} · v{APP_VERSION}</p>
         <p className="mx-auto mb-6 max-w-xl text-sm leading-7 text-white/90">{t('landingHero')}</p>
         {dlUrl
           ?<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-6 py-3.5 text-sm font-bold text-white shadow-sm"><Download size={18}/>{dlLabel}</a>
@@ -1069,7 +1069,7 @@ export default function App(){
   useEffect(()=>{const f=()=>setHash(location.hash);addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
   const nativeApk=isNative()
   const preview=new URLSearchParams(location.search).get('admin_preview')==='1'
-  if(hash==='#admin')return <Admin/>
+  if(hash==='#admin')return <ErrorBoundary><Admin/></ErrorBoundary>
   if(nativeApk)return <ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>
   if(preview)return <Preview theme={theme} setTheme={setTheme}/>
   return <Landing theme={theme} setTheme={setTheme}/>

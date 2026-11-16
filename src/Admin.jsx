@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
 import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,limit,onSnapshot,orderBy,query,serverTimestamp,setDoc,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
-import {OWNER_EMAIL} from './config'
+import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import AdminDesk from './AdminDesk'
@@ -36,7 +36,7 @@ export function useAuthRole(){
   useEffect(()=>onAuthStateChanged(auth,async u=>{
     if(!u||!u.email){set({user:u,role:null,perms:{},loading:false});return}
     const em=u.email.toLowerCase();let role=null,perms={}
-    if(em===OWNER_EMAIL&&u.emailVerified)role='owner'
+    if((em===OWNER_EMAIL||(OWNER_EMAILS||[]).includes(em))&&u.emailVerified)role='owner'
     else if(u.emailVerified){try{const d=await getDoc(doc(db,'admins',em));if(d.exists()){role=d.data().role;perms=d.data().perms||{}}}catch{}}
     set({user:u,role,perms,loading:false})
   }),[])
@@ -69,8 +69,12 @@ export default function Admin(){
   const [peakLive,setPeakLive]=useState(()=>{try{return Number(localStorage.getItem('rfq_peak_live')||0)}catch{return 0}})
   const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
   const [radioOverride,setRadioOverride]=useState('')
+  const [landingTitle,setLandingTitle]=useState('')
+  const [landingSubtitle,setLandingSubtitle]=useState('')
   const [schoolImportText,setSchoolImportText]=useState('')
   const [patchJson,setPatchJson]=useState('')
+  const [dbQ,setDbQ]=useState('')
+  const [user360,setUser360]=useState(null)
 
   const loadStatic=async()=>{
     try{
@@ -82,7 +86,7 @@ export default function Admin(){
       const ap=await getDoc(doc(db,'settings','app'))
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
-      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'')
+      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'')
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
@@ -127,26 +131,7 @@ export default function Admin(){
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
   if(!user||!user.email)return shell(<div className="mt-24 text-center"><h1 className="mb-2 text-2xl font-bold">لوحة إدارة رفيق</h1><p className="mb-6 text-sm">للمصرّح لهم فقط</p>
-    <button className={btn+' bg-navy text-white'} onClick={login}>تسجيل الدخول بحساب Google</button>{user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
-      <div className="w-full max-w-lg max-h-[85vh] overflow-y-auto space-y-3 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-[#103238]" onClick={e=>e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-softgray pb-2 dark:border-[#1E4D54]">
-          <div><h3 className="font-extrabold text-base">User 360 — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · {user360.u.uid}</p></div>
-          <button onClick={()=>setUser360(null)} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold dark:bg-[#0B2529]">إغلاق</button>
-        </div>
-        <div className="grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold text-[#168B78]">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.cp?.points||0}</p><p className="text-[10px] text-slate-500">نقاط المجتمع</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.u.platform||'web'}</p><p className="text-[10px] text-slate-500">الجهاز</p></div>
-        </div>
-        <div><p className="text-xs font-bold mb-1">طلبات الدفع ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
-          {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><p key={r.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">{r.id} · {r.planLabel} · {r.amount} {r.currency} · {r.status}</p>)}
-        </div>
-        <div><p className="text-xs font-bold mb-1">التذاكر ({(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length}):</p>
-          {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
-        </div>
-      </div>
-    </div>}
-    {msg&&<p className="mt-3 text-sm text-red-600">{msg}</p>}</div>)
+    <button className={btn+' bg-navy text-white'} onClick={login}>تسجيل الدخول بحساب Google</button>{msg&&<p className="mt-3 text-sm text-red-600">{msg}</p>}</div>)
   if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 
   const top=role==='owner'||role==='superadmin'
@@ -220,8 +205,6 @@ export default function Admin(){
   })
   const customers=Object.values(customerMap)
 
-  const [dbQ,setDbQ]=useState('')
-  const [user360,setUser360]=useState(null)
   const resetTestAnalytics=async()=>{
     if(!window.confirm('هل أنت متأكد من تصفير الإحصائيات التجريبية (الأحداث، تثبيت PWA، ذروة المتصلين)؟ لن يتم حذف المستخدمين أو خدماتهم.'))return
     await run(async()=>{
@@ -275,6 +258,26 @@ export default function Admin(){
       <main className="min-w-0 space-y-4">
         {msg&&<p className="rounded-xl border border-softgray bg-white px-3 py-2 text-sm font-semibold shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] dark:text-[#E9EEE9]">{msg}</p>}
 
+        {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
+      <div className="w-full max-w-lg max-h-[85vh] overflow-y-auto space-y-3 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-[#103238]" onClick={e=>e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-softgray pb-2 dark:border-[#1E4D54]">
+          <div><h3 className="font-extrabold text-base">User 360 — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · {user360.u.uid}</p></div>
+          <button onClick={()=>setUser360(null)} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold dark:bg-[#0B2529]">إغلاق</button>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center text-xs">
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold text-[#168B78]">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.cp?.points||0}</p><p className="text-[10px] text-slate-500">نقاط المجتمع</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.u.platform||'web'}</p><p className="text-[10px] text-slate-500">الجهاز</p></div>
+        </div>
+        <div><p className="text-xs font-bold mb-1">طلبات الدفع ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
+          {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><p key={r.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">{r.id} · {r.planLabel} · {r.amount} {r.currency} · {r.status}</p>)}
+        </div>
+        <div><p className="text-xs font-bold mb-1">التذاكر ({(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length}):</p>
+          {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
+        </div>
+      </div>
+    </div>}
+    
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
             <div className={card+' space-y-2'}>
@@ -356,7 +359,7 @@ export default function Admin(){
               <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (Remote Config — اختياري)</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
               <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
-              <button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),peakLive},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),peakLive},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>

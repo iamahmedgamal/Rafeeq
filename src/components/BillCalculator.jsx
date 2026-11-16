@@ -49,7 +49,7 @@ export default function BillCalculator({remoteCfg={}}){
 
       <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#F7F8F4] p-3 text-center dark:bg-[#0B2529]">
         <div><div className="text-[10px] text-slate-500">قيمة الاستهلاك</div><div className="text-sm font-extrabold">{elecRes.energyCost} ج.م</div></div>
-        <div><div className="text-[10px] text-slate-500">خدمة العملاء</div><div className="text-sm font-extrabold">{elecRes.customerFee} ج.م</div></div>
+        <div><div className="text-[10px] text-slate-500">خدمة العملاء (رسوم ثابتة للشريحة)</div><div className="text-sm font-extrabold">{elecRes.customerFee} ج.م</div></div>
         <div><div className="text-[10px] text-slate-500">الإجمالي التقديري</div><div className="text-base font-extrabold text-[#168B78]">{elecRes.total} ج.م</div></div>
       </div>
 
@@ -59,7 +59,7 @@ export default function BillCalculator({remoteCfg={}}){
     </div>:<div className="space-y-3">
       <div>
         <div className="flex items-center justify-between text-xs font-bold mb-1.5">
-          <span>الاستهلاك الشهري (متر مكعب)</span>
+          <span>الاستهلاك الشهري (م³ — 25 م³ مجرد مثال افتراضي)</span>
           <span className="text-[#168B78]">{m3} م³</span>
         </div>
         <input type="range" min="0" max="80" step="1" value={m3} onChange={e=>setM3(Number(e.target.value))} className="w-full accent-[#168B78]"/>
@@ -86,6 +86,11 @@ export default function BillCalculator({remoteCfg={}}){
       </a>
     </div>}
 
+        <div className="rounded-2xl border border-softgray bg-[#F7F8F4] p-3 text-[11px] leading-6 text-slate-600 dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-slate-300 space-y-1">
+      <p className="font-extrabold text-[#123F46] dark:text-[#BDE5D9]">إزاي تقرأ العداد وتحسبها؟</p>
+      <p>1. <strong>الاستهلاك الشهري</strong> = القراءة الحالية في العداد − قراءة الشهر اللي فات (بالكيلووات للكهرباء أو بالمتر المكعب للمياه).</p>
+      <p>2. <strong>الحسبة</strong> = استهلاكك بيتقسم على الشريحة المناسبة + <strong>خدمة العملاء</strong> (رسوم ثابتة بتحددها الشركة حسب الشريحة، زي 11 ج.م في شريحة 4 كهرباء) + الصرف الصحي للمياه.</p>
+    </div>
     <p className="flex items-start gap-1.5 text-[10px] text-slate-500 dark:text-slate-400">
       <Info size={12} className="shrink-0 mt-0.5"/>
       الأرقام تقديرية للاسترشاد ولا تشمل متأخرات أو دمغات خاصة بالمحافظة أو قراءات تراكمية.

@@ -503,14 +503,14 @@ export default function Worship({ remoteCfg = {} }) {
               </select>
             </div>
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
-            {prayers && (
+            {prayers?.timings && (
               <div className="space-y-2">
                 {prayers.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayers.hijri} · {prayers.date}</p>}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.key === k ? 'border border-[#168B78]/40 bg-[#E5F2EE] dark:bg-[#168B78]/20' : 'bg-cream dark:bg-[#0B2529]')}>
                       <span className="font-bold">{label}</span>
-                      <span className="font-bold text-[#168B78] dark:text-emerald" dir="ltr">{prayers.timings[k]}</span>
+                      <span className="font-bold text-[#168B78] dark:text-emerald" dir="ltr">{prayers?.timings?.[k] || "—"}</span>
                     </div>
                   ))}
                 </div>
@@ -555,27 +555,6 @@ export default function Worship({ remoteCfg = {} }) {
 
       {sub === 'adhkar' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] flex flex-col items-center gap-3 text-center">
-            <div className="flex w-full items-center justify-between">
-              <span className="text-xs font-bold text-slate-500">المسبحة الإلكترونية</span>
-              <div className="flex items-center gap-1.5">
-                <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
-                  <option value={33}>هدف 33</option>
-                  <option value={100}>هدف 100</option>
-                  <option value={1000}>هدف 1000</option>
-                </select>
-                <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-[#0B2529]" aria-label="تصفير"><RotateCcw size={14} /></button>
-              </div>
-            </div>
-            <button onClick={bumpTasbeeh} className="grid h-28 w-28 place-items-center rounded-full border-4 border-[#BDE5D9] bg-[#168B78] text-white shadow-md transition-transform active:scale-95">
-              <div>
-                <span className="block text-2xl font-extrabold tabular-nums">{tasbeeh}</span>
-                <span className="text-[11px] font-bold text-[#BDE5D9]">اضغط للتسبيح</span>
-              </div>
-            </button>
-            <p className="text-[11px] text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
-          </div>
-
           <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238] space-y-2.5">
             <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
               <Search size={15} className="text-slate-400" />
@@ -608,6 +587,28 @@ export default function Worship({ remoteCfg = {} }) {
               </div>
             )
           })}
+
+          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] flex flex-col items-center gap-3 text-center">
+            <div className="flex w-full items-center justify-between">
+              <span className="text-xs font-bold text-slate-500">المسبحة الإلكترونية</span>
+              <div className="flex items-center gap-1.5">
+                <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                  <option value={33}>هدف 33</option>
+                  <option value={100}>هدف 100</option>
+                  <option value={1000}>هدف 1000</option>
+                </select>
+                <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-[#0B2529]" aria-label="تصفير"><RotateCcw size={14} /></button>
+              </div>
+            </div>
+            <button onClick={bumpTasbeeh} className="grid h-28 w-28 place-items-center rounded-full border-4 border-[#BDE5D9] bg-[#168B78] text-white shadow-md transition-transform active:scale-95">
+              <div>
+                <span className="block text-2xl font-extrabold tabular-nums">{tasbeeh}</span>
+                <span className="text-[11px] font-bold text-[#BDE5D9]">اضغط للتسبيح</span>
+              </div>
+            </button>
+            <p className="text-[11px] text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
+          </div>
+
         </div>
       )}
 
@@ -620,7 +621,7 @@ export default function Worship({ remoteCfg = {} }) {
             <h3 className="text-base font-extrabold">إذاعة القرآن الكريم من القاهرة</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
-          <button onClick={toggleRadio} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-[#168B78]')}>
+          <button onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-[#168B78]')}>
             {radioLoading ? 'جاري الاتصال...' : radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
           </button>
           <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-[#F7F8F4] px-4 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]">تبديل السيرفر</button>
