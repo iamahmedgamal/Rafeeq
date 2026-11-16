@@ -55,31 +55,9 @@ async function isStaffOrOwner(base, fsHeaders, user) {
 async function checkUserIsPro(base, fsHeaders, uid, nowMs = Date.now()) {
   try {
     const r = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
-    if (r.ok) {
-      const sub = fromFsDoc(await r.json())
-      if (sub.tier === 'pro' && sub.status === 'active' && (!sub.expiresAt || new Date(sub.expiresAt).getTime() > nowMs)) return true
-    }
-    const fq = await fetch(`${base}:runQuery`, {
-      method: 'POST',
-      headers: fsHeaders,
-      body: JSON.stringify({
-        structuredQuery: {
-          from: [{ collectionId: 'families' }],
-          where: { fieldFilter: { field: { fieldPath: 'memberUids' }, op: 'ARRAY_CONTAINS', value: { stringValue: uid } } },
-          limit: 3
-        }
-      })
-    })
-    if (fq.ok) {
-      const rows = await fq.json()
-      for (const row of rows) {
-        if (!row?.document?.fields) continue
-        const fam = fromFsDoc(row.document)
-        const expMs = fam.proExpiresAt ? new Date(fam.proExpiresAt).getTime() : NaN
-        if (Number.isFinite(expMs) && expMs > nowMs) return true
-      }
-    }
-    return false
+    if (!r.ok) return false
+    const sub = fromFsDoc(await r.json())
+    return sub.tier === 'pro' && sub.status === 'active' && (!sub.expiresAt || new Date(sub.expiresAt).getTime() > nowMs)
   } catch {
     return false
   }
@@ -139,59 +117,32 @@ async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
 }
 
 
-async function sendFcmToUid(sa, base, fsHeaders, targetUid, title, body) {
-  if (!sa || !isSafeId(targetUid)) return
-  try {
-    const tr = await fetch(`${base}/fcmTokens/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
-    if (!tr.ok) return
-    const td = fromFsDoc(await tr.json())
-    if (!td?.token) return
-    const fcmToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/firebase.messaging'])
-    await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${fcmToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: { token: td.token, notification: { title: String(title).slice(0, 80), body: String(body).slice(0, 200) } } })
-    }).catch(() => {})
-  } catch {}
-}
-
-async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, body, postId, fromType = 'community_mention') {
-  if (!targetUid || !isSafeId(targetUid)) return
-  try {
-    await fetch(`${base}/messages`, {
-      method: 'POST',
-      headers: fsHeaders,
-      body: JSON.stringify({
-        fields: toFsDoc({
-          title,
-          body: String(body || '').slice(0, 160),
-          kind: 'inbox',
-          to: 'group',
-          toUids: [targetUid],
-          postId: postId || '',
-          from: fromType,
-          ts: new Date().toISOString()
-        })
-      })
-    })
-    await sendFcmToUid(sa, base, fsHeaders, targetUid, title, body)
-  } catch {}
-}
-
-async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId) {
+async function notifyMentions(base, fsHeaders, text, fromName, fromUid, postId) {
   const handles = [...new Set((String(text || '').match(/@([a-z0-9_]{3,20})/gi) || []).map(x => x.slice(1).toLowerCase()))].slice(0, 5)
-  const notified = new Set()
   for (const h of handles) {
     try {
       const uRes = await fetch(`${base}/usernames/${encodeURIComponent(h)}`, { headers: fsHeaders })
       if (!uRes.ok) continue
       const uDoc = fromFsDoc(await uRes.json())
-      if (!uDoc?.uid || uDoc.uid === fromUid || notified.has(uDoc.uid)) continue
-      notified.add(uDoc.uid)
-      await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, `منشن جديد في المجتمع من ${fromName || 'عضو'}`, String(text || '').slice(0, 160), postId, 'community_mention')
+      if (!uDoc?.uid || uDoc.uid === fromUid) continue
+      await fetch(`${base}/messages`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: toFsDoc({
+            title: `منشن جديد من ${fromName || 'عضو'}`,
+            body: String(text || '').slice(0, 160),
+            kind: 'inbox',
+            to: 'group',
+            toUids: [uDoc.uid],
+            postId: postId || '',
+            from: 'community_mention',
+            ts: new Date().toISOString()
+          })
+        })
+      })
     } catch {}
   }
-  return notified
 }
 
 export default async function handler(req, res) {
@@ -361,10 +312,10 @@ function calcDailyCappedPoints(prof, addPts) {
         return res.status(429).json({ error: 'استنى دقيقة بين كل منشور والتاني' })
       }
       const cleanTag = ALLOWED_TAGS.has(tag) ? tag : 'question'
-      const cleanTitle = String(title || '').trim().slice(0, 120)
+      const cleanTitle = (String(title || '').trim() || String(body || '').trim().slice(0, 50)).slice(0, 120)
       const cleanBody = String(body || '').trim().slice(0, 1500)
-      if (cleanBody.length < 4) {
-        return res.status(400).json({ error: 'اكتب عنواناً (4 أحرف على الأقل) وتفاصيل (6 أحرف على الأقل) للمشاركة' })
+      if (cleanBody.length < 6) {
+        return res.status(400).json({ error: 'اكتب تفاصيل واضحة (6 أحرف على الأقل) للمشاركة' })
       }
 
       const modCfg = await getModerationConfig(base, fsHeaders)
@@ -402,7 +353,6 @@ function calcDailyCappedPoints(prof, addPts) {
         authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
         authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
-        authorFrame: official ? 'gold' : (curProf.frameId || 'default'),
         authorGender: curProf.gender || 'unspecified',
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
         authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || null),
@@ -436,7 +386,6 @@ function calcDailyCappedPoints(prof, addPts) {
         })
       })
       if (!r.ok) return res.status(500).json({ error: 'تعذر نشر المشاركة' })
-      await notifyMentions(sa, base, fsHeaders, `${cleanTitle} ${cleanBody}`, postFields.authorName, user.uid, postId)
       return res.status(200).json({ ok: true, post: postFields, points: nextPoints, badges: nextBadges })
     }
 
@@ -525,7 +474,6 @@ function calcDailyCappedPoints(prof, addPts) {
         authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
         authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
-        authorFrame: official ? 'gold' : (curProf.frameId || 'default'),
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
         authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || null),
         authorIsPro: official ? true : isPro,
@@ -554,22 +502,6 @@ function calcDailyCappedPoints(prof, addPts) {
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر إضافة التعليق، حاول مرة أخرى' })
-      const mentionedUids = await notifyMentions(sa, base, fsHeaders, cleanBody, cFields.authorName, user.uid, postId)
-      if (parentCommentId) {
-        try {
-          const pcRes = await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(parentCommentId)}`, { headers: fsHeaders })
-          if (pcRes.ok) {
-            const pc = fromFsDoc(await pcRes.json())
-            if (pc?.uid && pc.uid !== user.uid && !mentionedUids.has(pc.uid)) {
-              mentionedUids.add(pc.uid)
-              await notifyUserInboxAndPush(sa, base, fsHeaders, pc.uid, `رد جديد من ${cFields.authorName}`, cleanBody, postId, 'community_reply')
-            }
-          }
-        } catch {}
-      }
-      if (post.uid && post.uid !== user.uid && !mentionedUids.has(post.uid)) {
-        await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, `تعليق جديد على مشاركتك من ${cFields.authorName}`, cleanBody, postId, 'community_reply')
-      }
       return res.status(200).json({ ok: true, comment: cFields, points: nextPoints, badges: nextBadges })
     }
 
