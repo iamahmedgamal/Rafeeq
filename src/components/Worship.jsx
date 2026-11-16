@@ -148,7 +148,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     }
   }, [page, readingOpen, pageRetry])
 
-  const openPageFullScreen = pNum => { setPage(pNum); setReadingOpen(true) }
+  const openPageFullScreen = pNum => { const n = Math.max(1, Math.min(604, Number(pNum) || 1)); setTopSurah(0); setSvgFailed(false); setPage(n); setReadingOpen(true); setReaderControls(false) }
 
   const toggleBookmark = pNum => {
     const exists = bookmarks.includes(pNum)
@@ -472,7 +472,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select onChange={e => { const p = Number(e.target.value); if (p) openPageFullScreen(p) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
                 <option value="" disabled>اختر السورة للفتح مباشرة...</option>
-                {SURAHS.map(s => <option key={s[0]} value={s[2]}>{s[0]}. {s[1]} (ص {s[2]})</option>)}
+                {SURAHS.map(s => <option key={s[0]} value={SURAH_START_PAGES[s[0] - 1] || 1}>{s[0]}. {s[1]} ({s[3]})</option>)}
               </select>
               <select onChange={e => { const j = Number(e.target.value); if (j) openPageFullScreen(JUZ_START_PAGES[j - 1]) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
                 <option value="" disabled>اختر الجزء (1 – 30)...</option>
@@ -486,7 +486,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             {searchQ.trim() && (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {filteredSurahs.map(s => (
-                  <button key={s[0]} onClick={() => openPageFullScreen(s[2])} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                  <button key={s[0]} onClick={() => openPageFullScreen(SURAH_START_PAGES[s[0] - 1] || 1)} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-[#1E4D54] dark:bg-[#0B2529]">
                     <span>{s[0]}. {s[1]}</span>
                     <span className="text-[10px] text-slate-500">ص {s[2]}</span>
                   </button>

@@ -174,7 +174,7 @@ function Landing({theme="light",setTheme=()=>{}}){
     </div>
 
     <div className="space-y-3 text-center text-sm">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق · v{APP_VERSION}</p>
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق</p>
       <div className="flex flex-wrap justify-center gap-2">
         <a className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
         <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
@@ -564,7 +564,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <div className="mt-4">
       <p className="mb-2 text-xs font-bold">ثيمات الألوان ({profIsPro?'مفتوحة لك':'5 ثيمات حصرية لـ Pro'}):</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {APP_THEMES.map(th=>{const lk=th.proOnly&&!profIsPro;return <button type="button" key={th.id} onClick={()=>{haptic(6);setAppTheme(th.id)}} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-[#168B78] ring-2 ring-[#168B78]/40':'border-softgray dark:border-[#1E4D54]')}>
+        {APP_THEMES.map(th=>{const lk=th.proOnly&&!profIsPro;return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-[#168B78] ring-2 ring-[#168B78]/40':'border-softgray dark:border-[#1E4D54]')}>
           <span className="h-5 w-5 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="truncate flex-1">{th.label}</span>
           {th.proOnly&&!profIsPro&&<span className="rounded bg-[#123F46] px-1 text-[8px] text-[#F4B942]">PRO</span>}

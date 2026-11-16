@@ -17,8 +17,12 @@ function findNearest(list,cb){
     cb({item:best,km:min.toFixed(1),url:`https://www.google.com/maps/dir/?api=1&destination=${best.lat},${best.lng}`,fb})
   }
   if('geolocation' in navigator){
-    navigator.geolocation.getCurrentPosition(p=>pick(p.coords.latitude,p.coords.longitude,false),()=>pick(30.0444,31.2357,true),{enableHighAccuracy:true,timeout:6000})
-  }else pick(30.0444,31.2357,true)
+    navigator.geolocation.getCurrentPosition(
+      p=>pick(p.coords.latitude,p.coords.longitude,false),
+      ()=>cb({error:'تعذر تحديد موقعك. فعّل الـ GPS واسمح للتطبيق بصلاحية الموقع من الإعدادات.'}),
+      {enableHighAccuracy:true,timeout:8000}
+    )
+  }else cb({error:'جهازك لا يدعم تحديد الموقع حالياً.'})
 }
 
 const LINE_STYLE={
@@ -81,6 +85,7 @@ export default function Transit({onOpenCommunity}){
       <div className='flex flex-wrap gap-1.5'>{onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex items-center gap-1 rounded-2xl bg-[#F7F8F4] px-3 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]'>غرفة المواصلات</button>}<button onClick={()=>{haptic(10);findNearest(METRO_STATIONS,r=>{setNearest(r);if(r.item)setFromSt(r.item.name)})}} className='inline-flex items-center gap-1.5 rounded-2xl bg-[#168B78] px-3.5 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform'><Compass size={15}/>أقرب محطة ليا</button></div>
     </div>
 
+    {nearest&&nearest.error&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
     {nearest&&nearest.item&&<div className="rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
       <span className="font-bold">أقرب محطة لموقعك: {nearest.item.name} ({nearest.km} كم)</span>
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>

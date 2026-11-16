@@ -1,6 +1,6 @@
 import {useState} from 'react'
-import {Zap,Droplets,ExternalLink,Info} from 'lucide-react'
-import {calcElectricityBill,calcWaterBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS} from '../utils/billCalc'
+import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
+import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS} from '../utils/billCalc'
 import {haptic} from '../utils/haptics'
 
 export default function BillCalculator({remoteCfg={}}){
@@ -8,6 +8,8 @@ export default function BillCalculator({remoteCfg={}}){
   const [kwh,setKwh]=useState(220)
   const [m3,setM3]=useState(25)
   const [sewage,setSewage]=useState(true)
+  const [gasM3,setGasM3]=useState(28)
+  const [meterType,setMeterType]=useState('regular')
 
   const elecSlabs=Array.isArray(remoteCfg.electricitySlabs)&&remoteCfg.electricitySlabs.length===7?remoteCfg.electricitySlabs:DEFAULT_ELECTRICITY_SLABS
   const waterSlabs=Array.isArray(remoteCfg.waterSlabs)&&remoteCfg.waterSlabs.length===4?remoteCfg.waterSlabs:DEFAULT_WATER_SLABS
@@ -15,13 +17,14 @@ export default function BillCalculator({remoteCfg={}}){
 
   const elecRes=calcElectricityBill(kwh,elecSlabs)
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
+  const gasRes=calcGasBill(gasM3)
 
   const switchMode=next=>{haptic(8);setMode(next)}
 
   return <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
-        <h3 className="font-bold text-sm text-[#123F46] dark:text-white">حاسبة شرائح الكهرباء والمياه</h3>
+        <h3 className="font-bold text-sm text-[#123F46] dark:text-white">حاسبة الكهرباء والمياه والغاز</h3>
         <p className="text-[11px] text-slate-500 dark:text-slate-400">تقدير فوري للفاتورة المنزلية · آخر تحديث للتعريفة: {updatedLabel}</p>
       </div>
       <div className="inline-flex rounded-2xl bg-[#F7F8F4] p-1 dark:bg-[#0B2529]">
@@ -31,10 +34,14 @@ export default function BillCalculator({remoteCfg={}}){
         <button onClick={()=>switchMode('water')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all '+(mode==='water'?'bg-[#168B78] text-white shadow-sm':'text-slate-600 dark:text-slate-300')}>
           <Droplets size={13}/>مياه
         </button>
+        <button onClick={()=>switchMode('gas')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all '+(mode==='gas'?'bg-[#168B78] text-white shadow-sm':'text-slate-600 dark:text-slate-300')}>
+          <Flame size={13}/>غاز
+        </button>
       </div>
     </div>
 
     {mode==='elec'?<div className="space-y-3">
+      <div className="flex flex-wrap gap-1.5 text-[11px]">{[['regular','منزلي عادي / كودي'],['prepaid','مسبق الدفع (كارت)'],['old','عداد قديم']].map(([k,l])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1 font-bold '+(meterType===k?'bg-[#123F46] text-white':'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{l}</button>)}</div>
       <div>
         <div className="flex items-center justify-between text-xs font-bold mb-1.5">
           <span>الاستهلاك الشهري (كيلووات/ساعة)</span>

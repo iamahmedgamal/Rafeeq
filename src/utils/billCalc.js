@@ -81,3 +81,23 @@ export function calcWaterBill(m3Input,withSewage=true,slabs=DEFAULT_WATER_SLABS)
     total:Number(total.toFixed(2))
   }
 }
+
+export const DEFAULT_GAS_SLABS = [
+  { max: 30, rate: 2.60 },
+  { max: 60, rate: 3.35 },
+  { max: Infinity, rate: 4.00 }
+]
+export function calcGasBill(m3, slabs = DEFAULT_GAS_SLABS) {
+  const n = Math.max(0, Number(m3) || 0)
+  let rem = n, prev = 0, total = 0
+  for (const s of slabs) {
+    if (rem <= 0) break
+    const span = s.max === Infinity ? rem : Math.max(0, s.max - prev)
+    const used = Math.min(rem, span)
+    total += used * s.rate
+    rem -= used
+    prev = s.max
+  }
+  const tier = n <= 30 ? 'الشريحة 1 (0–30 م³)' : n <= 60 ? 'الشريحة 2 (31–60 م³)' : 'الشريحة 3 (+60 م³)'
+  return { total: Math.round(total * 100) / 100, tier }
+}

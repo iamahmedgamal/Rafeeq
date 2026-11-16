@@ -49,6 +49,9 @@ export default function Community({ initialRoom = 'services' }) {
   const [newTitle, setNewTitle] = useState('')
   const [helperLoc, setHelperLoc] = useState('')
   const [helperType, setHelperType] = useState('')
+  const [commentOfficial, setCommentOfficial] = useState(false)
+  const [helperLoc, setHelperLoc] = useState('')
+  const [helperType, setHelperType] = useState('')
   const [newBody, setNewBody] = useState('')
   const [newTag, setNewTag] = useState('question')
   const [asOfficial, setAsOfficial] = useState(false)
@@ -211,7 +214,7 @@ export default function Community({ initialRoom = 'services' }) {
     if (res?.post) {
       haptic(12); playPostSound()
       setPosts(p => [res.post, ...p])
-      setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setShowNew(false)
+      setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setHelperLoc(''); setHelperType(''); setShowNew(false)
       setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
     }
   }
@@ -323,7 +326,7 @@ export default function Community({ initialRoom = 'services' }) {
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#E5F2EE] text-[#168B78] dark:bg-[#0B2529]">
             <Lock size={26} />
           </div>
-          <h2 className="text-base font-extrabold text-[#123F46] dark:text-white">مجتمع رفيق (اسأل مجرّب)</h2>
+          <h2 className="text-base font-extrabold text-[#123F46] dark:text-white">شارك وساعد (الخطوط والخبرات)</h2>
           <p className="mx-auto max-w-sm text-xs leading-6 text-slate-600 dark:text-slate-300">
             للحفاظ على خصوصية الأعضاء وجودة النقاشات، تصفح المشاركات والتعليقات والنشر متاح فقط بعد تسجيل الدخول بحساب Google.
           </p>
@@ -534,6 +537,13 @@ export default function Community({ initialRoom = 'services' }) {
                         <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
                         <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
                         <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
+                      </>
+                    )}
+                    {isAdminUser && (
+                      <>
+                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
+                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
+                        <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
                       </>
                     )}
                     {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}

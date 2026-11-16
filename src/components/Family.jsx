@@ -120,7 +120,8 @@ export default function Family({onOpenCommunity}){
     e.preventDefault();if(!mName.trim())return
     if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
-    if(!isPro&&members.length>=1){setNotice('الباقة المجانية تدعم ملف طفل واحد محلياً. فعّل باقة Pro لإضافة أكثر من طفل والمشاركة بين الزوجين.');return}
+    const childCount=members.filter(m=>!isAdultMem(m)).length
+    if(!isPro&&!isAdultMem({relation:mRel})&&childCount>=1){setNotice('الباقة المجانية تدعم ملفك الشخصي + طفل واحد. فعّل باقة Pro لإضافة أكثر من طفل.');return}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
 
