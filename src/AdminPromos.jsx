@@ -57,7 +57,7 @@ export default function AdminPromos() {
     yearlyUsd: 9.9,
     instapayHandle: 'instapay.me/rafeeq',
     paypalUrl: '',
-    paymentEmails: 'iamahmedgamal.ag@gmail.com',
+    paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
     note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
   })
   const [msg, setMsg] = useState('')

@@ -81,10 +81,18 @@ export async function fetchAndCacheMushafPage(page, signal) {
     if (pngRes.ok) {
       const pngBlob = await pngRes.blob()
       if (pngBlob.size >= 5000) {
+        let pngStored = false
+        let pngQuota = false
         if (typeof caches !== 'undefined') {
-          try { const cache = await caches.open(MUSHAF_CACHE_NAME); await cache.put(url, new Response(pngBlob, { status: 200, headers: { 'Content-Type': 'image/png' } })) } catch {}
+          try {
+            const cache = await caches.open(MUSHAF_CACHE_NAME)
+            await cache.put(url, new Response(pngBlob, { status: 200, headers: { 'Content-Type': 'image/png' } }))
+            pngStored = true
+          } catch (e) {
+            if (e?.name === 'QuotaExceededError' || /quota/i.test(String(e?.message || ''))) pngQuota = true
+          }
         }
-        return { ok: true, blobUrl: URL.createObjectURL(pngBlob), fromCache: false, cachedStored: true, topSurah: 0 }
+        return { ok: true, blobUrl: URL.createObjectURL(pngBlob), fromCache: false, cachedStored: pngStored, quotaExceeded: pngQuota, topSurah: 0 }
       }
     }
   } catch (e) { if (signal?.aborted) throw e }
@@ -151,7 +159,15 @@ export async function countCachedMushafPages() {
   try {
     const cache = await caches.open(MUSHAF_CACHE_NAME)
     const keys = await cache.keys()
-    return keys.length
+    let valid = 0
+    for (const req of keys) {
+      try {
+        const res = await cache.match(req)
+        const b = res ? await res.blob() : null
+        if (b && b.size >= 500) valid++
+      } catch {}
+    }
+    return valid
   } catch {
     return 0
   }

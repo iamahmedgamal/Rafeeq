@@ -4,6 +4,7 @@ import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,limit,
 import {auth,db} from './firebase'
 import {OWNER_EMAIL} from './config'
 import {BUILTIN} from './data/services'
+import {APP_VERSION,APP_BUILD} from './utils/updater'
 import AdminDesk from './AdminDesk'
 import AdminAudience from './AdminAudience'
 import AdminPrices from './AdminPrices'
@@ -86,12 +87,14 @@ export default function Admin(){
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
       let tokensCount=0
-      let users=[],events=[],redemptions=[]
+      let users=[],events=[],redemptions=[],payReqs=[],cProfs=[]
       try{users=(await getDocs(query(col('users'),limit(100)))).docs.map(x=>x.data())}catch{}
       try{events=(await getDocs(query(col('events'),orderBy('ts','desc'),limit(200)))).docs.map(x=>x.data())}catch{}
       try{redemptions=(await getDocs(query(col('promoRedemptions'),limit(100)))).docs.map(x=>x.data())}catch{}
+      try{payReqs=(await getDocs(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}))}catch{}
+      try{cProfs=(await getDocs(query(col('communityProfiles'),limit(200)))).docs.map(x=>({uid:x.id,...x.data()}))}catch{}
       if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
-      setD(prev=>({...prev,st,staff,users,events,redemptions,apk:apkUrl,notice:appNotice,tokensCount}))
+      setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount}))
     }catch(e){setMsg('تعذر التحميل: '+e.message)}
   }
 
@@ -124,7 +127,26 @@ export default function Admin(){
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
   if(!user||!user.email)return shell(<div className="mt-24 text-center"><h1 className="mb-2 text-2xl font-bold">لوحة إدارة رفيق</h1><p className="mb-6 text-sm">للمصرّح لهم فقط</p>
-    <button className={btn+' bg-navy text-white'} onClick={login}>تسجيل الدخول بحساب Google</button>{msg&&<p className="mt-3 text-sm text-red-600">{msg}</p>}</div>)
+    <button className={btn+' bg-navy text-white'} onClick={login}>تسجيل الدخول بحساب Google</button>{user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
+      <div className="w-full max-w-lg max-h-[85vh] overflow-y-auto space-y-3 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-[#103238]" onClick={e=>e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-softgray pb-2 dark:border-[#1E4D54]">
+          <div><h3 className="font-extrabold text-base">User 360 — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · {user360.u.uid}</p></div>
+          <button onClick={()=>setUser360(null)} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold dark:bg-[#0B2529]">إغلاق</button>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center text-xs">
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold text-[#168B78]">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.cp?.points||0}</p><p className="text-[10px] text-slate-500">نقاط المجتمع</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.u.platform||'web'}</p><p className="text-[10px] text-slate-500">الجهاز</p></div>
+        </div>
+        <div><p className="text-xs font-bold mb-1">طلبات الدفع ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
+          {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><p key={r.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">{r.id} · {r.planLabel} · {r.amount} {r.currency} · {r.status}</p>)}
+        </div>
+        <div><p className="text-xs font-bold mb-1">التذاكر ({(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length}):</p>
+          {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B2529]">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
+        </div>
+      </div>
+    </div>}
+    {msg&&<p className="mt-3 text-sm text-red-600">{msg}</p>}</div>)
   if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 
   const top=role==='owner'||role==='superadmin'
@@ -198,9 +220,38 @@ export default function Admin(){
   })
   const customers=Object.values(customerMap)
 
+  const [dbQ,setDbQ]=useState('')
+  const [user360,setUser360]=useState(null)
+  const resetTestAnalytics=async()=>{
+    if(!window.confirm('هل أنت متأكد من تصفير الإحصائيات التجريبية (الأحداث، تثبيت PWA، ذروة المتصلين)؟ لن يتم حذف المستخدمين أو خدماتهم.'))return
+    await run(async()=>{
+      const evSnap=await getDocs(query(col('events'),limit(300)))
+      for(const docSnap of evSnap.docs)await deleteDoc(docSnap.ref)
+      await setDoc(doc(db,'settings','app'),{peakLive:0,analyticsResetAt:new Date().toISOString()},{merge:true})
+      setPeakLive(0)
+      try{localStorage.removeItem('rfq_peak_live')}catch{}
+      await loadStatic()
+    })
+  }
+  const exportFullDashboardJson=()=>{
+    const payload={exportedAt:new Date().toISOString(),stats:d.st,users:d.users,communityProfiles:d.cProfs||[],paymentRequests:d.payReqs||[],redemptions:d.redemptions,services:d.services,tickets:d.tickets}
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-dashboard-${today()}.json`;a.click()
+  }
+  const proUsersCount=(d.cProfs||[]).filter(x=>x.isPro).length
+  const approvedPays=(d.payReqs||[]).filter(x=>x.status==='activated'||x.status==='code_sent')
+  const pendingPays=(d.payReqs||[]).filter(x=>x.status==='pending').length
+  const totalEgp=approvedPays.filter(x=>x.currency==='EGP').reduce((s,x)=>s+(Number(x.amount)||0),0)
+  const totalUsd=approvedPays.filter(x=>x.currency==='USD').reduce((s,x)=>s+(Number(x.amount)||0),0)
+  const dbNeedle=dbQ.trim().toLowerCase()
+  const dbMatches=dbNeedle?(d.users||[]).filter(u=>{
+    const cp=(d.cProfs||[]).find(c=>c.uid===u.uid)
+    return [u.name,u.email,u.uid,u.device,cp?.username,cp?.displayName].some(v=>String(v||'').toLowerCase().includes(dbNeedle))
+  }).slice(0,12):[]
+
   return shell(<div>
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role}</p></div></div>
+      <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION} (Build {APP_BUILD})</p></div></div>
       <div className="flex flex-wrap gap-2">
         <button className={btn+' bg-white shadow-sm dark:bg-[#103238] dark:text-[#E9EEE9]'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
         <button className={btn+' bg-white shadow-sm dark:bg-[#103238] dark:text-[#E9EEE9]'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
@@ -226,18 +277,37 @@ export default function Admin(){
 
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{d.onlineCount??0}</p><p className="text-xs font-bold">متصلين الآن (Live)</p><p className="text-[10px] text-slate-500 dark:text-slate-400">أعلى ذروة: {peakLive}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-[#123F46] dark:text-[#BDE5D9]">{d.st.usersTotal||d.users.length||0}</p><p className="text-xs font-bold">إجمالي المستخدمين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">تثبيت PWA: {d.st.installs||0} · إشعارات: {d.tokensCount||0}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-amber-600 dark:text-[#F4B942]">{openCount}</p><p className="text-xs font-bold">تذاكر مفتوحة</p><p className="text-[10px] text-slate-500 dark:text-slate-400">تم الرد: {answeredCount}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{d.redemptions.length}</p><p className="text-xs font-bold">تفعيلات Pro</p><p className="text-[10px] text-slate-500 dark:text-slate-400">خدمات منشورة: {d.services.length}</p></div>
+            <div className={card+' space-y-2'}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-bold">بحث سريع في قاعدة البيانات (الاسم، الإيميل، @username، الـ UID، الجهاز)</p>
+                <span className="text-[10px] text-slate-400">الدخول بجوجل فقط — لا توجد كلمات مرور</span>
+              </div>
+              <input className={inp} value={dbQ} onChange={e=>setDbQ(e.target.value)} placeholder="ابحث عن أي مستخدم في قاعدة البيانات..."/>
+              {dbNeedle&&<div className="space-y-1.5 pt-1">
+                {dbMatches.map(u=>{const cp=(d.cProfs||[]).find(c=>c.uid===u.uid);return <div key={u.uid} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                  <div><span className="font-bold">{cp?.displayName||u.name||'زائر'}</span> {cp?.username&&<span dir="ltr" className="text-[#168B78]">@{cp.username}</span>} <span dir="ltr" className="text-slate-400">{u.email||'—'}</span></div>
+                  <div className="flex items-center gap-2"><span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold dark:bg-[#103238]">{cp?.isPro?'PRO':'مجاني'}</span><button type="button" onClick={()=>setUser360({u,cp})} className="rounded bg-[#168B78] px-2 py-0.5 text-[10px] font-bold text-white">User 360</button></div>
+                </div>})}
+                {!dbMatches.length&&<p className="text-xs text-slate-400">لا توجد نتائج مطابقة.</p>}
+              </div>}
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{d.onlineCount??0}</p><p className="text-xs font-bold">متصلين الآن</p><p className="text-[10px] text-slate-500 dark:text-slate-400">ذروة: {peakLive}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-[#123F46] dark:text-[#BDE5D9]">{d.st.usersTotal||d.users.length||0}</p><p className="text-xs font-bold">المسجلين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">PWA: {d.st.installs||0} · Push: {d.tokensCount||0}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{proUsersCount}</p><p className="text-xs font-bold">مشتركي Pro الفعليين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">أكواد مفعّلة: {d.redemptions.length}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{totalEgp} ج</p><p className="text-xs font-bold">مبيعات إنستا باي</p><p className="text-[10px] text-slate-500 dark:text-slate-400">طلبات معلّقة: {pendingPays}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]"></p><p className="text-xs font-bold">مبيعات PayPal</p><p className="text-[10px] text-slate-500 dark:text-slate-400">عمليات مقبولة: {approvedPays.length}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-amber-600 dark:text-[#F4B942]">{openCount}</p><p className="text-xs font-bold">تذاكر مفتوحة</p><p className="text-[10px] text-slate-500 dark:text-slate-400">خدمات: {d.services.length}</p></div>
             </div>
 
             <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions} lang={lang}/>
 
             <div className={card+' flex flex-wrap gap-2'}>
-              <button className={btn+' bg-[#168B78] text-white'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>{lang==='en'?'Export Tickets (CSV)':'تصدير التذاكر (CSV)'}</button>
-              <button className={btn+' bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-customers-${today()}.csv`,['الاسم','البريد','UID','الجهاز','عدد التذاكر'],customers.map(c=>[c.name,c.email,c.uid,c.device,c.tickets.length]))}>{lang==='en'?'Export Customers (CSV)':'تصدير العملاء (CSV)'}</button>
+              <button className={btn+' bg-[#168B78] text-white'} onClick={exportFullDashboardJson}>تصدير الداشبورد كاملة (JSON)</button>
+              <button className={btn+' bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['UID','الاسم','البريد','المنصة','PWA'],(d.users||[]).map(u=>[u.uid,u.name,u.email,u.platform,u.standalone?'yes':'no']))}>تصدير المستخدمين (CSV)</button>
+              <button className={btn+' bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['ID','المستخدم','البريد','الباقة','الطريقة','المبلغ','العملة','الحالة'],(d.payReqs||[]).map(r=>[r.id,r.username,r.email,r.planLabel,r.method,r.amount,r.currency,r.status]))}>تصدير المدفوعات (CSV)</button>
+              <button className={btn+' bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>تصدير التذاكر (CSV)</button>
+              <button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>تصفير الإحصائيات التجريبية</button>
             </div>
           </div>}
 
@@ -282,7 +352,7 @@ export default function Admin(){
                 <input className={inp} dir="ltr" value={ttUrl} onChange={e=>setTtUrl(e.target.value)} placeholder="رابط تيك توك (اختياري)"/>
                 <input className={inp} dir="ltr" value={ytUrl} onChange={e=>setYtUrl(e.target.value)} placeholder="رابط يوتيوب (اختياري)"/>
               </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 132)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
+              <p className="text-xs font-bold text-[#168B78]">الإصدار الحالي في التطبيق: v{APP_VERSION} (Build {APP_BUILD})</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 132)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
               <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (Remote Config — اختياري)</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
               <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>

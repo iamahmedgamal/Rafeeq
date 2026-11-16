@@ -37,7 +37,7 @@ export default function AdminAudience(){
       let sent=0
       if(m.push){const list=mode==='all'?Object.values(tokens):targets.map(x=>tokens[x.uid]).filter(Boolean)
         const auth_='Bearer '+await auth.currentUser.getIdToken()
-        for(let i=0;i<list.length;i+=100){try{const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:auth_},body:JSON.stringify({tokens:list.slice(i,i+100),title:d.title,body:d.body})});sent+=(await r.json()).sent||0}catch{}}}
+        for(let i=0;i<list.length;i+=100){try{const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:auth_},body:JSON.stringify({all:mode==='all',uids:targets.map(x=>x.uid).filter(Boolean).slice(i,i+100),title:d.title,body:d.body})});sent+=(await r.json()).sent||0}catch{}}}
       audit('إرسال رسالة',(mode==='all'?'للجميع':targets.length+' مستخدم')+' · '+m.kind+' · '+d.title);setSt(`تم الإرسال${m.push?` · Push وصل لـ ${sent} جهاز`:''}`);setM({...m,title:'',body:''});load()
     }catch(e){setSt('فشل: '+e.message)}}
   const o=open?users.find(u=>u.uid===open):null
@@ -69,10 +69,14 @@ export default function AdminAudience(){
         <Sel v={flt.installed} set={v=>setFlt({...flt,installed:v})} opts={[['any','التثبيت: الكل'],['yes','مثبّت كتطبيق']]}/></div>}
       {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
       <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">هيوصل لـ {mode==='all'?'كل المستخدمين':targets.length+' مستخدم'} · Push لـ {pushCount} جهاز</p>
-      <Sel v={m.kind} set={v=>setM({...m,kind:v})} opts={[['inbox','رسالة في صندوق التطبيق'],['popup','نافذة منبثقة تظهر مرة واحدة']]}/>
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+        {[['push','Push على الموبايل + التطبيق','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
+          const active=(m.kind===kd&&m.push===ps)
+          return <button type="button" key={id} onClick={()=>setM({...m,kind:kd,push:ps})} className={'rounded-xl border px-3 py-2 text-xs font-bold '+(active?'border-[#168B78] bg-[#168B78] text-white':'border-softgray bg-slate-50 dark:border-[#1E4D54] dark:bg-[#0B2529]')}>{lbl}</button>
+        })}
+      </div>
       <input className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
       <textarea className={inp} rows={3} placeholder="نص الرسالة" value={m.body} onChange={e=>setM({...m,body:e.target.value})}/>
-      <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={m.push} onChange={e=>setM({...m,push:e.target.checked})}/>أبعت كمان إشعار Push</label>
       <button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-semibold text-white" onClick={send}>إرسال</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>

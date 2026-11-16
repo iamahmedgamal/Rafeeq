@@ -29,7 +29,7 @@ export default function SubscriptionCard() {
     yearlyUsd: 9.9,
     instapayHandle: '',
     paypalUrl: '',
-    paymentEmails: 'iamahmedgamal.ag@gmail.com',
+    paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
     note: ''
   })
   const [selPlan, setSelPlan] = useState('monthly')
@@ -107,7 +107,7 @@ export default function SubscriptionCard() {
         createdAt: nowIso
       })
 
-      const recipients = String(pricing.paymentEmails || 'iamahmedgamal.ag@gmail.com')
+      const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com')
         .split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
       const subject = encodeURIComponent(`[Rafeeq Pro ${requestId}] إثبات دفع ${planDetails.label}`)
       const bodyText = [

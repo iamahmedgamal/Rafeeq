@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {addDoc,collection,doc,getDoc,limit,onSnapshot,orderBy,query,serverTimestamp,updateDoc} from 'firebase/firestore'
 import {auth,db} from './firebase'
 
+const slaBadge=t=>{const hrs=t?.ts?.seconds?(Date.now()/1000-t.ts.seconds)/3600:0;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
 const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return new Date(s*1000).toLocaleDateString('ar-EG')}
 const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'],answered:['تم الرد','bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200'],closed:['مغلقة','bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']}
 const CANNED=['شكراً لتواصلك معانا! هنراجع المعلومة ونحدّثها في أقرب وقت.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك وصلنا وضفناه لقائمة التطوير، شكراً لمشاركتك.']
@@ -16,6 +17,7 @@ export default function AdminDesk(){
   const nq=q.trim().toLowerCase()
   const list=rows.filter(x=>(f==='all'||(x.status||'open')===f)&&(!nq||[x.text,x.email,x.name,x.serviceName].some(v=>(v||'').toLowerCase().includes(nq)))).sort((a,b)=>((b.updatedAt||b.ts)?.seconds||0)-((a.updatedAt||a.ts)?.seconds||0))
   const cur=rows.find(x=>x.id===sel)
+  const toggleEscalate=async()=>{if(!cur)return;await updateDoc(doc(db,'tickets',cur.id),{escalated:!cur.escalated})}
   const history=cur?rows.filter(x=>x.uid===cur.uid):[]
   const send=async()=>{const t=draft.trim();if(!t||!cur)return;setMsg('')
     try{

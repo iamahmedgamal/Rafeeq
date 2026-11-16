@@ -238,3 +238,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   text-shadow: 0 0 8px currentColor;
   font-weight: 800;
 }
+
+/* Dynamic Theme Overrides so all hardcoded brand classes adapt to the active theme */
+[data-theme]:not([data-theme="classic"]) .bg-\[\#168B78\],
+[data-theme]:not([data-theme="classic"]) .bg-emerald {
+  background-color: var(--rf-emerald) !important;
+}
+[data-theme]:not([data-theme="classic"]) .bg-\[\#123F46\] {
+  background-color: var(--rf-teal) !important;
+}
+[data-theme]:not([data-theme="classic"]) .text-\[\#168B78\],
+[data-theme]:not([data-theme="classic"]) .text-emerald {
+  color: var(--rf-emerald) !important;
+}
+[data-theme]:not([data-theme="classic"]) .border-\[\#168B78\] {
+  border-color: var(--rf-emerald) !important;
+}
+[data-theme]:not([data-theme="classic"]) .from-\[\#123F46\] {
+  --tw-gradient-from: var(--rf-teal) var(--tw-gradient-from-position) !important;
+}
+[data-theme]:not([data-theme="classic"]) .to-\[\#168B78\] {
+  --tw-gradient-to: var(--rf-emerald) var(--tw-gradient-to-position) !important;
+}

@@ -61,6 +61,18 @@ export default function Community({ initialRoom = 'services' }) {
   const [reportTarget, setReportTarget] = useState(null)
   const [reportReason, setReportReason] = useState('spam')
   const [profileModal, setProfileModal] = useState(null)
+  const [sortBy, setSortBy] = useState('latest')
+  const [blockedUids, setBlockedUids] = useState(() => { try { return JSON.parse(localStorage.getItem('rfq_blocked_uids') || '[]') } catch { return [] } })
+  const blockUser = (uid) => {
+    if (!uid) return
+    const next = [...new Set([...blockedUids, uid])]
+    setBlockedUids(next)
+    try { localStorage.setItem('rfq_blocked_uids', JSON.stringify(next)) } catch {}
+  }
+  const unblockAll = () => {
+    setBlockedUids([])
+    try { localStorage.removeItem('rfq_blocked_uids') } catch {}
+  }
 
   useEffect(() => {
     const onOn = () => setOffline(false)
@@ -280,11 +292,14 @@ export default function Community({ initialRoom = 'services' }) {
   }
 
   const curRoomObj = COMMUNITY_ROOMS.find(r => r.id === room) || COMMUNITY_ROOMS[0]
-  const visiblePosts = tagFilter === 'all'
+  const visiblePosts = (tagFilter === 'all'
     ? posts
     : tagFilter === 'saved'
       ? posts.filter(p => bookmarkedIds.includes(p.id))
-      : posts.filter(p => (p.tag || 'question') === tagFilter)
+      : posts.filter(p => (p.tag || 'question') === tagFilter))
+    .filter(p => !blockedUids.includes(p.uid))
+    .slice()
+    .sort((a, b) => sortBy === 'helpful' ? ((b.likesCount || 0) - (a.likesCount || 0)) : 0)
 
   const titleLen = newTitle.trim().length
   const bodyLen = newBody.trim().length
@@ -449,6 +464,14 @@ export default function Community({ initialRoom = 'services' }) {
               {[1, 2, 3].map(i => <div key={i} className="rf-skeleton h-28 rounded-3xl" />)}
             </div>
           )}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F7F8F4] px-3 py-2 text-[11px] dark:bg-[#0B2529]">
+            <span>قواعد الغرفة: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع.</span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-[#168B78] text-white' : 'bg-white dark:bg-[#103238]')}>الأحدث</button>
+              <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-[#168B78] text-white' : 'bg-white dark:bg-[#103238]')}>الأكثر فائدة</button>
+              {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="rounded-lg bg-rose-50 px-2 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
+            </div>
+          </div>
           {!loading && !visiblePosts.length && <div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-[#103238]">لا توجد مشاركات مطابقة هنا بعد. ابدأ بأول سؤال أو نصيحة!</div>}
           {visiblePosts.map(p => {
             const tr = getTierForPoints(p.authorPoints || 0)
@@ -493,7 +516,7 @@ export default function Community({ initialRoom = 'services' }) {
                     </button>
                     {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-[#168B78]"><Edit3 size={14} /></button>}
                     {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
-                    <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
+                    <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
                   </div>
                 </div>
 
@@ -553,7 +576,7 @@ export default function Community({ initialRoom = 'services' }) {
                               </button>
                               <div className="flex items-center gap-1">
                                 {(user?.uid === c.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, c.id)} className="text-red-500"><Trash2 size={12} /></button>}
-                                <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id })} className="text-slate-400"><Flag size={12} /></button>
+                                <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id, targetUid: c.uid })} className="text-slate-400"><Flag size={12} /></button>
                               </div>
                             </div>
                             <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body)}</p>
@@ -596,7 +619,7 @@ export default function Community({ initialRoom = 'services' }) {
                                   </button>
                                   <div className="flex items-center gap-1">
                                     {(user?.uid === rc.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, rc.id)} className="text-red-500"><Trash2 size={11} /></button>}
-                                    <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: rc.id })} className="text-slate-400"><Flag size={11} /></button>
+                                    <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: rc.id, targetUid: rc.uid })} className="text-slate-400"><Flag size={11} /></button>
                                   </div>
                                 </div>
                                 <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.body)}</p>
@@ -694,6 +717,7 @@ export default function Community({ initialRoom = 'services' }) {
             </select>
             <div className="flex gap-2">
               <button onClick={sendReport} className="flex-1 rounded-xl bg-red-600 py-2 text-xs font-bold text-white">إرسال البلاغ</button>
+              {reportTarget?.targetUid && <button type="button" onClick={() => { blockUser(reportTarget.targetUid); setReportTarget(null) }} className="rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white">حظر المستخدم</button>}
               <button onClick={() => setReportTarget(null)} className="flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>

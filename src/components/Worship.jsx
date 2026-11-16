@@ -228,14 +228,17 @@ export default function Worship({ remoteCfg = {} }) {
     return list
   }
 
-  const toggleRadio = async () => {
+  const toggleRadio = async (forceIdx = null) => {
     const a = radioRef.current
     if (!a) return
     setRadioErr('')
     haptic(10)
-    if (radioOn) { a.pause(); a.removeAttribute('src'); a.load(); setRadioOn(false); return }
+    if (radioOn && forceIdx === null) { a.pause(); a.removeAttribute('src'); a.load(); setRadioOn(false); return }
+    if (forceIdx !== null) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
     setRadioLoading(true)
-    const urls = await loadRadioUrls()
+    const rawUrls = await loadRadioUrls()
+    const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
+    const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
     for (const u of urls) {
       try {
         a.src = u
@@ -368,7 +371,7 @@ export default function Worship({ remoteCfg = {} }) {
     <div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-[#103238]">
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-          {[['quran', 'المصحف'], ['prayers', 'الصلاة والقبلة'], ['adhkar', 'الأذكار والمسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
+          {[['quran', 'المصحف'], ['prayers', 'مواقيت الصلاة'], ['adhkar', 'الأذكار والمسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
             <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rounded-2xl px-3 py-2.5 text-xs font-bold transition-all ' + (sub === k ? 'bg-[#168B78] text-white shadow-sm' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B2529] dark:text-slate-200')}>
               {l}
             </button>
@@ -620,7 +623,7 @@ export default function Worship({ remoteCfg = {} }) {
           <button onClick={toggleRadio} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-[#168B78]')}>
             {radioLoading ? 'جاري الاتصال...' : radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
           </button>
-          <button type="button" onClick={() => { setRadioIdx(i => i + 1); if (radioOn) { toggleRadio().then(() => toggleRadio()) } }} className="rounded-2xl bg-[#F7F8F4] px-4 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]">تبديل السيرفر</button>
+          <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-[#F7F8F4] px-4 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]">تبديل السيرفر</button>
           {radioErr && <p className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}

@@ -133,3 +133,12 @@ export function computeEarnedBadges(stats = {}) {
   if (stats.isPro && !out.includes('pro_supporter')) out.push('pro_supporter')
   return out
 }
+
+export function suggestUsername(displayName = '', email = '', uid = '') {
+  const baseFromName = normalizeUsername(displayName)
+  const baseFromEmail = normalizeUsername(String(email || '').split('@')[0])
+  let base = (baseFromName.length >= 3 ? baseFromName : baseFromEmail).slice(0, 14)
+  if (base.length < 3) base = 'rafeeq'
+  const suffix = String(uid || '').replace(/[^a-zA-Z0-9]/g, '').slice(-3).toLowerCase() || String(Math.floor(100 + Math.random() * 900))
+  return `${base}_${suffix}`.slice(0, 20)
+}

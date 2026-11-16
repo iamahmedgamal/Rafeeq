@@ -1,9 +1,9 @@
 const KEY='rfq_notif_prefs'
 
 export const MUEZZINS=[
-  {id:'cairo_abdulbasit',label:'القاهرة — الشيخ عبد الباسط',url:'https://cdn.islamic.network/adhan/128/abdulbasit.mp3'},
-  {id:'makkah',label:'الحرم المكي الشريف',url:'https://cdn.islamic.network/adhan/128/makkah.mp3'},
-  {id:'husary',label:'القاهرة — الشيخ الحصري',url:'https://cdn.islamic.network/adhan/128/alafasy.mp3'}
+  {id:'cairo_abdulbasit',label:'القاهرة — الشيخ عبد الباسط',url:'/audio/adhan_cairo.mp3'},
+  {id:'makkah',label:'الحرم المكي الشريف',url:'/audio/adhan_makkah.mp3'},
+  {id:'husary',label:'القاهرة — الشيخ الحصري',url:'/audio/adhan_husary.mp3'}
 ]
 
 export const ADHAN_STYLES=[
@@ -44,20 +44,29 @@ export function saveNotifPrefs(prefs){
 }
 
 let previewAudio=null
+let previewTimer=null
 export function stopAdhanPreview(){
+  try{if(previewTimer){clearTimeout(previewTimer);previewTimer=null}}catch{}
   try{if(previewAudio){previewAudio.pause();previewAudio.currentTime=0;previewAudio=null}}catch{}
 }
 
-export function previewAdhanSound(muezzinId='cairo_abdulbasit',style='full'){
+export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='full',onEnded){
   stopAdhanPreview()
-  if(style==='silent')return false
+  if(style==='silent')return {ok:false,reason:'silent'}
   const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
   try{
-    previewAudio=new Audio(m.url)
-    previewAudio.play().catch(()=>{})
-    if(style==='takbir')setTimeout(()=>stopAdhanPreview(),7500)
-    return true
-  }catch{return false}
+    const audio=new Audio(m.url)
+    previewAudio=audio
+    audio.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
+    await audio.play()
+    if(style==='takbir'){
+      previewTimer=setTimeout(()=>{stopAdhanPreview();if(onEnded)onEnded()},4500)
+    }
+    return {ok:true}
+  }catch(e){
+    stopAdhanPreview()
+    return {ok:false,reason:e?.message||'play_error'}
+  }
 }
 
 let LN=null

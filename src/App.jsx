@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
-import {addDoc,collection,doc,getDoc,getDocs,onSnapshot,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users} from 'lucide-react'
@@ -22,7 +22,7 @@ import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs} from './utils/inboxFilter'
-import {APP_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate} from './utils/updater'
+import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate} from './utils/updater'
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
@@ -31,7 +31,7 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,MUEZZINS,getNotifPrefs,previewAdhanSound,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
-import {APP_THEMES,AVATARS,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar} from './utils/communityProfile'
+import {APP_THEMES,AVATARS,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,suggestUsername} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial from './components/SectionTutorial'
 import LandingMockups from './components/LandingMockups'
@@ -430,6 +430,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
           ) })()}
           <Report s={cur}/>
           {cur.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
+          <button type="button" onClick={()=>{const txt=[`*${cur.name}* (عبر تطبيق رفيق)`,cur.docs?.length?`الأوراق: ${cur.docs.slice(0,5).join('، ')}`:'',cur.fees?.length?`الرسوم: ${cur.fees.slice(0,4).join('، ')}`:'',cur.link?`الرابط: ${cur.link}`:''].filter(Boolean).join('\n');window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank','noopener,noreferrer')}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1 text-xs font-bold text-[#168B78]">شارك المصلحة على واتساب</button>
         </>}
       </div>
     </div>}
@@ -469,13 +470,15 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [profEditOpen,setProfEditOpen]=useState(false)
   const [testMsg,setTestMsg]=useState('')
   const [previewPlaying,setPreviewPlaying]=useState(false)
+  const [openAcc,setOpenAcc]=useState(null)
+  const [updMsg,setUpdMsg]=useState('')
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
-        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||'');setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null})}
-        else{setCName(u.displayName||u.email?.split('@')[0]||'');setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
+        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null})}
+        else{setCName(u.displayName||u.email?.split('@')[0]||'');setCUsername(suggestUsername(u.displayName,u.email,u.uid));setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
       }).catch(()=>{})
     }
   }),[])
@@ -493,7 +496,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54]">
       <h2 className="mb-1 font-bold">حسابك</h2>
       {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
-        <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button>
+          <button type="button" onClick={async()=>{if(!window.confirm('هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء.'))return;try{if(au?.uid){await deleteDoc(doc(db,'communityProfiles',au.uid)).catch(()=>{});await deleteDoc(doc(db,'fcmTokens',au.uid)).catch(()=>{});}try{localStorage.clear()}catch{};await signOutEverywhere();setCMsg('تم حذف بيانات الحساب وتسجيل الخروج.')}catch{window.open('/delete-account.html','_blank')}}} className="rounded-2xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
+        </div>
         <div className="mt-4 space-y-3 rounded-2xl bg-[#F7F8F4] p-3.5 dark:bg-[#0B2529]">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -532,9 +538,15 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </>} 
       {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
     </div>}
-    <div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54] space-y-3">
+    <div className="mb-4 border-b border-slate-200 pb-4 dark:border-[#1E4D54]">
+      <button type="button" onClick={()=>setOpenAcc(a=>a==='notif'?null:'notif')} className="flex w-full items-center justify-between py-1 text-right font-bold">
+        <span>إعدادات الإشعارات والأذان</span>
+        <span className="text-xs text-[#168B78]">{openAcc==='notif'?'إخفاء ▲':'فتح ▼'}</span>
+      </button>
+      {openAcc==='notif'&&<div className="mt-3 space-y-3">
       <div className="flex items-center justify-between gap-2"><h2 className="font-bold">إعدادات الإشعارات والأذان</h2><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="rounded-xl bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم كل الأذان</button></div>
       <p className="text-xs text-slate-500 dark:text-slate-400">اختر نوع التنبيه لكل صلاة (صوت أذان، تنبيه صامت، أو إيقاف) وفعل تنبيهات الصيام والأسرة.</p>
+      {isNative()&&<p className="rounded-xl bg-amber-50 p-2.5 text-[11px] font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">عشان الأذان يشتغل والموبايل مقفول: استثنِ «رفيق» من توفير البطارية واسمح بالمنبّهات الدقيقة (Exact Alarms) من إعدادات الموبايل.</p>}
       <div className="space-y-1.5">
         {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
           <div key={k} className="flex items-center justify-between gap-2 rounded-2xl bg-[#F7F8F4] px-3 py-2 text-xs dark:bg-[#0B2529]">
@@ -558,7 +570,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <select value={nprefs.muezzin} onChange={e=>updPref({...nprefs,muezzin:e.target.value})} className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-2 py-1.5 text-[11px] dark:border-[#1E4D54] dark:bg-[#0B2529]">
               {MUEZZINS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}
             </select>
-            <button type="button" onClick={()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}else{previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle);setPreviewPlaying(true)}}} className="rounded-xl bg-[#F7F8F4] px-3 py-1.5 text-[11px] font-bold text-[#168B78] dark:bg-[#0B2529]">{previewPlaying?'إيقاف':'استماع'}</button>
+            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false));if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'وضع التنبيه صامت — اختر أذان كامل أو التكبيرتين للاستماع.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="rounded-xl bg-[#F7F8F4] px-3 py-1.5 text-[11px] font-bold text-[#168B78] dark:bg-[#0B2529]">{previewPlaying?'إيقاف':'استماع'}</button>
           </div>
         </div>
       </div>
@@ -574,6 +586,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           </label>
         ))}
       </div>
+      </div>}
     </div>
     <div className="mb-5 border-b border-slate-200 pb-5 dark:border-[#1E4D54]">
       <h2 className="mb-2 font-bold">{lang==='en'?'Language / اللغة':'اللغة / Language'}</h2>
@@ -587,7 +600,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <div className="mt-4">
       <p className="mb-2 text-xs font-bold">ثيمات الألوان ({profIsPro?'مفتوحة لك':'5 ثيمات حصرية لـ Pro'}):</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {APP_THEMES.map(th=>{const lk=th.proOnly&&!profIsPro;return <button type="button" key={th.id} disabled={lk} onClick={()=>setAppTheme(th.id)} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-[#168B78] ring-2 ring-[#168B78]/40':'border-softgray dark:border-[#1E4D54]')+(lk?' opacity-50':'')}>
+        {APP_THEMES.map(th=>{const lk=th.proOnly&&!profIsPro;return <button type="button" key={th.id} onClick={()=>{haptic(6);setAppTheme(th.id)}} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-[#168B78] ring-2 ring-[#168B78]/40':'border-softgray dark:border-[#1E4D54]')}>
           <span className="h-5 w-5 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="truncate flex-1">{th.label}</span>
           {th.proOnly&&!profIsPro&&<span className="rounded bg-[#123F46] px-1 text-[8px] text-[#F4B942]">PRO</span>}
@@ -611,6 +624,11 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <a className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-xs font-bold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
     </div>
     {(()=>{const soc=[['فيسبوك',remoteCfg.fbUrl],['إنستجرام',remoteCfg.igUrl],['تيك توك',remoteCfg.ttUrl],['يوتيوب',remoteCfg.ytUrl]].filter(([,u])=>u);return soc.length?<div className="mt-5 border-t border-softgray pt-4 dark:border-[#1E4D54]"><p className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">تابع رفيق</p><div className="flex flex-wrap gap-2">{soc.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-cream px-3 py-1.5 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-softgray">{l}</a>)}</div></div>:null})()}
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-softgray pt-3 text-[11px] text-slate-400 dark:border-[#1E4D54]">
+      <span dir="ltr">Rafeeq v{APP_VERSION} ({APP_BUILD})</span>
+      <button type="button" onClick={async()=>{setUpdMsg('جاري الفحص...');const u=await checkForAppUpdate();const rb=Number(remoteCfg.latestBuild||0);if(u){setUpdMsg(`يتوفر إصدار أحدث (${u.version})`);applyOtaOrStoreUpdate(u,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else if(rb>APP_BUILD){setUpdMsg(`يتوفر إصدار أحدث (Build ${rb})`);applyOtaOrStoreUpdate({version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.playStoreUrl||remoteCfg.apkUrl},remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else{setUpdMsg('أنت على أحدث إصدار ✓')}}} className="underline hover:text-[#168B78]">التحقق من التحديثات</button>
+    </div>
+    {updMsg&&<p className="mt-1 text-[11px] font-semibold text-[#168B78]">{updMsg}</p>}
   </div>
 }
 
@@ -642,7 +660,7 @@ function useInbox(){
       setM(filterMessagesForUser(merged,firstSeenMs))
     }
     const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
-    const subs=[sub('a',query(collection(db,'messages'),where('to','==','all')))]
+    const subs=[sub('a',query(collection(db,'messages'),where('to','==','all'),limit(60)))]
     if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
     return()=>subs.forEach(f=>f())
@@ -713,11 +731,11 @@ function Inbox({msgs}){
 }
 
 const TOUR_STEPS=[
-  {t:'أهلاً بيك في رفيق',d:'شريط سفلي بسيط من 5 أقسام (الرئيسية، الخدمات، العبادة، الأسرة، حسابي) مع بحث سريع في كل الخدمات والمحطات.'},
-  {t:'المصالح الحكومية وفواتيرك',d:'21 خدمة حكومية بالأوراق والرسوم ومشاويري، وقسم مستقل على الرئيسية لحاسبة شرائح الكهرباء والمياه.'},
-  {t:'المواصلات (مترو وBRT وقطارات)',d:'خط سير المترو البصري، 30 محطة أتوبيس ترددي (BRT)، المونوريل، القطارات، وخطوط المجتمع.'},
-  {t:'العبادات والمصحف أوفلاين',d:'مصحف المدينة بملء الشاشة مع التقليب بالسحب، 61 ذِكر، بوصلة القبلة، مواقيت الصلاة، وإذاعة القرآن.'},
-  {t:'مجتمع رفيق، البرومو، والتوتوريال الذكي',d:'اختار أفاتارك واسمك من حسابي، وفعّل باقة رفيق برو بأكواد البرومو، وكل قسم جديد تفتحه هتلاقي فيه شرح سريع يوجّهك.'}
+  {t:'خلص ورقك ومشاويرك',d:'أوراق 27+ مصلحة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
+  {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل أوفلاين، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
+  {t:'اسأل مجرّب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
+  {t:'بيتك وولادك وحساباتك',d:'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.'},
+  {t:'خصّص شكل تطبيقك',d:'6 ثيمات ألوان متناسقة، وضع نهاري وليلي، وقابلية تعديل ملفك وإشعاراتك في أي وقت من حسابك.'}
 ]
 
 function Tour({onClose}){
@@ -747,10 +765,10 @@ const HOME_CARDS=[
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
   {id:'community',t:'اسأل مجرّب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
-  {id:'vault',t:'الخزنة المحلية',d:'مستنداتك بقفل',I:Lock,core:false},
-  {id:'schools',t:'المدارس',d:'بوابات ومواقع',I:GraduationCap,core:false},
-  {id:'abroad',t:'بالخارج',d:'سفارات وقنصلية',I:Globe,core:false},
-  {id:'emergency',t:'الطوارئ',d:'أرقام ساخنة',I:Siren,core:false}
+  {id:'vault',t:'خزنة أوراقك',d:'مستنداتك بقفل',I:Lock,core:false},
+  {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
+  {id:'abroad',t:'مصري بره',d:'سفارات وقنصلية',I:Globe,core:false},
+  {id:'emergency',t:'نجدة وطوارئ',d:'أرقام ساخنة',I:Siren,core:false}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
@@ -849,7 +867,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
 function SuperApp({theme,setTheme}){
   const {isPro:appIsPro}=useSubscription()
   const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
-  useEffect(()=>{document.documentElement.setAttribute('data-theme',appIsPro?appTheme:'classic');try{localStorage.setItem('rfq_app_theme',appTheme)}catch{}},[appTheme,appIsPro])
+  useEffect(()=>{document.documentElement.setAttribute('data-theme',appTheme||'classic');try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme])
   const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile','community','bills','inbox']
   const [tab,setTab]=useState('home')
@@ -870,7 +888,22 @@ function SuperApp({theme,setTheme}){
   const unreadInbox=inbox.filter(x=>!seenInbox.includes(x.id)).length
   const unread=myTickets.filter(x=>x.unreadUser).length
   const popup=ok?inbox.find(x=>x.kind==='popup'&&!seenPop.includes(x.id)):null
-  useEffect(()=>onAuthStateChanged(auth,()=>{syncUser()}),[])
+  const [needUname,setNeedUname]=useState(null)
+  const [unameVal,setUnameVal]=useState('')
+  const [unameErr,setUnameErr]=useState('')
+  const [unameBusy,setUnameBusy]=useState(false)
+  useEffect(()=>onAuthStateChanged(auth,u=>{
+    syncUser()
+    if(u?.email){
+      getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
+        const d=sn.exists()?sn.data():null
+        if(!d?.username||d.username.length<3){
+          setUnameVal(suggestUsername(u.displayName,u.email,u.uid))
+          setNeedUname(u)
+        }else setNeedUname(null)
+      }).catch(()=>{})
+    }else setNeedUname(null)
+  }),[])
 
   useEffect(()=>{log(tab)},[tab])
   useEffect(()=>{if(isNative())checkForAppUpdate().then(u=>u&&setAppUpdate(u))},[])
@@ -932,7 +965,7 @@ function SuperApp({theme,setTheme}){
     if(r.state==='denied')setPushDeniedHelp(true)
   }
 
-  const tabs=[['home','الرئيسية',Home],['services','الخدمات',Landmark],['worship','العبادة',BookOpen],['family','الأسرة',Baby],['profile','حسابي',User]]
+  const tabs=[['home','الرئيسية',Home],['services','ورقك',Landmark],['worship','صلاتك',BookOpen],['family','بيتك',Baby],['profile','حسابي',User]]
   const isHome=tab==='home'
 
   if(!ok)return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-right" dir="rtl">
@@ -986,6 +1019,15 @@ function SuperApp({theme,setTheme}){
 
     {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-[#103238]"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-[#168B78] py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
+    {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
+      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);if(clean.length<3){setUnameErr('لازم 3 حروف إنجليزي أو أرقام على الأقل بدون مسافات.');return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){setNeedUname(null)}else setUnameErr(j.error||'الاسم مستخدم أو غير متاح، جرب غيره')}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-6 text-right shadow-2xl dark:bg-[#103238]">
+        <h3 className="text-base font-extrabold text-[#123F46] dark:text-[#BDE5D9]">اختار اسم المستخدم (@username)</h3>
+        <p className="text-xs leading-6 text-slate-500 dark:text-slate-300">اقترحنا لك الاسم ده من حسابك — تقدر تعدله براحتك أو تعتمده عشان يميزك في المجتمع والمنشن:</p>
+        <input value={unameVal} onChange={e=>setUnameVal(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-2xl border border-softgray bg-[#F7F8F4] px-3.5 py-2.5 text-sm font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+        {unameErr&&<p className="text-xs font-bold text-rose-600">{unameErr}</p>}
+        <button type="submit" disabled={unameBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?'جاري الحفظ...':'تأكيد اسم المستخدم'}</button>
+      </form>
+    </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
 
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
