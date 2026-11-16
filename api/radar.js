@@ -158,6 +158,8 @@ export function classifyRadarSource(link = '') {
   }
 }
 
+const OFF_TOPIC_RE = /(غزة|حرب|قصف|قتلى|شهداء|إسرائيل|نتنياهو|مجزرة|انتخابات|برلمان|ترامب|حماس|أوكرانيا)/i
+
 export default async function handler(req, res) {
   // Scheduled calls must present the shared secret (Vercel sends "Authorization: Bearer $CRON_SECRET").
   // A client-supplied header such as x-vercel-cron is NOT proof of a cron call.
@@ -216,7 +218,7 @@ export default async function handler(req, res) {
             const link = pick(x, 'link')
             const source = pick(x, 'source') || 'أخبار'
             const pubDate = pick(x, 'pubDate')
-            if (!title || seen.has(title)) return
+            if (!title || seen.has(title) || OFF_TOPIC_RE.test(title)) return
             seen.add(title)
             const sourceUrl = pickSourceUrl(x)
             const cls = classifyRadarSource(sourceUrl || link)

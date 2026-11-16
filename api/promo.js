@@ -195,8 +195,8 @@ export default async function handler(req, res) {
     }
 
     if (action === 'admin_extend') {
-      const { uid, addDays = 30 } = req.body
-      const daysNum = Number(addDays)
+      const { uid, addDays, days } = req.body
+      const daysNum = Number(addDays ?? days ?? 30)
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
       if (!Number.isInteger(daysNum) || daysNum < 1 || daysNum > 365) return res.status(400).json({ error: 'عدد الأيام يجب أن يكون بين 1 و 365' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
@@ -236,6 +236,32 @@ export default async function handler(req, res) {
       }).catch(() => {})
       await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_extend' }, uid: { stringValue: String(String(uid||'')) }, code: { stringValue: String('') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, expiresAt })
+    }
+
+    if (action === 'admin_revoke_sub') {
+      const { uid } = req.body || {}
+      if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
+      const nowIso = new Date().toISOString()
+      await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: {
+            uid: toFsValue(uid),
+            tier: toFsValue('free'),
+            status: toFsValue('revoked'),
+            expiresAt: toFsValue(nowIso),
+            updatedAt: toFsValue(nowIso)
+          }
+        })
+      })
+      await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}?updateMask.fieldPaths=isPro&updateMask.fieldPaths=updatedAt`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({ fields: { isPro: toFsValue(false), updatedAt: toFsValue(nowIso) } })
+      }).catch(() => {})
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_revoke_sub' }, uid: { stringValue: String(uid) }, by: { stringValue: String(staff.email) }, at: { stringValue: nowIso } } }) }).catch(() => {})
+      return res.status(200).json({ ok: true, uid, revoked: true })
     }
 
     return res.status(400).json({ error: 'Unknown action' })

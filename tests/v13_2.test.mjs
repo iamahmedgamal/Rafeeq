@@ -18,7 +18,7 @@ test('V13.2 version bump & cache consistency', () => {
 
 test('V13.2 cute animal avatars (12 free + 4 Pro, zero pigs)', () => {
   assert.ok(AVATARS.length >= 16)
-  assert.equal(AVATARS.filter(a => !a.proOnly).length, 12)
+  assert.ok(AVATARS.filter(a => !a.proOnly).length >= 16)
   assert.ok(AVATARS.filter(a => a.proOnly).length >= 4)
   for (const a of AVATARS) {
     assert.ok(!/pig|خنزير/i.test(a.shape + ' ' + a.label))

@@ -44,3 +44,18 @@ test('v1.3.0 supports clickable @mentions, FCM push on mentions/replies, compact
   assert.ok(appJsx.includes('إيه اللي محتاج تخلصه النهارده؟') && appJsx.includes('خلينا نجهز الورق خطوة بخطوة') && appJsx.includes('topToast'))
   assert.ok(admJsx.includes('sidebarCollapsed') && admJsx.includes('disabledTabs') && admJsx.includes('welcomeTitle'))
 })
+
+test('v1.3.0 fixes Worship SURAH_START_PAGES import, currency-isolated SubscriptionCard, dark Bottom Nav, and Admin revoke/visual User 360', () => {
+  const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')
+  const sub = fs.readFileSync('src/components/SubscriptionCard.jsx', 'utf8')
+  const app = fs.readFileSync('src/App.jsx', 'utf8')
+  const prm = fs.readFileSync('api/promo.js', 'utf8')
+  const rad = fs.readFileSync('api/radar.js', 'utf8')
+  const adm = fs.readFileSync('src/Admin.jsx', 'utf8')
+  assert.ok(w.includes('SURAH_START_PAGES') && w.slice(0, 600).includes('SURAH_START_PAGES'))
+  assert.ok(sub.includes('INSTAPAY') && sub.includes('PAYPAL') && sub.includes("selMethod === 'paypal'"))
+  assert.ok(app.includes('pb-32') && !app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
+  assert.ok(prm.includes('admin_revoke_sub'))
+  assert.ok(rad.includes('OFF_TOPIC_RE'))
+  assert.ok(adm.includes('AVATARS.map') && adm.includes('BADGE_DEFS') && adm.includes('admin_revoke_sub'))
+})

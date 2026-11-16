@@ -1,4 +1,4 @@
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 
 const ROLE_LABELS = {
   husband: 'الزوج',
@@ -40,6 +40,27 @@ export function validateInviteRecord(inv, nowMs = Date.now()) {
   return { ok: true }
 }
 
+async function resolveFamilyProExpiry(base, fsHeaders, memberUids = [], nowMs = Date.now()) {
+  let maxExpMs = 0
+  let maxExpIso = ''
+  const unique = [...new Set((memberUids || []).filter(isSafeId))].slice(0, MAX_FAMILY_MEMBERS)
+  await Promise.all(unique.map(async uid => {
+    try {
+      const r = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
+      if (!r.ok) return
+      const sub = fromFsDoc(await r.json())
+      if (sub.tier === 'pro' && sub.status === 'active') {
+        const expMs = sub.expiresAt ? new Date(sub.expiresAt).getTime() : (nowMs + 365 * 86400000)
+        if (Number.isFinite(expMs) && expMs > nowMs && expMs > maxExpMs) {
+          maxExpMs = expMs
+          maxExpIso = sub.expiresAt || new Date(expMs).toISOString()
+        }
+      }
+    } catch {}
+  }))
+  return maxExpIso
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
@@ -50,17 +71,111 @@ export default async function handler(req, res) {
   if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تنضم للأسرة', code: 'login_required' })
 
   const { action } = req.body || {}
-  if (action !== 'accept_invite') return res.status(400).json({ error: 'Unknown action' })
-
-  const nowForLimit = Date.now()
-  const rlId = `family_${user.uid}`
-  const code = cleanInviteCode(req.body?.code)
-  if (code.length < 6 || code.length > 16) return res.status(400).json({ error: 'صيغة كود الدعوة غير صحيحة' })
+  if (!['accept_invite', 'create_family', 'create_invite', 'sync_pro'].includes(action)) {
+    return res.status(400).json({ error: 'Unknown action' })
+  }
 
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+    const now = Date.now()
+    const nowIso = new Date(now).toISOString()
+
+    if (action === 'create_family') {
+      const role = ROLE_LABELS[req.body?.role] ? req.body.role : 'parent'
+      const fid = `fam_${now}_${user.uid.slice(0, 6)}`
+      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, [user.uid], now)
+      const famData = {
+        ownerUid: user.uid,
+        memberUids: [user.uid],
+        members: { [user.uid]: { role, label: ROLE_LABELS[role] || role, joinedAt: nowIso } },
+        proExpiresAt,
+        proUpdatedAt: nowIso,
+        createdAt: nowIso,
+        updatedAt: nowIso
+      }
+      const wr = await fetch(`${base}:commit`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          writes: [{
+            currentDocument: { exists: false },
+            update: { name: `projects/${sa.project_id}/databases/(default)/documents/families/${fid}`, fields: toFsDoc(famData) }
+          }]
+        })
+      })
+      if (!wr.ok) return res.status(500).json({ error: 'تعذر إنشاء الأسرة' })
+      return res.status(200).json({ ok: true, familyId: fid, proExpiresAt })
+    }
+
+    if (action === 'create_invite') {
+      const familyId = String(req.body?.familyId || '').trim()
+      if (!isSafeId(familyId)) return res.status(400).json({ error: 'معرف الأسرة غير صالح' })
+      const famRes = await fetch(`${base}/families/${encodeURIComponent(familyId)}`, { headers: fsHeaders })
+      if (!famRes.ok) return res.status(404).json({ error: 'الأسرة غير موجودة' })
+      const fam = fromFsDoc(await famRes.json())
+      const members = Array.isArray(fam.memberUids) ? fam.memberUids : []
+      if (!members.includes(user.uid)) return res.status(403).json({ error: 'لست عضواً في هذه الأسرة' })
+
+      const role = ROLE_LABELS[req.body?.role] ? req.body.role : 'wife'
+      const code = cleanInviteCode(req.body?.code || Math.random().toString(36).slice(2, 10))
+      if (code.length < 6) return res.status(400).json({ error: 'تعذر توليد كود دعوة صالح' })
+      const expiresAt = new Date(now + 24 * 3600 * 1000).toISOString()
+      const auditId = `inv_${user.uid}_${now}`
+      const wr = await fetch(`${base}:commit`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          writes: [
+            {
+              currentDocument: { exists: false },
+              update: {
+                name: `projects/${sa.project_id}/databases/(default)/documents/familyInvites/${code}`,
+                fields: toFsDoc({ familyId, role, createdBy: user.uid, expiresAt, used: false, revoked: false, createdAt: nowIso })
+              }
+            },
+            {
+              currentDocument: { exists: false },
+              update: {
+                name: `projects/${sa.project_id}/databases/(default)/documents/families/${familyId}/audit/${auditId}`,
+                fields: toFsDoc({ action: 'invite_created', role, by: user.uid, ts: nowIso })
+              }
+            }
+          ]
+        })
+      })
+      if (!wr.ok) return res.status(500).json({ error: 'تعذر إنشاء كود الدعوة' })
+      return res.status(200).json({ ok: true, code, expiresAt })
+    }
+
+    if (action === 'sync_pro') {
+      const familyId = String(req.body?.familyId || '').trim()
+      if (!isSafeId(familyId)) return res.status(400).json({ error: 'معرف الأسرة غير صالح' })
+      const famRes = await fetch(`${base}/families/${encodeURIComponent(familyId)}`, { headers: fsHeaders })
+      if (!famRes.ok) return res.status(404).json({ error: 'الأسرة غير موجودة' })
+      const famDoc = await famRes.json()
+      const fam = fromFsDoc(famDoc)
+      const currentMembers = Array.isArray(fam.memberUids) ? fam.memberUids : []
+      if (!currentMembers.includes(user.uid)) return res.status(403).json({ error: 'لست عضواً في هذه الأسرة' })
+      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, currentMembers, now)
+      await fetch(`${base}:commit`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          writes: [
+            partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/families/${familyId}`, { proExpiresAt, proUpdatedAt: nowIso }, { updateTime: famDoc.updateTime })
+          ]
+        })
+      })
+      return res.status(200).json({ ok: true, proExpiresAt })
+    }
+
+    // action === 'accept_invite'
+    const nowForLimit = Date.now()
+    const rlId = `family_${user.uid}`
+    const code = cleanInviteCode(req.body?.code)
+    if (code.length < 6 || code.length > 16) return res.status(400).json({ error: 'صيغة كود الدعوة غير صحيحة' })
 
     const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
     const rlRaw = rlRes.ok ? await rlRes.json() : null
@@ -96,7 +211,6 @@ export default async function handler(req, res) {
     const invDoc = await invRes.json()
     const inv = fromFsDoc(invDoc)
 
-    const now = Date.now()
     const check = validateInviteRecord(inv, now)
     if (!check.ok) return res.status(check.status).json({ error: check.error })
     if (!isSafeId(inv.familyId)) return res.status(400).json({ error: 'بيانات الدعوة غير مكتملة' })
@@ -108,14 +222,14 @@ export default async function handler(req, res) {
 
     const currentMembers = Array.isArray(fam.memberUids) ? fam.memberUids : []
     if (currentMembers.includes(user.uid)) {
-      return res.status(200).json({ ok: true, familyId: inv.familyId, alreadyMember: true })
+      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, currentMembers, now)
+      return res.status(200).json({ ok: true, familyId: inv.familyId, alreadyMember: true, proExpiresAt })
     }
 
     if (currentMembers.length >= MAX_FAMILY_MEMBERS) {
       return res.status(409).json({ error: 'الأسرة وصلت للحد الأقصى لعدد الأعضاء' })
     }
 
-    const nowIso = new Date(now).toISOString()
     const role = ROLE_LABELS[inv.role] ? inv.role : 'caregiver'
     const nextMemberUids = [...currentMembers, user.uid]
     const nextMembers = {
@@ -126,12 +240,13 @@ export default async function handler(req, res) {
         joinedAt: nowIso
       }
     }
+    const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, nextMemberUids, now)
 
     const auditId = `join_${user.uid}_${now}`
     const commitBody = {
       writes: [
         partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/familyInvites/${code}`, { used: true, usedBy: user.uid, usedAt: nowIso }, { updateTime: invDoc.updateTime }),
-        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/families/${inv.familyId}`, { memberUids: nextMemberUids, [`members.${user.uid}`]: nextMembers[user.uid], updatedAt: nowIso }, { updateTime: famDoc.updateTime }),
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/families/${inv.familyId}`, { memberUids: nextMemberUids, [`members.${user.uid}`]: nextMembers[user.uid], proExpiresAt, proUpdatedAt: nowIso, updatedAt: nowIso }, { updateTime: famDoc.updateTime }),
         {
           currentDocument: { exists: false },
           update: {
@@ -156,7 +271,7 @@ export default async function handler(req, res) {
     if (!commitRes.ok) {
       return res.status(409).json({ error: 'تعذر قبول الدعوة (ربما تم استخدامها للتو)، حاول مرة أخرى' })
     }
-    return res.status(200).json({ ok: true, familyId: inv.familyId, role })
+    return res.status(200).json({ ok: true, familyId: inv.familyId, role, proExpiresAt })
   } catch (e) {
     return serverError(res, e)
   }

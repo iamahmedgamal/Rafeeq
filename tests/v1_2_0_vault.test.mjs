@@ -1,3 +1,5 @@
+import { webcrypto } from 'node:crypto'
+if (!globalThis.crypto) globalThis.crypto = webcrypto
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createVaultMeta, openVault, sealDoc, unsealDoc, lockoutRemainingMs, escapeHtml, legacyPinHash } from '../src/utils/vaultCrypto.js'
