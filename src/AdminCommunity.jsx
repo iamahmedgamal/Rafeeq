@@ -55,7 +55,8 @@ export default function AdminCommunity() {
   }
 
   useEffect(() => {
-    getDocs(query(collection(db, 'userReports'), orderBy('createdAt', 'desc'), limit(30))).then(s => setReports(s.docs.map(d => ({ id: d.id, ...d.data() })))).catch(() => {}) loadAll() }, [])
+    getDocs(query(collection(db, 'userReports'), orderBy('createdAt', 'desc'), limit(30))).then(s => setReports(s.docs.map(d => ({ id: d.id, ...d.data() })))).catch(() => {});
+    loadAll() }, [])
 
   const callAdmin = async payload => {
     setMsg('')
