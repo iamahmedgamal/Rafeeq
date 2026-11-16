@@ -39,7 +39,8 @@ export default async function handler(req, res) {
 
     const rlId = `transit_${user.uid}`
     const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
-    const rlDoc = rlRes.ok ? fromFsDoc(await rlRes.json()) : null
+    const rlRaw = rlRes.ok ? await rlRes.json() : null
+    const rlDoc = rlRaw ? fromFsDoc(rlRaw) : null
     const cooldown = action === 'report' ? 10000 : 5000
     if (rlDoc && now - Number(rlDoc.lastAttemptMs || 0) < cooldown) {
       return res.status(429).json({ error: 'محاولات سريعة جداً، انتظر ثواني وحاول مرة أخرى' })
@@ -52,6 +53,7 @@ export default async function handler(req, res) {
     const version = Number(route.version) || 1
 
     const rlWrite = {
+      currentDocument: rlRaw?.updateTime ? { updateTime: rlRaw.updateTime } : { exists: false },
       update: {
         name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`,
         fields: {

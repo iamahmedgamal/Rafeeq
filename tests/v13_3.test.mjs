@@ -9,10 +9,10 @@ test('V13.3 version bump & cache consistency', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
   const sw = fs.readFileSync('public/sw.js', 'utf8')
-  assert.equal(pkg.version, '13.3.0')
-  assert.equal(ver.version, '13.3.0')
-  assert.equal(ver.build, 133)
-  assert.ok(sw.includes('rafeeq-v13_3-app'))
+  assert.equal(pkg.version, '1.0.0')
+  assert.equal(ver.version, '1.0.0')
+  assert.equal(ver.build, 100)
+  assert.ok(sw.includes('rafeeq-v1_0-app'))
 })
 
 test('V13.3 6 gradient themes, 26 avatars (12 free + 8 Pro + 6 hidden VIP), glowing colors & username normalizer', () => {
@@ -75,4 +75,76 @@ test('V13.3 Payment logos, hidden-by-default Pro plans, mailto proof & paymentRe
   assert.ok(sc.includes('showPlans: false') && sc.includes('mailto:') && sc.includes('paymentRequests'))
   assert.equal(sc.includes('فودافون كاش'), false)
   assert.equal(ap.includes('فودافون كاش'), false)
+})
+
+test('V13.3 Final Overhaul: Local Adhan MP3s, Radio rotation, CSS Theme Overrides, Mandatory @username, Mentions & Dashboard/Radar', () => {
+  for (const f of ['public/audio/adhan_cairo.mp3', 'public/audio/adhan_makkah.mp3', 'public/audio/adhan_husary.mp3']) {
+    assert.ok(fs.existsSync(f) && fs.statSync(f).size > 10000, `Missing local audio ${f}`)
+  }
+  const yml = fs.readFileSync('.github/workflows/android-apk.yml', 'utf8')
+  assert.ok(yml.includes('/raw') && yml.includes('adhan.mp3'))
+  const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')
+  assert.ok(w.includes('rawUrls.slice(idx)') && w.includes('مواقيت الصلاة'))
+  const css = fs.readFileSync('src/index.css', 'utf8')
+  assert.ok(css.includes('[data-theme]:not([data-theme="classic"])'))
+  const commApi = fs.readFileSync('api/community.js', 'utf8')
+  assert.ok(commApi.includes('notifyMentions') && commApi.includes('rawUsername.length < 3'))
+  const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
+  assert.ok(ad.includes('resetTestAnalytics') && ad.includes('exportFullDashboardJson') && ad.includes('proUsersCount'))
+  const aud = fs.readFileSync('src/AdminAudience.jsx', 'utf8')
+  assert.ok(aud.includes('تنبيه شاشة داخل التطبيق') && aud.includes('صامت في صندوق الوارد'))
+  const rad = fs.readFileSync('src/AdminRadar.jsx', 'utf8')
+  assert.ok(rad.includes('radarQueue') && rad.includes('approveQueueItem') && rad.includes('الأسرة والطفل'))
+  const rules = fs.readFileSync('firestore.rules', 'utf8')
+  assert.ok(rules.includes('match /radarQueue/{qid}') && rules.includes('match /familyTips/{tid}'))
+})
+
+test('V1.0.0 Official Launch version sync in Dashboard & subtle update check in Profile', () => {
+  const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
+  const ap = fs.readFileSync('src/App.jsx', 'utf8')
+  const up = fs.readFileSync('src/utils/updater.js', 'utf8')
+  assert.ok(up.includes("APP_VERSION = '1.0.0'") && up.includes('APP_BUILD = 100'))
+  assert.ok(ad.includes('APP_VERSION') && ad.includes('APP_BUILD'))
+  assert.ok(ap.includes('التحقق من التحديثات') && ap.includes('APP_VERSION'))
+})
+
+test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.0', () => {
+  const rules = fs.readFileSync('firestore.rules', 'utf8')
+  assert.equal(rules.includes("isStaff('"), false)
+  assert.ok(rules.includes("can('services')") && rules.includes('rafeeqapp.eg@gmail.com'))
+  assert.ok(rules.includes('match /userReports/{rid}') && rules.includes('match /proAuditLogs/{lid}'))
+
+  const ss = fs.readFileSync('api/sync-schools.js', 'utf8')
+  assert.ok(ss.includes('!process.env.CRON_SECRET'))
+
+  const mc = fs.readFileSync('src/utils/mushafCache.js', 'utf8')
+  assert.ok(mc.includes('let pngStored = false') && mc.includes('b.size >= 500'))
+
+  const delPage = fs.readFileSync('public/delete-account.html', 'utf8')
+  const privPage = fs.readFileSync('public/privacy.html', 'utf8')
+  assert.ok(delPage.includes('rafeeqapp.eg@gmail.com') && privPage.includes('rafeeqapp.eg@gmail.com'))
+
+  const app = fs.readFileSync('src/App.jsx', 'utf8')
+  for (const s of ['خزنة أوراقك', 'مدارس ولادك', 'مصري بره', 'نجدة وطوارئ', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية', 'limit(60)']) {
+    assert.ok(app.includes(s), `Missing in App.jsx: ${s}`)
+  }
+
+  const comm = fs.readFileSync('src/components/Community.jsx', 'utf8')
+  const commApi = fs.readFileSync('api/community.js', 'utf8')
+  assert.ok(comm.includes('blockUser') && comm.includes('unblockAll') && comm.includes('الأكثر فائدة'))
+  assert.ok(commApi.includes('target.uid === user.uid') && commApi.includes('calcDailyCappedPoints'))
+
+  const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
+  const dk = fs.readFileSync('src/AdminDesk.jsx', 'utf8')
+  const ac = fs.readFileSync('src/AdminCommunity.jsx', 'utf8')
+  assert.ok(ad.includes('User 360') && dk.includes('slaBadge') && dk.includes('escalated') && ac.includes('userReports'))
+})
+
+test('V1.0.0 Server-side FCM token lookup in api/notify.js & Atomic rate limits in transit/family', () => {
+  const ntf = fs.readFileSync('api/notify.js', 'utf8')
+  const tr = fs.readFileSync('api/transit.js', 'utf8')
+  const fm = fs.readFileSync('api/family.js', 'utf8')
+  assert.ok(ntf.includes('fcmTokens') && ntf.includes('uids'))
+  assert.ok(tr.includes('currentDocument') && tr.includes('rlRaw?.updateTime'))
+  assert.ok(fm.includes('currentDocument') && fm.includes(':commit'))
 })

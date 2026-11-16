@@ -3,7 +3,7 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUs
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
 import { computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
 
-const OWNER_EMAIL = 'iamahmedgamal.ag@gmail.com'
+const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com'])
 export const ALLOWED_ROOMS = new Set(['services', 'transit', 'family'])
 export const ALLOWED_TAGS = new Set(['question', 'experience', 'warning', 'fee_update'])
 export const ALLOWED_GENDERS = new Set(['male', 'female', 'unspecified'])
@@ -28,7 +28,7 @@ export function computeNextVoteState(prevVote = 0, requestedVote = 1) {
 
 async function isStaffOrOwner(base, fsHeaders, email) {
   if (!email) return false
-  if (email.toLowerCase() === OWNER_EMAIL) return true
+  if (OWNERS.has(email.toLowerCase())) return true
   const r = await fetch(`${base}/admins/${encodeURIComponent(email.toLowerCase())}`, { headers: fsHeaders })
   return r.ok
 }
@@ -103,6 +103,35 @@ async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
   } catch {}
 }
 
+
+async function notifyMentions(base, fsHeaders, text, fromName, fromUid, postId) {
+  const handles = [...new Set((String(text || '').match(/@([a-z0-9_]{3,20})/gi) || []).map(x => x.slice(1).toLowerCase()))].slice(0, 5)
+  for (const h of handles) {
+    try {
+      const uRes = await fetch(`${base}/usernames/${encodeURIComponent(h)}`, { headers: fsHeaders })
+      if (!uRes.ok) continue
+      const uDoc = fromFsDoc(await uRes.json())
+      if (!uDoc?.uid || uDoc.uid === fromUid) continue
+      await fetch(`${base}/messages`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: toFsDoc({
+            title: `منشن جديد من ${fromName || 'عضو'}`,
+            body: String(text || '').slice(0, 160),
+            kind: 'inbox',
+            to: 'group',
+            toUids: [uDoc.uid],
+            postId: postId || '',
+            from: 'community_mention',
+            ts: new Date().toISOString()
+          })
+        })
+      })
+    } catch {}
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
@@ -147,6 +176,7 @@ export default async function handler(req, res) {
     if (action === 'update_profile') {
       const displayName = String(req.body?.displayName || '').trim().slice(0, 40)
       const rawUsername = req.body?.username !== undefined ? normalizeUsername(req.body.username) : (curProf.username || '')
+      if (!rawUsername || rawUsername.length < 3) return res.status(400).json({ error: 'اسم المستخدم (@username) إجباري ولازم يكون 3 حروف إنجليزي أو أرقام على الأقل بدون مسافات.' })
       const avatarId = String(req.body?.avatarId || curProf.avatarId || 'av_1').trim()
       const gender = ALLOWED_GENDERS.has(req.body?.gender) ? req.body.gender : 'unspecified'
       const reqColor = String(req.body?.nameColor || '').trim().slice(0, 20)
@@ -233,7 +263,20 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, bookmarked: true })
     }
 
+    function todayIso() { return new Date().toISOString().slice(0, 10) }
+function calcDailyCappedPoints(prof, addPts) {
+  const prevDate = prof.dailyActionDate || ''
+  const prevDaily = prevDate === todayIso() ? (Number(prof.dailyActionPoints) || 0) : 0
+  const allowed = Math.max(0, Math.min(addPts, 10 - prevDaily))
+  return {
+    nextPoints: Math.max(0, (Number(prof.points) || 0) + allowed),
+    dailyActionDate: todayIso(),
+    dailyActionPoints: prevDaily + allowed
+  }
+}
+
     if (action === 'create_post') {
+      if (!isStaff && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
       const { room, title, body, tag = 'question', asOfficialRafeeq = false } = req.body || {}
       if (!ALLOWED_ROOMS.has(room)) return res.status(400).json({ error: 'الغرفة غير صالحة' })
       const cleanTag = ALLOWED_TAGS.has(tag) ? tag : 'question'
@@ -265,7 +308,8 @@ export default async function handler(req, res) {
 
       const official = asOfficialRafeeq ? await isStaffOrOwner(base, fsHeaders, user.email) : false
       const postId = `post_${now}_${user.uid.slice(0, 6)}`
-      const nextPoints = Math.max(0, (Number(curProf.points) || 0) + POINTS.post)
+      const capP = calcDailyCappedPoints(curProf, POINTS.post)
+      const nextPoints = capP.nextPoints
       const nextPosts = (Number(curProf.postsCount) || 0) + 1
       const nextBadges = computeEarnedBadges({ ...curProf, isPro, points: nextPoints, postsCount: nextPosts })
 
@@ -297,7 +341,7 @@ export default async function handler(req, res) {
         updatedAt: nowIso
       }
 
-      const profFields = { ...curProf, isPro, points: nextPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { ...curProf, isPro, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -343,6 +387,7 @@ export default async function handler(req, res) {
     }
 
     if (action === 'create_comment') {
+      if (!isStaff && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل التعليق في المجتمع.' })
       const { postId, body, parentCommentId = '', replyToUsername = '', asOfficialRafeeq = false } = req.body || {}
       const cleanBody = String(body || '').trim().slice(0, 1000)
       if (!postId || cleanBody.length < 2) return res.status(400).json({ error: 'اكتب تعليقاً واضحاً' })
@@ -384,7 +429,8 @@ export default async function handler(req, res) {
 
       const official = asOfficialRafeeq ? staffOk : false
       const commentId = `c_${now}_${user.uid.slice(0, 6)}`
-      const nextPoints = Math.max(0, (Number(curProf.points) || 0) + POINTS.comment)
+      const capC = calcDailyCappedPoints(curProf, POINTS.comment)
+      const nextPoints = capC.nextPoints
       const nextComments = (Number(curProf.commentsCount) || 0) + 1
       const nextBadges = computeEarnedBadges({ ...curProf, isPro, points: nextPoints, commentsCount: nextComments })
 
@@ -411,7 +457,7 @@ export default async function handler(req, res) {
         createdAt: nowIso
       }
 
-      const profFields = { ...curProf, isPro, points: nextPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { ...curProf, isPro, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -436,6 +482,7 @@ export default async function handler(req, res) {
       if (!targetRes.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
       const targetDoc = await targetRes.json()
       const target = fromFsDoc(targetDoc)
+      if (target.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك تقييم منشورك أو تعليقك الشخصي.' })
 
       const voteId = `${targetType}_${commentId || postId}_${user.uid}`
       const voteRes = await fetch(`${base}/communityVotes/${encodeURIComponent(voteId)}`, { headers: fsHeaders })
@@ -520,6 +567,7 @@ export default async function handler(req, res) {
     }
 
     if (action === 'report') {
+      fetch(`${base}/userReports`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { reporterUid: toFsValue(user.uid), postId: toFsValue(String(req.body?.postId||'')), commentId: toFsValue(String(req.body?.commentId||'')), reason: toFsValue(String(req.body?.reason||'مخالفة')), status: toFsValue('open'), createdAt: toFsValue(nowIso) } }) }).catch(() => {})
       const { targetType, postId, commentId, reason, note = '' } = req.body || {}
       if (!ALLOWED_REPORT_REASONS.has(reason)) return res.status(400).json({ error: 'سبب البلاغ غير صالح' })
       const targetPath = targetType === 'post' ? `communityPosts/${postId}` : `communityPosts/${postId}/comments/${commentId}`

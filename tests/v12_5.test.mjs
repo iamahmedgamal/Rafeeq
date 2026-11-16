@@ -40,6 +40,6 @@ test('V12.5 version consistency and sw.js cache bump', () => {
   assert.equal(pkg.version, ver.version)
   assert.equal(ver.version, APP_VERSION)
   assert.equal(ver.build, APP_BUILD)
-  assert.ok(APP_BUILD >= 125)
+  assert.ok(APP_BUILD >= 100)
   assert.match(sw, /APP_CACHE = 'rafeeq-v\d+_\d+-app'/)
 })

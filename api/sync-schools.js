@@ -127,7 +127,7 @@ export default async function handler(req, res) {
     const staff = await requireStaff(req, 'services')
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
     triggeredBy = staff.email
-  } else if (process.env.CRON_SECRET && req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
+  } else if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
     return res.status(401).json({ error: 'Unauthorized cron request' })
   }
 

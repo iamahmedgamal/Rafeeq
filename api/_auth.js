@@ -1,6 +1,6 @@
 const API_KEY = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8'
 const PROJECT = process.env.FIREBASE_PROJECT_ID || 'rafeeq-22196'
-const OWNER = 'iamahmedgamal.ag@gmail.com'
+const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com'])
 
 // يتحقق إن اللي بينادي مشرف مسجّل وعنده الصلاحية المطلوبة
 export async function requireStaff(req, perm) {
@@ -17,7 +17,7 @@ export async function requireStaff(req, perm) {
     const u = j.users && j.users[0]
     if (!u || !u.email || !u.emailVerified) return { ok: false, status: 401, error: 'Unauthorized' }
     const email = u.email.toLowerCase()
-    if (email === OWNER) return { ok: true, email }
+    if (OWNERS.has(email)) return { ok: true, email }
     const d = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, {
       headers: { Authorization: `Bearer ${token}` }
     })

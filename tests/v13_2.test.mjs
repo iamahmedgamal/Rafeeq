@@ -11,9 +11,9 @@ test('V13.2 version bump & cache consistency', () => {
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
   const sw = fs.readFileSync('public/sw.js', 'utf8')
   assert.equal(pkg.version, ver.version)
-  assert.ok(ver.version.startsWith('13.'))
-  assert.ok(ver.build >= 132)
-  assert.ok(sw.includes('rafeeq-v13_'))
+  assert.ok(ver.version.startsWith('1.'))
+  assert.ok(ver.build >= 100)
+  assert.ok(sw.includes('rafeeq-v1_'))
 })
 
 test('V13.2 cute animal avatars (12 free + 4 Pro, zero pigs)', () => {

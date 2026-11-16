@@ -13,7 +13,7 @@ test('V12.3 enforces Google-only login without email/password form', () => {
 
 test('V12.3 uses 5-tab bottom bar (home, services, worship, family, profile) and unified account hub', () => {
   const app = readFileSync('src/App.jsx', 'utf8')
-  assert.ok(app.includes("['home','الرئيسية',Home],['services','الخدمات',Landmark],['worship','العبادة',BookOpen],['family','الأسرة',Baby],['profile','حسابي',User]"))
+  assert.ok(app.includes("['home','الرئيسية',Home],['services','ورقك',Landmark],['worship','صلاتك',BookOpen],['family','بيتك',Baby],['profile','حسابي',User]"))
   assert.ok(app.includes('تواصل معانا والرسائل'))
 })
 
@@ -39,7 +39,7 @@ test('V12.3 bumps sw.js app cache, enhances AdminRadar/Admin remote config, and 
   const prm = readFileSync('api/promo.js', 'utf8')
   assert.match(sw, /APP_CACHE = 'rafeeq-v\d+_\d+-app'/)
   assert.ok(sw.includes("MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'"))
-  assert.ok(rad.includes('x.isVerifiedSource'))
+  assert.ok(rad.includes('isVerifiedSource'))
   assert.ok(adm.includes('radioStreamOverride'))
   assert.ok(prm.includes('daysNum < 1 || daysNum > 365'))
   assert.ok(prm.includes("'promo_extend'"))

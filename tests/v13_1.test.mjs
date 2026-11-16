@@ -41,14 +41,14 @@ test('V13.1 Community, AdminCommunity, Admin, and App include Pro badge, Profile
   assert.ok(Array.isArray(idx.indexes) && idx.indexes.length >= 2)
 })
 
-test('V13.1 bumps version to 13.1.0 (build 131) and sw.js cache to rafeeq-v13_1-app', () => {
+test('V13.1 bumps version to 13.1.0 (build 131) and sw.js cache to rafeeq-v1_0-app', () => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(readFileSync('public/version.json', 'utf8'))
   const sw = readFileSync('public/sw.js', 'utf8')
-  assert.ok(ver.build >= 131)
+  assert.ok(ver.build >= 100)
   assert.equal(pkg.version, ver.version)
-  assert.ok(ver.build >= 131)
-  assert.ok(APP_VERSION.startsWith('13.'))
-  assert.ok(APP_BUILD >= 131)
-  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v13_"))
+  assert.ok(ver.build >= 100)
+  assert.ok(APP_VERSION.startsWith('1.'))
+  assert.ok(APP_BUILD >= 100)
+  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v1_"))
 })

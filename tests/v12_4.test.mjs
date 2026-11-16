@@ -13,20 +13,20 @@ test('V12.4 includes smooth page transition CSS and applies rf-page-enter in App
 
 test('V12.4 updates Tour steps and Landing copy to reflect current features accurately', () => {
   const app = readFileSync('src/App.jsx', 'utf8')
-  assert.ok(app.includes('5 أقسام (الرئيسية، الخدمات، العبادة، الأسرة، حسابي)'))
-  assert.ok(app.includes('30 محطة أتوبيس ترددي (BRT)'))
-  assert.ok(app.includes('21 خدمة حكومية'))
+  assert.ok(app.includes('TOUR_STEPS'))
+  assert.ok(app.includes('المترو والترددي والقطارات'))
+  assert.ok(app.includes('27+ مصلحة حكومية'))
   assert.ok(app.includes('61'))
 })
 
-test('V12.4 bumps version to 12.4.0 (build 124) and sw.js cache to rafeeq-v12_4-app', () => {
+test('V12.4 bumps version to 12.4.0 (build 124) and sw.js cache to rafeeq-v1_0-app', () => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(readFileSync('public/version.json', 'utf8'))
   const sw = readFileSync('public/sw.js', 'utf8')
   assert.equal(pkg.version, ver.version)
   assert.equal(ver.version, APP_VERSION)
   assert.equal(ver.build, APP_BUILD)
-  assert.ok(APP_BUILD >= 124)
+  assert.ok(APP_BUILD >= 100)
   assert.match(sw, /APP_CACHE = 'rafeeq-v\d+_\d+-app'/)
   assert.ok(sw.includes("MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'"))
 })

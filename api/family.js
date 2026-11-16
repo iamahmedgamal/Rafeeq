@@ -61,23 +61,33 @@ export default async function handler(req, res) {
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
 
     const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
-    const rlRecord = rlRes.ok ? fromFsDoc(await rlRes.json()) : null
+    const rlRaw = rlRes.ok ? await rlRes.json() : null
+    const rlRecord = rlRaw ? fromFsDoc(rlRaw) : null
     const rl = evaluateInviteAttemptLimit(rlRecord, nowForLimit)
     if (!rl.allowed) {
       return res.status(429).json({ error: 'محاولات كتير لكود الدعوة. استنى شوية وجرّب تاني.', retryAfterSec: rl.retryAfterSec })
     }
-    await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, {
-      method: 'PATCH',
+    const rlCommit = await fetch(`${base}:commit`, {
+      method: 'POST',
       headers: fsHeaders,
       body: JSON.stringify({
-        fields: {
-          uid: toFsValue(user.uid),
-          windowStart: toFsValue(rl.nextWindowStart),
-          count: toFsValue(rl.nextCount),
-          updatedAt: toFsValue(new Date(nowForLimit).toISOString())
-        }
+        writes: [{
+          currentDocument: rlRaw?.updateTime ? { updateTime: rlRaw.updateTime } : { exists: false },
+          update: {
+            name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`,
+            fields: {
+              uid: toFsValue(user.uid),
+              windowStart: toFsValue(rl.nextWindowStart),
+              count: toFsValue(rl.nextCount),
+              updatedAt: toFsValue(new Date(nowForLimit).toISOString())
+            }
+          }
+        }]
       })
     })
+    if (!rlCommit.ok) {
+      return res.status(429).json({ error: 'محاولات متزامنة سريعة، انتظر لحظة وجرّب تاني.' })
+    }
 
     const invRes = await fetch(`${base}/familyInvites/${encodeURIComponent(code)}`, { headers: fsHeaders })
     if (!invRes.ok) return res.status(404).json({ error: 'كود الدعوة غير موجود' })

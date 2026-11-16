@@ -4,7 +4,7 @@ service cloud.firestore {
     function authed() { return request.auth != null; }
     function verified() { return authed() && request.auth.token.email_verified == true; }
     function email() { return request.auth.token.email.lower(); }
-    function isOwner() { return verified() && email() == 'iamahmedgamal.ag@gmail.com'; }
+    function isOwner() { return verified() && (email() == 'iamahmedgamal.ag@gmail.com' || email() == 'rafeeqapp.eg@gmail.com'); }
     function hasStaff() { return verified() && exists(/databases/$(database)/documents/admins/$(email())); }
     function staffDoc() { return get(/databases/$(database)/documents/admins/$(email())).data; }
     function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
@@ -195,6 +195,25 @@ service cloud.firestore {
     match /communityModerationLogs/{lid} {
       allow read: if isStaff();
       allow write: if false;
+    }
+    match /radarQueue/{qid} {
+      allow read, write: if can('services');
+    }
+    match /familyTips/{tid} {
+      allow read: if true;
+      allow write: if can('services');
+    }
+    match /schools/{sid} {
+      allow read: if true;
+      allow write: if can('services');
+    }
+
+    match /userReports/{rid} {
+      allow create: if signedIn() && request.resource.data.reporterUid == uid();
+      allow read, update, delete: if isStaff();
+    }
+    match /proAuditLogs/{lid} {
+      allow read, create: if isStaff();
     }
     match /paymentRequests/{rid} {
       allow create: if authed() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending';

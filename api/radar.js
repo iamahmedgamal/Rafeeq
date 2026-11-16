@@ -79,6 +79,17 @@ const TOPICS = [
   { cat: 'availability', catAr: 'إتاحة وتوقف', q: 'توقف أو إجازة مكاتب الأحوال المدنية والمرور مصر' }
 ]
 
+
+const SCHOOLS_TOPICS = [
+  { cat: 'schools', catAr: 'مدارس وتنسيق', q: 'تنسيق المدارس الرسمية واللغات والتجريبية مصر' },
+  { cat: 'schools', catAr: 'تقديم المدارس', q: 'موعد التقديم للمدارس اليابانية والنيل والـ STEM مصر' }
+]
+const FAMILY_TOPICS = [
+  { cat: 'family_0_3m', ageGroup: '0-3 شهور', catAr: 'رضيع 0-3 شهور', q: 'نصائح تغذية ونوم وتطعيمات الرضيع من عمر يوم لـ 3 شهور وزارة الصحة' },
+  { cat: 'family_3_6m', ageGroup: '3-6 شهور', catAr: 'رضيع 3-6 شهور', q: 'تطور الطفل وبداية الأكل التكميلي من 3 إلى 6 شهور صحة الطفل' },
+  { cat: 'family_6_12m', ageGroup: '6-12 شهر', catAr: 'طفل 6-12 شهر', q: 'وجبات وتطعيمات ومهارات الطفل من 6 إلى 12 شهر' }
+]
+
 const dec = s =>
   s
     .replace(/<!\[CDATA\[|\]\]>/g, '')
@@ -135,14 +146,19 @@ export function classifyRadarSource(link = '') {
 }
 
 export default async function handler(req, res) {
-  const a = await requireStaff(req, 'services')
-  if (!a.ok) return res.status(a.status).json({ error: a.error })
+  const isCron = req.query?.cron === '1' && req.headers['x-vercel-cron']
+  if (!isCron) {
+    const a = await requireStaff(req, 'services')
+    if (!a.ok) return res.status(a.status).json({ error: a.error })
+  }
 
+  const mode = String(req.query?.mode || 'gov')
+  const activeTopics = mode === 'schools' ? SCHOOLS_TOPICS : mode === 'family' ? FAMILY_TOPICS : TOPICS
   const items = []
   const seen = new Set()
 
   await Promise.all(
-    TOPICS.map(async t => {
+    activeTopics.map(async t => {
       const ctrl = new AbortController()
       const timer = setTimeout(() => ctrl.abort(), 4500)
       try {
@@ -164,6 +180,8 @@ export default async function handler(req, res) {
             seen.add(title)
             const cls = classifyRadarSource(link)
             items.push({
+              mode,
+              ageGroup: t.ageGroup || '',
               cat: t.cat,
               catAr: t.catAr,
               source,
@@ -183,6 +201,7 @@ export default async function handler(req, res) {
     items,
     verifiedSources: VERIFIED_SOURCES,
     checkedAt: new Date().toISOString(),
-    topicCount: TOPICS.length
+    mode,
+    topicCount: activeTopics.length
   })
 }
