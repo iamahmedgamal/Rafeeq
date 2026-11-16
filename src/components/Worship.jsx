@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight,  Radio, Sparkles, CheckCircle2, Circle } from 'lucide-react'
 import { ADHKAR, ADHKAR_CATS, RECITER_URLS, RECITERS, SURAHS, WORSHIP_META } from '../data/worship'
 import {
@@ -20,8 +21,9 @@ const ls = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 }
 
-export default function Worship({ remoteCfg = {} }) {
-  const [sub, setSub] = useState('quran')
+export default function Worship({ remoteCfg = {}, initialSub = '' }) {
+  const [sub, setSub] = useState(initialSub || 'quran')
+  useEffect(() => { if (initialSub) setSub(initialSub) }, [initialSub])
   const [lastPage, setLastPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
   const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
   const [bookmarks, setBookmarks] = useState(() => ls.get('rafeeq_mushaf_bookmarks') || [])
@@ -300,8 +302,8 @@ export default function Worship({ remoteCfg = {} }) {
   }
 
   if (readingOpen) {
-    return (
-      <div className="fixed inset-0 z-50 flex flex-col bg-[#FBF6E9] text-[#1A1A1A]" dir="rtl">
+    const readerEl = (
+      <div className="fixed inset-0 z-[9999] flex flex-col bg-[#FFFDF7] text-[#1A1A1A]" dir="rtl">
         {readerControls && <div className="fixed inset-x-0 top-0 z-10 grid grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-amber-200/70 bg-white/95 px-3 py-2 text-xs font-bold backdrop-blur">
           <button onClick={() => setReadingOpen(false)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 text-slate-700">
             <ArrowRight size={15} />رجوع
@@ -327,12 +329,12 @@ export default function Worship({ remoteCfg = {} }) {
             if (dx > 50) setPage(p => Math.min(604, p + 1))
             else if (dx < -50) setPage(p => Math.max(1, p - 1))
           }}
-          onClick={() => setReaderControls(v => !v)} className="flex h-dvh w-screen flex-1 items-center justify-center overflow-hidden bg-[#FFFDF7] select-none"
+          onClick={() => setReaderControls(v => !v)} className="flex h-full w-full flex-1 items-center justify-center overflow-hidden bg-[#FFFDF7] select-none"
         >
           {loadingPage ? (
             <p className="text-sm text-slate-500">جاري تحميل الصفحة...</p>
           ) : !svgFailed && blobUrl ? (
-            <img src={blobUrl} onError={() => setSvgFailed(true)} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="h-dvh w-screen object-contain" />
+            <img src={blobUrl} onError={() => setSvgFailed(true)} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="max-h-full max-w-full h-full w-full object-contain" />
           ) : pageMeta?.ayahs?.length ? (
             <div className="mx-auto max-w-xl rounded-2xl border-4 border-double border-[#B18A43]/60 bg-[#FFFDF7] p-5 text-right leading-10 shadow-sm" style={{ fontFamily: "'Amiri', serif" }}>
               <div className="mb-3 flex items-center justify-between rounded-xl border border-[#B18A43]/40 bg-[#FBF6E9] px-3 py-1.5 text-xs font-bold text-[#123F46]">
@@ -360,7 +362,10 @@ export default function Worship({ remoteCfg = {} }) {
           <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 font-bold shadow-sm disabled:opacity-40">
             <ChevronRight size={14} />السابقة
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="max-w-[130px] rounded-xl border border-amber-200 bg-white px-2 py-1.5 text-[11px] font-bold">
+              {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+            </select>
             <button onClick={toggleSurahAudio} className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white">
               {playingAudio ? <Pause size={13} /> : <Play size={13} />}
               {playingAudio ? 'إيقاف' : 'استماع'}
@@ -374,6 +379,7 @@ export default function Worship({ remoteCfg = {} }) {
         <audio ref={quranAudioRef} onEnded={() => setPlayingAudio(false)} />
       </div>
     )
+    return typeof document !== 'undefined' ? createPortal(readerEl, document.body) : readerEl
   }
 
 

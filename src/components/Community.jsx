@@ -47,6 +47,8 @@ export default function Community({ initialRoom = 'services' }) {
 
   const [showNew, setShowNew] = useState(false)
   const [newTitle, setNewTitle] = useState('')
+  const [helperLoc, setHelperLoc] = useState('')
+  const [helperType, setHelperType] = useState('')
   const [newBody, setNewBody] = useState('')
   const [newTag, setNewTag] = useState('question')
   const [asOfficial, setAsOfficial] = useState(false)
@@ -197,12 +199,13 @@ export default function Community({ initialRoom = 'services' }) {
       return
     }
     setBusy(true); setMsg('')
-    const res = await callApi({ action: 'create_post', room, tag: newTag, title: newTitle, body: newBody, asOfficialRafeeq: isAdminUser && asOfficial })
+    const fullBody = [newBody.trim(), helperLoc.trim() ? `📍 المنطقة: ${helperLoc.trim()}` : '', helperType.trim() ? `🏷️ النوع/الوسيلة: ${helperType.trim()}` : ''].filter(Boolean).join('\n')
+    const res = await callApi({ action: 'create_post', room, tag: newTag, title: newTitle.trim(), body: fullBody, asOfficialRafeeq: isAdminUser && asOfficial })
     setBusy(false)
     if (res?.post) {
       haptic(12); playPostSound()
       setPosts(p => [res.post, ...p])
-      setNewTitle(''); setNewBody(''); setShowNew(false)
+      setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setShowNew(false)
       setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
     }
   }
@@ -407,11 +410,15 @@ export default function Community({ initialRoom = 'services' }) {
             ))}
           </div>
           <div>
-            <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="عنوان واضح (مثال: أروح التجمع الخامس من رمسيس إزاي؟)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+            <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={room === 'transit' ? 'عنوان اختياري (مثال: أروح التجمع الخامس من رمسيس إزاي؟)' : room === 'services' ? 'عنوان اختياري (مثال: الأوراق المطلوبة في سجل مدني...)' : 'عنوان اختياري (مثال: أفضل روتين نوم أو دكتور أطفال في...)'} className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]" />
             <div className="mt-1 flex justify-between text-[10px]">
-              <span className={titleLen >= 4 ? 'text-[#168B78] font-bold' : 'text-amber-700 dark:text-amber-300'}>العنوان: {titleLen} / 4 أحرف على الأقل</span>
+              <span className="text-[#168B78] font-bold">العنوان اختياري — أو اكتب سؤالك/مساعدتك مباشرة</span>
               <span className="text-slate-400">{titleLen}/120</span>
             </div>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <input value={helperLoc} onChange={e => setHelperLoc(e.target.value)} placeholder="📍 الموقع / المحافظة / الخط (اختياري)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+            <input value={helperType} onChange={e => setHelperType(e.target.value)} placeholder={room === 'transit' ? '🚐 الوسيلة (ميكروباص، مترو، أتوبيس...)' : '🏷️ نوع الخدمة أو الموضوع (اختياري)'} className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
           </div>
           <div>
             <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب التفاصيل..." className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />

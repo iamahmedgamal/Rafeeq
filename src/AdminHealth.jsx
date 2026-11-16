@@ -30,9 +30,12 @@ export default function AdminHealth(){
       {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.</p>}
     </div>
     <div className={card+' space-y-2'}>
-      <h2 className="font-bold">حالة محتوى الخدمات</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400">الترتيب من الأقدم مراجعة. تاريخ المراجعة المسجل مش دليل إن حد راجع المحتوى فعلاً، راجع المصدر الرسمي قبل ما تحدّث التاريخ.</p>
-      {rows.map(r=><div key={r.id} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#1E4D54] p-2.5 text-sm"><span>{r.name}</span><span className={r.status==='سارية'?'text-emerald-700':r.status==='منتهية'?'font-bold text-red-600':'font-bold text-amber-700'}>{r.status} · {r.date}</span></div>)}
+      <button type="button" onClick={()=>setShowSvcDates(v=>!v)} className="flex w-full items-center justify-between font-bold text-right">
+        <span>مواعيد مراجعة محتوى الخدمات ({rows.length})</span>
+        <span className="text-xs text-[#168B78]">{showSvcDates?'إخفاء ▲':'فتح ▼'}</span>
+      </button>
+      {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">تذكير بأقدم الخدمات مراجعة عشان تراجع مصادرها الرسمية.</p>
+      {rows.map(r=><div key={r.id} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#1E4D54] p-2.5 text-sm"><span>{r.name}</span><span className={r.status==='سارية'?'text-emerald-700':r.status==='منتهية'?'font-bold text-red-600':'font-bold text-amber-700'}>{r.status} · {r.date}</span></div>)}</div>}
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">سجل العمليات الحساسة</h2>

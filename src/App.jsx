@@ -68,6 +68,7 @@ function Landing({theme="light",setTheme=()=>{}}){
   const isEn=lang==='en'
   useEffect(()=>{
     try{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();setCfg(c=>({...c,...x,apkUrl:x.apkUrl||APK_URL}))}}).catch(()=>{})}catch{}
+    try{if(!sessionStorage.getItem('rfq_visit_logged')){sessionStorage.setItem('rfq_visit_logged','1');ensureAuth().then(u=>u?.uid&&addDoc(collection(db,'events'),{p:'landing_visit',ts:serverTimestamp(),u:u.uid})).catch(()=>{})}}catch{}
   },[])
   const dlUrl=cfg.playStoreUrl||cfg.apkUrl
   const dlLabel=cfg.playStoreUrl?t('downloadPlay'):t('downloadApk')
@@ -96,7 +97,7 @@ function Landing({theme="light",setTheme=()=>{}}){
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
         <div className="space-y-3 text-center md:text-start">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#BDE5D9]">
-            <Logo s={22}/><span>v{APP_VERSION} · Build {APP_BUILD}</span>
+            <Logo s={22}/><span>v{APP_VERSION}</span>
           </div>
           <h1 className="text-3xl font-extrabold">{cfg.landingTitle||t('appName')}</h1>
           <p className="text-sm leading-7 text-white/90">{cfg.landingSubtitle||t('landingHero')}</p>
@@ -171,7 +172,7 @@ function Landing({theme="light",setTheme=()=>{}}){
     </div>
 
     <div className="space-y-3 text-center text-sm">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق · v{APP_VERSION} (Build {APP_BUILD})</p>
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق · v{APP_VERSION}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <a className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
         <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
@@ -425,6 +426,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [testMsg,setTestMsg]=useState('')
   const [previewPlaying,setPreviewPlaying]=useState(false)
   const [openAcc,setOpenAcc]=useState(null)
+  const [openAppearance,setOpenAppearance]=useState(false)
   const [updMsg,setUpdMsg]=useState('')
   const [delOpen,setDelOpen]=useState(false)
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
@@ -586,7 +588,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </div>
     {(()=>{const soc=[['فيسبوك',remoteCfg.fbUrl],['إنستجرام',remoteCfg.igUrl],['تيك توك',remoteCfg.ttUrl],['يوتيوب',remoteCfg.ytUrl]].filter(([,u])=>u);return soc.length?<div className="mt-5 border-t border-softgray pt-4 dark:border-[#1E4D54]"><p className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">تابع رفيق</p><div className="flex flex-wrap gap-2">{soc.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-cream px-3 py-1.5 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-softgray">{l}</a>)}</div></div>:null})()}
     <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-softgray pt-3 text-[11px] text-slate-400 dark:border-[#1E4D54]">
-      <span dir="ltr">Rafeeq v{APP_VERSION} ({APP_BUILD})</span>
+      <span dir="ltr">Rafeeq v{APP_VERSION}</span>
       <button type="button" onClick={async()=>{setUpdMsg('جاري الفحص...');const u=await checkForAppUpdate();const rb=Number(remoteCfg.latestBuild||0);if(u){setUpdMsg(`يتوفر إصدار أحدث (${u.version})`);applyOtaOrStoreUpdate(u,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else if(rb>APP_BUILD){setUpdMsg(`يتوفر إصدار أحدث (Build ${rb})`);applyOtaOrStoreUpdate({version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.playStoreUrl||remoteCfg.apkUrl},remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else{setUpdMsg('أنت على أحدث إصدار ✓')}}} className="underline hover:text-[#168B78]">التحقق من التحديثات</button>
     </div>
     {updMsg&&<p className="mt-1 text-[11px] font-semibold text-[#168B78]">{updMsg}</p>}
@@ -728,7 +730,7 @@ const HOME_CARDS=[
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
   {id:'vault',t:'خزنة أوراقك',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
-  {id:'abroad',t:'مصري بره',d:'سفارات وقنصلية',I:Globe,core:false},
+  {id:'abroad',t:'مصريين بالخارج والعملات',d:'سفارات وأسعار الصرف',I:Globe,core:false},
   {id:'emergency',t:'نجدة وطوارئ',d:'أرقام ساخنة',I:Siren,core:false}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
@@ -772,7 +774,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[]}){
 
   return <div className="space-y-4">
     <GlobalSearch openPortal={openPortal} openService={openService}/>
-    {(()=>{const pt=ls.getJson('rafeeq_prayer_times',null);const np=pt?.timings?getNextPrayer(pt.timings):null;const fr=pt?.hijri?getFastingReminder(pt.hijri):null;if(!np&&!fr)return null;const hrs=np?Math.floor(np.minsLeft/60):0;const mins=np?np.minsLeft%60:0;const pct=np?Math.max(8,Math.min(100,Math.round(100-(np.minsLeft/360)*100))):0;return <button onClick={()=>openPortal('worship')} className="w-full space-y-2 rounded-2xl border border-softgray bg-white px-3.5 py-3 text-right text-xs shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+    {(()=>{const pt=ls.getJson('rafeeq_prayer_times',null);const np=pt?.timings?getNextPrayer(pt.timings):null;const fr=pt?.hijri?getFastingReminder(pt.hijri):null;if(!np&&!fr)return null;const hrs=np?Math.floor(np.minsLeft/60):0;const mins=np?np.minsLeft%60:0;const pct=np?Math.max(8,Math.min(100,Math.round(100-(np.minsLeft/360)*100))):0;return <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className="w-full space-y-2 rounded-2xl border border-softgray bg-white px-3.5 py-3 text-right text-xs shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {np&&<span className="font-bold text-[#123F46] dark:text-white">الصلاة القادمة: <span className="text-[#168B78]">{np.label} ({np.time})</span> · باقي {hrs?hrs+' س و ':''}{mins} د</span>}
         {fr&&<span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{fr.title} — {fr.detail}</span>}
@@ -831,6 +833,7 @@ function SuperApp({theme,setTheme}){
   useEffect(()=>{document.documentElement.setAttribute('data-theme',appTheme||'classic');try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme])
   const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile','community','bills','inbox']
+  const [worshipSub,setWorshipSub]=useState('quran')
   const [tab,setTab]=useState('home')
   const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
@@ -1005,7 +1008,7 @@ function SuperApp({theme,setTheme}){
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')}/>}
       {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')}/>}
-      {tab==='worship'&&<Worship remoteCfg={remoteCfg}/>}
+      {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg}/>}
       {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')}/>}
       {tab==='vault'&&<Vault/>}

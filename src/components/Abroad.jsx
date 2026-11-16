@@ -8,6 +8,8 @@ export default function Abroad() {
   const [prayer, setPrayer] = useState(null)
   const [rates, setRates] = useState(null)
   const [egpInput, setEgpInput] = useState(100)
+  const [convCur, setConvCur] = useState('USD')
+  const [egpToForeign, setEgpToForeign] = useState(false)
   const [showGuide, setShowGuide] = useState(false)
   const cur = EMBASSIES[sel]
 
@@ -39,10 +41,21 @@ export default function Abroad() {
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-2 pt-1 text-xs">
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <span className="font-bold">حاسبة سريعة:</span>
             <input type="number" min="1" value={egpInput} onChange={e => setEgpInput(Math.max(1, Number(e.target.value) || 1))} className="w-20 rounded-xl border border-softgray bg-[#F7F8F4] px-2.5 py-1 text-center font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]" />
-            <span className="text-slate-500">دولار ≈ <strong className="text-[#168B78]">{rates.rates?.USD ? (egpInput * rates.rates.USD).toFixed(0) : '—'} ج.م</strong></span>
+            {!egpToForeign ? (
+              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-[#F7F8F4] px-2 py-1 font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
+              </select>
+            ) : <span className="font-bold">جنيه مصري</span>}
+            <button type="button" onClick={() => setEgpToForeign(v => !v)} title="عكس التحويل" className="rounded-xl bg-[#123F46] px-2.5 py-1 font-bold text-[#F4B942]">⇄</button>
+            {egpToForeign ? (
+              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-[#F7F8F4] px-2 py-1 font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
+              </select>
+            ) : null}
+            <span className="text-slate-500">≈ <strong className="text-[#168B78]">{rates.rates?.[convCur] ? (egpToForeign ? (egpInput / rates.rates[convCur]).toFixed(2) + ' ' + convCur : (egpInput * rates.rates[convCur]).toFixed(0) + ' ج.م') : '—'}</strong></span>
           </div>
         </div>
       )}

@@ -133,6 +133,7 @@ export default function Admin(){
   },[role])
 
   const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ بنجاح')}catch(e){setMsg('فشل: '+e.message)}}
+  useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
   const shell=c=><div className={(adminDark?'dark ':'')+'min-h-screen bg-cream p-4 text-navy dark:bg-[#0B2529] dark:text-[#E9EEE9]'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-6xl">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
@@ -239,7 +240,7 @@ export default function Admin(){
 
   return shell(<div>
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION} (Build {APP_BUILD})</p></div></div>
+      <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION}</p></div></div>
       <div className="flex flex-wrap gap-2">
         <button className={btn+' bg-white shadow-sm dark:bg-[#103238] dark:text-[#E9EEE9]'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
         <button className={btn+' bg-white shadow-sm dark:bg-[#103238] dark:text-[#E9EEE9]'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
@@ -272,7 +273,7 @@ export default function Admin(){
         <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold text-[#168B78]">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold">{user360.cp?.points||0}</p><p className="text-[10px] text-slate-500">نقاط المجتمع</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion} (${user360.u.appBuild||'—'})`:'—'}</p><p className="text-[10px] text-slate-500">الإصدار والـ Build</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion}`:'—'}</p><p className="text-[10px] text-slate-500">إصدار التطبيق</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-[#0B2529]"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-[#0B2529]" dir="ltr">{user360.u.device}</p>}
@@ -325,6 +326,7 @@ export default function Admin(){
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{d.onlineCount??0}</p><p className="text-xs font-bold">متصلين الآن</p><p className="text-[10px] text-slate-500 dark:text-slate-400">ذروة: {peakLive}</p></div>
               <div className={card}><p className="text-2xl font-extrabold text-[#123F46] dark:text-[#BDE5D9]">{d.st.usersTotal||d.users.length||0}</p><p className="text-xs font-bold">المسجلين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">PWA: {d.st.installs||0} · Push: {d.tokensCount||0}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-[#123F46] dark:text-[#BDE5D9]">{(d.events||[]).filter(e=>e.p==='landing_visit').length}</p><p className="text-xs font-bold">زيارات الموقع</p><p className="text-[10px] text-slate-500 dark:text-slate-400">إجمالي التفاعلات: {(d.events||[]).length}</p></div>
               <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{proUsersCount}</p><p className="text-xs font-bold">مشتركي Pro الفعليين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">أكواد مفعّلة: {d.redemptions.length}</p></div>
               <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{totalEgp} ج</p><p className="text-xs font-bold">مبيعات إنستا باي</p><p className="text-[10px] text-slate-500 dark:text-slate-400">طلبات معلّقة: {pendingPays}</p></div>
               <div className={card}><p className="text-2xl font-extrabold text-[#168B78]"></p><p className="text-xs font-bold">مبيعات PayPal</p><p className="text-[10px] text-slate-500 dark:text-slate-400">عمليات مقبولة: {approvedPays.length}</p></div>
@@ -388,7 +390,7 @@ export default function Admin(){
                 <input className={inp} dir="ltr" value={ttUrl} onChange={e=>setTtUrl(e.target.value)} placeholder="رابط تيك توك (اختياري)"/>
                 <input className={inp} dir="ltr" value={ytUrl} onChange={e=>setYtUrl(e.target.value)} placeholder="رابط يوتيوب (اختياري)"/>
               </div>
-              <p className="text-xs font-bold text-[#168B78]">الإصدار الحالي في التطبيق: v{APP_VERSION} (Build {APP_BUILD})</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 132)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
+              <p className="text-xs font-bold text-[#168B78]">الإصدار الحالي في التطبيق: v{APP_VERSION}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 132)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
               <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (Remote Config — اختياري)</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
               <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>

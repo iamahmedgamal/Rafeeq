@@ -44,7 +44,7 @@ export async function syncGroup(group, items) {
     const p = await ln()
     const prev = lsGet('rfq_rem_ids', {})
     try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
-    const notifs = list.map(i => ({ id: hash(group + ':' + i.key), title: i.title, body: i.body, schedule: { at: i.at, allowWhileIdle: true } }))
+    const notifs = list.map(i => ({ id: hash(group + ':' + i.key), title: i.title, body: i.body, channelId: group === 'fam' ? 'rafeeq_family_v1' : 'rafeeq_adhan_v1', schedule: { at: i.at, allowWhileIdle: true } }))
     if (notifs.length) {
       try { await p.schedule({ notifications: notifs }) }
       catch (e) { throw new Error('تعذر جدولة التذكيرات على الجهاز. راجع إذن الإشعارات وتوفير البطارية. ' + (e?.message || '')) }

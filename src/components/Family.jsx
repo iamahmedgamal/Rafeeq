@@ -51,7 +51,8 @@ function buildFamilyItems(members,meds,showNames){
 
 export default function Family({onOpenCommunity}){
   const {isPro}=useSubscription()
-  const [members,setMembers]=useState(()=>{const v=ls.get('rfq_fam_members',[{id:'self',name:'أنا (ملفي الشخصي)',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}}]);return Array.isArray(v)?v:[]})
+  const isAdultMem=m=>['شخصي','الزوجة','الزوج','أم','أب','بالغ'].includes(m?.relation)||m?.role==='adult'
+  const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا (ملفي الشخصي)',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
   const [tab,setTab]=useState('vaccines')
   const [delMemberId,setDelMemberId]=useState(null)
@@ -88,7 +89,8 @@ export default function Family({onOpenCommunity}){
   const toggleRem=async()=>{if(remOn){setRemOn(false);setRemMsg('التذكيرات اتوقفت.');return}const r=await ensurePermission();setRemMsg(r.msg);if(r.ok)setRemOn(true)}
 
   const active=members.find(m=>m.id===selId)||members[0]
-  const dueVaccines=FAMILY_VACCINES.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.some(i=>!(active?.vaccines||[]).includes(i.id))).length
+  useEffect(()=>{if(isAdultMem(active)&&tab==='vaccines')setTab('meds')},[active?.id,active?.relation])
+  const dueVaccines=isAdultMem(active)?0:FAMILY_VACCINES.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
 
   const toggleVac=(vid)=>{
@@ -194,16 +196,16 @@ export default function Family({onOpenCommunity}){
         <select value={mRel} onChange={e=>setMRel(e.target.value)} className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
           <option value="طفل">طفل</option><option value="طفلة">طفلة</option><option value="الزوجة">الزوجة</option><option value="الزوج">الزوج</option>
         </select>
-        <div className="flex gap-2">
-          <input type="date" value={mBirth} onChange={e=>setMBirth(e.target.value)} className="flex-1 rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
-          <button type="submit" className="rounded-xl bg-[#168B78] px-4 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>
+        <div className="flex flex-wrap gap-2">
+          <input type="date" value={mBirth} onChange={e=>setMBirth(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+          <button type="submit" className="w-full sm:w-auto shrink-0 rounded-xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>
         </div>
       </form>}
     </div>
 
     {/* Sub-navigation */}
     <div className="flex gap-2 overflow-x-auto pb-1">
-      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].filter(([k])=>!(active?.role==='adult'&&k==='vaccines')).map(([k,l,I])=>
+      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
         <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-[#168B78] text-white':'bg-white dark:bg-[#103238]')}>
           <I size={15}/>{l}
         </button>

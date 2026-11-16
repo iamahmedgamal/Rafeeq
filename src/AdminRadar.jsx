@@ -110,7 +110,7 @@ export default function AdminRadar() {
         })
       }
       await updateDoc(doc(db, 'radarQueue', item.id), { status: 'published', publishedAt: serverTimestamp() })
-      await audit('radar_queue_publish', `${item.mode}: ${item.title}`)
+      await audit('radar_queue_publish', `${item.mode}: ${item.title}{item.summary&&<p className="mt-1 text-xs font-normal leading-5 text-slate-600 dark:text-slate-300">{item.summary}</p>}`)
       setMsg('تمت الإضافة للتطبيق مباشرة بدون أي تعديل في الكود!')
       loadAll()
     } catch (e) {
