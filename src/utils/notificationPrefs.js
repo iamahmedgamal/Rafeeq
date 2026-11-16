@@ -165,3 +165,30 @@ export async function scheduleWorshipNotifications(timings){
     return true
   }catch{return false}
 }
+
+export async function scheduleFamilyReminderNotification(idNum, title, body, atDate) {
+  const ln = await getLN()
+  if (!ln || !atDate) return false
+  try {
+    const perm = await ln.requestPermissions()
+    if (perm?.display !== 'granted') return false
+    await ln.createChannel({
+      id: 'rafeeq_family_v1',
+      name: 'تذكيرات الأسرة والأدوية',
+      description: 'تنبيهات عالية الأهمية للأدوية والتطعيمات',
+      importance: 5,
+      visibility: 1,
+      vibration: true
+    }).catch(() => {})
+    await ln.schedule({
+      notifications: [{
+        id: Number(idNum) || Math.floor(2000 + Math.random() * 7000),
+        channelId: 'rafeeq_family_v1',
+        title,
+        body,
+        schedule: { at: new Date(atDate), allowWhileIdle: true }
+      }]
+    })
+    return true
+  } catch { return false }
+}

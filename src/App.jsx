@@ -28,6 +28,7 @@ import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
 import {isNative} from './utils/reminders'
 import ErrorBoundary from './components/ui/ErrorBoundary'
+import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,MUEZZINS,getNotifPrefs,previewAdhanSound,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
@@ -216,7 +217,7 @@ function Landing({theme="light",setTheme=()=>{}}){
     </div>
 
     <div className="mt-8 space-y-3 text-center text-sm">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · Designed &amp; Developed by {DEV_NAME}</p>
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق · v{APP_VERSION}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <a className="inline-flex items-center gap-2 rounded-2xl bg-[#168B78] px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
         <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-[#103238] dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
@@ -472,6 +473,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [previewPlaying,setPreviewPlaying]=useState(false)
   const [openAcc,setOpenAcc]=useState(null)
   const [updMsg,setUpdMsg]=useState('')
+  const [delOpen,setDelOpen]=useState(false)
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
@@ -498,7 +500,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
         <div className="flex flex-wrap gap-2">
           <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button>
-          <button type="button" onClick={async()=>{if(!window.confirm('هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء.'))return;try{if(au?.uid){await deleteDoc(doc(db,'communityProfiles',au.uid)).catch(()=>{});await deleteDoc(doc(db,'fcmTokens',au.uid)).catch(()=>{});}try{localStorage.clear()}catch{};await signOutEverywhere();setCMsg('تم حذف بيانات الحساب وتسجيل الخروج.')}catch{window.open('/delete-account.html','_blank')}}} className="rounded-2xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
+          <button type="button" onClick={()=>setDelOpen(true)} className="rounded-2xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
+          <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);try{if(au?.uid){await deleteDoc(doc(db,'communityProfiles',au.uid)).catch(()=>{});await deleteDoc(doc(db,'fcmTokens',au.uid)).catch(()=>{});}try{localStorage.clear()}catch{};await signOutEverywhere();setCMsg('تم حذف بيانات الحساب وتسجيل الخروج.')}catch{window.open('/delete-account.html','_blank')}}}/>
         </div>
         <div className="mt-4 space-y-3 rounded-2xl bg-[#F7F8F4] p-3.5 dark:bg-[#0B2529]">
           <div className="flex items-start justify-between gap-2">
@@ -873,6 +876,7 @@ function SuperApp({theme,setTheme}){
   const [tab,setTab]=useState('home')
   const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
+  const [onbStep,setOnbStep]=useState(0)
   const [tour,setTour]=useState(false)
   const [notice,setNotice]=useState('')
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
@@ -968,19 +972,27 @@ function SuperApp({theme,setTheme}){
   const tabs=[['home','الرئيسية',Home],['services','ورقك',Landmark],['worship','صلاتك',BookOpen],['family','بيتك',Baby],['profile','حسابي',User]]
   const isHome=tab==='home'
 
-  if(!ok)return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-right" dir="rtl">
-    <div className="rounded-[28px] border border-softgray bg-white p-6 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-      <div className="mb-4 flex justify-center"><Logo s={72}/></div>
-      <h1 className="text-center text-2xl font-bold text-ink dark:text-softgray">أهلاً بيك في رفيق</h1>
-      <p className="mt-1 text-center text-xs font-bold text-[#168B78]">معاك في كل خطوة</p>
-      <div className="mt-5 space-y-2 rounded-2xl bg-cream p-4 text-xs leading-6 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300">
-        <p>• دليلك السريع للخدمات الحكومية والمواصلات والمدارس والمصحف أوفلاين.</p>
-        <p>• بيانات أسرتك ومستندات الخزنة تُحفظ محلياً على جهازك لخصوصيتك.</p>
-        <p>• رفيق مبادرة مستقلة مجانية ولا يمثل أي جهة حكومية أو رسمية.</p>
+  if(!ok){
+    const slides=[
+      {t:'خلص ورقك ومشاويرك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
+      {t:'بيتك وأسرتك بأمان',d:'تطعيمات وأدوية الأولاد، وخزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.'},
+      {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل أوفلاين، مواقيت الصلاة والأذان، وإذاعة القرآن. رفيق مبادرة مستقلة ولا يمثل جهة رسمية.'}
+    ]
+    const curSlide=slides[onbStep]||slides[0]
+    return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-right" dir="rtl">
+      <div className="rounded-[28px] border border-softgray bg-white p-6 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+        <div className="mb-4 flex justify-center"><Logo s={72}/></div>
+        <h1 className="text-center text-2xl font-bold text-ink dark:text-softgray">{curSlide.t}</h1>
+        <p className="mt-2 text-center text-xs leading-6 text-slate-600 dark:text-slate-300">{curSlide.d}</p>
+        <div className="mt-4 flex justify-center gap-1.5">{slides.map((_,i)=><span key={i} className={'h-2 rounded-full transition-all '+(onbStep===i?'w-6 bg-[#0F7566]':'w-2 bg-slate-200 dark:bg-slate-700')}/>)}</div>
+        <div className="mt-5 flex gap-2">
+          {onbStep<2
+            ?<button type="button" className="w-full rounded-2xl bg-[#0F7566] py-3.5 text-sm font-bold text-white" onClick={()=>setOnbStep(s=>s+1)}>التالي ({onbStep+1}/3)</button>
+            :<button type="button" className="w-full rounded-2xl bg-[#123F46] py-3.5 text-sm font-bold text-white dark:bg-[#0F7566]" onClick={handleDisclaimerAgree}>موافق، يلا نبدأ</button>}
+        </div>
       </div>
-      <button className="mt-5 w-full rounded-2xl bg-[#123F46] py-3.5 text-sm font-bold text-white dark:bg-[#168B78]" onClick={handleDisclaimerAgree}>موافق، يلا نبدأ</button>
     </div>
-  </div>
+  }
 
   return <div className="mx-auto max-w-xl px-4 pb-28 pt-6">
     <header className="mb-5 flex items-center justify-between gap-3">

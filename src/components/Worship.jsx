@@ -266,6 +266,15 @@ export default function Worship({ remoteCfg = {} }) {
 
   const now = new Date()
   const cal = getMonthPrayerCalendar(prayerLog, now.getFullYear(), now.getMonth())
+  const todayKey = formatDateKey(now)
+  const todayPrayers = prayerLog[todayKey] || {}
+  const togglePrayerDone = k => setPrayerLog(prev => {
+    const day = { ...(prev[todayKey] || {}) }
+    day[k] = !day[k]
+    const next = { ...prev, [todayKey]: day }
+    ls.set('rfq_prayer_log', next)
+    return next
+  })
   const fasting = getFastingReminder(prayers?.hijri, now)
   const nextPrayer = getNextPrayer(prayers?.timings, now)
 

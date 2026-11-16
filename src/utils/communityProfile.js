@@ -142,3 +142,20 @@ export function suggestUsername(displayName = '', email = '', uid = '') {
   const suffix = String(uid || '').replace(/[^a-zA-Z0-9]/g, '').slice(-3).toLowerCase() || String(Math.floor(100 + Math.random() * 900))
   return `${base}_${suffix}`.slice(0, 20)
 }
+
+export const AVATAR_FRAMES = [
+  { id: 'default', label: 'إطار عادي', ring: 'ring-slate-200 dark:ring-[#1E4D54]', proOnly: false, vipOnly: false },
+  { id: 'emerald', label: 'زمردي هادي', ring: 'ring-[#0F7566]', proOnly: false, vipOnly: false },
+  { id: 'gold', label: 'ذهبي Pro', ring: 'ring-[#F4B942]', proOnly: true, vipOnly: false },
+  { id: 'flame', label: 'متوهج Pro', ring: 'ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
+  { id: 'vip_royal', label: 'تاج VIP مخفي', ring: 'ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
+]
+
+export const SPECIAL_EMOTES = [
+  { id: 'none', label: 'بدون إيموت', icon: '', proOnly: false, vipOnly: false },
+  { id: 'star', label: 'نجمة', icon: '★', proOnly: false, vipOnly: false },
+  { id: 'crown', label: 'تاج Pro', icon: '♛', proOnly: true, vipOnly: false },
+  { id: 'flame', label: 'شعلة Pro', icon: '✦', proOnly: true, vipOnly: false },
+  { id: 'vip_gem', label: 'جوهرة VIP (مخفي)', icon: '◆', proOnly: true, vipOnly: true },
+  { id: 'vip_shield', label: 'درع المؤسس (مخفي)', icon: '⛨', proOnly: true, vipOnly: true }
+]

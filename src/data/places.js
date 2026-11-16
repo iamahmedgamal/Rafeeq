@@ -145,7 +145,6 @@ export const PLACES_BY_SERVICE={
 'military-cert':recruitment,'travel-permit':recruitment,
 'insurance':insurance,
 'notary':notary,
-'ration-card':supply,
 'post-services':post,
 'poison-centers':[...poisonCenters,...hospitals],
   'tax-card': [
@@ -159,6 +158,7 @@ export const PLACES_BY_SERVICE={
     { name: 'مكتب السجل التجاري بالجيزة (الدقي)', gov: 'الجيزة', area: 'الدقي', lat: 30.0365, lng: 31.2131, hours: '8:30 ص - 2:30 م' }
   ],
   'ration-card': [
+    ...supply,
     { name: 'مكتب تموين مصر الجديدة المطور', gov: 'القاهرة', area: 'مصر الجديدة', lat: 30.0911, lng: 31.3256, hours: '9:00 ص - 3:00 م' },
     { name: 'مكتب تموين الدقي المطور', gov: 'الجيزة', area: 'الدقي', lat: 30.0394, lng: 31.2095, hours: '9:00 ص - 3:00 م' }
   ],

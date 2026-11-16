@@ -15,6 +15,7 @@ import AdminTransit from './AdminTransit'
 import AdminCharts from './AdminCharts'
 import AdminCommunity from './AdminCommunity'
 import ErrorBoundary from './components/ui/ErrorBoundary'
+import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
 
 export const PERMS={
@@ -75,6 +76,7 @@ export default function Admin(){
   const [patchJson,setPatchJson]=useState('')
   const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
+  const [confirmDlg,setConfirmDlg]=useState(null)
 
   const loadStatic=async()=>{
     try{
@@ -206,15 +208,14 @@ export default function Admin(){
   const customers=Object.values(customerMap)
 
   const resetTestAnalytics=async()=>{
-    if(!window.confirm('هل أنت متأكد من تصفير الإحصائيات التجريبية (الأحداث، تثبيت PWA، ذروة المتصلين)؟ لن يتم حذف المستخدمين أو خدماتهم.'))return
-    await run(async()=>{
+    setConfirmDlg({title:'تصفير الإحصائيات التجريبية',message:'هل أنت متأكد من تصفير الأحداث وتثبيت PWA وذروة المتصلين؟ لن يتم حذف المستخدمين.',onConfirm:()=>run(async()=>{
       const evSnap=await getDocs(query(col('events'),limit(300)))
       for(const docSnap of evSnap.docs)await deleteDoc(docSnap.ref)
       await setDoc(doc(db,'settings','app'),{peakLive:0,analyticsResetAt:new Date().toISOString()},{merge:true})
       setPeakLive(0)
       try{localStorage.removeItem('rfq_peak_live')}catch{}
       await loadStatic()
-    })
+    })})
   }
   const exportFullDashboardJson=()=>{
     const payload={exportedAt:new Date().toISOString(),stats:d.st,users:d.users,communityProfiles:d.cProfs||[],paymentRequests:d.payReqs||[],redemptions:d.redemptions,services:d.services,tickets:d.tickets}
@@ -278,6 +279,7 @@ export default function Admin(){
       </div>
     </div>}
     
+        <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
             <div className={card+' space-y-2'}>
@@ -321,7 +323,7 @@ export default function Admin(){
                 {eid&&<button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
                 <button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>run(async()=>{for(const x of BUILTIN)await setDoc(doc(db,'services',x.id),x)})}>رفع الخدمات الأساسية</button></div></div>}
             {d.services.map(x=><div key={x.id} className={card+' flex items-center justify-between'}><div><p className="font-semibold">{x.name}</p><p className="text-xs text-slate-500 dark:text-slate-400">آخر مراجعة: {x.verifiedAt||'—'}</p></div>
-              {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-[#168B78] font-bold" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-500 font-bold" onClick={()=>confirm('حذف الخدمة؟')&&run(()=>deleteDoc(doc(db,'services',x.id)))}>حذف</button></div>}</div>)}
+              {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-[#168B78] font-bold" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-500 font-bold" onClick={()=>setConfirmDlg({title:'حذف الخدمة',message:'هل تريد حذف هذه الخدمة؟',danger:true,onConfirm:()=>run(()=>deleteDoc(doc(db,'services',x.id)))})}>حذف</button></div>}</div>)}
             {!d.services.length&&<p className="text-sm">لا توجد خدمات بعد. اضغط "رفع الخدمات الأساسية".</p>}
           </div>}
 

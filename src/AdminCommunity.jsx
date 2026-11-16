@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
 import { auth, db } from './firebase'
-import { AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
+import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS } from './utils/profanityFilter'
 import AvatarSvg from './components/AvatarSvg'
 

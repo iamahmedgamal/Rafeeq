@@ -260,3 +260,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 [data-theme]:not([data-theme="classic"]) .to-\[\#168B78\] {
   --tw-gradient-to: var(--rf-emerald) var(--tw-gradient-to-position) !important;
 }
+
+/* Visual Identity 2.0: WCAG AA Contrast & Readability */
+[data-theme="classic"] { --rf-emerald: #0F7566; --rf-gold-text: #8A6A2B; }
+.text-\[\#168B78\] { color: #0F7566; }
+html.dark .text-\[\#168B78\] { color: #5EEAD4; }
+.text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.45 !important; }
