@@ -1,0 +1,102 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install, check and build web app
+        run: |
+          npm install --no-audit --no-fund
+          npm run lint
+          npm test
+          npm audit --omit=dev --audit-level=high
+          curl -fsSL "https://www.islamcan.com/audio/adhan/azan2.mp3" -o public/audio/adhan_cairo.mp3 || true
+          curl -fsSL "https://www.islamcan.com/audio/adhan/azan1.mp3" -o public/audio/adhan_makkah.mp3 || true
+          curl -fsSL "https://www.islamcan.com/audio/adhan/azan5.mp3" -o public/audio/adhan_husary.mp3 || true
+          npm run build
+      - name: Firestore rules tests (emulator)
+        run: npm run test:rules
+      - name: Create Android project
+        if: github.event_name != 'pull_request'
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          IMG_CMD=$(command -v convert || command -v magick)
+          npx cap add android
+          echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
+          R=android/app/src/main/res
+          rm -rf $R/mipmap-anydpi-v26
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${pair%%:*}; s=${pair##*:}
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              $IMG_CMD public/icon-512.png -resize ${s}x${s} $R/mipmap-$d/$n.png
+            done
+          done
+          mkdir -p $R/raw
+          # every selectable prayer sound is shipped (Android plays the sound of the chosen channel)
+          for f in public/audio/adhan_*.mp3; do cp "$f" "$R/raw/$(basename "$f")"; done
+          if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
+          # Firebase config (needed for Google sign-in on Android)
+          if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
+          npx cap sync android
+      - name: Use stable debug key (so the SHA-1 for Google sign-in never changes)
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -f android-debug.keystore ]; then
+            mkdir -p ~/.android
+            cp android-debug.keystore ~/.android/debug.keystore
+            echo "=== SHA-1 of the debug key (add it in Firebase) ==="
+            keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA256"
+          else
+            echo "Using default Gradle debug keystore"
+            keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey 2>/dev/null | grep -E "SHA1|SHA256" || true
+          fi
+      - name: Build Debug APK
+        if: github.event_name != 'pull_request'
+        working-directory: android
+        run: |
+          ./gradlew assembleDebug
+          keytool -printcert -jarfile app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1|SHA256" || true
+          find app/build/generated/res -name "values.xml" -exec grep -q "google_app_id" {} +
+      - name: Build Signed Release APK (if Keystore secret is set)
+        if: github.event_name != 'pull_request'
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file=app/release.keystore \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASS"
+          else
+            echo "Skipping signed release: ANDROID_KEYSTORE_BASE64 secret not set."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: rafeeq-apk
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: ignore
