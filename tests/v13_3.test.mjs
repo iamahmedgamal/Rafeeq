@@ -131,7 +131,7 @@ test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.
   assert.ok(delPage.includes('rafeeqapp.eg@gmail.com') && privPage.includes('rafeeqapp.eg@gmail.com'))
 
   const app = fs.readFileSync('src/App.jsx', 'utf8')
-  for (const s of ['خزنة أوراقك', 'مدارس ولادك', 'مصري بره', 'نجدة وطوارئ', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية', 'limit(60)']) {
+  for (const s of ['خزنة أوراقك', 'مدارس ولادك', 'مصريين بالخارج والعملات', 'نجدة وطوارئ', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية', 'limit(60)']) {
     assert.ok(app.includes(s), `Missing in App.jsx: ${s}`)
   }
 
@@ -176,14 +176,14 @@ test('V1.1.0 Visual Identity 2.0, ConfirmModal, SWR sw.js, PNG og:image, Family 
 test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab, 27 Govs, Soft Delete, Family Chart, Transit BRT & Structured Radar', () => {
   assert.ok(fs.existsSync('public/instapay-logo.png'))
   const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')
-  assert.ok(w.includes('RECITER_URLS') && w.includes('h-dvh w-screen object-contain') && w.includes("['tasbih', 'المسبحة']") && w.includes('South Sinai'))
+  assert.ok(w.includes('RECITER_URLS') && w.includes('createPortal') && w.includes('object-contain') && w.includes("['tasbih', 'المسبحة']") && w.includes('South Sinai'))
   const st = fs.readFileSync('src/components/SectionTutorial.jsx', 'utf8')
   assert.equal(st.includes('بوصلة القبلة'), false)
   const cm = fs.readFileSync('src/components/Community.jsx', 'utf8')
   const ca = fs.readFileSync('api/community.js', 'utf8')
   assert.ok(cm.includes('commentOfficial') && ca.includes('deleted_by_user') && ca.includes('cOfficial'))
   const fm = fs.readFileSync('src/components/Family.jsx', 'utf8')
-  assert.ok(fm.includes("active?.role==='adult'") && fm.includes('منحنى تطور الوزن') && fm.includes('مدة كورس الدواء'))
+  assert.ok(fm.includes('isAdultMem(active)') && fm.includes('منحنى تطور الوزن') && fm.includes('مدة كورس الدواء'))
   const rd = fs.readFileSync('api/radar.js', 'utf8')
   assert.ok(rd.includes('CURATED_FAMILY_TIPS') && rd.includes('egyptschools.info/wp-json/wp/v2/school'))
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')

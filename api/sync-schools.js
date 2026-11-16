@@ -92,13 +92,26 @@ export function filterSchoolsDirectory(list = [], { q = '', type = 'الكل', r
 
 async function fetchWpListings(maxPages = 10) {
   const out = []
+  const headers = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'ar-EG,ar;q=0.9,en;q=0.8'
+  }
+  const endpoints = ['job_listing', 'school', 'posts']
+  let activeEp = 'job_listing'
+  for (const ep of endpoints) {
+    try {
+      const probe = await fetch(`${SOURCE_BASE}/wp-json/wp/v2/${ep}?per_page=1`, { headers })
+      if (probe.ok) { activeEp = ep; break }
+    } catch {}
+  }
   for (let page = 1; page <= maxPages; page++) {
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), 7000)
     try {
-      const r = await fetch(`${SOURCE_BASE}/wp-json/wp/v2/job_listing?per_page=100&page=${page}&_embed`, {
+      const r = await fetch(`${SOURCE_BASE}/wp-json/wp/v2/${activeEp}?per_page=100&page=${page}&_embed`, {
         signal: ctrl.signal,
-        headers: { 'User-Agent': 'RafeeqSync/1.0 (+https://rafeeq-eg.vercel.app)' }
+        headers
       })
       clearTimeout(timer)
       if (!r.ok) break

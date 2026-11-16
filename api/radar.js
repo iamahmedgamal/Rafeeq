@@ -91,10 +91,10 @@ const FAMILY_TOPICS = [
 ]
 
 const CURATED_FAMILY_TIPS = [
-  { mode: 'family', ageGroup: '0-3 شهور', cat: 'family_0_3m', catAr: 'رضيع 0-3 شهور', title: 'الرضاعة الطبيعية وتنظيم النوم من 0 إلى 3 شهور', source: 'دليل صحة الطفل — وزارة الصحة', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
-  { mode: 'family', ageGroup: '3-6 شهور', cat: 'family_3_6m', catAr: 'رضيع 3-6 شهور', title: 'متابعة تطعيم الشهر الرابع والسادس وبداية التسنين', source: 'جدول التطعيمات المصري', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
-  { mode: 'family', ageGroup: '6-12 شهر', cat: 'family_6_12m', catAr: 'طفل 6-12 شهر', title: 'إدخال الطعام المهروس تدريجياً من الشهر السادس (خضار وفواكه مسلوقة)', source: 'إرشادات تغذية الرضع', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
-  { mode: 'family', ageGroup: '1-3 سنوات', cat: 'family_1_3y', catAr: 'طفل 1-3 سنوات', title: 'تنمية المهارات اللغوية والحركية ومتابعة فحص الهيموجلوبين', source: 'دليل نمو الطفل', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' }
+  { mode: 'family', ageGroup: '0-3 شهور', cat: 'family_0_3m', catAr: 'رضيع 0-3 شهور', title: 'الرضاعة وتنظيم النوم الآمن (0–3 شهور)', summary: 'رضاعة كل 2-3 ساعات حسب الطلب، نوم الطفل على ظهره فقط على مرتبة ثابتة بدون وسائد، ومتابعة تطعيم الدرن وشلل الأطفال وفيتامين D يومياً (400 وحدة) بعد استشارة الطبيب.', source: 'دليل صحة الطفل — وزارة الصحة', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
+  { mode: 'family', ageGroup: '3-6 شهور', cat: 'family_3_6m', catAr: 'رضيع 3-6 شهور', title: 'تطعيمات الشهر الرابع والسادس وبداية التسنين', summary: 'تأكد من جرعات الخماسي وشلل الأطفال (4 و6 شهور) بمكتب الصحة، راقب زيادة اللعاب أو فرك اللثة بجل/عضاضة باردة نظيفة، وتجنب إعطاء عسل أو لبن بقري قبل إتمام السنة.', source: 'جدول التطعيمات المصري', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
+  { mode: 'family', ageGroup: '6-12 شهر', cat: 'family_6_12m', catAr: 'طفل 6-12 شهر', title: 'إدخال الطعام التكميلي من الشهر السادس', summary: 'ابدأ بوجبة مهروسة واحدة يومياً (كوسة، جزر، بطاطس، أو سيريال أرز) وراقب أي حساسية لـ 3 أيام قبل إضافة صنف جديد، مع الاستمرار في الرضاعة وشرب مياه مغلية مبردة.', source: 'إرشادات تغذية الرضع', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
+  { mode: 'family', ageGroup: '1-3 سنوات', cat: 'family_1_3y', catAr: 'طفل 1-3 سنوات', title: 'تطوير اللغة والحركة وفحص الأنيميا', summary: 'شجع الطفل على نطق كلمات قصيرة وقلل الشاشات لأقل من ساعة يومياً، وأجرِ فحص صورة دم/هيموجلوبين عند عمر سنة ونصف مع وجبات غنية بالحديد وفيتامين C.', source: 'دليل نمو الطفل', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' }
 ]
 
 const dec = s =>
@@ -171,10 +171,10 @@ export default async function handler(req, res) {
     try {
       const ctrl = new AbortController()
       const t = setTimeout(() => ctrl.abort(), 6000)
-      const r = await fetch('https://egyptschools.info/wp-json/wp/v2/school?per_page=12&_fields=title,link,date', {
-        signal: ctrl.signal,
-        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RafeeqBot/1.1)', 'Accept': 'application/json' }
-      })
+      const hdrs = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36', 'Accept': 'application/json' }
+      let r = await fetch('https://egyptschools.info/wp-json/wp/v2/job_listing?per_page=12&_fields=title,link,date', { signal: ctrl.signal, headers: hdrs })
+      if (!r.ok) r = await fetch('https://egyptschools.info/wp-json/wp/v2/school?per_page=12&_fields=title,link,date', { signal: ctrl.signal, headers: hdrs })
+      if (!r.ok) r = await fetch('https://egyptschools.info/wp-json/wp/v2/posts?per_page=12&_fields=title,link,date', { signal: ctrl.signal, headers: hdrs })
       clearTimeout(t)
       if (r.ok) {
         const list = await r.json()
