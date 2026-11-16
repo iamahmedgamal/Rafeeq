@@ -24,6 +24,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           IMG_CMD=$(command -v convert || command -v magick)
           npx cap add android
+          echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
           R=android/app/src/main/res
@@ -35,6 +36,7 @@ jobs:
             done
           done
           mkdir -p $R/raw
+          for f in public/audio/adhan_*.mp3; do cp "$f" "$R/raw/$(basename "$f")"; done
           if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
           npx cap sync android
