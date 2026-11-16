@@ -4,9 +4,9 @@ const KEY='rfq_notif_prefs'
 // Labels stay neutral until licensed recordings are added (see docs/AUDIO_ASSETS.md).
 // To ship real recordings: replace the files, keep the file names, and restore the reciter labels.
 export const MUEZZINS=[
-  {id:'cairo_abdulbasit',label:'نغمة تنبيه 1',url:'/audio/adhan_cairo.mp3',raw:'adhan_cairo'},
-  {id:'makkah',label:'نغمة تنبيه 2',url:'/audio/adhan_makkah.mp3',raw:'adhan_makkah'},
-  {id:'husary',label:'نغمة تنبيه 3',url:'/audio/adhan_husary.mp3',raw:'adhan_husary'}
+  {id:'cairo_abdulbasit',label:'نغمة هادئة (مقام حجاز)',url:'/audio/adhan_cairo.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]},
+  {id:'makkah',label:'نغمة الحرم (مقام صبا)',url:'/audio/adhan_makkah.mp3',raw:'adhan_makkah',notes:[523.25,587.33,622.25,587.33,523.25]},
+  {id:'husary',label:'نغمة مصرية (مقام راست)',url:'/audio/adhan_husary.mp3',raw:'adhan_husary',notes:[392,440,493.88,587.33,523.25]}
 ]
 
 // Android plays a channel's sound, so each selectable sound gets its own channel.
@@ -64,13 +64,30 @@ export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='full
   if(style==='silent')return {ok:false,reason:'silent'}
   const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
   try{
+    const Ctx=window.AudioContext||window.webkitAudioContext
+    if(Ctx){
+      const ctx=new Ctx()
+      const seq=style==='takbir'?(m.notes||[440,554,659]).slice(0,3):(m.notes||[440,466,587,554,440])
+      let t=ctx.currentTime
+      seq.forEach(freq=>{
+        const osc=ctx.createOscillator()
+        const gain=ctx.createGain()
+        osc.type='triangle'
+        osc.frequency.setValueAtTime(freq,t)
+        gain.gain.setValueAtTime(0.001,t)
+        gain.gain.linearRampToValueAtTime(0.12,t+0.06)
+        gain.gain.exponentialRampToValueAtTime(0.001,t+0.42)
+        osc.connect(gain);gain.connect(ctx.destination)
+        osc.start(t);osc.stop(t+0.45)
+        t+=0.42
+      })
+      previewTimer=setTimeout(()=>{try{ctx.close()}catch{};if(onEnded)onEnded()},seq.length*430+150)
+      return {ok:true}
+    }
     const audio=new Audio(m.url)
     previewAudio=audio
     audio.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
     await audio.play()
-    if(style==='takbir'){
-      previewTimer=setTimeout(()=>{stopAdhanPreview();if(onEnded)onEnded()},4500)
-    }
     return {ok:true}
   }catch(e){
     stopAdhanPreview()

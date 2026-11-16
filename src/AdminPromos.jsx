@@ -196,11 +196,43 @@ export default function AdminPromos() {
     }
   }
 
+  const revokeUserPro = async uid => {
+    if (!uid) return
+    try {
+      const tok = await auth.currentUser.getIdToken()
+      const r = await fetch('/api/promo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ action: 'admin_revoke_sub', uid })
+      })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok) throw new Error(j.error || 'تعذر سحب الاشتراك')
+      setMsg('تم إيقاف اشتراك Pro وسحب الصلاحية من المستخدم بنجاح ✓')
+      load()
+    } catch (err) {
+      setMsg(err.message || 'تعذر سحب الاشتراك')
+    }
+  }
+
   const toggleFlag = async (c, field) => {
     try {
       const next = !c[field]
       await updateDoc(doc(db, 'promoCodes', c.id), { [field]: next })
       await audit('promo_toggle', `${c.id}: ${field}=${next}`)
+      if (field === 'revoked' && next) {
+        const affectedUids = [...new Set(redemptions.filter(r => r.code === c.code && r.uid).map(r => r.uid))]
+        if (affectedUids.length) {
+          const tok = await auth.currentUser.getIdToken()
+          await Promise.all(affectedUids.map(uid =>
+            fetch('/api/promo', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+              body: JSON.stringify({ action: 'admin_revoke_sub', uid })
+            }).catch(() => {})
+          ))
+          setMsg(`تم إلغاء الكود وسحب Pro من ${affectedUids.length} مستخدم.`)
+        }
+      }
       load()
     } catch (e) {
       setMsg('فشل التعديل: ' + e.message)

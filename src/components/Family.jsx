@@ -52,7 +52,7 @@ function buildFamilyItems(members,meds,showNames){
 export default function Family({onOpenCommunity}){
   const {isPro}=useSubscription()
   const isAdultMem=m=>['شخصي','الزوجة','الزوج','أم','أب','بالغ'].includes(m?.relation)||m?.role==='adult'
-  const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا (ملفي الشخصي)',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
+  const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
   const [tab,setTab]=useState('vaccines')
   const [delMemberId,setDelMemberId]=useState(null)
@@ -165,7 +165,7 @@ export default function Family({onOpenCommunity}){
       </div>
       <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
       {remOn&&<div className="space-y-2">
-        <p className="font-bold">تذكيرات مجدولة: {remCount}{dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
+        <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
         <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب تذكير بعد 10 ثواني</button>
       </div>}
@@ -281,11 +281,20 @@ export default function Family({onOpenCommunity}){
 
     {/* 3. Growth */}
     {tab==='growth'&&<div className="space-y-4">
-      {mGrowth.length>=2&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
-        <p className="mb-2 text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">منحنى تطور الوزن ({active?.name})</p>
-        <svg viewBox="0 0 280 80" className="h-24 w-full overflow-visible">
-          {(()=>{const pts=mGrowth.slice().reverse().slice(-8);const maxW=Math.max(1,...pts.map(p=>p.w||0));const coords=pts.map((p,i)=>`${15+(i*(250/Math.max(1,pts.length-1)))},${68-((p.w||0)/maxW)*52}`).join(' ');return <><polyline fill="none" stroke="#0F7566" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={coords}/>{pts.map((p,i)=>{const cx=15+(i*(250/Math.max(1,pts.length-1)));const cy=68-((p.w||0)/maxW)*52;return <g key={p.id}><circle cx={cx} cy={cy} r="4" fill="#F4B942"/><text x={cx} y={cy-7} textAnchor="middle" fontSize="9" fill="#0F7566" fontWeight="bold">{p.w}ك</text></g>})}</>})()}
-        </svg>
+      {mGrowth.length>=1&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">منحنى تطور الوزن ({active?.name})</p>
+          <span className="text-[10px] font-bold text-[#168B78] rf-num">{mGrowth[0]?.w?`${mGrowth[0].w} كجم (${Math.round(mGrowth[0].w*1000)} جم)`:''}</span>
+        </div>
+        {mGrowth.length>=2?<svg viewBox="0 0 300 105" className="h-28 w-full overflow-visible">
+          {(()=>{const pts=mGrowth.slice().reverse().slice(-8);const vals=pts.map(p=>Number(p.w)||0);const minW=Math.max(0,Math.min(...vals)*0.85);const maxW=Math.max(minW+0.5,...vals.map(v=>v*1.08));const span=Math.max(0.5,maxW-minW);const coords=pts.map((p,i)=>`${20+(i*(260/Math.max(1,pts.length-1)))},${78-(((Number(p.w)||0)-minW)/span)*56}`).join(' ');return <>
+            <line x1="15" y1="22" x2="285" y2="22" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1"/>
+            <line x1="15" y1="50" x2="285" y2="50" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1"/>
+            <line x1="15" y1="78" x2="285" y2="78" stroke="#CBD5E1" strokeWidth="1"/>
+            <polyline fill="none" stroke="#168B78" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={coords}/>
+            {pts.map((p,i)=>{const cx=20+(i*(260/Math.max(1,pts.length-1)));const cy=78-(((Number(p.w)||0)-minW)/span)*56;const wNum=Number(p.w)||0;const wLbl=wNum<2?`${Math.round(wNum*1000)}جم`:`${wNum}ك`;return <g key={p.id}><circle cx={cx} cy={cy} r="4.5" fill="#F4B942" stroke="#123F46" strokeWidth="1.2"/><text x={cx} y={cy-8} textAnchor="middle" fontSize="9" fill="#168B78" fontWeight="bold">{wLbl}</text><text x={cx} y="94" textAnchor="middle" fontSize="8" fill="#94A3B8">{String(p.date||'').slice(5)}</text></g>})}
+          </>})()}
+        </svg>:<p className="text-[11px] text-slate-500">أضف قياساً ثانياً لعرض منحنى التطور البياني.</p>}
       </div>}
       <div className="rounded-2xl bg-white p-3 text-xs dark:bg-[#111C21]">
         النطاق الاسترشادي لعمر الطفل (WHO): الوزن <strong>{whoRef.w[0]} - {whoRef.w[1]} كجم</strong> · الطول <strong>{whoRef.h[0]} - {whoRef.h[1]} سم</strong>

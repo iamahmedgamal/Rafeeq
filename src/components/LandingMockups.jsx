@@ -19,7 +19,7 @@ export default function LandingMockups({ isEn = false }) {
           {isEn ? 'Interactive App Screens' : 'معاينة حية لشاشات التطبيق'}
         </h2>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          {isEn ? 'Switch between screens to preview the real v1.1.0 experience' : 'بدّل بين الشاشات لتجربة تصميم رفيق v1.1.0 من الداخل'}
+          {isEn ? 'Switch between screens to preview the real v1.3.0 experience' : 'بدّل بين الشاشات لتجربة تصميم رفيق v1.3.0 من الداخل'}
         </p>
       </div>
 

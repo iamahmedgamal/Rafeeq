@@ -17,6 +17,8 @@ import AdminCommunity from './AdminCommunity'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
+import {AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
+import AvatarSvg from './components/AvatarSvg'
 import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen} from 'lucide-react'
 
 export const PERMS={
@@ -94,7 +96,7 @@ export default function Admin(){
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
       let tokensCount=0
       let users=[],events=[],redemptions=[],payReqs=[],cProfs=[]
-      try{users=(await getDocs(query(col('users'),limit(100)))).docs.map(x=>x.data())}catch{}
+      try{users=(await getDocs(query(col('users'),limit(500)))).docs.map(x=>x.data())}catch{}
       try{events=(await getDocs(query(col('events'),orderBy('ts','desc'),limit(200)))).docs.map(x=>x.data())}catch{}
       try{redemptions=(await getDocs(query(col('promoRedemptions'),limit(100)))).docs.map(x=>x.data())}catch{}
       try{payReqs=(await getDocs(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}))}catch{}
@@ -231,10 +233,13 @@ export default function Admin(){
   const totalEgp=approvedPays.filter(x=>x.currency==='EGP').reduce((s,x)=>s+(Number(x.amount)||0),0)
   const totalUsd=approvedPays.filter(x=>x.currency==='USD').reduce((s,x)=>s+(Number(x.amount)||0),0)
   const dbNeedle=dbQ.trim().toLowerCase()
-  const dbMatches=dbNeedle?(d.users||[]).filter(u=>{
+  const mergedUsersMap={}
+  ;(d.users||[]).forEach(u=>{if(u?.uid)mergedUsersMap[u.uid]=u})
+  ;(d.cProfs||[]).forEach(cp=>{if(cp?.uid&&!mergedUsersMap[cp.uid])mergedUsersMap[cp.uid]={uid:cp.uid,name:cp.displayName||'',email:cp.email||''}})
+  const dbMatches=dbNeedle?Object.values(mergedUsersMap).filter(u=>{
     const cp=(d.cProfs||[]).find(c=>c.uid===u.uid)
     return [u.name,u.email,u.uid,u.device,cp?.username,cp?.displayName].some(v=>String(v||'').toLowerCase().includes(dbNeedle))
-  }).slice(0,12):[]
+  }).slice(0,15):[]
 
   return shell(<div>
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -271,6 +276,13 @@ export default function Admin(){
       </aside>
 
       <main className="min-w-0 space-y-4">
+        {(openCount>0||pendingPays>0)&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#F4B942]/50 bg-[#F4B942]/15 px-4 py-2.5 text-xs font-bold text-[#123F46] dark:text-[#F4B942]">
+          <span>تنبيهات تحتاج مراجعتك الآن: {openCount>0?`تذاكر مفتوحة (${openCount}) `:''}{pendingPays>0?`· طلبات دفع معلّقة (${pendingPays})`:''}</span>
+          <div className="flex gap-1.5">
+            {openCount>0&&<button type="button" onClick={()=>setTab('tickets')} className="rounded-xl bg-[#123F46] px-2.5 py-1 text-[11px] text-white">فتح التذاكر</button>}
+            {pendingPays>0&&<button type="button" onClick={()=>setTab('promos')} className="rounded-xl bg-[#168B78] px-2.5 py-1 text-[11px] text-white">مراجعة الدفع</button>}
+          </div>
+        </div>}
         {msg&&<p className="rounded-xl border border-softgray bg-white px-3 py-2 text-sm font-semibold shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21] dark:text-[#E9EEE9]">{msg}</p>}
 
         {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
@@ -286,25 +298,35 @@ export default function Admin(){
           <div className="rounded-xl bg-cream p-2 dark:bg-[#0B1215]"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-[#0B1215]" dir="ltr">{user360.u.device}</p>}
-        {u360Edit&&<div className="space-y-2 rounded-2xl border border-softgray p-3 dark:border-[#1E4D54]">
-          <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">تخصيص الحساب (الاسم، اللقب، اليوزرنيم، الأفاتار، البادجات)</p>
+        {u360Edit&&<div className="space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-[#1E4D54]">
+          <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">تخصيص الحساب (اختيار مرئي مباشر)</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <input className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder="الاسم الظاهر"/>
-            <input className={inp} dir="ltr" value={u360Edit.username} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="@username"/>
-            <input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="لقب مخصص (مثال: مؤسس، خبير)"/>
-            <input className={inp} dir="ltr" value={u360Edit.avatarId} onChange={e=>setU360Edit({...u360Edit,avatarId:e.target.value})} placeholder="معرّف الأفاتار (مثال: av_1)"/>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">الاسم الظاهر</label><input className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder="الاسم الظاهر"/></div>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">اسم المستخدم (@username)</label><input className={inp} dir="ltr" value={u360Edit.username} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="username"/></div>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">لقب مخصص (Tag)</label><input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="مثال: مؤسس، خبير معتمد"/></div>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">إطار الصورة</label><select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>{AVATAR_FRAMES.map(fr=><option key={fr.id} value={fr.id}>{fr.label}</option>)}</select></div>
           </div>
-          <input className={inp} value={u360Edit.badges} onChange={e=>setU360Edit({...u360Edit,badges:e.target.value})} placeholder="بادجات إضافية مفصولة بفاصلة (مثال: pioneer, helper)"/>
+          <div>
+            <label className="mb-1 block text-[10px] font-bold text-slate-500">اختر الأفاتار (يشمل VIP):</label>
+            <div className="grid max-h-36 grid-cols-6 gap-1.5 overflow-y-auto rounded-xl bg-[#F7F8F4] p-2 dark:bg-[#0B1215]">
+              {AVATARS.map(av=><button type="button" key={av.id} title={av.label} onClick={()=>setU360Edit({...u360Edit,avatarId:av.id})} className={'flex flex-col items-center rounded-xl p-1 transition '+(u360Edit.avatarId===av.id?'ring-2 ring-[#168B78] bg-white dark:bg-[#111C21]':'opacity-80 hover:opacity-100')}>
+                <AvatarSvg avatarId={av.id} frameId={u360Edit.frameId||'default'} isPro={av.proOnly} size="sm"/>
+              </button>)}
+            </div>
+          </div>
+          <div>
+            <label className="mb-1 block text-[10px] font-bold text-slate-500">البادجات الممنوحة:</label>
+            <div className="flex flex-wrap gap-1.5">
+              {Object.values(BADGE_DEFS).map(b=>{
+                const curList=u360Edit.badges.split(',').map(x=>x.trim()).filter(Boolean)
+                const has=curList.includes(b.id)
+                return <button type="button" key={b.id} onClick={()=>{const next=has?curList.filter(x=>x!==b.id):[...curList,b.id];setU360Edit({...u360Edit,badges:next.join(', ')})}} className={'rounded-full px-2.5 py-1 text-[10px] font-bold transition '+(has?'ring-2 ring-[#168B78] '+b.color:'bg-[#F7F8F4] text-slate-500 dark:bg-[#0B1215]')}>{has?'✓ ':''}{b.label}</button>
+              })}
+            </div>
+          </div>
           <div className="grid grid-cols-2 gap-2">
-            <select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>
-              <option value="default">إطار: كلاسيكي</option>
-              <option value="emerald">إطار: زمردي</option>
-              <option value="achievement">إطار: الإنجاز</option>
-              <option value="gold">إطار: ذهبي Pro</option>
-              <option value="flame">إطار: متوهج Pro</option>
-              <option value="vip_royal">إطار: VIP ملكي</option>
-            </select>
-            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/promo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_extend',uid:user360.u.uid,days:30})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التفعيل');setMsg('تم منح اشتراك Pro 30 يوم للمستخدم ✓');await loadStatic()})} className={btn+' bg-[#123F46] text-[#F4B942]'}>منح Pro 30 يوم ★</button>
+            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/promo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_extend',uid:user360.u.uid,addDays:30})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التفعيل');setMsg('تم منح اشتراك Pro 30 يوم للمستخدم ✓');await loadStatic()})} className={btn+' bg-[#123F46] text-[#F4B942]'}>منح Pro 30 يوم ★</button>
+            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/promo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_revoke_sub',uid:user360.u.uid})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر الإلغاء');setMsg('تم سحب اشتراك Pro من المستخدم ✓');await loadStatic()})} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
           </div>
           <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:u360Edit.customTag||null,avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?{...x,cp:j.profile}:null);setMsg('تم تحديث بيانات المستخدم بنجاح ✓');await loadStatic()})} className={btn+' w-full bg-[#168B78] text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
@@ -351,6 +373,7 @@ export default function Admin(){
               <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{totalEgp} ج</p><p className="text-xs font-bold">مبيعات إنستا باي</p><p className="text-[10px] text-slate-500 dark:text-slate-400">طلبات معلّقة: {pendingPays}</p></div>
               <div className={card}><p className="text-2xl font-extrabold text-[#168B78]" dir="ltr">${totalUsd}</p><p className="text-xs font-bold">مبيعات PayPal</p><p className="text-[10px] text-slate-500 dark:text-slate-400">عمليات مقبولة: {approvedPays.length}</p></div>
               <div className={card}><p className="text-2xl font-extrabold text-amber-600 dark:text-[#F4B942]">{openCount}</p><p className="text-xs font-bold">تذاكر مفتوحة</p><p className="text-[10px] text-slate-500 dark:text-slate-400">خدمات: {d.services.length}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-rose-600 dark:text-rose-400">{pendingPays}</p><p className="text-xs font-bold">طلبات دفع معلّقة</p><p className="text-[10px] text-slate-500 dark:text-slate-400">إجمالي الطلبات: {(d.payReqs||[]).length}</p></div>
             </div>
 
             <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions} lang={lang}/>

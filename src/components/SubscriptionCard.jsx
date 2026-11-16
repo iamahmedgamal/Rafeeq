@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
-import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
+import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy } from 'lucide-react'
 import { auth, db } from '../firebase'
+import { INSTAPAY, PAYPAL } from '../config'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
 
@@ -36,6 +37,7 @@ export default function SubscriptionCard() {
   const [selPlan, setSelPlan] = useState('monthly')
   const [selMethod, setSelMethod] = useState('instapay')
   const [proofBusy, setProofBusy] = useState(false)
+  const [lastProofText, setLastProofText] = useState('')
 
   useEffect(() => {
     getDoc(doc(db, 'settings', 'pricing')).then(s => {
@@ -65,11 +67,20 @@ export default function SubscriptionCard() {
       ? { label: '3 شهور', days: 90, egp: pricing.quarterlyEgp, usd: pricing.quarterlyUsd }
       : { label: 'شهري', days: 30, egp: pricing.monthlyEgp, usd: pricing.monthlyUsd }
 
+  const resolveInstaUrl = () => {
+    const raw = String(pricing.instapayHandle || '').trim()
+    if (!raw || raw === 'instapay.me/rafeeq') return INSTAPAY
+    return raw.startsWith('http') ? raw : `https://${raw}`
+  }
+
+  const resolvePaypalUrl = () => {
+    const raw = String(pricing.paypalUrl || '').trim()
+    return raw || PAYPAL
+  }
+
   const openPaymentLink = () => {
-    const url = selMethod === 'paypal'
-      ? pricing.paypalUrl
-      : (pricing.instapayHandle?.startsWith('http') ? pricing.instapayHandle : `https://${pricing.instapayHandle}`)
-    if (url) window.open(url, '_blank', 'noreferrer')
+    const url = selMethod === 'paypal' ? resolvePaypalUrl() : resolveInstaUrl()
+    if (url) window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   const sendEmailProof = async () => {
@@ -97,9 +108,11 @@ export default function SubscriptionCard() {
         displayName: prof.displayName || u.displayName || '',
         username: prof.username || '',
         plan: planDetails.label,
+        planLabel: planDetails.label,
         days: planDetails.days,
         method: methodLabel,
-        amount,
+        amount: selMethod === 'paypal' ? planDetails.usd : planDetails.egp,
+        currency: selMethod === 'paypal' ? 'USD' : 'EGP',
         device: navigator.userAgent.slice(0, 140),
         status: 'pending',
         delivered: false,
@@ -121,12 +134,22 @@ export default function SubscriptionCard() {
         `اليوزرنيم: ${prof.username ? '@' + prof.username : 'غير محدد'}`,
         `الباقة المختارة: ${planDetails.label} (${planDetails.days} يوم)`,
         `وسيلة الدفع والمبلغ: ${methodLabel} — ${amount}`,
-        `الجهاز: ${navigator.userAgent}`,
         `التوقيت: ${new Date().toLocaleString('ar-EG')}`
       ].join('\n')
 
-      window.location.href = `mailto:${recipients}?subject=${subject}&body=${encodeURIComponent(bodyText)}`
-      setMsg({ type: 'ok', text: `تم تسجيل طلبك (${requestId}) وفتح الإيميل — أرفق صورة الإيصال واضغط إرسال.` })
+      setLastProofText(`إلى: ${recipients}\nالموضوع: [Rafeeq Pro ${requestId}] إثبات دفع ${planDetails.label}\n\n${bodyText}`)
+      try { await navigator.clipboard?.writeText(bodyText) } catch {}
+
+      const mailUrl = `mailto:${recipients}?subject=${subject}&body=${encodeURIComponent(bodyText)}`
+      const a = document.createElement('a')
+      a.href = mailUrl
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+
+      setMsg({ type: 'ok', text: `تم تسجيل الطلب (${requestId}) ونسخ التفاصيل. لو تطبيق الإيميل لم يفتح تلقائياً، ابعت الإيصال إلى ${recipients}.` })
     } catch (err) {
       setMsg({ type: 'err', text: err.message || 'تعذر تسجيل الطلب' })
     } finally {
@@ -151,17 +174,18 @@ export default function SubscriptionCard() {
               <p className="text-xs font-bold text-slate-500">جاري التحقق من الباقة...</p>
             ) : isPro ? (
               <p className="truncate text-xs font-extrabold text-[#123F46] dark:text-white">
-                {packageName || 'رفيق برو'} مفعّل ✓ <span className="font-normal text-slate-500 dark:text-slate-400">· حتى {fmtDate(expiresAt)}</span>
+                {packageName || 'رفيق برو'} ✓ <span className="font-normal text-slate-500 dark:text-slate-400">· حتى {fmtDate(expiresAt)}</span>
               </p>
             ) : (
-              <p className="truncate text-xs font-extrabold text-[#123F46] dark:text-white">
-                {tier === 'expired' ? 'انتهت باقة برو' : 'الباقة الأساسية'} <span className="font-semibold text-[#168B78]">· ترقية لرفيق برو</span>
+              <p className="text-xs font-extrabold text-[#123F46] dark:text-white leading-snug">
+                {tier === 'expired' ? 'انتهت باقة برو' : 'الباقة الأساسية'}
+                <span className="mr-1.5 font-semibold text-[#168B78]">· ترقية لرفيق برو</span>
               </p>
             )}
           </div>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F7F8F4] px-3 py-1 text-[11px] font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-[#BDE5D9]">
-          {isPro ? 'التفاصيل' : 'ترقية / كود'}
+          {isPro ? 'التفاصيل' : 'ترقية'}
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </span>
       </button>
@@ -171,27 +195,14 @@ export default function SubscriptionCard() {
         <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-[#1E4D54]">
           <div className="rounded-2xl bg-[#F7F8F4] p-3 text-[11px] leading-6 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300">
             <p className="font-bold text-[#123F46] dark:text-white">مزايا رفيق Pro (تكفي الأسرة كلها):</p>
-            <p>• 5 ثيمات ألوان + 8 أفاتارات متحركة + إطار ذهبي واسم متوهج.</p>
+            <p>• 6 ثيمات ألوان + 8 أفاتارات متحركة + إطار ذهبي واسم متوهج.</p>
             <p>• شارة «رفيق برو» + تعديل منشوراتك + الأسرة المشتركة + خزنة مفتوحة.</p>
             {viaFamily && <p className="mt-1 font-bold text-[#168B78]">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 
           {!isPro && pricing.showPlans && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-[#F7F8F4] p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]">
-              <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-                {[
-                  ['monthly', 'شهري', pricing.monthlyEgp, pricing.monthlyUsd],
-                  ['quarterly', '3 شهور', pricing.quarterlyEgp, pricing.quarterlyUsd],
-                  ['yearly', 'سنوي', pricing.yearlyEgp, pricing.yearlyUsd]
-                ].map(([k, l, egp, usd]) => (
-                  <button type="button" key={k} onClick={() => setSelPlan(k)} className={'rounded-xl p-2 transition ' + (selPlan === k ? 'border-2 border-[#168B78] bg-white shadow-sm dark:bg-[#111C21]' : 'bg-white/60 dark:bg-[#111C21]/60')}>
-                    <p className="text-slate-500">{l}</p>
-                    <p className="font-extrabold text-[#168B78] tabular-nums">{egp} ج</p>
-                    <p className="text-[10px] text-slate-400 tabular-nums" dir="ltr">${usd}</p>
-                  </button>
-                ))}
-              </div>
-
+              {/* Payment method selector FIRST so currency below matches immediately */}
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <button type="button" onClick={() => setSelMethod('instapay')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-[#168B78] bg-white dark:bg-[#111C21]' : 'border-transparent bg-white/60 dark:bg-[#111C21]/60')}>
                   <InstaPayLogo className="h-5 w-5 shrink-0" />
@@ -203,6 +214,22 @@ export default function SubscriptionCard() {
                 </button>
               </div>
 
+              {/* Plan cards showing ONLY the selected method's currency */}
+              <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                {[
+                  ['monthly', 'شهري', pricing.monthlyEgp, pricing.monthlyUsd],
+                  ['quarterly', '3 شهور', pricing.quarterlyEgp, pricing.quarterlyUsd],
+                  ['yearly', 'سنوي', pricing.yearlyEgp, pricing.yearlyUsd]
+                ].map(([k, l, egp, usd]) => (
+                  <button type="button" key={k} onClick={() => setSelPlan(k)} className={'rounded-xl p-2.5 transition ' + (selPlan === k ? 'border-2 border-[#168B78] bg-white shadow-sm dark:bg-[#111C21]' : 'bg-white/60 dark:bg-[#111C21]/60')}>
+                    <p className="text-slate-500">{l}</p>
+                    {selMethod === 'paypal'
+                      ? <p className="mt-0.5 text-sm font-extrabold text-[#168B78] tabular-nums" dir="ltr">${usd}</p>
+                      : <p className="mt-0.5 text-sm font-extrabold text-[#168B78] tabular-nums">{egp} ج</p>}
+                  </button>
+                ))}
+              </div>
+
               <button type="button" onClick={openPaymentLink} className="rf-grad-btn flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold">
                 <ExternalLink size={14} />
                 ادفع الآن ({selMethod === 'paypal' ? `$${planDetails.usd} عبر PayPal` : `${planDetails.egp} ج عبر InstaPay`})
@@ -211,8 +238,13 @@ export default function SubscriptionCard() {
               <div className="space-y-1.5 rounded-xl border border-[#168B78]/30 bg-white p-2.5 dark:bg-[#111C21]">
                 <p className="text-[11px] font-bold text-[#123F46] dark:text-white">بعد التحويل، ابعتلنا الإثبات لتفعيل حسابك:</p>
                 <button type="button" onClick={sendEmailProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#123F46] py-2 text-xs font-bold text-[#F4B942]">
-                  <Mail size={14} />{proofBusy ? 'جاري تجهيز الإيميل...' : 'إرسال إثبات الدفع بالإيميل'}
+                  <Mail size={14} />{proofBusy ? 'جاري تسجيل الطلب...' : 'إرسال إثبات الدفع بالإيميل'}
                 </button>
+                {lastProofText && (
+                  <button type="button" onClick={() => { navigator.clipboard?.writeText(lastProofText); setMsg({ type: 'ok', text: 'تم نسخ بيانات الإثبات للحافظة ✓' }) }} className="flex w-full items-center justify-center gap-1 rounded-xl bg-[#F7F8F4] py-1.5 text-[11px] font-bold text-[#168B78] dark:bg-[#0B1215]">
+                    <Copy size={12} /> نسخ بيانات الإثبات لإرسالها يدوياً
+                  </button>
+                )}
               </div>
               {pricing.note && <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">{pricing.note}</p>}
             </div>

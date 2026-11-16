@@ -35,3 +35,4 @@ function playTone(freqs = [523, 659], duration = 0.08) {
 export const playPostSound = () => playTone([523.25, 659.25, 783.99], 0.08)
 export const playReplySound = () => playTone([587.33, 783.99], 0.07)
 export const playLikeSound = () => playTone([659.25], 0.06)
+export const playNotificationChime = () => playTone([523.25, 659.25, 1046.5], 0.11)

@@ -162,8 +162,26 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     } catch {}
   }
 
-  const openUserModal = async (uid, fallbackName = '', fallbackAvatar = 'av_1', fallbackIsPro = false) => {
-    if (!uid || !user?.email) return
+  const openUserModal = async (uid, fallbackName = '', fallbackAvatar = 'av_1', fallbackIsPro = false, isOfficial = false) => {
+    if ((!uid && !isOfficial) || !user?.email) return
+    if (isOfficial || fallbackAvatar === 'rafeeq_official') {
+      setProfileModal({
+        loading: false,
+        uid: 'rafeeq_official',
+        displayName: 'رفيق',
+        username: 'rafeeq',
+        avatarId: 'rafeeq_official',
+        isOfficial: true,
+        isPro: true,
+        points: 1000,
+        badges: ['vip_founder', 'pro_supporter'],
+        postsCount: posts.filter(x => x.isOfficialRafeeq).length,
+        commentsCount: 0,
+        bestAnswersCount: 0,
+        posts: posts.filter(x => x.isOfficialRafeeq).slice(0, 5)
+      })
+      return
+    }
     setProfileModal({ loading: true, uid, displayName: fallbackName, avatarId: fallbackAvatar, isPro: fallbackIsPro, posts: [] })
     try {
       const [pSnap, uPostsSnap] = await Promise.all([
@@ -171,7 +189,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         getDocs(query(collection(db, 'communityPosts'), where('uid', '==', uid), limit(10)))
       ])
       const prof = pSnap.exists() ? pSnap.data() : { uid, displayName: fallbackName, avatarId: fallbackAvatar, isPro: fallbackIsPro, points: 0, badges: [] }
-      const userPosts = uPostsSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => x.status === 'active').slice(0, 5)
+      const userPosts = uPostsSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => x.status === 'active' && !x.isOfficialRafeeq).slice(0, 5)
       setProfileModal({ loading: false, ...prof, posts: userPosts })
     } catch {
       setProfileModal(m => m ? { ...m, loading: false } : null)
@@ -525,7 +543,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             return (
               <div key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5 ' + (p.pinned ? 'border-[#F4B942]' : 'border-softgray dark:border-[#1E4D54]')}>
                 <div className="flex items-start justify-between gap-2">
-                  <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro)} className="flex items-center gap-2.5 text-right">
+                  <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex items-center gap-2.5 text-right">
                     <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                     <div>
                       <div className="flex flex-wrap items-center gap-1">
@@ -586,8 +604,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   <button onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === -1 ? 'bg-red-600 text-white' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>
                     <ThumbsDown size={13} />{p.dislikesCount || 0}
                   </button>
-                  <button onClick={() => toggleComments(p.id)} className="inline-flex items-center gap-1 rounded-xl bg-[#F7F8F4] px-3 py-1.5 font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-white">
-                    <MessageSquare size={13} />التعليقات ({p.commentsCount || 0})
+                  <button onClick={() => toggleComments(p.id)} className="inline-flex items-center gap-1.5 rounded-xl bg-[#F7F8F4] px-3 py-1.5 font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-white">
+                    <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? `عرض التعليقات (${p.commentsCount})` : 'اكتب أول تعليق'}
                   </button>
                   {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-[10px] font-bold text-[#168B78]"><Award size={12} />محلولة ✓</span>}
                 </div>
@@ -604,7 +622,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <div key={c.id} className="space-y-1.5">
                           <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-[11px] space-y-1 ' + (isBest ? 'border-[#168B78] bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
                             <div className="flex items-center justify-between gap-2">
-                              <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro)} className="flex items-center gap-1.5 text-right">
+                              <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
                                 <AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {c.isOfficialRafeeq && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
@@ -654,7 +672,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                             return (
                               <div key={rc.id} className="mr-7 rounded-2xl border-r-2 border-amber-400/60 bg-white/80 p-2 text-[10px] shadow-sm dark:bg-[#0D2A2F] space-y-1">
                                 <div className="flex items-center justify-between gap-2">
-                                  <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro)} className="flex items-center gap-1.5 text-right">
+                                  <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro, rc.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
                                     <AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
                                     <span className={'font-bold hover:underline ' + (rc.authorIsPro && rc.authorNameColor ? 'rf-glow-name' : '')} style={rc.authorIsPro && rc.authorNameColor ? { color: rc.authorNameColor } : undefined}>{rc.authorName}</span>
                                     {rc.isOfficialRafeeq && <BadgeCheck size={12} className="fill-sky-500 text-white" />}
@@ -722,7 +740,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-[#111C21] space-y-3" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-3">
-                <AvatarSvg avatarId={profileModal.avatarId} frameId={profileModal.frameId} isPro={profileModal.isPro} size="lg" />
+                <AvatarSvg avatarId={profileModal.avatarId} frameId={profileModal.frameId} isOfficial={profileModal.isOfficial} isPro={profileModal.isPro} size="lg" />
                 <div>
                   <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
                     <span className={profileModal.isPro && profileModal.nameColor ? 'rf-glow-name' : ''} style={profileModal.isPro && profileModal.nameColor ? { color: profileModal.nameColor } : undefined}>{profileModal.displayName || 'مستخدم رفيق'}</span>

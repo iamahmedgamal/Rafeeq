@@ -14,8 +14,8 @@ export const POST_TAGS = [
 export const APP_THEMES = [
   { id: 'classic', label: 'رفيق الكلاسيكي', preview: 'linear-gradient(135deg, #123F46, #168B78)', proOnly: false },
   { id: 'royal_gold', label: 'ذهبي ملكي', preview: 'linear-gradient(135deg, #123F46, #B45309, #F4B942)', proOnly: true },
-  { id: 'emerald_night', label: 'زمردي مشرق', preview: 'linear-gradient(135deg, #064E3B, #10B981)', proOnly: true },
-  { id: 'midnight_indigo', label: 'نيلي عصري', preview: 'linear-gradient(135deg, #1E3A8A, #0284C7)', proOnly: true },
+  { id: 'emerald_night', label: 'زمردي مشرق', preview: 'linear-gradient(135deg, #064E3B, #10B981)', proOnly: false },
+  { id: 'midnight_indigo', label: 'نيلي عصري', preview: 'linear-gradient(135deg, #1E3A8A, #0284C7)', proOnly: false },
   { id: 'burgundy_velvet', label: 'عنابي فاخر', preview: 'linear-gradient(135deg, #4C0519, #E11D48)', proOnly: true },
   { id: 'royal_violet', label: 'بنفسجي ملكي', preview: 'linear-gradient(135deg, #3B0764, #7C3AED)', proOnly: true }
 ]

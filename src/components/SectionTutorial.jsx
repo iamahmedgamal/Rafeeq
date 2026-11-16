@@ -120,43 +120,43 @@ export default function SectionTutorial({ tab }) {
     setOpen(false)
   }
 
-  if (!open) {
-    return (
-      <div className="mb-2 flex justify-end">
-        <button
-          onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-1 rounded-full border border-softgray bg-white px-2.5 py-1 text-[11px] font-bold text-[#168B78] shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21] dark:text-[#BDE5D9]"
-        >
-          <HelpCircle size={12} />شرح القسم
-        </button>
-      </div>
-    )
-  }
-
   return (
-    <div className="mb-3 rounded-3xl border border-[#168B78]/40 bg-[#E5F2EE]/70 p-4 text-right shadow-sm dark:border-[#168B78]/40 dark:bg-[#111C21]">
-      <div className="mb-2 flex items-start justify-between gap-2">
-        <div>
-          <p className="text-[10px] font-extrabold text-[#168B78] dark:text-[#BDE5D9]">دليل سريع — {data.title}</p>
-          <h3 className="text-sm font-bold text-[#123F46] dark:text-white">{data.subtitle}</h3>
+    <div className="mb-2">
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3 py-1 text-[11px] font-bold text-[#168B78] shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21] dark:text-[#BDE5D9]"
+        >
+          <HelpCircle size={13} /> شرح القسم
+        </button>
+      </div>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1215]/60 p-4 backdrop-blur-sm" onClick={dismiss}>
+          <div className="rf-sheet-up w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-5 shadow-2xl dark:border-[#1E4D54] dark:bg-[#111C21]" onClick={e => e.stopPropagation()}>
+            <div className="mb-3 flex items-start justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-extrabold text-[#168B78]">دليل سريع · {data.title}</p>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{data.subtitle}</p>
+              </div>
+              <button type="button" onClick={dismiss} className="rounded-full bg-[#F7F8F4] p-1.5 text-slate-500 dark:bg-[#0B1215]" aria-label="إغلاق">
+                <X size={14} />
+              </button>
+            </div>
+            <ul className="space-y-2 text-xs leading-6 text-slate-700 dark:text-slate-200">
+              {data.steps.map((s, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#168B78] text-[10px] font-bold text-white">{idx + 1}</span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={dismiss} className="mt-4 w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-extrabold text-white">
+              فهمت، يلا نبدأ
+            </button>
+          </div>
         </div>
-        <button onClick={dismiss} aria-label="إغلاق الشرح" className="rounded-lg p-1 text-slate-500 hover:bg-white/60 dark:text-slate-300">
-          <X size={15} />
-        </button>
-      </div>
-      <ul className="space-y-1 text-xs leading-6 text-slate-700 dark:text-slate-200">
-        {data.steps.map((st, i) => (
-          <li key={i} className="flex items-start gap-1.5">
-            <span className="mt-1 inline-block h-4 w-4 shrink-0 rounded-full bg-[#168B78] text-center text-[10px] font-bold leading-4 text-white">{i + 1}</span>
-            <span>{st}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 flex justify-end">
-        <button onClick={dismiss} className="rounded-xl bg-[#123F46] px-4 py-1.5 text-xs font-bold text-white dark:bg-[#168B78]">
-          فهمت، يلا نكمل
-        </button>
-      </div>
+      )}
     </div>
   )
 }

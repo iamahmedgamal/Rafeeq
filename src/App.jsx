@@ -28,7 +28,7 @@ import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate} from './u
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
-import {playReplySound} from './utils/soundFx'
+import {playNotificationChime,playReplySound} from './utils/soundFx'
 import {ensurePermission,isNative} from './utils/reminders'
 import {getCurrentCoords} from './utils/location'
 import ErrorBoundary from './components/ui/ErrorBoundary'
@@ -451,8 +451,13 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
 
   return <div className="space-y-3">
     <div className={cardCls+' space-y-2.5'}>
-      <div className="flex gap-2"><input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700" placeholder="دور على المصلحة أو نوع الطلب..." value={q} onChange={e=>setQ(e.target.value)}/>
-        <button onClick={()=>setView('trips')} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald/15 px-3 text-xs font-bold text-[#168B78] dark:text-emerald"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>{onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#F7F8F4] px-2.5 text-xs font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-[#BDE5D9]'>غرفة المصالح</button>}</div>
+      <div className="space-y-2">
+        <input className="w-full rounded-2xl border border-slate-200 bg-[#F7F8F4] px-3.5 py-2.5 text-sm outline-none focus:border-[#168B78] dark:border-[#1E4D54] dark:bg-[#0B1215]" placeholder="دوّر على المصلحة أو نوع الطلب..." value={q} onChange={e=>setQ(e.target.value)}/>
+        <div className="flex items-center gap-2">
+          <button onClick={()=>setView('trips')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#168B78]/15 px-3 py-2 text-xs font-bold text-[#168B78] dark:text-[#BDE5D9]"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
+          {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#F7F8F4] px-3 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-[#BDE5D9]'>غرفة المصالح</button>}
+        </div>
+      </div>
       <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-[#168B78] text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
@@ -804,7 +809,7 @@ const norm=t=>(t||'').toString().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[
 function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
   const [q,setQ]=useState('')
   const index=useMemo(()=>[
-    ...BUILTIN.map(x=>({t:x.name,k:'خدمة حكومية',go:()=>openService(x.id),s:norm(x.name+' '+(x.docs||[]).join(' '))})),
+    ...BUILTIN.map(x=>({t:x.name,k:'خدمة حكومية',go:()=>openService(x.id),s:norm(x.name+' '+(x.docs||[]).join(' ')+' '+(VARIANTS[x.id]||[]).map(v=>v.name).join(' ')+(x.id==='id'?' تجديد بطاقة بدل فاقد':'')+(x.id==='criminal'?' فيش جنائي':'')+(x.id==='birth'?' شهادة ميلاد':''))})),
     ...SCHOOL_PORTALS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name)})),
     ...SCHOOLS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name+' '+(x.area||'')+' '+(x.type||''))})),
     ...EMBASSIES.map(x=>({t:x.country,k:'سفارة',go:()=>openPortal('abroad'),s:norm(x.country)})),
@@ -838,7 +843,6 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
   const cardDesc=c=>t('card_'+c.id+'_d')||c.d
   const orderedCards=HOME_CARDS
 
-  // Compute nearest family medication or vaccination alert from localStorage
   const famMeds=ls.getJson('rfq_fam_meds',[])
   const famMembers=ls.getJson('rfq_fam_members',[])
   const nextMed=Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
@@ -859,16 +863,15 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
   const fr=pt?.hijri?getFastingReminder(pt.hijri):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
+  const pct=np?Math.max(8,Math.min(100,Math.round(100-(np.minsLeft/360)*100))):0
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What do you need to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   const Chev=lang==='en'?ChevronRight:ChevronLeft
 
   return <div className="space-y-4">
-    {/* Welcoming Question */}
     <div className="px-1 pt-1">
       <h2 className="text-2xl font-extrabold leading-snug text-[#123F46] dark:text-white">{welcomeTitle}</h2>
     </div>
 
-    {/* Pill Search Bar */}
     <GlobalSearch openPortal={openPortal} openService={openService} t={t} lang={lang} remoteCfg={remoteCfg}/>
 
     {/* Important for you today */}
@@ -878,21 +881,24 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
         <button onClick={openTour} className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#123F46] shadow-sm dark:bg-[#111C21] dark:text-slate-200"><HelpCircle size={12} className="text-[#168B78]"/>{t('tourBtn')}</button>
       </div>
       <div className="divide-y divide-slate-100 rounded-3xl border border-slate-200/70 bg-white shadow-sm dark:divide-[#1E353D] dark:border-[#1E353D] dark:bg-[#111C21]">
-        <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className="rf-tap flex w-full items-center justify-between gap-3 px-4 py-3 text-right">
-          <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#168B78]/12 text-[#168B78]"><BookOpen size={17}/></span>
-            <div className={lang==='en'?'text-left':'text-right'}>
-              <p className="text-xs font-extrabold text-[#123F46] dark:text-white rf-num">
-                {np?`${np.label} · ${np.time}`:t('tapForPrayer')}
-                {weather?` · ${weather.temp}°C`:''}
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 rf-num">
-                {np?`${t('remainingPrefix')} ${hrs?hrs+' '+t('hourUnit')+' ':''}${mins} ${t('minUnit')}`:t('todayInRafeeq')}
-                {fr?` · ${fr.title}`:''}
-              </p>
+        <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className="rf-tap w-full px-4 py-3 text-right">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#168B78]/12 text-[#168B78]"><BookOpen size={17}/></span>
+              <div className={lang==='en'?'text-left min-w-0':'text-right min-w-0'}>
+                <div className="flex flex-wrap items-center gap-1.5 text-xs font-extrabold text-[#123F46] dark:text-white rf-num">
+                  <span>{np?`${np.label} · ${np.time}`:t('tapForPrayer')}</span>
+                  {weather&&<span className="rounded-full bg-[#F7F8F4] px-2 py-0.5 text-[10px] font-bold text-[#168B78] dark:bg-[#0B1215]" dir="ltr">{weather.temp}°C</span>}
+                  {fr&&<span className="rounded-full bg-[#F4B942]/20 px-2 py-0.5 text-[10px] font-bold text-[#B45309] dark:text-[#F4B942]">{fr.title}</span>}
+                </div>
+                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 rf-num">
+                  {np?`${t('remainingPrefix')} ${hrs?hrs+' '+t('hourUnit')+' ':''}${mins} ${t('minUnit')}`:t('todayInRafeeq')}
+                </p>
+              </div>
             </div>
+            <Chev size={16} className="shrink-0 text-slate-400"/>
           </div>
-          <Chev size={16} className="shrink-0 text-slate-400"/>
+          {np&&<div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#0B1215]"><div className="h-full rounded-full bg-[#168B78] transition-all" style={{width:pct+'%'}}/></div>}
         </button>
         {nextVac&&<button onClick={()=>openPortal('family')} className="rf-tap flex w-full items-center justify-between gap-3 px-4 py-3 text-right">
           <div className="flex items-center gap-3">
@@ -921,8 +927,8 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
     <div className="grid grid-cols-4 gap-2">
       {[
         {id:'services',lbl:lang==='en'?'Start Service':'ابدأ خدمة',I:FileText,bg:'bg-[#E5F2EE] text-[#168B78]'},
-        {id:'vault',lbl:lang==='en'?'My Vault':'افحص أوراقي',I:ShieldCheck,bg:'bg-[#EDF2F8] text-[#168B78]'},
-        {id:'transit',lbl:lang==='en'?'Nearest Place':'أقرب مكان',I:MapPin,bg:'bg-[#E0F2FE] text-[#0284C7]'},
+        {id:'vault',lbl:lang==='en'?'My Vault':'خزنة أوراقي',I:ShieldCheck,bg:'bg-[#EDF2F8] text-[#168B78]'},
+        {id:'transit',lbl:lang==='en'?'Transit':'المواصلات',I:MapPin,bg:'bg-[#E0F2FE] text-[#0284C7]'},
         {id:'family',lbl:lang==='en'?'My Home':'بيتك',I:Calendar,bg:'bg-[#F0FDF4] text-[#123F46]'}
       ].filter(x=>!(disabledTabs||[]).includes(x.id)).map(q=>{const Icon=q.I;return <button key={q.id} onClick={()=>openPortal(q.id)} className="rf-tap flex flex-col items-center gap-1.5 rounded-2xl border border-slate-200/70 bg-white p-2.5 text-center shadow-sm dark:border-[#1E353D] dark:bg-[#111C21]">
         <span className={'grid h-10 w-10 place-items-center rounded-xl '+q.bg}><Icon size={18}/></span>
@@ -930,36 +936,18 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
       </button>})}
     </div>
 
-    {/* Clean Horizontal Category Rows */}
-    <div className="space-y-2">
-      {[
-        {id:'services',title:lang==='en'?'My Services':'خدماتي',sub:lang==='en'?'Government papers, fees & nearest offices':'الأوراق الحكومية، الرسوم وأقرب مكتب',I:FolderOpen,bg:'bg-[#168B78] text-white'},
-        {id:'family',title:lang==='en'?'My Family':'أسرتي',sub:lang==='en'?'Vaccines, meds & shared family care':'التطعيمات، الأدوية ومتابعة الأسرة',I:Users,bg:'bg-[#4F8C70] text-white'},
-        {id:'worship',title:lang==='en'?'My Day':'يومي',sub:lang==='en'?'Quran offline, prayer times & Adhkar':'المصحف أوفلاين، المواقيت والأذكار',I:TrendingUp,bg:'bg-[#0284C7] text-white'}
-      ].filter(x=>!(disabledTabs||[]).includes(x.id)).map(row=>{const Icon=row.I;return <button key={row.id} onClick={()=>openPortal(row.id)} className="rf-tap flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200/70 bg-white px-4 py-3 shadow-sm dark:border-[#1E353D] dark:bg-[#111C21]">
-        <div className="flex items-center gap-3">
-          <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-full '+row.bg}><Icon size={18}/></span>
-          <div className={lang==='en'?'text-left':'text-right'}>
-            <p className="text-sm font-extrabold text-[#123F46] dark:text-white">{(lang==='ar'&&remoteCfg?.labels?.[row.id]?.trim())||row.title}</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">{row.sub}</p>
-          </div>
-        </div>
-        <Chev size={16} className="shrink-0 text-slate-400"/>
-      </button>})}
-    </div>
-
     <LifeTimeline onNavigate={openPortal}/>
 
-    {/* Secondary Portals Grid */}
+    {/* Unified Non-Duplicated Portals Grid */}
     <div className="space-y-2 pt-1">
       <h2 className="px-1 text-sm font-extrabold text-[#123F46] dark:text-white">{t('mainSections')}</h2>
       <div className="grid grid-cols-2 gap-3">
-        {orderedCards.filter(c=>!['services','family','worship'].includes(c.id)&&!(disabledTabs||[]).includes(c.id)).map(c=>{
+        {orderedCards.filter(c=>!(disabledTabs||[]).includes(c.id)).map(c=>{
           const Icon=c.I,isNew=!visited.includes(c.id)
           return <button
             key={c.id}
             onClick={()=>openPortal(c.id)}
-            className={"rf-tap relative flex items-center gap-2.5 rounded-2xl border border-slate-200/70 bg-white p-3 shadow-sm dark:border-[#1E353D] dark:bg-[#111C21] "+(lang==='en'?'text-left':'text-right')}
+            className={"rf-tap relative flex items-center gap-2.5 rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-sm dark:border-[#1E353D] dark:bg-[#111C21] "+(lang==='en'?'text-left':'text-right')}
           >
             <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E5F2EE] text-[#168B78] dark:bg-[#168B78]/20 dark:text-[#5EEAD4]"><Icon size={18}/></div>
             <div className="min-w-0 flex-1">
@@ -1126,13 +1114,13 @@ function SuperApp({theme,setTheme}){
     if(fresh){
       setTopToast(fresh)
       haptic(12)
-      try{playReplySound()}catch{}
+      try{playNotificationChime()}catch{}
       const tm=setTimeout(()=>setTopToast(null),5000)
       return()=>clearTimeout(tm)
     }
   },[inbox])
 
-  return <div className="mx-auto max-w-xl px-4 pb-28 pt-5" dir={lang==='en'?'ltr':'rtl'}>
+  return <div className="mx-auto max-w-xl px-4 pb-32 pt-5" dir={lang==='en'?'ltr':'rtl'}>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto max-w-md">
       <button type="button" onClick={()=>{const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.postId;setTopToast(null);openPortal(isComm?'community':'inbox')}} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#168B78]/30 bg-[#123F46] px-4 py-3 text-right text-white shadow-xl">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -1236,7 +1224,7 @@ function SuperApp({theme,setTheme}){
       {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
 
-    <nav className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md justify-around rounded-full border border-softgray/80 bg-white/90 p-1.5 shadow-xl backdrop-blur-xl dark:border-[#1E353D] dark:bg-[#111C21]/92">
+    <nav className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md justify-around rounded-full border border-softgray/80 bg-white/90 p-1.5 shadow-xl backdrop-blur-xl dark:border-[#1E353D] dark:bg-[#111C21]">
       {tabs.map(([k,l,I])=>{
         const active=tab===k
         return <button key={k} onClick={()=>openPortal(k)} className={'rf-press flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[11px] font-bold transition-all '+(active?'bg-[#123F46] text-white shadow-sm dark:bg-[#168B78]':'text-slate-500 dark:text-slate-300')}><I size={18}/>{l}</button>

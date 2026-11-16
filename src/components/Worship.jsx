@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight,  Radio, Sparkles, CheckCircle2, Circle } from 'lucide-react'
-import { ADHKAR, ADHKAR_CATS, RECITER_URLS, RECITERS, SURAHS, WORSHIP_META } from '../data/worship'
+import { ADHKAR, ADHKAR_CATS, RECITER_URLS, RECITERS, SURAH_START_PAGES, SURAHS, WORSHIP_META } from '../data/worship'
 import {
   clearMushafCache,
   countCachedMushafPages,
@@ -386,9 +386,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   return (
     <div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-[#111C21]">
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
-          {[['quran', 'المصحف'], ['prayers', 'مواقيت الصلاة'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
-            <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rf-press shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all ' + (sub === k ? 'bg-[#123F46] text-white shadow-sm dark:bg-[#168B78]' : 'bg-[#F6F7F4] text-slate-700 dark:bg-[#0B1215] dark:text-slate-200')}>
+        <div className="grid grid-cols-5 gap-1">
+          {[['quran', 'المصحف'], ['prayers', 'المواقيت'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'الإذاعة']].map(([k, l]) => (
+            <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rf-press rounded-2xl px-1.5 py-2 text-[11px] font-bold transition-all text-center truncate ' + (sub === k ? 'bg-[#123F46] text-white shadow-sm dark:bg-[#168B78]' : 'bg-[#F6F7F4] text-slate-700 dark:bg-[#0B1215] dark:text-slate-200')}>
               {l}
             </button>
           ))}
