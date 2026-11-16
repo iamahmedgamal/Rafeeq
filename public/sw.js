@@ -1,4 +1,4 @@
-const APP_CACHE = 'rafeeq-v1_0-app'
+const APP_CACHE = 'rafeeq-v1_1-app'
 // Must match MUSHAF_CACHE_NAME in src/utils/mushafCache.js
 const MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'
 
@@ -24,7 +24,18 @@ self.addEventListener('fetch', e => {
   const url = new URL(r.url)
 
   if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('MushafDatabase-Ligature-Based-SVG')) {
+    if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/audio/')) {
     e.respondWith(
+      caches.open(APP_CACHE).then(async cache => {
+        const hit = await cache.match(r)
+        const net = fetch(r).then(res => { if (res && res.ok) cache.put(r, res.clone()); return res }).catch(() => null)
+        return hit || net
+      })
+    )
+    return
+  }
+
+  e.respondWith(
       caches.open(MUSHAF_CACHE).then(async cache => {
         const hit = await cache.match(r)
         if (hit) return hit

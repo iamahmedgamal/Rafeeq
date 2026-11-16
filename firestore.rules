@@ -209,7 +209,7 @@ service cloud.firestore {
     }
 
     match /userReports/{rid} {
-      allow create: if signedIn() && request.resource.data.reporterUid == uid();
+      allow create: if authed() && request.resource.data.reporterUid == request.auth.uid;
       allow read, update, delete: if isStaff();
     }
     match /proAuditLogs/{lid} {

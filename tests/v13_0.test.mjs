@@ -56,7 +56,7 @@ test('V13.0 Schools supports 10 categories, approximate fees disclaimer, and app
   assert.ok(sch.includes('شروط التقديم والأوراق'))
 })
 
-test('V13.0 bumps version to 13.0.0 (build 130) and sw.js cache to rafeeq-v1_0-app', () => {
+test('V13.0 bumps version to 13.0.0 (build 130) and sw.js cache to rafeeq-v1_01-app', () => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(readFileSync('public/version.json', 'utf8'))
   const sw = readFileSync('public/sw.js', 'utf8')

@@ -1,5 +1,6 @@
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+const toFsDoc = obj => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k, toFsValue(v)]))
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
 import { computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
 
@@ -178,6 +179,8 @@ export default async function handler(req, res) {
       const rawUsername = req.body?.username !== undefined ? normalizeUsername(req.body.username) : (curProf.username || '')
       if (!rawUsername || rawUsername.length < 3) return res.status(400).json({ error: 'اسم المستخدم (@username) إجباري ولازم يكون 3 حروف إنجليزي أو أرقام على الأقل بدون مسافات.' })
       const avatarId = String(req.body?.avatarId || curProf.avatarId || 'av_1').trim()
+      const frameId = String(req.body?.frameId || curProf.frameId || 'default').trim()
+      const emoteId = String(req.body?.emoteId || curProf.emoteId || 'none').trim()
       const gender = ALLOWED_GENDERS.has(req.body?.gender) ? req.body.gender : 'unspecified'
       const reqColor = String(req.body?.nameColor || '').trim().slice(0, 20)
       const nameColor = (isPro && /^#[0-9a-fA-F]{6}$/.test(reqColor)) ? reqColor : (reqColor === '' ? '' : curProf.nameColor || '')
@@ -219,7 +222,9 @@ export default async function handler(req, res) {
       }
 
       const badges = computeEarnedBadges({ ...curProf, isPro })
-      const updated = { ...curProf, uid: user.uid, displayName, username: rawUsername, avatarId, gender, nameColor, isPro, badges, updatedAt: nowIso }
+      const safeFrame = (frameId.startsWith('vip_') && curProf.frameId !== frameId) ? (curProf.frameId || 'default') : (!isPro && (frameId === 'gold' || frameId === 'flame') ? 'default' : frameId)
+      const safeEmote = (emoteId.startsWith('vip_') && curProf.emoteId !== emoteId) ? (curProf.emoteId || 'none') : (!isPro && (emoteId === 'crown' || emoteId === 'flame') ? 'none' : emoteId)
+      const updated = { ...curProf, uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, isPro, badges, updatedAt: nowIso }
       writes.push({
         update: {
           name: `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`,
@@ -662,7 +667,7 @@ function calcDailyCappedPoints(prof, addPts) {
     }
 
     if (action === 'admin_update_user') {
-      const { targetUid, displayName, username, avatarId, points, manualBadges, customTag, nameColor } = req.body || {}
+      const { targetUid, displayName, username, avatarId, frameId, emoteId, points, manualBadges, customTag, nameColor } = req.body || {}
       if (!targetUid) return res.status(400).json({ error: 'targetUid مطلوب' })
       const pRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
       const cur = pRes.ok ? fromFsDoc(await pRes.json()) : { uid: targetUid, points: 0, badges: [] }

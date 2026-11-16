@@ -19,7 +19,7 @@ test('V12.4 updates Tour steps and Landing copy to reflect current features accu
   assert.ok(app.includes('61'))
 })
 
-test('V12.4 bumps version to 12.4.0 (build 124) and sw.js cache to rafeeq-v1_0-app', () => {
+test('V12.4 bumps version to 12.4.0 (build 124) and sw.js cache to rafeeq-v1_01-app', () => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(readFileSync('public/version.json', 'utf8'))
   const sw = readFileSync('public/sw.js', 'utf8')

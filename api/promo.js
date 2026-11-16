@@ -155,7 +155,7 @@ export default async function handler(req, res) {
 
       const commitRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify(commitBody) })
       if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { action: { stringValue: String(action || 'redeem') }, uid: { stringValue: String(targetUid || user.uid) }, code: { stringValue: String(code || '') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {});
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, code: { stringValue: String(code) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
     }
 
@@ -190,7 +190,7 @@ export default async function handler(req, res) {
       }))
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(400).json({ error: 'فشل حفظ الأكواد (ربما يوجد كود مكرر)' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { action: { stringValue: String(action || 'redeem') }, uid: { stringValue: String(targetUid || user.uid) }, code: { stringValue: String(code || '') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {});
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_create' }, uid: { stringValue: String(staff.email) }, code: { stringValue: String((cleanList||[]).join(',').slice(0,200)) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, created: cleanList.length })
     }
 
@@ -234,7 +234,7 @@ export default async function handler(req, res) {
           }
         })
       }).catch(() => {})
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { action: { stringValue: String(action || 'redeem') }, uid: { stringValue: String(targetUid || user.uid) }, code: { stringValue: String(code || '') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {});
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_extend' }, uid: { stringValue: String(String(uid||'')) }, code: { stringValue: String('') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, expiresAt })
     }
 
