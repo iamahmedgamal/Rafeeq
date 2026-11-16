@@ -3,7 +3,7 @@ import { collection, doc, getDoc, getDocs, limit, orderBy, query, startAfter, wh
 import { onAuthStateChanged } from 'firebase/auth'
 import { Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, WifiOff, X } from 'lucide-react'
 import { auth, db } from '../firebase'
-import { OWNER_EMAIL } from '../config'
+import { OWNER_EMAIL, OWNER_EMAILS } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
 import { useSubscription } from '../utils/pro'
 import { BADGE_DEFS, COMMUNITY_ROOMS, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
@@ -22,7 +22,7 @@ function renderMentionText(text = '', onMentionClick = null) {
   const parts = String(text || '').split(/(@[a-zA-Z0-9_]{3,20})/g)
   return parts.map((pt, i) =>
     pt.startsWith('@')
-      ? <button type="button" key={i} onClick={e => { e.stopPropagation(); onMentionClick?.(pt.slice(1)) }} className="mx-0.5 inline-block rounded bg-[#168B78]/15 px-1 font-bold text-[#168B78] hover:underline dark:text-[#BDE5D9]" dir="ltr">{pt}</button>
+      ? <button type="button" key={i} onClick={e => { e.stopPropagation(); onMentionClick?.(pt.slice(1)) }} className="mx-0.5 inline-block rounded bg-brand/15 px-1 font-bold text-brand hover:underline dark:text-mint" dir="ltr">{pt}</button>
       : <span key={i}>{pt}</span>
   )
 }
@@ -91,7 +91,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   useEffect(() => {
     if (!user || !user.email) { setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); setPosts([]); return }
     const em = user.email.toLowerCase()
-    if (em === OWNER_EMAIL) setIsAdminUser(true)
+    if (em === OWNER_EMAIL || OWNER_EMAILS.includes(em)) setIsAdminUser(true)
     else getDoc(doc(db, 'admins', em)).then(s => setIsAdminUser(s.exists())).catch(() => setIsAdminUser(false))
 
     getDoc(doc(db, 'communityProfiles', user.uid)).then(s => {
@@ -359,11 +359,11 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   if (!user?.email) {
     return (
       <div className="space-y-3">
-        <div className="rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-[#111C21] space-y-3">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#E5F2EE] text-[#168B78] dark:bg-[#0B1215]">
+        <div className="rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-night-2 space-y-3">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-night">
             <Lock size={26} />
           </div>
-          <h2 className="text-base font-extrabold text-[#123F46] dark:text-white">شارك وساعد (الخطوط والخبرات)</h2>
+          <h2 className="text-base font-extrabold text-nile dark:text-white">شارك وساعد (الخطوط والخبرات)</h2>
           <p className="mx-auto max-w-sm text-xs leading-6 text-slate-600 dark:text-slate-300">
             للحفاظ على خصوصية الأعضاء وجودة النقاشات، تصفح المشاركات والتعليقات والنشر متاح فقط بعد تسجيل الدخول بحساب Google.
           </p>
@@ -384,17 +384,17 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         </div>
       )}
 
-      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-3">
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-[#123F46] dark:text-white">اسأل مجرّب — مجتمع رفيق</h2>
+            <h2 className="text-base font-bold text-nile dark:text-white">اسأل مجرّب — مجتمع رفيق</h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">اسأل، ساعد الناس بتجربتك، واكسب نقاط ورتب</p>
           </div>
           <div className="flex items-center gap-1.5">
-            <button onClick={toggleMute} aria-label="كتم الصوت" className="rounded-xl bg-[#F7F8F4] p-2 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300">
+            <button onClick={toggleMute} aria-label="كتم الصوت" className="rounded-xl bg-paper p-2 text-slate-600 dark:bg-night dark:text-slate-300">
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} className="rf-theme-text" />}
             </button>
-            <button onClick={() => setViewMode(v => v === 'feed' ? 'leaderboard' : 'feed')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold ' + (viewMode === 'leaderboard' ? 'bg-[#F4B942] text-[#123F46]' : 'bg-[#F7F8F4] text-[#123F46] dark:bg-[#0B1215] dark:text-white')}>
+            <button onClick={() => setViewMode(v => v === 'feed' ? 'leaderboard' : 'feed')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold ' + (viewMode === 'leaderboard' ? 'bg-brass text-nile' : 'bg-paper text-nile dark:bg-night dark:text-white')}>
               <Trophy size={14} />{viewMode === 'leaderboard' ? 'الرجوع للغرف' : 'الأكثر مساعدة'}
             </button>
           </div>
@@ -402,7 +402,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
         <div className="grid grid-cols-3 gap-1.5">
           {COMMUNITY_ROOMS.map(r => (
-            <button key={r.id} onClick={() => { setRoom(r.id); setViewMode('feed') }} className={'rounded-2xl px-2 py-2 text-xs font-bold transition ' + (room === r.id && viewMode === 'feed' ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-700 dark:bg-[#0B1215] dark:text-slate-300')}>
+            <button key={r.id} onClick={() => { setRoom(r.id); setViewMode('feed') }} className={'rounded-2xl px-2 py-2 text-xs font-bold transition ' + (room === r.id && viewMode === 'feed' ? 'rf-grad-btn' : 'bg-paper text-slate-700 dark:bg-night dark:text-slate-300')}>
               {getRoomLabel(r)}
             </button>
           ))}
@@ -410,11 +410,11 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
         {viewMode === 'feed' && (
           <div className="flex flex-wrap gap-1.5">
-            <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>الكل</button>
+            <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>الكل</button>
             {POST_TAGS.map(tg => (
-              <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>{tg.label}</button>
+              <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
             ))}
-            <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-[#F4B942] text-[#123F46]' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>
+            <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-brass text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
               <Bookmark size={11} />المحفوظات ({bookmarkedIds.length})
             </button>
           </div>
@@ -422,7 +422,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         <p className="text-[11px] text-slate-500 dark:text-slate-400">{getRoomDesc(curRoomObj)}</p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#111C21]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-night-2">
         <button onClick={() => openUserModal(user.uid, profile?.displayName, profile?.avatarId, isPro)} className="flex items-center gap-2.5 text-right">
           <AvatarSvg avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
           <div>
@@ -431,7 +431,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 {profile?.displayName || user.displayName || 'مستخدم رفيق'}
               </span>
               {profile?.username && <span className="text-[10px] text-slate-400" dir="ltr">@{profile.username}</span>}
-              {isPro && <span className="rounded-full bg-[#123F46] px-2 py-0.5 text-[9px] font-extrabold text-[#F4B942]">PRO</span>}
+              {isPro && <span className="rounded-full bg-nile px-2 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
               {profile?.customTag?.label && (
                 <span className="rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: profile.customTag.bg || '#123F46', color: profile.customTag.text || '#F4B942' }}>
                   {profile.customTag.label}
@@ -449,32 +449,32 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       {msg && <div className="rounded-2xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">{msg}</div>}
 
       {showNew && (
-        <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
+        <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
             {POST_TAGS.map(tg => (
-              <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-[#F7F8F4] dark:bg-[#0B1215]')}>{tg.label}</button>
+              <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-paper dark:bg-night')}>{tg.label}</button>
             ))}
           </div>
           <div>
-            <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={room === 'transit' ? 'عنوان اختياري (مثال: أروح التجمع الخامس من رمسيس إزاي؟)' : room === 'services' ? 'عنوان اختياري (مثال: الأوراق المطلوبة في سجل مدني...)' : 'عنوان اختياري (مثال: أفضل روتين نوم أو دكتور أطفال في...)'} className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B1215]" />
+            <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={room === 'transit' ? 'عنوان اختياري (مثال: أروح التجمع الخامس من رمسيس إزاي؟)' : room === 'services' ? 'عنوان اختياري (مثال: الأوراق المطلوبة في سجل مدني...)' : 'عنوان اختياري (مثال: أفضل روتين نوم أو دكتور أطفال في...)'} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
             <div className="mt-1 flex justify-between text-[10px]">
-              <span className="text-[#168B78] font-bold">العنوان اختياري — أو اكتب سؤالك/مساعدتك مباشرة</span>
+              <span className="text-brand font-bold">العنوان اختياري — أو اكتب سؤالك/مساعدتك مباشرة</span>
               <span className="text-slate-400">{titleLen}/120</span>
             </div>
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <input value={helperLoc} onChange={e => setHelperLoc(e.target.value)} placeholder="📍 الموقع / المحافظة / الخط (اختياري)" className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]" />
-            <input value={helperType} onChange={e => setHelperType(e.target.value)} placeholder={room === 'transit' ? '🚐 الوسيلة (ميكروباص، مترو، أتوبيس...)' : '🏷️ نوع الخدمة أو الموضوع (اختياري)'} className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]" />
+            <input value={helperLoc} onChange={e => setHelperLoc(e.target.value)} placeholder="📍 الموقع / المحافظة / الخط (اختياري)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
+            <input value={helperType} onChange={e => setHelperType(e.target.value)} placeholder={room === 'transit' ? '🚐 الوسيلة (ميكروباص، مترو، أتوبيس...)' : '🏷️ نوع الخدمة أو الموضوع (اختياري)'} className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
           </div>
           <div>
-            <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب التفاصيل..." className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]" />
+            <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب التفاصيل..." className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
             <div className="mt-1 flex justify-between text-[10px]">
-              <span className={bodyLen >= 6 ? 'text-[#168B78] font-bold' : 'text-amber-700 dark:text-amber-300'}>التفاصيل: {bodyLen} / 6 أحرف على الأقل</span>
+              <span className={bodyLen >= 6 ? 'text-brand font-bold' : 'text-amber-700 dark:text-amber-300'}>التفاصيل: {bodyLen} / 6 أحرف على الأقل</span>
               <span className="text-slate-400">{bodyLen}/1500</span>
             </div>
           </div>
           {isAdminUser && (
-            <label className="flex items-center gap-2 text-xs font-bold text-[#123F46] dark:text-[#BDE5D9]">
+            <label className="flex items-center gap-2 text-xs font-bold text-nile dark:text-mint">
               <input type="checkbox" checked={asOfficial} onChange={e => setAsOfficial(e.target.checked)} />
               النشر كحساب «رفيق» الرسمي الموثّق
             </label>
@@ -484,20 +484,20 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       )}
 
       {viewMode === 'leaderboard' ? (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
-          <h3 className="flex items-center gap-2 text-sm font-bold"><Trophy size={17} className="text-[#F4B942]" />أبطال المساعدة في رفيق</h3>
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
+          <h3 className="flex items-center gap-2 text-sm font-bold"><Trophy size={17} className="text-brass" />أبطال المساعدة في رفيق</h3>
           {leaders.map((l, idx) => {
             const tr = getTierForPoints(l.points || 0)
             return (
-              <button key={l.id || idx} onClick={() => openUserModal(l.uid || l.id, l.displayName, l.avatarId, l.isPro)} className="flex w-full items-center justify-between gap-2 rounded-2xl bg-[#F7F8F4] px-3 py-2.5 text-right dark:bg-[#0B1215]">
+              <button key={l.id || idx} onClick={() => openUserModal(l.uid || l.id, l.displayName, l.avatarId, l.isPro)} className="flex w-full items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2.5 text-right dark:bg-night">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 text-center text-xs font-extrabold text-[#168B78]">#{idx + 1}</span>
+                  <span className="w-5 text-center text-xs font-extrabold text-brand">#{idx + 1}</span>
                   <AvatarSvg avatarId={l.avatarId} isPro={l.isPro} size="sm" />
                   <div>
                     <p className="text-xs font-bold">
                       <span className={l.isPro && l.nameColor ? 'rf-glow-name' : ''} style={l.isPro && l.nameColor ? { color: l.nameColor } : undefined}>{l.displayName || 'مستخدم رفيق'}</span>
                       {l.username && <span className="mr-1 text-[10px] font-normal text-slate-400" dir="ltr">@{l.username}</span>}
-                      {l.isPro && <span className="mr-1 rounded bg-[#123F46] px-1.5 py-0.5 text-[9px] text-[#F4B942]">PRO</span>}
+                      {l.isPro && <span className="mr-1 rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
                     </p>
                     <div className="mt-0.5 flex flex-wrap gap-1">
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>
@@ -505,7 +505,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     </div>
                   </div>
                 </div>
-                <span className="text-xs font-extrabold text-[#168B78]">{l.points || 0} نقطة</span>
+                <span className="text-xs font-extrabold text-brand">{l.points || 0} نقطة</span>
               </button>
             )
           })}
@@ -518,15 +518,15 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               {[1, 2, 3].map(i => <div key={i} className="rf-skeleton h-28 rounded-3xl" />)}
             </div>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F7F8F4] px-3 py-2 text-[11px] dark:bg-[#0B1215]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
             <span>قواعد الغرفة: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع.</span>
             <div className="flex flex-wrap items-center gap-1.5">
-              <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-[#168B78] text-white' : 'bg-white dark:bg-[#111C21]')}>الأحدث</button>
-              <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-[#168B78] text-white' : 'bg-white dark:bg-[#111C21]')}>الأكثر فائدة</button>
+              <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
+              <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>
               {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="rounded-lg bg-rose-50 px-2 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
             </div>
           </div>
-          {!loading && !visiblePosts.length && <div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-[#111C21]">لا توجد مشاركات مطابقة هنا بعد. ابدأ بأول سؤال أو نصيحة!</div>}
+          {!loading && !visiblePosts.length && <div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">لا توجد مشاركات مطابقة هنا بعد. ابدأ بأول سؤال أو نصيحة!</div>}
           {visiblePosts.map(p => {
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = POST_TAGS.find(t => t.id === (p.tag || 'question')) || POST_TAGS[0]
@@ -541,7 +541,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             })
 
             return (
-              <div key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5 ' + (p.pinned ? 'border-[#F4B942]' : 'border-softgray dark:border-[#1E4D54]')}>
+              <div key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 ' + (p.pinned ? 'border-brass' : 'border-softgray dark:border-night-line')}>
                 <div className="flex items-start justify-between gap-2">
                   <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex items-center gap-2.5 text-right">
                     <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
@@ -550,7 +550,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <span className={'text-xs font-bold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
                         {p.isOfficialRafeeq && <BadgeCheck size={15} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                         {p.authorUsername && <span className="text-[10px] text-slate-400" dir="ltr">@{p.authorUsername}</span>}
-                        {!p.isOfficialRafeeq && p.authorIsPro && <span className="rounded-full bg-[#123F46] px-1.5 py-0.5 text-[9px] font-extrabold text-[#F4B942]">PRO</span>}
+                        {!p.isOfficialRafeeq && p.authorIsPro && <span className="rounded-full bg-nile px-1.5 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
                         {p.authorCustomTag?.label && (
                           <span className="rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
                             {p.authorCustomTag.label}
@@ -565,14 +565,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     {p.pinned && <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900"><Pin size={10} />مثبت</span>}
                     {p.locked && <span className="inline-flex items-center gap-0.5 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700"><Lock size={10} />مغلق</span>}
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
-                    <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-[#F4B942]' : 'text-slate-400 hover:text-[#168B78]')}>
+                    <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                       <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                     </button>
-                    {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-[#168B78]"><Edit3 size={14} /></button>}
+                    {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
                     {isAdminUser && (
                       <>
-                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
-                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
+                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
+                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
                         <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
                       </>
                     )}
@@ -582,9 +582,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 </div>
 
                 {editingPost?.id === p.id ? (
-                  <div className="space-y-2 rounded-2xl bg-[#F7F8F4] p-3 dark:bg-[#0B1215]">
-                    <input value={editingPost.title} onChange={e => setEditingPost(x => ({ ...x, title: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#111C21]" />
-                    <textarea rows={3} value={editingPost.body} onChange={e => setEditingPost(x => ({ ...x, body: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#111C21]" />
+                  <div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+                    <input value={editingPost.title} onChange={e => setEditingPost(x => ({ ...x, title: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night-2" />
+                    <textarea rows={3} value={editingPost.body} onChange={e => setEditingPost(x => ({ ...x, body: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs dark:border-night-line dark:bg-night-2" />
                     <div className="flex gap-2">
                       <button onClick={saveOwnEdit} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-xs font-bold">حفظ</button>
                       <button onClick={() => setEditingPost(null)} className="rounded-xl bg-slate-200 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">إلغاء</button>
@@ -592,26 +592,26 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   </div>
                 ) : (
                   <div>
-                    <h4 className="text-sm font-extrabold text-[#123F46] dark:text-white">{p.title}</h4>
+                    <h4 className="text-sm font-extrabold text-nile dark:text-white">{p.title}</h4>
                     <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300 whitespace-pre-line">{renderMentionText(p.body, openUserByUsername)}</p>
                   </div>
                 )}
 
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                  <button onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === 1 ? 'rf-grad-btn' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>
+                  <button onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === 1 ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
                     <ThumbsUp size={13} />{p.likesCount || 0}
                   </button>
-                  <button onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === -1 ? 'bg-red-600 text-white' : 'bg-[#F7F8F4] text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>
+                  <button onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === -1 ? 'bg-red-600 text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
                     <ThumbsDown size={13} />{p.dislikesCount || 0}
                   </button>
-                  <button onClick={() => toggleComments(p.id)} className="inline-flex items-center gap-1.5 rounded-xl bg-[#F7F8F4] px-3 py-1.5 font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-white">
+                  <button onClick={() => toggleComments(p.id)} className="inline-flex items-center gap-1.5 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-white">
                     <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? `عرض التعليقات (${p.commentsCount})` : 'اكتب أول تعليق'}
                   </button>
-                  {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-[10px] font-bold text-[#168B78]"><Award size={12} />محلولة ✓</span>}
+                  {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-[10px] font-bold text-brand"><Award size={12} />محلولة ✓</span>}
                 </div>
 
                 {openPostId === p.id && (
-                  <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-[#1E4D54]">
+                  <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-night-line">
                     {topCmts.map(c => {
                       const cVote = myVotes[`comment_${c.id}`] || 0
                       const isBest = p.acceptedCommentId === c.id || c.isAccepted
@@ -620,20 +620,20 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                       const isReplying = replyTarget?.postId === p.id && replyTarget?.parentId === c.id
                       return (
                         <div key={c.id} className="space-y-1.5">
-                          <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-[11px] space-y-1 ' + (isBest ? 'border-[#168B78] bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
+                          <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-[11px] space-y-1 ' + (isBest ? 'border-brand bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
                             <div className="flex items-center justify-between gap-2">
                               <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
                                 <AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {c.isOfficialRafeeq && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                                 {c.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{c.authorUsername}</span>}
-                                {!c.isOfficialRafeeq && c.authorIsPro && <span className="rounded-full bg-[#123F46] px-1.5 py-0.5 text-[8px] font-bold text-[#F4B942]">PRO</span>}
+                                {!c.isOfficialRafeeq && c.authorIsPro && <span className="rounded-full bg-nile px-1.5 py-0.5 text-[8px] font-bold text-brass">PRO</span>}
                                 {c.authorCustomTag?.label && (
                                   <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
                                     {c.authorCustomTag.label}
                                   </span>
                                 )}
-                                {isBest && <span className="rounded-full bg-[#168B78] px-2 py-0.5 text-[9px] font-bold text-white">أفضل إجابة ✓</span>}
+                                {isBest && <span className="rounded-full bg-brand px-2 py-0.5 text-[9px] font-bold text-white">أفضل إجابة ✓</span>}
                               </button>
                               <div className="flex items-center gap-1">
                                 {(user?.uid === c.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, c.id)} className="text-red-500"><Trash2 size={12} /></button>}
@@ -642,10 +642,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                             </div>
                             <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body, openUserByUsername)}</p>
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                              <button onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-[#111C21]')}>
+                              <button onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-night-2')}>
                                 <ThumbsUp size={10} />{c.likesCount || 0}
                               </button>
-                              <button onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-[#111C21]')}>
+                              <button onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-night-2')}>
                                 <ThumbsDown size={10} />{c.dislikesCount || 0}
                               </button>
                               {!p.locked && (
@@ -655,7 +655,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                     setReplyTarget(isReplying ? null : { postId: p.id, parentId: c.id, username: uname })
                                     if (!isReplying && c.authorUsername) setCommentDraft(d => ({ ...d, [replyKey]: `@${c.authorUsername} ` }))
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-[#168B78] dark:bg-[#111C21]"
+                                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-brand dark:bg-night-2"
                                 >
                                   <CornerDownLeft size={10} />رد
                                 </button>
@@ -685,10 +685,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 </div>
                                 <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.body, openUserByUsername)}</p>
                                 <div className="flex items-center gap-2">
-                                  <button onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-[#F7F8F4] dark:bg-[#111C21]')}>
+                                  <button onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-paper dark:bg-night-2')}>
                                     <ThumbsUp size={10} />{rc.likesCount || 0}
                                   </button>
-                                  <button onClick={() => handleVote('comment', p.id, rc.id, -1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === -1 ? 'bg-red-600 text-white' : 'bg-[#F7F8F4] dark:bg-[#111C21]')}>
+                                  <button onClick={() => handleVote('comment', p.id, rc.id, -1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === -1 ? 'bg-red-600 text-white' : 'bg-paper dark:bg-night-2')}>
                                     <ThumbsDown size={10} />{rc.dislikesCount || 0}
                                   </button>
                                 </div>
@@ -702,7 +702,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 value={commentDraft[replyKey] || ''}
                                 onChange={e => setCommentDraft(d => ({ ...d, [replyKey]: e.target.value }))}
                                 placeholder={`رد على ${replyTarget.username}...`}
-                                className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-2.5 py-1.5 text-[11px] dark:border-[#1E4D54] dark:bg-[#0B1215]"
+                                className="flex-1 rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-[11px] dark:border-night-line dark:bg-night"
                               />
                               <button onClick={() => submitComment(p.id, c.id, c.authorUsername || '')} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-[11px] font-bold">رد</button>
                             </div>
@@ -714,13 +714,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     {!p.locked && (
                       <div className="space-y-1.5 pt-1">
                         {isAdminUser && (
-                          <label className="flex items-center gap-2 text-[11px] font-bold text-[#123F46] dark:text-[#BDE5D9]">
+                          <label className="flex items-center gap-2 text-[11px] font-bold text-nile dark:text-mint">
                             <input type="checkbox" checked={commentOfficial} onChange={e => setCommentOfficial(e.target.checked)} />
                             الرد كحساب «رفيق» الرسمي الموثّق
                           </label>
                         )}
                         <div className="flex gap-2">
-                          <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب تعليقك أو منشن @username..." className="flex-1 rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]" />
+                          <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب تعليقك أو منشن @username..." className="flex-1 rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
                           <button onClick={() => submitComment(p.id)} disabled={busy} className="rf-grad-btn inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold"><Send size={13} />رد</button>
                         </div>
                       </div>
@@ -731,20 +731,20 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               </div>
             )
           })}
-          {hasMore && <button onClick={() => loadFeed(false)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-[#168B78] shadow-sm dark:bg-[#111C21]">تحميل مشاركات أقدم</button>}
+          {hasMore && <button onClick={() => loadFeed(false)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-brand shadow-sm dark:bg-night-2">تحميل مشاركات أقدم</button>}
         </div>
       )}
 
       {profileModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4" onClick={() => setProfileModal(null)}>
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-[#111C21] space-y-3" onClick={e => e.stopPropagation()}>
+          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-3">
                 <AvatarSvg avatarId={profileModal.avatarId} frameId={profileModal.frameId} isOfficial={profileModal.isOfficial} isPro={profileModal.isPro} size="lg" />
                 <div>
                   <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
                     <span className={profileModal.isPro && profileModal.nameColor ? 'rf-glow-name' : ''} style={profileModal.isPro && profileModal.nameColor ? { color: profileModal.nameColor } : undefined}>{profileModal.displayName || 'مستخدم رفيق'}</span>
-                    {profileModal.isPro && <span className="rounded bg-[#123F46] px-1.5 py-0.5 text-[9px] text-[#F4B942]">PRO</span>}
+                    {profileModal.isPro && <span className="rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
                   </h3>
                   {profileModal.username && <p className="text-[11px] text-slate-400" dir="ltr">@{profileModal.username}</p>}
                   {(() => { const tr = getTierForPoints(profileModal.points || 0); return <span className={`mt-1 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profileModal.points || 0} نقطة</span> })()}
@@ -752,10 +752,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               </div>
               <button onClick={() => setProfileModal(null)} aria-label="إغلاق"><X size={17} /></button>
             </div>
-            <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#F7F8F4] p-3 text-center text-xs dark:bg-[#0B1215]">
-              <div><div className="font-extrabold text-[#168B78]">{profileModal.postsCount || 0}</div><div className="text-[10px] text-slate-500">مشاركات</div></div>
-              <div><div className="font-extrabold text-[#168B78]">{profileModal.commentsCount || 0}</div><div className="text-[10px] text-slate-500">تعليقات</div></div>
-              <div><div className="font-extrabold text-[#F4B942]">{profileModal.bestAnswersCount || 0}</div><div className="text-[10px] text-slate-500">أفضل إجابة</div></div>
+            <div className="grid grid-cols-3 gap-2 rounded-2xl bg-paper p-3 text-center text-xs dark:bg-night">
+              <div><div className="font-extrabold text-brand">{profileModal.postsCount || 0}</div><div className="text-[10px] text-slate-500">مشاركات</div></div>
+              <div><div className="font-extrabold text-brand">{profileModal.commentsCount || 0}</div><div className="text-[10px] text-slate-500">تعليقات</div></div>
+              <div><div className="font-extrabold text-brass">{profileModal.bestAnswersCount || 0}</div><div className="text-[10px] text-slate-500">أفضل إجابة</div></div>
             </div>
             {!!(profileModal.badges || []).length && (
               <div className="flex flex-wrap gap-1.5">
@@ -766,7 +766,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               <div className="space-y-1.5 pt-1">
                 <p className="text-xs font-bold">آخر المشاركات:</p>
                 {profileModal.posts.map(up => (
-                  <div key={up.id} className="rounded-xl bg-[#F7F8F4] px-3 py-2 text-[11px] dark:bg-[#0B1215]">
+                  <div key={up.id} className="rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
                     <p className="font-bold truncate">{up.title}</p>
                     <p className="text-slate-500">{up.likesCount || 0} إعجاب · {up.commentsCount || 0} تعليق</p>
                   </div>
@@ -779,9 +779,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
       {reportTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-[#111C21] space-y-3">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
             <h3 className="flex items-center gap-2 text-sm font-bold"><ShieldCheck size={17} className="text-amber-600" />إبلاغ عن مخالفة</h3>
-            <select value={reportReason} onChange={e => setReportReason(e.target.value)} className="w-full rounded-xl border border-softgray bg-[#F7F8F4] px-3 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
+            <select value={reportReason} onChange={e => setReportReason(e.target.value)} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
               {REPORT_REASONS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select>
             <div className="flex gap-2">

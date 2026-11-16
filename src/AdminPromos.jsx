@@ -3,8 +3,8 @@ import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, update
 import { auth, db } from './firebase'
 import { audit } from './audit'
 
-const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
-const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
+const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300'
 
 function randCode(prefix = 'RFQ') {
@@ -265,27 +265,27 @@ export default function AdminPromos() {
 
   return (
     <div className="space-y-4">
-      {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-[#BDE5D9]">{msg}</p>}
+      {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
 
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">طلبات الدفع والتفعيل — Checklist ({payReqs.filter(r => (r.status || 'pending') === 'pending').length} جديد)</h2>
           <div className="flex flex-wrap gap-1">
             {[['pending', 'بانتظار المراجعة'], ['activated', 'تم التفعيل'], ['code_sent', 'تم إرسال الكود'], ['rejected', 'مرفوض'], ['all', 'الكل']].map(([k, l]) => (
-              <button key={k} type="button" onClick={() => setReqFilter(k)} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 dark:bg-[#0B1215]')}>{l}</button>
+              <button key={k} type="button" onClick={() => setReqFilter(k)} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
             ))}
           </div>
         </div>
         {filteredReqs.map(rq => (
-          <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-[#1E4D54] dark:bg-[#0B1215]">
+          <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-extrabold text-[#168B78]" dir="ltr">{rq.requestId || rq.id}</span>
+                <span className="font-extrabold text-brand" dir="ltr">{rq.requestId || rq.id}</span>
                 {' · '}
                 <span className="font-bold">{rq.displayName || 'مستخدم'}</span>
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
               </div>
-              <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-[#168B78]' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
+              <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
                 {rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة'}
               </span>
             </div>
@@ -293,8 +293,8 @@ export default function AdminPromos() {
               {rq.email} · UID: {rq.uid} · {rq.plan} ({rq.days}d) · {rq.method} ({rq.amount})
             </p>
             <div className="flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-[#168B78] px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
-              <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-[#123F46] px-3 py-1.5 font-bold text-[#F4B942]">توليد وإرسال كود</button>
+              <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
             </div>
           </div>
@@ -305,7 +305,7 @@ export default function AdminPromos() {
       <form onSubmit={savePricing} className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
-          <label className="flex items-center gap-2 rounded-xl bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold dark:bg-[#0B1215]">
+          <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold dark:bg-night">
             <input type="checkbox" checked={!!pricing.showPlans} onChange={e => setPricing(p => ({ ...p, showPlans: e.target.checked }))} />
             إظهار الأسعار وطرق الدفع للمستخدمين
           </label>
@@ -326,7 +326,7 @@ export default function AdminPromos() {
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
-        <button type="submit" className="rounded-xl bg-[#123F46] px-5 py-2 text-xs font-bold text-white dark:bg-[#168B78]">حفظ الإعدادات</button>
+        <button type="submit" className="rounded-xl bg-nile px-5 py-2 text-xs font-bold text-white dark:bg-brand">حفظ الإعدادات</button>
       </form>
 
       <form onSubmit={generate} className={card + ' space-y-3'}>
@@ -341,7 +341,7 @@ export default function AdminPromos() {
           {count === 1 && <div><label className={lbl}>كود مخصص (اختياري — مثل WELCOME7)</label><input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" /></div>}
           <div><label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label><input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
         </div>
-        <button type="submit" className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-bold text-white">إنشاء الأكواد</button>
+        <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white">إنشاء الأكواد</button>
       </form>
 
       <form onSubmit={extendSub} className={card + ' space-y-2'}>
@@ -349,7 +349,7 @@ export default function AdminPromos() {
         <div className="flex flex-wrap items-end gap-2">
           <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم (UID)</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" /></div>
           <div className="w-28"><label className={lbl}>أيام إضافية</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
-          <button type="submit" className="rounded-xl bg-[#123F46] px-4 py-2.5 text-xs font-bold text-white dark:bg-[#168B78]">تمديد</button>
+          <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">تمديد</button>
         </div>
       </form>
 
@@ -362,13 +362,13 @@ export default function AdminPromos() {
           </div>
         </div>
         {filteredCodes.map(c => (
-          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
+          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
               <span className="font-bold" dir="ltr">{c.code}</span>
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
             </div>
             <div className="flex gap-1.5">
-              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-[#111C21] dark:text-[#E9EEE9]">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
               <button onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'ملغى' : 'إلغاء'}</button>
             </div>
           </div>
@@ -379,7 +379,7 @@ export default function AdminPromos() {
       <div className={card + ' space-y-2'}>
         <h3 className="text-sm font-bold">سجل التفعيلات ({redemptions.length})</h3>
         {redemptions.map(r => (
-          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
+          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
             <span dir="ltr">{r.code} · {r.email || r.uid}</span>
             <span className="text-slate-500 dark:text-slate-400">{(r.redeemedAt || '').slice(0, 10)}</span>
           </div>

@@ -4,7 +4,7 @@ import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
 import {getServiceGovernance} from './data/governance'
 
-const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
 const ago=t=>{const s=t?.seconds;if(!s)return '';return new Date(s*1000).toLocaleString('ar-EG')}
 const daysSince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/86400000):9999
@@ -26,21 +26,21 @@ export default function AdminHealth(){
   const rows=BUILTIN.map(s=>{const g=getServiceGovernance?getServiceGovernance(s.id)||{}:{};const d=daysSince(g.lastVerified||s.verifiedAt);return {id:s.id,name:s.name,days:d,status:d>180?'منتهية':d>90?'محتاجة مراجعة':'سارية',date:g.lastVerified||s.verifiedAt||'—'}}).sort((a,b)=>b.days-a.days)
   return <div className="space-y-3">
     <div className={card+' space-y-2'}>
-      <div className="flex items-center justify-between"><h2 className="font-bold">صحة التكاملات</h2><button disabled={busy} onClick={run} className="rounded-xl bg-[#168B78] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy?'بيفحص...':'افحص الآن'}</button></div>
-      {checks.map(c=><div key={c.name} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#1E4D54] p-2.5 text-sm"><span>{c.name}</span><span className={c.ok?'font-bold text-emerald-700':'font-bold text-red-600'}>{c.ok?'شغال':'مشكلة'} · {c.ms}ms · {c.note}</span></div>)}
+      <div className="flex items-center justify-between"><h2 className="font-bold">صحة التكاملات</h2><button disabled={busy} onClick={run} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy?'بيفحص...':'افحص الآن'}</button></div>
+      {checks.map(c=><div key={c.name} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span>{c.name}</span><span className={c.ok?'font-bold text-emerald-700':'font-bold text-red-600'}>{c.ok?'شغال':'مشكلة'} · {c.ms}ms · {c.note}</span></div>)}
       {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.</p>}
     </div>
     <div className={card+' space-y-2'}>
       <button type="button" onClick={()=>setShowSvcDates(v=>!v)} className="flex w-full items-center justify-between font-bold text-right">
         <span>مواعيد مراجعة محتوى الخدمات ({rows.length})</span>
-        <span className="text-xs text-[#168B78]">{showSvcDates?'إخفاء ▲':'فتح ▼'}</span>
+        <span className="text-xs text-brand">{showSvcDates?'إخفاء ▲':'فتح ▼'}</span>
       </button>
       {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">تذكير بأقدم الخدمات مراجعة عشان تراجع مصادرها الرسمية.</p>
-      {rows.map(r=><div key={r.id} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#1E4D54] p-2.5 text-sm"><span>{r.name}</span><span className={r.status==='سارية'?'text-emerald-700':r.status==='منتهية'?'font-bold text-red-600':'font-bold text-amber-700'}>{r.status} · {r.date}</span></div>)}</div>}
+      {rows.map(r=><div key={r.id} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span>{r.name}</span><span className={r.status==='سارية'?'text-emerald-700':r.status==='منتهية'?'font-bold text-red-600':'font-bold text-amber-700'}>{r.status} · {r.date}</span></div>)}</div>}
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">سجل العمليات الحساسة</h2>
-      {log.map(x=><div key={x.id} className="rounded-xl border border-slate-200 dark:border-[#1E4D54] p-2.5 text-xs"><p className="font-bold">{x.action}</p><p className="text-slate-600">{x.detail}</p><p className="text-slate-500 dark:text-slate-400" dir="ltr">{x.by} · {ago(x.ts)}</p></div>)}
+      {log.map(x=><div key={x.id} className="rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-xs"><p className="font-bold">{x.action}</p><p className="text-slate-600">{x.detail}</p><p className="text-slate-500 dark:text-slate-400" dir="ltr">{x.by} · {ago(x.ts)}</p></div>)}
       {!log.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>}
     </div>
   </div>

@@ -6,7 +6,7 @@ export const COMMUNITY_ROOMS = [
 
 export const POST_TAGS = [
   { id: 'question', label: 'استفسار', color: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' },
-  { id: 'experience', label: 'تجربة ناجحة', color: 'bg-emerald/15 text-[#168B78] dark:text-[#BDE5D9]' },
+  { id: 'experience', label: 'تجربة ناجحة', color: 'bg-emerald/15 text-brand dark:text-mint' },
   { id: 'warning', label: 'تحذير', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
   { id: 'fee_update', label: 'تحديث رسوم', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' }
 ]
@@ -90,19 +90,19 @@ export const GENDERS = [
 
 export const TIERS = [
   { id: 'new', min: 0, label: 'عضو جديد', bg: 'bg-slate-100 dark:bg-slate-700', text: 'text-slate-700 dark:text-slate-200' },
-  { id: 'active', min: 25, label: 'مشارك نشط', bg: 'bg-emerald/15', text: 'text-[#168B78] dark:text-[#BDE5D9]' },
+  { id: 'active', min: 25, label: 'مشارك نشط', bg: 'bg-emerald/15', text: 'text-brand dark:text-mint' },
   { id: 'guide', min: 75, label: 'دليل مجتمعي', bg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-800 dark:text-purple-200' },
   { id: 'expert', min: 200, label: 'خبير رفيق', bg: 'bg-amber-100 dark:bg-amber-900/40', text: 'text-amber-900 dark:text-amber-200' },
-  { id: 'ambassador', min: 500, label: 'سفير رفيق', bg: 'bg-[#123F46] dark:bg-[#F4B942]', text: 'text-[#F4B942] dark:text-[#123F46]' }
+  { id: 'ambassador', min: 500, label: 'سفير رفيق', bg: 'bg-nile dark:bg-brass', text: 'text-brass dark:text-nile' }
 ]
 
 export const BADGE_DEFS = {
   first_post: { id: 'first_post', label: 'أول مشاركة', color: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' },
-  helper_5: { id: 'helper_5', label: 'مساعد نشط', color: 'bg-emerald/15 text-[#168B78] dark:text-[#BDE5D9]' },
+  helper_5: { id: 'helper_5', label: 'مساعد نشط', color: 'bg-emerald/15 text-brand dark:text-mint' },
   best_answer: { id: 'best_answer', label: 'إجابة معتمدة', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' },
   liked_10: { id: 'liked_10', label: 'محبوب المجتمع', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
   top_expert: { id: 'top_expert', label: 'خبير 200+', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200' },
-  pro_supporter: { id: 'pro_supporter', label: 'رفيق برو', color: 'bg-[#123F46] text-[#F4B942] dark:bg-[#F4B942] dark:text-[#123F46]' },
+  pro_supporter: { id: 'pro_supporter', label: 'رفيق برو', color: 'bg-nile text-brass dark:bg-brass dark:text-nile' },
   vip_founder: { id: 'vip_founder', label: 'VIP مميز', color: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' }
 }
 
@@ -157,10 +157,10 @@ export function suggestUsername(displayName = '', email = '', uid = '') {
 }
 
 export const AVATAR_FRAMES = [
-  { id: 'default', label: 'كلاسيكي', ring: 'ring-1 ring-slate-200 dark:ring-[#1E4D54]', proOnly: false, vipOnly: false },
-  { id: 'emerald', label: 'زمردي', ring: 'ring-2 ring-[#168B78]', proOnly: false, vipOnly: false },
+  { id: 'default', label: 'كلاسيكي', ring: 'ring-1 ring-slate-200 dark:ring-night-line', proOnly: false, vipOnly: false },
+  { id: 'emerald', label: 'زمردي', ring: 'ring-2 ring-brand', proOnly: false, vipOnly: false },
   { id: 'achievement', label: 'إطار الإنجاز', ring: 'ring-2 ring-[#0D9488] ring-offset-2 ring-offset-white dark:ring-offset-[#103238]', proOnly: false, vipOnly: false },
-  { id: 'gold', label: 'ذهبي Pro', ring: 'ring-2 ring-[#F4B942]', proOnly: true, vipOnly: false },
+  { id: 'gold', label: 'ذهبي Pro', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
   { id: 'flame', label: 'متوهج Pro', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
   { id: 'vip_royal', label: 'تاج VIP مخفي', ring: 'ring-2 ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
 ]

@@ -19,7 +19,7 @@ import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
 import {AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
-import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen} from 'lucide-react'
+import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap} from 'lucide-react'
 
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
@@ -40,9 +40,9 @@ import {can,useAuthRole} from './adminAuth'
 
 const col=n=>collection(db,n)
 const cnt=async q=>{try{return (await getCountFromServer(q)).data().count}catch{return 0}}
-const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
+const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
-const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const empty={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)
@@ -77,6 +77,10 @@ export default function Admin(){
   const [user360,setUser360]=useState(null)
   const [u360Edit,setU360Edit]=useState(null)
   const [u360Posts,setU360Posts]=useState([])
+  const [u360Days,setU360Days]=useState(30)
+  const [u360MsgTitle,setU360MsgTitle]=useState('')
+  const [u360MsgBody,setU360MsgBody]=useState('')
+  const [schoolsList,setSchoolsList]=useState([])
   const [openSet,setOpenSet]=useState({dashTools:false,remote:true,schools:false,patcher:false})
   const [confirmDlg,setConfirmDlg]=useState(null)
 
@@ -132,25 +136,25 @@ export default function Admin(){
 
   const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ بنجاح')}catch(e){setMsg('فشل: '+e.message)}}
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
-  const shell=c=><div className={(adminDark?'dark ':'')+'min-h-screen bg-cream p-4 text-navy dark:bg-[#0B1215] dark:text-[#E9EEE9]'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-6xl">{c}</div></div>
+  const shell=c=><div className={(adminDark?'dark ':'')+'min-h-screen bg-cream p-4 text-navy dark:bg-night dark:text-line'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-6xl">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
   if(!user||!user.email)return shell(<div className="mt-24 text-center"><h1 className="mb-2 text-2xl font-bold">لوحة إدارة رفيق</h1><p className="mb-6 text-sm">للمصرّح لهم فقط</p>
     <button className={btn+' bg-navy text-white'} onClick={login}>تسجيل الدخول بحساب Google</button>{msg&&<p className="mt-3 text-sm text-red-600">{msg}</p>}</div>)
-  if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
+  if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 
   const top=role==='owner'||role==='superadmin'
   const openCount=d.tickets.filter(x=>x.status==='open').length
   const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   const tabs=lang==='ar'
-    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار التغييرات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['set','الإعدادات والمدارس']]:[])]
-    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Gov Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['set','Settings & Schools']]:[])]
+    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار التغييرات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['set','الإعدادات والمدارس']]:[])]
+    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Gov Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['set','Settings & Schools']]:[])]
 
-  const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,promos:Ticket,set:Settings}
+  const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,promos:Ticket,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
     [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
-    [lang==='ar'?'التشغيل والمحتوى':'Operations & Content',['services','prices','radar','transit']],
+    [lang==='ar'?'التشغيل والمحتوى':'Operations & Content',['services','prices','radar','transit','schools']],
     [lang==='ar'?'الاشتراكات والباقات':'Subscriptions & Promos',['promos']],
     [lang==='ar'?'النظام والتخصيص':'System & Customization',['msgs','health','staff','set']]
   ]
@@ -245,72 +249,74 @@ export default function Admin(){
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION}</p></div></div>
       <div className="flex flex-wrap gap-2">
-        <button className={btn+' bg-white shadow-sm dark:bg-[#111C21] dark:text-[#E9EEE9]'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
-        <button className={btn+' bg-white shadow-sm dark:bg-[#111C21] dark:text-[#E9EEE9]'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
-        <button className={btn+' bg-white shadow-sm dark:bg-[#111C21] dark:text-[#E9EEE9]'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
-        <button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>signOut(auth)}>{lang==='ar'?'خروج':'Sign out'}</button>
+        <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
+        <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
+        <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
+        <button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>signOut(auth)}>{lang==='ar'?'خروج':'Sign out'}</button>
       </div>
     </div>
 
     <div className="mb-3 flex items-center justify-between gap-2 md:hidden">
-      <button type="button" onClick={()=>setMobileNavOpen(v=>!v)} className={btn+' bg-white shadow-sm dark:bg-[#111C21] dark:text-[#E9EEE9]'}>
+      <button type="button" onClick={()=>setMobileNavOpen(v=>!v)} className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'}>
         {mobileNavOpen?(lang==='ar'?'إغلاق القائمة ✕':'Close Menu ✕'):(lang==='ar'?'قائمة الأقسام ☰':'Sections ☰')}
       </button>
-      <span className="text-xs font-extrabold text-[#168B78]">{(tabs.find(([k])=>k===tab)||[])[1]||tab}</span>
+      <span className="text-xs font-extrabold text-brand">{(tabs.find(([k])=>k===tab)||[])[1]||tab}</span>
     </div>
 
     <div className={'grid grid-cols-1 gap-4 md:items-start '+(sidebarCollapsed?'md:grid-cols-[68px_1fr]':'md:grid-cols-[245px_1fr]')}>
-      <aside className={(mobileNavOpen?'block ':'hidden md:block ')+'rounded-2xl border border-softgray bg-white p-2.5 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21] space-y-2.5 md:sticky md:top-4'}>
+      <aside className={(mobileNavOpen?'block ':'hidden md:block ')+'rounded-2xl border border-softgray bg-white p-2.5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5 md:sticky md:top-4'}>
         <div className="hidden md:flex items-center justify-between px-1">
-          {!sidebarCollapsed&&<span className="text-[11px] font-extrabold text-[#123F46] dark:text-[#BDE5D9]">{lang==='ar'?'وحدة التحكم':'Operations'}</span>}
-          <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} title={sidebarCollapsed?'توسيع القائمة':'طي القائمة'} className="rounded-lg bg-[#F7F8F4] p-1.5 text-[#123F46] dark:bg-[#0B1215] dark:text-[#BDE5D9]">{sidebarCollapsed?<PanelRightOpen size={15}/>:<PanelRightClose size={15}/>}</button>
+          {!sidebarCollapsed&&<span className="text-[11px] font-extrabold text-nile dark:text-mint">{lang==='ar'?'وحدة التحكم':'Operations'}</span>}
+          <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} title={sidebarCollapsed?'توسيع القائمة':'طي القائمة'} className="rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-mint">{sidebarCollapsed?<PanelRightOpen size={15}/>:<PanelRightClose size={15}/>}</button>
         </div>
         {groups.map(([grp,keys])=>{
           const items=tabs.filter(([k])=>keys.includes(k))
           if(!items.length)return null
-          return <div key={grp} className="rounded-xl bg-[#F7F8F4] p-2 dark:bg-[#0B1215]">
+          return <div key={grp} className="rounded-xl bg-paper p-2 dark:bg-night">
             {!sidebarCollapsed&&<p className="mb-1.5 px-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">{grp}</p>}
-            <div className="flex flex-wrap gap-1 md:flex-col">{items.map(([k,l])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;return <button key={k} title={l} onClick={()=>{setTab(k);setMobileNavOpen(false)}} className={'flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-right text-xs font-bold transition '+(sidebarCollapsed?'justify-center ':'')+(tab===k?'bg-[#123F46] text-white dark:bg-[#168B78]':'text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-[#111C21]')}><Icon size={15} className="shrink-0"/>{!sidebarCollapsed&&<span className="truncate">{l}</span>}</button>})}</div>
+            <div className="flex flex-wrap gap-1 md:flex-col">{items.map(([k,l])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;return <button key={k} title={l} onClick={()=>{setTab(k);setMobileNavOpen(false)}} className={'flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-right text-xs font-bold transition '+(sidebarCollapsed?'justify-center ':'')+(tab===k?'bg-nile text-white dark:bg-brand':'text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-night-2')}><Icon size={15} className="shrink-0"/>{!sidebarCollapsed&&<span className="truncate">{l}</span>}</button>})}</div>
           </div>
         })}
       </aside>
 
       <main className="min-w-0 space-y-4">
-        {(openCount>0||pendingPays>0)&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#F4B942]/50 bg-[#F4B942]/15 px-4 py-2.5 text-xs font-bold text-[#123F46] dark:text-[#F4B942]">
+        {(openCount>0||pendingPays>0)&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-4 py-2.5 text-xs font-bold text-nile dark:text-brass">
           <span>تنبيهات تحتاج مراجعتك الآن: {openCount>0?`تذاكر مفتوحة (${openCount}) `:''}{pendingPays>0?`· طلبات دفع معلّقة (${pendingPays})`:''}</span>
           <div className="flex gap-1.5">
-            {openCount>0&&<button type="button" onClick={()=>setTab('tickets')} className="rounded-xl bg-[#123F46] px-2.5 py-1 text-[11px] text-white">فتح التذاكر</button>}
-            {pendingPays>0&&<button type="button" onClick={()=>setTab('promos')} className="rounded-xl bg-[#168B78] px-2.5 py-1 text-[11px] text-white">مراجعة الدفع</button>}
+            {openCount>0&&<button type="button" onClick={()=>setTab('tickets')} className="rounded-xl bg-nile px-2.5 py-1 text-[11px] text-white">فتح التذاكر</button>}
+            {pendingPays>0&&<button type="button" onClick={()=>setTab('promos')} className="rounded-xl bg-brand px-2.5 py-1 text-[11px] text-white">مراجعة الدفع</button>}
           </div>
         </div>}
-        {msg&&<p className="rounded-xl border border-softgray bg-white px-3 py-2 text-sm font-semibold shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21] dark:text-[#E9EEE9]">{msg}</p>}
+        {msg&&<p className="rounded-xl border border-softgray bg-white px-3 py-2 text-sm font-semibold shadow-sm dark:border-night-line dark:bg-night-2 dark:text-line">{msg}</p>}
 
         {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
-      <div className="w-full max-w-lg max-h-[85vh] overflow-y-auto space-y-3 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-[#111C21]" onClick={e=>e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-softgray pb-2 dark:border-[#1E4D54]">
+      <div className="w-full max-w-lg max-h-[85vh] overflow-y-auto space-y-3 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-softgray pb-2 dark:border-night-line">
           <div><h3 className="font-extrabold text-base">User 360 — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · {user360.u.uid}</p></div>
-          <button onClick={()=>setUser360(null)} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold dark:bg-[#0B1215]">إغلاق</button>
+          <button onClick={()=>setUser360(null)} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold dark:bg-night">إغلاق</button>
         </div>
         <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B1215]"><p className="font-extrabold text-[#168B78]">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B1215]"><p className="font-extrabold">{user360.cp?.points||0}</p><p className="text-[10px] text-slate-500">نقاط المجتمع</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B1215]"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion}`:'—'}</p><p className="text-[10px] text-slate-500">إصدار التطبيق</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-[#0B1215]"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold text-brand">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold">{user360.cp?.points||0}</p><p className="text-[10px] text-slate-500">نقاط المجتمع</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion}`:'—'}</p><p className="text-[10px] text-slate-500">إصدار التطبيق</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
-        {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-[#0B1215]" dir="ltr">{user360.u.device}</p>}
-        {u360Edit&&<div className="space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-[#1E4D54]">
-          <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">تخصيص الحساب (اختيار مرئي مباشر)</p>
+        {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
+        {u360Edit&&<div className="space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
+          <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">تخصيص الحساب (اختيار مرئي مباشر)</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">الاسم الظاهر</label><input className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder="الاسم الظاهر"/></div>
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">اسم المستخدم (@username)</label><input className={inp} dir="ltr" value={u360Edit.username} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="username"/></div>
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">لقب مخصص (Tag)</label><input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="مثال: مؤسس، خبير معتمد"/></div>
-            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">إطار الصورة</label><select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>{AVATAR_FRAMES.map(fr=><option key={fr.id} value={fr.id}>{fr.label}</option>)}</select></div>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">نقاط المجتمع</label><input type="number" min="0" className={inp} value={u360Edit.points??0} onChange={e=>setU360Edit({...u360Edit,points:Number(e.target.value)||0})}/></div>
+            <div className="sm:col-span-2"><label className="mb-1 block text-[10px] font-bold text-slate-500">إطار الصورة</label><select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>{AVATAR_FRAMES.map(fr=><option key={fr.id} value={fr.id}>{fr.label}</option>)}</select></div>
           </div>
           <div>
-            <label className="mb-1 block text-[10px] font-bold text-slate-500">اختر الأفاتار (يشمل VIP):</label>
-            <div className="grid max-h-36 grid-cols-6 gap-1.5 overflow-y-auto rounded-xl bg-[#F7F8F4] p-2 dark:bg-[#0B1215]">
-              {AVATARS.map(av=><button type="button" key={av.id} title={av.label} onClick={()=>setU360Edit({...u360Edit,avatarId:av.id})} className={'flex flex-col items-center rounded-xl p-1 transition '+(u360Edit.avatarId===av.id?'ring-2 ring-[#168B78] bg-white dark:bg-[#111C21]':'opacity-80 hover:opacity-100')}>
+            <label className="mb-1 block text-[10px] font-bold text-slate-500">اختر الأفاتار (يشمل PRO و VIP):</label>
+            <div className="grid max-h-40 grid-cols-6 gap-1.5 overflow-y-auto rounded-xl bg-paper p-2 dark:bg-night">
+              {AVATARS.map(av=><button type="button" key={av.id} title={av.label} onClick={()=>setU360Edit({...u360Edit,avatarId:av.id})} className={'flex flex-col items-center rounded-xl p-1 transition '+(u360Edit.avatarId===av.id?'ring-2 ring-brand bg-white dark:bg-night-2':'opacity-80 hover:opacity-100')}>
                 <AvatarSvg avatarId={av.id} frameId={u360Edit.frameId||'default'} isPro={av.proOnly} size="sm"/>
+                {av.vipOnly?<span className="mt-0.5 rounded bg-fuchsia-600 px-1 text-[8px] font-bold text-white">VIP</span>:av.proOnly?<span className="mt-0.5 rounded bg-brand-deep px-1 text-[8px] font-bold text-brand-gold">PRO</span>:null}
               </button>)}
             </div>
           </div>
@@ -320,29 +326,48 @@ export default function Admin(){
               {Object.values(BADGE_DEFS).map(b=>{
                 const curList=u360Edit.badges.split(',').map(x=>x.trim()).filter(Boolean)
                 const has=curList.includes(b.id)
-                return <button type="button" key={b.id} onClick={()=>{const next=has?curList.filter(x=>x!==b.id):[...curList,b.id];setU360Edit({...u360Edit,badges:next.join(', ')})}} className={'rounded-full px-2.5 py-1 text-[10px] font-bold transition '+(has?'ring-2 ring-[#168B78] '+b.color:'bg-[#F7F8F4] text-slate-500 dark:bg-[#0B1215]')}>{has?'✓ ':''}{b.label}</button>
+                return <button type="button" key={b.id} onClick={()=>{const next=has?curList.filter(x=>x!==b.id):[...curList,b.id];setU360Edit({...u360Edit,badges:next.join(', ')})}} className={'rounded-full px-2.5 py-1 text-[10px] font-bold transition '+(has?'ring-2 ring-brand '+b.color:'bg-paper text-slate-500 dark:bg-night')}>{has?'✓ ':''}{b.label}</button>
               })}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/promo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_extend',uid:user360.u.uid,addDays:30})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التفعيل');setMsg('تم منح اشتراك Pro 30 يوم للمستخدم ✓');await loadStatic()})} className={btn+' bg-[#123F46] text-[#F4B942]'}>منح Pro 30 يوم ★</button>
-            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/promo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_revoke_sub',uid:user360.u.uid})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر الإلغاء');setMsg('تم سحب اشتراك Pro من المستخدم ✓');await loadStatic()})} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
+          <div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
+            <label className="block text-[10px] font-bold text-slate-500">إدارة اشتراك Pro (حدد عدد الأيام):</label>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'rounded-lg px-2 py-1 text-[10px] font-bold '+(Number(u360Days)===dn?'bg-brand text-white':'bg-white dark:bg-night-2')}>{dn} يوم</button>)}
+              <input type="number" min="1" max="365" value={u360Days} onChange={e=>setU360Days(Math.max(1,Math.min(365,Number(e.target.value)||1)))} className="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-night-line dark:bg-night-2"/>
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/promo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_extend',uid:user360.u.uid,addDays:Number(u360Days)||30})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التفعيل');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:true}}:null);setMsg(`تم منح اشتراك Pro (${u360Days} يوم) للمستخدم ✓`);await loadStatic()})} className={btn+' bg-brand-deep text-brand-gold'}>منح Pro ({u360Days} يوم) ★</button>
+              <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/promo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_revoke_sub',uid:user360.u.uid})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر الإلغاء');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:false}}:null);setMsg('تم سحب اشتراك Pro من المستخدم ✓');await loadStatic()})} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
+            </div>
           </div>
-          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:u360Edit.customTag||null,avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?{...x,cp:j.profile}:null);setMsg('تم تحديث بيانات المستخدم بنجاح ✓');await loadStatic()})} className={btn+' w-full bg-[#168B78] text-white'}>حفظ تعديلات المستخدم</button>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_ban_mute',targetUid:user360.u.uid,muteHours:24})});setMsg('تم كتم المستخدم 24 ساعة في المجتمع')})} className={btn+' bg-amber-100 text-amber-900'}>كتم 24 ساعة</button>
+            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const nextBan=!user360.cp?.banned;await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_ban_mute',targetUid:user360.u.uid,banned:nextBan})});setUser360(x=>x?{...x,cp:{...(x.cp||{}),banned:nextBan}}:null);setMsg(nextBan?'تم حظر المستخدم من المجتمع':'تم فك حظر المستخدم')})} className={btn+' bg-rose-100 text-rose-800'}>{user360.cp?.banned?'فك الحظر':'حظر من المجتمع'}</button>
+          </div>
+          <div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
+            <label className="block text-[10px] font-bold text-slate-500">إرسال رسالة / إشعار مباشر لهذا المستخدم:</label>
+            <input className={inp} value={u360MsgTitle} onChange={e=>setU360MsgTitle(e.target.value)} placeholder="عنوان الرسالة (مثال: تفعيل حسابك)"/>
+            <div className="flex gap-1.5">
+              <input className={inp} value={u360MsgBody} onChange={e=>setU360MsgBody(e.target.value)} placeholder="نص الرسالة..."/>
+              <button type="button" onClick={()=>run(async()=>{if(!u360MsgBody.trim())return;await addDoc(col('messages'),{title:u360MsgTitle.trim()||'رسالة من إدارة رفيق',body:u360MsgBody.trim(),kind:'inbox',to:'group',toUids:[user360.u.uid],from:user.email,ts:serverTimestamp()});const tok=await auth.currentUser.getIdToken();await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({uids:[user360.u.uid],title:u360MsgTitle.trim()||'رفيق',body:u360MsgBody.trim()})}).catch(()=>{});setU360MsgTitle('');setU360MsgBody('');setMsg('تم إرسال الرسالة والتنبيه للمستخدم ✓')})} className={btn+' shrink-0 bg-brand text-white'}>إرسال</button>
+            </div>
+          </div>
+          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:u360Edit.customTag||null,avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?{...x,cp:j.profile}:null);setMsg('تم تحديث بيانات المستخدم بنجاح ✓');await loadStatic()})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
         {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم ({u360Posts.length}):</p>
-          {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-[#0B1215]">
+          {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night">
             <span className="truncate flex-1">[{p.status||'active'}] {p.title||p.body?.slice(0,55)}</span>
             <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'delete_item',targetType:'post',postId:p.id})});setU360Posts(ps=>ps.filter(x=>x.id!==p.id));setMsg('تم حذف المنشور')})} className="text-rose-600 font-bold shrink-0">حذف</button>
           </div>)}
         </div>}
         <div><p className="text-xs font-bold mb-1">طلبات الدفع ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
-          {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><p key={r.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B1215]">{r.id} · {r.planLabel} · {r.amount} {r.currency} · {r.status}</p>)}
+          {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><p key={r.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-night">{r.id} · {r.planLabel} · {r.amount} {r.currency} · {r.status}</p>)}
         </div>
         <div><p className="text-xs font-bold mb-1">التذاكر ({(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length}):</p>
-          {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-[#0B1215]">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
+          {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-night">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
         </div>
-        <div className="pt-2 border-t border-softgray dark:border-[#1E4D54]">
+        <div className="pt-2 border-t border-softgray dark:border-night-line">
           <button type="button" onClick={()=>setConfirmDlg({title:'حذف بيانات المستخدم',message:`هل تريد حذف سجل ${user360.u.email||user360.u.uid} من الداشبورد؟`,danger:true,onConfirm:()=>run(async()=>{await deleteDoc(doc(db,'users',user360.u.uid)).catch(()=>{});await deleteDoc(doc(db,'communityProfiles',user360.u.uid)).catch(()=>{});await deleteDoc(doc(db,'fcmTokens',user360.u.uid)).catch(()=>{});setUser360(null);await loadStatic()})})} className="w-full rounded-xl bg-rose-50 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف بيانات المستخدم</button>
         </div>
       </div>
@@ -358,36 +383,36 @@ export default function Admin(){
               </div>
               <input className={inp} value={dbQ} onChange={e=>setDbQ(e.target.value)} placeholder="ابحث عن أي مستخدم في قاعدة البيانات..."/>
               {dbNeedle&&<div className="space-y-1.5 pt-1">
-                {dbMatches.map(u=>{const cp=(d.cProfs||[]).find(c=>c.uid===u.uid);return <div key={u.uid} onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="cursor-pointer flex flex-wrap items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 text-xs hover:border-[#0F7566] dark:border-[#1E4D54] dark:bg-[#0B1215]">
-                  <div><span className="font-bold">{cp?.displayName||u.name||'زائر'}</span> {cp?.username&&<span dir="ltr" className="text-[#168B78]">@{cp.username}</span>} <span dir="ltr" className="text-slate-400">{u.email||'—'}</span></div>
-                  <div className="flex items-center gap-2"><span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold dark:bg-[#111C21]">{cp?.isPro?'PRO':'مجاني'}</span><button type="button" onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="rounded bg-[#168B78] px-2 py-0.5 text-[10px] font-bold text-white">User 360</button></div>
+                {dbMatches.map(u=>{const cp=(d.cProfs||[]).find(c=>c.uid===u.uid);return <div key={u.uid} onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="cursor-pointer flex flex-wrap items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 text-xs hover:border-brand dark:border-night-line dark:bg-night">
+                  <div><span className="font-bold">{cp?.displayName||u.name||'زائر'}</span> {cp?.username&&<span dir="ltr" className="text-brand">@{cp.username}</span>} <span dir="ltr" className="text-slate-400">{u.email||'—'}</span></div>
+                  <div className="flex items-center gap-2"><span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold dark:bg-night-2">{cp?.isPro?'PRO':'مجاني'}</span><button type="button" onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="rounded bg-brand px-2 py-0.5 text-[10px] font-bold text-white">User 360</button></div>
                 </div>})}
                 {!dbMatches.length&&<p className="text-xs text-slate-400">لا توجد نتائج مطابقة.</p>}
               </div>}
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 rf-num">
-              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{d.onlineCount??0}</p><p className="text-xs font-bold">متصلين الآن</p><p className="text-[10px] text-slate-500 dark:text-slate-400">ذروة: {peakLive}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-[#123F46] dark:text-[#BDE5D9]">{d.st.usersTotal||d.users.length||0}</p><p className="text-xs font-bold">المسجلين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">PWA: {d.st.installs||0} · Push: {d.tokensCount||0}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-[#123F46] dark:text-[#BDE5D9]">{(d.events||[]).filter(e=>e.p==='landing_visit').length}</p><p className="text-xs font-bold">زيارات الموقع</p><p className="text-[10px] text-slate-500 dark:text-slate-400">إجمالي التفاعلات: {(d.events||[]).length}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{proUsersCount}</p><p className="text-xs font-bold">مشتركي Pro الفعليين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">أكواد مفعّلة: {d.redemptions.length}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]">{totalEgp} ج</p><p className="text-xs font-bold">مبيعات إنستا باي</p><p className="text-[10px] text-slate-500 dark:text-slate-400">طلبات معلّقة: {pendingPays}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-[#168B78]" dir="ltr">${totalUsd}</p><p className="text-xs font-bold">مبيعات PayPal</p><p className="text-[10px] text-slate-500 dark:text-slate-400">عمليات مقبولة: {approvedPays.length}</p></div>
-              <div className={card}><p className="text-2xl font-extrabold text-amber-600 dark:text-[#F4B942]">{openCount}</p><p className="text-xs font-bold">تذاكر مفتوحة</p><p className="text-[10px] text-slate-500 dark:text-slate-400">خدمات: {d.services.length}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-brand">{d.onlineCount??0}</p><p className="text-xs font-bold">متصلين الآن</p><p className="text-[10px] text-slate-500 dark:text-slate-400">ذروة: {peakLive}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-nile dark:text-mint">{d.st.usersTotal||d.users.length||0}</p><p className="text-xs font-bold">المسجلين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">PWA: {d.st.installs||0} · Push: {d.tokensCount||0}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-nile dark:text-mint">{(d.events||[]).filter(e=>e.p==='landing_visit').length}</p><p className="text-xs font-bold">زيارات الموقع</p><p className="text-[10px] text-slate-500 dark:text-slate-400">إجمالي التفاعلات: {(d.events||[]).length}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-brand">{proUsersCount}</p><p className="text-xs font-bold">مشتركي Pro الفعليين</p><p className="text-[10px] text-slate-500 dark:text-slate-400">أكواد مفعّلة: {d.redemptions.length}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-brand">{totalEgp} ج</p><p className="text-xs font-bold">مبيعات إنستا باي</p><p className="text-[10px] text-slate-500 dark:text-slate-400">طلبات معلّقة: {pendingPays}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-brand" dir="ltr">${totalUsd}</p><p className="text-xs font-bold">مبيعات PayPal</p><p className="text-[10px] text-slate-500 dark:text-slate-400">عمليات مقبولة: {approvedPays.length}</p></div>
+              <div className={card}><p className="text-2xl font-extrabold text-amber-600 dark:text-brass">{openCount}</p><p className="text-xs font-bold">تذاكر مفتوحة</p><p className="text-[10px] text-slate-500 dark:text-slate-400">خدمات: {d.services.length}</p></div>
               <div className={card}><p className="text-2xl font-extrabold text-rose-600 dark:text-rose-400">{pendingPays}</p><p className="text-xs font-bold">طلبات دفع معلّقة</p><p className="text-[10px] text-slate-500 dark:text-slate-400">إجمالي الطلبات: {(d.payReqs||[]).length}</p></div>
             </div>
 
             <AdminCharts users={d.users} tickets={d.tickets} events={d.events} redemptions={d.redemptions} lang={lang}/>
 
             <div className={card}>
-              <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-[#123F46] dark:text-[#BDE5D9]">
+              <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
                 <span>أدوات التصدير (JSON / CSV) وتصفير التجارب</span>
-                <span className="text-xs text-[#168B78]">{openSet.dashTools?'إخفاء ▲':'فتح ▼'}</span>
+                <span className="text-xs text-brand">{openSet.dashTools?'إخفاء ▲':'فتح ▼'}</span>
               </button>
               {openSet.dashTools&&<div className="mt-3 flex flex-wrap gap-2">
-              <button className={btn+' bg-[#168B78] text-white'} onClick={exportFullDashboardJson}>تصدير الداشبورد كاملة (JSON)</button>
-              <button className={btn+' bg-slate-100 dark:bg-[#0B1215] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['UID','الاسم','البريد','المنصة','PWA'],(d.users||[]).map(u=>[u.uid,u.name,u.email,u.platform,u.standalone?'yes':'no']))}>تصدير المستخدمين (CSV)</button>
-              <button className={btn+' bg-slate-100 dark:bg-[#0B1215] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['ID','المستخدم','البريد','الباقة','الطريقة','المبلغ','العملة','الحالة'],(d.payReqs||[]).map(r=>[r.id,r.username,r.email,r.planLabel,r.method,r.amount,r.currency,r.status]))}>تصدير المدفوعات (CSV)</button>
-              <button className={btn+' bg-slate-100 dark:bg-[#0B1215] dark:text-[#E9EEE9]'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>تصدير التذاكر (CSV)</button>
+              <button className={btn+' bg-brand text-white'} onClick={exportFullDashboardJson}>تصدير الداشبورد كاملة (JSON)</button>
+              <button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['UID','الاسم','البريد','المنصة','PWA'],(d.users||[]).map(u=>[u.uid,u.name,u.email,u.platform,u.standalone?'yes':'no']))}>تصدير المستخدمين (CSV)</button>
+              <button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['ID','المستخدم','البريد','الباقة','الطريقة','المبلغ','العملة','الحالة'],(d.payReqs||[]).map(r=>[r.id,r.username,r.email,r.planLabel,r.method,r.amount,r.currency,r.status]))}>تصدير المدفوعات (CSV)</button>
+              <button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>تصدير التذاكر (CSV)</button>
               <button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>تصفير الإحصائيات التجريبية</button>
             </div>}</div>
           </div>}
@@ -395,11 +420,11 @@ export default function Admin(){
           {tab==='services'&&<div className="space-y-3">
             {can(s,'services')&&<div className={card+' space-y-2'}><h2 className="font-bold">{eid?'تعديل خدمة':'إضافة خدمة'}</h2>
               {fld('name','اسم الخدمة')}{fld('online','هل تتم أونلاين؟')}{fld('docs','الأوراق (سطر لكل ورقة)',3)}{fld('steps','الخطوات (سطر لكل خطوة)',3)}{fld('fees','الرسوم (البند:السعر في كل سطر)',3)}{fld('link','الرابط الرسمي')}{fld('source','المصدر')}{fld('note','ملاحظة')}
-              <div className="flex flex-wrap gap-2"><button className={btn+' bg-[#168B78] text-white'} onClick={saveSvc}>حفظ</button>
-                {eid&&<button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
-                <button className={btn+' bg-slate-200 dark:bg-[#1E4D54] dark:text-[#E9EEE9]'} onClick={()=>run(async()=>{for(const x of BUILTIN)await setDoc(doc(db,'services',x.id),x)})}>رفع الخدمات الأساسية</button></div></div>}
+              <div className="flex flex-wrap gap-2"><button className={btn+' bg-brand text-white'} onClick={saveSvc}>حفظ</button>
+                {eid&&<button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
+                <button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>run(async()=>{for(const x of BUILTIN)await setDoc(doc(db,'services',x.id),x)})}>رفع الخدمات الأساسية</button></div></div>}
             {d.services.map(x=><div key={x.id} className={card+' flex items-center justify-between'}><div><p className="font-semibold">{x.name}</p><p className="text-xs text-slate-500 dark:text-slate-400">آخر مراجعة: {x.verifiedAt||'—'}</p></div>
-              {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-[#168B78] font-bold" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-500 font-bold" onClick={()=>setConfirmDlg({title:'حذف الخدمة',message:'هل تريد حذف هذه الخدمة؟',danger:true,onConfirm:()=>run(()=>deleteDoc(doc(db,'services',x.id)))})}>حذف</button></div>}</div>)}
+              {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-brand font-bold" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-500 font-bold" onClick={()=>setConfirmDlg({title:'حذف الخدمة',message:'هل تريد حذف هذه الخدمة؟',danger:true,onConfirm:()=>run(()=>deleteDoc(doc(db,'services',x.id)))})}>حذف</button></div>}</div>)}
             {!d.services.length&&<p className="text-sm">لا توجد خدمات بعد. اضغط "رفع الخدمات الأساسية".</p>}
           </div>}
 
@@ -415,12 +440,32 @@ export default function Admin(){
           {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
             <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="community_mod">أدمن مجتمع (Community Admin)</option><option value="moderator">Moderator</option></select>
             {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">قوالب جاهزة:</span>
-              {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 dark:bg-[#0B1215] dark:text-[#E9EEE9] px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
+              {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
               <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}
-            <button className={btn+' bg-[#168B78] text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});audit('إضافة أو تعديل مشرف',a.email+' · '+a.role);await loadStatic()})}>حفظ المشرف</button></div>
+            <button className={btn+' bg-brand text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});audit('إضافة أو تعديل مشرف',a.email+' · '+a.role);await loadStatic()})}>حفظ المشرف</button></div>
             {d.staff.map(x=><div key={x.email} className={card+' flex items-center justify-between'}><span dir="ltr" className="text-sm">{x.email} · {x.role}</span>
               <button className="text-sm text-red-500 font-bold" onClick={()=>run(async()=>{await deleteDoc(doc(db,'admins',x.email));audit('حذف مشرف',x.email);await loadStatic()})}>حذف</button></div>)}</div>}
 
+          {tab==='schools'&&<div className="space-y-4">
+            <div className={card+' space-y-3'}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-bold text-sm">دليل المدارس — المزامنة والاستيراد والإدارة</h2>
+                <button type="button" className="text-xs font-bold text-brand underline" onClick={()=>run(async()=>{const s=await getDocs(query(col('schoolsCatalog'),limit(100)));setSchoolsList(s.docs.map(x=>({id:x.id,...x.data()})))})}>عرض المدارس المضافة ({schoolsList.length})</button>
+              </div>
+              <button className={btn+' bg-brand-deep text-white dark:bg-brand'} onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/sync-schools',{method:'POST',headers:{Authorization:'Bearer '+tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشلت المزامنة');setMsg(`تمت مزامنة ${j.count} مدرسة من EgyptSchools.info`)})}>مزامنة دليل المدارس الآن (EgyptSchools.info)</button>
+              <div>
+                <label className="mb-1 block text-xs font-bold">استيراد مدارس من JSON أو CSV (name,gov,area,type,fees)</label>
+                <textarea rows={4} className={inp} dir="ltr" value={schoolImportText} onChange={e=>setSchoolImportText(e.target.value)} placeholder={'[{"name":"مدرسة النيل","gov":"القاهرة","area":"المعادي","type":"لغات","fees":"25000"}]'}/>
+              </div>
+              <button className={btn+' bg-brand text-white'} onClick={importSchools}>استيراد المدارس إلى قاعدة البيانات</button>
+              {!!schoolsList.length&&<div className="max-h-72 space-y-1.5 overflow-y-auto pt-2 border-t border-softgray dark:border-night-line">
+                {schoolsList.map(sc=><div key={sc.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
+                  <div><p className="font-bold">{sc.name}</p><p className="text-[10px] text-slate-500">{sc.gov||''} · {sc.area||''} · {sc.type||''} {sc.fees?`· ${sc.fees}`:''}</p></div>
+                  <button type="button" onClick={()=>run(async()=>{await deleteDoc(doc(db,'schoolsCatalog',sc.id));setSchoolsList(l=>l.filter(x=>x.id!==sc.id))})} className="text-rose-600 font-bold">حذف</button>
+                </div>)}
+              </div>}
+            </div>
+          </div>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
@@ -433,14 +478,14 @@ export default function Admin(){
                 <input className={inp} dir="ltr" value={ttUrl} onChange={e=>setTtUrl(e.target.value)} placeholder="رابط تيك توك (اختياري)"/>
                 <input className={inp} dir="ltr" value={ytUrl} onChange={e=>setYtUrl(e.target.value)} placeholder="رابط يوتيوب (اختياري)"/>
               </div>
-              <p className="text-xs font-bold text-[#168B78]">الإصدار الحالي في التطبيق: v{APP_VERSION}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 132)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
+              <p className="text-xs font-bold text-brand">الإصدار الحالي في التطبيق: v{APP_VERSION}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 132)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
               <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (Remote Config — اختياري)</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
               <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
 
-              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]/50 space-y-2">
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">تخصيص أسماء الأقسام والغرف (تعديل مباشر)</p>
+                  <p className="text-xs font-extrabold text-nile dark:text-mint">تخصيص أسماء الأقسام والغرف (تعديل مباشر)</p>
                   <button type="button" onClick={()=>setLabelsCfg({})} className="text-[11px] font-bold text-rose-600 underline">استعادة الافتراضي</button>
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -450,8 +495,8 @@ export default function Admin(){
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]/50 space-y-2">
-                <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">نافذة التقييم والدعم الدورية (Feedback Popup)</p>
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">نافذة التقييم والدعم الدورية (Feedback Popup)</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={fbOn} onChange={e=>setFbOn(e.target.checked)}/> تفعيل النافذة الدورية للمستخدمين</label>
                   <select className={inp+' w-auto'} value={fbDays} onChange={e=>setFbDays(e.target.value)}>
@@ -463,43 +508,43 @@ export default function Admin(){
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]/50 space-y-2.5">
-                <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">نصوص الترحيب وإخفاء/إظهار الأقسام</p>
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2.5">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">نصوص الترحيب وإخفاء/إظهار الأقسام</p>
                 <input className={inp} value={welcomeTitle} onChange={e=>setWelcomeTitle(e.target.value)} placeholder="سؤال الترحيب في الرئيسية (افتراضي: إيه اللي محتاج تخلصه النهارده؟)"/>
                 <div className="flex flex-wrap gap-1.5">
                   {[['services','المصالح'],['transit','المواصلات'],['worship','صلاتك'],['family','أسرتي'],['bills','الفواتير'],['vault','الخزنة'],['schools','المدارس'],['abroad','السفر'],['community','المجتمع'],['goals','الأهداف'],['emergency','الطوارئ']].map(([tid,tlbl])=>{
                     const hidden=disabledTabs.includes(tid)
-                    return <button type="button" key={tid} onClick={()=>setDisabledTabs(prev=>hidden?prev.filter(x=>x!==tid):[...prev,tid])} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(hidden?'bg-rose-100 text-rose-700 line-through dark:bg-rose-950/40 dark:text-rose-300':'bg-white text-[#123F46] dark:bg-[#111C21] dark:text-slate-200')}>{hidden?'مخفي: ':'ظاهر: '}{tlbl}</button>
+                    return <button type="button" key={tid} onClick={()=>setDisabledTabs(prev=>hidden?prev.filter(x=>x!==tid):[...prev,tid])} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(hidden?'bg-rose-100 text-rose-700 line-through dark:bg-rose-950/40 dark:text-rose-300':'bg-white text-nile dark:bg-night-2 dark:text-slate-200')}>{hidden?'مخفي: ':'ظاهر: '}{tlbl}</button>
                   })}
                 </div>
               </div>
 
-              <button className={btn+' bg-[#168B78] text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,schools:!o.schools}))} className="flex w-full items-center justify-between font-bold text-sm">
                 <span>دليل المدارس — المزامنة والاستيراد</span>
-                <span className="text-xs text-[#168B78]">{openSet.schools?'إخفاء ▲':'فتح ▼'}</span>
+                <span className="text-xs text-brand">{openSet.schools?'إخفاء ▲':'فتح ▼'}</span>
               </button>
               {openSet.schools&&<div className="space-y-2.5 pt-2">
-              <button className={btn+' bg-[#123F46] text-white dark:bg-[#168B78]'} onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/sync-schools',{method:'POST',headers:{Authorization:'Bearer '+tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشلت المزامنة');setMsg(`تمت مزامنة ${j.count} مدرسة من EgyptSchools.info`)})}>مزامنة دليل المدارس الآن (EgyptSchools.info)</button>
+              <button className={btn+' bg-nile text-white dark:bg-brand'} onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch('/api/sync-schools',{method:'POST',headers:{Authorization:'Bearer '+tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشلت المزامنة');setMsg(`تمت مزامنة ${j.count} مدرسة من EgyptSchools.info`)})}>مزامنة دليل المدارس الآن (EgyptSchools.info)</button>
               <div>
                 <label className="mb-1 block text-xs font-bold">استيراد مدارس من JSON أو CSV (name,gov,area,type,fees)</label>
                 <textarea rows={4} className={inp} dir="ltr" value={schoolImportText} onChange={e=>setSchoolImportText(e.target.value)} placeholder={'[{"name":"مدرسة النيل","gov":"القاهرة","area":"المعادي","type":"لغات","fees":"25000"}]'}/>
               </div>
-              <button className={btn+' bg-[#168B78] text-white'} onClick={importSchools}>استيراد المدارس إلى قاعدة البيانات</button></div>}
+              <button className={btn+' bg-brand text-white'} onClick={importSchools}>استيراد المدارس إلى قاعدة البيانات</button></div>}
             </div>
 
             <div className={card+' space-y-2.5'}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,patcher:!o.patcher}))} className="flex w-full items-center justify-between font-bold text-sm">
                 <span>تحديث البيانات المباشر (JSON Patcher — بدون APK جديد)</span>
-                <span className="text-xs text-[#168B78]">{openSet.patcher?'إخفاء ▲':'فتح ▼'}</span>
+                <span className="text-xs text-brand">{openSet.patcher?'إخفاء ▲':'فتح ▼'}</span>
               </button>
               {openSet.patcher&&<div className="space-y-2.5 pt-2">
               <p className="text-xs text-slate-500 dark:text-slate-400">الصق كود JSON لتحديث الخدمات أو الأسعار أو المدارس فوراً على موبايلات كل المستخدمين.</p>
               <textarea rows={4} className={inp} dir="ltr" value={patchJson} onChange={e=>setPatchJson(e.target.value)} placeholder='{"collection":"services","items":[{"id":"id-card","note":"تحديث فوري"}]}'/>
-              <button className={btn+' bg-[#123F46] text-white dark:bg-[#168B78]'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button></div>}
+              <button className={btn+' bg-nile text-white dark:bg-brand'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button></div>}
             </div>
           </div>}
         </ErrorBoundary>

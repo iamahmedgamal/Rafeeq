@@ -2,22 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --rf-teal: #123F46;
-  --rf-emerald: #168B78;
-  --rf-mint: #BDE5D9;
-  --rf-bg: #F7F8F4;
-  --rf-surface: #FFFFFF;
-  --rf-border: #E9EEE9;
-  --rf-ink: #263A3C;
+/* ───────────────────────── Rafeeq visual identity v2 ─────────────────────────
+   One set of variables drives every color. Tailwind tokens (brand, nile, paper…)
+   read them, so light/dark mode and the app themes switch the whole app at once. */
+:root, [data-theme="classic"] {
+  --c-brand: 15 117 102;      /* #0F7566 Rafeeq teal — actions */
+  --c-brand-light: 92 200 180;/* #5CC8B4 brand text on dark */
+  --c-nile: 14 59 64;         /* #0E3B40 headings, dark surfaces */
+  --c-paper: 244 247 245;     /* #F4F7F5 background (cool, not cream) */
+  --c-line: 223 231 227;      /* #DFE7E3 hairlines */
+  --c-mint: 199 230 220;      /* #C7E6DC */
+  --c-mint-wash: 230 242 238; /* #E6F2EE icon tiles */
+  --c-brass: 214 162 58;      /* #D6A23A Pro accent */
+  --c-brass-deep: 138 106 43; /* #8A6A2B */
+  --c-ink: 30 46 48;          /* #1E2E30 body text */
+  --c-night: 10 20 22;        /* #0A1416 */
+  --c-night-2: 18 31 35;      /* #121F23 */
+  --c-night-line: 34 54 59;   /* #22363B */
+  --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
 }
+[data-theme="royal_gold"]      { --c-brand: 176 120 26;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70; }
+[data-theme="emerald_night"]   { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56; }
+[data-theme="midnight_indigo"] { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100; }
+[data-theme="burgundy_velvet"] { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45; }
+[data-theme="royal_violet"]    { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98; }
 
-.dark {
-  --rf-bg: #0B1215;
-  --rf-surface: #111C21;
-  --rf-border: #1E4D54;
-  --rf-ink: #E9EEE9;
+/* Legacy variables used by the landing page and older components */
+:root {
+  --rf-teal: rgb(var(--c-nile));
+  --rf-emerald: rgb(var(--c-brand));
+  --rf-mint: rgb(var(--c-mint));
+  --rf-bg: rgb(var(--c-paper));
+  --rf-surface: #FFFFFF;
+  --rf-border: rgb(var(--c-line));
+  --rf-ink: rgb(var(--c-ink));
+  --rf-accent-soft: rgb(var(--c-brand) / .12);
 }
+.dark {
+  --rf-bg: rgb(var(--c-night));
+  --rf-surface: rgb(var(--c-night-2));
+  --rf-border: rgb(var(--c-night-line));
+  --rf-ink: #E4ECEA;
+}
+/* Brand-colored text needs a lighter tone on dark backgrounds to stay readable (WCAG AA) */
+.dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
+
+/* Calm surfaces: hairlines instead of drop shadows; depth only where something floats */
+.shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-line)) !important; }
+.dark .shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-night-line)) !important; }
+/* Big radii were used everywhere; one card radius keeps the hierarchy readable */
+.rounded-3xl { border-radius: 20px; }
+
 
 html, body, #root { min-height: 100%; }
 
@@ -25,6 +60,8 @@ body {
   font-family: 'Alexandria', system-ui, sans-serif;
   background: var(--rf-bg);
   color: var(--rf-ink);
+  font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -183,68 +220,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   transform: scale(0.98);
 }
 
-/* V13.3: 6 Cohesive Gradient Themes & Discord/Pro Micro-animations */
-:root, [data-theme="classic"] {
-  --rf-teal: #123F46;
-  --rf-emerald: #168B78;
-  --rf-grad: linear-gradient(135deg, #123F46 0%, #168B78 100%);
-  --rf-accent-soft: rgba(22, 139, 120, 0.14);
-  --rf-surface: #F7F8F4;
-  --rf-surface-dark: #0B1215;
-  --rf-card: #FFFFFF;
-  --rf-card-dark: #111C21;
-}
-[data-theme="royal_gold"] {
-  --rf-teal: #1B2A38;
-  --rf-emerald: #C88A1E;
-  --rf-grad: linear-gradient(135deg, #123F46 0%, #B45309 65%, #F4B942 100%);
-  --rf-accent-soft: rgba(244, 185, 66, 0.16);
-  --rf-surface: linear-gradient(180deg, #FDF8EC 0%, #F7EFE0 100%);
-  --rf-surface-dark: linear-gradient(180deg, #141B24 0%, #1E242B 100%);
-  --rf-card: #FFFDF7;
-  --rf-card-dark: #1B2430;
-}
-[data-theme="emerald_night"] {
-  --rf-teal: #064E3B;
-  --rf-emerald: #059669;
-  --rf-grad: linear-gradient(135deg, #064E3B 0%, #10B981 100%);
-  --rf-accent-soft: rgba(16, 185, 129, 0.15);
-  --rf-surface: linear-gradient(180deg, #ECFDF5 0%, #E2F8EE 100%);
-  --rf-surface-dark: linear-gradient(180deg, #04241B 0%, #073226 100%);
-  --rf-card: #FFFFFF;
-  --rf-card-dark: #0A3A2D;
-}
-[data-theme="midnight_indigo"] {
-  --rf-teal: #1E3A8A;
-  --rf-emerald: #0284C7;
-  --rf-grad: linear-gradient(135deg, #1E3A8A 0%, #0284C7 100%);
-  --rf-accent-soft: rgba(2, 132, 199, 0.15);
-  --rf-surface: linear-gradient(180deg, #EFF6FF 0%, #E5EFFD 100%);
-  --rf-surface-dark: linear-gradient(180deg, #0C1836 0%, #11224D 100%);
-  --rf-card: #FFFFFF;
-  --rf-card-dark: #152957;
-}
-[data-theme="burgundy_velvet"] {
-  --rf-teal: #4C0519;
-  --rf-emerald: #E11D48;
-  --rf-grad: linear-gradient(135deg, #4C0519 0%, #BE123C 65%, #FB7185 100%);
-  --rf-accent-soft: rgba(225, 29, 72, 0.14);
-  --rf-surface: linear-gradient(180deg, #FFF1F2 0%, #FFE4E8 100%);
-  --rf-surface-dark: linear-gradient(180deg, #240711 0%, #360B1A 100%);
-  --rf-card: #FFFFFF;
-  --rf-card-dark: #3B0E1E;
-}
-[data-theme="royal_violet"] {
-  --rf-teal: #3B0764;
-  --rf-emerald: #7C3AED;
-  --rf-grad: linear-gradient(135deg, #3B0764 0%, #7C3AED 100%);
-  --rf-accent-soft: rgba(124, 58, 237, 0.14);
-  --rf-surface: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%);
-  --rf-surface-dark: linear-gradient(180deg, #1A082E 0%, #270D45 100%);
-  --rf-card: #FFFFFF;
-  --rf-card-dark: #2B104A;
-}
-
 .rf-grad-btn { background: var(--rf-grad) !important; color: #fff !important; }
 .rf-theme-text { color: var(--rf-emerald); }
 @keyframes rf-flame { 0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 4px rgba(244,185,66,.6)); } 50% { transform: scale(1.07) translateY(-1.5px); filter: drop-shadow(0 0 9px rgba(249,115,22,.9)); } }
@@ -263,43 +238,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 800;
 }
 
-/* Dynamic Theme Overrides so all hardcoded brand classes adapt to the active theme */
-[data-theme]:not([data-theme="classic"]) .bg-\[\#168B78\],
-[data-theme]:not([data-theme="classic"]) .bg-emerald {
-  background-color: var(--rf-emerald) !important;
-}
-[data-theme]:not([data-theme="classic"]) .bg-\[\#123F46\] {
-  background-color: var(--rf-teal) !important;
-}
-[data-theme]:not([data-theme="classic"]) .text-\[\#168B78\],
-[data-theme]:not([data-theme="classic"]) .text-emerald {
-  color: var(--rf-emerald) !important;
-}
-[data-theme]:not([data-theme="classic"]) .border-\[\#168B78\] {
-  border-color: var(--rf-emerald) !important;
-}
-[data-theme]:not([data-theme="classic"]) .from-\[\#123F46\] {
-  --tw-gradient-from: var(--rf-teal) var(--tw-gradient-from-position) !important;
-}
-[data-theme]:not([data-theme="classic"]) .to-\[\#168B78\] {
-  --tw-gradient-to: var(--rf-emerald) var(--tw-gradient-to-position) !important;
-}
-
-/* Visual Identity 2.0: WCAG AA Contrast & Readability */
-[data-theme="classic"] { --rf-emerald: #0F7566; --rf-gold-text: #8A6A2B; }
-.text-\[\#168B78\] { color: #0F7566; }
-html.dark .text-\[\#168B78\] { color: #5EEAD4; }
-.text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.45 !important; }
-
-
-[data-theme] body { background: var(--rf-surface) !important; background-attachment: fixed !important; }
-html.dark[data-theme] body { background: var(--rf-surface-dark) !important; background-attachment: fixed !important; }
-[data-theme]:not([data-theme="classic"]) .bg-\[\#F7F8F4\],
-[data-theme]:not([data-theme="classic"]) .bg-cream { background: var(--rf-accent-soft) !important; }
-html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#0B1215\] { background: rgba(0, 0, 0, 0.24) !important; }
-[data-theme]:not([data-theme="classic"]) .bg-white { background-color: var(--rf-card) !important; }
-html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#111C21\] { background-color: var(--rf-card-dark) !important; }
-
 .rf-num { font-variant-numeric: tabular-nums; }
 @keyframes rf-toast-down { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
 .rf-toast-down { animation: rf-toast-down .22s cubic-bezier(.22,1,.36,1) both; }
+
+/* ───────── Identity v2: app chrome ───────── */
+.text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.5 !important; }
+.rf-appbar { background: rgb(var(--c-paper) / .92); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+.dark .rf-appbar { background: rgb(var(--c-night) / .9); }
+.rf-icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: rgb(var(--c-nile)); transition: background-color .15s ease; }
+.rf-icon-btn:hover, .rf-icon-btn:active { background: rgb(var(--c-nile) / .07); }
+.dark .rf-icon-btn { color: #E4ECEA; }
+.dark .rf-icon-btn:hover, .dark .rf-icon-btn:active { background: rgb(255 255 255 / .07); }
+/* Today card: a quiet geometric line pattern (mashrabiya-like) is the one decorative flourish */
+.rf-today { position: relative; background-color: rgb(var(--c-nile)); background-image:
+  radial-gradient(circle at 100% 0%, rgb(var(--c-brand) / .55), transparent 55%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 2 L42 22 L22 42 L2 22 Z M22 12 L32 22 L22 32 L12 22 Z' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E"); }
+.dark .rf-today { background-color: rgb(var(--c-night-2)); outline: 1px solid rgb(var(--c-night-line)); }
+.rf-tabbar button:focus-visible { outline-offset: -4px; }
+.rf-seg { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rf-seg::-webkit-scrollbar { display: none; }

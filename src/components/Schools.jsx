@@ -149,7 +149,7 @@ export default function Schools({ onOpenService }) {
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2">
         {[['wizard', 'عايز تعمل إيه؟'], ['portals', 'بوابات التقديم'], ['dir', `دليل المدارس (${allSchools.length})`]].map(([k, l]) => (
-          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-white shadow-sm dark:bg-[#111C21]')}>
+          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-white shadow-sm dark:bg-night-2')}>
             {l}
           </button>
         ))}
@@ -157,18 +157,18 @@ export default function Schools({ onOpenService }) {
 
       {sub === 'wizard' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />اختار حالتك عشان تشوف الشروط والورق المطلوب:</h3>
             <div className="flex flex-wrap gap-1.5">
               {SCHOOL_FLOWS.map(f => (
-                <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-slate-700')}>
+                <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-slate-700')}>
                   {f.label}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#111C21] space-y-3">
+          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3">
             <h4 className="font-bold text-sm">{curFlow.label}</h4>
             <p className="rounded-xl bg-emerald/10 p-2.5 text-xs leading-6">{curFlow.age}</p>
             <div>
@@ -185,11 +185,11 @@ export default function Schools({ onOpenService }) {
                   return (
                     <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs dark:bg-slate-700/50">
                       <button onClick={() => toggleDoc(key)} className="flex items-center gap-2 text-right">
-                        {done ? <CheckSquare size={15} className="shrink-0 text-[#168B78]" /> : <Square size={15} className="shrink-0 text-slate-400" />}
+                        {done ? <CheckSquare size={15} className="shrink-0 text-brand" /> : <Square size={15} className="shrink-0 text-slate-400" />}
                         <span className={done ? 'line-through text-slate-400' : 'font-semibold'}>{d.label}</span>
                       </button>
                       {!done && d.serviceId && onOpenService && (
-                        <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#168B78] underline dark:text-emerald">
+                        <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand underline dark:text-emerald">
                           أستخرجها منين؟
                         </button>
                       )}
@@ -203,7 +203,7 @@ export default function Schools({ onOpenService }) {
       )}
 
       {sub === 'portals' && (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <h3 className="mb-3 flex items-center gap-2 font-bold"><GraduationCap size={18} className="text-emerald" />بوابات التقديم الرسمية</h3>
           <div className="space-y-2">
             {SCHOOL_PORTALS.map((p, i) => (
@@ -218,13 +218,13 @@ export default function Schools({ onOpenService }) {
 
       {sub === 'dir' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700">
               <Search size={15} className="text-slate-400" />
               <input type="text" value={q} onChange={e => { setQ(e.target.value); setVisibleCount(PAGE_SIZE) }} placeholder="ابحث باسم المدرسة أو المنطقة أو العنوان..." className="w-full bg-transparent text-sm outline-none" />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {regions.map(r => (<button key={r} onClick={() => { setRegion(r); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>{r}</button>))}
+              {regions.map(r => (<button key={r} onClick={() => { setRegion(r); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{r}</button>))}
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
@@ -239,27 +239,27 @@ export default function Schools({ onOpenService }) {
           </div>
 
           {shown.map((s, i) => (
-            <div key={s.id || i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
+            <div key={s.id || i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
               <div className="mb-1 flex items-start justify-between gap-2">
                 <div>
                   <h4 className="font-bold">{s.name}</h4>
-                  {s.type && <span className="mt-0.5 inline-block text-[11px] font-semibold text-[#168B78]">{s.type}</span>}
+                  {s.type && <span className="mt-0.5 inline-block text-[11px] font-semibold text-brand">{s.type}</span>}
                 </div>
-                <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-[#168B78] dark:text-emerald">{s.area}</span>
+                <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
               </div>
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات التقديرية: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
               <div className="flex flex-wrap gap-2">
-                {s.lat != null && s.lng != null && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
+                {s.lat != null && s.lng != null && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
                 {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}</a>}
                 {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
-                <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-[#168B78] dark:text-emerald">شروط التقديم والأوراق</button>
+                <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-emerald">شروط التقديم والأوراق</button>
               </div>
             </div>
           ))}
 
           {shown.length < list.length && (
-            <button onClick={() => setVisibleCount(c => c + PAGE_SIZE)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-[#168B78] shadow-sm dark:bg-[#111C21]">
+            <button onClick={() => setVisibleCount(c => c + PAGE_SIZE)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-brand shadow-sm dark:bg-night-2">
               عرض المزيد ({list.length - shown.length} مدرسة متبقية)
             </button>
           )}
@@ -268,7 +268,7 @@ export default function Schools({ onOpenService }) {
 
       <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">
         {SCHOOLS_META.note}<br />
-        المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-[#168B78] underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
+        المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
         {syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · آخر مراجعة: ${SCHOOLS_META.verifiedAt}`}
       </p>
     </div>

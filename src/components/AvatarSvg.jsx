@@ -300,7 +300,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
   const dim = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11'
   if (isOfficial || avatarId === 'rafeeq_official') {
     return (
-      <div className={`${dim} shrink-0 grid place-items-center rounded-full bg-[#123F46] text-white font-extrabold shadow-sm ring-2 ring-[#F4B942]`}>
+      <div className={`${dim} shrink-0 grid place-items-center rounded-full bg-nile text-white font-extrabold shadow-sm ring-2 ring-brass`}>
         R
       </div>
     )
@@ -312,7 +312,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
     ? 'ring-2 ring-fuchsia-400'
     : frameId && frameId !== 'default'
       ? fr.ring
-      : (isPro ? 'ring-2 ring-[#F4B942]' : fr.ring)
+      : (isPro ? 'ring-2 ring-brass' : fr.ring)
   return (
     <div
       className={`${dim} shrink-0 overflow-hidden rounded-full shadow-sm ${animCls} ${frameCls}`}

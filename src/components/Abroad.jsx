@@ -28,52 +28,52 @@ export default function Abroad() {
   return (
     <div className="space-y-4">
       {rates && (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-[#123F46] dark:text-white"><Coins size={16} className="text-[#F4B942]" />أسعار الصرف مقابل الجنيه المصري</h3>
+            <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />أسعار الصرف مقابل الجنيه المصري</h3>
             <span className="text-[10px] text-slate-400">تحديث: {(rates.updatedAt || "").slice(0, 10)}</span>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {Object.entries(rates.rates).map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-[#F7F8F4] px-3 py-2 dark:bg-[#0B1215]">
+              <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">
                 <span className="block text-[10px] text-slate-500">{CURRENCY_NAMES_AR[k] || k}</span>
-                <span className="font-extrabold text-[#168B78]" dir="ltr">1 {k} = {v} ج.م</span>
+                <span className="font-extrabold text-brand" dir="ltr">1 {k} = {v} ج.م</span>
               </div>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <span className="font-bold">حاسبة سريعة:</span>
-            <input type="number" min="1" value={egpInput} onChange={e => setEgpInput(Math.max(1, Number(e.target.value) || 1))} className="w-20 rounded-xl border border-softgray bg-[#F7F8F4] px-2.5 py-1 text-center font-bold dark:border-[#1E4D54] dark:bg-[#0B1215]" />
+            <input type="number" min="1" value={egpInput} onChange={e => setEgpInput(Math.max(1, Number(e.target.value) || 1))} className="w-20 rounded-xl border border-softgray bg-paper px-2.5 py-1 text-center font-bold dark:border-night-line dark:bg-night" />
             {!egpToForeign ? (
-              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-[#F7F8F4] px-2 py-1 font-bold dark:border-[#1E4D54] dark:bg-[#0B1215]">
+              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-paper px-2 py-1 font-bold dark:border-night-line dark:bg-night">
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
               </select>
             ) : <span className="font-bold">جنيه مصري</span>}
-            <button type="button" onClick={() => setEgpToForeign(v => !v)} title="عكس التحويل" className="rounded-xl bg-[#123F46] px-2.5 py-1 font-bold text-[#F4B942]">⇄</button>
+            <button type="button" onClick={() => setEgpToForeign(v => !v)} title="عكس التحويل" className="rounded-xl bg-nile px-2.5 py-1 font-bold text-brass">⇄</button>
             {egpToForeign ? (
-              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-[#F7F8F4] px-2 py-1 font-bold dark:border-[#1E4D54] dark:bg-[#0B1215]">
+              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-paper px-2 py-1 font-bold dark:border-night-line dark:bg-night">
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
               </select>
             ) : null}
-            <span className="text-slate-500">≈ <strong className="text-[#168B78]">{rates.rates?.[convCur] ? (egpToForeign ? (egpInput / rates.rates[convCur]).toFixed(2) + ' ' + convCur : (egpInput * rates.rates[convCur]).toFixed(0) + ' ج.م') : '—'}</strong></span>
+            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (egpToForeign ? (egpInput / rates.rates[convCur]).toFixed(2) + ' ' + convCur : (egpInput * rates.rates[convCur]).toFixed(0) + ' ج.م') : '—'}</strong></span>
           </div>
         </div>
       )}
 
-      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="flex items-center gap-2 font-bold"><Globe size={18} className="text-emerald" />السفارات والقنصليات المصرية ({EMBASSIES.length})</h3>
-          <button onClick={() => setShowGuide(v => !v)} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-[#168B78] dark:text-[#BDE5D9]">
+          <button onClick={() => setShowGuide(v => !v)} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">
             <BookOpen size={14} />{showGuide ? 'إخفاء الدليل' : 'دليل الخدمات القنصلية'}
           </button>
         </div>
 
         {showGuide && (
-          <div className="mb-4 space-y-2 rounded-2xl bg-[#F7F8F4] p-3 dark:bg-[#0B1215]">
-            <p className="text-xs font-bold text-[#123F46] dark:text-white">أهم الخدمات التي تقدمها السفارات والقنصليات بالخارج:</p>
+          <div className="mb-4 space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+            <p className="text-xs font-bold text-nile dark:text-white">أهم الخدمات التي تقدمها السفارات والقنصليات بالخارج:</p>
             {CONSULAR_SERVICES_GUIDE.map(g => (
-              <div key={g.id} className="rounded-xl bg-white p-3 text-xs dark:bg-[#111C21] space-y-1">
-                <p className="font-bold text-[#168B78]">{g.title}</p>
+              <div key={g.id} className="rounded-xl bg-white p-3 text-xs dark:bg-night-2 space-y-1">
+                <p className="font-bold text-brand">{g.title}</p>
                 <p className="leading-6 text-slate-600 dark:text-slate-300"><strong>الأوراق:</strong> {g.docs}</p>
                 <p className="text-[11px] text-amber-700 dark:text-amber-300">{g.note}</p>
               </div>
@@ -83,35 +83,35 @@ export default function Abroad() {
 
         <div className="mb-3 flex flex-wrap gap-1.5">
           {EMBASSIES.map((e, i) => (
-            <button key={i} onClick={() => setSel(i)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (sel === i ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-[#0B1215]')}>
+            <button key={i} onClick={() => setSel(i)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (sel === i ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>
               {e.country}
             </button>
           ))}
         </div>
 
-        <div className="rounded-2xl bg-[#F7F8F4] p-4 dark:bg-[#0B1215] space-y-2 text-sm">
+        <div className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
           <h4 className="font-bold">{cur.name}</h4>
           <p className="text-xs text-slate-500 dark:text-slate-400">{cur.address}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">مواعيد العمل: {cur.hours}</p>
           {!!cur.services?.length && (
             <div className="flex flex-wrap gap-1 pt-1">
-              {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-[10px] font-bold text-[#168B78] dark:text-[#BDE5D9]">{sv}</span>)}
+              {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-[10px] font-bold text-brand dark:text-mint">{sv}</span>)}
             </div>
           )}
           <div className="flex flex-wrap gap-2 pt-2">
-            <a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
-            <a href={`tel:${cur.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-[#111C21]" dir="ltr"><Phone size={14} />{cur.phone}</a>
-            <a href={cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-[#111C21]"><ExternalLink size={14} />الموقع الرسمي</a>
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
+            <a href={`tel:${cur.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} />{cur.phone}</a>
+            <a href={cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />الموقع الرسمي</a>
           </div>
         </div>
       </div>
 
       {prayer && (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <h3 className="mb-2 text-sm font-bold">مواقيت الصلاة في {cur.country}</h3>
           <div className="grid grid-cols-3 gap-2 text-center text-xs sm:grid-cols-6">
             {[['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']].map(([k, l]) => (
-              <div key={k} className="rounded-xl bg-[#F7F8F4] p-2 dark:bg-[#0B1215]">
+              <div key={k} className="rounded-xl bg-paper p-2 dark:bg-night">
                 <div className="text-slate-500">{l}</div>
                 <div className="font-bold" dir="ltr">{prayer[k]}</div>
               </div>
@@ -120,11 +120,11 @@ export default function Abroad() {
         </div>
       )}
 
-      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <h3 className="mb-2 text-sm font-bold">روابط رسمية للمصريين بالخارج</h3>
         <div className="space-y-2">
           {ABROAD_SERVICES.map((s, i) => (
-            <a key={i} href={s.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-[#F7F8F4] px-3.5 py-2.5 text-xs font-bold dark:bg-[#0B1215]">
+            <a key={i} href={s.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-paper px-3.5 py-2.5 text-xs font-bold dark:bg-night">
               <span>{s.name}</span>
               <ExternalLink size={14} className="text-emerald" />
             </a>

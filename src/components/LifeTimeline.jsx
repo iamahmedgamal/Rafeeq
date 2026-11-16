@@ -106,7 +106,7 @@ export default function LifeTimeline({ onNavigate }) {
   }
 
   return (
-    <div className="rounded-2xl border border-softgray bg-white p-3.5 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
+    <div className="rounded-2xl border border-softgray bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2">
       <div className="mb-2.5 flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs font-bold text-ink dark:text-softgray">
           <CalendarClock size={16} className="text-emerald" />
@@ -125,7 +125,7 @@ export default function LifeTimeline({ onNavigate }) {
               'flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-right transition ' +
               (item.urgent
                 ? 'border-coral/50 bg-coral/10 dark:border-coral/40 dark:bg-coral/15'
-                : 'border-softgray bg-cream hover:border-emerald/40 dark:border-[#1E4D54] dark:bg-[#0B1215]')
+                : 'border-softgray bg-cream hover:border-emerald/40 dark:border-night-line dark:bg-night')
             }
           >
             <div className="flex items-center gap-2.5 min-w-0">

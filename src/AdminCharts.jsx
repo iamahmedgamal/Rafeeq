@@ -10,10 +10,10 @@ function SvgLineChart({title,data=[],labels=[],stroke='#168B78',fill='rgba(22,13
   const poly=pts.map(p=>`${p.x},${p.y}`).join(' ')
   const area=pts.length?`${pts[0].x},${h-padY} ${poly} ${pts[pts.length-1].x},${h-padY}`:''
 
-  return <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
+  return <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
     <div className="mb-2 flex items-center justify-between gap-2">
-      <p className="text-xs font-bold text-[#123F46] dark:text-[#E9EEE9]">{title}</p>
-      <span className="rounded-full bg-[#E5F2EE] px-2 py-0.5 text-[10px] font-bold text-[#168B78] dark:bg-[#168B78]/20 dark:text-[#BDE5D9]">{data.reduce((a,b)=>a+b,0)}</span>
+      <p className="text-xs font-bold text-nile dark:text-line">{title}</p>
+      <span className="rounded-full bg-mint-wash px-2 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/20 dark:text-mint">{data.reduce((a,b)=>a+b,0)}</span>
     </div>
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-28 overflow-visible" role="img" aria-label={title}>
       {[0.25,0.5,0.75,1].map(r=>{
@@ -62,13 +62,13 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
       <SvgLineChart title={isEn ? 'User Growth (Last 7 Days)' : 'نمو المستخدمين (آخر 7 أيام)'} data={dailyUsers} labels={labels} stroke="#168B78" fill="rgba(22,139,120,0.16)" />
       <SvgLineChart title={isEn ? 'Daily App Activity (Last 7 Days)' : 'النشاط اليومي (آخر 7 أيام)'} data={dailyEvents} labels={labels} stroke="#6488B9" fill="rgba(100,136,185,0.16)" />
 
-      <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
-        <p className="mb-3 text-xs font-bold text-[#123F46] dark:text-[#E9EEE9]">{isEn ? `Tickets & Pro Activations (${redemptions.length})` : `حالة التذاكر وتفعيلات Pro (${redemptions.length})`}</p>
+      <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+        <p className="mb-3 text-xs font-bold text-nile dark:text-line">{isEn ? `Tickets & Pro Activations (${redemptions.length})` : `حالة التذاكر وتفعيلات Pro (${redemptions.length})`}</p>
         <div className="space-y-2 text-xs">
-          {[[isEn ? 'Open' : 'مفتوحة', openT, 'bg-gold'], [isEn ? 'Answered' : 'تم الرد', ansT, 'bg-[#168B78]'], [isEn ? 'Closed' : 'مقفولة', clsT, 'bg-slate-400']].map(([l, v, cls]) => (
+          {[[isEn ? 'Open' : 'مفتوحة', openT, 'bg-gold'], [isEn ? 'Answered' : 'تم الرد', ansT, 'bg-brand'], [isEn ? 'Closed' : 'مقفولة', clsT, 'bg-slate-400']].map(([l, v, cls]) => (
             <div key={l} className="space-y-1">
               <div className="flex justify-between"><span>{l}</span><span className="font-bold">{v}</span></div>
-              <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-[#0B1215]">
+              <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-night">
                 <div className={`h-full ${cls}`} style={{ width: `${Math.round((v / maxT) * 100)}%` }} />
               </div>
             </div>
@@ -76,15 +76,15 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
         </div>
       </div>
 
-      <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
-        <p className="mb-2.5 text-xs font-bold text-[#123F46] dark:text-[#E9EEE9]">{isEn ? 'Top Used Sections' : 'أكثر الأقسام استخداماً'}</p>
+      <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+        <p className="mb-2.5 text-xs font-bold text-nile dark:text-line">{isEn ? 'Top Used Sections' : 'أكثر الأقسام استخداماً'}</p>
         {topSecs.length ? (
           <div className="space-y-1.5 text-xs">
             {topSecs.map(([name, val]) => (
               <div key={name} className="flex items-center gap-2">
                 <span className="w-24 truncate font-semibold">{name}</span>
-                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-softgray dark:bg-[#0B1215]">
-                  <div className="h-full bg-[#123F46] dark:bg-[#168B78]" style={{ width: `${Math.round((val / maxS) * 100)}%` }} />
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-softgray dark:bg-night">
+                  <div className="h-full bg-nile dark:bg-brand" style={{ width: `${Math.round((val / maxS) * 100)}%` }} />
                 </div>
                 <span className="w-8 text-left font-bold" dir="ltr">{val}</span>
               </div>

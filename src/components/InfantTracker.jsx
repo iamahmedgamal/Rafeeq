@@ -51,7 +51,7 @@ export default function InfantTracker({ activeChild }) {
   const labelFor = type => ({ feed: 'رضاعة', diaper: 'حفاضة', sleep: 'نوم', temp: 'حرارة' }[type] || type)
 
   return (
-    <div className="space-y-3 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
+    <div className="space-y-3 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
       <div className="flex items-center justify-between">
         <h3 className="flex items-center gap-2 text-sm font-bold text-ink dark:text-softgray">
           <Baby size={17} className="text-coral" /> المتابعة اليومية السريعة ({activeChild.name})
@@ -60,9 +60,9 @@ export default function InfantTracker({ activeChild }) {
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-center text-xs">
-        <div className="rounded-2xl bg-cream p-2.5 dark:bg-[#0B1215]"><p className="text-base font-bold text-coral">{feedCount}</p><p className="text-[10px] text-slate-500">رضعة</p></div>
-        <div className="rounded-2xl bg-cream p-2.5 dark:bg-[#0B1215]"><p className="text-base font-bold text-emerald">{diaperCount}</p><p className="text-[10px] text-slate-500">حفاضة</p></div>
-        <div className="rounded-2xl bg-cream p-2.5 dark:bg-[#0B1215]"><p className="text-base font-bold text-lavender">{sleepCount}</p><p className="text-[10px] text-slate-500">قيلولة/نوم</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-coral">{feedCount}</p><p className="text-[10px] text-slate-500">رضعة</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-emerald">{diaperCount}</p><p className="text-[10px] text-slate-500">حفاضة</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-lavender">{sleepCount}</p><p className="text-[10px] text-slate-500">قيلولة/نوم</p></div>
       </div>
 
       <div className="grid grid-cols-2 gap-2 text-xs">
@@ -75,13 +75,13 @@ export default function InfantTracker({ activeChild }) {
             <Square size={14} /> إيقاف وحفظ ({fmtTimer(elapsedSec)})
           </button>
         )}
-        <button onClick={() => addLog('feed', 'رضاعة سريعة / ببرونة')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-[#0B1215] dark:text-softgray">
+        <button onClick={() => addLog('feed', 'رضاعة سريعة / ببرونة')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-night dark:text-softgray">
           <Clock size={14} className="text-coral" /> تسجيل رضعة فوراً
         </button>
-        <button onClick={() => addLog('diaper', 'تغيير حفاضة')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-[#0B1215] dark:text-softgray">
+        <button onClick={() => addLog('diaper', 'تغيير حفاضة')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-night dark:text-softgray">
           <Droplets size={14} className="text-emerald" /> حفاضة
         </button>
-        <button onClick={() => addLog('sleep', 'وقت نوم')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-[#0B1215] dark:text-softgray">
+        <button onClick={() => addLog('sleep', 'وقت نوم')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-night dark:text-softgray">
           <Moon size={14} className="text-lavender" /> نوم
         </button>
       </div>
@@ -89,15 +89,15 @@ export default function InfantTracker({ activeChild }) {
       <form onSubmit={logTemp} className="flex gap-2 text-xs">
         <div className="relative flex-1">
           <Thermometer size={14} className="absolute right-3 top-2.5 text-slate-400" />
-          <input type="number" step="0.1" min="34" max="43" value={tempVal} onChange={e => setTempVal(e.target.value)} placeholder="تسجيل درجة الحرارة (مثال: 37.2)" className="w-full rounded-xl border border-softgray bg-cream py-2 pl-3 pr-8 outline-none dark:border-[#1E4D54] dark:bg-[#0B1215]" />
+          <input type="number" step="0.1" min="34" max="43" value={tempVal} onChange={e => setTempVal(e.target.value)} placeholder="تسجيل درجة الحرارة (مثال: 37.2)" className="w-full rounded-xl border border-softgray bg-cream py-2 pl-3 pr-8 outline-none dark:border-night-line dark:bg-night" />
         </div>
-        <button type="submit" className="rounded-xl bg-[#168B78] px-4 font-bold text-white">حفظ</button>
+        <button type="submit" className="rounded-xl bg-brand px-4 font-bold text-white">حفظ</button>
       </form>
 
       {!!childLogs.length && (
-        <div className="space-y-1.5 border-t border-softgray pt-2.5 dark:border-[#1E4D54]">
+        <div className="space-y-1.5 border-t border-softgray pt-2.5 dark:border-night-line">
           {childLogs.slice(0, 5).map(l => (
-            <div key={l.id} className="flex items-center justify-between rounded-xl bg-cream px-3 py-1.5 text-[11px] dark:bg-[#0B1215]">
+            <div key={l.id} className="flex items-center justify-between rounded-xl bg-cream px-3 py-1.5 text-[11px] dark:bg-night">
               <span><strong>{labelFor(l.type)}:</strong> {l.detail}</span>
               <div className="flex items-center gap-2 text-slate-500">
                 <span>{new Date(l.ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span>

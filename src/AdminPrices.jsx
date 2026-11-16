@@ -5,8 +5,8 @@ import {BUILTIN} from './data/services'
 import {audit} from './audit'
 import {getServiceGovernance,isStaleRecord} from './data/governance'
 
-const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
-const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
+const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 
 export default function AdminPrices(){
   const [over,setOver]=useState({}),[id,setId]=useState(BUILTIN[0].id),[vals,setVals]=useState({}),[src,setSrc]=useState(''),[log,setLog]=useState([]),[st,setSt]=useState('')
@@ -55,7 +55,7 @@ export default function AdminPrices(){
       {fees.map((f,i)=><div key={i} className="flex items-center gap-2 text-sm"><span className="flex-1">{f.label}</span><span className="text-slate-500 dark:text-slate-400">{f.price}</span><span>←</span><input className="w-24 rounded-lg border border-slate-300 px-2 py-1" dir="ltr" placeholder={String(f.price)} value={vals[i]??''} onChange={e=>setVals({...vals,[i]:e.target.value})}/></div>)}
       {!fees.length&&<p className="text-xs text-slate-500 dark:text-slate-400">الخدمة دي مفيهاش رسوم.</p>}
       <input className={inp} dir="ltr" placeholder="رابط أو اسم المصدر" value={src} onChange={e=>setSrc(e.target.value)}/>
-      <button className="rounded-xl bg-[#168B78] px-5 py-2 text-sm font-semibold text-white" onClick={save}>حفظ التغيير</button>
+      <button className="rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white" onClick={save}>حفظ التغيير</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>
     <h3 className="text-sm font-bold">سجل تغييرات الأسعار</h3>

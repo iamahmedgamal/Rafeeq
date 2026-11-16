@@ -5,8 +5,8 @@ import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, 
 import { DEFAULT_BLOCKED_WORDS } from './utils/profanityFilter'
 import AvatarSvg from './components/AvatarSvg'
 
-const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
-const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
+const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-navy dark:border-night-line dark:bg-night dark:text-line'
 
 export default function AdminCommunity() {
   const [sub, setSub] = useState('posts')
@@ -139,7 +139,7 @@ export default function AdminCommunity() {
             ['users', `الأعضاء (${profiles.length})`],
             ['moderation', `الفلاتر والمحجوز (${modLogs.length})`]
           ].map(([k, l]) => (
-            <button key={k} onClick={() => setSub(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-slate-100 dark:bg-[#0B1215]')}>{l}</button>
+            <button key={k} onClick={() => setSub(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>{l}</button>
           ))}
         </div>
       </div>
@@ -157,22 +157,22 @@ export default function AdminCommunity() {
         <div className="space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
             {[['all', 'كل البوستات'], ['hold', 'معلّق للمراجعة (' + posts.filter(p => p.status === 'hold').length + ')'], ['active', 'منشور'], ['hidden', 'مخفي']].map(([fk, fl]) => (
-              <button key={fk} onClick={() => setPostFilter(fk)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold ' + (postFilter === fk ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-white text-slate-600 dark:bg-[#111C21] dark:text-slate-300')}>{fl}</button>
+              <button key={fk} onClick={() => setPostFilter(fk)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold ' + (postFilter === fk ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{fl}</button>
             ))}
           </div>
           {filteredPosts.map(p => (
             <div key={p.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="font-bold">{p.authorName}</span> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500">{p.room}</span> · <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] dark:bg-[#0B1215]">{p.status}</span>
+                  <span className="font-bold">{p.authorName}</span> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500">{p.room}</span> · <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] dark:bg-night">{p.status}</span>
                   {p.pinned && <span className="mr-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">مثبت</span>}
                   {p.locked && <span className="mr-1 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">مغلق</span>}
                 </div>
                 <div className="flex flex-wrap gap-1">
                   <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, pinned: !p.pinned })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">{p.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
-                  <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, locked: !p.locked })} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-[#0B1215]">{p.locked ? 'فتح التعليقات' : 'قفل التعليقات'}</button>
-                  <button onClick={() => { setEditId(p.id); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-[#0B1215]">تعديل</button>
-                  {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-[#168B78]">إظهار</button>}
+                  <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, locked: !p.locked })} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">{p.locked ? 'فتح التعليقات' : 'قفل التعليقات'}</button>
+                  <button onClick={() => { setEditId(p.id); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
+                  {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
                   {p.status === 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'hidden' })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}
                   <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'deleted' })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف</button>
                 </div>
@@ -182,8 +182,8 @@ export default function AdminCommunity() {
                   <input className={inp} value={editTitle} onChange={e => setEditTitle(e.target.value)} />
                   <textarea className={inp} rows={3} value={editBody} onChange={e => setEditBody(e.target.value)} />
                   <div className="flex gap-2">
-                    <button onClick={async () => { if (await callAdmin({ action: 'admin_edit', targetType: 'post', postId: p.id, title: editTitle, body: editBody })) setEditId(null) }} className="rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
-                    <button onClick={() => setEditId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-[#0B1215]">إلغاء</button>
+                    <button onClick={async () => { if (await callAdmin({ action: 'admin_edit', targetType: 'post', postId: p.id, title: editTitle, body: editBody })) setEditId(null) }} className="rounded-xl bg-brand px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
+                    <button onClick={() => setEditId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">إلغاء</button>
                   </div>
                 </div>
               ) : (
@@ -203,12 +203,12 @@ export default function AdminCommunity() {
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
                 <span className="font-bold text-red-600">{r.reason} · ({r.targetType})</span>
-                <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-[#0B1215]">{r.status}</span>
+                <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-night">{r.status}</span>
               </div>
-              <p className="rounded-xl bg-slate-50 p-2 dark:bg-[#0B1215]">{r.preview}</p>
+              <p className="rounded-xl bg-slate-50 p-2 dark:bg-night">{r.preview}</p>
               <div className="flex flex-wrap gap-1.5">
                 <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'deleted', reportId: r.id })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف المحتوى</button>
-                <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'active', reportId: r.id })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-[#168B78]">تجاهل البلاغ وإظهار</button>
+                <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'active', reportId: r.id })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">تجاهل البلاغ وإظهار</button>
                 {r.targetAuthorUid && (
                   <>
                     <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: r.targetAuthorUid, mode: 'mute_24h', reason: r.reason })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">كتم 24 ساعة</button>
@@ -235,7 +235,7 @@ export default function AdminCommunity() {
                     <AvatarSvg avatarId={pr.avatarId} isPro={pr.isPro} size="sm" />
                     <div>
                       <p className="font-bold">
-                        {pr.displayName || u.name || 'مستخدم'} {pr.username && <span className="text-slate-400 font-normal" dir="ltr">@{pr.username}</span>} {pr.isPro && <span className="rounded bg-[#123F46] px-1.5 py-0.5 text-[9px] text-[#F4B942]">PRO</span>}
+                        {pr.displayName || u.name || 'مستخدم'} {pr.username && <span className="text-slate-400 font-normal" dir="ltr">@{pr.username}</span>} {pr.isPro && <span className="rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
                         {pr.customTag?.label && <span className="mr-1 rounded-full px-2 py-0.5 text-[9px]" style={{ backgroundColor: pr.customTag.bg, color: pr.customTag.text }}>{pr.customTag.label}</span>}
                         {' · '}
                         <span className={`rounded-full px-2 py-0.5 text-[10px] ${tr.bg} ${tr.text}`}>{tr.label} ({pr.points || 0} ن)</span>
@@ -244,12 +244,12 @@ export default function AdminCommunity() {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1">
-                    <button onClick={() => setEditUser({ uid, displayName: pr.displayName || '', username: pr.username || '', avatarId: pr.avatarId || 'av_1', points: pr.points || 0, manualBadges: pr.manualBadges || [], customTag: pr.customTag || { label: '', bg: '#123F46', text: '#F4B942' }, nameColor: pr.nameColor || '' })} className="rounded-lg bg-[#168B78] px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
-                    <button onClick={() => callAdmin({ action: 'admin_grant_pro', targetUid: uid, days: 30 })} className="rounded-lg bg-[#123F46] px-2.5 py-1 font-bold text-[#F4B942]">تفعيل Pro 30ي</button>
+                    <button onClick={() => setEditUser({ uid, displayName: pr.displayName || '', username: pr.username || '', avatarId: pr.avatarId || 'av_1', points: pr.points || 0, manualBadges: pr.manualBadges || [], customTag: pr.customTag || { label: '', bg: '#123F46', text: '#F4B942' }, nameColor: pr.nameColor || '' })} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
+                    <button onClick={() => callAdmin({ action: 'admin_grant_pro', targetUid: uid, days: 30 })} className="rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30ي</button>
                     <button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">رسالة للعضو</button>
-                    <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-[#0B1215]">مشاركاته ({pr.postsCount || 0})</button>
+                    <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">مشاركاته ({pr.postsCount || 0})</button>
                     {pr.banned || pr.mutedUntil ? (
-                      <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: uid, mode: 'unban' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-[#168B78]">فك الحظر</button>
+                      <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: uid, mode: 'unban' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">فك الحظر</button>
                     ) : (
                       <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: uid, mode: 'ban', reason: 'مخالفة قواعد المجتمع' })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حظر</button>
                     )}
@@ -276,12 +276,12 @@ export default function AdminCommunity() {
             <textarea rows={2} className={inp} placeholder="كلمات مسموحة حتى لو تشابهت..." value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
             <h3 className="font-bold text-sm">اليوزرات المحجوزة للإدارة فقط (Reserved Usernames)</h3>
             <textarea rows={2} className={inp} dir="ltr" placeholder="rafeeq, admin, support, jimmy..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
-            <button onClick={saveModerationWords} className="rounded-xl bg-[#168B78] px-4 py-2 font-bold text-white">حفظ القوائم</button>
+            <button onClick={saveModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
           </div>
           <div className={card + ' space-y-2 text-xs'}>
             <h3 className="font-bold text-sm">محاولات النشر المرفوضة تلقائياً ({modLogs.length})</h3>
             {modLogs.map(ml => (
-              <div key={ml.id} className="rounded-xl bg-slate-50 p-2.5 dark:bg-[#0B1215]">
+              <div key={ml.id} className="rounded-xl bg-slate-50 p-2.5 dark:bg-night">
                 <p className="font-bold text-red-600">كلمة مطابقة: {ml.matchedWord} · ({ml.type})</p>
                 <p className="text-slate-600 dark:text-slate-300">{ml.preview}</p>
                 <p className="text-[10px] text-slate-400" dir="ltr">{ml.email} · {ml.ts}</p>
@@ -294,7 +294,7 @@ export default function AdminCommunity() {
 
       {editUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-navy/60 p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-[#111C21] space-y-3 text-xs">
+          <div className="w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
             <h3 className="text-sm font-bold">تحكم كامل في العضو ({editUser.displayName || editUser.uid})</h3>
             <div className="grid grid-cols-2 gap-2">
               <div><label className="mb-1 block font-bold">الاسم الظاهر</label><input className={inp} value={editUser.displayName} onChange={e => setEditUser(x => ({ ...x, displayName: e.target.value }))} /></div>
@@ -329,7 +329,7 @@ export default function AdminCommunity() {
                 {Object.values(BADGE_DEFS).map(b => {
                   const has = (editUser.manualBadges || []).includes(b.id)
                   return (
-                    <button key={b.id} type="button" onClick={() => setEditUser(x => ({ ...x, manualBadges: has ? x.manualBadges.filter(i => i !== b.id) : [...(x.manualBadges || []), b.id] }))} className={'rounded-full px-2.5 py-1 text-[10px] font-bold border ' + (has ? 'border-[#168B78] ring-2 ring-[#168B78]/40 ' + b.color : 'border-slate-300 opacity-60')}>
+                    <button key={b.id} type="button" onClick={() => setEditUser(x => ({ ...x, manualBadges: has ? x.manualBadges.filter(i => i !== b.id) : [...(x.manualBadges || []), b.id] }))} className={'rounded-full px-2.5 py-1 text-[10px] font-bold border ' + (has ? 'border-brand ring-2 ring-brand/40 ' + b.color : 'border-slate-300 opacity-60')}>
                       {has ? '✓ ' : '+ '}{b.label}
                     </button>
                   )
@@ -341,7 +341,7 @@ export default function AdminCommunity() {
               <p className="mb-1 font-bold">اختيار أي أفاتار (يشمل أفاتارات VIP المخفية):</p>
               <div className="grid max-h-36 grid-cols-6 gap-1.5 overflow-y-auto p-1">
                 {AVATARS.map(a => (
-                  <button key={a.id} type="button" onClick={() => setEditUser(x => ({ ...x, avatarId: a.id }))} className={'flex flex-col items-center rounded-xl p-1 ' + (editUser.avatarId === a.id ? 'ring-2 ring-[#168B78] bg-emerald/10' : '')}>
+                  <button key={a.id} type="button" onClick={() => setEditUser(x => ({ ...x, avatarId: a.id }))} className={'flex flex-col items-center rounded-xl p-1 ' + (editUser.avatarId === a.id ? 'ring-2 ring-brand bg-emerald/10' : '')}>
                     <AvatarSvg avatarId={a.id} isPro={a.proOnly} size="sm" />
                     {a.vipOnly && <span className="mt-0.5 rounded bg-fuchsia-700 px-1 text-[8px] font-bold text-white">VIP</span>}
                   </button>
@@ -350,7 +350,7 @@ export default function AdminCommunity() {
             </div>
 
             <div className="flex gap-2 pt-2">
-              <button onClick={saveUserEdit} className="flex-1 rounded-xl bg-[#168B78] py-2 font-bold text-white">حفظ التعديلات</button>
+              <button onClick={saveUserEdit} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">حفظ التعديلات</button>
               <button onClick={() => setEditUser(null)} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
@@ -359,11 +359,11 @@ export default function AdminCommunity() {
 
       {dmTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-[#111C21] space-y-3 text-xs">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
             <h3 className="text-sm font-bold">إرسال رسالة مباشرة إلى {dmTarget.name || dmTarget.email}</h3>
             <textarea rows={4} className={inp} placeholder="اكتب رسالتك (هتوصله في تذاكر الدعم ويقدر يرد عليك)..." value={dmTarget.body} onChange={e => setDmTarget(d => ({ ...d, body: e.target.value }))} />
             <div className="flex gap-2">
-              <button onClick={sendDirectDm} className="flex-1 rounded-xl bg-[#168B78] py-2 font-bold text-white">إرسال</button>
+              <button onClick={sendDirectDm} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">إرسال</button>
               <button onClick={() => setDmTarget(null)} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>

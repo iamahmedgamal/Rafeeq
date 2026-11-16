@@ -174,52 +174,52 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   }
 
   return (
-    <div className="space-y-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
+    <div className="space-y-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-bold text-[#123F46] dark:text-white">
-          <Users size={17} className="text-[#168B78]" /> مشاركة العائلة (Family Pro)
+        <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white">
+          <Users size={17} className="text-brand" /> مشاركة العائلة (Family Pro)
         </h3>
         <div className="flex items-center gap-1.5">
-          {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-[#F4B942]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#123F46] dark:text-[#F4B942]"><Crown size={11} /> Pro عائلي</span>}
-          {family && <span className="rounded-full bg-[#168B78]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#168B78] dark:text-[#BDE5D9]">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
+          {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-[10px] font-bold text-nile dark:text-brass"><Crown size={11} /> Pro عائلي</span>}
+          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[10px] font-bold text-brand dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
         </div>
       </div>
 
-      <p className="rounded-2xl bg-[#F7F8F4] px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300">
+      <p className="rounded-2xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
         ١. اضغط إنشاء كود دعوة وابعته لشريكك — ٢. شريكك يفتح «بيتك» ويدخل الكود — ٣. اشتراك Pro لفرد واحد فيكم بيفتح مزايا البرو للعائلة كلها تلقائياً.
       </p>
 
       {!family ? (
         <div className="space-y-3 text-xs">
           <div className="flex flex-wrap gap-2">
-            <select value={myRole} onChange={e => setMyRole(e.target.value)} className="rounded-xl border border-slate-200 bg-[#F7F8F4] px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B1215]">
+            <select value={myRole} onChange={e => setMyRole(e.target.value)} className="rounded-xl border border-slate-200 bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
               <option value="husband">دوري: الزوج</option>
               <option value="wife">دوري: الزوجة</option>
               <option value="parent">دوري: ولي أمر</option>
             </select>
-            <button onClick={createFamily} className="rounded-xl bg-[#168B78] px-4 py-2 font-bold text-white">إنشاء أسرة مشتركة</button>
+            <button onClick={createFamily} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">إنشاء أسرة مشتركة</button>
           </div>
           <form onSubmit={acceptInvite} className="flex gap-2">
-            <input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="flex-1 rounded-xl border border-slate-200 bg-[#F7F8F4] px-3 py-2 uppercase dark:border-[#1E4D54] dark:bg-[#0B1215]" />
-            <button type="submit" className="rounded-xl bg-[#123F46] px-4 py-2 font-bold text-white">انضمام</button>
+            <input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />
+            <button type="submit" className="rounded-xl bg-nile px-4 py-2 font-bold text-white">انضمام</button>
           </form>
         </div>
       ) : (
         <div className="space-y-3 text-xs">
           {isAdmin && (
-            <div className="rounded-2xl border border-slate-200/70 bg-[#F7F8F4] p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]">
+            <div className="rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <div className="flex flex-wrap items-center gap-2">
-                <select value={inviteRole} onChange={e => setInviteRole(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 dark:border-[#1E4D54] dark:bg-[#111C21]">
+                <select value={inviteRole} onChange={e => setInviteRole(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 dark:border-night-line dark:bg-night-2">
                   {Object.entries(FAMILY_ROLES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                 </select>
-                <button onClick={createInvite} className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-1.5 font-bold text-white">
+                <button onClick={createInvite} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white">
                   <UserPlus size={13} /> إنشاء كود دعوة (24 ساعة)
                 </button>
               </div>
               {generatedInvite && (
-                <div className="mt-2 flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-[#111C21]">
+                <div className="mt-2 flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-night-2">
                   <span className="font-bold tracking-wider" dir="ltr">{generatedInvite}</span>
-                  <button onClick={() => { navigator.clipboard?.writeText(generatedInvite); setCopied(true) }} className="inline-flex items-center gap-1 text-[#168B78] font-bold">
+                  <button onClick={() => { navigator.clipboard?.writeText(generatedInvite); setCopied(true) }} className="inline-flex items-center gap-1 text-brand font-bold">
                     {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'اتنسخ' : 'نسخ'}
                   </button>
                 </div>
@@ -230,7 +230,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
           <div className="space-y-1">
             <p className="font-bold">الأعضاء ({family.memberUids?.length || 0})</p>
             {(family.memberUids || []).map(uid => (
-              <div key={uid} className="flex items-center justify-between rounded-xl border border-slate-200/70 px-3 py-1.5 dark:border-[#1E4D54]">
+              <div key={uid} className="flex items-center justify-between rounded-xl border border-slate-200/70 px-3 py-1.5 dark:border-night-line">
                 <span>{family.members?.[uid]?.label || 'عضو'} {uid === myUid ? '(أنت)' : ''}</span>
                 {isAdmin && uid !== family.ownerUid && (
                   <button onClick={() => revokeMember(uid)} className="text-coral" aria-label="إزالة"><Trash2 size={13} /></button>
@@ -240,14 +240,14 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
           </div>
 
           {!!meds.length && activeChild && (
-            <div className="space-y-2 rounded-2xl border border-slate-200/70 bg-[#F7F8F4] p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]">
+            <div className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <p className="flex items-center gap-1.5 font-bold"><Pill size={14} className="text-coral" /> تسجيل إعطاء جرعة مشتركة لـ {activeChild.name}</p>
-              <select value={selectedMedId || meds[0]?.id} onChange={e => setSelectedMedId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-[#1E4D54] dark:bg-[#111C21]">
+              <select value={selectedMedId || meds[0]?.id} onChange={e => setSelectedMedId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2">
                 {meds.map(m => <option key={m.id} value={m.id}>{m.name} (المقررة: {m.dose || '—'})</option>)}
               </select>
               <div className="grid grid-cols-2 gap-2">
-                <input value={actualDose} onChange={e => setActualDose(e.target.value)} placeholder="الجرعة المعطاة فعلياً" className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-[#1E4D54] dark:bg-[#111C21]" />
-                <input value={doseNote} onChange={e => setDoseNote(e.target.value)} placeholder="ملاحظة (اختياري)" className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-[#1E4D54] dark:bg-[#111C21]" />
+                <input value={actualDose} onChange={e => setActualDose(e.target.value)} placeholder="الجرعة المعطاة فعلياً" className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2" />
+                <input value={doseNote} onChange={e => setDoseNote(e.target.value)} placeholder="ملاحظة (اختياري)" className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2" />
               </div>
               {dupWarning && (
                 <div className="rounded-xl border border-coral/50 bg-coral/15 p-2.5 text-[11px]">
@@ -256,7 +256,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
                   <button onClick={() => logDose(true)} className="mt-1.5 rounded-lg bg-coral px-3 py-1 font-bold text-white">تأكيد التسجيل رغم ذلك</button>
                 </div>
               )}
-              <button onClick={() => logDose(false)} className="w-full rounded-xl bg-[#168B78] py-2 font-bold text-white">تسجيل الجرعة الآن</button>
+              <button onClick={() => logDose(false)} className="w-full rounded-xl bg-brand py-2 font-bold text-white">تسجيل الجرعة الآن</button>
             </div>
           )}
 
@@ -264,7 +264,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
             <div className="space-y-1.5">
               <p className="font-bold">الخط الزمني المشترك للجرعات</p>
               {medLogs.slice(0, 6).map(l => (
-                <div key={l.id} className="rounded-xl border border-slate-200/70 px-3 py-2 dark:border-[#1E4D54]">
+                <div key={l.id} className="rounded-xl border border-slate-200/70 px-3 py-2 dark:border-night-line">
                   <p className="font-bold">{l.childName} — {l.medName} ({l.actualDose || l.prescribedDose})</p>
                   <p className="text-[11px] text-slate-500">بواسطة: {l.administeredByRole} · {new Date(l.administeredAt).toLocaleString('ar-EG')}</p>
                 </div>

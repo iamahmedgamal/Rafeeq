@@ -122,16 +122,16 @@ export default function CommunityTransit() {
     }
   }
 
-  const inp = 'w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-xs outline-none focus:border-emerald dark:border-[#1E4D54] dark:bg-[#0B1215]'
+  const inp = 'w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-xs outline-none focus:border-emerald dark:border-night-line dark:bg-night'
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
+      <div className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div>
           <h3 className="flex items-center gap-2 text-sm font-bold"><Bus size={17} className="text-lavender" />خطوط المواصلات المجتمعية</h3>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">شارك خط ميكروباص أو أتوبيس أو أبلغ عن تغيير الأجرة والمحطات.</p>
         </div>
-        <button onClick={() => setShowForm(v => !v)} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white">
+        <button onClick={() => setShowForm(v => !v)} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">
           <Plus size={14} />{showForm ? 'إلغاء' : 'أضف خط'}
         </button>
       </div>
@@ -139,7 +139,7 @@ export default function CommunityTransit() {
       {msg && <div className="rounded-2xl bg-mint/50 px-3.5 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</div>}
 
       {showForm && (
-        <form onSubmit={submitRoute} className="space-y-2.5 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
+        <form onSubmit={submitRoute} className="space-y-2.5 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <input className={inp} placeholder="اسم الخط (مثال: ميكروباص رمسيس - التجمع)" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           <div className="grid grid-cols-2 gap-2">
             <input className={inp} placeholder="نقطة البداية" value={form.origin} onChange={e => setForm({ ...form, origin: e.target.value })} />
@@ -151,14 +151,14 @@ export default function CommunityTransit() {
             <input className={inp} placeholder="مواعيد العمل (اختياري)" value={form.schedule} onChange={e => setForm({ ...form, schedule: e.target.value })} />
           </div>
           <textarea className={inp} rows={2} placeholder="وصف أو ملاحظات للركاب" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
-          <button type="submit" className="w-full rounded-xl bg-[#168B78] py-2.5 text-xs font-bold text-white">نشر الخط (غير مؤكد)</button>
+          <button type="submit" className="w-full rounded-xl bg-brand py-2.5 text-xs font-bold text-white">نشر الخط (غير مؤكد)</button>
         </form>
       )}
 
       {routes.filter(r => r.status !== 'rejected').map(r => {
         const st = ROUTE_STATUSES[r.status] || ROUTE_STATUSES.unconfirmed
         return (
-          <div key={r.id} className="space-y-2 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
+          <div key={r.id} className="space-y-2 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h4 className="text-sm font-bold text-ink dark:text-softgray">{r.name}</h4>
@@ -177,12 +177,12 @@ export default function CommunityTransit() {
               <button onClick={() => confirmRoute(r)} className="inline-flex items-center gap-1 rounded-xl bg-mint/40 px-3 py-1.5 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">
                 <ThumbsUp size={13} /> تأكيد المعلومة
               </button>
-              <button onClick={() => setReportId(reportId === r.id ? null : r.id)} className="inline-flex items-center gap-1 rounded-xl bg-softgray px-3 py-1.5 text-xs font-semibold text-ink dark:bg-[#1E4D54] dark:text-softgray">
+              <button onClick={() => setReportId(reportId === r.id ? null : r.id)} className="inline-flex items-center gap-1 rounded-xl bg-softgray px-3 py-1.5 text-xs font-semibold text-ink dark:bg-night-line dark:text-softgray">
                 <Flag size={13} /> إبلاغ عن تغيير
               </button>
             </div>
             {reportId === r.id && (
-              <div className="space-y-2 rounded-2xl border border-softgray bg-cream p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]">
+              <div className="space-y-2 rounded-2xl border border-softgray bg-cream p-3 dark:border-night-line dark:bg-night">
                 <select className={inp} value={reportReason} onChange={e => setReportReason(e.target.value)}>
                   {REPORT_REASONS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
                 </select>

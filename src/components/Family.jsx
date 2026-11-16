@@ -153,35 +153,17 @@ export default function Family({onOpenCommunity}){
   const filteredQa=PARENTING_QA.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
   return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
-    {notice&&<div className="rounded-2xl bg-[#168B78] p-3 text-xs font-bold text-white">{notice}</div>}
+    {notice&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
     {active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
-    <FamilyHousehold activeChild={active} meds={meds} isPro={isPro} onNotice={setNotice}/>
-
-    <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-[#111C21]">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-bold"><Bell size={16} className="text-emerald"/>تذكيرات الأدوية والتطعيمات</h3>
-        <button type="button" onClick={async()=>{const r=await ensurePermission();if(!r.ok){setRemMsg(r.msg);return}await syncGroup('fam_test',[{key:'test5s',title:'تذكير دواء (تجربة)',body:'هذا تنبيه تجريبي لموعد دواء الأسرة من رفيق ✓',at:new Date(Date.now()+5000)}]);setRemMsg('تمت جدولة إشعار تجريبي — هيوصلك بعد 5 ثواني ✓')}} className="rounded-xl bg-[#F7F8F4] px-2.5 py-1.5 text-[11px] font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-[#BDE5D9]">جرّب إشعار 5 ث</button>
-        <button onClick={toggleRem} className={'rounded-xl px-3 py-1.5 font-bold '+(remOn?'bg-slate-100 dark:bg-slate-700':'bg-[#168B78] text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
-      </div>
-      <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
-      {remOn&&<div className="space-y-2">
-        <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
-        <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
-        <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب تذكير بعد 10 ثواني</button>
-      </div>}
-      {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
-      <p className="text-[11px] text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
-    </div>
-
     {/* Family Switcher */}
-    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-3">
+    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">بوابة الأسرة (على الجهاز فقط)</h2><p className="text-xs text-slate-500 dark:text-slate-400">بيانات أطفالك محفوظة محلياً بدون حساب.</p></div>
-        <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex items-center gap-1 rounded-xl bg-[#168B78] px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
+        <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {members.map(m=><button key={m.id} onClick={()=>setSelId(m.id)} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-[#F7F8F4] border-slate-200 dark:bg-[#0B1215] dark:border-[#1E4D54]')}>
+        {members.map(m=><button key={m.id} onClick={()=>setSelId(m.id)} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name} · {calcAge(m.birthDate).label}
         </button>)}
       </div>
@@ -191,14 +173,14 @@ export default function Family({onOpenCommunity}){
         <button onClick={delMember} disabled={members.length===0} className="rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 disabled:opacity-40 dark:bg-red-950/40 dark:text-red-300">حذف</button>
       </div>}
 
-      {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-[#1E4D54]">
-        <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder="اللقب العائلي (مثال: الطفل الثاني)" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-        <select value={mRel} onChange={e=>setMRel(e.target.value)} className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
+      {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-night-line">
+        <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder="اللقب العائلي (مثال: الطفل الثاني)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <select value={mRel} onChange={e=>setMRel(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night">
           <option value="طفل">طفل</option><option value="طفلة">طفلة</option><option value="الزوجة">الزوجة</option><option value="الزوج">الزوج</option>
         </select>
         <div className="flex flex-wrap gap-2">
-          <input type="date" value={mBirth} onChange={e=>setMBirth(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-          <button type="submit" className="w-full sm:w-auto shrink-0 rounded-xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>
+          <input type="date" value={mBirth} onChange={e=>setMBirth(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <button type="submit" className="w-full sm:w-auto shrink-0 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>
         </div>
       </form>}
     </div>
@@ -206,7 +188,7 @@ export default function Family({onOpenCommunity}){
     {/* Sub-navigation */}
     <div className="flex gap-2 overflow-x-auto pb-1">
       {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
-        <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-[#168B78] text-white':'bg-white dark:bg-[#111C21]')}>
+        <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-brand text-white':'bg-white dark:bg-night-2')}>
           <I size={15}/>{l}
         </button>
       )}
@@ -214,21 +196,21 @@ export default function Family({onOpenCommunity}){
 
     {/* 1. Vaccines */}
     {tab==='vaccines'&&<div className="space-y-3">
-      <div className="flex items-center justify-between rounded-2xl bg-white p-3 text-xs dark:bg-[#111C21]">
+      <div className="flex items-center justify-between rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
         <span className="font-bold">العمر الحالي: {age.label}</span>
         <button onClick={tickPastVaccines} className="font-bold text-emerald underline">تحديد التطعيمات السابقة لعمره</button>
       </div>
-      {FAMILY_VACCINES.map(st=><div key={st.stage} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-3">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-[#1E4D54]">
+      {FAMILY_VACCINES.map(st=><div key={st.stage} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-night-line">
           <h3 className="font-bold text-sm">{st.label}</h3>
         </div>
         <div className="space-y-2">
           <p className="rounded-xl border border-coral/30 bg-coral/10 p-2.5 text-[11px] leading-5 text-ink dark:text-softgray">تنبيه طبي: الجداول هنا استرشادية، ومواعيد الأدوية تتبع ما تسجله أنت أو يحدده الطبيب المختص. تطعيمات وزارة الصحة إجبارية ومجانية بمكاتب الصحة.</p>
-          <p className="text-xs font-bold text-[#168B78]">تطعيمات وزارة الصحة (إجباري مجاني)</p>
+          <p className="text-xs font-bold text-brand">تطعيمات وزارة الصحة (إجباري مجاني)</p>
           {st.mandatory.map(v=>{
             const ok=(active?.vaccines||[]).includes(v.id)
-            return <label key={v.id} className={'flex items-start gap-2.5 rounded-2xl p-2.5 text-xs cursor-pointer border '+(ok?'bg-emerald/10 border-emerald/40':'bg-[#F7F8F4] border-slate-200 dark:bg-[#0B1215] dark:border-[#1E4D54]')}>
-              <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-[#168B78]"/>
+            return <label key={v.id} className={'flex items-start gap-2.5 rounded-2xl p-2.5 text-xs cursor-pointer border '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
+              <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
               <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p></div>
             </label>
           })}
@@ -236,8 +218,8 @@ export default function Family({onOpenCommunity}){
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300 pt-1">تطعيمات إضافية (المصل واللقاح VACSERA)</p>
             {st.optional.map(v=>{
               const ok=(active?.vaccines||[]).includes(v.id)
-              return <label key={v.id} className={'flex items-start gap-2.5 rounded-2xl p-2.5 text-xs cursor-pointer border '+(ok?'bg-emerald/10 border-emerald/40':'bg-[#F7F8F4] border-slate-200 dark:bg-[#0B1215] dark:border-[#1E4D54]')}>
-                <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-[#168B78]"/>
+              return <label key={v.id} className={'flex items-start gap-2.5 rounded-2xl p-2.5 text-xs cursor-pointer border '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
+                <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
                 <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.place}</p></div>
               </label>
             })}
@@ -249,30 +231,30 @@ export default function Family({onOpenCommunity}){
 
     {/* 2. Medications (Manual Entry Only) */}
     {tab==='meds'&&<div className="space-y-4">
-      <form onSubmit={addMed} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-3">
+      <form onSubmit={addMed} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <h3 className="font-bold text-sm">إضافة دواء يدوياً</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-          <input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم)" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-          <select value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
+          <input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
+          <select value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night">
             <option value="6">كل 6 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option><option value="24">كل 24 ساعة</option>
           </select>
-          <label className="col-span-1 text-[11px] font-bold text-slate-500 sm:col-span-2">ميعاد أول جرعة<input type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs font-normal dark:border-[#1E4D54] dark:bg-[#0B1215]"/></label>
-          <div className="space-y-1"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام (مثلاً 5 أيام مضاد حيوي)</label><input type="number" min="1" max="60" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/></div>
+          <label className="col-span-1 text-[11px] font-bold text-slate-500 sm:col-span-2">ميعاد أول جرعة<input type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <div className="space-y-1"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام (مثلاً 5 أيام مضاد حيوي)</label><input type="number" min="1" max="60" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/></div>
         </div>
-        <button type="submit" className="w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white">حفظ الدواء</button>
+        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ الدواء</button>
       </form>
       <div className="space-y-2.5">
         {mMeds.map(m=>{
           const pct=Math.min(100,Math.round((m.taken/m.total)*100))
-          return <div key={m.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2 text-xs">
+          return <div key={m.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2 text-xs">
             <div className="flex justify-between items-center"><span className="font-bold text-sm">{m.name} — {m.dose}</span>
             <button onClick={()=>setMeds(meds.filter(x=>x.id!==m.id))} className="text-slate-400 hover:text-red-600"><Trash2 size={15}/></button></div>
             <p className="text-slate-500">كل {m.hrs} ساعات لمدة {m.days} أيام ({m.taken} من {m.total} جرعة)</p>
-            {nextDoseOf(m)&&<p className="font-bold text-[#168B78] dark:text-emerald">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
-            <div className="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full rounded-full bg-[#168B78]" style={{width:pct+'%'}}/></div>
+            {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-emerald">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
+            <div className="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full rounded-full bg-brand" style={{width:pct+'%'}}/></div>
             <div className="flex gap-2 pt-1">
-              <button onClick={()=>setMeds(meds.map(x=>x.id===m.id?{...x,taken:Math.min(x.total,x.taken+1)}:x))} className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#168B78] py-2 font-bold text-white"><Check size={14}/>تسجيل جرعة</button>
+              <button onClick={()=>setMeds(meds.map(x=>x.id===m.id?{...x,taken:Math.min(x.total,x.taken+1)}:x))} className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-brand py-2 font-bold text-white"><Check size={14}/>تسجيل جرعة</button>
             </div>
           </div>
         })}
@@ -281,10 +263,10 @@ export default function Family({onOpenCommunity}){
 
     {/* 3. Growth */}
     {tab==='growth'&&<div className="space-y-4">
-      {mGrowth.length>=1&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2">
+      {mGrowth.length>=1&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-extrabold text-[#123F46] dark:text-[#BDE5D9]">منحنى تطور الوزن ({active?.name})</p>
-          <span className="text-[10px] font-bold text-[#168B78] rf-num">{mGrowth[0]?.w?`${mGrowth[0].w} كجم (${Math.round(mGrowth[0].w*1000)} جم)`:''}</span>
+          <p className="text-xs font-extrabold text-nile dark:text-mint">منحنى تطور الوزن ({active?.name})</p>
+          <span className="text-[10px] font-bold text-brand rf-num">{mGrowth[0]?.w?`${mGrowth[0].w} كجم (${Math.round(mGrowth[0].w*1000)} جم)`:''}</span>
         </div>
         {mGrowth.length>=2?<svg viewBox="0 0 300 105" className="h-28 w-full overflow-visible">
           {(()=>{const pts=mGrowth.slice().reverse().slice(-8);const vals=pts.map(p=>Number(p.w)||0);const minW=Math.max(0,Math.min(...vals)*0.85);const maxW=Math.max(minW+0.5,...vals.map(v=>v*1.08));const span=Math.max(0.5,maxW-minW);const coords=pts.map((p,i)=>`${20+(i*(260/Math.max(1,pts.length-1)))},${78-(((Number(p.w)||0)-minW)/span)*56}`).join(' ');return <>
@@ -296,33 +278,33 @@ export default function Family({onOpenCommunity}){
           </>})()}
         </svg>:<p className="text-[11px] text-slate-500">أضف قياساً ثانياً لعرض منحنى التطور البياني.</p>}
       </div>}
-      <div className="rounded-2xl bg-white p-3 text-xs dark:bg-[#111C21]">
+      <div className="rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
         النطاق الاسترشادي لعمر الطفل (WHO): الوزن <strong>{whoRef.w[0]} - {whoRef.w[1]} كجم</strong> · الطول <strong>{whoRef.h[0]} - {whoRef.h[1]} سم</strong>
       </div>
-      <form onSubmit={addGrowth} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <input type="date" value={gDate} onChange={e=>setGDate(e.target.value)} className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-        <input type="number" step="0.1" value={gW} onChange={e=>setGW(e.target.value)} placeholder="الوزن (كجم)" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-        <input type="number" step="0.5" value={gH} onChange={e=>setGH(e.target.value)} placeholder="الطول (سم)" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-        <button type="submit" className="rounded-xl bg-[#168B78] p-2 text-xs font-bold text-white">تسجيل القياس</button>
+      <form onSubmit={addGrowth} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <input type="date" value={gDate} onChange={e=>setGDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <input type="number" step="0.1" value={gW} onChange={e=>setGW(e.target.value)} placeholder="الوزن (كجم)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <input type="number" step="0.5" value={gH} onChange={e=>setGH(e.target.value)} placeholder="الطول (سم)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <button type="submit" className="rounded-xl bg-brand p-2 text-xs font-bold text-white">تسجيل القياس</button>
       </form>
-      <div className="space-y-2">{mGrowth.map(g=><div key={g.id} className="flex justify-between rounded-2xl bg-white p-3 text-xs dark:bg-[#111C21]">
+      <div className="space-y-2">{mGrowth.map(g=><div key={g.id} className="flex justify-between rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
         <span className="font-bold">{g.date}</span><span>الوزن: {g.w} كجم · الطول: {g.h} سم</span>
       </div>)}</div>
     </div>}
 
     {/* 4. Labs (Record-Only, Strictly NO Medical Advice) */}
     {tab==='labs'&&<div className="space-y-4">
-      <form onSubmit={addLab} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
+      <form onSubmit={addLab} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
         <h3 className="font-bold text-sm">تسجيل نتيجة تحليل (للحفظ فقط — استشر طبيبك لتفسير النتائج)</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input type="text" value={labName} onChange={e=>setLabName(e.target.value)} placeholder="اسم التحليل (مثال: CBC / Hb)" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-          <input type="text" value={labVal} onChange={e=>setLabVal(e.target.value)} placeholder="النتيجة كما في التقرير" className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-          <input type="date" value={labDate} onChange={e=>setLabDate(e.target.value)} className="rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
+          <input type="text" value={labName} onChange={e=>setLabName(e.target.value)} placeholder="اسم التحليل (مثال: CBC / Hb)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="text" value={labVal} onChange={e=>setLabVal(e.target.value)} placeholder="النتيجة كما في التقرير" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="date" value={labDate} onChange={e=>setLabDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         </div>
-        <input type="text" value={labNote} onChange={e=>setLabNote(e.target.value)} placeholder="ملاحظة الطبيب أو اسم المعمل (اختياري)" className="w-full rounded-xl border border-slate-300 bg-[#F7F8F4] p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
-        <button type="submit" className="w-full rounded-2xl bg-[#168B78] py-2.5 text-xs font-bold text-white">حفظ النتيجة في السجل</button>
+        <input type="text" value={labNote} onChange={e=>setLabNote(e.target.value)} placeholder="ملاحظة الطبيب أو اسم المعمل (اختياري)" className="w-full rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ النتيجة في السجل</button>
       </form>
-      <div className="space-y-2">{mLabs.map(l=><div key={l.id} className="flex items-center justify-between rounded-2xl bg-white p-3.5 text-xs dark:bg-[#111C21]">
+      <div className="space-y-2">{mLabs.map(l=><div key={l.id} className="flex items-center justify-between rounded-2xl bg-white p-3.5 text-xs dark:bg-night-2">
         <div><p className="font-bold">{l.name}: {l.val}</p><p className="text-slate-500">{l.date}{l.note?' · '+l.note:''}</p></div>
         <button onClick={()=>setLabs(labs.filter(x=>x.id!==l.id))} className="text-slate-400 hover:text-red-600"><Trash2 size={15}/></button>
       </div>)}</div>
@@ -330,13 +312,32 @@ export default function Family({onOpenCommunity}){
 
     {/* 5. Parenting Q&A */}
     {tab==='qa'&&<div className="space-y-3">
-      <div className="flex gap-2 overflow-x-auto pb-1">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-[#111C21]')}>{a}</button>)}</div>
-      {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-1.5 text-xs">
-        <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-[#168B78]">{item.age}</span>
+      <div className="flex gap-2 overflow-x-auto pb-1">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
+      {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
+        <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
         <p className="text-[11px] text-slate-400">المصدر: {item.source}</p>
       </div>)}
     </div>}
-  </div>
+      {/* Reminders and Family Pro sharing come after the family's own data */}
+    <FamilyHousehold activeChild={active} meds={meds} isPro={isPro} onNotice={setNotice}/>
+
+    <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-night-2">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="flex items-center gap-2 text-sm font-bold"><Bell size={16} className="text-emerald"/>تذكيرات الأدوية والتطعيمات</h3>
+        <button type="button" onClick={async()=>{const r=await ensurePermission();if(!r.ok){setRemMsg(r.msg);return}await syncGroup('fam_test',[{key:'test5s',title:'تذكير دواء (تجربة)',body:'هذا تنبيه تجريبي لموعد دواء الأسرة من رفيق ✓',at:new Date(Date.now()+5000)}]);setRemMsg('تمت جدولة إشعار تجريبي — هيوصلك بعد 5 ثواني ✓')}} className="rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-mint">جرّب إشعار 5 ث</button>
+        <button onClick={toggleRem} className={'rounded-xl px-3 py-1.5 font-bold '+(remOn?'bg-slate-100 dark:bg-slate-700':'bg-brand text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
+      </div>
+      <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
+      {remOn&&<div className="space-y-2">
+        <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
+        <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
+        <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب تذكير بعد 10 ثواني</button>
+      </div>}
+      {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
+      <p className="text-[11px] text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
+    </div>
+
+</div>
 }
