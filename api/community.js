@@ -276,7 +276,7 @@ function calcDailyCappedPoints(prof, addPts) {
 }
 
     if (action === 'create_post') {
-      if (!isStaff && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
+      if (!(await isStaffOrOwner(base, fsHeaders, user.email)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
       const { room, title, body, tag = 'question', asOfficialRafeeq = false } = req.body || {}
       if (!ALLOWED_ROOMS.has(room)) return res.status(400).json({ error: 'الغرفة غير صالحة' })
       const cleanTag = ALLOWED_TAGS.has(tag) ? tag : 'question'
@@ -387,7 +387,7 @@ function calcDailyCappedPoints(prof, addPts) {
     }
 
     if (action === 'create_comment') {
-      if (!isStaff && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل التعليق في المجتمع.' })
+      if (!(await isStaffOrOwner(base, fsHeaders, user.email)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل التعليق في المجتمع.' })
       const { postId, body, parentCommentId = '', replyToUsername = '', asOfficialRafeeq = false } = req.body || {}
       const cleanBody = String(body || '').trim().slice(0, 1000)
       if (!postId || cleanBody.length < 2) return res.status(400).json({ error: 'اكتب تعليقاً واضحاً' })
