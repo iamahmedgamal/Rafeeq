@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
-import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink } from 'lucide-react'
+import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
@@ -15,7 +15,8 @@ const fmtDate = iso => {
 }
 
 export default function SubscriptionCard() {
-  const { isPro, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
+  const { isPro, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
+  const [expanded, setExpanded] = useState(false)
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState({ type: '', text: '' })
@@ -34,7 +35,6 @@ export default function SubscriptionCard() {
   })
   const [selPlan, setSelPlan] = useState('monthly')
   const [selMethod, setSelMethod] = useState('instapay')
-  const [paidClicked, setPaidClicked] = useState(false)
   const [proofBusy, setProofBusy] = useState(false)
 
   useEffect(() => {
@@ -70,7 +70,6 @@ export default function SubscriptionCard() {
       ? pricing.paypalUrl
       : (pricing.instapayHandle?.startsWith('http') ? pricing.instapayHandle : `https://${pricing.instapayHandle}`)
     if (url) window.open(url, '_blank', 'noreferrer')
-    setPaidClicked(true)
   }
 
   const sendEmailProof = async () => {
@@ -136,102 +135,124 @@ export default function SubscriptionCard() {
   }
 
   return (
-    <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] space-y-3">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Crown size={18} className={isPro ? 'text-gold' : 'text-slate-400'} />
-          <h3 className="font-bold text-ink dark:text-softgray">اشتراك رفيق Pro</h3>
+    <div className="rounded-3xl border border-slate-200/70 bg-white shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21] overflow-hidden">
+      {/* Compact Slim Banner */}
+      <button
+        type="button"
+        onClick={() => setExpanded(e => !e)}
+        className="flex w-full items-center justify-between gap-2 px-4 py-3 text-right transition hover:bg-[#F7F8F4]/70 dark:hover:bg-[#0B1215]/40"
+      >
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${isPro ? 'bg-[#F4B942]/20 text-[#D97706] dark:text-[#F4B942]' : 'bg-[#168B78]/10 text-[#168B78]'}`}>
+            <Crown size={15} />
+          </div>
+          <div className="min-w-0">
+            {loading ? (
+              <p className="text-xs font-bold text-slate-500">جاري التحقق من الباقة...</p>
+            ) : isPro ? (
+              <p className="truncate text-xs font-extrabold text-[#123F46] dark:text-white">
+                {packageName || 'رفيق برو'} مفعّل ✓ <span className="font-normal text-slate-500 dark:text-slate-400">· حتى {fmtDate(expiresAt)}</span>
+              </p>
+            ) : (
+              <p className="truncate text-xs font-extrabold text-[#123F46] dark:text-white">
+                {tier === 'expired' ? 'انتهت باقة برو' : 'الباقة الأساسية'} <span className="font-semibold text-[#168B78]">· ترقية لرفيق برو</span>
+              </p>
+            )}
+          </div>
         </div>
-        <span className={'rounded-full px-3 py-0.5 text-xs font-bold ' + (isPro ? 'bg-mint/60 text-navy dark:bg-emerald/20 dark:text-mint' : 'bg-softgray text-ink dark:bg-[#1E4D54] dark:text-softgray')}>
-          {loading ? 'جاري التحقق...' : isPro ? packageName : tier === 'expired' ? 'منتهي' : 'الباقة المجانية'}
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F7F8F4] px-3 py-1 text-[11px] font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-[#BDE5D9]">
+          {isPro ? 'التفاصيل' : 'ترقية / كود'}
+          {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </span>
-      </div>
+      </button>
 
-      <div className="rounded-2xl bg-[#F7F8F4] p-3 text-[11px] leading-6 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300">
-        <p className="font-bold text-[#123F46] dark:text-white">مزايا رفيق Pro (تُفعّل بالبرومو كود):</p>
-        <p>• 5 ثيمات ألوان متدرجة + 8 أفاتارات متحركة حصرية + اسم متوهج ملوّن.</p>
-        <p>• شارة «رفيق برو» + تعديل منشوراتك + الأسرة المشتركة + خزنة مفتوحة.</p>
-      </div>
-
-      {!isPro && pricing.showPlans && (
-        <div className="space-y-3 rounded-2xl border border-softgray bg-[#F7F8F4] p-3 dark:border-[#1E4D54] dark:bg-[#0B2529]">
-          <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-            {[
-              ['monthly', 'شهري', pricing.monthlyEgp, pricing.monthlyUsd],
-              ['quarterly', '3 شهور', pricing.quarterlyEgp, pricing.quarterlyUsd],
-              ['yearly', 'سنوي', pricing.yearlyEgp, pricing.yearlyUsd]
-            ].map(([k, l, egp, usd]) => (
-              <button type="button" key={k} onClick={() => setSelPlan(k)} className={'rounded-xl p-2 transition ' + (selPlan === k ? 'border-2 border-[#168B78] bg-white shadow-sm dark:bg-[#103238]' : 'bg-white/60 dark:bg-[#103238]/60')}>
-                <p className="text-slate-500">{l}</p>
-                <p className="font-extrabold text-[#168B78]">{egp} ج</p>
-                <p className="text-[10px] text-slate-400" dir="ltr">${usd}</p>
-              </button>
-            ))}
+      {/* Expandable Details Drawer */}
+      {expanded && (
+        <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-[#1E4D54]">
+          <div className="rounded-2xl bg-[#F7F8F4] p-3 text-[11px] leading-6 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300">
+            <p className="font-bold text-[#123F46] dark:text-white">مزايا رفيق Pro (تكفي الأسرة كلها):</p>
+            <p>• 5 ثيمات ألوان + 8 أفاتارات متحركة + إطار ذهبي واسم متوهج.</p>
+            <p>• شارة «رفيق برو» + تعديل منشوراتك + الأسرة المشتركة + خزنة مفتوحة.</p>
+            {viaFamily && <p className="mt-1 font-bold text-[#168B78]">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <button type="button" onClick={() => setSelMethod('instapay')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-[#168B78] bg-white dark:bg-[#103238]' : 'border-transparent bg-white/60 dark:bg-[#103238]/60')}>
-              <InstaPayLogo className="h-5 w-5 shrink-0" />
-              <div><p className="font-bold">InstaPay</p><p className="text-[10px] text-slate-400">بالجنيه المصري</p></div>
-            </button>
-            <button type="button" onClick={() => setSelMethod('paypal')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'paypal' ? 'border-[#168B78] bg-white dark:bg-[#103238]' : 'border-transparent bg-white/60 dark:bg-[#103238]/60')}>
-              <PayPalLogo className="h-5 w-5 shrink-0" />
-              <div><p className="font-bold">PayPal</p><p className="text-[10px] text-slate-400">بالدولار (USD)</p></div>
-            </button>
-          </div>
+          {!isPro && pricing.showPlans && (
+            <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-[#F7F8F4] p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]">
+              <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                {[
+                  ['monthly', 'شهري', pricing.monthlyEgp, pricing.monthlyUsd],
+                  ['quarterly', '3 شهور', pricing.quarterlyEgp, pricing.quarterlyUsd],
+                  ['yearly', 'سنوي', pricing.yearlyEgp, pricing.yearlyUsd]
+                ].map(([k, l, egp, usd]) => (
+                  <button type="button" key={k} onClick={() => setSelPlan(k)} className={'rounded-xl p-2 transition ' + (selPlan === k ? 'border-2 border-[#168B78] bg-white shadow-sm dark:bg-[#111C21]' : 'bg-white/60 dark:bg-[#111C21]/60')}>
+                    <p className="text-slate-500">{l}</p>
+                    <p className="font-extrabold text-[#168B78] tabular-nums">{egp} ج</p>
+                    <p className="text-[10px] text-slate-400 tabular-nums" dir="ltr">${usd}</p>
+                  </button>
+                ))}
+              </div>
 
-          <button type="button" onClick={openPaymentLink} className="rf-grad-btn flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold">
-            <ExternalLink size={14} />
-            ادفع الآن ({selMethod === 'paypal' ? `$${planDetails.usd} عبر PayPal` : `${planDetails.egp} ج عبر InstaPay`})
-          </button>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onClick={() => setSelMethod('instapay')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-[#168B78] bg-white dark:bg-[#111C21]' : 'border-transparent bg-white/60 dark:bg-[#111C21]/60')}>
+                  <InstaPayLogo className="h-5 w-5 shrink-0" />
+                  <div><p className="font-bold">InstaPay</p><p className="text-[10px] text-slate-400">بالجنيه المصري</p></div>
+                </button>
+                <button type="button" onClick={() => setSelMethod('paypal')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'paypal' ? 'border-[#168B78] bg-white dark:bg-[#111C21]' : 'border-transparent bg-white/60 dark:bg-[#111C21]/60')}>
+                  <PayPalLogo className="h-5 w-5 shrink-0" />
+                  <div><p className="font-bold">PayPal</p><p className="text-[10px] text-slate-400">بالدولار (USD)</p></div>
+                </button>
+              </div>
 
-          {(paidClicked || true) && (
-            <div className="space-y-1.5 rounded-xl border border-[#168B78]/30 bg-white p-2.5 dark:bg-[#103238]">
-              <p className="text-[11px] font-bold text-[#123F46] dark:text-white">بعد التحويل، ابعتلنا الإثبات لتفعيل حسابك:</p>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">عند الضغط سيتم فتح الإيميل ببيانات حسابك تلقائياً — أرفق صورة الإيصال داخل الإيميل واضغط إرسال.</p>
-              <button type="button" onClick={sendEmailProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#123F46] py-2 text-xs font-bold text-[#F4B942]">
-                <Mail size={14} />{proofBusy ? 'جاري تجهيز الإيميل...' : 'إرسال إثبات الدفع بالإيميل (أرفق السكرينة)'}
+              <button type="button" onClick={openPaymentLink} className="rf-grad-btn flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold">
+                <ExternalLink size={14} />
+                ادفع الآن ({selMethod === 'paypal' ? `$${planDetails.usd} عبر PayPal` : `${planDetails.egp} ج عبر InstaPay`})
               </button>
+
+              <div className="space-y-1.5 rounded-xl border border-[#168B78]/30 bg-white p-2.5 dark:bg-[#111C21]">
+                <p className="text-[11px] font-bold text-[#123F46] dark:text-white">بعد التحويل، ابعتلنا الإثبات لتفعيل حسابك:</p>
+                <button type="button" onClick={sendEmailProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#123F46] py-2 text-xs font-bold text-[#F4B942]">
+                  <Mail size={14} />{proofBusy ? 'جاري تجهيز الإيميل...' : 'إرسال إثبات الدفع بالإيميل'}
+                </button>
+              </div>
+              {pricing.note && <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">{pricing.note}</p>}
             </div>
           )}
 
-          {pricing.note && <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">{pricing.note}</p>}
+          {isPro && (
+            <div className="space-y-1.5 rounded-2xl border border-slate-200/70 bg-[#F7F8F4] p-3 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
+              {startsAt && <div className="flex justify-between"><span className="text-slate-500">تاريخ البداية</span><span className="font-bold">{fmtDate(startsAt)}</span></div>}
+              <div className="flex justify-between"><span className="text-slate-500">تاريخ الانتهاء</span><span className="font-bold">{fmtDate(expiresAt)}</span></div>
+              <div className="flex justify-between"><span className="text-slate-500">المدة المتبقية</span><span className="inline-flex items-center gap-1 font-bold text-[#168B78] tabular-nums"><Clock size={13} /> {daysRemaining} يوم</span></div>
+              {isExpiringSoon && <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-[#F4B942]/15 p-2 text-[11px] font-bold text-[#B45309] dark:text-[#F4B942]"><AlertTriangle size={14} /> اشتراكك قرب ينتهي خلال {daysRemaining} أيام.</p>}
+            </div>
+          )}
+
+          <form onSubmit={handleRedeem} className="space-y-2">
+            <label className="block text-xs font-bold text-[#123F46] dark:text-slate-200">تفعيل كود برومو</label>
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Ticket size={15} className="absolute right-3 top-3 text-slate-400" />
+                <input
+                  value={code}
+                  onChange={e => setCode(e.target.value.toUpperCase())}
+                  placeholder="مثال: RAFEEQ-PRO-30"
+                  dir="ltr"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8F4] py-2.5 pl-3 pr-9 text-xs font-bold uppercase outline-none focus:border-[#168B78] dark:border-[#1E4D54] dark:bg-[#0B1215]"
+                />
+              </div>
+              <button type="submit" disabled={busy || code.trim().length < 4} className="rf-grad-btn shrink-0 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-50">
+                {busy ? 'جاري التفعيل...' : 'تفعيل'}
+              </button>
+            </div>
+            {msg.text && (
+              <p className={'flex items-center gap-1.5 text-xs font-semibold ' + (msg.type === 'ok' ? 'text-[#168B78]' : 'text-coral')}>
+                {msg.type === 'ok' && <CheckCircle2 size={14} />}
+                {msg.text}
+              </p>
+            )}
+          </form>
         </div>
       )}
-
-      {isPro && (
-        <div className="space-y-1.5 rounded-2xl border border-softgray bg-cream p-3.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
-          <div className="flex justify-between"><span className="text-slate-500">تاريخ البداية</span><span className="font-bold">{fmtDate(startsAt)}</span></div>
-          <div className="flex justify-between"><span className="text-slate-500">تاريخ الانتهاء</span><span className="font-bold">{fmtDate(expiresAt)}</span></div>
-          <div className="flex justify-between"><span className="text-slate-500">المدة المتبقية</span><span className="inline-flex items-center gap-1 font-bold text-emerald"><Clock size={13} /> {daysRemaining} يوم</span></div>
-          {isExpiringSoon && <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-gold/15 p-2 text-[11px] font-bold text-gold"><AlertTriangle size={14} /> اشتراكك قرب ينتهي خلال {daysRemaining} أيام.</p>}
-        </div>
-      )}
-
-      <form onSubmit={handleRedeem} className="space-y-2">
-        <label className="block text-xs font-bold text-ink dark:text-softgray">تفعيل كود برومو</label>
-        <div className="flex gap-2">
-          <div className="relative flex-1">
-            <Ticket size={15} className="absolute right-3 top-3 text-slate-400" />
-            <input
-              value={code}
-              onChange={e => setCode(e.target.value.toUpperCase())}
-              placeholder="مثال: RAFEEQ-PRO-30"
-              dir="ltr"
-              className="w-full rounded-xl border border-softgray bg-cream py-2.5 pl-3 pr-9 text-xs font-bold uppercase outline-none focus:border-emerald dark:border-[#1E4D54] dark:bg-[#0B2529]"
-            />
-          </div>
-          <button type="submit" disabled={busy || code.trim().length < 4} className="rf-grad-btn shrink-0 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-50">
-            {busy ? 'جاري التفعيل...' : 'تفعيل'}
-          </button>
-        </div>
-        {msg.text && (
-          <p className={'flex items-center gap-1.5 text-xs font-semibold ' + (msg.type === 'ok' ? 'text-emerald' : 'text-coral')}>
-            {msg.type === 'ok' && <CheckCircle2 size={14} />}
-            {msg.text}
-          </p>
-        )}
-      </form>
     </div>
   )
 }

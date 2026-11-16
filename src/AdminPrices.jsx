@@ -5,8 +5,8 @@ import {BUILTIN} from './data/services'
 import {audit} from './audit'
 import {getServiceGovernance,isStaleRecord} from './data/governance'
 
-const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#E9EEE9]'
-const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
+const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
 
 export default function AdminPrices(){
   const [over,setOver]=useState({}),[id,setId]=useState(BUILTIN[0].id),[vals,setVals]=useState({}),[src,setSrc]=useState(''),[log,setLog]=useState([]),[st,setSt]=useState('')

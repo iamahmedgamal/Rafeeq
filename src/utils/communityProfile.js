@@ -37,7 +37,7 @@ export const STAFF_TAG_SUGGESTIONS = [
   { label: 'VIP داعم', bg: '#4C1D95', text: '#DDD6FE' }
 ]
 
-// 26 unified vector avatars: 12 free cute animals + 8 animated Pro + 6 hidden Admin-only VIP
+// 38 unified vector avatars: 16 classic + 8 Egyptian/Arab Flat Vector characters + 8 animated Pro + 6 hidden Admin-only VIP
 export const AVATARS = [
   { id: 'av_1', label: 'قطة لطيفة', gender: 'unspecified', bg: '#E5F2EE', fg: '#123F46', accent: '#168B78', shape: 'cat', proOnly: false },
   { id: 'av_2', label: 'كلب وفي', gender: 'unspecified', bg: '#FEF3C7', fg: '#78350F', accent: '#D97706', shape: 'dog', proOnly: false },
@@ -55,6 +55,15 @@ export const AVATARS = [
   { id: 'av_14', label: 'زهرة اللوتس', gender: 'female', bg: '#FCE7F3', fg: '#9D174D', accent: '#EC4899', shape: 'lotus', proOnly: false },
   { id: 'av_15', label: 'رائد فضاء', gender: 'unspecified', bg: '#E0E7FF', fg: '#1E1B4B', accent: '#6366F1', shape: 'astronaut', proOnly: false },
   { id: 'av_16', label: 'بوصلة المغامر', gender: 'unspecified', bg: '#CCFBF1', fg: '#115E59', accent: '#0D9488', shape: 'compass', proOnly: false },
+  // 8 Egyptian/Arab Flat Vector human character avatars
+  { id: 'av_17', label: 'شاب مصري', gender: 'male', bg: '#E5F2EE', fg: '#123F46', accent: '#168B78', shape: 'eg_man_1', proOnly: false },
+  { id: 'av_18', label: 'شاب بالنظارة', gender: 'male', bg: '#E0F2FE', fg: '#123F46', accent: '#0284C7', shape: 'eg_man_glasses', proOnly: false },
+  { id: 'av_19', label: 'فتاة محجبة', gender: 'female', bg: '#FCE7F3', fg: '#123F46', accent: '#168B78', shape: 'eg_hijab_1', proOnly: false },
+  { id: 'av_20', label: 'أم مصرية', gender: 'female', bg: '#FEF3C7', fg: '#123F46', accent: '#D97706', shape: 'eg_hijab_2', proOnly: false },
+  { id: 'av_21', label: 'فتاة عصرية', gender: 'female', bg: '#FFE4E6', fg: '#123F46', accent: '#E11D48', shape: 'eg_woman_1', proOnly: false },
+  { id: 'av_22', label: 'جد حكيم', gender: 'male', bg: '#F1F5F9', fg: '#123F46', accent: '#64748B', shape: 'eg_elder_man', proOnly: false },
+  { id: 'av_23', label: 'جدة حنونة', gender: 'female', bg: '#EDE9FE', fg: '#123F46', accent: '#7C3AED', shape: 'eg_elder_woman', proOnly: false },
+  { id: 'av_24', label: 'مبدع تقني', gender: 'male', bg: '#CCFBF1', fg: '#123F46', accent: '#0D9488', shape: 'eg_tech_man', proOnly: false },
   // 8 Animated Pro-exclusive avatars
   { id: 'av_pro_1', label: 'شعلة العنقاء', gender: 'unspecified', bg: '#123F46', fg: '#F4B942', accent: '#F97316', shape: 'flame', anim: 'flame', proOnly: true },
   { id: 'av_pro_2', label: 'تاج ملكي', gender: 'unspecified', bg: '#0B2529', fg: '#F4B942', accent: '#BDE5D9', shape: 'crown', anim: 'pulse', proOnly: true },
@@ -148,12 +157,17 @@ export function suggestUsername(displayName = '', email = '', uid = '') {
 }
 
 export const AVATAR_FRAMES = [
-  { id: 'default', label: 'إطار عادي', ring: 'ring-slate-200 dark:ring-[#1E4D54]', proOnly: false, vipOnly: false },
-  { id: 'emerald', label: 'زمردي هادي', ring: 'ring-[#0F7566]', proOnly: false, vipOnly: false },
-  { id: 'gold', label: 'ذهبي Pro', ring: 'ring-[#F4B942]', proOnly: true, vipOnly: false },
-  { id: 'flame', label: 'متوهج Pro', ring: 'ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
-  { id: 'vip_royal', label: 'تاج VIP مخفي', ring: 'ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
+  { id: 'default', label: 'كلاسيكي', ring: 'ring-1 ring-slate-200 dark:ring-[#1E4D54]', proOnly: false, vipOnly: false },
+  { id: 'emerald', label: 'زمردي', ring: 'ring-2 ring-[#168B78]', proOnly: false, vipOnly: false },
+  { id: 'achievement', label: 'إطار الإنجاز', ring: 'ring-2 ring-[#0D9488] ring-offset-2 ring-offset-white dark:ring-offset-[#103238]', proOnly: false, vipOnly: false },
+  { id: 'gold', label: 'ذهبي Pro', ring: 'ring-2 ring-[#F4B942]', proOnly: true, vipOnly: false },
+  { id: 'flame', label: 'متوهج Pro', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
+  { id: 'vip_royal', label: 'تاج VIP مخفي', ring: 'ring-2 ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
 ]
+
+export function getFrameById(id) {
+  return AVATAR_FRAMES.find(f => f.id === id) || AVATAR_FRAMES[0]
+}
 
 export const SPECIAL_EMOTES = [
   { id: 'none', label: 'بدون إيموت', icon: '', proOnly: false, vipOnly: false },

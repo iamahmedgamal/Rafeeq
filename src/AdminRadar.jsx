@@ -5,8 +5,8 @@ import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
 import { audit } from './audit'
 
-const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
-const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#E9EEE9]'
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
+const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
 
 export default function AdminRadar() {
   const [section, setSection] = useState('gov') // gov | schools | family
@@ -166,7 +166,7 @@ export default function AdminRadar() {
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
         {[['gov', 'مصالح حكومية'], ['schools', 'مدارس'], ['family', 'الأسرة والطفل (حسب العمر)']].map(([k, l]) => (
-          <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-4 py-2 text-xs font-bold ' + (section === k ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-white text-slate-600 dark:bg-[#103238] dark:text-slate-300')}>{l}</button>
+          <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-4 py-2 text-xs font-bold ' + (section === k ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-white text-slate-600 dark:bg-[#111C21] dark:text-slate-300')}>{l}</button>
         ))}
       </div>
 
@@ -181,7 +181,7 @@ export default function AdminRadar() {
           </button>
         </div>
 
-        {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-[#0B2529] dark:text-[#BDE5D9]">{msg}</p>}
+        {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-[#0B1215] dark:text-[#BDE5D9]">{msg}</p>}
 
         <div className="space-y-2">
           <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة ({visibleQueue.length})</h3>

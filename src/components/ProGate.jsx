@@ -11,7 +11,7 @@ export default function ProGate({ title = 'ميزة Pro', description = '', chil
 
   return (
     <div className="space-y-4">
-      <div className="rounded-3xl border border-gold/40 bg-white p-5 text-center shadow-sm dark:border-gold/30 dark:bg-[#103238]">
+      <div className="rounded-3xl border border-gold/40 bg-white p-5 text-center shadow-sm dark:border-gold/30 dark:bg-[#111C21]">
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 text-gold">
           <Lock size={22} />
         </div>

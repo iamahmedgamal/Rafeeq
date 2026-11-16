@@ -13,8 +13,8 @@
 }
 
 .dark {
-  --rf-bg: #0B2529;
-  --rf-surface: #103238;
+  --rf-bg: #0B1215;
+  --rf-surface: #111C21;
   --rf-border: #1E4D54;
   --rf-ink: #E9EEE9;
 }
@@ -190,9 +190,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   --rf-grad: linear-gradient(135deg, #123F46 0%, #168B78 100%);
   --rf-accent-soft: rgba(22, 139, 120, 0.14);
   --rf-surface: #F7F8F4;
-  --rf-surface-dark: #0B2529;
+  --rf-surface-dark: #0B1215;
   --rf-card: #FFFFFF;
-  --rf-card-dark: #103238;
+  --rf-card-dark: #111C21;
 }
 [data-theme="royal_gold"] {
   --rf-teal: #1B2A38;
@@ -296,6 +296,10 @@ html.dark .text-\[\#168B78\] { color: #5EEAD4; }
 html.dark[data-theme] body { background: var(--rf-surface-dark) !important; background-attachment: fixed !important; }
 [data-theme]:not([data-theme="classic"]) .bg-\[\#F7F8F4\],
 [data-theme]:not([data-theme="classic"]) .bg-cream { background: var(--rf-accent-soft) !important; }
-html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#0B2529\] { background: rgba(0, 0, 0, 0.24) !important; }
+html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#0B1215\] { background: rgba(0, 0, 0, 0.24) !important; }
 [data-theme]:not([data-theme="classic"]) .bg-white { background-color: var(--rf-card) !important; }
-html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#103238\] { background-color: var(--rf-card-dark) !important; }
+html.dark[data-theme]:not([data-theme="classic"]) .dark\:bg-\[\#111C21\] { background-color: var(--rf-card-dark) !important; }
+
+.rf-num { font-variant-numeric: tabular-nums; }
+@keyframes rf-toast-down { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+.rf-toast-down { animation: rf-toast-down .22s cubic-bezier(.22,1,.36,1) both; }

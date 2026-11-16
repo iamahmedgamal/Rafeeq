@@ -3,8 +3,8 @@ import {addDoc,collection,getDocs,limit,orderBy,query,serverTimestamp} from 'fir
 import {auth,db} from './firebase'
 import {audit} from './audit'
 
-const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#E9EEE9]'
-const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
+const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
 const days=t=>t?.seconds?(Date.now()/1000-t.seconds)/86400:9999
 const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'—'}
 const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
@@ -51,7 +51,7 @@ export default function AdminAudience(){
         <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500 dark:text-slate-400" dir="ltr">{u.email}</span></span><span className="text-slate-500 dark:text-slate-400">{ago(u.lastSeen)}</span></div>
         <p className="text-slate-500 dark:text-slate-400">{u.platform||'—'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · Push مفعّل':''} · رسائل: {tickets.filter(t=>t.uid===u.uid).length}</p></button>)}
         {!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش عملاء مسجلين لسه (بيظهروا بعد ما يفتحوا النسخة الجديدة).</p>}</div>
-      {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-[#0B2529] p-3 text-xs">
+      {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-[#0B1215] p-3 text-xs">
         <p className="text-sm font-bold">{o.name||'زائر'}</p>
         <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {o.firstSeen?.slice(0,10)||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
         <p className="font-bold">تاريخ الدعم ({oT.length})</p>
@@ -60,7 +60,7 @@ export default function AdminAudience(){
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">إرسال رسالة أو إشعار</h2>
-      <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9]')}>{l}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100 dark:bg-[#0B1215] dark:text-[#E9EEE9]')}>{l}</button>)}</div>
       {mode==='filter'&&<div className="grid grid-cols-2 gap-2">
         <Sel v={flt.auth} set={v=>setFlt({...flt,auth:v})} opts={[['any','الحساب: الكل'],['yes','مسجل بجوجل'],['no','زائر']]}/>
         <Sel v={flt.push} set={v=>setFlt({...flt,push:v})} opts={[['any','Push: الكل'],['on','Push مفعّل فقط']]}/>
@@ -72,7 +72,7 @@ export default function AdminAudience(){
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
         {[['push','Push على الموبايل + التطبيق','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
           const active=(m.kind===kd&&m.push===ps)
-          return <button type="button" key={id} onClick={()=>setM({...m,kind:kd,push:ps})} className={'rounded-xl border px-3 py-2 text-xs font-bold '+(active?'border-[#168B78] bg-[#168B78] text-white':'border-softgray bg-slate-50 dark:border-[#1E4D54] dark:bg-[#0B2529]')}>{lbl}</button>
+          return <button type="button" key={id} onClick={()=>setM({...m,kind:kd,push:ps})} className={'rounded-xl border px-3 py-2 text-xs font-bold '+(active?'border-[#168B78] bg-[#168B78] text-white':'border-softgray bg-slate-50 dark:border-[#1E4D54] dark:bg-[#0B1215]')}>{lbl}</button>
         })}
       </div>
       <input className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>

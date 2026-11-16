@@ -4,7 +4,7 @@ import { db } from './firebase'
 import { ROUTE_STATUSES } from './utils/transitModeration'
 import { audit } from './audit'
 
-const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
 
 export default function AdminTransit() {
   const [routes, setRoutes] = useState([])
@@ -43,7 +43,7 @@ export default function AdminTransit() {
             <p className="text-slate-500 dark:text-slate-400">تأكيدات: {r.confirmCount || 0} · إبلاغات: {r.reportCount || 0}</p>
             <div className="flex flex-wrap gap-1.5">
               <button onClick={() => setStatus(r, 'verified')} className="rounded-lg bg-[#168B78] px-2.5 py-1 font-bold text-white">توثيق رسمي</button>
-              <button onClick={() => setStatus(r, 'community_confirmed')} className="rounded-lg bg-slate-100 dark:bg-[#0B2529] dark:text-[#E9EEE9] px-2.5 py-1 font-bold">مؤكد مجتمعياً</button>
+              <button onClick={() => setStatus(r, 'community_confirmed')} className="rounded-lg bg-slate-100 dark:bg-[#0B1215] dark:text-[#E9EEE9] px-2.5 py-1 font-bold">مؤكد مجتمعياً</button>
               <button onClick={() => setStatus(r, 'stale')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">قديم</button>
               <button onClick={() => setStatus(r, 'rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
             </div>

@@ -3,8 +3,8 @@ import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, update
 import { auth, db } from './firebase'
 import { audit } from './audit'
 
-const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]'
-const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-[#E9EEE9]'
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]'
+const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-[#E9EEE9]'
 const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300'
 
 function randCode(prefix = 'RFQ') {
@@ -240,12 +240,12 @@ export default function AdminPromos() {
           <h2 className="font-bold">طلبات الدفع والتفعيل — Checklist ({payReqs.filter(r => (r.status || 'pending') === 'pending').length} جديد)</h2>
           <div className="flex flex-wrap gap-1">
             {[['pending', 'بانتظار المراجعة'], ['activated', 'تم التفعيل'], ['code_sent', 'تم إرسال الكود'], ['rejected', 'مرفوض'], ['all', 'الكل']].map(([k, l]) => (
-              <button key={k} type="button" onClick={() => setReqFilter(k)} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 dark:bg-[#0B2529]')}>{l}</button>
+              <button key={k} type="button" onClick={() => setReqFilter(k)} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 dark:bg-[#0B1215]')}>{l}</button>
             ))}
           </div>
         </div>
         {filteredReqs.map(rq => (
-          <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+          <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-[#1E4D54] dark:bg-[#0B1215]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="font-extrabold text-[#168B78]" dir="ltr">{rq.requestId || rq.id}</span>
@@ -273,7 +273,7 @@ export default function AdminPromos() {
       <form onSubmit={savePricing} className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
-          <label className="flex items-center gap-2 rounded-xl bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold dark:bg-[#0B2529]">
+          <label className="flex items-center gap-2 rounded-xl bg-[#F7F8F4] px-3 py-1.5 text-xs font-bold dark:bg-[#0B1215]">
             <input type="checkbox" checked={!!pricing.showPlans} onChange={e => setPricing(p => ({ ...p, showPlans: e.target.checked }))} />
             إظهار الأسعار وطرق الدفع للمستخدمين
           </label>
@@ -330,13 +330,13 @@ export default function AdminPromos() {
           </div>
         </div>
         {filteredCodes.map(c => (
-          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
             <div>
               <span className="font-bold" dir="ltr">{c.code}</span>
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
             </div>
             <div className="flex gap-1.5">
-              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-[#103238] dark:text-[#E9EEE9]">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-[#111C21] dark:text-[#E9EEE9]">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
               <button onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'ملغى' : 'إلغاء'}</button>
             </div>
           </div>
@@ -347,7 +347,7 @@ export default function AdminPromos() {
       <div className={card + ' space-y-2'}>
         <h3 className="text-sm font-bold">سجل التفعيلات ({redemptions.length})</h3>
         {redemptions.map(r => (
-          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
             <span dir="ltr">{r.code} · {r.email || r.uid}</span>
             <span className="text-slate-500 dark:text-slate-400">{(r.redeemedAt || '').slice(0, 10)}</span>
           </div>

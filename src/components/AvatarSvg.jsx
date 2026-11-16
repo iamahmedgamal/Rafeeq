@@ -1,4 +1,4 @@
-import { getAvatarById } from '../utils/communityProfile'
+import { getAvatarById, getFrameById } from '../utils/communityProfile'
 
 function ShapeGlyph({ shape, fg, accent }) {
   switch (shape) {
@@ -190,6 +190,102 @@ function ShapeGlyph({ shape, fg, accent }) {
           <circle cx="20" cy="20" r="1.8" fill="#F4B942" />
         </g>
       )
+    case 'eg_man_1':
+      return (
+        <g>
+          <path d="M9 38c1.5-7 20.5-7 22 0" fill={accent} />
+          <circle cx="20" cy="19" r="7.5" fill="#F1C29B" />
+          <path d="M12.5 17.5c0-5 3.5-8 7.5-8s7.5 3 7.5 8c-1.5-2.5-4-3.5-7.5-3.5s-6 1-7.5 3.5z" fill={fg} />
+          <path d="M14 22.5c1.5 3.2 4 4.5 6 4.5s4.5-1.3 6-4.5c-1.5 1.4-3.8 2-6 2s-4.5-.6-6-2z" fill={fg} />
+          <circle cx="17.3" cy="18.8" r="1.1" fill={fg} />
+          <circle cx="22.7" cy="18.8" r="1.1" fill={fg} />
+          <path d="M18 22.5c1.3.9 2.7.9 4 0" stroke="#fff" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'eg_man_glasses':
+      return (
+        <g>
+          <path d="M9 38c1.5-7 20.5-7 22 0" fill={fg} />
+          <circle cx="20" cy="19" r="7.5" fill="#EAC096" />
+          <path d="M12.5 16.5c0-4.8 3.5-7.5 7.5-7.5s7.5 2.7 7.5 7.5c-2-2-4.5-2.8-7.5-2.8s-5.5.8-7.5 2.8z" fill="#1E293B" />
+          <rect x="14.2" y="16.8" width="4.8" height="3.6" rx="1.2" fill="none" stroke={fg} strokeWidth="1.3" />
+          <rect x="21" y="16.8" width="4.8" height="3.6" rx="1.2" fill="none" stroke={fg} strokeWidth="1.3" />
+          <path d="M19 18.5h2" stroke={fg} strokeWidth="1.3" />
+          <circle cx="16.6" cy="18.6" r="0.9" fill={fg} />
+          <circle cx="23.4" cy="18.6" r="0.9" fill={fg} />
+          <path d="M17.5 23c1.5 1 3.5 1 5 0" stroke={fg} strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'eg_hijab_1':
+      return (
+        <g>
+          <path d="M10 38c1-8 4-12 10-12s9 4 10 12" fill={accent} />
+          <path d="M11 22c0-7 4-12 9-12s9 5 9 12c0 3.5-1.5 6.5-3.5 8.5h-11C12.5 28.5 11 25.5 11 22z" fill={accent} />
+          <ellipse cx="20" cy="20" rx="6" ry="7" fill="#F5CBA7" />
+          <circle cx="17.8" cy="19.5" r="1.1" fill={fg} />
+          <circle cx="22.2" cy="19.5" r="1.1" fill={fg} />
+          <path d="M18 23c1.3 1 2.7 1 4 0" stroke="#B45309" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'eg_hijab_2':
+      return (
+        <g>
+          <path d="M9 38c1.5-8 5-11 11-11s9.5 3 11 11" fill={fg} />
+          <path d="M11 21c0-6.5 4-11.5 9-11.5s9 5 9 11.5c0 4-2 7-4 9H15c-2-2-4-5-4-9z" fill={accent} />
+          <ellipse cx="20" cy="20" rx="5.8" ry="6.6" fill="#EAC096" />
+          <circle cx="17.8" cy="19.4" r="1" fill={fg} />
+          <circle cx="22.2" cy="19.4" r="1" fill={fg} />
+          <path d="M18 22.8c1.3 1 2.7 1 4 0" stroke="#9A3412" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'eg_woman_1':
+      return (
+        <g>
+          <path d="M11 22c0-7 3.5-12 9-12s9 5 9 12v8H11v-8z" fill="#3B1D14" />
+          <path d="M9 38c1.5-6.5 20.5-6.5 22 0" fill={accent} />
+          <circle cx="20" cy="19.5" r="6.8" fill="#F5CBA7" />
+          <path d="M13.5 17c2-2.5 5-3.5 6.5-3.5s4.5 1 6.5 3.5" stroke="#3B1D14" strokeWidth="2.4" fill="none" />
+          <circle cx="17.6" cy="19.5" r="1.1" fill={fg} />
+          <circle cx="22.4" cy="19.5" r="1.1" fill={fg} />
+          <path d="M18 22.8c1.3 1 2.7 1 4 0" stroke="#BE123C" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'eg_elder_man':
+      return (
+        <g>
+          <path d="M9 38c1.5-7 20.5-7 22 0" fill={fg} />
+          <circle cx="20" cy="19.5" r="7.5" fill="#EAC096" />
+          <path d="M12.5 17c0-4.5 3.5-7 7.5-7s7.5 2.5 7.5 7c-2-2-4.5-2.8-7.5-2.8s-5.5.8-7.5 2.8z" fill="#CBD5E1" />
+          <path d="M14 22c1.5 3.5 4 5 6 5s4.5-1.5 6-5c-1.8 1.5-4 2-6 2s-4.2-.5-6-2z" fill="#E2E8F0" />
+          <circle cx="17.5" cy="19.2" r="1.1" fill={fg} />
+          <circle cx="22.5" cy="19.2" r="1.1" fill={fg} />
+        </g>
+      )
+    case 'eg_elder_woman':
+      return (
+        <g>
+          <path d="M10 38c1.5-7.5 5-11 10-11s8.5 3.5 10 11" fill={fg} />
+          <path d="M11 21c0-6.5 4-11 9-11s9 4.5 9 11c0 4-2 7-4 9H15c-2-2-4-5-4-9z" fill="#E2E8F0" />
+          <ellipse cx="20" cy="20" rx="5.8" ry="6.6" fill="#F1C29B" />
+          <circle cx="17.8" cy="19.4" r="1" fill={fg} />
+          <circle cx="22.2" cy="19.4" r="1" fill={fg} />
+          <path d="M18 22.8c1.3 1 2.7 1 4 0" stroke={fg} strokeWidth="1.1" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'eg_tech_man':
+      return (
+        <g>
+          <path d="M9 38c1.5-7 20.5-7 22 0" fill={accent} />
+          <circle cx="20" cy="19.5" r="7.5" fill="#EAC096" />
+          <path d="M12.5 17c1-5 4-7.5 7.5-7.5s6.5 2.5 7.5 7.5c-2-2-4.5-2.5-7.5-2.5s-5.5.5-7.5 2.5z" fill={fg} />
+          <path d="M11.5 19c0-5 3.8-9 8.5-9s8.5 4 8.5 9" fill="none" stroke={fg} strokeWidth="1.6" />
+          <rect x="10.2" y="17.5" width="2.5" height="4.5" rx="1" fill={accent} />
+          <rect x="27.3" y="17.5" width="2.5" height="4.5" rx="1" fill={accent} />
+          <circle cx="17.4" cy="19.2" r="1.1" fill={fg} />
+          <circle cx="22.6" cy="19.2" r="1.1" fill={fg} />
+          <path d="M18 23c1.3.9 2.7.9 4 0" stroke={fg} strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        </g>
+      )
     default:
       return (
         <g fill="none" stroke={fg} strokeWidth="2.2" strokeLinecap="round">
@@ -200,20 +296,26 @@ function ShapeGlyph({ shape, fg, accent }) {
   }
 }
 
-export default function AvatarSvg({ avatarId, isOfficial = false, isPro = false, size = 'md' }) {
+export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md' }) {
   const dim = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11'
   if (isOfficial || avatarId === 'rafeeq_official') {
     return (
-      <div className={`${dim} shrink-0 grid place-items-center rounded-2xl bg-[#123F46] text-white font-extrabold shadow-sm ring-2 ring-[#F4B942]`}>
+      <div className={`${dim} shrink-0 grid place-items-center rounded-full bg-[#123F46] text-white font-extrabold shadow-sm ring-2 ring-[#F4B942]`}>
         R
       </div>
     )
   }
   const av = getAvatarById(avatarId)
+  const fr = getFrameById(frameId)
   const animCls = av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
+  const frameCls = av.vipOnly
+    ? 'ring-2 ring-fuchsia-400'
+    : frameId && frameId !== 'default'
+      ? fr.ring
+      : (isPro ? 'ring-2 ring-[#F4B942]' : fr.ring)
   return (
     <div
-      className={`${dim} shrink-0 overflow-hidden rounded-2xl shadow-sm ${animCls} ` + (av.vipOnly ? 'ring-2 ring-fuchsia-400' : isPro ? 'ring-2 ring-[#F4B942]' : 'ring-1 ring-black/5 dark:ring-white/10')}
+      className={`${dim} shrink-0 overflow-hidden rounded-full shadow-sm ${animCls} ${frameCls}`}
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >

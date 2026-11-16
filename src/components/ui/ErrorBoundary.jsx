@@ -17,7 +17,7 @@ export default class ErrorBoundary extends Component{
   render(){
     if(this.state.hasError){
       const isEn=this.props.lang==='en'
-      return <div className="mx-auto my-8 max-w-md rounded-3xl border border-rose-200 bg-white p-6 text-center shadow-sm dark:border-rose-900/50 dark:bg-[#103238] space-y-4">
+      return <div className="mx-auto my-8 max-w-md rounded-3xl border border-rose-200 bg-white p-6 text-center shadow-sm dark:border-rose-900/50 dark:bg-[#111C21] space-y-4">
         <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300">
           <AlertTriangle size={22}/>
         </div>
@@ -27,7 +27,7 @@ export default class ErrorBoundary extends Component{
         </div>
         <div className="flex justify-center gap-2">
           <button onClick={()=>this.setState({hasError:false,error:null})} className="inline-flex items-center gap-1.5 rounded-2xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white"><RotateCcw size={14}/>{isEn?'Retry':'إعادة المحاولة'}</button>
-          {this.props.onHome&&<button onClick={()=>{this.setState({hasError:false,error:null});this.props.onHome()}} className="inline-flex items-center gap-1.5 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 dark:bg-[#0B2529] dark:text-slate-200"><Home size={14}/>{isEn?'Home':'الرئيسية'}</button>}
+          {this.props.onHome&&<button onClick={()=>{this.setState({hasError:false,error:null});this.props.onHome()}} className="inline-flex items-center gap-1.5 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 dark:bg-[#0B1215] dark:text-slate-200"><Home size={14}/>{isEn?'Home':'الرئيسية'}</button>}
         </div>
       </div>
     }

@@ -33,7 +33,7 @@ export function LoadingState({ text = 'جاري التحميل...' }) {
 
 export function EmptyState({ title = 'لا توجد بيانات حالياً', description = '', action = null }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-6 text-center shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-6 text-center shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
       <Inbox size={24} className="text-emerald" />
       <p className="text-sm font-bold text-ink dark:text-softgray">{title}</p>
       {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{description}</p>}
@@ -44,7 +44,7 @@ export function EmptyState({ title = 'لا توجد بيانات حالياً', 
 
 export function ErrorState({ title = 'تعذر إتمام الطلب', description = '', onRetry = null }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-coral/40 bg-white p-6 text-center shadow-sm dark:border-coral/30 dark:bg-[#103238]">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-coral/40 bg-white p-6 text-center shadow-sm dark:border-coral/30 dark:bg-[#111C21]">
       <AlertCircle size={24} className="text-coral" />
       <p className="text-sm font-bold text-ink dark:text-softgray">{title}</p>
       {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{description}</p>}

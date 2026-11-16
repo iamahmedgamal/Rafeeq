@@ -385,7 +385,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-[#103238]">
+      <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-[#111C21]">
         <div className="flex gap-1.5 overflow-x-auto pb-0.5">
           {[['quran', 'المصحف'], ['prayers', 'مواقيت الصلاة'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'إذاعة القرآن']].map(([k, l]) => (
             <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rf-press shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all ' + (sub === k ? 'bg-[#123F46] text-white shadow-sm dark:bg-[#168B78]' : 'bg-[#F6F7F4] text-slate-700 dark:bg-[#0B1215] dark:text-slate-200')}>
@@ -398,33 +398,33 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
 
       {sub === 'quran' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs text-slate-500">استكمال القراءة</p>
                 <p className="text-sm font-bold">{lastSurah?.name || 'الفاتحة'} · صفحة {lastPage}</p>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
+                <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
                 <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-[#168B78] px-4 py-2 text-xs font-bold text-white">متابعة القراءة</button>
               </div>
             </div>
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-[#1E4D54]">
-              <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
                 {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
               </select>
-              <input value={jumpInput} onChange={e => setJumpInput(e.target.value)} type="number" min="1" max="604" placeholder="صفحة 1-604" className="w-24 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" />
+              <input value={jumpInput} onChange={e => setJumpInput(e.target.value)} type="number" min="1" max="604" placeholder="صفحة 1-604" className="w-24 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]" />
               <button onClick={() => { const n = Number(jumpInput); if (n >= 1 && n <= 604) { setJumpInput(''); openPageFullScreen(n) } }} className="rounded-xl bg-navy px-3 py-2 text-xs font-bold text-white">فتح</button>
             </div>}
           </div>
 
-          {showTools && <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+          {showTools && <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-bold">التحميل للقراءة بدون إنترنت</span>
               <span className="text-[11px] font-bold text-emerald">{cachedCount} / 604 صفحة محفوظة</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <select value={juzPick} onChange={e => setJuzPick(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <select value={juzPick} onChange={e => setJuzPick(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2.5 py-2 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
                 {JUZ_START_PAGES.map((_, idx) => <option key={idx + 1} value={idx + 1}>الجزء {idx + 1}</option>)}
               </select>
               <button
@@ -450,7 +450,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             </div>
             {dlState.total > 0 && (
               <div className="mt-2.5 space-y-1">
-                <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-[#0B2529]">
+                <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-[#0B1215]">
                   <div className="h-full bg-[#168B78] transition-all" style={{ width: `${Math.round((dlState.done / dlState.total) * 100)}%` }} />
                 </div>
                 <p className="text-[11px] text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? `(تعذر ${dlState.failed})` : ''}</p>
@@ -459,7 +459,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
           </div>}
 
           {!!bookmarks.length && (
-            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-3 shadow-sm dark:bg-[#103238]">
+            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-3 shadow-sm dark:bg-[#111C21]">
               <span className="text-xs font-bold text-gold">علامات مرجعية:</span>
               {bookmarks.map(p => (
                 <button key={p} onClick={() => openPageFullScreen(p)} className="rounded-lg bg-gold/15 px-2.5 py-1 text-xs font-bold text-gold">صفحة {p}</button>
@@ -467,26 +467,26 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             </div>
           )}
 
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-3">
             <h3 className="text-xs font-extrabold text-[#123F46] dark:text-white">انتقال سريع للسورة أو الصفحة</h3>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <select onChange={e => { const p = Number(e.target.value); if (p) openPageFullScreen(p) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <select onChange={e => { const p = Number(e.target.value); if (p) openPageFullScreen(p) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B1215]">
                 <option value="" disabled>اختر السورة للفتح مباشرة...</option>
                 {SURAHS.map(s => <option key={s[0]} value={SURAH_START_PAGES[s[0] - 1] || 1}>{s[0]}. {s[1]} ({s[3]})</option>)}
               </select>
-              <select onChange={e => { const j = Number(e.target.value); if (j) openPageFullScreen(JUZ_START_PAGES[j - 1]) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <select onChange={e => { const j = Number(e.target.value); if (j) openPageFullScreen(JUZ_START_PAGES[j - 1]) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-[#1E4D54] dark:bg-[#0B1215]">
                 <option value="" disabled>اختر الجزء (1 – 30)...</option>
                 {JUZ_START_PAGES.map((p, idx) => <option key={idx} value={idx + 1}>الجزء {idx + 1} (ص {p})</option>)}
               </select>
             </div>
-            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B1215]">
               <Search size={15} className="text-slate-400" />
               <input value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="أو ابحث باسم السورة..." className="w-full bg-transparent text-xs outline-none" />
             </div>
             {searchQ.trim() && (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {filteredSurahs.map(s => (
-                  <button key={s[0]} onClick={() => openPageFullScreen(SURAH_START_PAGES[s[0] - 1] || 1)} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                  <button key={s[0]} onClick={() => openPageFullScreen(SURAH_START_PAGES[s[0] - 1] || 1)} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-[#1E4D54] dark:bg-[#0B1215]">
                     <span>{s[0]}. {s[1]}</span>
                     <span className="text-[10px] text-slate-500">ص {s[2]}</span>
                   </button>
@@ -506,13 +506,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             </div>
           )}
 
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
                 {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-[#168B78]">الصلاة القادمة: {nextPrayer.label} ({nextPrayer.time})</p>}
               </div>
-              <select value={city} onChange={e => setCity(e.target.value)} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <select value={city} onChange={e => setCity(e.target.value)} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
                 {[['Cairo','القاهرة'],['Giza','الجيزة'],['Alexandria','الإسكندرية'],['Dakahlia','الدقهلية (المنصورة)'],['Sharqia','الشرقية'],['Gharbia','الغربية'],['Menoufia','المنوفية'],['Beheira','البحيرة'],['Kafr El Sheikh','كفر الشيخ'],['Qalyubia','القليوبية'],['Damietta','دمياط'],['Port Said','بورسعيد'],['Ismailia','الإسماعيلية'],['Suez','السويس'],['Faiyum','الفيوم'],['Beni Suef','بني سويف'],['Minya','المنيا'],['Asyut','أسيوط'],['Sohag','سوهاج'],['Qena','قنا'],['Luxor','الأقصر'],['Aswan','أسوان'],['Red Sea','البحر الأحمر'],['New Valley','الوادي الجديد'],['Matrouh','مطروح'],['North Sinai','شمال سيناء'],['South Sinai','جنوب سيناء']].map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
@@ -524,7 +524,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
                 {prayers.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayers.hijri} · {prayers.date}</p>}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {prayerNames.map(([k, label]) => (
-                    <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.key === k ? 'border border-[#168B78]/40 bg-[#E5F2EE] dark:bg-[#168B78]/20' : 'bg-cream dark:bg-[#0B2529]')}>
+                    <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.key === k ? 'border border-[#168B78]/40 bg-[#E5F2EE] dark:bg-[#168B78]/20' : 'bg-cream dark:bg-[#0B1215]')}>
                       <span className="font-bold">{label}</span>
                       <span className="font-bold text-[#168B78] dark:text-emerald" dir="ltr">{prayers?.timings?.[k] || "—"}</span>
                     </div>
@@ -534,7 +534,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             )}
           </div>
 
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-3">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm">متابعة صلوات اليوم</h3>
               <span className="rounded-full bg-[#E5F2EE] px-2.5 py-0.5 text-[11px] font-bold text-[#123F46] dark:bg-[#168B78]/20 dark:text-[#BDE5D9]">
@@ -545,7 +545,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               {fardNames.map(([k, label]) => {
                 const done = !!todayPrayers[k]
                 return (
-                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border p-2 text-[11px] font-bold transition-all active:scale-95 ' + (done ? 'border-[#168B78] bg-[#168B78] text-white' : 'border-softgray bg-cream text-slate-600 dark:border-[#1E4D54] dark:bg-[#0B2529] dark:text-slate-300')}>
+                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border p-2 text-[11px] font-bold transition-all active:scale-95 ' + (done ? 'border-[#168B78] bg-[#168B78] text-white' : 'border-softgray bg-cream text-slate-600 dark:border-[#1E4D54] dark:bg-[#0B1215] dark:text-slate-300')}>
                     {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                     <span>{label}</span>
                   </button>
@@ -557,7 +557,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               <div className="grid grid-cols-7 gap-1 text-center text-[10px]">
                 {Array.from({ length: cal.startWeekday }).map((_, i) => <span key={'e' + i} />)}
                 {cal.cells.map(c => (
-                  <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-[#168B78] text-white' : c.done > 0 ? 'bg-[#BDE5D9] text-[#123F46] dark:bg-[#168B78]/35 dark:text-[#BDE5D9]' : 'bg-cream text-slate-400 dark:bg-[#0B2529]')}>
+                  <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-[#168B78] text-white' : c.done > 0 ? 'bg-[#BDE5D9] text-[#123F46] dark:bg-[#168B78]/35 dark:text-[#BDE5D9]' : 'bg-cream text-slate-400 dark:bg-[#0B1215]')}>
                     {c.day}
                   </div>
                 ))}
@@ -571,14 +571,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
 
       {sub === 'adhkar' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#103238] space-y-2.5">
-            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+          <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-[#111C21] space-y-2.5">
+            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-[#1E4D54] dark:bg-[#0B1215]">
               <Search size={15} className="text-slate-400" />
               <input value={dhikrQ} onChange={e => setDhikrQ(e.target.value)} placeholder="ابحث في الأذكار أو الاستخارة أو السفر..." className="w-full bg-transparent text-xs outline-none" />
             </div>
             <div className="flex flex-wrap gap-1.5">
               {ADHKAR_CATS.map(c => (
-                <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'rounded-full px-3 py-1 text-[11px] font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-cream text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>
+                <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'rounded-full px-3 py-1 text-[11px] font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-cream text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>
                   {c}
                 </button>
               ))}
@@ -588,7 +588,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
           {filteredAdhkar.map(item => {
             const rem = dhikrCounts[item.id] ?? item.count
             return (
-              <div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+              <div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
                 <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-500">
                   <span className="font-bold text-[#168B78]">{item.cat}</span>
                   <span>{item.ref}</span>
@@ -609,16 +609,16 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
 
       {sub === 'tasbih' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] flex flex-col items-center gap-3 text-center">
+          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#111C21] flex flex-col items-center gap-3 text-center">
             <div className="flex w-full items-center justify-between">
               <span className="text-xs font-bold text-slate-500">المسبحة الإلكترونية</span>
               <div className="flex items-center gap-1.5">
-                <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]">
+                <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]">
                   <option value={33}>هدف 33</option>
                   <option value={100}>هدف 100</option>
                   <option value={1000}>هدف 1000</option>
                 </select>
-                <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-[#0B2529]" aria-label="تصفير"><RotateCcw size={14} /></button>
+                <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-[#0B1215]" aria-label="تصفير"><RotateCcw size={14} /></button>
               </div>
             </div>
             <button onClick={bumpTasbeeh} className="grid h-28 w-28 place-items-center rounded-full border-4 border-[#BDE5D9] bg-[#168B78] text-white shadow-md transition-transform active:scale-95">
@@ -635,7 +635,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
       )}
 
       {sub === 'radio' && (
-        <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] space-y-4 text-center">
+        <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#111C21] space-y-4 text-center">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#E5F2EE] text-[#168B78] dark:bg-[#168B78]/20">
             <Radio size={28} className={radioOn ? 'animate-pulse' : ''} />
           </div>
@@ -646,7 +646,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
           <button onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-[#168B78]')}>
             {radioLoading ? 'جاري الاتصال...' : radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
           </button>
-          <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-[#F7F8F4] px-4 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B2529] dark:text-[#BDE5D9]">تبديل السيرفر</button>
+          <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-[#F7F8F4] px-4 py-2 text-xs font-bold text-[#123F46] dark:bg-[#0B1215] dark:text-[#BDE5D9]">تبديل السيرفر</button>
           {radioErr && <p className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}

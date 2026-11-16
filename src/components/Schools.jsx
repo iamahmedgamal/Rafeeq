@@ -149,7 +149,7 @@ export default function Schools({ onOpenService }) {
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2">
         {[['wizard', 'عايز تعمل إيه؟'], ['portals', 'بوابات التقديم'], ['dir', `دليل المدارس (${allSchools.length})`]].map(([k, l]) => (
-          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-white shadow-sm dark:bg-[#103238]')}>
+          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-[#168B78] text-white' : 'bg-white shadow-sm dark:bg-[#111C21]')}>
             {l}
           </button>
         ))}
@@ -157,7 +157,7 @@ export default function Schools({ onOpenService }) {
 
       {sub === 'wizard' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
             <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />اختار حالتك عشان تشوف الشروط والورق المطلوب:</h3>
             <div className="flex flex-wrap gap-1.5">
               {SCHOOL_FLOWS.map(f => (
@@ -168,7 +168,7 @@ export default function Schools({ onOpenService }) {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#103238] space-y-3">
+          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#111C21] space-y-3">
             <h4 className="font-bold text-sm">{curFlow.label}</h4>
             <p className="rounded-xl bg-emerald/10 p-2.5 text-xs leading-6">{curFlow.age}</p>
             <div>
@@ -203,7 +203,7 @@ export default function Schools({ onOpenService }) {
       )}
 
       {sub === 'portals' && (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
           <h3 className="mb-3 flex items-center gap-2 font-bold"><GraduationCap size={18} className="text-emerald" />بوابات التقديم الرسمية</h3>
           <div className="space-y-2">
             {SCHOOL_PORTALS.map((p, i) => (
@@ -218,13 +218,13 @@ export default function Schools({ onOpenService }) {
 
       {sub === 'dir' && (
         <div className="space-y-3">
-          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238] space-y-2.5">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21] space-y-2.5">
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700">
               <Search size={15} className="text-slate-400" />
               <input type="text" value={q} onChange={e => { setQ(e.target.value); setVisibleCount(PAGE_SIZE) }} placeholder="ابحث باسم المدرسة أو المنطقة أو العنوان..." className="w-full bg-transparent text-sm outline-none" />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {regions.map(r => (<button key={r} onClick={() => { setRegion(r); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 text-slate-600 dark:bg-[#0B2529] dark:text-slate-300')}>{r}</button>))}
+              {regions.map(r => (<button key={r} onClick={() => { setRegion(r); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-[#123F46] text-white dark:bg-[#168B78]' : 'bg-slate-100 text-slate-600 dark:bg-[#0B1215] dark:text-slate-300')}>{r}</button>))}
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
@@ -239,7 +239,7 @@ export default function Schools({ onOpenService }) {
           </div>
 
           {shown.map((s, i) => (
-            <div key={s.id || i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+            <div key={s.id || i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
               <div className="mb-1 flex items-start justify-between gap-2">
                 <div>
                   <h4 className="font-bold">{s.name}</h4>
@@ -259,7 +259,7 @@ export default function Schools({ onOpenService }) {
           ))}
 
           {shown.length < list.length && (
-            <button onClick={() => setVisibleCount(c => c + PAGE_SIZE)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-[#168B78] shadow-sm dark:bg-[#103238]">
+            <button onClick={() => setVisibleCount(c => c + PAGE_SIZE)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-[#168B78] shadow-sm dark:bg-[#111C21]">
               عرض المزيد ({list.length - shown.length} مدرسة متبقية)
             </button>
           )}

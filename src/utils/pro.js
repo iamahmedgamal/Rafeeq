@@ -6,16 +6,39 @@ import { computeSubscriptionStatus } from './proLogic.js'
 
 export { computeSubscriptionStatus }
 
+function readFamilyId() {
+  try {
+    return localStorage.getItem('rfq_family_id') || ''
+  } catch {
+    return ''
+  }
+}
+
 export function useSubscription() {
   const [sub, setSub] = useState(null)
+  const [familyDoc, setFamilyDoc] = useState(null)
+  const [familyId, setFamilyId] = useState(() => readFamilyId())
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    const syncFam = () => setFamilyId(readFamilyId())
+    window.addEventListener('rfq_family_changed', syncFam)
+    window.addEventListener('storage', syncFam)
+    return () => {
+      window.removeEventListener('rfq_family_changed', syncFam)
+      window.removeEventListener('storage', syncFam)
+    }
+  }, [])
+
+  useEffect(() => {
     let unsubSub = () => {}
+    let unsubFam = () => {}
     const unsubAuth = onAuthStateChanged(auth, user => {
       unsubSub()
+      unsubFam()
       if (!user) {
         setSub(null)
+        setFamilyDoc(null)
         setLoading(false)
         return
       }
@@ -30,14 +53,44 @@ export function useSubscription() {
           setLoading(false)
         }
       )
+      if (familyId) {
+        unsubFam = onSnapshot(
+          doc(db, 'families', familyId),
+          snap => setFamilyDoc(snap.exists() ? snap.data() : null),
+          () => setFamilyDoc(null)
+        )
+      } else {
+        setFamilyDoc(null)
+      }
     })
     return () => {
       unsubAuth()
       unsubSub()
+      unsubFam()
     }
-  }, [])
+  }, [familyId])
 
-  return { ...computeSubscriptionStatus(sub), loading }
+  const own = computeSubscriptionStatus(sub)
+  if (!own.isPro && familyDoc?.proExpiresAt) {
+    const expMs = new Date(familyDoc.proExpiresAt).getTime()
+    if (Number.isFinite(expMs) && expMs > Date.now()) {
+      const daysRemaining = Math.max(1, Math.ceil((expMs - Date.now()) / 86400000))
+      return {
+        isPro: true,
+        tier: 'pro',
+        status: 'active',
+        viaFamily: true,
+        daysRemaining,
+        isExpiringSoon: daysRemaining <= 5,
+        startsAt: familyDoc.proUpdatedAt || '',
+        expiresAt: familyDoc.proExpiresAt,
+        packageName: 'رفيق برو (عائلي)',
+        loading
+      }
+    }
+  }
+
+  return { ...own, viaFamily: false, loading }
 }
 
 export async function redeemPromoCode(code) {
@@ -50,5 +103,13 @@ export async function redeemPromoCode(code) {
   })
   const data = await res.json()
   if (!res.ok) throw new Error(data.error || 'تعذر تفعيل الكود')
+  const fid = readFamilyId()
+  if (fid) {
+    fetch('/api/family', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ action: 'sync_pro', familyId: fid })
+    }).catch(() => {})
+  }
   return data
 }

@@ -125,7 +125,7 @@ export default function SectionTutorial({ tab }) {
       <div className="mb-2 flex justify-end">
         <button
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-1 rounded-full border border-softgray bg-white px-2.5 py-1 text-[11px] font-bold text-[#168B78] shadow-sm dark:border-[#1E4D54] dark:bg-[#103238] dark:text-[#BDE5D9]"
+          className="inline-flex items-center gap-1 rounded-full border border-softgray bg-white px-2.5 py-1 text-[11px] font-bold text-[#168B78] shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21] dark:text-[#BDE5D9]"
         >
           <HelpCircle size={12} />شرح القسم
         </button>
@@ -134,7 +134,7 @@ export default function SectionTutorial({ tab }) {
   }
 
   return (
-    <div className="mb-3 rounded-3xl border border-[#168B78]/40 bg-[#E5F2EE]/70 p-4 text-right shadow-sm dark:border-[#168B78]/40 dark:bg-[#103238]">
+    <div className="mb-3 rounded-3xl border border-[#168B78]/40 bg-[#E5F2EE]/70 p-4 text-right shadow-sm dark:border-[#168B78]/40 dark:bg-[#111C21]">
       <div className="mb-2 flex items-start justify-between gap-2">
         <div>
           <p className="text-[10px] font-extrabold text-[#168B78] dark:text-[#BDE5D9]">دليل سريع — {data.title}</p>

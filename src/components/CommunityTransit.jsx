@@ -122,11 +122,11 @@ export default function CommunityTransit() {
     }
   }
 
-  const inp = 'w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-xs outline-none focus:border-emerald dark:border-[#1E4D54] dark:bg-[#0B2529]'
+  const inp = 'w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-xs outline-none focus:border-emerald dark:border-[#1E4D54] dark:bg-[#0B1215]'
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+      <div className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
         <div>
           <h3 className="flex items-center gap-2 text-sm font-bold"><Bus size={17} className="text-lavender" />خطوط المواصلات المجتمعية</h3>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">شارك خط ميكروباص أو أتوبيس أو أبلغ عن تغيير الأجرة والمحطات.</p>
@@ -139,7 +139,7 @@ export default function CommunityTransit() {
       {msg && <div className="rounded-2xl bg-mint/50 px-3.5 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</div>}
 
       {showForm && (
-        <form onSubmit={submitRoute} className="space-y-2.5 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#103238]">
+        <form onSubmit={submitRoute} className="space-y-2.5 rounded-3xl bg-white p-4 shadow-sm dark:bg-[#111C21]">
           <input className={inp} placeholder="اسم الخط (مثال: ميكروباص رمسيس - التجمع)" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           <div className="grid grid-cols-2 gap-2">
             <input className={inp} placeholder="نقطة البداية" value={form.origin} onChange={e => setForm({ ...form, origin: e.target.value })} />
@@ -158,7 +158,7 @@ export default function CommunityTransit() {
       {routes.filter(r => r.status !== 'rejected').map(r => {
         const st = ROUTE_STATUSES[r.status] || ROUTE_STATUSES.unconfirmed
         return (
-          <div key={r.id} className="space-y-2 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+          <div key={r.id} className="space-y-2 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h4 className="text-sm font-bold text-ink dark:text-softgray">{r.name}</h4>
@@ -182,7 +182,7 @@ export default function CommunityTransit() {
               </button>
             </div>
             {reportId === r.id && (
-              <div className="space-y-2 rounded-2xl border border-softgray bg-cream p-3 dark:border-[#1E4D54] dark:bg-[#0B2529]">
+              <div className="space-y-2 rounded-2xl border border-softgray bg-cream p-3 dark:border-[#1E4D54] dark:bg-[#0B1215]">
                 <select className={inp} value={reportReason} onChange={e => setReportReason(e.target.value)}>
                   {REPORT_REASONS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
                 </select>

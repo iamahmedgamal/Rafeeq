@@ -47,28 +47,28 @@ export default function Goals() {
       <p className="mt-2 text-[11px] text-white/65">{active ? `فاضلك ${active} ${active === 1 ? 'هدف' : 'أهداف'} على قائمتك` : items.length ? 'كل أهدافك الحالية خلصت — برافو عليك' : 'ابدأ بإضافة أول هدف ليك'}</p>
     </header>
 
-    <form onSubmit={add} className="space-y-3 rounded-3xl border border-[#E9EEE9] bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+    <form onSubmit={add} className="space-y-3 rounded-3xl border border-[#E9EEE9] bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
       <h3 className="flex items-center gap-2 text-sm font-bold"><Plus size={17} className="text-[#168B78]"/>ضيف هدف جديد</h3>
-      <input value={title} onChange={e => setTitle(e.target.value)} placeholder="مثلاً: أخلص ورق تجديد الرخصة" maxLength={100} className="w-full rounded-xl border border-[#DDE5E0] bg-[#F7F8F4] px-3 py-3 text-sm outline-none focus:border-[#168B78] dark:border-[#1E4D54] dark:bg-[#0B2529]"/>
+      <input value={title} onChange={e => setTitle(e.target.value)} placeholder="مثلاً: أخلص ورق تجديد الرخصة" maxLength={100} className="w-full rounded-xl border border-[#DDE5E0] bg-[#F7F8F4] px-3 py-3 text-sm outline-none focus:border-[#168B78] dark:border-[#1E4D54] dark:bg-[#0B1215]"/>
       <div className="grid grid-cols-2 gap-2">
-        <select value={category} onChange={e => setCategory(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-[#F7F8F4] px-2 py-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]"><option>شخصي</option><option>الأسرة</option><option>المستندات</option><option>التعليم</option><option>الشغل</option><option>الصحة</option></select>
-        <input type="date" value={due} onChange={e => setDue(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-[#F7F8F4] px-2 py-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B2529]" aria-label="الموعد المستهدف"/>
+        <select value={category} onChange={e => setCategory(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-[#F7F8F4] px-2 py-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]"><option>شخصي</option><option>الأسرة</option><option>المستندات</option><option>التعليم</option><option>الشغل</option><option>الصحة</option></select>
+        <input type="date" value={due} onChange={e => setDue(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-[#F7F8F4] px-2 py-2.5 text-xs dark:border-[#1E4D54] dark:bg-[#0B1215]" aria-label="الموعد المستهدف"/>
       </div>
       <button type="submit" disabled={!title.trim()} className="w-full rounded-xl bg-[#168B78] px-4 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">إضافة الهدف</button>
     </form>
 
-    <div className="rounded-3xl border border-[#E9EEE9] bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
-      <div className="mb-3 flex items-center justify-between gap-2"><h3 className="text-sm font-bold">قائمة أهدافك</h3><div className="flex rounded-xl bg-[#F7F8F4] p-1 text-[11px] dark:bg-[#0B2529]">{[['all','الكل'],['active','لسه'],['done','اتعملت']].map(([k,l])=><button key={k} onClick={() => setFilter(k)} className={'rounded-lg px-2.5 py-1.5 font-semibold '+(filter === k ? 'bg-white text-[#123F46] shadow-sm dark:bg-[#103238] dark:text-[#BDE5D9]' : 'text-slate-500')}>{l}</button>)}</div></div>
+    <div className="rounded-3xl border border-[#E9EEE9] bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
+      <div className="mb-3 flex items-center justify-between gap-2"><h3 className="text-sm font-bold">قائمة أهدافك</h3><div className="flex rounded-xl bg-[#F7F8F4] p-1 text-[11px] dark:bg-[#0B1215]">{[['all','الكل'],['active','لسه'],['done','اتعملت']].map(([k,l])=><button key={k} onClick={() => setFilter(k)} className={'rounded-lg px-2.5 py-1.5 font-semibold '+(filter === k ? 'bg-white text-[#123F46] shadow-sm dark:bg-[#111C21] dark:text-[#BDE5D9]' : 'text-slate-500')}>{l}</button>)}</div></div>
       {visible.length ? <div className="space-y-2">{visible.map(x => <div key={x.id} className="flex items-center gap-2 rounded-2xl border border-[#E9EEE9] p-3 dark:border-[#1E4D54]">
         <button onClick={() => toggle(x.id)} aria-label={x.done ? 'إلغاء الإنجاز' : 'تحديد كمنجز'} className="shrink-0 text-[#168B78]">{x.done ? <CheckCircle2 size={21}/> : <Circle size={21}/>}</button>
         <div className="min-w-0 flex-1"><p className={'text-xs font-bold '+(x.done ? 'text-slate-400 line-through' : '')}>{x.title}</p><p className="mt-1 text-[10px] text-slate-500">{x.category}{x.due ? ` · الموعد ${x.due}` : ''}</p></div>
         <button onClick={() => remove(x.id)} aria-label="حذف الهدف" className="shrink-0 rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"><Trash2 size={15}/></button>
-      </div>)}</div> : <div className="rounded-2xl bg-[#F7F8F4] px-4 py-8 text-center dark:bg-[#0B2529]"><Target size={25} className="mx-auto text-[#168B78]"/><p className="mt-2 text-xs font-bold">{items.length ? 'مفيش أهداف في الفلتر ده' : 'لسه مفيش أهداف'}</p><p className="mt-1 text-[11px] text-slate-500">ابدأ بهدف صغير، وكل خطوة هتفرق.</p></div>}
+      </div>)}</div> : <div className="rounded-2xl bg-[#F7F8F4] px-4 py-8 text-center dark:bg-[#0B1215]"><Target size={25} className="mx-auto text-[#168B78]"/><p className="mt-2 text-xs font-bold">{items.length ? 'مفيش أهداف في الفلتر ده' : 'لسه مفيش أهداف'}</p><p className="mt-1 text-[11px] text-slate-500">ابدأ بهدف صغير، وكل خطوة هتفرق.</p></div>}
     </div>
 
-    <div className="rounded-3xl border border-[#E9EEE9] bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#103238]">
+    <div className="rounded-3xl border border-[#E9EEE9] bg-white p-4 shadow-sm dark:border-[#1E4D54] dark:bg-[#111C21]">
       <h3 className="mb-3 flex items-center gap-2 text-sm font-bold"><Trophy size={17} className="text-[#B18A43]"/>إنجازاتك</h3>
-      <div className="grid grid-cols-2 gap-2">{milestones.map(m => { const unlocked = done >= m.count; return <div key={m.count} className={'rounded-2xl border p-3 '+(unlocked ? 'border-[#B18A43]/40 bg-[#B18A43]/10' : 'border-[#E9EEE9] bg-[#F7F8F4] opacity-65 dark:border-[#1E4D54] dark:bg-[#0B2529]')}><div className="flex items-center justify-between"><Award size={18} className={unlocked ? 'text-[#B18A43]' : 'text-slate-400'}/><span className="text-[10px] font-bold tabular-nums">{Math.min(done,m.count)}/{m.count}</span></div><p className="mt-2 text-xs font-bold">{m.title}</p><p className="mt-1 text-[10px] leading-5 text-slate-500">{m.detail}</p></div>})}</div>
+      <div className="grid grid-cols-2 gap-2">{milestones.map(m => { const unlocked = done >= m.count; return <div key={m.count} className={'rounded-2xl border p-3 '+(unlocked ? 'border-[#B18A43]/40 bg-[#B18A43]/10' : 'border-[#E9EEE9] bg-[#F7F8F4] opacity-65 dark:border-[#1E4D54] dark:bg-[#0B1215]')}><div className="flex items-center justify-between"><Award size={18} className={unlocked ? 'text-[#B18A43]' : 'text-slate-400'}/><span className="text-[10px] font-bold tabular-nums">{Math.min(done,m.count)}/{m.count}</span></div><p className="mt-2 text-xs font-bold">{m.title}</p><p className="mt-1 text-[10px] leading-5 text-slate-500">{m.detail}</p></div>})}</div>
       <p className="mt-3 text-[10px] text-slate-500">البيانات دي محفوظة على جهازك فقط، ومش بتظهر في لوحة الإدارة.</p>
     </div>
   </section>
