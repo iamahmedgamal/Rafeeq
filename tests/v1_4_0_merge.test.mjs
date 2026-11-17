@@ -12,6 +12,8 @@ test('v1.4.0 merge: Admin.jsx includes custom Pro duration, points editor, moder
   assert.match(admin, /GraduationCap/);
   assert.match(admin, /onInspectUser=\{openUser360\}/);
   assert.match(admin, /proThemes/);
+  assert.match(admin, /import \{APP_THEMES,/);
+  assert.match(admin, /const openUser360=/);
 });
 
 test('v1.4.0 merge: AdminAudience.jsx includes authFlt quick filter pills using design tokens', () => {
@@ -63,7 +65,7 @@ test('v1.4.0 merge: Family.jsx removes redundant on-device/children text and غ�
 
 test('v1.4.0 merge: Transit.jsx renders MICROBUS_HUBS and clean non-clipped tab label', () => {
   const tr = read('src/components/Transit.jsx');
-  assert.match(tr, /MICROBUS_HUBS/);
+  assert.match(tr, /import \{[^}]*MICROBUS_HUBS[^}]*\} from '\.\.\/data\/transit'/);
   assert.match(tr, /مواقف وميكروباص/);
 });
 
