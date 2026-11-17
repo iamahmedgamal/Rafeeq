@@ -643,11 +643,11 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-bold">نغمة تنبيهات الأدوية والأسرة والرسائل:</span>
-          <button type="button" onClick={()=>previewRafeeqChime()} className="rounded-xl bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">استماع لنغمة رفيق 🔊</button>
+          {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={()=>previewRafeeqChime(nprefs.appTone||'rafeeq')} className="rounded-xl bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">استماع للنغمة 🔊</button>}
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {[['rafeeq','نغمة رفيق المميزة'],['default','نغمة الموبايل الافتراضية']].map(([id,lb])=>(
-            <button type="button" key={id} onClick={()=>updPref({...nprefs,appTone:id})} className={'rounded-xl px-3 py-1.5 text-[11px] font-bold '+((nprefs.appTone||'rafeeq')===id?'rf-grad-btn':'bg-white dark:bg-night-2')}>{lb}</button>
+          {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(
+            <button type="button" key={t.id} onClick={()=>{updPref({...nprefs,appTone:t.id});if(t.id!=='default')previewRafeeqChime(t.id)}} className={'rounded-xl px-3 py-1.5 text-[11px] font-bold '+((nprefs.appTone||'rafeeq')===t.id?'rf-grad-btn':'bg-white dark:bg-night-2')}>{t.label}</button>
           ))}
         </div>
       </div>
@@ -1077,7 +1077,7 @@ function SuperApp({theme,setTheme}){
       }
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);if(isNative()&&Number(x.latestBuild)>APP_BUILD)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(isNative()&&Number(x.latestBuild)>APP_BUILD)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{

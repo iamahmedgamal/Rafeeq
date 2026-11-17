@@ -90,6 +90,10 @@ export default function Admin(){
   const [landingShowSupport,setLandingShowSupport]=useState(true)
   const [proPriceMonthly,setProPriceMonthly]=useState('49')
   const [proPriceYearly,setProPriceYearly]=useState('399')
+  const [defaultPrayerStyle,setDefaultPrayerStyle]=useState('voice')
+  const [defaultAppTone,setDefaultAppTone]=useState('rafeeq')
+  const [prayerAudioOverrides,setPrayerAudioOverrides]=useState({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:''})
+  const [disabledTones,setDisabledTones]=useState([])
   const [shareMsg,setShareMsg]=useState('')
   const [shareUrl,setShareUrl]=useState('')
   const [famJson,setFamJson]=useState('')
@@ -120,7 +124,7 @@ export default function Admin(){
       const ap=await getDoc(doc(db,'settings','app'))
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
-      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
+      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'rafeeq');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
@@ -175,16 +179,16 @@ export default function Admin(){
   const openCount=d.tickets.filter(x=>x.status==='open').length
   const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   const tabs=lang==='ar'
-    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار التغييرات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['set','الإعدادات والمدارس']]:[])]
-    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Gov Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['set','Settings & Schools']]:[])]
+    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار التغييرات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس'],['family','الأسرة والخزنة']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['website','الويب سايت'],['audio','الأذان والنغمات'],['set','الإعدادات العامة']]:[])]
+    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Gov Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools'],['family','Family & Vault']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['website','Website'],['audio','Adhan & Tones'],['set','General Settings']]:[])]
 
-  const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,promos:Ticket,set:Settings}
+  const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
     [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
-    [lang==='ar'?'التشغيل والمحتوى':'Operations & Content',['services','prices','radar','transit','schools']],
+    [lang==='ar'?'التشغيل والمحتوى':'Operations & Content',['services','prices','radar','transit','schools','family']],
     [lang==='ar'?'الاشتراكات والباقات':'Subscriptions & Promos',['promos']],
-    [lang==='ar'?'النظام والتخصيص':'System & Customization',['msgs','health','staff','set']]
+    [lang==='ar'?'النظام والتخصيص':'System & Customization',['website','audio','msgs','health','staff','set']]
   ]
 
   const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
@@ -422,7 +426,8 @@ export default function Admin(){
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-softgray bg-white px-4 py-2.5 text-xs shadow-sm dark:border-night-line dark:bg-night-2">
               <span className="font-extrabold text-nile dark:text-mint">📊 ملخص اليوم: {d.st.usersTotal||d.users.length||0} مستخدم · {proUsersCount} Pro · {pendingPays} دفع معلّق · {openCount} تذكرة</span>
               <div className="flex flex-wrap gap-1.5">
-                <button type="button" onClick={()=>setTab('set')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">إعدادات الموقع والتطبيق</button>
+                <button type="button" onClick={()=>setTab('website')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">إعدادات الويب سايت</button>
+                <button type="button" onClick={()=>setTab('audio')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الأذان والنغمات</button>
                 <button type="button" onClick={exportJson} className="rounded-xl bg-paper px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تصدير تقرير JSON</button>
               </div>
             </div>
@@ -516,6 +521,84 @@ export default function Admin(){
               </div>}
             </div>
           </div>}
+          {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
+            <div className={card+' space-y-3'}>
+              <h2 className="font-bold text-sm">🌐 التحكم الكامل في الويب سايت (Landing Page)</h2>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <input className={inp} value={landingTitle} onChange={e=>setLandingTitle(e.target.value)} placeholder="عنوان الموقع الرئيسي"/>
+                <input className={inp} value={landingBadge} onChange={e=>setLandingBadge(e.target.value)} placeholder="شارة الهيدر"/>
+                <input className={inp+' sm:col-span-2'} value={landingSubtitle} onChange={e=>setLandingSubtitle(e.target.value)} placeholder="الوصف الرئيسي في الموقع"/>
+                <input className={inp+' sm:col-span-2'} value={landingNotice} onChange={e=>setLandingNotice(e.target.value)} placeholder="شريط إعلان أعلى الويب سايت"/>
+                <input className={inp} value={landingCta} onChange={e=>setLandingCta(e.target.value)} placeholder="نص زرار الموقع (CTA)"/>
+                <div className="grid grid-cols-2 gap-2">
+                  <input type="number" className={inp} value={proPriceMonthly} onChange={e=>setProPriceMonthly(e.target.value)} placeholder="شهري ج.م"/>
+                  <input type="number" className={inp} value={proPriceYearly} onChange={e=>setProPriceYearly(e.target.value)} placeholder="سنوي ج.م"/>
+                </div>
+                <input className={inp} dir="ltr" value={fbUrl} onChange={e=>setFbUrl(e.target.value)} placeholder="رابط فيسبوك"/>
+                <input className={inp} dir="ltr" value={igUrl} onChange={e=>setIgUrl(e.target.value)} placeholder="رابط إنستجرام"/>
+                <input className={inp} dir="ltr" value={ttUrl} onChange={e=>setTtUrl(e.target.value)} placeholder="رابط تيك توك"/>
+                <input className={inp} dir="ltr" value={ytUrl} onChange={e=>setYtUrl(e.target.value)} placeholder="رابط يوتيوب"/>
+              </div>
+              <div className="flex flex-wrap gap-3 text-xs font-bold">
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowMockups} onChange={e=>setLandingShowMockups(e.target.checked)}/>معاينة الشاشات</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowPlans} onChange={e=>setLandingShowPlans(e.target.checked)}/>باقات مجاني/Pro</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowFaq} onChange={e=>setLandingShowFaq(e.target.checked)}/>الأسئلة الشائعة</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowSupport} onChange={e=>setLandingShowSupport(e.target.checked)}/>أزرار الدعم</label>
+              </div>
+              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>حفظ إعدادات الويب سايت</button>
+            </div>
+          </div>}
+
+          {tab==='audio'&&can(s,'settings')&&<div className="space-y-4">
+            <div className={card+' space-y-3'}>
+              <h2 className="font-bold text-sm">🔊 إدارة أصوات الأذان ونغمات الإشعارات</h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-bold">نمط تنبيه الصلاة الافتراضي للمستخدمين الجدد:</label>
+                  <select className={inp} value={defaultPrayerStyle} onChange={e=>setDefaultPrayerStyle(e.target.value)}>
+                    {ADHAN_STYLES.map(st=><option key={st.id} value={st.id}>{st.label}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold">نغمة إشعارات التطبيق الافتراضية:</label>
+                  <select className={inp} value={defaultAppTone} onChange={e=>setDefaultAppTone(e.target.value)}>
+                    {APP_TONES.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">أصوات الصلوات الخمس (روابط بديلة اختيارية + معاينة):</p>
+                {Object.entries(PRAYER_VOICES).map(([pk,pv])=><div key={pk} className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="w-14 font-bold">{pv.label}</span>
+                  <input className={inp+' flex-1'} dir="ltr" value={prayerAudioOverrides[pk]||''} onChange={e=>setPrayerAudioOverrides(p=>({...p,[pk]:e.target.value}))} placeholder={`افتراضي مدمج: ${pv.url}`}/>
+                  <button type="button" onClick={()=>previewAdhanSound('cairo_abdulbasit','voice',undefined,pk)} className="rounded-xl bg-brand/10 px-2.5 py-1.5 font-bold text-brand">استماع 🔊</button>
+                </div>)}
+              </div>
+              <div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">نغمات إشعارات التطبيق المتاحة للمستخدم:</p>
+                <div className="flex flex-wrap gap-2">
+                  {APP_TONES.filter(t=>t.id!=='default').map(t=>{
+                    const off=disabledTones.includes(t.id)
+                    return <div key={t.id} className="flex items-center gap-1 rounded-xl border border-softgray bg-white px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night-2">
+                      <button type="button" onClick={()=>previewRafeeqChime(t.id)} className="font-bold text-nile dark:text-mint">{t.label} 🔊</button>
+                      <button type="button" onClick={()=>setDisabledTones(p=>off?p.filter(x=>x!==t.id):[...p,t.id])} className={'rounded-lg px-2 py-0.5 text-[10px] font-bold '+(off?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700')}>{off?'معطل':'مفعل'}</button>
+                    </div>
+                  })}
+                </div>
+              </div>
+              <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (اختياري):</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
+              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>حفظ إعدادات الأصوات والإشعارات</button>
+            </div>
+          </div>}
+
+          {tab==='family'&&can(s,'catalog')&&<div className="space-y-4">
+            <div className={card+' space-y-3'}>
+              <h2 className="font-bold text-sm">👶 إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
+              <div><label className="block text-[10px] font-bold text-slate-500 mb-1">تنبيهات انتهاء مستندات الخزنة (بالأيام قبل الانتهاء):</label><input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/></div>
+              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>حفظ إعدادات الأسرة والخزنة</button>
+            </div>
+          </div>}
+
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
@@ -674,21 +757,7 @@ export default function Admin(){
                 </div>
                 {famGuides.length>0&&<div className="max-h-36 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" onClick={()=>run(async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));load()})} className="text-rose-600 font-bold">حذف</button></div>)}</div>}
               </div>
-              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
-            </div>
-
-            <div className={card+' space-y-2.5'}>
-              <button type="button" onClick={()=>setOpenSet(o=>({...o,schools:!o.schools}))} className="flex w-full items-center justify-between font-bold text-sm">
-                <span>دليل المدارس — المزامنة والاستيراد</span>
-                <span className="text-xs text-brand">{openSet.schools?'إخفاء ▲':'فتح ▼'}</span>
-              </button>
-              {openSet.schools&&<div className="space-y-2.5 pt-2">
-              <button className={btn+' bg-nile text-white dark:bg-brand'} onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/sync-schools'),{method:'POST',headers:{Authorization:'Bearer '+tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشلت المزامنة');setMsg(`تمت مزامنة ${j.count} مدرسة من EgyptSchools.info`)})}>مزامنة دليل المدارس الآن (EgyptSchools.info)</button>
-              <div>
-                <label className="mb-1 block text-xs font-bold">استيراد مدارس من JSON أو CSV (name,gov,area,type,fees)</label>
-                <textarea rows={4} className={inp} dir="ltr" value={schoolImportText} onChange={e=>setSchoolImportText(e.target.value)} placeholder={'[{"name":"مدرسة النيل","gov":"القاهرة","area":"المعادي","type":"لغات","fees":"25000"}]'}/>
-              </div>
-              <button className={btn+' bg-brand text-white'} onClick={importSchools}>استيراد المدارس إلى قاعدة البيانات</button></div>}
+              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>

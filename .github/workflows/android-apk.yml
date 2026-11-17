@@ -12,14 +12,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
       - name: Install, check and build web app
         run: |
-          npm install --no-audit --no-fund
+          npm cache clean --force || true
+          rm -rf ~/.npm/_cacache
+          npm install --no-audit --no-fund --prefer-online --fetch-retries=5
           npm run lint
           npm test
           npm audit --omit=dev --audit-level=high
@@ -51,8 +52,9 @@ jobs:
             ffmpeg -y -i "$f" -t 11 -af "afade=t=out:st=9:d=2" "$R/raw/${base}_takbir.mp3" >/dev/null 2>&1 || cp "$f" "$R/raw/${base}_takbir.mp3"
           done
           if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
-          if [ -f public/audio/rafeeq_chime.mp3 ]; then cp public/audio/rafeeq_chime.mp3 $R/raw/rafeeq_chime.mp3; fi
-          if [ -f public/audio/prayer_alert.mp3 ]; then cp public/audio/prayer_alert.mp3 $R/raw/prayer_alert.mp3; fi
+          for f in public/audio/prayer_*.mp3 public/audio/rafeeq_*.mp3; do
+            [ -f "$f" ] && cp "$f" "$R/raw/$(basename "$f")"
+          done
           # Firebase config (needed for Google sign-in on Android)
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
           mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app

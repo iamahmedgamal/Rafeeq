@@ -10,29 +10,23 @@ const ln = async () => LN || (LN = (await import('@capacitor/local-notifications
 function getFamilyChannelId() {
   try {
     const p = JSON.parse(localStorage.getItem('rfq_notif_prefs') || '{}')
-    return p?.appTone === 'default' ? 'rafeeq_family_v1' : 'rafeeq_family_chime_v3'
+    const r = JSON.parse(localStorage.getItem('rfq_remote_audio_cfg') || '{}')
+    const t = p?.appTone || r?.defaultAppTone || 'rafeeq'
+    if (t === 'default') return 'rafeeq_family_v1'
+    if (t === 'bell') return 'rafeeq_family_bell_v4'
+    if (t === 'soft') return 'rafeeq_family_soft_v4'
+    if (t === 'pulse') return 'rafeeq_family_pulse_v4'
+    return 'rafeeq_family_chime_v3'
   } catch { return 'rafeeq_family_chime_v3' }
 }
 
 async function ensureFamilyChannels(p) {
   try {
-    await p.createChannel({
-      id: 'rafeeq_family_v1',
-      name: 'تذكيرات الأسرة والأدوية (نغمة الجهاز)',
-      description: 'تنبيهات عالية الأهمية للأدوية والتطعيمات والمستندات',
-      importance: 5,
-      visibility: 1,
-      vibration: true
-    })
-    await p.createChannel({
-      id: 'rafeeq_family_chime_v3',
-      name: 'تذكيرات الأسرة والأدوية (نغمة رفيق)',
-      description: 'تنبيهات بنغمة رفيق المميزة للأدوية والتطعيمات',
-      importance: 5,
-      visibility: 1,
-      sound: 'rafeeq_chime.mp3',
-      vibration: true
-    })
+    await p.createChannel({ id: 'rafeeq_family_v1', name: 'تذكيرات الأسرة (نغمة الجهاز)', description: 'تنبيهات عالية الأهمية بنغمة الجهاز', importance: 5, visibility: 1, vibration: true })
+    await p.createChannel({ id: 'rafeeq_family_chime_v3', name: 'تذكيرات الأسرة (نغمة رفيق)', description: 'تنبيهات بنغمة رفيق الكلاسيكية', importance: 5, visibility: 1, sound: 'rafeeq_chime.mp3', vibration: true })
+    await p.createChannel({ id: 'rafeeq_family_bell_v4', name: 'تذكيرات الأسرة (جرس ناعم)', description: 'تنبيهات بنغمة الجرس الناعم', importance: 5, visibility: 1, sound: 'rafeeq_bell.mp3', vibration: true })
+    await p.createChannel({ id: 'rafeeq_family_soft_v4', name: 'تذكيرات الأسرة (تنبيه دافئ)', description: 'تنبيهات بنغمة دافئة', importance: 5, visibility: 1, sound: 'rafeeq_soft.mp3', vibration: true })
+    await p.createChannel({ id: 'rafeeq_family_pulse_v4', name: 'تذكيرات الأسرة (نبضة واضحة)', description: 'تنبيهات بنغمة مزدوجة', importance: 5, visibility: 1, sound: 'rafeeq_pulse.mp3', vibration: true })
   } catch {}
 }
 

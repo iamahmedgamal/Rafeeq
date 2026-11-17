@@ -1,4 +1,5 @@
 # Rafeeq Status
-- Version: 1.6.5 (Build 169)
-- Dual Play AAB + Self-updating APK CI
-- Rafeeq Chime + Prayer Alert + Health Card PNG + Encrypted Vault Backup
+- Version: 1.6.6 (Build 170)
+- 5 Spoken Prayer Alerts + 4 Rafeeq Tones + System Default
+- Reorganized Dashboard (Website, Audio, Family, Schools, General Settings)
+- Clean GitHub Actions CI (no npm EINTEGRITY cache)
