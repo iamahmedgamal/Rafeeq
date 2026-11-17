@@ -13,7 +13,7 @@ test('V12.3 enforces Google-only login without email/password form', () => {
 
 test('V12.3 uses 5-tab bottom bar (home, services, worship, family, profile) and unified account hub', () => {
   const app = readFileSync('src/App.jsx', 'utf8')
-  assert.ok(app.includes("['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]"))
+  assert.ok(app.includes("['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]"))
   assert.ok(app.includes('تواصل معانا والرسائل'))
 })
 

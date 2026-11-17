@@ -104,3 +104,61 @@ test('v1.4.2: apiBase resolves APK /api/ calls to Vercel, needUname includes Ava
   assert.match(i18nC, /pickLang/);
   assert.match(commApi, /Access-Control-Allow-Origin/);
 });
+
+test('v1.4.3: Full-screen Mushaf crop, Prayers-first + interval progress, Med doseHistory, Vault expiry reminders, Family Pro sync & In-App APK installer', () => {
+  const mc = read('src/utils/mushafCache.js');
+  const w = read('src/components/Worship.jsx');
+  const wh = read('src/utils/worshipHelpers.js');
+  const rem = read('src/utils/reminders.js');
+  const np = read('src/utils/notificationPrefs.js');
+  const fam = read('src/components/Family.jsx');
+  const vault = read('src/components/Vault.jsx');
+  const promoApi = read('api/promo.js');
+  const adm = read('src/Admin.jsx');
+  const up = read('src/utils/updater.js');
+  assert.match(mc, /cropMushafSvg/);
+  assert.match(w, /initialSub \|\| 'prayers'/);
+  assert.match(wh, /getPrayerIntervalProgress/);
+  assert.match(rem, /ensureFamilyChannels/);
+  assert.match(np, /autoScheduleStartupReminders/);
+  assert.match(fam, /doseHistory/);
+  assert.match(fam, /تعديل بياناتي/);
+  assert.match(vault, /vaultAlertDays/);
+  assert.match(promoApi, /syncUserFamiliesPro/);
+  assert.match(adm, /customAvatars/);
+  assert.match(adm, /minUnameLen/);
+  assert.match(up, /downloadAndInstallApk/);
+});
+
+test('v1.4.4: authStateReady persistence, Isalak transit calc/subs/timeline, Jojo family doses/labs/countdown, AI assistant & Play AAB build', () => {
+  const fb = read('src/firebase.js');
+  const tr = read('src/components/Transit.jsx');
+  const tmap = read('src/components/TransitMap.jsx');
+  const fam = read('src/components/Family.jsx');
+  const aiApi = read('api/ai.js');
+  const aiCmp = read('src/components/AiAssistant.jsx');
+  const wf = read('.github/workflows/android-apk.yml');
+  assert.match(fb, /authStateReady/);
+  assert.match(tr, /METRO_SUBSCRIPTIONS/);
+  assert.match(tr, /احسب تكلفة مشوارك/);
+  assert.match(tmap, /onTouchMove/);
+  assert.match(fam, /vacFilter/);
+  assert.match(fam, /متابعة الجرعات اليومية/);
+  assert.match(aiApi, /aiDailyFreeLimit/);
+  assert.match(aiCmp, /اسأل رفيق/);
+  assert.match(wf, /bundleRelease/);
+});
+
+test('v1.4.5: nested replyToUsername badge, remote transitData/extraEmergency JSON sync, expanded datasets & v1.4.5 version', () => {
+  const comm = read('src/components/Community.jsx');
+  const tr = read('src/components/Transit.jsx');
+  const rules = read('firestore.rules');
+  const svc = read('src/data/services.js');
+  const trd = read('src/data/transit.js');
+  assert.match(comm, /↩ رداً على @\{rc\.replyToUsername\}/);
+  assert.match(comm, /replyTarget\?\.username/);
+  assert.match(tr, /transitData/);
+  assert.match(rules, /match \/transitData\//);
+  assert.match(svc, /travel-movements-cert/);
+  assert.match(trd, /mb_10th/);
+});

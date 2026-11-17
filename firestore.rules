@@ -34,6 +34,7 @@ service cloud.firestore {
 
     match /services/{id} { allow read: if true; allow write: if can('services'); }
     match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+    match /transitData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
     match /serviceVersions/{id} { allow read: if true; allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} { allow read: if true; allow write: if isOwner() || isSuper() || can('settings'); }

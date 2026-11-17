@@ -253,7 +253,16 @@ export default async function handler(req, res) {
     if (action === 'update_profile') {
       const displayName = String(req.body?.displayName || '').trim().slice(0, 40)
       const rawUsername = req.body?.username !== undefined ? normalizeUsername(req.body.username) : (curProf.username || '')
-      if (!rawUsername || rawUsername.length < 3) return res.status(400).json({ error: 'اسم المستخدم (@username) إجباري ولازم يكون 3 حروف إنجليزي أو أرقام على الأقل بدون مسافات.' })
+      let minLen = 5
+      try {
+        const cfgR = await fetch(`${base}/settings/app`, { headers: fsHeaders })
+        if (cfgR.ok) {
+          const cfgD = fromFsDoc(await cfgR.json())
+          if (Number(cfgD.minUsernameLen) >= 3 && Number(cfgD.minUsernameLen) <= 10) minLen = Number(cfgD.minUsernameLen)
+        }
+      } catch {}
+      const effectiveMin = (curProf.username && curProf.username.length >= 3 && rawUsername === curProf.username) ? 3 : minLen
+      if (!rawUsername || rawUsername.length < effectiveMin) return res.status(400).json({ error: `اسم المستخدم (@username) إجباري ولازم يكون ${effectiveMin} حروف إنجليزي أو أرقام على الأقل بدون مسافات.` })
       const avatarId = String(req.body?.avatarId || curProf.avatarId || 'av_1').trim()
       const frameId = String(req.body?.frameId || curProf.frameId || 'default').trim()
       const emoteId = String(req.body?.emoteId || curProf.emoteId || 'none').trim()
@@ -804,7 +813,7 @@ function calcDailyCappedPoints(prof, addPts) {
 
       const nextUsername = username !== undefined ? normalizeUsername(username) : (cur.username || '')
       const nextName = displayName !== undefined ? String(displayName).trim().slice(0, 40) : (cur.displayName || 'مستخدم')
-      const nextAv = avatarId !== undefined ? String(avatarId).trim().slice(0, 40) : (cur.avatarId || 'av_1')
+      const nextAv = avatarId !== undefined ? String(avatarId).trim().slice(0, 40000) : (cur.avatarId || 'av_1')
       const nextFrame = frameId !== undefined ? String(frameId).trim().slice(0, 40) : (cur.frameId || 'default')
       const nextEmote = emoteId !== undefined ? String(emoteId).trim().slice(0, 40) : (cur.emoteId || 'none')
       const nextPts = points !== undefined ? Math.max(0, Math.min(1e7, Number(points) || 0)) : (Number(cur.points) || 0)

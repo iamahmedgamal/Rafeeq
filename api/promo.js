@@ -1,5 +1,5 @@
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken , patchFields } from './_firebaseAdmin.js'
 
 export const RATE_WINDOW_MS = 15000
 export const HOURLY_WINDOW_MS = 3600000
@@ -36,6 +36,29 @@ export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
     nextWindowStart: inWindow ? windowStart : nowMs,
     nextCount: currentCount + 1
   }
+}
+
+async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso) {
+  try {
+    const fq = await fetch(`${base}:runQuery`, {
+      method: 'POST',
+      headers: fsHeaders,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'families' }],
+          where: { fieldFilter: { field: { fieldPath: 'memberUids' }, op: 'ARRAY_CONTAINS', value: { stringValue: uid } } },
+          limit: 5
+        }
+      })
+    })
+    if (!fq.ok) return
+    const rows = await fq.json()
+    for (const row of rows) {
+      if (!row?.document?.name) continue
+      const famId = row.document.name.split('/').pop()
+      await patchFields(base, `families/${famId}`, { proExpiresAt: newExpIso || '', proUpdatedAt: new Date().toISOString() }, fsHeaders).catch(() => {})
+    }
+  } catch {}
 }
 
 export default async function handler(req, res) {
