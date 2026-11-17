@@ -119,7 +119,7 @@ service cloud.firestore {
     }
     match /admins/{id} {
       allow read: if isStaff() || (verified() && id == email());
-      allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com');
+      allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com' && id != 'rafeeqapp.eg@gmail.com');
       allow update: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator'] && request.resource.data.role in ['admin','moderator']);
       allow delete: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator']);
     }

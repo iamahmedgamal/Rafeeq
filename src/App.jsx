@@ -568,11 +568,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
               <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{myRefCode}</span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">ابعت الكود لصاحبك؛ لما يسجل ويدخله هياخد +5 نقط ترحيب وأنت هتاخد +15 نقطة مجاناً!</p>
-            <div className="flex flex-wrap gap-1.5">
+            {(()=>{const baseMsg=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقط هدية فوراً:').replace(/\{CODE\}/g,myRefCode);const link=(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://eg.rafeeq.app');const fullTxt=`${baseMsg}\n${link}`;const handleShare=async()=>{try{if(Capacitor.isNativePlatform()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:baseMsg,url:link,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:baseMsg,url:link});return}}catch{}navigator.clipboard?.writeText(fullTxt);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')};return <div className="flex flex-wrap gap-1.5">
               <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);setCMsg('تم نسخ كود الدعوة ✓')}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">نسخ الكود</button>
-              <button type="button" onClick={()=>{const txt=`جرّب تطبيق رفيق (خدمات مصرية، مواصلات، مصحف، وصحة الأسرة) واستخدم كود الدعوة: ${myRefCode}
-https://eg.rafeeq.app`;if(navigator.share)navigator.share({title:'تطبيق رفيق',text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white">📤 شارك التطبيق مع صحابك</button>
-            </div>
+              <button type="button" onClick={handleShare} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white">📤 شارك التطبيق مع صحابك</button>
+            </div>})()}
           </div>})()}
           {profEditOpen&&<form onSubmit={saveCommunityProf} className="space-y-3 border-t border-softgray pt-3 dark:border-night-line">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
