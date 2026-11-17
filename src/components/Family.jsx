@@ -8,6 +8,7 @@ import { db } from '../firebase'
 import {FAMILY_VACCINES,WHO_GROWTH,PARENTING_QA} from '../data/family'
 import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
+import { generateFamilyHealthCardPng } from '../utils/familyCard'
 import {useSubscription} from '../utils/pro'
 
 const ls={

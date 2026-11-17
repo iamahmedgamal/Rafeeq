@@ -18,6 +18,7 @@ import AdminCommunity from './AdminCommunity'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
+import {APP_TONES,ADHAN_STYLES,PRAYER_VOICES,previewAdhanSound,previewRafeeqChime} from './utils/notificationPrefs'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap} from 'lucide-react'
@@ -428,7 +429,7 @@ export default function Admin(){
               <div className="flex flex-wrap gap-1.5">
                 <button type="button" onClick={()=>setTab('website')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">إعدادات الويب سايت</button>
                 <button type="button" onClick={()=>setTab('audio')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الأذان والنغمات</button>
-                <button type="button" onClick={exportJson} className="rounded-xl bg-paper px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تصدير تقرير JSON</button>
+                <button type="button" onClick={exportFullDashboardJson} className="rounded-xl bg-paper px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تصدير تقرير JSON</button>
               </div>
             </div>
             <div className={card+' space-y-2'}>
@@ -753,9 +754,9 @@ export default function Admin(){
                 <textarea className={inp} rows={3} dir="ltr" value={famJson} onChange={e=>setFamJson(e.target.value)} placeholder='[{"age":"0-3 شهور","q":"سؤال","a":"إجابة موثقة","source":"WHO / UNICEF"}]'/>
                 <div className="flex flex-wrap gap-2">
                   <label className="cursor-pointer rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-nile dark:bg-night-2 dark:text-mint">رفع JSON<input type="file" accept=".json,application/json" className="hidden" onChange={e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>setFamJson(String(r.result||''));r.readAsText(f)}}/></label>
-                  <button type="button" className={btn+' bg-nile text-white text-xs'} onClick={()=>run(async()=>{const arr=JSON.parse(famJson);if(!Array.isArray(arr)||!arr.length)throw new Error('JSON لازم يكون مصفوفة');for(const it of arr)await addDoc(col('familyGuides'),{...it,type:it.type||'qa',updatedAt:serverTimestamp()});setFamJson('');load()})}>استيراد للسحابة</button>
+                  <button type="button" className={btn+' bg-nile text-white text-xs'} onClick={()=>run(async()=>{const arr=JSON.parse(famJson);if(!Array.isArray(arr)||!arr.length)throw new Error('JSON لازم يكون مصفوفة');for(const it of arr)await addDoc(col('familyGuides'),{...it,type:it.type||'qa',updatedAt:serverTimestamp()});setFamJson('');loadStatic()})}>استيراد للسحابة</button>
                 </div>
-                {famGuides.length>0&&<div className="max-h-36 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" onClick={()=>run(async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));load()})} className="text-rose-600 font-bold">حذف</button></div>)}</div>}
+                {famGuides.length>0&&<div className="max-h-36 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" onClick={()=>run(async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));loadStatic()})} className="text-rose-600 font-bold">حذف</button></div>)}</div>}
               </div>
               <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
