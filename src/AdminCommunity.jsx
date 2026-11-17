@@ -1,3 +1,4 @@
+import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
 import { auth, db } from './firebase'
@@ -62,7 +63,7 @@ export default function AdminCommunity({ onInspectUser }) {
     setMsg('')
     try {
       const tok = await auth.currentUser.getIdToken()
-      const r = await fetch('/api/community', {
+      const r = await fetch(apiUrl('/api/community'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
         body: JSON.stringify(payload)

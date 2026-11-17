@@ -1,3 +1,4 @@
+import { apiUrl } from './utils/apiBase'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {initializeApp} from 'firebase/app'
 import {getAuth,signInAnonymously} from 'firebase/auth'
@@ -36,5 +37,5 @@ export const onForegroundPush=async cb=>{
 }
 export const syncUser=async()=>{try{const u=await ensureAuth();const ua=navigator.userAgent;const platform=/android/i.test(ua)?'android':/iphone|ipad/i.test(ua)?'ios':'desktop'
 let first=localStorage.getItem('rfq_first');if(!first){first=new Date().toISOString();localStorage.setItem('rfq_first',first)}
-let lastIp='';try{const r=await fetch('/api/ip');if(r.ok)lastIp=(await r.json()).ip||''}catch{}
+let lastIp='';try{const r=await fetch(apiUrl('/api/ip'));if(r.ok)lastIp=(await r.json()).ip||''}catch{}
 await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',device:ua.slice(0,120),platform,appVersion:APP_VERSION,appBuild:APP_BUILD,lastIp,firstSeen:first,lastSeen:serverTimestamp(),push:('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}

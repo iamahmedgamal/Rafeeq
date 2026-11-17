@@ -1,3 +1,4 @@
+import { apiUrl } from './utils/apiBase'
 import {useEffect,useState} from 'react'
 import {addDoc,collection,getDocs,limit,orderBy,query,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from './firebase'
@@ -37,7 +38,7 @@ export default function AdminAudience(){
       let sent=0
       if(m.push){const list=mode==='all'?Object.values(tokens):targets.map(x=>tokens[x.uid]).filter(Boolean)
         const auth_='Bearer '+await auth.currentUser.getIdToken()
-        for(let i=0;i<list.length;i+=100){try{const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:auth_},body:JSON.stringify({all:mode==='all',uids:targets.map(x=>x.uid).filter(Boolean).slice(i,i+100),title:d.title,body:d.body})});sent+=(await r.json()).sent||0}catch{}}}
+        for(let i=0;i<list.length;i+=100){try{const r=await fetch(apiUrl('/api/notify'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:auth_},body:JSON.stringify({all:mode==='all',uids:targets.map(x=>x.uid).filter(Boolean).slice(i,i+100),title:d.title,body:d.body})});sent+=(await r.json()).sent||0}catch{}}}
       audit('إرسال رسالة',(mode==='all'?'للجميع':targets.length+' مستخدم')+' · '+m.kind+' · '+d.title);setSt(`تم الإرسال${m.push?` · Push وصل لـ ${sent} جهاز`:''}`);setM({...m,title:'',body:''});load()
     }catch(e){setSt('فشل: '+e.message)}}
   const o=open?users.find(u=>u.uid===open):null

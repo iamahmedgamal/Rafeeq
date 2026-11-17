@@ -1,3 +1,4 @@
+import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
 import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
 import { auth, db } from './firebase'
@@ -45,7 +46,7 @@ export default function AdminRadar() {
     setMsg('')
     try {
       const tok = await auth.currentUser.getIdToken()
-      const r = await fetch(`/api/radar?mode=${section}`, { headers: { Authorization: 'Bearer ' + tok } })
+      const r = await fetch(apiUrl(`/api/radar?mode=${section}`), { headers: { Authorization: 'Bearer ' + tok } })
       const j = await r.json()
       const items = j.items || []
       setRss({ loading: false, items, checkedAt: j.checkedAt || '' })

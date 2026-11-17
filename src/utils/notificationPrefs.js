@@ -126,17 +126,18 @@ export async function scheduleTestNotification(){
       await ensureAdhanChannel(ln)
       const prefs=getNotifPrefs()
       const ch=adhanChannelFor(prefs.muezzin)
-      await ln.schedule({
-        notifications:[{
-          id:9999,
-          channelId:prefs.adhanStyle==='silent'?undefined:ch.id,
-          title:'تجربة إشعار الأذان — رفيق',
-          body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حي على الصلاة — إشعار الأذان شغّال بنجاح!',
-          schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},
-          sound:prefs.adhanStyle==='silent'?undefined:ch.sound
-        }]
-      })
-      return {ok:true,msg:'تم جدولة إشعار التجربة! اقفل الشاشة وهيوصلك خلال 5 ثواني.'}
+      let canExact=true
+      try{const ex=await ln.checkExactNotificationSetting?.();if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted')canExact=false}catch{}
+      const notifObj={
+        id:9999,
+        channelId:prefs.adhanStyle==='silent'?undefined:ch.id,
+        title:'تجربة إشعار الأذان — رفيق',
+        body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حي على الصلاة — إشعار الأذان شغّال بنجاح!',
+        schedule:canExact?{at:new Date(Date.now()+5000),allowWhileIdle:true}:{at:new Date(Date.now()+5000)},
+        sound:prefs.adhanStyle==='silent'?undefined:ch.sound
+      }
+      try{await ln.schedule({notifications:[notifObj]})}catch{await ln.schedule({notifications:[{...notifObj,schedule:{at:new Date(Date.now()+5000)}}]})}
+      return {ok:true,msg:canExact?'تم جدولة إشعار التجربة! اقفل الشاشة وهيوصلك خلال 5 ثواني.':'تم جدولة الإشعار (للدقة التامة فعّل "المنبهات والتذكيرات" لرفيق من إعدادات الموبايل).'}
     }catch(e){return {ok:false,msg:'تعذر جدولة الاختبار: '+(e?.message||'')}}
   }
   if(!('Notification' in window))return {ok:false,msg:'المتصفح لا يدعم الإشعارات.'}
@@ -204,15 +205,8 @@ export async function scheduleFamilyReminderNotification(idNum, title, body, atD
       visibility: 1,
       vibration: true
     }).catch(() => {})
-    await ln.schedule({
-      notifications: [{
-        id: Number(idNum) || Math.floor(2000 + Math.random() * 7000),
-        channelId: 'rafeeq_family_v1',
-        title,
-        body,
-        schedule: { at: new Date(atDate), allowWhileIdle: true }
-      }]
-    })
+    const fNotif={id:Number(idNum)||Math.floor(2000+Math.random()*7000),channelId:'rafeeq_family_v1',title,body,schedule:{at:new Date(atDate),allowWhileIdle:true}}
+    try{await ln.schedule({notifications:[fNotif]})}catch{await ln.schedule({notifications:[{...fNotif,schedule:{at:new Date(atDate)}}]})}
     return true
   } catch { return false }
 }

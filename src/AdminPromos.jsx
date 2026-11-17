@@ -1,3 +1,4 @@
+import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, updateDoc } from 'firebase/firestore'
 import { auth, db } from './firebase'
@@ -116,7 +117,7 @@ export default function AdminPromos() {
       const tok = await auth.currentUser.getIdToken()
       const dCount = Number(reqItem.days) || 30
       if (mode === 'activate') {
-        const res = await fetch('/api/community', {
+        const res = await fetch(apiUrl('/api/community'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
           body: JSON.stringify({ action: 'admin_grant_pro', targetUid: reqItem.uid, days: dCount })
@@ -132,13 +133,13 @@ export default function AdminPromos() {
         setMsg(`تم تفعيل رفيق برو للطلب ${reqItem.requestId} (${dCount} يوم).`)
       } else if (mode === 'send_code') {
         const newCode = randCode('PRO')
-        const cRes = await fetch('/api/promo', {
+        const cRes = await fetch(apiUrl('/api/promo'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
           body: JSON.stringify({ action: 'admin_create', codes: [newCode], packageName: `Rafeeq Pro (${reqItem.plan || 'Pro'})`, durationDays: dCount, maxUses: 1 })
         })
         if (!cRes.ok) throw new Error('تعذر توليد الكود')
-        await fetch('/api/community', {
+        await fetch(apiUrl('/api/community'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
           body: JSON.stringify({
@@ -180,7 +181,7 @@ export default function AdminPromos() {
       : Array.from({ length: Math.min(50, Math.max(1, Number(count) || 1)) }, () => randCode('RFQ'))
     try {
       const tok = await auth.currentUser.getIdToken()
-      const res = await fetch('/api/promo', {
+      const res = await fetch(apiUrl('/api/promo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
         body: JSON.stringify({ action: 'admin_create', codes: list, packageName: pkg, durationDays: Number(days), maxUses: Number(maxUses), expiresAt })
@@ -200,7 +201,7 @@ export default function AdminPromos() {
     if (!uid) return
     try {
       const tok = await auth.currentUser.getIdToken()
-      const r = await fetch('/api/promo', {
+      const r = await fetch(apiUrl('/api/promo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
         body: JSON.stringify({ action: 'admin_revoke_sub', uid })
@@ -224,7 +225,7 @@ export default function AdminPromos() {
         if (affectedUids.length) {
           const tok = await auth.currentUser.getIdToken()
           await Promise.all(affectedUids.map(uid =>
-            fetch('/api/promo', {
+            fetch(apiUrl('/api/promo'), {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
               body: JSON.stringify({ action: 'admin_revoke_sub', uid })
@@ -244,7 +245,7 @@ export default function AdminPromos() {
     if (!extendUid.trim()) return
     try {
       const tok = await auth.currentUser.getIdToken()
-      const res = await fetch('/api/promo', {
+      const res = await fetch(apiUrl('/api/promo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
         body: JSON.stringify({ action: 'admin_extend', uid: extendUid.trim(), addDays: Number(extendDays) || 30 })
@@ -292,6 +293,17 @@ export default function AdminPromos() {
             <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
               {rq.email} · UID: {rq.uid} · {rq.plan} ({rq.days}d) · {rq.method} ({rq.amount})
             </p>
+            {(rq.payerAccount || rq.txRef) && (
+              <p className="text-[11px] font-bold text-brand">
+                {rq.payerAccount && <span>الحساب المحوّل منه: {rq.payerAccount}</span>}
+                {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
+              </p>
+            )}
+            {rq.receiptData && (
+              <a href={rq.receiptData} target="_blank" rel="noreferrer" className="inline-block">
+                <img src={rq.receiptData} alt="إيصال التحويل" className="h-24 rounded-xl border border-line object-cover" />
+              </a>
+            )}
             <div className="flex flex-wrap gap-1.5">
               <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
               <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>

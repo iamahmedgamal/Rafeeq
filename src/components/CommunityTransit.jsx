@@ -1,3 +1,4 @@
+import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
 import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore'
 import { Flag, Plus, ThumbsUp, Bus } from 'lucide-react'
@@ -67,7 +68,7 @@ export default function CommunityTransit() {
     try {
       const u = await ensureAuth()
       const token = await u.getIdToken()
-      const res = await fetch('/api/transit', {
+      const res = await fetch(apiUrl('/api/transit'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -95,7 +96,7 @@ export default function CommunityTransit() {
     try {
       const u = await ensureAuth()
       const token = await u.getIdToken()
-      const res = await fetch('/api/transit', {
+      const res = await fetch(apiUrl('/api/transit'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

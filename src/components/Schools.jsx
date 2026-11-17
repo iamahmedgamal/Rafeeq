@@ -271,6 +271,21 @@ export default function Schools({ onOpenService }) {
         المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
         {syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · آخر مراجعة: ${SCHOOLS_META.verifiedAt}`}
       </p>
+
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        <h3 className="font-bold text-sm text-nile dark:text-white">دليل التقديم والتربية والتعليم</h3>
+        <div className="space-y-2.5">
+          {EDUCATION_GUIDE.map(g => (
+            <div key={g.id} className="rounded-2xl border border-line bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
+              <p className="font-extrabold text-brand">{g.title}</p>
+              <ul className="list-disc pr-4 space-y-1 text-slate-600 dark:text-slate-300">
+                {g.points.map((pt, i) => <li key={i}>{pt}</li>)}
+              </ul>
+              <a href={g.url} target="_blank" rel="noreferrer" className="inline-block pt-1 text-[11px] font-bold text-brand hover:underline">البوابة الرسمية ←</a>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

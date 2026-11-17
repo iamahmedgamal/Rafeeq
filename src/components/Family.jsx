@@ -1,3 +1,4 @@
+import { trEn } from '../utils/i18nContent'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
 import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check} from 'lucide-react'
@@ -118,7 +119,7 @@ export default function Family({onOpenCommunity}){
   }
   const addMember=(e)=>{
     e.preventDefault();if(!mName.trim())return
-    if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
+    if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:(mRel==='شخص بالغ'||mRel==='أخرى')&&mCustomRel.trim()?mCustomRel.trim():mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
     const childCount=members.filter(m=>!isAdultMem(m)).length
     if(!isPro&&!isAdultMem({relation:mRel})&&childCount>=1){setNotice('الباقة المجانية تدعم ملفك الشخصي + طفل واحد. فعّل باقة Pro لإضافة أكثر من طفل.');return}
@@ -158,7 +159,7 @@ export default function Family({onOpenCommunity}){
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <div><h2 className="font-bold text-base">بيتك وأسرتك</h2><p className="text-xs text-slate-500 dark:text-slate-400">بياناتك وبيانات أسرتك محفوظة بأمان على جهازك.</p></div>
+        <div><h2 className="font-bold text-base">{trEn('بيتك وأسرتك', lang)}</h2><p className="text-xs text-slate-500 dark:text-slate-400">بياناتك وبيانات أسرتك محفوظة بأمان على جهازك.</p></div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
       </div>
 
@@ -176,8 +177,9 @@ export default function Family({onOpenCommunity}){
       {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-night-line">
         <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder="اللقب العائلي (مثال: الطفل الثاني)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         <select value={mRel} onChange={e=>setMRel(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night">
-          <option value="طفل">طفل</option><option value="طفلة">طفلة</option><option value="الزوجة">الزوجة</option><option value="الزوج">الزوج</option>
+          <option value="طفل">طفل</option><option value="طفلة">طفلة</option><option value="الزوجة">الزوجة</option><option value="الزوج">الزوج</option><option value="أب">أب</option><option value="أم">أم</option><option value="شخص بالغ">شخص بالغ / قريب</option><option value="أخرى">أخرى</option>
         </select>
+        {(mRel==='شخص بالغ'||mRel==='أخرى')&&<input type="text" value={mCustomRel} onChange={e=>setMCustomRel(e.target.value)} placeholder="اكتب الصفة (مثلاً: جدي، أختي)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>}
         <div className="flex flex-wrap gap-2">
           <input type="date" value={mBirth} onChange={e=>setMBirth(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <button type="submit" className="w-full sm:w-auto shrink-0 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>

@@ -1,3 +1,4 @@
+import { apiUrl } from './utils/apiBase'
 import {useEffect,useState} from 'react'
 import {addDoc,collection,doc,getDoc,limit,onSnapshot,orderBy,query,serverTimestamp,updateDoc} from 'firebase/firestore'
 import {auth,db} from './firebase'
@@ -25,7 +26,7 @@ export default function AdminDesk(){
       await updateDoc(doc(db,'tickets',cur.id),{status:'answered',lastBy:'staff',lastReply:t,updatedAt:serverTimestamp(),unreadUser:true})
       setDraft('')
       try{const tk=await getDoc(doc(db,'fcmTokens',cur.uid));const token=tk.exists()&&tk.data().token
-        if(token)await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await auth.currentUser.getIdToken()},body:JSON.stringify({tokens:[token],title:'رد جديد من فريق رفيق',body:t.slice(0,100)})})}catch{}
+        if(token)await fetch(apiUrl('/api/notify'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await auth.currentUser.getIdToken()},body:JSON.stringify({tokens:[token],title:'رد جديد من فريق رفيق',body:t.slice(0,100)})})}catch{}
     }catch(e){setMsg('فشل الإرسال: '+e.message)}}
   const setStatus=s=>updateDoc(doc(db,'tickets',cur.id),{status:s,updatedAt:serverTimestamp()}).catch(e=>setMsg('فشل: '+e.message))
   const Bubble=({by,text,ts,staff})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>

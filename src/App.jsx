@@ -1,3 +1,5 @@
+import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
+import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
 import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
@@ -299,7 +301,7 @@ const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 
-function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
+function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
@@ -312,7 +314,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
   const nq=norm(q)
-  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||norm(s.name).includes(nq)||(VARIANTS[s.id]||[]).some(v=>norm(v.name).includes(nq))))
+  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||(norm(s.name).includes(nq)||norm(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>norm(v.name).includes(nq))))
   const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
   const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
@@ -366,8 +368,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
       <div className="flex items-center justify-between gap-2">
         <button onClick={back} aria-label="رجوع" className="grid h-10 w-10 place-items-center rounded-full border border-slate-200/80 bg-white text-nile shadow-sm dark:border-night-line dark:bg-night-2 dark:text-white"><ArrowRight size={18}/></button>
         <div className="text-center">
-          <h2 className="text-lg font-extrabold text-nile dark:text-white">خلينا نجهز الورق خطوة بخطوة</h2>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">خدمة {cur.name}</p>
+          <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Step-by-Step Document Prep':'خلينا نجهز الورق خطوة بخطوة'}</h2>
+          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):'خدمة '+cur.name}</p>
         </div>
         <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-3 py-1.5 text-[11px] font-bold text-brand dark:text-mint"><ShoppingBag size={13}/>{trips.length}</button>
       </div>
@@ -392,7 +394,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
       </div>}
 
       <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
-        {cur.online&&<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{cur.online}</p>}
+        {cur.online&&<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{pickLang(cur,'online',lang)}</p>}
         {(!vs.length||v)&&<>
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -465,8 +467,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
   </div>
 }
 
-function Emergency(){
-  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{EMERGENCY.map(([n,p,d])=><a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{n}</p>{d&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>)}</div>
+function Emergency({lang='ar'}){
+  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{EMERGENCY.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
 }
 
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{}}){
@@ -507,7 +509,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     setCBusy(true);setCMsg('')
     try{
       const tok=await au.getIdToken()
-      const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,gender:cGen,nameColor:cColor})})
+      const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,gender:cGen,nameColor:cColor})})
       const j=await r.json().catch(()=>({}))
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');setProfEditOpen(false)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
@@ -535,7 +537,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <div className="flex flex-wrap gap-2 border-t border-softgray pt-2.5 dark:border-night-line">
             <button onClick={()=>signOutEverywhere()} className="rounded-xl bg-white px-3.5 py-1.5 text-[11px] font-bold text-nile shadow-sm dark:bg-night-2 dark:text-slate-200">تسجيل خروج</button>
             <button type="button" onClick={()=>setDelOpen(true)} className="rounded-xl bg-rose-50 px-3.5 py-1.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
-            <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
+            <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
           </div>
           {cMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{cMsg}</p>}
           {profEditOpen&&<form onSubmit={saveCommunityProf} className="space-y-3 border-t border-softgray pt-3 dark:border-night-line">
@@ -665,7 +667,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
 
 function Report({s}){
   const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
-  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='';try{const r=await fetch('/api/ip');ip=(await r.json()).ip||''}catch{}await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,device:navigator.userAgent.slice(0,120),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
+  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='';try{const r=await fetch(apiUrl('/api/ip'));ip=(await r.json()).ip||''}catch{}await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,device:navigator.userAgent.slice(0,120),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
   return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
     {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
     {st&&<p className="text-xs">{st}</p>}</div>
@@ -709,7 +711,7 @@ function Support({tickets}){
   useEffect(()=>{if(cur?.unreadUser)updateDoc(doc(db,'tickets',cur.id),{unreadUser:false}).catch(()=>{})},[cur?.unreadUser,sel])
   const create=async()=>{
     if(!f.name.trim()||!f.email.includes('@')||!f.text.trim()){setSt('اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
-    try{const c=await ensureAuth();let ip='';try{ip=(await (await fetch('/api/ip')).json()).ip||''}catch{}
+    try{const c=await ensureAuth();let ip='';try{ip=(await (await fetch(apiUrl('/api/ip'))).json()).ip||''}catch{}
       const r=await addDoc(collection(db,'tickets'),{text:f.text.trim(),kind:f.kind,serviceId:'suggestion',serviceName:f.kind,uid:c.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),ip,device:navigator.userAgent.slice(0,140),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()})
       setF({...f,text:''});setNw(false);setSt('');setSel(r.id)
     }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}}
@@ -808,7 +810,7 @@ const norm=t=>(t||'').toString().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[
 function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
   const [q,setQ]=useState('')
   const index=useMemo(()=>[
-    ...BUILTIN.map(x=>({t:x.name,k:'خدمة حكومية',go:()=>openService(x.id),s:norm(x.name+' '+(x.docs||[]).join(' ')+' '+(VARIANTS[x.id]||[]).map(v=>v.name).join(' ')+(x.id==='id'?' تجديد بطاقة بدل فاقد':'')+(x.id==='criminal'?' فيش جنائي':'')+(x.id==='birth'?' شهادة ميلاد':''))})),
+    ...BUILTIN.map(x=>({t:pickLang(x,'name',lang),k:lang==='en'?'Gov Service':'خدمة حكومية',go:()=>openService(x.id),s:norm(x.name+' '+pickLang(x,'name',lang)+' '+(x.docs||[]).join(' ')+' '+(VARIANTS[x.id]||[]).map(v=>v.name).join(' ')+(x.id==='id'?' تجديد بطاقة بدل فاقد':'')+(x.id==='criminal'?' فيش جنائي':'')+(x.id==='birth'?' شهادة ميلاد':''))})),
     ...SCHOOL_PORTALS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name)})),
     ...SCHOOLS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name+' '+(x.area||'')+' '+(x.type||''))})),
     ...EMBASSIES.map(x=>({t:x.country,k:'سفارة',go:()=>openPortal('abroad'),s:norm(x.country)})),
@@ -825,7 +827,7 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
       <input value={q} onChange={e=>setQ(e.target.value)} placeholder={t("searchPh")} className="w-full bg-transparent text-sm outline-none"/>
       {q&&<button onClick={()=>setQ('')} aria-label={t("clearSearch")}><X size={15}/></button>}
     </div>
-    {!q&&<div className="mt-2 flex flex-wrap gap-1.5">{['تجديد بطاقة','جواز سفر','فيش جنائي','الشهر العقاري'].map(chip=><button key={chip} onClick={()=>setQ(chip)} className="rounded-xl border border-softgray bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300">{chip}</button>)}</div>}
+    {!q&&<div className="mt-2 flex flex-wrap gap-1.5">{(lang==='en'?['National ID','Passport','Criminal Record','Notary']:['تجديد بطاقة','جواز سفر','فيش جنائي','الشهر العقاري']).map(chip=><button key={chip} onClick={()=>setQ(chip)} className="rounded-xl border border-softgray bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300">{chip}</button>)}</div>}
     {n.length>=2&&<div className="mt-2 space-y-1 rounded-2xl bg-white p-2 shadow-sm dark:bg-night-2">
       {res.map((r,i)=><button key={i} onClick={()=>{r.go();setQ('')}} className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm hover:bg-slate-50 dark:hover:bg-slate-700"><span className="font-semibold">{r.t}</span><span className="shrink-0 rounded-lg bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-brand dark:text-emerald">{r.k}</span></button>)}
       {!res.length&&<p className="px-3 py-2 text-xs text-slate-500">{t("noResults")}</p>}
@@ -927,19 +929,14 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
       </div>}
     </section>
 
-    {quick.length>0&&<section aria-label={lang==='en'?'Shortcuts':'اختصارات'} className="grid grid-cols-4 gap-1">
-      {quick.map(q=>{const Icon=q.I;return <button key={q.id} onClick={()=>openPortal(q.id)} className="rf-tap flex flex-col items-center gap-2 rounded-2xl py-2 text-center">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand ring-1 ring-line dark:bg-night-2 dark:ring-night-line"><Icon size={21}/></span>
-        <span className="text-xs font-semibold leading-tight text-nile dark:text-slate-200">{q.lbl}</span>
-      </button>})}
-    </section>}
+
 
     <LifeTimeline onNavigate={openPortal}/>
 
     <section className="space-y-3">
       <h2 className="px-1 text-[15px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
       <div className="grid grid-cols-2 gap-2.5">
-        {orderedCards.filter(c=>!(disabledTabs||[]).includes(c.id)).map(c=>{
+        {orderedCards.filter(c=>!['services','worship','family'].includes(c.id)&&!(disabledTabs||[]).includes(c.id)).map(c=>{
           const Icon=c.I,isNew=!visited.includes(c.id)
           return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-tap flex min-h-[112px] flex-col gap-3 rounded-[18px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2 '+align}>
             <span className="flex w-full items-start justify-between">
@@ -986,6 +983,7 @@ function SuperApp({theme,setTheme}){
   const unread=myTickets.filter(x=>x.unreadUser).length
   const popup=ok?inbox.find(x=>x.kind==='popup'&&!seenPop.includes(x.id)):null
   const [needUname,setNeedUname]=useState(null)
+  const [unameAvatar,setUnameAvatar]=useState('av_1')
   const [unameVal,setUnameVal]=useState('')
   const [unameErr,setUnameErr]=useState('')
   const [unameBusy,setUnameBusy]=useState(false)
@@ -1036,14 +1034,29 @@ function SuperApp({theme,setTheme}){
     return()=>unsub()
   },[])
 
+  const modalRef=useRef({})
+  modalRef.current={needUname,tour,rateOpen,popup,seenPop}
+  const dismissNeedUname=()=>{setNeedUname(null);setUnameErr('');signOutEverywhere().catch(()=>{})}
+  useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
   useEffect(()=>{
-    const onPop=()=>{setTab(cur=>cur!=='home'?'home':cur)}
+    const handleBack=(isCap=false)=>{
+      const m=modalRef.current
+      if(m.needUname){dismissNeedUname();return true}
+      if(m.rateOpen){setRateOpen(false);return true}
+      if(m.tour){ls.set('tour_done','1');setTour(false);return true}
+      if(m.popup){const n=[...m.seenPop,m.popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n));return true}
+      if(isCap){
+        setTab(cur=>{if(cur!=='home')return 'home';import('@capacitor/app').then(({App})=>App.exitApp()).catch(()=>{});return cur})
+      }else{
+        setTab(cur=>cur!=='home'?'home':cur)
+      }
+      return false
+    }
+    const onPop=()=>{handleBack(false)}
     addEventListener('popstate',onPop)
     let capHandle=null
     if(isNative()){
-      import('@capacitor/app').then(({App})=>App.addListener('backButton',()=>{
-        setTab(cur=>{if(cur!=='home')return 'home';App.exitApp();return cur})
-      })).then(h=>{capHandle=h}).catch(()=>{})
+      import('@capacitor/app').then(({App})=>App.addListener('backButton',()=>{handleBack(true)})).then(h=>{capHandle=h}).catch(()=>{})
     }
     return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
   },[])
@@ -1184,12 +1197,23 @@ function SuperApp({theme,setTheme}){
     {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
-      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);if(clean.length<3){setUnameErr('لازم 3 حروف إنجليزي أو أرقام على الأقل بدون مسافات.');return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){setNeedUname(null)}else setUnameErr(j.error||'الاسم مستخدم أو غير متاح، جرب غيره')}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-6 text-right shadow-2xl dark:bg-night-2">
-        <h3 className="text-base font-extrabold text-nile dark:text-mint">اختار اسم المستخدم (@username)</h3>
-        <p className="text-xs leading-6 text-slate-500 dark:text-slate-300">اقترحنا لك الاسم ده من حسابك — تقدر تعدله براحتك أو تعتمده عشان يميزك في المجتمع والمنشن:</p>
+      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);if(clean.length<3){setUnameErr(lang==='en'?'At least 3 English letters, numbers, or _ without spaces.':'لازم 3 حروف إنجليزي أو أرقام على الأقل بدون مسافات.');return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){setNeedUname(null)}else setUnameErr(j.error||(lang==='en'?'Username unavailable or taken, try another.':'الاسم مستخدم أو غير متاح، جرب غيره'))}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
+          <button type="button" onClick={dismissNeedUname} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-night"><X size={16}/></button>
+        </div>
+        <p className="text-xs leading-5 text-slate-500 dark:text-slate-300">{lang==='en'?'Choose an avatar and confirm your unique @username (min. 3 characters) to finish signing in:':'اختار شكل شخصيتك وأكّد اسم المستخدم الفريد (@username — 3 حروف على الأقل) لإتمام تسجيل الدخول:'}</p>
+        <div className="grid grid-cols-4 gap-2 max-h-36 overflow-y-auto rounded-2xl bg-paper p-2 dark:bg-night">
+          {AVATARS.filter(a=>!a.proOnly&&!a.vipOnly).map(av=>(
+            <button type="button" key={av.id} onClick={()=>setUnameAvatar(av.id)} className={'flex flex-col items-center gap-1 rounded-xl p-1.5 border transition '+(unameAvatar===av.id?'border-brand bg-brand/10 ring-2 ring-brand/40':'border-transparent hover:bg-white dark:hover:bg-night-2')}>
+              <AvatarSvg avatarId={av.id} size="sm"/>
+            </button>
+          ))}
+        </div>
         <input value={unameVal} onChange={e=>setUnameVal(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-sm font-bold dark:border-night-line dark:bg-night"/>
         {unameErr&&<p className="text-xs font-bold text-rose-600">{unameErr}</p>}
-        <button type="submit" disabled={unameBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?'جاري الحفظ...':'تأكيد اسم المستخدم'}</button>
+        <button type="submit" disabled={unameBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?(lang==='en'?'Saving...':'جاري الحفظ...'):(lang==='en'?'Confirm & Continue':'تأكيد وحفظ الحساب')}</button>
+        <button type="button" onClick={dismissNeedUname} className="w-full rounded-2xl py-1.5 text-[11px] font-bold text-slate-500 hover:text-rose-600">{lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر'}</button>
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
@@ -1214,21 +1238,21 @@ function SuperApp({theme,setTheme}){
 
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {tab==='home'&&<HomeHub setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
-      {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')}/>}
-      {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')}/>}
-      {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')}/>}
-      {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub}/>}
+      {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
+      {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
+      {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
+      {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg}/>}
       {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault/>}
-      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}}/>}
+      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}} lang={lang}/>}
       
-      {tab==='abroad'&&<Abroad/>}
+      {tab==='abroad'&&<Abroad lang={lang}/>}
       {tab==='goals'&&<Goals/>}
-      {tab==='emergency'&&<Emergency/>}
+      {tab==='emergency'&&<Emergency lang={lang}/>}
       {tab==='inbox'&&<div className="space-y-3"><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><h2 className="font-bold text-sm">الإشعارات وآخر الأخبار</h2></div><Inbox msgs={inbox}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
-      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
+      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang}/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
 
     <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur dark:border-night-line dark:bg-night-2/95" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>

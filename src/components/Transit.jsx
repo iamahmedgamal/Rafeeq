@@ -1,7 +1,9 @@
+import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords } from '../utils/location'
 import {useState} from 'react'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp,Bus,X} from 'lucide-react'
-import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS} from '../data/transit'
+import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES} from '../data/transit'
+import TransitMap from './TransitMap'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
 
@@ -37,7 +39,7 @@ function ticketTier(count){
   return{name:'تذكرة ذهبية',cls:'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-200'}
 }
 
-export default function Transit({onOpenCommunity}){
+export default function Transit({onOpenCommunity,remoteCfg}){
   const [sub,setSub]=useState('metro')
   const [fromSt,setFromSt]=useState('عدلي منصور')
   const [toSt,setToSt]=useState('السادات')
@@ -90,7 +92,17 @@ export default function Transit({onOpenCommunity}){
     <div className="space-y-2 px-1">
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">89 محطة مترو، 30 محطة ترددي، والـ LRT والمونوريل</p>
       <div className="flex flex-wrap gap-2">
-        <button onClick={()=>{haptic(10);findNearest(METRO_STATIONS,r=>{setNearest(r);if(r.item)setFromSt(r.item.name)})}} className="inline-flex items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>أقرب محطة ليا</button>
+        <button onClick={()=>{
+          haptic(10)
+          const pool = sub==='community'
+            ? MICROBUS_HUBS.map(h=>({name:h.hub,lat:h.lat,lng:h.lng}))
+            : sub==='trains'
+              ? TRAIN_STATIONS
+              : sub==='lrt'
+                ? LRT_AND_MONORAIL.flatMap(l=>l.stations)
+                : METRO_STATIONS.filter(s=>includeLine4||remoteCfg?.metroLine4Enabled||!s.lines?.every(l=>l==='line4'))
+          findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
+        }} className="inline-flex items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة ليا'}</button>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-nile dark:border-night-line dark:text-slate-200">اسأل في غرفة المواصلات</button>}
       </div>
     </div>
@@ -100,6 +112,8 @@ export default function Transit({onOpenCommunity}){
       <span className="font-bold">أقرب محطة لموقعك: {nearest.item.name} ({nearest.km} كم)</span>
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
+
+    <TransitMap mode={sub} includeLine4={includeLine4||!!remoteCfg?.metroLine4Enabled} />
 
     {sub==='metro'&&<div className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
@@ -241,6 +255,23 @@ export default function Transit({onOpenCommunity}){
             </div>
             {h.note&&<p className="text-[10px] text-slate-400">{h.note}</p>}
           </div>)}
+        </div>
+      </div>
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>أتوبيسات النقل العام والميني باص ({PUBLIC_BUSES.length} خط)</h3>
+          <input value={busQ} onChange={e=>setBusQ(e.target.value)} placeholder="ابحث برقم الأتوبيس أو المنطقة..." className="w-full sm:w-56 rounded-xl border border-line bg-paper px-3 py-1.5 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {PUBLIC_BUSES.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).map(b=>(
+            <div key={b.no} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-lg bg-nile px-2 py-0.5 text-[11px] font-extrabold text-brass" dir="ltr">{b.no}</span>
+                <span className="text-[10px] font-bold text-brand">{b.type} · {b.fare}</span>
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
+            </div>
+          ))}
         </div>
       </div>
       <CommunityTransit/>

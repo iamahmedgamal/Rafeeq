@@ -1,3 +1,4 @@
+import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
@@ -202,7 +203,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       return null
     }
     const token = await auth.currentUser.getIdToken()
-    const r = await fetch('/api/community', {
+    const r = await fetch(apiUrl('/api/community'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify(payload)
@@ -542,43 +543,45 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
             return (
               <div key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 ' + (p.pinned ? 'border-brass' : 'border-softgray dark:border-night-line')}>
-                <div className="flex items-start justify-between gap-2">
-                  <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex items-center gap-2.5 text-right">
-                    <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
-                    <div>
-                      <div className="flex flex-wrap items-center gap-1">
-                        <span className={'text-xs font-bold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
-                        {p.isOfficialRafeeq && <BadgeCheck size={15} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
-                        {p.authorUsername && <span className="text-[10px] text-slate-400" dir="ltr">@{p.authorUsername}</span>}
-                        {!p.isOfficialRafeeq && p.authorIsPro && <span className="rounded-full bg-nile px-1.5 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
-                        {p.authorCustomTag?.label && (
-                          <span className="rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
-                            {p.authorCustomTag.label}
-                          </span>
-                        )}
-                        {!p.isOfficialRafeeq && <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-center gap-2.5 text-right">
+                      <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className={'text-xs font-bold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
+                          {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={15} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
+                          {p.authorUsername && <span className="text-[10px] text-slate-400" dir="ltr">@{p.authorUsername}</span>}
+                          {!p.isOfficialRafeeq && p.authorIsPro && <span className="whitespace-nowrap rounded-full bg-nile px-1.5 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
+                          {p.authorCustomTag?.label && (
+                            <span className="whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
+                              {p.authorCustomTag.label}
+                            </span>
+                          )}
+                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
+                        </div>
+                        <span className="text-[10px] text-slate-400">{p.createdAt ? new Date(p.createdAt).toLocaleString('ar-EG') : ''}</span>
                       </div>
-                      <span className="text-[10px] text-slate-400">{p.createdAt ? new Date(p.createdAt).toLocaleString('ar-EG') : ''}</span>
-                    </div>
-                  </button>
-                  <div className="flex items-center gap-1">
-                    {p.pinned && <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900"><Pin size={10} />مثبت</span>}
-                    {p.locked && <span className="inline-flex items-center gap-0.5 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700"><Lock size={10} />مغلق</span>}
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
-                    <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
-                      <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                     </button>
-                    {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
-                    {isAdminUser && (
-                      <>
-                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
-                        <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
-                        <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
-                      </>
-                    )}
-                    {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
-                    <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
+                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+                      {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900"><Pin size={10} />مثبت</span>}
+                      {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700"><Lock size={10} />مغلق</span>}
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
+                      <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
+                        <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
+                      </button>
+                      {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
+                      {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
+                      <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
+                    </div>
                   </div>
+                  {isAdminUser && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
+                      <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-[10px] font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
+                      <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
+                    </div>
+                  )}
                 </div>
 
                 {editingPost?.id === p.id ? (
@@ -625,7 +628,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                               <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
                                 <AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
-                                {c.isOfficialRafeeq && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
+                                {(c.isOfficialRafeeq || c.authorVerified) && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                                 {c.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{c.authorUsername}</span>}
                                 {!c.isOfficialRafeeq && c.authorIsPro && <span className="rounded-full bg-nile px-1.5 py-0.5 text-[8px] font-bold text-brass">PRO</span>}
                                 {c.authorCustomTag?.label && (
@@ -675,7 +678,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro, rc.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
                                     <AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
                                     <span className={'font-bold hover:underline ' + (rc.authorIsPro && rc.authorNameColor ? 'rf-glow-name' : '')} style={rc.authorIsPro && rc.authorNameColor ? { color: rc.authorNameColor } : undefined}>{rc.authorName}</span>
-                                    {rc.isOfficialRafeeq && <BadgeCheck size={12} className="fill-sky-500 text-white" />}
+                                    {(rc.isOfficialRafeeq || rc.authorVerified) && <BadgeCheck size={12} className="fill-sky-500 text-white" />}
                                     {rc.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{rc.authorUsername}</span>}
                                   </button>
                                   <div className="flex items-center gap-1">
@@ -709,14 +712,22 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           })}
 
                           {isReplying && (
-                            <div className="mr-7 flex gap-1.5">
-                              <input
-                                value={commentDraft[replyKey] || ''}
-                                onChange={e => setCommentDraft(d => ({ ...d, [replyKey]: e.target.value }))}
-                                placeholder={`رد على ${replyTarget.username}...`}
-                                className="flex-1 rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-[11px] dark:border-night-line dark:bg-night"
-                              />
-                              <button onClick={() => submitComment(p.id, c.id, c.authorUsername || '')} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-[11px] font-bold">رد</button>
+                            <div className="mr-7 space-y-1.5">
+                              {isAdminUser && (
+                                <label className="flex items-center gap-1.5 text-[10px] font-bold text-nile dark:text-mint">
+                                  <input type="checkbox" checked={commentOfficial} onChange={e => setCommentOfficial(e.target.checked)} />
+                                  الرد كـ رفيق الرسمي ✓
+                                </label>
+                              )}
+                              <div className="flex gap-1.5">
+                                <input
+                                  value={commentDraft[replyKey] || ''}
+                                  onChange={e => setCommentDraft(d => ({ ...d, [replyKey]: e.target.value }))}
+                                  placeholder={`رد على ${replyTarget.username}...`}
+                                  className="flex-1 rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-[11px] dark:border-night-line dark:bg-night"
+                                />
+                                <button onClick={() => submitComment(p.id, c.id, c.authorUsername || '')} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-[11px] font-bold">رد</button>
+                              </div>
                             </div>
                           )}
                         </div>

@@ -297,6 +297,9 @@ function ShapeGlyph({ shape, fg, accent }) {
 }
 
 export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md' }) {
+    if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
+    return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
+  }
   const dim = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11'
   if (isOfficial || avatarId === 'rafeeq_official') {
     return (

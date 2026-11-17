@@ -1,3 +1,4 @@
+import { apiUrl } from './apiBase'
 import { useEffect, useState } from 'react'
 import { doc, onSnapshot } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
@@ -96,7 +97,7 @@ export function useSubscription() {
 export async function redeemPromoCode(code) {
   const user = await ensureAuth()
   const token = await user.getIdToken()
-  const res = await fetch('/api/promo', {
+  const res = await fetch(apiUrl('/api/promo'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ action: 'redeem', code })
@@ -105,7 +106,7 @@ export async function redeemPromoCode(code) {
   if (!res.ok) throw new Error(data.error || 'تعذر تفعيل الكود')
   const fid = readFamilyId()
   if (fid) {
-    fetch('/api/family', {
+    fetch(apiUrl('/api/family'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ action: 'sync_pro', familyId: fid })

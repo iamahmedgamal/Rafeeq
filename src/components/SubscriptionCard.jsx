@@ -1,6 +1,8 @@
+import { trEn } from '../utils/i18nContent'
+import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
-import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy } from 'lucide-react'
+import { doc, getDoc } from 'firebase/firestore'
+import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { INSTAPAY, PAYPAL } from '../config'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
@@ -15,7 +17,30 @@ const fmtDate = iso => {
   }
 }
 
-export default function SubscriptionCard() {
+function compressReceiptImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const img = new Image()
+      img.onload = () => {
+        const maxW = 540
+        const scale = Math.min(1, maxW / Math.max(1, img.width))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(img.width * scale)
+        canvas.height = Math.round(img.height * scale)
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', 0.68))
+      }
+      img.onerror = () => resolve('')
+      img.src = String(reader.result || '')
+    }
+    reader.onerror = () => resolve('')
+    reader.readAsDataURL(file)
+  })
+}
+
+export default function SubscriptionCard({ lang = 'ar' }) {
   const { isPro, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
   const [expanded, setExpanded] = useState(false)
   const [code, setCode] = useState('')
@@ -36,6 +61,9 @@ export default function SubscriptionCard() {
   })
   const [selPlan, setSelPlan] = useState('monthly')
   const [selMethod, setSelMethod] = useState('instapay')
+  const [payerAccount, setPayerAccount] = useState('')
+  const [txRef, setTxRef] = useState('')
+  const [receiptData, setReceiptData] = useState('')
   const [proofBusy, setProofBusy] = useState(false)
   const [lastProofText, setLastProofText] = useState('')
 
@@ -83,78 +111,70 @@ export default function SubscriptionCard() {
     if (url) window.open(url, '_blank', 'noopener,noreferrer')
   }
 
-  const sendEmailProof = async () => {
+  const onPickReceipt = async e => {
+    const f = e.target.files?.[0]
+    if (!f) return
+    const compressed = await compressReceiptImage(f)
+    if (compressed) setReceiptData(compressed)
+  }
+
+  const submitDirectProof = async () => {
     const u = auth.currentUser
-    if (!u || proofBusy) {
+    if (!u || u.isAnonymous || !u.email) {
       setMsg({ type: 'err', text: 'سجّل الدخول بحساب Google أولاً لإرسال إثبات الدفع.' })
       return
     }
+    if (payerAccount.trim().length < 2) {
+      setMsg({ type: 'err', text: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه.' })
+      return
+    }
+    if (proofBusy) return
     setProofBusy(true)
+    setMsg({ type: '', text: '' })
     try {
-      let prof = {}
-      try {
-        const ps = await getDoc(doc(db, 'communityProfiles', u.uid))
-        if (ps.exists()) prof = ps.data()
-      } catch {}
-      const requestId = `PAY-${Math.floor(1000 + Math.random() * 9000)}`
-      const amount = selMethod === 'paypal' ? `$${planDetails.usd} USD` : `${planDetails.egp} EGP`
+      const tok = await u.getIdToken()
       const methodLabel = selMethod === 'paypal' ? 'PayPal (USD)' : 'InstaPay (EGP)'
-      const nowIso = new Date().toISOString()
-
-      await setDoc(doc(db, 'paymentRequests', requestId), {
-        requestId,
-        uid: u.uid,
-        email: u.email || '',
-        displayName: prof.displayName || u.displayName || '',
-        username: prof.username || '',
-        plan: planDetails.label,
-        planLabel: planDetails.label,
-        days: planDetails.days,
-        method: methodLabel,
-        amount: selMethod === 'paypal' ? planDetails.usd : planDetails.egp,
-        currency: selMethod === 'paypal' ? 'USD' : 'EGP',
-        device: navigator.userAgent.slice(0, 140),
-        status: 'pending',
-        delivered: false,
-        createdAt: nowIso
+      const amountVal = selMethod === 'paypal' ? planDetails.usd : planDetails.egp
+      const currencyVal = selMethod === 'paypal' ? 'USD' : 'EGP'
+      const r = await fetch(apiUrl('/api/promo'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({
+          action: 'submit_payment_proof',
+          planLabel: planDetails.label,
+          days: planDetails.days,
+          method: methodLabel,
+          amount: amountVal,
+          currency: currencyVal,
+          payerAccount: payerAccount.trim(),
+          txRef: txRef.trim(),
+          receiptData
+        })
       })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok) throw new Error(j.error || 'تعذر تسجيل طلب الدفع')
 
-      const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com')
-        .split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
-      const subject = encodeURIComponent(`[Rafeeq Pro ${requestId}] إثبات دفع ${planDetails.label}`)
-      const bodyText = [
-        `طلب تفعيل اشتراك رفيق برو (${requestId})`,
-        `--------------------------------`,
-        `⚠️ برجاء إرفاق صورة إيصال التحويل (Screenshot) داخل هذا الإيميل ثم الضغط على إرسال.`,
-        `--------------------------------`,
-        `رقم الطلب: ${requestId}`,
-        `UID الحساب: ${u.uid}`,
-        `البريد الإلكتروني: ${u.email || ''}`,
-        `الاسم: ${prof.displayName || u.displayName || ''}`,
-        `اليوزرنيم: ${prof.username ? '@' + prof.username : 'غير محدد'}`,
-        `الباقة المختارة: ${planDetails.label} (${planDetails.days} يوم)`,
-        `وسيلة الدفع والمبلغ: ${methodLabel} — ${amount}`,
-        `التوقيت: ${new Date().toLocaleString('ar-EG')}`
-      ].join('\n')
-
-      setLastProofText(`إلى: ${recipients}\nالموضوع: [Rafeeq Pro ${requestId}] إثبات دفع ${planDetails.label}\n\n${bodyText}`)
-      try { await navigator.clipboard?.writeText(bodyText) } catch {}
-
-      const mailUrl = `mailto:${recipients}?subject=${subject}&body=${encodeURIComponent(bodyText)}`
-      const a = document.createElement('a')
-      a.href = mailUrl
-      a.target = '_blank'
-      a.rel = 'noopener noreferrer'
-      document.body.appendChild(a)
-      a.click()
-      a.remove()
-
-      setMsg({ type: 'ok', text: `تم تسجيل الطلب (${requestId}) ونسخ التفاصيل. لو تطبيق الإيميل لم يفتح تلقائياً، ابعت الإيصال إلى ${recipients}.` })
+      const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
+      const bodyText = `رقم الطلب: ${j.requestId}\nالحساب المحول منه: ${payerAccount.trim()}\nالباقة: ${planDetails.label} (${amountVal} ${currencyVal})`
+      setLastProofText(bodyText)
+      setPayerAccount('')
+      setTxRef('')
+      setReceiptData('')
+      setMsg({ type: 'ok', text: `تم إرسال إثبات الدفع بنجاح (${j.requestId})! هيتم مراجعته وتفعيل الباقة فوراً. (إيميل الدعم: ${recipients})` })
     } catch (err) {
       setMsg({ type: 'err', text: err.message || 'تعذر تسجيل الطلب' })
     } finally {
       setProofBusy(false)
     }
+  }
+
+  const openEmailFallback = () => {
+    const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
+    const subject = encodeURIComponent(`[Rafeeq Pro] إثبات دفع ${planDetails.label}`)
+    const bodyText = lastProofText || `الحساب المحول منه: ${payerAccount.trim()}\nالباقة: ${planDetails.label}`
+    try { navigator.clipboard?.writeText(recipients) } catch {}
+    window.open(`mailto:${recipients}?subject=${subject}&body=${encodeURIComponent(bodyText)}`, '_system')
+    setMsg({ type: 'ok', text: `تم نسخ الإيميل (${recipients}) — لو التطبيق مفتحش تلقائياً ابعتلنا عليه.` })
   }
 
   return (
@@ -194,7 +214,7 @@ export default function SubscriptionCard() {
       {expanded && (
         <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-night-line">
           <div className="rounded-2xl bg-paper p-3 text-[11px] leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
-            <p className="font-bold text-nile dark:text-white">مزايا رفيق Pro (تكفي الأسرة كلها):</p>
+            <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق Pro (تكفي الأسرة كلها):', lang)}</p>
             <p>• 6 ثيمات ألوان + 8 أفاتارات متحركة + إطار ذهبي واسم متوهج.</p>
             <p>• شارة «رفيق برو» + تعديل منشوراتك + الأسرة المشتركة + خزنة مفتوحة.</p>
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
@@ -202,7 +222,6 @@ export default function SubscriptionCard() {
 
           {!isPro && pricing.showPlans && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
-              {/* Payment method selector FIRST so currency below matches immediately */}
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <button type="button" onClick={() => setSelMethod('instapay')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <InstaPayLogo className="h-5 w-5 shrink-0" />
@@ -214,7 +233,6 @@ export default function SubscriptionCard() {
                 </button>
               </div>
 
-              {/* Plan cards showing ONLY the selected method's currency */}
               <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
                 {[
                   ['monthly', 'شهري', pricing.monthlyEgp, pricing.monthlyUsd],
@@ -235,16 +253,36 @@ export default function SubscriptionCard() {
                 ادفع الآن ({selMethod === 'paypal' ? `$${planDetails.usd} عبر PayPal` : `${planDetails.egp} ج عبر InstaPay`})
               </button>
 
-              <div className="space-y-1.5 rounded-xl border border-brand/30 bg-white p-2.5 dark:bg-night-2">
-                <p className="text-[11px] font-bold text-nile dark:text-white">بعد التحويل، ابعتلنا الإثبات لتفعيل حسابك:</p>
-                <button type="button" onClick={sendEmailProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-nile py-2 text-xs font-bold text-brass">
-                  <Mail size={14} />{proofBusy ? 'جاري تسجيل الطلب...' : 'إرسال إثبات الدفع بالإيميل'}
+              <div className="space-y-2 rounded-xl border border-brand/30 bg-white p-3 dark:bg-night-2">
+                <p className="text-[11px] font-bold text-nile dark:text-white">بعد التحويل، أرسل إثبات الدفع مباشرة من هنا:</p>
+                <input
+                  value={payerAccount}
+                  onChange={e => setPayerAccount(e.target.value)}
+                  placeholder={selMethod === 'paypal' ? 'إيميل PayPal اللي حوّلت منه' : 'حساب/رقم InstaPay اللي حوّلت منه (مثال: name@instapay)'}
+                  className="w-full rounded-xl border border-slate-200 bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"
+                />
+                <input
+                  value={txRef}
+                  onChange={e => setTxRef(e.target.value)}
+                  placeholder="رقم مرجع التحويل أو وقته (اختياري)"
+                  className="w-full rounded-xl border border-slate-200 bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"
+                />
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-brand/50 bg-paper px-3 py-2 text-[11px] font-bold text-brand dark:bg-night">
+                  <Upload size={14} />
+                  <span>{receiptData ? 'تم إرفاق صورة الإيصال ✓ (اضغط للتغيير)' : 'إرفاق صورة الإيصال (Screenshot — اختياري)'}</span>
+                  <input type="file" accept="image/*" onChange={onPickReceipt} className="hidden" />
+                </label>
+                <button type="button" onClick={submitDirectProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-nile py-2.5 text-xs font-bold text-brass disabled:opacity-50">
+                  <Send size={14} />{proofBusy ? 'جاري إرسال الإثبات...' : 'تأكيد إرسال إثبات الدفع'}
                 </button>
-                {lastProofText && (
-                  <button type="button" onClick={() => { navigator.clipboard?.writeText(lastProofText); setMsg({ type: 'ok', text: 'تم نسخ بيانات الإثبات للحافظة ✓' }) }} className="flex w-full items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">
-                    <Copy size={12} /> نسخ بيانات الإثبات لإرسالها يدوياً
+                <div className="flex gap-2">
+                  <button type="button" onClick={openEmailFallback} className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-[10px] font-bold text-slate-600 dark:bg-night dark:text-slate-300">
+                    <Mail size={12} /> فتح الإيميل
                   </button>
-                )}
+                  <button type="button" onClick={() => { const em = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/)[0]; navigator.clipboard?.writeText(em); setMsg({ type: 'ok', text: `تم نسخ الإيميل: ${em}` }) }} className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-[10px] font-bold text-brand dark:bg-night">
+                    <Copy size={12} /> نسخ الإيميل
+                  </button>
+                </div>
               </div>
               {pricing.note && <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">{pricing.note}</p>}
             </div>
@@ -260,7 +298,7 @@ export default function SubscriptionCard() {
           )}
 
           <form onSubmit={handleRedeem} className="space-y-2">
-            <label className="block text-xs font-bold text-nile dark:text-slate-200">تفعيل كود برومو</label>
+            <label className="block text-xs font-bold text-nile dark:text-slate-200">{trEn('تفعيل كود برومو', lang)}</label>
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Ticket size={15} className="absolute right-3 top-3 text-slate-400" />

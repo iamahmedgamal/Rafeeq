@@ -1,3 +1,4 @@
+import { apiUrl } from './utils/apiBase'
 import {useEffect,useState} from 'react'
 import {collection,getDocs,limit,orderBy,query} from 'firebase/firestore'
 import {auth,db} from './firebase'
@@ -19,8 +20,8 @@ export default function AdminHealth(){
     const probe=async(name,fn)=>{const t0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,note:e.message||'فشل'})}setChecks([...out])}
     await probe('طقس القاهرة (Open-Meteo)',async()=>{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.23&current=temperature_2m',{signal:timeout(6000)});if(!r.ok)throw new Error('HTTP '+r.status);return 'شغال'})
     await probe('أسعار الصرف (ExchangeRate)',async()=>{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:timeout(6000)});if(!r.ok)throw new Error('HTTP '+r.status);return 'شغال'})
-    await probe('رادار الأخبار (/api/radar)',async()=>{const r=await fetch('/api/radar',{headers:{Authorization:tok},signal:timeout(15000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return (j.items?.length||0)+' خبر'})
-    await probe('الإشعارات (/api/health)',async()=>{const r=await fetch('/api/health',{headers:{Authorization:tok},signal:timeout(8000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.pushConfigured)throw new Error('مفتاح FIREBASE_SERVICE_ACCOUNT مش مضبوط في Vercel');return 'الإرسال مضبوط'})
+    await probe('رادار الأخبار (/api/radar)',async()=>{const r=await fetch(apiUrl('/api/radar'),{headers:{Authorization:tok},signal:timeout(15000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return (j.items?.length||0)+' خبر'})
+    await probe('الإشعارات (/api/health)',async()=>{const r=await fetch(apiUrl('/api/health'),{headers:{Authorization:tok},signal:timeout(8000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.pushConfigured)throw new Error('مفتاح FIREBASE_SERVICE_ACCOUNT مش مضبوط في Vercel');return 'الإرسال مضبوط'})
     setBusy(false)
   }
   const rows=BUILTIN.map(s=>{const g=getServiceGovernance?getServiceGovernance(s.id)||{}:{};const d=daysSince(g.lastVerified||s.verifiedAt);return {id:s.id,name:s.name,days:d,status:d>180?'منتهية':d>90?'محتاجة مراجعة':'سارية',date:g.lastVerified||s.verifiedAt||'—'}}).sort((a,b)=>b.days-a.days)

@@ -1,3 +1,4 @@
+import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
 import { addDoc, arrayRemove, collection, doc, onSnapshot, orderBy, query, updateDoc } from 'firebase/firestore'
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
@@ -59,7 +60,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         return
       }
       const token = await u.getIdToken()
-      const res = await fetch('/api/family', {
+      const res = await fetch(apiUrl('/api/family'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ action: 'create_family', role: myRole })
@@ -84,7 +85,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       const u = await ensureAuth()
       const token = await u.getIdToken()
       const code = genInviteCode()
-      const res = await fetch('/api/family', {
+      const res = await fetch(apiUrl('/api/family'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ action: 'create_invite', familyId, role: inviteRole, code })
@@ -107,7 +108,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
     try {
       const u = await ensureAuth()
       const token = await u.getIdToken()
-      const res = await fetch('/api/family', {
+      const res = await fetch(apiUrl('/api/family'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -329,7 +329,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             if (dx > 50) setPage(p => Math.min(604, p + 1))
             else if (dx < -50) setPage(p => Math.max(1, p - 1))
           }}
-          onClick={() => setReaderControls(v => !v)} className="flex h-full w-full flex-1 items-center justify-center overflow-hidden bg-[#FFFDF7] select-none"
+          onClick={() => setReaderControls(v => !v)} className="flex h-full w-full max-w-full flex-1 items-center justify-center overflow-hidden bg-[#FFFDF7] select-none touch-pan-y"
         >
           {loadingPage ? (
             <p className="text-sm text-slate-500">جاري تحميل الصفحة...</p>
