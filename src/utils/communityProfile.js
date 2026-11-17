@@ -196,3 +196,14 @@ export const SPECIAL_EMOTES = [
   { id: 'vip_gem', label: 'جوهرة VIP (مخفي)', icon: '◆', proOnly: true, vipOnly: true },
   { id: 'vip_shield', label: 'درع المؤسس (مخفي)', icon: '⛨', proOnly: true, vipOnly: true }
 ]
+
+
+export function referralCodeForUid(uid = '') {
+  const s = String(uid || '')
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return 'RFQ' + (h >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6)
+}
