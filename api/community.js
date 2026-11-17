@@ -607,7 +607,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         authorAvatar: official ? 'rafeeq_logo' : (curProf.avatarId || 'av_1'),
         authorFrame: official ? 'gold' : (curProf.frameId || 'default'),
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
-        authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || (staffPostOk ? { label: 'مشرف المجتمع', bg: '#1E3A8A', text: '#BAE6FD' } : null)),
+        authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || (staffOk ? { label: 'مشرف المجتمع', bg: '#1E3A8A', text: '#BAE6FD' } : null)),
         authorIsPro: official ? true : isPro,
         authorPoints: nextPoints,
         isOfficialRafeeq: official,
