@@ -112,6 +112,24 @@ export default function Vault({remoteCfg={}}){
     setDocs(out)
   }
   useEffect(()=>{if(unlocked)loadDocs(key).catch(()=>{})},[unlocked,key])
+  useEffect(()=>{
+    if(!docs.length)return
+    const daysArr=Array.isArray(remoteCfg?.vaultAlertDays)&&remoteCfg.vaultAlertDays.length?remoteCfg.vaultAlertDays:[30,15,1,0]
+    const items=[]
+    const now=Date.now()
+    docs.forEach(d=>{
+      if(!d.expiry)return
+      const exp=new Date(d.expiry+'T09:00:00')
+      if(isNaN(exp.getTime()))return
+      daysArr.forEach(off=>{
+        const at=new Date(exp.getTime()-Number(off)*86400000)
+        if(at.getTime()<=now+2000)return
+        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${d.expiry})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${d.expiry})`
+        items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg})
+      })
+    })
+    if(items.length)syncGroup('vault',items).catch(()=>{})
+  },[docs,remoteCfg?.vaultAlertDays])
 
   const finishUnlock=k=>{setKey(k);setUnlocked(true);setPinIn('');setErr('');try{localStorage.removeItem(ATTEMPTS_KEY)}catch{}}
   const lock=()=>{setKey(null);setDocs([]);setView(null);setUnlocked(false)}
@@ -266,24 +284,7 @@ export default function Vault({remoteCfg={}}){
     {err&&<p className="text-xs text-red-600">{err}</p>}
   </div>
 
-  useEffect(()=>{
-    if(!docs.length)return
-    const daysArr=Array.isArray(remoteCfg?.vaultAlertDays)&&remoteCfg.vaultAlertDays.length?remoteCfg.vaultAlertDays:[30,15,1,0]
-    const items=[]
-    const now=Date.now()
-    docs.forEach(d=>{
-      if(!d.expiry)return
-      const exp=new Date(d.expiry+'T09:00:00')
-      if(isNaN(exp.getTime()))return
-      daysArr.forEach(off=>{
-        const at=new Date(exp.getTime()-Number(off)*86400000)
-        if(at.getTime()<=now+2000)return
-        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${d.expiry})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${d.expiry})`
-        items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg})
-      })
-    })
-    if(items.length)syncGroup('vault',items).catch(()=>{})
-  },[docs,remoteCfg?.vaultAlertDays])
+
 
   const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 

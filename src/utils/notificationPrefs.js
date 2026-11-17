@@ -1,6 +1,6 @@
 const KEY='rfq_notif_prefs'
 
-// NOTE: the bundled audio files are short placeholder tones, not adhan recordings.
+// Real Adhan recordings (full & 2-takbirat cut) are fetched & bundled during APK build; Web preview uses live streamUrl.
 // Labels stay neutral until licensed recordings are added (see docs/AUDIO_ASSETS.md).
 // To ship real recordings: replace the files, keep the file names, and restore the reciter labels.
 export const MUEZZINS=[
@@ -10,9 +10,10 @@ export const MUEZZINS=[
 ]
 
 // Android plays a channel's sound, so each selectable sound gets its own channel.
-export function adhanChannelFor(muezzinId){
+export function adhanChannelFor(muezzinId,style='full'){
   const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
-  return {id:`rafeeq_adhan_v2_${m.raw}`,sound:`${m.raw}.mp3`}
+  const isTakbir=style==='takbir'
+  return {id:`rafeeq_adhan_v2_${m.raw}${isTakbir?'_takbir':''}`,sound:`${m.raw}${isTakbir?'_takbir':''}.mp3`}
 }
 
 export const ADHAN_STYLES=[
@@ -126,7 +127,7 @@ export async function scheduleTestNotification(){
       if(perm?.display!=='granted')return {ok:false,msg:'الإذن مقفول — فعّل الإشعارات من إعدادات الموبايل.'}
       await ensureAdhanChannel(ln)
       const prefs=getNotifPrefs()
-      const ch=adhanChannelFor(prefs.muezzin)
+      const ch=adhanChannelFor(prefs.muezzin,prefs.adhanStyle)
       let canExact=true
       try{const ex=await ln.checkExactNotificationSetting?.();if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted')canExact=false}catch{}
       const notifObj={
@@ -172,11 +173,11 @@ export async function scheduleWorshipNotifications(timings){
       const useAdhan=mode==='adhan'&&prefs.adhanStyle!=='silent'
       notifs.push({
         id,
-        channelId:useAdhan?adhanChannelFor(prefs.muezzin).id:'rafeeq_adhan_silent_v2',
+        channelId:useAdhan?adhanChannelFor(prefs.muezzin,prefs.adhanStyle).id:'rafeeq_adhan_silent_v2',
         title:`حان الآن موعد صلاة ${label}`,
         body:useAdhan?(prefs.adhanStyle==='takbir'?'الله أكبر — أول الأذان':'حي على الصلاة — اضغط لفتح المواقيت والأذكار'):'تذكير هادئ بموعد الصلاة',
         schedule:{on:{hour:Number(m[1]),minute:Number(m[2])},repeats:true,allowWhileIdle:true},
-        sound:useAdhan?adhanChannelFor(prefs.muezzin).sound:undefined
+        sound:useAdhan?adhanChannelFor(prefs.muezzin,prefs.adhanStyle).sound:undefined
       })
     }
     if(prefs.fasting){

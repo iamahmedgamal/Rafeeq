@@ -272,3 +272,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: linear-gradient(135deg, var(--c-brand, #167D71), var(--c-nile, #123F46));
   color: #fff;
 }
+
+/* V1.5.0 OLED Pure Black Mode & Pro Frame Animations */
+.dark[data-oled="true"] {
+  --c-night: 0 0 0;
+  --c-night-2: 10 10 12;
+  --c-night-line: 32 34 38;
+  --rf-bg: #000000;
+  --rf-surface: #0A0A0C;
+  --rf-border: #202226;
+}
+@keyframes rf-spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.rf-frame-spin { box-shadow: 0 0 0 2px #F4B942, 0 0 12px rgba(244,185,66,0.45); animation: rf-pulse-ring 2.6s ease-in-out infinite; }
+.rf-frame-flame { box-shadow: 0 0 0 2px #10B981, 0 0 12px rgba(16,185,129,0.5); animation: rf-flame 2.4s ease-in-out infinite; }
+.rf-frame-pulse { box-shadow: 0 0 0 2px #0EA5E9; animation: rf-pulse-ring 2s ease-in-out infinite; }
+.rf-frame-float { animation: rf-float 2.8s ease-in-out infinite; }

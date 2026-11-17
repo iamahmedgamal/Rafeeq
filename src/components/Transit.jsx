@@ -4,7 +4,7 @@ import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords } from '../utils/location'
 import { useEffect, useState } from 'react'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp,Bus,X} from 'lucide-react'
-import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS} from '../data/transit'
+import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
 import TransitMap from './TransitMap'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
@@ -50,7 +50,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [trainQ,setTrainQ]=useState('')
   const [trainPeriod,setTrainPeriod]=useState('all')
   const [remoteTransit,setRemoteTransit]=useState([])
-  useEffect(()=>{getDocs(collection(db,'transitData')).then(s=>{if(!s.empty)setRemoteTransit(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{})},[])
+  const [remoteIntercity,setRemoteIntercity]=useState([])
+  const [icQ,setIcQ]=useState('')
+  const [icCompany,setIcCompany]=useState('الكل')
+  useEffect(()=>{getDocs(collection(db,'transitData')).then(s=>{if(!s.empty)setRemoteTransit(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{});getDocs(collection(db,'intercityData')).then(s=>{if(!s.empty)setRemoteIntercity(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{})},[])
   const [showCalc,setShowCalc]=useState(false)
   const [showSubs,setShowSubs]=useState(false)
   const [showTimeline,setShowTimeline]=useState(false)
@@ -108,7 +111,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   return <div className="space-y-4">
     {/* Mode switcher first: one scrollable row instead of a 2-column grid with an orphan button */}
     <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="نوع المواصلة">
-      {[['metro', trEn('المترو', lang), Navigation], ['community', trEn('المواقف', lang), MapPin], ['buses', trEn('النقل العام', lang), Bus], ['brt', trEn('الترددي BRT', lang), Bus], ['lrt', trEn('المونوريل/LRT', lang), Train], ['trains', trEn('القطارات', lang), Search]].map(([k, l, Icon]) =>
+      {[['metro', trEn('المترو', lang), Navigation], ['community', trEn('المواقف', lang), MapPin], ['buses', trEn('النقل العام', lang), Bus], ['brt', trEn('الترددي BRT', lang), Bus], ['lrt', trEn('المونوريل/LRT', lang), Train], ['trains', trEn('القطارات', lang), Search], ['intercity', trEn('سوبر جيت', lang), Bus]].map(([k, l, Icon]) =>
         <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k) }} className={'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-2xl px-2 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
           <Icon size={13} className="shrink-0" /><span>{l}</span>
         </button>
@@ -400,5 +403,46 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </div>
       </div>
     </div>}
+
+    {sub==='intercity'&&(()=>{
+      const allIc=[...INTERCITY_BUSES,...remoteIntercity]
+      const companies=['الكل',...Array.from(new Set(allIc.map(x=>x.company).filter(Boolean)))]
+      const filtered=allIc.filter(x=>{
+        if(icCompany!=='الكل'&&x.company!==icCompany)return false
+        const q=icQ.trim().toLowerCase()
+        return !q||String(x.company||'').toLowerCase().includes(q)||String(x.route||'').toLowerCase().includes(q)||String(x.badge||'').toLowerCase().includes(q)
+      })
+      return <div className="space-y-3">
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h3 className="font-bold text-sm text-nile dark:text-mint">أتوبيسات السفر بين المحافظات (سوبر جيت)</h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">جو باص، بلو باص، سوبر جيت، شرق وغرب الدلتا، والحصان الذهبي</p>
+            </div>
+            <span className="rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand">{filtered.length} خط</span>
+          </div>
+          <div className="relative">
+            <Search size={15} className="absolute right-3 top-3 text-slate-400"/>
+            <input value={icQ} onChange={e=>setIcQ(e.target.value)} placeholder="ابحث عن مدينة أو شركة (الإسكندرية، الغردقة، جو باص...)" className="w-full rounded-2xl border border-line bg-paper pr-9 pl-3 py-2 text-xs dark:border-night-line dark:bg-night"/>
+          </div>
+          <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            {companies.map(c=><button key={c} type="button" onClick={()=>setIcCompany(c)} className={'shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold '+(icCompany===c?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{c}</button>)}
+          </div>
+        </div>
+        {filtered.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
+            <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/15">{item.badge}</span>
+          </div>
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>💰 <strong className="text-brand">{item.fare}</strong></span>
+            <span>🕒 {item.schedule}</span>
+            {item.duration&&<span>⏱️ {item.duration}</span>}
+          </div>
+          {item.url&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>الموقع الرسمي للحجز</a>}
+        </div>)}
+      </div>
+    })()}
   </div>
 }

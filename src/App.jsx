@@ -1259,7 +1259,7 @@ function SuperApp({theme,setTheme}){
       {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang}/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
 
-    <AiAssistant remoteCfg={remoteCfg} lang={lang}/>
+    <AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab}/>
     <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur dark:border-night-line dark:bg-night-2/95" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{

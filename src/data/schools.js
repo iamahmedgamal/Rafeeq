@@ -511,7 +511,12 @@ export const SCHOOLS = [
     lat: 31.2465,
     lng: 29.9788,
     url: 'https://egyptschools.info/'
-  }
+  },
+  { id: 'ejs-sheikh-zayed', name: 'المدرسة المصرية اليابانية (الشيخ زايد)', area: 'الشيخ زايد - الجيزة', gov: 'الجيزة', type: 'يابانية', fees: '17,000 - 20,000 ج/سنة', lang: 'عربي / إنجليزي + توكاتسو', lat: 30.0365, lng: 30.9852, url: 'https://ejs4students.moe.gov.eg/' },
+  { id: 'stem-october', name: 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)', area: '6 أكتوبر - الجيزة', gov: 'الجيزة', type: 'متفوقين STEM', fees: '1,000 - 5,000 ج/سنة (داخلية)', lang: 'إنجليزي (STEM)', lat: 29.9482, lng: 30.9024, url: 'https://moe.gov.eg/' },
+  { id: 'stem-maadi', name: 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM المعادي للبنات)', area: 'زهراء المعادي - القاهرة', gov: 'القاهرة', type: 'متفوقين STEM', fees: '1,000 - 5,000 ج/سنة (داخلية)', lang: 'إنجليزي (STEM)', lat: 29.9614, lng: 31.3185, url: 'https://moe.gov.eg/' },
+  { id: 'nile-shorouk', name: 'مدرسة النيل المصرية الدولية (الشروق)', area: 'مدينة الشروق - القاهرة', gov: 'القاهرة', type: 'نيل دولية', fees: '42,000 - 55,000 ج/سنة', lang: 'شهادة النيل الدولية (CNISE)', lat: 30.1324, lng: 31.6152, url: 'https://nes.moe.gov.eg/' },
+  { id: 'we-suez', name: 'مدرسة WE للتكنولوجيا التطبيقية (السويس)', area: 'حي فيصل - السويس', gov: 'السويس', type: 'تكنولوجيا تطبيقية', fees: 'حكومية مجانية / مصروفات رمزية', lang: 'اتصالات وتكنولوجيا معلومات', lat: 29.9668, lng: 32.5498, url: 'https://moe.gov.eg/' }
 ]
 
 export const EDUCATION_GUIDE = [

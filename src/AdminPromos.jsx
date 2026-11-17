@@ -64,6 +64,7 @@ export default function AdminPromos() {
     note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
   })
   const [msg, setMsg] = useState('')
+  const [showTest, setShowTest] = useState(false)
 
   const load = async () => {
     try {
@@ -171,6 +172,24 @@ export default function AdminPromos() {
     } catch (err) {
       setMsg('خطأ: ' + err.message)
     }
+  }
+
+
+  const updatePaymentStatus = async (reqItem, patch) => {
+    const reason = window.prompt('سبب تعديل حالة الطلب:', patch.isTest !== undefined ? 'تصنيف طلب تجريبي/حقيقي' : 'تحديث حالة الدفع')
+    if (!reason || reason.trim().length < 3) return
+    try {
+      const tok = await auth.currentUser.getIdToken()
+      const res = await fetch(apiUrl('/api/promo'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ action: 'admin_update_payment', requestId: reqItem.id, ...patch, reason: reason.trim() })
+      })
+      const j = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(j.error || 'فشل التحديث')
+      setMsg('تم تحديث حالة الطلب بنجاح ✓')
+      load()
+    } catch (e) { setMsg('خطأ: ' + e.message) }
   }
 
   const generate = async e => {

@@ -106,15 +106,23 @@ export const BADGE_DEFS = {
   liked_10: { id: 'liked_10', label: 'محبوب المجتمع', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
   top_expert: { id: 'top_expert', label: 'خبير 200+', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200' },
   pro_supporter: { id: 'pro_supporter', label: 'رفيق برو', color: 'bg-nile text-brass dark:bg-brass dark:text-nile' },
-  vip_founder: { id: 'vip_founder', label: 'VIP مميز', color: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' }
+  vip_founder: { id: 'vip_founder', label: 'VIP مميز', color: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' },
+  organized: { id: 'organized', label: 'منظم', color: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200' },
+  family_companion: { id: 'family_companion', label: 'رفيق الأسرة', color: 'bg-emerald/15 text-brand dark:text-mint' },
+  explorer: { id: 'explorer', label: 'مستكشف', color: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' },
+  pro_leader: { id: 'pro_leader', label: 'قائد ملهم Pro', proOnly: true, color: 'bg-gradient-to-r from-teal-700 to-amber-600 text-white' },
+  pro_impact: { id: 'pro_impact', label: 'صانع أثر Pro', proOnly: true, color: 'bg-gradient-to-r from-emerald-700 to-teal-900 text-amber-200' }
 }
 
 export const POINTS_RULES = {
   post: 1,
   comment: 1,
   like: 5,
-  dislike: -2,
-  bestAnswer: 20
+  dislike: 0,
+  bestAnswer: 20,
+  dailyActionCap: 10,
+  dailyLikeCap: 25,
+  minAccountAgeHours: 0
 }
 
 export function normalizeUsername(raw = '') {

@@ -3,7 +3,7 @@ import { Sparkles, X, Send } from 'lucide-react'
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { BUILTIN, EMERGENCY } from '../data/services'
-import { METRO_STATIONS, MICROBUS_HUBS, PUBLIC_BUSES } from '../data/transit'
+import { METRO_STATIONS, MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES } from '../data/transit'
 
 function localSmartAnswer(q) {
   const s = String(q || '').trim()
@@ -20,7 +20,9 @@ function localSmartAnswer(q) {
   if (hub) {
     return `🚐 ${hub.hub} (${hub.gov}): خطوط متاحة نحو ${(hub.routes || []).slice(0, 4).join('، ')}.`
   }
-  const bus = PUBLIC_BUSES.find(b => s.includes(b.no) || s.includes(b.from) || s.includes(b.to))
+  const ic = INTERCITY_BUSES.find(b => s.includes(b.company.split(' ')[0]) || s.includes('سوبر جيت') || s.includes('جو باص') || s.includes('بلو باص'))
+  if (ic) return `🚌 ${ic.company}: ${ic.route} · السعر: ${ic.fare} · ${ic.schedule}`
+  const bus = PUBLIC_BUSES.find(b => s.includes(b.no) || s.includes(b.route))
   if (bus) {
     return `🚌 أتوبيس نقل عام رقم ${bus.no}: من ${bus.from} إلى ${bus.to}.`
   }
@@ -30,14 +32,14 @@ function localSmartAnswer(q) {
   return 'تقدر تبحث باسم المصلحة في «ورقك»، أو تكتب محطة البداية والوصول في «أروح إزاي؟»، أو تسأل الناس في «المجتمع»!'
 }
 
-export default function AiAssistant({ remoteCfg = {}, lang = 'ar' }) {
+export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
   const [ans, setAns] = useState('')
   const [meta, setMeta] = useState(null)
 
-  if (remoteCfg?.aiEnabled === false) return null
+  if (remoteCfg?.aiEnabled === false || tab === 'vault' || tab === 'worship') return null
 
   const ask = async (textOverride) => {
     const query = (textOverride ?? q).trim()
@@ -48,7 +50,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar' }) {
       const r = await fetch(apiUrl('/api/ai'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-        body: JSON.stringify({ action: 'ask', question: query })
+        body: JSON.stringify({ action: 'ask', question: query, context: localSmartAnswer(query) })
       })
       const j = await r.json().catch(() => ({}))
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
