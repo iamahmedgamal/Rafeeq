@@ -140,13 +140,13 @@ function Landing({theme="light",setTheme=()=>{}}){
       <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2">
         <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• {isEn?'29+ gov services, bill calculator, transit, schools & abroad':'29+ خدمة حكومية وحاسبة الفواتير والمواصلات والمدارس'}</li>
-          <li>• {isEn?'604-page Offline Mushaf, Adhkar, Tasbih & 27 governorates':'المصحف أوفلاين والأذكار والمسبحة ومواقيت الصلاة'}</li>
-          <li>• {isEn?'1 local child profile + 2 local Vault documents':'طفل واحد في ملف الأسرة + مستندين في الخزنة محلياً'}</li>
+          <li>• {isEn?'Complete Egyptian government service guides, bill calculators, public transit routes, schools directory & expat services':'دليل الخدمات الحكومية، حاسبة الفواتير، المواصلات، المدارس، وخدمات المصريين بالخارج'}</li>
+          <li>• {isEn?'Full Offline Mushaf, daily Adhkar, electronic Tasbih & prayer alerts':'المصحف الكامل أوفلاين، الأذكار، المسبحة الإلكترونية، وتنبيهات الصلاة'}</li>
+          <li>• {isEn?'Local family health tracker and encrypted personal document Vault':'ملف متابعة الأسرة محلياً وخزنة الأوراق المشفرة على جهازك'}</li>
         </ul>
       </div>
       <div className="rounded-3xl border border-brand/40 bg-white p-5 shadow-sm dark:bg-night-2">
-        <h3 className="mb-2 text-sm font-bold text-brand">{t('proPlan')} · {Number(cfg.proPriceMonthly||49)} {isEn?'EGP/mo':'ج.م/شهر'} · {Number(cfg.proPriceYearly||399)} {isEn?'EGP/yr':'ج.م/سنة'}</h3>
+        <h3 className="mb-2 text-sm font-bold text-brand">{t('proPlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
           <li>• {isEn?'Real-time shared family household between spouses':'مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة'}</li>
           <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + خزنة مفتوحة'}</li>
@@ -1069,7 +1069,7 @@ function SuperApp({theme,setTheme}){
       }
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(isNative()&&Number(x.latestBuild)>APP_BUILD)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}if(isNative()&&Number(x.latestBuild)>APP_BUILD)setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||''})}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{

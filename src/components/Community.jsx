@@ -7,7 +7,7 @@ import { auth, db } from '../firebase'
 import { OWNER_EMAIL, OWNER_EMAILS } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
 import { useSubscription } from '../utils/pro'
-import { BADGE_DEFS, COMMUNITY_ROOMS, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
+import { BADGE_DEFS, COMMUNITY_ROOMS, formatPoints, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
 import { isSoundMuted, playLikeSound, playPostSound, playReplySound, setSoundMuted } from '../utils/soundFx'
 import { haptic } from '../utils/haptics'
 import AvatarSvg from './AvatarSvg'
@@ -433,17 +433,17 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           <AvatarSvg avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
           <div>
             <div className="flex flex-wrap items-center gap-1">
-              <span className={'text-xs font-bold ' + (isPro && profile?.nameColor ? 'rf-glow-name' : '')} style={isPro && profile?.nameColor ? { color: profile.nameColor } : undefined}>
+              <span className={'text-sm font-extrabold ' + (isPro && profile?.nameColor ? 'rf-glow-name' : '')} style={isPro && profile?.nameColor ? { color: profile.nameColor } : undefined}>
                 {profile?.displayName || user.displayName || 'مستخدم رفيق'}
               </span>
               {profile?.username && <span className="text-[10px] text-slate-400" dir="ltr">@{profile.username}</span>}
-              {isPro && <span className="rounded-full bg-nile px-2 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
+              {isPro && <span className={`rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
               {profile?.customTag?.label && (
-                <span className="rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: profile.customTag.bg || '#123F46', color: profile.customTag.text || '#F4B942' }}>
+                <span className={`rounded-full font-extrabold ${badgeCls}`} style={{ backgroundColor: profile.customTag.bg || '#123F46', color: profile.customTag.text || '#F4B942' }}>
                   {profile.customTag.label}
                 </span>
               )}
-              {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profile?.points || 0} ن</span> })()}
+              {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label} · {formatPoints(profile?.points || 0)}</span> })()}
             </div>
           </div>
         </button>
@@ -503,15 +503,15 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     <p className="text-xs font-bold">
                       <span className={l.isPro && l.nameColor ? 'rf-glow-name' : ''} style={l.isPro && l.nameColor ? { color: l.nameColor } : undefined}>{l.displayName || 'مستخدم رفيق'}</span>
                       {l.username && <span className="mr-1 text-[10px] font-normal text-slate-400" dir="ltr">@{l.username}</span>}
-                      {l.isPro && <span className="mr-1 rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
+                      {l.isPro && <span className={`mr-1 rounded bg-nile text-brass ${badgeCls}`}>PRO</span>}
                     </p>
                     <div className="mt-0.5 flex flex-wrap gap-1">
-                      <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>
-                      {(l.badges || []).slice(0, 2).map(b => BADGE_DEFS[b] && <span key={b} className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
+                      <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label}</span>
+                      {(l.badges || []).slice(0, 2).map(b => BADGE_DEFS[b] && <span key={b} className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
                     </div>
                   </div>
                 </div>
-                <span className="text-xs font-extrabold text-brand">{l.points || 0} نقطة</span>
+                <span className="text-xs font-extrabold text-brand">{formatPoints(l.points || 0)} نقطة</span>
               </button>
             )
           })}
@@ -554,18 +554,18 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                       <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 overflow-hidden">
-                          <span className={'truncate text-xs font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
+                          <span className={'truncate text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
                           {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={14} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
-                          {!p.isOfficialRafeeq && p.authorIsPro && <span className="shrink-0 whitespace-nowrap rounded-full bg-nile px-1.5 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
+                          {!p.isOfficialRafeeq && p.authorIsPro && <span className={`shrink-0 whitespace-nowrap rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
                           {p.authorCustomTag?.label && (
-                            <span className="shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
+                            <span className={`shrink-0 whitespace-nowrap rounded-full font-extrabold ${badgeCls}`} style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
                               {p.authorCustomTag.label}
                             </span>
                           )}
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
                           {p.authorUsername && <span dir="ltr" className="font-semibold">@{p.authorUsername}</span>}
-                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
+                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label}</span>}
                           <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
                           {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900"><Pin size={9} />مثبت</span>}
                           {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-[9px] font-bold text-slate-700"><Lock size={9} />مغلق</span>}
@@ -573,13 +573,16 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         </div>
                       </div>
                     </button>
-                    <div className="flex shrink-0 items-center gap-0.5">
+                    <div className="flex shrink-0 flex-col items-end gap-1">
+                      <div className="flex items-center gap-0.5">
                       <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
                       {isOwner && isPro && <button onClick={() => setEditingPost({ id: p.id, title: p.title, body: p.body, tag: p.tag || 'question' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
                       {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
                       <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
+                      </div>
+                      <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold transition hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
                     </div>
                   </div>
                   {isAdminUser && (
@@ -637,7 +640,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {(c.isOfficialRafeeq || c.authorVerified) && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                                 {c.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{c.authorUsername}</span>}
-                                {!c.isOfficialRafeeq && c.authorIsPro && <span className="rounded-full bg-nile px-1.5 py-0.5 text-[8px] font-bold text-brass">PRO</span>}
+                                {!c.isOfficialRafeeq && c.authorIsPro && <span className={`rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
                                 {c.authorCustomTag?.label && (
                                   <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
                                     {c.authorCustomTag.label}
@@ -775,10 +778,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 <div>
                   <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
                     <span className={profileModal.isPro && profileModal.nameColor ? 'rf-glow-name' : ''} style={profileModal.isPro && profileModal.nameColor ? { color: profileModal.nameColor } : undefined}>{profileModal.displayName || 'مستخدم رفيق'}</span>
-                    {profileModal.isPro && <span className="rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
+                    {profileModal.isPro && <span className={`rounded bg-nile text-brass ${badgeCls}`}>PRO</span>}
                   </h3>
                   {profileModal.username && <p className="text-[11px] text-slate-400" dir="ltr">@{profileModal.username}</p>}
-                  {(() => { const tr = getTierForPoints(profileModal.points || 0); return <span className={`mt-1 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profileModal.points || 0} نقطة</span> })()}
+                  {(() => { const tr = getTierForPoints(profileModal.points || 0); return <span className={`mt-1 inline-block rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label} · {formatPoints(profileModal.points || 0)}</span> })()}
                 </div>
               </div>
               <button onClick={() => setProfileModal(null)} aria-label="إغلاق"><X size={17} /></button>

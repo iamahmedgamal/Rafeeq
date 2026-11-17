@@ -207,3 +207,10 @@ export function referralCodeForUid(uid = '') {
   }
   return 'RFQ' + (h >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6)
 }
+
+export function formatPoints(n = 0) {
+  const v = Math.max(0, Number(n) || 0)
+  if (v < 1000) return String(Math.round(v))
+  const k = Math.floor(v / 100) / 10
+  return (Number.isInteger(k) ? String(k) : k.toFixed(1).replace(/\.0$/, '')) + 'k'
+}
