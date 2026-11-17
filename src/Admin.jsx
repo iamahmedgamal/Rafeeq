@@ -17,7 +17,7 @@ import AdminCommunity from './AdminCommunity'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
-import {AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
+import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap} from 'lucide-react'
 
@@ -237,6 +237,7 @@ export default function Admin(){
   const pendingPays=(d.payReqs||[]).filter(x=>x.status==='pending').length
   const totalEgp=approvedPays.filter(x=>x.currency==='EGP').reduce((s,x)=>s+(Number(x.amount)||0),0)
   const totalUsd=approvedPays.filter(x=>x.currency==='USD').reduce((s,x)=>s+(Number(x.amount)||0),0)
+  const openUser360=(uid)=>{if(!uid)return;const u=(d.users||[]).find(x=>x.uid===uid)||{uid};const cp=(d.cProfs||[]).find(c=>c.uid===uid);setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}
   const dbNeedle=dbQ.trim().toLowerCase()
   const mergedUsersMap={}
   ;(d.users||[]).forEach(u=>{if(u?.uid)mergedUsersMap[u.uid]=u})
