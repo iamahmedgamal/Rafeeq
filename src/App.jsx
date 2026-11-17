@@ -40,7 +40,7 @@ import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,MUEZZINS,getNotifPrefs,previewAdhanSound,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder,getPrayerIntervalProgress} from './utils/worshipHelpers'
-import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,suggestUsername} from './utils/communityProfile'
+import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import {FAMILY_VACCINES} from './data/family'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
@@ -562,7 +562,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
           </div>
           {cMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{cMsg}</p>}
-          {(()=>{const myRefCode=cStats.referralCode||(user?.uid?referralCodeForUid(user.uid):'');return myRefCode&&<div className="rounded-2xl border border-brand/20 bg-white p-3 dark:bg-night-2 space-y-2">
+          {(()=>{const myRefCode=cStats.referralCode||(auth.currentUser?.uid?referralCodeForUid(auth.currentUser.uid):'');return myRefCode&&<div className="rounded-2xl border border-brand/20 bg-white p-3 dark:bg-night-2 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-nile dark:text-mint">🎁 كود الدعوة الخاص بك</span>
               <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{myRefCode}</span>

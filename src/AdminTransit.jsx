@@ -25,8 +25,6 @@ export default function AdminTransit() {
       const p = await getDocs(query(collection(db, 'transitReports'), orderBy('ts', 'desc'), limit(40)))
       setReports(p.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
-  }
-
     try {
       const td = await getDocs(query(collection(db, 'transitData'), limit(100)))
       setRemoteItems(td.docs.map(d => ({ id: d.id, ...d.data() })))
