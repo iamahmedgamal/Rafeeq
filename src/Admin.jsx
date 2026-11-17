@@ -428,19 +428,27 @@ export default function Admin(){
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-softgray bg-white px-4 py-2.5 text-xs shadow-sm dark:border-night-line dark:bg-night-2">
+            <div className="space-y-2 rounded-2xl border border-softgray bg-white px-4 py-3 text-xs shadow-sm dark:border-night-line dark:bg-night-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+                  <span className="text-nile dark:text-mint">ملخص التشغيل</span>
+                  <span className="rounded-lg bg-paper px-2 py-0.5 font-bold text-slate-500 dark:bg-night">v1.6.9 · Build 173</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button type="button" onClick={()=>setTab('website')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الويب سايت</button>
+                  <button type="button" onClick={()=>setTab('audio')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الأذان والنغمات</button>
+                  <button type="button" onClick={()=>setTab('tickets')} className="rounded-xl bg-nile/10 px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-mint">التذاكر</button>
+                  <button type="button" onClick={exportFullDashboardJson} className="rounded-xl bg-paper px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تصدير JSON</button>
+                </div>
+              </div>
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
-                <span className="text-nile dark:text-mint">📊 ملخص اليوم:</span>
                 <span className="rounded-lg bg-paper px-2 py-0.5 text-nile dark:bg-night dark:text-slate-200">{d.st.usersTotal||d.users.length||0} مستخدم</span>
                 <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">{proUsersCount} Pro</span>
                 <span className="rounded-lg bg-rose-50 px-2 py-0.5 text-rose-700 dark:bg-rose-950/40 dark:text-rose-200">{pendingPays} دفع معلّق</span>
-                <span className="rounded-lg bg-emerald/15 px-2 py-0.5 text-brand dark:text-mint">{openCount} تذكرة</span>
+                <span className="rounded-lg bg-emerald/15 px-2 py-0.5 text-brand dark:text-mint">{openCount} تذكرة مفتوحة</span>
+                <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-night dark:text-slate-300">{d.onlineCount??0} متصل</span>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                <button type="button" onClick={()=>setTab('website')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">إعدادات الويب سايت</button>
-                <button type="button" onClick={()=>setTab('audio')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الأذان والنغمات</button>
-                <button type="button" onClick={exportFullDashboardJson} className="rounded-xl bg-paper px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تصدير تقرير JSON</button>
-              </div>
+              <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">اختصارات: الموقع التسويقي · الأصوات · الدعم · تصدير تقرير كامل للمراجعة.</p>
             </div>
             <div className={card+' space-y-2'}>
               <div className="flex flex-wrap items-center justify-between gap-2">

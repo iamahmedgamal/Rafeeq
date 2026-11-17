@@ -1,14 +1,16 @@
 {
   "name": "رفيق — معاك في كل خطوة",
   "short_name": "رفيق",
-  "description": "خدماتك الحكومية وحياتك اليومية في مكان واحد.",
+  "description": "تطبيق مصري مستقل للخدمات الحكومية، المواصلات، الأسرة، المصحف أوفلاين، ومواقيت الصلاة.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#F7F8F4",
   "theme_color": "#123F46",
+  "categories": ["lifestyle", "utilities", "productivity"],
   "icons": [
     {
       "src": "/icon-192.png",

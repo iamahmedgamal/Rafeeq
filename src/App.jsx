@@ -103,6 +103,11 @@ function Landing({theme="light",setTheme=()=>{}}){
     </div>
 
     {cfg.landingNotice?.trim()&&<div className="mb-3 rounded-2xl border border-brand/30 bg-brand/10 px-4 py-2.5 text-center text-xs font-bold text-nile dark:text-mint">{cfg.landingNotice}</div>}
+    <div className="mb-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-4 py-2.5 text-center text-[11px] font-semibold leading-5 text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
+      {isEn
+        ? 'Independent, unofficial app — not affiliated with any government body. Always verify with official sources.'
+        : 'رفيق مبادرة مستقلة وغير رسمية — لا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.'}
+    </div>
 
     <section className="rf-hero">
       <div className="rf-hero-copy space-y-3 text-center md:text-start">

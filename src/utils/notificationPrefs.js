@@ -6,20 +6,20 @@ export const MUEZZINS=[
 ]
 
 export const PRAYER_VOICES={
-  Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v4'},
-  Dhuhr:{label:'الظهر',url:'/audio/prayer_dhuhr.mp3',raw:'prayer_dhuhr.mp3',channelId:'rafeeq_prayer_voice_dhuhr_v4'},
-  Asr:{label:'العصر',url:'/audio/prayer_asr.mp3',raw:'prayer_asr.mp3',channelId:'rafeeq_prayer_voice_asr_v4'},
-  Maghrib:{label:'المغرب',url:'/audio/prayer_maghrib.mp3',raw:'prayer_maghrib.mp3',channelId:'rafeeq_prayer_voice_maghrib_v4'},
-  Isha:{label:'العشاء',url:'/audio/prayer_isha.mp3',raw:'prayer_isha.mp3',channelId:'rafeeq_prayer_voice_isha_v4'}
+  Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v5'},
+  Dhuhr:{label:'الظهر',url:'/audio/prayer_dhuhr.mp3',raw:'prayer_dhuhr.mp3',channelId:'rafeeq_prayer_voice_dhuhr_v5'},
+  Asr:{label:'العصر',url:'/audio/prayer_asr.mp3',raw:'prayer_asr.mp3',channelId:'rafeeq_prayer_voice_asr_v5'},
+  Maghrib:{label:'المغرب',url:'/audio/prayer_maghrib.mp3',raw:'prayer_maghrib.mp3',channelId:'rafeeq_prayer_voice_maghrib_v5'},
+  Isha:{label:'العشاء',url:'/audio/prayer_isha.mp3',raw:'prayer_isha.mp3',channelId:'rafeeq_prayer_voice_isha_v5'}
 }
 
 export const APP_TONES=[
-  {id:'tone1',label:'نغمة 1',url:'/audio/rafeeq_tone_1.mp3',raw:'rafeeq_tone_1.mp3',channelId:'rafeeq_family_tone_1_v5'},
-  {id:'tone2',label:'نغمة 2',url:'/audio/rafeeq_tone_2.mp3',raw:'rafeeq_tone_2.mp3',channelId:'rafeeq_family_tone_2_v5'},
-  {id:'tone3',label:'نغمة 3',url:'/audio/rafeeq_tone_3.mp3',raw:'rafeeq_tone_3.mp3',channelId:'rafeeq_family_tone_3_v5'},
-  {id:'tone4',label:'نغمة 4',url:'/audio/rafeeq_tone_4.mp3',raw:'rafeeq_tone_4.mp3',channelId:'rafeeq_family_tone_4_v5'},
-  {id:'tone5',label:'نغمة 5',url:'/audio/rafeeq_tone_5.mp3',raw:'rafeeq_tone_5.mp3',channelId:'rafeeq_family_tone_5_v5'},
-  {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_v1'}
+  {id:'tone1',label:'نغمة رفيق (رسالة)',url:'/audio/rafeeq_tone_1.mp3',raw:'rafeeq_tone_1.mp3',channelId:'rafeeq_family_tone_1_v6'},
+  {id:'tone2',label:'نغمة خفيفة',url:'/audio/rafeeq_tone_2.mp3',raw:'rafeeq_tone_2.mp3',channelId:'rafeeq_family_tone_2_v6'},
+  {id:'tone3',label:'نغمة تنبيه',url:'/audio/rafeeq_tone_3.mp3',raw:'rafeeq_tone_3.mp3',channelId:'rafeeq_family_tone_3_v6'},
+  {id:'tone4',label:'نغمة ناعمة',url:'/audio/rafeeq_tone_4.mp3',raw:'rafeeq_tone_4.mp3',channelId:'rafeeq_family_tone_4_v6'},
+  {id:'tone5',label:'نغمة ودّية',url:'/audio/rafeeq_tone_5.mp3',raw:'rafeeq_tone_5.mp3',channelId:'rafeeq_family_tone_5_v6'},
+  {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_default_v2'}
 ]
 
 export function getRemoteAudioConfig(){
@@ -42,9 +42,16 @@ export function syncRemoteAudioConfig(cfg){
 
 // Android plays a channel's sound, so each selectable sound gets its own channel.
 export function adhanChannelFor(muezzinId,style='voice',prayerKey='Fajr'){
-  if(style==='silent')return {id:'rafeeq_adhan_silent_v2',sound:undefined}
+  if(style==='silent')return {id:'rafeeq_adhan_silent_v3',sound:undefined}
   const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
   return {id:pv.channelId,sound:pv.raw}
+}
+
+/** Channel for general/family app notifications; respects default system tone. */
+export function appToneChannelFor(toneId='tone1'){
+  const t=APP_TONES.find(x=>x.id===toneId)||APP_TONES.find(x=>x.id==='default')||APP_TONES[0]
+  if(!t||t.id==='default'||!t.raw)return {id:'rafeeq_family_default_v2',sound:undefined}
+  return {id:t.channelId,sound:t.raw}
 }
 
 export const ADHAN_STYLES=[
@@ -142,9 +149,16 @@ async function getLN(){
 
 async function ensureAdhanChannel(ln){
   try{
-    await ln.createChannel({id:'rafeeq_adhan_silent_v2',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:true}).catch(()=>{})
+    await ln.createChannel({id:'rafeeq_adhan_silent_v3',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:true}).catch(()=>{})
     for(const [,pv] of Object.entries(PRAYER_VOICES)){
       await ln.createChannel({id:pv.channelId,name:`تنبيه صلاة ${pv.label}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:pv.raw,vibration:true}).catch(()=>{})
+    }
+    for(const t of APP_TONES){
+      if(!t.raw){
+        await ln.createChannel({id:t.channelId,name:'إشعارات رفيق (افتراضي)',description:'يستخدم نغمة النظام الافتراضية',importance:4,visibility:1,vibration:true}).catch(()=>{})
+      }else{
+        await ln.createChannel({id:t.channelId,name:`نغمة رفيق — ${t.label}`,description:'نغمة إشعارات التطبيق والعائلة',importance:4,visibility:1,sound:t.raw,vibration:true}).catch(()=>{})
+      }
     }
   }catch{}
 }
@@ -202,7 +216,7 @@ export async function scheduleWorshipNotifications(timings){
       const m=String(timings[k]||'').match(/(\d{1,2}):(\d{2})/)
       if(!m)continue
       const useSound=mode==='adhan'&&prefs.adhanStyle!=='silent'
-      const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k):{id:'rafeeq_adhan_silent_v2',sound:undefined}
+      const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k):{id:'rafeeq_adhan_silent_v3',sound:undefined}
       notifs.push({
         id,
         channelId:ch.id,
@@ -215,7 +229,7 @@ export async function scheduleWorshipNotifications(timings){
     if(prefs.fasting){
       notifs.push({
         id:9106,
-        channelId:'rafeeq_adhan_silent_v2',
+        channelId:'rafeeq_adhan_silent_v3',
         title:'تذكير الصيام والمأثورات',
         body:'افتح قسم صلاتك لمراجعة أذكار الصباح وصيام الأيام الفاضلة.',
         schedule:{on:{hour:20,minute:30},repeats:true}
@@ -241,15 +255,17 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
   try{
     const perm=await ln.requestPermissions()
     if(perm?.display!=='granted')return false
-    await ln.createChannel({
-      id:'rafeeq_family_v1',
-      name:'تذكيرات الأسرة والأدوية',
-      description:'تنبيهات جرعات الأدوية وتطعيمات الأطفال ومستندات الخزنة',
-      importance:5,
-      visibility:1,
-      vibration:true
-    }).catch(()=>{})
-    const fNotif={id:Number(idNum)||Math.floor(2000+Math.random()*7000),channelId:'rafeeq_family_v1',title,body,schedule:{at:new Date(atDate),allowWhileIdle:true}}
+    await ensureAdhanChannel(ln)
+    const prefs=getNotifPrefs()
+    const ch=appToneChannelFor(prefs.appTone||'default')
+    const fNotif={
+      id:Number(idNum)||Math.floor(2000+Math.random()*7000),
+      channelId:ch.id,
+      title,
+      body,
+      schedule:{at:new Date(atDate),allowWhileIdle:true},
+      sound:ch.sound
+    }
     try{await ln.schedule({notifications:[fNotif]})}catch{await ln.schedule({notifications:[{...fNotif,schedule:{at:new Date(atDate)}}]})}
     return true
   }catch{return false}

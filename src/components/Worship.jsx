@@ -30,6 +30,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const [bookmarks, setBookmarks] = useState(() => ls.get('rafeeq_mushaf_bookmarks') || [])
   const [readingOpen, setReadingOpen] = useState(false)
   const [readerControls, setReaderControls] = useState(false)
+  const [readerNight, setReaderNight] = useState(() => ls.get('rafeeq_mushaf_night') === '1')
   const [page, setPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
   const [pageMeta, setPageMeta] = useState(null)
   const [topSurah, setTopSurah] = useState(0)
@@ -314,21 +315,27 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   }
 
   if (readingOpen) {
+    const night = readerNight
     const readerEl = (
-      <div className="fixed inset-0 z-[9999] flex flex-col bg-[#FFFDF7] text-[#1A1A1A]" dir="rtl">
-        {readerControls && <div className="fixed inset-x-0 top-0 z-10 grid grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-amber-200/70 bg-white/95 px-3 py-2 text-xs font-bold backdrop-blur">
-          <button onClick={() => setReadingOpen(false)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 text-slate-700">
+      <div className={'fixed inset-0 z-[9999] flex flex-col ' + (night ? 'bg-[#0E1A1C] text-[#E8F0EE]' : 'bg-[#FFFDF7] text-[#1A1A1A]')} dir="rtl">
+        {readerControls && <div className={'fixed inset-x-0 top-0 z-10 grid grid-cols-[auto_1fr_auto] items-center gap-2 border-b px-3 py-2 text-xs font-bold backdrop-blur ' + (night ? 'border-white/10 bg-[#0E1A1C]/95' : 'border-amber-200/70 bg-white/95')}>
+          <button onClick={() => setReadingOpen(false)} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
             <ArrowRight size={15} />رجوع
           </button>
           <div className="text-center">
-            <span className="block text-sm font-extrabold text-nile">{curSurahName}</span>
-            <span className="mt-0.5 block text-[10px] font-medium text-slate-500">الجزء {curJuz} · صفحة {page}</span>
+            <span className={'block text-sm font-extrabold ' + (night ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
+            <span className={'mt-0.5 block text-[10px] font-medium ' + (night ? 'text-white/60' : 'text-slate-500')}>الجزء {curJuz} · صفحة {page}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <button onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1.5 ' + (isBookmarked ? 'border-brass-deep bg-brass-deep/15 text-brass-deep' : 'border-amber-200 bg-white text-slate-500')}>
+            <button
+              onClick={() => { const n = !readerNight; setReaderNight(n); ls.set('rafeeq_mushaf_night', n ? '1' : '0') }}
+              aria-label="وضع ليلي للقراءة"
+              className={'rounded-lg border px-2 py-1.5 text-[10px] font-bold ' + (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-600')}
+            >{night ? 'نهاري' : 'ليلي'}</button>
+            <button onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1.5 ' + (isBookmarked ? 'border-brass-deep bg-brass-deep/15 text-brass-deep' : (night ? 'border-white/20 bg-white/10 text-white/70' : 'border-amber-200 bg-white text-slate-500'))}>
               <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
             </button>
-            <span className="rounded-lg border border-amber-200 bg-white px-2.5 py-1.5 tabular-nums">{page} / 604</span>
+            <span className={'rounded-lg border px-2.5 py-1.5 tabular-nums ' + (night ? 'border-white/20 bg-white/10' : 'border-amber-200 bg-white')}>{page} / 604</span>
           </div>
         </div>}
 
@@ -341,30 +348,30 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             if (dx > 50) setPage(p => Math.min(604, p + 1))
             else if (dx < -50) setPage(p => Math.max(1, p - 1))
           }}
-          onClick={() => setReaderControls(v => !v)} className="flex h-full w-full max-w-full flex-1 items-center justify-center overflow-hidden bg-[#FFFDF7] px-2 py-1 select-none touch-pan-y"
+          onClick={() => setReaderControls(v => !v)} className={'flex h-full w-full max-w-full flex-1 items-center justify-center overflow-hidden px-2 py-1 select-none touch-pan-y ' + (night ? 'bg-[#0E1A1C]' : 'bg-[#FFFDF7]')}
         >
           {loadingPage ? (
             <p className="text-sm text-slate-500">جاري تحميل الصفحة...</p>
           ) : !svgFailed && blobUrl ? (
-            <img src={blobUrl} onError={() => setSvgFailed(true)} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className="max-h-full max-w-full h-full w-full object-contain" />
+            <img src={blobUrl} onError={() => setSvgFailed(true)} alt={`صفحة ${page} من مصحف المدينة`} draggable={false} className={'max-h-full max-w-full h-full w-full object-contain ' + (night ? 'brightness-90 contrast-125 invert-[0.92] hue-rotate-180' : '')} />
           ) : pageMeta?.ayahs?.length ? (
-            <div className="mx-auto max-w-xl rounded-2xl border-4 border-double border-brass-deep/60 bg-[#FFFDF7] p-5 text-right leading-10 shadow-sm" style={{ fontFamily: "'Amiri', serif" }}>
-              <div className="mb-3 flex items-center justify-between rounded-xl border border-brass-deep/40 bg-[#FBF6E9] px-3 py-1.5 text-xs font-bold text-nile">
+            <div className={'mx-auto max-w-xl rounded-2xl border-4 border-double p-5 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : 'border-brass-deep/60 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
+              <div className={'mb-3 flex items-center justify-between rounded-xl border px-3 py-1.5 text-xs font-bold ' + (night ? 'border-mint/20 bg-white/5 text-mint' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>
                 <span>{curSurahName}</span>
                 <span>الجزء {curJuz}</span>
               </div>
-              <p className="text-lg text-[#1A1A1A]">
+              <p className={'text-lg ' + (night ? 'text-[#E8F0EE]' : 'text-[#1A1A1A]')}>
                 {pageMeta.ayahs.map((a, i) => (
-                  <span key={i}>{a.t} <span className="mx-1 inline-flex h-5 w-5 items-center justify-center rounded-full border border-brass-deep/50 text-[10px] font-bold text-brand">{a.n}</span> </span>
+                  <span key={i}>{a.t} <span className={'mx-1 inline-flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-bold ' + (night ? 'border-mint/40 text-mint' : 'border-brass-deep/50 text-brand')}>{a.n}</span> </span>
                 ))}
               </p>
-              <div className="mt-3 text-center"><span className="rounded-full border border-brass-deep/40 bg-[#FBF6E9] px-4 py-0.5 text-xs font-bold text-nile">{page}</span></div>
+              <div className="mt-3 text-center"><span className={'rounded-full border px-4 py-0.5 text-xs font-bold ' + (night ? 'border-mint/30 bg-white/5 text-mint' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>{page}</span></div>
             </div>
           ) : (
-            <div className="max-w-sm rounded-2xl border border-amber-200 bg-white/80 p-5 text-center">
-              <BookOpen size={25} className="mx-auto text-brass-deep" />
-              <p className="mt-2 text-sm font-bold text-nile">تعذر تحميل الصفحة بدون إنترنت</p>
-              <p className="mt-1 text-xs leading-6 text-slate-500">تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
+            <div className={'max-w-sm rounded-2xl border p-5 text-center ' + (night ? 'border-white/15 bg-white/5' : 'border-amber-200 bg-white/80')}>
+              <BookOpen size={25} className={'mx-auto ' + (night ? 'text-mint' : 'text-brass-deep')} />
+              <p className={'mt-2 text-sm font-bold ' + (night ? 'text-mint' : 'text-nile')}>تعذر تحميل الصفحة بدون إنترنت</p>
+              <p className={'mt-1 text-xs leading-6 ' + (night ? 'text-white/60' : 'text-slate-500')}>تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
               <button onClick={() => { setSvgFailed(false); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
             </div>
           )}
@@ -422,12 +429,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               <div>
                 <p className="text-xs text-slate-500">استكمال القراءة</p>
                 <p className="text-sm font-bold">{lastSurah?.name || 'الفاتحة'} · صفحة {lastPage}</p>
+                <p className="mt-0.5 text-[11px] text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
-                <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-4 py-2 text-xs font-bold text-white">متابعة القراءة</button>
+                <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>
               </div>
             </div>
+            <p className="mt-2 text-[10px] leading-5 text-slate-400">المصدر: مصحف المدينة المنورة (رسم عثماني) — للعرض الشخصي داخل التطبيق.</p>
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
                 {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
