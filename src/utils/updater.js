@@ -1,5 +1,5 @@
-export const APP_VERSION = '1.4.2'
-export const APP_BUILD = 142
+export const APP_VERSION = '1.4.5'
+export const APP_BUILD = 145
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
@@ -34,4 +34,28 @@ export async function applyOtaOrStoreUpdate(updateInfo, fallbackStoreUrl = '') {
     return { mode: 'external', ok: true }
   }
   return { mode: 'none', ok: false }
+}
+
+export async function downloadAndInstallApk(apkUrl, onProgress) {
+  if (!apkUrl) return false
+  try {
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null
+    const installer = cap?.Plugins?.ApkInstaller
+    if (cap?.isNativePlatform?.() && installer?.downloadAndInstall) {
+      let listener = null
+      if (typeof onProgress === 'function' && installer.addListener) {
+        listener = await installer.addListener('apkProgress', ev => {
+          if (typeof ev?.progress === 'number') onProgress(ev.progress)
+        }).catch(() => null)
+      }
+      try {
+        await installer.downloadAndInstall({ url: apkUrl })
+        return true
+      } finally {
+        listener?.remove?.()
+      }
+    }
+  } catch {}
+  try { window.open(apkUrl, '_blank', 'noopener') } catch {}
+  return false
 }

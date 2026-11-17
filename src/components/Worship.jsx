@@ -1,3 +1,4 @@
+import { getCurrentCoords } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight,  Radio, Sparkles, CheckCircle2, Circle } from 'lucide-react'
@@ -12,7 +13,7 @@ import {
   juzForPage,
   surahForPage
 } from '../utils/mushafCache'
-import { formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer } from '../utils/worshipHelpers'
+import { formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer, getPrayerIntervalProgress } from '../utils/worshipHelpers'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
@@ -22,7 +23,7 @@ const ls = {
 }
 
 export default function Worship({ remoteCfg = {}, initialSub = '' }) {
-  const [sub, setSub] = useState(initialSub || 'quran')
+  const [sub, setSub] = useState(initialSub || 'prayers')
   useEffect(() => { if (initialSub) setSub(initialSub) }, [initialSub])
   const [lastPage, setLastPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
   const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
@@ -189,28 +190,38 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     }
   }
 
+  const [geoLabel, setGeoLabel] = useState(() => ls.get('rafeeq_prayer_geo_label') || '')
   useEffect(() => {
     if (sub !== 'prayers') return
+    let cancelled = false
     setLoadingPrayers(true)
     ls.set('rafeeq_prayer_city', city)
-    fetch(`${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`)
-      .then(r => r.json())
-      .then(j => {
-        if (j?.code === 200 && j?.data?.timings) {
-          const t = j.data.timings
-          const payload = {
-            date: j.data.date?.readable || '',
-            hijri: j.data.date?.hijri?.date || '',
-            timings: { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha }
-          }
-          setPrayers(payload)
-          ls.set('rafeeq_prayer_times', payload)
-          scheduleWorshipNotifications(payload.timings).catch(() => {})
+    const applyRes = (j, label = '') => {
+      if (cancelled) return
+      if (j?.code === 200 && j?.data?.timings) {
+        const t = j.data.timings
+        const payload = {
+          date: j.data.date?.readable || '',
+          hijri: j.data.date?.hijri?.date || '',
+          timings: { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha }
         }
-      })
-      .catch(() => {})
-      .finally(() => setLoadingPrayers(false))
+        setPrayers(payload)
+        if (label) { setGeoLabel(label); ls.set('rafeeq_prayer_geo_label', label) }
+        ls.set('rafeeq_prayer_times', payload)
+        scheduleWorshipNotifications(payload.timings).catch(() => {})
+      }
+    }
+    getCurrentCoords().then(res => {
+      const url = (res?.ok && res.lat && res.lng)
+        ? `https://api.aladhan.com/v1/timings?latitude=${res.lat}&longitude=${res.lng}&method=5`
+        : `${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`
+      return fetch(url).then(r => r.json()).then(j => applyRes(j, res?.ok ? (res.label || 'موقعك الحالي (GPS)') : ''))
+    }).catch(() => {
+      return fetch(`${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`).then(r => r.json()).then(j => applyRes(j))
+    }).catch(() => {}).finally(() => { if (!cancelled) setLoadingPrayers(false) })
+    return () => { cancelled = true }
   }, [sub, city])
+
 
   // Qibla sensor & geolocation when in prayers tab
 
@@ -280,6 +291,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   })
   const fasting = getFastingReminder(prayers?.hijri, now)
   const nextPrayer = getNextPrayer(prayers?.timings, now)
+  const prayerProg = getPrayerIntervalProgress(prayers?.timings, now)
+  const fastingInfo = getFastingReminder(now, prayers?.hijri)
 
   const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
   const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
@@ -358,6 +371,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
           )}
         </div>
 
+        {!readerControls && (
+          <div className="pointer-events-none fixed inset-x-0 bottom-2 z-10 flex justify-center">
+            <span className="rounded-full bg-white/85 px-3 py-0.5 text-[10px] font-bold text-slate-600 shadow-sm backdrop-blur">
+              {curSurahName} · صفحة {page} / 604
+            </span>
+          </div>
+        )}
         {readerControls && <div className="fixed inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 border-t border-amber-200/70 bg-white/95 px-3 py-2 text-xs backdrop-blur">
           <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 font-bold shadow-sm disabled:opacity-40">
             <ChevronRight size={14} />السابقة
@@ -387,7 +407,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     <div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
         <div className="grid grid-cols-5 gap-1">
-          {[['quran', 'المصحف'], ['prayers', 'المواقيت'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'الإذاعة']].map(([k, l]) => (
+          {[['prayers', 'المواقيت'], ['quran', 'المصحف'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'الإذاعة']].map(([k, l]) => (
             <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rf-press rounded-2xl px-1.5 py-2 text-[11px] font-bold transition-all text-center truncate ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'bg-[#F6F7F4] text-slate-700 dark:bg-night dark:text-slate-200')}>
               {l}
             </button>
@@ -464,6 +484,28 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               {bookmarks.map(p => (
                 <button key={p} onClick={() => openPageFullScreen(p)} className="rounded-lg bg-gold/15 px-2.5 py-1 text-xs font-bold text-gold">صفحة {p}</button>
               ))}
+            </div>
+          )}
+
+          {(prayerProg || fastingInfo) && (
+            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
+              {geoLabel && <p className="text-[10px] font-bold text-emerald-700 dark:text-mint">📍 المواقيت حسب موقعك: {geoLabel}</p>}
+              {prayerProg && (
+                <div>
+                  <div className="flex items-center justify-between text-xs font-extrabold">
+                    <span>من {prayerProg.prevLabel} إلى {prayerProg.nextLabel}</span>
+                    <span className="tabular-nums" style={{ color: prayerProg.urgencyColor }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د ({prayerProg.pct}%)</span>
+                  </div>
+                  <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.urgencyColor }} />
+                  </div>
+                </div>
+              )}
+              {fastingInfo && (
+                <div className="rounded-2xl bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                  🌙 {fastingInfo.title}: {fastingInfo.body}
+                </div>
+              )}
             </div>
           )}
 
@@ -621,7 +663,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
                 <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-night" aria-label="تصفير"><RotateCcw size={14} /></button>
               </div>
             </div>
-            <button onClick={bumpTasbeeh} className="grid h-28 w-28 place-items-center rounded-full border-4 border-mint bg-brand text-white shadow-md transition-transform active:scale-95">
+            <button onClick={bumpTasbeeh} className="mt-8 mb-4 grid h-44 w-44 place-items-center rounded-full border-4 border-mint bg-brand text-white shadow-lg transition-transform active:scale-95">
               <div>
                 <span className="block text-2xl font-extrabold tabular-nums">{tasbeeh}</span>
                 <span className="text-[11px] font-bold text-mint">اضغط للتسبيح</span>

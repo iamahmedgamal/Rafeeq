@@ -109,6 +109,7 @@ async function ensureAdhanChannel(ln){
       sound:'adhan.mp3',
       vibration:true
     })
+    await ln.createChannel({id:'rafeeq_adhan_silent_v2',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت أذان',importance:5,visibility:1,vibration:true}).catch(()=>{})
     for(const m of MUEZZINS){
       const ch=adhanChannelFor(m.id)
       await ln.createChannel({id:ch.id,name:`مواقيت الصلاة — ${m.label}`,description:'تنبيهات مواقيت الصلاة في رفيق',importance:5,visibility:1,sound:ch.sound,vibration:true})
@@ -159,7 +160,7 @@ export async function scheduleWorshipNotifications(timings){
     await ensureAdhanChannel(ln)
     const prefs=getNotifPrefs()
     const ids=[9101,9102,9103,9104,9105,9106]
-    await ln.cancel({ids:ids.map(id=>({id}))}).catch(()=>{})
+    await ln.cancel({notifications:ids.map(id=>({id}))}).catch(()=>{})
 
     const map=[['Fajr','الفجر',9101],['Dhuhr','الظهر',9102],['Asr','العصر',9103],['Maghrib','المغرب',9104],['Isha','العشاء',9105]]
     const notifs=[]
@@ -171,7 +172,7 @@ export async function scheduleWorshipNotifications(timings){
       const useAdhan=mode==='adhan'&&prefs.adhanStyle!=='silent'
       notifs.push({
         id,
-        channelId:useAdhan?adhanChannelFor(prefs.muezzin).id:undefined,
+        channelId:useAdhan?adhanChannelFor(prefs.muezzin).id:'rafeeq_adhan_silent_v2',
         title:`حان الآن موعد صلاة ${label}`,
         body:useAdhan?(prefs.adhanStyle==='takbir'?'الله أكبر — أول الأذان':'حي على الصلاة — اضغط لفتح المواقيت والأذكار'):'تذكير هادئ بموعد الصلاة',
         schedule:{on:{hour:Number(m[1]),minute:Number(m[2])},repeats:true,allowWhileIdle:true},
@@ -186,7 +187,7 @@ export async function scheduleWorshipNotifications(timings){
         schedule:{on:{hour:20,minute:30},repeats:true,allowWhileIdle:true}
       })
     }
-    if(notifs.length)await ln.schedule({notifications:notifs})
+    if(notifs.length){try{await ln.schedule({notifications:notifs})}catch{await ln.schedule({notifications:notifs.map(n=>({...n,schedule:{on:n.schedule.on,repeats:true}}))})}}
     return true
   }catch{return false}
 }
@@ -209,4 +210,14 @@ export async function scheduleFamilyReminderNotification(idNum, title, body, atD
     try{await ln.schedule({notifications:[fNotif]})}catch{await ln.schedule({notifications:[{...fNotif,schedule:{at:new Date(atDate)}}]})}
     return true
   } catch { return false }
+}
+
+export async function autoScheduleStartupReminders() {
+  try {
+    const raw = localStorage.getItem('rafeeq_prayer_times')
+    if (!raw) return false
+    const parsed = JSON.parse(raw)
+    if (parsed?.timings) return await scheduleWorshipNotifications(parsed.timings)
+  } catch {}
+  return false
 }

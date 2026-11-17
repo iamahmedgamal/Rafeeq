@@ -1,3 +1,5 @@
+import AiAssistant from './components/AiAssistant'
+import { autoScheduleStartupReminders } from './utils/notificationPrefs'
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
@@ -26,7 +28,7 @@ import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs} from './utils/inboxFilter'
-import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate} from './utils/updater'
+import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk} from './utils/updater'
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
@@ -37,7 +39,7 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,MUEZZINS,getNotifPrefs,previewAdhanSound,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview} from './utils/notificationPrefs'
-import {getNextPrayer,getFastingReminder} from './utils/worshipHelpers'
+import {getNextPrayer,getFastingReminder,getPrayerIntervalProgress} from './utils/worshipHelpers'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,suggestUsername} from './utils/communityProfile'
 import {FAMILY_VACCINES} from './data/family'
 import AvatarSvg from './components/AvatarSvg'
@@ -467,8 +469,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   </div>
 }
 
-function Emergency({lang='ar'}){
-  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{EMERGENCY.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
+function Emergency({lang='ar',extra=[]}){
+  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[...EMERGENCY,...(Array.isArray(extra)?extra:[])].map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
 }
 
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{}}){
@@ -554,7 +556,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
               <p className="mb-1 text-[11px] font-bold">إطار الصورة الرمزية:</p>
               <div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame).map(f=>{const lk=f.proOnly&&!profIsPro;return <button type="button" key={f.id} disabled={lk} onClick={()=>setCFrame(f.id)} className={'rounded-xl px-2.5 py-1 text-[10px] font-bold bg-white dark:bg-night-2 '+(cFrame===f.id?'ring-2 ring-brand text-brand':'text-slate-600 dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div>
             </div>
-            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">{AVATARS.filter(a=>!a.vipOnly||a.id===cAv).map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'ring-2 ring-brand scale-105':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'ring-2 ring-brand scale-105':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
             <button type="submit" disabled={cBusy} className="rf-grad-btn w-full rounded-xl py-2 text-xs font-bold">{cBusy?'جاري الحفظ...':'حفظ ملف المجتمع'}</button>
           </form>}
         </div></>
@@ -863,6 +865,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
 
   const pt=ls.getJson('rafeeq_prayer_times',null)
   const np=pt?.timings?getNextPrayer(pt.timings):null
+  const pProg=pt?.timings?getPrayerIntervalProgress(pt.timings):null
   const fr=pt?.hijri?getFastingReminder(pt.hijri):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
@@ -971,6 +974,7 @@ function SuperApp({theme,setTheme}){
   const [notice,setNotice]=useState('')
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
   const [appUpdate,setAppUpdate]=useState(null)
+  const [updPct,setUpdPct]=useState(null)
   const [rateOpen,setRateOpen]=useState(false)
   const [pushBanner,setPushBanner]=useState(null)
   const [pushPrompt,setPushPrompt]=useState(false)
@@ -993,7 +997,7 @@ function SuperApp({theme,setTheme}){
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
         const d=sn.exists()?sn.data():null
         if(!d?.username||d.username.length<3){
-          setUnameVal(suggestUsername(u.displayName,u.email,u.uid))
+          setUnameVal(suggestUsername(u.displayName,u.email,u.uid,Number(remoteCfg?.minUsernameLen)||5))
           setNeedUname(u)
         }else setNeedUname(null)
       }).catch(()=>{})
@@ -1001,7 +1005,7 @@ function SuperApp({theme,setTheme}){
   }),[])
 
   useEffect(()=>{log(tab)},[tab])
-  useEffect(()=>{if(isNative())checkForAppUpdate().then(u=>u&&setAppUpdate(u))},[])
+  useEffect(()=>{if(isNative()){autoScheduleStartupReminders().catch(()=>{});checkForAppUpdate().then(u=>u&&setAppUpdate(u))}},[])
   useEffect(()=>{
     const ping=async()=>{try{const u=await ensureAuth();await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
     ping();const iv=setInterval(ping,60000)
@@ -1084,7 +1088,7 @@ function SuperApp({theme,setTheme}){
   }
 
   const lbl=(k,fb)=>(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
-  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]]
+  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]]
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
   const seenToastIdsRef=useRef(null)
@@ -1174,7 +1178,7 @@ function SuperApp({theme,setTheme}){
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>
     </div>}
 
-    {appUpdate&&<div className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-brand/40 bg-mint/40 p-3 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint"><span>يتوفر تحديث جديد ({appUpdate.version})</span><button onClick={()=>applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)} className="rounded-xl bg-brand px-3 py-1.5 text-white">تحديث الآن</button></div>}
+    {appUpdate&&<div className="mb-4 space-y-1.5 rounded-2xl border border-brand/40 bg-mint/40 p-3 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint"><div className="flex items-center justify-between gap-2"><span>يتوفر تحديث جديد ({appUpdate.version})</span><button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="rounded-xl bg-brand px-3 py-1.5 text-white disabled:opacity-60">{updPct!==null?`جاري التحميل ${updPct}%`:'تحديث الآن'}</button></div>{updPct!==null&&<div className="h-1.5 w-full overflow-hidden rounded-full bg-white/60"><div className="h-full bg-brand transition-all" style={{width:updPct+'%'}}/></div>}</div>}
     {notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
 
     {pushPrompt&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
@@ -1197,7 +1201,7 @@ function SuperApp({theme,setTheme}){
     {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
-      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);if(clean.length<3){setUnameErr(lang==='en'?'At least 3 English letters, numbers, or _ without spaces.':'لازم 3 حروف إنجليزي أو أرقام على الأقل بدون مسافات.');return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){setNeedUname(null)}else setUnameErr(j.error||(lang==='en'?'Username unavailable or taken, try another.':'الاسم مستخدم أو غير متاح، جرب غيره'))}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
           <button type="button" onClick={dismissNeedUname} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-night"><X size={16}/></button>
@@ -1244,24 +1248,25 @@ function SuperApp({theme,setTheme}){
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg}/>}
       {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='vault'&&<Vault/>}
+      {tab==='vault'&&<Vault remoteCfg={remoteCfg}/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}} lang={lang}/>}
       
       {tab==='abroad'&&<Abroad lang={lang}/>}
       {tab==='goals'&&<Goals/>}
-      {tab==='emergency'&&<Emergency lang={lang}/>}
+      {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><h2 className="font-bold text-sm">الإشعارات وآخر الأخبار</h2></div><Inbox msgs={inbox}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
       {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang}/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
 
+    <AiAssistant remoteCfg={remoteCfg} lang={lang}/>
     <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur dark:border-night-line dark:bg-night-2/95" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
-          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex flex-1 flex-col items-center gap-1 pb-2 pt-2.5 text-[11px] '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
-            <span className={'absolute top-0 h-[3px] w-8 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
-            <I size={21} strokeWidth={active?2.3:1.8}/>{l}
+          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex flex-1 flex-col items-center gap-1 pb-2 pt-2.5 text-[10px] whitespace-nowrap '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
+            <span className={'absolute top-0 h-[3px] w-7 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
+            <I size={19} strokeWidth={active?2.3:1.8}/>{l}
           </button>
         })}
       </div>

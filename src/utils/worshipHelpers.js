@@ -72,3 +72,32 @@ export function getMonthPrayerCalendar(log={},year,month){
   }
   return{startWeekday:first.getDay(),cells}
 }
+
+export function getPrayerIntervalProgress(timings, now = new Date()) {
+  if (!timings) return null
+  const cur = now.getHours() * 60 + now.getMinutes()
+  const mins = PRAYER_LIST.map(([k, label]) => ({ k, label, m: parseMins(timings[k]) })).filter(x => x.m !== null)
+  if (!mins.length) return null
+  let nextIdx = mins.findIndex(x => x.m > cur)
+  let prev, next, elapsed, total
+  if (nextIdx === -1) {
+    prev = mins[mins.length - 1]
+    next = mins[0]
+    elapsed = cur - prev.m
+    total = (1440 - prev.m) + next.m
+  } else if (nextIdx === 0) {
+    prev = mins[mins.length - 1]
+    next = mins[0]
+    elapsed = (1440 - prev.m) + cur
+    total = (1440 - prev.m) + next.m
+  } else {
+    prev = mins[nextIdx - 1]
+    next = mins[nextIdx]
+    elapsed = cur - prev.m
+    total = next.m - prev.m
+  }
+  const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((elapsed / total) * 100))) : 0
+  const minsLeft = Math.max(0, total - elapsed)
+  const urgencyColor = pct >= 85 ? '#DC2626' : pct >= 65 ? '#EA580C' : pct >= 40 ? '#F59E0B' : '#10B981'
+  return { prevLabel: prev.label, nextLabel: next.label, nextKey: next.k, nextTime: timings[next.k], minsLeft, pct, urgencyColor }
+}

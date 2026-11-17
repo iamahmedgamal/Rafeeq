@@ -438,7 +438,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   {profile.customTag.label}
                 </span>
               )}
-              {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profile?.points || 0} ن</span> })()}
+              {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label} · {profile?.points || 0} ن</span> })()}
             </div>
           </div>
         </button>
@@ -501,8 +501,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                       {l.isPro && <span className="mr-1 rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
                     </p>
                     <div className="mt-0.5 flex flex-wrap gap-1">
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>
-                      {(l.badges || []).slice(0, 2).map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
+                      <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>
+                      {(l.badges || []).slice(0, 2).map(b => BADGE_DEFS[b] && <span key={b} className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
                     </div>
                   </div>
                 </div>
@@ -558,7 +558,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                               {p.authorCustomTag.label}
                             </span>
                           )}
-                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
+                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
                         </div>
                         <span className="text-[10px] text-slate-400">{p.createdAt ? new Date(p.createdAt).toLocaleString('ar-EG') : ''}</span>
                       </div>
@@ -566,7 +566,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
                       {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900"><Pin size={10} />مثبت</span>}
                       {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700"><Lock size={10} />مغلق</span>}
-                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
+                      <span className={`whitespace-nowrap whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
                       <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
@@ -686,6 +686,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                     <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: rc.id, targetUid: rc.uid })} className="text-slate-400"><Flag size={11} /></button>
                                   </div>
                                 </div>
+                                {rc.replyToUsername && <p className="text-[9px] font-bold text-brand dark:text-mint">↩ رداً على @{rc.replyToUsername}</p>}
                                 <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.body, openUserByUsername)}</p>
                                 <div className="flex items-center gap-2">
                                   <button onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-paper dark:bg-night-2')}>
@@ -726,7 +727,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   placeholder={`رد على ${replyTarget.username}...`}
                                   className="flex-1 rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-[11px] dark:border-night-line dark:bg-night"
                                 />
-                                <button onClick={() => submitComment(p.id, c.id, c.authorUsername || '')} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-[11px] font-bold">رد</button>
+                                <button onClick={() => submitComment(p.id, c.id, replyTarget?.username || c.authorUsername || '')} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-[11px] font-bold">رد</button>
                               </div>
                             </div>
                           )}

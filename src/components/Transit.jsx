@@ -1,8 +1,10 @@
+import { collection, getDocs } from 'firebase/firestore'
+import { db } from '../firebase'
 import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords } from '../utils/location'
-import {useState} from 'react'
+import { useEffect, useState } from 'react'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp,Bus,X} from 'lucide-react'
-import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES} from '../data/transit'
+import {METRO_STATIONS,solveMetroRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS} from '../data/transit'
 import TransitMap from './TransitMap'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
@@ -39,13 +41,23 @@ function ticketTier(count){
   return{name:'تذكرة ذهبية',cls:'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-200'}
 }
 
-export default function Transit({onOpenCommunity,remoteCfg}){
+export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [sub,setSub]=useState('metro')
   const [fromSt,setFromSt]=useState('عدلي منصور')
   const [toSt,setToSt]=useState('السادات')
   const [incLine4,setIncLine4]=useState(false)
   const [nearest,setNearest]=useState(null)
   const [trainQ,setTrainQ]=useState('')
+  const [trainPeriod,setTrainPeriod]=useState('all')
+  const [remoteTransit,setRemoteTransit]=useState([])
+  useEffect(()=>{getDocs(collection(db,'transitData')).then(s=>{if(!s.empty)setRemoteTransit(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{})},[])
+  const [showCalc,setShowCalc]=useState(false)
+  const [showSubs,setShowSubs]=useState(false)
+  const [showTimeline,setShowTimeline]=useState(false)
+  const [tlLine,setTlLine]=useState('line1')
+  const [paxReg,setPaxReg]=useState(1)
+  const [paxSen,setPaxSen]=useState(0)
+  const [paxDis,setPaxDis]=useState(0)
   const [brtQ,setBrtQ]=useState('')
   const [busQ,setBusQ]=useState('')
   const [showAllSteps,setShowAllSteps]=useState(false)
@@ -72,9 +84,22 @@ export default function Transit({onOpenCommunity,remoteCfg}){
     setSaved(next);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(next))}catch{}
   }
 
-  const filteredTrains=TRAINS.filter(t=>{
+  const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')]
+  const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
+  const allTrains=[...TRAINS,...remoteTransit.filter(x=>x.type==='train')]
+  const filteredTrains=allTrains.filter(t=>{
     const q=trainQ.trim().toLowerCase()
-    return !q||t.no.includes(q)||t.type.toLowerCase().includes(q)||t.line.toLowerCase().includes(q)||t.stops.some(s=>s.toLowerCase().includes(q))
+    const matchQ=!q||String(t.no||'').includes(q)||String(t.type||'').toLowerCase().includes(q)||String(t.line||'').toLowerCase().includes(q)||(Array.isArray(t.stops)&&t.stops.some(s=>String(s).toLowerCase().includes(q)))
+    if(!matchQ)return false
+    if(trainPeriod==='all')return true
+    const m=String(t.dep||'').match(/(\d{1,2})/)
+    const h=m?Number(m[1]):12
+    const isPm=String(t.dep||'').includes('م')
+    const h24=isPm&&h<12?h+12:(!isPm&&h===12?0:h)
+    if(trainPeriod==='dawn')return h24<6
+    if(trainPeriod==='morning')return h24>=6&&h24<12
+    if(trainPeriod==='afternoon')return h24>=12&&h24<18
+    return h24>=18
   })
 
   const filteredBrt=BRT_ROUTE.stations.filter(s=>!brtQ.trim()||s.includes(brtQ.trim()))
@@ -82,21 +107,20 @@ export default function Transit({onOpenCommunity,remoteCfg}){
 
   return <div className="space-y-4">
     {/* Mode switcher first: one scrollable row instead of a 2-column grid with an orphan button */}
-    <div className="rf-seg -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="نوع المواصلة">
-      {[['metro','المترو',Navigation],['brt','الترددي',Bus],['lrt','LRT والمونوريل',Train],['trains','القطارات',Search],['community','مواقف وميكروباص',MapPin]].map(([k,l,I])=>
-        <button key={k} role="tab" aria-selected={sub===k} onClick={()=>{haptic(8);setSub(k)}} className={'inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors '+(sub===k?'bg-nile text-white dark:bg-brand':'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
-          <I size={15}/>{l}
+    <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="نوع المواصلة">
+      {[['metro', trEn('المترو', lang), Navigation], ['community', trEn('المواقف', lang), MapPin], ['buses', trEn('النقل العام', lang), Bus], ['brt', trEn('الترددي BRT', lang), Bus], ['lrt', trEn('المونوريل/LRT', lang), Train], ['trains', trEn('القطارات', lang), Search]].map(([k, l, Icon]) =>
+        <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k) }} className={'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-2xl px-2 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
+          <Icon size={13} className="shrink-0" /><span>{l}</span>
         </button>
       )}
     </div>
-
     <div className="space-y-2 px-1">
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">89 محطة مترو، 30 محطة ترددي، والـ LRT والمونوريل</p>
       <div className="flex flex-wrap gap-2">
         <button onClick={()=>{
           haptic(10)
           const pool = sub==='community'
-            ? MICROBUS_HUBS.map(h=>({name:h.hub,lat:h.lat,lng:h.lng}))
+            ? allHubs.map(h=>({name:h.hub,lat:h.lat,lng:h.lng}))
             : sub==='trains'
               ? TRAIN_STATIONS
               : sub==='lrt'
@@ -104,7 +128,7 @@ export default function Transit({onOpenCommunity,remoteCfg}){
                 : METRO_STATIONS.filter(s=>incLine4||remoteCfg?.metroLine4Enabled||!s.lines?.every(l=>l==='line4'))
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة ليا'}</button>
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-nile dark:border-night-line dark:text-slate-200">اسأل في غرفة المواصلات</button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
       </div>
     </div>
 
@@ -117,6 +141,59 @@ export default function Transit({onOpenCommunity,remoteCfg}){
     <TransitMap mode={sub} incLine4={incLine4||!!remoteCfg?.metroLine4Enabled} />
 
     {sub==='metro'&&<div className="space-y-4">
+      <div className="grid grid-cols-3 gap-2">
+        <button type="button" onClick={() => setShowCalc(v => !v)} className={'rounded-2xl border p-2.5 text-center text-[11px] font-extrabold whitespace-nowrap ' + (showCalc ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🧮 احسب تكلفة مشوارك</button>
+        <button type="button" onClick={() => setShowSubs(v => !v)} className={'rounded-2xl border p-2.5 text-center text-[11px] font-extrabold whitespace-nowrap ' + (showSubs ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🎫 باقات المترو</button>
+        <button type="button" onClick={() => setShowTimeline(v => !v)} className={'rounded-2xl border p-2.5 text-center text-[11px] font-extrabold whitespace-nowrap ' + (showTimeline ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🚇 مسار الخطوط</button>
+      </div>
+      {showCalc && route && (
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
+          <p className="font-extrabold text-nile dark:text-mint">حاسبة تكلفة التذاكر ({fromSt} ← {toSt})</p>
+          <div className="grid grid-cols-3 gap-2">
+            {[['الجمهور', paxReg, setPaxReg, route.fare], ['كبار السن', paxSen, setPaxSen, Math.max(4, Math.round(route.fare * 0.5))], ['أصحاب الهمم', paxDis, setPaxDis, 5]].map(([lbl, val, fn, unit]) => (
+              <div key={lbl} className="rounded-2xl bg-paper p-2 text-center dark:bg-night space-y-1">
+                <p className="font-bold text-[10px]">{lbl} ({unit} ج)</p>
+                <div className="flex items-center justify-center gap-2">
+                  <button type="button" onClick={() => fn(Math.max(0, val - 1))} className="h-6 w-6 rounded-full bg-white font-bold shadow-sm dark:bg-night-2">-</button>
+                  <span className="font-extrabold tabular-nums">{val}</span>
+                  <button type="button" onClick={() => fn(val + 1)} className="h-6 w-6 rounded-full bg-brand font-bold text-white">+</button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="rounded-xl bg-emerald-50 px-3 py-2 text-center font-extrabold text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">
+            الإجمالي: {(paxReg * route.fare) + (paxSen * Math.max(4, Math.round(route.fare * 0.5))) + (paxDis * 5)} جنيه
+          </p>
+        </div>
+      )}
+      {showSubs && (
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
+          <p className="font-extrabold text-nile dark:text-mint">اشتراكات المترو وقطار العاصمة الرسمية</p>
+          {METRO_SUBSCRIPTIONS.map(g => (
+            <div key={g.group} className="rounded-2xl bg-paper p-2.5 dark:bg-night space-y-1">
+              <p className="font-extrabold text-[11px] text-brand">{g.group}</p>
+              {g.items.map(it => <div key={it.label} className="flex justify-between text-[11px]"><span>{it.label}</span><span className="font-bold">{it.price}</span></div>)}
+            </div>
+          ))}
+        </div>
+      )}
+      {showTimeline && (
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
+          <div className="flex gap-1.5">
+            {[['line1','الخط الأول','#2563EB'],['line2','الخط الثاني','#DC2626'],['line3','الخط الثالث','#0D9488']].map(([lid,llbl,col]) => (
+              <button key={lid} type="button" onClick={() => setTlLine(lid)} className={'flex-1 whitespace-nowrap rounded-xl py-1.5 font-extrabold text-[11px] ' + (tlLine === lid ? 'text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')} style={tlLine === lid ? { backgroundColor: col } : undefined}>{llbl}</button>
+            ))}
+          </div>
+          <div className="max-h-56 overflow-y-auto space-y-1.5 pr-2 border-r-2" style={{ borderColor: tlLine === 'line1' ? '#2563EB' : tlLine === 'line2' ? '#DC2626' : '#0D9488' }}>
+            {METRO_STATIONS.filter(s => s.lines.includes(tlLine)).map(s => (
+              <div key={s.name} className="flex items-center justify-between text-[11px]">
+                <span className="font-bold">● {s.name}</span>
+                {s.lines.length > 1 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">محطة تبادلية</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
           <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('from')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
@@ -264,7 +341,7 @@ export default function Transit({onOpenCommunity,remoteCfg}){
           <input value={busQ} onChange={e=>setBusQ(e.target.value)} placeholder="ابحث برقم الأتوبيس أو المنطقة..." className="w-full sm:w-56 rounded-xl border border-line bg-paper px-3 py-1.5 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {PUBLIC_BUSES.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).map(b=>(
+          {allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).map(b=>(
             <div key={b.no} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-lg bg-nile px-2 py-0.5 text-[11px] font-extrabold text-brass" dir="ltr">{b.no}</span>
@@ -278,6 +355,11 @@ export default function Transit({onOpenCommunity,remoteCfg}){
       <CommunityTransit/>
     </div>}
     {sub==='trains'&&<div className="space-y-3">
+      <div className="flex flex-wrap gap-1.5">
+        {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
+          <button key={pk} type="button" onClick={()=>setTrainPeriod(pk)} className={'whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold '+(trainPeriod===pk?'bg-brand text-white':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{pl}</button>
+        ))}
+      </div>
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex flex-wrap justify-between items-center gap-2">
           <button onClick={()=>findNearest(TRAIN_STATIONS,setNearest)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><Compass size={14}/>أقرب محطة قطار</button>

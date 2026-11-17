@@ -1,9 +1,33 @@
-import { useState } from 'react'
-import { Map, ZoomIn, ZoomOut } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Map, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
 
 export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
   const [open, setOpen] = useState(false)
+  const [full, setFull] = useState(false)
   const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const dragRef = useRef(null)
+  const pinchRef = useRef(null)
+  const onTouchStart = (e) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX
+      const dy = e.touches[0].clientY - e.touches[1].clientY
+      pinchRef.current = { dist: Math.hypot(dx, dy), zoom }
+    } else if (e.touches.length === 1) {
+      dragRef.current = { x: e.touches[0].clientX - pan.x, y: e.touches[0].clientY - pan.y }
+    }
+  }
+  const onTouchMove = (e) => {
+    if (e.touches.length === 2 && pinchRef.current) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX
+      const dy = e.touches[0].clientY - e.touches[1].clientY
+      const next = Math.max(1, Math.min(3.5, pinchRef.current.zoom * (Math.hypot(dx, dy) / Math.max(1, pinchRef.current.dist))))
+      setZoom(Number(next.toFixed(2)))
+    } else if (e.touches.length === 1 && dragRef.current && zoom > 1) {
+      setPan({ x: e.touches[0].clientX - dragRef.current.x, y: e.touches[0].clientY - dragRef.current.y })
+    }
+  }
+  const onTouchEnd = () => { dragRef.current = null; pinchRef.current = null }
 
   const title =
     mode === 'metro' ? 'خريطة شبكة مترو القاهرة' :
@@ -21,21 +45,23 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
         >
           <Map size={16} className="shrink-0 text-brand" />
           <span>{title}</span>
-          <span className="mr-auto rounded-full bg-paper px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-night">
-            {open ? 'إخفاء الخريطة ▲' : 'عرض الخريطة ▼'}
+          <span className="mr-auto shrink-0 whitespace-nowrap rounded-full bg-paper px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-night">
+            {open ? 'إخفاء ▲' : 'عرض الخريطة ▼'}
           </span>
         </button>
         {open && (
           <div className="flex items-center gap-1">
             <button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.25).toFixed(2))))} aria-label="تصغير" className="rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomOut size={13} /></button>
-            <button type="button" onClick={() => setZoom(z => Math.min(2, Number((z + 0.25).toFixed(2))))} aria-label="تكبير" className="rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomIn size={13} /></button>
+            <button type="button" onClick={() => setZoom(z => Math.min(3, Number((z + 0.3).toFixed(2))))} aria-label="تكبير" className="rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomIn size={13} /></button>
+            <button type="button" onClick={() => { setFull(true); setZoom(1.2); setPan({ x: 0, y: 0 }) }} aria-label="ملء الشاشة" className="rounded-lg bg-brand/15 p-1.5 text-brand"><Maximize2 size={13} /></button>
           </div>
         )}
       </div>
 
       {open && (
-        <div className="mt-3 overflow-auto rounded-2xl border border-line bg-paper p-2 dark:border-night-line dark:bg-night">
-          <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }} className="transition-transform">
+        <div onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} className={(full ? "fixed inset-0 z-[9998] flex flex-col justify-center bg-white p-3" : "mt-3 overflow-auto rounded-2xl border border-line bg-[#F8FAFC] p-2 text-slate-900")}>
+          {full && <div className="fixed inset-x-0 top-0 z-10 flex items-center justify-between border-b bg-white/95 px-4 py-3 text-xs font-extrabold text-nile"><button type="button" onClick={() => { setFull(false); setZoom(1); setPan({ x: 0, y: 0 }) }} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5"><X size={14} />إغلاق</button><span>{title} (حرّك وزوّم بصباعك)</span><div className="flex gap-1"><button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.3).toFixed(2))))} className="rounded-lg bg-slate-100 p-1.5"><ZoomOut size={14} /></button><button type="button" onClick={() => setZoom(z => Math.min(3.5, Number((z + 0.3).toFixed(2))))} className="rounded-lg bg-slate-100 p-1.5"><ZoomIn size={14} /></button></div></div>}
+          <div style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: 'center center' }} className="transition-transform duration-75">
             {mode === 'metro' && (
               <svg viewBox="0 0 360 240" className="w-full h-auto text-[9px] font-bold">
                 {/* Line 1: Helwan - New El Marg (Blue) */}

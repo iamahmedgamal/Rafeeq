@@ -12,6 +12,9 @@ export const POST_TAGS = [
 ]
 
 export const APP_THEMES = [
+  { id: 'emerald_calm', label: 'زمردي هادئ', preview: '#0F766E', proOnly: false },
+  { id: 'nile_mist', label: 'نيلي سماوي', preview: '#1D4ED8', proOnly: false },
+  { id: 'warm_night', label: 'ليلي دافئ', preview: '#B45309', proOnly: true },
   { id: 'classic', label: 'رفيق الكلاسيكي', preview: 'linear-gradient(135deg, #123F46, #168B78)', proOnly: false },
   { id: 'royal_gold', label: 'ذهبي ملكي', preview: 'linear-gradient(135deg, #123F46, #B45309, #F4B942)', proOnly: true },
   { id: 'emerald_night', label: 'زمردي مشرق', preview: 'linear-gradient(135deg, #064E3B, #10B981)', proOnly: false },
@@ -147,12 +150,13 @@ export function computeEarnedBadges(stats = {}) {
   return out
 }
 
-export function suggestUsername(displayName = '', email = '', uid = '') {
+export function suggestUsername(displayName = '', email = '', uid = '', minLen = 5, withSuffix = false) {
   const baseFromName = normalizeUsername(displayName)
   const baseFromEmail = normalizeUsername(String(email || '').split('@')[0])
-  let base = (baseFromName.length >= 3 ? baseFromName : baseFromEmail).slice(0, 14)
+  let base = (baseFromName.length >= 3 ? baseFromName : baseFromEmail).slice(0, 16)
   if (base.length < 3) base = 'rafeeq'
-  const suffix = String(uid || '').replace(/[^a-zA-Z0-9]/g, '').slice(-3).toLowerCase() || String(Math.floor(100 + Math.random() * 900))
+  if (!withSuffix && base.length >= minLen) return base
+  const suffix = String(uid || '').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toLowerCase() || String(Math.floor(100 + Math.random() * 900))
   return `${base}_${suffix}`.slice(0, 20)
 }
 

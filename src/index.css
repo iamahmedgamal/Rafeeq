@@ -258,3 +258,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-tabbar button:focus-visible { outline-offset: -4px; }
 .rf-seg { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rf-seg::-webkit-scrollbar { display: none; }
+
+/* v1.4.4 Eye-friendly themes + glowing community CTA */
+[data-theme="emerald_calm"] { --c-brand: #0F766E; --c-brand-deep: #0D5C56; --c-nile: #0B4F4A; --c-mint: #99F6E4; --c-paper: #F4FBF9; }
+[data-theme="nile_mist"] { --c-brand: #1D4ED8; --c-brand-deep: #1E40AF; --c-nile: #1E3A8A; --c-mint: #BFDBFE; --c-paper: #F4F7FF; }
+[data-theme="warm_night"] { --c-brand: #B45309; --c-brand-deep: #92400E; --c-nile: #78350F; --c-mint: #FDE68A; --c-paper: #FFFBF2; }
+@keyframes rfGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35), 0 4px 14px rgba(18, 63, 70, 0.14); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0), 0 6px 20px rgba(16, 185, 129, 0.28); }
+}
+.rf-glow-comm {
+  animation: rfGlowPulse 2.4s ease-in-out infinite;
+  background: linear-gradient(135deg, var(--c-brand, #167D71), var(--c-nile, #123F46));
+  color: #fff;
+}

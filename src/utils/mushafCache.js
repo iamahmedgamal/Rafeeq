@@ -45,6 +45,17 @@ export const firstSurahInSvg = text => {
   return n >= 1 && n <= 114 ? n : 0
 }
 
+export function cropMushafSvg(svgText) {
+  if (typeof svgText !== 'string' || !svgText.includes('viewBox')) return svgText
+  return svgText.replace(/viewBox="([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)"/, (_, x, y, w, h) => {
+    const nx = Number(x), ny = Number(y), nw = Number(w), nh = Number(h)
+    if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw <= 0 || nh <= 0) return _
+    const dx = nw * 0.105
+    const dy = nh * 0.08
+    return `viewBox="${(nx + dx).toFixed(1)} ${(ny + dy).toFixed(1)} ${(nw - dx * 2).toFixed(1)} ${(nh - dy * 2).toFixed(1)}"`
+  })
+}
+
 export function isValidMushafSvg(text) {
   if (typeof text !== 'string') return false
   const trimmed = text.trim()
@@ -57,7 +68,9 @@ export async function getCachedMushafBlobUrl(page) {
     const cache = await caches.open(MUSHAF_CACHE_NAME)
     const res = await cache.match(mushafSvgUrl(page))
     if (!res || !res.ok) return null
-    const blob = await res.blob()
+    const rawTxt = await res.text()
+    const cropped = cropMushafSvg(rawTxt)
+    const blob = new Blob([cropped], { type: "image/svg+xml" })
     if (blob.size < MIN_SVG_BYTES) {
       await cache.delete(mushafSvgUrl(page))
       return null
@@ -111,7 +124,7 @@ export async function fetchAndCacheMushafPage(page, signal) {
     }
   }
   if (!text) throw lastErr || new Error('تعذر تحميل الصفحة')
-  const blob = new Blob([text], { type: 'image/svg+xml' })
+  const blob = new Blob([cropMushafSvg(text)], { type: 'image/svg+xml' })
   let cachedStored = false
   let quotaExceeded = false
   if (typeof caches !== 'undefined') {

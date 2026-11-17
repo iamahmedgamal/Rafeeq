@@ -1,3 +1,4 @@
+import { syncGroup } from '../utils/reminders'
 import {useEffect,useState} from 'react'
 import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
@@ -77,7 +78,7 @@ function printAllPdf(doc){
   w.document.write(html);w.document.close()
 }
 
-export default function Vault(){
+export default function Vault({remoteCfg={}}){
   const {isPro}=useSubscription()
   const [meta,setMeta]=useState(()=>readJSON(VAULT_META_KEY,null))
   const [legacyHash,setLegacyHash]=useState(()=>{try{return localStorage.getItem(LEGACY_PIN_KEY)||''}catch{return ''}})
@@ -264,6 +265,25 @@ export default function Vault(){
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>فتح ببصمة الجهاز</button>}
     {err&&<p className="text-xs text-red-600">{err}</p>}
   </div>
+
+  useEffect(()=>{
+    if(!docs.length)return
+    const daysArr=Array.isArray(remoteCfg?.vaultAlertDays)&&remoteCfg.vaultAlertDays.length?remoteCfg.vaultAlertDays:[30,15,1,0]
+    const items=[]
+    const now=Date.now()
+    docs.forEach(d=>{
+      if(!d.expiry)return
+      const exp=new Date(d.expiry+'T09:00:00')
+      if(isNaN(exp.getTime()))return
+      daysArr.forEach(off=>{
+        const at=new Date(exp.getTime()-Number(off)*86400000)
+        if(at.getTime()<=now+2000)return
+        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${d.expiry})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${d.expiry})`
+        items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg})
+      })
+    })
+    if(items.length)syncGroup('vault',items).catch(()=>{})
+  },[docs,remoteCfg?.vaultAlertDays])
 
   const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 
