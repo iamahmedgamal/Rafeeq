@@ -32,12 +32,12 @@ jobs:
       - name: Create Android project
         if: github.event_name != 'pull_request'
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
+          sudo apt-get update && sudo apt-get install -y imagemagick ffmpeg
           IMG_CMD=$(command -v convert || command -v magick)
           npx cap add android
           echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' "$M"
           R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
@@ -48,10 +48,84 @@ jobs:
           done
           mkdir -p $R/raw
           # every selectable prayer sound is shipped (Android plays the sound of the chosen channel)
-          for f in public/audio/adhan_*.mp3; do cp "$f" "$R/raw/$(basename "$f")"; done
+          for f in public/audio/adhan_*.mp3; do
+            base=$(basename "$f" .mp3)
+            cp "$f" "$R/raw/${base}.mp3"
+            ffmpeg -y -i "$f" -t 11 -af "afade=t=out:st=9:d=2" "$R/raw/${base}_takbir.mp3" >/dev/null 2>&1 || cp "$f" "$R/raw/${base}_takbir.mp3"
+          done
           if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
           # Firebase config (needed for Google sign-in on Android)
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
+          mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
+          cat > $R/xml/file_paths.xml << 'EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<paths><external-files-path name="apk_downloads" path="Download/" /><cache-path name="apk_cache" path="." /></paths>
+EOF
+          python3 -c "
+p='android/app/src/main/AndroidManifest.xml'
+s=open(p).read()
+prov='<provider android:name="androidx.core.content.FileProvider" android:authorities="\${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" /></provider>'
+if 'file_paths' not in s: s=s.replace('</application>', prov+'\n    </application>', 1)
+open(p,'w').write(s)
+"
+          cat > android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java << 'EOF'
+package eg.rafeeq.app;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Environment;
+import androidx.core.content.FileProvider;
+import com.getcapacitor.*;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+@CapacitorPlugin(name = "ApkInstaller")
+public class ApkInstallerPlugin extends Plugin {
+  @PluginMethod
+  public void downloadAndInstall(PluginCall call) {
+    String urlStr = call.getString("url", "");
+    if (urlStr.isEmpty()) { call.reject("Missing url"); return; }
+    new Thread(() -> {
+      try {
+        File dir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (dir != null && !dir.exists()) dir.mkdirs();
+        File outFile = new File(dir, "rafeeq-update.apk");
+        HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
+        conn.setInstanceFollowRedirects(true);
+        conn.connect();
+        int total = conn.getContentLength();
+        try (InputStream in = conn.getInputStream(); FileOutputStream out = new FileOutputStream(outFile)) {
+          byte[] buf = new byte[8192];
+          int n, read = 0, lastPct = -1;
+          while ((n = in.read(buf)) != -1) {
+            out.write(buf, 0, n);
+            read += n;
+            if (total > 0) {
+              int pct = (int) ((read * 100L) / total);
+              if (pct != lastPct) { lastPct = pct; JSObject d = new JSObject(); d.put("progress", pct); notifyListeners("apkProgress", d); }
+            }
+          }
+        }
+        Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", outFile);
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(uri, "application/vnd.android.package-archive");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(intent);
+        call.resolve();
+      } catch (Exception e) { call.reject(e.getMessage()); }
+    }).start();
+  }
+}
+EOF
+          python3 -c "
+import glob
+for p in glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True):
+  s=open(p).read()
+  if 'ApkInstallerPlugin' not in s and 'super.onCreate' in s:
+    s=s.replace('super.onCreate(savedInstanceState);', 'registerPlugin(eg.rafeeq.app.ApkInstallerPlugin.class);\n    super.onCreate(savedInstanceState);', 1)
+    open(p,'w').write(s)
+"
           npx cap sync android
       - name: Use stable debug key (so the SHA-1 for Google sign-in never changes)
         if: github.event_name != 'pull_request'
@@ -88,6 +162,11 @@ jobs:
               -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
               -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
               -Pandroid.injected.signing.key.password="$KEY_PASS"
+            ./gradlew bundleRelease \
+              -Pandroid.injected.signing.store.file="$PWD/app/release.keystore" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASS" || true
           else
             echo "Skipping signed release: ANDROID_KEYSTORE_BASE64 secret not set."
           fi
@@ -97,6 +176,8 @@ jobs:
           name: rafeeq-apk
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/bundle/release/app-release.aab
             android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: ignore
