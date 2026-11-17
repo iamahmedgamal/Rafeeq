@@ -1,3 +1,4 @@
+import { applyCors } from './_cors.js'
 import { requireStaff } from './_auth.js'
 import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
@@ -12,7 +13,49 @@ export const ALLOWED_MOD_STATUSES = new Set(['active', 'hold', 'hidden', 'delete
 export const DEFAULT_RESERVED_USERNAMES = ['rafeeq', 'admin', 'support', 'owner', 'staff', 'mod', 'moderator', 'official']
 
 // Balanced anti-farming points
-export const POINTS = { post: 1, comment: 1, like: 5, dislike: -2, bestAnswer: 20 }
+export const POINTS = { post: 1, comment: 1, like: 5, dislike: 0, bestAnswer: 20, dailyActionCap: 10, dailyLikeCap: 25, minAccountAgeHours: 0 }
+
+export async function loadPointsRules(base, fsHeaders) {
+  try {
+    const r = await fetch(`${base}/settings/app`, { headers: fsHeaders })
+    if (!r.ok) return { ...POINTS }
+    const cfg = fromFsDoc(await r.json())
+    const cpr = cfg?.communityPointsRules && typeof cfg.communityPointsRules === 'object' ? cfg.communityPointsRules : {}
+    return {
+      post: Math.max(0, Math.min(20, Number(cpr.post ?? POINTS.post))),
+      comment: Math.max(0, Math.min(20, Number(cpr.comment ?? POINTS.comment))),
+      like: Math.max(0, Math.min(50, Number(cpr.like ?? POINTS.like))),
+      dislike: 0, // Dislike never deducts points per V1.5.0 policy
+      bestAnswer: Math.max(0, Math.min(100, Number(cpr.bestAnswer ?? POINTS.bestAnswer))),
+      dailyActionCap: Math.max(1, Math.min(100, Number(cpr.dailyActionCap ?? POINTS.dailyActionCap))),
+      dailyLikeCap: Math.max(5, Math.min(200, Number(cpr.dailyLikeCap ?? POINTS.dailyLikeCap))),
+      minAccountAgeHours: Math.max(0, Math.min(720, Number(cpr.minAccountAgeHours ?? POINTS.minAccountAgeHours)))
+    }
+  } catch {
+    return { ...POINTS }
+  }
+}
+
+export async function writePointsLedger(base, fsHeaders, { uid, delta, category = 'interaction', reason = '', refId = '', actor = 'system' }) {
+  if (!uid || !delta) return
+  const nowIso = new Date().toISOString()
+  await fetch(`${base}/pointsLedger`, {
+    method: 'POST',
+    headers: fsHeaders,
+    body: JSON.stringify({
+      fields: toFsDoc({
+        uid,
+        delta: Number(delta),
+        category,
+        reason: String(reason || '').slice(0, 200),
+        refId: String(refId || '').slice(0, 120),
+        actor: String(actor || 'system').slice(0, 120),
+        createdAt: nowIso
+      })
+    })
+  }).catch(() => {})
+}
+
 
 export { computeEarnedBadges }
 
@@ -38,7 +81,7 @@ export function computeNextVoteState(prevVote = 0, requestedVote = 1) {
   const nextVote = prev === req ? 0 : req
   const likeDelta = (nextVote === 1 ? 1 : 0) - (prev === 1 ? 1 : 0)
   const dislikeDelta = (nextVote === -1 ? 1 : 0) - (prev === -1 ? 1 : 0)
-  const authorPointsDelta = likeDelta * POINTS.like + dislikeDelta * POINTS.dislike
+  const authorPointsDelta = likeDelta * POINTS.like + dislikeDelta * 0
   return { prevVote: prev, nextVote, likeDelta, dislikeDelta, authorPointsDelta }
 }
 
@@ -195,9 +238,7 @@ async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, post
 }
 
 export default async function handler(req, res) {
-  res.setHeader?.('Access-Control-Allow-Origin', '*')
-  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
@@ -351,10 +392,10 @@ export default async function handler(req, res) {
     }
 
     function todayIso() { return new Date().toISOString().slice(0, 10) }
-function calcDailyCappedPoints(prof, addPts) {
+function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
   const prevDate = prof.dailyActionDate || ''
   const prevDaily = prevDate === todayIso() ? (Number(prof.dailyActionPoints) || 0) : 0
-  const allowed = Math.max(0, Math.min(addPts, 10 - prevDaily))
+  const allowed = Math.max(0, Math.min(addPts, (rules?.dailyActionCap || 10) - prevDaily))
   return {
     nextPoints: Math.max(0, (Number(prof.points) || 0) + allowed),
     dailyActionDate: todayIso(),
@@ -362,6 +403,7 @@ function calcDailyCappedPoints(prof, addPts) {
   }
 }
 
+    const ptsRules = await loadPointsRules(base, fsHeaders)
     if (action === 'create_post') {
       if (!(await isStaffOrOwner(base, fsHeaders, user)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
       const { room, title, body, tag = 'question', asOfficialRafeeq = false } = req.body || {}
@@ -402,7 +444,7 @@ function calcDailyCappedPoints(prof, addPts) {
 
       const official = asOfficialRafeeq ? await isStaffOrOwner(base, fsHeaders, user) : false
       const postId = `post_${now}_${user.uid.slice(0, 6)}`
-      const capP = calcDailyCappedPoints(curProf, POINTS.post)
+      const capP = calcDailyCappedPoints(curProf, ptsRules.post, ptsRules)
       const nextPoints = capP.nextPoints
       const nextPosts = (Number(curProf.postsCount) || 0) + 1
       const nextBadges = computeEarnedBadges({ ...curProf, isPro, points: nextPoints, postsCount: nextPosts })
@@ -451,6 +493,8 @@ function calcDailyCappedPoints(prof, addPts) {
       })
       if (!r.ok) return res.status(500).json({ error: 'تعذر نشر المشاركة' })
       await notifyMentions(sa, base, fsHeaders, `${cleanTitle} ${cleanBody}`, postFields.authorName, user.uid, postId)
+      const postDelta = nextPoints - (Number(curProf.points) || 0)
+      if (postDelta) await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: postDelta, category: 'interaction', reason: 'نشر مشاركة في المجتمع', refId: postId, actor: user.uid })
       return res.status(200).json({ ok: true, post: postFields, points: nextPoints, badges: nextBadges })
     }
 
@@ -525,7 +569,7 @@ function calcDailyCappedPoints(prof, addPts) {
 
       const official = asOfficialRafeeq ? staffOk : false
       const commentId = `c_${now}_${user.uid.slice(0, 6)}`
-      const capC = calcDailyCappedPoints(curProf, POINTS.comment)
+      const capC = calcDailyCappedPoints(curProf, ptsRules.comment, ptsRules)
       const nextPoints = capC.nextPoints
       const nextComments = (Number(curProf.commentsCount) || 0) + 1
       const nextBadges = computeEarnedBadges({ ...curProf, isPro, points: nextPoints, commentsCount: nextComments })
@@ -585,6 +629,8 @@ function calcDailyCappedPoints(prof, addPts) {
       if (post.uid && post.uid !== user.uid && !mentionedUids.has(post.uid)) {
         await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, `تعليق جديد على مشاركتك من ${cFields.authorName}`, cleanBody, postId, 'community_reply')
       }
+      const cDelta = nextPoints - (Number(curProf.points) || 0)
+      if (cDelta) await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: cDelta, category: 'interaction', reason: 'إضافة تعليق في المجتمع', refId: postId, actor: user.uid })
       return res.status(200).json({ ok: true, comment: cFields, points: nextPoints, badges: nextBadges })
     }
 
@@ -806,7 +852,7 @@ function calcDailyCappedPoints(prof, addPts) {
     }
 
     if (action === 'admin_update_user') {
-      const { targetUid, displayName, username, avatarId, frameId, emoteId, points, manualBadges, customTag, nameColor } = req.body || {}
+      const { targetUid, displayName, username, avatarId, frameId, emoteId, points, manualBadges, customTag, nameColor, pointsReason } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       const pRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
       const cur = pRes.ok ? fromFsDoc(await pRes.json()) : { uid: targetUid, points: 0, badges: [] }
@@ -816,7 +862,10 @@ function calcDailyCappedPoints(prof, addPts) {
       const nextAv = avatarId !== undefined ? String(avatarId).trim().slice(0, 40000) : (cur.avatarId || 'av_1')
       const nextFrame = frameId !== undefined ? String(frameId).trim().slice(0, 40) : (cur.frameId || 'default')
       const nextEmote = emoteId !== undefined ? String(emoteId).trim().slice(0, 40) : (cur.emoteId || 'none')
-      const nextPts = points !== undefined ? Math.max(0, Math.min(1e7, Number(points) || 0)) : (Number(cur.points) || 0)
+      const prevPts = Number(cur.points) || 0
+      const nextPts = points !== undefined ? Math.max(0, Math.min(1e7, Number(points) || 0)) : prevPts
+      const ptsDelta = nextPts - prevPts
+      if (ptsDelta !== 0 && String(pointsReason || '').trim().length < 3) return res.status(400).json({ error: 'يجب ذكر سبب التعديل الإداري للنقاط' })
       const nextManual = Array.isArray(manualBadges) ? manualBadges.map(b => String(b).slice(0, 40)).slice(0, 30) : (cur.manualBadges || [])
       const cleanTag = customTag && typeof customTag === 'object'
         ? { label: String(customTag.label || '').slice(0, 30), bg: /^#[0-9a-fA-F]{6}$/.test(customTag.bg) ? customTag.bg : '#123F46', text: /^#[0-9a-fA-F]{6}$/.test(customTag.text) ? customTag.text : '#FFFFFF' }
@@ -859,6 +908,7 @@ function calcDailyCappedPoints(prof, addPts) {
         authorNameColor: nextColor,
         authorCustomTag: nextTag
       })
+      if (ptsDelta !== 0) await writePointsLedger(base, fsHeaders, { uid: targetUid, delta: ptsDelta, category: 'admin_adjustment', reason: String(pointsReason || '').trim(), refId: targetUid, actor: staff.email || 'admin' })
       return res.status(200).json({ ok: true, profile: { ...cur, ...changes } })
     }
 

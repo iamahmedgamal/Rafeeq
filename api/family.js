@@ -1,3 +1,4 @@
+import { applyCors } from './_cors.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 
 const ROLE_LABELS = {
@@ -62,9 +63,7 @@ async function resolveFamilyProExpiry(base, fsHeaders, memberUids = [], nowMs = 
 }
 
 export default async function handler(req, res) {
-  res.setHeader?.('Access-Control-Allow-Origin', '*')
-  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()

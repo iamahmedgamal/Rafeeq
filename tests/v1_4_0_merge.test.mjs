@@ -102,7 +102,7 @@ test('v1.4.2: apiBase resolves APK /api/ calls to Vercel, needUname includes Ava
   assert.match(i18nC, /EN_SERVICES/);
   assert.match(i18nC, /EN_EMERGENCY/);
   assert.match(i18nC, /pickLang/);
-  assert.match(commApi, /Access-Control-Allow-Origin/);
+  assert.match(commApi, /applyCors/);
 });
 
 test('v1.4.3: Full-screen Mushaf crop, Prayers-first + interval progress, Med doseHistory, Vault expiry reminders, Family Pro sync & In-App APK installer', () => {

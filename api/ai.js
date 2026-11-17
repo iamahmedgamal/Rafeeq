@@ -1,3 +1,5 @@
+import crypto from 'node:crypto'
+import { applyCors } from './_cors.js'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, serverError, toFsDoc, verifyUserToken } from './_firebaseAdmin.js'
 
@@ -9,18 +11,49 @@ const BUILTIN_TIPS = [
   { title: 'تذكير رفيق — صحة الأسرة', body: 'سجّل مواعيد أدوية وتطعيمات أولادك في «بيتك» وتابع الجرعات اليومية عشان مفيش جرعة تفوتك.' }
 ]
 
+export function guestKeyFromReq(req) {
+  const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown').split(',')[0].trim()
+  const ua = String(req?.headers?.['user-agent'] || '').slice(0, 80)
+  return 'guest_' + crypto.createHash('sha256').update(`${ip}|${ua}`).digest('hex').slice(0, 16)
+}
+
+// Pure helper exported for automated privacy tests: only question + verified Rafeeq catalog snippets enter prompt (never Vault/Family).
+export function buildSafeGeminiPrompt(question, safeContext = '') {
+  const cleanQ = String(question || '').trim().slice(0, 400)
+  const cleanCtx = String(safeContext || '').trim().slice(0, 1800)
+  return `أنت «رفيق»، مساعد مصري عملي لتطبيق خدمات المصريين.
+القواعد الصارمة:
+1) اعتمد في الإجابة على بيانات «رفيق» الموثقة المرفقة أدناه فقط.
+2) ممنوع اختراع أو تخمين أي رسوم أو أوراق حكومية أو مواعيد غير مذكورة في البيانات.
+3) لو البيانات المرفقة لا تكفي للإجابة بدقة، قل بوضوح: «المعلومة دي غير متوفرة حالياً في بيانات رفيق الموثقة وتحتاج مراجعة الجهة المختصة».
+4) أجب بالعامية المصرية المهذبة في 3-5 سطور واضحة.
+
+بيانات رفيق الموثقة ذات الصلة:
+${cleanCtx || 'لا توجد بيانات مطابقة مرفقة.'}
+
+سؤال المستخدم:
+${cleanQ}`
+}
+
+async function logAiUsage(base, fsHeaders, entry) {
+  await fetch(`${base}/aiUsageLogs`, {
+    method: 'POST',
+    headers: fsHeaders,
+    body: JSON.stringify({ fields: toFsDoc(entry) })
+  }).catch(() => {})
+}
+
 export default async function handler(req, res) {
-  res.setHeader?.('Access-Control-Allow-Origin', '*')
-  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
 
-  const { action = 'ask', question = '' } = req.body || {}
+  const { action = 'ask', question = '', context = '' } = req.body || {}
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+  const startedAt = Date.now()
 
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
@@ -30,7 +63,7 @@ export default async function handler(req, res) {
     const cfg = cfgRes.ok ? fromFsDoc(await cfgRes.json()) : {}
 
     if (action === 'admin_generate_tips') {
-      const staff = await requireStaff(req, 'settings')
+      const staff = await requireStaff(req, ['ai', 'settings'])
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       let tips = BUILTIN_TIPS
       const apiKey = process.env.GEMINI_API_KEY
@@ -67,7 +100,7 @@ export default async function handler(req, res) {
 
     if (cfg.aiEnabled === false) return res.status(403).json({ error: 'المساعد الذكي متوقف حالياً من الإدارة.' })
     const user = await verifyUserToken(req)
-    const uid = user?.uid || 'guest'
+    const uid = user?.uid || guestKeyFromReq(req)
     const today = new Date().toISOString().slice(0, 10)
 
     let isPro = false
@@ -84,10 +117,12 @@ export default async function handler(req, res) {
     const dailyLimit = isPro ? (Number(cfg.aiDailyProLimit) || 25) : (Number(cfg.aiDailyFreeLimit) || 5)
     const rlId = `ai_${uid}_${today}`
     const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
-    const rlDoc = rlRes.ok ? fromFsDoc(await rlRes.json()) : { count: 0 }
+    const rlRaw = rlRes.ok ? await rlRes.json() : null
+    const rlDoc = rlRaw ? fromFsDoc(rlRaw) : { count: 0 }
     const used = Number(rlDoc.count || 0)
 
     if (used >= dailyLimit) {
+      await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: 'daily_limit', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
       return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'daily_limit' })
     }
 
@@ -96,35 +131,39 @@ export default async function handler(req, res) {
 
     const apiKey = process.env.GEMINI_API_KEY
     if (!apiKey) {
+      await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: 'no_key', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
       return res.status(200).json({ ok: true, fallback: true, remaining: dailyLimit - used, limit: dailyLimit, reason: 'no_key' })
     }
 
+    // Reserve quota atomically with updateTime precondition before calling Gemini
+    const cond = rlRaw?.updateTime ? `?currentDocument.updateTime=${encodeURIComponent(rlRaw.updateTime)}` : '?currentDocument.exists=false'
+    const qRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}${cond}`, {
+      method: 'PATCH',
+      headers: fsHeaders,
+      body: JSON.stringify({ fields: toFsDoc({ uid, date: today, count: used + 1, updatedAt: new Date().toISOString() }) })
+    })
+    if (!qRes.ok) {
+      return res.status(429).json({ error: 'حاول مرة أخرى بعد لحظة' })
+    }
+
+    const promptText = buildSafeGeminiPrompt(cleanQ, context)
     const gr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{
-          parts: [{
-            text: `أنت «رفيق»، مساعد مصري ذكي عملي ومختصر جداً لتطبيق خدمات المصريين (مصالح حكومية، مواصلات، مترو، صحة الأسرة، مدارس، عبادات). أجب بالعامية المصرية المهذبة في 3-5 سطور واضحة ومباشرة على سؤال المستخدم:\n${cleanQ}`
-          }]
-        }]
-      })
+      body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
     })
     if (!gr.ok) {
-      return res.status(200).json({ ok: true, fallback: true, remaining: dailyLimit - used, limit: dailyLimit, reason: 'api_error' })
+      await logAiUsage(base, fsHeaders, { uid, ok: false, fallbackUsed: true, reason: 'api_error', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
+      return res.status(200).json({ ok: true, fallback: true, remaining: Math.max(0, dailyLimit - used - 1), limit: dailyLimit, reason: 'api_error' })
     }
     const gj = await gr.json()
     const answer = gj?.candidates?.[0]?.content?.parts?.[0]?.text?.trim()
     if (!answer) {
-      return res.status(200).json({ ok: true, fallback: true, remaining: dailyLimit - used, limit: dailyLimit })
+      await logAiUsage(base, fsHeaders, { uid, ok: false, fallbackUsed: true, reason: 'empty_answer', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
+      return res.status(200).json({ ok: true, fallback: true, remaining: Math.max(0, dailyLimit - used - 1), limit: dailyLimit })
     }
 
-    await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, {
-      method: 'PATCH',
-      headers: fsHeaders,
-      body: JSON.stringify({ fields: toFsDoc({ uid, date: today, count: used + 1, updatedAt: new Date().toISOString() }) })
-    }).catch(() => {})
-
+    await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: false, reason: 'gemini', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
     return res.status(200).json({ ok: true, answer, remaining: Math.max(0, dailyLimit - used - 1), limit: dailyLimit, source: 'gemini' })
   } catch (e) {
     return serverError(res, e)

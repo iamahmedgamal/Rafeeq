@@ -34,6 +34,19 @@ service cloud.firestore {
 
     match /services/{id} { allow read: if true; allow write: if can('services'); }
     match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+
+    match /intercityData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+    match /pointsLedger/{lid} {
+      allow read: if (authed() && resource.data.uid == request.auth.uid) || can('community') || can('settings');
+      allow write: if false;
+    }
+    match /aiUsageLogs/{lid} {
+      allow read: if can('ai') || can('settings');
+      allow write: if false;
+    }
+    match /aiNotificationBank/{nid} {
+      allow read, write: if can('ai') || can('settings');
+    }
     match /transitData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
     match /serviceVersions/{id} { allow read: if true; allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
@@ -279,8 +292,8 @@ service cloud.firestore {
         && str(request.resource.data.get('method', ''), 60)
         && str(request.resource.data.get('displayName', ''), 80)
         && str(request.resource.data.get('device', ''), 160);
-      allow read: if can('settings') || can('tickets') || (authed() && resource.data.uid == request.auth.uid);
-      allow update: if can('settings') || can('tickets');
+      allow read: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow update: if can('payments') || can('settings');
     }
   }
 }

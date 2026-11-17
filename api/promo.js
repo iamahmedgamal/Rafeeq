@@ -1,3 +1,4 @@
+import { applyCors } from './_cors.js'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken , patchFields } from './_firebaseAdmin.js'
 
@@ -62,9 +63,7 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader?.('Access-Control-Allow-Origin', '*')
-  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
@@ -310,6 +309,49 @@ export default async function handler(req, res) {
       }).catch(() => {})
       await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_extend' }, uid: { stringValue: String(String(uid||'')) }, code: { stringValue: String('') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, expiresAt })
+    }
+
+
+    if (action === 'admin_update_payment') {
+      const staff = await requireStaff(req, ['payments', 'settings'])
+      if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+      const { requestId, status: newStatus, isTest, reason } = req.body || {}
+      if (!isSafeId(requestId)) return res.status(400).json({ error: 'requestId غير صالح' })
+      if (!reason || String(reason).trim().length < 3) return res.status(400).json({ error: 'يجب كتابة سبب التعديل' })
+      const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
+      if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus)) return res.status(400).json({ error: 'حالة دفع غير صالحة' })
+      const curRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, { headers: fsHeaders })
+      if (!curRes.ok) return res.status(404).json({ error: 'الطلب غير موجود' })
+      const cur = fromFsDoc(await curRes.json())
+      const nowIso = new Date().toISOString()
+      const patch = { updatedAt: nowIso, updatedBy: staff.email, lastReason: String(reason).trim().slice(0, 200) }
+      if (newStatus !== undefined) patch.status = newStatus
+      if (isTest !== undefined) patch.isTest = Boolean(isTest)
+      const mask = Object.keys(patch).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&')
+      const uRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}?${mask}`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({ fields: toFsDoc(patch) })
+      })
+      if (!uRes.ok) return res.status(500).json({ error: 'تعذر تحديث الطلب' })
+      await fetch(`${base}/proAuditLogs`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: toFsDoc({
+            action: 'admin_update_payment',
+            requestId,
+            by: staff.email,
+            reason: String(reason).trim().slice(0, 200),
+            prevStatus: cur.status || 'pending',
+            nextStatus: patch.status ?? cur.status ?? 'pending',
+            prevIsTest: Boolean(cur.isTest),
+            nextIsTest: patch.isTest ?? Boolean(cur.isTest),
+            ts: nowIso
+          })
+        })
+      }).catch(() => {})
+      return res.status(200).json({ ok: true, requestId, ...patch })
     }
 
     if (action === 'admin_revoke_sub') {

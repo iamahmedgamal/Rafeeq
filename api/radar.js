@@ -1,3 +1,4 @@
+import { applyCors } from './_cors.js'
 import { requireStaff } from './_auth.js'
 
 export const VERIFIED_SOURCES = [
@@ -161,9 +162,7 @@ export function classifyRadarSource(link = '') {
 const OFF_TOPIC_RE = /(غزة|حرب|قصف|قتلى|شهداء|إسرائيل|نتنياهو|مجزرة|انتخابات|برلمان|ترامب|حماس|أوكرانيا)/i
 
 export default async function handler(req, res) {
-  res.setHeader?.('Access-Control-Allow-Origin', '*')
-  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   // Scheduled calls must present the shared secret (Vercel sends "Authorization: Bearer $CRON_SECRET").
   // A client-supplied header such as x-vercel-cron is NOT proof of a cron call.

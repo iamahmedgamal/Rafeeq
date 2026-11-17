@@ -1,9 +1,8 @@
+import { applyCors } from './_cors.js'
 import { requireStaff } from './_auth.js'
 
 export default async function handler(req, res) {
-  res.setHeader?.('Access-Control-Allow-Origin', '*')
-  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   let a = await requireStaff(req, 'analytics')
   if (!a.ok) a = await requireStaff(req, 'settings')

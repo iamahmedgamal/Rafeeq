@@ -1,0 +1,67 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { isAllowedOrigin } from '../api/_cors.js'
+import { buildSafeGeminiPrompt, guestKeyFromReq } from '../api/ai.js'
+import { POINTS } from '../api/community.js'
+import { INTERCITY_BUSES } from '../src/data/transit.js'
+import { PARENTING_TIPS } from '../src/data/family.js'
+import { checkProfanity } from '../src/utils/profanityFilter.js'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+
+test('v1.5.0: Vault.jsx places all useEffect hooks before early returns', () => {
+  const vault = read('src/components/Vault.jsx')
+  const firstReturn = vault.indexOf('if(!introDone)return')
+  const lastEffect = vault.lastIndexOf('useEffect(')
+  assert.ok(firstReturn > 0 && lastEffect > 0 && lastEffect < firstReturn, 'All useEffect hooks must precede early returns')
+})
+
+test('v1.5.0: CORS allowlist permits Web & Capacitor origins and rejects arbitrary origins', () => {
+  assert.equal(isAllowedOrigin('https://eg.rafeeq.app'), true)
+  assert.equal(isAllowedOrigin('https://rafeeq-eg.vercel.app'), true)
+  assert.equal(isAllowedOrigin('capacitor://localhost'), true)
+  assert.equal(isAllowedOrigin('http://localhost'), true)
+  assert.equal(isAllowedOrigin('https://localhost'), true)
+  assert.equal(isAllowedOrigin('https://evil-phishing.example'), false)
+})
+
+test('v1.5.0: Ask Rafeeq AI prompt builder isolates Vault and Family personal data', () => {
+  const prompt = buildSafeGeminiPrompt('ازاي اجدد البطاقة؟', 'تجديد بطاقة الرقم القومي من بوابة مصر الرقمية')
+  assert.match(prompt, /بيانات «رفيق» الموثقة/)
+  assert.doesNotMatch(prompt, /vault|pin|passport|talia|dosage/i)
+  const g1 = guestKeyFromReq({ headers: { 'x-forwarded-for': '1.2.3.4', 'user-agent': 'UA1' } })
+  const g2 = guestKeyFromReq({ headers: { 'x-forwarded-for': '5.6.7.8', 'user-agent': 'UA2' } })
+  assert.notEqual(g1, g2)
+})
+
+test('v1.5.0: Community points remove dislike deduction and support ledger & configurable rules', () => {
+  assert.equal(POINTS.dislike, 0)
+  const commApi = read('api/community.js')
+  assert.match(commApi, /pointsLedger/)
+  assert.match(commApi, /loadPointsRules/)
+  assert.match(commApi, /pointsReason/)
+})
+
+test('v1.5.0: Payments support isTest flag and admin_update_payment audit trail', () => {
+  const promoApi = read('api/promo.js')
+  assert.match(promoApi, /isTest/)
+  assert.match(promoApi, /admin_update_payment/)
+  assert.match(promoApi, /proAuditLogs/)
+})
+
+test('v1.5.0: Intercity SuperJet buses, Parenting tips, expanded profanity, OLED & SEO exist', () => {
+  assert.ok(INTERCITY_BUSES.length >= 10)
+  assert.ok(INTERCITY_BUSES.some(b => b.company.includes('جو باص')))
+  assert.ok(INTERCITY_BUSES.some(b => b.company.includes('بلو باص')))
+  assert.ok(INTERCITY_BUSES.some(b => b.company.includes('سوبر جيت')))
+  assert.ok(PARENTING_TIPS.length >= 5)
+  assert.equal(checkProfanity('كود شحن مجاني').ok, false)
+  assert.equal(checkProfanity('شرمطة').ok, false)
+  assert.ok(fs.existsSync(path.join(ROOT, 'public/robots.txt')))
+  assert.ok(fs.existsSync(path.join(ROOT, 'public/sitemap.xml')))
+  assert.ok(fs.existsSync(path.join(ROOT, '.env.example')))
+})
