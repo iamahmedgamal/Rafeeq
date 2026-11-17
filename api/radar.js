@@ -161,6 +161,10 @@ export function classifyRadarSource(link = '') {
 const OFF_TOPIC_RE = /(غزة|حرب|قصف|قتلى|شهداء|إسرائيل|نتنياهو|مجزرة|انتخابات|برلمان|ترامب|حماس|أوكرانيا)/i
 
 export default async function handler(req, res) {
+  res.setHeader?.('Access-Control-Allow-Origin', '*')
+  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (req.method === 'OPTIONS') return res.status(204).end()
   // Scheduled calls must present the shared secret (Vercel sends "Authorization: Bearer $CRON_SECRET").
   // A client-supplied header such as x-vercel-cron is NOT proof of a cron call.
   const isCron = !!process.env.CRON_SECRET && req.headers.authorization === `Bearer ${process.env.CRON_SECRET}`

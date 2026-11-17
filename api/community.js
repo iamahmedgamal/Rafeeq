@@ -195,6 +195,10 @@ async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, post
 }
 
 export default async function handler(req, res) {
+  res.setHeader?.('Access-Control-Allow-Origin', '*')
+  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
@@ -401,7 +405,7 @@ function calcDailyCappedPoints(prof, addPts) {
         uid: user.uid,
         authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
-        authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
+        authorAvatar: official ? 'rafeeq_logo' : (curProf.avatarId || 'av_1'),
         authorFrame: official ? 'gold' : (curProf.frameId || 'default'),
         authorGender: curProf.gender || 'unspecified',
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
@@ -409,6 +413,7 @@ function calcDailyCappedPoints(prof, addPts) {
         authorIsPro: official ? true : isPro,
         authorPoints: nextPoints,
         isOfficialRafeeq: official,
+        authorVerified: official ? true : !!curProf.isVerified,
         pinned: false,
         locked: false,
         title: cleanTitle,
@@ -524,13 +529,14 @@ function calcDailyCappedPoints(prof, addPts) {
         uid: user.uid,
         authorName: official ? 'رفيق' : (curProf.displayName || 'مستخدم رفيق'),
         authorUsername: official ? 'rafeeq' : (curProf.username || ''),
-        authorAvatar: official ? 'rafeeq_official' : (curProf.avatarId || 'av_1'),
+        authorAvatar: official ? 'rafeeq_logo' : (curProf.avatarId || 'av_1'),
         authorFrame: official ? 'gold' : (curProf.frameId || 'default'),
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
         authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || null),
         authorIsPro: official ? true : isPro,
         authorPoints: nextPoints,
         isOfficialRafeeq: official,
+        authorVerified: official ? true : !!curProf.isVerified,
         body: cleanBody,
         likesCount: 0,
         dislikesCount: 0,
@@ -957,6 +963,21 @@ function calcDailyCappedPoints(prof, addPts) {
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تنفيذ الإجراء' })
       return res.status(200).json({ ok: true })
+    }
+
+    if (action === 'admin_verify') {
+      const staff = await requireStaff(req, 'users')
+      if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+      const { targetUid, verified = true } = req.body || {}
+      if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
+      const nowIso = new Date().toISOString()
+      await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}?updateMask.fieldPaths=isVerified&updateMask.fieldPaths=updatedAt`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({ fields: { isVerified: toFsValue(!!verified), updatedAt: toFsValue(nowIso) } })
+      })
+      await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, { authorVerified: !!verified })
+      return res.status(200).json({ ok: true, targetUid, isVerified: !!verified })
     }
 
     return res.status(400).json({ error: 'Unknown action' })

@@ -39,6 +39,10 @@ export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
 }
 
 export default async function handler(req, res) {
+  res.setHeader?.('Access-Control-Allow-Origin', '*')
+  res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
@@ -153,6 +157,48 @@ export default async function handler(req, res) {
       if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
       await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, code: { stringValue: String(code) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
+    }
+
+    if (action === 'submit_payment_proof') {
+      const user = await verifyUserToken(req)
+      if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
+      const { planLabel = 'Pro', days = 30, method = 'InstaPay (EGP)', amount = 49, currency = 'EGP', payerAccount = '', txRef = '', receiptData = '' } = req.body || {}
+      const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
+      if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
+      const cleanReceipt = (typeof receiptData === 'string' && receiptData.startsWith('data:image/') && receiptData.length <= 220000) ? receiptData : ''
+      const requestId = `PAY-${Date.now().toString(36).toUpperCase().slice(-4)}${Math.floor(100 + Math.random() * 900)}`
+      const nowIso = new Date().toISOString()
+      let prof = {}
+      const pr = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
+      if (pr.ok) prof = fromFsDoc(await pr.json())
+      const wRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, {
+        method: 'PATCH',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          fields: toFsDoc({
+            requestId,
+            uid: user.uid,
+            email: user.email || '',
+            displayName: String(prof.displayName || user.name || ''),
+            username: String(prof.username || ''),
+            plan: String(planLabel || 'Pro').slice(0, 60),
+            planLabel: String(planLabel || 'Pro').slice(0, 60),
+            days: Math.max(1, Math.min(365, Number(days) || 30)),
+            method: String(method || 'InstaPay (EGP)').slice(0, 40),
+            amount: Number(amount) || 0,
+            currency: String(currency || 'EGP').slice(0, 10),
+            payerAccount: cleanPayer,
+            txRef: String(txRef || '').trim().slice(0, 80),
+            receiptData: cleanReceipt,
+            status: 'pending',
+            delivered: false,
+            createdAt: nowIso
+          })
+        })
+      })
+      if (!wRes.ok) return res.status(500).json({ error: 'تعذر حفظ طلب الدفع، حاول مرة أخرى' })
+      return res.status(200).json({ ok: true, requestId })
     }
 
     // Staff actions
