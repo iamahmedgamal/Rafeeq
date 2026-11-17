@@ -57,75 +57,9 @@ jobs:
           # Firebase config (needed for Google sign-in on Android)
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
           mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
-          cat > $R/xml/file_paths.xml << 'EOF'
-<?xml version="1.0" encoding="utf-8"?>
-<paths><external-files-path name="apk_downloads" path="Download/" /><cache-path name="apk_cache" path="." /></paths>
-EOF
-          python3 -c "
-p='android/app/src/main/AndroidManifest.xml'
-s=open(p).read()
-prov='<provider android:name="androidx.core.content.FileProvider" android:authorities="\${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" /></provider>'
-if 'file_paths' not in s: s=s.replace('</application>', prov+'\n    </application>', 1)
-open(p,'w').write(s)
-"
-          cat > android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java << 'EOF'
-package eg.rafeeq.app;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Environment;
-import androidx.core.content.FileProvider;
-import com.getcapacitor.*;
-import com.getcapacitor.annotation.CapacitorPlugin;
-import java.io.*;
-import java.net.HttpURLConnection;
-import java.net.URL;
-
-@CapacitorPlugin(name = "ApkInstaller")
-public class ApkInstallerPlugin extends Plugin {
-  @PluginMethod
-  public void downloadAndInstall(PluginCall call) {
-    String urlStr = call.getString("url", "");
-    if (urlStr.isEmpty()) { call.reject("Missing url"); return; }
-    new Thread(() -> {
-      try {
-        File dir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-        if (dir != null && !dir.exists()) dir.mkdirs();
-        File outFile = new File(dir, "rafeeq-update.apk");
-        HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
-        conn.setInstanceFollowRedirects(true);
-        conn.connect();
-        int total = conn.getContentLength();
-        try (InputStream in = conn.getInputStream(); FileOutputStream out = new FileOutputStream(outFile)) {
-          byte[] buf = new byte[8192];
-          int n, read = 0, lastPct = -1;
-          while ((n = in.read(buf)) != -1) {
-            out.write(buf, 0, n);
-            read += n;
-            if (total > 0) {
-              int pct = (int) ((read * 100L) / total);
-              if (pct != lastPct) { lastPct = pct; JSObject d = new JSObject(); d.put("progress", pct); notifyListeners("apkProgress", d); }
-            }
-          }
-        }
-        Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", outFile);
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(uri, "application/vnd.android.package-archive");
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-        getContext().startActivity(intent);
-        call.resolve();
-      } catch (Exception e) { call.reject(e.getMessage()); }
-    }).start();
-  }
-}
-EOF
-          python3 -c "
-import glob
-for p in glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True):
-  s=open(p).read()
-  if 'ApkInstallerPlugin' not in s and 'super.onCreate' in s:
-    s=s.replace('super.onCreate(savedInstanceState);', 'registerPlugin(eg.rafeeq.app.ApkInstallerPlugin.class);\n    super.onCreate(savedInstanceState);', 1)
-    open(p,'w').write(s)
-"
+          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
+          echo "cGFja2FnZSBlZy5yYWZlZXEuYXBwOwppbXBvcnQgYW5kcm9pZC5jb250ZW50LkludGVudDsKaW1wb3J0IGFuZHJvaWQubmV0LlVyaTsKaW1wb3J0IGFuZHJvaWQub3MuRW52aXJvbm1lbnQ7CmltcG9ydCBhbmRyb2lkeC5jb3JlLmNvbnRlbnQuRmlsZVByb3ZpZGVyOwppbXBvcnQgY29tLmdldGNhcGFjaXRvci4qOwppbXBvcnQgY29tLmdldGNhcGFjaXRvci5hbm5vdGF0aW9uLkNhcGFjaXRvclBsdWdpbjsKaW1wb3J0IGphdmEuaW8uKjsKaW1wb3J0IGphdmEubmV0Lkh0dHBVUkxDb25uZWN0aW9uOwppbXBvcnQgamF2YS5uZXQuVVJMOwoKQENhcGFjaXRvclBsdWdpbihuYW1lID0gIkFwa0luc3RhbGxlciIpCnB1YmxpYyBjbGFzcyBBcGtJbnN0YWxsZXJQbHVnaW4gZXh0ZW5kcyBQbHVnaW4gewogIEBQbHVnaW5NZXRob2QKICBwdWJsaWMgdm9pZCBkb3dubG9hZEFuZEluc3RhbGwoUGx1Z2luQ2FsbCBjYWxsKSB7CiAgICBTdHJpbmcgdXJsU3RyID0gY2FsbC5nZXRTdHJpbmcoInVybCIsICIiKTsKICAgIGlmICh1cmxTdHIuaXNFbXB0eSgpKSB7IGNhbGwucmVqZWN0KCJNaXNzaW5nIHVybCIpOyByZXR1cm47IH0KICAgIG5ldyBUaHJlYWQoKCkgLT4gewogICAgICB0cnkgewogICAgICAgIEZpbGUgZGlyID0gZ2V0Q29udGV4dCgpLmdldEV4dGVybmFsRmlsZXNEaXIoRW52aXJvbm1lbnQuRElSRUNUT1JZX0RPV05MT0FEUyk7CiAgICAgICAgaWYgKGRpciAhPSBudWxsICYmICFkaXIuZXhpc3RzKCkpIGRpci5ta2RpcnMoKTsKICAgICAgICBGaWxlIG91dEZpbGUgPSBuZXcgRmlsZShkaXIsICJyYWZlZXEtdXBkYXRlLmFwayIpOwogICAgICAgIEh0dHBVUkxDb25uZWN0aW9uIGNvbm4gPSAoSHR0cFVSTENvbm5lY3Rpb24pIG5ldyBVUkwodXJsU3RyKS5vcGVuQ29ubmVjdGlvbigpOwogICAgICAgIGNvbm4uc2V0SW5zdGFuY2VGb2xsb3dSZWRpcmVjdHModHJ1ZSk7CiAgICAgICAgY29ubi5jb25uZWN0KCk7CiAgICAgICAgaW50IHRvdGFsID0gY29ubi5nZXRDb250ZW50TGVuZ3RoKCk7CiAgICAgICAgdHJ5IChJbnB1dFN0cmVhbSBpbiA9IGNvbm4uZ2V0SW5wdXRTdHJlYW0oKTsgRmlsZU91dHB1dFN0cmVhbSBvdXQgPSBuZXcgRmlsZU91dHB1dFN0cmVhbShvdXRGaWxlKSkgewogICAgICAgICAgYnl0ZVtdIGJ1ZiA9IG5ldyBieXRlWzgxOTJdOwogICAgICAgICAgaW50IG4sIHJlYWQgPSAwLCBsYXN0UGN0ID0gLTE7CiAgICAgICAgICB3aGlsZSAoKG4gPSBpbi5yZWFkKGJ1ZikpICE9IC0xKSB7CiAgICAgICAgICAgIG91dC53cml0ZShidWYsIDAsIG4pOwogICAgICAgICAgICByZWFkICs9IG47CiAgICAgICAgICAgIGlmICh0b3RhbCA+IDApIHsKICAgICAgICAgICAgICBpbnQgcGN0ID0gKGludCkgKChyZWFkICogMTAwTCkgLyB0b3RhbCk7CiAgICAgICAgICAgICAgaWYgKHBjdCAhPSBsYXN0UGN0KSB7IGxhc3RQY3QgPSBwY3Q7IEpTT2JqZWN0IGQgPSBuZXcgSlNPYmplY3QoKTsgZC5wdXQoInByb2dyZXNzIiwgcGN0KTsgbm90aWZ5TGlzdGVuZXJzKCJhcGtQcm9ncmVzcyIsIGQpOyB9CiAgICAgICAgICAgIH0KICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgVXJpIHVyaSA9IEZpbGVQcm92aWRlci5nZXRVcmlGb3JGaWxlKGdldENvbnRleHQoKSwgZ2V0Q29udGV4dCgpLmdldFBhY2thZ2VOYW1lKCkgKyAiLmZpbGVwcm92aWRlciIsIG91dEZpbGUpOwogICAgICAgIEludGVudCBpbnRlbnQgPSBuZXcgSW50ZW50KEludGVudC5BQ1RJT05fVklFVyk7CiAgICAgICAgaW50ZW50LnNldERhdGFBbmRUeXBlKHVyaSwgImFwcGxpY2F0aW9uL3ZuZC5hbmRyb2lkLnBhY2thZ2UtYXJjaGl2ZSIpOwogICAgICAgIGludGVudC5hZGRGbGFncyhJbnRlbnQuRkxBR19HUkFOVF9SRUFEX1VSSV9QRVJNSVNTSU9OIHwgSW50ZW50LkZMQUdfQUNUSVZJVFlfTkVXX1RBU0spOwogICAgICAgIGdldENvbnRleHQoKS5zdGFydEFjdGl2aXR5KGludGVudCk7CiAgICAgICAgY2FsbC5yZXNvbHZlKCk7CiAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBlKSB7IGNhbGwucmVqZWN0KGUuZ2V0TWVzc2FnZSgpKTsgfQogICAgfSkuc3RhcnQoKTsKICB9Cn0K" | base64 -d > android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
+          python3 -c "import glob; mp='android/app/src/main/AndroidManifest.xml'; ms=open(mp).read(); prov='<provider android:name=\"androidx.core.content.FileProvider\" android:authorities=\"\${applicationId}.fileprovider\" android:exported=\"false\" android:grantUriPermissions=\"true\"><meta-data android:name=\"android.support.FILE_PROVIDER_PATHS\" android:resource=\"@xml/file_paths\" /></provider>'; ms=ms.replace('</application>', prov+'\n    </application>', 1) if 'file_paths' not in ms else ms; open(mp,'w').write(ms); [open(p,'w').write(open(p).read().replace('super.onCreate(savedInstanceState);', 'registerPlugin(eg.rafeeq.app.ApkInstallerPlugin.class);\n    super.onCreate(savedInstanceState);', 1)) for p in glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True) if 'ApkInstallerPlugin' not in open(p).read()]"
           npx cap sync android
       - name: Use stable debug key (so the SHA-1 for Google sign-in never changes)
         if: github.event_name != 'pull_request'

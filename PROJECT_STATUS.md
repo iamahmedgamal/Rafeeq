@@ -1,31 +1,16 @@
-# Rafeeq — Project Status
+# PROJECT_STATUS.md — Rafeeq v1.2.0 (Build 120)
 
-**Current release:** V1.6.1 (Build 161)  
-**Baseline received:** `Rafeeq_V1.6.1.zip` (archive metadata was V1.6.0 / Build 160; this working release aligns the internal version to V1.6.1).  
-**Release intent:** UI/UX and visual consistency polish while preserving existing features and data flows.
+**Current:** security & data-integrity release — see `CHANGELOG.md` and `docs/DEPLOY_v1_2_0.md`.
 
-## Completed in this pass
-- [x] Audited the uploaded archive and verified ZIP integrity.
-- [x] Ran the existing Node test suite before edits: 143/143 passed.
-- [x] Applied the Rafeeq brand palette consistently and corrected RGB theme tokens for Emerald Calm, Nile Mist, and Warm Night.
-- [x] Connected the existing landing-page design system to the public landing page and refined responsive hero/feature layout.
-- [x] Refined Admin console shell, navigation rail, cards, and responsive layout without changing tab permissions or backend data behavior.
-- [x] Aligned package.json, package-lock, updater, public/version.json, and release documentation to V1.6.1 / Build 161.
-- [x] Bumped the app-shell cache key only; preserved the dedicated Mushaf cache key.
-- [x] Kept Adhan audio files and notification scheduling logic unchanged.
 
-## Validation
-- ZIP integrity: passed.
-- Existing test suite before edits: 143/143 passed.
-- Post-change test suite: see the attached release report generated with this build.
-- Build / ESLint / npm audit: not run in this environment because `node_modules` is absent and offline installation could not retrieve a missing cached package.
-- Firebase Emulator / live Firebase / Vercel deployment / Android APK / physical-device checks: not run.
+**Current Phase Completed:** All Phases (0 through 6) Implemented & Static/Unit-Tested  
+**Baseline:** `v9.0`  
 
-## Important audio note
-The existing audio assets and scheduling implementation were intentionally not replaced or refactored. The current local MP3 files are short bundled fallback tones; the browser preview uses the configured remote audio streams when online, and the Android CI workflow attempts to fetch the selected audio files during APK build. Please test actual notification playback on the target Android device before release.
-
-## Remaining manual checks
-- Test all app tabs on Web and Android, especially Worship, Adhan notification channels, Mushaf offline pages/bookmarks, Vault, Family, Transit, Community, and Admin.
-- Verify the configured APK/Play Store links and social links in the live website settings.
-- Verify dark mode and each selectable theme on a real viewport.
-- Verify CORS origins against the actual production and Android runtime origins before deployment.
+## Phase Checklist
+- [x] Phase 0: Project Audit (`PROJECT_AUDIT.md`, `EXISTING_FEATURES.md`, `SECURITY_AUDIT.md`, `IMPLEMENTATION_PLAN.md`)
+- [x] Phase 1: Security Hardening, Closed-Ticket Fix, Reusable `StateViews`, & Unit Tests (`tests/phase1.test.mjs`)
+- [x] Phase 2: Offline Mushaf SVG Caching (`mushafCache.js` + `sw.js`), Juz/Bookmarks, & Removal of Child Prayer Tracking
+- [x] Phase 3: Pro Subscriptions, Backend Promo Code API (`/api/promo`), `ProGate`, `SubscriptionCard`, & `AdminPromos`
+- [x] Phase 4: Family Pro Shared Household (`FamilyHousehold.jsx`), Roles, Expiring Invites, & Duplicate Dose Guard (`familySafety.js`)
+- [x] Phase 5: Community Transit Moderation (`CommunityTransit.jsx`, `AdminTransit.jsx`) & Public Dataset Provenance (`datasets.js`)
+- [x] Phase 6: 12-Category Government Change Radar (`AdminRadar.jsx`, `radarSchema.js`) & Full Documentation Suite

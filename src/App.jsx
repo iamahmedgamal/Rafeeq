@@ -90,7 +90,7 @@ function Landing({theme="light",setTheme=()=>{}}){
   ]
 
   return <div className="rf-landing w-full px-4 py-6 sm:px-6" dir={isEn?'ltr':'rtl'}>
-    <div className="rf-site-nav rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-night-line dark:bg-night-2/90">
+    <div className="rf-site-nav flex items-center justify-between gap-3 rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-night-line dark:bg-night-2/90">
       <div className="flex items-center gap-2.5">
         <Logo s={38}/>
         <div><p className="text-sm font-extrabold text-nile dark:text-white">{t('appName')}</p><p className="text-xs font-semibold text-brand">{t('tagline')}</p></div>
