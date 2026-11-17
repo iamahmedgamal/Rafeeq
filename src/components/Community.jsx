@@ -445,7 +445,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   {profile.customTag.label}
                 </span>
               )}
-              {(() => { const tr = getTierForPoints(profile?.points || 0); return <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label} · {formatPoints(profile?.points || 0)}</span> })()}
+              {(() => { const tr = getTierForPoints(profile?.points || 0); return <><span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label}</span><span className="whitespace-nowrap rounded-full bg-brand/10 px-1.5 py-0.5 text-[10px] font-extrabold text-brand dark:bg-mint/15 dark:text-mint">{formatPoints(profile?.points || 0)} ن</span></> })()}
             </div>
           </div>
         </button>
@@ -699,7 +699,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   </div>
                                 </div>
                                 {rc.replyToUsername && <p className="text-[9px] font-bold text-brand dark:text-mint">↩ رداً على @{rc.replyToUsername}</p>}
-                                <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.body, openUserByUsername)}</p>
+                                <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.replyToUsername ? String(rc.body || '').replace(new RegExp(`(^|\\s)@${rc.replyToUsername}\\b`, 'gi'), '').trim() : rc.body, openUserByUsername)}</p>
                                 <div className="flex items-center gap-2">
                                   <button onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-paper dark:bg-night-2')}>
                                     <ThumbsUp size={10} />{rc.likesCount || 0}

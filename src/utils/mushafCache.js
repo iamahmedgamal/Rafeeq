@@ -123,7 +123,26 @@ export async function fetchAndCacheMushafPage(page, signal) {
       lastErr = e
     }
   }
-  if (!text) throw lastErr || new Error('تعذر تحميل الصفحة')
+  if (!text) {
+    try {
+      const pngRes = await fetch(mushafPngUrl(page), { signal })
+      if (pngRes.ok) {
+        const pngBlob = await pngRes.blob()
+        if (pngBlob.size >= 5000) {
+          let pngStored = false
+          if (typeof caches !== 'undefined') {
+            try {
+              const cache = await caches.open(MUSHAF_CACHE_NAME)
+              await cache.put(url, new Response(pngBlob, { status: 200, headers: { 'Content-Type': 'image/png' } }))
+              pngStored = true
+            } catch {}
+          }
+          return { ok: true, blobUrl: URL.createObjectURL(pngBlob), fromCache: false, cachedStored: pngStored, quotaExceeded: false, topSurah: 0 }
+        }
+      }
+    } catch {}
+    throw lastErr || new Error('تعذر تحميل الصفحة')
+  }
   const blob = new Blob([cropMushafSvg(text)], { type: 'image/svg+xml' })
   let cachedStored = false
   let quotaExceeded = false

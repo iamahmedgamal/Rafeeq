@@ -52,7 +52,7 @@ export default function AdminDesk({onOpenUser}){
         <div className="flex items-start justify-between gap-2">
           <div><button className="mb-1 text-xs underline md:hidden" onClick={()=>setSel(null)}>رجوع للقائمة</button>
             <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>onOpenUser(cur.uid)} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{cur.device||''}</p>
+            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{cur.device ? (/Android/i.test(cur.device) ? '📱 أندرويد' : /iPhone|iPad/i.test(cur.device) ? '🍎 آيفون' : /Windows/i.test(cur.device) ? '💻 كمبيوتر (Windows)' : '🌐 متصفح ويب') : ''}</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">{subj(cur)} · إجمالي رسائل العميل: {history.length}</p></div>
           <div className="flex gap-1.5">{cur.status==='closed'?<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('open')}>إعادة فتح</button>:<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('closed')}>إغلاق</button>}</div>
         </div>

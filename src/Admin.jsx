@@ -429,7 +429,13 @@ export default function Admin(){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-softgray bg-white px-4 py-2.5 text-xs shadow-sm dark:border-night-line dark:bg-night-2">
-              <span className="font-extrabold text-nile dark:text-mint">📊 ملخص اليوم: {d.st.usersTotal||d.users.length||0} مستخدم · {proUsersCount} Pro · {pendingPays} دفع معلّق · {openCount} تذكرة</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+                <span className="text-nile dark:text-mint">📊 ملخص اليوم:</span>
+                <span className="rounded-lg bg-paper px-2 py-0.5 text-nile dark:bg-night dark:text-slate-200">{d.st.usersTotal||d.users.length||0} مستخدم</span>
+                <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">{proUsersCount} Pro</span>
+                <span className="rounded-lg bg-rose-50 px-2 py-0.5 text-rose-700 dark:bg-rose-950/40 dark:text-rose-200">{pendingPays} دفع معلّق</span>
+                <span className="rounded-lg bg-emerald/15 px-2 py-0.5 text-brand dark:text-mint">{openCount} تذكرة</span>
+              </div>
               <div className="flex flex-wrap gap-1.5">
                 <button type="button" onClick={()=>setTab('website')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">إعدادات الويب سايت</button>
                 <button type="button" onClick={()=>setTab('audio')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الأذان والنغمات</button>
