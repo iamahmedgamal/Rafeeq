@@ -4,14 +4,14 @@ import fs from 'node:fs'
 import { AVATARS, AVATAR_FRAMES, getFrameById } from '../src/utils/communityProfile.js'
 import { APP_BUILD, APP_VERSION } from '../src/utils/updater.js'
 
-test('version is consistent across package, version.json and updater (1.6.1 / 165)', () => {
+test('version is consistent across package, version.json and updater (1.6.1 / 166)', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '1.6.4-5')
-  assert.equal(ver.version, '1.6.4-5')
-  assert.equal(ver.build, 165)
-  assert.equal(APP_VERSION, '1.6.4-5')
-  assert.equal(APP_BUILD, 165)
+  assert.equal(pkg.version, '1.6.4-6')
+  assert.equal(ver.version, '1.6.4-6')
+  assert.equal(ver.build, 166)
+  assert.equal(APP_VERSION, '1.6.4-6')
+  assert.equal(APP_BUILD, 166)
 })
 
 test('v1.3.0 adds 8 Egyptian/Arab character avatars (38 total) and circular frames', () => {

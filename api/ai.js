@@ -13,11 +13,26 @@ const BUILTIN_TIPS = [
 
 export function guestKeyFromReq(req) {
   const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown').split(',')[0].trim()
-  const ua = String(req?.headers?.['user-agent'] || '').slice(0, 80)
-  return 'guest_' + crypto.createHash('sha256').update(`${ip}|${ua}`).digest('hex').slice(0, 16)
+  return 'guest_' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16)
 }
 
 // Pure helper exported for automated privacy tests: only question + verified Rafeeq catalog snippets enter prompt (never Vault/Family).
+
+async function loadVerifiedServicesContext(base, fsHeaders, question) {
+  try {
+    const r = await fetch(`${base}/services?pageSize=60`, { headers: fsHeaders })
+    if (!r.ok) return ''
+    const j = await r.json()
+    const docs = (j.documents || []).map(fromFsDoc)
+    const words = String(question || '').toLowerCase().split(/\s+/).filter(w => w.length > 2).slice(0, 6)
+    const matched = docs.filter(d => {
+      const hay = `${d.name || ''} ${d.note || ''} ${(d.docs || []).join(' ')}`.toLowerCase()
+      return words.some(w => hay.includes(w))
+    }).slice(0, 4)
+    return matched.map(d => `- ${d.name}: ${(d.docs || []).slice(0, 4).join('، ')}${d.note ? ' | ' + d.note : ''}`).join('\n').slice(0, 1600)
+  } catch { return '' }
+}
+
 export function buildSafeGeminiPrompt(question, safeContext = '') {
   const cleanQ = String(question || '').trim().slice(0, 400)
   const cleanCtx = String(safeContext || '').trim().slice(0, 1800)
@@ -146,7 +161,24 @@ export default async function handler(req, res) {
       return res.status(429).json({ error: 'حاول مرة أخرى بعد لحظة' })
     }
 
-    const promptText = buildSafeGeminiPrompt(cleanQ, context)
+    const globalCap = Math.max(50, Number(cfg.aiGlobalDailyLimit) || 800)
+    const glId = `ai_global_${today}`
+    const glRes = await fetch(`${base}/rateLimits/${encodeURIComponent(glId)}`, { headers: fsHeaders })
+    const glRaw = glRes.ok ? await glRes.json() : null
+    const glCount = Number((glRaw ? fromFsDoc(glRaw) : {}).count || 0)
+    if (glCount >= globalCap) {
+      await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: 'global_limit', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
+      return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'global_limit' })
+    }
+    const glCond = glRaw?.updateTime ? `?currentDocument.updateTime=${encodeURIComponent(glRaw.updateTime)}` : '?currentDocument.exists=false'
+    await fetch(`${base}/rateLimits/${encodeURIComponent(glId)}${glCond}`, {
+      method: 'PATCH',
+      headers: fsHeaders,
+      body: JSON.stringify({ fields: toFsDoc({ date: today, count: glCount + 1, updatedAt: new Date().toISOString() }) })
+    }).catch(() => {})
+
+    const verifiedCtx = await loadVerifiedServicesContext(base, fsHeaders, cleanQ)
+    const promptText = buildSafeGeminiPrompt(cleanQ, verifiedCtx)
     const gr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

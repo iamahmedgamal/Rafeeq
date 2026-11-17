@@ -108,6 +108,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
                 <Send size={13} />{busy ? '...' : (lang === 'en' ? 'Ask' : 'اسأل')}
               </button>
             </form>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400">{lang === 'en' ? 'Questions are processed via Google Gemini. Do not enter national IDs or personal data.' : 'تُعالج الأسئلة عبر Google Gemini للمساعدة — لا تكتب رقمك القومي أو أي بيانات شخصية.'}</p>
             </div>
           </div>
         </div>

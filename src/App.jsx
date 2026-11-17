@@ -173,6 +173,7 @@ function Landing({theme="light",setTheme=()=>{}}){
         </button>
         {showPrivacy&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
           <p>{isEn?'Disclaimer: Rafeeq is an independent initiative and does not represent any Egyptian government entity.':'إخلاء مسؤولية: رفيق مبادرة مستقلة ولا يمثل أي جهة حكومية في مصر. راجع الجهة المختصة دائماً قبل أي إجراء.'}</p>
+          <p>{isEn?'Ask Rafeeq AI: Questions are sent to Google Gemini without your Vault or Family records; avoid typing personal IDs.':'مساعد رفيق الذكي: الأسئلة تُرسل إلى Google Gemini بدون أي بيانات من الخزنة أو الأسرة؛ يُرجى عدم كتابة الرقم القومي أو بيانات شخصية.'}</p>
           <p>{isEn?'Privacy: Vault documents and local family records remain strictly on your device.':'الخصوصية: مستندات الخزنة وبيانات الأسرة المحلية تُحفظ على جهازك فقط.'}</p>
         </div>}
       </div>
