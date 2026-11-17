@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Sparkles, X, Send } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Sparkles, X, Send, RotateCcw } from 'lucide-react'
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { BUILTIN, EMERGENCY } from '../data/services'
@@ -27,23 +27,36 @@ function localSmartAnswer(q) {
     return `🚌 أتوبيس نقل عام رقم ${bus.no}: من ${bus.from} إلى ${bus.to}.`
   }
   if (/طوارئ|اسعاف|نجدة|مطافي|حريق/.test(s)) {
-    return `🚨 أهم أرقام الطوارئ:\n` + EMERGENCY.slice(0, 4).map(([n, p]) => `• ${n}: ${p}`).join('\n')
+    return '🚨 أهم أرقام الطوارئ:\n' + EMERGENCY.slice(0, 4).map(([n, p]) => `• ${n}: ${p}`).join('\n')
   }
   return 'تقدر تبحث باسم المصلحة في «ورقك»، أو تكتب محطة البداية والوصول في «أروح إزاي؟»، أو تسأل الناس في «المجتمع»!'
 }
 
+const WELCOME_AR = 'أهلاً بيك في مساعد رفيق! اسألني عن أي مصلحة حكومية، مشوار مترو أو ميكروباص، أو نصيحة للأسرة والأطفال.'
+const WELCOME_EN = 'Welcome to Rafeeq Assistant! Ask me about government services, metro/transit routes, or family care.'
+
 export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' }) {
+  const isEn = lang === 'en'
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
-  const [ans, setAns] = useState('')
   const [meta, setMeta] = useState(null)
+  const [messages, setMessages] = useState([{ role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR }])
+  const listRef = useRef(null)
+
+  useEffect(() => {
+    if (open && listRef.current) {
+      listRef.current.scrollTop = listRef.current.scrollHeight
+    }
+  }, [open, messages, busy])
 
   if (remoteCfg?.aiEnabled === false || tab === 'vault' || tab === 'worship') return null
 
   const ask = async (textOverride) => {
     const query = (textOverride ?? q).trim()
     if (!query || busy) return
+    setQ('')
+    setMessages(prev => [...prev, { role: 'user', text: query }])
     setBusy(true)
     try {
       const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
@@ -54,61 +67,164 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
       })
       const j = await r.json().catch(() => ({}))
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
-      if (j?.answer) setAns(j.answer)
-      else setAns(localSmartAnswer(query))
+      const reply = j?.answer || localSmartAnswer(query)
+      setMessages(prev => [...prev, { role: 'assistant', text: reply }])
     } catch {
-      setAns(localSmartAnswer(query))
+      setMessages(prev => [...prev, { role: 'assistant', text: localSmartAnswer(query) }])
     } finally {
       setBusy(false)
     }
   }
 
+  const resetChat = () => {
+    setMessages([{ role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR }])
+  }
+
+  const chips = isEn
+    ? ['Lost National ID steps?', 'Nearest metro to Ramses', 'Emergency numbers']
+    : ['بطاقتي ضاعت أعمل إيه؟', 'أقرب مترو لرمسيس', 'أرقام الطوارئ']
+
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
-        aria-label={lang === 'en' ? 'Ask Rafeeq AI' : 'اسأل رفيق الذكي'}
-        className="fixed bottom-20 left-4 z-40 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2.5 text-xs font-extrabold text-white shadow-lg transition-transform active:scale-95"
+        onClick={() => setOpen(v => !v)}
+        aria-label={isEn ? 'Ask Rafeeq AI' : 'اسأل رفيق الذكي'}
+        className="fixed bottom-20 left-4 z-40 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
       >
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-200 opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" />
+        </span>
         <Sparkles size={15} />
-        <span>{lang === 'en' ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
+        <span>{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-line bg-white shadow-2xl dark:border-night-line dark:bg-night-2" onClick={e => e.stopPropagation()}>
-          <div className="flex items-center justify-between gap-2 bg-gradient-to-l from-nile to-brand px-5 py-3.5 text-white">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Sparkles size={18} className="text-brand" />
-                <h3 className="text-sm font-extrabold text-nile dark:text-white">{lang === 'en' ? 'Rafeeq Smart Assistant' : 'مساعد رفيق الذكي'}</h3>
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-navy/45 p-0 backdrop-blur-[2px] sm:items-end sm:justify-start sm:bg-transparent sm:p-5 sm:backdrop-blur-none sm:pointer-events-none"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            dir={isEn ? 'ltr' : 'rtl'}
+            onClick={e => e.stopPropagation()}
+            className="pointer-events-auto flex h-[80vh] max-h-[580px] w-full flex-col overflow-hidden rounded-t-3xl border border-softgray bg-white shadow-2xl dark:border-night-line dark:bg-night-2 sm:h-[540px] sm:w-[390px] sm:rounded-3xl"
+          >
+            {/* Messenger-style Top Header */}
+            <div className="flex shrink-0 items-center justify-between gap-2 bg-gradient-to-l from-nile to-brand px-4 py-3 text-white">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15">
+                  <Sparkles size={18} className="text-mint" />
+                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-nile bg-emerald-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-extrabold leading-tight">
+                    {isEn ? 'Rafeeq Smart Assistant' : 'مساعد رفيق الذكي'}
+                  </h3>
+                  <p className="text-[10px] font-semibold text-white/80">
+                    {meta
+                      ? (isEn ? `${meta.remaining}/${meta.limit} left today` : `متبقي ${meta.remaining}/${meta.limit} اليوم`)
+                      : (isEn ? 'Online · Instant guide' : 'متصل الآن · رد فوري')}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                {meta && <span className="rounded-full bg-paper px-2 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-night">متبقي {meta.remaining}/{meta.limit}</span>}
-                <button type="button" onClick={() => setOpen(false)} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-night"><X size={16} /></button>
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={resetChat}
+                  title={isEn ? 'New chat' : 'محادثة جديدة'}
+                  className="rounded-full p-1.5 text-white/80 transition hover:bg-white/15 hover:text-white"
+                >
+                  <RotateCcw size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  title={isEn ? 'Close' : 'إغلاق'}
+                  className="rounded-full p-1.5 text-white/80 transition hover:bg-white/15 hover:text-white"
+                >
+                  <X size={17} />
+                </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              {['بطاقتي ضاعت أعمل إيه؟', 'أقرب مترو لرمسيس', 'أرقام الطوارئ'].map(chip => (
-                <button key={chip} type="button" onClick={() => { setQ(chip); ask(chip) }} className="whitespace-nowrap rounded-full bg-paper px-2.5 py-1 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">{chip}</button>
+            {/* Scrollable Messages Area */}
+            <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-paper p-3.5 dark:bg-night">
+              {messages.map((m, idx) => (
+                <div key={idx} className={`flex items-end gap-2 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  {m.role === 'assistant' && (
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
+                      <Sparkles size={12} />
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[82%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-6 shadow-sm ${
+                      m.role === 'user'
+                        ? 'rounded-br-sm bg-brand font-semibold text-white'
+                        : 'rounded-bl-sm border border-softgray bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100'
+                    }`}
+                  >
+                    {m.text}
+                  </div>
+                </div>
               ))}
+
+              {busy && (
+                <div className="flex items-end gap-2 justify-start">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
+                    <Sparkles size={12} />
+                  </div>
+                  <div className="rounded-2xl rounded-bl-sm border border-softgray bg-white px-4 py-2.5 text-xs font-bold text-slate-400 shadow-sm dark:border-night-line dark:bg-night-2">
+                    <span className="animate-pulse">•••</span>
+                  </div>
+                </div>
+              )}
+
+              {messages.length <= 1 && !busy && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {chips.map(chip => (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => ask(chip)}
+                      className="rounded-full border border-brand/25 bg-white px-3 py-1.5 text-[11px] font-bold text-brand shadow-sm transition hover:bg-brand/5 dark:border-night-line dark:bg-night-2 dark:text-mint"
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {ans && (
-              <div className="whitespace-pre-line rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-slate-100">
-                {ans}
-              </div>
-            )}
-
-            <form onSubmit={e => { e.preventDefault(); ask() }} className="flex gap-2">
-              <input value={q} onChange={e => setQ(e.target.value)} placeholder={lang === 'en' ? 'Ask about services, transit, or family...' : 'اسأل عن أي مصلحة، مترو، أو مستند...'} className="flex-1 rounded-2xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
-              <button type="submit" disabled={busy} className="rf-grad-btn inline-flex items-center gap-1 whitespace-nowrap rounded-2xl px-3.5 py-2 text-xs font-bold">
-                <Send size={13} />{busy ? '...' : (lang === 'en' ? 'Ask' : 'اسأل')}
-              </button>
-            </form>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">{lang === 'en' ? 'Questions are processed via Google Gemini. Do not enter national IDs or personal data.' : 'تُعالج الأسئلة عبر Google Gemini للمساعدة — لا تكتب رقمك القومي أو أي بيانات شخصية.'}</p>
+            {/* Bottom Composer Bar */}
+            <div className="shrink-0 border-t border-softgray bg-white px-3 py-2.5 dark:border-night-line dark:bg-night-2">
+              <form
+                onSubmit={e => {
+                  e.preventDefault()
+                  ask()
+                }}
+                className="flex items-center gap-2"
+              >
+                <input
+                  value={q}
+                  onChange={e => setQ(e.target.value)}
+                  placeholder={isEn ? 'Write a message...' : 'اكتب سؤالك هنا...'}
+                  className="min-w-0 flex-1 rounded-full border border-softgray bg-paper px-4 py-2 text-xs text-nile outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white"
+                />
+                <button
+                  type="submit"
+                  disabled={busy || !q.trim()}
+                  aria-label={isEn ? 'Send' : 'إرسال'}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-sm transition hover:opacity-95 disabled:opacity-45"
+                >
+                  <Send size={15} />
+                </button>
+              </form>
+              <p className="mt-1.5 text-center text-[10px] text-slate-400">
+                {isEn
+                  ? 'Powered by Google Gemini · Avoid sharing personal IDs.'
+                  : 'يُعالج عبر Google Gemini · لا تكتب الرقم القومي أو بيانات شخصية.'}
+              </p>
             </div>
           </div>
         </div>

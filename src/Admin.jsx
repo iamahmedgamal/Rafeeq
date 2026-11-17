@@ -82,8 +82,18 @@ export default function Admin(){
   const [uiScale,setUiScale]=useState('normal')
   const [aiStats,setAiStats]=useState({total:0,ok:0,fallback:0,avgMs:0})
   const [landingCta,setLandingCta]=useState('')
+  const [landingBadge,setLandingBadge]=useState('')
+  const [landingNotice,setLandingNotice]=useState('')
+  const [landingShowMockups,setLandingShowMockups]=useState(true)
+  const [landingShowPlans,setLandingShowPlans]=useState(true)
+  const [landingShowFaq,setLandingShowFaq]=useState(true)
+  const [landingShowSupport,setLandingShowSupport]=useState(true)
+  const [proPriceMonthly,setProPriceMonthly]=useState('49')
+  const [proPriceYearly,setProPriceYearly]=useState('399')
   const [shareMsg,setShareMsg]=useState('')
   const [shareUrl,setShareUrl]=useState('')
+  const [famJson,setFamJson]=useState('')
+  const [famGuides,setFamGuides]=useState([])
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
@@ -110,7 +120,7 @@ export default function Admin(){
       const ap=await getDoc(doc(db,'settings','app'))
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
-      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setLandingCta(apd.landingCta||'');setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
+      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
@@ -121,6 +131,7 @@ export default function Admin(){
       try{redemptions=(await getDocs(query(col('promoRedemptions'),limit(100)))).docs.map(x=>x.data())}catch{}
       try{payReqs=(await getDocs(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}))}catch{}
       try{cProfs=(await getDocs(query(col('communityProfiles'),limit(200)))).docs.map(x=>({uid:x.id,...x.data()}))}catch{}
+      try{setFamGuides((await getDocs(query(col('familyGuides'),limit(100)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
       try{const al=(await getDocs(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)))).docs.map(x=>x.data());const okC=al.filter(x=>x.ok&&!x.fallbackUsed).length;const fbC=al.filter(x=>x.fallbackUsed).length;const avg=al.length?Math.round(al.reduce((s,x)=>s+(Number(x.latencyMs)||0),0)/al.length):0;setAiStats({total:al.length,ok:okC,fallback:fbC,avgMs:avg})}catch{}
       if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
       setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount}))
@@ -408,6 +419,13 @@ export default function Admin(){
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-softgray bg-white px-4 py-2.5 text-xs shadow-sm dark:border-night-line dark:bg-night-2">
+              <span className="font-extrabold text-nile dark:text-mint">📊 ملخص اليوم: {d.st.usersTotal||d.users.length||0} مستخدم · {proUsersCount} Pro · {pendingPays} دفع معلّق · {openCount} تذكرة</span>
+              <div className="flex flex-wrap gap-1.5">
+                <button type="button" onClick={()=>setTab('set')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">إعدادات الموقع والتطبيق</button>
+                <button type="button" onClick={exportJson} className="rounded-xl bg-paper px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تصدير تقرير JSON</button>
+              </div>
+            </div>
             <div className={card+' space-y-2'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold">بحث سريع في قاعدة البيانات (الاسم، الإيميل، @username، الـ UID، الجهاز)</p>
@@ -626,7 +644,37 @@ export default function Admin(){
                 </div>
               </div>
 
-              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2.5">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">🌐 التحكم الكامل في الويب سايت (Landing Page)</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <input className={inp} value={landingTitle} onChange={e=>setLandingTitle(e.target.value)} placeholder="عنوان الموقع الرئيسي (افتراضي: رفيق)"/>
+                  <input className={inp} value={landingBadge} onChange={e=>setLandingBadge(e.target.value)} placeholder="شارة الهيدر (مثلاً: v1.6.4-8 • أندرويد وويب)"/>
+                  <input className={inp+' sm:col-span-2'} value={landingSubtitle} onChange={e=>setLandingSubtitle(e.target.value)} placeholder="الوصف الرئيسي في الموقع"/>
+                  <input className={inp+' sm:col-span-2'} value={landingNotice} onChange={e=>setLandingNotice(e.target.value)} placeholder="شريط إعلان أعلى الويب سايت (اختياري)"/>
+                  <div><label className="block text-[10px] font-bold text-slate-500 mb-1">سعر البرو الشهري (ج.م):</label><input type="number" className={inp} value={proPriceMonthly} onChange={e=>setProPriceMonthly(e.target.value)}/></div>
+                  <div><label className="block text-[10px] font-bold text-slate-500 mb-1">سعر البرو السنوي (ج.م):</label><input type="number" className={inp} value={proPriceYearly} onChange={e=>setProPriceYearly(e.target.value)}/></div>
+                </div>
+                <div className="flex flex-wrap gap-3 text-xs font-bold">
+                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowMockups} onChange={e=>setLandingShowMockups(e.target.checked)}/>معاينة الشاشات</label>
+                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowPlans} onChange={e=>setLandingShowPlans(e.target.checked)}/>باقات مجاني/Pro</label>
+                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowFaq} onChange={e=>setLandingShowFaq(e.target.checked)}/>الأسئلة الشائعة</label>
+                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowSupport} onChange={e=>setLandingShowSupport(e.target.checked)}/>أزرار الدعم</label>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-nile dark:text-mint">👶 استيراد إرشادات الأسرة والأطفال (JSON)</span>
+                  <span className="text-[11px] font-bold text-slate-500">محفوظ سحابياً: {famGuides.length}</span>
+                </div>
+                <textarea className={inp} rows={3} dir="ltr" value={famJson} onChange={e=>setFamJson(e.target.value)} placeholder='[{"age":"0-3 شهور","q":"سؤال","a":"إجابة موثقة","source":"WHO / UNICEF"}]'/>
+                <div className="flex flex-wrap gap-2">
+                  <label className="cursor-pointer rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-nile dark:bg-night-2 dark:text-mint">رفع JSON<input type="file" accept=".json,application/json" className="hidden" onChange={e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>setFamJson(String(r.result||''));r.readAsText(f)}}/></label>
+                  <button type="button" className={btn+' bg-nile text-white text-xs'} onClick={()=>run(async()=>{const arr=JSON.parse(famJson);if(!Array.isArray(arr)||!arr.length)throw new Error('JSON لازم يكون مصفوفة');for(const it of arr)await addDoc(col('familyGuides'),{...it,type:it.type||'qa',updatedAt:serverTimestamp()});setFamJson('');load()})}>استيراد للسحابة</button>
+                </div>
+                {famGuides.length>0&&<div className="max-h-36 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" onClick={()=>run(async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));load()})} className="text-rose-600 font-bold">حذف</button></div>)}</div>}
+              </div>
+              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>

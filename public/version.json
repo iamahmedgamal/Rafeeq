@@ -1,7 +1,7 @@
 {
-  "version": "1.6.4-6",
-  "build": 166,
+  "version": "1.6.5",
+  "build": 169,
   "bundleUrl": "",
-  "notes": "Rafeeq V1.6.4.6: رابط التحديث التلقائي الثابت، تأمين المساعد الذكي بسقف عام وسياق من السيرفر، تنبيه خصوصية الـ AI، حماية .gitignore، وقائمة المشاركة الأصلية.",
+  "notes": "Rafeeq V1.6.5: ربط إرشادات الأطفال والأسرة بالسحابة (familyGuides)، تصحيح تنبيه حرارة الرضع أقل من 3 شهور، وتجهيز ملفات استيراد الداشبورد.",
   "apkUrl": "https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk"
 }

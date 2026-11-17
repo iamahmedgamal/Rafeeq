@@ -14,14 +14,16 @@ export const MUEZZINS=[
 
 // Android plays a channel's sound, so each selectable sound gets its own channel.
 export function adhanChannelFor(muezzinId,style='full'){
+  if(style==='chime')return {id:'rafeeq_prayer_chime_v3',sound:'prayer_alert.mp3'}
   const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
   const isTakbir=style==='takbir'
   return {id:`rafeeq_adhan_v2_${m.raw}${isTakbir?'_takbir':''}`,sound:`${m.raw}${isTakbir?'_takbir':''}.mp3`}
 }
 
 export const ADHAN_STYLES=[
-  {id:'full',label:'أذان كامل'},
+  {id:'chime',label:'نغمة رفيق للصلاة (هادئة ومضمونة)'},
   {id:'takbir',label:'أول الأذان (التكبيرتين)'},
+  {id:'full',label:'أذان كامل'},
   {id:'silent',label:'تنبيه صامت'}
 ]
 
@@ -29,6 +31,7 @@ export const DEFAULT_NOTIF_PREFS={
   prayers:{Fajr:'adhan',Dhuhr:'adhan',Asr:'adhan',Maghrib:'adhan',Isha:'adhan'},
   adhanStyle:'full',
   muezzin:'cairo_abdulbasit',
+  appTone:'rafeeq',
   fasting:true,
   family:true,
   general:true
@@ -43,6 +46,7 @@ export function getNotifPrefs(){
       prayers:{...DEFAULT_NOTIF_PREFS.prayers,...(p.prayers||{})},
       adhanStyle:p.adhanStyle||'full',
       muezzin:p.muezzin||'cairo_abdulbasit',
+      appTone:p.appTone||'rafeeq',
       fasting:p.fasting!==undefined?!!p.fasting:true,
       family:p.family!==undefined?!!p.family:true,
       general:p.general!==undefined?!!p.general:true
@@ -67,7 +71,7 @@ export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='full
   stopAdhanPreview()
   if(style==='silent')return {ok:false,reason:'silent'}
   const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
-  const src=(!window.Capacitor?.isNativePlatform?.()&&navigator.onLine!==false&&m.streamUrl)?m.streamUrl:m.url
+  const src=style==='chime'?'/audio/prayer_alert.mp3':((!window.Capacitor?.isNativePlatform?.()&&navigator.onLine!==false&&m.streamUrl)?m.streamUrl:m.url)
   try{
     const audio=new Audio(src)
     previewAudio=audio
@@ -114,6 +118,7 @@ async function ensureAdhanChannel(ln){
       vibration:true
     })
     await ln.createChannel({id:'rafeeq_adhan_silent_v2',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت أذان',importance:5,visibility:1,vibration:true}).catch(()=>{})
+    await ln.createChannel({id:'rafeeq_prayer_chime_v3',name:'نغمة رفيق لمواقيت الصلاة',description:'نغمة هادئة عند دخول وقت الصلاة',importance:5,visibility:1,sound:'prayer_alert.mp3',vibration:true}).catch(()=>{})
     for(const m of MUEZZINS){
       const ch=adhanChannelFor(m.id)
       await ln.createChannel({id:ch.id,name:`مواقيت الصلاة — ${m.label}`,description:'تنبيهات مواقيت الصلاة في رفيق',importance:5,visibility:1,sound:ch.sound,vibration:true})
@@ -224,4 +229,15 @@ export async function autoScheduleStartupReminders() {
     if (parsed?.timings) return await scheduleWorshipNotifications(parsed.timings)
   } catch {}
   return false
+}
+
+export async function previewRafeeqChime(){
+  stopAdhanPreview()
+  try{
+    const a=new Audio('/audio/rafeeq_chime.mp3')
+    previewAudio=a
+    a.onended=()=>{stopAdhanPreview()}
+    await a.play()
+    return true
+  }catch{return false}
 }

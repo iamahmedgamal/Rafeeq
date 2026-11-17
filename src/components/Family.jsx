@@ -3,6 +3,8 @@ import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
 import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check} from 'lucide-react'
 import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
+import { collection, getDocs } from 'firebase/firestore'
+import { db } from '../firebase'
 import {FAMILY_VACCINES,WHO_GROWTH,PARENTING_QA} from '../data/family'
 import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
@@ -86,6 +88,8 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
   // Parenting Q&A
   const [qaAge,setQaAge]=useState('الكل'),[qaQ,setQaQ]=useState('')
+  const [remoteGuides,setRemoteGuides]=useState([])
+  useEffect(()=>{getDocs(collection(db,'familyGuides')).then(s=>{if(!s.empty)setRemoteGuides(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{})},[])
 
   useEffect(()=>{ls.set('rfq_fam_members',members)},[members])
   useEffect(()=>{ls.set('rfq_fam_meds',meds)},[meds])
@@ -155,10 +159,24 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
   const whoRef=WHO_GROWTH.reduce((p,c)=>Math.abs(c.m-age.months)<Math.abs(p.m-age.months)?c:p)
   const mMeds=meds.filter(x=>x.memberId===active?.id)
+  const shareHealthCard=async()=>{
+    if(!active)return
+    const dueList=isAdultMem(active)?[]:FAMILY_VACCINES.filter(g=>g.mandatory.some(v=>!(active.vaccines||[]).includes(v.id))).flatMap(g=>g.mandatory.filter(v=>!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age})))
+    const blob=await generateFamilyHealthCardPng({member:active,meds:mMeds,vaccines:dueList,calcAge})
+    if(!blob)return
+    const file=new File([blob],`rafeeq-health-${active.name||'family'}.png`,{type:'image/png'})
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`بطاقة ${active.name} الصحية`});return}
+    }catch{}
+    const url=URL.createObjectURL(blob)
+    const a=document.createElement('a');a.href=url;a.download=file.name;a.click()
+    setTimeout(()=>URL.revokeObjectURL(url),4000)
+  }
   const mGrowth=growth.filter(x=>x.memberId===active?.id)
   const mLabs=labs.filter(x=>x.memberId===active?.id)
   const qaAges=['الكل','0-3 شهور','3-6 شهور','6-12 شهر','1-3 سنوات','3-6 سنوات','6-12 سنة']
-  const filteredQa=PARENTING_QA.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
+  const allQa=[...PARENTING_QA,...remoteGuides.filter(x=>!x.type||x.type==='qa')]
+  const filteredQa=allQa.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
   return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
     {notice&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
@@ -180,7 +198,8 @@ export default function Family({onOpenCommunity,lang='ar'}){
         </button>)}
       </div></div>
 
-      {active&&<div className="flex gap-2 text-xs">
+      {active&&<div className="flex flex-wrap gap-2 text-xs">
+        <button type="button" onClick={shareHealthCard} className="whitespace-nowrap rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">📸 بطاقة الصحة والأدوية (صورة)</button>
         <button onClick={startEdit} className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
         {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
       </div>}

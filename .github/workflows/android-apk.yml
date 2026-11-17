@@ -23,9 +23,6 @@ jobs:
           npm run lint
           npm test
           npm audit --omit=dev --audit-level=high
-          curl -fsSL "https://www.islamcan.com/audio/adhan/azan2.mp3" -o public/audio/adhan_cairo.mp3 || true
-          curl -fsSL "https://www.islamcan.com/audio/adhan/azan1.mp3" -o public/audio/adhan_makkah.mp3 || true
-          curl -fsSL "https://www.islamcan.com/audio/adhan/azan5.mp3" -o public/audio/adhan_husary.mp3 || true
           npm run build
       - name: Firestore rules tests (emulator)
         run: npm run test:rules
@@ -37,7 +34,7 @@ jobs:
           npx cap add android
           echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' "$M"
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
           R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
@@ -54,12 +51,39 @@ jobs:
             ffmpeg -y -i "$f" -t 11 -af "afade=t=out:st=9:d=2" "$R/raw/${base}_takbir.mp3" >/dev/null 2>&1 || cp "$f" "$R/raw/${base}_takbir.mp3"
           done
           if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
+          if [ -f public/audio/rafeeq_chime.mp3 ]; then cp public/audio/rafeeq_chime.mp3 $R/raw/rafeeq_chime.mp3; fi
+          if [ -f public/audio/prayer_alert.mp3 ]; then cp public/audio/prayer_alert.mp3 $R/raw/prayer_alert.mp3; fi
           # Firebase config (needed for Google sign-in on Android)
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
           mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
           echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
           echo "cGFja2FnZSBlZy5yYWZlZXEuYXBwOwppbXBvcnQgYW5kcm9pZC5jb250ZW50LkludGVudDsKaW1wb3J0IGFuZHJvaWQubmV0LlVyaTsKaW1wb3J0IGFuZHJvaWQub3MuRW52aXJvbm1lbnQ7CmltcG9ydCBhbmRyb2lkeC5jb3JlLmNvbnRlbnQuRmlsZVByb3ZpZGVyOwppbXBvcnQgY29tLmdldGNhcGFjaXRvci4qOwppbXBvcnQgY29tLmdldGNhcGFjaXRvci5hbm5vdGF0aW9uLkNhcGFjaXRvclBsdWdpbjsKaW1wb3J0IGphdmEuaW8uKjsKaW1wb3J0IGphdmEubmV0Lkh0dHBVUkxDb25uZWN0aW9uOwppbXBvcnQgamF2YS5uZXQuVVJMOwoKQENhcGFjaXRvclBsdWdpbihuYW1lID0gIkFwa0luc3RhbGxlciIpCnB1YmxpYyBjbGFzcyBBcGtJbnN0YWxsZXJQbHVnaW4gZXh0ZW5kcyBQbHVnaW4gewogIEBQbHVnaW5NZXRob2QKICBwdWJsaWMgdm9pZCBkb3dubG9hZEFuZEluc3RhbGwoUGx1Z2luQ2FsbCBjYWxsKSB7CiAgICBTdHJpbmcgdXJsU3RyID0gY2FsbC5nZXRTdHJpbmcoInVybCIsICIiKTsKICAgIGlmICh1cmxTdHIuaXNFbXB0eSgpKSB7IGNhbGwucmVqZWN0KCJNaXNzaW5nIHVybCIpOyByZXR1cm47IH0KICAgIG5ldyBUaHJlYWQoKCkgLT4gewogICAgICB0cnkgewogICAgICAgIEZpbGUgZGlyID0gZ2V0Q29udGV4dCgpLmdldEV4dGVybmFsRmlsZXNEaXIoRW52aXJvbm1lbnQuRElSRUNUT1JZX0RPV05MT0FEUyk7CiAgICAgICAgaWYgKGRpciAhPSBudWxsICYmICFkaXIuZXhpc3RzKCkpIGRpci5ta2RpcnMoKTsKICAgICAgICBGaWxlIG91dEZpbGUgPSBuZXcgRmlsZShkaXIsICJyYWZlZXEtdXBkYXRlLmFwayIpOwogICAgICAgIEh0dHBVUkxDb25uZWN0aW9uIGNvbm4gPSAoSHR0cFVSTENvbm5lY3Rpb24pIG5ldyBVUkwodXJsU3RyKS5vcGVuQ29ubmVjdGlvbigpOwogICAgICAgIGNvbm4uc2V0SW5zdGFuY2VGb2xsb3dSZWRpcmVjdHModHJ1ZSk7CiAgICAgICAgY29ubi5jb25uZWN0KCk7CiAgICAgICAgaW50IHRvdGFsID0gY29ubi5nZXRDb250ZW50TGVuZ3RoKCk7CiAgICAgICAgdHJ5IChJbnB1dFN0cmVhbSBpbiA9IGNvbm4uZ2V0SW5wdXRTdHJlYW0oKTsgRmlsZU91dHB1dFN0cmVhbSBvdXQgPSBuZXcgRmlsZU91dHB1dFN0cmVhbShvdXRGaWxlKSkgewogICAgICAgICAgYnl0ZVtdIGJ1ZiA9IG5ldyBieXRlWzgxOTJdOwogICAgICAgICAgaW50IG4sIHJlYWQgPSAwLCBsYXN0UGN0ID0gLTE7CiAgICAgICAgICB3aGlsZSAoKG4gPSBpbi5yZWFkKGJ1ZikpICE9IC0xKSB7CiAgICAgICAgICAgIG91dC53cml0ZShidWYsIDAsIG4pOwogICAgICAgICAgICByZWFkICs9IG47CiAgICAgICAgICAgIGlmICh0b3RhbCA+IDApIHsKICAgICAgICAgICAgICBpbnQgcGN0ID0gKGludCkgKChyZWFkICogMTAwTCkgLyB0b3RhbCk7CiAgICAgICAgICAgICAgaWYgKHBjdCAhPSBsYXN0UGN0KSB7IGxhc3RQY3QgPSBwY3Q7IEpTT2JqZWN0IGQgPSBuZXcgSlNPYmplY3QoKTsgZC5wdXQoInByb2dyZXNzIiwgcGN0KTsgbm90aWZ5TGlzdGVuZXJzKCJhcGtQcm9ncmVzcyIsIGQpOyB9CiAgICAgICAgICAgIH0KICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgVXJpIHVyaSA9IEZpbGVQcm92aWRlci5nZXRVcmlGb3JGaWxlKGdldENvbnRleHQoKSwgZ2V0Q29udGV4dCgpLmdldFBhY2thZ2VOYW1lKCkgKyAiLmZpbGVwcm92aWRlciIsIG91dEZpbGUpOwogICAgICAgIEludGVudCBpbnRlbnQgPSBuZXcgSW50ZW50KEludGVudC5BQ1RJT05fVklFVyk7CiAgICAgICAgaW50ZW50LnNldERhdGFBbmRUeXBlKHVyaSwgImFwcGxpY2F0aW9uL3ZuZC5hbmRyb2lkLnBhY2thZ2UtYXJjaGl2ZSIpOwogICAgICAgIGludGVudC5hZGRGbGFncyhJbnRlbnQuRkxBR19HUkFOVF9SRUFEX1VSSV9QRVJNSVNTSU9OIHwgSW50ZW50LkZMQUdfQUNUSVZJVFlfTkVXX1RBU0spOwogICAgICAgIGdldENvbnRleHQoKS5zdGFydEFjdGl2aXR5KGludGVudCk7CiAgICAgICAgY2FsbC5yZXNvbHZlKCk7CiAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBlKSB7IGNhbGwucmVqZWN0KGUuZ2V0TWVzc2FnZSgpKTsgfQogICAgfSkuc3RhcnQoKTsKICB9Cn0K" | base64 -d > android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
-          python3 -c "import glob; mp='android/app/src/main/AndroidManifest.xml'; ms=open(mp).read(); prov='<provider android:name=\"androidx.core.content.FileProvider\" android:authorities=\"\${applicationId}.fileprovider\" android:exported=\"false\" android:grantUriPermissions=\"true\"><meta-data android:name=\"android.support.FILE_PROVIDER_PATHS\" android:resource=\"@xml/file_paths\" /></provider>'; ms=ms.replace('</application>', prov+'\n    </application>', 1) if 'file_paths' not in ms else ms; open(mp,'w').write(ms); [open(p,'w').write(open(p).read().replace('super.onCreate(savedInstanceState);', 'registerPlugin(eg.rafeeq.app.ApkInstallerPlugin.class);\n    super.onCreate(savedInstanceState);', 1)) for p in glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True) if 'ApkInstallerPlugin' not in open(p).read()]"
+          python3 - << 'PYEOF'
+          import glob, pathlib
+          mp = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          ms = mp.read_text(encoding='utf-8')
+          prov = '<provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" /></provider>'
+          if 'file_paths' not in ms:
+              ms = ms.replace('</application>', prov + '\n    </application>', 1)
+              mp.write_text(ms, encoding='utf-8')
+          main_java = """package eg.rafeeq.app;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              registerPlugin(ApkInstallerPlugin.class);
+              super.onCreate(savedInstanceState);
+            }
+          }
+          """
+          targets = glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True) or ['android/app/src/main/java/eg/rafeeq/app/MainActivity.java']
+          for p in targets:
+              pathlib.Path(p).write_text('\n'.join(line[10:] if line.startswith('          ') else line for line in main_java.splitlines()) + '\n', encoding='utf-8')
+          PYEOF
+          grep -q "class MainActivity" android/app/src/main/java/eg/rafeeq/app/MainActivity.java
           npx cap sync android
       - name: Use stable debug key (so the SHA-1 for Google sign-in never changes)
         if: github.event_name != 'pull_request'
@@ -73,6 +97,30 @@ jobs:
             echo "Using default Gradle debug keystore"
             keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey 2>/dev/null | grep -E "SHA1|SHA256" || true
           fi
+      - name: Build Play Store AAB (clean manifest without REQUEST_INSTALL_PACKAGES)
+        if: github.event_name != 'pull_request'
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
+            ./gradlew bundleRelease \
+              -Pandroid.injected.signing.store.file="$PWD/app/release.keystore" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASS" || true
+          else
+            echo "Skipping Play AAB: ANDROID_KEYSTORE_BASE64 secret not set."
+          fi
+      - name: Enable self-update permission for direct APKs
+        if: github.event_name != 'pull_request'
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q "REQUEST_INSTALL_PACKAGES" "$M" || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' "$M"
       - name: Build Debug APK
         if: github.event_name != 'pull_request'
         working-directory: android
@@ -96,11 +144,6 @@ jobs:
               -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
               -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
               -Pandroid.injected.signing.key.password="$KEY_PASS"
-            ./gradlew bundleRelease \
-              -Pandroid.injected.signing.store.file="$PWD/app/release.keystore" \
-              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
-              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$KEY_PASS" || true
           else
             echo "Skipping signed release: ANDROID_KEYSTORE_BASE64 secret not set."
           fi
@@ -113,5 +156,4 @@ jobs:
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/apk/release/app-release-unsigned.apk
             android/app/build/outputs/bundle/release/app-release.aab
-            android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: ignore

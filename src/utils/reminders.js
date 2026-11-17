@@ -7,14 +7,30 @@ const timers = {}
 let LN = null
 const ln = async () => LN || (LN = (await import('@capacitor/local-notifications')).LocalNotifications)
 
+function getFamilyChannelId() {
+  try {
+    const p = JSON.parse(localStorage.getItem('rfq_notif_prefs') || '{}')
+    return p?.appTone === 'default' ? 'rafeeq_family_v1' : 'rafeeq_family_chime_v3'
+  } catch { return 'rafeeq_family_chime_v3' }
+}
+
 async function ensureFamilyChannels(p) {
   try {
     await p.createChannel({
       id: 'rafeeq_family_v1',
-      name: 'تذكيرات الأسرة والأدوية',
+      name: 'تذكيرات الأسرة والأدوية (نغمة الجهاز)',
       description: 'تنبيهات عالية الأهمية للأدوية والتطعيمات والمستندات',
       importance: 5,
       visibility: 1,
+      vibration: true
+    })
+    await p.createChannel({
+      id: 'rafeeq_family_chime_v3',
+      name: 'تذكيرات الأسرة والأدوية (نغمة رفيق)',
+      description: 'تنبيهات بنغمة رفيق المميزة للأدوية والتطعيمات',
+      importance: 5,
+      visibility: 1,
+      sound: 'rafeeq_chime.mp3',
       vibration: true
     })
   } catch {}
@@ -70,7 +86,7 @@ export async function syncGroup(group, items) {
       id: hash(group + ':' + i.key),
       title: i.title,
       body: i.body,
-      channelId: 'rafeeq_family_v1',
+      channelId: getFamilyChannelId(),
       schedule: canExact ? { at: i.at, allowWhileIdle: true } : { at: i.at }
     }))
     if (notifs.length) {
@@ -103,7 +119,7 @@ export async function testReminder() {
   if (isNative()) {
     const p = await ln()
     await ensureFamilyChannels(p)
-    const notif = { id: 7, channelId: 'rafeeq_family_v1', title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
+    const notif = { id: 7, channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
     try {
       await p.schedule({ notifications: [notif] })
       return 'هيوصلك إشعار تجريبي بعد 5 ثواني. اقفل الشاشة وشوف.'

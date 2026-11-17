@@ -70,7 +70,7 @@ function useTheme(){
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
 
 function Landing({theme="light",setTheme=()=>{}}){
-  const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:'',landingTitle:'',landingSubtitle:'',landingBadge:''})
+  const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:'',landingTitle:'',landingSubtitle:'',landingBadge:'',landingCta:'',landingNotice:'',landingShowMockups:true,landingShowPlans:true,landingShowFaq:true,landingShowSupport:true,proPriceMonthly:49,proPriceYearly:399})
   const [showPrivacy,setShowPrivacy]=useState(false)
   const [openFaq,setOpenFaq]=useState(false)
   const {lang,setLang,t}=useAppLang()
@@ -80,13 +80,13 @@ function Landing({theme="light",setTheme=()=>{}}){
     try{if(!sessionStorage.getItem('rfq_visit_logged')){sessionStorage.setItem('rfq_visit_logged','1');ensureAuth().then(u=>u?.uid&&addDoc(collection(db,'events'),{p:'landing_visit',ts:serverTimestamp(),u:u.uid})).catch(()=>{})}}catch{}
   },[])
   const dlUrl=cfg.playStoreUrl||cfg.apkUrl
-  const dlLabel=cfg.playStoreUrl?t('downloadPlay'):t('downloadApk')
+  const dlLabel=cfg.landingCta?.trim()||(cfg.playStoreUrl?t('downloadPlay'):t('downloadApk'))
   const socials=[[isEn?'Facebook':'فيسبوك',cfg.fbUrl],[isEn?'Instagram':'إنستجرام',cfg.igUrl],[isEn?'TikTok':'تيك توك',cfg.ttUrl],[isEn?'YouTube':'يوتيوب',cfg.ytUrl]].filter(([,u])=>u)
 
   const visualFeatures=[
-    {img:'/landing/transit.jpg',title:isEn?'Gov Services & Smart Transit':'المصالح والمواصلات في مكان واحد',desc:isEn?'29+ gov guides, 99 metro stations, 30-station BRT & bill calculator.':'الخدمات الحكومية، خريطة المترو والترددي BRT، وحاسبة الفواتير.'},
-    {img:'/landing/worship.jpg',title:isEn?'Offline Mushaf & Worship':'المصحف أوفلاين والعبادات',desc:isEn?'604-page Madinah Mushaf, 27 governorates prayer times & Tasbih.':'المصحف كاملاً أوفلاين، مواقيت الصلاة، وأذكار ومسبحة.'},
-    {img:'/landing/family.jpg',title:isEn?'Family Care & Encrypted Vault':'رعاية الأسرة والخزنة المشفّرة',desc:isEn?'Vaccines, medication alerts, growth chart & local biometric Vault.':'تطعيمات، تذكيرات الأدوية، منحنى النمو، وخزنة مستندات محلية.'}
+    {img:'/landing/transit.jpg',title:isEn?'Gov Services & Smart Transit':'المصالح والمواصلات في مكان واحد',desc:isEn?'29+ gov guides, 99+ metro stations, BRT, regional hubs, trains & intercity buses.':'الخدمات الحكومية، المترو والترددي BRT، مواقف المحافظات، القطارات، وحاسبة الفواتير.'},
+    {img:'/landing/worship.jpg',title:isEn?'Offline Mushaf & Worship':'المصحف أوفلاين والعبادات',desc:isEn?'604-page Madinah Mushaf, 27 governorates prayer times, Adhan & Tasbih.':'المصحف كاملاً أوفلاين، مواقيت الصلاة بأصوات المؤذنين، وأذكار ومسبحة.'},
+    {img:'/landing/family.jpg',title:isEn?'Family Care, Vault & Smart AI':'رعاية الأسرة والخزنة والمساعد الذكي',desc:isEn?'Vaccines, shareable Health Card PNG, encrypted Vault backup & Messenger-style AI.':'تطعيمات، بطاقة صحة الطفل للمشاركة، خزنة بنسخة احتياطية مشفّرة، ومساعد رفيق الذكي.'}
   ]
 
   return <div className="rf-landing w-full px-4 py-6 sm:px-6" dir={isEn?'ltr':'rtl'}>
@@ -102,10 +102,12 @@ function Landing({theme="light",setTheme=()=>{}}){
       </div>
     </div>
 
+    {cfg.landingNotice?.trim()&&<div className="mb-3 rounded-2xl border border-brand/30 bg-brand/10 px-4 py-2.5 text-center text-xs font-bold text-nile dark:text-mint">{cfg.landingNotice}</div>}
+
     <section className="rf-hero">
       <div className="rf-hero-copy space-y-3 text-center md:text-start">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-mint">
-            <Logo s={22}/><span>v{APP_VERSION}</span>
+            <Logo s={22}/><span>{cfg.landingBadge?.trim()||`v${APP_VERSION}`}</span>
           </div>
           <h1 className="text-3xl font-extrabold">{cfg.landingTitle||t('appName')}</h1>
           <p className="text-sm leading-7 text-white/90">{cfg.landingSubtitle||t('landingHero')}</p>
@@ -132,9 +134,9 @@ function Landing({theme="light",setTheme=()=>{}}){
       ))}
     </div>
 
-    <LandingMockups isEn={isEn}/>
+    {cfg.landingShowMockups!==false&&<LandingMockups isEn={isEn}/>}
 
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    {cfg.landingShowPlans!==false&&<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2">
         <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
@@ -144,17 +146,17 @@ function Landing({theme="light",setTheme=()=>{}}){
         </ul>
       </div>
       <div className="rounded-3xl border border-brand/40 bg-white p-5 shadow-sm dark:bg-night-2">
-        <h3 className="mb-2 text-sm font-bold text-brand">{t('proPlan')}</h3>
+        <h3 className="mb-2 text-sm font-bold text-brand">{t('proPlan')} · {Number(cfg.proPriceMonthly||49)} {isEn?'EGP/mo':'ج.م/شهر'} · {Number(cfg.proPriceYearly||399)} {isEn?'EGP/yr':'ج.م/سنة'}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
           <li>• {isEn?'Real-time shared family household between spouses':'مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة'}</li>
           <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + خزنة مفتوحة'}</li>
           <li>• {isEn?'Gradient Color Themes, Pro gold frame & exclusive Community avatars':'سمات ألوان متدرجة + إطار ذهبي وأفاتارات حصرية بالمجتمع'}</li>
         </ul>
       </div>
-    </div>
+    </div>}
 
     <div className="space-y-2.5">
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+      {cfg.landingShowFaq!==false&&<div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
         <button onClick={()=>setOpenFaq(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
           <span>{isEn?'Frequently Asked Questions':'الأسئلة الشائعة (FAQ)'}</span>
           <ChevronDown size={16} className={'transition-transform '+(openFaq?'rotate-180':'')}/>
@@ -164,7 +166,7 @@ function Landing({theme="light",setTheme=()=>{}}){
           <p><strong>• {isEn?'How do I activate Rafeeq Pro?':'إزاي أفعل باقة رفيق برو؟'}</strong> {isEn?'From the Account tab by entering a promo code or submitting a payment request.':'من تبويب «حسابي» عبر إدخال كود برومو أو إرسال طلب الاشتراك.'}</p>
           <p><strong>• {isEn?'Are Vault documents uploaded online?':'هل مستندات الخزنة بتترفع على الإنترنت؟'}</strong> {isEn?'No, all Vault photos and documents are encrypted and stored locally on your device only.':'لا، كل صور ومستندات الخزنة بتتشفر وتتحفظ محلياً على جهازك فقط.'}</p>
         </div>}
-      </div>
+      </div>}
 
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
         <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
@@ -180,11 +182,13 @@ function Landing({theme="light",setTheme=()=>{}}){
     </div>
 
     <div className="space-y-3 text-center text-sm">
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق</p>
-      <div className="flex flex-wrap justify-center gap-2">
-        <a className="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
-        <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-night-2 dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
-      </div>
+      {cfg.landingShowSupport!==false&&<>
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق</p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <a className="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
+          <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-night-2 dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
+        </div>
+      </>}
       {!!socials.length&&<div className="flex flex-wrap justify-center gap-2 pt-1">
         {socials.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold text-ink dark:border-night-line dark:bg-night-2 dark:text-softgray">{label}</a>)}
       </div>}
@@ -636,6 +640,17 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           </div>
         </div>
       </div>
+      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-bold">نغمة تنبيهات الأدوية والأسرة والرسائل:</span>
+          <button type="button" onClick={()=>previewRafeeqChime()} className="rounded-xl bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">استماع لنغمة رفيق 🔊</button>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {[['rafeeq','نغمة رفيق المميزة'],['default','نغمة الموبايل الافتراضية']].map(([id,lb])=>(
+            <button type="button" key={id} onClick={()=>updPref({...nprefs,appTone:id})} className={'rounded-xl px-3 py-1.5 text-[11px] font-bold '+((nprefs.appTone||'rafeeq')===id?'rf-grad-btn':'bg-white dark:bg-night-2')}>{lb}</button>
+          ))}
+        </div>
+      </div>
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <button type="button" onClick={async()=>{const r=await scheduleTestNotification();setTestMsg(r.msg)}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold">جرّب إشعار الأذان بعد 5 ثواني</button>
         {testMsg&&<span className="text-[11px] font-bold text-brand dark:text-mint">{testMsg}</span>}
@@ -850,6 +865,8 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
     ...EMBASSIES.map(x=>({t:x.country,k:'سفارة',go:()=>openPortal('abroad'),s:norm(x.country)})),
     ...SURAHS.map(x=>({t:'سورة '+x[1],k:'مصحف',go:()=>openPortal('worship'),s:norm(x[1])})),
     ...METRO_STATIONS.map(x=>({t:'محطة '+x.name,k:'مترو',go:()=>openPortal('transit'),s:norm(x.name)})),
+    ...MICROBUS_HUBS.map(x=>({t:x.hub,k:'موقف ميكروباص',go:()=>openPortal('transit'),s:norm(x.hub+' '+(x.gov||'')+' '+(x.routes||[]).join(' '))})),
+    ...EMERGENCY.map(([nm,num])=>({t:`${nm} (${num})`,k:'طوارئ',go:()=>openPortal('emergency'),s:norm(nm+' '+num)})),
     ...Object.entries(PLACES_BY_SERVICE).flatMap(([sid,arr])=>(arr||[]).map(p=>({t:p.name,k:'مكتب / مكان',go:()=>openService(sid),s:norm(p.name)}))),
     ...HOME_CARDS.map(x=>({t:x.t,k:'قسم',go:()=>openPortal(x.id),s:norm(x.t+' '+x.d)}))
   ],[])

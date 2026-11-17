@@ -74,8 +74,24 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [stQ,setStQ]=useState('')
   const [stLine,setStLine]=useState('all')
   const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
+  const [recentRoutes,setRecentRoutes]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_recent')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
+
+  const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')]
+  const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
+  const allTrains=[...TRAINS,...remoteTransit.filter(x=>x.type==='train')]
+  const allMetro=[...METRO_STATIONS,...remoteTransit.filter(x=>x.type==='metro')].map(s=>({...s,lines:Array.isArray(s.lines)?s.lines:[]}))
 
   const route=solveMetroRoute(fromSt,toSt,incLine4)
+  useEffect(()=>{
+    if(!route||fromSt===toSt)return
+    setRecentRoutes(prev=>{
+      const key=`${fromSt}←${toSt}`
+      if(prev[0]?.key===key)return prev
+      const next=[{key,from:fromSt,to:toSt},...prev.filter(x=>x.key!==key)].slice(0,3)
+      try{localStorage.setItem('rfq_metro_recent',JSON.stringify(next))}catch{}
+      return next
+    })
+  },[fromSt,toSt])
   const visibleStations=incLine4?allMetro:allMetro.filter(s=>!(s.lines.length===1&&s.lines[0]==='line4'))
   const pickerStations=visibleStations.filter(s=>{
     if(stLine!=='all'&&!s.lines.includes(stLine))return false
@@ -92,11 +108,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     const next=[{id,from:route.from,to:route.to,count:route.count,fare:route.fare},...saved]
     setSaved(next);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(next))}catch{}
   }
-
-  const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')]
-  const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
-  const allTrains=[...TRAINS,...remoteTransit.filter(x=>x.type==='train')]
-  const allMetro=[...METRO_STATIONS,...remoteTransit.filter(x=>x.type==='metro')]
   const filteredTrains=allTrains.filter(t=>{
     const q=trainQ.trim().toLowerCase()
     const matchQ=!q||String(t.no||'').includes(q)||String(t.type||'').toLowerCase().includes(q)||String(t.line||'').toLowerCase().includes(q)||(Array.isArray(t.stops)&&t.stops.some(s=>String(s).toLowerCase().includes(q)))

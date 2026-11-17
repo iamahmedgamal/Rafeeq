@@ -684,10 +684,17 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         if (aRes.ok) {
           const aRaw = await aRes.json()
           const aProf = fromFsDoc(aRaw)
-          const nextPts = Math.max(0, (Number(aProf.points) || 0) + evalVote.authorPointsDelta)
+          const likeDay = new Date().toISOString().slice(0, 10)
+          const prevLikePts = aProf.dailyLikeDate === likeDay ? (Number(aProf.dailyLikePts) || 0) : 0
+          const likeCap = Number(ptsRules?.dailyLikeCap ?? POINTS.dailyLikeCap) || 25
+          const deltaPts = evalVote.authorPointsDelta > 0
+            ? Math.max(0, Math.min(evalVote.authorPointsDelta, likeCap - prevLikePts))
+            : evalVote.authorPointsDelta
+          const nextLikePts = Math.max(0, prevLikePts + deltaPts)
+          const nextPts = Math.max(0, (Number(aProf.points) || 0) + deltaPts)
           const nextLikesRec = Math.max(0, (Number(aProf.likesReceived) || 0) + evalVote.likeDelta)
           const nextBadges = computeEarnedBadges({ ...aProf, points: nextPts, likesReceived: nextLikesRec })
-          writes.push(partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${target.uid}`, { points: nextPts, likesReceived: nextLikesRec, badges: nextBadges }, { updateTime: aRaw.updateTime }))
+          writes.push(partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${target.uid}`, { points: nextPts, likesReceived: nextLikesRec, badges: nextBadges, dailyLikeDate: likeDay, dailyLikePts: nextLikePts }, { updateTime: aRaw.updateTime }))
         }
       }
 
