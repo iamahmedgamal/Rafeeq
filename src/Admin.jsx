@@ -21,7 +21,7 @@ import {audit} from './audit'
 import {APP_TONES,ADHAN_STYLES,PRAYER_VOICES,previewAdhanSound,previewRafeeqChime} from './utils/notificationPrefs'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
-import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap} from 'lucide-react'
+import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2} from 'lucide-react'
 
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
