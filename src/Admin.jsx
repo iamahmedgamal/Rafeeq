@@ -43,7 +43,7 @@ const col=n=>collection(db,n)
 const cnt=async q=>{try{return (await getCountFromServer(q)).data().count}catch{return 0}}
 const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
-const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
+const card='rf-admin-card rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const empty={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)
@@ -146,7 +146,7 @@ export default function Admin(){
 
   const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ بنجاح')}catch(e){setMsg('فشل: '+e.message)}}
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
-  const shell=c=><div className={(adminDark?'dark ':'')+'min-h-screen bg-cream p-4 text-navy dark:bg-night dark:text-line'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-6xl">{c}</div></div>
+  const shell=c=><div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-cream p-4 text-navy dark:bg-night dark:text-line'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-6xl">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
   if(!user||!user.email)return shell(<div className="mt-24 text-center"><h1 className="mb-2 text-2xl font-bold">لوحة إدارة رفيق</h1><p className="mb-6 text-sm">للمصرّح لهم فقط</p>
@@ -257,7 +257,7 @@ export default function Admin(){
   }).slice(0,15):[]
 
   return shell(<div>
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="rf-admin-header mb-4 flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION}</p></div></div>
       <div className="flex flex-wrap gap-2">
         <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
@@ -275,7 +275,7 @@ export default function Admin(){
     </div>
 
     <div className={'grid grid-cols-1 gap-4 md:items-start '+(sidebarCollapsed?'md:grid-cols-[68px_1fr]':'md:grid-cols-[245px_1fr]')}>
-      <aside className={(mobileNavOpen?'block ':'hidden md:block ')+'rounded-2xl border border-softgray bg-white p-2.5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5 md:sticky md:top-4'}>
+      <aside className={(mobileNavOpen?'block ':'hidden md:block ')+'rf-admin-sidebar rounded-2xl border border-softgray bg-white p-2.5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5 md:sticky md:top-4'}>
         <div className="hidden md:flex items-center justify-between px-1">
           {!sidebarCollapsed&&<span className="text-[11px] font-extrabold text-nile dark:text-mint">{lang==='ar'?'وحدة التحكم':'Operations'}</span>}
           <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} title={sidebarCollapsed?'توسيع القائمة':'طي القائمة'} className="rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-mint">{sidebarCollapsed?<PanelRightOpen size={15}/>:<PanelRightClose size={15}/>}</button>
@@ -283,14 +283,14 @@ export default function Admin(){
         {groups.map(([grp,keys])=>{
           const items=tabs.filter(([k])=>keys.includes(k))
           if(!items.length)return null
-          return <div key={grp} className="rounded-xl bg-paper p-2 dark:bg-night">
-            {!sidebarCollapsed&&<p className="mb-1.5 px-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">{grp}</p>}
-            <div className="flex flex-wrap gap-1 md:flex-col">{items.map(([k,l])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;return <button key={k} title={l} onClick={()=>{setTab(k);setMobileNavOpen(false)}} className={'flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-right text-xs font-bold transition '+(sidebarCollapsed?'justify-center ':'')+(tab===k?'bg-nile text-white dark:bg-brand':'text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-night-2')}><Icon size={15} className="shrink-0"/>{!sidebarCollapsed&&<span className="truncate">{l}</span>}</button>})}</div>
+          return <div key={grp} className="rf-admin-nav-group rounded-xl bg-paper p-2 dark:bg-night">
+            {!sidebarCollapsed&&<p className="rf-admin-nav-label mb-1.5 px-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">{grp}</p>}
+            <div className="flex flex-wrap gap-1 md:flex-col">{items.map(([k,l])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;return <button key={k} title={l} onClick={()=>{setTab(k);setMobileNavOpen(false)}} aria-current={tab===k?'page':undefined} className={'flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-right text-xs font-bold transition '+(sidebarCollapsed?'justify-center ':'')+(tab===k?'bg-nile text-white dark:bg-brand':'text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-night-2')}><Icon size={15} className="shrink-0"/>{!sidebarCollapsed&&<span className="truncate">{l}</span>}</button>})}</div>
           </div>
         })}
       </aside>
 
-      <main className="min-w-0 space-y-4">
+      <main className="rf-admin-main min-w-0 space-y-4">
         {(openCount>0||pendingPays>0)&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-4 py-2.5 text-xs font-bold text-nile dark:text-brass">
           <span>تنبيهات تحتاج مراجعتك الآن: {openCount>0?`تذاكر مفتوحة (${openCount}) `:''}{pendingPays>0?`· طلبات دفع معلّقة (${pendingPays})`:''}</span>
           <div className="flex gap-1.5">

@@ -1,5 +1,5 @@
-export const APP_VERSION = '1.6.0'
-export const APP_BUILD = 160
+export const APP_VERSION = '1.6.1'
+export const APP_BUILD = 161
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)

@@ -1,0 +1,63 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const read = p => fs.readFileSync(path.join(root, p), 'utf8')
+
+test('V1.6.1 release metadata is aligned across package, lockfile, updater and public manifest', () => {
+  const pkg = JSON.parse(read('package.json'))
+  const lock = JSON.parse(read('package-lock.json'))
+  const ver = JSON.parse(read('public/version.json'))
+  const updater = read('src/utils/updater.js')
+  assert.equal(pkg.version, '1.6.1')
+  assert.equal(lock.version, '1.6.1')
+  assert.equal(lock.packages[''].version, '1.6.1')
+  assert.equal(ver.version, '1.6.1')
+  assert.equal(ver.build, 161)
+  assert.match(updater, /APP_VERSION = '1\.6\.1'/)
+  assert.match(updater, /APP_BUILD = 161/)
+})
+
+test('brand themes use valid RGB triplets for Tailwind alpha color utilities', () => {
+  const css = read('src/index.css')
+  for (const theme of ['emerald_calm', 'nile_mist', 'warm_night']) {
+    const block = css.match(new RegExp('\\[data-theme="' + theme + '"\\]\\s*\\{([^}]+)\\}'))
+    assert.ok(block, theme + ' theme exists')
+    assert.match(block[1], /--c-brand:\s*\d+\s+\d+\s+\d+/)
+    assert.match(block[1], /--c-nile:\s*\d+\s+\d+\s+\d+/)
+    assert.match(block[1], /--c-paper:\s*\d+\s+\d+\s+\d+/)
+  }
+})
+
+test('public landing page and Admin console are wired to the refined responsive design hooks', () => {
+  const app = read('src/App.jsx')
+  const admin = read('src/Admin.jsx')
+  const css = read('src/index.css')
+  assert.match(app, /className="rf-landing/)
+  assert.match(app, /className="rf-site-nav/)
+  assert.match(app, /className="rf-hero"/)
+  assert.match(app, /className="rf-feature-grid"/)
+  assert.match(admin, /rf-admin-shell/)
+  assert.match(admin, /rf-admin-sidebar/)
+  assert.match(admin, /rf-admin-main/)
+  assert.match(admin, /aria-current=\{tab===k\?'page':undefined\}/)
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*\.rf-hero/)
+})
+
+test('Mushaf cache and Adhan scheduling/audio configuration remain present and unchanged in behavior', () => {
+  const sw = read('public/sw.js')
+  const mushaf = read('src/utils/mushafCache.js')
+  const prefs = read('src/utils/notificationPrefs.js')
+  assert.match(sw, /rafeeq-mushaf-v12_1/)
+  assert.match(sw, /rafeeq-v1_61-app/)
+  assert.match(mushaf, /MUSHAF_CACHE_NAME/)
+  assert.match(prefs, /export async function scheduleWorshipNotifications/)
+  assert.match(prefs, /adhanChannelFor/)
+  assert.match(prefs, /streamUrl/)
+  for (const file of ['public/audio/adhan_cairo.mp3','public/audio/adhan_makkah.mp3','public/audio/adhan_husary.mp3']) {
+    assert.ok(fs.statSync(path.join(root, file)).size > 1000, file + ' exists')
+  }
+})

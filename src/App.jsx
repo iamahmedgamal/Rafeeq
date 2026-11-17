@@ -89,8 +89,8 @@ function Landing({theme="light",setTheme=()=>{}}){
     {img:'/landing/family.jpg',title:isEn?'Family Care & Encrypted Vault':'رعاية الأسرة والخزنة المشفّرة',desc:isEn?'Vaccines, medication alerts, growth chart & local biometric Vault.':'تطعيمات، تذكيرات الأدوية، منحنى النمو، وخزنة مستندات محلية.'}
   ]
 
-  return <div className="mx-auto max-w-4xl px-5 py-8 space-y-8" dir={isEn?'ltr':'rtl'}>
-    <div className="flex items-center justify-between gap-3 rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-night-line dark:bg-night-2/90">
+  return <div className="rf-landing w-full px-4 py-6 sm:px-6" dir={isEn?'ltr':'rtl'}>
+    <div className="rf-site-nav rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-night-line dark:bg-night-2/90">
       <div className="flex items-center gap-2.5">
         <Logo s={38}/>
         <div><p className="text-sm font-extrabold text-nile dark:text-white">{t('appName')}</p><p className="text-xs font-semibold text-brand">{t('tagline')}</p></div>
@@ -102,9 +102,8 @@ function Landing({theme="light",setTheme=()=>{}}){
       </div>
     </div>
 
-    <div className="relative overflow-hidden rounded-[28px] bg-nile p-6 sm:p-8 text-white shadow-sm">
-      <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
-        <div className="space-y-3 text-center md:text-start">
+    <section className="rf-hero">
+      <div className="rf-hero-copy space-y-3 text-center md:text-start">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-mint">
             <Logo s={22}/><span>v{APP_VERSION}</span>
           </div>
@@ -116,21 +115,20 @@ function Landing({theme="light",setTheme=()=>{}}){
               :<p className="inline-block rounded-2xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white">{isEn?'APK / Google Play link will appear once published':'رابط التحميل هيظهر هنا فور النشر من الإدارة'}</p>}
           </div>
         </div>
-        <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-md">
+        <div className="rf-hero-art overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-md">
           <img src="/landing/hero.jpg" alt={t('appName')} className="h-56 w-full object-cover sm:h-64" loading="eager"/>
         </div>
-      </div>
-    </div>
+    </section>
 
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div className="rf-feature-grid">
       {visualFeatures.map((f,i)=>(
-        <div key={i} className="overflow-hidden rounded-3xl border border-softgray bg-white shadow-sm transition hover:-translate-y-0.5 dark:border-night-line dark:bg-night-2">
+        <article key={i} className="rf-feature overflow-hidden rounded-3xl border border-softgray bg-white shadow-sm transition hover:-translate-y-0.5 dark:border-night-line dark:bg-night-2">
           <img src={f.img} alt={f.title} className="h-44 w-full object-cover" loading="lazy"/>
           <div className="p-4 space-y-1">
             <h2 className="text-sm font-extrabold text-nile dark:text-white">{f.title}</h2>
             <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{f.desc}</p>
           </div>
-        </div>
+        </article>
       ))}
     </div>
 
