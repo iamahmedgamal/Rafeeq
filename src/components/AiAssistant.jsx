@@ -77,7 +77,8 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-md space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2" onClick={e => e.stopPropagation()}>
+          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-line bg-white shadow-2xl dark:border-night-line dark:bg-night-2" onClick={e => e.stopPropagation()}>
+          <div className="flex items-center justify-between gap-2 bg-gradient-to-l from-nile to-brand px-5 py-3.5 text-white">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles size={18} className="text-brand" />
@@ -107,6 +108,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
                 <Send size={13} />{busy ? '...' : (lang === 'en' ? 'Ask' : 'اسأل')}
               </button>
             </form>
+            </div>
           </div>
         </div>
       )}

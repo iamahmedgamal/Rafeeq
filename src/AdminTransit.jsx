@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { collection, doc, getDocs, limit, orderBy, query, updateDoc } from 'firebase/firestore'
+import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore'
 import { db } from './firebase'
 import { ROUTE_STATUSES } from './utils/transitModeration'
 import { audit } from './audit'
@@ -9,6 +9,12 @@ const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:bor
 export default function AdminTransit() {
   const [routes, setRoutes] = useState([])
   const [reports, setReports] = useState([])
+  const [remoteItems, setRemoteItems] = useState([])
+  const [remoteIc, setRemoteIc] = useState([])
+  const [jsonTarget, setJsonTarget] = useState('transitData')
+  const [jsonType, setJsonType] = useState('train')
+  const [jsonText, setJsonText] = useState('')
+  const [jsonMsg, setJsonMsg] = useState('')
 
   const load = async () => {
     try {
@@ -21,7 +27,35 @@ export default function AdminTransit() {
     } catch {}
   }
 
+    try {
+      const td = await getDocs(query(collection(db, 'transitData'), limit(100)))
+      setRemoteItems(td.docs.map(d => ({ id: d.id, ...d.data() })))
+    } catch {}
+    try {
+      const ic = await getDocs(query(collection(db, 'intercityData'), limit(100)))
+      setRemoteIc(ic.docs.map(d => ({ id: d.id, ...d.data() })))
+    } catch {}
+  }
+
   useEffect(() => { load() }, [])
+
+  const importJson = async () => {
+    setJsonMsg('')
+    try {
+      const arr = JSON.parse(jsonText)
+      if (!Array.isArray(arr) || !arr.length) throw new Error('لازم الملف يكون JSON Array فيه عناصر')
+      let n = 0
+      for (const item of arr) {
+        const payload = jsonTarget === 'transitData' ? { ...item, type: item.type || jsonType, updatedAt: serverTimestamp() } : { ...item, updatedAt: serverTimestamp() }
+        await addDoc(collection(db, jsonTarget), payload)
+        n++
+      }
+      await audit('transit_json_import', `${jsonTarget}: +${n}`)
+      setJsonText('')
+      setJsonMsg(`تم استيراد ${n} عنصر بنجاح ✓`)
+      load()
+    } catch (e) { setJsonMsg('خطأ: ' + e.message) }
+  }
 
   const setStatus = async (r, status) => {
     const history = [...(r.history || []), { prevStatus: r.status, nextStatus: status, at: new Date().toISOString() }]
@@ -32,6 +66,46 @@ export default function AdminTransit() {
 
   return (
     <div className="space-y-4">
+      <div className={card + ' space-y-3'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold">استيراد وتعديل بيانات المواصلات عن بُعد (JSON)</h2>
+          <span className="text-[11px] font-bold text-slate-500">مواقف/قطارات/باصات: {remoteItems.length} · سوبر جيت: {remoteIc.length}</span>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">ارفع أو الصق JSON لإضافة أو تحديث خطوط القطارات، النقل العام، المواقف، المترو، أو السوبر جيت فوراً بدون تحديث التطبيق.</p>
+        <div className="flex flex-wrap gap-2 text-xs">
+          <select value={jsonTarget} onChange={e => setJsonTarget(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold dark:border-night-line dark:bg-night">
+            <option value="transitData">مواصلات داخلية (transitData)</option>
+            <option value="intercityData">سفر وسوبر جيت (intercityData)</option>
+          </select>
+          {jsonTarget === 'transitData' && (
+            <select value={jsonType} onChange={e => setJsonType(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold dark:border-night-line dark:bg-night">
+              <option value="train">قطار (train)</option>
+              <option value="bus">نقل عام (bus)</option>
+              <option value="hub">موقف (hub)</option>
+              <option value="metro">محطة مترو (metro)</option>
+            </select>
+          )}
+          <label className="cursor-pointer rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-mint">
+            رفع ملف JSON
+            <input type="file" accept=".json,application/json" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setJsonText(String(r.result || '')); r.readAsText(f) }} />
+          </label>
+        </div>
+        <textarea rows={4} value={jsonText} onChange={e => setJsonText(e.target.value)} dir="ltr" placeholder='[{"no":"990","line":"القاهرة ← المنصورة","dep":"10:00 ص","arr":"12:15 م","price":"حسب الدرجة"}]' className="w-full rounded-xl border border-slate-300 bg-white p-2.5 font-mono text-xs dark:border-night-line dark:bg-night" />
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={importJson} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">استيراد إلى التطبيق</button>
+          {jsonMsg && <span className="text-xs font-bold text-brand dark:text-mint">{jsonMsg}</span>}
+        </div>
+        {(remoteItems.length > 0 || remoteIc.length > 0) && (
+          <div className="max-h-56 space-y-1.5 overflow-y-auto border-t border-slate-200 pt-2 dark:border-night-line">
+            {[...remoteItems.map(x => ({ ...x, _col: 'transitData' })), ...remoteIc.map(x => ({ ...x, _col: 'intercityData' }))].map(it => (
+              <div key={it._col + '_' + it.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
+                <span className="truncate font-bold">{it.hub || it.line || it.name || it.company || it.no} <span className="text-[10px] font-normal text-slate-500">({it.type || 'intercity'})</span></span>
+                <button type="button" onClick={async () => { await deleteDoc(doc(db, it._col, it.id)); load() }} className="shrink-0 rounded-lg bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف</button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
       <div className={card + ' space-y-2'}>
         <h2 className="font-bold">إدارة خطوط المواصلات المجتمعية ({routes.length})</h2>
         {routes.map(r => (

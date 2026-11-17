@@ -76,7 +76,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
 
   const route=solveMetroRoute(fromSt,toSt,incLine4)
-  const visibleStations=incLine4?METRO_STATIONS:METRO_STATIONS.filter(s=>!(s.lines.length===1&&s.lines[0]==='line4'))
+  const visibleStations=incLine4?allMetro:allMetro.filter(s=>!(s.lines.length===1&&s.lines[0]==='line4'))
   const pickerStations=visibleStations.filter(s=>{
     if(stLine!=='all'&&!s.lines.includes(stLine))return false
     if(stQ.trim()&&!s.name.includes(stQ.trim()))return false
@@ -96,6 +96,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')]
   const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
   const allTrains=[...TRAINS,...remoteTransit.filter(x=>x.type==='train')]
+  const allMetro=[...METRO_STATIONS,...remoteTransit.filter(x=>x.type==='metro')]
   const filteredTrains=allTrains.filter(t=>{
     const q=trainQ.trim().toLowerCase()
     const matchQ=!q||String(t.no||'').includes(q)||String(t.type||'').toLowerCase().includes(q)||String(t.line||'').toLowerCase().includes(q)||(Array.isArray(t.stops)&&t.stops.some(s=>String(s).toLowerCase().includes(q)))

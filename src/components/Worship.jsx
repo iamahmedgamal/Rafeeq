@@ -486,27 +486,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             </div>
           )}
 
-          {(prayerProg || fasting) && (
-            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
-              {geoLabel && <p className="text-[10px] font-bold text-emerald-700 dark:text-mint">📍 المواقيت حسب موقعك: {geoLabel}</p>}
-              {prayerProg && (
-                <div>
-                  <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span>من {prayerProg.prevLabel} إلى {prayerProg.nextLabel}</span>
-                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د ({prayerProg.pct}%)</span>
-                  </div>
-                  <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
-                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }} />
-                  </div>
-                </div>
-              )}
-              {fasting && (
-                <div className="rounded-2xl bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-                  🌙 {fasting.title}: {fasting.body}
-                </div>
-              )}
-            </div>
-          )}
+
 
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
             <h3 className="text-xs font-extrabold text-nile dark:text-white">انتقال سريع للسورة أو الصفحة</h3>
@@ -540,6 +520,22 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
 
       {sub === 'prayers' && (
         <div className="space-y-3">
+          {(prayerProg || geoLabel) && (
+            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
+              {geoLabel && <p className="text-[11px] font-bold text-brand dark:text-mint">📍 المواقيت حسب موقعك: {geoLabel}</p>}
+              {prayerProg && (
+                <div>
+                  <div className="flex items-center justify-between text-xs font-extrabold">
+                    <span>الصلاة القادمة: {prayerProg.nextLabel}</span>
+                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د</span>
+                  </div>
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }} />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
           {fasting && (
             <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
               <p className="flex items-center gap-1.5 font-extrabold text-amber-900 dark:text-amber-200"><Sparkles size={15} />{fasting.title}</p>

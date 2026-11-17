@@ -138,7 +138,7 @@ function Landing({theme="light",setTheme=()=>{}}){
       <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2">
         <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• {isEn?'29+ gov services, bill calculator, transit, schools & abroad':'الخدمات الحكومية وحاسبة الفواتير والمواصلات والمدارس'}</li>
+          <li>• {isEn?'29+ gov services, bill calculator, transit, schools & abroad':'29+ خدمة حكومية وحاسبة الفواتير والمواصلات والمدارس'}</li>
           <li>• {isEn?'604-page Offline Mushaf, Adhkar, Tasbih & 27 governorates':'المصحف أوفلاين والأذكار والمسبحة ومواقيت الصلاة'}</li>
           <li>• {isEn?'1 local child profile + 2 local Vault documents':'طفل واحد في ملف الأسرة + مستندين في الخزنة محلياً'}</li>
         </ul>
@@ -148,7 +148,7 @@ function Landing({theme="light",setTheme=()=>{}}){
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
           <li>• {isEn?'Real-time shared family household between spouses':'مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة'}</li>
           <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + خزنة مفتوحة'}</li>
-          <li>• {isEn?'6 Gradient Themes, Pro gold frame & exclusive Community avatars':'6 سمات ألوان متدرجة + إطار ذهبي وأفاتارات حصرية بالمجتمع'}</li>
+          <li>• {isEn?'Gradient Color Themes, Pro gold frame & exclusive Community avatars':'سمات ألوان متدرجة + إطار ذهبي وأفاتارات حصرية بالمجتمع'}</li>
         </ul>
       </div>
     </div>
@@ -160,9 +160,9 @@ function Landing({theme="light",setTheme=()=>{}}){
           <ChevronDown size={16} className={'transition-transform '+(openFaq?'rotate-180':'')}/>
         </button>
         {openFaq&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
-          <p><strong>• هل التطبيق مجاني؟</strong> نعم، كل الخدمات الأساسية (المصالح الحكومية، المواصلات، المصحف أوفلاين، الأذكار، المدارس) مجانية بالكامل.</p>
-          <p><strong>• إزاي أفعل باقة رفيق برو؟</strong> من تبويب «حسابي» عبر إدخال كود البرومو أو إرسال طلب التفعيل.</p>
-          <p><strong>• هل مستندات الخزنة بتترفع على الإنترنت؟</strong> لا، كل صور ومستندات الخزنة بتتحفظ محلياً على جهازك فقط.</p>
+          <p><strong>• {isEn?'Is Rafeeq free?':'هل التطبيق مجاني؟'}</strong> {isEn?'Yes, all core features (government services, transit, offline Mushaf, Adhkar, and schools) are completely free.':'نعم، كل الخدمات الأساسية (المصالح الحكومية، المواصلات، المصحف أوفلاين، الأذكار، المدارس) مجانية بالكامل.'}</p>
+          <p><strong>• {isEn?'How do I activate Rafeeq Pro?':'إزاي أفعل باقة رفيق برو؟'}</strong> {isEn?'From the Account tab by entering a promo code or submitting a payment request.':'من تبويب «حسابي» عبر إدخال كود برومو أو إرسال طلب الاشتراك.'}</p>
+          <p><strong>• {isEn?'Are Vault documents uploaded online?':'هل مستندات الخزنة بتترفع على الإنترنت؟'}</strong> {isEn?'No, all Vault photos and documents are encrypted and stored locally on your device only.':'لا، كل صور ومستندات الخزنة بتتشفر وتتحفظ محلياً على جهازك فقط.'}</p>
         </div>}
       </div>
 
@@ -562,18 +562,18 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
           </div>
           {cMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{cMsg}</p>}
-          {cStats.referralCode&&<div className="rounded-2xl border border-brand/20 bg-white p-3 dark:bg-night-2 space-y-2">
+          {(()=>{const myRefCode=cStats.referralCode||(user?.uid?referralCodeForUid(user.uid):'');return myRefCode&&<div className="rounded-2xl border border-brand/20 bg-white p-3 dark:bg-night-2 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-nile dark:text-mint">🎁 كود الدعوة الخاص بك</span>
-              <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{cStats.referralCode}</span>
+              <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{myRefCode}</span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">ابعت الكود لصاحبك؛ لما يسجل ويدخله هياخد +5 نقط ترحيب وأنت هتاخد +15 نقطة مجاناً!</p>
             <div className="flex flex-wrap gap-1.5">
-              <button type="button" onClick={()=>{navigator.clipboard?.writeText(cStats.referralCode);setCMsg('تم نسخ كود الدعوة ✓')}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">نسخ الكود</button>
-              <button type="button" onClick={()=>{const txt=`جرّب تطبيق رفيق (خدمات مصرية، مواصلات، مصحف، وصحة الأسرة) واستخدم كود الدعوة: ${cStats.referralCode}
-https://eg.rafeeq.app`;if(navigator.share)navigator.share({title:'تطبيق رفيق',text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white">📤 شارك مع صحابك</button>
+              <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);setCMsg('تم نسخ كود الدعوة ✓')}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">نسخ الكود</button>
+              <button type="button" onClick={()=>{const txt=`جرّب تطبيق رفيق (خدمات مصرية، مواصلات، مصحف، وصحة الأسرة) واستخدم كود الدعوة: ${myRefCode}
+https://eg.rafeeq.app`;if(navigator.share)navigator.share({title:'تطبيق رفيق',text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white">📤 شارك التطبيق مع صحابك</button>
             </div>
-          </div>}
+          </div>})()}
           {profEditOpen&&<form onSubmit={saveCommunityProf} className="space-y-3 border-t border-softgray pt-3 dark:border-night-line">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <input value={cName} onChange={e=>setCName(e.target.value)} placeholder="الاسم الظاهر للناس" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2"/>
@@ -628,11 +628,11 @@ https://eg.rafeeq.app`;if(navigator.share)navigator.share({title:'تطبيق ر�
         </div>
         <div>
           <p className="mb-1 text-[11px] font-bold">صوت المؤذن:</p>
-          <div className="flex gap-1.5">
-            <select value={nprefs.muezzin} onChange={e=>updPref({...nprefs,muezzin:e.target.value})} className="flex-1 rounded-xl border border-softgray bg-paper px-2 py-1.5 text-[11px] dark:border-night-line dark:bg-night">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
+            <select value={nprefs.muezzin} onChange={e=>updPref({...nprefs,muezzin:e.target.value})} className="w-full min-w-0 flex-1 rounded-xl border border-softgray bg-paper px-2 py-1.5 text-[11px] dark:border-night-line dark:bg-night">
               {MUEZZINS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}
             </select>
-            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false));if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'وضع التنبيه صامت — اختر أذان كامل أو التكبيرتين للاستماع.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand dark:bg-night">{previewPlaying?'إيقاف':'استماع'}</button>
+            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false));if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'وضع التنبيه صامت — اختر أذان كامل أو التكبيرتين للاستماع.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand dark:bg-night">{previewPlaying?'إيقاف':'استماع'}</button>
           </div>
         </div>
       </div>
@@ -997,7 +997,7 @@ function SuperApp({theme,setTheme}){
   useEffect(()=>{document.documentElement.setAttribute('data-theme',appTheme||'classic');try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme])
   const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile','community','bills','inbox']
-  const [worshipSub,setWorshipSub]=useState('quran')
+  const [worshipSub,setWorshipSub]=useState('prayers')
   const [tab,setTab]=useState('home')
   const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
