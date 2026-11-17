@@ -24,6 +24,7 @@ export default class ErrorBoundary extends Component{
         <div className="space-y-1">
           <h3 className="text-sm font-extrabold text-nile dark:text-white">{isEn?'Something went wrong here':'حصل خطأ غير متوقع في القسم ده'}</h3>
           <p className="text-xs text-slate-500 dark:text-slate-300">{isEn?'Your data is safe. You can retry or return home.':'بياناتك محفوظة بأمان. تقدر تعيد المحاولة أو ترجع للرئيسية.'}</p>
+          {this.state.error?.message&&<p className="mt-1 rounded-xl bg-rose-50 px-2.5 py-1 text-[10px] font-mono text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" dir="ltr">{String(this.state.error.message).slice(0,180)}</p>}
         </div>
         <div className="flex justify-center gap-2">
           <button onClick={()=>this.setState({hasError:false,error:null})} className="inline-flex items-center gap-1.5 rounded-2xl bg-brand px-4 py-2 text-xs font-bold text-white"><RotateCcw size={14}/>{isEn?'Retry':'إعادة المحاولة'}</button>

@@ -2,12 +2,7 @@ const KEY='rfq_notif_prefs'
 const REMOTE_AUDIO_KEY='rfq_remote_audio_cfg'
 
 export const MUEZZINS=[
-  {id:'cairo_abdulbasit',label:'أذان القاهرة (بصوت عذب)',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan2.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]},
-  {id:'makkah',label:'أذان مكة المكرمة (الحرم)',url:'/audio/adhan_makkah.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan1.mp3',raw:'adhan_makkah',notes:[523.25,587.33,622.25,587.33,523.25]},
-  {id:'husary',label:'أذان مصري (مقام راست)',url:'/audio/adhan_husary.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan5.mp3',raw:'adhan_husary',notes:[392,440,493.88,587.33,523.25]},
-  {id:'minshawi',label:'الشيخ محمد صديق المنشاوي',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan4.mp3',raw:'adhan_cairo',notes:[440,493.88,587.33,523.25,440]},
-  {id:'madinah',label:'أذان المسجد النبوي (المدينة المنورة)',url:'/audio/adhan_makkah.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan3.mp3',raw:'adhan_makkah',notes:[523.25,587.33,659.25,587.33,523.25]},
-  {id:'naqshbandi',label:'تواشيح وأذان مصري هادئ',url:'/audio/adhan_husary.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan6.mp3',raw:'adhan_husary',notes:[392,440,523.25,493.88,392]}
+  {id:'cairo_abdulbasit',label:'أذان القاهرة (بصوت عذب)',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan2.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]}
 ]
 
 export const PRAYER_VOICES={
@@ -19,11 +14,12 @@ export const PRAYER_VOICES={
 }
 
 export const APP_TONES=[
-  {id:'rafeeq',label:'نغمة رفيق الكلاسيكية',url:'/audio/rafeeq_chime.mp3',raw:'rafeeq_chime.mp3',channelId:'rafeeq_family_chime_v3'},
-  {id:'bell',label:'جرس ناعم',url:'/audio/rafeeq_bell.mp3',raw:'rafeeq_bell.mp3',channelId:'rafeeq_family_bell_v4'},
-  {id:'soft',label:'تنبيه دافئ',url:'/audio/rafeeq_soft.mp3',raw:'rafeeq_soft.mp3',channelId:'rafeeq_family_soft_v4'},
-  {id:'pulse',label:'نبضة واضحة',url:'/audio/rafeeq_pulse.mp3',raw:'rafeeq_pulse.mp3',channelId:'rafeeq_family_pulse_v4'},
-  {id:'default',label:'نغمة الموبايل الافتراضية',url:'',raw:'',channelId:'rafeeq_family_v1'}
+  {id:'tone1',label:'نغمة 1',url:'/audio/rafeeq_tone_1.mp3',raw:'rafeeq_tone_1.mp3',channelId:'rafeeq_family_tone_1_v5'},
+  {id:'tone2',label:'نغمة 2',url:'/audio/rafeeq_tone_2.mp3',raw:'rafeeq_tone_2.mp3',channelId:'rafeeq_family_tone_2_v5'},
+  {id:'tone3',label:'نغمة 3',url:'/audio/rafeeq_tone_3.mp3',raw:'rafeeq_tone_3.mp3',channelId:'rafeeq_family_tone_3_v5'},
+  {id:'tone4',label:'نغمة 4',url:'/audio/rafeeq_tone_4.mp3',raw:'rafeeq_tone_4.mp3',channelId:'rafeeq_family_tone_4_v5'},
+  {id:'tone5',label:'نغمة 5',url:'/audio/rafeeq_tone_5.mp3',raw:'rafeeq_tone_5.mp3',channelId:'rafeeq_family_tone_5_v5'},
+  {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_v1'}
 ]
 
 export function getRemoteAudioConfig(){
@@ -46,19 +42,13 @@ export function syncRemoteAudioConfig(cfg){
 
 // Android plays a channel's sound, so each selectable sound gets its own channel.
 export function adhanChannelFor(muezzinId,style='voice',prayerKey='Fajr'){
-  if(style==='voice'){
-    const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
-    return {id:pv.channelId,sound:pv.raw}
-  }
-  const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
-  const isTakbir=style==='takbir'
-  return {id:`rafeeq_adhan_v2_${m.raw}${isTakbir?'_takbir':''}`,sound:`${m.raw}${isTakbir?'_takbir':''}.mp3`}
+  if(style==='silent')return {id:'rafeeq_adhan_silent_v2',sound:undefined}
+  const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
+  return {id:pv.channelId,sound:pv.raw}
 }
 
 export const ADHAN_STYLES=[
   {id:'voice',label:'تنبيه صوتي باسم الصلاة'},
-  {id:'takbir',label:'أول الأذان (التكبيرتين)'},
-  {id:'full',label:'أذان كامل'},
   {id:'silent',label:'تنبيه صامت'}
 ]
 
@@ -66,7 +56,7 @@ export const DEFAULT_NOTIF_PREFS={
   prayers:{Fajr:'adhan',Dhuhr:'adhan',Asr:'adhan',Maghrib:'adhan',Isha:'adhan'},
   adhanStyle:'voice',
   muezzin:'cairo_abdulbasit',
-  appTone:'rafeeq',
+  appTone:'tone1',
   fasting:true,
   family:true,
   general:true
@@ -74,17 +64,19 @@ export const DEFAULT_NOTIF_PREFS={
 
 export function getNotifPrefs(){
   const remote=getRemoteAudioConfig()
-  const defStyle=remote.defaultPrayerStyle||DEFAULT_NOTIF_PREFS.adhanStyle
-  const defTone=remote.defaultAppTone||DEFAULT_NOTIF_PREFS.appTone
+  const defStyle=remote.defaultPrayerStyle==='silent'?'silent':'voice'
+  const defTone=APP_TONES.some(t=>t.id===remote.defaultAppTone)?remote.defaultAppTone:'tone1'
   try{
     const raw=localStorage.getItem(KEY)
     if(!raw)return {...DEFAULT_NOTIF_PREFS,adhanStyle:defStyle,appTone:defTone}
     const p=JSON.parse(raw)
+    const style=p.adhanStyle==='silent'?'silent':'voice'
+    const tone=APP_TONES.some(t=>t.id===p.appTone)?p.appTone:defTone
     return{
       prayers:{...DEFAULT_NOTIF_PREFS.prayers,...(p.prayers||{})},
-      adhanStyle:p.adhanStyle||defStyle,
+      adhanStyle:style,
       muezzin:p.muezzin||'cairo_abdulbasit',
-      appTone:p.appTone||defTone,
+      appTone:tone,
       fasting:p.fasting!==undefined?!!p.fasting:true,
       family:p.family!==undefined?!!p.family:true,
       general:p.general!==undefined?!!p.general:true
@@ -109,47 +101,21 @@ export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voic
   stopAdhanPreview()
   if(style==='silent')return {ok:false,reason:'silent'}
   const remote=getRemoteAudioConfig()
-  if(style==='voice'){
-    const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
-    const src=remote?.prayerAudioOverrides?.[prayerKey]||pv.url
-    try{
-      const audio=new Audio(src)
-      previewAudio=audio
-      audio.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
-      await audio.play()
-      return {ok:true}
-    }catch(e){
-      stopAdhanPreview()
-      return {ok:false,reason:e?.message||'play_error'}
-    }
-  }
-  const m=MUEZZINS.find(x=>x.id===muezzinId)||MUEZZINS[0]
-  const src=(!window.Capacitor?.isNativePlatform?.()&&navigator.onLine!==false&&m.streamUrl)?m.streamUrl:m.url
+  const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
+  const src=remote?.prayerAudioOverrides?.[prayerKey]||pv.url
   try{
     const audio=new Audio(src)
     previewAudio=audio
     audio.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
     await audio.play()
-    if(style==='takbir'){
-      previewTimer=setTimeout(()=>{stopAdhanPreview();if(onEnded)onEnded()},12000)
-    }
     return {ok:true}
-  }catch{
-    try{
-      const fallback=new Audio(m.url)
-      previewAudio=fallback
-      fallback.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
-      await fallback.play()
-      if(style==='takbir')previewTimer=setTimeout(()=>{stopAdhanPreview();if(onEnded)onEnded()},12000)
-      return {ok:true}
-    }catch(e){
-      stopAdhanPreview()
-      return {ok:false,reason:e?.message||'play_error'}
-    }
+  }catch(e){
+    stopAdhanPreview()
+    return {ok:false,reason:e?.message||'play_error'}
   }
 }
 
-export async function previewRafeeqChime(toneId='rafeeq'){
+export async function previewRafeeqChime(toneId='tone1'){
   stopAdhanPreview()
   const remote=getRemoteAudioConfig()
   const t=APP_TONES.find(x=>x.id===toneId)||APP_TONES[0]
@@ -176,22 +142,9 @@ async function getLN(){
 
 async function ensureAdhanChannel(ln){
   try{
-    await ln.createChannel({
-      id:'rafeeq_adhan_v2',
-      name:'أذان وتنبيهات الصلاة',
-      description:'تنبيهات مواقيت الصلاة والأذان في رفيق',
-      importance:5,
-      visibility:1,
-      sound:'adhan.mp3',
-      vibration:true
-    })
-    await ln.createChannel({id:'rafeeq_adhan_silent_v2',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت أذان',importance:5,visibility:1,vibration:true}).catch(()=>{})
-    for(const [pk,pv] of Object.entries(PRAYER_VOICES)){
+    await ln.createChannel({id:'rafeeq_adhan_silent_v2',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:true}).catch(()=>{})
+    for(const [,pv] of Object.entries(PRAYER_VOICES)){
       await ln.createChannel({id:pv.channelId,name:`تنبيه صلاة ${pv.label}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:pv.raw,vibration:true}).catch(()=>{})
-    }
-    for(const m of MUEZZINS){
-      const ch=adhanChannelFor(m.id,'full')
-      await ln.createChannel({id:ch.id,name:`مواقيت الصلاة — ${m.label}`,description:'تنبيهات مواقيت الصلاة في رفيق',importance:5,visibility:1,sound:ch.sound,vibration:true})
     }
   }catch{}
 }
@@ -211,13 +164,13 @@ export async function scheduleTestNotification(){
       const notifObj={
         id:9999,
         channelId:prefs.adhanStyle==='silent'?undefined:ch.id,
-        title:'تجربة إشعار الصلاة — رفيق',
-        body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن موعد أذان الفجر — الإشعارات شغّالة بنجاح!',
+        title:'تجربة تنبيه الصلاة — رفيق',
+        body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن موعد أذان الفجر — التنبيهات شغّالة بنجاح!',
         schedule:canExact?{at:new Date(Date.now()+5000),allowWhileIdle:true}:{at:new Date(Date.now()+5000)},
         sound:prefs.adhanStyle==='silent'?undefined:ch.sound
       }
       try{await ln.schedule({notifications:[notifObj]})}catch{await ln.schedule({notifications:[{...notifObj,schedule:{at:new Date(Date.now()+5000)}}]})}
-      return {ok:true,msg:canExact?'تم جدولة إشعار التجربة! اقفل الشاشة وهيوصلك خلال 5 ثواني.':'تم جدولة الإشعار (للدقة التامة فعّل "المنبهات والتذكيرات" لرفيق من إعدادات الموبايل).'}
+      return {ok:true,msg:canExact?'تم جدولة التنبيه التجريبي! اقفل الشاشة وهيوصلك خلال 5 ثواني.':'تم جدولة التنبيه (للدقة التامة فعّل "المنبهات والتذكيرات" لرفيق من إعدادات الموبايل).'}
     }catch(e){return {ok:false,msg:'تعذر جدولة الاختبار: '+(e?.message||'')}}
   }
   if(!('Notification' in window))return {ok:false,msg:'المتصفح لا يدعم الإشعارات.'}
@@ -225,9 +178,9 @@ export async function scheduleTestNotification(){
   if(p==='default')p=await Notification.requestPermission()
   if(p!=='granted')return {ok:false,msg:'الإذن مقفول من إعدادات المتصفح.'}
   setTimeout(()=>{
-    try{new Notification('تجربة إشعار رفيق',{body:'الإشعارات شغالة بنجاح على جهازك!',dir:'rtl',lang:'ar'})}catch{}
+    try{new Notification('تجربة تنبيه رفيق',{body:'التنبيهات شغالة بنجاح على جهازك!',dir:'rtl',lang:'ar'})}catch{}
   },5000)
-  return {ok:true,msg:'سيصلك إشعار التجربة خلال 5 ثواني.'}
+  return {ok:true,msg:'سيصلك تنبيه التجربة خلال 5 ثواني.'}
 }
 
 export async function scheduleWorshipNotifications(timings){

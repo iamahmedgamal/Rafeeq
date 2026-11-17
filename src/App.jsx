@@ -606,39 +606,31 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </div>}
     <div className="mb-4 border-b border-slate-200 pb-4 dark:border-night-line">
       <button type="button" onClick={()=>setOpenAcc(a=>a==='notif'?null:'notif')} className="flex w-full items-center justify-between rounded-2xl border border-brand/25 bg-brand/5 px-3.5 py-2.5 text-right font-extrabold text-nile dark:text-mint">
-        <span>🔔 إعدادات الإشعارات والأذان</span>
+        <span>🔔 إعدادات تنبيهات الصلاة والإشعارات</span>
         <span className="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">{openAcc==='notif'?'إخفاء ▲':'تخصيص ▼'}</span>
       </button>
       {openAcc==='notif'&&<div className="mt-3 space-y-3">
-      <div className="flex items-center justify-between gap-2"><h2 className="font-bold">إعدادات الإشعارات والأذان</h2><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="rounded-xl bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم كل الأذان</button></div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">اختر نوع التنبيه لكل صلاة (صوت أذان، تنبيه صامت، أو إيقاف) وفعل تنبيهات الصيام والأسرة.</p>
+      <div className="flex items-center justify-between gap-2"><h2 className="font-bold">إعدادات تنبيهات الصلاة</h2><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="whitespace-nowrap rounded-xl bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
+      <p className="text-xs text-slate-500 dark:text-slate-400">اختر نوع التنبيه لكل صلاة (تنبيه صوتي باسم الصلاة، صامت، أو إيقاف) ونغمة إشعارات التطبيق.</p>
       {isNative()&&<p className="rounded-xl bg-amber-50 p-2.5 text-[11px] font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">عشان الأذان يشتغل والموبايل مقفول: استثنِ «رفيق» من توفير البطارية واسمح بالمنبّهات الدقيقة (Exact Alarms) من إعدادات الموبايل.</p>}
       <div className="space-y-1.5">
         {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
           <div key={k} className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-xs dark:bg-night">
             <span className="font-bold">{lbl}</span>
             <div className="flex gap-1">
-              {[['adhan','أذان'],['silent','تنبيه'],['off','إيقاف']].map(([m,ml])=>(
+              {[['adhan','صوت'],['silent','تنبيه'],['off','إيقاف']].map(([m,ml])=>(
                 <button key={m} onClick={()=>updPref({...nprefs,prayers:{...nprefs.prayers,[k]:m}})} className={'rounded-xl px-2.5 py-1 font-bold transition-colors '+((nprefs.prayers?.[k]||'adhan')===m?'bg-brand text-white':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{ml}</button>
               ))}
             </div>
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-1 gap-2 pt-1 text-xs sm:grid-cols-2">
-        <div>
-          <p className="mb-1 text-[11px] font-bold">طول صوت الأذان:</p>
-          <div className="flex flex-wrap gap-1">{ADHAN_STYLES.map(st=><button type="button" key={st.id} onClick={()=>updPref({...nprefs,adhanStyle:st.id})} className={'rounded-xl px-2.5 py-1.5 text-[11px] font-bold '+(nprefs.adhanStyle===st.id?'rf-grad-btn':'bg-paper dark:bg-night')}>{st.label}</button>)}</div>
+      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-bold">نمط تنبيه مواقيت الصلاة:</p>
+          <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="whitespace-nowrap rounded-xl bg-brand/10 px-3 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">{previewPlaying?'إيقاف':'تجربة صوت الصلاة 🔊'}</button>
         </div>
-        <div>
-          <p className="mb-1 text-[11px] font-bold">صوت المؤذن:</p>
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
-            <select value={nprefs.muezzin} onChange={e=>updPref({...nprefs,muezzin:e.target.value})} className="w-full min-w-0 flex-1 rounded-xl border border-softgray bg-paper px-2 py-1.5 text-[11px] dark:border-night-line dark:bg-night">
-              {MUEZZINS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}
-            </select>
-            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false));if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'وضع التنبيه صامت — اختر أذان كامل أو التكبيرتين للاستماع.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand dark:bg-night">{previewPlaying?'إيقاف':'استماع'}</button>
-          </div>
-        </div>
+        <div className="flex flex-wrap gap-1.5">{ADHAN_STYLES.map(st=><button type="button" key={st.id} onClick={()=>updPref({...nprefs,adhanStyle:st.id})} className={'whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-bold '+(nprefs.adhanStyle===st.id?'rf-grad-btn':'bg-white dark:bg-night-2')}>{st.label}</button>)}</div>
       </div>
       <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -652,7 +644,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 pt-1">
-        <button type="button" onClick={async()=>{const r=await scheduleTestNotification();setTestMsg(r.msg)}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold">جرّب إشعار الأذان بعد 5 ثواني</button>
+        <button type="button" onClick={async()=>{const r=await scheduleTestNotification();setTestMsg(r.msg)}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold">جرّب تنبيه الصلاة بعد 5 ثواني</button>
         {testMsg&&<span className="text-[11px] font-bold text-brand dark:text-mint">{testMsg}</span>}
       </div>
       <div className="space-y-2 pt-1 text-xs">

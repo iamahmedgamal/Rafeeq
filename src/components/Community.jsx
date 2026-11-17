@@ -552,26 +552,28 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   <div className="flex items-start justify-between gap-2">
                     <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-center gap-2.5 text-right">
                       <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1">
-                          <span className={'text-xs font-bold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
-                          {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={15} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
-                          {p.authorUsername && <span className="text-[10px] text-slate-400" dir="ltr">@{p.authorUsername}</span>}
-                          {!p.isOfficialRafeeq && p.authorIsPro && <span className="whitespace-nowrap rounded-full bg-nile px-1.5 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 overflow-hidden">
+                          <span className={'truncate text-xs font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
+                          {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={14} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
+                          {!p.isOfficialRafeeq && p.authorIsPro && <span className="shrink-0 whitespace-nowrap rounded-full bg-nile px-1.5 py-0.5 text-[9px] font-extrabold text-brass">PRO</span>}
                           {p.authorCustomTag?.label && (
-                            <span className="whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
+                            <span className="shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-extrabold" style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
                               {p.authorCustomTag.label}
                             </span>
                           )}
-                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
                         </div>
-                        <span className="text-[10px] text-slate-400">{p.createdAt ? new Date(p.createdAt).toLocaleString('ar-EG-u-nu-latn') : ''}</span>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+                          {p.authorUsername && <span dir="ltr" className="font-semibold">@{p.authorUsername}</span>}
+                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
+                          <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
+                          {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900"><Pin size={9} />مثبت</span>}
+                          {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-[9px] font-bold text-slate-700"><Lock size={9} />مغلق</span>}
+                          <span>· {p.createdAt ? new Date(p.createdAt).toLocaleDateString('ar-EG-u-nu-latn') : ''}</span>
+                        </div>
                       </div>
                     </button>
-                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
-                      {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900"><Pin size={10} />مثبت</span>}
-                      {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700"><Lock size={10} />مغلق</span>}
-                      <span className={`whitespace-nowrap whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
+                    <div className="flex shrink-0 items-center gap-0.5">
                       <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>

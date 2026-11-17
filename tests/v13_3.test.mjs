@@ -3,16 +3,16 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { APP_THEMES, AVATARS, normalizeUsername, PRO_NAME_COLORS, STAFF_TAG_SUGGESTIONS } from '../src/utils/communityProfile.js'
 import { BUILTIN } from '../src/data/services.js'
-import { ADHAN_STYLES, MUEZZINS, previewAdhanSound, scheduleTestNotification } from '../src/utils/notificationPrefs.js'
+import { ADHAN_STYLES, APP_TONES, PRAYER_VOICES, previewAdhanSound, scheduleTestNotification } from '../src/utils/notificationPrefs.js'
 
 test('V13.3 version bump & cache consistency', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
   const sw = fs.readFileSync('public/sw.js', 'utf8')
-  assert.equal(pkg.version, '1.6.6')
-  assert.equal(ver.version, '1.6.6')
-  assert.equal(ver.build, 170)
-  assert.ok(sw.includes('rafeeq-v1_660-app'))
+  assert.equal(pkg.version, '1.6.7')
+  assert.equal(ver.version, '1.6.7')
+  assert.equal(ver.build, 171)
+  assert.ok(sw.includes('rafeeq-v1_670-app'))
 })
 
 test('V13.3 6 gradient themes, 26 avatars (12 free + 8 Pro + 6 hidden VIP), glowing colors & username normalizer', () => {
@@ -40,9 +40,10 @@ test('V13.3 removes Qibla compass from Worship.jsx & adds Radio server switcher'
   assert.ok(w.includes('تبديل السيرفر'))
 })
 
-test('V13.3 Adhan styles, Muezzins & 5s test notification helpers', () => {
-  assert.ok(MUEZZINS.length >= 3)
-  assert.ok(ADHAN_STYLES.length >= 3)
+test('V13.3 Prayer voice styles, 6 App tones & 5s test notification helpers', () => {
+  assert.equal(Object.keys(PRAYER_VOICES).length, 5)
+  assert.equal(APP_TONES.length, 6)
+  assert.equal(ADHAN_STYLES.length, 2)
   assert.equal(typeof previewAdhanSound, 'function')
   assert.equal(typeof scheduleTestNotification, 'function')
 })
@@ -109,7 +110,7 @@ test('V1.0.0 Official Launch version sync in Dashboard & subtle update check in 
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
   const ap = fs.readFileSync('src/App.jsx', 'utf8')
   const up = fs.readFileSync('src/utils/updater.js', 'utf8')
-  assert.ok(up.includes("APP_VERSION = '1.6.6'") && up.includes('APP_BUILD = 170'))
+  assert.ok(up.includes("APP_VERSION = '1.6.7'") && up.includes('APP_BUILD = 171'))
   assert.ok(ad.includes('APP_VERSION') && ad.includes('APP_BUILD'))
   assert.ok(ap.includes('التحقق من التحديثات') && ap.includes('APP_VERSION'))
 })
@@ -164,7 +165,7 @@ test('V1.1.0 Visual Identity 2.0, ConfirmModal, SWR sw.js, PNG og:image, Family 
   const cp = fs.readFileSync('src/utils/communityProfile.js', 'utf8')
   const ac = fs.readFileSync('src/AdminCommunity.jsx', 'utf8')
   const ca = fs.readFileSync('api/community.js', 'utf8')
-  assert.ok(sw.includes('/assets/') && sw.includes('rafeeq-v1_660-app'))
+  assert.ok(sw.includes('/assets/') && sw.includes('rafeeq-v1_670-app'))
   assert.ok(ih.includes('icon-512.png') && ih.includes('apple-touch-icon'))
   assert.ok(css.includes('#168B78') && css.includes('12px'))
   assert.ok(cm.includes('ConfirmModal'))

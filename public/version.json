@@ -1,7 +1,7 @@
 {
-  "version": "1.6.6",
-  "build": 170,
+  "version": "1.6.7",
+  "build": 171,
   "bundleUrl": "",
-  "notes": "Rafeeq V1.6.6: ربط إرشادات الأطفال والأسرة بالسحابة (familyGuides)، تصحيح تنبيه حرارة الرضع أقل من 3 شهور، وتجهيز ملفات استيراد الداشبورد.",
+  "notes": "Rafeeq V1.6.7: ربط إرشادات الأطفال والأسرة بالسحابة (familyGuides)، تصحيح تنبيه حرارة الرضع أقل من 3 شهور، وتجهيز ملفات استيراد الداشبورد.",
   "apkUrl": "https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk"
 }

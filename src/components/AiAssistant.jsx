@@ -4,6 +4,8 @@ import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { BUILTIN, EMERGENCY } from '../data/services'
 import { METRO_STATIONS, MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES } from '../data/transit'
+import { SCHOOLS } from '../data/schools'
+import { PARENTING_QA } from '../data/family'
 
 function localSmartAnswer(q) {
   const s = String(q || '').trim()
@@ -26,6 +28,10 @@ function localSmartAnswer(q) {
   if (bus) {
     return `🚌 أتوبيس نقل عام رقم ${bus.no}: من ${bus.from} إلى ${bus.to}.`
   }
+  const sch = SCHOOLS.find(sc => s.includes((sc.name || '').split(' ')[0]) || (sc.area && s.includes(sc.area)))
+  if (sch) return `🏫 ${sch.name} (${sch.gov}${sch.area ? ' - ' + sch.area : ''}) · ${sch.type || ''} · ${sch.fees || 'راجع المدرسة للتأكيد'}`
+  const qa = PARENTING_QA.find(qItem => qItem.q && s.split(' ').some(w => w.length > 3 && qItem.q.includes(w)))
+  if (qa) return `👶 ${qa.q}\n${qa.a}`
   if (/طوارئ|اسعاف|نجدة|مطافي|حريق/.test(s)) {
     return '🚨 أهم أرقام الطوارئ:\n' + EMERGENCY.slice(0, 4).map(([n, p]) => `• ${n}: ${p}`).join('\n')
   }
@@ -67,10 +73,11 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
       })
       const j = await r.json().catch(() => ({}))
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
+      const isAi = !!j?.answer
       const reply = j?.answer || localSmartAnswer(query)
-      setMessages(prev => [...prev, { role: 'assistant', text: reply }])
+      setMessages(prev => [...prev, { role: 'assistant', text: reply, mode: isAi ? 'ai' : 'local' }])
     } catch {
-      setMessages(prev => [...prev, { role: 'assistant', text: localSmartAnswer(query) }])
+      setMessages(prev => [...prev, { role: 'assistant', text: localSmartAnswer(query), mode: 'local' }])
     } finally {
       setBusy(false)
     }
@@ -164,7 +171,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
                         : 'rounded-bl-sm border border-softgray bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100'
                     }`}
                   >
-                    {m.text}
+                    {m.text}{m.role==='assistant'&&m.mode&&<span className="mt-1 block text-[9px] font-bold opacity-60">{m.mode==='ai'?'✨ Gemini AI':'⚡ رد محلي سريع'}</span>}
                   </div>
                 </div>
               ))}

@@ -152,7 +152,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 ? LRT_AND_MONORAIL.flatMap(l=>l.stations)
                 : METRO_STATIONS.filter(s=>incLine4||remoteCfg?.metroLine4Enabled||!s.lines?.every(l=>l==='line4'))
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
-        }} className="inline-flex items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة ليا'}</button>
+        }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة ليا'}</button>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
       </div>
     </div>
@@ -345,7 +345,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       {LRT_AND_MONORAIL.map(n=><div key={n.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
         <div className="flex items-center justify-between gap-2">
           <h3 className="font-bold text-sm">{n.name}</h3>
-          <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-nile dark:bg-brand/20 dark:text-mint">{n.stations.length} محطة</span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-mint-wash px-3 py-1 text-[10px] font-bold text-nile dark:bg-brand/20 dark:text-mint">{n.stations.length} محطة</span>
         </div>
         <p className="text-brand font-bold">{n.fares}</p>
         <div className="flex flex-wrap gap-1.5">{n.stations.map((s,i)=><a key={i} href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/>{s.name}</a>)}</div>

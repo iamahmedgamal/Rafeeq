@@ -76,7 +76,7 @@ test('v1.4.2: App.jsx removes duplicate Home shortcuts & filters bottom-tab item
 test('v1.4.2: notificationPrefs.js handles ExactAlarm safely and uses real Adhan v2 channels', () => {
   const np = read('src/utils/notificationPrefs.js');
   assert.match(np, /checkExactNotificationSetting/);
-  assert.match(np, /rafeeq_adhan_v2/);
+  assert.match(np, /rafeeq_prayer_voice_fajr_v4/);
 });
 
 test('v1.4.2: expanded datasets & priority-ordered EMERGENCY', () => {

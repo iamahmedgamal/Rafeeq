@@ -50,9 +50,9 @@ export function cropMushafSvg(svgText) {
   return svgText.replace(/viewBox="([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)"/, (_, x, y, w, h) => {
     const nx = Number(x), ny = Number(y), nw = Number(w), nh = Number(h)
     if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw <= 0 || nh <= 0) return _
-    const dx = nw * 0.105
-    const dy = nh * 0.08
-    return `viewBox="${(nx + dx).toFixed(1)} ${(ny + dy).toFixed(1)} ${(nw - dx * 2).toFixed(1)} ${(nh - dy * 2).toFixed(1)}"`
+    const dx = nw * 0.01
+    const dy = nh * 0.02
+    return `viewBox="${(nx + dx).toFixed(1)} ${(ny + dy).toFixed(1)} ${(nw - dx * 2).toFixed(1)} ${(nh - dy * 2).toFixed(1)}" preserveAspectRatio="xMidYMid meet"`
   })
 }
 
