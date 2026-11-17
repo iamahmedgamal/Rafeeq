@@ -691,6 +691,18 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   <button onClick={() => handleVote('comment', p.id, rc.id, -1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === -1 ? 'bg-red-600 text-white' : 'bg-paper dark:bg-night-2')}>
                                     <ThumbsDown size={10} />{rc.dislikesCount || 0}
                                   </button>
+                                  {!p.locked && (
+                                    <button
+                                      onClick={() => {
+                                        const uname = rc.authorUsername || rc.authorName
+                                        setReplyTarget({ postId: p.id, parentId: c.id, username: uname })
+                                        if (rc.authorUsername) setCommentDraft(d => ({ ...d, [replyKey]: `@${rc.authorUsername} ` }))
+                                      }}
+                                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-paper text-brand dark:bg-night-2"
+                                    >
+                                      <CornerDownLeft size={10} />رد
+                                    </button>
+                                  )}
                                 </div>
                               </div>
                             )

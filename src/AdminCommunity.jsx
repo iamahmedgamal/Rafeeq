@@ -8,7 +8,7 @@ import AvatarSvg from './components/AvatarSvg'
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-navy dark:border-night-line dark:bg-night dark:text-line'
 
-export default function AdminCommunity() {
+export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
   const [posts, setPosts] = useState([])
   const [reports, setReports] = useState([])
@@ -164,7 +164,7 @@ export default function AdminCommunity() {
             <div key={p.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="font-bold">{p.authorName}</span> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500">{p.room}</span> · <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] dark:bg-night">{p.status}</span>
+                  <button type="button" onClick={() => onInspectUser?.(p.uid)} className="font-bold text-brand hover:underline">{p.authorName}</button> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500">{p.room}</span> · <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] dark:bg-night">{p.status}</span>
                   {p.pinned && <span className="mr-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">مثبت</span>}
                   {p.locked && <span className="mr-1 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">مغلق</span>}
                 </div>

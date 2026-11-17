@@ -13,7 +13,7 @@ const ls={
 }
 
 function calcAge(birthStr){
-  if(!birthStr)return {months:0,label:'غير محدد'}
+  if(!birthStr)return {months:0,label:''}
   const b=new Date(birthStr),n=new Date()
   if(isNaN(b.getTime())||b>n)return {months:0,label:'حديث الولادة'}
   let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate()
@@ -158,13 +158,13 @@ export default function Family({onOpenCommunity}){
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <div><h2 className="font-bold text-base">بوابة الأسرة (على الجهاز فقط)</h2><p className="text-xs text-slate-500 dark:text-slate-400">بيانات أطفالك محفوظة محلياً بدون حساب.</p></div>
+        <div><h2 className="font-bold text-base">بيتك وأسرتك</h2><p className="text-xs text-slate-500 dark:text-slate-400">بياناتك وبيانات أسرتك محفوظة بأمان على جهازك.</p></div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
         {members.map(m=><button key={m.id} onClick={()=>setSelId(m.id)} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
-          {m.name} · {calcAge(m.birthDate).label}
+          {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}
       </div>
 

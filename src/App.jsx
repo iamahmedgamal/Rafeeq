@@ -420,13 +420,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity}){
           <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
             <div className="px-2"><p className="text-[10px] text-slate-500">الرسوم</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{pf?`${pf.price} ج`:'متغيرة'}</p></div>
             <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{estDuration}</p></div>
-            <div className="px-2"><p className="text-[10px] text-slate-500">أقرب مكتب</p><p className="mt-0.5 truncate text-xs font-extrabold text-brand">{nearestOffice}</p></div>
+            <div className="px-2"><p className="text-[10px] text-slate-500">الجهة المختصة</p><p className="mt-0.5 truncate text-xs font-extrabold text-brand">{cur.source?.split(' ')[0]||'مصلحة حكومية'}</p></div>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <a href="#svc-places" onClick={e=>{e.preventDefault();document.getElementById('svc-places')?.scrollIntoView({behavior:'smooth'})}} className="flex items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-3 text-xs font-extrabold text-white shadow-sm"><MapPin size={16}/>اعرض الاتجاهات / أقرب مكتب ليك</a>
-            <button onClick={()=>toggleTrip(cur,v)} className={'rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
-          </div>
+          <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
           {v&&v.note&&<p className="text-xs text-amber-700 dark:text-amber-300">{v.note}</p>}
           {vs.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{VARIANTS_NOTE}</p>}
@@ -517,27 +514,28 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   }
   return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2">
     {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-night-line">
-      <h2 className="mb-1 font-bold">حسابك</h2>
-      {au?.email?<><p className="text-sm">{au.displayName||'أهلاً بيك'}</p><p className="mb-3 text-xs text-slate-500" dir="ltr">{au.email}</p>
-        <div className="flex flex-wrap gap-2">
-          <button onClick={()=>signOutEverywhere()} className="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">تسجيل خروج</button>
-          <button type="button" onClick={()=>setDelOpen(true)} className="rounded-2xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
-          <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
-        </div>
-        <div className="mt-4 space-y-3 rounded-2xl bg-paper p-3.5 dark:bg-night">
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="sm"/>
-              <div>
-                <div className="flex flex-wrap items-center gap-1">
-                  <p className={'text-xs font-bold '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:undefined}>{cName||'ملفك في المجتمع'}</p>
-                  {cUsername&&<span className="text-[10px] text-slate-400" dir="ltr">@{cUsername}</span>}
+      <h2 className="mb-3 font-bold">حسابك وبروفايلك</h2>
+      {au?.email?<>
+        <div className="space-y-3 rounded-2xl bg-paper p-4 dark:bg-night">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="md"/>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <p className={'text-sm font-extrabold truncate '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:undefined}>{cName||au.displayName||'ملفك الشخصي'}</p>
+                  {cUsername&&<span className="text-[11px] text-slate-400" dir="ltr">@{cUsername}</span>}
                   {(()=>{const tr=getTierForPoints(cStats.points||0);return <span className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+tr.bg+' '+tr.text}>{tr.label} · {cStats.points||0} ن</span>})()}
                 </div>
-                {!!cStats.badges.length&&<div className="mt-1 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
+                <p className="mt-0.5 truncate text-[11px] text-slate-500" dir="ltr">{au.email}</p>
+                {!!cStats.badges.length&&<div className="mt-1.5 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
               </div>
             </div>
-            <button type="button" onClick={()=>setProfEditOpen(v=>!v)} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-brand shadow-sm dark:bg-night-2 dark:text-mint">{profEditOpen?'إغلاق':'تعديل الملف'}</button>
+            <button type="button" onClick={()=>setProfEditOpen(v=>!v)} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-brand shadow-sm dark:bg-night-2 dark:text-mint">{profEditOpen?'إغلاق':'تعديل البروفايل'}</button>
+          </div>
+          <div className="flex flex-wrap gap-2 border-t border-softgray pt-2.5 dark:border-night-line">
+            <button onClick={()=>signOutEverywhere()} className="rounded-xl bg-white px-3.5 py-1.5 text-[11px] font-bold text-nile shadow-sm dark:bg-night-2 dark:text-slate-200">تسجيل خروج</button>
+            <button type="button" onClick={()=>setDelOpen(true)} className="rounded-xl bg-rose-50 px-3.5 py-1.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
+            <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
           </div>
           {cMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{cMsg}</p>}
           {profEditOpen&&<form onSubmit={saveCommunityProf} className="space-y-3 border-t border-softgray pt-3 dark:border-night-line">
@@ -632,10 +630,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <div className="mt-4">
       <p className="mb-2 text-xs font-bold">ثيمات الألوان ({profIsPro?'مفتوحة لك':'5 ثيمات حصرية لـ Pro'}):</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {APP_THEMES.map(th=>{const lk=th.proOnly&&!profIsPro;return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-softgray dark:border-night-line')}>
+        {APP_THEMES.map(th=>{const isThPro=Array.isArray(remoteCfg?.proThemes)?remoteCfg.proThemes.includes(th.id):th.proOnly;const lk=isThPro&&!profIsPro;return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-softgray dark:border-night-line')}>
           <span className="h-5 w-5 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="truncate flex-1">{th.label}</span>
-          {th.proOnly&&!profIsPro&&<span className="rounded bg-nile px-1 text-[8px] text-brass">PRO</span>}
+          {isThPro&&!profIsPro&&<span className="rounded bg-nile px-1 text-[8px] text-brass">PRO</span>}
         </button>})}{themeMsg&&<p className="col-span-full mt-1 text-xs font-semibold text-brass-deep dark:text-brass">{themeMsg}</p>}
       </div>
     </div>
@@ -847,6 +845,8 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
   const famMeds=ls.getJson('rfq_fam_meds',[])
   const famMembers=ls.getJson('rfq_fam_members',[])
   const nextMed=Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
+  const savedTrips=ls.getJson('rfq_trips',[])
+  const nextTrip=Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
   const nextVac=(()=>{
     if(!Array.isArray(famMembers))return null
     for(const mm of famMembers){
@@ -854,7 +854,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
       const b=new Date(mm.birthDate);if(isNaN(b.getTime()))continue
       const months=Math.max(0,(new Date().getFullYear()-b.getFullYear())*12+(new Date().getMonth()-b.getMonth()))
       const due=FAMILY_VACCINES.find(st=>st.months>=months&&st.mandatory.some(v=>!(mm.vaccines||[]).includes(v.id)))
-      if(due)return {member:mm.name,stage:due.label}
+      if(due)return {member:mm.name,stage:due.label,monthsLeft:Math.max(0,due.months-months)}
     }
     return null
   })()
@@ -870,10 +870,10 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
 
   const todayStr=new Date().toLocaleDateString(lang==='en'?'en-GB':'ar-EG',{weekday:'long',day:'numeric',month:'long'})
   const quick=[
-    {id:'services',lbl:lang==='en'?'Start a service':'ابدأ خدمة',I:FileText},
-    {id:'vault',lbl:lang==='en'?'My vault':'خزنة أوراقي',I:ShieldCheck},
     {id:'transit',lbl:lang==='en'?'Transit':'المواصلات',I:MapPin},
-    {id:'family',lbl:lang==='en'?'My home':'بيتك',I:Calendar}
+    {id:'vault',lbl:lang==='en'?'My vault':'خزنة أوراقي',I:ShieldCheck},
+    {id:'bills',lbl:lang==='en'?'Bills':'فواتيرك',I:Zap},
+    {id:'schools',lbl:lang==='en'?'Schools':'المدارس',I:GraduationCap}
   ].filter(x=>!(disabledTabs||[]).includes(x.id))
   const align=lang==='en'?'text-left':'text-right'
 
@@ -908,15 +908,20 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
           :<p className="mt-2 text-[17px] font-bold">{t('tapForPrayer')}</p>}
         {fr&&<p className="mt-3 inline-block rounded-full bg-brass/20 px-3 py-1 text-xs font-semibold text-brass">{fr.title}</p>}
       </button>
-      {(nextVac||nextMed)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/10">
+      {(nextVac||nextMed||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/10">
         {nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-3 px-5 py-3 '+align}>
           <Syringe size={17} className="shrink-0 text-brass"/>
-          <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{lang==='en'?'Vaccination due soon':'تطعيم قرّب ميعاده'}</span><span className="block truncate text-xs text-white/70">{nextVac.member} · {nextVac.stage}</span></span>
+          <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{nextVac.monthsLeft<=1?(lang==='en'?'Vaccination due soon':'تطعيم قرّب ميعاده'):(lang==='en'?`Next vaccination (in ${nextVac.monthsLeft} mo)`:`التطعيم القادم (بعد ${nextVac.monthsLeft} شهور)`)}</span><span className="block truncate text-xs text-white/70">{nextVac.member} · {nextVac.stage}</span></span>
           <Chev size={15} className="shrink-0 text-white/50"/>
         </button>}
         {nextMed&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-3 px-5 py-3 '+align}>
           <Pill size={17} className="shrink-0 text-mint"/>
           <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{lang==='en'?'Medication':'ميعاد دوا'}</span><span className="block truncate text-xs text-white/70">{nextMed.name} ({nextMed.dose})</span></span>
+          <Chev size={15} className="shrink-0 text-white/50"/>
+        </button>}
+        {nextTrip&&<button onClick={()=>openPortal('services')} className={'rf-tap flex w-full items-center gap-3 px-5 py-3 '+align}>
+          <FileText size={17} className="shrink-0 text-brass"/>
+          <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{lang==='en'?'Upcoming errand':'مشوار قادم'}</span><span className="block truncate text-xs text-white/70">{nextTrip.name}</span></span>
           <Chev size={15} className="shrink-0 text-white/50"/>
         </button>}
       </div>}

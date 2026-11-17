@@ -193,6 +193,7 @@ export default function AdminRadar() {
               </div>
               <div className="flex gap-1.5">
                 <button onClick={() => approveQueueItem(item)} className="rounded-lg bg-brand px-3 py-1 font-bold text-white">اعتماد وإضافة للتطبيق</button>
+                {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.url || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تعبئة في المسودة</button>}
                 <button onClick={() => removeQueueItem(item.id)} className="rounded-lg bg-rose-50 px-2.5 py-1 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>
             </div>

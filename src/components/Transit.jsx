@@ -80,7 +80,7 @@ export default function Transit({onOpenCommunity}){
   return <div className="space-y-4">
     {/* Mode switcher first: one scrollable row instead of a 2-column grid with an orphan button */}
     <div className="rf-seg -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="نوع المواصلة">
-      {[['metro','المترو',Navigation],['brt','الترددي',Bus],['lrt','LRT والمونوريل',Train],['trains','القطارات',Search],['community','خطوط المجتمع',MapPin]].map(([k,l,I])=>
+      {[['metro','المترو',Navigation],['brt','الترددي',Bus],['lrt','LRT والمونوريل',Train],['trains','القطارات',Search],['community','مواقف وميكروباص',MapPin]].map(([k,l,I])=>
         <button key={k} role="tab" aria-selected={sub===k} onClick={()=>{haptic(8);setSub(k)}} className={'inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors '+(sub===k?'bg-nile text-white dark:bg-brand':'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
           <I size={15}/>{l}
         </button>
@@ -224,7 +224,27 @@ export default function Transit({onOpenCommunity}){
       </div>)}
     </div>}
 
-    {sub==='community'&&<CommunityTransit/>}
+    {sub==='community'&&<div className="space-y-4">
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>دليل المواقف الكبرى والميكروباصات ({MICROBUS_HUBS.length} موقف)</h3>
+        </div>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {MICROBUS_HUBS.map(h=><div key={h.id} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-extrabold text-nile dark:text-white">{h.hub}</span>
+              <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-bold text-brand">{h.city}</span>
+            </div>
+            <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">الخطوط: {h.routes.join(' · ')}</p>
+            <div className="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+              <span>الأجرة التقديرية: <strong className="text-brand">{h.fare}</strong></span>
+            </div>
+            {h.note&&<p className="text-[10px] text-slate-400">{h.note}</p>}
+          </div>)}
+        </div>
+      </div>
+      <CommunityTransit/>
+    </div>}
     {sub==='trains'&&<div className="space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex flex-wrap justify-between items-center gap-2">
