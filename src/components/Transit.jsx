@@ -47,6 +47,7 @@ export default function Transit({onOpenCommunity,remoteCfg}){
   const [nearest,setNearest]=useState(null)
   const [trainQ,setTrainQ]=useState('')
   const [brtQ,setBrtQ]=useState('')
+  const [busQ,setBusQ]=useState('')
   const [showAllSteps,setShowAllSteps]=useState(false)
   const [picker,setPicker]=useState(null) // 'from' | 'to' | null
   const [stQ,setStQ]=useState('')
@@ -100,7 +101,7 @@ export default function Transit({onOpenCommunity,remoteCfg}){
               ? TRAIN_STATIONS
               : sub==='lrt'
                 ? LRT_AND_MONORAIL.flatMap(l=>l.stations)
-                : METRO_STATIONS.filter(s=>includeLine4||remoteCfg?.metroLine4Enabled||!s.lines?.every(l=>l==='line4'))
+                : METRO_STATIONS.filter(s=>incLine4||remoteCfg?.metroLine4Enabled||!s.lines?.every(l=>l==='line4'))
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة ليا'}</button>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-nile dark:border-night-line dark:text-slate-200">اسأل في غرفة المواصلات</button>}
@@ -113,7 +114,7 @@ export default function Transit({onOpenCommunity,remoteCfg}){
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
-    <TransitMap mode={sub} includeLine4={includeLine4||!!remoteCfg?.metroLine4Enabled} />
+    <TransitMap mode={sub} incLine4={incLine4||!!remoteCfg?.metroLine4Enabled} />
 
     {sub==='metro'&&<div className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">

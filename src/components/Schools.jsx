@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { doc, getDoc } from 'firebase/firestore'
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search } from 'lucide-react'
 import { db } from '../firebase'
-import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS } from '../data/schools'
+import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
 import { getGovernorate } from '../utils/placeStatus'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'

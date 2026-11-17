@@ -50,7 +50,7 @@ function buildFamilyItems(members,meds,showNames){
   return items
 }
 
-export default function Family({onOpenCommunity}){
+export default function Family({onOpenCommunity,lang='ar'}){
   const {isPro}=useSubscription()
   const isAdultMem=m=>['شخصي','الزوجة','الزوج','أم','أب','بالغ'].includes(m?.relation)||m?.role==='adult'
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
@@ -58,6 +58,7 @@ export default function Family({onOpenCommunity}){
   const [tab,setTab]=useState('vaccines')
   const [delMemberId,setDelMemberId]=useState(null)
   const [notice,setNotice]=useState('')
+  const [mCustomRel,setMCustomRel]=useState('')
   const [remOn,setRemOn]=useState(()=>ls.get('rfq_rem_on',false)),[showNames,setShowNames]=useState(()=>ls.get('rfq_rem_names',false)),[remCount,setRemCount]=useState(0),[remMsg,setRemMsg]=useState('')
 
   // Add member
