@@ -281,7 +281,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .rf-glow-comm {
   animation: rfGlowPulse 2.4s ease-in-out infinite;
-  background: linear-gradient(135deg, var(--c-brand, #167D71), var(--c-nile, #123F46));
+  background: linear-gradient(135deg, rgb(var(--c-brand)), rgb(var(--c-nile)));
   color: #fff;
 }
 

@@ -61,6 +61,8 @@ export default function Family({onOpenCommunity,lang='ar'}){
   const [notice,setNotice]=useState('')
   const [mCustomRel,setMCustomRel]=useState('')
   const [vacFilter,setVacFilter]=useState('all')
+  const [selfRole,setSelfRole]=useState(()=>ls.get('rfq_fam_self_role','شخصي'))
+  useEffect(()=>{ls.set('rfq_fam_self_role',selfRole)},[selfRole])
   const [labMin,setLabMin]=useState('')
   const [labMax,setLabMax]=useState('')
   const [remOn,setRemOn]=useState(()=>ls.get('rfq_rem_on',true)),[showNames,setShowNames]=useState(()=>ls.get('rfq_rem_names',true)),[remCount,setRemCount]=useState(0),[remMsg,setRemMsg]=useState('')
@@ -164,7 +166,11 @@ export default function Family({onOpenCommunity,lang='ar'}){
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <div><h2 className="font-bold text-base">{trEn('بيتك وأسرتك', lang)}</h2><p className="text-xs text-slate-500 dark:text-slate-400">بياناتك وبيانات أسرتك محفوظة بأمان على جهازك.</p></div>
+        <div><h2 className="font-bold text-base">{trEn('بيتك وأسرتك', lang)}</h2><p className="text-xs text-slate-500 dark:text-slate-400">بياناتك وبيانات أسرتك محفوظة بأمان على جهازك.</p>
+        <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px]">
+          <span className="font-bold text-slate-500">صفتك:</span>
+          {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'rounded-full px-2 py-0.5 font-bold '+(selfRole===r?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
+        </div></div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
       </div>
 

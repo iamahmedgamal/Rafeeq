@@ -6,7 +6,10 @@ const KEY='rfq_notif_prefs'
 export const MUEZZINS=[
   {id:'cairo_abdulbasit',label:'أذان القاهرة (بصوت عذب)',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan2.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]},
   {id:'makkah',label:'أذان مكة المكرمة (الحرم)',url:'/audio/adhan_makkah.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan1.mp3',raw:'adhan_makkah',notes:[523.25,587.33,622.25,587.33,523.25]},
-  {id:'husary',label:'أذان مصري (مقام راست)',url:'/audio/adhan_husary.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan5.mp3',raw:'adhan_husary',notes:[392,440,493.88,587.33,523.25]}
+  {id:'husary',label:'أذان مصري (مقام راست)',url:'/audio/adhan_husary.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan5.mp3',raw:'adhan_husary',notes:[392,440,493.88,587.33,523.25]},
+  {id:'minshawi',label:'الشيخ المنشاوي (أذان كامل أونلاين / تكبيرتين أوفلاين)',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan4.mp3',raw:'adhan_cairo',notes:[440,493.88,587.33,523.25,440]},
+  {id:'madinah',label:'أذان المسجد النبوي (المدينة المنورة)',url:'/audio/adhan_makkah.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan3.mp3',raw:'adhan_makkah',notes:[523.25,587.33,659.25,587.33,523.25]},
+  {id:'naqshbandi',label:'تواشيح وأذان مصري هادئ',url:'/audio/adhan_husary.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan6.mp3',raw:'adhan_husary',notes:[392,440,523.25,493.88,392]}
 ]
 
 // Android plays a channel's sound, so each selectable sound gets its own channel.

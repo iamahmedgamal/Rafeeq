@@ -67,6 +67,13 @@ export const AVATARS = [
   { id: 'av_22', label: 'جد حكيم', gender: 'male', bg: '#F1F5F9', fg: '#123F46', accent: '#64748B', shape: 'eg_elder_man', proOnly: false },
   { id: 'av_23', label: 'جدة حنونة', gender: 'female', bg: '#EDE9FE', fg: '#123F46', accent: '#7C3AED', shape: 'eg_elder_woman', proOnly: false },
   { id: 'av_24', label: 'مبدع تقني', gender: 'male', bg: '#CCFBF1', fg: '#123F46', accent: '#0D9488', shape: 'eg_tech_man', proOnly: false },
+  // 6 additional free avatars (no Pro tag)
+  { id: 'av_25', label: 'صقر الذهبي', gender: 'male', bg: '#FEF3C7', fg: '#78350F', accent: '#F59E0B', shape: 'falcon', proOnly: false },
+  { id: 'av_26', label: 'لوتس النيل', gender: 'female', bg: '#E0F2FE', fg: '#0C4A6E', accent: '#0EA5E9', shape: 'lotus', proOnly: false },
+  { id: 'av_27', label: 'رحّالة النجوم', gender: 'unspecified', bg: '#EDE9FE', fg: '#4C1D95', accent: '#7C3AED', shape: 'astronaut', proOnly: false },
+  { id: 'av_28', label: 'قائد البوصلة', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#16A34A', shape: 'compass', proOnly: false },
+  { id: 'av_29', label: 'غزال الصحراء', gender: 'female', bg: '#FFEDD5', fg: '#9A3412', accent: '#EA580C', shape: 'deer', proOnly: false },
+  { id: 'av_30', label: 'أسد الواحة', gender: 'male', bg: '#FCE7F3', fg: '#831843', accent: '#DB2777', shape: 'lion', proOnly: false },
   // 8 Animated Pro-exclusive avatars
   { id: 'av_pro_1', label: 'أمير النيل (Pro)', gender: 'male', bg: '#123F46', fg: '#F4B942', accent: '#F59E0B', shape: 'eg_man_1', anim: 'flame', proOnly: true },
   { id: 'av_pro_2', label: 'رائدة النور (Pro)', gender: 'female', bg: '#0B2529', fg: '#F4B942', accent: '#10B981', shape: 'eg_hijab_1', anim: 'pulse', proOnly: true },

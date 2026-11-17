@@ -493,10 +493,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
                     <span>من {prayerProg.prevLabel} إلى {prayerProg.nextLabel}</span>
-                    <span className="tabular-nums" style={{ color: prayerProg.urgencyColor }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د ({prayerProg.pct}%)</span>
+                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د ({prayerProg.pct}%)</span>
                   </div>
                   <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
-                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.urgencyColor }} />
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }} />
                   </div>
                 </div>
               )}

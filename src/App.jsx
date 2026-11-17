@@ -567,7 +567,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
               <span className="text-xs font-extrabold text-nile dark:text-mint">🎁 كود الدعوة الخاص بك</span>
               <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{cStats.referralCode}</span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">ابعت الكود لصاحبك؛ لما يسجل ويكتبه هتاخدوا انتوا الاتنين نقاط مجانية!</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">ابعت الكود لصاحبك؛ لما يسجل ويدخله هياخد +5 نقط ترحيب وأنت هتاخد +15 نقطة مجاناً!</p>
             <div className="flex flex-wrap gap-1.5">
               <button type="button" onClick={()=>{navigator.clipboard?.writeText(cStats.referralCode);setCMsg('تم نسخ كود الدعوة ✓')}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">نسخ الكود</button>
               <button type="button" onClick={()=>{const txt=`جرّب تطبيق رفيق (خدمات مصرية، مواصلات، مصحف، وصحة الأسرة) واستخدم كود الدعوة: ${cStats.referralCode}

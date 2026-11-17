@@ -10,7 +10,7 @@ const CANNED=['شكراً لتواصلك معانا! هنراجع المعلوم
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceName:(x.kind||x.serviceName||'رسالة')
 
-export default function AdminDesk(){
+export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
   useEffect(()=>onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),limit(300)),s=>setRows(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{}),[])
   useEffect(()=>{if(!sel){setThread([]);return}return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','asc')),s=>setThread(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{})},[sel])
@@ -51,7 +51,7 @@ export default function AdminDesk(){
       <div className="space-y-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="flex items-start justify-between gap-2">
           <div><button className="mb-1 text-xs underline md:hidden" onClick={()=>setSel(null)}>رجوع للقائمة</button>
-            <h2 className="font-bold">{cur.name||'زائر'} <span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span></h2>
+            <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>onOpenUser(cur.uid)} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{cur.device||''}</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">{subj(cur)} · إجمالي رسائل العميل: {history.length}</p></div>
           <div className="flex gap-1.5">{cur.status==='closed'?<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('open')}>إعادة فتح</button>:<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('closed')}>إغلاق</button>}</div>

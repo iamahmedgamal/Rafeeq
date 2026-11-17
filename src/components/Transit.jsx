@@ -120,7 +120,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
   return <div className="space-y-4">
     {/* Mode switcher first: one scrollable row instead of a 2-column grid with an orphan button */}
-    <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="نوع المواصلة">
+    <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="نوع المواصلة">
       {[['metro', '🚇 ' + trEn('المترو', lang), Navigation], ['community', '🚐 ' + trEn('المواقف', lang), MapPin], ['buses', '🚌 ' + trEn('النقل العام', lang), Bus], ['brt', '🚄 ' + trEn('الترددي BRT', lang), Bus], ['lrt', '🚝 ' + trEn('المونوريل/LRT', lang), Train], ['trains', '🚆 ' + trEn('القطارات', lang), Search], ['intercity', '🚍 ' + trEn('سوبر جيت', lang), Bus]].map(([k, l, Icon]) =>
         <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k) }} className={'shrink-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-3.5 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
           <Icon size={13} className="shrink-0" /><span>{l}</span>
