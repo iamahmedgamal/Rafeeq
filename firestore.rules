@@ -231,6 +231,10 @@ service cloud.firestore {
         allow write: if false;
       }
     }
+    match /referralCodes/{code} {
+      allow read: if authed();
+      allow write: if false;
+    }
     match /usernames/{uname} {
       allow read: if true;
       allow write: if false;

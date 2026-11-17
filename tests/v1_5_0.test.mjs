@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isAllowedOrigin } from '../api/_cors.js'
 import { buildSafeGeminiPrompt, guestKeyFromReq } from '../api/ai.js'
-import { POINTS } from '../api/community.js'
+import { POINTS, referralCodeForUid } from '../api/community.js'
 import { INTERCITY_BUSES } from '../src/data/transit.js'
 import { PARENTING_TIPS } from '../src/data/family.js'
 import { checkProfanity } from '../src/utils/profanityFilter.js'
@@ -64,4 +64,17 @@ test('v1.5.0: Intercity SuperJet buses, Parenting tips, expanded profanity, OLED
   assert.ok(fs.existsSync(path.join(ROOT, 'public/robots.txt')))
   assert.ok(fs.existsSync(path.join(ROOT, 'public/sitemap.xml')))
   assert.ok(fs.existsSync(path.join(ROOT, '.env.example')))
+})
+
+test('v1.5.0: Unique referral codes, Metro map image, Family Pro split & Dashboard themes', () => {
+  const r1 = referralCodeForUid('user_abc_1')
+  const r2 = referralCodeForUid('user_abc_2')
+  assert.match(r1, /^RFQ[A-Z0-9]{6}$/)
+  assert.notEqual(r1, r2)
+  assert.ok(fs.existsSync(path.join(ROOT, 'public/cairo-metro-map-2024.jpg')))
+  const proJs = read('src/utils/pro.js')
+  assert.match(proJs, /hasFamilyPro/)
+  const trJsx = read('src/components/Transit.jsx')
+  assert.match(trJsx, /cairo-metro-map-2024\.jpg/)
+  assert.doesNotMatch(trJsx, /<TransitMap/)
 })

@@ -85,7 +85,7 @@ function Landing({theme="light",setTheme=()=>{}}){
 
   const visualFeatures=[
     {img:'/landing/transit.jpg',title:isEn?'Gov Services & Smart Transit':'المصالح والمواصلات في مكان واحد',desc:isEn?'29+ gov guides, 99 metro stations, 30-station BRT & bill calculator.':'29+ خدمة حكومية، خريطة المترو والترددي BRT، وحاسبة الفواتير.'},
-    {img:'/landing/worship.jpg',title:isEn?'Offline Mushaf & Worship':'المصحف أوفلاين والعبادات',desc:isEn?'604-page Madinah Mushaf, 27 governorates prayer times & Tasbih.':'مصحف 604 صفحة أوفلاين، مواقيت 27 محافظة، وأذكار ومسبحة.'},
+    {img:'/landing/worship.jpg',title:isEn?'Offline Mushaf & Worship':'المصحف أوفلاين والعبادات',desc:isEn?'604-page Madinah Mushaf, 27 governorates prayer times & Tasbih.':'المصحف كاملاً أوفلاين، مواقيت الصلاة، وأذكار ومسبحة.'},
     {img:'/landing/family.jpg',title:isEn?'Family Care & Encrypted Vault':'رعاية الأسرة والخزنة المشفّرة',desc:isEn?'Vaccines, medication alerts, growth chart & local biometric Vault.':'تطعيمات، تذكيرات الأدوية، منحنى النمو، وخزنة مستندات محلية.'}
   ]
 
@@ -141,7 +141,7 @@ function Landing({theme="light",setTheme=()=>{}}){
         <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
           <li>• {isEn?'29+ gov services, bill calculator, transit, schools & abroad':'29+ خدمة حكومية وحاسبة الفواتير والمواصلات والمدارس'}</li>
-          <li>• {isEn?'604-page Offline Mushaf, Adhkar, Tasbih & 27 governorates':'المصحف أوفلاين (604 صفحة) والأذكار والمسبحة ومواقيت 27 محافظة'}</li>
+          <li>• {isEn?'604-page Offline Mushaf, Adhkar, Tasbih & 27 governorates':'المصحف أوفلاين والأذكار والمسبحة ومواقيت الصلاة'}</li>
           <li>• {isEn?'1 local child profile + 2 local Vault documents':'طفل واحد في ملف الأسرة + مستندين في الخزنة محلياً'}</li>
         </ul>
       </div>
@@ -420,12 +420,34 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {!!fs.length&&<div><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex justify-between rounded-2xl border px-3 py-2 text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span>{x.label}</span><span>{x.price}</span></button>})}</div></div>}
           {!!st.length&&<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
 
-          {/* 3-Column Bottom Summary Strip */}
-          <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-            <div className="px-2"><p className="text-[10px] text-slate-500">الرسوم</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{pf?`${pf.price} ج`:'متغيرة'}</p></div>
-            <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{estDuration}</p></div>
-            <div className="px-2"><p className="text-[10px] text-slate-500">الجهة المختصة</p><p className="mt-0.5 truncate text-xs font-extrabold text-brand">{cur.source?.split(' ')[0]||'مصلحة حكومية'}</p></div>
-          </div>
+          {/* Smart Fees Total & Dynamic Duration */}
+          {(()=>{
+            const baseFee=Number(String(pf?.price||'').replace(/[^\d.]/g,''))||0
+            const extraDocsFee=ds.reduce((sum,d,i)=>{
+              if(docHave[dk(cur,v,i)])return sum
+              const dep=findDep(d,cur.id)
+              const depFee=dep?.fees?.[0]?.price?Number(String(dep.fees[0].price).replace(/[^\d.]/g,''))||0:0
+              return sum+depFee
+            },0)
+            const dynDur=(()=>{
+              const lbl=String(pf?.label||'')
+              const m=lbl.match(/\(([^)]+)\)/)
+              if(m)return m[1]
+              if(lbl.includes('فوري'))return 'فورية (نفس اليوم)'
+              return estDuration
+            })()
+            const totalFee=baseFee+extraDocsFee
+            return <>
+              {ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
+                <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
+                <span className="font-extrabold text-brand rf-num">{totalFee} ج</span>
+              </div>}
+              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
+                <div className="px-2"><p className="text-[10px] text-slate-500">{extraDocsFee>0?'الإجمالي التقديري':'الرسوم'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{pf?`${totalFee} ج`:'متغيرة'}</p></div>
+                <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
+            <div className="px-2"><p className="text-[10px] text-slate-500">الجهة المختصة</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{cur.source||'مصلحة حكومية'}</p></div>
+              </div></>
+          })()}
 
           <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
@@ -569,9 +591,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
     </div>}
     <div className="mb-4 border-b border-slate-200 pb-4 dark:border-night-line">
-      <button type="button" onClick={()=>setOpenAcc(a=>a==='notif'?null:'notif')} className="flex w-full items-center justify-between py-1 text-right font-bold">
-        <span>إعدادات الإشعارات والأذان</span>
-        <span className="text-xs text-brand">{openAcc==='notif'?'إخفاء ▲':'فتح ▼'}</span>
+      <button type="button" onClick={()=>setOpenAcc(a=>a==='notif'?null:'notif')} className="flex w-full items-center justify-between rounded-2xl border border-brand/25 bg-brand/5 px-3.5 py-2.5 text-right font-extrabold text-nile dark:text-mint">
+        <span>🔔 إعدادات الإشعارات والأذان</span>
+        <span className="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">{openAcc==='notif'?'إخفاء ▲':'تخصيص ▼'}</span>
       </button>
       {openAcc==='notif'&&<div className="mt-3 space-y-3">
       <div className="flex items-center justify-between gap-2"><h2 className="font-bold">إعدادات الإشعارات والأذان</h2><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="rounded-xl bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم كل الأذان</button></div>
@@ -989,6 +1011,7 @@ function SuperApp({theme,setTheme}){
   const [needUname,setNeedUname]=useState(null)
   const [unameAvatar,setUnameAvatar]=useState('av_1')
   const [unameVal,setUnameVal]=useState('')
+  const [unameRef,setUnameRef]=useState('')
   const [unameErr,setUnameErr]=useState('')
   const [unameBusy,setUnameBusy]=useState(false)
   useEffect(()=>onAuthStateChanged(auth,u=>{
@@ -1169,7 +1192,7 @@ function SuperApp({theme,setTheme}){
       <div className="flex shrink-0 items-center gap-1">
         {!isHome&&hasTutorial(tab)&&<button onClick={()=>setHelpSignal(x=>x+1)} className="rf-icon-btn" aria-label={lang==='en'?'How this section works':'شرح القسم'}><HelpCircle size={19}/></button>}
         {unread>0&&<button onClick={()=>openPortal('suggest')} className="rf-icon-btn relative" aria-label={t('supportAria')}><MessageSquare size={18}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-paper dark:ring-night"/></button>}
-        <button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brass ring-2 ring-paper dark:ring-night"/>}</button>
+        <button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>
       </div>
     </header>
 
@@ -1201,7 +1224,7 @@ function SuperApp({theme,setTheme}){
     {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
-      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
           <button type="button" onClick={dismissNeedUname} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-night"><X size={16}/></button>
@@ -1215,6 +1238,7 @@ function SuperApp({theme,setTheme}){
           ))}
         </div>
         <input value={unameVal} onChange={e=>setUnameVal(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-sm font-bold dark:border-night-line dark:bg-night"/>
+        <input value={unameRef} onChange={e=>setUnameRef(e.target.value.toUpperCase())} placeholder={lang==='en'?'Referral code (optional, e.g. RFQ1A2B3C)':'كود دعوة صديق (اختياري — مثال: RFQ1A2B3C)'} className="w-full rounded-2xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" dir="ltr"/>
         {unameErr&&<p className="text-xs font-bold text-rose-600">{unameErr}</p>}
         <button type="submit" disabled={unameBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?(lang==='en'?'Saving...':'جاري الحفظ...'):(lang==='en'?'Confirm & Continue':'تأكيد وحفظ الحساب')}</button>
         <button type="button" onClick={dismissNeedUname} className="w-full rounded-2xl py-1.5 text-[11px] font-bold text-slate-500 hover:text-rose-600">{lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر'}</button>

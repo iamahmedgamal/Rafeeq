@@ -65,6 +65,8 @@ export default function AdminPromos() {
   })
   const [msg, setMsg] = useState('')
   const [showTest, setShowTest] = useState(false)
+  const [receiptModal, setReceiptModal] = useState(null)
+  const [rcZoom, setRcZoom] = useState(1)
 
   const load = async () => {
     try {
@@ -327,6 +329,8 @@ export default function AdminPromos() {
               <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
               <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+                    <button type="button" onClick={() => updatePaymentStatus(reqItem, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">استرداد (Refund)</button>
+                    <button type="button" onClick={() => updatePaymentStatus(reqItem, { isTest: !reqItem.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{reqItem.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}
@@ -417,6 +421,23 @@ export default function AdminPromos() {
         ))}
         {!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
+
+      {receiptModal && (
+        <div onClick={() => setReceiptModal(null)} className="fixed inset-0 z-50 flex flex-col bg-black/85 p-4">
+          <div onClick={e => e.stopPropagation()} className="flex items-center justify-between pb-3 text-white">
+            <span className="text-xs font-bold">معاينة إيصال التحويل</span>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
+              <button type="button" onClick={() => setRcZoom(1)} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">100%</button>
+              <button type="button" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
+              <button type="button" onClick={() => setReceiptModal(null)} className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold">إغلاق</button>
+            </div>
+          </div>
+          <div onClick={e => e.stopPropagation()} className="flex-1 overflow-auto flex items-center justify-center rounded-2xl bg-black/40 p-3">
+            <img src={receiptModal} alt="إيصال الدفع" style={{ transform: `scale(${rcZoom})`, transformOrigin: 'center center' }} className="max-h-full max-w-full rounded-xl transition-transform" />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

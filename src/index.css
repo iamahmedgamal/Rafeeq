@@ -7,7 +7,7 @@
    read them, so light/dark mode and the app themes switch the whole app at once. */
 :root, [data-theme="classic"] {
   --c-brand: 15 117 102;      /* #0F7566 Rafeeq teal — actions */
-  --c-brand-light: 92 200 180;/* #5CC8B4 brand text on dark */
+  --c-brand-light: 78 196 174;/* #5CC8B4 brand text on dark */
   --c-nile: 14 59 64;         /* #0E3B40 headings, dark surfaces */
   --c-paper: 244 247 245;     /* #F4F7F5 background (cool, not cream) */
   --c-line: 223 231 227;      /* #DFE7E3 hairlines */
@@ -16,8 +16,8 @@
   --c-brass: 214 162 58;      /* #D6A23A Pro accent */
   --c-brass-deep: 138 106 43; /* #8A6A2B */
   --c-ink: 30 46 48;          /* #1E2E30 body text */
-  --c-night: 10 20 22;        /* #0A1416 */
-  --c-night-2: 18 31 35;      /* #121F23 */
+  --c-night: 12 18 22;        /* #0A1416 */
+  --c-night-2: 20 28 33;      /* #121F23 */
   --c-night-line: 34 54 59;   /* #22363B */
   --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
 }

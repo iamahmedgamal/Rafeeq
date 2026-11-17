@@ -77,8 +77,9 @@ export function useSubscription() {
     if (Number.isFinite(expMs) && expMs > Date.now()) {
       const daysRemaining = Math.max(1, Math.ceil((expMs - Date.now()) / 86400000))
       return {
-        isPro: true,
-        tier: 'pro',
+        isPro: false,
+        hasFamilyPro: true,
+        tier: 'family_pro',
         status: 'active',
         viaFamily: true,
         daysRemaining,
@@ -91,7 +92,7 @@ export function useSubscription() {
     }
   }
 
-  return { ...own, viaFamily: false, loading }
+  return { ...own, hasFamilyPro: own.isPro, viaFamily: false, loading }
 }
 
 export async function redeemPromoCode(code) {

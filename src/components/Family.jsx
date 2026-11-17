@@ -51,7 +51,8 @@ function buildFamilyItems(members,meds,showNames){
 }
 
 export default function Family({onOpenCommunity,lang='ar'}){
-  const {isPro}=useSubscription()
+  const {isPro,hasFamilyPro}=useSubscription()
+  const famPro=isPro||hasFamilyPro
   const isAdultMem=m=>['شخصي','الزوجة','الزوج','أم','أب','بالغ'].includes(m?.relation)||m?.role==='adult'
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
@@ -126,7 +127,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
     if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:(mRel==='شخص بالغ'||mRel==='أخرى')&&mCustomRel.trim()?mCustomRel.trim():mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
     const childCount=members.filter(m=>!isAdultMem(m)).length
-    if(!isPro&&!isAdultMem({relation:mRel})&&childCount>=1){setNotice('الباقة المجانية تدعم ملفك الشخصي + طفل واحد. فعّل باقة Pro لإضافة أكثر من طفل.');return}
+    if(!famPro&&!isAdultMem({relation:mRel})&&childCount>=1){setNotice('الباقة المجانية تدعم ملفك الشخصي + طفل واحد. فعّل باقة Pro لإضافة أكثر من طفل.');return}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
 
@@ -167,7 +168,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
       </div>
 
-      <div className="space-y-1"><div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>أفراد الأسرة</span><span>← اسحب للتبديل</span></div><div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="space-y-1"><div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>أفراد الأسرة</span><span>{members.length>3?'← اسحب للتبديل':''}</span></div><div className="flex gap-2 overflow-x-auto pb-1">
         {members.map(m=><button key={m.id} onClick={()=>setSelId(m.id)} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import { applyCors } from './_cors.js'
 import { requireStaff } from './_auth.js'
 import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
@@ -13,6 +14,11 @@ export const ALLOWED_MOD_STATUSES = new Set(['active', 'hold', 'hidden', 'delete
 export const DEFAULT_RESERVED_USERNAMES = ['rafeeq', 'admin', 'support', 'owner', 'staff', 'mod', 'moderator', 'official']
 
 // Balanced anti-farming points
+
+export function referralCodeForUid(uid = '') {
+  return 'RFQ' + crypto.createHash('sha256').update(String(uid)).digest('hex').slice(0, 6).toUpperCase()
+}
+
 export const POINTS = { post: 1, comment: 1, like: 5, dislike: 0, bestAnswer: 20, dailyActionCap: 10, dailyLikeCap: 25, minAccountAgeHours: 0 }
 
 export async function loadPointsRules(base, fsHeaders) {
@@ -101,26 +107,6 @@ async function checkUserIsPro(base, fsHeaders, uid, nowMs = Date.now()) {
     if (r.ok) {
       const sub = fromFsDoc(await r.json())
       if (sub.tier === 'pro' && sub.status === 'active' && (!sub.expiresAt || new Date(sub.expiresAt).getTime() > nowMs)) return true
-    }
-    const fq = await fetch(`${base}:runQuery`, {
-      method: 'POST',
-      headers: fsHeaders,
-      body: JSON.stringify({
-        structuredQuery: {
-          from: [{ collectionId: 'families' }],
-          where: { fieldFilter: { field: { fieldPath: 'memberUids' }, op: 'ARRAY_CONTAINS', value: { stringValue: uid } } },
-          limit: 3
-        }
-      })
-    })
-    if (fq.ok) {
-      const rows = await fq.json()
-      for (const row of rows) {
-        if (!row?.document?.fields) continue
-        const fam = fromFsDoc(row.document)
-        const expMs = fam.proExpiresAt ? new Date(fam.proExpiresAt).getTime() : NaN
-        if (Number.isFinite(expMs) && expMs > nowMs) return true
-      }
     }
     return false
   } catch {
@@ -351,9 +337,11 @@ export default async function handler(req, res) {
       const badges = computeEarnedBadges({ ...curProf, isPro })
       const safeFrame = (frameId.startsWith('vip_') && curProf.frameId !== frameId) ? (curProf.frameId || 'default') : (!isPro && (frameId === 'gold' || frameId === 'flame') ? 'default' : frameId)
       const safeEmote = (emoteId.startsWith('vip_') && curProf.emoteId !== emoteId) ? (curProf.emoteId || 'none') : (!isPro && (emoteId === 'crown' || emoteId === 'flame') ? 'none' : emoteId)
-      const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, isPro, badges, updatedAt: nowIso }
+      const myRefCode = curProf.referralCode || referralCodeForUid(user.uid)
+          const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
       const updated = { ...curProf, ...changes }
-      writes.push(ownProfileWrite(changes))
+      writes.push({ update: { name: `projects/${sa.project_id}/databases/(default)/documents/referralCodes/${myRefCode}`, fields: toFsDoc({ uid: user.uid, code: myRefCode, createdAt: curProf.createdAt || nowIso }) } })
+          writes.push(ownProfileWrite(changes))
 
       const wr = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!wr.ok) return res.status(409).json({ error: 'تعذر حفظ البروفايل، حاول مرة أخرى' })
@@ -371,6 +359,39 @@ export default async function handler(req, res) {
     const blk = isUserBlocked(curProf, now)
     if (blk.blocked && !String(action || '').startsWith('admin_')) {
       return res.status(403).json({ error: blk.error })
+    }
+
+    
+    if (action === 'claim_referral') {
+      const cleanCode = String(req.body?.code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
+      if (!cleanCode || cleanCode.length < 6) return res.status(400).json({ error: 'كود الدعوة غير صالح' })
+      if (curProf.referredBy) return res.status(409).json({ error: 'تم استخدام كود دعوة لهذا الحساب من قبل' })
+      const rcRes = await fetch(`${base}/referralCodes/${encodeURIComponent(cleanCode)}`, { headers: fsHeaders })
+      if (!rcRes.ok) return res.status(404).json({ error: 'كود الدعوة غير موجود' })
+      const rcDoc = fromFsDoc(await rcRes.json())
+      if (!rcDoc?.uid || rcDoc.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك استخدام كود الدعوة الخاص بك' })
+      const refProfRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(rcDoc.uid)}`, { headers: fsHeaders })
+      if (!refProfRes.ok) return res.status(404).json({ error: 'حساب الداعي غير موجود' })
+      const refRaw = await refProfRes.json()
+      const refProf = fromFsDoc(refRaw)
+      const refBonus = 15
+      const welcomeBonus = 5
+      const nextRefPts = (Number(refProf.points) || 0) + refBonus
+      const nextMyPts = (Number(curProf.points) || 0) + welcomeBonus
+      const wr = await fetch(`${base}:commit`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          writes: [
+            ownProfileWrite({ referredBy: rcDoc.uid, referredCode: cleanCode, points: nextMyPts, updatedAt: nowIso }),
+            partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${rcDoc.uid}`, { points: nextRefPts, referralsCount: (Number(refProf.referralsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: refRaw.updateTime })
+          ]
+        })
+      })
+      if (!wr.ok) return res.status(409).json({ error: 'تعذر تفعيل كود الدعوة' })
+      await writePointsLedger(base, fsHeaders, { uid: rcDoc.uid, delta: refBonus, category: 'referral', reason: 'مكافأة دعوة صديق جديد', refId: user.uid, actor: user.uid })
+      await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: welcomeBonus, category: 'referral', reason: 'مكافأة الانضمام عبر كود دعوة', refId: rcDoc.uid, actor: rcDoc.uid })
+      return res.status(200).json({ ok: true, points: nextMyPts, welcomeBonus })
     }
 
     if (action === 'bookmark') {
