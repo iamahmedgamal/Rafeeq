@@ -7,7 +7,7 @@ import {getServiceGovernance} from './data/governance'
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
-const ago=t=>{const s=t?.seconds;if(!s)return '';return new Date(s*1000).toLocaleString('ar-EG')}
+const ago=t=>{const s=t?.seconds;if(!s)return '';return new Date(s*1000).toLocaleString('ar-EG-u-nu-latn')}
 const daysSince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/86400000):9999
 
 export default function AdminHealth(){

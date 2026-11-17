@@ -14,7 +14,7 @@ export function computeSubscriptionStatus(sub, nowMs = Date.now()) {
     isExpiringSoon: daysRemaining <= 7,
     startsAt: sub.startsAt || null,
     expiresAt: sub.expiresAt,
-    packageName: (sub.packageName === 'Admin Grant' ? 'رفيق برو (عضوية مميزة)' : sub.packageName) || 'رفيق برو',
+    packageName: (sub.packageName === 'Admin Grant' ? 'رفيق برو' : sub.packageName) || 'رفيق برو',
     lastCode: sub.lastCode || ''
   }
 }

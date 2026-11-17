@@ -11,7 +11,7 @@ import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
 const fmtDate = iso => {
   if (!iso) return '—'
   try {
-    return new Date(iso).toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' })
+    return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn', { year: 'numeric', month: 'short', day: 'numeric' })
   } catch {
     return iso
   }
@@ -214,9 +214,9 @@ export default function SubscriptionCard({ lang = 'ar' }) {
       {expanded && (
         <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-night-line">
           <div className="rounded-2xl bg-paper p-3 text-[11px] leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
-            <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق Pro (تكفي الأسرة كلها):', lang)}</p>
-            <p>• 6 ثيمات ألوان + 8 أفاتارات متحركة + إطار ذهبي واسم متوهج.</p>
-            <p>• شارة «رفيق برو» + تعديل منشوراتك + الأسرة المشتركة + خزنة مفتوحة.</p>
+            <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق برو:', lang)}</p>
+            <p>• سمات ألوان حصرية + أفاتارات وإطارات متحركة + اسم متوهج.</p>
+            <p>• شارة «رفيق برو» + تعديل منشوراتك + مشاركة الأسرة مع شريكك + خزنة مفتوحة.</p>
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 

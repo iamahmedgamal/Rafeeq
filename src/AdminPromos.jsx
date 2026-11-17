@@ -321,16 +321,17 @@ export default function AdminPromos() {
               </p>
             )}
             {rq.receiptData && (
-              <a href={rq.receiptData} target="_blank" rel="noreferrer" className="inline-block">
-                <img src={rq.receiptData} alt="إيصال التحويل" className="h-24 rounded-xl border border-line object-cover" />
-              </a>
+              <button type="button" onClick={() => { setRcZoom(1); setReceiptModal(rq.receiptData) }} className="inline-block text-right">
+                <img src={rq.receiptData} alt="إيصال التحويل" className="h-24 rounded-xl border border-line object-cover hover:opacity-90" />
+                <span className="mt-1 block text-[10px] font-bold text-brand">اضغط للتكبير 🔍</span>
+              </button>
             )}
             <div className="flex flex-wrap gap-1.5">
               <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
               <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
-                    <button type="button" onClick={() => updatePaymentStatus(reqItem, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">استرداد (Refund)</button>
-                    <button type="button" onClick={() => updatePaymentStatus(reqItem, { isTest: !reqItem.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{reqItem.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
+                    <button type="button" onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">استرداد (Refund)</button>
+                    <button type="button" onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}

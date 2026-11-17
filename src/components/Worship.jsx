@@ -292,7 +292,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const fasting = getFastingReminder(prayers?.hijri, now)
   const nextPrayer = getNextPrayer(prayers?.timings, now)
   const prayerProg = getPrayerIntervalProgress(prayers?.timings, now)
-  const fastingInfo = getFastingReminder(now, prayers?.hijri)
 
   const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
   const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
@@ -487,7 +486,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             </div>
           )}
 
-          {(prayerProg || fastingInfo) && (
+          {(prayerProg || fasting) && (
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
               {geoLabel && <p className="text-[10px] font-bold text-emerald-700 dark:text-mint">📍 المواقيت حسب موقعك: {geoLabel}</p>}
               {prayerProg && (
@@ -501,9 +500,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
                   </div>
                 </div>
               )}
-              {fastingInfo && (
+              {fasting && (
                 <div className="rounded-2xl bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-                  🌙 {fastingInfo.title}: {fastingInfo.body}
+                  🌙 {fasting.title}: {fasting.body}
                 </div>
               )}
             </div>

@@ -233,10 +233,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background-size: 200% 100%;
   animation: rf-shimmer 2.8s infinite linear;
 }
-.rf-glow-name {
-  text-shadow: 0 0 8px currentColor;
-  font-weight: 800;
-}
+.rf-glow-name { text-shadow: 0 0 8px currentColor; background: transparent !important; }
 
 .rf-num { font-variant-numeric: tabular-nums; }
 @keyframes rf-toast-down { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }

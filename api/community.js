@@ -463,7 +463,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         return res.status(400).json({ error: 'النص يحتوي على كلمات مخالفة لقواعد المجتمع، يرجى التعديل.' })
       }
 
-      const official = asOfficialRafeeq ? await isStaffOrOwner(base, fsHeaders, user) : false
+      const staffPostOk = await isStaffOrOwner(base, fsHeaders, user)
+          const official = asOfficialRafeeq ? staffPostOk : false
       const postId = `post_${now}_${user.uid.slice(0, 6)}`
       const capP = calcDailyCappedPoints(curProf, ptsRules.post, ptsRules)
       const nextPoints = capP.nextPoints
@@ -481,7 +482,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         authorFrame: official ? 'gold' : (curProf.frameId || 'default'),
         authorGender: curProf.gender || 'unspecified',
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
-        authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || null),
+        authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || (staffPostOk ? { label: 'مشرف المجتمع', bg: '#1E3A8A', text: '#BAE6FD' } : null)),
         authorIsPro: official ? true : isPro,
         authorPoints: nextPoints,
         isOfficialRafeeq: official,
@@ -606,7 +607,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         authorAvatar: official ? 'rafeeq_logo' : (curProf.avatarId || 'av_1'),
         authorFrame: official ? 'gold' : (curProf.frameId || 'default'),
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
-        authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || null),
+        authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || (staffPostOk ? { label: 'مشرف المجتمع', bg: '#1E3A8A', text: '#BAE6FD' } : null)),
         authorIsPro: official ? true : isPro,
         authorPoints: nextPoints,
         isOfficialRafeeq: official,

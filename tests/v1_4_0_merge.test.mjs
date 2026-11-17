@@ -61,7 +61,7 @@ test('v1.4.2: Transit.jsx & TransitMap.jsx provide interactive offline maps, sma
   const tr = read('src/components/Transit.jsx');
   const map = read('src/components/TransitMap.jsx');
   assert.match(tr, /import \{[^}]*MICROBUS_HUBS[^}]*PUBLIC_BUSES[^}]*\} from '\.\.\/data\/transit'/);
-  assert.match(tr, /TransitMap/);
+  assert.match(tr, /cairo-metro-map-2024\.jpg/);
   assert.match(tr, /أقرب موقف ليا/);
   assert.match(map, /خريطة شبكة مترو القاهرة/);
 });

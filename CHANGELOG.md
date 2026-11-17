@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.0] - 2026-11-17 (Build 160)
+- Enforced English digits (`0-9` & `ar-EG-u-nu-latn`) across the entire app.
+- Fixed `Worship.jsx` crash (`getFastingReminder` argument order).
+- Added unique Referral Code (`RFQ...`) card in Profile & onboarding, plus Community Admin indicator & public tag (`مشرف المجتمع`).
+- Cleaned Profile glow, separated rank & points badges, added emojis across Profile and Transit tabs, removed stale counts from Landing & SubscriptionCard, and added 24-48h Pro activation + Refund policy in Privacy/Terms.
+
 ## [1.5.0] - 2026-11-17 (Build 150)
 ### Security & Stability
 - Fixed React Rules-of-Hooks order in `Vault.jsx` (moved expiry `useEffect` before early returns).

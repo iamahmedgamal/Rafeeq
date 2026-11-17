@@ -54,7 +54,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [icCompany,setIcCompany]=useState('الكل')
   useEffect(()=>{getDocs(collection(db,'transitData')).then(s=>{if(!s.empty)setRemoteTransit(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{});getDocs(collection(db,'intercityData')).then(s=>{if(!s.empty)setRemoteIntercity(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{})},[])
   const [metroPanel,setMetroPanel]=useState(null)
+  const [metroMapSlide,setMetroMapSlide]=useState(false)
   const [metroMapOpen,setMetroMapOpen]=useState(false)
+  const [trainFrom,setTrainFrom]=useState('الكل')
+  const [trainTo,setTrainTo]=useState('الكل')
   const [metroZoom,setMetroZoom]=useState(1)
   const [hubCity,setHubCity]=useState('الكل')
   const [hubQ,setHubQ]=useState('')
@@ -97,6 +100,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     const q=trainQ.trim().toLowerCase()
     const matchQ=!q||String(t.no||'').includes(q)||String(t.type||'').toLowerCase().includes(q)||String(t.line||'').toLowerCase().includes(q)||(Array.isArray(t.stops)&&t.stops.some(s=>String(s).toLowerCase().includes(q)))
     if(!matchQ)return false
+    const stopsArr=Array.isArray(t.stops)?t.stops:[]
+    const lineStr=String(t.line||'')
+    if(trainFrom!=='الكل'&&!lineStr.startsWith(trainFrom)&&!stopsArr[0]?.includes(trainFrom))return false
+    if(trainTo!=='الكل'&&!lineStr.includes('← '+trainTo)&&!stopsArr.some(s=>s.includes(trainTo)))return false
     if(trainPeriod==='all')return true
     const m=String(t.dep||'').match(/(\d{1,2})/)
     const h=m?Number(m[1]):12
@@ -113,9 +120,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
   return <div className="space-y-4">
     {/* Mode switcher first: one scrollable row instead of a 2-column grid with an orphan button */}
-    <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="نوع المواصلة">
-      {[['metro', trEn('المترو', lang), Navigation], ['community', trEn('المواقف', lang), MapPin], ['buses', trEn('النقل العام', lang), Bus], ['brt', trEn('الترددي BRT', lang), Bus], ['lrt', trEn('المونوريل/LRT', lang), Train], ['trains', trEn('القطارات', lang), Search], ['intercity', trEn('سوبر جيت', lang), Bus]].map(([k, l, Icon]) =>
-        <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k) }} className={'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-2xl px-2 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
+    <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="نوع المواصلة">
+      {[['metro', '🚇 ' + trEn('المترو', lang), Navigation], ['community', '🚐 ' + trEn('المواقف', lang), MapPin], ['buses', '🚌 ' + trEn('النقل العام', lang), Bus], ['brt', '🚄 ' + trEn('الترددي BRT', lang), Bus], ['lrt', '🚝 ' + trEn('المونوريل/LRT', lang), Train], ['trains', '🚆 ' + trEn('القطارات', lang), Search], ['intercity', '🚍 ' + trEn('سوبر جيت', lang), Bus]].map(([k, l, Icon]) =>
+        <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k) }} className={'shrink-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-3.5 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
           <Icon size={13} className="shrink-0" /><span>{l}</span>
         </button>
       )}
@@ -147,13 +154,16 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     
     {sub==='metro'&&<div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2 space-y-2">
-        <div className="flex items-center justify-between gap-2">
+        <button type="button" onClick={()=>setMetroMapSlide(v=>!v)} className="flex w-full items-center justify-between gap-2 text-right">
           <span className="text-xs font-extrabold text-nile dark:text-mint">🗺️ خريطة مترو القاهرة الرسمية</span>
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="rounded-xl bg-brand/10 px-3 py-1 text-[11px] font-bold text-brand">تكبير الخريطة ↗</button>
-        </div>
-        <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
-          <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" className="w-full max-h-56 object-cover object-top"/>
+          <span className="rounded-xl bg-brand/10 px-3 py-1 text-[11px] font-bold text-brand">{metroMapSlide?'إخفاء الخريطة ▲':'عرض الخريطة ▼'}</span>
         </button>
+        {metroMapSlide&&<div className="space-y-2 pt-1">
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
+            <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" className="w-full max-h-64 object-cover object-top"/>
+          </button>
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة 🔍</button>
+        </div>}
       </div>
       <div className="grid grid-cols-3 gap-2">
         <button type="button" onClick={() => setMetroPanel(p => p === 'calc' ? null : 'calc')} className={'rounded-2xl border p-2.5 text-center text-[11px] font-extrabold whitespace-nowrap ' + (metroPanel === 'calc' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🧮 احسب تكلفة مشوارك</button>
@@ -392,6 +402,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         <div className="flex flex-wrap justify-between items-center gap-2">
           <button onClick={()=>findNearest(TRAIN_STATIONS,setNearest)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><Compass size={14}/>أقرب محطة قطار</button>
           <a href="https://obs.enr.gov.eg" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white">موقع الحجز الرسمي (سكك حديد مصر)<ExternalLink size={13}/></a>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <select value={trainFrom} onChange={e=>setTrainFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+            {['الكل','القاهرة','الجيزة','الإسكندرية','أسوان'].map(f=><option key={f} value={f}>{f==='الكل'?'من: الكل':`من: ${f}`}</option>)}
+          </select>
+          <select value={trainTo} onChange={e=>setTrainTo(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+            {['الكل','الإسكندرية','أسوان','الأقصر','أسيوط','سوهاج','المنصورة','طنطا','بورسعيد','دمياط','السويس','مرسى مطروح'].map(t=><option key={t} value={t}>{t==='الكل'?'إلى: الكل':`إلى: ${t}`}</option>)}
+          </select>
         </div>
         <input type="text" value={trainQ} onChange={e=>setTrainQ(e.target.value)} placeholder="ابحث برقم القطار أو المحطة (مثال: 2023، أسيوط، الإسكندرية)..." className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
       </div>

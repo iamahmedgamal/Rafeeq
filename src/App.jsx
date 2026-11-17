@@ -84,7 +84,7 @@ function Landing({theme="light",setTheme=()=>{}}){
   const socials=[[isEn?'Facebook':'فيسبوك',cfg.fbUrl],[isEn?'Instagram':'إنستجرام',cfg.igUrl],[isEn?'TikTok':'تيك توك',cfg.ttUrl],[isEn?'YouTube':'يوتيوب',cfg.ytUrl]].filter(([,u])=>u)
 
   const visualFeatures=[
-    {img:'/landing/transit.jpg',title:isEn?'Gov Services & Smart Transit':'المصالح والمواصلات في مكان واحد',desc:isEn?'29+ gov guides, 99 metro stations, 30-station BRT & bill calculator.':'29+ خدمة حكومية، خريطة المترو والترددي BRT، وحاسبة الفواتير.'},
+    {img:'/landing/transit.jpg',title:isEn?'Gov Services & Smart Transit':'المصالح والمواصلات في مكان واحد',desc:isEn?'29+ gov guides, 99 metro stations, 30-station BRT & bill calculator.':'الخدمات الحكومية، خريطة المترو والترددي BRT، وحاسبة الفواتير.'},
     {img:'/landing/worship.jpg',title:isEn?'Offline Mushaf & Worship':'المصحف أوفلاين والعبادات',desc:isEn?'604-page Madinah Mushaf, 27 governorates prayer times & Tasbih.':'المصحف كاملاً أوفلاين، مواقيت الصلاة، وأذكار ومسبحة.'},
     {img:'/landing/family.jpg',title:isEn?'Family Care & Encrypted Vault':'رعاية الأسرة والخزنة المشفّرة',desc:isEn?'Vaccines, medication alerts, growth chart & local biometric Vault.':'تطعيمات، تذكيرات الأدوية، منحنى النمو، وخزنة مستندات محلية.'}
   ]
@@ -140,7 +140,7 @@ function Landing({theme="light",setTheme=()=>{}}){
       <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2">
         <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
         <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• {isEn?'29+ gov services, bill calculator, transit, schools & abroad':'29+ خدمة حكومية وحاسبة الفواتير والمواصلات والمدارس'}</li>
+          <li>• {isEn?'29+ gov services, bill calculator, transit, schools & abroad':'الخدمات الحكومية وحاسبة الفواتير والمواصلات والمدارس'}</li>
           <li>• {isEn?'604-page Offline Mushaf, Adhkar, Tasbih & 27 governorates':'المصحف أوفلاين والأذكار والمسبحة ومواقيت الصلاة'}</li>
           <li>• {isEn?'1 local child profile + 2 local Vault documents':'طفل واحد في ملف الأسرة + مستندين في الخزنة محلياً'}</li>
         </ul>
@@ -162,7 +162,7 @@ function Landing({theme="light",setTheme=()=>{}}){
           <ChevronDown size={16} className={'transition-transform '+(openFaq?'rotate-180':'')}/>
         </button>
         {openFaq&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
-          <p><strong>• هل التطبيق مجاني؟</strong> نعم، كل الخدمات الأساسية (29+ مصلحة، المواصلات، المصحف أوفلاين، الأذكار، المدارس) مجانية بالكامل.</p>
+          <p><strong>• هل التطبيق مجاني؟</strong> نعم، كل الخدمات الأساسية (المصالح الحكومية، المواصلات، المصحف أوفلاين، الأذكار، المدارس) مجانية بالكامل.</p>
           <p><strong>• إزاي أفعل باقة رفيق برو؟</strong> من تبويب «حسابي» عبر إدخال كود البرومو أو إرسال طلب التفعيل.</p>
           <p><strong>• هل مستندات الخزنة بتترفع على الإنترنت؟</strong> لا، كل صور ومستندات الخزنة بتتحفظ محلياً على جهازك فقط.</p>
         </div>}
@@ -364,7 +364,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const ds=docsOf(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const doneDocs=ds.filter((_,i)=>docHave[dk(cur,v,i)]).length
     const activeStep=vs.length&&!v?1:(doneDocs===0?2:(doneDocs<ds.length?3:(inTrip(cur,v)?5:4)))
-    const estDuration=(v&&v.duration)||cur.duration||'٣ - ٧ أيام'
+    const estDuration=(v&&v.duration)||cur.duration||'3 - 7 أيام'
     const nearestOffice=cur.office||((PLACES_BY_SERVICE[cur.id]||[])[0]?.n)||'أقرب مكتب'
     return <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
@@ -523,7 +523,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     setAu(u)
     if(u?.uid){
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
-        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null})}
+        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null,referralCode:d.referralCode||'',referredBy:d.referredBy||''})}
         else{setCName(u.displayName||u.email?.split('@')[0]||'');setCUsername(suggestUsername(u.displayName,u.email,u.uid));setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
       }).catch(()=>{})
     }
@@ -550,10 +550,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
                 <div className="flex flex-wrap items-center gap-1.5">
                   <p className={'text-sm font-extrabold truncate '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:undefined}>{cName||au.displayName||'ملفك الشخصي'}</p>
                   {cUsername&&<span className="text-[11px] text-slate-400" dir="ltr">@{cUsername}</span>}
-                  {(()=>{const tr=getTierForPoints(cStats.points||0);return <span className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+tr.bg+' '+tr.text}>{tr.label} · {cStats.points||0} ن</span>})()}
+                  {(()=>{const tr=getTierForPoints(cStats.points||0);return <><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+tr.bg+' '+tr.text}>{tr.label}</span><span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">⭐ {cStats.points||0} نقطة</span></>})()}
                 </div>
                 <p className="mt-0.5 truncate text-[11px] text-slate-500" dir="ltr">{au.email}</p>
-                {!!cStats.badges.length&&<div className="mt-1.5 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
+                {!!cStats.badges.length&&<div className="mt-1.5 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold px-1.5 py-0.5 '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
               </div>
             </div>
             <button type="button" onClick={()=>setProfEditOpen(v=>!v)} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-brand shadow-sm dark:bg-night-2 dark:text-mint">{profEditOpen?'إغلاق':'تعديل البروفايل'}</button>
@@ -564,6 +564,18 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
           </div>
           {cMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{cMsg}</p>}
+          {cStats.referralCode&&<div className="rounded-2xl border border-brand/20 bg-white p-3 dark:bg-night-2 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold text-nile dark:text-mint">🎁 كود الدعوة الخاص بك</span>
+              <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{cStats.referralCode}</span>
+            </div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">ابعت الكود لصاحبك؛ لما يسجل ويكتبه هتاخدوا انتوا الاتنين نقاط مجانية!</p>
+            <div className="flex flex-wrap gap-1.5">
+              <button type="button" onClick={()=>{navigator.clipboard?.writeText(cStats.referralCode);setCMsg('تم نسخ كود الدعوة ✓')}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">نسخ الكود</button>
+              <button type="button" onClick={()=>{const txt=`جرّب تطبيق رفيق (خدمات مصرية، مواصلات، مصحف، وصحة الأسرة) واستخدم كود الدعوة: ${cStats.referralCode}
+https://eg.rafeeq.app`;if(navigator.share)navigator.share({title:'تطبيق رفيق',text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white">📤 شارك مع صحابك</button>
+            </div>
+          </div>}
           {profEditOpen&&<form onSubmit={saveCommunityProf} className="space-y-3 border-t border-softgray pt-3 dark:border-night-line">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <input value={cName} onChange={e=>setCName(e.target.value)} placeholder="الاسم الظاهر للناس" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2"/>
@@ -648,7 +660,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </div>
     <button type="button" onClick={()=>setOpenAppearance(v=>!v)} className="mb-3 flex w-full items-center justify-between font-bold text-right">
-      <span>{lang==='en'?'Appearance & Themes':'شكل التطبيق والسمات (6 ألوان)'}</span>
+      <span>{lang==='en'?'Appearance & Themes':'🎨 شكل التطبيق والسمات'}</span>
       <ChevronDown size={16} className={'transition-transform '+(openAppearance?'rotate-180':'')}/>
     </button>
     {openAppearance&&<div>
@@ -698,7 +710,7 @@ function Report({s}){
 }
 
 const secs=t=>t?.seconds||0
-const tAgo=t=>{const d=Date.now()/1000-secs(t);return !secs(t)?'':d<60?'دلوقتي':d<3600?Math.floor(d/60)+' د':d<86400?Math.floor(d/3600)+' س':new Date(secs(t)*1000).toLocaleDateString('ar-EG')}
+const tAgo=t=>{const d=Date.now()/1000-secs(t);return !secs(t)?'':d<60?'دلوقتي':d<3600?Math.floor(d/60)+' د':d<86400?Math.floor(d/3600)+' س':new Date(secs(t)*1000).toLocaleDateString('ar-EG-u-nu-latn')}
 
 function useMyTickets(){
   const [u,setU]=useState(auth.currentUser),[tk,setTk]=useState([])
@@ -895,7 +907,7 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What do you need to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   const Chev=lang==='en'?ChevronRight:ChevronLeft
 
-  const todayStr=new Date().toLocaleDateString(lang==='en'?'en-GB':'ar-EG',{weekday:'long',day:'numeric',month:'long'})
+  const todayStr=new Date().toLocaleDateString(lang==='en'?'en-GB':'ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})
   const quick=[
     {id:'transit',lbl:lang==='en'?'Transit':'المواصلات',I:MapPin},
     {id:'vault',lbl:lang==='en'?'My vault':'خزنة أوراقي',I:ShieldCheck},

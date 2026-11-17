@@ -78,3 +78,9 @@ test('v1.5.0: Unique referral codes, Metro map image, Family Pro split & Dashboa
   assert.match(trJsx, /cairo-metro-map-2024\.jpg/)
   assert.doesNotMatch(trJsx, /<TransitMap/)
 })
+
+test('v1.5.0: Worship.jsx passes hijri string first to getFastingReminder (no Date.getDay crash)', () => {
+  const w = read('src/components/Worship.jsx')
+  assert.doesNotMatch(w, /getFastingReminder\(\s*now/)
+  assert.match(w, /getFastingReminder\(prayers\?\.hijri,\s*now\)/)
+})

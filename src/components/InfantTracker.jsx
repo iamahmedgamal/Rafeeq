@@ -100,7 +100,7 @@ export default function InfantTracker({ activeChild }) {
             <div key={l.id} className="flex items-center justify-between rounded-xl bg-cream px-3 py-1.5 text-[11px] dark:bg-night">
               <span><strong>{labelFor(l.type)}:</strong> {l.detail}</span>
               <div className="flex items-center gap-2 text-slate-500">
-                <span>{new Date(l.ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span>
+                <span>{new Date(l.ts).toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' })}</span>
                 <button onClick={() => setLogs(prev => prev.filter(x => x.id !== l.id))} aria-label="حذف"><Trash2 size={12} /></button>
               </div>
             </div>

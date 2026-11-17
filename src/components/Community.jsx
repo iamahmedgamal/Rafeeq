@@ -379,6 +379,11 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
   return (
     <div className="space-y-3">
+            {isAdminUser && (
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-blue-300/60 bg-blue-50 px-3.5 py-2 text-[11px] font-bold text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
+          <span>🛡️ أنت مشرف في المجتمع — يظهر للناس شارة «مشرف المجتمع» بجانب اسمك</span>
+        </div>
+      )}
       {offline && (
         <div className="flex items-center gap-2 rounded-2xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
           <WifiOff size={15} />أنت بدون إنترنت حالياً — قد لا تظهر المشاركات الجديدة.
@@ -560,7 +565,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           )}
                           {!p.isOfficialRafeeq && <span className={`whitespace-nowrap whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tr.bg} ${tr.text}`}>{tr.label}</span>}
                         </div>
-                        <span className="text-[10px] text-slate-400">{p.createdAt ? new Date(p.createdAt).toLocaleString('ar-EG') : ''}</span>
+                        <span className="text-[10px] text-slate-400">{p.createdAt ? new Date(p.createdAt).toLocaleString('ar-EG-u-nu-latn') : ''}</span>
                       </div>
                     </button>
                     <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">

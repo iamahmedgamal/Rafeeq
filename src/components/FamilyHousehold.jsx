@@ -187,7 +187,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       </div>
 
       <p className="rounded-2xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
-        ١. اضغط إنشاء كود دعوة وابعته لشريكك — ٢. شريكك يفتح «بيتك» ويدخل الكود — ٣. اشتراك Pro لفرد واحد فيكم بيفتح مزايا البرو للعائلة كلها تلقائياً.
+        1. اضغط إنشاء كود دعوة وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لفرد واحد فيكم بيفتح مزايا البرو للعائلة كلها تلقائياً.
       </p>
 
       {!family ? (
@@ -267,7 +267,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               {medLogs.slice(0, 6).map(l => (
                 <div key={l.id} className="rounded-xl border border-slate-200/70 px-3 py-2 dark:border-night-line">
                   <p className="font-bold">{l.childName} — {l.medName} ({l.actualDose || l.prescribedDose})</p>
-                  <p className="text-[11px] text-slate-500">بواسطة: {l.administeredByRole} · {new Date(l.administeredAt).toLocaleString('ar-EG')}</p>
+                  <p className="text-[11px] text-slate-500">بواسطة: {l.administeredByRole} · {new Date(l.administeredAt).toLocaleString('ar-EG-u-nu-latn')}</p>
                 </div>
               ))}
             </div>
