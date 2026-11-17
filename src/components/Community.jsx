@@ -32,6 +32,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const { isPro } = useSubscription()
   const [user, setUser] = useState(auth.currentUser)
   const [isAdminUser, setIsAdminUser] = useState(false)
+  const badgeSize = remoteCfg?.badgeSize || 'tiny'
+  const badgeCls = badgeSize === 'normal' ? 'px-2 py-0.5 text-[10px]' : badgeSize === 'small' ? 'px-1.5 py-0.5 text-[9px]' : 'px-1 py-[1px] text-[8px] leading-tight'
   const [profile, setProfile] = useState(null)
   const [room, setRoom] = useState(initialRoom || 'services')
   const [tagFilter, setTagFilter] = useState('all')
