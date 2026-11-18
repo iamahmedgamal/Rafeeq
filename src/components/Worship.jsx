@@ -1,6 +1,5 @@
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { getUserCoordinates } from '../utils/location'
-import { getCurrentCoords } from '../utils/location'
+import { getUserCoordinates, getCurrentCoords } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X } from 'lucide-react'

@@ -32,5 +32,8 @@ export async function getCurrentCoords() {
 }
 
 export function getUserCoordinates(onSuccess, onError) {
-  return getNativeOrWebPosition(pos => onSuccess({ lat: pos.coords.latitude, lng: pos.coords.longitude }), err => onError(err?.message || ''));
+  return getCurrentCoords().then(res => {
+    if (res.ok) onSuccess({ lat: res.lat, lng: res.lng })
+    else onError(res.error || '')
+  })
 }

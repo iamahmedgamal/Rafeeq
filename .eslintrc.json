@@ -1,7 +1,7 @@
 {
   "root": true,
   "parserOptions": {
-    "ecmaVersion": 2020,
+    "ecmaVersion": 2022,
     "sourceType": "module",
     "ecmaFeatures": {
       "jsx": true
@@ -16,7 +16,9 @@
     "globalThis": "readonly",
     "BigInt": "readonly"
   },
+  "plugins": ["react-hooks"],
   "rules": {
+    "react-hooks/exhaustive-deps": "off",
     "no-undef": "error",
     "no-unreachable": "error",
     "no-dupe-keys": "error"

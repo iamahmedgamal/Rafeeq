@@ -596,7 +596,58 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
 }
 
-export async function generateDhikrCardPng({ category = 'أذكار وأدعية رفيق', text = '', ref = '', count = 1 } = {}) {
+async function generateBrandedCardPng({ badge = '', title = '', subtitle = '', sections = [], footerNote = '' } = {}) {
+  await ensureFontsReady()
+  const w = 960
+  const maxTextW = w - 72 - 44
+  const measure = document.createElement('canvas').getContext('2d')
+  measure.font = `700 20px ${RAFEEQ_FONT_FAMILY}`
+  const blocks = sections.map(sec => {
+    const lines = []
+    ;(sec.lines || []).forEach(l => wrapRtlLines(measure, l, maxTextW).forEach(x => lines.push(x)))
+    return { ...sec, wrapped: lines }
+  })
+  const lineH = 34
+  let h = 156 + 30
+  blocks.forEach(b => { h += 36 + Math.max(1, b.wrapped.length) * lineH + 40 })
+  h += 74 + 20
+  h = Math.max(h, 600)
+
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#F7F8F4'
+  ctx.fillRect(0, 0, w, h)
+  drawBrandedHeader(ctx, w, { badge, title, subtitle })
+
+  let y = 186
+  ctx.direction = 'rtl'
+  ctx.textAlign = 'right'
+  blocks.forEach(b => {
+    ctx.fillStyle = b.tone || '#123F46'
+    ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
+    ctx.fillText(b.heading || '', w - 36, y + 4)
+    y += 16
+    const boxH = Math.max(1, b.wrapped.length) * lineH + 28
+    drawRoundedRect(ctx, 36, y, w - 72, boxH, 16)
+    ctx.fillStyle = '#FFFFFF'
+    ctx.fill()
+    ctx.strokeStyle = '#BDE5D9'
+    ctx.lineWidth = 2
+    ctx.stroke()
+    ctx.fillStyle = '#0B2529'
+    ctx.font = `700 20px ${RAFEEQ_FONT_FAMILY}`
+    b.wrapped.forEach((ln, i) => ctx.fillText(ln, w - 58, y + 36 + i * lineH))
+    y += boxH + 24
+  })
+
+  drawBrandedFooter(ctx, w, h, footerNote || undefined)
+  return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
+}
+
+export async function generateDhikrCardPng({ category: categoryArg, cat, text = '', ref = '', count = 1 } = {}) {
+  const category = categoryArg || cat || 'أذكار وأدعية رفيق'
   return generateBrandedCardPng({
     badge: '📿 ' + (category || 'حصن المسلم — رفيق'),
     title: category || 'أذكار وأدعية رفيق',
