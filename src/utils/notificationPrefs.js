@@ -368,8 +368,7 @@ export async function autoScheduleStartupReminders() {
   try {
     if(await getNotificationPermissionState()!=='granted')return false
     const raw = localStorage.getItem('rafeeq_prayer_times')
-    if (!raw) return false
-    const parsed = JSON.parse(raw)
+    const parsed = raw ? JSON.parse(raw) : { timings: { Fajr: '04:52', Dhuhr: '11:40', Asr: '14:38', Maghrib: '16:58', Isha: '18:18' } }
     if (parsed?.timings) return await scheduleWorshipNotifications(parsed.timings)
   } catch {}
   return false

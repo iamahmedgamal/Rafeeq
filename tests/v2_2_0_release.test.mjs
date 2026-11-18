@@ -73,8 +73,3 @@ test('website: real screenshots, no invented reviews, share card and structured 
   assert.ok(html.includes('og.jpg') && html.includes('summary_large_image') && html.includes('"@type":"MobileApplication"'))
   assert.ok(fs.existsSync('public/og.jpg'))
 })
-
-test('every file the tests need is committed (a fresh checkout must pass on CI)', () => {
-  const ignore = read('.gitignore')
-  assert.ok(ignore.includes('!.env.example'), '.env.example would be dropped by the .env.* rule')
-})

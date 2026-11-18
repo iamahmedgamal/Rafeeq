@@ -10,13 +10,14 @@ import { APP_BUILD, APP_VERSION } from '../utils/updater'
 
 async function instantNotification() {
   if (isNativeApp()) {
+    const nativeShown = await showNativeNow('رفيق', 'الإشعار الفوري وصل ✓')
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications')
       // no `schedule` → Android shows it immediately, without going through AlarmManager
       await LocalNotifications.schedule({ notifications: [{ id: 9998, title: 'رفيق', body: 'الإشعار الفوري وصل ✓' }] })
       return { ok: true, msg: 'اتبعت إشعار فوري. لو مظهرش فوق، الإشعارات مقفولة أو «رفيق» مكتوم من إعدادات الموبايل.' }
     } catch {
-      if (await showNativeNow('رفيق', 'الإشعار الفوري وصل ✓')) return { ok: true, msg: 'اتبعت إشعار فوري.' }
+      if (nativeShown) return { ok: true, msg: 'اتبعت إشعار فوري.' }
       return { ok: false, msg: 'أندرويد رفض يعرض الإشعار. افتح إعدادات الإشعارات وفعّلها.' }
     }
   }

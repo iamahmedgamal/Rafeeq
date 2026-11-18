@@ -12,9 +12,32 @@ import { adminApi } from './api'
 
 export function AdminReferrals({ d, openUser360 }) {
   const [ledger, setLedger] = useState(null)
+  const [inviterPts, setInviterPts] = useState(15)
+  const [inviteePts, setInviteePts] = useState(5)
+  const [refSaveMsg, setRefSaveMsg] = useState('')
   useEffect(() => {
     getDocs(query(collection(db, 'referrals'), orderBy('ts', 'desc'), limit(1000))).then(s => setLedger(s.docs.map(x => ({ id: x.id, ...x.data() })))).catch(() => setLedger([]))
+    getDoc(doc(db, 'settings', 'app')).then(s => {
+      if (s.exists()) {
+        const rules = s.data()?.communityPointsRules || {}
+        if (rules.referralInviter !== undefined) setInviterPts(Number(rules.referralInviter))
+        if (rules.referralInvitee !== undefined) setInviteePts(Number(rules.referralInvitee))
+      }
+    }).catch(() => {})
   }, [])
+  const saveRefSettings = async () => {
+    try {
+      const snap = await getDoc(doc(db, 'settings', 'app'))
+      const curRules = (snap.exists() && snap.data()?.communityPointsRules) || { post: 1, comment: 1, like: 5, bestAnswer: 20, dailyActionCap: 10, dailyLikeCap: 25 }
+      const nextRules = { ...curRules, referralInviter: Math.max(0, Number(inviterPts) || 0), referralInvitee: Math.max(0, Number(inviteePts) || 0) }
+      await setDoc(doc(db, 'settings', 'app'), { communityPointsRules: nextRules }, { merge: true })
+      await audit('save_referral_points', `inviter=${nextRules.referralInviter}, invitee=${nextRules.referralInvitee}`)
+      setRefSaveMsg('تم حفظ نقاط الدعوة بنجاح ✓')
+      setTimeout(() => setRefSaveMsg(''), 3000)
+    } catch (e) {
+      setRefSaveMsg('تعذر الحفظ: ' + e.message)
+    }
+  }
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
   const inviters = useMemo(() => (d.cProfs || []).filter(p => Number(p.referralsCount) > 0).map(p => ({ id: p.uid, uid: p.uid, name: p.displayName || p.username || p.uid, username: p.username, code: p.referralCode || '—', count: Number(p.referralsCount || 0), points: Number(p.points || 0) })), [d.cProfs])
   const total = inviters.reduce((s, x) => s + x.count, 0)
@@ -28,8 +51,18 @@ export function AdminReferrals({ d, openUser360 }) {
         <Stat label="دعوات ناجحة" value={fmtNum(total)} foot="حسابات اتسجلت بكود" />
         <Stat label="أعضاء بيدعوا" value={fmtNum(inviters.length)} />
         <Stat label="أعضاء ليهم كود" value={fmtNum(withCode)} />
-        <Stat label="نقاط الدعوات الموزّعة" value={fmtNum((ledger || []).reduce((s, r) => s + Number(r.inviterBonus || 0) + Number(r.inviteeBonus || 0), 0))} foot="15 للداعي + 5 للمدعو" />
+        <Stat label="نقاط الدعوات الموزّعة" value={fmtNum((ledger || []).reduce((s, r) => s + Number(r.inviterBonus || 0) + Number(r.inviteeBonus || 0), 0))} foot={`${inviterPts} للداعي + ${inviteePts} للمدعو`} />
       </div>
+      <Card className="mt-4" title="⚙️ التحكم في مكافأة نقاط الدعوة" subtitle="حدد عدد النقاط التي يحصل عليها صاحب الكود (الداعي) والمستخدم الجديد (المدعو) فور التسجيل.">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 items-end">
+          <Field label="نقاط صاحب الكود (الداعي)"><input type="number" className={inputCls} value={inviterPts} onChange={e => setInviterPts(Number(e.target.value) || 0)} /></Field>
+          <Field label="نقاط الصديق الجديد (المدعو)"><input type="number" className={inputCls} value={inviteePts} onChange={e => setInviteePts(Number(e.target.value) || 0)} /></Field>
+          <div className="flex items-center gap-2">
+            <Button variant="primary" onClick={saveRefSettings}><Save size={14} />حفظ نقاط الدعوة</Button>
+            {refSaveMsg && <span className="text-xs font-bold text-brand">{refSaveMsg}</span>}
+          </div>
+        </div>
+      </Card>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم (من سجل الدعوات)"><ColumnChart data={series} valueLabel="دعوة" emptyText="سجل الدعوات بيبدأ من النسخة دي" /></Card>
         <Card title="أكتر ناس بتدعو"><BarList items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات لسه" /></Card>

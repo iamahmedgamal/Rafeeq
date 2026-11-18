@@ -1,3 +1,4 @@
+import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useEffect, useMemo, useState } from 'react'
 import { doc, getDoc } from 'firebase/firestore'
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search } from 'lucide-react'
@@ -282,6 +283,7 @@ export default function Schools({ onOpenService }) {
                 {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}</a>}
                 {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-emerald">شروط التقديم والأوراق</button>
+                <button type="button" onClick={async () => { const blob = await generateServiceSummaryCardPng({ name: s.name, source: `${s.type || 'مدرسة'} · ${s.area || ''}`, online: s.fees || 'راجع المدرسة', docs: [s.address ? `العنوان: ${s.address}` : 'راجع موقع المدرسة', s.fees ? `المصروفات التقديرية: ${s.fees}` : 'المصروفات حسب المرحلة', s.phone ? `الهاتف: ${s.phone}` : 'التقديم عبر البوابة الرسمية'], steps: ['مراجعة سن القبول والمربع السكني', 'تجهيز شهادة الميلاد المميكنة وصورة بطاقة ولي الأمر', 'متابعة موعد فتح باب التقديم الرسمي'] }); await shareOrDownloadPngBlob(blob, `rafeeq-school-${s.id || i}.png`, `${s.name} — رفيق`); }} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand">📸 بطاقة المدرسة (صورة)</button>
               </div>
             </div>
           ))}

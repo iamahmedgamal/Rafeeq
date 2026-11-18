@@ -192,20 +192,42 @@ export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png',
   return true
 }
 
+export function isAdultFamilyMember(member = {}, calcAge = null) {
+  if (!member) return true
+  const rel = String(member.relation || '').trim()
+  if (member.id === 'self' || ['شخصي', 'الزوج', 'الزوجة', 'زوج', 'زوجة', 'أب', 'أم', 'شخص بالغ', 'أخرى'].includes(rel)) {
+    return true
+  }
+  if (rel === 'طفل' || rel === 'طفلة' || rel === 'ابن' || rel === 'ابنة') {
+    if (typeof calcAge === 'function' && member.birthDate) {
+      const a = calcAge(member.birthDate)
+      if (a && typeof a.months === 'number' && a.months >= 144) return true
+    }
+    return false
+  }
+  if (typeof calcAge === 'function' && member.birthDate) {
+    const a = calcAge(member.birthDate)
+    if (a && typeof a.months === 'number') return a.months >= 144
+  }
+  return true
+}
+
 // 1. Family Health, Medications & Vaccinations Summary Card (قسم أسرتك)
 export async function generateFamilyHealthCardPng({ member, meds = [], vaccines = [], fevers = [], calcAge }) {
   await ensureFontsReady()
   const w = 960
   const activeMeds = Array.isArray(meds) ? meds : []
-  const upcomingVacs = Array.isArray(vaccines) ? vaccines : []
+  const isAdult = isAdultFamilyMember(member, calcAge)
+  const upcomingVacs = isAdult ? [] : (Array.isArray(vaccines) ? vaccines : [])
   const recentFevers = Array.isArray(fevers) ? fevers.slice(0, 3) : []
+  const vacSectionHeight = isAdult ? 0 : (Math.max(1, Math.min(upcomingVacs.length, 6)) * 38 + 76)
   const h = Math.max(
-    640,
+    isAdult ? 520 : 640,
     185 +
       Math.max(1, activeMeds.length) * 86 +
       (recentFevers.length ? 95 : 0) +
-      Math.max(1, Math.min(upcomingVacs.length, 6)) * 38 +
-      165
+      vacSectionHeight +
+      115
   )
 
   const canvas = document.createElement('canvas')
@@ -217,11 +239,12 @@ export async function generateFamilyHealthCardPng({ member, meds = [], vaccines 
   ctx.fillStyle = '#F7F8F4'
   ctx.fillRect(0, 0, w, h)
 
-  const ageTxt = calcAge && member?.birthDate ? (calcAge(member.birthDate)?.label || '') : ''
+  const ageObj = calcAge && member?.birthDate ? calcAge(member.birthDate) : { months: 0, label: '' }
+  const ageTxt = ageObj?.label || ''
   drawBrandedHeader(ctx, w, {
-    badge: 'رفيق العائلة · سجل الصحة والأدوية والتطعيمات',
+    badge: isAdult ? 'رفيق العائلة · بطاقة متابعة الأدوية والجرعات' : 'رفيق العائلة · سجل صحة الطفل والأدوية والتطعيمات',
     title: `بطاقة متابعة: ${member?.name || 'الأسرة'}`,
-    subtitle: `${member?.relation || 'فرد بالأسرة'}${ageTxt ? ' · العمر: ' + ageTxt : ''}`
+    subtitle: `${member?.relation || 'فرد بالأسرة'}${ageTxt ? ' · السن: ' + ageTxt : ''}`
   })
 
   let y = 182
@@ -294,32 +317,34 @@ export async function generateFamilyHealthCardPng({ member, meds = [], vaccines 
     y += 70
   }
 
-  // Section 2: Upcoming Vaccinations
-  y += 12
-  ctx.fillStyle = '#123F46'
-  ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(`💉 التطعيمات المستحقة / القادمة (${upcomingVacs.length})`, w - 36, y)
-  y += 18
+  // Section 2: Upcoming Vaccinations — ONLY rendered for children (never for adults!)
+  if (!isAdult) {
+    y += 12
+    ctx.fillStyle = '#123F46'
+    ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
+    ctx.fillText(`💉 التطعيمات المستحقة / القادمة (${upcomingVacs.length})`, w - 36, y)
+    y += 18
 
-  drawRoundedRect(ctx, 36, y, w - 72, Math.max(58, Math.min(upcomingVacs.length, 6) * 34 + 24), 16)
-  ctx.fillStyle = '#FFFFFF'
-  ctx.fill()
-  ctx.strokeStyle = '#DCE6E2'
-  ctx.lineWidth = 1.5
-  ctx.stroke()
+    drawRoundedRect(ctx, 36, y, w - 72, Math.max(58, Math.min(upcomingVacs.length, 6) * 34 + 24), 16)
+    ctx.fillStyle = '#FFFFFF'
+    ctx.fill()
+    ctx.strokeStyle = '#DCE6E2'
+    ctx.lineWidth = 1.5
+    ctx.stroke()
 
-  if (!upcomingVacs.length) {
-    ctx.fillStyle = '#168B78'
-    ctx.font = `700 17px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText('✓ جميع التطعيمات الأساسية المقررة حتى العمر الحالي مكتملة.', w - 58, y + 36)
-  } else {
-    let vy = y + 32
-    upcomingVacs.slice(0, 6).forEach(v => {
-      ctx.fillStyle = '#0B2529'
-      ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-      ctx.fillText(`• ${v.name} — المرحلة: ${v.ageLabel || 'حسب الجدول'}`, w - 58, vy)
-      vy += 32
-    })
+    if (!upcomingVacs.length) {
+      ctx.fillStyle = '#168B78'
+      ctx.font = `700 17px ${RAFEEQ_FONT_FAMILY}`
+      ctx.fillText('✓ جميع التطعيمات الأساسية المقررة حتى العمر الحالي مكتملة.', w - 58, y + 36)
+    } else {
+      let vy = y + 32
+      upcomingVacs.slice(0, 6).forEach(v => {
+        ctx.fillStyle = '#0B2529'
+        ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
+        ctx.fillText(`• ${v.name} — المرحلة: ${v.ageLabel || 'حسب الجدول'}`, w - 58, vy)
+        vy += 32
+      })
+    }
   }
 
   drawBrandedFooter(ctx, w, h, 'بطاقة رفيق الصحية · للاستشارات الطبية راجع الطبيب المختص')

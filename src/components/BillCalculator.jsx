@@ -1,3 +1,4 @@
+import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useState} from 'react'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
 import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
@@ -232,6 +233,24 @@ export default function BillCalculator({remoteCfg={}}){
           setSavedMonths(next)
           try{localStorage.setItem('rfq_household_budget_history',JSON.stringify(next))}catch{}
         }} className="rounded-xl bg-nile px-3 py-1.5 text-[11px] font-bold text-white dark:bg-brand">+ حفظ إجمالي هذا الشهر في السجل</button>
+        <button type="button" onClick={async()=>{
+          const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
+          const blob=await generateServiceSummaryCardPng({
+            name:'ملخص فواتير وميزانية البيت الشهرية',
+            source:`إجمالي الشهر التقديري: ${total} ج.م`,
+            online:`الحد الشهري: ${monthlyLimit} ج.م`,
+            docs:[
+              `⚡ فاتورة الكهرباء (${kwh} ك.و.س): ${elecRes.total} ج.م`,
+              `💧 فاتورة المياه (${m3} م³): ${waterRes.total} ج.م`,
+              `🔥 فاتورة الغاز الطبيعي (${gasM3} م³): ${gasRes.total} ج.م`,
+              `🌐 إنترنت وموبايل: ${Number(netBill||0)+Number(mobBill||0)} ج.م`,
+              `🚇 مصاريف المشاوير المسجلة: ${transitSpend} ج.م`,
+              `🧾 المصاريف اليومية المسجلة: ${smartExpenseTotal} ج.م`
+            ],
+            steps:[`المتبقي من ميزانية الشهر (${monthlyLimit} ج.م): ${Math.max(0,monthlyLimit-total)} ج.م`]
+          })
+          await shareOrDownloadPngBlob(blob,'rafeeq-monthly-budget.png','ملخص ميزانية وفواتير البيت — رفيق')
+        }} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white shadow-sm">📸 بطاقة الفواتير والميزانية (صورة)</button>
         {savedMonths.length>0&&<span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">آخر شهر محفوظ ({savedMonths[0].month}): <strong>{savedMonths[0].total} ج.م</strong></span>}
       </div>
     </div>

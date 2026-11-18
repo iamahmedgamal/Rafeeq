@@ -10,7 +10,16 @@
       "skipNativeAuth": true,
       "providers": [
         "google.com"
-      ]
+      ],
+      "serverClientId": "734830815787-m0hhoitvcu6uc10u6jdrsthf56hvrdiv.apps.googleusercontent.com"
+    },
+    "CapacitorGoogleAuth": {
+      "scopes": [
+        "profile",
+        "email"
+      ],
+      "serverClientId": "734830815787-m0hhoitvcu6uc10u6jdrsthf56hvrdiv.apps.googleusercontent.com",
+      "forceCodeForRefreshToken": true
     }
   }
 }

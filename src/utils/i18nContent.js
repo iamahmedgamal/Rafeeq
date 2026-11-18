@@ -292,7 +292,27 @@ const EN_UI = {
   'تفعيل كود برومو': 'Redeem Promo Code',
   'شهري': 'Monthly',
   '3 شهور': '3 Months',
-  'سنوي': 'Annual'
+  'سنوي': 'Annual',
+  // Branded Image Cards & New v2.2 Features
+  'بطاقة الأسرة (صورة)': 'Family Health Card (Image)',
+  'بطاقة الخدمة (صورة)': 'Service Guide Card (Image)',
+  'بطاقة المسار (صورة)': 'Transit Route Card (Image)',
+  'بطاقة القطار (صورة)': 'Train Schedule Card (Image)',
+  'بطاقة الرحلة (صورة)': 'Trip Details Card (Image)',
+  'بطاقة المدرسة (صورة)': 'School Info Card (Image)',
+  'بطاقة الفاتورة (صورة)': 'Bill Summary Card (Image)',
+  'بطاقة الميزانية (صورة)': 'Monthly Budget Card (Image)',
+  'بطاقة البوست (صورة)': 'Social Post Card (Image)',
+  '+ اقترح خط مواصلات': '+ Suggest Transit Route',
+  'اقترح خط مواصلات': 'Suggest a Transit Route',
+  'سوبر جيت وباصات السفر': 'SuperJet & Intercity Buses',
+  'ميكروباص / موقف': 'Microbus / Hub',
+  'أتوبيس نقل عام / ميني باص': 'Public Bus / Minibus',
+  'سوبر جيت / باص سفر': 'SuperJet / Intercity Bus',
+  'قطار سكة حديد': 'Railway Train',
+  'مترو / ترددي BRT / مونوريل': 'Metro / BRT / Monorail',
+  'تلاوة آية محددة': 'Recite Specific Ayah',
+  'اضغط على رقم الآية لتلاوتها مباشرة': 'Tap any Ayah number to recite it directly'
 }
 
 export function trEn(text, lang = 'ar') {

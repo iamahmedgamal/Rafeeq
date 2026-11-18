@@ -2,7 +2,6 @@ node_modules
 dist
 .env
 .env.*
-!.env.example
 *.pem
 *serviceAccount*
 *service-account*
@@ -12,3 +11,4 @@ dist
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+

@@ -479,6 +479,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       const hubCities=['الكل','القاهرة','الجيزة','القليوبية','الإسكندرية','القاهرة الجديدة','الشرقية','الغربية','الدقهلية']
       const fHubs=allHubs.filter(h=>(hubCity==='الكل'||h.city===hubCity)&&(!hubQ.trim()||`${h.hub} ${h.city} ${(h.routes||[]).join(' ')}`.toLowerCase().includes(hubQ.trim().toLowerCase())))
       return <div className="space-y-4">
+        <CommunityTransit openSignal={suggestSignal} activeMode={sub} lang={lang}/>
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>دليل المواقف الكبرى والميكروباصات ({fHubs.length} موقف)</h3>
@@ -502,7 +503,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             </div>)}
           </div>
         </div>
-        <CommunityTransit openSignal={suggestSignal}/>
       </div>
     })()}
     {sub==='buses'&&<div className="space-y-3">
@@ -554,7 +554,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         <input type="text" value={trainQ} onChange={e=>setTrainQ(e.target.value)} placeholder="ابحث برقم القطار أو المحطة أو الدرجة (مثال: 2023، تالجو، بشتيل، أسيوط)..." className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
       </div>
       {filteredTrains.map(t=><div key={t.no} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
-        <div className="flex justify-between font-bold"><span className="text-sm">قطار {t.no} — {t.type}</span><span className="text-brand">{t.line}</span></div>
+        <div className="flex items-center justify-between gap-2 font-bold">
+          <span className="text-sm">قطار {t.no} — {t.type}</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-brand">{t.line}</span>
+            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:`قطار ${t.no} (${t.type})`,from:(t.stops||[])[0]||t.line,to:(t.stops||[])[(t.stops||[]).length-1]||t.line,price:t.price,stationsCount:(t.stops||[]).length,mins:`${t.dep} - ${t.arr}`,note:`المحطات: ${(t.stops||[]).join(' ← ')}`,modeLabel:'سكك حديد مصر'});await shareOrDownloadPngBlob(blob,`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)}} className="rounded-lg bg-brand/10 px-2 py-1 text-[10px] font-bold text-brand">📸 بطاقة (صورة)</button>
+          </div>
+        </div>
         <p>قيام: {t.dep} · وصول: {t.arr}</p>
         <p className="text-slate-500">المحطات: {(t.stops||[]).join(' ← ')}</p>
         <p className="font-bold">الأسعار التقريبية: {t.price}</p>
@@ -635,7 +641,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <span>🕒 {item.schedule}</span>
             {item.duration&&<span>⏱️ {item.duration}</span>}
           </div>
-          {item.url&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>الموقع الرسمي للحجز</a>}
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            {item.url&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>الموقع الرسمي للحجز</a>}
+            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:item.company,from:item.from||'القاهرة',to:item.to||item.route,price:item.fare,stationsCount:1,mins:item.duration||item.schedule,note:`${item.route} · المواعيد: ${item.schedule}`,modeLabel:item.company});await shareOrDownloadPngBlob(blob,`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand">📸 بطاقة الخط (صورة)</button>
+          </div>
         </div>)}
       </div>
     })()}

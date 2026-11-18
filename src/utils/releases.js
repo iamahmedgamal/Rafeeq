@@ -1,3 +1,4 @@
+import { APP_RELEASE_NOTES } from './updater.js'
 // Decides how an update is presented. Controlled from the dashboard (settings/app):
 //   updateMode: 'optional' (default) | 'mandatory' | 'silent'
 //   minSupportedBuild: builds below this are forced to update even when updateMode is optional
@@ -23,6 +24,7 @@ export function shouldShowWhatsNew({ currentBuild, lastSeenBuild, cfg = {} }) {
 }
 
 export function releaseNotes(cfg = {}, remote = {}, lang = 'ar') {
-  const raw = (lang === 'en' ? cfg.releaseNotesEn : cfg.releaseNotesAr) || cfg.releaseNotesAr || remote?.notes || ''
-  return String(raw).split(/\n+/).map(s => s.replace(/^[-•*]\s*/, '').trim()).filter(Boolean).slice(0, 8)
+  const raw = (lang === 'en' ? cfg.releaseNotesEn : cfg.releaseNotesAr) || cfg.releaseNotesAr || remote?.notes || APP_RELEASE_NOTES || ''
+  const list = Array.isArray(raw) ? raw : String(raw).split(/\n+/)
+  return list.map(s => String(s).replace(/^[-•*]\s*/, '').trim()).filter(Boolean).slice(0, 8)
 }

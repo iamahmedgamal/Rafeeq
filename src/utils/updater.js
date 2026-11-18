@@ -1,5 +1,6 @@
 export const APP_VERSION = '2.2.0'
 export const APP_BUILD = 220
+export const APP_RELEASE_NOTES = "تحديث نظام الإشعارات الأصلي على أندرويد وأزرار الاختبار الفوري\nبطاقات المشاركة المصورة بهوية وخط وشعار رفيق (مع إخفاء التطعيمات للبالغين في بطاقة الأسرة)\nتلاوة الآية المحددة بالضغط المطول في المصحف المصور بدون تغيير شكل الصفحة\nنموذج اقتراح المواصلات الذكي بالاختيارات الجاهزة وتوسيع بيانات المواقف والسوبر جيت والمدارس\nالتحكم الكامل في نقاط الدعوة من الداشبورد وقراءة الإصدار والجديد تلقائياً من GitHub"
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)

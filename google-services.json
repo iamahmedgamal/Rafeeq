@@ -22,6 +22,22 @@
           }
         },
         {
+          "client_id": "734830815787-2913d2ffce4hcojt4aa53s8alperjq22.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "eg.rafeeq.app",
+            "certificate_hash": "17e7e5921d044027df426766d4327281dace58e9"
+          }
+        },
+        {
+          "client_id": "734830815787-2913d2ffce4hcojt4aa53s8alperjq23.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "eg.rafeeq.app",
+            "certificate_hash": "c832b3385c2e6f7fd1fdde56e6f55b6fac7ebbdb"
+          }
+        },
+        {
           "client_id": "734830815787-m0hhoitvcu6uc10u6jdrsthf56hvrdiv.apps.googleusercontent.com",
           "client_type": 3
         }

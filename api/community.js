@@ -374,8 +374,8 @@ export default async function handler(req, res) {
       if (!refProfRes.ok) return res.status(404).json({ error: 'حساب الداعي غير موجود' })
       const refRaw = await refProfRes.json()
       const refProf = fromFsDoc(refRaw)
-      const refBonus = 15
-      const welcomeBonus = 5
+      const refBonus = Math.max(0, Number(ptsRules.referralInviter ?? 15))
+      const welcomeBonus = Math.max(0, Number(ptsRules.referralInvitee ?? 5))
       const nextRefPts = (Number(refProf.points) || 0) + refBonus
       const nextMyPts = (Number(curProf.points) || 0) + welcomeBonus
       const wr = await fetch(`${base}:commit`, {

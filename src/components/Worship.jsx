@@ -595,23 +595,59 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               <p className="text-xs font-bold text-slate-500">جاري تحميل صفحة {page} من مصحف المدينة...</p>
             </div>
           ) : !svgFailed && !showAyahOverlay && activeImgSrc ? (
-            <div className={'mx-auto flex h-full w-full max-w-[540px] items-center justify-center rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
-              <img
-                src={activeImgSrc}
-                onError={() => {
-                  if (blobUrl) {
-                    setBlobUrl(null)
-                    setImgCandidateIdx(0)
-                  } else if (imgCandidateIdx < directCandidates.length - 1) {
-                    setImgCandidateIdx(i => i + 1)
-                  } else {
-                    setSvgFailed(true)
-                  }
-                }}
-                alt={`صفحة ${page} من مصحف المدينة`}
-                draggable={false}
-                className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : '')}
-              />
+            <div className={'mx-auto flex h-full w-full max-w-[540px] flex-col items-center justify-between rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
+              <div className="relative flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
+                <img
+                  src={activeImgSrc}
+                  onTouchStart={() => { if (pageMeta?.ayahs?.[activeAyahIdx]) startLongPressAyah(pageMeta.ayahs[activeAyahIdx], activeAyahIdx) }}
+                  onTouchEnd={cancelLongPressAyah}
+                  onTouchMove={cancelLongPressAyah}
+                  onMouseDown={() => { if (pageMeta?.ayahs?.[activeAyahIdx]) startLongPressAyah(pageMeta.ayahs[activeAyahIdx], activeAyahIdx) }}
+                  onMouseUp={cancelLongPressAyah}
+                  onMouseLeave={cancelLongPressAyah}
+                  onError={() => {
+                    if (blobUrl) {
+                      setBlobUrl(null)
+                      setImgCandidateIdx(0)
+                    } else if (imgCandidateIdx < directCandidates.length - 1) {
+                      setImgCandidateIdx(i => i + 1)
+                    } else {
+                      setSvgFailed(true)
+                    }
+                  }}
+                  alt={`صفحة ${page} من مصحف المدينة`}
+                  draggable={false}
+                  className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : '')}
+                />
+              </div>
+              {readerControls && pageMeta?.ayahs?.length > 0 && (
+                <div
+                  onClick={e => e.stopPropagation()}
+                  className={'mt-1 flex w-full shrink-0 items-center gap-1 overflow-x-auto border-t pt-1 pb-0.5 ' + (night ? 'border-white/10' : 'border-amber-200/70')}
+                >
+                  <span className={'shrink-0 text-[9px] font-bold ' + (night ? 'text-mint' : 'text-slate-500')}>اضغط مطولاً على الآية لتلاوتها:</span>
+                  {pageMeta.ayahs.map((a, idx) => {
+                    const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onTouchStart={() => startLongPressAyah(a, idx)}
+                        onTouchEnd={cancelLongPressAyah}
+                        onTouchMove={cancelLongPressAyah}
+                        onMouseDown={() => startLongPressAyah(a, idx)}
+                        onMouseUp={cancelLongPressAyah}
+                        onMouseLeave={cancelLongPressAyah}
+                        onClick={() => { setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
+                        className={'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (night ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
+                        title={`اضغط مطولاً أو المس لتلاوة الآية ${a.n}`}
+                      >
+                        ﴿{a.n}﴾
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
             </div>
           ) : pageMeta?.ayahs?.length ? (
             <div className={'mx-auto max-h-full overflow-y-auto max-w-xl rounded-2xl border-2 p-4 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : 'border-brass-deep/50 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
