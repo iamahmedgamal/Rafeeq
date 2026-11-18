@@ -5,18 +5,23 @@ import { Flag, Plus, ThumbsUp, Bus, Train, Navigation, MapPin } from 'lucide-rea
 import { db, ensureAuth } from '../firebase'
 import { canSubmitTransitAction, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
 import { EmptyState, StatusBadge } from './ui/StateViews'
-import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE } from '../data/transit'
+import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL } from '../data/transit'
 
 const TRANSPORT_MODES = [
-  { id: 'microbus', labelAr: '🚐 ميكروباص / موقف', labelEn: '🚐 Microbus / Hub', prefix: 'ميكروباص' },
-  { id: 'bus', labelAr: '🚌 أتوبيس نقل عام / ميني باص', labelEn: '🚌 Public Bus / Minibus', prefix: 'أتوبيس' },
-  { id: 'intercity', labelAr: '🚍 سوبر جيت / باص سفر', labelEn: '🚍 SuperJet / Intercity Bus', prefix: 'سوبر جيت' },
-  { id: 'train', labelAr: '🚆 قطار سكة حديد', labelEn: '🚆 Railway Train', prefix: 'قطار' },
-  { id: 'metro_brt', labelAr: '🚝 مترو / ترددي BRT / مونوريل', labelEn: '🚝 Metro / BRT / Monorail', prefix: 'مترو/ترددي' }
+  { id: 'microbus', labelAr: '🚐 ميكروباص', labelEn: '🚐 Microbus', prefix: 'ميكروباص' },
+  { id: 'bus', labelAr: '🚌 نقل عام / ميني باص', labelEn: '🚌 Public Bus / Minibus', prefix: 'أتوبيس' },
+  { id: 'intercity', labelAr: '🚍 سوبر جيت / سفر', labelEn: '🚍 Intercity Coach', prefix: 'باص سفر' },
+  { id: 'train', labelAr: '🚆 قطارات', labelEn: '🚆 Rail', prefix: 'قطار' },
+  { id: 'metro', labelAr: '🚇 مترو الأنفاق', labelEn: '🚇 Metro', prefix: 'مترو' },
+  { id: 'brt', labelAr: '🚍 الترددي BRT', labelEn: '🚍 BRT', prefix: 'BRT' },
+  { id: 'lrt', labelAr: '🚈 قطار العاصمة LRT', labelEn: '🚈 LRT', prefix: 'LRT' },
+  { id: 'monorail', labelAr: '🚝 المونوريل', labelEn: '🚝 Monorail', prefix: 'مونوريل' }
 ]
 
 const INTERCITY_COMPANIES = [
   'سوبر جيت (الاتحاد العربي للنقل البري)',
+  'الاتحاد العربي للنقل البري (مشغّل سوبر جيت)',
+  'الحصان الذهبي (Golden Horse)',
   'جو باص (Go Bus)',
   'بلو باص (Blue Bus)',
   'سويفل (Swvl)',
@@ -69,13 +74,7 @@ const EGYPT_CITIES = [
   'الخارجة والداخلة (الوادي الجديد)'
 ]
 
-const QUICK_FARES_BY_MODE = {
-  microbus: ['10 ج.م', '12 ج.م', '15 ج.م', '20 ج.م', '25 ج.م', '35 ج.م', '50 ج.م'],
-  bus: ['10 ج.م', '15 ج.م', '20 ج.م', '25 ج.م', '30 ج.م', '40 ج.م'],
-  intercity: ['150 ج.م', '200 ج.م', '250 ج.م', '300 ج.م', '400 ج.م', '500 ج.م', '650 ج.م'],
-  train: ['45 ج.م', '80 ج.م', '130 ج.م', '190 ج.م', '250 ج.م', '350 ج.م'],
-  metro_brt: ['8 ج.م', '10 ج.م', '15 ج.م', '20 ج.م', '25 ج.م', '30 ج.م']
-}
+
 
 export default function CommunityTransit({ openSignal = 0, activeMode = 'community', lang = 'ar' }) {
   const isEn = lang === 'en'
@@ -94,7 +93,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     if (activeMode === 'buses') setSelectedMode('bus')
     else if (activeMode === 'intercity') setSelectedMode('intercity')
     else if (activeMode === 'trains') setSelectedMode('train')
-    else if (activeMode === 'metro' || activeMode === 'brt' || activeMode === 'lrt') setSelectedMode('metro_brt')
+    else if (activeMode === 'metro' || activeMode === 'brt' || activeMode === 'lrt' || activeMode === 'monorail') setSelectedMode(activeMode)
     else setSelectedMode('microbus')
     setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80)
   }, [openSignal, activeMode])
@@ -104,7 +103,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   const [reportNote, setReportNote] = useState('')
   const [lastActionMs, setLastActionMs] = useState(0)
   const [msg, setMsg] = useState('')
-  const [form, setForm] = useState({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '' })
+  const [form, setForm] = useState({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
 
   useEffect(() => {
     const q = query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'))
@@ -120,7 +119,10 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     const brtNames = (BRT_ROUTE?.stations || [])
     if (selectedMode === 'intercity') return Array.from(new Set([...EGYPT_CITIES, ...hubNames]))
     if (selectedMode === 'train') return Array.from(new Set([...trainNames, ...EGYPT_CITIES]))
-    if (selectedMode === 'metro_brt') return Array.from(new Set([...metroNames, ...brtNames]))
+    if (selectedMode === 'metro') return metroNames
+    if (selectedMode === 'brt') return brtNames
+    if (selectedMode === 'lrt') return (LRT_AND_MONORAIL.find(n => n.id === 'lrt')?.stations || []).map(s => s.name)
+    if (selectedMode === 'monorail') return LRT_AND_MONORAIL.filter(n => n.id.startsWith('monorail')).flatMap(n => n.stations.map(s => s.name))
     if (selectedMode === 'bus') return Array.from(new Set([...hubNames, ...metroNames.slice(0, 25), ...EGYPT_CITIES.slice(0, 10)]))
     return Array.from(new Set([...hubNames, ...hubRoutes, ...EGYPT_CITIES]))
   }, [selectedMode])
@@ -128,9 +130,13 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   const providerOptions = useMemo(() => {
     if (selectedMode === 'intercity') return INTERCITY_COMPANIES
     if (selectedMode === 'bus') return BUS_OPERATORS
-    if (selectedMode === 'train') return (TRAIN_CLASSES || []).map(c => c.name)
-    if (selectedMode === 'metro_brt') return ['مترو الأنفاق', 'الأتوبيس الترددي BRT', 'قطار العاصمة LRT', 'المونوريل']
-    return (MICROBUS_HUBS || []).map(h => h.hub).slice(0, 18)
+    if (selectedMode === 'train') return (TRAIN_CLASSES || []).map(c => c.label).filter(Boolean)
+    if (selectedMode === 'metro') return ['مترو الأنفاق']
+    if (selectedMode === 'brt') return ['الأتوبيس الترددي BRT']
+    if (selectedMode === 'lrt') return ['قطار العاصمة LRT']
+    if (selectedMode === 'monorail') return ['مونوريل شرق النيل', 'مونوريل غرب النيل']
+    // Microbus hubs are origin/destination places, not transport operators.
+    return []
   }, [selectedMode])
 
   const submitRoute = async e => {
@@ -163,6 +169,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         name: autoName,
         mode: selectedMode,
         provider: selectedProvider || modeObj.prefix,
+        serviceClass: form.serviceClass || '',
         lineNo: lineNo.trim(),
         description: form.description.trim(),
         origin: originClean,
@@ -180,7 +187,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         updatedAt: serverTimestamp()
       })
       setLastActionMs(Date.now())
-      setForm({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '' })
+      setForm({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
       setLineNo('')
       setShowForm(false)
       setMsg(isEn ? 'Route submitted as unconfirmed until community/admin verification.' : 'تمت إضافة الخط بحالة "غير مؤكد" لحين تأكيد المجتمع أو مراجعة الإدارة.')
@@ -291,29 +298,21 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
 
           {/* Step 2: Select Company / Hub / Train Class from existing data */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div>
+            {providerOptions.length > 0 && <div>
               <label className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300">
                 {selectedMode === 'intercity'
-                  ? (isEn ? '2. Select Bus Company:' : '2. اختر شركة السوبر جيت / الباص:')
+                  ? (isEn ? '2. Select Bus Company:' : '2. اختر شركة الباص:')
                   : selectedMode === 'bus'
                   ? (isEn ? '2. Select Bus Operator:' : '2. اختر جهة الأتوبيس / الميني باص:')
                   : selectedMode === 'train'
                   ? (isEn ? '2. Select Train Class:' : '2. اختر درجة القطار:')
-                  : selectedMode === 'metro_brt'
-                  ? (isEn ? '2. Select Network:' : '2. اختر الشبكة:')
-                  : (isEn ? '2. Main Microbus Hub (Optional):' : '2. اختر الموقف الرئيسي (أو اتركه فارغاً):')}
+                  : (isEn ? '2. Select Network:' : '2. اختر الشبكة:')}
               </label>
-              <select
-                className={inp}
-                value={selectedProvider}
-                onChange={e => setSelectedProvider(e.target.value)}
-              >
-                <option value="">{isEn ? '— Select from list or type below —' : '— اختر من القائمة المسجلة —'}</option>
-                {providerOptions.map(opt => (
-                  <option key={opt} value={opt}>{opt}</option>
-                ))}
+              <select className={inp} value={selectedProvider} onChange={e => setSelectedProvider(e.target.value)}>
+                <option value="">{isEn ? '— Optional —' : '— اختياري —'}</option>
+                {providerOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
               </select>
-            </div>
+            </div>}
 
             <div>
               <label className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300">
@@ -333,6 +332,14 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                 }}
               />
             </div>
+          </div>
+
+          <div className="space-y-1">
+            <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Service class (optional):' : 'فئة الخدمة (اختياري):'}</label>
+            <select className={inp} value={form.serviceClass} onChange={e => setForm({ ...form, serviceClass: e.target.value })}>
+              <option value="">{isEn ? 'Not specified' : 'غير محددة'}</option>
+              {(selectedMode === 'intercity' ? ['اقتصادي','مكيف','سياحي','VIP','رجال أعمال','مميز'] : selectedMode === 'train' ? ['ثالثة تهوية','ثالثة مكيفة','ثانية مكيفة','أولى مكيفة','VIP','نوم'] : selectedMode === 'bus' ? ['عادي','مكيف','ميني باص','مميز'] : ['عادي','مكيف','مميز']).map(x => <option key={x} value={x}>{x}</option>)}
+            </select>
           </div>
 
           {/* Step 3: Origin & Destination with Datalist of all Stations, Hubs & Cities */}
@@ -383,22 +390,10 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           {/* Step 4: Quick Fare Picker + Schedule + Notes */}
           <div className="space-y-1.5">
             <label className="block text-[11px] font-extrabold text-nile dark:text-mint">
-              {isEn ? '4. Fare & Schedule (Tap a fare or type):' : '4. الأجرة والمواعيد (اضغط على الأجرة أو اكتبها):'}
+              {isEn ? '4. Fare & Schedule (enter only if confirmed):' : '4. الأجرة والمواعيد (اكتب السعر لو متأكد منه فقط):'}
             </label>
-            <div className="flex flex-wrap gap-1.5 pb-1">
-              {(QUICK_FARES_BY_MODE[selectedMode] || QUICK_FARES_BY_MODE.microbus).map(fChip => (
-                <button
-                  key={fChip}
-                  type="button"
-                  onClick={() => setForm(f => ({ ...f, fare: fChip }))}
-                  className={'rounded-lg px-2.5 py-1 text-[11px] font-bold transition ' + (form.fare === fChip ? 'bg-brand text-white' : 'bg-paper text-nile dark:bg-night dark:text-slate-300')}
-                >
-                  {fChip}
-                </button>
-              ))}
-            </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <input className={inp} placeholder={isEn ? 'Estimated Fare (e.g. 20 EGP)' : '💰 الأجرة التقديرية (مثال: 20 ج.م)'} value={form.fare} onChange={e => setForm({ ...form, fare: e.target.value })} />
+              <input className={inp} placeholder={isEn ? 'Fare paid / confirmed (optional)' : '💰 السعر الفعلي لو متأكد (اختياري)'} value={form.fare} onChange={e => setForm({ ...form, fare: e.target.value })} />
               <input className={inp} placeholder={isEn ? 'Operating Hours / Schedule (Optional)' : '🕒 مواعيد العمل أو القيام (اختياري)'} value={form.schedule} onChange={e => setForm({ ...form, schedule: e.target.value })} />
             </div>
           </div>
@@ -439,7 +434,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
             {!!r.stops?.length && <p className="text-[11px] text-slate-600 dark:text-slate-300">المحطات: {r.stops.join(' · ')}</p>}
             {r.description && <p className="text-[11px] text-slate-500 dark:text-slate-400">{r.description}</p>}
             <div className="flex flex-wrap gap-3 text-[11px] text-slate-500">
-              {r.fare && <span>الأجرة: <strong>{r.fare}</strong></span>}
+              {r.fare && <span>أجرة أبلغ عنها المجتمع (غير موثقة): <strong>{r.fare}</strong></span>}
               {r.schedule && <span>المواعيد: <strong>{r.schedule}</strong></span>}
               <span>تأكيدات: <strong>{r.confirmCount || 0}</strong></span>
               <span>إبلاغات: <strong>{r.reportCount || 0}</strong></span>

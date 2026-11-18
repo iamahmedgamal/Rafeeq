@@ -53,7 +53,10 @@ test('v2.2.0 Transit route suggestion renders at top of page with selection-firs
   assert.ok(commIndex > 0 && commIndex < hubsIndex, 'CommunityTransit must render above the hubs list')
   assert.ok(commTransitSrc.includes('TRANSPORT_MODES'))
   assert.ok(commTransitSrc.includes('INTERCITY_COMPANIES'))
-  assert.ok(commTransitSrc.includes('QUICK_FARES_BY_MODE'))
+  assert.ok(!commTransitSrc.includes('QUICK_FARES_BY_MODE'), 'unverified quick-fare presets must not be suggested')
+  assert.ok(commTransitSrc.includes('اكتب السعر لو متأكد منه فقط'))
+  assert.ok(commTransitSrc.includes('serviceClass'))
+  assert.ok(commTransitSrc.includes('Microbus hubs are origin/destination places'))
 })
 
 test('v2.2.0 Auto-read version & release notes from public/version.json + Dashboard referral points', () => {

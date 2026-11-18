@@ -16,9 +16,11 @@ function distKm(lat1,lng1,lat2,lng2){
 }
 
 function findNearest(list,cb){
+  const valid=(Array.isArray(list)?list:[]).filter(item=>Number.isFinite(Number(item?.lat))&&Number.isFinite(Number(item?.lng)))
+  if(!valid.length){cb({error:'لا تتوفر حالياً إحداثيات موثوقة لهذا النوع من المواصلات، لذلك لن نعرض أقرب مكان بشكل تخميني.'});return}
   const pick=(lat,lng,fb=false)=>{
-    let best=list[0],min=Infinity
-    list.forEach(item=>{const d=distKm(lat,lng,item.lat,item.lng);if(d<min){min=d;best=item}})
+    let best=valid[0],min=Infinity
+    valid.forEach(item=>{const d=distKm(lat,lng,Number(item.lat),Number(item.lng));if(d<min){min=d;best=item}})
     cb({item:best,km:min.toFixed(1),url:`https://www.google.com/maps/dir/?api=1&destination=${best.lat},${best.lng}`,fb})
   }
   getCurrentCoords().then(res=>{
@@ -155,8 +157,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   return <div className="space-y-4">
     {/* Mode switcher first: one scrollable row */}
     <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="نوع المواصلة">
-      {[['metro', '🚇 ' + trEn('المترو', lang), Navigation], ['community', '🚐 ' + trEn('المواقف', lang), MapPin], ['buses', '🚌 ' + trEn('النقل العام', lang), Bus], ['brt', '🚄 ' + trEn('الترددي BRT', lang), Bus], ['lrt', '🚝 ' + trEn('المونوريل/LRT', lang), Train], ['trains', '🚆 ' + trEn('القطارات', lang), Search], ['intercity', '🚍 ' + trEn('سوبر جيت', lang), Bus]].map(([k, l, Icon]) =>
-        <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k) }} className={'shrink-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-3.5 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
+      {[['metro', '🚇 ' + trEn('المترو', lang), Navigation], ['community', '🚐 ' + trEn('المواقف', lang), MapPin], ['buses', '🚌 ' + trEn('النقل العام', lang), Bus], ['brt', '🚄 ' + trEn('الترددي BRT', lang), Bus], ['lrt', '🚈 ' + trEn('قطار العاصمة LRT', lang), Train], ['monorail', '🚝 ' + trEn('المونوريل', lang), Train], ['trains', '🚆 ' + trEn('القطارات', lang), Search], ['intercity', '🚍 ' + trEn('سوبر جيت', lang), Bus]].map(([k, l, Icon]) =>
+        <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k); if(k==='lrt')setLrtNet('lrt'); if(k==='monorail')setLrtNet('monorail_east') }} className={'shrink-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-3.5 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
           <Icon size={13} className="shrink-0" /><span>{l}</span>
         </button>
       )}
@@ -164,17 +166,22 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     <div className="space-y-2 px-1">
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">89 محطة مترو، 30 محطة ترددي، 13 محطة قطار العاصمة LRT، و37 محطة مونوريل شرق وغرب النيل</p>
       <div className="flex flex-wrap gap-2">
-        <button onClick={()=>{
+        {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)
+          setNearest(null)
           const pool = sub==='community'
             ? allHubs.map(h=>({name:h.hub,lat:h.lat,lng:h.lng}))
             : sub==='trains'
               ? TRAIN_STATIONS
               : sub==='lrt'
-                ? LRT_AND_MONORAIL.flatMap(l=>l.stations)
-                : METRO_STATIONS.filter(s=>incLine4||remoteCfg?.metroLine4Enabled||!s.lines?.every(l=>l==='line4'))
+                ? (LRT_AND_MONORAIL.find(n=>n.id==='lrt')?.stations||[])
+                : sub==='monorail'
+                  ? LRT_AND_MONORAIL.filter(n=>n.id.startsWith('monorail')).flatMap(n=>n.stations)
+                  : sub==='metro'
+                    ? allMetro.filter(st=>incLine4||remoteCfg?.metroLine4Enabled||!st.lines?.every(l=>l==='line4'))
+                    : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
-        }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة ليا'}</button>
+        }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
         <button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
       </div>
@@ -182,7 +189,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
     {nearest&&nearest.error&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
     {nearest&&nearest.item&&<div className="rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
-      <span className="font-bold">أقرب محطة لموقعك: {nearest.item.name} ({nearest.km} كم)</span>
+      <span className="font-bold">أقرب مكان مناسب لموقعك: {nearest.item.name} ({nearest.km} كم)</span>
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
@@ -303,7 +310,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <div className="rounded-2xl border border-brand/30 bg-mint-wash/40 p-2.5 dark:bg-night">
             <span className="block font-extrabold text-brand dark:text-mint">⚡ الأسرع</span>
             <span className="mt-0.5 block font-bold text-nile dark:text-white">المترو ({route.minutes} د)</span>
-            <span className="text-[10px] text-slate-500">{route.fare} ج.م · موثوقية 98%</span>
+            <span className="text-[10px] text-slate-500">{route.fare} ج.م · تعريفة مسجلة داخل التطبيق — راجع التعريفة المعلنة بالمحطة</span>
           </div>
           <div className="rounded-2xl border border-line bg-paper p-2.5 dark:border-night-line dark:bg-night">
             <span className="block font-extrabold text-emerald">💰 الأوفر</span>
@@ -431,10 +438,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><p className="text-xs font-semibold">{idx+1}. {s}</p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("محطة الأتوبيس الترددي " + s + " الدائري القاهرة")}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-paper px-2 py-0.5 text-[11px] font-bold text-brand dark:bg-night">موقعها ↗</a></div>
         </div>)}
       </div>
-      <p className="text-xs text-slate-500 px-2">المصدر: {BRT_ROUTE.source}</p>
+      <p className="text-xs text-slate-500 px-2">المصدر: {BRT_ROUTE.source} · التعريفة المسجلة تحتاج مراجعة دورية قبل اعتمادها كسعر حالي.</p>
     </div>}
 
-    {sub==='lrt'&&<div className="space-y-3">
+    {(sub==='lrt'||sub==='monorail')&&<div className="space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
         <p className="font-extrabold text-nile dark:text-mint">🚝 حاسبة رحلات قطار العاصمة (LRT) والمونوريل</p>
         <div className="flex flex-wrap gap-1.5">
@@ -519,7 +526,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <div key={b.no} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-lg bg-nile px-2 py-0.5 text-[11px] font-extrabold text-brass" dir="ltr">{b.no}</span>
-                <span className="text-[10px] font-bold text-brand">{b.type||'نقل جماعي'} · ~{b.fare}</span>
+                <span className="text-[10px] font-bold text-brand">{b.type||'نقل جماعي'} · {b.fareVerifiedAt ? b.fare : 'الأجرة غير موثقة حالياً'}</span>
               </div>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
             </div>
@@ -558,12 +565,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <span className="text-sm">قطار {t.no} — {t.type}</span>
           <div className="flex items-center gap-1.5">
             <span className="text-brand">{t.line}</span>
-            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:`قطار ${t.no} (${t.type})`,from:(t.stops||[])[0]||t.line,to:(t.stops||[])[(t.stops||[]).length-1]||t.line,price:t.price,stationsCount:(t.stops||[]).length,mins:`${t.dep} - ${t.arr}`,note:`المحطات: ${(t.stops||[]).join(' ← ')}`,modeLabel:'سكك حديد مصر'});await shareOrDownloadPngBlob(blob,`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)}} className="rounded-lg bg-brand/10 px-2 py-1 text-[10px] font-bold text-brand">📸 بطاقة (صورة)</button>
+            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:`قطار ${t.no} (${t.type})`,from:(t.stops||[])[0]||t.line,to:(t.stops||[])[(t.stops||[]).length-1]||t.line,price:t.priceVerifiedAt?t.price:'تحقق من السعر الرسمي',stationsCount:(t.stops||[]).length,mins:`${t.dep} - ${t.arr}`,note:`المحطات: ${(t.stops||[]).join(' ← ')}`,modeLabel:'سكك حديد مصر'});await shareOrDownloadPngBlob(blob,`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)}} className="rounded-lg bg-brand/10 px-2 py-1 text-[10px] font-bold text-brand">📸 بطاقة (صورة)</button>
           </div>
         </div>
         <p>قيام: {t.dep} · وصول: {t.arr}</p>
         <p className="text-slate-500">المحطات: {(t.stops||[]).join(' ← ')}</p>
-        <p className="font-bold">الأسعار التقريبية: {t.price}</p>
+        <p className="font-bold">{t.priceVerifiedAt ? `السعر المنشور: ${t.price}` : 'السعر الحالي غير موثق — راجع منصة الحجز الرسمية قبل السفر'}</p>
       </div>)}
       <p className="text-xs text-slate-500 px-2">المصدر: {TRANSIT_SOURCES.rail.source} · آخر مراجعة: {TRANSIT_SOURCES.rail.verifiedAt}. {TRANSIT_SOURCES.rail.note}</p>
     </div>}
@@ -637,13 +644,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           </div>
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
-            <span>💰 <strong className="text-brand">{item.fare}</strong></span>
+            <span>💰 <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span>🕒 {item.schedule}</span>
             {item.duration&&<span>⏱️ {item.duration}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
             {item.url&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>الموقع الرسمي للحجز</a>}
-            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:item.company,from:item.from||'القاهرة',to:item.to||item.route,price:item.fare,stationsCount:1,mins:item.duration||item.schedule,note:`${item.route} · المواعيد: ${item.schedule}`,modeLabel:item.company});await shareOrDownloadPngBlob(blob,`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand">📸 بطاقة الخط (صورة)</button>
+            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:item.company,from:item.from||'القاهرة',to:item.to||item.route,price:item.fareVerifiedAt?item.fare:'تحقق من السعر الرسمي',stationsCount:1,mins:item.duration||item.schedule,note:`${item.route} · المواعيد: ${item.schedule}`,modeLabel:item.company});await shareOrDownloadPngBlob(blob,`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand">📸 بطاقة الخط (صورة)</button>
           </div>
         </div>)}
       </div>

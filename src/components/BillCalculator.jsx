@@ -3,6 +3,7 @@ import {useState} from 'react'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
 import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {haptic} from '../utils/haptics'
+import {sumSmartExpenses, sumTransitExpenses} from '../utils/budgetTotals'
 
 export default function BillCalculator({remoteCfg={}}){
   const [mode,setMode]=useState('elec')
@@ -51,7 +52,9 @@ export default function BillCalculator({remoteCfg={}}){
       setVoiceBusy(false)
     }
   }
-  const transitSpend=(()=>{try{const lg=JSON.parse(localStorage.getItem('rfq_trip_logs')||'[]');return Array.isArray(lg)?lg.reduce((a,x)=>a+(Number(x.fare)||0),0):0}catch{return 0}})()
+  // Keep the budget total aligned with the transit logger's current storage schema.
+  const transitSpend=(()=>{try{const raw=localStorage.getItem('rfq_transit_expense_log')??localStorage.getItem('rfq_trip_logs')??'[]';return sumTransitExpenses(JSON.parse(raw))}catch{return 0}})()
+  const smartExpenseTotal=sumSmartExpenses(expenses)
 
   const elecSlabs=Array.isArray(remoteCfg.electricitySlabs)&&remoteCfg.electricitySlabs.length===7?remoteCfg.electricitySlabs:DEFAULT_ELECTRICITY_SLABS
   const waterSlabs=Array.isArray(remoteCfg.waterSlabs)&&remoteCfg.waterSlabs.length===4?remoteCfg.waterSlabs:DEFAULT_WATER_SLABS
@@ -208,7 +211,7 @@ export default function BillCalculator({remoteCfg={}}){
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-extrabold text-nile dark:text-mint">📒 ميزانية البيت والفواتير الشهرية الموحدة</span>
         <span className="rounded-full bg-brand px-3 py-0.5 text-[11px] font-extrabold text-white">
-          إجمالي الشهر: {Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend)} ج.م
+          إجمالي الشهر: {Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)} ج.م
         </span>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-[11px]">
@@ -224,12 +227,16 @@ export default function BillCalculator({remoteCfg={}}){
           <span className="block text-slate-500">مصاريف المشاوير المسجلة</span>
           <strong className="text-brand">{transitSpend} ج.م</strong>
         </div>
+        <div className="rounded-xl bg-white p-2 dark:bg-night-2">
+          <span className="block text-slate-500">المصاريف اليومية المسجلة</span>
+          <strong className="text-brand">{smartExpenseTotal} ج.م</strong>
+        </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <button type="button" onClick={()=>{
           const monthLabel=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'})
-          const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend)
-          const next=[{id:'m_'+Date.now(),month:monthLabel,total,elec:elecRes.total,water:waterRes.total,gas:gasRes.total,transit:transitSpend},...savedMonths.slice(0,5)]
+          const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
+          const next=[{id:'m_'+Date.now(),month:monthLabel,total,elec:elecRes.total,water:waterRes.total,gas:gasRes.total,transit:transitSpend,smartExpenses:smartExpenseTotal},...savedMonths.slice(0,5)]
           setSavedMonths(next)
           try{localStorage.setItem('rfq_household_budget_history',JSON.stringify(next))}catch{}
         }} className="rounded-xl bg-nile px-3 py-1.5 text-[11px] font-bold text-white dark:bg-brand">+ حفظ إجمالي هذا الشهر في السجل</button>

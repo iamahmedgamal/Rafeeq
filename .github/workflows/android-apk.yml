@@ -18,9 +18,7 @@ jobs:
           java-version: 17
       - name: Install, check and build web app
         run: |
-          npm cache clean --force || true
-          rm -rf ~/.npm/_cacache
-          npm install --no-package-lock --no-audit --no-fund --prefer-online --fetch-retries=5
+          npm ci --no-audit --no-fund
           npm run lint
           npm test
           npm audit --omit=dev --audit-level=high
