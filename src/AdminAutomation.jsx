@@ -115,7 +115,7 @@ export default function AdminAutomation({ setMsg }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-brass">
-              <Sparkles size={12} /> مركز الأتمتة والمراقبة الذكية (Automation Center V2.0.0)
+              <Sparkles size={12} /> المهام التلقائية
             </span>
             <h2 className="mt-1 text-base font-extrabold">مهام الفحص والمراقبة (المهام غير المنفذة بعد تظهر «غير مفعّلة» ولا تُحسب نجاحاً)</h2>
           </div>

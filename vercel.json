@@ -5,6 +5,30 @@
       "destination": "/privacy.html"
     },
     {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/services/:id",
+      "destination": "/services/:id/index.html"
+    },
+    {
+      "source": "/transit",
+      "destination": "/transit/index.html"
+    },
+    {
+      "source": "/schools",
+      "destination": "/schools/index.html"
+    },
+    {
+      "source": "/help",
+      "destination": "/help/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
       "source": "/((?!api/|privacy\\.html).*)",
       "destination": "/index.html"
     }
@@ -33,11 +57,11 @@
         },
         {
           "key": "X-Frame-Options",
-          "value": "DENY"
+          "value": "SAMEORIGIN"
         },
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+          "value": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
         },
         {
           "key": "Referrer-Policy",

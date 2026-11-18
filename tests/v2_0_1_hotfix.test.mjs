@@ -33,3 +33,15 @@ test('Qibla uses real GPS on demand, not fixed Cairo only', () => {
   const w = readFileSync('src/components/Worship.jsx', 'utf8')
   assert.ok(w.includes('getCurrentPosition') && !w.includes('calcQiblaAngle(30.0444,31.2357)'))
 })
+
+test('static SEO pages and sitemap exist', () => {
+  const sm = readFileSync('public/sitemap.xml', 'utf8')
+  assert.ok(sm.includes('/services/') && sm.includes('/transit/') && (sm.match(/<url>/g) || []).length >= 20)
+  const p = readFileSync('public/services/index.html', 'utf8')
+  assert.ok(p.includes('rel="canonical"') && p.includes('application/ld+json'))
+})
+
+test('Gemini caller discovers models and reports real errors', () => {
+  const api = readFileSync('api/ai.js', 'utf8')
+  assert.ok(api.includes('discoverGeminiModels') && api.includes('errs.join'))
+})

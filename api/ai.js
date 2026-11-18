@@ -65,9 +65,31 @@ ${cleanQ}
 </user_question>`
 }
 
+let DYNAMIC_MODELS = { ts: 0, list: [] }
+
+async function discoverGeminiModels(apiKey) {
+  if (Date.now() - DYNAMIC_MODELS.ts < 6 * 3600 * 1000) return DYNAMIC_MODELS.list
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`)
+    if (r.ok) {
+      const j = await r.json()
+      const list = (j.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(n => /flash/.test(n) && !/image|tts|live|audio|embed|robotics|computer/.test(n))
+        .sort((x, y) => (/latest/.test(y) ? 1 : 0) - (/latest/.test(x) ? 1 : 0) || (/lite/.test(x) ? 1 : 0) - (/lite/.test(y) ? 1 : 0))
+        .slice(0, 5)
+      DYNAMIC_MODELS = { ts: Date.now(), list }
+    }
+  } catch {}
+  return DYNAMIC_MODELS.list
+}
+
 export async function callGeminiWithFallback(apiKey, promptText) {
-  let lastErr = 'no_model_responded'
-  for (const model of GEMINI_MODELS) {
+  const errs = []
+  const dyn = await discoverGeminiModels(apiKey)
+  const models = [...new Set([...dyn, ...GEMINI_MODELS])].slice(0, 7)
+  for (const model of models) {
     try {
       const gr = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -76,23 +98,26 @@ export async function callGeminiWithFallback(apiKey, promptText) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: { temperature: 0.35, maxOutputTokens: 900, ...(model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}) }
+            generationConfig: { temperature: 0.35, maxOutputTokens: model.includes('2.5') ? 900 : 1600, ...(model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}) }
           })
         }
       )
       if (!gr.ok) {
-        lastErr = `${model}_http_${gr.status}`
+        let msg = ''
+        try { msg = (await gr.json())?.error?.message || '' } catch {}
+        errs.push(`${model}:${gr.status}${msg ? ' ' + String(msg).replace(apiKey, '***').slice(0, 90) : ''}`)
+        if (gr.status === 400 || gr.status === 401 || gr.status === 403) { if (/API key|permission|denied|invalid/i.test(msg)) break }
         continue
       }
       const gj = await gr.json()
       const answer = (gj?.candidates?.[0]?.content?.parts || []).map(p => p?.text || '').join('').trim()
       if (answer) return { ok: true, answer, model }
-      lastErr = `${model}_empty`
+      errs.push(`${model}:empty`)
     } catch (e) {
-      lastErr = `${model}_${e?.message || 'err'}`
+      errs.push(`${model}:${e?.message || 'err'}`)
     }
   }
-  return { ok: false, error: lastErr }
+  return { ok: false, error: errs.join(' | ').slice(0, 300) || 'no_model_responded' }
 }
 
 async function logAiUsage(base, fsHeaders, entry) {

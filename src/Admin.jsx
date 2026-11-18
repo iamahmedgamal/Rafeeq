@@ -17,7 +17,6 @@ import AdminTransit from './AdminTransit'
 import AdminCharts from './AdminCharts'
 import AdminCommunity from './AdminCommunity'
 import AdminAutomation from './AdminAutomation'
-import LandingMockups from './components/LandingMockups'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
@@ -125,6 +124,7 @@ export default function Admin(){
   const [cmdOpen,setCmdOpen]=useState(false)
   const [cmdQuery,setCmdQuery]=useState('')
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
+  const [previewKey,setPreviewKey]=useState(0)
   const [customFaqs,setCustomFaqs]=useState([])
   const [newFaqQ,setNewFaqQ]=useState('')
   const [newFaqA,setNewFaqA]=useState('')
@@ -259,7 +259,7 @@ export default function Admin(){
   const openCount=d.tickets.filter(x=>x.status==='open').length
   const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   const tabs=lang==='ar'
-    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','استخراج البيانات والرادار'],['automation','مركز الأتمتة والمراقبة']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس'],['family','الأسرة والخزنة']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['website','الويب سايت'],['audio','الأذان والنغمات'],['set','الإعدادات العامة']]:[])]
+    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','استخراج البيانات والرادار'],['automation','المهام التلقائية والمراقبة']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس'],['family','الأسرة والخزنة']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['website','الويب سايت'],['audio','الأذان والنغمات'],['set','الإعدادات العامة']]:[])]
     :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Web Extraction & Radar'],['automation','Automation Center']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools'],['family','Family & Vault']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['website','Website'],['audio','Adhan & Tones'],['set','General Settings']]:[])]
 
   const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
@@ -487,12 +487,15 @@ export default function Admin(){
         {livePreviewOpen&&<div className="rounded-3xl border border-brand/40 bg-white p-4 shadow-lg dark:border-night-line dark:bg-night-2 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 dark:border-night-line">
             <div>
-              <h3 className="text-sm font-extrabold text-nile dark:text-white">📱 محاكي الموبايل والويبسايت الحي (Live Mobile Preview)</h3>
-              <p className="text-xs text-slate-500">عاين شكل شاشات التطبيق والهوية البصرية والنصوص الترحيبية مباشرة أثناء إدارتك للداشبورد</p>
+              <h3 className="text-sm font-extrabold text-nile dark:text-white">📱 معاينة التطبيق الحقيقي (المنشور حالياً)</h3>
+              <p className="text-xs text-slate-500">هذا هو التطبيق نفسه كما يراه المستخدمون الآن. بعد أي حفظ اضغط «تحديث».</p>
             </div>
             <button type="button" onClick={()=>setLivePreviewOpen(false)} className="rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">إغلاق المعاينة</button>
           </div>
-          <LandingMockups isEn={lang==='en'}/>
+          <div className="flex flex-col items-center gap-2">
+            <iframe key={previewKey} title="معاينة التطبيق" src="/?admin_preview=1" className="h-[640px] w-[360px] max-w-full rounded-[28px] border-4 border-nile bg-white shadow-lg"/>
+            <button type="button" onClick={()=>setPreviewKey(k=>k+1)} className="rounded-xl bg-brand px-4 py-1.5 text-xs font-bold text-white">تحديث المعاينة</button>
+          </div>
         </div>}
 
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
@@ -505,7 +508,7 @@ export default function Admin(){
                   <span className="rounded-lg bg-paper px-2 py-0.5 font-bold text-slate-500 dark:bg-night">v{APP_VERSION} · Build {APP_BUILD}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  <button type="button" onClick={()=>setTab('automation')} className="rounded-xl bg-nile px-2.5 py-1 font-bold text-brass dark:bg-brand dark:text-white">🤖 مركز الأتمتة (7 مهام)</button>
+                  <button type="button" onClick={()=>setTab('automation')} className="rounded-xl bg-nile px-2.5 py-1 font-bold text-brass dark:bg-brand dark:text-white">🤖 المهام التلقائية (7 مهام)</button>
                   <button type="button" onClick={()=>setTab('radar')} className="rounded-xl bg-brand px-2.5 py-1 font-bold text-white">⚡ استخراج البيانات والرادار</button>
                   <button type="button" onClick={()=>setTab('website')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الويب سايت</button>
                   <button type="button" onClick={()=>setTab('audio')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الأذان والنغمات</button>
@@ -520,7 +523,7 @@ export default function Admin(){
                 <span className="rounded-lg bg-emerald/15 px-2 py-0.5 text-brand dark:text-mint">{openCount} تذكرة مفتوحة</span>
                 <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-night dark:text-slate-300">{d.onlineCount??0} متصل</span>
               </div>
-              <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">اختصارات: مركز الأتمتة واستخراج البيانات · الموقع التسويقي · الأصوات · الدعم · تصدير تقرير كامل للمراجعة.</p>
+              <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">اختصارات: المهام التلقائية واستخراج البيانات · الموقع التسويقي · الأصوات · الدعم · تصدير تقرير كامل للمراجعة.</p>
             </div>
             <div className={card+' space-y-2'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -835,7 +838,7 @@ export default function Admin(){
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/ai'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_generate_tips'})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التوليد');setMsg(`تم توليد ${j.count} نصائح ذكية وحفظها للمراجعة ✓`)})} className={btn+' bg-nile text-white'}>توليد 5 نصائح ذكية لبنك الإشعارات ✨</button>
-                    <button type="button" onClick={async()=>{setAiDiag('جاري فحص اتصال Gemini...');try{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/ai'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'})});const j=await r.json().catch(()=>({}));if(r.ok&&j?.answer)setAiDiag('✅ Gemini API شغال على Vercel بنجاح');else setAiDiag('❌ تعذر الاتصال بـ Gemini: '+(j?.error||r.status)+' (راجع GEMINI_API_KEY في Vercel)')}catch(e){setAiDiag('❌ خطأ شبكة: '+e.message)}}} className={btn+' bg-brand/10 text-brand'}>فحص اتصال Gemini AI 🔍</button>
+                    <button type="button" onClick={async()=>{setAiDiag('جاري فحص اتصال Gemini...');try{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/ai'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'})});const j=await r.json().catch(()=>({}));if(r.ok&&j?.answer)setAiDiag('✅ Gemini شغال ('+(j.model||'')+')');else setAiDiag('❌ تعذر الاتصال بـ Gemini: '+(j?.reason||j?.error||r.status)+(j?.reason==='no_key'?' (أضف GEMINI_API_KEY في إعدادات Vercel ثم أعد النشر)':''))}catch(e){setAiDiag('❌ خطأ شبكة: '+e.message)}}} className={btn+' bg-brand/10 text-brand'}>فحص اتصال Gemini AI 🔍</button>
                   </div>
                   {aiDiag&&<p className="text-[11px] font-bold text-nile dark:text-mint">{aiDiag}</p>}
                 </div>

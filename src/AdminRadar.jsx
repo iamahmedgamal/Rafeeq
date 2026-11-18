@@ -342,7 +342,7 @@ export default function AdminRadar() {
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-bold text-sm">⚡ مركز الأتمتة واستخراج البيانات الذكي — {SECTION_LABELS[section]}</h2>
+            <h2 className="font-bold text-sm">⚡ المهام التلقائية واستخراج البيانات الذكي — {SECTION_LABELS[section]}</h2>
             <p className="text-xs text-slate-500">يستخرج بيانات مهيكلة (خطوط مواصلات، قطارات، إرشادات أسرة، مصالح، ونصائح) من المصادر الرسمية والإنترنت ويضعها في طابور المراجعة لتعتمدها بضغطة زر.</p>
           </div>
           <button onClick={scanOnline} disabled={rss.loading} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
