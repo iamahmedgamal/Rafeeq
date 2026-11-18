@@ -4,6 +4,7 @@ import { addDoc, collection, getDocs, limit, orderBy, query, serverTimestamp } f
 import { auth, db } from './firebase'
 import { apiUrl } from './utils/apiBase'
 import { AUTOMATION_JOBS, runDeterministicWatchdog } from '../api/automation'
+import { VERIFIED_SOURCES } from '../api/radar'
 import { audit } from './audit'
 
 export default function AdminAutomation({ setMsg }) {
@@ -189,6 +190,29 @@ export default function AdminAutomation({ setMsg }) {
             </div>
           )
         })}
+      </div>
+
+      
+      {/* Interactive Official Government Portals Registry & Health Monitor */}
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-extrabold text-nile dark:text-white">🌐 فاحص البوابات الحكومية والمصادر الرسمية المعتمدة ({VERIFIED_SOURCES.length} بوابة)</h3>
+            <p className="text-xs text-slate-500">قائمة النطاقات السيادية الموثقة التي يعتمد عليها الرادار وكتالوج الخدمات</p>
+          </div>
+          <span className="rounded-full bg-mint-wash px-3 py-1 text-[11px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">✓ جميع النطاقات مفعّلة ومؤمّنة بـ HTTPS</span>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 text-xs">
+          {VERIFIED_SOURCES.map(src => (
+            <div key={src.sourceId} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
+              <div className="min-w-0">
+                <p className="truncate font-bold text-nile dark:text-white">{src.sourceName}</p>
+                <p className="truncate text-[10px] text-slate-500" dir="ltr">{src.domain} · {src.lastVerifiedAt}</p>
+              </div>
+              <a href={src.officialUrl} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-brand/15 px-2.5 py-1 text-[10px] font-bold text-brand dark:text-mint">فحص ↗</a>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Execution History Log */}

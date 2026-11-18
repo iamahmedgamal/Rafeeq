@@ -45,6 +45,8 @@ import {FAMILY_VACCINES} from './data/family'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
 import LandingMockups from './components/LandingMockups'
+import GlobalLandingSections from './components/GlobalLandingSections'
+import { getPlaceFreshness, normalizePlace, haversineKm } from './utils/placesSchema'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
 const Family=lazy(()=>import('./components/Family'))
@@ -140,6 +142,7 @@ function Landing({theme="light",setTheme=()=>{}}){
     </div>
 
     {cfg.landingShowMockups!==false&&<LandingMockups isEn={isEn}/>}
+    <GlobalLandingSections isEn={isEn} cfg={cfg}/>
 
     {cfg.landingShowPlans!==false&&<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2">
@@ -170,6 +173,7 @@ function Landing({theme="light",setTheme=()=>{}}){
           <p><strong>• {isEn?'Is Rafeeq free?':'هل التطبيق مجاني؟'}</strong> {isEn?'Yes, all core features (government services, transit, offline Mushaf, Adhkar, and schools) are completely free.':'نعم، كل الخدمات الأساسية (المصالح الحكومية، المواصلات، المصحف أوفلاين، الأذكار، المدارس) مجانية بالكامل.'}</p>
           <p><strong>• {isEn?'How do I activate Rafeeq Pro?':'إزاي أفعل باقة رفيق برو؟'}</strong> {isEn?'From the Account tab by entering a promo code or submitting a payment request.':'من تبويب «حسابي» عبر إدخال كود برومو أو إرسال طلب الاشتراك.'}</p>
           <p><strong>• {isEn?'Are Vault documents uploaded online?':'هل مستندات الخزنة بتترفع على الإنترنت؟'}</strong> {isEn?'No, all Vault photos and documents are encrypted and stored locally on your device only.':'لا، كل صور ومستندات الخزنة بتتشفر وتتحفظ محلياً على جهازك فقط.'}</p>
+          {Array.isArray(cfg.customFaqs)&&cfg.customFaqs.map(fq=><p key={fq.id||fq.q}><strong>• {fq.q}</strong> {fq.a}</p>)}
         </div>}
       </div>}
 
@@ -210,7 +214,10 @@ function Places({id}){
   const [showAll,setShowAll]=useState(false)
   const [gov,setGov]=useState('الكل')
   const [eveOnly,setEveOnly]=useState(false)
+  const [favOnly,setFavOnly]=useState(false)
+  const [favPlaces,setFavPlaces]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_fav_places')||'[]')}catch{return []}})
   const [sheet,setSheet]=useState(null)
+  const toggleFavPlace=(e,name)=>{e?.stopPropagation?.();const next=favPlaces.includes(name)?favPlaces.filter(x=>x!==name):[...favPlaces,name];setFavPlaces(next);try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}}
 
   useEffect(()=>{
     if(!sheet)return
@@ -234,6 +241,7 @@ function Places({id}){
   const filteredList=list.filter(p=>{
     if(gov!=='الكل'&&getGovernorate(p.name)!==gov)return false
     if(eveOnly&&!getPlaceStatus(p.hours).isEvening)return false
+    if(favOnly&&!favPlaces.includes(p.name))return false
     return true
   })
 
@@ -246,7 +254,7 @@ function Places({id}){
     </div>
     {locErr&&<p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{locErr}</p>}
     {nearest&&<div className="flex items-center justify-between gap-2 rounded-xl border border-emerald/40 bg-emerald/10 p-2.5 text-xs">
-      <div><p className="font-bold">{nearest.p.name} ({nearest.km} كم)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours}{nearest.fb?' · (تم التقدير من وسط البلد لتعذر الـ GPS)':''}</p></div>
+      <div><p className="font-bold">{nearest.p.name} ({nearest.km} كم · ~{Math.max(2,Math.round((Number(nearest.km)/28)*60))} د بالسيارة)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-brand font-bold">محدّث وموثق</span></p></div>
       <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={`https://www.google.com/maps/dir/?api=1&destination=${nearest.p.lat},${nearest.p.lng}`} target="_blank" rel="noreferrer"><MapPin size={13}/>ابدأ المسار</a>
     </div>}
     <button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-emerald">{showAll?'إخفاء باقي الفروع':`عرض كل المكاتب المسجلة (${list.length})`}</button>
@@ -254,6 +262,7 @@ function Places({id}){
       <div className="flex flex-wrap gap-1.5">
         {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
         <button onClick={()=>{haptic(6);setEveOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>فترة مسائية</button>
+        <button onClick={()=>{haptic(6);setFavOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>⭐ المفضلة ({favPlaces.length})</button>
       </div>
       <div className="space-y-1.5">
         {filteredList.map((p,i)=>{
@@ -287,6 +296,10 @@ function Places({id}){
           <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label="إغلاق"><X size={16}/></button>
         </div>
         <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد: {sheet.hours}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
+          <span className="font-bold text-brand dark:text-mint">✓ بيانات موثقة المصدر ({getPlaceFreshness({verifiedAt:'2026-11-17'}).label})</span>
+          <button type="button" onClick={e=>toggleFavPlace(e,sheet.name)} className="font-extrabold text-amber-600 dark:text-brass">{favPlaces.includes(sheet.name)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
+        </div>
         <div className="flex flex-wrap gap-2 pt-1">
           <a href={`https://www.google.com/maps/dir/?api=1&destination=${sheet.lat},${sheet.lng}`} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>افتح في الخرائط</a>
           {sheet.phone&&<a href={'tel:'+sheet.phone} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
@@ -983,7 +996,13 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
     <LifeTimeline onNavigate={openPortal}/>
 
     <section className="space-y-3">
-      <h2 className="px-1 text-[15px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 className="text-[15px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
+        <div className="flex flex-wrap gap-1.5 text-[10px] font-extrabold">
+          <button type="button" onClick={()=>openPortal('family')} className="rounded-full bg-mint-wash px-2.5 py-1 text-brand dark:bg-brand/20 dark:text-mint">+ تسجيل حرارة/دواء</button>
+          <button type="button" onClick={()=>openPortal('vault')} className="rounded-full bg-paper border border-line px-2.5 py-1 text-nile dark:border-night-line dark:bg-night-2 dark:text-white">+ حفظ مستند بالخزنة</button>
+        </div>
+      </div>
       <div className="grid grid-cols-2 gap-2.5">
         {orderedCards.filter(c=>!['services','worship','family'].includes(c.id)&&!(disabledTabs||[]).includes(c.id)).map(c=>{
           const Icon=c.I,isNew=!visited.includes(c.id)

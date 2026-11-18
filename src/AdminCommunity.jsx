@@ -1,6 +1,6 @@
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
+import { addDoc, collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS } from './utils/profanityFilter'
@@ -172,6 +172,15 @@ export default function AdminCommunity({ onInspectUser }) {
                 <div className="flex flex-wrap gap-1">
                   <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, pinned: !p.pinned })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">{p.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
                   <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, locked: !p.locked })} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">{p.locked ? 'فتح التعليقات' : 'قفل التعليقات'}</button>
+                  <button onClick={async () => {
+                    try {
+                      await addDoc(collection(db, 'familyTips'), { title: p.title || 'نصيحة مجتمعية معتمدة', description: p.body || '', ageGroup: 'الكل', sourceUrl: '', promotedFromPostId: p.id, createdAt: serverTimestamp() })
+                      const ap = await getDoc(doc(db, 'settings', 'app'))
+                      const curFaqs = ap.exists() && Array.isArray(ap.data().customFaqs) ? ap.data().customFaqs : []
+                      await setDoc(doc(db, 'settings', 'app'), { customFaqs: [...curFaqs, { id: 'faq_' + p.id, q: p.title || 'سؤال شائع من المجتمع', a: p.body || '' }] }, { merge: true })
+                      setMsg('تمت ترقية المنشور إلى نصيحة رسمية وإضافته للأسئلة الشائعة (FAQ) بنجاح ⭐')
+                    } catch (e) { setMsg('فشل الترقية: ' + e.message) }
+                  }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">⭐ ترقية لنصيحة / FAQ</button>
                   <button onClick={() => { setEditId(p.id); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
                   {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
                   {p.status === 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'hidden' })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}

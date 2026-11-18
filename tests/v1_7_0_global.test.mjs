@@ -9,12 +9,12 @@ import { FAMILY_VACCINES, MED_PRESETS, PARENTING_QA } from '../src/data/family.j
 import { CURATED_TRAIN_EXTRACTS, CURATED_TRANSIT_EXTRACTS, extractStructuredWebItems, VERIFIED_SOURCES } from '../api/radar.js'
 import { APP_TONES, LEGACY_NOTIFICATION_CHANNELS, PRAYER_VOICES } from '../src/utils/notificationPrefs.js'
 
-test('V1.7.0 Global Release: version 1.7.0 / build 174 & restored GitHub Actions workflow', () => {
+test('V1.7.0 Global Release: version 1.7.0 / build 180 & restored GitHub Actions workflow', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '1.7.0')
-  assert.equal(ver.version, '1.7.0')
-  assert.equal(ver.build, 174)
+  assert.equal(pkg.version, '1.8.0')
+  assert.equal(ver.version, '1.8.0')
+  assert.equal(ver.build, 180)
   assert.ok(fs.existsSync('.github/workflows/android-apk.yml'))
   assert.ok(fs.existsSync('.eslintrc.json'))
   assert.ok(fs.existsSync('.gitignore'))

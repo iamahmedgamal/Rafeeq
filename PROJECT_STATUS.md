@@ -1,7 +1,9 @@
 # Rafeeq Project Status
 
-- **Current Baseline:** `V1.7.0 Global (Build 174)` + `V1.8.0 Phase 0 (Audit) & Phase 1 (Stability & Foundation)`
-- **Automated Tests (`npm test`):** 155 / 155 passing
+- **Current Release:** `Rafeeq V1.8.0 Global (Build 180)`
+- **Automated Tests (`npm test`):** 156 / 156 passing across 27 test suites
 - **Design System:** 12 Themes (7 Free, 5 Pro) · 44 Flat Vector Avatars (30 Free, 8 Pro, 6 VIP) · Centralized CSS Semantic Tokens (`--c-brand`, `--c-nile`, `--c-paper`, `--c-success`, `--c-warning`, `--c-danger`, `--c-info`)
-- **Active Audit & Architecture Docs:** `docs/PRE_IMPLEMENTATION_AUDIT.md`, `docs/EXISTING_FEATURES_MATRIX.md`, `docs/API_LICENSE_AUDIT.md`, `docs/SECURITY_REVIEW.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/TEST_REPORT.md`, `docs/API_SOURCES.md`, `docs/IMPLEMENTATION_NOTES.md`
-- **Next Approved Milestone:** Phase 2 (Location Intelligence Explorer + Automation Center + Controlled Radar Workflow) followed by Phase 3 (Global Website, Executive Dashboard & Bento Super-App UI)
+- **Core V1.8.0 Upgrades:**
+  - **Website (`GlobalLandingSections.jsx` + `LandingMockups.jsx` + `public/landing/*.jpg`):** New high-res editorial showcase images, 6-screen interactive phone preview, live in-browser Metro/Gov/Places/Mushaf tools, and SEO public directories + System Status.
+  - **Dashboard & Automations (`Admin.jsx`, `AdminAutomation.jsx`, `AdminRadar.jsx`, `AdminCommunity.jsx`, `api/automation.js`):** 7 deterministic $0 automation jobs, 11-portal official domain health checker, 4-stage Radar workflow (`detected` -> `needs_verification` -> `approved` -> `published`) with snapshots & 1-click rollback, `Ctrl+K` Command Palette, Live Mobile Preview drawer, 1-click Social Media Card PNG generator, and Community-to-Guide/FAQ promoter.
+  - **Application (`App.jsx`, `LifeTimeline.jsx`, `Transit.jsx`, `BillCalculator.jsx`, `Family.jsx`, `Worship.jsx`, `Schools.jsx`):** Bento Life Organizer with live weather & USD/EGP rate, Smart Route comparator (Fastest vs Cheapest vs Fewest Transfers), Unified Household Monthly Budget & Bills Tracker, Offline Pediatric First-Aid guide, Kaaba astronomical angle & Daily Khatmah planner, and GPS Nearest Office/School locator with freshness badges.

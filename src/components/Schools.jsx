@@ -4,6 +4,8 @@ import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCi
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
 import { getGovernorate } from '../utils/placeStatus'
+import { getCurrentCoords } from '../utils/location'
+import { haversineKm } from '../utils/placesSchema'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
@@ -81,6 +83,8 @@ export default function Schools({ onOpenService }) {
   const [region, setRegion] = useState('الكل')
   const [areaFilter, setAreaFilter] = useState('الكل')
   const [q, setQ] = useState('')
+  const [nearestSchool, setNearestSchool] = useState(null)
+  const [locBusy, setLocBusy] = useState(false)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [checkedDocs, setCheckedDocs] = useState({})
   const [syncedSchools, setSyncedSchools] = useState(() => {
@@ -219,6 +223,30 @@ export default function Schools({ onOpenService }) {
       {sub === 'dir' && (
         <div className="space-y-3">
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mint-wash/50 p-3 text-xs dark:bg-night">
+              <div>
+                <p className="font-extrabold text-nile dark:text-white">📍 الباحث الذكي عن أقرب مدرسة لموقعك (GPS)</p>
+                {nearestSchool ? (
+                  <p className="mt-0.5 text-[11px] font-bold text-brand">{nearestSchool.school.name} ({nearestSchool.km} كم · ~{Math.max(3, Math.round((nearestSchool.km / 26) * 60))} د بالسيارة)</p>
+                ) : (
+                  <p className="text-[11px] text-slate-500">حدد أقرب مدرسة دولية أو يابانية أو STEM أو رسمية لإحداثياتك الحالية</p>
+                )}
+              </div>
+              <button type="button" disabled={locBusy} onClick={async () => {
+                setLocBusy(true)
+                const c = await getCurrentCoords()
+                setLocBusy(false)
+                if (!c.ok) return
+                let best = null, min = Infinity
+                allSchools.forEach(sc => {
+                  const d = haversineKm(c.lat, c.lng, sc.lat, sc.lng)
+                  if (d !== null && d < min) { min = d; best = sc }
+                })
+                if (best) setNearestSchool({ school: best, km: Number(min.toFixed(1)) })
+              }} className="rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">
+                {locBusy ? 'جاري التحديد...' : 'أقرب مدرسة لي الآن'}
+              </button>
+            </div>
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700">
               <Search size={15} className="text-slate-400" />
               <input type="text" value={q} onChange={e => { setQ(e.target.value); setVisibleCount(PAGE_SIZE) }} placeholder="ابحث باسم المدرسة أو المنطقة أو العنوان..." className="w-full bg-transparent text-sm outline-none" />
