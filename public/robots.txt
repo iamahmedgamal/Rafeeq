@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Sitemap: https://eg.rafeeq.app/sitemap.xml
+
+Sitemap: https://rafeeq-eg.vercel.app/sitemap.xml

@@ -1,3 +1,4 @@
+import path from 'node:path'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -215,4 +216,16 @@ test('V2.0.0 Static Bundle Integrity: every import in src/ and api/ resolves to 
   assert.ok(comm.includes('commSearch') && comm.includes('similarExistingPosts') && comm.includes('helperWait'))
   const aiApi = fs.readFileSync('api/ai.js', 'utf8')
   assert.ok(aiApi.includes('callGeminiWithFallback') && aiApi.includes('gemini-2.0-flash'))
+})
+
+test('V2.0.0 Branded Card Image Engine: uses Alexandria font, draws official Rafeeq logo, and embeds https://rafeeq-eg.vercel.app/', () => {
+  const fc = fs.readFileSync('src/utils/familyCard.js', 'utf8')
+  assert.ok(fc.includes("RAFEEQ_OFFICIAL_URL = 'https://rafeeq-eg.vercel.app/'"))
+  assert.ok(fc.includes('Alexandria'))
+  assert.ok(fc.includes('drawRafeeqBrandLogo'))
+  assert.ok(fc.includes('generateFamilyHealthCardPng'))
+  assert.ok(fc.includes('generateServiceSummaryCardPng'))
+  assert.ok(fc.includes('generateTransitRouteCardPng'))
+  assert.ok(fc.includes('generateSocialPostCardPng'))
+  assert.equal(fc.includes('eg.rafeeq.app'), false)
 })

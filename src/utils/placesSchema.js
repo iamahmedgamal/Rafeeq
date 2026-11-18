@@ -120,3 +120,10 @@ export function detectDuplicatePlaces(places = [], distanceThresholdKm = 0.12) {
   }
   return duplicates
 }
+
+export function validatePlaceRecord(p = {}) {
+  const validLat = typeof p.lat === 'number' && p.lat >= 21.5 && p.lat <= 31.9
+  const validLng = typeof p.lng === 'number' && p.lng >= 24.5 && p.lng <= 37.2
+  const validName = typeof p.name === 'string' && p.name.trim().length >= 2
+  return { valid: Boolean(validName && validLat && validLng), validName, validLat, validLng }
+}

@@ -1,3 +1,4 @@
+import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
 import {useEffect,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
@@ -698,30 +699,10 @@ export default function Admin(){
                 <input className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder="الشارة العلوية (Tag)"/>
                 <textarea rows={2} className={inp+' sm:col-span-2'} value={socialPostBody} onChange={e=>setSocialPostBody(e.target.value)} placeholder="نص البوست التفصيلي..."/>
               </div>
-              <button type="button" onClick={()=>{
-                const cv=document.createElement('canvas');cv.width=1080;cv.height=1080
-                const ctx=cv.getContext('2d')
-                const grd=ctx.createLinearGradient(0,0,1080,1080)
-                grd.addColorStop(0,'#123F46');grd.addColorStop(1,'#168B78')
-                ctx.fillStyle=grd;ctx.fillRect(0,0,1080,1080)
-                ctx.fillStyle='rgba(255,255,255,0.08)'
-                ctx.beginPath();ctx.arc(920,160,260,0,Math.PI*2);ctx.fill()
-                ctx.fillStyle='#F4B942';ctx.font='bold 34px Alexandria, sans-serif';ctx.textAlign='right'
-                ctx.fillText(socialPostTag,980,160)
-                ctx.fillStyle='#FFFFFF';ctx.font='800 62px Alexandria, sans-serif'
-                ctx.fillText(socialPostTitle.slice(0,38),980,310)
-                ctx.fillStyle='#E4F2EE';ctx.font='600 36px Alexandria, sans-serif'
-                const words=socialPostBody.split(' ');let line='';let y=430
-                for(const w of words){
-                  const test=line+w+' '
-                  if(ctx.measureText(test).width>880){ctx.fillText(line,980,y);line=w+' ';y+=64}else line=test
-                }
-                if(line)ctx.fillText(line,980,y)
-                ctx.fillStyle='#F4B942';ctx.fillRect(100,900,880,90)
-                ctx.fillStyle='#123F46';ctx.font='bold 36px Alexandria, sans-serif';ctx.textAlign='center'
-                ctx.fillText('حمّل تطبيق رفيق مجاناً · rafeeq-eg.vercel.app',540,958)
-                const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=`rafeeq-social-${today()}.png`;a.click()
-                setMsg('تم توليد وتحميل بطاقة السوشيال ميديا (1080×1080 PNG) بنجاح ✓')
+              <button type="button" onClick={async()=>{
+                const blob=await generateSocialPostCardPng({tag:socialPostTag,title:socialPostTitle,body:socialPostBody})
+                await shareOrDownloadPngBlob(blob,`rafeeq-social-${today()}.png`,socialPostTitle||'بوست رفيق')
+                setMsg('تم توليد وتحميل بطاقة السوشيال ميديا (1080×1080 PNG) بشعار وهوية رفيق بنجاح ✓')
               }} className={btn+' bg-nile text-white dark:bg-brand'}>تحميل بطاقة البوست (PNG 1080×1080) ⬇️</button>
             </div>
           </div>}

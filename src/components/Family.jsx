@@ -8,7 +8,7 @@ import { db } from '../firebase'
 import {FAMILY_VACCINES,WHO_GROWTH,PARENTING_QA,MED_PRESETS} from '../data/family'
 import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
-import { generateFamilyHealthCardPng } from '../utils/familyCard'
+import { generateFamilyHealthCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useSubscription} from '../utils/pro'
 
 const ls={
@@ -256,15 +256,9 @@ export default function Family({onOpenCommunity,lang='ar'}){
   const shareHealthCard=async()=>{
     if(!active)return
     const dueList=isAdultMem(active)?[]:FAMILY_VACCINES.filter(g=>g.mandatory.some(v=>!(active.vaccines||[]).includes(v.id))).flatMap(g=>g.mandatory.filter(v=>!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age})))
-    const blob=await generateFamilyHealthCardPng({member:active,meds:mMeds,vaccines:dueList,calcAge})
+    const blob=await generateFamilyHealthCardPng({member:active,meds:mMeds,vaccines:dueList,fevers:mFevers,calcAge})
     if(!blob)return
-    const file=new File([blob],`rafeeq-health-${active.name||'family'}.png`,{type:'image/png'})
-    try{
-      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`بطاقة ${active.name} الصحية`});return}
-    }catch{}
-    const url=URL.createObjectURL(blob)
-    const a=document.createElement('a');a.href=url;a.download=file.name;a.click()
-    setTimeout(()=>URL.revokeObjectURL(url),4000)
+    await shareOrDownloadPngBlob(blob,`rafeeq-health-${active.name||'family'}.png`,`بطاقة ${active.name} الصحية — رفيق`)
   }
   const mGrowth=growth.filter(x=>x.memberId===active?.id)
   const mLabs=labs.filter(x=>x.memberId===active?.id)

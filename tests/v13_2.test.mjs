@@ -11,7 +11,7 @@ test('V13.2 version bump & cache consistency', () => {
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
   const sw = fs.readFileSync('public/sw.js', 'utf8')
   assert.equal(pkg.version, ver.version)
-  assert.ok(ver.version.startsWith('1.'))
+  assert.ok(/^[12]\./.test(ver.version))
   assert.ok(ver.build >= 100)
   assert.ok(sw.includes('rafeeq-v1_'))
 })

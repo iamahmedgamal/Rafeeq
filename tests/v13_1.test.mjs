@@ -48,7 +48,7 @@ test('V13.1 bumps version to 13.1.0 (build 131) and sw.js cache to rafeeq-v1_01-
   assert.ok(ver.build >= 100)
   assert.equal(pkg.version, ver.version)
   assert.ok(ver.build >= 100)
-  assert.ok(APP_VERSION.startsWith('1.'))
+  assert.ok(/^[12]\./.test(APP_VERSION))
   assert.ok(APP_BUILD >= 100)
   assert.ok(sw.includes("APP_CACHE = 'rafeeq-v1_"))
 })

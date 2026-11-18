@@ -1,3 +1,4 @@
+import { generateTransitRouteCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
 import { trEn } from '../utils/i18nContent'
@@ -284,7 +285,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <span className="rounded-full bg-paper px-3 py-1 text-[11px] font-bold dark:bg-night">{route.count} محطة</span>
             <span className="inline-flex items-center gap-1 rounded-full bg-paper px-3 py-1 text-[11px] font-bold dark:bg-night"><Clock size={11}/>{route.minutes} د</span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button type="button" onClick={async()=>{const noteTxt=route.interchanges?.length?`تبديل في محطة ${route.interchanges.map(ic=>ic.station).join(' ثم ')}`:'مسار مباشر على نفس الخط بدون تبديل';const blob=await generateTransitRouteCardPng({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,stationsCount:route.count,mins:route.minutes,note:noteTxt});await shareOrDownloadPngBlob(blob,`rafeeq-route-${route.from}-${route.to}.png`,`مسار ${route.from} إلى ${route.to} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm">📸 بطاقة المشوار (صورة)</button>
             <button onClick={()=>logTripExpense(`مترو: ${route.from} ← ${route.to}`,route.fare)} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-2.5 py-1.5 text-[11px] font-bold text-brand"><Plus size={12}/>سجل التكلفة</button>
             <button onClick={saveTrip} className="inline-flex items-center gap-1 rounded-xl bg-mint-wash px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-brand/20 dark:text-mint active:scale-95 transition-transform"><Bookmark size={13}/>حفظ</button>
           </div>
