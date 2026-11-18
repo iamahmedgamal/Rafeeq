@@ -45,7 +45,7 @@ export default function AdminOverview({ d, proUsersCount, totalEgp, totalUsd, ai
   const total = d.st?.usersTotal || users.length
   const googleAccountsCount = authStats?.byProvider?.['google.com'] ?? users.filter(u => providerOf(u) === 'google.com').length
   const guestsCount = authStats?.byProvider?.anonymous ?? Math.max(0, (authStats?.total ?? total) - googleAccountsCount)
-  const androidDevicesCount = users.filter(u => u.platform === 'android').length
+  const androidDevicesCount = users.filter(u => u.native === true).length
   const installEventsCount = (events || d.events || []).filter(e => e.p === 'install' || e.p === 'apk_download' || e.p === 'landing_download').length
   const totalDownloadsCount = Math.max((ghDownloads || 0) + installEventsCount, androidDevicesCount)
   const pushPct = pct(d.tokensCount || 0, total)

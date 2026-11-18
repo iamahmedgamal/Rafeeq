@@ -64,7 +64,7 @@ service cloud.firestore {
 
     match /tickets/{id} {
       allow create: if authed() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['text','kind','serviceId','serviceName','uid','name','email','ip','device','status','lastBy','updatedAt','ts'])
+        && request.resource.data.keys().hasOnly(['text','kind','serviceId','serviceName','uid','name','email','ip','device','status','lastBy','updatedAt','ts','country','countryName','city','timezone','appType','appVersion','deviceModel','screenRes'])
         && request.resource.data.status == 'open'
         && request.resource.data.lastBy == 'user'
         && request.resource.data.text is string && request.resource.data.text.size() < 1000
@@ -74,7 +74,15 @@ service cloud.firestore {
         && str(request.resource.data.get('serviceId', ''), 80)
         && str(request.resource.data.get('serviceName', ''), 120)
         && str(request.resource.data.get('ip', ''), 64)
-        && str(request.resource.data.get('device', ''), 160);
+        && str(request.resource.data.get('device', ''), 160)
+        && str(request.resource.data.get('country', ''), 8)
+        && str(request.resource.data.get('countryName', ''), 80)
+        && str(request.resource.data.get('city', ''), 80)
+        && str(request.resource.data.get('timezone', ''), 60)
+        && str(request.resource.data.get('appType', ''), 60)
+        && str(request.resource.data.get('appVersion', ''), 40)
+        && str(request.resource.data.get('deviceModel', ''), 120)
+        && str(request.resource.data.get('screenRes', ''), 20);
       allow read: if can('tickets') || (authed() && resource.data.uid == request.auth.uid);
       allow update: if can('tickets') || (authed() && resource.data.uid == request.auth.uid
         && resource.data.status != 'closed'
@@ -94,7 +102,7 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow create, update: if authed() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['email','name','provider','device','platform','appVersion','appBuild','lastIp','firstSeen','lastSeen','push','standalone'])
+        && request.resource.data.keys().hasOnly(['email','name','provider','device','platform','appVersion','appBuild','lastIp','firstSeen','lastSeen','push','standalone','native'])
         && request.resource.data.get('provider', 'anonymous') in ['anonymous','google.com','password','phone','apple.com','facebook.com']
         && (request.resource.data.get('provider', 'anonymous') == 'anonymous' || request.resource.data.get('provider', '') == request.auth.token.get('firebase', {}).get('sign_in_provider', ''))
         // the stored email must be the caller's own verified sign-in email (or empty for anonymous sessions)

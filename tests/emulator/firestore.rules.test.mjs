@@ -51,6 +51,8 @@ test('transitRoutes: a normal route from a Google account is accepted', async ()
 test('tickets: injected staff fields rejected, normal ticket accepted', async () => {
   await assertFails(addDoc(collection(anon, 'tickets'), ticket({ priority: 'urgent', reply: 'fake' })))
   await assertSucceeds(addDoc(collection(anon, 'tickets'), ticket()))
+  // the real app also sends device/location context — these must be accepted
+  await assertSucceeds(addDoc(collection(anon, 'tickets'), ticket({ country: 'EG', countryName: 'مصر', city: 'Giza', timezone: 'Africa/Cairo', appType: 'APK', appVersion: 'v2.4.0 (Build 240)', deviceModel: 'Android 14', screenRes: '412x915' })))
 })
 test('events: oversized payload and foreign uid rejected', async () => {
   await assertFails(addDoc(collection(anon, 'events'), { p: 'x'.repeat(5000), ts: 1, u: 'anon1' }))
