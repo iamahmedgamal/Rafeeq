@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { decideUpdateUi, shouldShowWhatsNew, releaseNotes } from '../src/utils/releases.js'
 import { dailySeries, activeUsers, periodDelta, providerOf, breakdown, toDate } from '../src/admin/analytics.js'
-import { summarizeAccounts } from '../api/admin.js'
+import { summarizeAccounts } from '../api/_adminStats.js'
 import { sanitizeHistory, buildSafeGeminiPrompt, MODEL_CALL_TIMEOUT_MS, TOTAL_DEADLINE_MS, conversationSummary } from '../api/ai.js'
 
 const read = p => fs.readFileSync(p, 'utf8')
@@ -107,4 +107,9 @@ test('dashboard: new pages are registered and private AI conversations need a re
 test('transit: route suggestion is reachable from the top of the page', () => {
   const tr = read('src/components/Transit.jsx')
   assert.ok(tr.includes('اقترح خط مواصلات') && tr.includes('openSignal={suggestSignal}'))
+})
+
+test('vercel hobby plan: at most 12 serverless functions', () => {
+  const fns = fs.readdirSync('api').filter(f => f.endsWith('.js') && !f.startsWith('_'))
+  assert.ok(fns.length <= 12, `${fns.length} functions: ${fns.join(', ')}`)
 })

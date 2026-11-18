@@ -1,4 +1,5 @@
 import { applyCors } from './_cors.js'
+import { handleAuthStats } from './_adminStats.js'
 import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from './_firebaseAdmin.js'
 
 export const config = { maxDuration: 60 }
@@ -51,6 +52,7 @@ export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  if ((req.body || {}).action === 'auth_stats') return handleAuthStats(req, res)
   if ((req.body || {}).action !== 'delete_account' || req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action' })
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })

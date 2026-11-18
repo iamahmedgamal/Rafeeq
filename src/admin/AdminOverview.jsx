@@ -22,7 +22,7 @@ export default function AdminOverview({ d, proUsersCount, totalEgp, totalUsd, ai
       .catch(() => setEvents(d.events || []))
     getDocs(query(collection(db, 'communityReports'), where('status', '==', 'open'), limit(100))).then(s => setExtra(e => ({ ...e, reports: s.size }))).catch(() => {})
     getDocs(query(collection(db, 'radarQueue'), limit(100))).then(s => setExtra(e => ({ ...e, radar: s.docs.filter(x => (x.data().status || 'pending') === 'pending').length }))).catch(() => {})
-    adminApi('/api/admin', { action: 'auth_stats' }).then(r => (r.ok ? setAuthStats(r) : setAuthErr(r.error)))
+    adminApi('/api/account', { action: 'auth_stats' }).then(r => (r.ok ? setAuthStats(r) : setAuthErr(r.error)))
   }, [])
 
   const act = useMemo(() => activeUsers(users), [users])
