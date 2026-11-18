@@ -591,7 +591,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
               <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{myRefCode}</span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">ابعت الكود لصاحبك؛ لما يسجل ويدخله هياخد +5 نقط ترحيب وأنت هتاخد +15 نقطة مجاناً!</p>
-            {(()=>{const baseMsg=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقط هدية فوراً:').replace(/\{CODE\}/g,myRefCode);const link=(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://eg.rafeeq.app');const fullTxt=`${baseMsg}\n${link}`;const handleShare=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:baseMsg,url:link,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:baseMsg,url:link});return}}catch{}navigator.clipboard?.writeText(fullTxt);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')};return <div className="flex flex-wrap gap-1.5">
+            {(()=>{const baseMsg=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقط هدية فوراً:').replace(/\{CODE\}/g,myRefCode);const link=(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://rafeeq-eg.vercel.app/');const fullTxt=`${baseMsg}\n${link}`;const handleShare=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:baseMsg,url:link,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:baseMsg,url:link});return}}catch{}navigator.clipboard?.writeText(fullTxt);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')};return <div className="flex flex-wrap gap-1.5">
               <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);setCMsg('تم نسخ كود الدعوة ✓')}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">نسخ الكود</button>
               <button type="button" onClick={handleShare} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white">📤 شارك التطبيق مع صحابك</button>
             </div>})()}
@@ -653,7 +653,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-bold">نغمة تنبيهات الأدوية والأسرة والرسائل:</span>
-          {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={()=>previewRafeeqChime(nprefs.appTone||'rafeeq')} className="rounded-xl bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">استماع للنغمة 🔊</button>}
+          {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار بنجاح 🔊':'تأكد من رفع صوت الموبايل.')}} className="rounded-xl bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">استماع للنغمة 🔊</button>}
         </div>
         <div className="flex flex-wrap gap-1.5">
           {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(
@@ -662,8 +662,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" onClick={async()=>{const r=await requestAllNotificationPermissions();setTestMsg(r.msg);if(r.ok)setPerm('granted')}} className="rounded-xl bg-nile px-3.5 py-2 text-xs font-bold text-white dark:bg-brand">🔔 تفعيل وسماح بالإشعارات على الموبايل</button>
         <button type="button" onClick={async()=>{const r=await scheduleTestNotification();setTestMsg(r.msg)}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold">جرّب تنبيه الصلاة بعد 5 ثواني</button>
-        {testMsg&&<span className="text-[11px] font-bold text-brand dark:text-mint">{testMsg}</span>}
+        {testMsg&&<span className="block w-full rounded-xl bg-mint-wash/60 px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night-2 dark:text-mint">{testMsg}</span>}
       </div>
       <div className="space-y-2 pt-1 text-xs">
         {[['fasting','تنبيهات الصيام والنوافل (الاثنين والخميس والأيام البيض)'],['family','تذكيرات أدوية وتطعيمات الأسرة'],['general','إشعارات التحديثات والرسائل العامة']].map(([k,lbl])=>(
@@ -699,14 +700,22 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </div>
     </div>}
-    {showPush&&!isNative()&&<div className="mt-5">
-      <h2 className="mb-2 font-bold">الإشعارات والتذكيرات</h2>
-      <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
-        الحالة الحالية: {perm==='granted'?'مفعّلة':perm==='denied'?'مقفولة من إعدادات الموبايل/المتصفح':'لسه مش مفعّلة'}
+    {showPush&&<div className="mt-5 rounded-2xl border border-line bg-paper p-3.5 dark:border-night-line dark:bg-night">
+      <h2 className="mb-1 text-sm font-extrabold text-nile dark:text-white">🔔 حالة وصلاحية الإشعارات على جهازك</h2>
+      <p className="mb-2.5 text-xs text-slate-500 dark:text-slate-400">
+        الحالة الحالية: {perm==='granted'?'مفعّلة وجاهزة ✓':perm==='denied'?'مقفولة من إعدادات الموبايل/المتصفح':'تحتاج الضغط على زر التفعيل للسماح بالإشعارات'}
       </p>
-      {perm!=='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-sm font-bold text-white"><Bell size={16}/>تفعيل الإشعارات</button>}
-      {perm==='granted'&&<button onClick={async()=>{const r=await enablePush(VAPID_KEY);setPushSt(r.msg)}} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700"><Bell size={15} className="text-emerald"/>تحديث ربط الإشعارات</button>}
-      {pushSt&&<p className="mt-2 text-xs font-semibold text-emerald">{pushSt}</p>}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={async()=>{
+          const r=await requestAllNotificationPermissions()
+          if(r.ok)setPerm('granted')
+          if(!isNative()){const w=await enablePush(VAPID_KEY).catch(()=>null);if(w?.msg)setPushSt(w.msg);else setPushSt(r.msg)}
+          else setPushSt(r.msg)
+        }} className="inline-flex items-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-xs font-extrabold text-white shadow-sm">
+          <Bell size={15}/>{perm==='granted'?'تحديث وفحص صلاحية الإشعارات':'سماح وتفعيل الإشعارات الآن'}
+        </button>
+      </div>
+      {pushSt&&<p className="mt-2 text-xs font-bold text-brand dark:text-mint">{pushSt}</p>}
     </div>}
     {onOpenSupport&&<div className="mt-5 border-t border-softgray pt-4 dark:border-night-line"><button onClick={onOpenSupport} className="flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-ink dark:bg-night dark:text-softgray"><span className="flex items-center gap-2"><MessageSquare size={16} className="text-brand"/>تواصل معانا والرسائل</span><span className="text-xs text-brand">افتح {unreadSupport>0?`(${unreadSupport})`:''}</span></button></div>}
     <h2 className="mb-1 mt-5 font-bold">شاركنا في الرحلة</h2>

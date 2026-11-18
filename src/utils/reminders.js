@@ -12,20 +12,20 @@ function getFamilyChannelId() {
     const p = JSON.parse(localStorage.getItem('rfq_notif_prefs') || '{}')
     const r = JSON.parse(localStorage.getItem('rfq_remote_audio_cfg') || '{}')
     const t = p?.appTone || r?.defaultAppTone || 'tone1'
-    if (t === 'default') return 'rafeeq_family_v1'
-    if (t === 'tone2') return 'rafeeq_family_tone_2_v5'
-    if (t === 'tone3') return 'rafeeq_family_tone_3_v5'
-    if (t === 'tone4') return 'rafeeq_family_tone_4_v5'
-    if (t === 'tone5') return 'rafeeq_family_tone_5_v5'
-    return 'rafeeq_family_tone_1_v5'
-  } catch { return 'rafeeq_family_tone_1_v5' }
+    if (t === 'default') return 'rafeeq_family_default_v2'
+    if (t === 'tone2') return 'rafeeq_family_tone_2_v7'
+    if (t === 'tone3') return 'rafeeq_family_tone_3_v7'
+    if (t === 'tone4') return 'rafeeq_family_tone_4_v7'
+    if (t === 'tone5') return 'rafeeq_family_tone_5_v7'
+    return 'rafeeq_family_tone_1_v7'
+  } catch { return 'rafeeq_family_tone_1_v7' }
 }
 
 async function ensureFamilyChannels(p) {
   try {
     await p.createChannel({ id: 'rafeeq_family_v1', name: 'تذكيرات الأسرة (نغمة الجهاز)', description: 'تنبيهات عالية الأهمية بنغمة الجهاز', importance: 5, visibility: 1, vibration: true })
     for (let i = 1; i <= 5; i++) {
-      await p.createChannel({ id: `rafeeq_family_tone_${i}_v5`, name: `تذكيرات الأسرة (نغمة ${i})`, description: `تنبيهات بنغمة ${i}`, importance: 5, visibility: 1, sound: `rafeeq_tone_${i}.mp3`, vibration: true })
+      await p.createChannel({ id: `rafeeq_family_tone_${i}_v7`, name: `تذكيرات الأسرة (نغمة ${i})`, description: `تنبيهات بنغمة ${i}`, importance: 5, visibility: 1, sound: `rafeeq_tone_${i}`, vibration: true })
     }
   } catch {}
 }

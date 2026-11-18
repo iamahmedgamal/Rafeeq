@@ -229,3 +229,14 @@ export async function clearMushafCache() {
   if (typeof caches === 'undefined') return false
   return caches.delete(MUSHAF_CACHE_NAME)
 }
+
+
+export function mushafDirectImageCandidates(page) {
+  const p3 = pad3(page)
+  return [
+    mushafPngUrl(page),
+    `https://raw.githubusercontent.com/govarjabbar/Quran-PNG/master/${p3}.png`,
+    mushafSvgUrl(page),
+    mushafSvgFallbackUrl(page)
+  ]
+}

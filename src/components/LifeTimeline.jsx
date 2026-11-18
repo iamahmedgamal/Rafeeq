@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, CalendarClock, ChevronLeft, CloudSun, DollarSign, FileWarning, Landmark, Pill, ShieldCheck, Sparkles, Syringe, Train } from 'lucide-react'
 import { FAMILY_VACCINES } from '../data/family'
 import { fetchCairoWeather, fetchExchangeRates } from '../utils/freeApis'
+import { METRO_STATION_COORDS } from '../data/transit'
+import { getCurrentCoords } from '../utils/location'
 
 function readJson(key, fb) {
   try {
@@ -34,6 +36,8 @@ export default function LifeTimeline({ onNavigate }) {
   const [vaultDocs, setVaultDocs] = useState([])
   const [weather, setWeather] = useState(null)
   const [fx, setFx] = useState(null)
+  const [nearestMetro, setNearestMetro] = useState(null)
+  const [quickModalOpen, setQuickModalOpen] = useState(false)
 
   useEffect(() => {
     let live = true
@@ -42,6 +46,21 @@ export default function LifeTimeline({ onNavigate }) {
     fetchExchangeRates().then(f => { if (live && f) setFx(f) }).catch(() => {})
     return () => { live = false }
   }, [])
+
+
+  const locateNearestStation = async () => {
+    try {
+      const pos = await getCurrentCoords()
+      if (!pos?.lat || !pos?.lng) return
+      let best = null
+      for (const [name, coords] of Object.entries(METRO_STATION_COORDS || {})) {
+        const [lat, lng] = coords
+        const dKm = Math.hypot((lat - pos.lat) * 111, (lng - pos.lng) * 96)
+        if (!best || dKm < best.dKm) best = { name, dKm: Math.round(dKm * 10) / 10 }
+      }
+      if (best) setNearestMetro(best)
+    } catch {}
+  }
 
   const mushafPage = useMemo(() => {
     const p = Number(readJson('rfq_mushaf_page', 1))
@@ -179,11 +198,49 @@ export default function LifeTimeline({ onNavigate }) {
             <div className="mt-2">
               <p className="text-xs font-extrabold text-nile dark:text-white">المسار الأسرع والأوفر</p>
               <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
-                {savedRoutes[0] ? `${savedRoutes[0].from} ← ${savedRoutes[0].to}` : 'مترو، ترددي BRT، مونوريل، وقطار'}
+                {nearestMetro ? `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)` : savedRoutes[0] ? `${savedRoutes[0].from} ← ${savedRoutes[0].to}` : 'مترو، ترددي BRT، مونوريل، وقطار'}
               </p>
             </div>
           </button>
         </div>
+
+
+        {/* Quick Action Launcher Strip + Nearest Metro GPS Trigger */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-line pt-2.5 dark:border-night-line">
+          <button
+            type="button"
+            onClick={locateNearestStation}
+            className="inline-flex items-center gap-1 rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold text-nile hover:border-brand border border-line dark:border-night-line dark:bg-night dark:text-mint"
+          >
+            <Train size={12} className="text-brand" />
+            <span>{nearestMetro ? `📍 أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)` : '📍 تحديد أقرب محطة مترو لموقعي'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setQuickModalOpen(v => !v)}
+            className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm"
+          >
+            <Sparkles size={12} />
+            <span>⚡ إجراء سريع</span>
+          </button>
+        </div>
+
+        {quickModalOpen && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-2xl border border-brand/30 bg-mint-wash/40 p-2.5 dark:bg-night">
+            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('bills') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
+              🎤 تسجيل مصروف بالصوت
+            </button>
+            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('family') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
+              🌡️ تسجيل حرارة / دواء
+            </button>
+            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('vault') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
+              🔒 حفظ مستند بالخزنة
+            </button>
+            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('transit') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
+              🚇 حساب مشوار مترو/قطار
+            </button>
+          </div>
+        )}
 
         {/* Active Alerts (Vault, Meds, Vaccines) */}
         {items.length > 0 && (

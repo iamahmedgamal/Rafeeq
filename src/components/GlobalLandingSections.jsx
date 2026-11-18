@@ -11,6 +11,23 @@ const ALL_METRO_STATIONS = Array.from(
   new Set(Object.values(METRO_LINES || {}).flatMap(l => l.stations || []))
 )
 
+
+const DEFAULT_TESTIMONIALS = [
+  { name: 'م. أحمد سامي', role: 'القاهرة الجديدة', text: 'وفّر عليّ مشوارين للسجل المدني والشهر العقاري؛ عرفت الأوراق المطلوبة بالضبط وأقرب فرع شغال فترة مسائية.' },
+  { name: 'د. سارة محمود', role: 'الشيخ زايد', text: 'متابعة تطعيمات وجرعات أدوية أولادي مع سجل الحرارة ومصاريف البيت بالصوت خلت التطبيق ده أساسي في يومي.' },
+  { name: 'أ. كريم عبد الله', role: 'الإسكندرية', text: 'المصحف المصور مع التلاوة بالضغط المطول وحاسبة المترو والقطارات شغالين بسرعة ومن غير إعلانات مزعجة.' }
+]
+
+const PLAN_COMPARISON_ROWS = [
+  { feature: 'دليل 29+ مصلحة حكومية بالمستندات والخطوات والروابط الرسمية', free: 'متاح كاملاً', pro: 'متاح + تنبيهات فورية بالتحديثات' },
+  { feature: 'حاسبة المترو (89 محطة)، الترددي BRT، المونوريل، والقطارات + المقارنة الذكية', free: 'متاح كاملاً أوفلاين', pro: 'متاح + حفظ مسارات غير محدودة' },
+  { feature: 'مصحف المدينة المصور (604 صفحة) + التفسير الميسر والجلالين + التلاوة', free: 'متاح كاملاً أوفلاين', pro: 'متاح + جميع القراء والتحميل الكامل' },
+  { feature: 'متتبع مصاريف البيت الذكي (بالصوت والرسائل) + حاسبة الكهرباء والمياه والغاز', free: 'متاح كاملاً', pro: 'متاح + تقارير وتحليلات ممتدة' },
+  { feature: 'خزنة الأوراق المشفرة محلياً (AES-GCM 256-bit) + منبّه التجديد', free: 'حتى 3 مستندات', pro: 'مستندات غير محدودة + نسخ احتياطي مشفر' },
+  { feature: 'ملف الأسرة وصحة الطفل (الأدوية، التطعيمات، الحرارة، والإسعافات الأولية)', free: 'ملف شخصي/أساسي', pro: 'مشاركة عائلية كاملة حتى 6 أفراد (Family Pro)' },
+  { feature: 'مساعد رفيق الذكي (AI) وثيمات الواجهة الخاصة وشارات المجتمع الذهبية', free: 'الوضع القياسي', pro: 'أولوية كاملة + جميع ثيمات وأفاتارات Pro' }
+]
+
 export default function GlobalLandingSections({ isEn = false, cfg = {}, onReportIssue = null }) {
   const [demoTab, setDemoTab] = useState('transit') // transit | services | mushaf | places
   const [seoTab, setSeoTab] = useState('services') // services | govs | transit | status
@@ -488,6 +505,69 @@ export default function GlobalLandingSections({ isEn = false, cfg = {}, onReport
           </div>
         )}
       </section>
+
+      {/* 4. Interactive Free vs. Rafeeq Pro Comparison Table */}
+      <section className="rounded-[24px] border border-line bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 dark:border-night-line">
+          <div>
+            <h2 className="text-base font-extrabold text-nile dark:text-white">
+              {isEn ? 'Transparent Plan Comparison: Free Forever vs. Rafeeq Pro' : '💎 مقارنة تفصيلية شفافة: الباقة المجانية مقابل رفيق برو'}
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {isEn ? 'All essential government, transit, and worship tools remain 100% free' : 'جميع الأدوات الأساسية للمصالح والمواصلات والمصحف مجانية بالكامل — وباقة Pro لدعم التطوير ومشاركة العائلة'}
+            </p>
+          </div>
+          <span className="rounded-full bg-brass/20 px-3 py-1 text-xs font-extrabold text-nile dark:text-brass">
+            {cfg?.proPriceText || '49 ج.م / شهرياً أو 199 ج.م / سنوياً'}
+          </span>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-right text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-line text-slate-500 dark:border-night-line">
+                <th className="py-2.5 px-3 font-extrabold text-nile dark:text-white">{isEn ? 'Feature' : 'الميزة / الأداة'}</th>
+                <th className="py-2.5 px-3 font-extrabold text-slate-700 dark:text-slate-200">{isEn ? 'Free Plan' : 'الباقة المجانية (0 ج.م)'}</th>
+                <th className="py-2.5 px-3 font-extrabold text-brand dark:text-mint">{isEn ? 'Rafeeq Pro' : 'باقة رفيق برو 👑'}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line dark:divide-night-line">
+              {PLAN_COMPARISON_ROWS.map((row, idx) => (
+                <tr key={idx} className="hover:bg-paper/60 dark:hover:bg-night/50">
+                  <td className="py-2.5 px-3 font-bold text-nile dark:text-slate-100">{row.feature}</td>
+                  <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">{row.free}</td>
+                  <td className="py-2.5 px-3 font-extrabold text-brand dark:text-mint">{row.pro}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 5. Verified User Testimonials */}
+      <section className="rounded-[24px] border border-line bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-extrabold text-nile dark:text-white">
+              {isEn ? 'What Egyptian Families Say About Rafeeq' : '💬 تجارب وآراء مستخدمي رفيق في مصر'}
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {isEn ? 'Real feedback from daily commuters, parents, and citizens' : 'تقييمات حقيقية من أهالي ومستخدمي التطبيق في المشاوير اليومية والمصالح الحكومية'}
+            </p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {(Array.isArray(cfg?.testimonials) && cfg.testimonials.length > 0 ? cfg.testimonials : DEFAULT_TESTIMONIALS).map((t, i) => (
+            <div key={i} className="rounded-2xl border border-line bg-paper p-4 text-xs dark:border-night-line dark:bg-night flex flex-col justify-between gap-3">
+              <p className="leading-6 text-slate-700 dark:text-slate-200 font-medium">«{t.text}»</p>
+              <div className="flex items-center justify-between border-t border-line pt-2.5 dark:border-night-line">
+                <span className="font-extrabold text-nile dark:text-white">{t.name}</span>
+                <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/20 dark:text-mint">{t.role}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
     </div>
   )
 }

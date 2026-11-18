@@ -119,37 +119,97 @@ export function stopAdhanPreview(){
   try{if(previewAudio){previewAudio.pause();previewAudio.currentTime=0;previewAudio=null}}catch{}
 }
 
+
+function playWebAudioFallback(freqs = [523.25, 659.25, 783.99], dur = 0.22) {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext
+    if (!Ctx) return false
+    const ctx = new Ctx()
+    freqs.forEach((f, idx) => {
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'sine'
+      osc.frequency.value = f
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * dur)
+      gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + idx * dur + 0.03)
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (idx + 1) * dur)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(ctx.currentTime + idx * dur)
+      osc.stop(ctx.currentTime + (idx + 1) * dur + 0.02)
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+
 export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voice',onEnded,prayerKey='Fajr'){
   stopAdhanPreview()
   if(style==='silent')return {ok:false,reason:'silent'}
   const remote=getRemoteAudioConfig()
   const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
-  const src=remote?.prayerAudioOverrides?.[prayerKey]||pv.url
-  try{
-    const audio=new Audio(src)
-    previewAudio=audio
-    audio.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
-    await audio.play()
-    return {ok:true}
-  }catch(e){
-    stopAdhanPreview()
-    return {ok:false,reason:e?.message||'play_error'}
+  const candidates=[remote?.prayerAudioOverrides?.[prayerKey],pv.url,'/audio/adhan_cairo.mp3'].filter(Boolean)
+  for(const src of candidates){
+    try{
+      const audio=new Audio(src)
+      previewAudio=audio
+      audio.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
+      await audio.play()
+      return {ok:true,src}
+    }catch{}
   }
+  const synthOk=playWebAudioFallback([440,554.37,659.25,554.37,440],0.28)
+  if(synthOk){
+    previewTimer=setTimeout(()=>{stopAdhanPreview();if(onEnded)onEnded()},1500)
+    return {ok:true,fallback:true}
+  }
+  stopAdhanPreview()
+  return {ok:false,reason:'play_error'}
 }
 
 export async function previewRafeeqChime(toneId='tone1'){
   stopAdhanPreview()
   const remote=getRemoteAudioConfig()
   const t=APP_TONES.find(x=>x.id===toneId)||APP_TONES[0]
-  const src=remote?.toneOverrides?.[t.id]||t.url
-  if(!src)return false
+  const src=remote?.toneOverrides?.[t.id]||t.url||'/audio/rafeeq_tone_1.mp3'
   try{
     const a=new Audio(src)
     previewAudio=a
     a.onended=()=>{stopAdhanPreview()}
     await a.play()
     return true
-  }catch{return false}
+  }catch{
+    return playWebAudioFallback([587.33,783.99,987.77],0.18)
+  }
+}
+
+export async function requestAllNotificationPermissions(){
+  const ln=await getLN()
+  const isNat=!!(window.Capacitor?.isNativePlatform?.())
+  if(isNat&&ln){
+    try{
+      let perm=await ln.checkPermissions().catch(()=>({}))
+      if(perm?.display!=='granted'){
+        perm=await ln.requestPermissions()
+      }
+      if(perm?.display!=='granted'){
+        return {ok:false,state:'denied',msg:'الإشعارات مقفولة من أندرويد — افتح إعدادات الهاتف > التطبيقات > رفيق > الإشعارات وفعّلها.'}
+      }
+      await ensureAdhanChannel(ln)
+      return {ok:true,state:'granted',msg:'تم تفعيل إشعارات وقنوات صوت رفيق بنجاح ✓'}
+    }catch(e){
+      return {ok:false,state:'error',msg:'تعذر طلب صلاحية الإشعارات: '+(e?.message||'')}
+    }
+  }
+  if(typeof window!=='undefined'&&'Notification' in window){
+    let p=Notification.permission
+    if(p==='default')p=await Notification.requestPermission()
+    return p==='granted'
+      ? {ok:true,state:'granted',msg:'تم تفعيل إشعارات المتصفح بنجاح ✓'}
+      : {ok:false,state:p,msg:'الإشعارات مقفولة من إعدادات المتصفح.'}
+  }
+  return {ok:false,state:'unsupported',msg:'جهازك لا يدعم الإشعارات حالياً.'}
 }
 
 let LN=null
@@ -169,13 +229,13 @@ async function ensureAdhanChannel(ln){
     }
     await ln.createChannel({id:'rafeeq_adhan_silent_v3',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:true}).catch(()=>{})
     for(const [,pv] of Object.entries(PRAYER_VOICES)){
-      await ln.createChannel({id:pv.channelId,name:`تنبيه صلاة ${pv.label}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:pv.raw,vibration:true}).catch(()=>{})
+      await ln.createChannel({id:pv.channelId,name:`تنبيه صلاة ${pv.label}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:String(pv.raw||'').replace(/\.mp3$/i,''),vibration:true}).catch(()=>{})
     }
     for(const t of APP_TONES){
       if(!t.raw){
         await ln.createChannel({id:t.channelId,name:'إشعارات رفيق (افتراضي)',description:'يستخدم نغمة النظام الافتراضية',importance:4,visibility:1,vibration:true}).catch(()=>{})
       }else{
-        await ln.createChannel({id:t.channelId,name:`نغمة رفيق — ${t.label}`,description:'نغمة إشعارات التطبيق والعائلة',importance:4,visibility:1,sound:t.raw,vibration:true}).catch(()=>{})
+        await ln.createChannel({id:t.channelId,name:`نغمة رفيق — ${t.label}`,description:'نغمة إشعارات التطبيق والعائلة',importance:4,visibility:1,sound:String(t.raw||'').replace(/\.mp3$/i,''),vibration:true}).catch(()=>{})
       }
     }
   }catch{}
@@ -199,7 +259,7 @@ export async function scheduleTestNotification(){
         title:'تجربة تنبيه الصلاة — رفيق',
         body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن موعد أذان الفجر — التنبيهات شغّالة بنجاح!',
         schedule:canExact?{at:new Date(Date.now()+5000),allowWhileIdle:true}:{at:new Date(Date.now()+5000)},
-        sound:prefs.adhanStyle==='silent'?undefined:ch.sound
+        sound:prefs.adhanStyle==='silent'?undefined:String(ch.sound||'').replace(/\.mp3$/i,'')
       }
       try{await ln.schedule({notifications:[notifObj]})}catch{await ln.schedule({notifications:[{...notifObj,schedule:{at:new Date(Date.now()+5000)}}]})}
       return {ok:true,msg:canExact?'تم جدولة التنبيه التجريبي! اقفل الشاشة وهيوصلك خلال 5 ثواني.':'تم جدولة التنبيه (للدقة التامة فعّل "المنبهات والتذكيرات" لرفيق من إعدادات الموبايل).'}

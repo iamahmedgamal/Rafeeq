@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
-import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS} from '../utils/billCalc'
+import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {haptic} from '../utils/haptics'
 
 export default function BillCalculator({remoteCfg={}}){
@@ -13,6 +13,43 @@ export default function BillCalculator({remoteCfg={}}){
   const [netBill,setNetBill]=useState(()=>Number(localStorage.getItem('rfq_net_bill')||260))
   const [mobBill,setMobBill]=useState(()=>Number(localStorage.getItem('rfq_mob_bill')||200))
   const [savedMonths,setSavedMonths]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_household_budget_history')||'[]')}catch{return []}})
+  const [smartInput,setSmartInput]=useState('')
+  const [voiceBusy,setVoiceBusy]=useState(false)
+  const [voiceMsg,setVoiceMsg]=useState('')
+  const [monthlyLimit,setMonthlyLimit]=useState(()=>Number(localStorage.getItem('rfq_monthly_budget_limit')||12000))
+  const [expenses,setExpenses]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_smart_expenses')||'[]')}catch{return []}})
+
+  const addSmartExpense=txt=>{
+    const parsed=parseSmartExpenseText(txt||smartInput)
+    if(!parsed){setVoiceMsg('اكتب أو انطق المبلغ والسبب (مثال: 150 جنيه بنزين أو الصق رسالة البنك)');return}
+    const next=[parsed,...expenses]
+    setExpenses(next)
+    setSmartInput('')
+    setVoiceMsg(`تم تسجيل ${parsed.amount} ج.م في (${parsed.categoryLabel}) ✓`)
+    try{localStorage.setItem('rfq_smart_expenses',JSON.stringify(next))}catch{}
+  }
+
+  const startVoiceExpense=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition
+    if(!SR){setVoiceMsg('متصفحك الحالي لا يدعم الإملاء الصوتي المباشر — اكتب الجملة أو الصق رسالة البنك في المربع.');return}
+    try{
+      const rec=new SR()
+      rec.lang='ar-EG'
+      rec.interimResults=false
+      setVoiceBusy(true)
+      setVoiceMsg('🎤 اتكلم دلوقتي (مثال: دفعت 200 جنيه سوبرماركت)...')
+      rec.onresult=ev=>{
+        const transcript=ev?.results?.[0]?.[0]?.transcript||''
+        setVoiceBusy(false)
+        if(transcript){setSmartInput(transcript);addSmartExpense(transcript)}
+      }
+      rec.onerror=()=>{setVoiceBusy(false);setVoiceMsg('تعذر التقاط الصوت — جرّب مرة تانية أو اكتب المبلغ.')}
+      rec.onend=()=>setVoiceBusy(false)
+      rec.start()
+    }catch{
+      setVoiceBusy(false)
+    }
+  }
   const transitSpend=(()=>{try{const lg=JSON.parse(localStorage.getItem('rfq_trip_logs')||'[]');return Array.isArray(lg)?lg.reduce((a,x)=>a+(Number(x.fare)||0),0):0}catch{return 0}})()
 
   const elecSlabs=Array.isArray(remoteCfg.electricitySlabs)&&remoteCfg.electricitySlabs.length===7?remoteCfg.electricitySlabs:DEFAULT_ELECTRICITY_SLABS
@@ -100,6 +137,70 @@ export default function BillCalculator({remoteCfg={}}){
       <input type="range" min="1" max="150" value={gasM3} onChange={e=>setGasM3(Number(e.target.value))} className="w-full accent-brand"/>
       <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{gasRes.tier}</span><strong className="text-base text-brand">{gasRes.total} ج.م</strong></div>
     </div>}
+
+        {/* Say-Inspired Hands-Free Voice & SMS Expense Tracker */}
+    <div className="rounded-2xl border border-line bg-white p-3.5 text-xs shadow-sm dark:border-night-line dark:bg-night-2 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="inline-block rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">🎤 مساعد مصروفات البيت الذكي (بالصوت أو رسائل البنك)</span>
+          <h4 className="mt-1 text-sm font-extrabold text-nile dark:text-white">سجّل مصاريفك اليومية بكلمة واحدة أو الصق رسالة البنك / إنستا باي</h4>
+        </div>
+        <div className="flex items-center gap-1.5 text-[11px]">
+          <span className="text-slate-500">هدف الميزانية:</span>
+          <input type="number" min="1000" step="500" value={monthlyLimit} onChange={e=>{const v=Math.max(500,Number(e.target.value)||10000);setMonthlyLimit(v);try{localStorage.setItem('rfq_monthly_budget_limit',String(v))}catch{}}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        <input
+          value={smartInput}
+          onChange={e=>setSmartInput(e.target.value)}
+          onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addSmartExpense()}}}
+          placeholder="مثال: 150 جنيه بنزين، أو الصق رسالة خصم البنك / إنستا باي..."
+          className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold dark:border-night-line dark:bg-night"
+        />
+        <button type="button" onClick={startVoiceExpense} className={'rounded-xl px-3 py-2 text-xs font-extrabold text-white '+(voiceBusy?'bg-rose-600 animate-pulse':'bg-nile dark:bg-brand')}>
+          {voiceBusy?'جاري الاستماع...':'🎤 بالصوت'}
+        </button>
+        <button type="button" onClick={()=>addSmartExpense()} className="rounded-xl bg-brand px-3.5 py-2 text-xs font-extrabold text-white">
+          + تسجيل
+        </button>
+      </div>
+      {voiceMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{voiceMsg}</p>}
+
+      {(()=>{
+        const smartSum=expenses.reduce((a,x)=>a+(Number(x.amount)||0),0)
+        const fixedBills=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend)
+        const grandTotal=Math.round(smartSum+fixedBills)
+        const rem=monthlyLimit-grandTotal
+        const pct=Math.min(100,Math.round((grandTotal/Math.max(1,monthlyLimit))*100))
+        return <div className="space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+            <span>إجمالي الفواتير + المصاريف المسجلة: <strong className="text-brand">{grandTotal} ج.م</strong></span>
+            <span className={rem>=0?'text-emerald':'text-rose-600'}>{rem>=0?`متبقي من الميزانية: ${rem} ج.م`:`تجاوزت الميزانية بـ ${Math.abs(rem)} ج.م`}</span>
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white dark:bg-night-2">
+            <div className={'h-full rounded-full transition-all '+(pct>=90?'bg-rose-600':pct>=75?'bg-amber-500':'bg-brand')} style={{width:`${pct}%`}}/>
+          </div>
+          {expenses.length>0&&(
+            <div className="max-h-36 overflow-y-auto space-y-1 pt-1">
+              {expenses.slice(0,8).map(ex=>(
+                <div key={ex.id} className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2">
+                  <div className="min-w-0 truncate">
+                    <span className="font-bold text-nile dark:text-white">{ex.note}</span>
+                    <span className="mx-1 text-[10px] text-slate-400">· {ex.categoryLabel}</span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-extrabold text-brand">{ex.amount} ج.م</span>
+                    <button type="button" onClick={()=>{const nx=expenses.filter(i=>i.id!==ex.id);setExpenses(nx);try{localStorage.setItem('rfq_smart_expenses',JSON.stringify(nx))}catch{}}} className="text-rose-500 font-bold">✕</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      })()}
+    </div>
 
     {/* Unified Household Monthly Budget Tracker */}
     <div className="rounded-2xl border border-brand/30 bg-mint-wash/40 p-3.5 text-xs dark:bg-night space-y-2.5">

@@ -101,3 +101,49 @@ export function calcGasBill(m3, slabs = DEFAULT_GAS_SLABS) {
   const tier = n <= 30 ? 'الشريحة 1 (0–30 م³)' : n <= 60 ? 'الشريحة 2 (31–60 م³)' : 'الشريحة 3 (+60 م³)'
   return { total: Math.round(total * 100) / 100, tier }
 }
+
+
+export const EXPENSE_CATEGORIES = [
+  { id: 'food', label: '🍔 أكل وطلبات وسوبرماركت', keywords: ['اكل', 'أكل', 'طلبات', 'دليفري', 'مطعم', 'سوبرماركت', 'كارفور', 'كازيون', 'خضار', 'فاكهة', 'لبن', 'عيش', 'غداء', 'عشاء', 'فطار', 'قهوة'] },
+  { id: 'transit', label: '🚗 مواصلات وبنزين وسيارة', keywords: ['مواصلات', 'بنزين', 'اوبر', 'أوبر', 'كريم', 'ان درايف', 'مترو', 'قطار', 'سوبر جيت', 'تذكرة', 'صيانة سيارة', 'زيت', 'ركنة'] },
+  { id: 'health', label: '💊 صحة وأدوية ودكتور', keywords: ['دواء', 'أدوية', 'صيدلية', 'دكتور', 'كشف', 'تحليل', 'معمل', 'مستشفى', 'علاج', 'حرارة', 'تطعيم'] },
+  { id: 'bills', label: '⚡ فواتير وبيت وإنترنت', keywords: ['فاتورة', 'كهرباء', 'مياه', 'غاز', 'نت', 'إنترنت', 'انترنت', 'موبايل', 'شحن', 'فودافون', 'اتصالات', 'وي', 'اورنج', 'إيجار', 'ايجار', 'صيانة'] },
+  { id: 'schools', label: '🎓 مدارس ودروس وأولاد', keywords: ['مدرسة', 'مصروفات', 'دروس', 'كتب', 'حضانة', 'باص المدرسة', 'تمارين', 'نادي'] },
+  { id: 'other', label: '🛍️ مصروفات متنوعة وتحويلات', keywords: ['تحويل', 'إنستا باي', 'انستا باي', 'شراء', 'هدية', 'لبس', 'ملابس'] }
+]
+
+export function parseSmartExpenseText(rawText = '') {
+  const txt = String(rawText || '').trim()
+  if (!txt) return null
+  // Convert Arabic-Indic digits to Western digits
+  const normalizedDigits = txt.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  const m = normalizedDigits.match(/(\d+(?:[.,]\d{1,2})?)/)
+  if (!m) return null
+  const amount = Math.round(Number(m[1].replace(',', '.')) * 100) / 100
+  if (!Number.isFinite(amount) || amount <= 0) return null
+
+  const lower = normalizedDigits.toLowerCase()
+  let matchedCat = EXPENSE_CATEGORIES[EXPENSE_CATEGORIES.length - 1]
+  for (const cat of EXPENSE_CATEGORIES) {
+    if (cat.keywords.some(kw => lower.includes(kw))) {
+      matchedCat = cat
+      break
+    }
+  }
+
+  const cleanNote = normalizedDigits
+    .replace(/تم خصم|مبلغ|من بطاقتك|لدى|جنيه|ج\.م|جم|egp|le/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60)
+
+  return {
+    id: 'exp_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    amount,
+    category: matchedCat.id,
+    categoryLabel: matchedCat.label,
+    note: cleanNote || matchedCat.label,
+    raw: txt.slice(0, 120),
+    date: new Date().toISOString().slice(0, 10)
+  }
+}

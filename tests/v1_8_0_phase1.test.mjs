@@ -9,6 +9,11 @@ import { AUTOMATION_JOBS, runDeterministicWatchdog } from '../api/automation.js'
 import { canTransitionRadarStatus, RADAR_WORKFLOW_STEPS } from '../src/data/radarSchema.js'
 import { FIRST_AID_GUIDES } from '../src/data/family.js'
 import { APP_BUILD, APP_VERSION } from '../src/utils/updater.js'
+import { mushafDirectImageCandidates } from '../src/utils/mushafCache.js'
+import { requestAllNotificationPermissions } from '../src/utils/notificationPrefs.js'
+import { parseSmartExpenseText } from '../src/utils/billCalc.js'
+import { INTERCITY_BUSES } from '../src/data/transit.js'
+import { SCHOOLS } from '../src/data/schools.js'
 
 test('V1.8.0 Phase 1: placesSchema normalizes all 18 unified fields and detects duplicates', () => {
   const p1 = normalizePlace({ name: 'سجل مدني العباسية', lat: 30.07157, lng: 31.28844, hours: 'السبت إلى الخميس 8 ص - 8 م' }, { category: 'civil', verifiedAt: '2026-11-17' })
@@ -97,9 +102,11 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
 
   const appSrc = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   assert.ok(appSrc.includes('GlobalLandingSections') && appSrc.includes('toggleFavPlace'))
+  assert.ok(appSrc.includes('https://rafeeq-eg.vercel.app/') && !appSrc.includes('https://eg.rafeeq.app'))
+  assert.ok(appSrc.includes('requestAllNotificationPermissions'))
 
   const adminSrc = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
-  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && adminSrc.includes('Executive Conversion Funnel'))
+  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && adminSrc.includes('Executive Conversion Funnel') && adminSrc.includes('Referral & Share Settings'))
 
   const autoSrc = fs.readFileSync(new URL('../src/AdminAutomation.jsx', import.meta.url), 'utf8')
   assert.ok(autoSrc.includes('VERIFIED_SOURCES') && autoSrc.includes('فاحص البوابات الحكومية'))
@@ -114,11 +121,36 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(transitSrc.includes('الأقل تبديلاً') && transitSrc.includes('الأوفر'))
 
   const billSrc = fs.readFileSync(new URL('../src/components/BillCalculator.jsx', import.meta.url), 'utf8')
-  assert.ok(billSrc.includes('rfq_household_budget_history') && billSrc.includes('ميزانية البيت والفواتير الشهرية الموحدة'))
+  assert.ok(billSrc.includes('rfq_household_budget_history') && billSrc.includes('ميزانية البيت والفواتير الشهرية الموحدة') && billSrc.includes('startVoiceExpense'))
 
   const schSrc = fs.readFileSync(new URL('../src/components/Schools.jsx', import.meta.url), 'utf8')
   assert.ok(schSrc.includes('nearestSchool') && schSrc.includes('أقرب مدرسة لي الآن'))
 
   const lifeSrc = fs.readFileSync(new URL('../src/components/LifeTimeline.jsx', import.meta.url), 'utf8')
   assert.ok(lifeSrc.includes('Rafeeq Life Organizer') && lifeSrc.includes('fetchCairoWeather'))
+})
+
+test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Parser, APK versionCode 182, SuperJet & EgyptSchools', () => {
+  const cands = mushafDirectImageCandidates(1)
+  assert.equal(cands.length, 4)
+  assert.ok(cands[0].includes('page001.png') && cands[1].includes('001.png'))
+
+  const worshipSrc = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
+  assert.ok(worshipSrc.includes('startLongPressAyah') && worshipSrc.includes('mushafDirectImageCandidates'))
+
+  assert.equal(typeof requestAllNotificationPermissions, 'function')
+
+  const exp1 = parseSmartExpenseText('دفعت ١٥٠ جنيه بنزين ومواصلات')
+  assert.equal(exp1.amount, 150)
+  assert.equal(exp1.category, 'transit')
+
+  const exp2 = parseSmartExpenseText('تم خصم 450 جم من بطاقتك لدى كارفور')
+  assert.equal(exp2.amount, 450)
+  assert.equal(exp2.category, 'food')
+
+  const wf = fs.readFileSync(new URL('../.github/workflows/android-apk.yml', import.meta.url), 'utf8')
+  assert.ok(wf.includes('versionCode 182') && wf.includes('versionName "1.8.0"'))
+
+  assert.ok(INTERCITY_BUSES.some(b => b.id === 'ic_superjet_qena_esna'))
+  assert.ok(SCHOOLS.some(s => s.name.includes('EJS Nasr City')))
 })

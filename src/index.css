@@ -466,3 +466,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .rf-landing *, .rf-admin-shell * { scroll-behavior: auto !important; animation-duration: .01ms !important; }
 }
+
+/* V1.8.0 Button & Overflow Polish */
+button, a {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.4;
+}
