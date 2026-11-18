@@ -7,35 +7,85 @@ import { METRO_STATIONS, MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES } from '..
 import { SCHOOLS } from '../data/schools'
 import { PARENTING_QA } from '../data/family'
 
-function localSmartAnswer(q) {
+function normalizeAr(str = '') {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[ًٌٍَُِّْ]/g, '')
+}
+
+export function localSmartAnswer(q) {
   const s = String(q || '').trim()
   if (!s) return 'اكتب سؤالك وهساعدك فوراً.'
-  const svc = BUILTIN.find(x => s.includes(x.name.split(' ')[0]) || (x.docs || []).some(d => s.includes(d.split(' ')[0])))
+  const nq = normalizeAr(s)
+
+  // 1. Common Egyptian alias shortcuts (e.g., بطاقتي ضاعت, رمسيس, فيش, باسبور, توكيل)
+  if (/بطاقتي|بطاقه|رقم قومي|سجل مدني/.test(nq)) {
+    const idSvc = BUILTIN.find(x => x.id === 'national-id') || BUILTIN[0]
+    if (idSvc) {
+      return `📌 ${idSvc.name} (بدل فاقد / تجديد / أول مرة):\n• أونلاين: متاح عبر بوابة مصر الرقمية (${idSvc.online})\n• الأوراق المطلوبة: ${(idSvc.docs || []).slice(0, 4).join('، ')}\n• نصيحة: لو بطاقتك ضاعت، تقدر تطلب بدل فاقد فوراً من بوابة مصر الرقمية أو أقرب سجل مدني مميكن (موجود في قسم «ورقك»).`
+    }
+  }
+  if (/رمسيس|محطه مصر|الشهداء/.test(nq)) {
+    return '🚇 أقرب محطة مترو لميدان رمسيس ومحطة مصر للقطارات هي محطة «الشهداء» (محطة تبادلية بين الخط الأول المرج–حلوان والخط الثاني شبرا–المنيب). تقدر تحسب سعر التذكرة والمسار من قسم «المواصلات».'
+  }
+  if (/باسبور|جواز سفر|جوازات/.test(nq)) {
+    const pSvc = BUILTIN.find(x => x.id === 'passport' || normalizeAr(x.name).includes('جواز'))
+    if (pSvc) {
+      return `🛂 ${pSvc.name}:\n• الأوراق: ${(pSvc.docs || []).slice(0, 4).join('، ')}\n• الجهة: الإدارة العامة للجوازات بالعباسية أو فروع الجوازات بالمحافظات (راجع أقرب فرع في قسم «ورقك»).`
+    }
+  }
+  if (/فيش|صحيفه الحاله|تشبيه/.test(nq)) {
+    const cSvc = BUILTIN.find(x => x.id === 'criminal-record' || normalizeAr(x.name).includes('فيش'))
+    if (cSvc) {
+      return `📄 ${cSvc.name}:\n• أونلاين: متاح عبر بوابة وزارة الداخلية ومصر الرقمية بشرط سبق تسجيل البصمات.\n• الأوراق: ${(cSvc.docs || []).slice(0, 3).join('، ')}.`
+    }
+  }
+  if (/توكيل|شهر عقاري/.test(nq)) {
+    const nSvc = BUILTIN.find(x => x.id === 'notary' || normalizeAr(x.name).includes('شهر عقاري'))
+    if (nSvc) {
+      return `⚖️ ${nSvc.name}:\n• احجز موعدك مسبقاً عبر تطبيق «أرغب في عمل توكيل» أو بوابة مصر الرقمية.\n• الأوراق: ${(nSvc.docs || []).slice(0, 3).join('، ')}.`
+    }
+  }
+  if (/طوارئ|اسعاف|نجده|مطافي|حريق|سموم/.test(nq)) {
+    return '🚨 أهم أرقام الطوارئ في مصر:\n' + EMERGENCY.slice(0, 5).map(([n, p]) => `• ${n}: ${p}`).join('\n')
+  }
+
+  // 2. Match across all 29+ Government Services
+  const svc = BUILTIN.find(x => {
+    const nx = normalizeAr(x.name)
+    return nx.split(' ').some(w => w.length > 2 && nq.includes(w)) ||
+      (x.docs || []).some(d => normalizeAr(d).split(' ').some(w => w.length > 3 && nq.includes(w)))
+  })
   if (svc) {
-    return `📌 ${svc.name}\n• أونلاين: ${svc.online}\n• الأوراق: ${(svc.docs || []).slice(0, 3).join('، ')}\n• افتح قسم «ورقك» للتفاصيل والرسوم كاملة.`
+    return `📌 ${svc.name}\n• أونلاين: ${svc.online}\n• الأوراق: ${(svc.docs || []).slice(0, 4).join('، ')}\n• افتح قسم «ورقك» لمعرفة أقرب مكتب ومواعيد العمل.`
   }
-  const st = METRO_STATIONS.find(m => s.includes(m.name))
+
+  // 3. Match Metro Stations, Microbus Hubs, SuperJet & Buses
+  const st = METRO_STATIONS.find(m => nq.includes(normalizeAr(m.name)))
   if (st) {
-    return `🚇 محطة مترو ${st.name} موجودة في ${st.lines.join(' و ')}. افتح قسم «المواصلات» لمعرفة أرخص وأسرع مسار وتكلفة التذكرة.`
+    return `🚇 محطة مترو «${st.name}» تقع على ${st.lines.join(' و ')}. افتح قسم «المواصلات» لحساب سعر التذكرة وأسرع مسار.`
   }
-  const hub = MICROBUS_HUBS.find(h => s.includes(h.hub.split(' ')[1] || h.hub) || (h.routes || []).some(r => s.includes(r)))
+  const hub = MICROBUS_HUBS.find(h => nq.includes(normalizeAr(h.hub.split(' ')[1] || h.hub)) || (h.routes || []).some(r => nq.includes(normalizeAr(r))))
   if (hub) {
     return `🚐 ${hub.hub} (${hub.gov}): خطوط متاحة نحو ${(hub.routes || []).slice(0, 4).join('، ')}.`
   }
-  const ic = INTERCITY_BUSES.find(b => s.includes(b.company.split(' ')[0]) || s.includes('سوبر جيت') || s.includes('جو باص') || s.includes('بلو باص'))
-  if (ic) return `🚌 ${ic.company}: ${ic.route} · السعر: ${ic.fare} · ${ic.schedule}`
-  const bus = PUBLIC_BUSES.find(b => s.includes(b.no) || s.includes(b.route))
+  const ic = INTERCITY_BUSES.find(b => nq.includes(normalizeAr(b.company.split(' ')[0])) || /سوبر جيت|جو باص|بلو باص|سفر/.test(nq))
+  if (ic) return `🚌 ${ic.company}: ${ic.route} · السعر التقريبي: ${ic.fare} · ${ic.schedule}`
+  const bus = PUBLIC_BUSES.find(b => s.includes(b.no) || nq.includes(normalizeAr(b.route)))
   if (bus) {
     return `🚌 أتوبيس نقل عام رقم ${bus.no}: من ${bus.from} إلى ${bus.to}.`
   }
-  const sch = SCHOOLS.find(sc => s.includes((sc.name || '').split(' ')[0]) || (sc.area && s.includes(sc.area)))
-  if (sch) return `🏫 ${sch.name} (${sch.gov}${sch.area ? ' - ' + sch.area : ''}) · ${sch.type || ''} · ${sch.fees || 'راجع المدرسة للتأكيد'}`
-  const qa = PARENTING_QA.find(qItem => qItem.q && s.split(' ').some(w => w.length > 3 && qItem.q.includes(w)))
+
+  // 4. Match Schools & Family Health
+  const sch = SCHOOLS.find(sc => nq.includes(normalizeAr((sc.name || '').split(' ')[0])) || (sc.area && nq.includes(normalizeAr(sc.area))))
+  if (sch) return `🏫 ${sch.name} (${sch.gov}${sch.area ? ' - ' + sch.area : ''}) · ${sch.type || ''} · المصروفات: ${sch.fees || 'راجع المدرسة للتأكيد'}`
+  const qa = PARENTING_QA.find(qItem => qItem.q && normalizeAr(qItem.q).split(' ').some(w => w.length > 3 && nq.includes(w)))
   if (qa) return `👶 ${qa.q}\n${qa.a}`
-  if (/طوارئ|اسعاف|نجدة|مطافي|حريق/.test(s)) {
-    return '🚨 أهم أرقام الطوارئ:\n' + EMERGENCY.slice(0, 4).map(([n, p]) => `• ${n}: ${p}`).join('\n')
-  }
-  return 'تقدر تبحث باسم المصلحة في «ورقك»، أو تكتب محطة البداية والوصول في «أروح إزاي؟»، أو تسأل الناس في «المجتمع»!'
+
+  return 'تقدر تسألني عن أي مصلحة حكومية (بطاقة، جواز سفر، فيش، شهر عقاري، رخصة)، أو أي محطة مترو وقطار وسوبر جيت، أو مصروفات المدارس وصحة الأسرة!'
 }
 
 const WELCOME_AR = 'أهلاً بيك في مساعد رفيق! اسألني عن أي مصلحة حكومية، مشوار مترو أو ميكروباص، أو نصيحة للأسرة والأطفال.'

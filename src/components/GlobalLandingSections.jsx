@@ -132,7 +132,7 @@ export default function GlobalLandingSections({ isEn = false, cfg = {}, onReport
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-wash px-3 py-1 text-[11px] font-extrabold text-brand dark:bg-brand/15 dark:text-mint">
               <Sparkles size={13} />
-              {isEn ? 'Rafeeq Super-App Ecosystem V1.8.0' : 'منظومة رفيق الفائقة — الإصدار العالمي V1.8.0'}
+              {isEn ? 'Rafeeq Super-App Ecosystem V2.0.0' : 'منظومة رفيق الفائقة — الإصدار العالمي V2.0.0'}
             </span>
             <h2 className="mt-1.5 text-xl font-extrabold text-nile dark:text-white">
               {isEn ? 'Everything an Egyptian Household Needs in One Trusted Platform' : 'كل ما يحتاجه البيت المصري في منصة واحدة موثقة المصدر'}
@@ -496,7 +496,7 @@ export default function GlobalLandingSections({ isEn = false, cfg = {}, onReport
             <div className="rounded-2xl border border-line bg-paper p-4 dark:border-night-line dark:bg-night space-y-2">
               <p className="font-extrabold text-nile dark:text-white">سجل الإصدارات والمصادر الرسمية (Changelog & Provenance)</p>
               <p className="text-[11px] text-slate-600 dark:text-slate-300">
-                <strong>V1.8.0 (نوفمبر 2026):</strong> إضافة طبقة الذكاء المكاني الموحدة، مركز الأتمتة وفحص المصادر، مقارنة المسارات الذكية، منظم الحياة اليومي، وتحديث الموقع التسويقي التفاعلي.
+                <strong>V2.0.0 (نوفمبر 2026):</strong> إضافة طبقة الذكاء المكاني الموحدة، مركز الأتمتة وفحص المصادر، مقارنة المسارات الذكية، منظم الحياة اليومي، وتحديث الموقع التسويقي التفاعلي.
               </p>
               <p className="text-[10px] text-slate-500">
                 المصادر: بوابة مصر الرقمية (digital.gov.eg)، الهيئة القومية للأنفاق (nat.gov.eg)، سكك حديد مصر (obs.enr.gov.eg)، مجمع الملك فهد، وOpenStreetMap (© ODbL).

@@ -85,8 +85,8 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 })
 
 test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
-  assert.equal(APP_VERSION, '1.8.0')
-  assert.equal(APP_BUILD, 180)
+  assert.equal(APP_VERSION, '2.0.0')
+  assert.equal(APP_BUILD, 200)
   assert.equal(AUTOMATION_JOBS.length, 7)
   const watchdog = runDeterministicWatchdog()
   assert.equal(watchdog.status, 'success')
@@ -130,7 +130,7 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(lifeSrc.includes('Rafeeq Life Organizer') && lifeSrc.includes('fetchCairoWeather'))
 })
 
-test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Parser, APK versionCode 182, SuperJet & EgyptSchools', () => {
+test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Parser, APK versionCode 200, SuperJet & EgyptSchools', () => {
   const cands = mushafDirectImageCandidates(1)
   assert.equal(cands.length, 4)
   assert.ok(cands[0].includes('page001.png') && cands[1].includes('001.png'))
@@ -149,8 +149,70 @@ test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Pa
   assert.equal(exp2.category, 'food')
 
   const wf = fs.readFileSync(new URL('../.github/workflows/android-apk.yml', import.meta.url), 'utf8')
-  assert.ok(wf.includes('versionCode 182') && wf.includes('versionName "1.8.0"'))
+  assert.ok(wf.includes('versionCode 200') && wf.includes('versionName "2.0.0"'))
 
   assert.ok(INTERCITY_BUSES.some(b => b.id === 'ic_superjet_qena_esna'))
   assert.ok(SCHOOLS.some(s => s.name.includes('EJS Nasr City')))
+})
+
+test('V2.0.0 Static Bundle Integrity: every import in src/ and api/ resolves to an existing exported symbol and src/ never imports ../api/', () => {
+  const getExports = (fp) => {
+    const txt = fs.readFileSync(fp, 'utf8')
+    const exps = new Set()
+    if (/export\s+default\b/.test(txt)) exps.add('default')
+    for (const m of txt.matchAll(/export\s+(?:async\s+)?(?:function|const|let|var|class)\s+([A-Za-z0-9_$]+)/g)) exps.add(m[1])
+    for (const m of txt.matchAll(/export\s*\{([^}]+)\}/g)) {
+      for (const part of m[1].split(',')) {
+        const clean = part.trim()
+        if (clean.includes(' as ')) exps.add(clean.split(' as ').pop().trim())
+        else if (clean) exps.add(clean)
+      }
+    }
+    return exps
+  }
+
+  const walk = (dir) => {
+    let out = []
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) out = out.concat(walk(full))
+      else if (/\.(js|jsx|mjs)$/.test(entry.name)) out.push(full)
+    }
+    return out
+  }
+
+  for (const folder of ['src', 'api']) {
+    for (const fp of walk(folder)) {
+      const txt = fs.readFileSync(fp, 'utf8')
+      for (const m of txt.matchAll(/import\s+([\s\S]*?)\s+from\s+['"]([^'"]+)['"]/g)) {
+        const clause = m[1].trim()
+        const spec = m[2].trim()
+        if (folder === 'src') {
+          assert.equal(spec.includes('/api/') || spec.startsWith('../api') || spec.startsWith('node:'), false, `Forbidden server import in ${fp}: ${spec}`)
+        }
+        if (!spec.startsWith('.')) continue
+        const base = path.resolve(path.dirname(fp), spec)
+        const cand = ['', '.js', '.jsx', '.mjs', '.json', '/index.js', '/index.jsx'].map(ext => base + ext).find(p => fs.existsSync(p) && fs.statSync(p).isFile())
+        assert.ok(cand, `Missing imported file ${spec} in ${fp}`)
+        if (/\.(js|jsx|mjs)$/.test(cand)) {
+          const exps = getExports(cand)
+          const nm = clause.match(/\{([^}]+)\}/)
+          if (nm) {
+            for (const rawItem of nm[1].split(',')) {
+              const item = rawItem.trim()
+              if (!item) continue
+              const orig = item.split(/\s+as\s+/)[0].trim()
+              assert.ok(exps.has(orig), `Missing export '${orig}' in ${cand} (imported by ${fp})`)
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Verify Community 2.0 and Gemini AI upgrades
+  const comm = fs.readFileSync('src/components/Community.jsx', 'utf8')
+  assert.ok(comm.includes('commSearch') && comm.includes('similarExistingPosts') && comm.includes('helperWait'))
+  const aiApi = fs.readFileSync('api/ai.js', 'utf8')
+  assert.ok(aiApi.includes('callGeminiWithFallback') && aiApi.includes('gemini-2.0-flash'))
 })

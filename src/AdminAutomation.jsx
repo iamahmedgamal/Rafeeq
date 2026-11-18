@@ -3,8 +3,7 @@ import { Activity, AlertTriangle, CheckCircle2, Clock, Play, RefreshCw, ShieldCh
 import { addDoc, collection, getDocs, limit, orderBy, query, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { apiUrl } from './utils/apiBase'
-import { AUTOMATION_JOBS, runDeterministicWatchdog } from '../api/automation'
-import { VERIFIED_SOURCES } from '../api/radar'
+import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
 import { audit } from './audit'
 
 export default function AdminAutomation({ setMsg }) {
@@ -104,7 +103,7 @@ export default function AdminAutomation({ setMsg }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-brass">
-              <Sparkles size={12} /> مركز الأتمتة والمراقبة الذكية (Automation Center V1.8.0)
+              <Sparkles size={12} /> مركز الأتمتة والمراقبة الذكية (Automation Center V2.0.0)
             </span>
             <h2 className="mt-1 text-base font-extrabold">7 مهام أتمتة مجانية بالكامل ($0) لفحص البيانات والروابط والمجتمع وحصص الذكاء الاصطناعي</h2>
           </div>

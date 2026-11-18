@@ -50,8 +50,12 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
   const [showNew, setShowNew] = useState(false)
   const [newTitle, setNewTitle] = useState('')
+  const [commSearch, setCommSearch] = useState('')
+  const [commGovFilter, setCommGovFilter] = useState('all')
   const [helperLoc, setHelperLoc] = useState('')
   const [helperType, setHelperType] = useState('')
+  const [helperWait, setHelperWait] = useState('')
+  const [helperFee, setHelperFee] = useState('')
   const [newBody, setNewBody] = useState('')
   const [newTag, setNewTag] = useState('question')
   const [asOfficial, setAsOfficial] = useState(false)
@@ -240,14 +244,18 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       setMsg(`اكتب عنواناً (4 أحرف على الأقل — الحالي ${tLen}) وتفاصيل واضحة (6 أحرف على الأقل — الحالي ${bLen}).`)
       return
     }
+    if (/\b[23]\d{13}\b/.test(newBody + ' ' + newTitle) || /\b01[0125]\d{8}\b/.test(newBody + ' ' + newTitle)) {
+      setMsg('⚠️ لحماية خصوصيتك، يمنع نشر الرقم القومي (14 رقماً) أو أرقام الهواتف الشخصية في المجتمع العام.')
+      return
+    }
     setBusy(true); setMsg('')
-    const fullBody = [newBody.trim(), helperLoc.trim() ? `📍 المنطقة: ${helperLoc.trim()}` : '', helperType.trim() ? `🏷️ النوع/الوسيلة: ${helperType.trim()}` : ''].filter(Boolean).join('\n')
+    const fullBody = [newBody.trim(), helperLoc.trim() ? `📍 المنطقة: ${helperLoc.trim()}` : '', helperType.trim() ? `🏷️ النوع/الوسيلة: ${helperType.trim()}` : '', helperWait.trim() ? `⏱️ وقت الانتظار: ${helperWait.trim()}` : '', helperFee.trim() ? `💵 الرسوم الفعلية: ${helperFee.trim()}` : ''].filter(Boolean).join('\n')
     const res = await callApi({ action: 'create_post', room, tag: newTag, title: newTitle.trim(), body: fullBody, asOfficialRafeeq: isAdminUser && asOfficial })
     setBusy(false)
     if (res?.post) {
       haptic(12); playPostSound()
       setPosts(p => [res.post, ...p])
-      setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setHelperLoc(''); setHelperType(''); setShowNew(false)
+      setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setHelperWait(''); setHelperFee(''); setShowNew(false)
       setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
     }
   }
@@ -345,12 +353,27 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const getRoomLabel = r => (lang === 'ar' && remoteCfg?.labels?.['room_' + r.id]?.trim()) || (lang === 'en' ? (EN_ROOMS[r.id]?.label || r.label) : r.label)
   const getRoomDesc = r => lang === 'en' ? (EN_ROOMS[r.id]?.desc || r.desc) : r.desc
   const curRoomObj = COMMUNITY_ROOMS.find(r => r.id === room) || COMMUNITY_ROOMS[0]
+  const similarExistingPosts = (newTitle.trim().length >= 4
+    ? posts.filter(p => {
+        const words = newTitle.trim().split(/\s+/).filter(w => w.length > 3)
+        return words.some(w => `${p.title || ''} ${p.body || ''}`.includes(w))
+      }).slice(0, 2)
+    : [])
+
   const visiblePosts = (tagFilter === 'all'
     ? posts
     : tagFilter === 'saved'
       ? posts.filter(p => bookmarkedIds.includes(p.id))
-      : posts.filter(p => (p.tag || 'question') === tagFilter))
+      : tagFilter === 'solved'
+        ? posts.filter(p => !!p.acceptedCommentId)
+        : posts.filter(p => (p.tag || 'question') === tagFilter))
     .filter(p => !blockedUids.includes(p.uid) && !p.deletedByUser && p.status !== 'deleted_by_user')
+    .filter(p => {
+      if (commGovFilter !== 'all' && !`${p.title || ''} ${p.body || ''}`.includes(commGovFilter)) return false
+      if (!commSearch.trim()) return true
+      const q = commSearch.trim().toLowerCase()
+      return `${p.title || ''} ${p.body || ''} ${p.authorName || ''}`.toLowerCase().includes(q)
+    })
     .slice()
     .sort((a, b) => sortBy === 'helpful' ? ((b.likesCount || 0) - (a.likesCount || 0)) : 0)
 
@@ -422,9 +445,32 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             {POST_TAGS.map(tg => (
               <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
             ))}
+            <button onClick={() => setTagFilter('solved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'solved' ? 'bg-emerald-600 text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
+              ✅ تم الحل ({posts.filter(p => !!p.acceptedCommentId).length})
+            </button>
             <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-brass text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
               <Bookmark size={11} />المحفوظات ({bookmarkedIds.length})
             </button>
+          </div>
+        )}
+        {viewMode === 'feed' && (
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 pt-1">
+            <input
+              value={commSearch}
+              onChange={e => setCommSearch(e.target.value)}
+              placeholder="🔍 ابحث في تجارب وأسئلة الأعضاء (بطاقة، جواز، مترو...)"
+              className="sm:col-span-2 w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-semibold outline-none focus:border-brand dark:border-night-line dark:bg-night"
+            />
+            <select
+              value={commGovFilter}
+              onChange={e => setCommGovFilter(e.target.value)}
+              className="w-full rounded-xl border border-softgray bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night"
+            >
+              <option value="all">📍 كل المحافظات والمناطق</option>
+              {['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الدقهلية', 'الشرقية', 'طنطا', 'أسيوط', 'سوهاج'].map(g => (
+                <option key={g} value={g}>📍 {g}</option>
+              ))}
+            </select>
           </div>
         )}
         <p className="text-[11px] text-slate-500 dark:text-slate-400">{getRoomDesc(curRoomObj)}</p>
@@ -470,9 +516,21 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               <span className="text-slate-400">{titleLen}/120</span>
             </div>
           </div>
+          {similarExistingPosts.length > 0 && (
+            <div className="rounded-2xl border border-brand/30 bg-mint-wash/50 p-2.5 text-[11px] dark:bg-night space-y-1">
+              <p className="font-extrabold text-brand dark:text-mint">💡 وجدنا تجارب مشابهة لسؤالك في المجتمع — راجعها قبل النشر:</p>
+              {similarExistingPosts.map(sp => (
+                <button key={sp.id} type="button" onClick={() => { setShowNew(false); setCommSearch(sp.title || '') }} className="block w-full truncate text-right font-bold text-nile underline dark:text-slate-200">
+                  • {sp.title || sp.body?.slice(0, 60)}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <input value={helperLoc} onChange={e => setHelperLoc(e.target.value)} placeholder="📍 الموقع / المحافظة / الخط (اختياري)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
+            <input value={helperLoc} onChange={e => setHelperLoc(e.target.value)} placeholder="📍 الموقع / المحافظة / المكتب (اختياري)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
             <input value={helperType} onChange={e => setHelperType(e.target.value)} placeholder={room === 'transit' ? '🚐 الوسيلة (ميكروباص، مترو، أتوبيس...)' : '🏷️ نوع الخدمة أو الموضوع (اختياري)'} className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
+            <input value={helperWait} onChange={e => setHelperWait(e.target.value)} placeholder="⏱️ وقت الانتظار الفعلي (مثال: 20 دقيقة)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
+            <input value={helperFee} onChange={e => setHelperFee(e.target.value)} placeholder="💵 الرسوم/التكلفة الفعلية (مثال: 175 ج.م)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
           </div>
           <div>
             <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب التفاصيل..." className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />

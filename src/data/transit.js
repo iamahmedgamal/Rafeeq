@@ -491,3 +491,7 @@ export const INTERCITY_BUSES = [
   { id: 'ic_goldenhorse_hrg', company: 'الحصان الذهبي (Golden Horse)', from: 'القاهرة', to: 'الغردقة', badge: 'VIP مكيف', route: 'رمسيس / مدينة نصر ← الغردقة / سفاجا', fare: '380 - 520 ج', schedule: 'رحلات يومية صباحية وليلية', duration: '6.5 ساعات', url: 'https://egyptianbus.com/' },
   { id: 'ic_upperegypt_fayoum', company: 'الصعيد للنقل والسياحة (EGBus)', from: 'القاهرة', to: 'الفيوم', badge: 'مكيف', route: 'الجيزة / المنيب ← الفيوم', fare: '60 - 95 ج', schedule: 'رحلات مستمرة', duration: '1.5 ساعة', url: 'https://egyptianbus.com/' }
 ]
+
+export const BRT_STATIONS = BRT_ROUTE.stations || []
+
+export const METRO_STATION_COORDS = Object.fromEntries((METRO_STATIONS || []).map(s => [s.name, [s.lat, s.lng]]))

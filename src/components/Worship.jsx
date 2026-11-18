@@ -47,7 +47,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const [jumpInput, setJumpInput] = useState('')
   const [juzPick, setJuzPick] = useState(1)
   const [khatmahDays, setKhatmahDays] = useState(() => Number(ls.get('rfq_khatmah_days') || 30))
-  const [deviceHeading, setDeviceHeading] = useState(null)
   const [showTools, setShowTools] = useState(false)
 
   // Tafsir state (Al-Muyassar / Al-Jalalayn)
@@ -519,19 +518,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     </div>
   )
 
-  const enableQiblaSensor = async () => {
-    try {
-      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        const p = await DeviceOrientationEvent.requestPermission()
-        if (p !== 'granted') return
-      }
-      window.addEventListener('deviceorientation', e => {
-        const h = e.webkitCompassHeading ?? (typeof e.alpha === 'number' ? (360 - e.alpha) % 360 : null)
-        if (typeof h === 'number') setDeviceHeading(Math.round(h))
-      }, { passive: true })
-    } catch {}
-  }
-
   if (readingOpen) {
     const night = readerNight
     const sepia = readerMode === 'sepia'
@@ -897,7 +883,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
               <p className="font-extrabold text-nile dark:text-white">🕋 اتجاه الكعبة المشرفة (أوفلاين)</p>
               {(()=>{const q=calcQiblaAngle(30.0444,31.2357);return <p className="text-slate-600 dark:text-slate-300">الزاوية الفلكية من موقعك: <strong className="text-brand">{q.degrees}° ({q.dirLabel})</strong> من الشمال الحقيقي.</p>})()}
-              <div className="flex items-center justify-between gap-2 pt-1"><span className="text-[10px] text-slate-400">{deviceHeading !== null ? `حساس الهاتف نشط: ${deviceHeading}°` : "حساب مثلثي فلكي + حساس اتجاه الهاتف أوفلاين"}</span><button type="button" onClick={enableQiblaSensor} className="rounded-lg bg-mint-wash px-2 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/20 dark:text-mint">تفعيل الحساس</button></div>
+              <p className="text-[10px] text-slate-400">حساب مثلثي فلكي دقيق حسب إحداثيات موقعك (GPS) بدون إنترنت.</p>
             </div>
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
