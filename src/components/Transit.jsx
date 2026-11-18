@@ -651,5 +651,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" style={{transform:`scale(${metroZoom})`,transformOrigin:'center center'}} className="max-w-full transition-transform"/>
       </div>
     </div>}
+    <p className="mt-4 text-center text-[10px] leading-5 text-slate-400">مصادر البيانات: الهيئة القومية للأنفاق، سكك حديد مصر، وتطبيق «اسلك». الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
   </div>
 }

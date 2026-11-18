@@ -711,7 +711,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     <div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
         <div className="grid grid-cols-5 gap-1">
-          {[['prayers', 'المواقيت'], ['quran', 'المصحف'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'الإذاعة']].map(([k, l]) => (
+          {[['prayers', 'المواقيت'], ['quran', 'المصحف'], ['adhkar', 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'الاستماع']].map(([k, l]) => (
             <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rf-press rounded-2xl px-1.5 py-2 text-[11px] font-bold transition-all text-center truncate ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'bg-[#F6F7F4] text-slate-700 dark:bg-night dark:text-slate-200')}>
               {l}
             </button>
@@ -993,6 +993,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
         </div>
       )}
 
+      {sub === 'radio' && <SurahPlayer />}
       {sub === 'radio' && (
         <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-4 text-center">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/20">
@@ -1033,4 +1034,53 @@ function QiblaAngle(){
     {err&&<p className="text-[10px] text-amber-600">{err}</p>}
     <p className="text-[10px] text-slate-400">حساب فلكي يعمل بدون إنترنت. الموقع يُطلب فقط عند الضغط على الزر.</p>
   </>
+}
+
+
+function SurahPlayer(){
+  const [rec,setRec]=useState(()=>ls.get('rafeeq_listen_reciter')||RECITERS[0].id)
+  const [sura,setSura]=useState(()=>Number(ls.get('rafeeq_listen_surah'))||1)
+  const [on,setOn]=useState(false)
+  const [err,setErr]=useState('')
+  const ref=useRef(null)
+  const urlFor=(r,n)=>`${RECITER_URLS[r]}/${String(n).padStart(3,'0')}.mp3`
+  const meta=(r,n)=>{
+    try{
+      if('mediaSession' in navigator){
+        const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]
+        navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+nm,artist:(RECITERS.find(x=>x.id===r)||{}).name||'',album:'رفيق'})
+        navigator.mediaSession.setActionHandler('play',()=>ref.current&&ref.current.play().then(()=>setOn(true)).catch(()=>{}))
+        navigator.mediaSession.setActionHandler('pause',()=>{ref.current&&ref.current.pause();setOn(false)})
+        navigator.mediaSession.setActionHandler('nexttrack',()=>go(n<114?n+1:1,r))
+        navigator.mediaSession.setActionHandler('previoustrack',()=>go(n>1?n-1:114,r))
+      }
+    }catch{}
+  }
+  const go=(n,r=rec)=>{
+    const a=ref.current
+    if(!a)return
+    setErr('');setSura(n);ls.set('rafeeq_listen_surah',String(n));ls.set('rafeeq_listen_reciter',r)
+    a.src=urlFor(r,n)
+    a.play().then(()=>{setOn(true);meta(r,n)}).catch(()=>{setOn(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')})
+  }
+  const stop=()=>{const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false)}
+  return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
+    <h3 className="text-base font-extrabold">استماع للقرآن بدون فتح المصحف</h3>
+    <p className="text-xs text-slate-500 dark:text-slate-400">اختر القارئ والسورة، وتنتقل للسورة التالية تلقائياً.</p>
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <select value={rec} onChange={e=>{setRec(e.target.value);if(on)go(sura,e.target.value);else ls.set('rafeeq_listen_reciter',e.target.value)}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+        {RECITERS.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
+      </select>
+      <select value={sura} onChange={e=>{const n=Number(e.target.value);if(on)go(n);else{setSura(n);ls.set('rafeeq_listen_surah',String(n))}}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+        {SURAHS.map(x=><option key={x[0]} value={x[0]}>{x[0]}. {x[1]}</option>)}
+      </select>
+    </div>
+    <div className="flex items-center justify-center gap-2">
+      <button type="button" onClick={()=>go(sura>1?sura-1:114)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">السابقة</button>
+      <button type="button" onClick={()=>on?stop():go(sura)} className="rounded-2xl bg-brand px-6 py-2.5 text-sm font-bold text-white">{on?'إيقاف':'تشغيل'}</button>
+      <button type="button" onClick={()=>go(sura<114?sura+1:1)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">التالية</button>
+    </div>
+    {err&&<p className="text-xs font-semibold text-rose-600">{err}</p>}
+    <audio ref={ref} preload="none" onEnded={()=>go(sura<114?sura+1:1)} onError={()=>{}} />
+  </div>
 }

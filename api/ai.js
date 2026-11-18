@@ -13,7 +13,7 @@ const BUILTIN_TIPS = [
 
 const AI_RESPONSE_CACHE = new Map()
 const MEM_RATE_LIMITS = new Map()
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']
+const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']
 
 export function guestKeyFromReq(req) {
   const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown').split(',')[0].trim()
@@ -76,7 +76,7 @@ export async function callGeminiWithFallback(apiKey, promptText) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: { temperature: 0.35, maxOutputTokens: 420 }
+            generationConfig: { temperature: 0.35, maxOutputTokens: 900, ...(model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}) }
           })
         }
       )
@@ -85,7 +85,7 @@ export async function callGeminiWithFallback(apiKey, promptText) {
         continue
       }
       const gj = await gr.json()
-      const answer = gj?.candidates?.[0]?.content?.parts?.[0]?.text?.trim()
+      const answer = (gj?.candidates?.[0]?.content?.parts || []).map(p => p?.text || '').join('').trim()
       if (answer) return { ok: true, answer, model }
       lastErr = `${model}_empty`
     } catch (e) {

@@ -45,8 +45,6 @@ import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getT
 import {FAMILY_VACCINES} from './data/family'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
-import LandingMockups from './components/LandingMockups'
-import GlobalLandingSections from './components/GlobalLandingSections'
 import { getPlaceFreshness, normalizePlace, haversineKm } from './utils/placesSchema'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
@@ -142,42 +140,13 @@ function Landing({theme="light",setTheme=()=>{}}){
       ))}
     </div>
 
-    {cfg.landingShowMockups!==false&&<LandingMockups isEn={isEn}/>}
-    <GlobalLandingSections isEn={isEn} cfg={cfg}/>
-
-    {cfg.landingShowPlans!==false&&<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div className="rounded-3xl border border-softgray bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2">
-        <h3 className="mb-2 text-sm font-bold text-ink dark:text-softgray">{t('freePlan')}</h3>
-        <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• {isEn?'Complete Egyptian government service guides, bill calculators, public transit routes, schools directory & expat services':'دليل الخدمات الحكومية، حاسبة الفواتير، المواصلات، المدارس، وخدمات المصريين بالخارج'}</li>
-          <li>• {isEn?'Full Offline Mushaf, daily Adhkar, electronic Tasbih & prayer alerts':'المصحف الكامل أوفلاين، الأذكار، المسبحة الإلكترونية، وتنبيهات الصلاة'}</li>
-          <li>• {isEn?'Local family health tracker and encrypted personal document Vault':'ملف متابعة الأسرة محلياً وخزنة الأوراق المشفرة على جهازك'}</li>
-        </ul>
-      </div>
-      <div className="rounded-3xl border border-brand/40 bg-white p-5 shadow-sm dark:bg-night-2">
-        <h3 className="mb-2 text-sm font-bold text-brand">{t('proPlan')}</h3>
-        <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <li>• {isEn?'Real-time shared family household between spouses':'مشاركة ملف الأسرة لحظياً بين الزوج والزوجة بأدوار محددة'}</li>
-          <li>• {isEn?'Multiple children, duplicate-dose guard & unlimited Vault':'تعدد ملفات الأطفال + منع تكرار الجرعات + خزنة مفتوحة'}</li>
-          <li>• {isEn?'Gradient Color Themes, Pro gold frame & exclusive Community avatars':'سمات ألوان متدرجة + إطار ذهبي وأفاتارات حصرية بالمجتمع'}</li>
-        </ul>
-      </div>
+    {dlUrl&&<div className="rounded-3xl bg-nile p-6 text-center text-white shadow-sm">
+      <h2 className="mb-1 text-lg font-extrabold">{isEn?'Your companion for everyday life in Egypt':'معاك في كل خطوة'}</h2>
+      <p className="mb-4 text-xs text-white/80">{isEn?'Free. Download now.':'مجاني بالكامل. حمّل التطبيق دلوقتي.'}</p>
+      <a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-brand px-7 py-3 text-sm font-bold text-white"><Download size={16}/>{dlLabel}</a>
     </div>}
 
     <div className="space-y-2.5">
-      {cfg.landingShowFaq!==false&&<div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
-        <button onClick={()=>setOpenFaq(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
-          <span>{isEn?'Frequently Asked Questions':'الأسئلة الشائعة (FAQ)'}</span>
-          <ChevronDown size={16} className={'transition-transform '+(openFaq?'rotate-180':'')}/>
-        </button>
-        {openFaq&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
-          <p><strong>• {isEn?'Is Rafeeq free?':'هل التطبيق مجاني؟'}</strong> {isEn?'Yes, all core features (government services, transit, offline Mushaf, Adhkar, and schools) are completely free.':'نعم، كل الخدمات الأساسية (المصالح الحكومية، المواصلات، المصحف أوفلاين، الأذكار، المدارس) مجانية بالكامل.'}</p>
-          <p><strong>• {isEn?'How do I activate Rafeeq Pro?':'إزاي أفعل باقة رفيق برو؟'}</strong> {isEn?'From the Account tab by entering a promo code or submitting a payment request.':'من تبويب «حسابي» عبر إدخال كود برومو أو إرسال طلب الاشتراك.'}</p>
-          <p><strong>• {isEn?'Are Vault documents uploaded online?':'هل مستندات الخزنة بتترفع على الإنترنت؟'}</strong> {isEn?'No, all Vault photos and documents are encrypted and stored locally on your device only.':'لا، كل صور ومستندات الخزنة بتتشفر وتتحفظ محلياً على جهازك فقط.'}</p>
-          {Array.isArray(cfg.customFaqs)&&cfg.customFaqs.map(fq=><p key={fq.id||fq.q}><strong>• {fq.q}</strong> {fq.a}</p>)}
-        </div>}
-      </div>}
-
       <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
         <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
           <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>{t('privacyTitle')}</span>

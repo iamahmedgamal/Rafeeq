@@ -625,8 +625,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
                           {p.authorUsername && <span dir="ltr" className="font-semibold">@{p.authorUsername}</span>}
-                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label}</span>}
-                          <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${tagObj.color}`}>{tagObj.label}</span>
+                          {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label} · {formatPoints(p.authorPoints || 0)} نقطة</span>}
                           {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900"><Pin size={9} />مثبت</span>}
                           {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-[9px] font-bold text-slate-700"><Lock size={9} />مغلق</span>}
                           <span>· {p.createdAt ? new Date(p.createdAt).toLocaleDateString('ar-EG-u-nu-latn') : ''}</span>

@@ -82,7 +82,8 @@ export function localSmartAnswer(q) {
   // 4. Match Schools & Family Health
   const sch = SCHOOLS.find(sc => nq.includes(normalizeAr((sc.name || '').split(' ')[0])) || (sc.area && nq.includes(normalizeAr(sc.area))))
   if (sch) return `🏫 ${sch.name} (${sch.gov}${sch.area ? ' - ' + sch.area : ''}) · ${sch.type || ''} · المصروفات: ${sch.fees || 'راجع المدرسة للتأكيد'}`
-  const qa = PARENTING_QA.find(qItem => qItem.q && normalizeAr(qItem.q).split(' ').some(w => w.length > 3 && nq.includes(w)))
+  const qWords = nq.split(' ').filter(w => w.length > 3)
+  const qa = PARENTING_QA.find(qItem => qItem.q && qWords.filter(w => normalizeAr(qItem.q).split(' ').includes(w)).length >= 2)
   if (qa) return `👶 ${qa.q}\n${qa.a}`
 
   return 'تقدر تسألني عن أي مصلحة حكومية (بطاقة، جواز سفر، فيش، شهر عقاري، رخصة)، أو أي محطة مترو وقطار وسوبر جيت، أو مصروفات المدارس وصحة الأسرة!'
@@ -119,12 +120,13 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
       const r = await fetch(apiUrl('/api/ai'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-        body: JSON.stringify({ action: 'ask', question: query, context: localSmartAnswer(query) })
+        body: JSON.stringify({ action: 'ask', question: query, context: (c => (c && !c.startsWith('تقدر تسألني') ? c : ''))(localSmartAnswer(query)) })
       })
       const j = await r.json().catch(() => ({}))
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
       const isAi = !!j?.answer
-      const reply = j?.answer || localSmartAnswer(query)
+      const why = j?.reason === 'daily_limit' ? 'وصلت للحد اليومي للأسئلة الذكية' : j?.reason === 'no_key' ? 'الذكاء الاصطناعي غير مفعّل على السيرفر بعد (مفتاح Gemini غير مضبوط)' : j?.reason ? 'تعذر الاتصال بالذكاء الاصطناعي الآن (' + j.reason + ')' : ''
+      const reply = j?.answer || localSmartAnswer(query) + (why ? '\n\n⚠️ ' + why + '، وده رد من بيانات التطبيق المحلية.' : '')
       setMessages(prev => [...prev, { role: 'assistant', text: reply, mode: isAi ? 'ai' : 'local' }])
     } catch {
       setMessages(prev => [...prev, { role: 'assistant', text: localSmartAnswer(query), mode: 'local' }])

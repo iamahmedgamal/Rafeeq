@@ -58,7 +58,7 @@ test('V13.2 SectionTutorial covers all core sections & LandingMockups exists in 
     assert.ok(tutSrc.includes(`${sec}:`))
   }
   assert.ok(mockSrc.includes('LandingMockups'))
-  assert.ok(appSrc.includes('<LandingMockups'))
+  assert.ok(!appSrc.includes('<LandingMockups'))
   assert.ok(appSrc.includes('<SectionTutorial tab={tab} openSignal={helpSignal}/>'))
   assert.ok(appSrc.includes('setInterval(()=>setTick(x=>x+1),60000)'))
 })
