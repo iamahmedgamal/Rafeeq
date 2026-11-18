@@ -83,6 +83,11 @@ export default async function handler(req, res) {
       del(t.name)
     }
     // Bookmarks and votes
+    // Saved assistant conversations
+    for (const d of await runQuery(base, headers, 'aiConversations', 'uid', 'EQUAL', uid)) del(d.name)
+    // Per-day AI rate-limit counters (ai_{uid}_{date}) and the referral code reservation
+    for (const d of await runQuery(base, headers, 'rateLimits', 'uid', 'EQUAL', uid)) del(d.name)
+    for (const d of await runQuery(base, headers, 'referralCodes', 'uid', 'EQUAL', uid)) del(d.name)
     for (const c of ['communityBookmarks', 'communityVotes']) {
       for (const d of await runQuery(base, headers, c, 'uid', 'EQUAL', uid)) del(d.name)
     }
@@ -109,6 +114,8 @@ export default async function handler(req, res) {
       }
     }
 
+    // Anonymous deletion counter for the dashboard (no uid, email or name is kept)
+    writes.push({ update: { name: `${root}/accountDeletions/${uid.slice(0, 4)}_${Date.now()}`, fields: { ts: { stringValue: nowIso }, provider: { stringValue: user.email ? 'google.com' : 'anonymous' } } } })
     await commitAll(base, headers, writes)
 
     // Finally remove the sign-in account itself (admin API, so no "recent login" is required).

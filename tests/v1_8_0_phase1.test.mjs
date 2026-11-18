@@ -86,8 +86,8 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 })
 
 test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
-  assert.equal(APP_VERSION, '2.0.1')
-  assert.equal(APP_BUILD, 201)
+  assert.equal(APP_VERSION, '2.1.0')
+  assert.equal(APP_BUILD, 210)
   assert.equal(AUTOMATION_JOBS.length, 7)
   const watchdog = runDeterministicWatchdog()
   assert.equal(watchdog.status, 'success')
@@ -107,7 +107,7 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(appSrc.includes('requestAllNotificationPermissions'))
 
   const adminSrc = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
-  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && adminSrc.includes('Executive Conversion Funnel') && adminSrc.includes('Referral & Share Settings'))
+  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8').includes('قمع التحويل') && adminSrc.includes('Referral & Share Settings'))
 
   const autoSrc = fs.readFileSync(new URL('../src/AdminAutomation.jsx', import.meta.url), 'utf8')
   assert.ok(autoSrc.includes('VERIFIED_SOURCES') && autoSrc.includes('فاحص البوابات الحكومية'))

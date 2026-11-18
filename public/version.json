@@ -1,7 +1,7 @@
 {
-  "version": "2.0.1",
-  "build": 201,
+  "version": "2.1.0",
+  "build": 210,
   "bundleUrl": "",
-  "notes": "Rafeeq V2.0.1 (Build 201): Unified notification permission onboarding for Android and Web, fixed browser FCM registration from Profile settings, hardened notification tests and aligned Firebase Messaging service worker SDK.",
+  "notes": "رفيق 2.1.0: مساعد ذكي بيفتكر المحادثة ومبيعلقش، تصحيح حساب الرسوم، إشعارات أوضح بأزرار تجربة، وضع أسود كامل AMOLED، وتحديثات اختيارية مع شاشة الجديد.",
   "apkUrl": "https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk"
 }

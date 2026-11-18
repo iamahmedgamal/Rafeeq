@@ -384,7 +384,9 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           writes: [
             ownProfileWrite({ referredBy: rcDoc.uid, referredCode: cleanCode, points: nextMyPts, updatedAt: nowIso }),
-            partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${rcDoc.uid}`, { points: nextRefPts, referralsCount: (Number(refProf.referralsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: refRaw.updateTime })
+            partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${rcDoc.uid}`, { points: nextRefPts, referralsCount: (Number(refProf.referralsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: refRaw.updateTime }),
+            // Referral ledger: one row per invited account (exists:false makes a second claim fail atomically)
+            { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/referrals/${user.uid}`, fields: toFsDoc({ inviteeUid: user.uid, inviterUid: rcDoc.uid, code: cleanCode, status: 'registered', inviterBonus: refBonus, inviteeBonus: welcomeBonus, ts: nowIso }) } }
           ]
         })
       })

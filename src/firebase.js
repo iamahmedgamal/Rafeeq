@@ -1,12 +1,20 @@
 import { apiUrl } from './utils/apiBase'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {initializeApp} from 'firebase/app'
-import {getAuth,signInAnonymously} from 'firebase/auth'
-import {addDoc,collection,doc,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,serverTimestamp,setDoc} from 'firebase/firestore'
+import {connectAuthEmulator,getAuth,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
+import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,serverTimestamp,setDoc} from 'firebase/firestore'
 import {getMessaging,getToken,isSupported,onMessage} from 'firebase/messaging'
 const app=initializeApp({apiKey:'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8',authDomain:'rafeeq-22196.firebaseapp.com',projectId:'rafeeq-22196',storageBucket:'rafeeq-22196.firebasestorage.app',messagingSenderId:'734830815787',appId:'1:734830815787:web:3f4352b81a7b3a6a40986e',measurementId:'G-J6B6YKFM8P'})
 export const auth=getAuth(app)
-export const db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})
+// Local development against the Firebase emulators (npm run dev:emulators). Never active in production builds
+// unless VITE_FIREBASE_EMULATORS=1 is set explicitly at build time.
+const USE_EMULATORS=import.meta.env.VITE_FIREBASE_EMULATORS==='1'
+export const db=initializeFirestore(app,{localCache:USE_EMULATORS?memoryLocalCache():persistentLocalCache({tabManager:persistentMultipleTabManager()})})
+if(USE_EMULATORS){
+  connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true})
+  connectFirestoreEmulator(db,'127.0.0.1',8085)
+  window.__rfqDevSignIn=(email,password)=>signInWithEmailAndPassword(auth,email,password)
+}
 export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
 export const log=async p=>{try{const u=await ensureAuth();await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
 export const enablePush=async vapidKey=>{
@@ -40,4 +48,5 @@ export const onForegroundPush=async cb=>{
 export const syncUser=async()=>{try{const u=await ensureAuth();const ua=navigator.userAgent;const platform=/android/i.test(ua)?'android':/iphone|ipad/i.test(ua)?'ios':'desktop'
 let first=localStorage.getItem('rfq_first');if(!first){first=new Date().toISOString();localStorage.setItem('rfq_first',first)}
 let lastIp='';try{const r=await fetch(apiUrl('/api/ip'));if(r.ok)lastIp=(await r.json()).ip||''}catch{}
-await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',device:ua.slice(0,120),platform,appVersion:APP_VERSION,appBuild:APP_BUILD,lastIp,firstSeen:first,lastSeen:serverTimestamp(),push:!window.Capacitor?.isNativePlatform?.()&&('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}
+const provider=u.isAnonymous?'anonymous':((u.providerData||[])[0]?.providerId||'password')
+await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',provider,device:ua.slice(0,120),platform,appVersion:APP_VERSION,appBuild:APP_BUILD,lastIp,firstSeen:first,lastSeen:serverTimestamp(),push:!window.Capacitor?.isNativePlatform?.()&&('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}

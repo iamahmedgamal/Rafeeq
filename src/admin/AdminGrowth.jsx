@@ -1,0 +1,146 @@
+// Referrals and app releases — two pages that share the "growth" group in the sidebar.
+import { useEffect, useMemo, useState } from 'react'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc } from 'firebase/firestore'
+import { db } from '../firebase'
+import { Megaphone, Rocket, Save } from 'lucide-react'
+import { audit } from '../audit'
+import { APP_BUILD, APP_VERSION } from '../utils/updater'
+import { decideUpdateUi } from '../utils/releases'
+import { Badge, BarList, Button, Card, ColumnChart, DataTable, Empty, Field, PageHeader, Segmented, Stat, Toggle, fmtNum, inputCls, textareaCls } from './ui'
+import { dailySeries, toDate } from './analytics'
+import { adminApi } from './api'
+
+export function AdminReferrals({ d, openUser360 }) {
+  const [ledger, setLedger] = useState(null)
+  useEffect(() => {
+    getDocs(query(collection(db, 'referrals'), orderBy('ts', 'desc'), limit(1000))).then(s => setLedger(s.docs.map(x => ({ id: x.id, ...x.data() })))).catch(() => setLedger([]))
+  }, [])
+  const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
+  const inviters = useMemo(() => (d.cProfs || []).filter(p => Number(p.referralsCount) > 0).map(p => ({ id: p.uid, uid: p.uid, name: p.displayName || p.username || p.uid, username: p.username, code: p.referralCode || '—', count: Number(p.referralsCount || 0), points: Number(p.points || 0) })), [d.cProfs])
+  const total = inviters.reduce((s, x) => s + x.count, 0)
+  const withCode = (d.cProfs || []).filter(p => p.referralCode).length
+  const series = dailySeries(ledger || [], r => r.ts, 30)
+  const nameOf = uid => { const p = profiles.get(uid); return p?.displayName || (p?.username ? '@' + p.username : String(uid).slice(0, 8) + '…') }
+  return (
+    <div>
+      <PageHeader title="الدعوات" subtitle="كل مستخدم ليه كود دعوة ثابت ما بيتغيرش. الدعوة بتتحسب مرة واحدة لكل حساب جديد، ومفيش دعوة للنفس." />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="دعوات ناجحة" value={fmtNum(total)} foot="حسابات اتسجلت بكود" />
+        <Stat label="أعضاء بيدعوا" value={fmtNum(inviters.length)} />
+        <Stat label="أعضاء ليهم كود" value={fmtNum(withCode)} />
+        <Stat label="نقاط الدعوات الموزّعة" value={fmtNum((ledger || []).reduce((s, r) => s + Number(r.inviterBonus || 0) + Number(r.inviteeBonus || 0), 0))} foot="15 للداعي + 5 للمدعو" />
+      </div>
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم (من سجل الدعوات)"><ColumnChart data={series} valueLabel="دعوة" emptyText="سجل الدعوات بيبدأ من النسخة دي" /></Card>
+        <Card title="أكتر ناس بتدعو"><BarList items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات لسه" /></Card>
+      </div>
+      <Card className="mt-4" title="سجل الدعوات" subtitle="مين دعا مين ومتى" pad={false}>
+        {ledger === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div> :
+          <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
+            columns={[
+              { key: 'inviterUid', label: 'الداعي', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{nameOf(r.inviterUid)}</button> },
+              { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{nameOf(r.inviteeUid)}</button> },
+              { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
+              { key: 'status', label: 'الحالة', render: r => <Badge tone="good">{r.status === 'registered' ? 'اتسجّل' : r.status}</Badge> },
+              { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{toDate(r.ts)?.toLocaleDateString('ar-EG') || '—'}</span> }
+            ]} />}
+      </Card>
+    </div>
+  )
+}
+
+const EMPTY_RELEASE = { latestVersion: '', latestBuild: '', apkUrl: '', apkSha256: '', updateMode: 'optional', minSupportedBuild: '', showWhatsNew: true, releaseNotesAr: '', releaseNotesEn: '' }
+
+export function AdminReleases({ d, setMsg }) {
+  const [r, setR] = useState(EMPTY_RELEASE)
+  const [manifest, setManifest] = useState(null)
+  const [saving, setSaving] = useState(false)
+  const [sending, setSending] = useState(false)
+  useEffect(() => {
+    getDoc(doc(db, 'settings', 'app')).then(s => { const x = s.exists() ? s.data() : {}; setR({ ...EMPTY_RELEASE, ...Object.fromEntries(Object.keys(EMPTY_RELEASE).filter(k => x[k] !== undefined).map(k => [k, x[k]])), latestBuild: String(x.latestBuild || ''), minSupportedBuild: String(x.minSupportedBuild || '') }) }).catch(() => {})
+    fetch('/version.json?t=' + Date.now()).then(x => x.json()).then(setManifest).catch(() => {})
+  }, [])
+  const set = (k, v) => setR(p => ({ ...p, [k]: v }))
+  const versions = useMemo(() => {
+    const m = new Map()
+    for (const u of d.users || []) if (u.appBuild || u.appVersion) { const k = u.appVersion ? 'v' + u.appVersion : 'build ' + u.appBuild; m.set(k, (m.get(k) || 0) + 1) }
+    return [...m].map(([label, value]) => ({ label, value }))
+  }, [d.users])
+  const outdated = (d.users || []).filter(u => Number(u.appBuild || 0) && Number(r.minSupportedBuild || 0) && Number(u.appBuild) < Number(r.minSupportedBuild)).length
+  const preview = decideUpdateUi({ currentBuild: Number(r.latestBuild || 0) - 1, remote: { build: Number(r.latestBuild || 0) }, cfg: { ...r, minSupportedBuild: 0 } })
+  const save = async () => {
+    setSaving(true)
+    try {
+      await setDoc(doc(db, 'settings', 'app'), { ...r, latestBuild: Number(r.latestBuild) || 0, minSupportedBuild: Number(r.minSupportedBuild) || 0, apkSha256: String(r.apkSha256 || '').trim().toLowerCase() }, { merge: true })
+      await audit('save_release', `${r.latestVersion} (${r.latestBuild}) · ${r.updateMode}`)
+      setMsg?.('تم حفظ إعدادات الإصدار')
+    } catch (e) { setMsg?.('تعذر الحفظ: ' + e.message) }
+    setSaving(false)
+  }
+  const announce = async () => {
+    if (!confirm('هيتبعت إشعار لكل الأجهزة المفعّلة. متأكد؟')) return
+    setSending(true)
+    const body = (r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 2).join(' · ') || 'نسخة جديدة فيها تحسينات وإصلاحات.'
+    const res = await adminApi('/api/notify', { all: true, title: `تحديث رفيق ${r.latestVersion || ''}`.trim(), body })
+    setSending(false)
+    setMsg?.(res.ok ? `اتبعت الإشعار لـ ${fmtNum(res.sent || 0)} جهاز` : 'تعذر الإرسال: ' + res.error)
+    if (res.ok) audit('announce_release', `${r.latestVersion} → ${res.sent || 0}`)
+  }
+  return (
+    <div>
+      <PageHeader title="الإصدارات والتحديثات" subtitle="تحكم في طريقة ظهور التحديث للمستخدمين: اختياري، إجباري، أو بدون إشعار، وفي شاشة «الجديد في رفيق»."
+        actions={<><Button onClick={announce} disabled={sending}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={saving}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`Build ${APP_BUILD}`} icon={Rocket} />
+        <Stat label="version.json على الموقع" value={manifest ? `v${manifest.version}` : '—'} foot={manifest ? `Build ${manifest.build}` : 'تعذر القراءة'} />
+        <Stat label="مستخدمين على نسخة غير مدعومة" value={fmtNum(outdated)} tone={outdated ? 'warn' : 'brand'} foot={r.minSupportedBuild ? `أقل من Build ${r.minSupportedBuild}` : 'مفيش حد أدنى'} />
+        <Stat label="شكل التحديث للمستخدم" value={{ optional: 'اختياري', mandatory: 'إجباري', silent: 'بدون إشعار', none: '—' }[preview] || '—'} />
+      </div>
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card className="xl:col-span-2" title="بيانات الإصدار">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Field label="رقم الإصدار" hint="مثال: 2.1.0"><input className={inputCls} dir="ltr" value={r.latestVersion} onChange={e => set('latestVersion', e.target.value)} /></Field>
+            <Field label="رقم البناء (Build)" hint="لازم يكون أكبر من الإصدار الحالي عشان التحديث يظهر"><input className={inputCls} dir="ltr" type="number" value={r.latestBuild} onChange={e => set('latestBuild', e.target.value)} /></Field>
+            <Field label="رابط ملف APK"><input className={inputCls} dir="ltr" value={r.apkUrl} onChange={e => set('apkUrl', e.target.value)} placeholder="https://github.com/…/releases/latest/download/rafeeq.apk" /></Field>
+            <Field label="بصمة SHA-256 للملف" hint="اختياري — للتأكد إن الملف المتحمّل هو الأصلي"><input className={inputCls} dir="ltr" value={r.apkSha256} onChange={e => set('apkSha256', e.target.value)} /></Field>
+            <div className="md:col-span-2"><Field label="طريقة ظهور التحديث"><Segmented value={r.updateMode} onChange={v => set('updateMode', v)} options={[['optional', 'اختياري (المستخدم يقدر يأجله)'], ['mandatory', 'إجباري'], ['silent', 'بدون إشعار']]} /></Field></div>
+            <Field label="أقل Build مدعوم" hint="أي نسخة أقدم بيظهر لها تحديث إجباري حتى لو الوضع اختياري"><input className={inputCls} dir="ltr" type="number" value={r.minSupportedBuild} onChange={e => set('minSupportedBuild', e.target.value)} /></Field>
+            <div className="pt-6"><Toggle checked={r.showWhatsNew} onChange={v => set('showWhatsNew', v)} label="عرض «الجديد في رفيق» بعد التحديث" hint="بيظهر مرة واحدة بس لكل نسخة" /></div>
+            <Field label="الجديد في النسخة (عربي)" hint="كل سطر نقطة"><textarea rows={5} className={textareaCls} value={r.releaseNotesAr} onChange={e => set('releaseNotesAr', e.target.value)} /></Field>
+            <Field label="What's new (English)"><textarea rows={5} className={textareaCls} dir="ltr" value={r.releaseNotesEn} onChange={e => set('releaseNotesEn', e.target.value)} /></Field>
+          </div>
+        </Card>
+        <div className="space-y-4">
+          <Card title="الإصدارات عند المستخدمين"><BarList items={versions} emptyText="مفيش بيانات إصدار لسه" /></Card>
+          <Card title="معاينة «الجديد في رفيق»">
+            <div className="rounded-2xl border border-line bg-paper p-4 dark:border-night-line dark:bg-night">
+              <p className="text-xs font-semibold text-brand" dir="ltr" style={{ textAlign: 'start' }}>v{r.latestVersion || '—'}</p>
+              <p className="mt-1 font-bold text-nile dark:text-white">الجديد في رفيق</p>
+              <ul className="mt-2 space-y-1.5 text-[13px] text-ink dark:text-slate-200">{(r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 8).map((n, i) => <li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />{n.replace(/^[-•*]\s*/, '')}</li>)}</ul>
+              {!r.releaseNotesAr && <p className="mt-2 text-xs text-slate-400">اكتب الجديد على اليمين وهيظهر هنا.</p>}
+            </div>
+          </Card>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function NotifyTools({ setMsg }) {
+  const [busy, setBusy] = useState(false)
+  const sendToMe = async () => {
+    setBusy(true)
+    const { auth } = await import('../firebase')
+    const res = await adminApi('/api/notify', { uids: [auth.currentUser?.uid], title: 'إشعار تجريبي من لوحة التحكم', body: 'لو وصلك ده، الإشعارات من السيرفر شغالة على جهازك.' })
+    setBusy(false)
+    setMsg?.(res.ok ? (res.sent ? 'اتبعت الإشعار لجهازك ✓' : 'السيرفر شغال، بس جهازك مش مسجّل للإشعارات. افتح التطبيق بحسابك وفعّل الإشعارات من «حسابي».') : 'تعذر الإرسال: ' + res.error)
+  }
+  return (
+    <Card title="اختبار الإشعارات" subtitle="ابعت إشعار لجهازك انت بس، عشان تتأكد إن الإرسال من السيرفر شغال قبل أي حملة.">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="primary" onClick={sendToMe} disabled={busy}>{busy ? 'جاري الإرسال…' : 'ابعت إشعار تجريبي لجهازي'}</Button>
+        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">لازم تكون فاتح التطبيق بنفس حساب جوجل ومفعّل الإشعارات.</p>
+      </div>
+    </Card>
+  )
+}

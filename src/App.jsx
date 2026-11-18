@@ -8,7 +8,10 @@ import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
-import {ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight} from 'lucide-react'
+import NotificationHealth from './components/NotificationHealth'
+import {addRanges,formatFeeRange,parseFeeRange} from './utils/fees'
+import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
+import {Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
@@ -64,7 +67,19 @@ const ls={
 
 function useTheme(){
   const [theme,setTheme]=useState(ls.get('theme')||'light')
-  useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');ls.set('theme',theme)},[theme])
+  useEffect(()=>{
+    const mq=window.matchMedia?.('(prefers-color-scheme: dark)')
+    const apply=()=>{
+      const dark=theme==='dark'||theme==='amoled'||(theme==='system'&&!!mq?.matches)
+      const root=document.documentElement
+      root.classList.toggle('dark',dark)
+      root.classList.toggle('amoled',theme==='amoled')
+      // status bar / browser chrome follows the surface
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='amoled'?'#000000':dark?'#091D20':'#F4F7F5')
+    }
+    apply();ls.set('theme',theme)
+    if(theme==='system'&&mq){mq.addEventListener?.('change',apply);return()=>mq.removeEventListener?.('change',apply)}
+  },[theme])
   return {theme,setTheme}
 }
 
@@ -92,14 +107,14 @@ function Landing({theme="light",setTheme=()=>{}}){
 
   return <div className="rf-landing w-full px-4 py-6 sm:px-6" dir={isEn?'ltr':'rtl'}>
     <div className="rf-site-nav flex items-center justify-between gap-3 rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-night-line dark:bg-night-2/90">
-      <div className="flex items-center gap-2.5">
+      <div className="flex min-w-0 items-center gap-2.5">
         <Logo s={38}/>
-        <div><p className="text-sm font-extrabold text-nile dark:text-white">{t('appName')}</p><p className="text-xs font-semibold text-brand">{t('tagline')}</p></div>
+        <div className="min-w-0"><p className="text-sm font-extrabold text-nile dark:text-white">{t('appName')}</p><p className="hidden truncate text-xs font-semibold text-brand sm:block">{t('tagline')}</p></div>
       </div>
-      <div className="flex items-center gap-2">
-        <button onClick={()=>setTheme(theme==='dark'?'light':'dark')} className="rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint" aria-label="تغيير المظهر">{theme==='dark'?(isEn?'Light':'نهاري'):(isEn?'Dark':'ليلي')}</button>
-        <button onClick={()=>setLang(isEn?'ar':'en')} className="rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint">{isEn?'عربي':'EN'}</button>
-        {dlUrl&&<a href={dlUrl} target="_blank" rel="noreferrer" className="rf-grad-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold"><Download size={14}/>{isEn?'Get App':'تحميل'}</a>}
+      <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+        <button onClick={()=>setTheme(theme==='dark'||theme==='amoled'?'light':'dark')} className="shrink-0 whitespace-nowrap rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint" aria-label="تغيير المظهر">{theme==='dark'?(isEn?'Light':'نهاري'):(isEn?'Dark':'ليلي')}</button>
+        <button onClick={()=>setLang(isEn?'ar':'en')} className="shrink-0 whitespace-nowrap rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint">{isEn?'عربي':'EN'}</button>
+        {dlUrl&&<a href={dlUrl} target="_blank" rel="noreferrer" className="rf-grad-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold"><Download size={14}/>{isEn?'Get App':'تحميل'}</a>}
       </div>
     </div>
 
@@ -115,7 +130,7 @@ function Landing({theme="light",setTheme=()=>{}}){
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-mint">
             <Logo s={22}/><span>{cfg.landingBadge?.trim()||`v${APP_VERSION}`}</span>
           </div>
-          <h1 className="text-3xl font-extrabold">{cfg.landingTitle||t('appName')}</h1>
+          <h1 className="text-[34px] font-extrabold leading-tight" style={{color:'#fff'}}>{cfg.landingTitle||t('appName')}</h1>
           <p className="text-sm leading-7 text-white/90">{cfg.landingSubtitle||t('landingHero')}</p>
           <div className="pt-1">
             {dlUrl
@@ -413,13 +428,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
 
           {/* Smart Fees Total & Dynamic Duration */}
           {(()=>{
-            const baseFee=Number(String(pf?.price||'').replace(/[^\d.]/g,''))||0
-            const extraDocsFee=ds.reduce((sum,d,i)=>{
-              if(docHave[dk(cur,v,i)])return sum
+            const baseRange=parseFeeRange(pf?.price)
+            const extraRange=ds.reduce((acc,d,i)=>{
+              if(docHave[dk(cur,v,i)])return acc
               const dep=findDep(d,cur.id)
-              const depFee=dep?.fees?.[0]?.price?Number(String(dep.fees[0].price).replace(/[^\d.]/g,''))||0:0
-              return sum+depFee
-            },0)
+              const r=parseFeeRange(dep?.fees?.[0]?.price)
+              return r?addRanges(acc,r):acc
+            },{min:0,max:0})
+            const extraDocsFee=extraRange.max
             const dynDur=(()=>{
               const lbl=String(pf?.label||'')
               const m=lbl.match(/\(([^)]+)\)/)
@@ -427,14 +443,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
               if(lbl.includes('فوري'))return 'فورية (نفس اليوم)'
               return estDuration
             })()
-            const totalFee=baseFee+extraDocsFee
+            const totalRange=baseRange?addRanges(baseRange,extraRange):null
             return <>
               {ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
                 <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
-                <span className="font-extrabold text-brand rf-num">{totalFee} ج</span>
+                <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
               </div>}
               <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-                <div className="px-2"><p className="text-[10px] text-slate-500">{extraDocsFee>0?'الإجمالي التقديري':'الرسوم'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{pf?`${totalFee} ج`:'متغيرة'}</p></div>
+                <div className="px-2"><p className="text-[10px] text-slate-500">{extraDocsFee>0?'الإجمالي التقديري':'الرسوم'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{formatFeeRange(totalRange)}</p></div>
                 <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
             <div className="px-2"><p className="text-[10px] text-slate-500">الجهة المختصة</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{cur.source||'مصلحة حكومية'}</p></div>
               </div></>
@@ -535,9 +551,12 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');setProfEditOpen(false)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
   }
-  return <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2">
-    {showPush&&<div className="mb-5 border-b border-slate-200 pb-5 dark:border-night-line">
-      <h2 className="mb-3 font-bold">حسابك وبروفايلك</h2>
+  return <div className="rf-profile">
+    <nav className="rf-seg -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={lang==='en'?'Profile sections':'أقسام حسابي'}>
+      {[['pf-account',lang==='en'?'Account':'حسابي'],['pf-notif',lang==='en'?'Notifications':'الإشعارات'],['pf-look',lang==='en'?'Appearance':'المظهر واللغة'],['pf-app',lang==='en'?'Help':'المساعدة'],['pf-support',lang==='en'?'Support Rafeeq':'ادعم رفيق']].map(([id,l])=><button key={id} type="button" onClick={()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})} className="shrink-0 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">{l}</button>)}
+    </nav>
+    {showPush&&<div id="pf-account" className="rf-card scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+      <h2 className="mb-3 text-[15px] font-bold text-nile dark:text-white">{lang==='en'?'Account & community profile':'حسابك وبروفايلك'}</h2>
       {au?.email?<>
         <div className="space-y-3 rounded-2xl bg-paper p-4 dark:bg-night">
           <div className="flex items-start justify-between gap-3">
@@ -598,7 +617,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </>} 
       {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
     </div>}
-    <div className="mb-4 border-b border-slate-200 pb-4 dark:border-night-line">
+    <div id="pf-notif" className="scroll-mt-20 mb-4 space-y-3">
+      <NotificationHealth/>
+      <div className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
       <button type="button" onClick={()=>setOpenAcc(a=>a==='notif'?null:'notif')} className="flex w-full items-center justify-between rounded-2xl border border-brand/25 bg-brand/5 px-3.5 py-2.5 text-right font-extrabold text-nile dark:text-mint">
         <span>🔔 إعدادات تنبيهات الصلاة والإشعارات</span>
         <span className="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">{openAcc==='notif'?'إخفاء ▲':'تخصيص ▼'}</span>
@@ -652,8 +673,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
       </div>}
     </div>
-    <div className="mb-5 border-b border-slate-200 pb-5 dark:border-night-line">
-      <h2 className="mb-2 font-bold">{lang==='en'?'Language / اللغة':'اللغة / Language'}</h2>
+    </div>
+    <div id="pf-look" className="scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+    <div className="mb-5 border-b border-line pb-5 dark:border-night-line">
+      <h2 className="mb-2 text-[15px] font-bold text-nile dark:text-white">{lang==='en'?'Language':'اللغة'}</h2>
       <div className="flex gap-2">
         <button onClick={()=>{haptic(6);setLang('ar')}} className={'flex-1 rounded-2xl py-2.5 text-xs font-bold '+(lang==='ar'?'bg-brand text-white':'bg-paper text-slate-700 dark:bg-night dark:text-slate-200')}>العربية</button>
         <button onClick={()=>{haptic(6);setLang('en')}} className={'flex-1 rounded-2xl py-2.5 text-xs font-bold '+(lang==='en'?'bg-brand text-white':'bg-paper text-slate-700 dark:bg-night dark:text-slate-200')}>English</button>
@@ -664,7 +687,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <ChevronDown size={16} className={'transition-transform '+(openAppearance?'rotate-180':'')}/>
     </button>
     {openAppearance&&<div>
-    <div className="flex gap-2">{[['light','نهاري',Sun],['dark','ليلي',Moon]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[['light',lang==='en'?'Light':'فاتح',Sun],['dark',lang==='en'?'Dark':'غامق',Moon],['amoled',lang==='en'?'True black':'أسود كامل',Moon],['system',lang==='en'?'Auto':'زي الموبايل',Smartphone]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
     <div className="mt-4">
       <p className="mb-2 text-xs font-bold">ثيمات الألوان ({profIsPro?'مفتوحة لك':'5 ثيمات حصرية لـ Pro'}):</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -676,28 +699,12 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </div>
     </div>}
-    {showPush&&<div className="mt-5 rounded-2xl border border-line bg-paper p-3.5 dark:border-night-line dark:bg-night">
-      <h2 className="mb-1 text-sm font-extrabold text-nile dark:text-white">🔔 حالة وصلاحية الإشعارات على جهازك</h2>
-      <p className="mb-2.5 text-xs text-slate-500 dark:text-slate-400">
-        الحالة الحالية: {perm==='granted'?'مفعّلة وجاهزة ✓':perm==='denied'?'مقفولة من إعدادات الموبايل/المتصفح':perm==='unsupported'?'غير مدعومة على الجهاز أو المتصفح':'تحتاج الضغط على زر التفعيل للسماح بالإشعارات'}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={notifBusy} onClick={async()=>{
-          setNotifBusy(true);setPushSt('جاري فحص صلاحيات الإشعارات...')
-          try{
-            const r=isNative()?await requestAllNotificationPermissions():await enablePush(VAPID_KEY)
-            setPushSt(r.msg||'تعذر تحديد حالة الإشعارات.')
-            const state=await getNotificationPermissionState();setPerm(state)
-          }catch(e){setPushSt('حصلت مشكلة أثناء تفعيل الإشعارات: '+(e?.message||'حاول مرة أخرى.'))}
-          finally{setNotifBusy(false)}
-        }} className="inline-flex items-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-xs font-extrabold text-white shadow-sm disabled:opacity-60">
-          <Bell size={15}/>{notifBusy?'جاري التفعيل...':perm==='granted'?'تحديث وفحص صلاحية الإشعارات':'سماح وتفعيل الإشعارات الآن'}
-        </button>
-      </div>
-      {pushSt&&<p className="mt-2 text-xs font-bold text-brand dark:text-mint">{pushSt}</p>}
-    </div>}
-    {onOpenSupport&&<div className="mt-5 border-t border-softgray pt-4 dark:border-night-line"><button onClick={onOpenSupport} className="flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-ink dark:bg-night dark:text-softgray"><span className="flex items-center gap-2"><MessageSquare size={16} className="text-brand"/>تواصل معانا والرسائل</span><span className="text-xs text-brand">افتح {unreadSupport>0?`(${unreadSupport})`:''}</span></button></div>}
-    <h2 className="mb-1 mt-5 font-bold">شاركنا في الرحلة</h2>
+    </div>
+    <div id="pf-app" className="scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+    {onOpenSupport&&<div><button onClick={onOpenSupport} className="flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-ink dark:bg-night dark:text-softgray"><span className="flex items-center gap-2"><MessageSquare size={16} className="text-brand"/>تواصل معانا والرسائل</span><span className="text-xs text-brand">افتح {unreadSupport>0?`(${unreadSupport})`:''}</span></button></div>}
+    </div>
+    <div id="pf-support" className="scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+    <h2 className="mb-1 text-[15px] font-bold text-nile dark:text-white">شاركنا في الرحلة</h2>
     <p className="mb-3 text-sm leading-7 text-slate-500 dark:text-slate-400">رفيق اتعمل عشان يوفّر عليك وقت ومشاوير. لو فادك وحبّيت تكون جزء من استمراره، أي دعم بسيط بيفرق معانا قوي، ولو مش قادر فدعوة حلوة ونشره لصحابك كفاية جداً.</p>
     <div className="flex gap-2">
       <a className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-brand py-3 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>إنستا باي</a>
@@ -709,6 +716,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <button type="button" onClick={async()=>{setUpdMsg('جاري الفحص...');const u=await checkForAppUpdate();const rb=Number(remoteCfg.latestBuild||0);if(u){setUpdMsg(`يتوفر إصدار أحدث (${u.version})`);applyOtaOrStoreUpdate(u,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else if(rb>APP_BUILD){setUpdMsg(`يتوفر إصدار أحدث (Build ${rb})`);applyOtaOrStoreUpdate({version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.playStoreUrl||remoteCfg.apkUrl},remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else{setUpdMsg('أنت على أحدث إصدار ✓')}}} className="underline hover:text-brand">التحقق من التحديثات</button>
     </div>
     {updMsg&&<p className="mt-1 text-[11px] font-semibold text-brand">{updMsg}</p>}
+    </div>
   </div>
 }
 
@@ -1028,6 +1036,20 @@ function SuperApp({theme,setTheme}){
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
   const [appUpdate,setAppUpdate]=useState(null)
   const [updPct,setUpdPct]=useState(null)
+  const [remoteVersion,setRemoteVersion]=useState(null)
+  const [whatsNew,setWhatsNew]=useState(false)
+  // Update prompt: optional (dismissible), mandatory (blocking) or silent — set from the dashboard
+  useEffect(()=>{
+    if(!remoteVersion)return
+    const mode=decideUpdateUi({currentBuild:APP_BUILD,remote:remoteVersion,cfg:remoteCfg,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)})
+    setAppUpdate(mode==='none'?null:{...remoteVersion,apkUrl:remoteVersion.apkUrl||remoteCfg.apkUrl,mode})
+  },[remoteVersion,remoteCfg])
+  // "What's new" once after an update
+  useEffect(()=>{
+    const last=Number(ls.get('rfq_last_build')||0)
+    if(shouldShowWhatsNew({currentBuild:APP_BUILD,lastSeenBuild:last,cfg:remoteCfg}))setWhatsNew(true)
+    ls.set('rfq_last_build',String(APP_BUILD))
+  },[remoteCfg.showWhatsNew])
   const [rateOpen,setRateOpen]=useState(false)
   const [pushBanner,setPushBanner]=useState(null)
   const [pushPrompt,setPushPrompt]=useState(false)
@@ -1061,7 +1083,7 @@ function SuperApp({theme,setTheme}){
   }),[])
 
   useEffect(()=>{log(tab)},[tab])
-  useEffect(()=>{if(isNative()){autoScheduleStartupReminders().catch(()=>{});checkForAppUpdate().then(u=>u&&setAppUpdate(u))}},[])
+  useEffect(()=>{if(isNative()){autoScheduleStartupReminders().catch(()=>{});checkForAppUpdate().then(u=>u&&setRemoteVersion(u))}},[])
   useEffect(()=>{if(!ok||isNative()||!('Notification' in window)||Notification.permission!=='granted')return;enablePush(VAPID_KEY).catch(()=>{})},[ok])
   useEffect(()=>{
     const ping=async()=>{try{const u=await ensureAuth();await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
@@ -1249,7 +1271,34 @@ function SuperApp({theme,setTheme}){
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>
     </div>}
 
-    {appUpdate&&<div className="mb-4 space-y-1.5 rounded-2xl border border-brand/40 bg-mint/40 p-3 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint"><div className="flex items-center justify-between gap-2"><span>يتوفر تحديث جديد ({appUpdate.version})</span><button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="rounded-xl bg-brand px-3 py-1.5 text-white disabled:opacity-60">{updPct!==null?`جاري التحميل ${updPct}%`:'تحديث الآن'}</button></div>{updPct!==null&&<div className="h-1.5 w-full overflow-hidden rounded-full bg-white/60"><div className="h-full bg-brand transition-all" style={{width:updPct+'%'}}/></div>}</div>}
+    {appUpdate&&appUpdate.mode==='optional'&&<div className="mb-4 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0"><p className="text-[13px] font-bold text-nile dark:text-white">{lang==='en'?'Update available':'فيه تحديث جديد'} <span className="font-medium text-slate-500 rf-num" dir="ltr">v{appUpdate.version}</span></p><p className="text-xs text-slate-500 dark:text-slate-400">{lang==='en'?'Optional — install whenever you like.':'اختياري، نزّله وقت ما تحب.'}</p></div>
+        <div className="flex shrink-0 gap-1.5">
+          <button onClick={()=>{ls.set('rfq_upd_dismissed',String(appUpdate.build||0));setAppUpdate(null)}} className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-500">{lang==='en'?'Later':'بعدين'}</button>
+          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
+        </div>
+      </div>
+      {updPct!==null&&<div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full bg-brand transition-all" style={{width:updPct+'%'}}/></div>}
+    </div>}
+    {appUpdate&&appUpdate.mode==='mandatory'&&<div className="fixed inset-0 z-[70] flex items-end justify-center bg-night/60 sm:items-center" role="dialog" aria-modal="true">
+      <div className="rf-sheet-up w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+22px)] pt-6 text-center sm:rounded-[26px] dark:bg-night-2">
+        <img src="/icon.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl"/>
+        <h2 className="mt-3 text-lg font-bold text-nile dark:text-white">{lang==='en'?'Please update Rafeeq':'محتاج تحدّث رفيق'}</h2>
+        <p className="mt-1.5 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{lang==='en'?'This version is no longer supported. The update keeps your data.':'النسخة دي مبقتش مدعومة. التحديث بيحافظ على بياناتك كلها.'}</p>
+        <ul className="mt-3 space-y-1 text-start text-[13px] text-ink dark:text-slate-200">{releaseNotes(remoteCfg,appUpdate,lang).slice(0,4).map((n,i)=><li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
+        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
+      </div>
+    </div>}
+    {whatsNew&&<div className="fixed inset-0 z-[65] flex items-end justify-center bg-night/50 sm:items-center" role="dialog" aria-modal="true" onClick={()=>setWhatsNew(false)}>
+      <div className="rf-sheet-up w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-2" onClick={e=>e.stopPropagation()}>
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line dark:bg-night-line"/>
+        <p className="text-xs font-semibold text-brand rf-num" dir="ltr" style={{textAlign:'start'}}>v{APP_VERSION}</p>
+        <h2 className="mt-1 text-lg font-bold text-nile dark:text-white">{lang==='en'?"What's new":'الجديد في رفيق'}</h2>
+        <ul className="mt-3 space-y-2.5 text-[13px] leading-6 text-ink dark:text-slate-200">{(releaseNotes(remoteCfg,remoteVersion||{},lang).length?releaseNotes(remoteCfg,remoteVersion||{},lang):[lang==='en'?'Performance and stability improvements.':'تحسينات في السرعة والثبات.']).map((n,i)=><li key={i} className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
+        <button onClick={()=>setWhatsNew(false)} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{lang==='en'?'Got it':'تمام'}</button>
+      </div>
+    </div>}
     {notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
 
     {pushPrompt&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">

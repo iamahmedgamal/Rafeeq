@@ -1,14 +1,21 @@
 import { apiUrl } from '../utils/apiBase'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore'
 import { Flag, Plus, ThumbsUp, Bus } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
 import { canSubmitTransitAction, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
 import { EmptyState, StatusBadge } from './ui/StateViews'
 
-export default function CommunityTransit() {
+export default function CommunityTransit({ openSignal = 0 }) {
   const [routes, setRoutes] = useState([])
   const [showForm, setShowForm] = useState(false)
+  const formRef = useRef(null)
+  // Opened from the "suggest a route" button at the top of the transit page
+  useEffect(() => {
+    if (!openSignal) return
+    setShowForm(true)
+    setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120)
+  }, [openSignal])
   const [reportId, setReportId] = useState(null)
   const [reportReason, setReportReason] = useState(REPORT_REASONS[0].id)
   const [reportNote, setReportNote] = useState('')
@@ -140,7 +147,7 @@ export default function CommunityTransit() {
       {msg && <div className="rounded-2xl bg-mint/50 px-3.5 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</div>}
 
       {showForm && (
-        <form onSubmit={submitRoute} className="space-y-2.5 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+        <form ref={formRef} onSubmit={submitRoute} className="scroll-mt-20 space-y-2.5 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <input className={inp} placeholder="اسم الخط (مثال: ميكروباص رمسيس - التجمع)" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           <div className="grid grid-cols-2 gap-2">
             <input className={inp} placeholder="نقطة البداية" value={form.origin} onChange={e => setForm({ ...form, origin: e.target.value })} />

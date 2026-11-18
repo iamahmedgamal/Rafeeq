@@ -100,4 +100,15 @@ test('an unverified token with the owner email gets no staff access', async () =
 test('rateLimits are locked to clients', async () => {
   await assertFails(getDoc(doc(anon, 'rateLimits', 'promo_anon1')))
 })
+test('users: sign-in method must match the real token (an anonymous session cannot claim Google)', async () => {
+  await assertFails(setDoc(doc(anon, 'users', 'anon1'), { email: '', name: '', provider: 'google.com' }, { merge: true }))
+  await assertSucceeds(setDoc(doc(anon, 'users', 'anon1'), { email: '', name: '', provider: 'anonymous' }, { merge: true }))
+  await assertSucceeds(setDoc(doc(g1, 'users', 'g1'), { email: 'g1@gmail.com', name: 'G', provider: 'google.com' }, { merge: true }))
+})
+test('assistant conversations and the referral ledger are never client-writable', async () => {
+  await assertFails(getDoc(doc(g1, 'aiConversations', 'g1_c1')))
+  await assertFails(setDoc(doc(g1, 'aiConversations', 'g1_c1'), { uid: 'g1' }))
+  await assertFails(setDoc(doc(g1, 'referrals', 'g1'), { inviterUid: 'x', inviteeUid: 'g1' }))
+  await assertFails(setDoc(doc(g1, 'accountDeletions', 'x'), { ts: 1 }))
+})
 test.after(async () => { await env.cleanup() })

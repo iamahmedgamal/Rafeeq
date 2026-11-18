@@ -214,9 +214,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 /* V12.4 UI polish: smooth screen transitions & tap micro-interactions */
+/* The end state must be transform:none — a leftover transform turns the page wrapper into the
+   containing block for every position:fixed popup inside it, so modals opened lower down the page
+   appeared at the top of the page (the community profile bug). */
 @keyframes rf-page-enter {
   from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 .rf-page-enter {
   animation: rf-page-enter .22s cubic-bezier(.22,1,.36,1) both;
@@ -474,3 +477,15 @@ button, a {
   word-break: break-word;
   line-height: 1.4;
 }
+
+/* Assistant typing indicator */
+.rf-typing { display: inline-flex; gap: 4px; align-items: center; height: 10px; }
+.rf-typing i { width: 6px; height: 6px; border-radius: 999px; background: rgb(var(--c-brand)); opacity: .35; animation: rf-typing 1.1s infinite ease-in-out; }
+.rf-typing i:nth-child(2) { animation-delay: .15s; } .rf-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes rf-typing { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* AMOLED true black: big surfaces are #000 so OLED pixels switch off; cards keep a hairline for depth */
+html.amoled { --c-night: 0 0 0; --c-night-2: 10 10 10; --c-night-line: 38 38 38; --rf-bg: #000; --rf-surface: #0a0a0a; --rf-border: #262626; }
+html.amoled body { background: #000 !important; }
+html.amoled .rf-appbar { background: rgb(0 0 0 / .92); }
+html.amoled .rf-today { background-color: #0a0a0a; outline: 1px solid #262626; background-image: radial-gradient(circle at 100% 0%, rgb(var(--c-brand) / .35), transparent 55%); }

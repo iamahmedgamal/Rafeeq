@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Sparkles, X, Send, RotateCcw } from 'lucide-react'
+import { Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { BUILTIN, EMERGENCY } from '../data/services'
@@ -89,201 +89,178 @@ export function localSmartAnswer(q) {
   return 'تقدر تسألني عن أي مصلحة حكومية (بطاقة، جواز سفر، فيش، شهر عقاري، رخصة)، أو أي محطة مترو وقطار وسوبر جيت، أو مصروفات المدارس وصحة الأسرة!'
 }
 
-const WELCOME_AR = 'أهلاً بيك في مساعد رفيق! اسألني عن أي مصلحة حكومية، مشوار مترو أو ميكروباص، أو نصيحة للأسرة والأطفال.'
-const WELCOME_EN = 'Welcome to Rafeeq Assistant! Ask me about government services, metro/transit routes, or family care.'
+const WELCOME_AR = 'أهلاً! أنا رفيق. اسألني عن أي مصلحة حكومية، مشوار مترو أو مواصلات، أو حاجة تخص الأسرة والأطفال.'
+const WELCOME_EN = "Hi, I'm Rafeeq. Ask me about government services, metro and transit routes, or family care."
+export const CLIENT_TIMEOUT_MS = 25000
+const STORE_KEY = 'rfq_ai_chats_v1'
+const MAX_LOCAL_CHATS = 15
+
+const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+const loadChats = () => { try { const v = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); return Array.isArray(v) ? v : [] } catch { return [] } }
+const saveChats = list => { try { localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, MAX_LOCAL_CHATS))) } catch {} }
+
+// Turns the last turns into the compact history the server expects (no welcome text, no errors).
+export function historyForServer(messages) {
+  return messages.filter(m => (m.role === 'user' || (m.role === 'assistant' && m.mode === 'ai')) && m.text).slice(-12).map(m => ({ role: m.role, text: m.text }))
+}
+
+function Avatar({ size = 28 }) {
+  return <img src="/icon.svg" alt="" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-white dark:ring-night-2" style={{ width: size, height: size }} />
+}
 
 export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' }) {
   const isEn = lang === 'en'
+  const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR, welcome: true }
   const [open, setOpen] = useState(false)
+  const [view, setView] = useState('chat')
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
   const [meta, setMeta] = useState(null)
-  const [messages, setMessages] = useState([{ role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR }])
+  const [chats, setChats] = useState(loadChats)
+  const [chatId, setChatId] = useState(() => newId())
+  const [messages, setMessages] = useState([welcome])
+  const [copied, setCopied] = useState(-1)
   const listRef = useRef(null)
+  const inputRef = useRef(null)
+  const abortRef = useRef(null)
 
+  useEffect(() => { if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight }, [open, messages, busy, view])
+  // While the chat is open the page behind it must not scroll (the bug where swiping in the chat moved the app).
   useEffect(() => {
-    if (open && listRef.current) {
-      listRef.current.scrollTop = listRef.current.scrollHeight
-    }
-  }, [open, messages, busy])
+    if (!open) return
+    const html = document.documentElement, body = document.body
+    const prev = [html.style.overflow, body.style.overflow, body.style.overscrollBehavior]
+    html.style.overflow = 'hidden'; body.style.overflow = 'hidden'; body.style.overscrollBehavior = 'none'
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => { [html.style.overflow, body.style.overflow, body.style.overscrollBehavior] = prev; window.removeEventListener('keydown', onKey) }
+  }, [open])
+  useEffect(() => () => abortRef.current?.abort(), [])
 
   if (remoteCfg?.aiEnabled === false || tab === 'vault' || tab === 'worship') return null
 
-  const ask = async (textOverride) => {
+  const persist = (id, msgs) => {
+    const real = msgs.filter(m => !m.welcome)
+    if (!real.length) return
+    setChats(prev => {
+      const title = (real.find(m => m.role === 'user')?.text || '').slice(0, 60)
+      const next = [{ id, title, updatedAt: Date.now(), messages: real.slice(-40) }, ...prev.filter(c => c.id !== id)]
+      saveChats(next); return next
+    })
+  }
+
+  const ask = async (textOverride, { retry = false } = {}) => {
     const query = (textOverride ?? q).trim()
     if (!query || busy) return
     setQ('')
-    setMessages(prev => [...prev, { role: 'user', text: query }])
+    const base = retry ? messages.filter(m => !m.error) : [...messages, { role: 'user', text: query }]
+    setMessages(base)
     setBusy(true)
+    const ctrl = new AbortController(); abortRef.current = ctrl
+    const timer = setTimeout(() => ctrl.abort(), CLIENT_TIMEOUT_MS)
+    let next
     try {
       const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
+      const local = localSmartAnswer(query)
       const r = await fetch(apiUrl('/api/ai'), {
-        method: 'POST',
+        method: 'POST', signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-        body: JSON.stringify({ action: 'ask', question: query, context: (c => (c && !c.startsWith('تقدر تسألني') ? c : ''))(localSmartAnswer(query)) })
+        body: JSON.stringify({ action: 'ask', question: query, conversationId: chatId, history: historyForServer(base.slice(0, -1)), context: local && !local.startsWith('تقدر تسألني') ? local : '' })
       })
       const j = await r.json().catch(() => ({}))
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
-      const isAi = !!j?.answer
-      const why = j?.reason === 'daily_limit' ? 'وصلت للحد اليومي للأسئلة الذكية' : j?.reason === 'no_key' ? 'الذكاء الاصطناعي غير مفعّل على السيرفر بعد (مفتاح Gemini غير مضبوط)' : j?.reason ? 'تعذر الاتصال بالذكاء الاصطناعي الآن (' + j.reason + ')' : ''
-      const reply = j?.answer || localSmartAnswer(query) + (why ? '\n\n⚠️ ' + why + '، وده رد من بيانات التطبيق المحلية.' : '')
-      setMessages(prev => [...prev, { role: 'assistant', text: reply, mode: isAi ? 'ai' : 'local' }])
-    } catch {
-      setMessages(prev => [...prev, { role: 'assistant', text: localSmartAnswer(query), mode: 'local' }])
+      if (j?.answer) next = [...base, { role: 'assistant', text: j.answer, mode: 'ai' }]
+      else {
+        const why = j?.reason === 'daily_limit' ? (isEn ? 'Daily limit reached.' : 'وصلت للحد اليومي للأسئلة الذكية.') : j?.reason === 'no_key' ? (isEn ? 'Smart answers are not enabled yet.' : 'الإجابات الذكية مش مفعّلة لسه.') : j?.error || (isEn ? 'Smart answers are unavailable right now.' : 'الإجابات الذكية مش متاحة دلوقتي.')
+        next = [...base, { role: 'assistant', text: local, mode: 'local', note: why + (isEn ? ' This answer is from Rafeeq’s own data.' : ' الرد ده من بيانات رفيق نفسها.') }]
+      }
+    } catch (e) {
+      const timedOut = e?.name === 'AbortError'
+      next = [...base, { role: 'assistant', error: true, retryText: query, text: timedOut ? (isEn ? 'The answer took too long.' : 'الرد اتأخر أكتر من اللازم.') : (isEn ? 'Could not reach the server. Check your connection.' : 'مقدرتش أوصل للسيرفر. اتأكد من النت.') }]
     } finally {
+      clearTimeout(timer); abortRef.current = null
       setBusy(false)
     }
+    setMessages(next)
+    persist(chatId, next)
   }
 
-  const resetChat = () => {
-    setMessages([{ role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR }])
+  const startNew = () => { abortRef.current?.abort(); setChatId(newId()); setMessages([welcome]); setView('chat'); setTimeout(() => inputRef.current?.focus(), 50) }
+  const openChat = c => { setChatId(c.id); setMessages([welcome, ...c.messages]); setView('chat') }
+  const clearHistory = async () => {
+    if (!confirm(isEn ? 'Delete all saved conversations?' : 'تمسح كل المحادثات المحفوظة؟')) return
+    saveChats([]); setChats([]); startNew()
+    try {
+      const tok = auth.currentUser && !auth.currentUser.isAnonymous ? await auth.currentUser.getIdToken() : ''
+      if (tok) await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
+    } catch {}
   }
+  const copy = async (text, i) => { try { await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500) } catch {} }
 
-  const chips = isEn
-    ? ['Lost National ID steps?', 'Nearest metro to Ramses', 'Emergency numbers']
-    : ['بطاقتي ضاعت أعمل إيه؟', 'أقرب مترو لرمسيس', 'أرقام الطوارئ']
+  const chips = isEn ? ['Lost National ID steps?', 'Nearest metro to Ramses', 'Emergency numbers'] : ['بطاقتي ضاعت أعمل إيه؟', 'أقرب مترو لرمسيس', 'أرقام الطوارئ']
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(v => !v)}
-        aria-label={isEn ? 'Ask Rafeeq AI' : 'اسأل رفيق الذكي'}
-        className="fixed bottom-20 left-4 z-40 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-200 opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" />
-        </span>
-        <Sparkles size={15} />
-        <span>{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
+      <button type="button" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}
+        className="rf-ai-fab fixed bottom-[calc(env(safe-area-inset-bottom,0px)+78px)] z-40 inline-flex items-center gap-2 rounded-full bg-nile py-1.5 pe-4 ps-1.5 text-[13px] font-bold text-white shadow-lg transition-transform active:scale-95 dark:bg-brand" style={{ insetInlineEnd: 16 }}>
+        <Avatar size={30} /><span>{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
       </button>
 
       {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-navy/45 p-0 backdrop-blur-[2px] sm:items-end sm:justify-start sm:bg-transparent sm:p-5 sm:backdrop-blur-none sm:pointer-events-none"
-          onClick={() => setOpen(false)}
-        >
-          <div
-            dir={isEn ? 'ltr' : 'rtl'}
-            onClick={e => e.stopPropagation()}
-            className="pointer-events-auto flex h-[80vh] max-h-[580px] w-full flex-col overflow-hidden rounded-t-3xl border border-softgray bg-white shadow-2xl dark:border-night-line dark:bg-night-2 sm:h-[540px] sm:w-[390px] sm:rounded-3xl"
-          >
-            {/* Messenger-style Top Header */}
-            <div className="flex shrink-0 items-center justify-between gap-2 bg-gradient-to-l from-nile to-brand px-4 py-3 text-white">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15">
-                  <Sparkles size={18} className="text-mint" />
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-nile bg-emerald-400" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-extrabold leading-tight">
-                    {isEn ? 'Rafeeq Smart Assistant' : 'مساعد رفيق الذكي'}
-                  </h3>
-                  <p className="text-[10px] font-semibold text-white/80">
-                    {meta
-                      ? (isEn ? `${meta.remaining}/${meta.limit} left today` : `متبقي ${meta.remaining}/${meta.limit} اليوم`)
-                      : (isEn ? 'Online · Instant guide' : 'متصل الآن · رد فوري')}
-                  </p>
-                </div>
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-night/50 sm:items-center sm:p-6" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={isEn ? 'Rafeeq assistant' : 'مساعد رفيق'}>
+          <div dir={isEn ? 'ltr' : 'rtl'} onClick={e => e.stopPropagation()}
+            className="rf-sheet-up flex h-[calc(100dvh-24px)] max-h-[720px] w-full flex-col overflow-hidden rounded-t-[26px] bg-white sm:h-[640px] sm:max-w-[420px] sm:rounded-[26px] dark:bg-night-2">
+            <header className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-3 dark:border-night-line">
+              <div className="relative"><Avatar size={38} /><span className="absolute bottom-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 dark:border-night-2" style={{ insetInlineEnd: 0 }} /></div>
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-[15px] font-bold text-nile dark:text-white">{isEn ? 'Rafeeq' : 'رفيق'}</h3>
+                <p className="truncate text-xs text-slate-500 dark:text-slate-400">{busy ? (isEn ? 'Typing…' : 'بيكتب…') : meta ? (isEn ? `${meta.remaining} of ${meta.limit} smart answers left today` : `فاضل ${meta.remaining} من ${meta.limit} إجابة ذكية النهارده`) : (isEn ? 'Smart assistant' : 'المساعد الذكي')}</p>
               </div>
-              <div className="flex shrink-0 items-center gap-1">
-                <button
-                  type="button"
-                  onClick={resetChat}
-                  title={isEn ? 'New chat' : 'محادثة جديدة'}
-                  className="rounded-full p-1.5 text-white/80 transition hover:bg-white/15 hover:text-white"
-                >
-                  <RotateCcw size={15} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  title={isEn ? 'Close' : 'إغلاق'}
-                  className="rounded-full p-1.5 text-white/80 transition hover:bg-white/15 hover:text-white"
-                >
-                  <X size={17} />
-                </button>
-              </div>
-            </div>
+              <button type="button" onClick={() => setView(v => (v === 'history' ? 'chat' : 'history'))} className="rf-icon-btn" aria-label={isEn ? 'Conversations' : 'المحادثات'}><History size={18} /></button>
+              <button type="button" onClick={startNew} className="rf-icon-btn" aria-label={isEn ? 'New chat' : 'محادثة جديدة'}><Plus size={19} /></button>
+              <button type="button" onClick={() => setOpen(false)} className="rf-icon-btn" aria-label={isEn ? 'Close' : 'إغلاق'}><X size={19} /></button>
+            </header>
 
-            {/* Scrollable Messages Area */}
-            <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-paper p-3.5 dark:bg-night">
-              {messages.map((m, idx) => (
-                <div key={idx} className={`flex items-end gap-2 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  {m.role === 'assistant' && (
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
-                      <Sparkles size={12} />
+            {view === 'history' ? (
+              <div className="flex-1 overflow-y-auto overscroll-contain">
+                <div className="flex items-center justify-between px-4 pb-1 pt-4"><p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'Your conversations' : 'محادثاتك'}</p>{chats.length > 0 && <button onClick={clearHistory} className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><Trash2 size={13} />{isEn ? 'Delete all' : 'مسح الكل'}</button>}</div>
+                {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : 'محادثة')}</p><p className="mt-0.5 text-xs text-slate-500">{new Date(c.updatedAt).toLocaleString(isEn ? 'en-GB' : 'ar-EG', { dateStyle: 'medium', timeStyle: 'short' })} · {c.messages.length} {isEn ? 'messages' : 'رسالة'}</p></button></li>)}</ul>
+                  : <p className="px-4 py-10 text-center text-[13px] text-slate-500">{isEn ? 'No saved conversations yet.' : 'لسه مفيش محادثات محفوظة.'}</p>}
+                <p className="px-4 pb-5 pt-2 text-[11px] leading-5 text-slate-400">{isEn ? 'Conversations are kept on this device. If you are signed in with Google they are also saved to your account so you can continue later; you can delete them anytime.' : 'المحادثات بتتحفظ على جهازك. لو داخل بحساب جوجل بتتحفظ كمان في حسابك عشان تكمّل بعدين، وتقدر تمسحها في أي وقت.'}</p>
+              </div>
+            ) : (
+              <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper px-3.5 py-4 dark:bg-night" style={{ WebkitOverflowScrolling: 'touch' }}>
+                {messages.map((m, idx) => m.role === 'user' ? (
+                  <div key={idx} className="flex justify-end"><div className="max-w-[82%] whitespace-pre-line rounded-[20px] rounded-ee-md bg-brand px-3.5 py-2.5 text-[14px] leading-6 text-white">{m.text}</div></div>
+                ) : (
+                  <div key={idx} className="flex items-end gap-2">
+                    <Avatar size={28} />
+                    <div className="max-w-[82%]">
+                      <div className={'whitespace-pre-line rounded-[20px] rounded-es-md px-3.5 py-2.5 text-[14px] leading-6 ' + (m.error ? 'border border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200' : 'bg-white text-ink dark:bg-night-2 dark:text-slate-100')}>
+                        {m.text}
+                        {m.note && <span className="mt-1.5 block border-t border-line pt-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{m.note}</span>}
+                      </div>
+                      {!m.welcome && <div className="mt-1 flex items-center gap-3 px-1 text-[11px] text-slate-400">
+                        {m.error ? <button onClick={() => ask(m.retryText, { retry: true })} className="inline-flex items-center gap-1 font-semibold text-brand"><RotateCw size={12} />{isEn ? 'Try again' : 'حاول تاني'}</button>
+                          : <button onClick={() => copy(m.text, idx)} className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white">{copied === idx ? <Check size={12} /> : <Copy size={12} />}{copied === idx ? (isEn ? 'Copied' : 'اتنسخ') : (isEn ? 'Copy' : 'نسخ')}</button>}
+                        {m.mode === 'ai' && <span className="inline-flex items-center gap-1"><Sparkles size={11} />{isEn ? 'Smart answer' : 'إجابة ذكية'}</span>}
+                      </div>}
                     </div>
-                  )}
-                  <div
-                    className={`max-w-[82%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-6 shadow-sm ${
-                      m.role === 'user'
-                        ? 'rounded-br-sm bg-brand font-semibold text-white'
-                        : 'rounded-bl-sm border border-softgray bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100'
-                    }`}
-                  >
-                    {m.text}{m.role==='assistant'&&m.mode&&<span className="mt-1 block text-[9px] font-bold opacity-60">{m.mode==='ai'?'✨ Gemini AI':'⚡ رد محلي سريع'}</span>}
                   </div>
-                </div>
-              ))}
+                ))}
+                {busy && <div className="flex items-end gap-2"><Avatar size={28} /><div className="rounded-[20px] rounded-es-md bg-white px-4 py-3 dark:bg-night-2" aria-label={isEn ? 'Typing' : 'بيكتب'}><span className="rf-typing"><i /><i /><i /></span></div></div>}
+                {messages.length <= 1 && !busy && <div className="flex flex-wrap gap-2 pt-1">{chips.map(chip => <button key={chip} type="button" onClick={() => ask(chip)} className="rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-semibold text-nile hover:border-brand/40 dark:border-night-line dark:bg-night-2 dark:text-slate-100">{chip}</button>)}</div>}
+              </div>
+            )}
 
-              {busy && (
-                <div className="flex items-end gap-2 justify-start">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
-                    <Sparkles size={12} />
-                  </div>
-                  <div className="rounded-2xl rounded-bl-sm border border-softgray bg-white px-4 py-2.5 text-xs font-bold text-slate-400 shadow-sm dark:border-night-line dark:bg-night-2">
-                    <span className="animate-pulse">•••</span>
-                  </div>
-                </div>
-              )}
-
-              {messages.length <= 1 && !busy && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {chips.map(chip => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={() => ask(chip)}
-                      className="rounded-full border border-brand/25 bg-white px-3 py-1.5 text-[11px] font-bold text-brand shadow-sm transition hover:bg-brand/5 dark:border-night-line dark:bg-night-2 dark:text-mint"
-                    >
-                      {chip}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Bottom Composer Bar */}
-            <div className="shrink-0 border-t border-softgray bg-white px-3 py-2.5 dark:border-night-line dark:bg-night-2">
-              <form
-                onSubmit={e => {
-                  e.preventDefault()
-                  ask()
-                }}
-                className="flex items-center gap-2"
-              >
-                <input
-                  value={q}
-                  onChange={e => setQ(e.target.value)}
-                  placeholder={isEn ? 'Write a message...' : 'اكتب سؤالك هنا...'}
-                  className="min-w-0 flex-1 rounded-full border border-softgray bg-paper px-4 py-2 text-xs text-nile outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white"
-                />
-                <button
-                  type="submit"
-                  disabled={busy || !q.trim()}
-                  aria-label={isEn ? 'Send' : 'إرسال'}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-sm transition hover:opacity-95 disabled:opacity-45"
-                >
-                  <Send size={15} />
-                </button>
+            <div className="shrink-0 border-t border-line bg-white px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 dark:border-night-line dark:bg-night-2">
+              <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
+                <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
+                  placeholder={isEn ? 'Message Rafeeq' : 'اكتب سؤالك'} maxLength={400}
+                  className="max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-[21px] border border-line bg-paper px-4 py-2.5 text-[14px] leading-6 text-ink outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
+                <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : 'إرسال'} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:opacity-40"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
               </form>
-              <p className="mt-1.5 text-center text-[10px] text-slate-400">
-                {isEn
-                  ? 'Powered by Google Gemini · Avoid sharing personal IDs.'
-                  : 'يُعالج عبر Google Gemini · لا تكتب الرقم القومي أو بيانات شخصية.'}
-              </p>
+              <p className="mt-1.5 text-center text-[11px] text-slate-400">{isEn ? "Don't share ID numbers or private data." : 'متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
             </div>
           </div>
         </div>

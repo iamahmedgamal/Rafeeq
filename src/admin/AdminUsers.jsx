@@ -1,0 +1,77 @@
+import { useMemo, useState } from 'react'
+import { Download, Search } from 'lucide-react'
+import { Badge, Button, Card, DataTable, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
+import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate } from './analytics'
+
+const rel = v => {
+  const d = toDate(v); if (!d) return '—'
+  const h = (Date.now() - d.getTime()) / 36e5
+  if (h < 1) return 'من دقايق'
+  if (h < 24) return `من ${Math.round(h)} ساعة`
+  const dd = Math.round(h / 24)
+  return dd < 60 ? `من ${dd} يوم` : d.toISOString().slice(0, 10)
+}
+
+export default function AdminUsers({ d, openUser360, exportCsv }) {
+  const [q, setQ] = useState('')
+  const [prov, setProv] = useState('all')
+  const [seg, setSeg] = useState('all')
+  const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
+  const rows = useMemo(() => (d.users || []).map(u => {
+    const cp = profiles.get(u.uid) || {}
+    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', isPro: !!cp.isPro, points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
+  }), [d.users, profiles])
+
+  const needle = q.trim().toLowerCase()
+  const filtered = rows.filter(r => {
+    if (prov !== 'all' && r.provider !== prov) return false
+    if (seg === 'active' && Date.now() - r.lastAt > 30 * DAY) return false
+    if (seg === 'dormant' && Date.now() - r.lastAt <= 30 * DAY) return false
+    if (seg === 'pro' && !r.isPro) return false
+    if (!needle) return true
+    return [r.displayName, r.username, r.email, r.uid, r.device].some(x => String(x || '').toLowerCase().includes(needle))
+  })
+  const act = activeUsers(d.users || [])
+  const google = rows.filter(r => r.provider === 'google.com').length
+
+  const columns = [
+    { key: 'displayName', label: 'المستخدم', render: r => (
+      <div className="min-w-0">
+        <p className="truncate font-semibold">{r.displayName || (r.provider === 'anonymous' ? 'زائر' : 'بدون اسم')}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</p>
+        <p className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
+      </div>) },
+    { key: 'provider', label: 'التسجيل', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
+    { key: 'platform', label: 'المنصة', render: r => <span className="text-xs">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
+    { key: 'isPro', label: 'الباقة', sort: r => (r.isPro ? 1 : 0), render: r => (r.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-xs text-slate-400">مجاني</span>) },
+    { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(r.points)}</span> },
+    { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-xs text-slate-500">{rel(r.firstSeen)}</span> },
+    { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-xs">{rel(r.lastSeen || r.firstSeen)}</span> }
+  ]
+
+  return (
+    <div>
+      <PageHeader title="المستخدمون" subtitle="كل حساب فتح التطبيق، مع طريقة التسجيل والنشاط. اضغط على أي صف لعرض ملفه الكامل."
+        actions={<Button onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0, 10)}.csv`, ['UID', 'الاسم', 'اليوزر', 'البريد', 'التسجيل', 'المنصة', 'الإصدار', 'Pro', 'النقاط', 'أول دخول', 'آخر ظهور'], filtered.map(r => [r.uid, r.displayName, r.username, r.email, r.provider, r.platform, r.appVersion, r.isPro ? 'نعم' : 'لا', r.points, toDate(r.firstSeen)?.toISOString() || '', toDate(r.lastSeen)?.toISOString() || '']))}><Download size={14} />تصدير CSV</Button>} />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal || rows.length)} إجمالي`} />
+        <Stat label="سجّلوا بجوجل" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
+        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)}`} />
+        <Stat label="Pro" value={fmtNum(rows.filter(r => r.isPro).length)} />
+      </div>
+      <Card className="mt-4" pad={false}>
+        <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
+          <div className="relative min-w-[220px] flex-1">
+            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو الإيميل أو @username أو UID" className={inputCls + ' ps-9'} />
+          </div>
+          <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
+            <option value="all">كل طرق التسجيل</option>
+            {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'unknown').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          </select>
+          <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
+        </div>
+        <DataTable columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} initialSort={{ key: 'lastAt', dir: 'desc' }} />
+      </Card>
+    </div>
+  )
+}

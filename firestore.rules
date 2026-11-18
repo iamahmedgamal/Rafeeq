@@ -40,6 +40,14 @@ service cloud.firestore {
       allow read: if (authed() && resource.data.uid == request.auth.uid) || can('community') || can('settings');
       allow write: if false;
     }
+    // Assistant conversations and account-deletion counters: server only (owner and audited staff go through /api)
+    match /aiConversations/{cid} { allow read, write: if false; }
+    match /accountDeletions/{id} { allow read: if can('analytics') || can('settings'); allow write: if false; }
+    // Referral ledger: who invited whom — written by /api/community only
+    match /referrals/{inviteeUid} {
+      allow read: if (authed() && (resource.data.inviterUid == request.auth.uid || inviteeUid == request.auth.uid)) || can('analytics') || can('settings');
+      allow write: if false;
+    }
     match /aiUsageLogs/{lid} {
       allow read: if can('ai') || can('settings');
       allow write: if false;
@@ -85,7 +93,9 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow create, update: if authed() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['email','name','device','platform','appVersion','appBuild','lastIp','firstSeen','lastSeen','push','standalone'])
+        && request.resource.data.keys().hasOnly(['email','name','provider','device','platform','appVersion','appBuild','lastIp','firstSeen','lastSeen','push','standalone'])
+        && request.resource.data.get('provider', 'anonymous') in ['anonymous','google.com','password','phone','apple.com','facebook.com']
+        && (request.resource.data.get('provider', 'anonymous') == 'anonymous' || request.resource.data.get('provider', '') == request.auth.token.get('firebase', {}).get('sign_in_provider', ''))
         // the stored email must be the caller's own verified sign-in email (or empty for anonymous sessions)
         && request.resource.data.get('email', '') in ['', myEmail()]
         && str(request.resource.data.get('name', ''), 80)

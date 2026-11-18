@@ -8,3 +8,6 @@ dist
 *.keystore
 *.jks
 .DS_Store
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

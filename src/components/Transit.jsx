@@ -43,6 +43,7 @@ function ticketTier(count){
 
 export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [sub,setSub]=useState('metro')
+  const [suggestSignal,setSuggestSignal]=useState(0)
   const [fromSt,setFromSt]=useState('عدلي منصور')
   const [toSt,setToSt]=useState('السادات')
   const [incLine4,setIncLine4]=useState(false)
@@ -174,6 +175,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 : METRO_STATIONS.filter(s=>incLine4||remoteCfg?.metroLine4Enabled||!s.lines?.every(l=>l==='line4'))
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة ليا'}</button>
+        <button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
       </div>
     </div>
@@ -500,7 +502,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             </div>)}
           </div>
         </div>
-        <CommunityTransit/>
+        <CommunityTransit openSignal={suggestSignal}/>
       </div>
     })()}
     {sub==='buses'&&<div className="space-y-3">
