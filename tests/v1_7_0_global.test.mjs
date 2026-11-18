@@ -1,0 +1,97 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { APP_THEMES, AVATARS, getAvatarById } from '../src/utils/communityProfile.js'
+import { buildEveryAyahUrls, EVERYAYAH_FOLDERS, RECITERS, TAFSIR_EDITIONS } from '../src/data/worship.js'
+import { cropMushafSvg, isValidMushafSvg, mushafCacheKeyUrl, mushafPngUrl } from '../src/utils/mushafCache.js'
+import { LRT_AND_MONORAIL, METRO_SUBSCRIPTIONS, solveBrtRoute, solveLrtOrMonorailRoute, TRAIN_CLASSES, TRAIN_STATIONS, TRAINS } from '../src/data/transit.js'
+import { FAMILY_VACCINES, MED_PRESETS, PARENTING_QA } from '../src/data/family.js'
+import { CURATED_TRAIN_EXTRACTS, CURATED_TRANSIT_EXTRACTS, extractStructuredWebItems, VERIFIED_SOURCES } from '../api/radar.js'
+import { APP_TONES, LEGACY_NOTIFICATION_CHANNELS, PRAYER_VOICES } from '../src/utils/notificationPrefs.js'
+
+test('V1.7.0 Global Release: version 1.7.0 / build 174 & restored GitHub Actions workflow', () => {
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+  const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
+  assert.equal(pkg.version, '1.7.0')
+  assert.equal(ver.version, '1.7.0')
+  assert.equal(ver.build, 174)
+  assert.ok(fs.existsSync('.github/workflows/android-apk.yml'))
+  assert.ok(fs.existsSync('.eslintrc.json'))
+  assert.ok(fs.existsSync('.gitignore'))
+  assert.ok(fs.existsSync('.env.example'))
+})
+
+test('V1.7.0 Mushaf fixes: non-clipping viewBox padding, PNG/SVG MIME separation, EveryAyah verse URLs, and Tafsir editions', () => {
+  const sampleSvg = '<svg viewBox="0 0 1000 1500"><path d="M0 0"/></svg>'
+  const cropped = cropMushafSvg(sampleSvg)
+  assert.ok(cropped.includes('viewBox="-18.0 -22.5 1036.0 1545.0"'))
+  assert.ok(cropped.includes('preserveAspectRatio="xMidYMid meet"'))
+  assert.equal(isValidMushafSvg('invalid binary png string'), false)
+  assert.ok(mushafCacheKeyUrl(2).includes('002.svg?v=170'))
+  assert.equal(mushafPngUrl(1), 'https://cdn.islamic.network/quran/images/high-resolution/page001.png')
+
+  assert.equal(RECITERS.length, 8)
+  assert.equal(Object.keys(EVERYAYAH_FOLDERS).length, 8)
+  const urls = buildEveryAyahUrls('ar.husary', 2, 255)
+  assert.equal(urls[0], 'https://everyayah.com/data/Husary_128kbps/002255.mp3')
+  assert.equal(urls[1], 'https://mirrors.quranicaudio.com/everyayah/Husary_128kbps/002255.mp3')
+  assert.ok(TAFSIR_EDITIONS.some(e => e.id === 'ar.muyassar'))
+  assert.ok(TAFSIR_EDITIONS.some(e => e.id === 'ar.jalalayn'))
+
+  const worshipJsx = fs.readFileSync('src/components/Worship.jsx', 'utf8')
+  assert.ok(worshipJsx.includes('playSpecificAyah'))
+  assert.ok(worshipJsx.includes('tafsirOpen'))
+  assert.ok(worshipJsx.includes('readerMode'))
+})
+
+test('V1.7.0 Transit enrichment from Eslek: 13 LRT stations, 24 East Monorail, 13 West Monorail, BRT & LRT calculators, 22 Train stations', () => {
+  const lrt = LRT_AND_MONORAIL.find(x => x.id === 'lrt')
+  const monoEast = LRT_AND_MONORAIL.find(x => x.id === 'monorail_east')
+  const monoWest = LRT_AND_MONORAIL.find(x => x.id === 'monorail_west')
+  assert.equal(lrt.stations.length, 13)
+  assert.ok(monoEast.stations.length >= 22)
+  assert.equal(monoWest.stations.length, 13)
+
+  const brtRes = solveBrtRoute('الإسكندرية الزراعي', 'عدلي منصور (تبادلية مترو 3 وLRT)')
+  assert.ok(brtRes && brtRes.count === 12 && brtRes.fare === 15)
+
+  const lrtRes = solveLrtOrMonorailRoute('lrt', 'عدلي منصور', 'مدينة الفنون والثقافة')
+  assert.ok(lrtRes && lrtRes.count === 10 && lrtRes.fare === 30)
+
+  assert.ok(METRO_SUBSCRIPTIONS.length >= 7)
+  assert.ok(TRAIN_STATIONS.length >= 20)
+  assert.ok(TRAIN_CLASSES.length >= 6)
+  assert.ok(TRAINS.length >= 35)
+})
+
+test('V1.7.0 Family & Child Health enrichment from Jojo: Fever & Medicine timeline, MED_PRESETS, Ongoing supplement mode, Lab photo & Vaccine meta', () => {
+  assert.ok(MED_PRESETS.length >= 5)
+  assert.ok(PARENTING_QA.length >= 30)
+  assert.equal(FAMILY_VACCINES.length, 7)
+
+  const famJsx = fs.readFileSync('src/components/Family.jsx', 'utf8')
+  assert.ok(famJsx.includes('unifiedTimeline'))
+  assert.ok(famJsx.includes('medOngoing'))
+  assert.ok(famJsx.includes('medDoctor'))
+  assert.ok(famJsx.includes('updateVacMeta'))
+  assert.ok(famJsx.includes('handleLabPhotoPick'))
+})
+
+test('V1.7.0 Dashboard Web Data Extraction Studio & Brand Identity v2.0', () => {
+  assert.ok(VERIFIED_SOURCES.some(s => s.domain === 'nat.gov.eg'))
+  assert.ok(VERIFIED_SOURCES.some(s => s.domain === 'enr.gov.eg'))
+  assert.ok(CURATED_TRANSIT_EXTRACTS.length >= 4)
+  assert.ok(CURATED_TRAIN_EXTRACTS.length >= 4)
+
+  const extracted = extractStructuredWebItems('<html><title>مترو القاهرة</title><body><p>تشغيل محطات جديدة بالخط الثالث لمترو الأنفاق لخدمة الركاب يومياً</p></body></html>', 'transit', 'https://www.nat.gov.eg/news')
+  assert.equal(extracted.length, 1)
+  assert.equal(extracted[0].isVerifiedSource, true)
+
+  assert.equal(APP_THEMES.length, 12)
+  assert.equal( getAvatarById('av_25').shape, 'nile_felucca')
+  assert.equal( getAvatarById('av_26').shape, 'islamic_lantern')
+  assert.equal( getAvatarById('av_29').shape, 'doctor_care')
+  assert.equal(PRAYER_VOICES.Fajr.channelId, 'rafeeq_prayer_voice_fajr_v6')
+  assert.equal(APP_TONES[0].channelId, 'rafeeq_family_tone_1_v7')
+  assert.ok(LEGACY_NOTIFICATION_CHANNELS.includes('rafeeq_prayer_voice_fajr_v4'))
+})

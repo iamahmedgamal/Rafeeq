@@ -140,6 +140,58 @@ function ShapeGlyph({ shape, fg, accent }) {
           <ellipse cx="20" cy="24" rx="2" ry="1.3" fill={fg} />
         </g>
       )
+    case 'nile_felucca':
+      return (
+        <g>
+          <path d="M21 8L12 24h9V8z" fill="#fff" stroke={fg} strokeWidth="1.4" strokeLinejoin="round" />
+          <path d="M21 11l6 13h-6V11z" fill={accent} opacity="0.85" />
+          <path d="M10 25.5h20l-3 4H13l-3-4z" fill={fg} />
+          <path d="M9 32c3 1.2 6-1.2 9 0s6 1.2 9 0 4-1 4-1" stroke={accent} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'islamic_lantern':
+      return (
+        <g>
+          <circle cx="20" cy="9" r="1.8" fill="none" stroke={fg} strokeWidth="1.4" />
+          <polygon points="15,13 25,13 22,10.5 18,10.5" fill={fg} />
+          <polygon points="13,13 27,13 25,26 15,26" fill={accent} stroke={fg} strokeWidth="1.4" strokeLinejoin="round" />
+          <circle cx="20" cy="19.5" r="3" fill="#FFFBEB" />
+          <polygon points="15,26 25,26 27,30 13,30" fill={fg} />
+        </g>
+      )
+    case 'palm_oasis':
+      return (
+        <g>
+          <circle cx="25" cy="14" r="4" fill="#F59E0B" opacity="0.85" />
+          <path d="M18 29c.5-5 1-9 2-13" stroke={fg} strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M20 16c-4-2-7-.5-8 2M20 16c4-2 7-.5 8 2M20 16c-3-4-6-4-8-2M20 16c3-4 6-4 8-2" stroke={accent} strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M10 30c4-2 16-2 20 0" stroke={fg} strokeWidth="2" fill="none" strokeLinecap="round" />
+        </g>
+      )
+    case 'pharaoh_crown':
+      return (
+        <g>
+          <path d="M11 26L9 14l6 4 5-8 5 8 6-4-2 12H11z" fill={accent} stroke={fg} strokeWidth="1.5" strokeLinejoin="round" />
+          <rect x="11" y="26" width="18" height="3.5" rx="1" fill={fg} />
+          <circle cx="20" cy="19" r="2" fill="#FFFBEB" />
+        </g>
+      )
+    case 'doctor_care':
+      return (
+        <g>
+          <rect x="11" y="13" width="18" height="16" rx="4" fill="#fff" stroke={fg} strokeWidth="1.6" />
+          <path d="M16 13v-2a4 4 0 018 0v2" fill="none" stroke={fg} strokeWidth="1.6" />
+          <path d="M20 17v8M16 21h8" stroke={accent} strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      )
+    case 'engineer_helmet':
+      return (
+        <g>
+          <path d="M11 23a9 9 0 0118 0H11z" fill={accent} stroke={fg} strokeWidth="1.5" />
+          <rect x="18.5" y="12" width="3" height="9" rx="1" fill="#FEF3C7" />
+          <rect x="9" y="23" width="22" height="3" rx="1.5" fill={fg} />
+        </g>
+      )
     case 'crescent':
       return <path d="M24 10a10 10 0 100 20 8 8 0 010-20z" fill={fg} stroke={accent} strokeWidth="1.5" />
     case 'bolt':
@@ -297,7 +349,7 @@ function ShapeGlyph({ shape, fg, accent }) {
 }
 
 export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md' }) {
-    if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
+  if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
     return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
   }
   const dim = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11'

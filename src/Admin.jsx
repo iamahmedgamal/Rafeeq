@@ -63,7 +63,7 @@ export default function Admin(){
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)
   const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(false),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
-  const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('أغسطس 2026')
+  const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('نوفمبر 2026')
   const [peakLive,setPeakLive]=useState(()=>{try{return Number(localStorage.getItem('rfq_peak_live')||0)}catch{return 0}})
   const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
   const [radioOverride,setRadioOverride]=useState('')
@@ -100,6 +100,7 @@ export default function Admin(){
   const [shareUrl,setShareUrl]=useState('')
   const [famJson,setFamJson]=useState('')
   const [famGuides,setFamGuides]=useState([])
+  const [auditLogs,setAuditLogs]=useState([])
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
@@ -119,6 +120,61 @@ export default function Admin(){
   const [openSet,setOpenSet]=useState({dashTools:false,remote:true,schools:false,patcher:false})
   const [confirmDlg,setConfirmDlg]=useState(null)
 
+  const buildSettingsPayload=()=>({
+    apkUrl:apk.trim(),
+    playStoreUrl:playUrl.trim(),
+    notice:notice.trim(),
+    fbUrl:fbUrl.trim(),
+    igUrl:igUrl.trim(),
+    ttUrl:ttUrl.trim(),
+    ytUrl:ytUrl.trim(),
+    adsEnabled:adsOn,
+    latestBuild:Number(latestBuild)||0,
+    bundleUrl:bundleUrl.trim(),
+    tariffsUpdatedAt:tariffsUpdatedAt.trim()||'نوفمبر 2026',
+    radioStreamOverride:radioOverride.trim(),
+    landingTitle:landingTitle.trim(),
+    landingSubtitle:landingSubtitle.trim(),
+    welcomeTitle:welcomeTitle.trim(),
+    disabledTabs,
+    proThemes,
+    metroLine4Enabled:metroLine4On,
+    minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),
+    vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),
+    customAvatars,
+    aiEnabled:aiOn,
+    aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),
+    aiDailyProLimit:Math.max(1,Number(aiProLim)||25),
+    communityPointsRules:ptsCfg,
+    playStoreEnabled:playOn,
+    uiScale,
+    badgeSize,
+    landingCta:landingCta.trim(),
+    landingBadge:landingBadge.trim(),
+    landingNotice:landingNotice.trim(),
+    landingShowMockups,
+    landingShowPlans,
+    landingShowFaq,
+    landingShowSupport,
+    proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),
+    proPriceYearly:Math.max(1,Number(proPriceYearly)||399),
+    defaultPrayerStyle,
+    defaultAppTone,
+    prayerAudioOverrides,
+    disabledTones,
+    shareMessage:shareMsg.trim(),
+    shareUrl:shareUrl.trim(),
+    peakLive,
+    labels:labelsCfg,
+    feedbackEnabled:fbOn,
+    feedbackIntervalDays:Math.max(1,Number(fbDays)||3)
+  })
+
+  const saveAllSettings=(sectionLabel='الإعدادات')=>run(async()=>{
+    await setDoc(doc(db,'settings','app'),buildSettingsPayload(),{merge:true})
+    await audit('save_settings',sectionLabel)
+  })
+
   const loadStatic=async()=>{
     try{
       const st={
@@ -129,7 +185,7 @@ export default function Admin(){
       const ap=await getDoc(doc(db,'settings','app'))
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
-      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'أغسطس 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
+      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'نوفمبر 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
@@ -141,6 +197,7 @@ export default function Admin(){
       try{payReqs=(await getDocs(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}))}catch{}
       try{cProfs=(await getDocs(query(col('communityProfiles'),limit(200)))).docs.map(x=>({uid:x.id,...x.data()}))}catch{}
       try{setFamGuides((await getDocs(query(col('familyGuides'),limit(100)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
+      try{setAuditLogs((await getDocs(query(col('auditLogs'),orderBy('ts','desc'),limit(50)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
       try{const al=(await getDocs(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)))).docs.map(x=>x.data());const okC=al.filter(x=>x.ok&&!x.fallbackUsed).length;const fbC=al.filter(x=>x.fallbackUsed).length;const avg=al.length?Math.round(al.reduce((s,x)=>s+(Number(x.latencyMs)||0),0)/al.length):0;setAiStats({total:al.length,ok:okC,fallback:fbC,avgMs:avg})}catch{}
       if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
       setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount}))
@@ -184,14 +241,14 @@ export default function Admin(){
   const openCount=d.tickets.filter(x=>x.status==='open').length
   const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   const tabs=lang==='ar'
-    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','رادار التغييرات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس'],['family','الأسرة والخزنة']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['website','الويب سايت'],['audio','الأذان والنغمات'],['set','الإعدادات العامة']]:[])]
-    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Gov Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools'],['family','Family & Vault']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['website','Website'],['audio','Adhan & Tones'],['set','General Settings']]:[])]
+    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','الأتمتة واستخراج البيانات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس'],['family','الأسرة والخزنة']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['website','الويب سايت'],['audio','الأذان والنغمات'],['set','الإعدادات العامة']]:[])]
+    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Web Extraction & Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools'],['family','Family & Vault']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['website','Website'],['audio','Adhan & Tones'],['set','General Settings']]:[])]
 
   const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
     [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
-    [lang==='ar'?'التشغيل والمحتوى':'Operations & Content',['services','prices','radar','transit','schools','family']],
+    [lang==='ar'?'التشغيل والمحتوى والأتمتة':'Operations & Automation',['radar','services','prices','transit','schools','family']],
     [lang==='ar'?'الاشتراكات والباقات':'Subscriptions & Promos',['promos']],
     [lang==='ar'?'النظام والتخصيص':'System & Customization',['website','audio','msgs','health','staff','set']]
   ]
@@ -202,32 +259,6 @@ export default function Admin(){
       fees:lines(f.fees).map(l=>{const [x,...y]=l.split(':');return{label:x.trim(),price:y.join(':').trim()}}),link:f.link,note:f.note,source:f.source,verifiedAt:today()})
     setF(empty);setEid(null)})
   const editSvc=x=>{setEid(x.id);setF({name:x.name||'',online:x.online||'',docs:(x.docs||[]).join('\n'),steps:(x.steps||[]).join('\n'),fees:(x.fees||[]).map(z=>z.label+':'+z.price).join('\n'),link:x.link||'',note:x.note||'',source:x.source||''});scrollTo(0,0)}
-
-  const importSchools=()=>run(async()=>{
-    const raw=schoolImportText.trim()
-    if(!raw)throw new Error('الصق بيانات JSON أو CSV أولاً')
-    let items=[]
-    if(raw.startsWith('[')||raw.startsWith('{')){
-      const parsed=JSON.parse(raw)
-      items=Array.isArray(parsed)?parsed:(parsed.schools||[])
-    }else{
-      const rows=raw.split('\n').map(r=>r.trim()).filter(Boolean)
-      items=rows.slice(1).map((r,idx)=>{
-        const [name,gov,area,type,fees]=r.split(',').map(c=>c.trim())
-        return {id:`imp_${Date.now()}_${idx}`,name,gov:gov||'القاهرة',area:area||'',type:type||'لغات',fees:fees||''}
-      }).filter(x=>x.name)
-    }
-    if(!items.length)throw new Error('لم يتم العثور على مدارس صالحة للاستيراد')
-    let saved=0
-    for(const item of items.slice(0,200)){
-      if(!item.name)continue
-      const id=item.id||`sch_${saved}_${Date.now()}`
-      await setDoc(doc(db,'schoolsCatalog',id),{...item,id,source:'Admin Import',updatedAt:today()},{merge:true})
-      saved++
-    }
-    setSchoolImportText('')
-    setMsg(`تم استيراد ${saved} مدرسة بنجاح إلى دليل المدارس`)
-  })
 
   const applyJsonPatch=()=>run(async()=>{
     const parsed=JSON.parse(patchJson.trim())
@@ -242,16 +273,6 @@ export default function Admin(){
     setPatchJson('')
     setMsg(`تم تطبيق ${n} تحديث في ${colName} لحظياً على التطبيق والويبسايت!`)
   })
-
-  const customerMap={}
-  d.tickets.forEach(t=>{
-    const key=(t.email||t.uid||'unknown').toLowerCase()
-    if(!customerMap[key])customerMap[key]={key,name:t.name||'',email:t.email||'',uid:t.uid||'',device:t.device||'',tickets:[],msgs:[]}
-    if(!customerMap[key].name&&t.name)customerMap[key].name=t.name
-    if(!customerMap[key].device&&t.device)customerMap[key].device=t.device
-    customerMap[key].tickets.push(t)
-  })
-  const customers=Object.values(customerMap)
 
   const resetTestAnalytics=async()=>{
     setConfirmDlg({title:'تصفير الإحصائيات التجريبية',message:'هل أنت متأكد من تصفير الأحداث وتثبيت PWA وذروة المتصلين؟ لن يتم حذف المستخدمين.',onConfirm:()=>run(async()=>{
@@ -285,7 +306,7 @@ export default function Admin(){
 
   return shell(<div>
     <div className="rf-admin-header mb-4 flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION}</p></div></div>
+      <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION} (Build {APP_BUILD})</p></div></div>
       <div className="flex flex-wrap gap-2">
         <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
         <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
@@ -424,7 +445,7 @@ export default function Admin(){
         </div>
       </div>
     </div>}
-    
+
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
@@ -432,9 +453,10 @@ export default function Admin(){
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
                   <span className="text-nile dark:text-mint">ملخص التشغيل</span>
-                  <span className="rounded-lg bg-paper px-2 py-0.5 font-bold text-slate-500 dark:bg-night">v1.6.9 · Build 173</span>
+                  <span className="rounded-lg bg-paper px-2 py-0.5 font-bold text-slate-500 dark:bg-night">v{APP_VERSION} · Build {APP_BUILD}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
+                  <button type="button" onClick={()=>setTab('radar')} className="rounded-xl bg-brand px-2.5 py-1 font-bold text-white">⚡ الأتمتة واستخراج البيانات</button>
                   <button type="button" onClick={()=>setTab('website')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الويب سايت</button>
                   <button type="button" onClick={()=>setTab('audio')} className="rounded-xl bg-brand/10 px-2.5 py-1 font-bold text-brand dark:bg-night dark:text-mint">الأذان والنغمات</button>
                   <button type="button" onClick={()=>setTab('tickets')} className="rounded-xl bg-nile/10 px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-mint">التذاكر</button>
@@ -444,11 +466,11 @@ export default function Admin(){
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
                 <span className="rounded-lg bg-paper px-2 py-0.5 text-nile dark:bg-night dark:text-slate-200">{d.st.usersTotal||d.users.length||0} مستخدم</span>
                 <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">{proUsersCount} Pro</span>
-                <span className="rounded-lg bg-rose-50 px-2 py-0.5 text-rose-700 dark:bg-rose-950/40 dark:text-rose-200">{pendingPays} دفع معلّق</span>
+                <span className="rounded-lg bg-rose-50 px-2 py-0.5 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">{pendingPays} دفع معلّق</span>
                 <span className="rounded-lg bg-emerald/15 px-2 py-0.5 text-brand dark:text-mint">{openCount} تذكرة مفتوحة</span>
                 <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-night dark:text-slate-300">{d.onlineCount??0} متصل</span>
               </div>
-              <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">اختصارات: الموقع التسويقي · الأصوات · الدعم · تصدير تقرير كامل للمراجعة.</p>
+              <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">اختصارات: مركز الأتمتة واستخراج البيانات · الموقع التسويقي · الأصوات · الدعم · تصدير تقرير كامل للمراجعة.</p>
             </div>
             <div className={card+' space-y-2'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -457,9 +479,9 @@ export default function Admin(){
               </div>
               <input className={inp} value={dbQ} onChange={e=>setDbQ(e.target.value)} placeholder="ابحث عن أي مستخدم في قاعدة البيانات..."/>
               {dbNeedle&&<div className="space-y-1.5 pt-1">
-                {dbMatches.map(u=>{const cp=(d.cProfs||[]).find(c=>c.uid===u.uid);return <div key={u.uid} onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="cursor-pointer flex flex-wrap items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 text-xs hover:border-brand dark:border-night-line dark:bg-night">
+                {dbMatches.map(u=>{const cp=(d.cProfs||[]).find(c=>c.uid===u.uid);return <div key={u.uid} onClick={()=>openUser360(u.uid)} className="cursor-pointer flex flex-wrap items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 text-xs hover:border-brand dark:border-night-line dark:bg-night">
                   <div><span className="font-bold">{cp?.displayName||u.name||'زائر'}</span> {cp?.username&&<span dir="ltr" className="text-brand">@{cp.username}</span>} <span dir="ltr" className="text-slate-400">{u.email||'—'}</span></div>
-                  <div className="flex items-center gap-2"><span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold dark:bg-night-2">{cp?.isPro?'PRO':'مجاني'}</span><button type="button" onClick={()=>{setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',u.uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}} className="rounded bg-brand px-2 py-0.5 text-[10px] font-bold text-white">ملف المستخدم</button></div>
+                  <div className="flex items-center gap-2"><span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold dark:bg-night-2">{cp?.isPro?'PRO':'مجاني'}</span><button type="button" onClick={()=>openUser360(u.uid)} className="rounded bg-brand px-2 py-0.5 text-[10px] font-bold text-white">ملف المستخدم</button></div>
                 </div>})}
                 {!dbMatches.length&&<p className="text-xs text-slate-400">لا توجد نتائج مطابقة.</p>}
               </div>}
@@ -505,11 +527,29 @@ export default function Admin(){
           {tab==='radar'&&can(s,'services')&&<AdminRadar/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
           {tab==='promos'&&can(s,'settings')&&<AdminPromos/>}
-          {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u)}}/>}
+          {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<AdminAudience/>}
           {tab==='prices'&&can(s,'services')&&<AdminPrices/>}
-          {tab==='health'&&top&&<AdminHealth/>}
+          {tab==='health'&&top&&<div className="space-y-4">
+            <AdminHealth/>
+            <div className={card+' space-y-2'}>
+              <h3 className="text-sm font-bold">📋 سجل العمليات الإدارية (Audit Logs — آخر {auditLogs.length} عملية)</h3>
+              <div className="max-h-72 overflow-y-auto space-y-1.5 text-xs">
+                {auditLogs.map(al=>(
+                  <div key={al.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
+                    <div>
+                      <span className="font-extrabold text-brand">{al.action}</span>
+                      <span className="mx-1.5 text-slate-500">·</span>
+                      <span>{al.detail}</span>
+                    </div>
+                    <span className="text-[10px] text-slate-400" dir="ltr">{al.actor||''}</span>
+                  </div>
+                ))}
+                {!auditLogs.length&&<p className="text-slate-400">لا توجد عمليات مسجلة بعد.</p>}
+              </div>
+            </div>
+          </div>}
 
           {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
             <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="community_mod">أدمن مجتمع (Community Admin)</option><option value="moderator">Moderator</option></select>
@@ -560,7 +600,7 @@ export default function Admin(){
                 <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowFaq} onChange={e=>setLandingShowFaq(e.target.checked)}/>الأسئلة الشائعة</label>
                 <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowSupport} onChange={e=>setLandingShowSupport(e.target.checked)}/>أزرار الدعم</label>
               </div>
-              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,badgeSize,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>حفظ إعدادات الويب سايت</button>
+              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('إعدادات الويب سايت')}>حفظ إعدادات الويب سايت</button>
             </div>
           </div>}
 
@@ -602,7 +642,7 @@ export default function Admin(){
                 </div>
               </div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (اختياري):</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
-              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,badgeSize,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>حفظ إعدادات الأصوات والإشعارات</button>
+              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('إعدادات الأصوات والإشعارات')}>حفظ إعدادات الأصوات والإشعارات</button>
             </div>
           </div>}
 
@@ -610,7 +650,11 @@ export default function Admin(){
             <div className={card+' space-y-3'}>
               <h2 className="font-bold text-sm">👶 إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
               <div><label className="block text-[10px] font-bold text-slate-500 mb-1">تنبيهات انتهاء مستندات الخزنة (بالأيام قبل الانتهاء):</label><input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/></div>
-              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,badgeSize,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>حفظ إعدادات الأسرة والخزنة</button>
+              {famGuides.length>0&&<div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
+                <span className="text-xs font-extrabold text-nile dark:text-mint">👶 إرشادات الأسرة السحابية المفعّلة ({famGuides.length})</span>
+                <div className="max-h-48 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" onClick={()=>run(async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));loadStatic()})} className="text-rose-600 font-bold">حذف</button></div>)}</div>
+              </div>}
+              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('إعدادات الأسرة والخزنة')}>حفظ إعدادات الأسرة والخزنة</button>
             </div>
           </div>}
 
@@ -620,15 +664,8 @@ export default function Admin(){
               <div><label className="mb-1 block text-xs font-bold">رابط تحميل الـ APK المباشر (GitHub Releases)</label><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <input className={inp} dir="ltr" value={fbUrl} onChange={e=>setFbUrl(e.target.value)} placeholder="رابط فيسبوك (اختياري)"/>
-                <input className={inp} dir="ltr" value={igUrl} onChange={e=>setIgUrl(e.target.value)} placeholder="رابط إنستجرام (اختياري)"/>
-                <input className={inp} dir="ltr" value={ttUrl} onChange={e=>setTtUrl(e.target.value)} placeholder="رابط تيك توك (اختياري)"/>
-                <input className={inp} dir="ltr" value={ytUrl} onChange={e=>setYtUrl(e.target.value)} placeholder="رابط يوتيوب (اختياري)"/>
-              </div>
-              <p className="text-xs font-bold text-brand">الإصدار الحالي في التطبيق: v{APP_VERSION}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 132)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
-              <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: أغسطس 2026"/></div>
-              <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (Remote Config — اختياري)</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
+              <p className="text-xs font-bold text-brand">الإصدار الحالي في التطبيق: v{APP_VERSION} (Build {APP_BUILD})</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 175)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
+              <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: نوفمبر 2026"/></div>
               <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
 
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
@@ -689,10 +726,9 @@ export default function Admin(){
                     </div>
                     <button type="button" onClick={()=>setAiOn(v=>!v)} className={'shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-extrabold '+(aiOn?'bg-emerald-600 text-white':'bg-slate-200 text-slate-700 dark:bg-night-2 dark:text-slate-300')}>{aiOn?'مفعل ✓':'معطل'}</button>
                   </div>
-                  <div className="grid gap-2 sm:grid-cols-3">
+                  <div className="grid gap-2 sm:grid-cols-2">
                     <div><label className="block text-[10px] font-bold text-slate-500 mb-1">حد المجاني يومياً:</label><input type="number" min="1" max="50" className={inp} value={aiFreeLim} onChange={e=>setAiFreeLim(e.target.value)}/></div>
                     <div><label className="block text-[10px] font-bold text-slate-500 mb-1">حد البرو يومياً:</label><input type="number" min="1" max="200" className={inp} value={aiProLim} onChange={e=>setAiProLim(e.target.value)}/></div>
-                    <div><label className="block text-[10px] font-bold text-slate-500 mb-1">نص زرار الموقع (CTA):</label><input className={inp} value={landingCta} onChange={e=>setLandingCta(e.target.value)} placeholder="ابدأ مجاناً"/></div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/ai'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_generate_tips'})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التوليد');setMsg(`تم توليد ${j.count} نصائح ذكية وحفظها للمراجعة ✓`)})} className={btn+' bg-nile text-white'}>توليد 5 نصائح ذكية لبنك الإشعارات ✨</button>
@@ -722,7 +758,6 @@ export default function Admin(){
                 </div>
               </div>
 
-              
               <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">🏆 قواعد النقط في المجتمع (بدون خصم ديسلايك)</p>
                 <div className="grid grid-cols-3 gap-2 text-xs">
@@ -751,29 +786,7 @@ export default function Admin(){
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2.5">
-                <p className="text-xs font-extrabold text-nile dark:text-mint">🌐 التحكم الكامل في الويب سايت (Landing Page)</p>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <input className={inp} value={landingTitle} onChange={e=>setLandingTitle(e.target.value)} placeholder="عنوان الموقع الرئيسي (افتراضي: رفيق)"/>
-                  <input className={inp} value={landingBadge} onChange={e=>setLandingBadge(e.target.value)} placeholder="شارة الهيدر (مثلاً: v1.6.4-8 • أندرويد وويب)"/>
-                  <input className={inp+' sm:col-span-2'} value={landingSubtitle} onChange={e=>setLandingSubtitle(e.target.value)} placeholder="الوصف الرئيسي في الموقع"/>
-                  <input className={inp+' sm:col-span-2'} value={landingNotice} onChange={e=>setLandingNotice(e.target.value)} placeholder="شريط إعلان أعلى الويب سايت (اختياري)"/>
-                  <div><label className="block text-[10px] font-bold text-slate-500 mb-1">سعر البرو الشهري (ج.م):</label><input type="number" className={inp} value={proPriceMonthly} onChange={e=>setProPriceMonthly(e.target.value)}/></div>
-                  <div><label className="block text-[10px] font-bold text-slate-500 mb-1">سعر البرو السنوي (ج.م):</label><input type="number" className={inp} value={proPriceYearly} onChange={e=>setProPriceYearly(e.target.value)}/></div>
-                </div>
-                <div className="flex flex-wrap gap-3 text-xs font-bold">
-                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowMockups} onChange={e=>setLandingShowMockups(e.target.checked)}/>معاينة الشاشات</label>
-                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowPlans} onChange={e=>setLandingShowPlans(e.target.checked)}/>باقات مجاني/Pro</label>
-                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowFaq} onChange={e=>setLandingShowFaq(e.target.checked)}/>الأسئلة الشائعة</label>
-                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowSupport} onChange={e=>setLandingShowSupport(e.target.checked)}/>أزرار الدعم</label>
-                </div>
-              </div>
-
-              {famGuides.length>0&&<div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
-                <span className="text-xs font-extrabold text-nile dark:text-mint">👶 إرشادات الأسرة السحابية ({famGuides.length})</span>
-                <div className="max-h-36 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" onClick={()=>run(async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));loadStatic()})} className="text-rose-600 font-bold">حذف</button></div>)}</div>
-              </div>}
-              <button className={btn+' bg-brand text-white'} onClick={()=>run(()=>setDoc(doc(db,'settings','app'),{apkUrl:apk.trim(),playStoreUrl:playUrl.trim(),notice:notice.trim(),fbUrl:fbUrl.trim(),igUrl:igUrl.trim(),ttUrl:ttUrl.trim(),ytUrl:ytUrl.trim(),adsEnabled:adsOn,latestBuild:Number(latestBuild)||0,bundleUrl:bundleUrl.trim(),tariffsUpdatedAt:tariffsUpdatedAt.trim()||'أغسطس 2026',radioStreamOverride:radioOverride.trim(),landingTitle:landingTitle.trim(),landingSubtitle:landingSubtitle.trim(),welcomeTitle:welcomeTitle.trim(),disabledTabs,proThemes,metroLine4Enabled:metroLine4On,minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),customAvatars,aiEnabled:aiOn,aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),aiDailyProLimit:Math.max(1,Number(aiProLim)||25),communityPointsRules:ptsCfg,playStoreEnabled:playOn,uiScale,badgeSize,landingCta:landingCta.trim(),landingBadge:landingBadge.trim(),landingNotice:landingNotice.trim(),landingShowMockups,landingShowPlans,landingShowFaq,landingShowSupport,proPriceMonthly:Math.max(1,Number(proPriceMonthly)||49),proPriceYearly:Math.max(1,Number(proPriceYearly)||399),defaultPrayerStyle,defaultAppTone,prayerAudioOverrides,disabledTones,shareMessage:shareMsg.trim(),shareUrl:shareUrl.trim(),peakLive,labels:labelsCfg,feedbackEnabled:fbOn,feedbackIntervalDays:Math.max(1,Number(fbDays)||3)},{merge:true}))}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>

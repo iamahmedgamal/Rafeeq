@@ -1,7 +1,10 @@
 export const WORSHIP_META = {
   quranApi: 'https://api.alquran.cloud/v1',
   quranEdition: 'quran-uthmani',
+  tafsirEdition: 'ar.muyassar',
   audioCdn: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy',
+  everyAyahBase: 'https://everyayah.com/data',
+  everyAyahMirror: 'https://mirrors.quranicaudio.com/everyayah',
   prayerApi: 'https://api.aladhan.com/v1/timingsByCity',
   radioStream: 'https://stream.radiojar.com/8s5u5tpdtwzuv',
   // Tried in order if the main stream fails (free mp3quran / qurango live streams)
@@ -12,21 +15,57 @@ export const WORSHIP_META = {
   ],
   // mp3quran.net public API: used to look up the current Cairo station URL
   radioApi: 'https://www.mp3quran.net/api/v3/radios?language=ar',
-  source: 'مجمع الملك فهد لطباعة المصحف الشريف (عبر AlQuran Cloud) · الهيئة المصرية العامة للمساحة (عبر AlAdhan) · حصن المسلم',
-  verifiedAt: '2026-11-14'
+  source: 'مجمع الملك فهد لطباعة المصحف الشريف (عبر AlQuran Cloud & EveryAyah) · الهيئة المصرية العامة للمساحة (عبر AlAdhan) · حصن المسلم',
+  verifiedAt: '2026-11-17'
 }
+
+export const TAFSIR_EDITIONS = [
+  { id: 'ar.muyassar', name: 'التفسير الميسر (مجمع الملك فهد)', source: 'مجمع الملك فهد لطباعة المصحف الشريف' },
+  { id: 'ar.jalalayn', name: 'تفسير الجلالين (المحلي والسيوطي)', source: 'تفسير الجلالين — AlQuran Cloud' }
+]
 
 export const RECITER_URLS = {
   'ar.husary': 'https://server13.mp3quran.net/husr',
   'ar.minshawi': 'https://server10.mp3quran.net/minsh',
   'ar.abdulbasit': 'https://server7.mp3quran.net/basit',
-  'ar.alafasy': 'https://server8.mp3quran.net/afs'
+  'ar.alafasy': 'https://server8.mp3quran.net/afs',
+  'ar.muaiqly': 'https://server12.mp3quran.net/maher',
+  'ar.sudais': 'https://server11.mp3quran.net/sds',
+  'ar.dussary': 'https://server11.mp3quran.net/yasser',
+  'ar.shaatree': 'https://server11.mp3quran.net/shatri'
 }
+
+export const EVERYAYAH_FOLDERS = {
+  'ar.husary': 'Husary_128kbps',
+  'ar.minshawi': 'Minshawy_Murattal_128kbps',
+  'ar.abdulbasit': 'Abdul_Basit_Murattal_192kbps',
+  'ar.alafasy': 'Alafasy_128kbps',
+  'ar.muaiqly': 'Maher_AlMuaiqly_64kbps',
+  'ar.sudais': 'Abdurrahmaan_As-Sudais_192kbps',
+  'ar.dussary': 'Yasser_Ad-Dussary_128kbps',
+  'ar.shaatree': 'Abu_Bakr_Ash-Shaatree_128kbps'
+}
+
+export function buildEveryAyahUrls(reciterId, surahNum, ayahNum) {
+  const folder = EVERYAYAH_FOLDERS[reciterId] || EVERYAYAH_FOLDERS['ar.husary']
+  const s = String(Math.max(1, Math.min(114, Number(surahNum) || 1))).padStart(3, '0')
+  const a = String(Math.max(1, Number(ayahNum) || 1)).padStart(3, '0')
+  const code = `${s}${a}.mp3`
+  return [
+    `${WORSHIP_META.everyAyahBase}/${folder}/${code}`,
+    `${WORSHIP_META.everyAyahMirror}/${folder}/${code}`
+  ]
+}
+
 export const RECITERS = [
   { id: 'ar.husary', name: 'محمود خليل الحصري (مرتل — مناسب للتعليم)' },
   { id: 'ar.minshawi', name: 'محمد صديق المنشاوي (مرتل)' },
   { id: 'ar.abdulbasit', name: 'عبد الباسط عبد الصمد (مرتل)' },
-  { id: 'ar.alafasy', name: 'مشاري راشد العفاسي (مرتل)' }
+  { id: 'ar.alafasy', name: 'مشاري راشد العفاسي (مرتل)' },
+  { id: 'ar.muaiqly', name: 'ماهر المعيقلي (مرتل)' },
+  { id: 'ar.sudais', name: 'عبد الرحمن السديس (مرتل)' },
+  { id: 'ar.dussary', name: 'ياسر الدوسري (مرتل)' },
+  { id: 'ar.shaatree', name: 'أبو بكر الشاطري (مرتل)' }
 ]
 
 export const DAILY_PRAYERS = [
@@ -141,8 +180,8 @@ export const ADHKAR = [
   { id: 'r_hamm', cat: 'الرقية والأدعية النبوية', count: 1, ref: 'تفريج الهم — رواه البخاري', text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.' },
   { id: 'r_karb', cat: 'الرقية والأدعية النبوية', count: 1, ref: 'دعاء الكرب — متفق عليه', text: 'لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ.' },
   { id: 'r_hasana', cat: 'الرقية والأدعية النبوية', count: 1, ref: 'البقرة: 201', text: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.' },
-  { id: 'r_dini', cat: 'الرقية والأدعية النبوية', count: 1, ref: 'رواه مسلم', text: 'اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ.' }
-  ,{ id: 'm_fitra', cat: 'أذكار الصباح', count: 1, ref: 'رواه أحمد', text: 'أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.' },
+  { id: 'r_dini', cat: 'الرقية والأدعية النبوية', count: 1, ref: 'رواه مسلم', text: 'اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ.' },
+  { id: 'm_fitra', cat: 'أذكار الصباح', count: 1, ref: 'رواه أحمد', text: 'أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.' },
   { id: 'm_alim_ghayb', cat: 'أذكار الصباح', count: 1, ref: 'رواه الترمذي وأبو داود', text: 'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ.' },
   { id: 'm_afwa', cat: 'أذكار الصباح', count: 1, ref: 'رواه أبو داود وابن ماجه', text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي.' },
   { id: 'm_ma_asbah', cat: 'أذكار الصباح', count: 1, ref: 'رواه أبو داود', text: 'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.' },
@@ -160,7 +199,6 @@ export const ADHKAR = [
   { id: 'd_eat', cat: 'أذكار اليوم والليلة', count: 1, ref: 'بعد الطعام — أبو داود', text: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.' },
   { id: 'r_shifa', cat: 'الرقية والأدعية النبوية', count: 3, ref: 'دعاء الشفاء — البخاري ومسلم', text: 'أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا.' },
   { id: 'r_rizq', cat: 'الرقية والأدعية النبوية', count: 1, ref: 'سداد الدين والرزق — الترمذي', text: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.' }
-
 ]
 
 export const SURAH_START_PAGES = [
@@ -177,4 +215,3 @@ export const SURAH_START_PAGES = [
   600, 600, 601, 601, 601, 602, 602, 602, 603, 603,
   603, 604, 604, 604
 ]
-

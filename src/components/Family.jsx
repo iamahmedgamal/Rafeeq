@@ -1,11 +1,11 @@
 import { trEn } from '../utils/i18nContent'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
-import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check} from 'lucide-react'
+import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera} from 'lucide-react'
 import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
-import {FAMILY_VACCINES,WHO_GROWTH,PARENTING_QA} from '../data/family'
+import {FAMILY_VACCINES,WHO_GROWTH,PARENTING_QA,MED_PRESETS} from '../data/family'
 import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
 import { generateFamilyHealthCardPng } from '../utils/familyCard'
@@ -31,14 +31,32 @@ function calcAge(birthStr){
 }
 
 const medStartOf=m=>{const t=m.startAt?new Date(m.startAt):new Date(Number(String(m.id).replace(/\D/g,''))||Date.now());return isNaN(t.getTime())?new Date():t}
-const nextDoseOf=m=>{const st=medStartOf(m).getTime();for(let i=m.taken||0;i<m.total;i++){const t=st+i*m.hrs*3600000;if(t>Date.now())return new Date(t)}return null}
+const nextDoseOf=m=>{
+  if(m.stopped)return null
+  const st=medStartOf(m).getTime()
+  const maxDoses=m.ongoing?Math.max(m.total||365,(m.taken||0)+30):m.total
+  for(let i=m.taken||0;i<maxDoses;i++){const t=st+i*m.hrs*3600000;if(t>Date.now())return new Date(t)}
+  return null
+}
 const hm=d=>d.toLocaleString('ar-EG-u-nu-latn',{weekday:'short',hour:'numeric',minute:'2-digit'})
-function buildFamilyItems(members,meds,showNames){
+
+function buildFamilyItems(members,meds,fevers,showNames){
   const items=[],now=Date.now()
   meds.forEach(m=>{
+    if(m.stopped)return
     const st=medStartOf(m).getTime(),who=members.find(x=>x.id===m.memberId)?.name||''
-    for(let i=m.taken||0;i<m.total;i++){const at=new Date(st+i*m.hrs*3600000);if(at.getTime()<=now)continue
-      items.push({key:`med:${m.id}:${i}`,at,title:showNames&&who?`ميعاد دواء ${who}`:'تذكير دواء',body:showNames?`${who?who+' — ':''}${m.name} (${m.dose})`:'حان موعد جرعة دواء مسجلة في رفيق'})}
+    const limit=m.ongoing?Math.min((m.taken||0)+14,365):m.total
+    for(let i=m.taken||0;i<limit;i++){
+      const at=new Date(st+i*m.hrs*3600000);if(at.getTime()<=now)continue
+      items.push({key:`med:${m.id}:${i}`,at,title:showNames&&who?`ميعاد دواء ${who}`:'تذكير دواء',body:showNames?`${who?who+' — ':''}${m.name} (${m.dose})`:'حان موعد جرعة دواء مسجلة في رفيق'})
+    }
+  })
+  ;(fevers||[]).forEach(fv=>{
+    if(!fv.remindAt)return
+    const at=new Date(fv.remindAt)
+    if(isNaN(at.getTime())||at.getTime()<=now)return
+    const who=members.find(x=>x.id===fv.memberId)?.name||''
+    items.push({key:`fev:${fv.id}`,at,title:showNames&&who?`تذكير قياس حرارة ${who}`:'تذكير قياس الحرارة',body:'حان موعد إعادة قياس الحرارة المسجل في سجل الأسرة.'})
   })
   members.forEach(mm=>{
     FAMILY_VACCINES.forEach(st=>{
@@ -68,16 +86,23 @@ export default function Family({onOpenCommunity,lang='ar'}){
   useEffect(()=>{ls.set('rfq_fam_self_role',selfRole)},[selfRole])
   const [labMin,setLabMin]=useState('')
   const [labMax,setLabMax]=useState('')
+  const [labCenter,setLabCenter]=useState('')
+  const [labPhoto,setLabPhoto]=useState('')
   const [remOn,setRemOn]=useState(()=>ls.get('rfq_rem_on',true)),[showNames,setShowNames]=useState(()=>ls.get('rfq_rem_names',true)),[remCount,setRemCount]=useState(0),[remMsg,setRemMsg]=useState('')
 
   // Add member
   const [showAddMem,setShowAddMem]=useState(false),[editId,setEditId]=useState(null)
   const [mName,setMName]=useState(''),[mRel,setMRel]=useState('طفل'),[mBirth,setMBirth]=useState('')
 
-  // Medications (manual input only — no AI prescription reading)
+  // Medications (manual input only — with Jojo-inspired Doctor, Diagnosis, Autocomplete & Ongoing Daily Supplement mode)
   const [meds,setMeds]=useState(()=>ls.get('rfq_fam_meds',[]))
   const [medName,setMedName]=useState(''),[medDose,setMedDose]=useState(''),[medHrs,setMedHrs]=useState('8'),[medDays,setMedDays]=useState('5')
+  const [medDoctor,setMedDoctor]=useState(''),[medDiag,setMedDiag]=useState(''),[medOngoing,setMedOngoing]=useState(false)
   const [medStart,setMedStart]=useState(()=>new Date(Date.now()+600000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16))
+
+  // Fever & Temperature Log (Jojo-inspired unified timeline with medications, strictly record-only)
+  const [fevers,setFevers]=useState(()=>ls.get('rfq_fam_fevers',[]))
+  const [tempVal,setTempVal]=useState(''),[tempNote,setTempNote]=useState(''),[tempRemHrs,setTempRemHrs]=useState('4')
 
   // Growth
   const [growth,setGrowth]=useState(()=>ls.get('rfq_fam_growth',[]))
@@ -94,10 +119,11 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
   useEffect(()=>{ls.set('rfq_fam_members',members)},[members])
   useEffect(()=>{ls.set('rfq_fam_meds',meds)},[meds])
+  useEffect(()=>{ls.set('rfq_fam_fevers',fevers)},[fevers])
   useEffect(()=>{ls.set('rfq_fam_growth',growth)},[growth])
   useEffect(()=>{ls.set('rfq_fam_labs',labs)},[labs])
   useEffect(()=>{ls.set('rfq_rem_on',remOn);ls.set('rfq_rem_names',showNames)},[remOn,showNames])
-  useEffect(()=>{syncGroup('fam',remOn?buildFamilyItems(members,meds,showNames):[]).then(n=>{setRemCount(n);setRemMsg(remOn?`تمت جدولة ${n} تذكير على الجهاز.`:'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})},[members,meds,remOn,showNames])
+  useEffect(()=>{syncGroup('fam',remOn?buildFamilyItems(members,meds,fevers,showNames):[]).then(n=>{setRemCount(n);setRemMsg(remOn?`تمت جدولة ${n} تذكير على الجهاز.`:'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})},[members,meds,fevers,remOn,showNames])
   useEffect(()=>{const m=takeMissed('fam');if(m.length)setNotice(`فاتك ${m.length} تذكير والتطبيق كان مقفول. راجع الأدوية والتطعيمات.`)},[])
   const toggleRem=async()=>{if(remOn){setRemOn(false);setRemMsg('التذكيرات اتوقفت.');return}const r=await ensurePermission();setRemMsg(r.msg);if(r.ok)setRemOn(true)}
 
@@ -106,12 +132,26 @@ export default function Family({onOpenCommunity,lang='ar'}){
   const dueVaccines=isAdultMem(active)?0:FAMILY_VACCINES.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
 
+  // Autocomplete lists from user's own history (Jojo feature)
+  const knownDoctors=Array.from(new Set(meds.map(m=>m.doctor).filter(Boolean)))
+  const knownLabs=Array.from(new Set(labs.map(l=>l.labCenter).filter(Boolean)))
+
   const toggleVac=(vid)=>{
     setMembers(members.map(m=>{
       if(m.id!==active.id)return m
       const has=(m.vaccines||[]).includes(vid)
       const nextV=has?m.vaccines.filter(x=>x!==vid):[...(m.vaccines||[]),vid]
-      return {...m,vaccines:nextV}
+      const nextMeta={...(m.vacMeta||{})}
+      if(!has&&!nextMeta[vid]?.date)nextMeta[vid]={...(nextMeta[vid]||{}),date:new Date().toISOString().slice(0,10)}
+      return {...m,vaccines:nextV,vacMeta:nextMeta}
+    }))
+  }
+
+  const updateVacMeta=(vid,field,val)=>{
+    setMembers(members.map(m=>{
+      if(m.id!==active.id)return m
+      const prevMeta=m.vacMeta||{}
+      return {...m,vacMeta:{...prevMeta,[vid]:{...(prevMeta[vid]||{}),[field]:val}}}
     }))
   }
 
@@ -126,7 +166,6 @@ export default function Family({onOpenCommunity,lang='ar'}){
   const startEdit=()=>{if(!active)return;setEditId(active.id);setMName(active.name);setMRel(active.relation);setMBirth(active.birthDate);setShowAddMem(true)}
   const delMember=()=>{
     if(!active||members.length<2)return
-    // Opens the confirmation dialog; the actual removal happens in its onConfirm.
     setDelMemberId(active.id)
   }
   const addMember=(e)=>{
@@ -140,10 +179,39 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
   const addMed=(e)=>{
     e.preventDefault();if(!medName.trim()||!medDose.trim())return
-    const hrs=Math.max(1,Number(medHrs)||8),days=Math.max(1,Number(medDays)||5)
+    const hrs=Math.max(1,Number(medHrs)||8),days=medOngoing?365:Math.max(1,Number(medDays)||5)
     const total=Math.max(1,Math.round((days*24)/hrs))
-    setMeds([{id:'med_'+Date.now(),memberId:active.id,name:medName.trim(),dose:medDose.trim(),hrs,days,total,taken:0,startAt:new Date(medStart||Date.now()).toISOString()},...meds])
-    setMedName('');setMedDose('')
+    setMeds([{
+      id:'med_'+Date.now(),
+      memberId:active.id,
+      name:medName.trim(),
+      dose:medDose.trim(),
+      hrs,
+      days,
+      total,
+      taken:0,
+      ongoing:!!medOngoing,
+      stopped:false,
+      doctor:medDoctor.trim(),
+      diagnosis:medDiag.trim(),
+      startAt:new Date(medStart||Date.now()).toISOString()
+    },...meds])
+    setMedName('');setMedDose('');setMedDiag('')
+  }
+
+  const addFever=(e)=>{
+    e.preventDefault();if(!tempVal)return
+    const remHrs=Number(tempRemHrs)||0
+    const remindAt=remHrs>0?new Date(Date.now()+remHrs*3600000).toISOString():''
+    setFevers([{
+      id:'fv_'+Date.now(),
+      memberId:active.id,
+      temp:String(tempVal).trim(),
+      note:tempNote.trim(),
+      at:new Date().toISOString(),
+      remindAt
+    },...fevers])
+    setTempVal('');setTempNote('')
   }
 
   const addGrowth=(e)=>{
@@ -154,12 +222,37 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
   const addLab=(e)=>{
     e.preventDefault();if(!labName.trim()||!labVal.trim())return
-    setLabs([{id:'lb_'+Date.now(),memberId:active.id,name:labName.trim(),val:labVal.trim(),min:labMin.trim(),max:labMax.trim(),date:labDate,note:labNote.trim()},...labs])
-    setLabName('');setLabVal('');setLabMin('');setLabMax('');setLabNote('')
+    setLabs([{id:'lb_'+Date.now(),memberId:active.id,name:labName.trim(),val:labVal.trim(),min:labMin.trim(),max:labMax.trim(),date:labDate,labCenter:labCenter.trim(),photo:labPhoto,note:labNote.trim()},...labs])
+    setLabName('');setLabVal('');setLabMin('');setLabMax('');setLabNote('');setLabPhoto('')
+  }
+
+  const handleLabPhotoPick=e=>{
+    const f=e.target.files?.[0];if(!f)return
+    const r=new FileReader()
+    r.onload=()=>{
+      const img=new Image()
+      img.onload=()=>{
+        const c=document.createElement('canvas')
+        const maxW=520,scale=Math.min(1,maxW/Math.max(1,img.width))
+        c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale)
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+        setLabPhoto(c.toDataURL('image/jpeg',0.72))
+      }
+      img.src=r.result
+    }
+    r.readAsDataURL(f)
   }
 
   const whoRef=WHO_GROWTH.reduce((p,c)=>Math.abs(c.m-age.months)<Math.abs(p.m-age.months)?c:p)
   const mMeds=meds.filter(x=>x.memberId===active?.id)
+  const mFevers=fevers.filter(x=>x.memberId===active?.id)
+
+  // Unified Fever + Medication Dose Timeline (Jojo-inspired chronological view)
+  const unifiedTimeline=[
+    ...mFevers.map(f=>({id:f.id,kind:'fever',at:f.at,title:`قياس حرارة: ${f.temp}°C`,sub:f.note||'',remindAt:f.remindAt})),
+    ...mMeds.flatMap(m=>(m.doseHistory||[]).map((iso,idx)=>({id:`${m.id}_d_${idx}`,kind:'dose',at:iso,title:`جرعة دواء: ${m.name}`,sub:`${m.dose}${m.doctor?` · د. ${m.doctor}`:''}`})))
+  ].sort((a,b)=>new Date(b.at).getTime()-new Date(a.at).getTime()).slice(0,25)
+
   const shareHealthCard=async()=>{
     if(!active)return
     const dueList=isAdultMem(active)?[]:FAMILY_VACCINES.filter(g=>g.mandatory.some(v=>!(active.vaccines||[]).includes(v.id))).flatMap(g=>g.mandatory.filter(v=>!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age})))
@@ -179,13 +272,13 @@ export default function Family({onOpenCommunity,lang='ar'}){
   const allQa=[...PARENTING_QA,...remoteGuides.filter(x=>!x.type||x.type==='qa')]
   const filteredQa=allQa.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
-  return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
+  return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
     {notice&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
     {active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <div><h2 className="font-bold text-base">{trEn('بيتك وأسرتك', lang)}</h2><p className="text-xs text-slate-500 dark:text-slate-400">بياناتك وبيانات أسرتك محفوظة بأمان على جهازك.</p>
+        <div><h2 className="font-bold text-base">{trEn('بيتك وأسرتك', lang)}</h2><p className="text-xs text-slate-500 dark:text-slate-400">سجل صحة الأسرة، التطعيمات، الروشتات، والحرارة — محفوظ بخصوصية تامة على جهازك.</p>
         <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px]">
           <span className="font-bold text-slate-500">صفتك:</span>
           {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'rounded-full px-2 py-0.5 font-bold '+(selfRole===r?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
@@ -220,7 +313,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
     {/* Sub-navigation */}
     <div className="flex gap-2 overflow-x-auto pb-1">
-      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
+      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة والأدوية',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
         <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-brand text-white':'bg-white dark:bg-night-2')}>
           <I size={15}/>{l}
         </button>
@@ -273,19 +366,33 @@ export default function Family({onOpenCommunity,lang='ar'}){
           {vacFilter!=='optional'&&<><p className="text-xs font-bold text-brand">تطعيمات وزارة الصحة (إجباري مجاني)</p>
           {st.mandatory.map(v=>{
             const ok=(active?.vaccines||[]).includes(v.id)
-            return <label key={v.id} className={'flex items-start gap-2.5 rounded-2xl p-2.5 text-xs cursor-pointer border '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
-              <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-              <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p></div>
-            </label>
+            const vMeta=active?.vacMeta?.[v.id]||{}
+            return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
+              <label className="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
+                <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p></div>
+              </label>
+              {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
+                <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
+                <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / مكتب الصحة / رقم التشغيلة" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
+              </div>}
+            </div>
           })}</>}
           {vacFilter!=='mandatory'&&!!st.optional.length&&<>
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300 pt-1">تطعيمات إضافية (المصل واللقاح VACSERA)</p>
             {st.optional.map(v=>{
               const ok=(active?.vaccines||[]).includes(v.id)
-              return <label key={v.id} className={'flex items-start gap-2.5 rounded-2xl p-2.5 text-xs cursor-pointer border '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
-                <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.place}</p></div>
-              </label>
+              const vMeta=active?.vacMeta?.[v.id]||{}
+              return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
+                <label className="flex items-start gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
+                  <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.place}</p></div>
+                </label>
+                {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
+                  <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
+                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / فرع فاكسيرا" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
+                </div>}
+              </div>
             })}
           </>}
         </div>
@@ -293,42 +400,132 @@ export default function Family({onOpenCommunity,lang='ar'}){
       <p className="text-xs text-slate-500 px-2">المصدر: وزارة الصحة والسكان المصرية والمصل واللقاح (VACSERA) · تُراجع المواعيد والأسعار مع مكتب الصحة.</p>
     </div>}
 
-    {/* 2. Medications (Manual Entry Only) */}
+    {/* 2. Medications (Manual Entry + Presets + Doctor/Diagnosis + Ongoing Vitamin/Supplement Mode) */}
     {tab==='meds'&&<div className="space-y-4">
       <form onSubmit={addMed} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
-        <h3 className="font-bold text-sm">إضافة دواء يدوياً</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-bold text-sm">إضافة دواء أو مكمل يومي يدوياً</h3>
+          <span className="text-[10px] font-bold text-slate-400">قوالب سريعة:</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {MED_PRESETS.map(pr=>(
+            <button
+              key={pr.label}
+              type="button"
+              onClick={()=>{setMedName(pr.name);setMedDose(pr.dose);setMedHrs(pr.hrs);setMedDays(pr.days);setMedOngoing(!!pr.ongoing)}}
+              className="rounded-xl border border-brand/25 bg-brand/5 px-2.5 py-1 text-[10px] font-bold text-brand hover:bg-brand/15 dark:text-mint"
+            >
+              + {pr.label}
+            </button>
+          ))}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
-          <input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم / 4 نقط)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="text" list="rfq_doctors_list" value={medDoctor} onChange={e=>setMedDoctor(e.target.value)} placeholder="اسم الطبيب المعالج (اختياري — يُحفظ تلقائياً)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
+          <datalist id="rfq_doctors_list">{knownDoctors.map(d=><option key={d} value={d}/>)}</datalist>
+          <input type="text" value={medDiag} onChange={e=>setMedDiag(e.target.value)} placeholder="سبب الزيارة أو التشخيص (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
           <select value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night">
-            <option value="6">كل 6 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option><option value="24">كل 24 ساعة</option>
+            <option value="4">كل 4 ساعات</option><option value="6">كل 6 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option><option value="24">كل 24 ساعة (يومياً)</option>
           </select>
+          <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-bold cursor-pointer dark:border-night-line dark:bg-night">
+            <input type="checkbox" checked={medOngoing} onChange={e=>setMedOngoing(e.target.checked)} className="accent-brand h-4 w-4"/>
+            <span>مستمر يومياً (فيتامين / مكمل بدون تاريخ انتهاء)</span>
+          </label>
           <label className="col-span-1 text-[11px] font-bold text-slate-500 sm:col-span-2">ميعاد أول جرعة<input type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
-          <div className="space-y-1"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام (مثلاً 5 أيام مضاد حيوي)</label><input type="number" min="1" max="60" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/></div>
+          {!medOngoing&&<div className="space-y-1 sm:col-span-2"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام (مثلاً 5 أيام مضاد حيوي)</label><input type="number" min="1" max="90" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/></div>}
         </div>
-        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ الدواء</button>
+        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ الدواء في الروشتة</button>
       </form>
       <div className="space-y-2.5">
         {mMeds.map(m=>{
-          const pct=Math.min(100,Math.round((m.taken/m.total)*100))
+          const pct=m.ongoing?100:Math.min(100,Math.round((m.taken/m.total)*100))
           return <div key={m.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2 text-xs">
-            <div className="flex justify-between items-center"><span className="font-bold text-sm">{m.name} — {m.dose}</span>
-            <button onClick={()=>setMeds(meds.filter(x=>x.id!==m.id))} className="text-slate-400 hover:text-red-600"><Trash2 size={15}/></button></div>
-            <p className="text-slate-500">كل {m.hrs} ساعات لمدة {m.days} أيام ({m.taken} من {m.total} جرعة)</p>
+            <div className="flex justify-between items-start gap-2">
+              <div>
+                <span className="font-bold text-sm">{m.name} — {m.dose}</span>
+                <div className="mt-0.5 flex flex-wrap gap-1.5 text-[10px]">
+                  {m.ongoing&&<span className="rounded-full bg-brand/15 px-2 py-0.5 font-extrabold text-brand dark:text-mint">{m.stopped?'مكمل متوقف':'مستمر يومياً (فيتامين/مكمل)'}</span>}
+                  {m.doctor&&<span className="rounded-full bg-paper px-2 py-0.5 font-bold text-nile dark:bg-night dark:text-slate-300">👨‍⚕️ د. {m.doctor}</span>}
+                  {m.diagnosis&&<span className="rounded-full bg-amber-50 px-2 py-0.5 font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">📋 {m.diagnosis}</span>}
+                </div>
+              </div>
+              <button onClick={()=>setMeds(meds.filter(x=>x.id!==m.id))} className="text-slate-400 hover:text-red-600"><Trash2 size={15}/></button>
+            </div>
+            <p className="text-slate-500">{m.ongoing?`كل ${m.hrs} ساعة · تم أخذ ${m.taken} جرعة`:`كل ${m.hrs} ساعات لمدة ${m.days} أيام (${m.taken} من ${m.total} جرعة)`}</p>
             {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-emerald">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
             {!!m.doseHistory?.length&&<p className="text-[11px] text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {new Date(m.doseHistory[m.doseHistory.length-1]).toLocaleString('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</p>}
-            {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
-              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · يوم {curDay} من {m.days}</span>
+            {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=m.ongoing?(Math.floor((m.taken||0)/perDay)+1):Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
+              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · {m.ongoing?`اليوم ${curDay}`:`يوم ${curDay} من ${m.days}`}</span>
               <div className="flex items-center gap-1.5">
-                {Array.from({length:perDay}).map((_,di)=>{const done=di<dayTaken||(m.taken>=m.total);return <button type="button" key={di} onClick={()=>{if(!done)setMeds(meds.map(x=>x.id===m.id?{...x,taken:Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-14),new Date().toISOString()]}:x))}} className={'grid h-6 w-6 place-items-center rounded-lg border text-[11px] font-bold '+(done?'border-brand bg-brand text-white':'border-slate-300 bg-white dark:border-night-line dark:bg-night-2')}>{done?'✓':''}</button>})}
+                {Array.from({length:perDay}).map((_,di)=>{const done=di<dayTaken||(!m.ongoing&&m.taken>=m.total);return <button type="button" key={di} onClick={()=>{if(!done&&!m.stopped)setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))}} className={'grid h-6 w-6 place-items-center rounded-lg border text-[11px] font-bold '+(done?'border-brand bg-brand text-white':'border-slate-300 bg-white dark:border-night-line dark:bg-night-2')}>{done?'✓':''}</button>})}
               </div>
             </div>})()}
             <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full rounded-full bg-brand" style={{width:pct+'%'}}/></div>
             <div className="flex gap-2 pt-1">
-              <button onClick={()=>setMeds(meds.map(x=>x.id===m.id?{...x,taken:Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-14),new Date().toISOString()]}:x))} className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-brand py-2 font-bold text-white"><Check size={14}/>تسجيل جرعة</button>
+              {!m.stopped&&<button onClick={()=>setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))} className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-brand py-2 font-bold text-white"><Check size={14}/>تسجيل جرعة</button>}
+              {m.ongoing&&<button type="button" onClick={()=>setMeds(meds.map(x=>x.id===m.id?{...x,stopped:!x.stopped}:x))} className="rounded-xl bg-slate-100 px-3 py-2 font-bold text-slate-700 dark:bg-night">{m.stopped?'إعادة تفعيل':'إيقاف المكمل'}</button>}
             </div>
           </div>
         })}
+      </div>
+    </div>}
+
+    {/* 2b. Unified Fever & Medicine Timeline (Inspired by Jojo: Child Health Records) */}
+    {tab==='fever'&&<div className="space-y-4">
+      <form onSubmit={addFever} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h3 className="font-bold text-sm">🌡️ تسجيل درجة الحرارة ({active?.name})</h3>
+            <p className="text-[11px] text-slate-500">سجل قراءات الحرارة مع جرعات الأدوية في خط زمني موحد لمتابعتها مع الطبيب (للحفظ فقط دون تشخيص).</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="number" step="0.1" min="34" max="43" value={tempVal} onChange={e=>setTempVal(e.target.value)} placeholder="درجة الحرارة (°C مثلاً 38.2)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
+          <input type="text" value={tempNote} onChange={e=>setTempNote(e.target.value)} placeholder="ملاحظة (مثال: كمادات فاترة / خمول)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
+          <select value={tempRemHrs} onChange={e=>setTempRemHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night">
+            <option value="0">بدون تذكير لإعادة القياس</option>
+            <option value="2">تذكير لإعادة القياس بعد ساعتين</option>
+            <option value="4">تذكير لإعادة القياس بعد 4 ساعات</option>
+            <option value="6">تذكير لإعادة القياس بعد 6 ساعات</option>
+          </select>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {['37.0','37.5','38.0','38.5','39.0'].map(tv=>(
+            <button key={tv} type="button" onClick={()=>setTempVal(tv)} className="rounded-xl bg-paper px-3 py-1 text-xs font-bold text-nile dark:bg-night dark:text-slate-200">{tv}°C</button>
+          ))}
+        </div>
+        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ قراءة الحرارة في السجل</button>
+      </form>
+
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
+        <div className="flex items-center justify-between">
+          <h3 className="font-extrabold text-sm text-nile dark:text-mint">⏱️ الخط الزمني الموحد للحرارة والجرعات ({unifiedTimeline.length})</h3>
+          {mFevers.length>0&&<button type="button" onClick={()=>setFevers(fevers.filter(x=>x.memberId!==active?.id))} className="text-[11px] font-bold text-rose-600">مسح قراءات الحرارة</button>}
+        </div>
+        {unifiedTimeline.length? (
+          <div className="space-y-2 border-r-2 border-brand/30 pr-3">
+            {unifiedTimeline.map(ev=>(
+              <div key={ev.id} className="flex items-center justify-between gap-2 rounded-2xl bg-paper p-3 dark:bg-night">
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <span className={'rounded-full px-2 py-0.5 text-[10px] font-extrabold '+(ev.kind==='fever'?'bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200':'bg-brand/15 text-brand dark:text-mint')}>
+                      {ev.kind==='fever'?'🌡️ حرارة':'💊 جرعة دواء'}
+                    </span>
+                    <span className="font-extrabold">{ev.title}</span>
+                  </div>
+                  {ev.sub&&<p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">{ev.sub}</p>}
+                  <p className="mt-0.5 text-[10px] text-slate-400">{new Date(ev.at).toLocaleString('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</p>
+                </div>
+                {ev.kind==='fever'&&(
+                  <button type="button" onClick={()=>setFevers(fevers.filter(x=>x.id!==ev.id))} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="py-4 text-center text-slate-400">لا توجد قراءات حرارة أو جرعات مسجلة بعد لهذا الفرد.</p>
+        )}
       </div>
     </div>}
 
@@ -363,12 +560,12 @@ export default function Family({onOpenCommunity,lang='ar'}){
       </div>)}</div>
     </div>}
 
-    {/* 4. Labs (Record-Only, Strictly NO Medical Advice) */}
+    {/* 4. Labs (Record-Only, Strictly NO Medical Advice + Lab Autocomplete & Local Photo) */}
     {tab==='labs'&&<div className="space-y-4">
       <form onSubmit={addLab} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
         <h3 className="font-bold text-sm">تسجيل نتيجة تحليل (للحفظ فقط — استشر طبيبك لتفسير النتائج)</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input type="text" value={labName} onChange={e=>setLabName(e.target.value)} placeholder="اسم التحليل (مثال: CBC / Hb)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="text" value={labName} onChange={e=>setLabName(e.target.value)} placeholder="اسم التحليل (مثال: CBC / Hb / CRP)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <input type="text" value={labVal} onChange={e=>setLabVal(e.target.value)} placeholder="النتيجة كما في التقرير" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <input type="date" value={labDate} onChange={e=>setLabDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         </div>
@@ -376,12 +573,33 @@ export default function Family({onOpenCommunity,lang='ar'}){
           <input type="number" step="any" value={labMin} onChange={e=>setLabMin(e.target.value)} placeholder="أقل معدل طبيعي (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <input type="number" step="any" value={labMax} onChange={e=>setLabMax(e.target.value)} placeholder="أعلى معدل طبيعي (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         </div>
-        <input type="text" value={labNote} onChange={e=>setLabNote(e.target.value)} placeholder="ملاحظة الطبيب أو اسم المعمل (اختياري)" className="w-full rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input type="text" list="rfq_labs_list" value={labCenter} onChange={e=>setLabCenter(e.target.value)} placeholder="اسم المعمل (اختياري — يُحفظ للإكمال التلقائي)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <datalist id="rfq_labs_list">{knownLabs.map(lb=><option key={lb} value={lb}/>)}</datalist>
+          <input type="text" value={labNote} onChange={e=>setLabNote(e.target.value)} placeholder="ملاحظة الطبيب (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-brand dark:bg-night">
+            <Camera size={14}/> {labPhoto?'تم إرفاق صورة التقرير ✓':'إرفاق صورة التقرير محلياً (اختياري)'}
+            <input type="file" accept="image/*" className="hidden" onChange={handleLabPhotoPick}/>
+          </label>
+          {labPhoto&&<button type="button" onClick={()=>setLabPhoto('')} className="text-[11px] font-bold text-rose-600">إزالة الصورة</button>}
+        </div>
         <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ النتيجة في السجل</button>
       </form>
-      <div className="space-y-2">{mLabs.map(l=><div key={l.id} className="flex items-center justify-between rounded-2xl bg-white p-3.5 text-xs dark:bg-night-2">
-        {(()=>{const n=parseFloat(l.val),mn=parseFloat(l.min),mx=parseFloat(l.max);const flag=!isNaN(n)&&((!isNaN(mn)&&n<mn)?'منخفض':(!isNaN(mx)&&n>mx)?'مرتفع':'');return <div><div className="flex items-center gap-1.5"><p className="font-bold">{l.name}: {l.val}</p>{flag&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-extrabold text-amber-800">{flag}</span>}</div><p className="text-slate-500">{l.date}{(l.min||l.max)?` · الطبيعي: ${l.min||'—'}–${l.max||'—'}`:''}{l.note?' · '+l.note:''}</p></div>})()}
-        <button onClick={()=>setLabs(labs.filter(x=>x.id!==l.id))} className="text-slate-400 hover:text-red-600"><Trash2 size={15}/></button>
+      <div className="space-y-2">{mLabs.map(l=><div key={l.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 text-xs dark:bg-night-2">
+        {(()=>{const n=parseFloat(l.val),mn=parseFloat(l.min),mx=parseFloat(l.max);const flag=!isNaN(n)&&((!isNaN(mn)&&n<mn)?'أقل من المرجع':(!isNaN(mx)&&n>mx)?'أعلى من المرجع':'');return <div className="flex items-center gap-3 min-w-0">
+          {l.photo&&<a href={l.photo} target="_blank" rel="noreferrer" className="shrink-0"><img src={l.photo} alt={l.name} className="h-12 w-12 rounded-xl border object-cover"/></a>}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <p className="font-bold">{l.name}: {l.val}</p>
+              {flag&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-extrabold text-amber-800">{flag}</span>}
+              {l.labCenter&&<span className="rounded-full bg-paper px-2 py-0.5 text-[9px] font-bold text-nile dark:bg-night dark:text-slate-300">🔬 {l.labCenter}</span>}
+            </div>
+            <p className="text-slate-500">{l.date}{(l.min||l.max)?` · المرجع المطبوع: ${l.min||'—'}–${l.max||'—'}`:''}{l.note?' · '+l.note:''}</p>
+          </div>
+        </div>})()}
+        <button onClick={()=>setLabs(labs.filter(x=>x.id!==l.id))} className="text-slate-400 hover:text-red-600 shrink-0"><Trash2 size={15}/></button>
       </div>)}</div>
     </div>}
 
@@ -395,24 +613,23 @@ export default function Family({onOpenCommunity,lang='ar'}){
         <p className="text-[11px] text-slate-400">المصدر: {item.source}</p>
       </div>)}
     </div>}
-      {/* Reminders and Family Pro sharing come after the family's own data */}
+
+    {/* Reminders and Family Pro sharing come after the family's own data */}
     <FamilyHousehold activeChild={active} meds={meds} isPro={isPro} onNotice={setNotice}/>
 
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-night-2">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-bold"><Bell size={16} className="text-emerald"/>تذكيرات الأدوية والتطعيمات</h3>
-        
+        <h3 className="flex items-center gap-2 text-sm font-bold"><Bell size={16} className="text-emerald"/>تذكيرات الأدوية والتطعيمات والحرارة</h3>
         <button onClick={toggleRem} className={'rounded-xl px-3 py-1.5 font-bold '+(remOn?'bg-slate-100 dark:bg-slate-700':'bg-brand text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
       </div>
       <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
       {remOn&&<div className="space-y-2">
-        <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
+        <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات وحرارة){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
         <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب إشعار بعد 5 ثواني</button>
       </div>}
       {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
       <p className="text-[11px] text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
     </div>
-
-</div>
+  </div>
 }

@@ -1,4 +1,6 @@
-const APP_CACHE = 'rafeeq-v1_680-app'
+const APP_CACHE = 'rafeeq-v1_700-app'
+// Previous app cache purged on activate: rafeeq-v1_680-app
+const LEGACY_APP_CACHES = ['rafeeq-v1_680-app', 'rafeeq-v1_01-app']
 // Must match MUSHAF_CACHE_NAME in src/utils/mushafCache.js
 const MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'
 
@@ -12,7 +14,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== APP_CACHE && k !== MUSHAF_CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== APP_CACHE && k !== MUSHAF_CACHE || LEGACY_APP_CACHES.includes(k)).map(k => caches.delete(k)))
     )
   )
   self.clients.claim()
@@ -23,8 +25,11 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return
   const url = new URL(r.url)
 
-  // Mushaf SVG pages (pinned CDN version): cache-first, kept for offline reading.
-  if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('MushafDatabase-Ligature-Based-SVG')) {
+  // Mushaf SVG/PNG pages: cache-first, kept for offline reading.
+  if (
+    (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('MushafDatabase-Ligature-Based-SVG')) ||
+    (url.hostname === 'cdn.islamic.network' && url.pathname.includes('/quran/images/'))
+  ) {
     e.respondWith(
       caches.open(MUSHAF_CACHE).then(async cache => {
         const hit = await cache.match(r)

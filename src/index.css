@@ -2,30 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ───────────────────────── Rafeeq visual identity v2 ─────────────────────────
+/* ───────────────────────── Rafeeq visual identity v2.0 (V1.7.0) ─────────────────────────
    One set of variables drives every color. Tailwind tokens (brand, nile, paper…)
    read them, so light/dark mode and the app themes switch the whole app at once. */
 :root, [data-theme="classic"] {
   --c-brand: 22 139 120;      /* #168B78 Rafeeq emerald — actions */
   --c-brand-light: 126 218 199;/* mint-teal brand text on dark */
   --c-nile: 18 63 70;         /* #123F46 headings, dark surfaces */
-  --c-paper: 247 248 244;     /* #F7F8F4 warm-white background */
-  --c-line: 223 231 227;      /* #DFE7E3 hairlines */
+  --c-paper: 244 247 246;     /* #F4F7F6 Crisp Porcelain background */
+  --c-line: 220 230 227;      /* #DCE6E3 hairlines */
   --c-mint: 189 229 217;      /* #BDE5D9 */
-  --c-mint-wash: 230 242 238; /* #E6F2EE icon tiles */
+  --c-mint-wash: 228 242 238; /* #E4F2EE icon tiles */
   --c-brass: 244 185 66;      /* #F4B942 Pro accent */
   --c-brass-deep: 138 106 43; /* #8A6A2B */
-  --c-ink: 30 46 48;          /* #1E2E30 body text */
-  --c-night: 11 37 41;        /* #0B2529 */
-  --c-night-2: 18 49 53;      /* deep teal surface */
-  --c-night-line: 34 67 70;   /* dark teal borders */
+  --c-ink: 23 42 46;          /* #172A2E body text */
+  --c-night: 9 29 32;         /* #091D20 */
+  --c-night-2: 15 41 45;      /* #0F292D deep teal surface */
+  --c-night-line: 30 61 66;   /* #1E3D42 dark teal borders */
   --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
 }
-[data-theme="royal_gold"]      { --c-brand: 176 120 26;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70; }
-[data-theme="emerald_night"]   { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56; }
-[data-theme="midnight_indigo"] { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100; }
-[data-theme="burgundy_velvet"] { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45; }
-[data-theme="royal_violet"]    { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98; }
+[data-theme="royal_gold"]           { --c-brand: 176 120 26;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70; }
+[data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56; }
+[data-theme="midnight_indigo"]      { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100; }
+[data-theme="burgundy_velvet"]      { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45; }
+[data-theme="royal_violet"]         { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98; }
+[data-theme="papyrus_sand"]         { --c-brand: 180 102 28;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 250 246 238; --c-line: 232 222 204; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 28 18 10; --c-night-2: 42 28 16; --c-night-line: 74 52 32; }
+[data-theme="mediterranean_breeze"] { --c-brand: 2 132 199;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 242 248 252; --c-line: 216 232 244; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 8 28 44;  --c-night-2: 14 42 66; --c-night-line: 30 68 102; }
+[data-theme="nubian_terracotta"]    { --c-brand: 194 65 12;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 252 246 242; --c-line: 238 220 210; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 32 14 8;  --c-night-2: 48 22 14; --c-night-line: 84 40 26; }
 
 /* Legacy variables used by the landing page and older components */
 :root {
@@ -42,7 +45,7 @@
   --rf-bg: rgb(var(--c-night));
   --rf-surface: rgb(var(--c-night-2));
   --rf-border: rgb(var(--c-night-line));
-  --rf-ink: #E4ECEA;
+  --rf-ink: #E8F1EF;
 }
 /* Brand-colored text needs a lighter tone on dark backgrounds to stay readable (WCAG AA) */
 .dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
@@ -52,7 +55,6 @@
 .dark .shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-night-line)) !important; }
 /* Big radii were used everywhere; one card radius keeps the hierarchy readable */
 .rounded-3xl { border-radius: 20px; }
-
 
 html, body, #root { min-height: 100%; }
 
@@ -233,7 +235,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background-size: 200% 100%;
   animation: rf-shimmer 2.8s infinite linear;
 }
-.rf-glow-name { text-shadow: 0 0 8px currentColor; background: transparent !important; }
+/* Crisp executive metallic Pro name style (replaces blurry neon pink text-shadow) */
+.rf-glow-name {
+  text-shadow: 0 1px 1px rgba(18, 63, 70, 0.12);
+  background: transparent !important;
+  letter-spacing: -0.01em;
+}
 
 .rf-num { font-variant-numeric: tabular-nums; }
 @keyframes rf-toast-down { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
@@ -299,7 +306,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-frame-flame { box-shadow: 0 0 0 2px #10B981, 0 0 12px rgba(16,185,129,0.5); animation: rf-flame 2.4s ease-in-out infinite; }
 .rf-frame-pulse { box-shadow: 0 0 0 2px #0EA5E9; animation: rf-pulse-ring 2s ease-in-out infinite; }
 .rf-frame-float { animation: rf-float 2.8s ease-in-out infinite; }
-
 
 /* V1.6.1 visual refinement — preserve existing component behavior */
 .rf-landing {

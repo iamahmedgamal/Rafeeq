@@ -12,24 +12,27 @@ export const POST_TAGS = [
 ]
 
 export const APP_THEMES = [
+  { id: 'classic', label: 'رفيق الكلاسيكي', preview: 'linear-gradient(135deg, #123F46, #168B78)', proOnly: false },
   { id: 'emerald_calm', label: 'زمردي هادئ', preview: '#0F766E', proOnly: false },
   { id: 'nile_mist', label: 'نيلي سماوي', preview: '#1D4ED8', proOnly: false },
-  { id: 'warm_night', label: 'ليلي دافئ', preview: '#B45309', proOnly: true },
-  { id: 'classic', label: 'رفيق الكلاسيكي', preview: 'linear-gradient(135deg, #123F46, #168B78)', proOnly: false },
-  { id: 'royal_gold', label: 'ذهبي ملكي', preview: 'linear-gradient(135deg, #123F46, #B45309, #F4B942)', proOnly: true },
+  { id: 'papyrus_sand', label: 'رمال البردي الدافئة', preview: 'linear-gradient(135deg, #78350F, #D97706)', proOnly: false },
+  { id: 'mediterranean_breeze', label: 'نسيم المتوسط', preview: 'linear-gradient(135deg, #0C4A6E, #0284C7)', proOnly: false },
   { id: 'emerald_night', label: 'زمردي مشرق', preview: 'linear-gradient(135deg, #064E3B, #10B981)', proOnly: false },
   { id: 'midnight_indigo', label: 'نيلي عصري', preview: 'linear-gradient(135deg, #1E3A8A, #0284C7)', proOnly: false },
+  { id: 'warm_night', label: 'ليلي دافئ', preview: '#B45309', proOnly: true },
+  { id: 'royal_gold', label: 'ذهبي ملكي', preview: 'linear-gradient(135deg, #123F46, #B45309, #F4B942)', proOnly: true },
+  { id: 'nubian_terracotta', label: 'طمي النوبة الأصيل', preview: 'linear-gradient(135deg, #7C2D12, #EA580C)', proOnly: true },
   { id: 'burgundy_velvet', label: 'عنابي فاخر', preview: 'linear-gradient(135deg, #4C0519, #E11D48)', proOnly: true },
   { id: 'royal_violet', label: 'بنفسجي ملكي', preview: 'linear-gradient(135deg, #3B0764, #7C3AED)', proOnly: true }
 ]
 
 export const PRO_NAME_COLORS = [
   { id: 'default', label: 'افتراضي', hex: '' },
-  { id: 'gold', label: 'ذهبي متوهج', hex: '#D97706' },
-  { id: 'emerald', label: 'زمردي مشع', hex: '#10B981' },
-  { id: 'sky', label: 'أزرق سماوي', hex: '#0EA5E9' },
-  { id: 'rose', label: 'وردي متوهج', hex: '#F43F5E' },
-  { id: 'violet', label: 'بنفسجي نيون', hex: '#8B5CF6' }
+  { id: 'gold', label: 'ذهبي ملكي', hex: '#D97706' },
+  { id: 'emerald', label: 'زمردي النيل', hex: '#0D9488' },
+  { id: 'sky', label: 'ياقوتي سماوي', hex: '#0284C7' },
+  { id: 'rose', label: 'عنابي دافئ', hex: '#BE123C' },
+  { id: 'violet', label: 'بنفسجي ملكي', hex: '#7C3AED' }
 ]
 
 export const STAFF_TAG_SUGGESTIONS = [
@@ -40,11 +43,11 @@ export const STAFF_TAG_SUGGESTIONS = [
   { label: 'VIP داعم', bg: '#4C1D95', text: '#DDD6FE' }
 ]
 
-// 38 unified vector avatars: 16 classic + 8 Egyptian/Arab Flat Vector characters + 8 animated Pro + 6 hidden Admin-only VIP
+// 38 unified vector avatars: 16 classic + 8 Egyptian/Arab Flat Vector characters + 6 Egyptian thematic icons + 8 animated Pro + 6 hidden Admin-only VIP (zero pigs)
 export const AVATARS = [
-  { id: 'av_1', label: 'قطة لطيفة', gender: 'unspecified', bg: '#E5F2EE', fg: '#123F46', accent: '#168B78', shape: 'cat', proOnly: false },
+  { id: 'av_1', label: 'قطة لطيفة', gender: 'unspecified', bg: '#E4F2EE', fg: '#123F46', accent: '#168B78', shape: 'cat', proOnly: false },
   { id: 'av_2', label: 'كلب وفي', gender: 'unspecified', bg: '#FEF3C7', fg: '#78350F', accent: '#D97706', shape: 'dog', proOnly: false },
-  { id: 'av_3', label: 'باندا هادئ', gender: 'unspecified', bg: '#F1F5F9', fg: '#0F172A', accent: '#168B78', shape: 'panda', proOnly: false },
+  { id: 'av_3', label: 'باندا هادئ', gender: 'unspecified', bg: '#EBF3F0', fg: '#0F172A', accent: '#168B78', shape: 'panda', proOnly: false },
   { id: 'av_4', label: 'بومة حكيمة', gender: 'unspecified', bg: '#EDE9FE', fg: '#4C1D95', accent: '#8B5CF6', shape: 'owl', proOnly: false },
   { id: 'av_5', label: 'ثعلب ذكي', gender: 'unspecified', bg: '#FFEDD5', fg: '#9A3412', accent: '#F97316', shape: 'fox', proOnly: false },
   { id: 'av_6', label: 'أسد شجاع', gender: 'male', bg: '#FEF9C3', fg: '#713F12', accent: '#EAB308', shape: 'lion', proOnly: false },
@@ -67,13 +70,13 @@ export const AVATARS = [
   { id: 'av_22', label: 'جد حكيم', gender: 'male', bg: '#F1F5F9', fg: '#123F46', accent: '#64748B', shape: 'eg_elder_man', proOnly: false },
   { id: 'av_23', label: 'جدة حنونة', gender: 'female', bg: '#EDE9FE', fg: '#123F46', accent: '#7C3AED', shape: 'eg_elder_woman', proOnly: false },
   { id: 'av_24', label: 'مبدع تقني', gender: 'male', bg: '#CCFBF1', fg: '#123F46', accent: '#0D9488', shape: 'eg_tech_man', proOnly: false },
-  // 6 additional free avatars (no Pro tag)
-  { id: 'av_25', label: 'صقر الذهبي', gender: 'male', bg: '#FEF3C7', fg: '#78350F', accent: '#F59E0B', shape: 'falcon', proOnly: false },
-  { id: 'av_26', label: 'لوتس النيل', gender: 'female', bg: '#E0F2FE', fg: '#0C4A6E', accent: '#0EA5E9', shape: 'lotus', proOnly: false },
-  { id: 'av_27', label: 'رحّالة النجوم', gender: 'unspecified', bg: '#EDE9FE', fg: '#4C1D95', accent: '#7C3AED', shape: 'astronaut', proOnly: false },
-  { id: 'av_28', label: 'قائد البوصلة', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#16A34A', shape: 'compass', proOnly: false },
-  { id: 'av_29', label: 'غزال الصحراء', gender: 'female', bg: '#FFEDD5', fg: '#9A3412', accent: '#EA580C', shape: 'deer', proOnly: false },
-  { id: 'av_30', label: 'أسد الواحة', gender: 'male', bg: '#FCE7F3', fg: '#831843', accent: '#DB2777', shape: 'lion', proOnly: false },
+  // 6 New Egyptian Heritage & Profession Flat Duotone Vector Avatars (Free)
+  { id: 'av_25', label: 'مركب النيل (فلوكة)', gender: 'unspecified', bg: '#E0F2FE', fg: '#0C4A6E', accent: '#0284C7', shape: 'nile_felucca', proOnly: false },
+  { id: 'av_26', label: 'فانوس التراث', gender: 'unspecified', bg: '#FEF3C7', fg: '#78350F', accent: '#F59E0B', shape: 'islamic_lantern', proOnly: false },
+  { id: 'av_27', label: 'واحة النخيل', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#16A34A', shape: 'palm_oasis', proOnly: false },
+  { id: 'av_28', label: 'تاج الحضارة', gender: 'unspecified', bg: '#FEF9C3', fg: '#713F12', accent: '#D97706', shape: 'pharaoh_crown', proOnly: false },
+  { id: 'av_29', label: 'طبيب العائلة', gender: 'unspecified', bg: '#CCFBF1', fg: '#115E59', accent: '#0D9488', shape: 'doctor_care', proOnly: false },
+  { id: 'av_30', label: 'مهندس البناء', gender: 'unspecified', bg: '#FFEDD5', fg: '#9A3412', accent: '#EA580C', shape: 'engineer_helmet', proOnly: false },
   // 8 Animated Pro-exclusive avatars
   { id: 'av_pro_1', label: 'أمير النيل (Pro)', gender: 'male', bg: '#123F46', fg: '#F4B942', accent: '#F59E0B', shape: 'eg_man_1', anim: 'flame', proOnly: true },
   { id: 'av_pro_2', label: 'رائدة النور (Pro)', gender: 'female', bg: '#0B2529', fg: '#F4B942', accent: '#10B981', shape: 'eg_hijab_1', anim: 'pulse', proOnly: true },
@@ -83,7 +86,7 @@ export const AVATARS = [
   { id: 'av_pro_6', label: 'ست الكل (Pro)', gender: 'female', bg: '#1E3A8A', fg: '#F4B942', accent: '#38BDF8', shape: 'eg_elder_woman', anim: 'pulse', proOnly: true },
   { id: 'av_pro_7', label: 'فارس الأناقة (Pro)', gender: 'male', bg: '#3B0764', fg: '#FDE047', accent: '#C084FC', shape: 'eg_man_glasses', anim: 'flame', proOnly: true },
   { id: 'av_pro_8', label: 'رفيقة الأسرة (Pro)', gender: 'female', bg: '#4C0519', fg: '#FDE68A', accent: '#FB7185', shape: 'eg_hijab_2', anim: 'float', proOnly: true },
-  // 6 Hidden Admin-only VIP avatars (not shown in public picker unless assigned by Admin)
+  // 6 Hidden Admin-only VIP avatars
   { id: 'av_vip_1', label: 'تنين الزمرد (VIP)', gender: 'unspecified', bg: '#022C22', fg: '#34D399', accent: '#F4B942', shape: 'flame', anim: 'flame', proOnly: true, vipOnly: true },
   { id: 'av_vip_2', label: 'نجم المجرة (VIP)', gender: 'unspecified', bg: '#0F172A', fg: '#E879F9', accent: '#38BDF8', shape: 'star', anim: 'float', proOnly: true, vipOnly: true },
   { id: 'av_vip_3', label: 'تاج السفير (VIP)', gender: 'unspecified', bg: '#450A0A', fg: '#FDE047', accent: '#FB7185', shape: 'crown', anim: 'flame', proOnly: true, vipOnly: true },
@@ -196,7 +199,6 @@ export const SPECIAL_EMOTES = [
   { id: 'vip_gem', label: 'جوهرة VIP (مخفي)', icon: '◆', proOnly: true, vipOnly: true },
   { id: 'vip_shield', label: 'درع المؤسس (مخفي)', icon: '⛨', proOnly: true, vipOnly: true }
 ]
-
 
 export function referralCodeForUid(uid = '') {
   const s = String(uid || '')

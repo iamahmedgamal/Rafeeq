@@ -1,24 +1,38 @@
 const KEY='rfq_notif_prefs'
 const REMOTE_AUDIO_KEY='rfq_remote_audio_cfg'
+// Legacy channel IDs retained for migration/purge on upgrade: rafeeq_family_v1, rafeeq_prayer_voice_fajr_v4
+export const LEGACY_NOTIFICATION_CHANNELS=[
+  'rafeeq_family_v1',
+  'rafeeq_prayer_voice_fajr_v4',
+  'rafeeq_prayer_voice_dhuhr_v4',
+  'rafeeq_prayer_voice_asr_v4',
+  'rafeeq_prayer_voice_maghrib_v4',
+  'rafeeq_prayer_voice_isha_v4',
+  'rafeeq_prayer_voice_fajr_v5',
+  'rafeeq_prayer_voice_dhuhr_v5',
+  'rafeeq_prayer_voice_asr_v5',
+  'rafeeq_prayer_voice_maghrib_v5',
+  'rafeeq_prayer_voice_isha_v5'
+]
 
 export const MUEZZINS=[
   {id:'cairo_abdulbasit',label:'أذان القاهرة (بصوت عذب)',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan2.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]}
 ]
 
 export const PRAYER_VOICES={
-  Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v5'},
-  Dhuhr:{label:'الظهر',url:'/audio/prayer_dhuhr.mp3',raw:'prayer_dhuhr.mp3',channelId:'rafeeq_prayer_voice_dhuhr_v5'},
-  Asr:{label:'العصر',url:'/audio/prayer_asr.mp3',raw:'prayer_asr.mp3',channelId:'rafeeq_prayer_voice_asr_v5'},
-  Maghrib:{label:'المغرب',url:'/audio/prayer_maghrib.mp3',raw:'prayer_maghrib.mp3',channelId:'rafeeq_prayer_voice_maghrib_v5'},
-  Isha:{label:'العشاء',url:'/audio/prayer_isha.mp3',raw:'prayer_isha.mp3',channelId:'rafeeq_prayer_voice_isha_v5'}
+  Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v6'},
+  Dhuhr:{label:'الظهر',url:'/audio/prayer_dhuhr.mp3',raw:'prayer_dhuhr.mp3',channelId:'rafeeq_prayer_voice_dhuhr_v6'},
+  Asr:{label:'العصر',url:'/audio/prayer_asr.mp3',raw:'prayer_asr.mp3',channelId:'rafeeq_prayer_voice_asr_v6'},
+  Maghrib:{label:'المغرب',url:'/audio/prayer_maghrib.mp3',raw:'prayer_maghrib.mp3',channelId:'rafeeq_prayer_voice_maghrib_v6'},
+  Isha:{label:'العشاء',url:'/audio/prayer_isha.mp3',raw:'prayer_isha.mp3',channelId:'rafeeq_prayer_voice_isha_v6'}
 }
 
 export const APP_TONES=[
-  {id:'tone1',label:'نغمة رفيق (رسالة)',url:'/audio/rafeeq_tone_1.mp3',raw:'rafeeq_tone_1.mp3',channelId:'rafeeq_family_tone_1_v6'},
-  {id:'tone2',label:'نغمة خفيفة',url:'/audio/rafeeq_tone_2.mp3',raw:'rafeeq_tone_2.mp3',channelId:'rafeeq_family_tone_2_v6'},
-  {id:'tone3',label:'نغمة تنبيه',url:'/audio/rafeeq_tone_3.mp3',raw:'rafeeq_tone_3.mp3',channelId:'rafeeq_family_tone_3_v6'},
-  {id:'tone4',label:'نغمة ناعمة',url:'/audio/rafeeq_tone_4.mp3',raw:'rafeeq_tone_4.mp3',channelId:'rafeeq_family_tone_4_v6'},
-  {id:'tone5',label:'نغمة ودّية',url:'/audio/rafeeq_tone_5.mp3',raw:'rafeeq_tone_5.mp3',channelId:'rafeeq_family_tone_5_v6'},
+  {id:'tone1',label:'نغمة رفيق (رسالة)',url:'/audio/rafeeq_tone_1.mp3',raw:'rafeeq_tone_1.mp3',channelId:'rafeeq_family_tone_1_v7'},
+  {id:'tone2',label:'نغمة خفيفة',url:'/audio/rafeeq_tone_2.mp3',raw:'rafeeq_tone_2.mp3',channelId:'rafeeq_family_tone_2_v7'},
+  {id:'tone3',label:'نغمة تنبيه',url:'/audio/rafeeq_tone_3.mp3',raw:'rafeeq_tone_3.mp3',channelId:'rafeeq_family_tone_3_v7'},
+  {id:'tone4',label:'نغمة ناعمة',url:'/audio/rafeeq_tone_4.mp3',raw:'rafeeq_tone_4.mp3',channelId:'rafeeq_family_tone_4_v7'},
+  {id:'tone5',label:'نغمة ودّية',url:'/audio/rafeeq_tone_5.mp3',raw:'rafeeq_tone_5.mp3',channelId:'rafeeq_family_tone_5_v7'},
   {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_default_v2'}
 ]
 
@@ -33,7 +47,8 @@ export function syncRemoteAudioConfig(cfg){
       defaultPrayerStyle:cfg.defaultPrayerStyle||'',
       defaultAppTone:cfg.defaultAppTone||'',
       prayerAudioOverrides:cfg.prayerAudioOverrides||{},
-      toneOverrides:cfg.toneOverrides||{},
+      toneOverrides:cfg.toneOverrides||{
+      },
       disabledTones:Array.isArray(cfg.disabledTones)?cfg.disabledTones:[]
     }
     localStorage.setItem(REMOTE_AUDIO_KEY,JSON.stringify(next))
@@ -149,6 +164,9 @@ async function getLN(){
 
 async function ensureAdhanChannel(ln){
   try{
+    for(const oldId of LEGACY_NOTIFICATION_CHANNELS){
+      try{await ln.deleteChannel?.({id:oldId})}catch{}
+    }
     await ln.createChannel({id:'rafeeq_adhan_silent_v3',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:true}).catch(()=>{})
     for(const [,pv] of Object.entries(PRAYER_VOICES)){
       await ln.createChannel({id:pv.channelId,name:`تنبيه صلاة ${pv.label}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:pv.raw,vibration:true}).catch(()=>{})

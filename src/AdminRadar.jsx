@@ -10,10 +10,13 @@ const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:bor
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
 export default function AdminRadar() {
-  const [section, setSection] = useState('gov') // gov | schools | family
+  const [section, setSection] = useState('gov') // gov | transit | trains | family | schools | tips
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
   const [queue, setQueue] = useState([])
   const [staged, setStaged] = useState([])
+  const [extractUrl, setExtractUrl] = useState('')
+  const [extractRaw, setExtractRaw] = useState('')
+  const [extractBusy, setExtractBusy] = useState(false)
   const [form, setForm] = useState({
     serviceId: BUILTIN[0].id,
     category: 'fees',
@@ -34,12 +37,39 @@ export default function AdminRadar() {
       setStaged(s.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
     try {
-      const q = await getDocs(query(collection(db, 'radarQueue'), orderBy('createdAt', 'desc'), limit(60)))
+      const q = await getDocs(query(collection(db, 'radarQueue'), orderBy('createdAt', 'desc'), limit(80)))
       setQueue(q.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
   }
 
   useEffect(() => { loadAll() }, [])
+
+  const stageItemsToQueue = async (items, modeOverride = section) => {
+    let added = 0
+    for (const item of items.slice(0, 8)) {
+      if (queue.some(q => q.title === item.title && q.mode === (item.mode || modeOverride))) continue
+      await addDoc(collection(db, 'radarQueue'), {
+        mode: item.mode || modeOverride,
+        title: item.title || '',
+        summary: item.summary || item.description || '',
+        description: item.catAr || item.description || '',
+        route: item.route || item.line || '',
+        fare: item.fare || item.price || '',
+        no: item.no || '',
+        dep: item.dep || '',
+        arr: item.arr || '',
+        stops: Array.isArray(item.stops) ? item.stops : [],
+        ageGroup: item.ageGroup || '',
+        sourceUrl: item.link || item.sourceUrl || '',
+        sourceName: item.source || 'مصدر ويب',
+        isVerifiedSource: !!item.isVerifiedSource,
+        status: 'pending',
+        createdAt: serverTimestamp()
+      })
+      added++
+    }
+    return added
+  }
 
   const scanOnline = async () => {
     setRss(r => ({ ...r, loading: true }))
@@ -50,32 +80,42 @@ export default function AdminRadar() {
       const j = await r.json()
       const items = j.items || []
       setRss({ loading: false, items, checkedAt: j.checkedAt || '' })
-      // Stage top 5 fresh items into radarQueue for admin review (never auto-published)
-      let added = 0
-      for (const item of items.slice(0, 5)) {
-        if (queue.some(q => q.title === item.title)) continue
-        await addDoc(collection(db, 'radarQueue'), {
-          mode: section,
-          title: item.title,
-          description: item.catAr || '',
-          ageGroup: item.ageGroup || '',
-          sourceUrl: item.link || '',
-          sourceName: item.source || '',
-          isVerifiedSource: !!item.isVerifiedSource,
-          status: 'pending',
-          createdAt: serverTimestamp()
-        })
-        added++
-      }
+      const added = await stageItemsToQueue(items, section)
       if (added) {
-        setMsg(`تم جلب ${items.length} نتيجة وإضافة ${added} عنصر لقائمة المراجعة (لن تظهر في التطبيق قبل موافقتك).`)
+        setMsg(`تم استخراج ${items.length} سجل وإضافة ${added} عنصر لطابور المراجعة (لن تظهر في التطبيق قبل موافقتك).`)
         loadAll()
       } else {
-        setMsg(`تم فحص ${items.length} نتيجة — كلها موجودة مسبقاً أو جاهزة تحت.`)
+        setMsg(`تم فحص ${items.length} نتيجة — كلها موجودة مسبقاً في طابور المراجعة.`)
       }
     } catch {
       setRss(r => ({ ...r, loading: false }))
       setMsg('تعذر الفحص الأونلاين حالياً.')
+    }
+  }
+
+  const runDirectWebExtraction = async e => {
+    e.preventDefault()
+    if (!extractUrl.trim() && !extractRaw.trim()) return
+    setExtractBusy(true)
+    setMsg('')
+    try {
+      const tok = await auth.currentUser.getIdToken()
+      const r = await fetch(apiUrl('/api/radar'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+        body: JSON.stringify({ targetMode: section, url: extractUrl.trim(), rawText: extractRaw.trim() })
+      })
+      const j = await r.json()
+      const items = j.items || []
+      const added = await stageItemsToQueue(items, section)
+      setExtractUrl('')
+      setExtractRaw('')
+      setMsg(`تم استخراج ${added} عنصر مهيكل من المصدر الخارجي وإضافته لطابور المراجعة والاعتماد!`)
+      loadAll()
+    } catch (err) {
+      setMsg('تعذر الاستخراج من الرابط: ' + (err?.message || ''))
+    } finally {
+      setExtractBusy(false)
     }
   }
 
@@ -90,29 +130,69 @@ export default function AdminRadar() {
           verifiedAt: new Date().toISOString().slice(0, 10),
           createdAt: serverTimestamp()
         })
+      } else if (item.mode === 'transit') {
+        await addDoc(collection(db, 'transitData'), {
+          type: 'bus',
+          no: item.no || 'خط جديد',
+          typeLabel: item.description || 'مواصلات عامة',
+          route: item.route || item.summary || item.title,
+          fare: item.fare || 'حسب التعريفة',
+          sourceUrl: item.sourceUrl || '',
+          verifiedAt: new Date().toISOString().slice(0, 10),
+          createdAt: serverTimestamp()
+        })
+      } else if (item.mode === 'trains') {
+        await addDoc(collection(db, 'transitData'), {
+          type: 'train',
+          no: item.no || item.title,
+          line: item.route || 'القاهرة ← المحافظات',
+          dep: item.dep || 'راجع الجدول',
+          arr: item.arr || 'راجع الجدول',
+          price: item.fare || 'حسب الدرجة',
+          stops: Array.isArray(item.stops) && item.stops.length ? item.stops : [item.summary || item.title],
+          sourceUrl: item.sourceUrl || 'https://obs.enr.gov.eg',
+          createdAt: serverTimestamp()
+        })
       } else if (item.mode === 'family') {
         await addDoc(collection(db, 'familyTips'), {
           title: item.title,
-          description: item.description || item.title,
-          ageGroup: item.ageGroup || '0-3 شهور',
+          description: item.summary || item.description || item.title,
+          ageGroup: item.ageGroup || 'الكل',
           sourceUrl: item.sourceUrl || '',
           createdAt: serverTimestamp()
+        })
+        await addDoc(collection(db, 'familyGuides'), {
+          type: 'qa',
+          age: item.ageGroup || 'الكل',
+          q: item.title,
+          a: item.summary || item.description || item.title,
+          source: item.sourceName || 'دليل الأسرة',
+          createdAt: serverTimestamp()
+        })
+      } else if (item.mode === 'tips') {
+        await addDoc(collection(db, 'messages'), {
+          title: item.title,
+          body: item.summary || item.description || item.title,
+          kind: 'inbox',
+          to: 'all',
+          from: auth.currentUser?.email || 'radar',
+          ts: serverTimestamp()
         })
       } else {
         await addDoc(collection(db, 'services'), {
           name: item.title,
           online: 'راجع الرابط الرسمي',
-          docs: [item.description || 'البطاقة الشخصية'],
+          docs: [item.summary || item.description || 'البطاقة الشخصية'],
           steps: ['مراجعة التفاصيل من المصدر الرسمي'],
-          fees: ['تحدد حسب المصلحة'],
+          fees: [{ label: 'الرسوم', price: item.fare || 'تحدد حسب المصلحة' }],
           link: item.sourceUrl || 'https://digital.gov.eg',
           source: item.sourceName || 'رادار رفيق',
           verifiedAt: new Date().toISOString().slice(0, 10)
         })
       }
       await updateDoc(doc(db, 'radarQueue', item.id), { status: 'published', publishedAt: serverTimestamp() })
-      await audit('radar_queue_publish', `${item.mode}: ${item.title}{item.summary&&<p className="mt-1 text-xs font-normal leading-5 text-slate-600 dark:text-slate-300">{item.summary}</p>}`)
-      setMsg('تمت الإضافة للتطبيق مباشرة بدون أي تعديل في الكود!')
+      await audit('radar_queue_publish', `${item.mode}: ${item.title}`)
+      setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة بدون الحاجة لتحديث الكود!')
       loadAll()
     } catch (e) {
       setMsg('تعذر النشر: ' + e.message)
@@ -163,43 +243,87 @@ export default function AdminRadar() {
 
   const visibleQueue = queue.filter(q => q.mode === section && q.status !== 'published')
 
+  const SECTION_LABELS = {
+    gov: 'المصالح الحكومية والرسوم',
+    transit: 'خطوط المواصلات والمترو والـ BRT',
+    trains: 'القطارات ومواعيد السكة الحديد',
+    family: 'الأسرة والطفل والبيت',
+    schools: 'المدارس والتنسيق',
+    tips: 'النصائح الذكية اليومية'
+  }
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        {[['gov', 'مصالح حكومية'], ['schools', 'مدارس'], ['family', 'الأسرة والطفل (حسب العمر)']].map(([k, l]) => (
-          <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-4 py-2 text-xs font-bold ' + (section === k ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{l}</button>
+      <div className="flex flex-wrap gap-1.5">
+        {[
+          ['gov', '🏛️ مصالح حكومية'],
+          ['transit', '🚇 مواصلات وخطوط جديدة'],
+          ['trains', '🚆 القطارات والسكة الحديد'],
+          ['family', '👶 الأسرة والطفل (حسب العمر)'],
+          ['schools', '🎓 مدارس'],
+          ['tips', '💡 نصائح ذكية للبيت والمشاوير']
+        ].map(([k, l]) => (
+          <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-3.5 py-2 text-xs font-bold transition ' + (section === k ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{l}</button>
         ))}
       </div>
 
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-bold">الرادار الذكي — {section === 'gov' ? 'المصالح الحكومية' : section === 'schools' ? 'المدارس والتنسيق' : 'معلومات الأسرة والطفل'}</h2>
-            <p className="text-xs text-slate-500">ابحث أونلاين بضغطة زر؛ كل النتائج بتتحط في قائمة الانتظار هنا ومبتتنشرش للتطبيق غير لما تدوس «اعتماد وإضافة للتطبيق».</p>
+            <h2 className="font-bold text-sm">⚡ مركز الأتمتة واستخراج البيانات الذكي — {SECTION_LABELS[section]}</h2>
+            <p className="text-xs text-slate-500">يستخرج بيانات مهيكلة (خطوط مواصلات، قطارات، إرشادات أسرة، مصالح، ونصائح) من المصادر الرسمية والإنترنت ويضعها في طابور المراجعة لتعتمدها بضغطة زر.</p>
           </div>
           <button onClick={scanOnline} disabled={rss.loading} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
-            {rss.loading ? 'جاري البحث أونلاين...' : 'بحث وجلب بيانات جديدة الآن'}
+            {rss.loading ? 'جاري السحب والاستخراج...' : 'بحث وجلب بيانات مهيكلة الآن'}
           </button>
         </div>
+
+        <form onSubmit={runDirectWebExtraction} className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
+          <p className="text-xs font-extrabold text-nile dark:text-mint">🌐 استخراج مخصص من أي موقع ويب أو جدول بيانات (بدون أخبار)</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input
+              dir="ltr"
+              className={inp + ' sm:col-span-2'}
+              value={extractUrl}
+              onChange={e => setExtractUrl(e.target.value)}
+              placeholder="https://... الصق رابط صفحة ويب (هيئة الأنفاق، السكة الحديد، وزارة الصحة...)"
+            />
+            <button type="submit" disabled={extractBusy} className="rounded-xl bg-nile px-4 py-2 text-xs font-bold text-white dark:bg-brand disabled:opacity-50">
+              {extractBusy ? 'جاري التحليل...' : 'استخراج لطابور المراجعة'}
+            </button>
+          </div>
+          <textarea
+            rows={2}
+            className={inp}
+            value={extractRaw}
+            onChange={e => setExtractRaw(e.target.value)}
+            placeholder="أو الصق نصاً / جدول محطات / مواعيد قطارات / نصائح هنا ليتم تفكيكه وتحويله لبطاقات جاهزة للمراجعة..."
+          />
+        </form>
 
         {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-night dark:text-mint">{msg}</p>}
 
         <div className="space-y-2">
-          <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة ({visibleQueue.length})</h3>
+          <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة والاعتماد ({visibleQueue.length})</h3>
           {visibleQueue.map(item => (
-            <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line">
-              <div className="min-w-0 flex-1">
-                <p className="font-bold">{item.title}</p>
-                <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? 'مصدر موثق' : 'مراجعة يدوية'}</p>
+            <div key={item.id} className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-200 p-3 text-xs dark:border-night-line">
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{item.description || item.mode}</span>
+                  <p className="font-bold text-sm">{item.title}</p>
+                </div>
+                {item.summary && <p className="text-slate-600 dark:text-slate-300 leading-5">{item.summary}</p>}
+                {(item.route || item.fare) && <p className="text-[11px] font-bold text-nile dark:text-mint">{item.route ? `المسار: ${item.route}` : ''} {item.fare ? `· السعر: ${item.fare}` : ''}</p>}
+                <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر موثق' : 'مراجعة يدوية'}</p>
               </div>
-              <div className="flex gap-1.5">
-                <button onClick={() => approveQueueItem(item)} className="rounded-lg bg-brand px-3 py-1 font-bold text-white">اعتماد وإضافة للتطبيق</button>
-                {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.url || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-nile dark:bg-night dark:text-slate-200">تعبئة في المسودة</button>}
-                <button onClick={() => removeQueueItem(item.id)} className="rounded-lg bg-rose-50 px-2.5 py-1 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
+              <div className="flex flex-wrap gap-1.5 shrink-0">
+                <button onClick={() => approveQueueItem(item)} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
+                {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">تعبئة في المسودة</button>}
+                <button onClick={() => removeQueueItem(item.id)} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>
             </div>
           ))}
-          {!visibleQueue.length && <p className="text-xs text-slate-400">اضغط «بحث وجلب بيانات جديدة الآن» لسحب أحدث البيانات في هذا القسم.</p>}
+          {!visibleQueue.length && <p className="text-xs text-slate-400">اضغط «بحث وجلب بيانات مهيكلة الآن» أو الصق رابطاً/نصاً لاستخراج أحدث البيانات في قسم ({SECTION_LABELS[section]}).</p>}
         </div>
       </div>
 

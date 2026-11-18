@@ -18,6 +18,7 @@ export const pad3 = n => String(n).padStart(3, '0')
 export const mushafSvgUrl = p => `${MUSHAF_CDN_BASE}/${pad3(p)}.svg`
 export const mushafSvgFallbackUrl = p => `${MUSHAF_RAW_BASE}/${pad3(p)}.svg`
 export const mushafPngUrl = p => `https://cdn.islamic.network/quran/images/high-resolution/page${pad3(p)}.png`
+export const mushafCacheKeyUrl = p => `${MUSHAF_CDN_BASE}/${pad3(p)}.svg?v=170`
 
 // First page of each surah in the Madinah Mushaf (index 0 = surah 1)
 export const SURAH_START_PAGES = [
@@ -45,14 +46,15 @@ export const firstSurahInSvg = text => {
   return n >= 1 && n <= 114 ? n : 0
 }
 
+// Preserves full calligraphy margins and centers the Mushaf page without clipping left/right edges
 export function cropMushafSvg(svgText) {
   if (typeof svgText !== 'string' || !svgText.includes('viewBox')) return svgText
   return svgText.replace(/viewBox="([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)"/, (_, x, y, w, h) => {
     const nx = Number(x), ny = Number(y), nw = Number(w), nh = Number(h)
     if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw <= 0 || nh <= 0) return _
-    const dx = nw * 0.01
-    const dy = nh * 0.02
-    return `viewBox="${(nx + dx).toFixed(1)} ${(ny + dy).toFixed(1)} ${(nw - dx * 2).toFixed(1)} ${(nh - dy * 2).toFixed(1)}" preserveAspectRatio="xMidYMid meet"`
+    const padX = nw * 0.018
+    const padY = nh * 0.015
+    return `viewBox="${(nx - padX).toFixed(1)} ${(ny - padY).toFixed(1)} ${(nw + padX * 2).toFixed(1)} ${(nh + padY * 2).toFixed(1)}" preserveAspectRatio="xMidYMid meet"`
   })
 }
 
@@ -66,13 +68,32 @@ export async function getCachedMushafBlobUrl(page) {
   if (typeof caches === 'undefined') return null
   try {
     const cache = await caches.open(MUSHAF_CACHE_NAME)
-    const res = await cache.match(mushafSvgUrl(page))
+    const keyUrl = mushafCacheKeyUrl(page)
+    let res = await cache.match(keyUrl)
+    if (!res || !res.ok) {
+      res = await cache.match(mushafSvgUrl(page))
+    }
     if (!res || !res.ok) return null
+    const ct = (res.headers.get('content-type') || '').toLowerCase()
+    if (ct.includes('image/png') || ct.includes('image/jpeg') || ct.includes('image/webp')) {
+      const pngBlob = await res.blob()
+      if (!pngBlob || pngBlob.size < 3000) {
+        await cache.delete(keyUrl).catch(() => {})
+        await cache.delete(mushafSvgUrl(page)).catch(() => {})
+        return null
+      }
+      return URL.createObjectURL(pngBlob)
+    }
     const rawTxt = await res.text()
+    if (!isValidMushafSvg(rawTxt)) {
+      await cache.delete(keyUrl).catch(() => {})
+      await cache.delete(mushafSvgUrl(page)).catch(() => {})
+      return null
+    }
     const cropped = cropMushafSvg(rawTxt)
-    const blob = new Blob([cropped], { type: "image/svg+xml" })
+    const blob = new Blob([cropped], { type: 'image/svg+xml' })
     if (blob.size < MIN_SVG_BYTES) {
-      await cache.delete(mushafSvgUrl(page))
+      await cache.delete(keyUrl).catch(() => {})
       return null
     }
     return URL.createObjectURL(blob)
@@ -83,34 +104,38 @@ export async function getCachedMushafBlobUrl(page) {
 
 export async function fetchAndCacheMushafPage(page, signal) {
   const url = mushafSvgUrl(page)
+  const keyUrl = mushafCacheKeyUrl(page)
   const cached = await getCachedMushafBlobUrl(page)
   if (cached) return { ok: true, blobUrl: cached, fromCache: true, cachedStored: true }
 
-  let text = ''
-  let lastErr = null
-  // Try exact 604-page Madinah SVG first; only try PNG fallback if SVG fails
-  if (false) try {
+  // 1. Try high-resolution Madinah Mushaf PNG first (reliable, crisp, zero side clipping)
+  try {
     const pngRes = await fetch(mushafPngUrl(page), { signal })
     if (pngRes.ok) {
       const pngBlob = await pngRes.blob()
-      if (pngBlob.size >= 5000) {
+      if (pngBlob.size >= 4000) {
         let pngStored = false
         let pngQuota = false
         if (typeof caches !== 'undefined') {
           try {
             const cache = await caches.open(MUSHAF_CACHE_NAME)
-            await cache.put(url, new Response(pngBlob, { status: 200, headers: { 'Content-Type': 'image/png' } }))
+            await cache.put(keyUrl, new Response(pngBlob, { status: 200, headers: { 'Content-Type': 'image/png' } }))
             pngStored = true
           } catch (e) {
             if (e?.name === 'QuotaExceededError' || /quota/i.test(String(e?.message || ''))) pngQuota = true
           }
         }
-        return { ok: true, blobUrl: URL.createObjectURL(pngBlob), fromCache: false, cachedStored: pngStored, quotaExceeded: pngQuota, topSurah: 0 }
+        return { ok: true, blobUrl: URL.createObjectURL(pngBlob), fromCache: false, cachedStored: pngStored, quotaExceeded: pngQuota, topSurah: surahForPage(page) }
       }
     }
-  } catch (e) { if (signal?.aborted) throw e }
+  } catch (e) {
+    if (signal?.aborted) throw e
+  }
 
-  for (const u of [url, mushafSvgFallbackUrl(page)]) {
+  // 2. Fallback to Madinah Mushaf SVG (raw GitHub then jsDelivr)
+  let text = ''
+  let lastErr = null
+  for (const u of [mushafSvgFallbackUrl(page), url]) {
     try {
       const res = await fetch(u, { signal })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -124,23 +149,6 @@ export async function fetchAndCacheMushafPage(page, signal) {
     }
   }
   if (!text) {
-    try {
-      const pngRes = await fetch(mushafPngUrl(page), { signal })
-      if (pngRes.ok) {
-        const pngBlob = await pngRes.blob()
-        if (pngBlob.size >= 5000) {
-          let pngStored = false
-          if (typeof caches !== 'undefined') {
-            try {
-              const cache = await caches.open(MUSHAF_CACHE_NAME)
-              await cache.put(url, new Response(pngBlob, { status: 200, headers: { 'Content-Type': 'image/png' } }))
-              pngStored = true
-            } catch {}
-          }
-          return { ok: true, blobUrl: URL.createObjectURL(pngBlob), fromCache: false, cachedStored: pngStored, quotaExceeded: false, topSurah: 0 }
-        }
-      }
-    } catch {}
     throw lastErr || new Error('تعذر تحميل الصفحة')
   }
   const blob = new Blob([cropMushafSvg(text)], { type: 'image/svg+xml' })
@@ -149,7 +157,7 @@ export async function fetchAndCacheMushafPage(page, signal) {
   if (typeof caches !== 'undefined') {
     try {
       const cache = await caches.open(MUSHAF_CACHE_NAME)
-      await cache.put(url, new Response(blob, { status: 200, headers: { 'Content-Type': 'image/svg+xml' } }))
+      await cache.put(keyUrl, new Response(blob, { status: 200, headers: { 'Content-Type': 'image/svg+xml' } }))
       cachedStored = true
     } catch (e) {
       if (e?.name === 'QuotaExceededError' || /quota/i.test(String(e?.message || ''))) {
@@ -157,7 +165,7 @@ export async function fetchAndCacheMushafPage(page, signal) {
       }
     }
   }
-  return { ok: true, blobUrl: URL.createObjectURL(blob), fromCache: false, cachedStored, quotaExceeded, topSurah: firstSurahInSvg(text) }
+  return { ok: true, blobUrl: URL.createObjectURL(blob), fromCache: false, cachedStored, quotaExceeded, topSurah: firstSurahInSvg(text) || surahForPage(page) }
 }
 
 export async function downloadMushafRange(startPage, endPage, onProgress, signal) {
@@ -172,6 +180,7 @@ export async function downloadMushafRange(startPage, endPage, onProgress, signal
     if (signal?.aborted) break
     try {
       const r = await fetchAndCacheMushafPage(p, signal)
+      if (r?.blobUrl) URL.revokeObjectURL(r.blobUrl)
       if (r?.quotaExceeded) {
         quotaStopped = true
         onProgress?.({ done: done + 1, total, current: p, failed, quotaStopped: true })
@@ -199,7 +208,7 @@ export async function countCachedMushafPages() {
         if (b && b.size >= 500) valid++
       } catch {}
     }
-    return valid
+    return Math.min(604, valid)
   } catch {
     return 0
   }
