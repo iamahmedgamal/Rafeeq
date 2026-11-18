@@ -14,7 +14,7 @@ export default function AdminAudience(){
   const [users,setUsers]=useState([]),[tickets,setTickets]=useState([]),[tokens,setTokens]=useState({}),[hist,setHist]=useState([])
   const [q,setQ]=useState(''),[authFlt,setAuthFlt]=useState('all'),[open,setOpen]=useState(null),[mode,setMode]=useState('all'),[picked,setPicked]=useState([])
   const [flt,setFlt]=useState({auth:'any',push:'any',platform:'any',active:'any',installed:'any'})
-  const [m,setM]=useState({kind:'inbox',title:'',body:'',push:true}),[st,setSt]=useState('')
+  const [m,setM]=useState({kind:'inbox',category:'general',targetTab:'home',scheduledFor:'',title:'',body:'',push:true}),[st,setSt]=useState('')
   const load=async()=>{
     try{setUsers((await getDocs(query(collection(db,'users'),orderBy('lastSeen','desc'),limit(1000)))).docs.map(d=>({...d.data(),uid:d.id})))}catch{}
     try{setTickets((await getDocs(query(collection(db,'tickets'),orderBy('ts','desc'),limit(500)))).docs.map(d=>({...d.data(),id:d.id})))}catch{}
@@ -32,11 +32,13 @@ export default function AdminAudience(){
     if(mode!=='all'&&!targets.length){setSt('مفيش مستخدمين مطابقين');return}
     if(!window.confirm(`هتبعت لـ ${mode==='all'?'كل المستخدمين':targets.length+' مستخدم'}. متأكد؟`))return
     try{
-      const d={title:m.title.trim()||'رفيق',body:m.body.trim(),kind:m.kind,from:auth.currentUser.email,ts:serverTimestamp()}
+      const schedMs=m.scheduledFor?new Date(m.scheduledFor).getTime():0
+      const isFuture=Number.isFinite(schedMs)&&schedMs>Date.now()+30000
+      const d={title:m.title.trim()||'رفيق',body:m.body.trim(),kind:m.kind,category:m.category||'general',targetTab:m.targetTab||'home',scheduledFor:m.scheduledFor||'',scheduledForMs:isFuture?schedMs:0,from:auth.currentUser.email,ts:serverTimestamp()}
       if(mode==='all')d.to='all';else{d.to='group';d.toUids=targets.slice(0,500).map(x=>x.uid)}
       await addDoc(collection(db,'messages'),d)
       let sent=0
-      if(m.push){
+      if(m.push&&!isFuture){
         const targetUids=targets.map(x=>x.uid).filter(Boolean)
         const hasPushTargets=mode==='all'?Object.keys(tokens).length>0:targetUids.some(uid=>!!tokens[uid])
         if(hasPushTargets){
@@ -89,9 +91,16 @@ export default function AdminAudience(){
           return <button type="button" key={id} onClick={()=>setM({...m,kind:kd,push:ps})} className={'rounded-xl border px-3 py-2 text-xs font-bold '+(active?'border-brand bg-brand text-white':'border-softgray bg-slate-50 dark:border-night-line dark:bg-night')}>{lbl}</button>
         })}
       </div>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <Sel v={m.category} set={v=>setM({...m,category:v})} opts={[['general','التصنيف: إشعار عام'],['religious','ديني / أذكار / صيام'],['parenting','تربوي وصحة الأسرة'],['services','خدمات حكومية وفواتير'],['update','تحديث ومميزات التطبيق']]}/>
+        <Sel v={m.targetTab} set={v=>setM({...m,targetTab:v})} opts={[['home','عند الضغط يفتح: الرئيسية'],['worship','صلاتك والأذكار'],['family','بيتك وولادك'],['services','ورقك والمصالح'],['transit','المواصلات'],['bills','فواتيرك'],['vault','الخزنة'],['community','المجتمع']]}/>
+        <div>
+          <input type="datetime-local" className={inp} dir="ltr" value={m.scheduledFor} onChange={e=>setM({...m,scheduledFor:e.target.value})} title="موعد الجدولة (اتركه فارغاً للإرسال الفوري)"/>
+        </div>
+      </div>
       <input className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
       <textarea className={inp} rows={3} placeholder="نص الرسالة" value={m.body} onChange={e=>setM({...m,body:e.target.value})}/>
-      <button className="rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white" onClick={send}>إرسال</button>
+      <button className="rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white" onClick={send}>{m.scheduledFor?'جدولة الإشعار ⏰':'إرسال فوري 🚀'}</button>
       {st&&<p className="text-xs font-semibold">{st}</p>}
     </div>
     {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}

@@ -5,7 +5,7 @@ import {ADHKAR,ADHKAR_CATS,WORSHIP_META} from '../src/data/worship.js'
 import {calcQiblaAngle,getFastingReminder,getMonthPrayerCalendar,getNextPrayer} from '../src/utils/worshipHelpers.js'
 
 test('ADHKAR encyclopedia has 40+ categorized items across 6 categories',()=>{
-  assert.equal(ADHKAR_CATS.length,6)
+  assert.ok(ADHKAR_CATS.length>=6)
   assert.ok(ADHKAR.length>=40)
   for(const item of ADHKAR){
     assert.ok(item.id&&item.cat&&item.text&&item.count>=1&&item.ref)

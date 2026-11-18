@@ -45,7 +45,7 @@ import {getCurrentCoords} from './utils/location'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
-import {ADHAN_STYLES,APP_TONES,MUEZZINS,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder,getPrayerIntervalProgress} from './utils/worshipHelpers'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import {FAMILY_VACCINES} from './data/family'
@@ -408,7 +408,17 @@ function Emergency({lang='ar',extra=[]}){
 }
 
 function PfSheet({open,onClose,title,children}){
-  useEffect(()=>{if(!open)return;const prev=document.body.style.overflow;document.body.style.overflow='hidden';const k=e=>{if(e.key==='Escape')onClose()};addEventListener('keydown',k);return()=>{document.body.style.overflow=prev;removeEventListener('keydown',k)}},[open,onClose])
+  useEffect(()=>{
+    if(!open)return
+    const prev=document.body.style.overflow
+    document.body.style.overflow='hidden'
+    try{history.pushState({rfqPfSheet:true},'')}catch{}
+    const k=e=>{if(e.key==='Escape')onClose()}
+    const onPop=()=>{onClose()}
+    addEventListener('keydown',k)
+    addEventListener('popstate',onPop)
+    return()=>{document.body.style.overflow=prev;removeEventListener('keydown',k);removeEventListener('popstate',onPop)}
+  },[open,onClose])
   if(!open)return null
   // portal: the page wrapper and the tab bar would otherwise clip or cover the sheet
   return createPortal(<div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/45 sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
@@ -465,7 +475,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [updMsg,setUpdMsg]=useState('')
   const [delOpen,setDelOpen]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
-  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{})}
+  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false||next.smartFamily==='off')syncGroup('fam',[]).catch(()=>{});if(next.general===false||next.smartServices==='off')syncGroup('vault',[]).catch(()=>{});if(isNative())scheduleSmartNotifications(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
@@ -565,7 +575,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfGroup id="pf-app" title={en?'Help':'المساعدة'}>
       {onOpenSupport&&<PfRow icon={MessageSquare} label="تواصل معانا والرسائل" hint={en?'Questions, problems, suggestions':'سؤال، مشكلة، أو اقتراح'} badge={unreadSupport} onClick={onOpenSupport}/>}
       <PfRow icon={RefreshCw} label={en?'Check for updates':'التحقق من التحديثات'} hint={updMsg||`v${APP_VERSION}`} onClick={checkUpdates}/>
-      <PfRow icon={ShieldCheck} label={en?'Privacy policy':'سياسة الخصوصية'} href="/privacy.html"/>
+      <PfRow icon={ShieldCheck} label={en?'Privacy policy':'سياسة الخصوصية'} hint={en?'Local encryption & data rights':'خصوصية بياناتك وحذف الحساب'} onClick={()=>setSheet('privacy')}/>
     </PfGroup>
 
     <section id="pf-support" className="mb-5 scroll-mt-20">
@@ -606,7 +616,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfSheet open={sheet==='notif'} onClose={closeSheet} title="تنبيهات الصلاة والنغمات">
       <div className="space-y-4 text-xs">
         <div>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">كل صلاة</p><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">كل صلاة</p><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="shrink-0 whitespace-nowrap rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
           <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
             {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
               <div key={k} className="flex items-center justify-between gap-2 border-b border-line px-3 py-2 last:border-0 dark:border-night-line">
@@ -622,13 +632,13 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </div>
         <div>
           <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نمط التنبيه</p>
-            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
+            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
           </div>
           <PfSegment value={nprefs.adhanStyle} onChange={v=>updPref({...nprefs,adhanStyle:v})} options={ADHAN_STYLES.map(s=>[s.id,s.label])}/>
         </div>
         <div>
           <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نغمة الأدوية والأسرة والرسائل</p>
-            {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار 🔊':'تأكد من رفع صوت الموبايل.')}} className="flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
+            {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار 🔊':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(
@@ -636,13 +646,32 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             ))}
           </div>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
-          {[['fasting','الصيام والنوافل','الاثنين والخميس والأيام البيض'],['family','أدوية وتطعيمات الأسرة',''],['general','التحديثات والرسائل العامة','']].map(([k,lbl,sub])=>(
-            <label key={k} className="flex cursor-pointer items-center justify-between gap-2 border-b border-line px-3 py-3 last:border-0 dark:border-night-line">
-              <span><span className="block text-[13px] font-semibold">{lbl}</span>{sub&&<span className="text-[11px] text-slate-400">{sub}</span>}</span>
-              <input type="checkbox" checked={!!nprefs[k]} onChange={e=>updPref({...nprefs,[k]:e.target.checked})} className="h-5 w-5 accent-brand"/>
-            </label>
-          ))}
+        <div>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">🧠 الإشعارات الذكية والتذكيرات اليومية (بصوت / صامت / إيقاف)</p>
+          <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
+            {SMART_NOTIF_CATEGORIES.map(cat=>{
+              const cur=nprefs[cat.key]||'sound'
+              return (
+                <div key={cat.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5 last:border-0 dark:border-night-line">
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-[12px] font-bold text-nile dark:text-white">{cat.label}</span>
+                    {cat.sub&&<span className="block text-[10px] text-slate-400">{cat.sub}</span>}
+                  </div>
+                  <div className="flex shrink-0 gap-1 rounded-xl bg-paper p-0.5 dark:bg-night">
+                    {[['sound','🔊 بصوت'],['silent','🔕 صامت'],['off','⛔ إيقاف']].map(([m,ml])=>(
+                      <button key={m} type="button" onClick={()=>{
+                        const patch={[cat.key]:m}
+                        if(cat.key==='smartFasting')patch.fasting=(m!=='off')
+                        if(cat.key==='smartFamily')patch.family=(m!=='off')
+                        if(cat.key==='smartGeneral')patch.general=(m!=='off')
+                        updPref({...nprefs,...patch})
+                      }} className={'whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-bold transition-colors '+(cur===m?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{ml}</button>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
         <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="w-full rounded-xl bg-brand py-3 text-[13px] font-bold text-white disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
         {testMsg&&<p role="status" className="rounded-xl bg-mint-wash/70 px-3 py-2 text-[12px] font-bold text-nile dark:bg-brand/15 dark:text-mint">{testMsg}</p>}
@@ -661,12 +690,38 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
       {themeMsg&&<p className="mt-3 text-xs font-semibold text-brass-deep dark:text-brass">{themeMsg}</p>}
     </PfSheet>
+
+    <PfSheet open={sheet==='privacy'} onClose={closeSheet} title={en?'Privacy Policy & Data Rights':'سياسة الخصوصية وحذف البيانات'}>
+      <div className="space-y-3.5 text-xs leading-6 text-slate-600 dark:text-slate-300">
+        <div className="rounded-2xl bg-mint-wash/60 p-3 text-nile dark:bg-brand/15 dark:text-mint">
+          <p className="font-extrabold">رفيق — معاك في كل خطوة</p>
+          <p className="mt-0.5 text-[11px] opacity-90">تطبيق رفيق مبادرة مستقلة لتبسيط الوصول للمعلومات والخدمات اليومية في مصر، ولا يمثل أي جهة حكومية.</p>
+        </div>
+        <div className="space-y-1">
+          <h3 className="text-sm font-extrabold text-nile dark:text-white">1. بيانات محفوظة على جهازك فقط</h3>
+          <p>• مستندات وصور <strong>الخزنة المحلية</strong> تُحفظ داخل جهازك فقط ولا تُرفع لخوادمنا، وتُشفَّر محلياً بمعيار AES-256 عند تفعيل الرقم السري.</p>
+          <p>• سجلات صحة الأسرة والأطفال (الأدوية، التطعيمات، الحرارة، النمو) تُحفظ محلياً على جهازك ما لم تقم بتفعيل المشاركة العائلية السحابية.</p>
+        </div>
+        <div className="space-y-1">
+          <h3 className="text-sm font-extrabold text-nile dark:text-white">2. البيانات السحابية الاختيارية</h3>
+          <p>• عند تسجيل الدخول بحساب Google أو تفعيل الإشعارات أو إرسال تذكرة دعم، يتم حفظ البريد الإلكتروني ومعرف الحساب ورمز الإشعارات (FCM) في Firebase Firestore بصلاحيات مؤمّنة.</p>
+          <p>• في المجتمع: يظهر اسمك المختار واسم المستخدم (@username) والصورة الرمزية فقط، ولا يظهر بريدك الإلكتروني لأي عضو.</p>
+          <p>• في المساعد الذكي: تُحفظ المحادثات لتتمكن من استكمالها لاحقاً ولتحسين جودة الردود، ويمكنك مسحها في أي وقت من شاشة المحادثات. لا تكتب رقمك القومي أو بيانات سرية في المساعد.</p>
+          <p>• لا نبيع أو نشارك بياناتك الشخصية أو الطبية مع أي جهات إعلانية.</p>
+        </div>
+        <div className="space-y-1">
+          <h3 className="text-sm font-extrabold text-nile dark:text-white">3. حذف الحساب والبيانات</h3>
+          <p>يمكنك حذف حسابك وكل بياناتك السحابية والمحلية فوراً في أي وقت من زر <strong>«حذف حسابي وبياناتي»</strong> الموجود أسفل صفحة «حسابي»، أو بمراسلتنا عبر تبويب «تواصل معانا» أو البريد <span dir="ltr" className="font-mono text-brand">rafeeqapp.eg@gmail.com</span>.</p>
+        </div>
+        <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">رجوع لحسابي</button>
+      </div>
+    </PfSheet>
   </div>
 }
 
 function Report({s}){
   const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
-  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='';try{const r=await fetch(apiUrl('/api/ip'));ip=(await r.json()).ip||''}catch{}await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,device:navigator.userAgent.slice(0,120),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
+  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}const ua=navigator.userAgent||'';const appType=isNative()?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)';const androidMatch=ua.match(/Android\s+([0-9.]+)(?:;\s*([^;)]+))?/i);const deviceModel=androidMatch?`Android ${androidMatch[1]}${androidMatch[2]?' · '+androidMatch[2].replace(/Build\/.*/i,'').trim():''}`:/iPhone|iPad/i.test(ua)?'آيفون iOS':/Windows/i.test(ua)?'كمبيوتر Windows':'متصفح ويب';await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,country,countryName,city,appType,appVersion:`v${APP_VERSION} (Build ${APP_BUILD})`,deviceModel,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
   return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
     {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
     {st&&<p className="text-xs">{st}</p>}</div>
@@ -689,7 +744,7 @@ function useInbox(){
   useEffect(()=>{
     const parts={a:[],b:[],c:[]};const sync=()=>{
       const merged=[...parts.a,...parts.b,...parts.c].sort((x,y)=>secs(y.ts)-secs(x.ts))
-      setM(filterMessagesForUser(merged,firstSeenMs))
+      setM(filterMessagesForUser(merged.filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs))
     }
     const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
     const subs=[sub('a',query(collection(db,'messages'),where('to','==','all'),limit(60)))]
@@ -710,8 +765,17 @@ function Support({tickets}){
   useEffect(()=>{if(cur?.unreadUser)updateDoc(doc(db,'tickets',cur.id),{unreadUser:false}).catch(()=>{})},[cur?.unreadUser,sel])
   const create=async()=>{
     if(!f.name.trim()||!f.email.includes('@')||!f.text.trim()){setSt('اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
-    try{const c=await ensureAuth();let ip='';try{ip=(await (await fetch(apiUrl('/api/ip'))).json()).ip||''}catch{}
-      const r=await addDoc(collection(db,'tickets'),{text:f.text.trim(),kind:f.kind,serviceId:'suggestion',serviceName:f.kind,uid:c.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),ip,device:navigator.userAgent.slice(0,140),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()})
+    try{const c=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}
+      const ua=navigator.userAgent||''
+      const isApk=isNative()
+      const appType=isApk?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)'
+      const androidMatch=ua.match(/Android\s+([0-9.]+)(?:;\s*([^;)]+))?/i)
+      const iosMatch=ua.match(/(iPhone|iPad|iPod).*OS\s+([0-9_]+)/i)
+      const deviceModel=androidMatch?`Android ${androidMatch[1]}${androidMatch[2]?' · '+androidMatch[2].replace(/Build\/.*/i,'').trim():''}`:iosMatch?`${iosMatch[1]} (iOS ${iosMatch[2].replace(/_/g,'.')})`:/Windows/i.test(ua)?'كمبيوتر Windows':/Mac/i.test(ua)?'جهاز Mac':'متصفح ويب'
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''
+      if(!countryName&&/Cairo|Egypt/i.test(tz)){country='EG';countryName='🇪🇬 مصر'}
+      const screenRes=typeof window!=='undefined'&&window.screen?`${window.screen.width}x${window.screen.height}`:''
+      const r=await addDoc(collection(db,'tickets'),{text:f.text.trim(),kind:f.kind,serviceId:'suggestion',serviceName:f.kind,uid:c.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),ip,country,countryName,city,timezone:tz,appType,appVersion:`v${APP_VERSION} (Build ${APP_BUILD})`,deviceModel,screenRes,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()})
       setF({...f,text:''});setNw(false);setSt('');setSel(r.id)
     }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}}
   const reply=async()=>{const t=draft.trim();if(!t||!canReplyToTicket(cur))return;setDraft('')
@@ -1027,7 +1091,52 @@ function SuperApp({theme,setTheme}){
   }),[])
 
   useEffect(()=>{log(tab)},[tab])
-  useEffect(()=>{if(isNative()){autoScheduleStartupReminders().catch(()=>{});checkForAppUpdate().then(u=>u&&setRemoteVersion(u))}},[])
+  useEffect(()=>{
+    const routeFromNotif=(extra,title='',body='')=>{
+      const txt=`${title} ${body}`
+      if(extra?.worshipIntent){
+        try{
+          localStorage.setItem('rfq_worship_intent',JSON.stringify(extra.worshipIntent))
+          window.dispatchEvent(new Event('rfq-worship-intent'))
+        }catch{}
+        if(extra.worshipIntent.sub)setWorshipSub(extra.worshipIntent.sub)
+      }
+      if(extra?.serviceId){
+        const found=BUILTIN.find(x=>x.id===extra.serviceId)
+        if(found){setTargetSvc(found);setTab('services');ls.set('rfq_last_tab','services');return}
+      }
+      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع/.test(txt)?'community':extra?.tab||'')
+      if(target&&['worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','support'].includes(target)){
+        setTab(target);ls.set('rfq_last_tab',target)
+      }
+    }
+    try{
+      const urlTab=new URLSearchParams(window.location.search).get('tab')
+      if(urlTab)routeFromNotif({targetTab:urlTab})
+    }catch{}
+    if(isNative()){
+      autoScheduleStartupReminders().catch(()=>{})
+      checkForAppUpdate().then(u=>u&&setRemoteVersion(u))
+      import('@capacitor/local-notifications').then(m=>{
+        const ln=m?.LocalNotifications
+        if(ln?.addListener){
+          ln.addListener('localNotificationActionPerformed',ev=>{
+            const n=ev?.notification||{}
+            routeFromNotif(n.extra||{},n.title,n.body)
+          }).catch(()=>{})
+        }
+      }).catch(()=>{})
+      import('@capacitor/push-notifications').then(m=>{
+        const pn=m?.PushNotifications
+        if(pn?.addListener){
+          pn.addListener('pushNotificationActionPerformed',ev=>{
+            const n=ev?.notification||{}
+            routeFromNotif(n.data||{},n.title,n.body)
+          }).catch(()=>{})
+        }
+      }).catch(()=>{})
+    }
+  },[])
   useEffect(()=>{if(!ok||isNative()||!('Notification' in window)||Notification.permission!=='granted')return;enablePush(VAPID_KEY).catch(()=>{})},[ok])
   useEffect(()=>{
     const ping=async()=>{try{const u=await ensureAuth();await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
@@ -1050,7 +1159,7 @@ function SuperApp({theme,setTheme}){
       }
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}if(isNative()&&Number(x.latestBuild)>APP_BUILD){const m=decideUpdateUi({currentBuild:APP_BUILD,remote:{build:x.latestBuild,version:x.latestVersion},cfg:x,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)});if(m!=='none')setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||'',mode:m})}}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}if(isNative()&&Number(x.latestBuild)>APP_BUILD){const m=decideUpdateUi({currentBuild:APP_BUILD,remote:{build:x.latestBuild,version:x.latestVersion},cfg:x,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)});if(m!=='none')setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||'',mode:m})}}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{

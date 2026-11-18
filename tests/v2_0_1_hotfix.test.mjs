@@ -10,7 +10,7 @@ test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
 
 test('service worker cache is bumped for V2 and purges 1.7 cache', () => {
   const sw = readFileSync('public/sw.js', 'utf8')
-  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v2_230-app'"))
+  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v2_240-app'"))
   assert.ok(sw.includes("'rafeeq-v1_700-app'"))
 })
 
@@ -77,4 +77,21 @@ test('Admin broadcast invokes the all-devices push endpoint only once', () => {
   assert.ok(admin.includes("const batches=mode==='all'?[null]:Array.from"))
   assert.ok(admin.includes("all:mode==='all',uids:batch||[]"))
   assert.ok(!admin.includes("const list=mode==='all'?Object.values(tokens)"))
+})
+
+
+test('V2.4.0: Adhkar encyclopedia includes Istikhara, Travel/Home/Food, and 70+ items', async () => {
+  const { ADHKAR, ADHKAR_CATS } = await import('../src/data/worship.js')
+  assert.ok(ADHKAR_CATS.includes('الاستخارة وأدعية الحاجة والفرج'))
+  assert.ok(ADHKAR_CATS.includes('أذكار السفر والمنزل والطعام'))
+  assert.ok(ADHKAR.length >= 70)
+  assert.ok(ADHKAR.some(a => a.text.includes('اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ')))
+})
+
+test('V2.4.0: Smart Notifications engine & 3-state preferences are exported and configured', async () => {
+  const { SMART_NOTIF_CATEGORIES, DEFAULT_SMART_TEMPLATES, DEFAULT_NOTIF_PREFS, scheduleSmartNotifications } = await import('../src/utils/notificationPrefs.js')
+  assert.equal(SMART_NOTIF_CATEGORIES.length, 5)
+  assert.ok(DEFAULT_SMART_TEMPLATES.length >= 8)
+  assert.equal(DEFAULT_NOTIF_PREFS.smartAdhkar, 'sound')
+  assert.equal(typeof scheduleSmartNotifications, 'function')
 })

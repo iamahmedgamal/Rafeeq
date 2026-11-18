@@ -595,3 +595,27 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
 
   return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
 }
+
+export async function generateDhikrCardPng({ category = 'أذكار وأدعية رفيق', text = '', ref = '', count = 1 } = {}) {
+  return generateBrandedCardPng({
+    badge: '📿 ' + (category || 'حصن المسلم — رفيق'),
+    title: category || 'أذكار وأدعية رفيق',
+    subtitle: ref ? `المصدر: ${ref}` : 'من صحيح الأذكار والأدعية النبوية',
+    sections: [
+      {
+        heading: '📖 نص الذكر / الدعاء',
+        tone: '#123F46',
+        lines: [String(text || '').trim()]
+      },
+      {
+        heading: '✨ عدد التكرار والمصدر',
+        tone: '#168B78',
+        lines: [
+          `• عدد المرات: ${Number(count) > 1 ? count + ' مرات' : 'مرة واحدة'}`,
+          ref ? `• التخريج / المصدر: ${ref}` : '• حصن المسلم من أذكار الكتاب والسنة'
+        ]
+      }
+    ],
+    footerNote: 'تطبيق رفيق — مصحف أوفلاين، مواقيت الصلاة، وأذكار حصن المسلم'
+  })
+}

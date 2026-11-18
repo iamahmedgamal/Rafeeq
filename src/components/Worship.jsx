@@ -1,3 +1,5 @@
+import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
+import { getUserCoordinates } from '../utils/location'
 import { getCurrentCoords } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -26,6 +28,32 @@ const ls = {
 export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const [sub, setSub] = useState(initialSub || 'prayers')
   useEffect(() => { if (initialSub) setSub(initialSub) }, [initialSub])
+  useEffect(() => {
+    const applyIntent = () => {
+      try {
+        const raw = localStorage.getItem('rfq_worship_intent')
+        if (!raw) return
+        localStorage.removeItem('rfq_worship_intent')
+        const intent = JSON.parse(raw)
+        if (intent?.sub === 'adhkar') {
+          setSub('adhkar')
+          if (intent.cat) setDhikrCat(intent.cat)
+        } else if (intent?.sub === 'quran') {
+          setSub('quran')
+          if (intent.page) {
+            const p = Math.min(604, Math.max(1, Number(intent.page) || 1))
+            setPage(p)
+            setReadingOpen(true)
+          }
+        } else if (intent?.sub) {
+          setSub(intent.sub)
+        }
+      } catch {}
+    }
+    applyIntent()
+    window.addEventListener('rfq-worship-intent', applyIntent)
+    return () => window.removeEventListener('rfq-worship-intent', applyIntent)
+  }, [])
   const [lastPage, setLastPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
   const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
   const [bookmarks, setBookmarks] = useState(() => ls.get('rafeeq_mushaf_bookmarks') || [])
@@ -442,10 +470,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const curJuz = juzForPage(page)
   const curAyahObj = pageMeta?.page === page ? pageMeta?.ayahs?.[activeAyahIdx] : null
 
-  const filteredAdhkar = ADHKAR.filter(a => {
+  const customAdhkarList = Array.isArray(remoteCfg?.customAdhkar) ? remoteCfg.customAdhkar.filter(x => x && x.text && x.cat) : []
+  const allAdhkar = [...ADHKAR, ...customAdhkarList.map((x, idx) => ({ id: x.id || `cust_${idx}`, cat: x.cat, text: x.text, count: Math.max(1, Number(x.count) || 1), ref: x.ref || 'مضاف من إدارة رفيق' }))]
+  const allAdhkarCats = Array.from(new Set([...ADHKAR_CATS, ...customAdhkarList.map(x => x.cat).filter(Boolean)]))
+  const filteredAdhkar = allAdhkar.filter(a => {
     if (dhikrQ.trim()) return a.text.includes(dhikrQ.trim()) || (a.ref || '').includes(dhikrQ.trim()) || a.cat.includes(dhikrQ.trim())
     return a.cat === dhikrCat
   })
+  const catCompleted = !dhikrQ.trim() && filteredAdhkar.length > 0 && filteredAdhkar.every(item => (dhikrCounts[item.id] ?? item.count) === 0)
 
   const bumpTasbeeh = () => {
     haptic(10)
@@ -975,13 +1007,20 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               <input value={dhikrQ} onChange={e => setDhikrQ(e.target.value)} placeholder="ابحث في الأذكار أو الاستخارة أو السفر..." className="w-full bg-transparent text-xs outline-none" />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {ADHKAR_CATS.map(c => (
+              {allAdhkarCats.map(c => (
                 <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'rounded-full px-3 py-1 text-[11px] font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-nile text-white dark:bg-brand' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-300')}>
                   {c}
                 </button>
               ))}
             </div>
           </div>
+
+          {catCompleted && (
+            <div className="rounded-3xl border border-emerald-300 bg-emerald-50/90 p-4 text-center shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40">
+              <p className="text-sm font-extrabold text-emerald-800 dark:text-emerald-200">🎉 تقبّل الله! أتممت جميع «{dhikrCat}» اليوم ✨</p>
+              <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-300">جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
+            </div>
+          )}
 
           {filteredAdhkar.map(item => {
             const rem = dhikrCounts[item.id] ?? item.count
@@ -992,10 +1031,25 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
                   <span>{item.ref}</span>
                 </div>
                 <p className="mb-3 text-sm leading-8">{item.text}</p>
-                <div className="flex items-center justify-between">
-                  <button onClick={() => { haptic(8); setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) })) }} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-all active:scale-95 ' + (rem === 0 ? 'bg-slate-400' : 'bg-brand')}>
-                    {rem === 0 ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `متبقي ${rem}`}
-                  </button>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <button onClick={() => { haptic(8); setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) })) }} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-all active:scale-95 ' + (rem === 0 ? 'bg-slate-400' : 'bg-brand')}>
+                      {rem === 0 ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `متبقي ${rem}`}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        haptic(8)
+                        try {
+                          const blob = await generateDhikrCardPng({ cat: item.cat, text: item.text, ref: item.ref, count: item.count })
+                          await shareOrDownloadPngBlob(blob, `rafeeq-dhikr-${item.id}.png`, `${item.cat} — تطبيق رفيق`)
+                        } catch {}
+                      }}
+                      className="rounded-xl border border-brand/25 bg-mint-wash/70 px-2.5 py-1.5 text-[11px] font-extrabold text-brand dark:bg-brand/15 dark:text-mint"
+                    >
+                      📸 بطاقة الذكر (صورة)
+                    </button>
+                  </div>
                   <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: item.count }))} className="text-slate-400" aria-label="إعادة"><RotateCcw size={14} /></button>
                 </div>
               </div>
@@ -1055,11 +1109,18 @@ function QiblaAngle(){
   const [pos,setPos]=useState(null)
   const [err,setErr]=useState('')
   const locate=()=>{
-    if(typeof navigator==='undefined'||!navigator.geolocation){setErr('جهازك لا يدعم تحديد الموقع، والعرض حسب القاهرة.');return}
-    navigator.geolocation.getCurrentPosition(
-      p=>{setPos({lat:p.coords.latitude,lng:p.coords.longitude});setErr('')},
-      ()=>setErr('تعذر تحديد موقعك، والعرض حسب القاهرة.'),
-      {timeout:10000,maximumAge:600000}
+    setErr('')
+    getUserCoordinates(
+      p=>{setPos({lat:p.lat,lng:p.lng});setErr('')},
+      msg=>{
+        if(typeof navigator!=='undefined'&&navigator.geolocation){
+          navigator.geolocation.getCurrentPosition(
+            p=>{setPos({lat:p.coords.latitude,lng:p.coords.longitude});setErr('')},
+            ()=>setErr(msg||'تعذر تحديد موقعك، والعرض حسب القاهرة.'),
+            {timeout:10000,maximumAge:600000}
+          )
+        }else setErr(msg||'جهازك لا يدعم تحديد الموقع، والعرض حسب القاهرة.')
+      }
     )
   }
   const lat=pos?pos.lat:30.0444,lng=pos?pos.lng:31.2357

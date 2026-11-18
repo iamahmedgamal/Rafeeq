@@ -167,10 +167,11 @@ jobs:
             android/app/build/outputs/apk/release/app-release-unsigned.apk
             android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: ignore
-      - name: Publish rafeeq.apk to GitHub Releases (auto-update for in-app installer)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
+        if: github.event_name != 'pull_request'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          PUBLIC_REPO: "iamahmedgamal/Rafeeq-eg"
         run: |
           APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
           if [ ! -f "$APK_SRC" ]; then
@@ -180,6 +181,12 @@ jobs:
             cp "$APK_SRC" rafeeq.apk
             VER=$(node -p "require('./public/version.json').version")
             TAG="v$VER"
-            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG"
-            gh release upload "$TAG" rafeeq.apk --clobber
+            # 1) Try publishing directly to the public repo iamahmedgamal/Rafeeq-eg ( keeps https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk always updated )
+            if gh release view "$TAG" --repo "$PUBLIC_REPO" >/dev/null 2>&1 || gh release create "$TAG" --repo "$PUBLIC_REPO" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" 2>/dev/null; then
+              gh release upload "$TAG" rafeeq.apk --repo "$PUBLIC_REPO" --clobber || true
+              echo "Published rafeeq.apk to public repo $PUBLIC_REPO release $TAG"
+            fi
+            # 2) Also publish to current repo release if permissions allow
+            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release view "$TAG" >/dev/null 2>&1 || GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release create "$TAG" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" || true
+            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release upload "$TAG" rafeeq.apk --clobber || true
           fi

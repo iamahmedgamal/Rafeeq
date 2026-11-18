@@ -75,6 +75,26 @@ export const ADHAN_STYLES=[
   {id:'silent',label:'تنبيه صامت'}
 ]
 
+export const SMART_NOTIF_CATEGORIES=[
+  {key:'smartAdhkar',label:'أذكار الصباح والمساء والنوم والجمعة',sub:'تذكير يومي بأذكار الصباح والمساء والنوم وسورة الكهف'},
+  {key:'smartFasting',label:'صيام الاثنين والخميس والأيام البيض',sub:'تذكير ليلة الصيام بفضل صيام التطوع'},
+  {key:'smartFamily',label:'نصائح تربوية وصحة الأسرة والأطفال',sub:'إرشادات يومية لصحة طفلك والأسرة'},
+  {key:'smartServices',label:'تذكيرات المصالح والفواتير والخدمات',sub:'قراءة العداد وتجديد الأوراق الرسمية'},
+  {key:'smartGeneral',label:'إشعارات عامة وتربوية ودينية',sub:'رسائل تحفيزية وأدعية مختارة من رفيق'}
+]
+
+export const DEFAULT_SMART_TEMPLATES=[
+  {id:'adhkar_morning',cat:'smartAdhkar',enabled:true,hour:7,minute:30,weekday:0,title:'🌅 أذكار الصباح — نور وبركة ليومك',body:'ابدأ يومك بذكر الله وطمأنينة القلب (اضغط لفتح أذكار الصباح مباشرة).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار الصباح'}},
+  {id:'adhkar_evening',cat:'smartAdhkar',enabled:true,hour:16,minute:30,weekday:0,title:'🌇 أذكار المساء — حصنك في مسائك',body:'ختام النهار بذكر الله راحة وسكينة (اضغط لفتح أذكار المساء).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار المساء'}},
+  {id:'adhkar_sleep',cat:'smartAdhkar',enabled:true,hour:22,minute:30,weekday:0,title:'🌙 أذكار قبل النوم والملك',body:'اختم يومك بأذكار النوم والوضوء قبل المنام.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار النوم والأحلام'}},
+  {id:'fasting_mon',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:1,title:'🌿 تذكير بصيام غدٍ الاثنين',body:'غداً الاثنين يوم تُعرض فيه الأعمال على الله، هنيئاً للصائمين.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
+  {id:'fasting_thu',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:4,title:'🌿 تذكير بصيام غدٍ الخميس',body:'غداً الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
+  {id:'friday_kahf',cat:'smartAdhkar',enabled:true,hour:9,minute:30,weekday:6,title:'📖 جمعة مباركة — نور سورة الكهف',body:'من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (اضغط لفتح ص 293).',targetTab:'worship',worshipIntent:{sub:'quran',page:293}},
+  {id:'friday_salawat',cat:'smartGeneral',enabled:true,hour:15,minute:30,weekday:6,title:'✨ ساعة استجابة يوم الجمعة',body:'أكثروا من الصلاة على النبي ﷺ والدعاء في آخر ساعة من عصر الجمعة.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'الاستخارة وأدعية الحاجة والفرج'}},
+  {id:'family_daily_tip',cat:'smartFamily',enabled:true,hour:13,minute:0,weekday:0,title:'👨‍👩‍👧 نصيحة رفيق التربوية والصحية',body:'متابعة جدول تطعيمات ونمو طفلك وشرب الماء بانتظام يحميه ويقوّي مناعته.',targetTab:'family'},
+  {id:'services_tip',cat:'smartServices',enabled:true,hour:18,minute:0,weekday:0,title:'📋 خدماتك وفواتيرك بدون طوابير',body:'راجع خطوات وأوراق المصالح الحكومية أو احسب فاتورة الكهرباء والمياه من رفيق.',targetTab:'services'}
+]
+
 export const DEFAULT_NOTIF_PREFS={
   prayers:{Fajr:'adhan',Dhuhr:'adhan',Asr:'adhan',Maghrib:'adhan',Isha:'adhan'},
   adhanStyle:'voice',
@@ -82,7 +102,12 @@ export const DEFAULT_NOTIF_PREFS={
   appTone:'tone1',
   fasting:true,
   family:true,
-  general:true
+  general:true,
+  smartAdhkar:'sound',
+  smartFasting:'sound',
+  smartFamily:'sound',
+  smartServices:'silent',
+  smartGeneral:'sound'
 }
 
 export function getNotifPrefs(){
@@ -102,7 +127,12 @@ export function getNotifPrefs(){
       appTone:tone,
       fasting:p.fasting!==undefined?!!p.fasting:true,
       family:p.family!==undefined?!!p.family:true,
-      general:p.general!==undefined?!!p.general:true
+      general:p.general!==undefined?!!p.general:true,
+      smartAdhkar:['sound','silent','off'].includes(p.smartAdhkar)?p.smartAdhkar:'sound',
+      smartFasting:['sound','silent','off'].includes(p.smartFasting)?p.smartFasting:(p.fasting===false?'off':'sound'),
+      smartFamily:['sound','silent','off'].includes(p.smartFamily)?p.smartFamily:(p.family===false?'off':'sound'),
+      smartServices:['sound','silent','off'].includes(p.smartServices)?p.smartServices:'silent',
+      smartGeneral:['sound','silent','off'].includes(p.smartGeneral)?p.smartGeneral:(p.general===false?'off':'sound')
     }
   }catch{
     return {...DEFAULT_NOTIF_PREFS,adhanStyle:defStyle,appTone:defTone}
@@ -316,7 +346,8 @@ export async function scheduleWorshipNotifications(timings){
         title:`حان الآن موعد صلاة ${label}`,
         body:'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
         schedule:{on:{hour:Number(m[1]),minute:Number(m[2])},repeats:true,allowWhileIdle:true},
-        sound:ch.sound
+        sound:ch.sound,
+        extra: { targetTab: 'worship' }
       })
     }
     if(prefs.fasting){
@@ -325,7 +356,8 @@ export async function scheduleWorshipNotifications(timings){
         channelId:'rafeeq_adhan_silent_v3',
         title:'تذكير الصيام والمأثورات',
         body:'افتح قسم صلاتك لمراجعة أذكار الصباح وصيام الأيام الفاضلة.',
-        schedule:{on:{hour:20,minute:30},repeats:true}
+        schedule:{on:{hour:20,minute:30},repeats:true},
+        extra: { targetTab: 'worship' }
       })
     }
     if(notifs.length){
@@ -357,19 +389,75 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
       title,
       body,
       schedule:{at:new Date(atDate),allowWhileIdle:true},
-      sound:ch.sound
+      sound:ch.sound,
+      extra: { targetTab: 'family' }
     }
     try{await ln.schedule({notifications:[fNotif]})}catch{await ln.schedule({notifications:[{...fNotif,schedule:{at:new Date(atDate)}}]})}
     return true
   }catch{return false}
 }
 
-export async function autoScheduleStartupReminders() {
+export async function scheduleSmartNotifications(customTemplates=null){
+  const ln=getLN()
+  if(!ln)return false
+  try{
+    const perm=await ln.checkPermissions()
+    if(perm?.display!=='granted')return false
+    await ensureAdhanChannel(ln)
+    const prefs=getNotifPrefs()
+    const cancelIds=Array.from({length:40},(_,i)=>({id:9300+i}))
+    await ln.cancel({notifications:cancelIds}).catch(()=>{})
+    let templates=Array.isArray(customTemplates)&&customTemplates.length?customTemplates:null
+    if(!templates){
+      try{
+        const cached=JSON.parse(localStorage.getItem('rfq_smart_templates')||'null')
+        if(Array.isArray(cached)&&cached.length)templates=cached
+      }catch{}
+    }else{
+      try{localStorage.setItem('rfq_smart_templates',JSON.stringify(templates))}catch{}
+    }
+    const list=templates||DEFAULT_SMART_TEMPLATES
+    const soundCh=appToneChannelFor(prefs.appTone||'tone1')
+    const silentCh={id:'rafeeq_adhan_silent_v3',sound:undefined}
+    const notifs=[]
+    list.slice(0,35).forEach((tpl,idx)=>{
+      if(!tpl||tpl.enabled===false)return
+      const catKey=tpl.cat||'smartGeneral'
+      const mode=prefs[catKey]||'sound'
+      if(mode==='off')return
+      const ch=mode==='silent'?silentCh:soundCh
+      const onObj={hour:Math.max(0,Math.min(23,Number(tpl.hour)||8)),minute:Math.max(0,Math.min(59,Number(tpl.minute)||0))}
+      if(Number(tpl.weekday)>=1&&Number(tpl.weekday)<=7)onObj.weekday=Number(tpl.weekday)
+      notifs.push({
+        id:9300+idx,
+        channelId:ch.id,
+        title:tpl.title||'رفيق',
+        body:tpl.body||'',
+        schedule:{on:onObj,repeats:true,allowWhileIdle:true},
+        sound:ch.sound,
+        extra:{
+          targetTab:tpl.targetTab||'worship',
+          worshipIntent:tpl.worshipIntent||null,
+          serviceId:tpl.serviceId||''
+        }
+      })
+    })
+    if(notifs.length){
+      try{await ln.schedule({notifications:notifs})}
+      catch{await ln.schedule({notifications:notifs.map(n=>({...n,schedule:{...n.schedule,allowWhileIdle:false}}))})}
+    }
+    return true
+  }catch{return false}
+}
+
+export async function autoScheduleStartupReminders(customTemplates=null) {
   try {
     if(await getNotificationPermissionState()!=='granted')return false
     const raw = localStorage.getItem('rafeeq_prayer_times')
     const parsed = raw ? JSON.parse(raw) : { timings: { Fajr: '04:52', Dhuhr: '11:40', Asr: '14:38', Maghrib: '16:58', Isha: '18:18' } }
-    if (parsed?.timings) return await scheduleWorshipNotifications(parsed.timings)
+    if (parsed?.timings) await scheduleWorshipNotifications(parsed.timings)
+    await scheduleSmartNotifications(customTemplates)
+    return true
   } catch {}
   return false
 }

@@ -30,3 +30,7 @@ export async function getCurrentCoords() {
   }
   return { ok: false, error: 'جهازك لا يدعم تحديد الموقع حالياً.' }
 }
+
+export function getUserCoordinates(onSuccess, onError) {
+  return getNativeOrWebPosition(pos => onSuccess({ lat: pos.coords.latitude, lng: pos.coords.longitude }), err => onError(err?.message || ''));
+}

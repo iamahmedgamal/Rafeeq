@@ -81,6 +81,7 @@ export async function syncGroup(group, items) {
       title: i.title,
       body: i.body,
       channelId: getFamilyChannelId(),
+          extra: i.extra || { targetTab: group === 'wor' ? 'worship' : group === 'vault' ? 'services' : 'family', serviceId: i.serviceId || '' },
       schedule: canExact ? { at: i.at, allowWhileIdle: true } : { at: i.at }
     }))
     if (notifs.length) {

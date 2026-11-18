@@ -15,6 +15,7 @@ export function AdminReferrals({ d, openUser360 }) {
   const [inviterPts, setInviterPts] = useState(15)
   const [inviteePts, setInviteePts] = useState(5)
   const [refSaveMsg, setRefSaveMsg] = useState('')
+  const [codeSearch, setCodeSearch] = useState('')
   useEffect(() => {
     getDocs(query(collection(db, 'referrals'), orderBy('ts', 'desc'), limit(1000))).then(s => setLedger(s.docs.map(x => ({ id: x.id, ...x.data() })))).catch(() => setLedger([]))
     getDoc(doc(db, 'settings', 'app')).then(s => {
@@ -39,7 +40,36 @@ export function AdminReferrals({ d, openUser360 }) {
     }
   }
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
-  const inviters = useMemo(() => (d.cProfs || []).filter(p => Number(p.referralsCount) > 0).map(p => ({ id: p.uid, uid: p.uid, name: p.displayName || p.username || p.uid, username: p.username, code: p.referralCode || '—', count: Number(p.referralsCount || 0), points: Number(p.points || 0) })), [d.cProfs])
+  const allCodeHolders = useMemo(() => {
+    const ledgerByInviter = new Map()
+    for (const r of (ledger || [])) {
+      if (!r.inviterUid) continue
+      const cur = ledgerByInviter.get(r.inviterUid) || { count: 0, bonusPts: 0 }
+      cur.count += 1
+      cur.bonusPts += Number(r.inviterBonus || inviterPts || 15)
+      ledgerByInviter.set(r.inviterUid, cur)
+    }
+    return (d.cProfs || []).filter(p => p.referralCode || Number(p.referralsCount) > 0 || ledgerByInviter.has(p.uid)).map(p => {
+      const lStat = ledgerByInviter.get(p.uid)
+      const cnt = Math.max(Number(p.referralsCount || 0), lStat?.count || 0)
+      return {
+        id: p.uid,
+        uid: p.uid,
+        name: p.displayName || (p.username ? '@' + p.username : p.uid),
+        username: p.username ? '@' + p.username : '—',
+        code: p.referralCode || '—',
+        count: cnt,
+        referralPoints: lStat?.bonusPts || (cnt * Number(inviterPts || 15)),
+        totalPoints: Number(p.points || 0)
+      }
+    }).sort((a, b) => b.count - a.count || b.totalPoints - a.totalPoints)
+  }, [d.cProfs, ledger, inviterPts])
+  const inviters = useMemo(() => allCodeHolders.filter(x => x.count > 0), [allCodeHolders])
+  const filteredCodeHolders = useMemo(() => {
+    const q = codeSearch.trim().toLowerCase()
+    if (!q) return allCodeHolders
+    return allCodeHolders.filter(x => `${x.name} ${x.username} ${x.code} ${x.uid}`.toLowerCase().includes(q))
+  }, [allCodeHolders, codeSearch])
   const total = inviters.reduce((s, x) => s + x.count, 0)
   const withCode = (d.cProfs || []).filter(p => p.referralCode).length
   const series = dailySeries(ledger || [], r => r.ts, 30)
@@ -67,7 +97,24 @@ export function AdminReferrals({ d, openUser360 }) {
         <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم (من سجل الدعوات)"><ColumnChart data={series} valueLabel="دعوة" emptyText="سجل الدعوات بيبدأ من النسخة دي" /></Card>
         <Card title="أكتر ناس بتدعو"><BarList items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات لسه" /></Card>
       </div>
-      <Card className="mt-4" title="سجل الدعوات" subtitle="مين دعا مين ومتى" pad={false}>
+      <Card className="mt-4" title="جدول أكواد الدعوة وإحصائيات كل عضو" subtitle="ابحث بكود الدعوة أو اسم المستخدم لمعرفة كم شخص دعا وكم سجّل عن طريقه">
+        <div className="mb-3">
+          <input className={inputCls} placeholder="ابحث بكود الدعوة (مثال: RFQ-...) أو الاسم أو @username..." value={codeSearch} onChange={e => setCodeSearch(e.target.value)} />
+        </div>
+        <DataTable
+          rows={filteredCodeHolders}
+          empty={<Empty title="لا توجد أكواد دعوة مطابقة" body="كل عضو يفتح حسابه بيتولد ليه كود دعوة خاص بيه." />}
+          initialSort={{ key: 'count', dir: 'desc' }}
+          columns={[
+            { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-400" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
+            { key: 'code', label: 'كود الدعوة', render: r => <span className="rounded-lg bg-paper px-2.5 py-1 font-mono text-xs font-bold text-nile dark:bg-night dark:text-mint" dir="ltr">{r.code}</span> },
+            { key: 'count', label: 'عدد المسجلين بالكود', render: r => <Badge tone={r.count > 0 ? 'good' : 'neutral'}>{fmtNum(r.count)} عضو</Badge> },
+            { key: 'referralPoints', label: 'نقاط مكتسبة من الدعوات', render: r => <span className="font-bold text-brand rf-num">+{fmtNum(r.referralPoints)} نقطة</span> },
+            { key: 'totalPoints', label: 'إجمالي نقاط العضو', render: r => <span className="rf-num">{fmtNum(r.totalPoints)}</span> }
+          ]}
+        />
+      </Card>
+      <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="مين دعا مين ومتى" pad={false}>
         {ledger === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div> :
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
             columns={[
@@ -90,9 +137,36 @@ export function AdminReleases({ d, setMsg }) {
   const [saving, setSaving] = useState(false)
   const [sending, setSending] = useState(false)
   useEffect(() => {
-    getDoc(doc(db, 'settings', 'app')).then(s => { const x = s.exists() ? s.data() : {}; setR({ ...EMPTY_RELEASE, ...Object.fromEntries(Object.keys(EMPTY_RELEASE).filter(k => x[k] !== undefined).map(k => [k, x[k]])), latestBuild: String(x.latestBuild || ''), minSupportedBuild: String(x.minSupportedBuild || '') }) }).catch(() => {})
-    fetch('/version.json?t=' + Date.now()).then(x => x.json()).then(setManifest).catch(() => {})
+    Promise.all([
+      getDoc(doc(db, 'settings', 'app')).catch(() => null),
+      fetch('/version.json?t=' + Date.now()).then(x => x.json()).catch(() => null)
+    ]).then(([s, mf]) => {
+      if (mf) setManifest(mf)
+      const x = s && s.exists() ? s.data() : {}
+      const mfNotes = Array.isArray(mf?.notes) ? mf.notes.join('\n') : (mf?.notes || '')
+      setR({
+        ...EMPTY_RELEASE,
+        ...Object.fromEntries(Object.keys(EMPTY_RELEASE).filter(k => x[k] !== undefined).map(k => [k, x[k]])),
+        latestVersion: x.latestVersion || mf?.version || APP_VERSION,
+        latestBuild: String(x.latestBuild || mf?.build || APP_BUILD),
+        apkUrl: x.apkUrl || mf?.apkUrl || 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk',
+        minSupportedBuild: String(x.minSupportedBuild || ''),
+        releaseNotesAr: x.releaseNotesAr || mfNotes
+      })
+    })
   }, [])
+  const syncFromManifest = () => {
+    if (!manifest) return
+    const mfNotes = Array.isArray(manifest.notes) ? manifest.notes.join('\n') : (manifest.notes || '')
+    setR(p => ({
+      ...p,
+      latestVersion: manifest.version || APP_VERSION,
+      latestBuild: String(manifest.build || APP_BUILD),
+      apkUrl: manifest.apkUrl || p.apkUrl || 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk',
+      releaseNotesAr: mfNotes || p.releaseNotesAr
+    }))
+    setMsg?.('تمت قراءة الإصدار والجديد تلقائياً من version.json ✓')
+  }
   const set = (k, v) => setR(p => ({ ...p, [k]: v }))
   const versions = useMemo(() => {
     const m = new Map()
@@ -122,7 +196,7 @@ export function AdminReleases({ d, setMsg }) {
   return (
     <div>
       <PageHeader title="الإصدارات والتحديثات" subtitle="تحكم في طريقة ظهور التحديث للمستخدمين: اختياري، إجباري، أو بدون إشعار، وفي شاشة «الجديد في رفيق»."
-        actions={<><Button onClick={announce} disabled={sending}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={saving}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
+        actions={<><Button onClick={syncFromManifest}>🔄 قراءة من version.json</Button><Button onClick={announce} disabled={sending}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={saving}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`Build ${APP_BUILD}`} icon={Rocket} />
         <Stat label="version.json على الموقع" value={manifest ? `v${manifest.version}` : '—'} foot={manifest ? `Build ${manifest.build}` : 'تعذر القراءة'} />

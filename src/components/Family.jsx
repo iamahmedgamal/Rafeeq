@@ -271,13 +271,16 @@ export default function Family({onOpenCommunity,lang='ar'}){
     {active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
-      <div className="flex items-center justify-between gap-2">
-        <div><h2 className="font-bold text-base">{trEn('بيتك وأسرتك', lang)}</h2><p className="text-xs text-slate-500 dark:text-slate-400">سجل صحة الأسرة، التطعيمات، الروشتات، والحرارة — محفوظ بخصوصية تامة على جهازك.</p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px]">
-          <span className="font-bold text-slate-500">صفتك:</span>
-          {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'rounded-full px-2 py-0.5 font-bold '+(selfRole===r?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
-        </div></div>
-        <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><Plus size={15}/>إضافة فرد</button>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h2 className="font-bold text-base text-nile dark:text-white">{trEn('بيتك وأسرتك', lang)}</h2>
+          <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">سجل صحة الأسرة، التطعيمات، الروشتات، والحرارة — محفوظ بخصوصية تامة على جهازك.</p>
+        </div>
+        <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
+      </div>
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px] no-scrollbar">
+        <span className="shrink-0 whitespace-nowrap font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة:</span>
+        {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
       </div>
 
       <div className="space-y-1"><div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>أفراد الأسرة</span><span>{members.length>3?'← اسحب للتبديل':''}</span></div><div className="flex gap-2 overflow-x-auto pb-1">
@@ -495,7 +498,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
         <div className="flex items-center justify-between">
           <h3 className="font-extrabold text-sm text-nile dark:text-mint">⏱️ الخط الزمني الموحد للحرارة والجرعات ({unifiedTimeline.length})</h3>
-          {mFevers.length>0&&<button type="button" onClick={()=>setFevers(fevers.filter(x=>x.memberId!==active?.id))} className="text-[11px] font-bold text-rose-600">مسح قراءات الحرارة</button>}
+          {mFevers.length>0&&<button type="button" onClick={()=>setFevers(fevers.filter(x=>x.memberId!==active?.id))} className="shrink-0 whitespace-nowrap text-[11px] font-bold text-rose-600">مسح قراءات الحرارة</button>}
         </div>
         {unifiedTimeline.length? (
           <div className="space-y-2 border-r-2 border-brand/30 pr-3">
@@ -631,9 +634,9 @@ export default function Family({onOpenCommunity,lang='ar'}){
     <FamilyHousehold activeChild={active} meds={meds} isPro={isPro} onNotice={setNotice}/>
 
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-night-2">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-bold"><Bell size={16} className="text-emerald"/>تذكيرات الأدوية والتطعيمات والحرارة</h3>
-        <button onClick={toggleRem} className={'rounded-xl px-3 py-1.5 font-bold '+(remOn?'bg-slate-100 dark:bg-slate-700':'bg-brand text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold"><Bell size={16} className="shrink-0 text-emerald"/><span className="truncate">تذكيرات الأدوية والتطعيمات والحرارة</span></h3>
+        <button onClick={toggleRem} className={'shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold '+(remOn?'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-white':'bg-brand text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
       </div>
       <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
       {remOn&&<div className="space-y-2">

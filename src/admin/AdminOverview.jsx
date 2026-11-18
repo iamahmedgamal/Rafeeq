@@ -12,6 +12,7 @@ export default function AdminOverview({ d, proUsersCount, totalEgp, totalUsd, ai
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
   const [extra, setExtra] = useState({ reports: 0, radar: 0 })
+  const [ghDownloads, setGhDownloads] = useState(null)
   const days = Number(range)
   const users = d.users || []
 
@@ -23,6 +24,12 @@ export default function AdminOverview({ d, proUsersCount, totalEgp, totalUsd, ai
     getDocs(query(collection(db, 'communityReports'), where('status', '==', 'open'), limit(100))).then(s => setExtra(e => ({ ...e, reports: s.size }))).catch(() => {})
     getDocs(query(collection(db, 'radarQueue'), limit(100))).then(s => setExtra(e => ({ ...e, radar: s.docs.filter(x => (x.data().status || 'pending') === 'pending').length }))).catch(() => {})
     adminApi('/api/account', { action: 'auth_stats' }).then(r => (r.ok ? setAuthStats(r) : setAuthErr(r.error)))
+    fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases').then(r => r.ok ? r.json() : []).then(rels => {
+      if (Array.isArray(rels)) {
+        const sum = rels.reduce((acc, rel) => acc + (rel.assets || []).reduce((s, a) => s + (Number(a.download_count) || 0), 0), 0)
+        setGhDownloads(sum)
+      }
+    }).catch(() => {})
   }, [])
 
   const act = useMemo(() => activeUsers(users), [users])
@@ -36,6 +43,11 @@ export default function AdminOverview({ d, proUsersCount, totalEgp, totalUsd, ai
   const platforms = useMemo(() => breakdown(users, u => u.platform, PLATFORM_LABELS), [users])
   const versions = useMemo(() => breakdown(users.filter(u => u.appVersion), u => 'v' + u.appVersion).slice(0, 6), [users])
   const total = d.st?.usersTotal || users.length
+  const googleAccountsCount = authStats?.byProvider?.['google.com'] ?? users.filter(u => providerOf(u) === 'google.com').length
+  const guestsCount = authStats?.byProvider?.anonymous ?? Math.max(0, (authStats?.total ?? total) - googleAccountsCount)
+  const androidDevicesCount = users.filter(u => u.platform === 'android').length
+  const installEventsCount = (events || d.events || []).filter(e => e.p === 'install' || e.p === 'apk_download' || e.p === 'landing_download').length
+  const totalDownloadsCount = Math.max((ghDownloads || 0) + installEventsCount, androidDevicesCount)
   const pushPct = pct(d.tokensCount || 0, total)
   const openTickets = (d.tickets || []).filter(x => x.status === 'open')
   const pendingPays = (d.payReqs || []).filter(x => x.status === 'pending').length
@@ -57,11 +69,11 @@ export default function AdminOverview({ d, proUsersCount, totalEgp, totalUsd, ai
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="إجمالي الحسابات" value={fmtNum(authStats?.total ?? total)} icon={Users} foot={authStats ? `من Firebase Auth${authStats.truncated ? ' (أول 20 ألف)' : ''}` : 'من سجل المستخدمين'} />
-        <Stat label="نشطين آخر 30 يوم" value={fmtNum(act.mau)} icon={Activity} foot={`أسبوعي ${fmtNum(act.wau)} · يومي ${fmtNum(act.dau)}`} />
-        <Stat label="جدد هذا الأسبوع" value={fmtNum(newUsers.cur)} icon={UserPlus} delta={newUsers.delta} foot="مقارنة بالأسبوع اللي قبله" />
-        <Stat label="مشتركين Pro" value={fmtNum(proUsersCount)} icon={Crown} foot={`${fmtNum(totalEgp)} ج · $${fmtNum(totalUsd)} إجمالي المبيعات`} onClick={() => setTab('promos')} />
-        <Stat label="متصلين الآن" value={fmtNum(d.onlineCount || 0)} icon={Wifi} foot="آخر دقيقتين" />
+        <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={`إجمالي السجلات شاملة الزوار: ${fmtNum(authStats?.total ?? total)}`} onClick={() => setTab('users')} />
+        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={`جدد هذا الأسبوع: ${fmtNum(newUsers.cur)}`} delta={newUsers.delta} />
+        <Stat label="فاتحين التطبيق (النشطين)" value={fmtNum(act.mau)} icon={Activity} foot={`الآن: ${fmtNum(d.onlineCount || 0)} · اليوم: ${fmtNum(act.dau)} · أسبوعي: ${fmtNum(act.wau)}`} />
+        <Stat label="تنزيلات وتثبيت التطبيق (APK)" value={fmtNum(totalDownloadsCount)} icon={Wifi} foot={`أجهزة أندرويد: ${fmtNum(androidDevicesCount)} · GitHub APK: ${fmtNum(ghDownloads || 0)}`} onClick={() => setTab('releases')} />
+        <Stat label="مشتركين Pro" value={fmtNum(proUsersCount)} icon={Crown} foot={`${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} إجمالي المبيعات`} onClick={() => setTab('promos')} />
         <Stat label="مفعّلين الإشعارات" value={`${pushPct}%`} icon={BellRing} foot={`${fmtNum(d.tokensCount || 0)} جهاز`} onClick={() => setTab('msgs')} />
         <Stat label="تذاكر مفتوحة" value={fmtNum(openTickets.length)} icon={LifeBuoy} tone={openTickets.length ? 'warn' : 'brand'} onClick={() => setTab('tickets')} foot="اضغط للرد" />
         <Stat label="المساعد الذكي (7 أيام)" value={fmtNum(aiStats?.total || 0)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs || 0)}ms`} onClick={() => setTab('ai')} />

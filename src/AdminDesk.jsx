@@ -52,7 +52,15 @@ export default function AdminDesk({onOpenUser}){
         <div className="flex items-start justify-between gap-2">
           <div><button className="mb-1 text-xs underline md:hidden" onClick={()=>setSel(null)}>رجوع للقائمة</button>
             <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>onOpenUser(cur.uid)} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{cur.device ? (/Android/i.test(cur.device) ? '📱 أندرويد' : /iPhone|iPad/i.test(cur.device) ? '🍎 آيفون' : /Windows/i.test(cur.device) ? '💻 كمبيوتر (Windows)' : '🌐 متصفح ويب') : ''}</p>
+            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{cur.appType || (/Capacitor|wv/i.test(cur.device||'') ? '📱 تطبيق أندرويد (APK)' : '🌐 نسخة الويب')}</span>
+              {cur.appVersion && <span className="rounded-lg bg-brand/10 px-2 py-0.5 text-brand" dir="ltr">{cur.appVersion}</span>}
+              <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{cur.deviceModel || (cur.device ? (/Android/i.test(cur.device) ? '📱 أندرويد' : /iPhone|iPad/i.test(cur.device) ? '🍎 آيفون' : /Windows/i.test(cur.device) ? '💻 كمبيوتر (Windows)' : '🌐 متصفح') : 'جهاز غير محدد')}</span>
+              {(cur.countryName || cur.country || cur.city) && <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">{cur.countryName || cur.country}{cur.city ? ` · ${cur.city}` : ''}</span>}
+              {cur.ip && <span className="rounded-lg bg-paper px-2 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-night" dir="ltr">IP: {cur.ip}</span>}
+              {cur.screenRes && <span className="rounded-lg bg-paper px-2 py-0.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{cur.screenRes}</span>}
+            </div>
+            {cur.device && <p className="mt-0.5 truncate text-[10px] text-slate-400" dir="ltr" title={cur.device}>{cur.device}</p>}
             <p className="text-xs text-slate-500 dark:text-slate-400">{subj(cur)} · إجمالي رسائل العميل: {history.length}</p></div>
           <div className="flex gap-1.5">{cur.status==='closed'?<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('open')}>إعادة فتح</button>:<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('closed')}>إغلاق</button>}</div>
         </div>

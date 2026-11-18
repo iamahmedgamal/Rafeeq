@@ -169,12 +169,29 @@ export default function SubscriptionCard({ lang = 'ar' }) {
   }
 
   const openEmailFallback = () => {
+    const u = auth.currentUser
+    const typedAccount = payerAccount.trim()
+    const accountLine = typedAccount || (u?.email ? `${u.email} (اكتب هنا رقم/حساب إنستا باي المحول منه)` : '(اكتب هنا حساب إنستا باي أو الرقم المحول منه)')
+    const methodLabel = selMethod === 'paypal' ? 'PayPal' : 'InstaPay'
+    const amountVal = selMethod === 'paypal' ? `${planDetails.usd} USD` : `${planDetails.egp} ج.م`
     const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
-    const subject = encodeURIComponent(`[Rafeeq Pro] إثبات دفع ${planDetails.label}`)
-    const bodyText = lastProofText || `الحساب المحول منه: ${payerAccount.trim()}\nالباقة: ${planDetails.label}`
+    const subject = encodeURIComponent(`[Rafeeq Pro] إثبات دفع باقة ${planDetails.label} (${amountVal})`)
+    const bodyText = lastProofText || [
+      `الحساب المحول منه (${methodLabel}): ${accountLine}`,
+      `الباقة المطلوبة: ${planDetails.label} (${amountVal})`,
+      txRef.trim() ? `رقم العملية المرجعي: ${txRef.trim()}` : '',
+      u?.email ? `إيميل حسابي في تطبيق رفيق: ${u.email}` : '',
+      u?.uid ? `معرف الحساب (UID): ${u.uid}` : '',
+      'مرفق صورة إيصال التحويل للتفعيل.'
+    ].filter(Boolean).join('\n')
     try { navigator.clipboard?.writeText(recipients) } catch {}
     window.open(`mailto:${recipients}?subject=${subject}&body=${encodeURIComponent(bodyText)}`, '_system')
-    setMsg({ type: 'ok', text: `تم نسخ الإيميل (${recipients}) — لو التطبيق مفتحش تلقائياً ابعتلنا عليه.` })
+    setMsg({
+      type: 'ok',
+      text: typedAccount
+        ? `تم تجهيز الإيميل ببيانات التحويل ونسخ عنوان الدعم (${recipients}).`
+        : `تم فتح الإيميل ونسخ عنوان الدعم (${recipients}) — لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال.`
+    })
   }
 
   return (

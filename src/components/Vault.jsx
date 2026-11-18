@@ -125,7 +125,9 @@ export default function Vault({remoteCfg={}}){
         const at=new Date(exp.getTime()-Number(off)*86400000)
         if(at.getTime()<=now+2000)return
         const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${d.expiry})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${d.expiry})`
-        items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg})
+        const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id','جواز السفر':'passport','رخصة القيادة':'driving-license','رخصة السيارة':'car-license','شهادة الميلاد':'birth'}
+        const serviceId=svcMap[d.cat]||''
+        items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
       })
     })
     if(items.length)syncGroup('vault',items).catch(()=>{})

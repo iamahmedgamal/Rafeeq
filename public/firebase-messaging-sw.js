@@ -9,22 +9,36 @@ firebase.initializeApp({
   appId: '1:734830815787:web:3f4352b81a7b3a6a40986e'
 });
 
+function inferTargetUrl(title, body, data) {
+  if (data && data.url) return data.url;
+  if (data && data.targetTab) return '/?tab=' + encodeURIComponent(data.targetTab);
+  const txt = ((title || '') + ' ' + (body || '')).toLowerCase();
+  if (/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف/.test(txt)) return '/?tab=worship';
+  if (/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)) return '/?tab=family';
+  if (/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)) return '/?tab=support';
+  if (/ذكرك|منشن|علق على منشورك|المجتمع/.test(txt)) return '/?tab=community';
+  return '/';
+}
+
 const messaging = firebase.messaging();
 messaging.onBackgroundMessage(payload => {
   const title = payload?.notification?.title || 'رفيق';
   const body = payload?.notification?.body || '';
+  const data = payload?.data || {};
   self.registration.showNotification(title, {
     body,
     icon: '/icon.svg',
     badge: '/icon.svg',
     dir: 'rtl',
-    lang: 'ar'
+    lang: 'ar',
+    data: { ...data, url: inferTargetUrl(title, body, data) }
   });
 });
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const target = event.notification?.data?.url || '/';
+  const n = event.notification || {};
+  const target = inferTargetUrl(n.title, n.body, n.data || {});
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of windows) {

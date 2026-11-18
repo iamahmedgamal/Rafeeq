@@ -63,7 +63,7 @@ export default function Abroad() {
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="flex items-center gap-2 font-bold"><Globe size={18} className="text-emerald" />السفارات والقنصليات المصرية ({EMBASSIES.length})</h3>
-          <button onClick={() => setShowGuide(v => !v)} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">
+          <button onClick={() => setShowGuide(v => !v)} className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">
             <BookOpen size={14} />{showGuide ? 'إخفاء الدليل' : 'دليل الخدمات القنصلية'}
           </button>
         </div>

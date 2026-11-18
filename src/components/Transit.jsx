@@ -64,6 +64,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [trainFrom,setTrainFrom]=useState('الكل')
   const [trainTo,setTrainTo]=useState('الكل')
   const [metroZoom,setMetroZoom]=useState(1)
+  const [metroPan,setMetroPan]=useState({x:0,y:0})
+  const [touchState,setTouchState]=useState(null)
   const [hubCity,setHubCity]=useState('الكل')
   const [hubQ,setHubQ]=useState('')
   const [icFrom,setIcFrom]=useState('الكل')
@@ -565,7 +567,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <span className="text-sm">قطار {t.no} — {t.type}</span>
           <div className="flex items-center gap-1.5">
             <span className="text-brand">{t.line}</span>
-            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:`قطار ${t.no} (${t.type})`,from:(t.stops||[])[0]||t.line,to:(t.stops||[])[(t.stops||[]).length-1]||t.line,price:t.priceVerifiedAt?t.price:'تحقق من السعر الرسمي',stationsCount:(t.stops||[]).length,mins:`${t.dep} - ${t.arr}`,note:`المحطات: ${(t.stops||[]).join(' ← ')}`,modeLabel:'سكك حديد مصر'});await shareOrDownloadPngBlob(blob,`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)}} className="rounded-lg bg-brand/10 px-2 py-1 text-[10px] font-bold text-brand">📸 بطاقة (صورة)</button>
+            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:`قطار ${t.no} (${t.type})`,from:(t.stops||[])[0]||t.line,to:(t.stops||[])[(t.stops||[]).length-1]||t.line,price:t.priceVerifiedAt?t.price:'تحقق من السعر الرسمي',stationsCount:(t.stops||[]).length,mins:`${t.dep} - ${t.arr}`,note:`المحطات: ${(t.stops||[]).join(' ← ')}`,modeLabel:'سكك حديد مصر'});await shareOrDownloadPngBlob(blob,`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)}} className="shrink-0 whitespace-nowrap rounded-lg bg-brand/10 px-2.5 py-1 text-[10px] font-bold text-brand">📸 بطاقة (صورة)</button>
           </div>
         </div>
         <p>قيام: {t.dep} · وصول: {t.arr}</p>
@@ -655,18 +657,49 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </div>)}
       </div>
     })()}
-    {metroMapOpen&&<div onClick={()=>setMetroMapOpen(false)} className="fixed inset-0 z-50 flex flex-col bg-black/90 p-3">
-      <div onClick={e=>e.stopPropagation()} className="flex items-center justify-between gap-2 pb-2 text-white">
-        <span className="text-xs font-bold">خريطة مترو القاهرة (استخدم الأزرار للتكبير)</span>
-        <div className="flex items-center gap-1.5">
-          <button type="button" onClick={()=>setMetroZoom(z=>Math.max(1,Number((z-0.35).toFixed(2))))} className="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-bold">-</button>
-          <button type="button" onClick={()=>setMetroZoom(1)} className="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-bold">100%</button>
-          <button type="button" onClick={()=>setMetroZoom(z=>Math.min(3,Number((z+0.35).toFixed(2))))} className="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-bold">+</button>
-          <button type="button" onClick={()=>setMetroMapOpen(false)} className="rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-bold">إغلاق</button>
+    {metroMapOpen&&<div onClick={()=>setMetroMapOpen(false)} className="fixed inset-0 z-50 flex flex-col bg-black/95 p-3 select-none">
+      <div onClick={e=>e.stopPropagation()} className="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-white">
+        <span className="text-xs font-extrabold truncate">🗺️ خريطة مترو القاهرة (اسحب وكبّر بإصبعين)</span>
+        <div className="flex shrink-0 items-center gap-1.5" dir="ltr">
+          <button type="button" onClick={()=>setMetroZoom(z=>{const nz=Math.max(1,Number((z-0.4).toFixed(2)));if(nz===1)setMetroPan({x:0,y:0});return nz})} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">−</button>
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0})}} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">{Math.round(metroZoom*100)}%</button>
+          <button type="button" onClick={()=>setMetroZoom(z=>Math.min(4,Number((z+0.4).toFixed(2))))} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">+</button>
+          <button type="button" onClick={()=>setMetroMapOpen(false)} className="shrink-0 whitespace-nowrap rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm active:bg-rose-700" dir="rtl">✕ إغلاق</button>
         </div>
       </div>
-      <div onClick={e=>e.stopPropagation()} className="flex-1 overflow-auto rounded-2xl bg-white/5 p-2 flex items-center justify-center">
-        <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" style={{transform:`scale(${metroZoom})`,transformOrigin:'center center'}} className="max-w-full transition-transform"/>
+      <div
+        onClick={e=>e.stopPropagation()}
+        onDoubleClick={()=>{if(metroZoom>1){setMetroZoom(1);setMetroPan({x:0,y:0})}else{setMetroZoom(2.2)}}}
+        onTouchStart={e=>{
+          if(e.touches.length===2){
+            const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)
+            setTouchState({mode:'pinch',startDist:Math.max(10,d),startZoom:metroZoom})
+          }else if(e.touches.length===1){
+            setTouchState({mode:'pan',startX:e.touches[0].clientX-metroPan.x,startY:e.touches[0].clientY-metroPan.y})
+          }
+        }}
+        onTouchMove={e=>{
+          if(!touchState)return
+          if(touchState.mode==='pinch'&&e.touches.length===2){
+            const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)
+            const nextZ=Math.min(4,Math.max(1,Number((touchState.startZoom*(d/touchState.startDist)).toFixed(2))))
+            setMetroZoom(nextZ)
+            if(nextZ===1)setMetroPan({x:0,y:0})
+          }else if(touchState.mode==='pan'&&e.touches.length===1&&metroZoom>1){
+            setMetroPan({x:e.touches[0].clientX-touchState.startX,y:e.touches[0].clientY-touchState.startY})
+          }
+        }}
+        onTouchEnd={()=>setTouchState(null)}
+        style={{touchAction:'none'}}
+        className="flex-1 overflow-hidden rounded-2xl bg-white/5 p-2 flex items-center justify-center relative"
+      >
+        <img
+          src="/cairo-metro-map-2024.jpg"
+          alt="خريطة مترو القاهرة"
+          draggable={false}
+          style={{transform:`translate3d(${metroPan.x}px, ${metroPan.y}px, 0) scale(${metroZoom})`,transformOrigin:'center center'}}
+          className="max-h-full max-w-full object-contain transition-transform duration-75"
+        />
       </div>
     </div>}
     <p className="mt-4 text-center text-[10px] leading-5 text-slate-400">مصادر البيانات: الهيئة القومية للأنفاق، سكك حديد مصر، وتطبيق «اسلك». الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>

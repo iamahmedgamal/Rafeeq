@@ -20,7 +20,8 @@ import AdminAutomation from './AdminAutomation'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
-import {APP_TONES,ADHAN_STYLES,PRAYER_VOICES,previewAdhanSound,previewRafeeqChime} from './utils/notificationPrefs'
+import {APP_TONES,ADHAN_STYLES,DEFAULT_SMART_TEMPLATES,PRAYER_VOICES,SMART_NOTIF_CATEGORIES,previewAdhanSound,previewRafeeqChime} from './utils/notificationPrefs'
+import {ADHKAR_CATS} from './data/worship'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import AdminOverview from './admin/AdminOverview'
@@ -132,6 +133,19 @@ export default function Admin(){
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
   const [previewKey,setPreviewKey]=useState(0)
   const [customFaqs,setCustomFaqs]=useState([])
+  const [customAdhkar,setCustomAdhkar]=useState([])
+  const [newDhikrCat,setNewDhikrCat]=useState(ADHKAR_CATS[0]||'أذكار الصباح')
+  const [newDhikrText,setNewDhikrText]=useState('')
+  const [newDhikrCount,setNewDhikrCount]=useState('1')
+  const [newDhikrRef,setNewDhikrRef]=useState('')
+  const [smartTemplates,setSmartTemplates]=useState(DEFAULT_SMART_TEMPLATES)
+  const [newTplCat,setNewTplCat]=useState('smartAdhkar')
+  const [newTplTitle,setNewTplTitle]=useState('')
+  const [newTplBody,setNewTplBody]=useState('')
+  const [newTplHour,setNewTplHour]=useState('8')
+  const [newTplMin,setNewTplMin]=useState('0')
+  const [newTplWeekday,setNewTplWeekday]=useState('0')
+  const [newTplTab,setNewTplTab]=useState('worship')
   const [newFaqQ,setNewFaqQ]=useState('')
   const [newFaqA,setNewFaqA]=useState('')
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
@@ -186,7 +200,9 @@ export default function Admin(){
     labels:labelsCfg,
     feedbackEnabled:fbOn,
     feedbackIntervalDays:Math.max(1,Number(fbDays)||3),
-    customFaqs
+    customFaqs,
+    customAdhkar,
+    smartNotificationTemplates:smartTemplates
   })
 
   const saveAllSettings=(sectionLabel='الإعدادات')=>run(async()=>{
@@ -204,7 +220,7 @@ export default function Admin(){
       const ap=await getDoc(doc(db,'settings','app'))
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
-      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'نوفمبر 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
+      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'نوفمبر 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
@@ -718,6 +734,104 @@ export default function Admin(){
               </div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (اختياري):</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
               <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('إعدادات الأصوات والإشعارات')}>حفظ إعدادات الأصوات والإشعارات</button>
+            </div>
+
+            <div className={card+' space-y-3'}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-bold text-sm">🧠 إدارة قوالب ومواعيد الإشعارات الذكية التلقائية (Smart Notifications Studio)</h2>
+                  <p className="text-xs text-slate-500">تعمل تلقائياً على موبايلات المستخدمين حسب المواعيد المحددة، ويمكن لكل مستخدم ضبط كل فئة (بصوت / صامت / إيقاف).</p>
+                </div>
+                <button type="button" onClick={()=>setSmartTemplates(DEFAULT_SMART_TEMPLATES)} className="text-xs font-bold text-rose-600 underline">استعادة القوالب الافتراضية</button>
+              </div>
+              <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
+                {smartTemplates.map((tpl,idx)=>(
+                  <div key={tpl.id||idx} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-lg bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{(SMART_NOTIF_CATEGORIES.find(c=>c.key===tpl.cat)||{}).label||tpl.cat}</span>
+                      <div className="flex items-center gap-2">
+                        <label className="flex items-center gap-1 font-bold text-[11px]">
+                          <input type="checkbox" checked={tpl.enabled!==false} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,enabled:e.target.checked}:x))}/> مفعل
+                        </label>
+                        <button type="button" onClick={()=>setSmartTemplates(p=>p.filter((_,i)=>i!==idx))} className="text-rose-600 font-bold text-[11px]">حذف</button>
+                      </div>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-4">
+                      <input className={inp+' sm:col-span-2'} value={tpl.title||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,title:e.target.value}:x))} placeholder="عنوان الإشعار"/>
+                      <div className="flex items-center gap-1">
+                        <span className="text-[10px] font-bold">الساعة:</span>
+                        <input type="number" min="0" max="23" className={inp} dir="ltr" value={tpl.hour??8} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,hour:Number(e.target.value)||0}:x))}/>
+                        <span>:</span>
+                        <input type="number" min="0" max="59" className={inp} dir="ltr" value={tpl.minute??0} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,minute:Number(e.target.value)||0}:x))}/>
+                      </div>
+                      <select className={inp} value={tpl.targetTab||'worship'} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,targetTab:e.target.value}:x))}>
+                        {[['worship','يفتح: صلاتك والأذكار'],['family','يفتح: بيتك وولادك'],['services','يفتح: ورقك والمصالح'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات'],['community','يفتح: المجتمع']].map(([k,l])=><option key={k} value={k}>{l}</option>)}
+                      </select>
+                    </div>
+                    <input className={inp} value={tpl.body||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,body:e.target.value}:x))} placeholder="نص الإشعار"/>
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-2xl border border-dashed border-brand/40 bg-mint-wash/30 p-3 space-y-2 dark:bg-brand/10">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">+ إضافة قالب إشعار ذكي متكرر جديد</p>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  <select className={inp} value={newTplCat} onChange={e=>setNewTplCat(e.target.value)}>
+                    {SMART_NOTIF_CATEGORIES.map(c=><option key={c.key} value={c.key}>{c.label}</option>)}
+                  </select>
+                  <select className={inp} value={newTplWeekday} onChange={e=>setNewTplWeekday(e.target.value)}>
+                    {[['0','يومياً'],['1','كل أحد (تذكير صيام الاثنين)'],['4','كل أربعاء (تذكير صيام الخميس)'],['6','كل جمعة (الكهف والصلاة على النبي)']].map(([k,l])=><option key={k} value={k}>{l}</option>)}
+                  </select>
+                  <div className="flex items-center gap-1">
+                    <input type="number" min="0" max="23" className={inp} dir="ltr" value={newTplHour} onChange={e=>setNewTplHour(e.target.value)} placeholder="ساعة (0-23)"/>
+                    <span>:</span>
+                    <input type="number" min="0" max="59" className={inp} dir="ltr" value={newTplMin} onChange={e=>setNewTplMin(e.target.value)} placeholder="دقيقة"/>
+                  </div>
+                </div>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  <input className={inp+' sm:col-span-2'} value={newTplTitle} onChange={e=>setNewTplTitle(e.target.value)} placeholder="عنوان الإشعار الذكي"/>
+                  <select className={inp} value={newTplTab} onChange={e=>setNewTplTab(e.target.value)}>
+                    {[['worship','يفتح: صلاتك والأذكار'],['family','يفتح: بيتك وولادك'],['services','يفتح: ورقك والمصالح'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات']].map(([k,l])=><option key={k} value={k}>{l}</option>)}
+                  </select>
+                </div>
+                <input className={inp} value={newTplBody} onChange={e=>setNewTplBody(e.target.value)} placeholder="نص الإشعار الذكي..."/>
+                <button type="button" onClick={()=>{
+                  if(!newTplTitle.trim()||!newTplBody.trim())return
+                  setSmartTemplates(p=>[...p,{id:'tpl_'+Date.now(),cat:newTplCat,enabled:true,hour:Number(newTplHour)||8,minute:Number(newTplMin)||0,weekday:Number(newTplWeekday)||0,title:newTplTitle.trim(),body:newTplBody.trim(),targetTab:newTplTab}])
+                  setNewTplTitle('');setNewTplBody('')
+                }} className={btn+' bg-nile text-white text-xs'}>+ إضافة للقوالب الذكية</button>
+              </div>
+              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('قوالب الإشعارات الذكية')}>حفظ ومزامنة قوالب الإشعارات الذكية</button>
+            </div>
+
+            <div className={card+' space-y-3'}>
+              <h2 className="font-bold text-sm">📿 إدارة الأذكار والأدعية السحابية (Adhkar & Istikhara Manager)</h2>
+              <p className="text-xs text-slate-500">أضف أذكاراً أو أدعية جديدة لتظهر فوراً لجميع المستخدمين داخل قسم «صلاتك ← الأذكار» دون الحاجة لتحديث التطبيق.</p>
+              <div className="grid gap-2 sm:grid-cols-3">
+                <select className={inp} value={newDhikrCat} onChange={e=>setNewDhikrCat(e.target.value)}>
+                  {ADHKAR_CATS.map(c=><option key={c} value={c}>{c}</option>)}
+                </select>
+                <input type="number" min="1" max="100" className={inp} value={newDhikrCount} onChange={e=>setNewDhikrCount(e.target.value)} placeholder="عدد التكرار (مثلاً 1 أو 3)"/>
+                <input className={inp} value={newDhikrRef} onChange={e=>setNewDhikrRef(e.target.value)} placeholder="المصدر / الفضل (مثلاً: صحيح مسلم)"/>
+              </div>
+              <textarea rows={2} className={inp} value={newDhikrText} onChange={e=>setNewDhikrText(e.target.value)} placeholder="نص الذكر أو الدعاء بالتشكيل..."/>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={()=>{
+                  if(!newDhikrText.trim())return
+                  setCustomAdhkar(p=>[...p,{id:'dhk_'+Date.now(),cat:newDhikrCat,text:newDhikrText.trim(),count:Math.max(1,Number(newDhikrCount)||1),ref:newDhikrRef.trim()||'أذكار رفيق'}])
+                  setNewDhikrText('');setNewDhikrRef('');setNewDhikrCount('1')
+                }} className={btn+' bg-nile text-white text-xs'}>+ إضافة الذكر للقائمة</button>
+                <button type="button" onClick={()=>saveAllSettings('الأذكار السحابية')} className={btn+' bg-brand text-white text-xs'}>حفظ ونشر الأذكار السحابية ({customAdhkar.length})</button>
+              </div>
+              {customAdhkar.length>0&&<div className="max-h-48 space-y-1.5 overflow-y-auto pt-1">
+                {customAdhkar.map(item=>(
+                  <div key={item.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
+                    <div className="min-w-0 flex-1">
+                      <span className="font-bold text-brand">[{item.cat}]</span> <span className="truncate">{item.text}</span> <span className="text-[10px] text-slate-400">({item.count}× · {item.ref})</span>
+                    </div>
+                    <button type="button" onClick={()=>setCustomAdhkar(p=>p.filter(x=>x.id!==item.id))} className="text-rose-600 font-bold">حذف</button>
+                  </div>
+                ))}
+              </div>}
             </div>
           </div>}
 
