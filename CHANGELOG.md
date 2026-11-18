@@ -1,3 +1,11 @@
+## V2.0.0 (Build 200) + Hotfix 1 — 2026-11-18
+- إصلاح كراش شاشة الأسرة (`ShieldCheck` و`FIRST_AID_GUIDES`) وزر تفعيل الإشعارات (`requestAllNotificationPermissions` و`perm` كحالة React).
+- كاش Service Worker: `rafeeq-v2_000-app` مع تنظيف كاش 1.7 (كاش المصحف مستقل).
+- الأتمتة: المهام غير المنفذة تظهر `not_implemented` بدل نجاح وهمي، والفشل يظهر `local_fallback` أو `unavailable`، ومنع التسجيل المزدوج، وإزالة تنبيه الحصة غير القابل للوصول.
+- المصداقية: حذف الشهادات الافتراضية، وترقية المجتمع صارت «إرسال للمراجعة التحريرية» بدون FAQ رسمية تلقائية.
+- القبلة: حساب من موقع المستخدم عند الطلب (القاهرة افتراضي معلن).
+- الاختبارات: 164/164 + ESLint نظيف.
+
 ## [1.8.0-phase1] - 2026-11-18
 ### Phase 0 (Audit) & Phase 1 (Stability & Foundation)
 - **Audit Docs (`docs/`):** Added `PRE_IMPLEMENTATION_AUDIT.md`, `EXISTING_FEATURES_MATRIX.md`, `API_LICENSE_AUDIT.md`, `SECURITY_REVIEW.md`, `IMPLEMENTATION_PLAN.md`, `TEST_REPORT.md`, `API_SOURCES.md`, and `IMPLEMENTATION_NOTES.md`.

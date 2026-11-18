@@ -1,6 +1,6 @@
-const APP_CACHE = 'rafeeq-v1_700-app'
+const APP_CACHE = 'rafeeq-v2_000-app'
 // Previous app cache purged on activate: rafeeq-v1_680-app
-const LEGACY_APP_CACHES = ['rafeeq-v1_680-app', 'rafeeq-v1_01-app']
+const LEGACY_APP_CACHES = ['rafeeq-v1_700-app', 'rafeeq-v1_680-app', 'rafeeq-v1_01-app']
 // Must match MUSHAF_CACHE_NAME in src/utils/mushafCache.js
 const MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'
 

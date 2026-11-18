@@ -12,11 +12,6 @@ const ALL_METRO_STATIONS = Array.from(
 )
 
 
-const DEFAULT_TESTIMONIALS = [
-  { name: 'م. أحمد سامي', role: 'القاهرة الجديدة', text: 'وفّر عليّ مشوارين للسجل المدني والشهر العقاري؛ عرفت الأوراق المطلوبة بالضبط وأقرب فرع شغال فترة مسائية.' },
-  { name: 'د. سارة محمود', role: 'الشيخ زايد', text: 'متابعة تطعيمات وجرعات أدوية أولادي مع سجل الحرارة ومصاريف البيت بالصوت خلت التطبيق ده أساسي في يومي.' },
-  { name: 'أ. كريم عبد الله', role: 'الإسكندرية', text: 'المصحف المصور مع التلاوة بالضغط المطول وحاسبة المترو والقطارات شغالين بسرعة ومن غير إعلانات مزعجة.' }
-]
 
 const PLAN_COMPARISON_ROWS = [
   { feature: 'دليل 29+ مصلحة حكومية بالمستندات والخطوات والروابط الرسمية', free: 'متاح كاملاً', pro: 'متاح + تنبيهات فورية بالتحديثات' },
@@ -544,7 +539,7 @@ export default function GlobalLandingSections({ isEn = false, cfg = {}, onReport
       </section>
 
       {/* 5. Verified User Testimonials */}
-      <section className="rounded-[24px] border border-line bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
+      {Array.isArray(cfg?.testimonials) && cfg.testimonials.length > 0 && <section className="rounded-[24px] border border-line bg-white p-5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold text-nile dark:text-white">
@@ -556,7 +551,7 @@ export default function GlobalLandingSections({ isEn = false, cfg = {}, onReport
           </div>
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          {(Array.isArray(cfg?.testimonials) && cfg.testimonials.length > 0 ? cfg.testimonials : DEFAULT_TESTIMONIALS).map((t, i) => (
+          {(Array.isArray(cfg?.testimonials) ? cfg.testimonials : []).map((t, i) => (
             <div key={i} className="rounded-2xl border border-line bg-paper p-4 text-xs dark:border-night-line dark:bg-night flex flex-col justify-between gap-3">
               <p className="leading-6 text-slate-700 dark:text-slate-200 font-medium">«{t.text}»</p>
               <div className="flex items-center justify-between border-t border-line pt-2.5 dark:border-night-line">
@@ -566,7 +561,7 @@ export default function GlobalLandingSections({ isEn = false, cfg = {}, onReport
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
     </div>
   )

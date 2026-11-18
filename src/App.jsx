@@ -1,6 +1,6 @@
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import AiAssistant from './components/AiAssistant'
-import { autoScheduleStartupReminders } from './utils/notificationPrefs'
+import { autoScheduleStartupReminders, requestAllNotificationPermissions } from './utils/notificationPrefs'
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
@@ -523,7 +523,7 @@ function Emergency({lang='ar',extra=[]}){
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{}}){
   const [themeMsg,setThemeMsg]=useState('')
   const [pushSt,setPushSt]=useState('')
-  const perm='Notification' in window?Notification.permission:'unsupported'
+  const [perm,setPerm]=useState(()=>'Notification' in window?Notification.permission:'unsupported')
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const {isPro:profIsPro}=useSubscription()

@@ -45,6 +45,7 @@ export default function AdminAutomation({ setMsg }) {
     const started = Date.now()
     try {
       let report = null
+      let fromServer = false
       try {
         const tok = await auth.currentUser?.getIdToken()
         const r = await fetch(apiUrl('/api/automation'), {
@@ -55,13 +56,19 @@ export default function AdminAutomation({ setMsg }) {
         if (r.ok) {
           const j = await r.json()
           report = j.report
+          fromServer = Boolean(report)
         }
       } catch {}
 
       if (!report) {
-        report = runDeterministicWatchdog()
-        report.jobId = job.id
-        report.durationMs = Math.max(2, Date.now() - started)
+        if (job.id === 'data_watchdog') {
+          report = runDeterministicWatchdog()
+          report.jobId = job.id
+          report.status = 'local_fallback'
+          report.durationMs = Math.max(2, Date.now() - started)
+        } else {
+          report = { jobId: job.id, status: 'unavailable', processedCount: 0, durationMs: Math.max(2, Date.now() - started), executedAt: new Date().toISOString(), summary: { note: 'تعذر الوصول للسيرفر ولم تُنفذ المهمة.' } }
+        }
       }
 
       setLastReport(report)
@@ -80,7 +87,7 @@ export default function AdminAutomation({ setMsg }) {
       try { localStorage.setItem('rfq_admin_auto_jobs', JSON.stringify(next)) } catch {}
 
       try {
-        await addDoc(collection(db, 'automationRuns'), {
+        if (!fromServer) await addDoc(collection(db, 'automationRuns'), {
           ...report,
           triggeredBy: auth.currentUser?.email || 'admin',
           ts: serverTimestamp()
@@ -89,7 +96,12 @@ export default function AdminAutomation({ setMsg }) {
         await loadRuns()
       } catch {}
 
-      if (setMsg) setMsg(`تم تشغيل «${job.name}» بنجاح (${report.processedCount} سجل في ${report.durationMs}ms)`)
+      if (setMsg) {
+        if (report.status === 'success') setMsg(`تم تنفيذ «${job.name}» (${report.processedCount} سجل في ${report.durationMs}ms)`)
+        else if (report.status === 'local_fallback') setMsg(`السيرفر غير متاح. تم تشغيل فحص محلي فقط لـ «${job.name}».`)
+        else if (report.status === 'not_implemented') setMsg(`«${job.name}» غير مفعّلة بعد ولم يُنفذ أي عمل.`)
+        else setMsg(`«${job.name}»: ${report.status === 'warning' ? 'تحذير' : 'غير متاح'}، راجع التقرير.`)
+      }
     } catch (e) {
       if (setMsg) setMsg('فشل تشغيل المهمة: ' + e.message)
     } finally {
@@ -105,7 +117,7 @@ export default function AdminAutomation({ setMsg }) {
             <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-brass">
               <Sparkles size={12} /> مركز الأتمتة والمراقبة الذكية (Automation Center V2.0.0)
             </span>
-            <h2 className="mt-1 text-base font-extrabold">7 مهام أتمتة مجانية بالكامل ($0) لفحص البيانات والروابط والمجتمع وحصص الذكاء الاصطناعي</h2>
+            <h2 className="mt-1 text-base font-extrabold">مهام الفحص والمراقبة (المهام غير المنفذة بعد تظهر «غير مفعّلة» ولا تُحسب نجاحاً)</h2>
           </div>
           <button
             type="button"

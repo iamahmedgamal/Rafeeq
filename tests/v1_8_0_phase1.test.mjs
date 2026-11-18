@@ -113,7 +113,7 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(autoSrc.includes('VERIFIED_SOURCES') && autoSrc.includes('فاحص البوابات الحكومية'))
 
   const commAdminSrc = fs.readFileSync(new URL('../src/AdminCommunity.jsx', import.meta.url), 'utf8')
-  assert.ok(commAdminSrc.includes('promotedFromPostId') && commAdminSrc.includes('ترقية لنصيحة / FAQ'))
+  assert.ok(commAdminSrc.includes('promotedFromPostId') && commAdminSrc.includes('pending_review') && !commAdminSrc.includes('customFaqs'))
 
   const radarSrc = fs.readFileSync(new URL('../src/AdminRadar.jsx', import.meta.url), 'utf8')
   assert.ok(radarSrc.includes('rollbackSnapshot') && radarSrc.includes('Before / After Comparison'))

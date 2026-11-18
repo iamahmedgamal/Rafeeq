@@ -882,8 +882,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
               <p className="font-extrabold text-nile dark:text-white">🕋 اتجاه الكعبة المشرفة (أوفلاين)</p>
-              {(()=>{const q=calcQiblaAngle(30.0444,31.2357);return <p className="text-slate-600 dark:text-slate-300">الزاوية الفلكية من موقعك: <strong className="text-brand">{q.degrees}° ({q.dirLabel})</strong> من الشمال الحقيقي.</p>})()}
-              <p className="text-[10px] text-slate-400">حساب مثلثي فلكي دقيق حسب إحداثيات موقعك (GPS) بدون إنترنت.</p>
+              <QiblaAngle/>
             </div>
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
@@ -1012,4 +1011,26 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
       )}
     </div>
   )
+}
+
+
+function QiblaAngle(){
+  const [pos,setPos]=useState(null)
+  const [err,setErr]=useState('')
+  const locate=()=>{
+    if(typeof navigator==='undefined'||!navigator.geolocation){setErr('جهازك لا يدعم تحديد الموقع، والعرض حسب القاهرة.');return}
+    navigator.geolocation.getCurrentPosition(
+      p=>{setPos({lat:p.coords.latitude,lng:p.coords.longitude});setErr('')},
+      ()=>setErr('تعذر تحديد موقعك، والعرض حسب القاهرة.'),
+      {timeout:10000,maximumAge:600000}
+    )
+  }
+  const lat=pos?pos.lat:30.0444,lng=pos?pos.lng:31.2357
+  const q=calcQiblaAngle(lat,lng)
+  return <>
+    <p className="text-slate-600 dark:text-slate-300">الزاوية من {pos?'موقعك الحالي':'القاهرة (افتراضي)'}: <strong className="text-brand">{q.degrees}° ({q.dirLabel})</strong> من الشمال الحقيقي.</p>
+    <button type="button" onClick={locate} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">📍 استخدم موقعي</button>
+    {err&&<p className="text-[10px] text-amber-600">{err}</p>}
+    <p className="text-[10px] text-slate-400">حساب فلكي يعمل بدون إنترنت. الموقع يُطلب فقط عند الضغط على الزر.</p>
+  </>
 }

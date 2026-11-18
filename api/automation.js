@@ -119,33 +119,39 @@ export default async function handler(req, res) {
   const startedAt = Date.now()
   try {
     let report = null
-    if (jobId === 'data_watchdog' || jobId === 'places_sync') {
+    if (jobId === 'data_watchdog') {
       report = runDeterministicWatchdog()
       report.jobId = jobId
     } else if (jobId === 'system_health') {
       report = {
         jobId: 'system_health',
-        status: 'success',
+        status: sa ? 'success' : 'warning',
         durationMs: Math.max(2, Date.now() - startedAt),
-        processedCount: VERIFIED_SOURCES.length + 4,
+        processedCount: 1,
         summary: {
           firestoreConfigured: Boolean(sa),
           verifiedPortalsCount: VERIFIED_SOURCES.length,
           servicesCatalogCount: BUILTIN.length,
-          statusLabel: 'جميع الخدمات الأساسية تعمل بكفاءة (100%)'
+          statusLabel: 'فحص إعدادات فقط؛ لا يختبر الخدمات الخارجية فعلياً.'
         },
+        executedAt: new Date().toISOString()
+      }
+    } else if (jobId === 'ai_usage_monitor') {
+      report = {
+        jobId,
+        status: sa ? 'success' : 'unavailable',
+        durationMs: Math.max(2, Date.now() - startedAt),
+        processedCount: 0,
+        summary: { note: sa ? '' : 'خدمة Firebase Admin غير مضبوطة.' },
         executedAt: new Date().toISOString()
       }
     } else {
       report = {
         jobId,
-        status: 'success',
-        durationMs: Math.max(2, Date.now() - startedAt),
-        processedCount: BUILTIN.length,
-        summary: {
-          stagedForReview: 0,
-          note: 'تم الفحص بنجاح — لم يتم نشر أي تعديل تلقائياً بدون مراجعة المشرف.'
-        },
+        status: 'not_implemented',
+        durationMs: Math.max(1, Date.now() - startedAt),
+        processedCount: 0,
+        summary: { note: 'هذه المهمة غير مفعّلة بعد ولم يتم تنفيذ أي عمل فعلي.' },
         executedAt: new Date().toISOString()
       }
     }
@@ -157,19 +163,21 @@ export default async function handler(req, res) {
         const fsHeaders = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
 
         if (jobId === 'ai_usage_monitor') {
-          const r = await fetch(`${base}/aiUsageLogs?pageSize=100`, { headers: fsHeaders })
+          const r = await fetch(`${base}/aiUsageLogs?pageSize=300`, { headers: fsHeaders })
+          if (!r.ok) report.status = 'unavailable'
           if (r.ok) {
             const docs = ((await r.json()).documents || []).map(fromFsDoc)
             const cacheHits = docs.filter(d => d.cacheHit === true).length
             const fallbacks = docs.filter(d => d.fallbackUsed === true).length
             const ratio = docs.length ? Math.round((cacheHits / docs.length) * 100) : 0
             report.processedCount = docs.length
+            report.status = 'success'
             report.summary = {
               totalRequestsSampled: docs.length,
               cacheHits,
               cacheHitRatioPct: ratio,
               fallbacksUsed: fallbacks,
-              thresholdAlert: docs.length >= 640 ? 'تحذير: اقتربت من 80% من الحد اليومي' : 'ضمن الحدود الآمنة'
+              thresholdAlert: 'غير متاح: العينة محدودة بـ 300 سجل ولا تمثل إجمالي الاستهلاك اليومي'
             }
           }
         }

@@ -174,13 +174,10 @@ export default function AdminCommunity({ onInspectUser }) {
                   <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, locked: !p.locked })} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">{p.locked ? 'فتح التعليقات' : 'قفل التعليقات'}</button>
                   <button onClick={async () => {
                     try {
-                      await addDoc(collection(db, 'familyTips'), { title: p.title || 'نصيحة مجتمعية معتمدة', description: p.body || '', ageGroup: 'الكل', sourceUrl: '', promotedFromPostId: p.id, createdAt: serverTimestamp() })
-                      const ap = await getDoc(doc(db, 'settings', 'app'))
-                      const curFaqs = ap.exists() && Array.isArray(ap.data().customFaqs) ? ap.data().customFaqs : []
-                      await setDoc(doc(db, 'settings', 'app'), { customFaqs: [...curFaqs, { id: 'faq_' + p.id, q: p.title || 'سؤال شائع من المجتمع', a: p.body || '' }] }, { merge: true })
-                      setMsg('تمت ترقية المنشور إلى نصيحة رسمية وإضافته للأسئلة الشائعة (FAQ) بنجاح ⭐')
+                      await addDoc(collection(db, 'familyTips'), { title: p.title || 'نصيحة مجتمعية معتمدة', description: p.body || '', ageGroup: 'الكل', sourceUrl: '', promotedFromPostId: p.id, kind: 'community_experience', status: 'pending_review', verified: false, createdAt: serverTimestamp() })
+                      setMsg('أُرسل المنشور للمراجعة التحريرية كتجربة مجتمعية غير رسمية. لن يظهر كمعلومة رسمية قبل التحقق من مصدر.')
                     } catch (e) { setMsg('فشل الترقية: ' + e.message) }
-                  }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">⭐ ترقية لنصيحة / FAQ</button>
+                  }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">📝 إرسال للمراجعة التحريرية</button>
                   <button onClick={() => { setEditId(p.id); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
                   {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
                   {p.status === 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'hidden' })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}

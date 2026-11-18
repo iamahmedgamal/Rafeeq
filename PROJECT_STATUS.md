@@ -1,7 +1,7 @@
 # Rafeeq Project Status
 
-- **Current Release:** `Rafeeq V1.8.0 Global (Build 180)`
-- **Automated Tests (`npm test`):** 156 / 156 passing across 27 test suites
+- **Current Release:** `Rafeeq V2.0.0 Global (Build 200) + Hotfix 1`
+- **Automated Tests (`npm test`):** 164 / 164 passing, ESLint clean
 - **Design System:** 12 Themes (7 Free, 5 Pro) · 44 Flat Vector Avatars (30 Free, 8 Pro, 6 VIP) · Centralized CSS Semantic Tokens (`--c-brand`, `--c-nile`, `--c-paper`, `--c-success`, `--c-warning`, `--c-danger`, `--c-info`)
 - **Core V1.8.0 Upgrades:**
   - **Website (`GlobalLandingSections.jsx` + `LandingMockups.jsx` + `public/landing/*.jpg`):** New high-res editorial showcase images, 6-screen interactive phone preview, live in-browser Metro/Gov/Places/Mushaf tools, and SEO public directories + System Status.
