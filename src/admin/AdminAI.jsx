@@ -1,30 +1,152 @@
-import { useEffect, useMemo, useState } from 'react'
-import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore'
-import { db } from '../firebase'
-import { Eye, Lock, RefreshCw, ShieldCheck, X } from 'lucide-react'
-import { BarList, Badge, Button, Card, ColumnChart, DataTable, Empty, Field, PageHeader, Stat, Toggle, fmtNum, inputCls, textareaCls } from './ui'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { addDoc, collection, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { auth, db } from '../firebase'
+import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, ShieldCheck, User, X } from 'lucide-react'
+import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Segmented, Stat, Toggle, cx, fmtNum, inputCls } from './ui'
 import { dailySeries, pct, toDate } from './analytics'
 import { adminApi } from './api'
 
-export default function AdminAI({ aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProLim, setAiProLim, onSave, runDiagnostic, aiDiag }) {
+const REASON_LABELS = { daily_limit: 'وصل للحد اليومي', no_key: 'مفتاح Gemini غير مضبوط', deadline: 'تجاوز المهلة', api_error: 'خطأ من Gemini', cache: 'من الكاش' }
+
+// Same shape as the server's conversationSummary(), for when the dashboard reads Firestore directly.
+export function summarizeConversation(c) {
+  const msgs = Array.isArray(c.messages) ? c.messages : []
+  const lastQ = [...msgs].reverse().find(m => m?.role === 'user')
+  return { ...c, lastQuestion: String(lastQ?.text || '').slice(0, 140), messageCount: msgs.length, questions: msgs.filter(m => m?.role === 'user').length, fallbacks: msgs.filter(m => String(m?.model || '').startsWith('fallback')).length, anonymous: !!c.anonymous }
+}
+export function matchesConversation(c, q) {
+  const n = String(q || '').toLowerCase()
+  if (!n) return true
+  return [c.uid, c.title, ...(c.messages || []).map(m => m?.text)].some(t => String(t || '').toLowerCase().includes(n))
+}
+
+const ago = v => {
+  const d = toDate(v); if (!d) return ''
+  const m = (Date.now() - d.getTime()) / 6e4
+  if (m < 1) return 'دلوقتي'
+  if (m < 60) return `${Math.round(m)} د`
+  if (m < 1440) return `${Math.round(m / 60)} س`
+  if (m < 10080) return `${Math.round(m / 1440)} يوم`
+  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })
+}
+
+function Thread({ conv, who, onClose, onUser, onAllForUser }) {
+  const endRef = useRef(null)
+  useEffect(() => { const el = endRef.current; if (el) el.scrollTop = el.scrollHeight }, [conv])
+  if (!conv) return <div className="hidden h-full flex-col items-center justify-center gap-2 p-8 text-center text-sm text-slate-400 lg:flex"><MessageSquare size={30} className="opacity-50" />اختار محادثة من القائمة</div>
+  const asText = () => [`${conv.title || 'محادثة'} — ${who.name} (${conv.uid})`, ...(conv.messages || []).map(m => `[${toDate(m.ts)?.toLocaleString('en-GB') || ''}] ${m.role === 'user' ? 'المستخدم' : 'رفيق'}: ${m.text}`)].join('\n\n')
+  const download = () => { const b = new Blob([asText()], { type: 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `rafeeq-chat-${conv.docId}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) }
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <header className="flex items-center gap-2 border-b border-line px-4 py-3 dark:border-night-line">
+        <button onClick={onClose} className="rounded-lg p-1.5 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="رجوع"><ArrowRight size={18} /></button>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint-wash text-sm font-bold text-brand dark:bg-brand/15">{who.initial}</span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold text-nile dark:text-white">{who.name}</p>
+          <p className="truncate text-[11px] text-slate-500" dir="ltr" style={{ textAlign: 'start' }}>{who.email || conv.uid}</p>
+        </div>
+        <Button size="sm" variant="ghost" onClick={onAllForUser} title="كل محادثات المستخدم ده">كل محادثاته</Button>
+        {who.known && <Button size="sm" variant="ghost" onClick={onUser}><User size={13} />الملف</Button>}
+        <Button size="sm" variant="ghost" onClick={() => navigator.clipboard?.writeText(asText())} aria-label="نسخ"><Copy size={13} /></Button>
+        <Button size="sm" variant="ghost" onClick={download} aria-label="تحميل"><Download size={13} /></Button>
+      </header>
+      <div ref={endRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper p-4 dark:bg-night">
+        <p className="text-center text-[11px] text-slate-400">{toDate(conv.createdAt)?.toLocaleString('ar-EG') || ''} · {(conv.messages || []).length} رسالة</p>
+        {(conv.messages || []).map((m, i) => {
+          const fb = String(m.model || '').startsWith('fallback')
+          return (
+            <div key={i} className={cx('flex items-end gap-2', m.role === 'user' ? 'justify-start' : 'justify-end')}>
+              {m.role === 'assistant' && <img src="/icon.svg" alt="" className="order-2 h-7 w-7 shrink-0 rounded-full" />}
+              <div className={cx('max-w-[82%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-[13px] leading-6', m.role === 'user' ? 'rounded-es-md bg-white text-nile shadow-sm dark:bg-night-2 dark:text-slate-100' : fb ? 'rounded-ee-md bg-amber-100 text-amber-950 dark:bg-amber-900/40 dark:text-amber-100' : 'rounded-ee-md bg-brand text-white')}>
+                {m.text}
+                <span className="mt-1 block text-[10px] opacity-60 rf-num" dir="ltr">{toDate(m.ts)?.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) || ''}{m.model ? ` · ${m.model}` : ''}</span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export default function AdminAI({ users = [], profiles = [], openUser360 = () => {}, exportCsv, aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProLim, setAiProLim, onSave, runDiagnostic, aiDiag }) {
+  const [view, setView] = useState('chats')
   const [stats, setStats] = useState(null)
   const [logs, setLogs] = useState([])
   const [convs, setConvs] = useState(null)
   const [convErr, setConvErr] = useState('')
-  const [reading, setReading] = useState(null)
-  const [reason, setReason] = useState('')
+  const [next, setNext] = useState('')
+  const [q, setQ] = useState('')
+  const [activeQ, setActiveQ] = useState('')
+  const [forUid, setForUid] = useState('')
+  const [seg, setSeg] = useState('all')
   const [opened, setOpened] = useState(null)
+  const [openingId, setOpeningId] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const load = () => {
+  const people = useMemo(() => {
+    const m = new Map()
+    for (const u of users) m.set(u.uid, { name: u.name || '', email: u.email || '', provider: u.provider || (u.email ? 'google.com' : 'anonymous') })
+    for (const p of profiles) { const cur = m.get(p.uid) || {}; m.set(p.uid, { ...cur, name: p.displayName || cur.name || '', username: p.username || '' }) }
+    return m
+  }, [users, profiles])
+  const whoOf = c => {
+    const p = people.get(c?.uid)
+    const name = p?.name || (p?.username ? '@' + p.username : '') || (c?.anonymous || String(c?.uid || '').startsWith('guest_') ? 'زائر' : 'مستخدم')
+    return { name, email: p?.email || '', initial: name.replace('@', '').trim().charAt(0) || '؟', known: !!p }
+  }
+
+  const [direct, setDirect] = useState(false)
+  // Direct Firestore read (rules allow staff with the AI permission). Used when /api/ai is unreachable.
+  const loadDirect = async ({ more, uid, search }) => {
+    const base = collection(db, 'aiConversations')
+    const qy = uid ? query(base, where('uid', '==', uid), limit(200))
+      : more && next ? query(base, orderBy('updatedAt', 'desc'), startAfter(next), limit(search ? 500 : 150))
+      : query(base, orderBy('updatedAt', 'desc'), limit(search ? 500 : 150))
+    const rows = (await getDocs(qy)).docs.map(x => summarizeConversation({ docId: x.id, ...x.data() }))
+      .filter(c => matchesConversation(c, search))
+      .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+    return { rows, nextBefore: !uid && !search && rows.length >= 150 ? rows[rows.length - 1].updatedAt : '' }
+  }
+  const loadConvs = async ({ more = false, uid = forUid, search = activeQ } = {}) => {
+    setBusy(true); setConvErr('')
+    let rows, nextBefore
+    const r = direct ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: 150, uid, q: search, before: more ? next : '' }, 30000)
+    if (r.ok) { rows = r.conversations || []; nextBefore = r.nextBefore || '' }
+    else {
+      try { ({ rows, nextBefore } = await loadDirect({ more, uid, search })); setDirect(true) }
+      catch (e) { setBusy(false); if (!more) setConvs([]); setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
+    }
+    setBusy(false)
+    setConvs(prev => (more ? [...(prev || []), ...rows] : rows))
+    setNext(nextBefore)
+  }
+  const loadStats = () => {
     adminApi('/api/ai', { action: 'admin_ai_stats' }).then(r => r.ok && setStats(r))
     getDocs(query(collection(db, 'aiUsageLogs'), orderBy('ts', 'desc'), limit(1000))).then(s => setLogs(s.docs.map(x => x.data()))).catch(() => {})
-    adminApi('/api/ai', { action: 'admin_list_conversations' }).then(r => (r.ok ? setConvs(r.conversations || []) : (setConvs([]), setConvErr(r.error))))
   }
-  useEffect(load, [])
+  useEffect(() => { loadConvs(); loadStats() }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Prefer the server summary; fall back to the client-readable usage log.
-  const view = useMemo(() => {
+  const open = async c => {
+    if (direct && Array.isArray(c.messages)) {
+      setOpened(c)
+      const by = auth.currentUser?.email || ''
+      addDoc(collection(db, 'auditLog'), { action: 'ai_conversation_read', detail: `${c.docId} — عرض من لوحة التحكم`, targetUid: c.uid || '', by, ts: new Date().toISOString() }).catch(() => {})
+      return
+    }
+    setOpeningId(c.docId)
+    const r = await adminApi('/api/ai', { action: 'admin_read_conversation', docId: c.docId })
+    setOpeningId('')
+    if (r.ok) setOpened(r.conversation); else setConvErr(r.error)
+  }
+  const filterUser = uid => { setForUid(uid); setOpened(null); loadConvs({ uid }) }
+  const runSearch = e => { e?.preventDefault(); setActiveQ(q.trim()); loadConvs({ search: q.trim() }) }
+
+  const shown = (convs || []).filter(c => seg === 'all' || (seg === 'members' && !c.anonymous) || (seg === 'guests' && c.anonymous) || (seg === 'fallback' && c.fallbacks > 0))
+  const uniq = new Set((convs || []).map(c => c.uid)).size
+  const qCount = (convs || []).reduce((s, c) => s + (c.questions || Math.ceil((c.messageCount || 0) / 2)), 0)
+
+  const usage = useMemo(() => {
     if (stats) return stats
     const total = logs.length
     const fallback = logs.filter(x => x.fallbackUsed).length
@@ -33,81 +155,85 @@ export default function AdminAI({ aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProL
     return { total, fallback, ok: total - fallback, cache: logs.filter(x => x.cacheHit).length, avgMs: total ? Math.round(logs.reduce((s, x) => s + Number(x.latencyMs || 0), 0) / total) : 0, reasons }
   }, [stats, logs])
   const perDay = useMemo(() => dailySeries(logs, l => l.ts, 14), [logs])
-  const REASON_LABELS = { daily_limit: 'وصل للحد اليومي', no_key: 'مفتاح Gemini غير مضبوط', deadline: 'تجاوز المهلة', api_error: 'خطأ من Gemini', cache: 'من الكاش' }
 
-  const openConversation = async () => {
-    setBusy(true)
-    const r = await adminApi('/api/ai', { action: 'admin_read_conversation', docId: reading.docId, reason })
-    setBusy(false)
-    if (r.ok) { setOpened(r.conversation); setReading(null); setReason('') } else alert(r.error)
-  }
+  const exportList = () => exportCsv?.(`rafeeq-ai-chats-${new Date().toISOString().slice(0, 10)}.csv`, ['المحادثة', 'UID', 'الاسم', 'البريد', 'زائر', 'أول سؤال', 'آخر سؤال', 'رسائل', 'ردود احتياطية', 'بدأت', 'آخر رسالة'],
+    shown.map(c => { const w = whoOf(c); return [c.docId, c.uid, w.name, w.email, c.anonymous ? 'نعم' : 'لا', c.title, c.lastQuestion, c.messageCount, c.fallbacks || 0, c.createdAt, c.updatedAt] }))
 
   return (
     <div>
-      <PageHeader title="المساعد الذكي" subtitle="استخدام Gemini، أسباب الفشل، والمحادثات المحفوظة. قراءة أي محادثة بتتسجل في سجل التدقيق باسمك والسبب."
-        actions={<Button onClick={load}><RefreshCw size={14} />تحديث</Button>} />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="أسئلة آخر 7 أيام" value={fmtNum(view.total)} />
-        <Stat label="ردود من Gemini" value={`${pct(view.ok, view.total)}%`} foot={`${fmtNum(view.ok)} سؤال`} />
-        <Stat label="ردود احتياطية" value={`${pct(view.fallback, view.total)}%`} tone={pct(view.fallback, view.total) > 30 ? 'bad' : 'brand'} foot="رد من بيانات التطبيق بدل Gemini" />
-        <Stat label="متوسط زمن الرد" value={`${fmtNum(view.avgMs)}ms`} foot={`${fmtNum(view.cache || 0)} من الكاش`} />
-      </div>
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="الأسئلة يومياً" subtitle="آخر 14 يوم"><ColumnChart data={perDay} valueLabel="سؤال" /></Card>
-        <Card title="ليه الرد كان احتياطي؟"><BarList items={Object.entries(view.reasons || {}).map(([k, v]) => ({ label: REASON_LABELS[k] || k, value: v }))} emptyText="كل الردود جت من Gemini" /></Card>
-      </div>
+      <PageHeader title="المساعد الذكي" subtitle="كل محادثات الناس مع رفيق، واستخدام Gemini، والإعدادات."
+        actions={<Segmented value={view} onChange={setView} options={[['chats', 'المحادثات'], ['usage', 'الاستخدام'], ['settings', 'الإعدادات']]} />} />
 
-      <Card className="mt-4" title="المحادثات المحفوظة" subtitle="للمستخدمين المسجلين بجوجل فقط. القائمة بتعرض العنوان والتاريخ بس؛ المحتوى محتاج سبب." pad={false}
-        actions={<Badge tone="brand"><ShieldCheck size={12} />وصول مُراقَب</Badge>}>
-        {convs === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div>
-          : convErr ? <Empty title="تعذر تحميل المحادثات" body={convErr} />
-          : <DataTable rows={convs} rowKey={r => r.docId} empty={<Empty title="لسه مفيش محادثات محفوظة" body="المحادثات بتتحفظ تلقائياً من النسخة دي للمستخدمين المسجلين." />}
-              initialSort={{ key: 'updatedAt', dir: 'desc' }}
-              columns={[
-                { key: 'title', label: 'أول سؤال', render: r => <span className="line-clamp-1 font-medium">{r.title || '—'}</span> },
-                { key: 'uid', label: 'المستخدم', render: r => <span className="text-xs text-slate-500 rf-num" dir="ltr">{String(r.uid).slice(0, 10)}…</span> },
-                { key: 'messageCount', label: 'رسائل', align: 'end', render: r => <span className="rf-num">{r.messageCount}</span> },
-                { key: 'updatedAt', label: 'آخر رسالة', render: r => <span className="text-xs">{toDate(r.updatedAt)?.toLocaleString('ar-EG') || '—'}</span> },
-                { key: 'open', label: '', sortable: false, render: r => <Button size="sm" onClick={e => { e.stopPropagation(); setReading(r) }}><Eye size={13} />عرض</Button> }
-              ]} />}
-      </Card>
+      {view === 'chats' && <>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat label="محادثات محمّلة" value={fmtNum((convs || []).length)} icon={MessageSquare} />
+          <Stat label="أشخاص" value={fmtNum(uniq)} icon={User} />
+          <Stat label="أسئلة" value={fmtNum(qCount)} icon={Bot} />
+          <Stat label="فيها رد احتياطي" value={fmtNum((convs || []).filter(c => c.fallbacks > 0).length)} tone="warn" foot="Gemini مكانش متاح وقتها" />
+        </div>
+        <Card className="mt-4 overflow-hidden" pad={false}>
+          <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
+            <form onSubmit={runSearch} className="relative min-w-[220px] flex-1">
+              <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
+              <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث في نص المحادثات (اضغط Enter)" className={inputCls + ' ps-9'} />
+            </form>
+            <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['members', 'مسجلين'], ['guests', 'زوار'], ['fallback', 'رد احتياطي']]} />
+            <Button onClick={() => loadConvs()} disabled={busy}><RefreshCw size={14} className={busy ? 'animate-spin' : ''} />تحديث</Button>
+            <Button onClick={exportList} disabled={!shown.length}><Download size={14} />CSV</Button>
+          </div>
+          {(forUid || activeQ) && <div className="flex flex-wrap items-center gap-2 border-b border-line bg-mint-wash/40 px-3 py-2 text-xs dark:border-night-line dark:bg-brand/10">
+            {forUid && <Badge tone="brand">مستخدم: {whoOf({ uid: forUid }).name}<button onClick={() => filterUser('')} aria-label="إزالة" className="ms-1"><X size={11} /></button></Badge>}
+            {activeQ && <Badge tone="brand">بحث: {activeQ}<button onClick={() => { setQ(''); setActiveQ(''); loadConvs({ search: '' }) }} aria-label="إزالة" className="ms-1"><X size={11} /></button></Badge>}
+          </div>}
+          <div className="grid h-[68vh] min-h-[480px] grid-cols-1 lg:grid-cols-[minmax(300px,380px)_1fr]">
+            <div className={cx('min-h-0 overflow-y-auto border-line dark:border-night-line lg:border-e', opened && 'hidden lg:block')}>
+              {convs === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div>
+                : convErr && !shown.length ? <Empty title="تعذر تحميل المحادثات" body={convErr} />
+                : !shown.length ? <Empty title={activeQ ? 'مفيش نتايج' : 'لسه مفيش محادثات'} body={activeQ ? 'جرّب كلمة تانية.' : 'كل محادثة جديدة مع المساعد هتظهر هنا تلقائياً، للمسجلين والزوار.'} />
+                : <ul>
+                  {shown.map(c => { const w = whoOf(c); const on = opened?.docId === c.docId; return (
+                    <li key={c.docId}>
+                      <button onClick={() => open(c)} className={cx('flex w-full items-start gap-3 border-b border-line px-3.5 py-3 text-start transition-colors dark:border-night-line', on ? 'bg-mint-wash/60 dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
+                        <span className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold', c.anonymous ? 'bg-slate-100 text-slate-500 dark:bg-night dark:text-slate-400' : 'bg-mint-wash text-brand dark:bg-brand/15')}>{w.initial}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-[11px] text-slate-400">{openingId === c.docId ? '…' : ago(c.updatedAt)}</span></span>
+                          <span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">{c.match || c.lastQuestion || c.title}</span>
+                          <span className="mt-1 flex items-center gap-1.5 text-[10px] text-slate-400"><span className="rf-num">{c.questions || Math.ceil(c.messageCount / 2)} سؤال</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
+                        </span>
+                      </button>
+                    </li>) })}
+                  {next && !activeQ && !forUid && <li className="p-3"><Button className="w-full" disabled={busy} onClick={() => loadConvs({ more: true })}>{busy ? 'جاري التحميل…' : 'تحميل محادثات أقدم'}</Button></li>}
+                </ul>}
+            </div>
+            <div className={cx('min-h-0', !opened && 'hidden lg:block')}>
+              <Thread conv={opened} who={whoOf(opened)} onClose={() => setOpened(null)} onUser={() => openUser360(opened?.uid)} onAllForUser={() => filterUser(opened?.uid)} />
+            </div>
+          </div>
+        </Card>
+        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-400"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
+      </>}
 
-      <Card className="mt-4" title="إعدادات المساعد" actions={<Button variant="primary" onClick={onSave}>حفظ</Button>}>
+      {view === 'usage' && <>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat label="أسئلة آخر 7 أيام" value={fmtNum(usage.total)} />
+          <Stat label="ردود من Gemini" value={`${pct(usage.ok, usage.total)}%`} foot={`${fmtNum(usage.ok)} سؤال`} />
+          <Stat label="ردود احتياطية" value={`${pct(usage.fallback, usage.total)}%`} tone={pct(usage.fallback, usage.total) > 30 ? 'bad' : 'brand'} foot="رد من بيانات التطبيق بدل Gemini" />
+          <Stat label="متوسط زمن الرد" value={`${fmtNum(usage.avgMs)}ms`} foot={`${fmtNum(usage.cache || 0)} من الكاش`} />
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+          <Card className="xl:col-span-2" title="الأسئلة يومياً" subtitle="آخر 14 يوم"><ColumnChart data={perDay} valueLabel="سؤال" /></Card>
+          <Card title="ليه الرد كان احتياطي؟"><BarList items={Object.entries(usage.reasons || {}).map(([k, v]) => ({ label: REASON_LABELS[k] || k, value: v }))} emptyText="كل الردود جت من Gemini" /></Card>
+        </div>
+      </>}
+
+      {view === 'settings' && <Card title="إعدادات المساعد" actions={<Button variant="primary" onClick={onSave}>حفظ</Button>}>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="md:col-span-3"><Toggle checked={aiOn} onChange={setAiOn} label="تشغيل المساعد الذكي" hint="لو اتقفل، زرار «اسأل رفيق» بيختفي من التطبيق." /></div>
           <Field label="حد الأسئلة اليومي (مجاني)"><input className={inputCls} type="number" min="1" value={aiFreeLim} onChange={e => setAiFreeLim(e.target.value)} /></Field>
           <Field label="حد الأسئلة اليومي (Pro)"><input className={inputCls} type="number" min="1" value={aiProLim} onChange={e => setAiProLim(e.target.value)} /></Field>
           <Field label="فحص الاتصال بـ Gemini" hint={aiDiag || 'بيجرب سؤال حقيقي ويعرض الموديل والزمن أو سبب الفشل.'}><Button onClick={runDiagnostic} className="w-full">تشغيل الفحص</Button></Field>
         </div>
-      </Card>
-
-      {reading && <div className="fixed inset-0 z-50 grid place-items-center bg-night/60 p-4" role="dialog" aria-modal="true">
-        <div className="w-full max-w-md rounded-2xl bg-white p-5 dark:bg-night-2">
-          <div className="flex items-center gap-2 text-nile dark:text-white"><Lock size={16} /><h3 className="font-bold">سبب الاطلاع على المحادثة</h3></div>
-          <p className="mt-1.5 text-xs leading-6 text-slate-500 dark:text-slate-400">هيتسجل اسمك والسبب ووقت الاطلاع في سجل التدقيق. اطّلع فقط عند الحاجة (شكوى، بلاغ، أو مشكلة فنية).</p>
-          <textarea rows={3} className={textareaCls + ' mt-3'} value={reason} onChange={e => setReason(e.target.value)} placeholder="مثال: المستخدم بلّغ إن المساعد ادّاله معلومة غلط في تذكرة رقم…" />
-          <div className="mt-4 flex justify-end gap-2"><Button onClick={() => { setReading(null); setReason('') }}>إلغاء</Button><Button variant="primary" disabled={busy || reason.trim().length < 5} onClick={openConversation}>{busy ? 'جاري الفتح…' : 'فتح المحادثة'}</Button></div>
-        </div>
-      </div>}
-
-      {opened && <div className="fixed inset-0 z-50 flex justify-end bg-night/50" onClick={() => setOpened(null)}>
-        <aside className="flex h-full w-full max-w-lg flex-col bg-white dark:bg-night-2" onClick={e => e.stopPropagation()}>
-          <header className="flex items-center justify-between gap-2 border-b border-line px-5 py-4 dark:border-night-line">
-            <div className="min-w-0"><h3 className="truncate font-bold text-nile dark:text-white">{opened.title || 'محادثة'}</h3><p className="text-xs text-slate-500" dir="ltr" style={{ textAlign: 'start' }}>{opened.uid}</p></div>
-            <button onClick={() => setOpened(null)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="إغلاق"><X size={18} /></button>
-          </header>
-          <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper p-4 dark:bg-night">
-            {(opened.messages || []).map((m, i) => (
-              <div key={i} className={'flex items-end gap-2 ' + (m.role === 'user' ? 'justify-start' : 'justify-end')}>
-                {m.role === 'assistant' && <img src="/icon.svg" alt="" className="order-2 h-7 w-7 shrink-0 rounded-full" />}
-                <div className={'max-w-[80%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-[13px] leading-6 ' + (m.role === 'user' ? 'bg-white text-nile dark:bg-night-2 dark:text-slate-100' : 'bg-brand text-white')}>
-                  {m.text}<span className="mt-1 block text-[10px] opacity-60 rf-num" dir="ltr">{toDate(m.ts)?.toLocaleString('en-GB') || ''}{m.model ? ` · ${m.model}` : ''}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </aside>
-      </div>}
+      </Card>}
     </div>
   )
 }

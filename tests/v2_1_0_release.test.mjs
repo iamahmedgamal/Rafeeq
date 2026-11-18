@@ -94,13 +94,13 @@ test('appearance: AMOLED true black and follow-system themes', () => {
   assert.ok(css.includes('html.amoled') && css.includes('--c-night: 0 0 0'))
 })
 
-test('dashboard: new pages are registered and private AI conversations need a reason', () => {
+test('dashboard: new pages are registered and AI conversation reads are audited', () => {
   const admin = read('src/Admin.jsx')
   for (const k of ["['users',", "['ai',", "['referrals',", "['releases',"]) assert.ok(admin.includes(k), k)
   const ai = read('api/ai.js')
-  assert.ok(ai.includes("reason.length < 5") && ai.includes("action: 'ai_conversation_read'"))
+  assert.ok(ai.includes("action: 'ai_conversation_read'"), 'every opened conversation is audited')
   const rules = read('firestore.rules')
-  assert.ok(rules.includes('match /aiConversations/{cid} { allow read, write: if false; }'))
+  assert.ok(rules.includes("match /aiConversations/{cid} { allow read: if can('ai') || can('settings'); allow write: if false; }"))
   assert.ok(rules.includes('match /referrals/{inviteeUid}'))
 })
 

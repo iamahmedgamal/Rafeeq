@@ -10,7 +10,7 @@ test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
 
 test('service worker cache is bumped for V2 and purges 1.7 cache', () => {
   const sw = readFileSync('public/sw.js', 'utf8')
-  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v2_100-app'"))
+  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v2_200-app'"))
   assert.ok(sw.includes("'rafeeq-v1_700-app'"))
 })
 
@@ -23,8 +23,8 @@ test('automation never reports success for unimplemented jobs', () => {
 })
 
 test('no fabricated testimonials and community promotion needs review', () => {
-  const land = readFileSync('src/components/GlobalLandingSections.jsx', 'utf8')
-  assert.ok(!land.includes('DEFAULT_TESTIMONIALS'))
+  const land = readFileSync('src/site/SiteLanding.jsx', 'utf8')
+  assert.ok(!/testimonial|تقييم المستخدمين/i.test(land), 'the website shows no invented reviews')
   const com = readFileSync('src/AdminCommunity.jsx', 'utf8')
   assert.ok(com.includes("verified: false") && !com.includes('customFaqs'))
 })

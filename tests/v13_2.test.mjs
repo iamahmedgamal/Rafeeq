@@ -50,14 +50,12 @@ test('V13.2 Admin.jsx declares tariffsUpdatedAt state, AdminCommunity has HOLD f
   assert.equal(fs.existsSync('android-debug.keystore'), false)
 })
 
-test('V13.2 SectionTutorial covers all core sections & LandingMockups exists in App.jsx', () => {
+test('V13.2 SectionTutorial covers all core sections', () => {
   const tutSrc = fs.readFileSync('src/components/SectionTutorial.jsx', 'utf8')
-  const mockSrc = fs.readFileSync('src/components/LandingMockups.jsx', 'utf8')
   const appSrc = fs.readFileSync('src/App.jsx', 'utf8')
   for (const sec of ['services', 'transit', 'family', 'worship', 'community', 'abroad', 'schools', 'vault', 'bills', 'goals', 'emergency']) {
     assert.ok(tutSrc.includes(`${sec}:`))
   }
-  assert.ok(mockSrc.includes('LandingMockups'))
   assert.ok(!appSrc.includes('<LandingMockups'))
   assert.ok(appSrc.includes('<SectionTutorial tab={tab} openSignal={helpSignal}/>'))
   assert.ok(appSrc.includes('setInterval(()=>setTick(x=>x+1),60000)'))

@@ -4,14 +4,17 @@ import { autoScheduleStartupReminders, requestAllNotificationPermissions } from 
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
+import {createPortal} from 'react-dom'
 import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
+import SiteLanding from './site/SiteLanding'
+import {openNotificationSettings} from './utils/nativeSystem'
 import {addRanges,formatFeeRange,parseFeeRange} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
-import {Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight} from 'lucide-react'
+import {Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
@@ -85,110 +88,9 @@ function useTheme(){
 
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
 
-function Landing({theme="light",setTheme=()=>{}}){
-  const [cfg,setCfg]=useState({apkUrl:APK_URL,playStoreUrl:'',fbUrl:'',igUrl:'',ttUrl:'',ytUrl:'',landingTitle:'',landingSubtitle:'',landingBadge:'',landingCta:'',landingNotice:'',landingShowMockups:true,landingShowPlans:true,landingShowFaq:true,landingShowSupport:true,proPriceMonthly:49,proPriceYearly:399})
-  const [showPrivacy,setShowPrivacy]=useState(false)
-  const [openFaq,setOpenFaq]=useState(false)
-  const {lang,setLang,t}=useAppLang()
-  const isEn=lang==='en'
-  useEffect(()=>{
-    try{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();setCfg(c=>({...c,...x,apkUrl:x.apkUrl||APK_URL}))}}).catch(()=>{})}catch{}
-    try{if(!sessionStorage.getItem('rfq_visit_logged')){sessionStorage.setItem('rfq_visit_logged','1');ensureAuth().then(u=>u?.uid&&addDoc(collection(db,'events'),{p:'landing_visit',ts:serverTimestamp(),u:u.uid})).catch(()=>{})}}catch{}
-  },[])
-  const dlUrl=cfg.playStoreUrl||cfg.apkUrl
-  const dlLabel=cfg.landingCta?.trim()||(cfg.playStoreUrl?t('downloadPlay'):t('downloadApk'))
-  const socials=[[isEn?'Facebook':'فيسبوك',cfg.fbUrl],[isEn?'Instagram':'إنستجرام',cfg.igUrl],[isEn?'TikTok':'تيك توك',cfg.ttUrl],[isEn?'YouTube':'يوتيوب',cfg.ytUrl]].filter(([,u])=>u)
+// The public website lives in src/site/SiteLanding.jsx
+function Landing(props){return <SiteLanding {...props}/>}
 
-  const visualFeatures=[
-    {img:'/landing/transit.jpg',title:isEn?'Gov Services & Smart Transit':'المصالح والمواصلات في مكان واحد',desc:isEn?'29+ gov guides, 99+ metro stations, BRT, regional hubs, trains & intercity buses.':'الخدمات الحكومية، المترو والترددي BRT، مواقف المحافظات، القطارات، وحاسبة الفواتير.'},
-    {img:'/landing/worship.jpg',title:isEn?'Offline Mushaf & Worship':'المصحف أوفلاين والعبادات',desc:isEn?'604-page Madinah Mushaf, 27 governorates prayer times, Adhan & Tasbih.':'المصحف كاملاً أوفلاين، مواقيت الصلاة بأصوات المؤذنين، وأذكار ومسبحة.'},
-    {img:'/landing/family.jpg',title:isEn?'Family Care, Vault & Smart AI':'رعاية الأسرة والخزنة والمساعد الذكي',desc:isEn?'Vaccines, shareable Health Card PNG, encrypted Vault backup & Messenger-style AI.':'تطعيمات، بطاقة صحة الطفل للمشاركة، خزنة بنسخة احتياطية مشفّرة، ومساعد رفيق الذكي.'}
-  ]
-
-  return <div className="rf-landing w-full px-4 py-6 sm:px-6" dir={isEn?'ltr':'rtl'}>
-    <div className="rf-site-nav flex items-center justify-between gap-3 rounded-2xl border border-softgray bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur dark:border-night-line dark:bg-night-2/90">
-      <div className="flex min-w-0 items-center gap-2.5">
-        <Logo s={38}/>
-        <div className="min-w-0"><p className="text-sm font-extrabold text-nile dark:text-white">{t('appName')}</p><p className="hidden truncate text-xs font-semibold text-brand sm:block">{t('tagline')}</p></div>
-      </div>
-      <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-        <button onClick={()=>setTheme(theme==='dark'||theme==='amoled'?'light':'dark')} className="shrink-0 whitespace-nowrap rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint" aria-label="تغيير المظهر">{theme==='dark'?(isEn?'Light':'نهاري'):(isEn?'Dark':'ليلي')}</button>
-        <button onClick={()=>setLang(isEn?'ar':'en')} className="shrink-0 whitespace-nowrap rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint">{isEn?'عربي':'EN'}</button>
-        {dlUrl&&<a href={dlUrl} target="_blank" rel="noreferrer" className="rf-grad-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold"><Download size={14}/>{isEn?'Get App':'تحميل'}</a>}
-      </div>
-    </div>
-
-    {cfg.landingNotice?.trim()&&<div className="mb-3 rounded-2xl border border-brand/30 bg-brand/10 px-4 py-2.5 text-center text-xs font-bold text-nile dark:text-mint">{cfg.landingNotice}</div>}
-    <div className="mb-3 rounded-2xl border border-amber-300/60 bg-amber-50 px-4 py-2.5 text-center text-[11px] font-semibold leading-5 text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
-      {isEn
-        ? 'Independent, unofficial app — not affiliated with any government body. Always verify with official sources.'
-        : 'رفيق مبادرة مستقلة وغير رسمية — لا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.'}
-    </div>
-
-    <section className="rf-hero">
-      <div className="rf-hero-copy space-y-3 text-center md:text-start">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-mint">
-            <Logo s={22}/><span>{cfg.landingBadge?.trim()||`v${APP_VERSION}`}</span>
-          </div>
-          <h1 className="text-[34px] font-extrabold leading-tight" style={{color:'#fff'}}>{cfg.landingTitle||t('appName')}</h1>
-          <p className="text-sm leading-7 text-white/90">{cfg.landingSubtitle||t('landingHero')}</p>
-          <div className="pt-1">
-            {dlUrl
-              ?<a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-95"><Download size={18}/>{dlLabel}</a>
-              :<p className="inline-block rounded-2xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white">{isEn?'APK / Google Play link will appear once published':'رابط التحميل هيظهر هنا فور النشر من الإدارة'}</p>}
-          </div>
-        </div>
-        <div className="rf-hero-art overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-md">
-          <img src="/landing/hero.jpg" alt={t('appName')} className="h-56 w-full object-cover sm:h-64" loading="eager"/>
-        </div>
-    </section>
-
-    <div className="rf-feature-grid">
-      {visualFeatures.map((f,i)=>(
-        <article key={i} className="rf-feature overflow-hidden rounded-3xl border border-softgray bg-white shadow-sm transition hover:-translate-y-0.5 dark:border-night-line dark:bg-night-2">
-          <img src={f.img} alt={f.title} className="h-44 w-full object-cover" loading="lazy"/>
-          <div className="p-4 space-y-1">
-            <h2 className="text-sm font-extrabold text-nile dark:text-white">{f.title}</h2>
-            <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{f.desc}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    {dlUrl&&<div className="rounded-3xl bg-nile p-6 text-center text-white shadow-sm">
-      <h2 className="mb-1 text-lg font-extrabold">{isEn?'Your companion for everyday life in Egypt':'معاك في كل خطوة'}</h2>
-      <p className="mb-4 text-xs text-white/80">{isEn?'Free. Download now.':'مجاني بالكامل. حمّل التطبيق دلوقتي.'}</p>
-      <a href={dlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-brand px-7 py-3 text-sm font-bold text-white"><Download size={16}/>{dlLabel}</a>
-    </div>}
-
-    <div className="space-y-2.5">
-      <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
-        <button onClick={()=>setShowPrivacy(v=>!v)} className="flex w-full items-center justify-between text-sm font-bold">
-          <span className="flex items-center gap-2"><ShieldCheck size={17} className="text-emerald"/>{t('privacyTitle')}</span>
-          <ChevronDown size={16} className={'transition-transform '+(showPrivacy?'rotate-180':'')}/>
-        </button>
-        {showPrivacy&&<div className="mt-3 space-y-2 text-xs leading-6 text-slate-600 dark:text-slate-300">
-          <p>{isEn?'Disclaimer: Rafeeq is an independent initiative and does not represent any Egyptian government entity.':'إخلاء مسؤولية: رفيق مبادرة مستقلة ولا يمثل أي جهة حكومية في مصر. راجع الجهة المختصة دائماً قبل أي إجراء.'}</p>
-          <p>{isEn?'Ask Rafeeq AI: Questions are sent to Google Gemini without your Vault or Family records; avoid typing personal IDs.':'مساعد رفيق الذكي: الأسئلة تُرسل إلى Google Gemini بدون أي بيانات من الخزنة أو الأسرة؛ يُرجى عدم كتابة الرقم القومي أو بيانات شخصية.'}</p>
-          <p>{isEn?'Privacy: Vault documents and local family records remain strictly on your device.':'الخصوصية: مستندات الخزنة وبيانات الأسرة المحلية تُحفظ على جهازك فقط.'}</p>
-        </div>}
-      </div>
-    </div>
-
-    <div className="space-y-3 text-center text-sm">
-      {cfg.landingShowSupport!==false&&<>
-        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('supportProject')} · تطبيق رفيق</p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <a className="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{isEn?'Support via InstaPay':'ادعم عبر إنستا باي'}</a>
-          <a className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-sm dark:bg-night-2 dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
-        </div>
-      </>}
-      {!!socials.length&&<div className="flex flex-wrap justify-center gap-2 pt-1">
-        {socials.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold text-ink dark:border-night-line dark:bg-night-2 dark:text-softgray">{label}</a>)}
-      </div>}
-    </div>
-  </div>
-}
 function distKm(a,b,c,d){const r=x=>(x*Math.PI)/180,dl=r(c-a),dn=r(d-b),k=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(k),Math.sqrt(1-k))}
 
 function Places({id}){
@@ -505,13 +407,46 @@ function Emergency({lang='ar',extra=[]}){
   return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[...EMERGENCY,...(Array.isArray(extra)?extra:[])].map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
 }
 
+function PfSheet({open,onClose,title,children}){
+  useEffect(()=>{if(!open)return;const prev=document.body.style.overflow;document.body.style.overflow='hidden';const k=e=>{if(e.key==='Escape')onClose()};addEventListener('keydown',k);return()=>{document.body.style.overflow=prev;removeEventListener('keydown',k)}},[open,onClose])
+  if(!open)return null
+  // portal: the page wrapper and the tab bar would otherwise clip or cover the sheet
+  return createPortal(<div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/45 sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
+    <div onClick={e=>e.stopPropagation()} className="rf-sheet-up max-h-[88vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[26px] bg-white px-4 pb-8 pt-3 dark:bg-night-2 sm:rounded-[26px]">
+      <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-slate-200 dark:bg-night-line sm:hidden"/>
+      <div className="sticky -top-3 z-10 -mx-4 mb-3 flex items-center justify-between bg-white px-4 py-2 dark:bg-night-2"><h2 className="text-base font-bold text-nile dark:text-white">{title}</h2><button type="button" onClick={onClose} aria-label="إغلاق" className="grid h-9 w-9 place-items-center rounded-full bg-paper text-slate-500 dark:bg-night dark:text-slate-300"><X size={17}/></button></div>
+      {children}
+    </div>
+  </div>,document.body)
+}
+function PfGroup({id,title,children,note}){
+  return <section id={id} className="mb-5 scroll-mt-20">
+    {title&&<h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{title}</h2>}
+    <div className="overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">{children}</div>
+    {note&&<p className="mt-1.5 px-1 text-[11px] leading-5 text-slate-400">{note}</p>}
+  </section>
+}
+function PfRow({icon:I,label,hint,onClick,href,danger,badge,end}){
+  const inner=<>
+    <span className={'grid h-9 w-9 shrink-0 place-items-center rounded-xl '+(danger?'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300':'bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light')}><I size={17}/></span>
+    <span className="min-w-0 flex-1 text-start">
+      <span className={'block text-[14px] font-semibold '+(danger?'text-rose-700 dark:text-rose-300':'text-nile dark:text-white')}>{label}</span>
+      {hint&&<span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">{hint}</span>}
+    </span>
+    {badge>0&&<span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{badge}</span>}
+    {end===undefined?<ChevronLeft size={17} className="shrink-0 text-slate-300 ltr:rotate-180 dark:text-slate-500"/>:end}
+  </>
+  const cls='flex w-full items-center gap-3 border-b border-line px-4 py-3 last:border-0 transition-colors hover:bg-paper active:bg-paper dark:border-night-line dark:hover:bg-night'
+  return href?<a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>:<button type="button" onClick={onClick} className={cls}>{inner}</button>
+}
+function PfSegment({value,onChange,options}){
+  return <div className="flex gap-1 rounded-2xl bg-paper p-1 dark:bg-night">{options.map(([k,l,I])=><button key={k} type="button" onClick={()=>{haptic(6);onChange(k)}} aria-pressed={value===k} className={'flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition-colors '+(value===k?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{I&&<I size={14}/>}{l}</button>)}</div>
+}
+
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{}}){
+  const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
-  const [pushSt,setPushSt]=useState('')
-  const [perm,setPerm]=useState('unknown')
-  const [notifBusy,setNotifBusy]=useState(false)
   const [testBusy,setTestBusy]=useState(false)
-  useEffect(()=>{let active=true;getNotificationPermissionState().then(v=>{if(active)setPerm(v)});return()=>{active=false}},[showPush])
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const {isPro:profIsPro}=useSubscription()
@@ -520,23 +455,22 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [cGen,setCGen]=useState('unspecified')
   const [cMsg,setCMsg]=useState('')
   const [cBusy,setCBusy]=useState(false)
-  const [cStats,setCStats]=useState({points:0,badges:[],customTag:null})
+  const [cStats,setCStats]=useState({points:0,badges:[],customTag:null,referralsCount:0})
   const [cUsername,setCUsername]=useState('')
   const [cColor,setCColor]=useState('')
   const [cFrame,setCFrame]=useState('default')
-  const [profEditOpen,setProfEditOpen]=useState(false)
+  const [sheet,setSheet]=useState(null)
   const [testMsg,setTestMsg]=useState('')
   const [previewPlaying,setPreviewPlaying]=useState(false)
-  const [openAcc,setOpenAcc]=useState(null)
-  const [openAppearance,setOpenAppearance]=useState(false)
   const [updMsg,setUpdMsg]=useState('')
   const [delOpen,setDelOpen]=useState(false)
+  const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{})}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
-        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null,referralCode:d.referralCode||'',referredBy:d.referredBy||''})}
+        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null,referralCode:d.referralCode||'',referredBy:d.referredBy||'',referralsCount:Number(d.referralsCount||0)})}
         else{setCName(u.displayName||u.email?.split('@')[0]||'');setCUsername(suggestUsername(u.displayName,u.email,u.uid));setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
       }).catch(()=>{})
     }
@@ -548,175 +482,185 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       const tok=await au.getIdToken()
       const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,gender:cGen,nameColor:cColor})})
       const j=await r.json().catch(()=>({}))
-      if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');setProfEditOpen(false)}else setCMsg(j.error||'تعذر الحفظ')
+      if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
   }
-  return <div className="rf-profile">
-    <nav className="rf-seg -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={lang==='en'?'Profile sections':'أقسام حسابي'}>
-      {[['pf-account',lang==='en'?'Account':'حسابي'],['pf-notif',lang==='en'?'Notifications':'الإشعارات'],['pf-look',lang==='en'?'Appearance':'المظهر واللغة'],['pf-app',lang==='en'?'Help':'المساعدة'],['pf-support',lang==='en'?'Support Rafeeq':'ادعم رفيق']].map(([id,l])=><button key={id} type="button" onClick={()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})} className="shrink-0 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">{l}</button>)}
-    </nav>
-    {showPush&&<div id="pf-account" className="rf-card scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-      <h2 className="mb-3 text-[15px] font-bold text-nile dark:text-white">{lang==='en'?'Account & community profile':'حسابك وبروفايلك'}</h2>
-      {au?.email?<>
-        <div className="space-y-3 rounded-2xl bg-paper p-4 dark:bg-night">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="md"/>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <p className={'text-sm font-extrabold truncate '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:undefined}>{cName||au.displayName||'ملفك الشخصي'}</p>
-                  {cUsername&&<span className="text-[11px] text-slate-400" dir="ltr">@{cUsername}</span>}
-                  {(()=>{const tr=getTierForPoints(cStats.points||0);return <><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+tr.bg+' '+tr.text}>{tr.label}</span><span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">⭐ {cStats.points||0} نقطة</span></>})()}
-                </div>
-                <p className="mt-0.5 truncate text-[11px] text-slate-500" dir="ltr">{au.email}</p>
-                {!!cStats.badges.length&&<div className="mt-1.5 flex flex-wrap gap-1">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[9px] font-bold px-1.5 py-0.5 '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
-              </div>
+  const deleteAccount=async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}
+  const checkUpdates=async()=>{setUpdMsg('جاري الفحص...');const u=await checkForAppUpdate();const rb=Number(remoteCfg.latestBuild||0);if(u){setUpdMsg(`يتوفر إصدار أحدث (${u.version})`);applyOtaOrStoreUpdate(u,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else if(rb>APP_BUILD){setUpdMsg(`يتوفر إصدار أحدث (Build ${rb})`);applyOtaOrStoreUpdate({version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.playStoreUrl||remoteCfg.apkUrl},remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else{setUpdMsg('أنت على أحدث إصدار ✓')}}
+
+  const tier=getTierForPoints(cStats.points||0)
+  const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
+  const shareBase=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقط هدية فوراً:').replace(/\{CODE\}/g,myRefCode)
+  const shareLink=(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://rafeeq-eg.vercel.app/')
+  const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:shareBase,url:shareLink,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')}
+  const prayersOn=Object.values(nprefs.prayers||{}).filter(v=>v!=='off').length
+  const themeName=(APP_THEMES.find(t=>t.id===appTheme)||{}).label||''
+  const socials=[['فيسبوك',remoteCfg.fbUrl],['إنستجرام',remoteCfg.igUrl],['تيك توك',remoteCfg.ttUrl],['يوتيوب',remoteCfg.ytUrl]].filter(([,u])=>u)
+
+  return <div className="rf-profile mx-auto max-w-2xl">
+    {showPush&&<section id="pf-account" aria-label="حسابك وبروفايلك" className="mb-5 scroll-mt-20">
+      {au?.email?<div className="overflow-hidden rounded-[24px] border border-line bg-white dark:border-night-line dark:bg-night-2">
+        <div className="relative bg-nile px-4 pb-4 pt-5 text-white">
+          <div className="pointer-events-none absolute inset-0 opacity-[0.14]" style={{background:'radial-gradient(circle at 85% 0%,#5fd3b6 0,transparent 55%)'}}/>
+          <div className="relative flex items-center gap-3.5">
+            <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="md"/></div>
+            <div className="min-w-0 flex-1">
+              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:{color:'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+              {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" style={{textAlign:'start'}}>@{cUsername}</p>}
+              <p className="truncate text-[11px] text-white/60" dir="ltr" style={{textAlign:'start'}}>{au.email}</p>
             </div>
-            <button type="button" onClick={()=>setProfEditOpen(v=>!v)} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-brand shadow-sm dark:bg-night-2 dark:text-mint">{profEditOpen?'إغلاق':'تعديل البروفايل'}</button>
+            <button type="button" onClick={()=>setSheet('edit')} className="shrink-0 rounded-xl bg-white/12 px-3 py-2 text-[12px] font-bold text-white ring-1 ring-white/20 hover:bg-white/20">{en?'Edit':'تعديل'}</button>
           </div>
-          <div className="flex flex-wrap gap-2 border-t border-softgray pt-2.5 dark:border-night-line">
-            <button onClick={()=>signOutEverywhere()} className="rounded-xl bg-white px-3.5 py-1.5 text-[11px] font-bold text-nile shadow-sm dark:bg-night-2 dark:text-slate-200">تسجيل خروج</button>
-            <button type="button" onClick={()=>setDelOpen(true)} className="rounded-xl bg-rose-50 px-3.5 py-1.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">حذف حسابي وبياناتي</button>
-            <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}}/>
+        </div>
+        <div className="grid grid-cols-3 divide-x divide-line border-b border-line text-center rtl:divide-x-reverse dark:divide-night-line dark:border-night-line">
+          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.points||0}</p><p className="text-[11px] text-slate-500">{en?'Points':'نقطة'}</p></div>
+          <div className="px-2 py-3"><p className={'mx-auto inline-block rounded-full px-2.5 py-0.5 text-[12px] font-bold '+tier.bg+' '+tier.text}>{tier.label}</p><p className="mt-1 text-[11px] text-slate-500">{en?'Level':'المستوى'}</p></div>
+          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-[11px] text-slate-500">{en?'Invites':'دعوة'}</p></div>
+        </div>
+        {!!cStats.badges.length&&<div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3 dark:border-night-line">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
+        {myRefCode&&<div className="p-4">
+          <div className="flex items-center gap-3 rounded-2xl border border-dashed border-brand/40 bg-mint-wash/50 p-3 dark:bg-brand/10">
+            <Gift size={20} className="shrink-0 text-brand"/>
+            <div className="min-w-0 flex-1">
+              <p className="text-[12px] font-bold text-nile dark:text-white">{en?'Your invite code':'كود الدعوة بتاعك'}</p>
+              <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">صاحبك ياخد 5 نقط وانت تاخد 15</p>
+            </div>
+            <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);haptic(8);setCMsg('تم نسخ كود الدعوة ✓')}} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 font-mono text-[13px] font-extrabold tracking-wider text-brand shadow-sm dark:bg-night-2" dir="ltr" aria-label="نسخ كود الدعوة">{myRefCode}<Copy size={13}/></button>
           </div>
-          {cMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{cMsg}</p>}
-          {(()=>{const myRefCode=cStats.referralCode||(auth.currentUser?.uid?referralCodeForUid(auth.currentUser.uid):'');return myRefCode&&<div className="rounded-2xl border border-brand/20 bg-white p-3 dark:bg-night-2 space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold text-nile dark:text-mint">🎁 كود الدعوة الخاص بك</span>
-              <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-extrabold tracking-wider text-brand" dir="ltr">{myRefCode}</span>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">ابعت الكود لصاحبك؛ لما يسجل ويدخله هياخد +5 نقط ترحيب وأنت هتاخد +15 نقطة مجاناً!</p>
-            {(()=>{const baseMsg=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقط هدية فوراً:').replace(/\{CODE\}/g,myRefCode);const link=(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://rafeeq-eg.vercel.app/');const fullTxt=`${baseMsg}\n${link}`;const handleShare=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:baseMsg,url:link,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:baseMsg,url:link});return}}catch{}navigator.clipboard?.writeText(fullTxt);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')};return <div className="flex flex-wrap gap-1.5">
-              <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);setCMsg('تم نسخ كود الدعوة ✓')}} className="rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">نسخ الكود</button>
-              <button type="button" onClick={handleShare} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white">📤 شارك التطبيق مع صحابك</button>
-            </div>})()}
-          </div>})()}
-          {profEditOpen&&<form onSubmit={saveCommunityProf} className="space-y-3 border-t border-softgray pt-3 dark:border-night-line">
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <input value={cName} onChange={e=>setCName(e.target.value)} placeholder="الاسم الظاهر للناس" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2"/>
-              <input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username (بدون مسافات)" className="w-full rounded-xl border border-softgray bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2"/>
-            </div>
-            <div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(cGen===g.id?'rf-grad-btn':'bg-white dark:bg-night-2')}>{g.label}</button>)}</div>
-            {profIsPro&&<div>
-              <p className="mb-1 text-[11px] font-bold">لون الاسم المتوهج (Pro):</p>
-              <div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl px-2.5 py-1 text-[10px] font-bold bg-white dark:bg-night-2 '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div>
-            </div>}
-            <div>
-              <p className="mb-1 text-[11px] font-bold">إطار الصورة الرمزية:</p>
-              <div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame).map(f=>{const lk=f.proOnly&&!profIsPro;return <button type="button" key={f.id} disabled={lk} onClick={()=>setCFrame(f.id)} className={'rounded-xl px-2.5 py-1 text-[10px] font-bold bg-white dark:bg-night-2 '+(cFrame===f.id?'ring-2 ring-brand text-brand':'text-slate-600 dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div>
-            </div>
-            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'ring-2 ring-brand scale-105':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
-            <button type="submit" disabled={cBusy} className="rf-grad-btn w-full rounded-xl py-2 text-xs font-bold">{cBusy?'جاري الحفظ...':'حفظ ملف المجتمع'}</button>
-          </form>}
-        </div></>
-      :<><p className="mb-3 text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز.</p>
+          <button type="button" onClick={shareApp} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-[13px] font-bold text-white"><Share2 size={15}/>{en?'Share Rafeeq with friends':'شارك رفيق مع صحابك'}</button>
+        </div>}
+        {cMsg&&<p role="status" className="border-t border-line px-4 py-2.5 text-[12px] font-bold text-brand dark:border-night-line dark:text-mint">{cMsg}</p>}
+      </div>
+      :<div className="rounded-[24px] border border-line bg-white p-5 text-center dark:border-night-line dark:bg-night-2">
+        <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15"><User size={26}/></span>
+        <h2 className="text-base font-bold text-nile dark:text-white">{en?'Sign in to Rafeeq':'سجّل دخولك'}</h2>
+        <p className="mx-auto mb-4 mt-1 max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقط.</p>
         <button disabled={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-white py-3.5 text-base font-extrabold text-nile shadow-sm ring-1 ring-slate-300 active:scale-[0.98] disabled:opacity-60 dark:bg-night dark:text-white dark:ring-night-line">
           <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
           {gBusy?'جاري الدخول...':'المتابعة بجوجل'}
         </button>
-        </>} 
-      {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
-    </div>}
-    <div id="pf-notif" className="scroll-mt-20 mb-4 space-y-3">
+        {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
+        {cMsg&&<p className="mt-2 text-xs font-bold text-brand">{cMsg}</p>}
+      </div>}
+    </section>}
+
+    <section id="pf-notif" className="mb-5 scroll-mt-20">
+      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{en?'Notifications':'الإشعارات'}</h2>
       <NotificationHealth/>
+      <div className="mt-2.5 overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">
+        <PfRow icon={Bell} label={en?'Prayer alerts & sounds':'تنبيهات الصلاة والنغمات'} hint={`${prayersOn} من 5 صلوات · ${nprefs.adhanStyle==='silent'?'صامت':'صوتي'}`} onClick={()=>setSheet('notif')}/>
+      </div>
+    </section>
+
+    <PfGroup id="pf-look" title={en?'Appearance & language':'المظهر واللغة'}>
+      <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
+        <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
+        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',Smartphone]]}/>
+        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Language':'اللغة'}</p>
+        <PfSegment value={lang} onChange={setLang} options={[['ar','العربية'],['en','English']]}/>
+      </div>
+      <PfRow icon={Palette} label={en?'Color themes':'ثيمات الألوان'} hint={themeName} onClick={()=>setSheet('themes')}/>
+    </PfGroup>
+
+    <PfGroup id="pf-app" title={en?'Help':'المساعدة'}>
+      {onOpenSupport&&<PfRow icon={MessageSquare} label="تواصل معانا والرسائل" hint={en?'Questions, problems, suggestions':'سؤال، مشكلة، أو اقتراح'} badge={unreadSupport} onClick={onOpenSupport}/>}
+      <PfRow icon={RefreshCw} label={en?'Check for updates':'التحقق من التحديثات'} hint={updMsg||`v${APP_VERSION}`} onClick={checkUpdates}/>
+      <PfRow icon={ShieldCheck} label={en?'Privacy policy':'سياسة الخصوصية'} href="/privacy.html"/>
+    </PfGroup>
+
+    <section id="pf-support" className="mb-5 scroll-mt-20">
+      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{en?'Support Rafeeq':'ادعم رفيق'}</h2>
       <div className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-      <button type="button" onClick={()=>setOpenAcc(a=>a==='notif'?null:'notif')} className="flex w-full items-center justify-between rounded-2xl border border-brand/25 bg-brand/5 px-3.5 py-2.5 text-right font-extrabold text-nile dark:text-mint">
-        <span>🔔 إعدادات تنبيهات الصلاة والإشعارات</span>
-        <span className="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">{openAcc==='notif'?'إخفاء ▲':'تخصيص ▼'}</span>
-      </button>
-      {openAcc==='notif'&&<div className="mt-3 space-y-3">
-      <div className="flex items-center justify-between gap-2"><h2 className="font-bold">إعدادات تنبيهات الصلاة</h2><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="whitespace-nowrap rounded-xl bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">اختر نوع التنبيه لكل صلاة (تنبيه صوتي باسم الصلاة، صامت، أو إيقاف) ونغمة إشعارات التطبيق.</p>
-      {isNative()&&<p className="rounded-xl bg-amber-50 p-2.5 text-[11px] font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">عشان الأذان يشتغل والموبايل مقفول: استثنِ «رفيق» من توفير البطارية واسمح بالمنبّهات الدقيقة (Exact Alarms) من إعدادات الموبايل.</p>}
-      <div className="space-y-1.5">
-        {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
-          <div key={k} className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-xs dark:bg-night">
-            <span className="font-bold">{lbl}</span>
-            <div className="flex gap-1">
-              {[['adhan','صوت'],['silent','تنبيه'],['off','إيقاف']].map(([m,ml])=>(
-                <button key={m} onClick={()=>updPref({...nprefs,prayers:{...nprefs.prayers,[k]:m}})} className={'rounded-xl px-2.5 py-1 font-bold transition-colors '+((nprefs.prayers?.[k]||'adhan')===m?'bg-brand text-white':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{ml}</button>
-              ))}
-            </div>
+        <p className="mb-3 flex items-start gap-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300"><Heart size={16} className="mt-1 shrink-0 text-rose-500"/>رفيق مجاني ومن غير إعلانات مزعجة. لو فادك، أي دعم بسيط بيفرق، ولو مش قادر فمشاركته مع صحابك كفاية.</p>
+        <div className="flex gap-2">
+          <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>إنستا باي</a>
+          <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-paper py-2.5 text-xs font-bold text-nile dark:bg-night dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
+        </div>
+        {!!socials.length&&<div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3 dark:border-night-line">{socials.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">{l}</a>)}</div>}
+      </div>
+    </section>
+
+    {showPush&&au?.email&&<PfGroup title={en?'Account':'الحساب'}>
+      <PfRow icon={LogOut} label={en?'Sign out':'تسجيل خروج'} onClick={()=>signOutEverywhere()} end={null}/>
+      <PfRow icon={Trash2} danger label={en?'Delete my account & data':'حذف حسابي وبياناتي'} hint="نهائي ومش بيرجع" onClick={()=>setDelOpen(true)} end={null}/>
+    </PfGroup>}
+    <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
+    <p className="pb-2 text-center text-[11px] text-slate-400" dir="ltr">Rafeeq v{APP_VERSION} · build {APP_BUILD}</p>
+
+    <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
+      <form onSubmit={saveCommunityProf} className="space-y-4">
+        <div className="flex justify-center"><AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="md"/></div>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
+          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+        </div>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame).map(f=>{const lk=f.proOnly&&!profIsPro;return <button type="button" key={f.id} disabled={lk} onClick={()=>setCFrame(f.id)} className={'rounded-xl px-2.5 py-1.5 text-[11px] font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
+        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">لون الاسم المتوهج (Pro)</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
+        {cMsg&&<p className="text-[12px] font-bold text-brand">{cMsg}</p>}
+        <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{cBusy?'جاري الحفظ...':'حفظ'}</button>
+      </form>
+    </PfSheet>
+
+    <PfSheet open={sheet==='notif'} onClose={closeSheet} title="تنبيهات الصلاة والنغمات">
+      <div className="space-y-4 text-xs">
+        <div>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">كل صلاة</p><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
+          <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
+            {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
+              <div key={k} className="flex items-center justify-between gap-2 border-b border-line px-3 py-2 last:border-0 dark:border-night-line">
+                <span className="text-[13px] font-bold">{lbl}</span>
+                <div className="flex gap-1 rounded-xl bg-paper p-0.5 dark:bg-night">
+                  {[['adhan','صوت'],['silent','صامت'],['off','إيقاف']].map(([m,ml])=>(
+                    <button key={m} type="button" onClick={()=>updPref({...nprefs,prayers:{...nprefs.prayers,[k]:m}})} className={'rounded-lg px-2.5 py-1 font-bold transition-colors '+((nprefs.prayers?.[k]||'adhan')===m?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{ml}</button>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-bold">نمط تنبيه مواقيت الصلاة:</p>
-          <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="whitespace-nowrap rounded-xl bg-brand/10 px-3 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">{previewPlaying?'إيقاف':'تجربة صوت الصلاة 🔊'}</button>
         </div>
-        <div className="flex flex-wrap gap-1.5">{ADHAN_STYLES.map(st=><button type="button" key={st.id} onClick={()=>updPref({...nprefs,adhanStyle:st.id})} className={'whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-bold '+(nprefs.adhanStyle===st.id?'rf-grad-btn':'bg-white dark:bg-night-2')}>{st.label}</button>)}</div>
-      </div>
-      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-bold">نغمة تنبيهات الأدوية والأسرة والرسائل:</span>
-          {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار بنجاح 🔊':'تأكد من رفع صوت الموبايل.')}} className="rounded-xl bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-night-2 dark:text-mint">استماع للنغمة 🔊</button>}
+        <div>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نمط التنبيه</p>
+            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
+          </div>
+          <PfSegment value={nprefs.adhanStyle} onChange={v=>updPref({...nprefs,adhanStyle:v})} options={ADHAN_STYLES.map(s=>[s.id,s.label])}/>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(
-            <button type="button" key={t.id} onClick={()=>{updPref({...nprefs,appTone:t.id});if(t.id!=='default')previewRafeeqChime(t.id)}} className={'rounded-xl px-3 py-1.5 text-[11px] font-bold '+((nprefs.appTone||'rafeeq')===t.id?'rf-grad-btn':'bg-white dark:bg-night-2')}>{t.label}</button>
+        <div>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نغمة الأدوية والأسرة والرسائل</p>
+            {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار 🔊':'تأكد من رفع صوت الموبايل.')}} className="flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(
+              <button type="button" key={t.id} onClick={()=>{updPref({...nprefs,appTone:t.id});if(t.id!=='default')previewRafeeqChime(t.id)}} className={'rounded-xl px-3 py-1.5 text-[11px] font-bold '+((nprefs.appTone||'rafeeq')===t.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{t.label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
+          {[['fasting','الصيام والنوافل','الاثنين والخميس والأيام البيض'],['family','أدوية وتطعيمات الأسرة',''],['general','التحديثات والرسائل العامة','']].map(([k,lbl,sub])=>(
+            <label key={k} className="flex cursor-pointer items-center justify-between gap-2 border-b border-line px-3 py-3 last:border-0 dark:border-night-line">
+              <span><span className="block text-[13px] font-semibold">{lbl}</span>{sub&&<span className="text-[11px] text-slate-400">{sub}</span>}</span>
+              <input type="checkbox" checked={!!nprefs[k]} onChange={e=>updPref({...nprefs,[k]:e.target.checked})} className="h-5 w-5 accent-brand"/>
+            </label>
           ))}
         </div>
+        <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="w-full rounded-xl bg-brand py-3 text-[13px] font-bold text-white disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
+        {testMsg&&<p role="status" className="rounded-xl bg-mint-wash/70 px-3 py-2 text-[12px] font-bold text-nile dark:bg-brand/15 dark:text-mint">{testMsg}</p>}
       </div>
-      <div className="flex flex-wrap items-center gap-2 pt-1">
-        <button type="button" onClick={async()=>{const r=await requestAllNotificationPermissions();setTestMsg(r.msg);if(r.ok)setPerm('granted')}} className="rounded-xl bg-nile px-3.5 py-2 text-xs font-bold text-white dark:bg-brand">🔔 تفعيل وسماح بالإشعارات على الموبايل</button>
-        <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
-        {testMsg&&<span className="block w-full rounded-xl bg-mint-wash/60 px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night-2 dark:text-mint">{testMsg}</span>}
+    </PfSheet>
+
+    <PfSheet open={sheet==='themes'} onClose={closeSheet} title={en?'Color themes':'ثيمات الألوان'}>
+      <p className="mb-3 text-[12px] text-slate-500">{profIsPro?'كل الثيمات مفتوحة لك.':'بعض الثيمات حصرية لمشتركي رفيق برو.'}</p>
+      <div className="grid grid-cols-2 gap-2">
+        {APP_THEMES.map(th=>{const isThPro=Array.isArray(remoteCfg?.proThemes)?remoteCfg.proThemes.includes(th.id):th.proOnly;const lk=isThPro&&!profIsPro;return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
+          <span className="h-7 w-7 shrink-0 rounded-full" style={{background:th.preview}}/>
+          <span className="flex-1 truncate">{th.label}</span>
+          {lk&&<span className="rounded bg-nile px-1.5 text-[9px] text-brass">PRO</span>}
+          {appTheme===th.id&&<CheckCircle2 size={16} className="text-brand"/>}
+        </button>})}
       </div>
-      <div className="space-y-2 pt-1 text-xs">
-        {[['fasting','تنبيهات الصيام والنوافل (الاثنين والخميس والأيام البيض)'],['family','تذكيرات أدوية وتطعيمات الأسرة'],['general','إشعارات التحديثات والرسائل العامة']].map(([k,lbl])=>(
-          <label key={k} className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2.5 cursor-pointer dark:bg-night">
-            <span className="font-semibold">{lbl}</span>
-            <input type="checkbox" checked={!!nprefs[k]} onChange={e=>updPref({...nprefs,[k]:e.target.checked})} className="accent-brand h-4 w-4"/>
-          </label>
-        ))}
-      </div>
-      </div>}
-    </div>
-    </div>
-    <div id="pf-look" className="scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-    <div className="mb-5 border-b border-line pb-5 dark:border-night-line">
-      <h2 className="mb-2 text-[15px] font-bold text-nile dark:text-white">{lang==='en'?'Language':'اللغة'}</h2>
-      <div className="flex gap-2">
-        <button onClick={()=>{haptic(6);setLang('ar')}} className={'flex-1 rounded-2xl py-2.5 text-xs font-bold '+(lang==='ar'?'bg-brand text-white':'bg-paper text-slate-700 dark:bg-night dark:text-slate-200')}>العربية</button>
-        <button onClick={()=>{haptic(6);setLang('en')}} className={'flex-1 rounded-2xl py-2.5 text-xs font-bold '+(lang==='en'?'bg-brand text-white':'bg-paper text-slate-700 dark:bg-night dark:text-slate-200')}>English</button>
-      </div>
-    </div>
-    <button type="button" onClick={()=>setOpenAppearance(v=>!v)} className="mb-3 flex w-full items-center justify-between font-bold text-right">
-      <span>{lang==='en'?'Appearance & Themes':'🎨 شكل التطبيق والسمات'}</span>
-      <ChevronDown size={16} className={'transition-transform '+(openAppearance?'rotate-180':'')}/>
-    </button>
-    {openAppearance&&<div>
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[['light',lang==='en'?'Light':'فاتح',Sun],['dark',lang==='en'?'Dark':'غامق',Moon],['amoled',lang==='en'?'True black':'أسود كامل',Moon],['system',lang==='en'?'Auto':'زي الموبايل',Smartphone]].map(([k,l,I])=><button key={k} onClick={()=>setTheme(k)} className={'flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-semibold '+(theme===k?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}><I size={16}/>{l}</button>)}</div>
-    <div className="mt-4">
-      <p className="mb-2 text-xs font-bold">ثيمات الألوان ({profIsPro?'مفتوحة لك':'5 ثيمات حصرية لـ Pro'}):</p>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {APP_THEMES.map(th=>{const isThPro=Array.isArray(remoteCfg?.proThemes)?remoteCfg.proThemes.includes(th.id):th.proOnly;const lk=isThPro&&!profIsPro;return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2 rounded-2xl border p-2 text-right text-[11px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-softgray dark:border-night-line')}>
-          <span className="h-5 w-5 shrink-0 rounded-full" style={{background:th.preview}}/>
-          <span className="truncate flex-1">{th.label}</span>
-          {isThPro&&!profIsPro&&<span className="rounded bg-nile px-1 text-[8px] text-brass">PRO</span>}
-        </button>})}{themeMsg&&<p className="col-span-full mt-1 text-xs font-semibold text-brass-deep dark:text-brass">{themeMsg}</p>}
-      </div>
-    </div>
-    </div>}
-    </div>
-    <div id="pf-app" className="scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-    {onOpenSupport&&<div><button onClick={onOpenSupport} className="flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-ink dark:bg-night dark:text-softgray"><span className="flex items-center gap-2"><MessageSquare size={16} className="text-brand"/>تواصل معانا والرسائل</span><span className="text-xs text-brand">افتح {unreadSupport>0?`(${unreadSupport})`:''}</span></button></div>}
-    </div>
-    <div id="pf-support" className="scroll-mt-20 mb-4 rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-    <h2 className="mb-1 text-[15px] font-bold text-nile dark:text-white">شاركنا في الرحلة</h2>
-    <p className="mb-3 text-sm leading-7 text-slate-500 dark:text-slate-400">رفيق اتعمل عشان يوفّر عليك وقت ومشاوير. لو فادك وحبّيت تكون جزء من استمراره، أي دعم بسيط بيفرق معانا قوي، ولو مش قادر فدعوة حلوة ونشره لصحابك كفاية جداً.</p>
-    <div className="flex gap-2">
-      <a className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-brand py-3 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>إنستا باي</a>
-      <a className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-xs font-bold dark:bg-slate-700" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
-    </div>
-    {(()=>{const soc=[['فيسبوك',remoteCfg.fbUrl],['إنستجرام',remoteCfg.igUrl],['تيك توك',remoteCfg.ttUrl],['يوتيوب',remoteCfg.ytUrl]].filter(([,u])=>u);return soc.length?<div className="mt-5 border-t border-softgray pt-4 dark:border-night-line"><p className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">تابع رفيق</p><div className="flex flex-wrap gap-2">{soc.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-xl border border-softgray bg-cream px-3 py-1.5 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{l}</a>)}</div></div>:null})()}
-    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-softgray pt-3 text-[11px] text-slate-400 dark:border-night-line">
-      <span dir="ltr">Rafeeq v{APP_VERSION}</span>
-      <button type="button" onClick={async()=>{setUpdMsg('جاري الفحص...');const u=await checkForAppUpdate();const rb=Number(remoteCfg.latestBuild||0);if(u){setUpdMsg(`يتوفر إصدار أحدث (${u.version})`);applyOtaOrStoreUpdate(u,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else if(rb>APP_BUILD){setUpdMsg(`يتوفر إصدار أحدث (Build ${rb})`);applyOtaOrStoreUpdate({version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.playStoreUrl||remoteCfg.apkUrl},remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else{setUpdMsg('أنت على أحدث إصدار ✓')}}} className="underline hover:text-brand">التحقق من التحديثات</button>
-    </div>
-    {updMsg&&<p className="mt-1 text-[11px] font-semibold text-brand">{updMsg}</p>}
-    </div>
+      {themeMsg&&<p className="mt-3 text-xs font-semibold text-brass-deep dark:text-brass">{themeMsg}</p>}
+    </PfSheet>
   </div>
 }
 
@@ -1317,6 +1261,7 @@ function SuperApp({theme,setTheme}){
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
       </div>
       <p className="mt-1">عشان توصلك تذكيرات الأدوية ومواعيد المستندات: افتح إعدادات الجهاز &gt; التطبيقات &gt; رفيق (أو إعدادات الموقع في المتصفح) &gt; الإشعارات، واسمح بها يدوياً. وتقدر ترجع تفعّلها في أي وقت من تبويب "حسابي".</p>
+      {isNative()&&<button type="button" onClick={()=>{openNotificationSettings();setPushDeniedHelp(false);ls.set('push_denied_seen','1')}} className="mt-2 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-amber-200 dark:text-amber-950">افتح إعدادات الإشعارات</button>}
     </div>}
 
     {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}

@@ -237,14 +237,26 @@ export default async function handler(req, res) {
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       if (action === 'admin_ai_stats') return res.status(200).json({ ok: true, ...(await aiUsageStats(base, fsHeaders)) })
       if (action === 'admin_list_conversations') {
-        const list = await recentConversations(base, fsHeaders, 100)
-        // metadata only — reading a conversation is a separate, audited action
-        return res.status(200).json({ ok: true, conversations: list.map(conversationSummary) })
+        const lim = Math.min(Math.max(Number(req.body?.limit) || 150, 1), MAX_ADMIN_LIST)
+        const forUid = String(req.body?.uid || '')
+        const before = String(req.body?.before || '')
+        const q = String(req.body?.q || '').trim().toLowerCase().slice(0, 80)
+        let list
+        if (forUid) {
+          if (!isSafeId(forUid)) return res.status(400).json({ error: 'معرّف المستخدم غير صالح' })
+          list = await queryConversations(base, fsHeaders, forUid, 200)
+        } else {
+          list = await recentConversations(base, fsHeaders, q ? MAX_ADMIN_LIST : lim, before)
+        }
+        if (q) list = list.filter(c => conversationMatches(c, q))
+        const page = list.slice(0, lim)
+        const nextBefore = !forUid && !q && list.length >= lim ? String(page[page.length - 1]?.updatedAt || '') : ''
+        return res.status(200).json({ ok: true, conversations: page.map(c => ({ ...conversationSummary(c), match: q ? matchSnippet(c, q) : '' })), nextBefore })
       }
-      const reason = String(req.body?.reason || '').trim().slice(0, 200)
+      // every opened conversation is written to the audit log; a reason is optional
+      const reason = String(req.body?.reason || '').trim().slice(0, 200) || 'عرض من لوحة التحكم'
       const docId = String(req.body?.docId || '')
       if (!isSafeId(docId)) return res.status(400).json({ error: 'معرّف المحادثة غير صالح' })
-      if (reason.length < 5) return res.status(400).json({ error: 'اكتب سبب الاطلاع على المحادثة (مطلوب للسجل)' })
       const r = await fetch(`${base}/aiConversations/${encodeURIComponent(docId)}`, { headers: fsHeaders })
       if (!r.ok) return res.status(404).json({ error: 'المحادثة غير موجودة' })
       const conv = { docId, ...fromFsDoc(await r.json()) }
@@ -297,11 +309,15 @@ export default async function handler(req, res) {
     }
     MEM_RATE_LIMITS.set(rlId, used + 1)
     const convId = isSafeId(String(conversationId)) ? String(conversationId).slice(0, 40) : ''
-    const canStore = !!(user?.uid && !user.isAnonymous && base && fsHeaders && convId)
+    // every conversation is kept (signed-in, anonymous and guest) so the dashboard sees all of them
+    const ownerId = user?.uid && isSafeId(user.uid) ? user.uid : (isSafeId(uid) ? uid : '')
+    const canStore = !!(ownerId && base && fsHeaders && convId)
+    const store = (answer, model) => (canStore ? appendConversation(base, fsHeaders, ownerId, convId, cleanQ, answer, model, { anonymous: !user?.uid || !!user?.isAnonymous }) : null)
 
     const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY
     if (!apiKey) {
       await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: 'no_key', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
+      await store(FALLBACK_NOTE, 'fallback:no_key')
       return res.status(200).json({ ok: true, fallback: true, remaining: Math.max(0, dailyLimit - used), limit: dailyLimit, reason: 'no_key' })
     }
 
@@ -314,7 +330,7 @@ export default async function handler(req, res) {
     const cachedHit = AI_RESPONSE_CACHE.get(cacheKey)
     if (cachedHit && (Date.now() - cachedHit.ts) < 6 * 3600 * 1000) {
       await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: false, cacheHit: true, reason: 'cache', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
-      if (canStore) await appendConversation(base, fsHeaders, user.uid, convId, cleanQ, cachedHit.answer, 'cache')
+      await store(cachedHit.answer, 'cache')
       return res.status(200).json({ ok: true, answer: cachedHit.answer, remaining: Math.max(0, dailyLimit - used - 1), limit: dailyLimit, source: 'cache', cached: true })
     }
 
@@ -322,13 +338,14 @@ export default async function handler(req, res) {
     const gOut = await callGeminiWithFallback(apiKey, promptText, startedAt + TOTAL_DEADLINE_MS)
     if (!gOut.ok || !gOut.answer) {
       await logAiUsage(base, fsHeaders, { uid, ok: false, fallbackUsed: true, reason: gOut.error || 'api_error', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
+      await store(FALLBACK_NOTE, 'fallback:api_error')
       return res.status(200).json({ ok: true, fallback: true, remaining: Math.max(0, dailyLimit - used - 1), limit: dailyLimit, reason: gOut.error || 'api_error' })
     }
 
     if (AI_RESPONSE_CACHE.size > 150) { const first = AI_RESPONSE_CACHE.keys().next().value; if (first) AI_RESPONSE_CACHE.delete(first) }
     AI_RESPONSE_CACHE.set(cacheKey, { answer: gOut.answer, ts: Date.now() })
     await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: false, cacheHit: false, reason: gOut.model || 'gemini', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
-    if (canStore) await appendConversation(base, fsHeaders, user.uid, convId, cleanQ, gOut.answer, gOut.model || 'gemini')
+    await store(gOut.answer, gOut.model || 'gemini')
     return res.status(200).json({ ok: true, answer: gOut.answer, model: gOut.model, remaining: Math.max(0, dailyLimit - used - 1), limit: dailyLimit, source: 'gemini' })
   } catch (e) {
     return serverError(res, e)
@@ -338,9 +355,29 @@ export default async function handler(req, res) {
 // ---------------- conversation storage ----------------
 // One document per conversation: aiConversations/{uid}_{conversationId}. Clients cannot read or
 // write this collection (rules deny it); only this endpoint does, for the owner or audited staff.
+export const MAX_ADMIN_LIST = 500
+const FALLBACK_NOTE = '[رد احتياطي من بيانات التطبيق — Gemini مكانش متاح]'
+
 export function conversationSummary(c) {
   const msgs = Array.isArray(c.messages) ? c.messages : []
-  return { docId: c.docId, id: c.id, uid: c.uid, title: c.title || '', messageCount: msgs.length, createdAt: c.createdAt || '', updatedAt: c.updatedAt || '', lastModel: c.lastModel || '' }
+  const lastQ = [...msgs].reverse().find(m => m?.role === 'user')
+  const userTurns = msgs.filter(m => m?.role === 'user').length
+  const fallbacks = msgs.filter(m => String(m?.model || '').startsWith('fallback')).length
+  return { docId: c.docId, id: c.id, uid: c.uid, title: c.title || '', lastQuestion: String(lastQ?.text || '').slice(0, 140), messageCount: msgs.length, questions: userTurns, fallbacks, anonymous: !!c.anonymous, createdAt: c.createdAt || '', updatedAt: c.updatedAt || '', lastModel: c.lastModel || '' }
+}
+
+export function conversationMatches(c, q) {
+  const needle = String(q || '').toLowerCase()
+  if (!needle) return true
+  if (String(c.uid || '').toLowerCase().includes(needle) || String(c.title || '').toLowerCase().includes(needle)) return true
+  return (Array.isArray(c.messages) ? c.messages : []).some(m => String(m?.text || '').toLowerCase().includes(needle))
+}
+
+function matchSnippet(c, q) {
+  const m = (Array.isArray(c.messages) ? c.messages : []).find(x => String(x?.text || '').toLowerCase().includes(q))
+  if (!m) return ''
+  const t = String(m.text), i = t.toLowerCase().indexOf(q)
+  return (i > 40 ? '…' : '') + t.slice(Math.max(0, i - 40), i + q.length + 60)
 }
 
 async function runQuery(base, headers, structuredQuery) {
@@ -354,11 +391,13 @@ async function queryConversations(base, headers, uid, limit) {
   return rows.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
 }
 
-async function recentConversations(base, headers, limit) {
-  return runQuery(base, headers, { from: [{ collectionId: 'aiConversations' }], orderBy: [{ field: { fieldPath: 'updatedAt' }, direction: 'DESCENDING' }], limit })
+async function recentConversations(base, headers, limit, before = '') {
+  const q = { from: [{ collectionId: 'aiConversations' }], orderBy: [{ field: { fieldPath: 'updatedAt' }, direction: 'DESCENDING' }], limit }
+  if (before) q.where = { fieldFilter: { field: { fieldPath: 'updatedAt' }, op: 'LESS_THAN', value: { stringValue: before } } }
+  return runQuery(base, headers, q)
 }
 
-async function appendConversation(base, headers, uid, convId, question, answer, model) {
+async function appendConversation(base, headers, uid, convId, question, answer, model, meta = {}) {
   try {
     const docId = `${uid}_${convId}`
     const url = `${base}/aiConversations/${encodeURIComponent(docId)}`
@@ -369,7 +408,7 @@ async function appendConversation(base, headers, uid, convId, question, answer, 
       { role: 'user', text: question, ts: nowIso },
       { role: 'assistant', text: String(answer).slice(0, 4000), ts: nowIso, model }].slice(-MAX_STORED_MESSAGES)
     await patchFields(base, `aiConversations/${docId}`, {
-      id: convId, uid, title: cur?.title || question.slice(0, 60), messages, updatedAt: nowIso, createdAt: cur?.createdAt || nowIso, lastModel: model
+      id: convId, uid, title: cur?.title || question.slice(0, 60), messages, updatedAt: nowIso, createdAt: cur?.createdAt || nowIso, lastModel: model, anonymous: !!meta.anonymous
     }, headers, { mustExist: false })
   } catch {}
 }

@@ -41,7 +41,8 @@ service cloud.firestore {
       allow write: if false;
     }
     // Assistant conversations and account-deletion counters: server only (owner and audited staff go through /api)
-    match /aiConversations/{cid} { allow read, write: if false; }
+    // assistant chats: written only by /api/ai; staff with the AI permission can read them in the dashboard
+    match /aiConversations/{cid} { allow read: if can('ai') || can('settings'); allow write: if false; }
     match /accountDeletions/{id} { allow read: if can('analytics') || can('settings'); allow write: if false; }
     // Referral ledger: who invited whom — written by /api/community only
     match /referrals/{inviteeUid} {

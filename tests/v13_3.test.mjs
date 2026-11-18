@@ -9,9 +9,9 @@ test('V13.3 version bump & cache consistency', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
   const sw = fs.readFileSync('public/sw.js', 'utf8')
-  assert.equal(pkg.version, '2.1.0')
-  assert.equal(ver.version, '2.1.0')
-  assert.equal(ver.build, 210)
+  assert.equal(pkg.version, '2.2.0')
+  assert.equal(ver.version, '2.2.0')
+  assert.equal(ver.build, 220)
   assert.ok(sw.includes('rafeeq-v1_680-app'))
 })
 
@@ -110,7 +110,7 @@ test('V1.0.0 Official Launch version sync in Dashboard & subtle update check in 
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
   const ap = fs.readFileSync('src/App.jsx', 'utf8')
   const up = fs.readFileSync('src/utils/updater.js', 'utf8')
-  assert.ok(up.includes("APP_VERSION = '2.1.0'") && up.includes('APP_BUILD = 210'))
+  assert.ok(up.includes("APP_VERSION = '2.2.0'") && up.includes('APP_BUILD = 220'))
   assert.ok(ad.includes('APP_VERSION') && ad.includes('APP_BUILD'))
   assert.ok(ap.includes('التحقق من التحديثات') && ap.includes('APP_VERSION'))
 })
@@ -131,7 +131,7 @@ test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.
   const privPage = fs.readFileSync('public/privacy.html', 'utf8')
   assert.ok(delPage.includes('rafeeqapp.eg@gmail.com') && privPage.includes('rafeeqapp.eg@gmail.com'))
 
-  const app = fs.readFileSync('src/App.jsx', 'utf8')
+  const app = fs.readFileSync('src/App.jsx', 'utf8') + fs.readFileSync('src/components/NotificationHealth.jsx', 'utf8')
   for (const s of ['خزنة أوراقك', 'مدارس ولادك', 'مصريين بالخارج والعملات', 'نجدة وطوارئ', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية', 'limit(60)']) {
     assert.ok(app.includes(s), `Missing in App.jsx: ${s}`)
   }

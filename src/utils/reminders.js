@@ -1,11 +1,12 @@
+import { LocalNotifications } from '@capacitor/local-notifications'
 // محرك التذكيرات: أوفلاين كامل داخل تطبيق الأندرويد (Capacitor)، ومؤقتات أثناء فتح التطبيق على الويب.
 export const isNative = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
 const lsGet = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? f } catch { return f } }
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (Math.abs(h) % 2000000000) + 1 }
 const timers = {}
-let LN = null
-const ln = async () => LN || (LN = (await import('@capacitor/local-notifications')).LocalNotifications)
+// never `await` the plugin object: it is a thenable Proxy and the await would hang on Android
+const ln = () => LocalNotifications
 
 function getFamilyChannelId() {
   try {
@@ -41,7 +42,7 @@ const webShow = async (title, body) => {
 
 export async function ensurePermission() {
   if (isNative()) {
-    const p = await ln()
+    const p = ln()
     let r = await p.checkPermissions()
     if (r.display !== 'granted') r = await p.requestPermissions()
     if (r.display !== 'granted') return { ok: false, msg: 'الإذن مقفول. فعّل إشعارات رفيق من إعدادات الموبايل.' }
@@ -67,7 +68,7 @@ export async function syncGroup(group, items) {
   const groupEnabled = group === 'fam' ? prefs.family !== false : group === 'vault' ? prefs.general !== false : true
   const list = (groupEnabled && Array.isArray(items) ? items : []).filter(i => i?.at instanceof Date && Number.isFinite(i.at.getTime()) && i.at.getTime() > now + 2000).sort((a, b) => a.at - b.at).slice(0, 150)
   if (isNative()) {
-    const p = await ln()
+    const p = ln()
     const prev = lsGet('rfq_rem_ids', {})
     try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
     const perm = await p.checkPermissions().catch(() => ({}))
@@ -110,12 +111,15 @@ export async function testReminder() {
   if (!perm.ok) return perm.msg
   const at = new Date(Date.now() + 5000)
   if (isNative()) {
-    const p = await ln()
+    const p = ln()
     await ensureFamilyChannels(p)
     await p.cancel({ notifications: [{ id: 7 }] }).catch(() => {})
     const notif = { id: 7, channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
+    let exact = true
+    try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') exact = false } catch {}
     try {
       await p.schedule({ notifications: [notif] })
+      if (!exact) return { ok: false, needsExact: true, msg: 'التذكير اتجدول، بس ممكن يتأخر دقايق لأن «المنبهات والتذكيرات» مقفولة لرفيق. فعّلها عشان مواعيد الدوا توصل بالظبط.' }
       return 'هيوصلك إشعار تجريبي بعد 5 ثواني. اقفل الشاشة وشوف.'
     } catch {
       try {

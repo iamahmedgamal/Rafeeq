@@ -86,8 +86,8 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 })
 
 test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
-  assert.equal(APP_VERSION, '2.1.0')
-  assert.equal(APP_BUILD, 210)
+  assert.equal(APP_VERSION, '2.2.0')
+  assert.equal(APP_BUILD, 220)
   assert.equal(AUTOMATION_JOBS.length, 7)
   const watchdog = runDeterministicWatchdog()
   assert.equal(watchdog.status, 'success')
@@ -150,7 +150,7 @@ test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Pa
   assert.equal(exp2.category, 'food')
 
   const wf = fs.readFileSync(new URL('../.github/workflows/android-apk.yml', import.meta.url), 'utf8')
-  assert.ok(wf.includes('versionCode 201') && wf.includes('versionName "2.0.1"'))
+  assert.ok(wf.includes("require('./public/version.json').build") && wf.includes('versionCode $BUILD'), 'APK version comes from version.json')
 
   assert.ok(INTERCITY_BUSES.some(b => b.id === 'ic_superjet_qena_esna'))
   assert.ok(SCHOOLS.some(s => s.name.includes('EJS Nasr City')))

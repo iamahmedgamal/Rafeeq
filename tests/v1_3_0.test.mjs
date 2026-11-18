@@ -7,11 +7,11 @@ import { APP_BUILD, APP_VERSION } from '../src/utils/updater.js'
 test('version is consistent across package, version.json and updater (1.6.1 / 180)', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '2.1.0')
-  assert.equal(ver.version, '2.1.0')
-  assert.equal(ver.build, 210)
-  assert.equal(APP_VERSION, '2.1.0')
-  assert.equal(APP_BUILD, 210)
+  assert.equal(pkg.version, '2.2.0')
+  assert.equal(ver.version, '2.2.0')
+  assert.equal(ver.build, 220)
+  assert.equal(APP_VERSION, '2.2.0')
+  assert.equal(APP_BUILD, 220)
 })
 
 test('v1.3.0 adds 8 Egyptian/Arab character avatars (38 total) and circular frames', () => {

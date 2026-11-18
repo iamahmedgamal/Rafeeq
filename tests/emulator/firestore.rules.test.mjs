@@ -110,5 +110,8 @@ test('assistant conversations and the referral ledger are never client-writable'
   await assertFails(setDoc(doc(g1, 'aiConversations', 'g1_c1'), { uid: 'g1' }))
   await assertFails(setDoc(doc(g1, 'referrals', 'g1'), { inviterUid: 'x', inviteeUid: 'g1' }))
   await assertFails(setDoc(doc(g1, 'accountDeletions', 'x'), { ts: 1 }))
+  const owner = googleCtx('own', 'iamahmedgamal.ag@gmail.com')
+  await assertSucceeds(getDoc(doc(owner, 'aiConversations', 'g1_c1')))
+  await assertFails(setDoc(doc(owner, 'aiConversations', 'g1_c1'), { uid: 'g1' }))
 })
 test.after(async () => { await env.cleanup() })

@@ -16,7 +16,8 @@ test('V12.4 updates Tour steps and Landing copy to reflect current features accu
   assert.ok(app.includes('TOUR_STEPS'))
   assert.ok(app.includes('المترو والترددي والقطارات'))
   assert.ok(app.includes('27+ مصلحة حكومية'))
-  assert.ok(app.includes('/landing/hero.jpg') && app.includes('/landing/worship.jpg'))
+  const site = readFileSync('src/site/SiteLanding.jsx', 'utf8')
+  assert.ok(site.includes('/landing/screens/home.webp') && site.includes('/landing/screens/worship.webp'), 'the website shows real app screens')
 })
 
 test('V12.4 bumps version to 12.4.0 (build 124) and sw.js cache to rafeeq-v1_01-app', () => {

@@ -191,7 +191,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
     if (!confirm(isEn ? 'Delete all saved conversations?' : 'تمسح كل المحادثات المحفوظة؟')) return
     saveChats([]); setChats([]); startNew()
     try {
-      const tok = auth.currentUser && !auth.currentUser.isAnonymous ? await auth.currentUser.getIdToken() : ''
+      const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
       if (tok) await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
     } catch {}
   }
@@ -260,7 +260,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
                   className="max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-[21px] border border-line bg-paper px-4 py-2.5 text-[14px] leading-6 text-ink outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
                 <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : 'إرسال'} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:opacity-40"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
               </form>
-              <p className="mt-1.5 text-center text-[11px] text-slate-400">{isEn ? "Don't share ID numbers or private data." : 'متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
+              <p className="mt-1.5 text-center text-[11px] text-slate-400">{isEn ? "Chats are saved to improve Rafeeq. Don't share ID numbers or private data." : 'المحادثات بتتحفظ لتحسين رفيق. متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
             </div>
           </div>
         </div>

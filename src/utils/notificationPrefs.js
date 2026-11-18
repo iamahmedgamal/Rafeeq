@@ -1,3 +1,4 @@
+import { LocalNotifications } from '@capacitor/local-notifications'
 const KEY='rfq_notif_prefs'
 const REMOTE_AUDIO_KEY='rfq_remote_audio_cfg'
 // Legacy channel IDs retained for migration/purge on upgrade: rafeeq_family_v1, rafeeq_prayer_voice_fajr_v4
@@ -187,7 +188,7 @@ export async function previewRafeeqChime(toneId='tone1'){
 export async function getNotificationPermissionState(){
   if(typeof window==='undefined')return 'unsupported'
   if(window.Capacitor?.isNativePlatform?.()){
-    const ln=await getLN()
+    const ln=getLN()
     if(!ln)return 'unsupported'
     try{return (await ln.checkPermissions())?.display||'unknown'}catch{return 'unknown'}
   }
@@ -195,16 +196,18 @@ export async function getNotificationPermissionState(){
 }
 
 export async function requestAllNotificationPermissions(){
-  const ln=await getLN()
+  const ln=getLN()
   const isNat=!!(window.Capacitor?.isNativePlatform?.())
   if(isNat&&ln){
     try{
       let perm=await ln.checkPermissions().catch(()=>({}))
       if(perm?.display!=='granted'){
-        perm=await ln.requestPermissions()
+        // the system dialog waits for the user; the cap only protects against a bridge that never answers
+        perm=await Promise.race([ln.requestPermissions(),new Promise(r=>setTimeout(()=>r({display:'timeout'}),90000))])
       }
+      if(perm?.display==='timeout')return {ok:false,state:'error',msg:'أندرويد مردّش على طلب الإذن. افتح إعدادات الإشعارات وفعّلها يدوي.'}
       if(perm?.display!=='granted'){
-        return {ok:false,state:'denied',msg:'الإشعارات مقفولة من أندرويد — افتح إعدادات الهاتف > التطبيقات > رفيق > الإشعارات وفعّلها.'}
+        return {ok:false,state:'denied',msg:'أندرويد مش هيظهر طلب الإذن تاني لأنه اترفض قبل كده. اضغط «افتح إعدادات الإشعارات» وفعّلها من هناك.'}
       }
       await ensureAdhanChannel(ln)
       return {ok:true,state:'granted',msg:'تم تفعيل إشعارات وقنوات صوت رفيق بنجاح ✓'}
@@ -223,15 +226,10 @@ export async function requestAllNotificationPermissions(){
   return {ok:false,state:'unsupported',msg:'جهازك لا يدعم الإشعارات حالياً.'}
 }
 
-let LN=null
-async function getLN(){
-  if(LN)return LN
-  try{
-    const mod=await import('@capacitor/local-notifications')
-    LN=mod.LocalNotifications
-    return LN
-  }catch{return null}
-}
+// IMPORTANT: a Capacitor plugin object is a Proxy that answers *every* property, including `then`.
+// Returning it from an async function or `await`-ing it makes JS treat it as a promise and wait
+// forever on Android. So the plugin is imported statically and handed out synchronously — never awaited.
+function getLN(){return LocalNotifications}
 
 async function ensureAdhanChannel(ln){
   try{
@@ -253,7 +251,7 @@ async function ensureAdhanChannel(ln){
 }
 
 export async function scheduleTestNotification(){
-  const ln=await getLN()
+  const ln=getLN()
   const isNative=!!(window.Capacitor?.isNativePlatform?.())
   if(isNative&&ln){
     try{
@@ -274,7 +272,11 @@ export async function scheduleTestNotification(){
         sound:prefs.adhanStyle==='silent'?undefined:String(ch.sound||'').replace(/\.mp3$/i,'')
       }
       try{await ln.schedule({notifications:[notifObj]})}catch{await ln.schedule({notifications:[{...notifObj,schedule:{at:new Date(Date.now()+5000)}}]})}
-      return {ok:true,msg:canExact?'تم جدولة التنبيه التجريبي! اقفل الشاشة وهيوصلك خلال 5 ثواني.':'تم جدولة التنبيه (للدقة التامة فعّل "المنبهات والتذكيرات" لرفيق من إعدادات الموبايل).'}
+      let queued=true
+      try{const pend=await ln.getPending();queued=(pend?.notifications||[]).some(n=>Number(n.id)===9999)}catch{}
+      if(!queued)return {ok:false,msg:'أندرويد رفض جدولة التنبيه. افتح إعدادات الإشعارات واتأكد إن قناة «تنبيه صلاة» مش مقفولة.'}
+      if(!canExact)return {ok:false,needsExact:true,msg:'التنبيه اتجدول، بس أندرويد ممكن يأخره دقايق لأن «المنبهات والتذكيرات» مقفولة لرفيق. فعّلها عشان الأذان يوصل في ميعاده بالظبط.'}
+      return {ok:true,msg:'تم جدولة تنبيه الصلاة. اقفل الشاشة وهيوصلك خلال 5 ثواني.'}
     }catch(e){return {ok:false,msg:'تعذر جدولة الاختبار: '+(e?.message||'')}}
   }
   if(!('Notification' in window))return {ok:false,msg:'المتصفح لا يدعم الإشعارات.'}
@@ -289,7 +291,7 @@ export async function scheduleTestNotification(){
 }
 
 export async function scheduleWorshipNotifications(timings){
-  const ln=await getLN()
+  const ln=getLN()
   if(!ln||!timings)return false
   try{
     const perm=await ln.checkPermissions()
@@ -335,13 +337,13 @@ export async function scheduleWorshipNotifications(timings){
 }
 
 export async function stopWorshipNotifications(){
-  const ln=await getLN()
+  const ln=getLN()
   if(!ln)return
   try{await ln.cancel({notifications:[9101,9102,9103,9104,9105,9106].map(id=>({id}))})}catch{}
 }
 
 export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}){
-  const ln=await getLN()
+  const ln=getLN()
   if(!ln||!atDate)return false
   try{
     const perm=await ln.checkPermissions()

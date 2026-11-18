@@ -1,0 +1,272 @@
+// Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
+// are regenerated from the running app, so the site always shows the actual product.
+import { useEffect, useState } from 'react'
+import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
+import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
+import { db, ensureAuth } from '../firebase'
+import { APK_URL, INSTAPAY, PAYPAL } from '../config'
+import { APP_VERSION } from '../utils/updater'
+import { useAppLang } from '../utils/i18n'
+import { BUILTIN } from '../data/services'
+import { METRO_STATIONS } from '../data/transit'
+import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
+import './site.css'
+
+const SHOTS = {
+  home: '/landing/screens/home.webp',
+  services: '/landing/screens/services.webp',
+  transit: '/landing/screens/transit.webp',
+  worship: '/landing/screens/worship.webp',
+  family: '/landing/screens/family.webp',
+  ai: '/landing/screens/ai.webp',
+  dark: '/landing/screens/home_dark.webp'
+}
+
+function Phone({ src, alt, className = '', eager = false }) {
+  return (
+    <div className={'rs-phone ' + className}>
+      <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="390" height="844" /></div>
+    </div>
+  )
+}
+
+function Section({ id, eyebrow, title, sub, children, className = '' }) {
+  return (
+    <section id={id} className={'rs-section ' + className}>
+      <div className="rs-wrap">
+        {(eyebrow || title) && <header className="mx-auto mb-10 max-w-2xl text-center">
+          {eyebrow && <p className="mb-3 text-[13px] font-bold tracking-wide text-brand dark:text-brand-light">{eyebrow}</p>}
+          {title && <h2 className="text-[28px] font-extrabold leading-[1.35] text-nile sm:text-[36px] dark:text-white">{title}</h2>}
+          {sub && <p className="mt-3 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{sub}</p>}
+        </header>}
+        {children}
+      </div>
+    </section>
+  )
+}
+
+export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
+  const { lang, setLang } = useAppLang()
+  const en = lang === 'en'
+  const tx = (ar, e) => (en ? e : ar)
+  const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 49, proPriceYearly: 399 })
+  const [feature, setFeature] = useState('services')
+  const [faq, setFaq] = useState(0)
+  const [menu, setMenu] = useState(false)
+  const [installHelp, setInstallHelp] = useState(false)
+
+  useEffect(() => {
+    try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })) } }).catch(() => {}) } catch {}
+    try { if (!sessionStorage.getItem('rfq_visit_logged')) { sessionStorage.setItem('rfq_visit_logged', '1'); ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_visit', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } } catch {}
+  }, [])
+  useEffect(() => { document.title = en ? 'Rafeeq — your everyday companion in Egypt' : 'رفيق — كل مشاويرك ومصالحك في تطبيق واحد' }, [en])
+
+  const dlUrl = cfg.playStoreUrl || cfg.apkUrl
+  const dlLabel = cfg.landingCta?.trim() || (cfg.playStoreUrl ? tx('حمّله من Google Play', 'Get it on Google Play') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
+  const trackDl = () => { try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} if (!cfg.playStoreUrl) setInstallHelp(true) }
+  const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(x => x[2])
+  const dark = theme === 'dark' || theme === 'amoled' || (theme === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
+
+  const FEATURES = [
+    { id: 'services', icon: Landmark, title: tx('المصالح الحكومية', 'Government services'), body: tx('الورق المطلوب والرسوم والخطوات لكل مصلحة، مع أقرب مكتب ومواعيده، ومن غير ما تلف على حد.', 'Papers, fees and steps for every office, plus the nearest branch and its hours.'), points: [tx(`${BUILTIN.length}+ خدمة: البطاقة والفيش والجواز والمرور والشهر العقاري`, `${BUILTIN.length}+ services: ID, criminal record, passport, traffic, notary`), tx('حساب تقديري للرسوم قبل ما تروح', 'Fee estimate before you go'), tx('شارك المطلوب مع أي حد على واتساب', 'Share the checklist on WhatsApp')] },
+    { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx(`${METRO_STATIONS.length} محطة مترو بالتحويلات وسعر التذكرة`, `${METRO_STATIONS.length} metro stations with transfers and fares`), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
+    { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، والمصحف كامل من غير نت، والأذكار والمسبحة.', 'Prayer times with audio alerts, the full Mushaf offline, adhkar and tasbih.'), points: [tx('المصحف 604 صفحة أوفلاين', '604-page Mushaf offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('اتجاه القبلة ومنظم ختمة', 'Qibla and a khatma planner')] },
+    { id: 'family', icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، بتذكير يوصلك حتى والموبايل مقفول.', 'Vaccines and medicine schedules with reminders, even when the phone is locked.'), points: [tx('جدول التطعيمات الرسمي لكل طفل', 'Official vaccine schedule per child'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] },
+    { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('بيقولك المصدر والرسوم المحدثة', 'Points you to the source and current fees'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
+  ]
+  const active = FEATURES.find(f => f.id === feature) || FEATURES[0]
+
+  const FAQ = [
+    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، كل الأقسام الأساسية مجانية. فيه باقة «رفيق برو» اختيارية لمزايا شكلية إضافية ولدعم استمرار التطبيق.', 'Yes. All core sections are free. An optional Pro plan adds cosmetic extras and supports the project.')],
+    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق مبادرة مستقلة ومش تابع لأي جهة حكومية. بنجمّع المعلومات من المصادر الرسمية وبنكتب جنب كل خدمة تاريخ آخر مراجعة، وبننصحك تتأكد من المصدر الرسمي قبل أي إجراء.', 'No. Rafeeq is independent. We collect information from official sources, show when each service was last reviewed, and recommend checking the official source.')],
+    [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق.', 'Tap Download, open the file, allow installs from your browser if asked, then Install. Future updates arrive inside the app.')],
+    [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('المصحف والخزنة وتذكيرات الأدوية والصلاة بتشتغل من غير نت. المساعد الذكي وتحديث الأسعار محتاجين نت.', 'The Mushaf, vault and prayer/medicine reminders work offline. The assistant and fee updates need a connection.')],
+    [tx('بياناتي في أمان؟', 'Is my data safe?'), tx('صور أوراقك في الخزنة بتتحفظ على موبايلك بس ومش بتترفع. أسئلة المساعد بتتحفظ عشان تكمّل المحادثة ولتحسين الخدمة، ومتكتبش فيها رقمك القومي. تقدر تمسح حسابك وكل بياناتك من التطبيق في أي وقت.', 'Vault documents stay on your phone. Assistant chats are saved to continue them and improve the service. You can delete your account and data any time.')],
+    [tx('فيه نسخة للآيفون؟', 'Is there an iPhone version?'), tx('حالياً رفيق متاح على أندرويد. نسخة الآيفون في خطتنا.', 'Rafeeq is on Android today; iPhone is on our roadmap.')]
+  ]
+
+  const Cta = ({ big = false, className = '' }) => (dlUrl
+    ? <a href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl} className={'rs-cta ' + (big ? 'rs-cta-lg ' : '') + className}><Download size={big ? 20 : 17} />{dlLabel}</a>
+    : <span className={'rs-cta opacity-70 ' + className}>{tx('رابط التحميل قريب', 'Download link coming soon')}</span>)
+
+  return (
+    <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
+      <a href="#features" className="sr-only focus:not-sr-only">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
+      {cfg.landingNotice?.trim() && <div className="bg-brand px-4 py-2 text-center text-[13px] font-semibold text-white">{cfg.landingNotice}</div>}
+
+      <header className="rs-nav">
+        <div className="rs-wrap flex h-16 items-center gap-4">
+          <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label={tx('رفيق', 'Rafeeq')}>
+            <img src="/icon.svg" width="36" height="36" alt="" className="rounded-[28%]" />
+            <span className="text-[17px] font-extrabold text-nile dark:text-white">{tx('رفيق', 'Rafeeq')}</span>
+          </a>
+          <nav className="ms-6 hidden items-center gap-6 text-[14px] font-semibold text-slate-600 md:flex dark:text-slate-300">
+            <a href="#features" className="hover:text-brand">{tx('المميزات', 'Features')}</a>
+            <a href="#how" className="hover:text-brand">{tx('إزاي تبدأ', 'Get started')}</a>
+            {cfg.landingShowPlans !== false && <a href="#pro" className="hover:text-brand">{tx('رفيق برو', 'Pro')}</a>}
+            {cfg.landingShowFaq !== false && <a href="#faq" className="hover:text-brand">{tx('الأسئلة', 'FAQ')}</a>}
+          </nav>
+          <div className="ms-auto flex items-center gap-1.5">
+            <button onClick={() => setTheme(dark ? 'light' : 'dark')} className="rs-icon-btn" aria-label={tx('تغيير المظهر', 'Toggle theme')}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
+            <button onClick={() => setLang(en ? 'ar' : 'en')} className="rs-icon-btn w-auto px-2.5 text-[13px] font-bold">{en ? 'عربي' : 'EN'}</button>
+            <span className="hidden sm:inline-flex"><Cta /></span>
+            <button onClick={() => setMenu(m => !m)} className="rs-icon-btn md:hidden" aria-label={tx('القائمة', 'Menu')} aria-expanded={menu}>{menu ? <X size={18} /> : <ChevronDown size={18} />}</button>
+          </div>
+        </div>
+        {menu && <div className="border-t border-line bg-white px-4 py-3 md:hidden dark:border-night-line dark:bg-night-2">
+          {[['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي تبدأ', 'Get started')], ['#faq', tx('الأسئلة', 'FAQ')]].map(([h, l]) => <a key={h} href={h} onClick={() => setMenu(false)} className="block py-2.5 text-[15px] font-semibold text-nile dark:text-white">{l}</a>)}
+          <Cta className="mt-2 w-full justify-center" />
+        </div>}
+      </header>
+
+      <section id="top" className="rs-hero">
+        <div className="rs-wrap grid items-center gap-12 pb-20 pt-14 lg:grid-cols-[1.05fr_.95fr] lg:pb-24 lg:pt-12">
+          <div className="text-center lg:text-start">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-bold text-mint"><Sparkles size={14} />{cfg.landingBadge?.trim() || tx(`الإصدار ${APP_VERSION} · جديد`, `Version ${APP_VERSION}`)}</span>
+            <h1 className="mt-5 text-[38px] font-extrabold leading-[1.3] sm:text-[52px]" style={{ color: '#fff' }}>{cfg.landingTitle?.trim() || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="text-brand-light">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-[16px] leading-8 text-white/80 lg:mx-0">{cfg.landingSubtitle?.trim() || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.')}</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <Cta big />
+              <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>
+            </div>
+            <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-white/75 lg:justify-start">
+              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('أجزاء كبيرة أوفلاين', 'Works offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('مصري ١٠٠٪', 'Made for Egypt')]].map(([I, l]) => <li key={l} className="flex items-center gap-1.5"><I size={15} className="text-brand-light" />{l}</li>)}
+            </ul>
+          </div>
+          <div className="flex justify-center lg:hidden" aria-hidden="true"><Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
+          <div className="rs-hero-art" aria-hidden="true">
+            <Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-main" eager />
+            <Phone src={SHOTS.worship} alt="" className="rs-phone-back" eager />
+          </div>
+        </div>
+      </section>
+
+      <div className="rs-wrap -mt-10 relative z-10">
+        <dl className="grid grid-cols-2 gap-3 rounded-[24px] border border-line bg-white p-5 shadow-[0_20px_50px_-30px_rgba(18,63,70,.45)] sm:grid-cols-4 dark:border-night-line dark:bg-night-2">
+          {[[`${BUILTIN.length}+`, tx('خدمة حكومية', 'gov services')], [`${METRO_STATIONS.length}`, tx('محطة مترو', 'metro stations')], ['604', tx('صفحة مصحف أوفلاين', 'Mushaf pages offline')], ['27', tx('محافظة لمواقيت الصلاة', 'governorates for prayer times')]].map(([n, l]) => (
+            <div key={l} className="text-center"><dt className="rf-num text-[28px] font-extrabold text-nile dark:text-white" dir="ltr">{n}</dt><dd className="text-[13px] text-slate-500 dark:text-slate-400">{l}</dd></div>
+          ))}
+        </dl>
+      </div>
+
+      <Section id="features" eyebrow={tx('المميزات', 'Features')} title={tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')} sub={tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.')}>
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <div className="flex flex-wrap justify-center gap-2 lg:justify-start" role="tablist">
+              {FEATURES.map(f => { const I = f.icon; const on = f.id === feature; return (
+                <button key={f.id} role="tab" aria-selected={on} onClick={() => setFeature(f.id)} className={'flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-bold transition ' + (on ? 'bg-nile text-white shadow-md dark:bg-brand' : 'bg-white text-slate-600 ring-1 ring-line hover:text-nile dark:bg-night-2 dark:text-slate-300 dark:ring-night-line')}><I size={16} />{f.title}</button>) })}
+            </div>
+            <div key={active.id} className="rs-fade mt-8 rounded-[24px] border border-line bg-white p-6 sm:p-8 dark:border-night-line dark:bg-night-2">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light"><active.icon size={22} /></span>
+              <h3 className="mt-4 text-[22px] font-extrabold text-nile dark:text-white">{active.title}</h3>
+              <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.body}</p>
+              <ul className="mt-5 space-y-3">{active.points.map(p => <li key={p} className="flex items-start gap-2.5 text-[15px] text-nile dark:text-slate-100"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check size={12} /></span>{p}</li>)}</ul>
+            </div>
+          </div>
+          <div className="mx-auto"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" /></div>
+        </div>
+      </Section>
+
+      <Section id="how" className="bg-white dark:bg-night-2" eyebrow={tx('إزاي تبدأ', 'Get started')} title={tx('3 خطوات وتبقى جاهز', 'Ready in three steps')}>
+        <ol className="grid gap-5 md:grid-cols-3">
+          {[[Download, tx('حمّل رفيق', 'Download Rafeeq'), tx('من الزرار هنا، والتحديثات الجاية بتوصلك جوه التطبيق.', 'From the button here; updates arrive inside the app.')],
+            [ShieldCheck, tx('ادخل بجوجل أو من غير حساب', 'Sign in or skip'), tx('التطبيق شغال من غير حساب. الحساب بيحفظ رسايلك ويديلك كود دعوة.', 'Works without an account. Signing in keeps your messages and gives you an invite code.')],
+            [Bot, tx('اسأل أو اختار اللي محتاجه', 'Ask or browse'), tx('دوّر على أي مصلحة أو محطة، أو اسأل المساعد بالمصري.', 'Search any office or station, or ask the assistant.')]].map(([I, t, b], i) => (
+            <li key={t} className="relative rounded-[22px] border border-line bg-paper p-6 dark:border-night-line dark:bg-night">
+              <span className="rf-num absolute top-5 text-[44px] font-extrabold leading-none text-brand/15 [inset-inline-end:20px]">{i + 1}</span>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white"><I size={20} /></span>
+              <h3 className="mt-4 text-[18px] font-bold text-nile dark:text-white">{t}</h3>
+              <p className="mt-1.5 text-[14px] leading-7 text-slate-600 dark:text-slate-300">{b}</p>
+            </li>))}
+        </ol>
+      </Section>
+
+      <Section>
+        <div className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-nile p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto]">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-bold text-brass"><Gift size={14} />{tx('ادعُ صحابك', 'Invite friends')}</span>
+            <h2 className="mt-4 text-[26px] font-extrabold leading-snug sm:text-[32px]" style={{ color: '#fff' }}>{tx('كل صاحب يسجّل بكودك = 15 نقطة ليك', 'Every friend who joins with your code = 15 points')}</h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-8 text-white/75">{tx('كل حساب ليه كود دعوة ثابت في صفحة «حسابي». صاحبك بياخد 5 نقط ترحيب، وانت بتطلع في مستويات المجتمع.', 'Every account has a fixed invite code on its profile. Your friend gets 5 welcome points and you climb the community levels.')}</p>
+          </div>
+          <Cta big className="justify-self-center" />
+        </div>
+      </Section>
+
+      {cfg.landingShowPlans !== false && <Section id="pro" className="bg-white dark:bg-night-2" eyebrow={tx('الباقات', 'Plans')} title={tx('مجاني للكل، وبرو لو حبيت تدعمنا', 'Free for everyone, Pro if you want to support us')}>
+        <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
+          <div className="rounded-[24px] border border-line bg-paper p-7 dark:border-night-line dark:bg-night">
+            <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('مجاني', 'Free')}</h3>
+            <p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white">0 <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه', 'EGP')}</span></p>
+            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx('كل المصالح والمواصلات والصلاة والأسرة', 'All services, transit, prayer and family'), tx('المصحف أوفلاين والخزنة', 'Offline Mushaf and vault'), tx('المساعد الذكي بعدد أسئلة يومي', 'Assistant with daily questions'), tx('المجتمع والنقاط وكود الدعوة', 'Community, points and invite code')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brand" />{p}</li>)}</ul>
+          </div>
+          <div className="relative rounded-[24px] border-2 border-brass bg-white p-7 shadow-[0_24px_60px_-34px_rgba(138,106,43,.6)] dark:bg-night-2">
+            <span className="absolute -top-3 rounded-full bg-brass px-3 py-1 text-[11px] font-extrabold text-nile [inset-inline-start:24px]"><Star size={11} className="-mt-0.5 me-1 inline" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
+            <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('برو', 'Pro')}</h3>
+            <p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white"><span className="rf-num">{cfg.proPriceMonthly}</span> <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه / شهر', 'EGP / month')}</span></p>
+            <p className="text-[13px] text-slate-500">{tx(`أو ${cfg.proPriceYearly} جنيه في السنة`, `or ${cfg.proPriceYearly} EGP a year`)}</p>
+            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx('كل حاجة في المجاني', 'Everything in Free'), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brass-deep dark:text-brass" />{p}</li>)}</ul>
+          </div>
+        </div>
+      </Section>}
+
+      {cfg.landingShowFaq !== false && <Section id="faq" eyebrow={tx('الأسئلة', 'FAQ')} title={tx('أسئلة بتتسأل كتير', 'Frequently asked')}>
+        <div className="mx-auto max-w-3xl divide-y divide-line overflow-hidden rounded-[22px] border border-line bg-white dark:divide-night-line dark:border-night-line dark:bg-night-2">
+          {FAQ.map(([q, a], i) => (
+            <div key={q}>
+              <button onClick={() => setFaq(faq === i ? -1 : i)} aria-expanded={faq === i} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-start text-[16px] font-bold text-nile dark:text-white">{q}<ChevronDown size={18} className={'shrink-0 text-slate-400 transition-transform ' + (faq === i ? 'rotate-180' : '')} /></button>
+              {faq === i && <p className="rs-fade px-6 pb-5 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{a}</p>}
+            </div>))}
+        </div>
+      </Section>}
+
+      <section className="rs-hero">
+        <div className="rs-wrap py-16 text-center">
+          <img src="/icon.svg" width="64" height="64" alt="" className="mx-auto rounded-[28%] shadow-lg" />
+          <h2 className="mt-5 text-[28px] font-extrabold sm:text-[36px]" style={{ color: '#fff' }}>{tx('خلّي رفيق معاك في كل مشوار', 'Take Rafeeq on every errand')}</h2>
+          <p className="mx-auto mt-3 max-w-lg text-[15px] leading-8 text-white/75">{tx('مجاني، خفيف، وبيتحدث باستمرار.', 'Free, light, and constantly updated.')}</p>
+          <div className="mt-7 flex justify-center"><Cta big /></div>
+        </div>
+      </section>
+
+      <footer className="border-t border-line bg-white dark:border-night-line dark:bg-night-2">
+        <div className="rs-wrap grid gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
+          <div>
+            <div className="flex items-center gap-2.5"><img src="/icon.svg" width="34" height="34" alt="" className="rounded-[28%]" /><span className="text-[17px] font-extrabold text-nile dark:text-white">{tx('رفيق', 'Rafeeq')}</span></div>
+            <p className="mt-3 max-w-sm text-[13px] leading-7 text-slate-500 dark:text-slate-400">{tx('رفيق مبادرة مستقلة وغير رسمية، ومش بيمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.', 'Rafeeq is an independent, unofficial initiative and does not represent any government body. Always verify with official sources.')}</p>
+            {!!socials.length && <div className="mt-4 flex flex-wrap gap-2">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile hover:text-brand dark:bg-night dark:text-slate-200">{en ? e : a}</a>)}</div>}
+          </div>
+          <div>
+            <p className="mb-3 text-[13px] font-bold text-nile dark:text-white">{tx('أدلة', 'Guides')}</p>
+            <ul className="space-y-2 text-[14px] text-slate-600 dark:text-slate-300">
+              {[['/services', tx('المصالح الحكومية', 'Government services')], ['/transit', tx('المواصلات', 'Transit')], ['/schools', tx('المدارس', 'Schools')], ['/help', tx('المساعدة', 'Help')], ['/about', tx('عن رفيق', 'About')]].map(([h, l]) => <li key={h}><a href={h} className="hover:text-brand">{l}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <p className="mb-3 text-[13px] font-bold text-nile dark:text-white">{tx('الخصوصية والدعم', 'Privacy & support')}</p>
+            <ul className="space-y-2 text-[14px] text-slate-600 dark:text-slate-300">
+              <li><a href="/privacy.html" className="hover:text-brand">{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
+              <li><a href="/delete-account.html" className="hover:text-brand">{tx('حذف الحساب', 'Delete account')}</a></li>
+              <li><a href="mailto:rafeeqapp.eg@gmail.com" className="hover:text-brand" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
+            </ul>
+            {cfg.landingShowSupport !== false && <div className="mt-4 flex flex-wrap gap-2">
+              <a href={INSTAPAY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[12px] font-bold text-white"><InstaPayLogo />{tx('ادعمنا', 'Support')}</a>
+              <a href={PAYPAL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile dark:bg-night dark:text-white"><PayPalLogo />PayPal</a>
+            </div>}
+          </div>
+        </div>
+        <p className="border-t border-line py-4 text-center text-[12px] text-slate-400 dark:border-night-line" dir="ltr">© {new Date().getFullYear()} Rafeeq · v{APP_VERSION}</p>
+      </footer>
+
+      {installHelp && <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:bottom-4 sm:left-auto sm:right-4 sm:max-w-sm" role="dialog" aria-label={tx('خطوات التثبيت', 'Install steps')}>
+        <div className="rs-fade rounded-2xl border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
+          <div className="flex items-start justify-between gap-3"><p className="text-[15px] font-bold text-nile dark:text-white">{tx('التحميل بدأ ✓', 'Download started ✓')}</p><button onClick={() => setInstallHelp(false)} aria-label={tx('إغلاق', 'Close')} className="text-slate-400"><X size={18} /></button></div>
+          <ol className="mt-2 list-decimal space-y-1 ps-5 text-[13px] leading-6 text-slate-600 dark:text-slate-300">
+            <li>{tx('افتح الملف من الإشعارات أو «التنزيلات».', 'Open the file from notifications or Downloads.')}</li>
+            <li>{tx('لو ظهر تحذير، اختار «الإعدادات» واسمح بالتثبيت من المتصفح.', 'If warned, allow installs from your browser in Settings.')}</li>
+            <li>{tx('اضغط «تثبيت» وبعدين «فتح».', 'Tap Install, then Open.')}</li>
+          </ol>
+        </div>
+      </div>}
+    </div>
+  )
+}
