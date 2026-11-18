@@ -20,6 +20,12 @@
   --c-night-2: 15 41 45;      /* #0F292D deep teal surface */
   --c-night-line: 30 61 66;   /* #1E3D42 dark teal borders */
   --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
+  --c-success: 16 185 129;    /* #10B981 */
+  --c-warning: 245 158 11;    /* #F59E0B */
+  --c-danger: 225 29 72;      /* #E11D48 */
+  --c-info: 2 132 199;        /* #0284C7 */
+  --r-card: 20px;
+  --r-pill: 9999px;
 }
 [data-theme="royal_gold"]           { --c-brand: 176 120 26;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70; }
 [data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56; }

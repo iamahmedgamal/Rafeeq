@@ -1,10 +1,12 @@
-# API_SOURCES.md — External APIs & Open Data Provenance
+# Rafeeq V1.8.0 — API & Data Sources Registry
 
-| Service | Endpoint / Provider | Auth / Cost | Caching & Limits | License / Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **AlQuran Cloud** | `https://api.alquran.cloud/v1` & `https://cdn.islamic.network/quran/audio-surah/128` | Free, No Key | `localStorage` per page (`rafeeq_mushaf_p_N`) | Open public Quran text & audio CDN |
-| **Madinah Mushaf SVGs** | `https://cdn.jsdelivr.net/gh/mushafdatabase/MushafDatabase-Ligature-Based-SVG@main/svg/` | Free, No Key | Cache Storage (`rafeeq-mushaf-v10`) + `sw.js` | Open-source SVG Mushaf assets |
-| **AlAdhan Prayer Times** | `https://api.aladhan.com/v1/timingsByCity` (`method=5` Egypt) | Free, No Key | `localStorage` (`rafeeq_prayer_times`) | Free public API |
-| **Open-Meteo Weather** | `https://api.open-meteo.com/v1/forecast` | Free (Non-commercial), No Key | 3h `localStorage` cache, 4.5s timeout | CC-BY 4.0 |
-| **ExchangeRate-API Open** | `https://open.er-api.com/v6/latest/USD` | Free Open Access, No Key | 6h `localStorage` cache, 5s timeout | Attribution shown in `Abroad.jsx` |
-| **Google News RSS** | `https://news.google.com/rss/search` (via `/api/radar`) | Free, Staff-only backend | 4.5s timeout per feed, deduplicated | Staged for Admin review only; never auto-published |
+1. **AlQuran Cloud API** (`https://api.alquran.cloud/v1`) — Uthmani page text, Al-Tafsir Al-Muyassar (`ar.muyassar`), Al-Jalalayn (`ar.jalalayn`).
+2. **EveryAyah & QuranicAudio** (`https://everyayah.com/`, `https://mirrors.quranicaudio.com/everyayah/`) — Verse-by-verse audio recitations (8 reciters).
+3. **Islamic Network & MushafDatabase** (`https://cdn.islamic.network/`, `https://github.com/mushafdatabase/MushafDatabase-Ligature-Based-SVG`) — 604 Madinah Mushaf pages.
+4. **AlAdhan API** (`https://api.aladhan.com/v1`) — 27 Egyptian governorates prayer timings.
+5. **MP3Quran & RadioJar** (`https://www.mp3quran.net/api/v3/radios`) — Live Quran Radio streams.
+6. **Open-Meteo** (`https://open-meteo.com/`) — Free weather forecast (CC BY 4.0).
+7. **Open Exchange Rates** (`https://open.er-api.com/`) — Free currency rates.
+8. **Google Gemini (`gemini-2.5-flash`)** — Server-side only (`api/ai.js`), quota-gated & cached.
+9. **OpenStreetMap / Nominatim / Overpass / OSRM** — Abstracted via `src/utils/locationProviders.js` with `© OpenStreetMap contributors (ODbL)` attribution, 1.1s throttling, no Nominatim autocomplete, and no bulk OSM tile prefetching.
+10. **Egyptian Official Portals** — `digital.gov.eg`, `moi.gov.eg`, `nat.gov.eg`, `cairometro.gov.eg`, `obs.enr.gov.eg`, `emis.gov.eg`, `mohp.gov.eg`.

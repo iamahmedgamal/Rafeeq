@@ -1,4 +1,4 @@
-import { AlertCircle, Inbox, Loader2 } from 'lucide-react'
+import { AlertCircle, Inbox, Loader2, WifiOff } from 'lucide-react'
 
 const TONE_CLS = {
   emerald: 'bg-mint/60 text-navy dark:bg-emerald/20 dark:text-mint',
@@ -12,6 +12,28 @@ export function StatusBadge({ label, tone = 'neutral' }) {
     <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold ${TONE_CLS[tone] || TONE_CLS.neutral}`}>
       {label}
     </span>
+  )
+}
+
+export function FreshnessBadge({ status = 'fresh', label = 'محدّث' }) {
+  const tone = status === 'fresh' ? 'emerald' : status === 'aging' ? 'gold' : status === 'stale' ? 'coral' : 'neutral'
+  return <StatusBadge label={label} tone={tone} />
+}
+
+export function OfflineBanner({ message = 'أنت تعمل الآن بدون اتصال — يتم عرض البيانات المحفوظة محلياً.' }) {
+  return (
+    <div className="flex items-center gap-2 rounded-2xl border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
+      <WifiOff size={15} className="shrink-0" />
+      <span>{message}</span>
+    </div>
+  )
+}
+
+export function SectionCard({ children, className = '' }) {
+  return (
+    <div className={`rounded-[20px] border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 ${className}`}>
+      {children}
+    </div>
   )
 }
 

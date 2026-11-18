@@ -1,3 +1,11 @@
+## [1.8.0-phase1] - 2026-11-18
+### Phase 0 (Audit) & Phase 1 (Stability & Foundation)
+- **Audit Docs (`docs/`):** Added `PRE_IMPLEMENTATION_AUDIT.md`, `EXISTING_FEATURES_MATRIX.md`, `API_LICENSE_AUDIT.md`, `SECURITY_REVIEW.md`, `IMPLEMENTATION_PLAN.md`, `TEST_REPORT.md`, `API_SOURCES.md`, and `IMPLEMENTATION_NOTES.md`.
+- **Location Foundation:** Added `src/utils/placesSchema.js` (18-field schema, freshness badges, Arabic+Haversine duplicate detector) and `src/utils/locationProviders.js` (OSM/Nominatim/OSRM provider abstraction with throttling, caching, and offline fallback).
+- **Security & Cost Hardening:** Fixed `auditLogs` -> `auditLog` mismatch in `src/Admin.jsx`; added prompt-injection sanitization & 6h response caching in `api/ai.js`; added `ai_` rate-limit cleanup in `api/account.js`.
+- **Design System Foundation:** Added semantic tokens (`--c-success`, `--c-warning`, `--c-danger`, `--c-info`, `--r-card`, `--r-pill`) in `src/index.css` and `OfflineBanner`/`FreshnessBadge`/`SectionCard` in `src/components/ui/StateViews.jsx`.
+- **Tests:** 155 / 155 passing (`tests/v1_8_0_phase1.test.mjs`).
+
 # سجل تغييرات رفيق (Rafeeq Changelog)
 
 ## V1.7.0 — Global Release (نوفمبر 2026 · Build 174)

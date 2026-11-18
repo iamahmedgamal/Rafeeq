@@ -13,11 +13,29 @@ export const RADAR_CATEGORIES = [
   { id: 'authorities_locations', label: 'الجهات المختصة ومواقع التقديم' }
 ]
 
+export const RADAR_WORKFLOW_STEPS = ['detected', 'needs_verification', 'approved', 'published']
+
 export const RADAR_REVIEW_STATUSES = {
+  detected: { label: 'مرصود (Detected)', tone: 'gold' },
   pending: { label: 'بانتظار المراجعة', tone: 'gold' },
-  needs_verification: { label: 'يحتاج تحقق إضافي', tone: 'coral' },
-  approved: { label: 'معتمد ومنشور', tone: 'emerald' },
-  rejected: { label: 'مرفوض', tone: 'neutral' }
+  needs_verification: { label: 'يحتاج تحقق إضافي (Needs Verification)', tone: 'coral' },
+  approved: { label: 'معتمد (Approved)', tone: 'emerald' },
+  published: { label: 'منشور بالتطبيق (Published)', tone: 'emerald' },
+  rolled_back: { label: 'تم التراجع عنه (Rolled Back)', tone: 'neutral' },
+  rejected: { label: 'مرفوض (Rejected)', tone: 'neutral' }
+}
+
+export function canTransitionRadarStatus(current = 'pending', next = 'approved') {
+  const allowed = {
+    detected: ['needs_verification', 'approved', 'rejected'],
+    pending: ['needs_verification', 'approved', 'published', 'rejected'],
+    needs_verification: ['approved', 'rejected'],
+    approved: ['published', 'rolled_back', 'rejected'],
+    published: ['rolled_back'],
+    rolled_back: ['needs_verification', 'approved'],
+    rejected: ['needs_verification']
+  }
+  return (allowed[current] || []).includes(next)
 }
 
 export function buildRadarChangeRecord(input) {
@@ -36,6 +54,8 @@ export function buildRadarChangeRecord(input) {
     lastVerified: String(input.lastVerified || ''),
     confidence: ['high', 'medium', 'low'].includes(input.confidence) ? input.confidence : 'medium',
     reviewStatus: 'pending',
+    workflowStage: 'detected',
+    reviewerEmail: String(input.reviewerEmail || ''),
     userExplanation: String(input.userExplanation || ''),
     approvalHistory: []
   }

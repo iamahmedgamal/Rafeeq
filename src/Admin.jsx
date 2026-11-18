@@ -15,6 +15,8 @@ import AdminRadar from './AdminRadar'
 import AdminTransit from './AdminTransit'
 import AdminCharts from './AdminCharts'
 import AdminCommunity from './AdminCommunity'
+import AdminAutomation from './AdminAutomation'
+import LandingMockups from './components/LandingMockups'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
@@ -119,6 +121,15 @@ export default function Admin(){
   const [schoolsList,setSchoolsList]=useState([])
   const [openSet,setOpenSet]=useState({dashTools:false,remote:true,schools:false,patcher:false})
   const [confirmDlg,setConfirmDlg]=useState(null)
+  const [cmdOpen,setCmdOpen]=useState(false)
+  const [cmdQuery,setCmdQuery]=useState('')
+  const [livePreviewOpen,setLivePreviewOpen]=useState(false)
+  const [customFaqs,setCustomFaqs]=useState([])
+  const [newFaqQ,setNewFaqQ]=useState('')
+  const [newFaqA,setNewFaqA]=useState('')
+  const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
+  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين في تطبيق واحد.')
+  const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
 
   const buildSettingsPayload=()=>({
     apkUrl:apk.trim(),
@@ -167,7 +178,8 @@ export default function Admin(){
     peakLive,
     labels:labelsCfg,
     feedbackEnabled:fbOn,
-    feedbackIntervalDays:Math.max(1,Number(fbDays)||3)
+    feedbackIntervalDays:Math.max(1,Number(fbDays)||3),
+    customFaqs
   })
 
   const saveAllSettings=(sectionLabel='الإعدادات')=>run(async()=>{
@@ -185,7 +197,7 @@ export default function Admin(){
       const ap=await getDoc(doc(db,'settings','app'))
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
-      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'نوفمبر 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
+      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'نوفمبر 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(apd.communityPointsRules||{post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25});setPlayOn(!!apd.playStoreEnabled);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'')
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
@@ -197,7 +209,7 @@ export default function Admin(){
       try{payReqs=(await getDocs(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}))}catch{}
       try{cProfs=(await getDocs(query(col('communityProfiles'),limit(200)))).docs.map(x=>({uid:x.id,...x.data()}))}catch{}
       try{setFamGuides((await getDocs(query(col('familyGuides'),limit(100)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
-      try{setAuditLogs((await getDocs(query(col('auditLogs'),orderBy('ts','desc'),limit(50)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
+      try{setAuditLogs((await getDocs(query(col('auditLog'),orderBy('ts','desc'),limit(50)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
       try{const al=(await getDocs(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)))).docs.map(x=>x.data());const okC=al.filter(x=>x.ok&&!x.fallbackUsed).length;const fbC=al.filter(x=>x.fallbackUsed).length;const avg=al.length?Math.round(al.reduce((s,x)=>s+(Number(x.latencyMs)||0),0)/al.length):0;setAiStats({total:al.length,ok:okC,fallback:fbC,avgMs:avg})}catch{}
       if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
       setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount}))
@@ -230,6 +242,11 @@ export default function Admin(){
 
   const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ بنجاح')}catch(e){setMsg('فشل: '+e.message)}}
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
+  useEffect(()=>{
+    const onKey=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCmdOpen(v=>!v)}}
+    window.addEventListener('keydown',onKey)
+    return()=>window.removeEventListener('keydown',onKey)
+  },[])
   const shell=c=><div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-cream p-4 text-navy dark:bg-night dark:text-line'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-6xl">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
@@ -241,14 +258,14 @@ export default function Admin(){
   const openCount=d.tickets.filter(x=>x.status==='open').length
   const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   const tabs=lang==='ar'
-    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','الأتمتة واستخراج البيانات']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس'],['family','الأسرة والخزنة']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['website','الويب سايت'],['audio','الأذان والنغمات'],['set','الإعدادات العامة']]:[])]
-    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Web Extraction & Radar']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools'],['family','Family & Vault']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['website','Website'],['audio','Adhan & Tones'],['set','General Settings']]:[])]
+    ?[['home','نظرة عامة'],['services','الخدمات'],...(can(s,'services')?[['prices','أسعار الخدمات'],['radar','استخراج البيانات والرادار'],['automation','مركز الأتمتة والمراقبة']]:[]),...(can(s,'tickets')?[['tickets',`التذاكر والدعم (${openCount})`],['community','المجتمع والأعضاء']]:[]),...(can(s,'outbound')?[['msgs','العملاء والإشعارات']]:[]),...(top?[['health','التكاملات والتدقيق'],['staff','المشرفون']]:[]),...(can(s,'catalog')?[['transit','المواصلات المجتمعية'],['schools','دليل المدارس'],['family','الأسرة والخزنة']]:[]),...(can(s,'settings')?[['promos','البرومو والاشتراكات'],['website','الويب سايت'],['audio','الأذان والنغمات'],['set','الإعدادات العامة']]:[])]
+    :[['home','Overview'],['services','Services'],...(can(s,'services')?[['prices','Service prices'],['radar','Web Extraction & Radar'],['automation','Automation Center']]:[]),...(can(s,'tickets')?[['tickets',`Support tickets (${openCount})`],['community','Community & Users']]:[]),...(can(s,'outbound')?[['msgs','Customers & notifications']]:[]),...(top?[['health','Integrations & audit'],['staff','Administrators']]:[]),...(can(s,'catalog')?[['transit','Community Transit'],['schools','Schools'],['family','Family & Vault']]:[]),...(can(s,'settings')?[['promos','Promos & Pro'],['website','Website'],['audio','Adhan & Tones'],['set','General Settings']]:[])]
 
-  const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
+  const TAB_ICONS={home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
     [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
-    [lang==='ar'?'التشغيل والمحتوى والأتمتة':'Operations & Automation',['radar','services','prices','transit','schools','family']],
+    [lang==='ar'?'التشغيل والمحتوى والأتمتة':'Operations & Automation',['automation','radar','services','prices','transit','schools','family']],
     [lang==='ar'?'الاشتراكات والباقات':'Subscriptions & Promos',['promos']],
     [lang==='ar'?'النظام والتخصيص':'System & Customization',['website','audio','msgs','health','staff','set']]
   ]
@@ -308,6 +325,8 @@ export default function Admin(){
     <div className="rf-admin-header mb-4 flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-3"><img src="/icon.svg" alt="Rafeeq" className="h-11 w-11 rounded-xl"/><div><h1 className="text-xl font-bold">{lang==='ar'?'لوحة إدارة رفيق':'Rafeeq Admin Console'}</h1><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{user.email} · {role} · v{APP_VERSION} (Build {APP_BUILD})</p></div></div>
       <div className="flex flex-wrap gap-2">
+        <button type="button" className={btn+' bg-nile text-white dark:bg-brand'} onClick={()=>setCmdOpen(true)}>⌘ بحث وأوامر سريعة (Ctrl+K)</button>
+        <button type="button" className={btn+' bg-mint-wash text-brand dark:bg-night-2 dark:text-mint'} onClick={()=>setLivePreviewOpen(v=>!v)}>📱 {livePreviewOpen?'إغلاق المعاينة':'معاينة الموبايل الحية'}</button>
         <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={()=>setAdminDark(v=>!v)}>{lang==='en'?(adminDark?'Light':'Dark'):(adminDark?'نهاري':'ليلي')}</button>
         <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})}>{lang==='ar'?'EN':'عربي'}</button>
         <button className={btn+' bg-white shadow-sm dark:bg-night-2 dark:text-line'} onClick={loadStatic}>{lang==='ar'?'تحديث الإحصائيات':'Refresh'}</button>
@@ -446,6 +465,35 @@ export default function Admin(){
       </div>
     </div>}
 
+        {cmdOpen&&<div className="fixed inset-0 z-50 flex items-start justify-center bg-navy/70 p-4 pt-16 backdrop-blur-sm" onClick={()=>setCmdOpen(false)}>
+          <div className="w-full max-w-lg rounded-3xl border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-line pb-2 dark:border-night-line">
+              <span className="text-xs font-extrabold text-nile dark:text-mint">⚡ لوحة الأوامر والانتقال الفوري (Command Palette)</span>
+              <button type="button" onClick={()=>setCmdOpen(false)} className="rounded-lg bg-paper px-2 py-0.5 text-xs font-bold dark:bg-night">ESC ✕</button>
+            </div>
+            <input autoFocus className={inp} value={cmdQuery} onChange={e=>setCmdQuery(e.target.value)} placeholder="اكتب اسم قسم، مصلحة حكومية، أو اسم مستخدم للقفز فوراً..."/>
+            <div className="max-h-64 overflow-y-auto space-y-1 text-xs">
+              {tabs.filter(([k,l])=>!cmdQuery.trim()||l.toLowerCase().includes(cmdQuery.toLowerCase())||k.includes(cmdQuery.toLowerCase())).map(([k,l])=>(
+                <button key={k} type="button" onClick={()=>{setTab(k);setCmdOpen(false);setCmdQuery('')}} className="flex w-full items-center justify-between rounded-xl bg-paper px-3 py-2 text-right font-bold hover:bg-mint-wash dark:bg-night dark:hover:bg-night-line">
+                  <span>انتقال إلى قسم: {l}</span>
+                  <span className="text-[10px] text-brand">فتح ←</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>}
+
+        {livePreviewOpen&&<div className="rounded-3xl border border-brand/40 bg-white p-4 shadow-lg dark:border-night-line dark:bg-night-2 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 dark:border-night-line">
+            <div>
+              <h3 className="text-sm font-extrabold text-nile dark:text-white">📱 محاكي الموبايل والويبسايت الحي (Live Mobile Preview)</h3>
+              <p className="text-xs text-slate-500">عاين شكل شاشات التطبيق والهوية البصرية والنصوص الترحيبية مباشرة أثناء إدارتك للداشبورد</p>
+            </div>
+            <button type="button" onClick={()=>setLivePreviewOpen(false)} className="rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">إغلاق المعاينة</button>
+          </div>
+          <LandingMockups isEn={lang==='en'}/>
+        </div>}
+
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
           {tab==='home'&&<div className="space-y-4">
@@ -525,6 +573,7 @@ export default function Admin(){
           </div>}
 
           {tab==='radar'&&can(s,'services')&&<AdminRadar/>}
+          {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
           {tab==='promos'&&can(s,'settings')&&<AdminPromos/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
@@ -600,7 +649,59 @@ export default function Admin(){
                 <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowFaq} onChange={e=>setLandingShowFaq(e.target.checked)}/>الأسئلة الشائعة</label>
                 <label className="flex items-center gap-1.5"><input type="checkbox" checked={landingShowSupport} onChange={e=>setLandingShowSupport(e.target.checked)}/>أزرار الدعم</label>
               </div>
+              <div className="rounded-2xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">❓ إدارة الأسئلة الشائعة في الويب سايت (FAQ Manager — {customFaqs.length})</p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <input className={inp} value={newFaqQ} onChange={e=>setNewFaqQ(e.target.value)} placeholder="السؤال (مثال: هل التطبيق يعمل بدون إنترنت؟)"/>
+                  <div className="flex gap-1.5">
+                    <input className={inp} value={newFaqA} onChange={e=>setNewFaqA(e.target.value)} placeholder="الإجابة المختصرة..."/>
+                    <button type="button" onClick={()=>{if(!newFaqQ.trim()||!newFaqA.trim())return;setCustomFaqs(prev=>[...prev,{id:'faq_'+Date.now(),q:newFaqQ.trim(),a:newFaqA.trim()}]);setNewFaqQ('');setNewFaqA('')}} className="shrink-0 rounded-xl bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">+ إضافة</button>
+                  </div>
+                </div>
+                {!!customFaqs.length&&<div className="space-y-1 pt-1">
+                  {customFaqs.map(fq=><div key={fq.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-1.5 text-xs dark:bg-night-2">
+                    <div className="min-w-0"><p className="font-bold truncate">{fq.q}</p><p className="text-[11px] text-slate-500 truncate">{fq.a}</p></div>
+                    <button type="button" onClick={()=>setCustomFaqs(prev=>prev.filter(x=>x.id!==fq.id))} className="text-rose-600 font-bold shrink-0">حذف</button>
+                  </div>)}
+                </div>}
+              </div>
+
               <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('إعدادات الويب سايت')}>حفظ إعدادات الويب سايت</button>
+            </div>
+
+            <div className={card+' space-y-3'}>
+              <h3 className="font-bold text-sm">🎨 مولّد بطاقات السوشيال ميديا التلقائي (Auto Social Media Card PNG 1080×1080)</h3>
+              <p className="text-xs text-slate-500">صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <input className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder="عنوان البوست الرئيسي"/>
+                <input className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder="الشارة العلوية (Tag)"/>
+                <textarea rows={2} className={inp+' sm:col-span-2'} value={socialPostBody} onChange={e=>setSocialPostBody(e.target.value)} placeholder="نص البوست التفصيلي..."/>
+              </div>
+              <button type="button" onClick={()=>{
+                const cv=document.createElement('canvas');cv.width=1080;cv.height=1080
+                const ctx=cv.getContext('2d')
+                const grd=ctx.createLinearGradient(0,0,1080,1080)
+                grd.addColorStop(0,'#123F46');grd.addColorStop(1,'#168B78')
+                ctx.fillStyle=grd;ctx.fillRect(0,0,1080,1080)
+                ctx.fillStyle='rgba(255,255,255,0.08)'
+                ctx.beginPath();ctx.arc(920,160,260,0,Math.PI*2);ctx.fill()
+                ctx.fillStyle='#F4B942';ctx.font='bold 34px Alexandria, sans-serif';ctx.textAlign='right'
+                ctx.fillText(socialPostTag,980,160)
+                ctx.fillStyle='#FFFFFF';ctx.font='800 62px Alexandria, sans-serif'
+                ctx.fillText(socialPostTitle.slice(0,38),980,310)
+                ctx.fillStyle='#E4F2EE';ctx.font='600 36px Alexandria, sans-serif'
+                const words=socialPostBody.split(' ');let line='';let y=430
+                for(const w of words){
+                  const test=line+w+' '
+                  if(ctx.measureText(test).width>880){ctx.fillText(line,980,y);line=w+' ';y+=64}else line=test
+                }
+                if(line)ctx.fillText(line,980,y)
+                ctx.fillStyle='#F4B942';ctx.fillRect(100,900,880,90)
+                ctx.fillStyle='#123F46';ctx.font='bold 36px Alexandria, sans-serif';ctx.textAlign='center'
+                ctx.fillText('حمّل تطبيق رفيق مجاناً · rafeeq-eg.vercel.app',540,958)
+                const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=`rafeeq-social-${today()}.png`;a.click()
+                setMsg('تم توليد وتحميل بطاقة السوشيال ميديا (1080×1080 PNG) بنجاح ✓')
+              }} className={btn+' bg-nile text-white dark:bg-brand'}>تحميل بطاقة البوست (PNG 1080×1080) ⬇️</button>
             </div>
           </div>}
 

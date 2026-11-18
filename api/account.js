@@ -5,7 +5,7 @@ export const config = { maxDuration: 60 }
 
 // Collections keyed by uid that are deleted outright.
 export const UID_DOCS = ['communityProfiles', 'users', 'fcmTokens', 'presence', 'subscriptions', 'communityModeration']
-export const RATE_LIMIT_PREFIXES = ['promo_', 'family_', 'transit_', 'comm_', 'post_']
+export const RATE_LIMIT_PREFIXES = ['promo_', 'family_', 'transit_', 'comm_', 'post_', 'ai_']
 const DELETED_NAME = 'عضو محذوف'
 
 // Plans what happens to one shared family when a member deletes their account.

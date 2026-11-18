@@ -14,6 +14,7 @@ export default function AdminRadar() {
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
   const [queue, setQueue] = useState([])
   const [staged, setStaged] = useState([])
+  const [snapshots, setSnapshots] = useState([])
   const [extractUrl, setExtractUrl] = useState('')
   const [extractRaw, setExtractRaw] = useState('')
   const [extractBusy, setExtractBusy] = useState(false)
@@ -40,6 +41,10 @@ export default function AdminRadar() {
       const q = await getDocs(query(collection(db, 'radarQueue'), orderBy('createdAt', 'desc'), limit(80)))
       setQueue(q.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
+    try {
+      const v = await getDocs(query(collection(db, 'serviceVersions'), orderBy('archivedAt', 'desc'), limit(20)))
+      setSnapshots(v.docs.map(d => ({ id: d.id, ...d.data() })))
+    } catch {}
   }
 
   useEffect(() => { loadAll() }, [])
@@ -63,6 +68,7 @@ export default function AdminRadar() {
         sourceUrl: item.link || item.sourceUrl || '',
         sourceName: item.source || 'مصدر ويب',
         isVerifiedSource: !!item.isVerifiedSource,
+        workflowStage: item.isVerifiedSource ? 'needs_verification' : 'detected',
         status: 'pending',
         createdAt: serverTimestamp()
       })
@@ -82,10 +88,10 @@ export default function AdminRadar() {
       setRss({ loading: false, items, checkedAt: j.checkedAt || '' })
       const added = await stageItemsToQueue(items, section)
       if (added) {
-        setMsg(`تم استخراج ${items.length} سجل وإضافة ${added} عنصر لطابور المراجعة (لن تظهر في التطبيق قبل موافقتك).`)
+        setMsg(`تم استخراج ${items.length} سجل وإضافة ${added} عنصر لطابور المراجعة (Detected → Needs Verification).`)
         loadAll()
       } else {
-        setMsg(`تم فحص ${items.length} نتيجة — كلها موجودة مسبقاً في طابور المراجعة.`)
+        setMsg(`تم فحص ${items.length} نتيجة — كلها موجودة مسبقاً في طابور المراجعة (منع التكرار تلقائياً).`)
       }
     } catch {
       setRss(r => ({ ...r, loading: false }))
@@ -121,12 +127,14 @@ export default function AdminRadar() {
 
   const approveQueueItem = async (item) => {
     try {
+      const reviewer = auth.currentUser?.email || 'admin'
       if (item.mode === 'schools') {
         await addDoc(collection(db, 'schools'), {
           name: item.title,
           area: item.area || 'القاهرة الكبرى',
           type: item.type || 'لغات / حكومي',
           sourceUrl: item.sourceUrl || '',
+          reviewedBy: reviewer,
           verifiedAt: new Date().toISOString().slice(0, 10),
           createdAt: serverTimestamp()
         })
@@ -138,6 +146,7 @@ export default function AdminRadar() {
           route: item.route || item.summary || item.title,
           fare: item.fare || 'حسب التعريفة',
           sourceUrl: item.sourceUrl || '',
+          reviewedBy: reviewer,
           verifiedAt: new Date().toISOString().slice(0, 10),
           createdAt: serverTimestamp()
         })
@@ -151,6 +160,7 @@ export default function AdminRadar() {
           price: item.fare || 'حسب الدرجة',
           stops: Array.isArray(item.stops) && item.stops.length ? item.stops : [item.summary || item.title],
           sourceUrl: item.sourceUrl || 'https://obs.enr.gov.eg',
+          reviewedBy: reviewer,
           createdAt: serverTimestamp()
         })
       } else if (item.mode === 'family') {
@@ -159,6 +169,7 @@ export default function AdminRadar() {
           description: item.summary || item.description || item.title,
           ageGroup: item.ageGroup || 'الكل',
           sourceUrl: item.sourceUrl || '',
+          reviewedBy: reviewer,
           createdAt: serverTimestamp()
         })
         await addDoc(collection(db, 'familyGuides'), {
@@ -175,7 +186,7 @@ export default function AdminRadar() {
           body: item.summary || item.description || item.title,
           kind: 'inbox',
           to: 'all',
-          from: auth.currentUser?.email || 'radar',
+          from: reviewer,
           ts: serverTimestamp()
         })
       } else {
@@ -187,12 +198,18 @@ export default function AdminRadar() {
           fees: [{ label: 'الرسوم', price: item.fare || 'تحدد حسب المصلحة' }],
           link: item.sourceUrl || 'https://digital.gov.eg',
           source: item.sourceName || 'رادار رفيق',
+          reviewedBy: reviewer,
           verifiedAt: new Date().toISOString().slice(0, 10)
         })
       }
-      await updateDoc(doc(db, 'radarQueue', item.id), { status: 'published', publishedAt: serverTimestamp() })
-      await audit('radar_queue_publish', `${item.mode}: ${item.title}`)
-      setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة بدون الحاجة لتحديث الكود!')
+      await updateDoc(doc(db, 'radarQueue', item.id), {
+        status: 'published',
+        workflowStage: 'published',
+        reviewedBy: reviewer,
+        publishedAt: serverTimestamp()
+      })
+      await audit('radar_queue_publish', `${item.mode}: ${item.title} (by ${reviewer})`)
+      setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة مع توثيق هوية المراجع!')
       loadAll()
     } catch (e) {
       setMsg('تعذر النشر: ' + e.message)
@@ -208,11 +225,16 @@ export default function AdminRadar() {
     e.preventDefault()
     if (!form.newInfo.trim()) return
     const svc = BUILTIN.find(x => x.id === form.serviceId)
-    const rec = buildRadarChangeRecord({ ...form, serviceName: svc?.name || form.serviceId })
+    const rec = buildRadarChangeRecord({
+      ...form,
+      serviceName: svc?.name || form.serviceId,
+      previousInfo: form.previousInfo || (svc?.fees?.[0]?.price ? `الرسوم الحالية: ${svc.fees[0].price}` : ''),
+      reviewerEmail: auth.currentUser?.email || ''
+    })
     await addDoc(collection(db, 'radarChanges'), rec)
     await audit('radar_stage', `${rec.serviceName}: ${rec.category}`)
     setForm(f => ({ ...f, previousInfo: '', newInfo: '', userExplanation: '' }))
-    setMsg('تم حفظ التغيير في قائمة المراجعة (لن يُنشر للمستخدمين قبل الاعتماد).')
+    setMsg('تم حفظ التغيير في مرحلة (Detected → Needs Verification) ولن يُنشر للمستخدمين قبل الاعتماد.')
     loadAll()
   }
 
@@ -221,24 +243,60 @@ export default function AdminRadar() {
     const history = [...(item.approvalHistory || []), { status, by, at: new Date().toISOString() }]
     await updateDoc(doc(db, 'radarChanges', item.id), {
       reviewStatus: status,
+      workflowStage: status,
+      reviewerEmail: by,
       lastVerified: new Date().toISOString().slice(0, 10),
       approvalHistory: history
     })
-    if (status === 'approved' && item.serviceId) {
+    if ((status === 'approved' || status === 'published') && item.serviceId) {
       const svc = BUILTIN.find(x => x.id === item.serviceId)
       if (svc) {
-        await addDoc(collection(db, 'serviceVersions'), { serviceId: svc.id, snapshot: svc, archivedAt: serverTimestamp(), by })
+        await addDoc(collection(db, 'serviceVersions'), {
+          serviceId: svc.id,
+          serviceName: svc.name,
+          radarChangeId: item.id,
+          previousInfo: item.previousInfo || '',
+          newInfo: item.newInfo || '',
+          snapshot: svc,
+          archivedAt: serverTimestamp(),
+          by
+        })
         await setDoc(doc(db, 'services', svc.id), {
           ...svc,
           verifiedAt: new Date().toISOString().slice(0, 10),
           source: item.sourceAuthority || svc.source,
           link: item.officialSourceUrl || svc.link,
-          lastChangeNote: item.userExplanation || item.newInfo
+          lastChangeNote: item.userExplanation || item.newInfo,
+          reviewedBy: by
         }, { merge: true })
       }
     }
-    await audit('radar_decide', `${item.id} -> ${status}`)
+    await audit('radar_decide', `${item.id} -> ${status} (by ${by})`)
+    setMsg(`تم تحديث حالة السجل إلى (${RADAR_REVIEW_STATUSES[status]?.label || status}).`)
     loadAll()
+  }
+
+  const rollbackSnapshot = async snap => {
+    if (!snap?.serviceId || !snap?.snapshot) return
+    try {
+      const by = auth.currentUser?.email || ''
+      await setDoc(doc(db, 'services', snap.serviceId), {
+        ...snap.snapshot,
+        rolledBackAt: new Date().toISOString().slice(0, 10),
+        rolledBackBy: by
+      }, { merge: true })
+      if (snap.radarChangeId) {
+        await updateDoc(doc(db, 'radarChanges', snap.radarChangeId), {
+          reviewStatus: 'rolled_back',
+          workflowStage: 'rolled_back'
+        }).catch(() => {})
+      }
+      await audit('radar_rollback', `${snap.serviceId} restored by ${by}`)
+      setMsg(`تم التراجع واستعادة النسخة السابقة من «${snap.serviceName || snap.serviceId}» بنجاح!`)
+      loadAll()
+    } catch (e) {
+      setMsg('فشل استعادة النسخة السابقة: ' + e.message)
+    }
   }
 
   const visibleQueue = queue.filter(q => q.mode === section && q.status !== 'published')
@@ -254,6 +312,20 @@ export default function AdminRadar() {
 
   return (
     <div className="space-y-4">
+      {/* Workflow Pipeline Banner */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs dark:bg-night">
+        <span className="font-extrabold text-nile dark:text-mint">مسار حوكمة البيانات الصارم:</span>
+        <div className="flex flex-wrap items-center gap-1.5 font-bold">
+          <span className="rounded-lg bg-amber-100 px-2.5 py-1 text-amber-900">1. Detected (مرصود)</span>
+          <span>←</span>
+          <span className="rounded-lg bg-orange-100 px-2.5 py-1 text-orange-900">2. Needs Verification (مراجعة)</span>
+          <span>←</span>
+          <span className="rounded-lg bg-teal-100 px-2.5 py-1 text-teal-900">3. Approved (معتمد)</span>
+          <span>←</span>
+          <span className="rounded-lg bg-brand px-2.5 py-1 text-white">4. Published (منشور + نسخة Rollback)</span>
+        </div>
+      </div>
+
       <div className="flex flex-wrap gap-1.5">
         {[
           ['gov', '🏛️ مصالح حكومية'],
@@ -310,15 +382,16 @@ export default function AdminRadar() {
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{item.description || item.mode}</span>
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">{item.workflowStage || 'detected'}</span>
                   <p className="font-bold text-sm">{item.title}</p>
                 </div>
                 {item.summary && <p className="text-slate-600 dark:text-slate-300 leading-5">{item.summary}</p>}
                 {(item.route || item.fare) && <p className="text-[11px] font-bold text-nile dark:text-mint">{item.route ? `المسار: ${item.route}` : ''} {item.fare ? `· السعر: ${item.fare}` : ''}</p>}
-                <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر موثق' : 'مراجعة يدوية'}</p>
+                <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
               </div>
               <div className="flex flex-wrap gap-1.5 shrink-0">
                 <button onClick={() => approveQueueItem(item)} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
-                {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">تعبئة في المسودة</button>}
+                {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
                 <button onClick={() => removeQueueItem(item.id)} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>
             </div>
@@ -330,7 +403,7 @@ export default function AdminRadar() {
       {section === 'gov' && (
         <>
           <form onSubmit={stageChange} className={card + ' space-y-2'}>
-            <h3 className="text-sm font-bold">تسجيل تحديث يدوي على مصلحة قائمة</h3>
+            <h3 className="text-sm font-bold">تسجيل ومقارنة تحديث على مصلحة قائمة (Before / After Comparison)</h3>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select className={inp} value={form.serviceId} onChange={e => setForm({ ...form, serviceId: e.target.value })}>
                 {BUILTIN.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -340,8 +413,8 @@ export default function AdminRadar() {
               </select>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <textarea className={inp} rows={2} placeholder="المعلومة السابقة" value={form.previousInfo} onChange={e => setForm({ ...form, previousInfo: e.target.value })} />
-              <textarea className={inp} rows={2} placeholder="المعلومة الجديدة المرصودة" value={form.newInfo} onChange={e => setForm({ ...form, newInfo: e.target.value })} />
+              <textarea className={inp} rows={2} placeholder="المعلومة السابقة (Before)" value={form.previousInfo} onChange={e => setForm({ ...form, previousInfo: e.target.value })} />
+              <textarea className={inp} rows={2} placeholder="المعلومة الجديدة المرصودة (After)" value={form.newInfo} onChange={e => setForm({ ...form, newInfo: e.target.value })} />
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               <input className={inp} dir="ltr" placeholder="رابط المصدر الرسمي" value={form.officialSourceUrl} onChange={e => setForm({ ...form, officialSourceUrl: e.target.value })} />
@@ -356,21 +429,57 @@ export default function AdminRadar() {
           </form>
 
           <div className={card + ' space-y-2'}>
-            <h3 className="text-sm font-bold">قائمة التغييرات المسجلة ({staged.length})</h3>
+            <h3 className="text-sm font-bold">قائمة التغييرات المسجلة ومقارنة قبل/بعد ({staged.length})</h3>
             {staged.map(item => (
-              <div key={item.id} className="space-y-1.5 rounded-xl border border-slate-200 dark:border-night-line p-3 text-xs">
-                <div className="flex items-center justify-between">
+              <div key={item.id} className="space-y-2 rounded-xl border border-slate-200 dark:border-night-line p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold">{item.serviceName} · {RADAR_CATEGORIES.find(c => c.id === item.category)?.label}</span>
-                  <span className="font-bold">{RADAR_REVIEW_STATUSES[item.reviewStatus]?.label || item.reviewStatus}</span>
+                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[11px] font-bold text-brand dark:bg-brand/20 dark:text-mint">
+                    {RADAR_REVIEW_STATUSES[item.reviewStatus]?.label || item.reviewStatus}
+                  </span>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300">السابق: {item.previousInfo || '—'} | الجديد: <strong>{item.newInfo}</strong></p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div className="rounded-lg bg-rose-50/70 p-2 dark:bg-rose-950/20">
+                    <span className="block text-[10px] font-bold text-rose-700 dark:text-rose-300">السابق (Before):</span>
+                    <p className="text-slate-600 dark:text-slate-300">{item.previousInfo || '—'}</p>
+                  </div>
+                  <div className="rounded-lg bg-emerald/10 p-2 dark:bg-emerald/15">
+                    <span className="block text-[10px] font-bold text-brand dark:text-mint">الجديد (After):</span>
+                    <p className="font-bold text-nile dark:text-white">{item.newInfo}</p>
+                  </div>
+                </div>
+                {item.reviewerEmail && (
+                  <p className="text-[10px] text-slate-400">آخر مراجع: {item.reviewerEmail} · {item.lastVerified || ''}</p>
+                )}
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  <button onClick={() => decide(item, 'approved')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر</button>
-                  <button onClick={() => decide(item, 'needs_verification')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق</button>
+                  <button onClick={() => decide(item, 'needs_verification')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق (Needs Verification)</button>
+                  <button onClick={() => decide(item, 'approved')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر (Approve & Publish)</button>
                   <button onClick={() => decide(item, 'rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Historical Snapshots & 1-Click Rollback */}
+          <div className={card + ' space-y-2'}>
+            <h3 className="text-sm font-bold">⏪ النسخ التاريخية والتراجع الفوري (Historical Snapshots & Rollback — {snapshots.length})</h3>
+            <p className="text-xs text-slate-500">يتم حفظ لقطة تلقائية قبل نشر أي تعديل على الخدمات الحكومية لتتمكن من استعادتها بضغطة زر.</p>
+            {snapshots.map(s => (
+              <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
+                <div>
+                  <p className="font-bold text-nile dark:text-white">{s.serviceName || s.serviceId}</p>
+                  <p className="text-[10px] text-slate-500">بواسطة: {s.by || 'admin'} · التعديل: {s.newInfo || 'نسخة مؤرشفة'}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => rollbackSnapshot(s)}
+                  className="rounded-lg border border-brand px-3 py-1 font-bold text-brand hover:bg-brand hover:text-white transition"
+                >
+                  استعادة هذه النسخة (Rollback)
+                </button>
+              </div>
+            ))}
+            {!snapshots.length && <p className="text-xs text-slate-400">لا توجد نسخ مؤرشفة بعد — ستظهر تلقائياً فور اعتماد أي تعديل.</p>}
           </div>
         </>
       )}

@@ -268,6 +268,9 @@ service cloud.firestore {
     match /radarQueue/{qid} {
       allow read, write: if can('services');
     }
+    match /automationRuns/{id} {
+      allow read, write: if can('services') || can('settings');
+    }
     match /familyTips/{tid} {
       allow read: if true;
       allow write: if can('services');
