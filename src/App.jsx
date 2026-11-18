@@ -34,12 +34,12 @@ import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
 import {playNotificationChime,playReplySound} from './utils/soundFx'
-import {ensurePermission,isNative} from './utils/reminders'
+import {ensurePermission,isNative,syncGroup} from './utils/reminders'
 import {getCurrentCoords} from './utils/location'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
-import {ADHAN_STYLES,APP_TONES,MUEZZINS,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {ADHAN_STYLES,APP_TONES,MUEZZINS,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {getNextPrayer,getFastingReminder,getPrayerIntervalProgress} from './utils/worshipHelpers'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import {FAMILY_VACCINES} from './data/family'
@@ -492,7 +492,10 @@ function Emergency({lang='ar',extra=[]}){
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{}}){
   const [themeMsg,setThemeMsg]=useState('')
   const [pushSt,setPushSt]=useState('')
-  const [perm,setPerm]=useState(()=>'Notification' in window?Notification.permission:'unsupported')
+  const [perm,setPerm]=useState('unknown')
+  const [notifBusy,setNotifBusy]=useState(false)
+  const [testBusy,setTestBusy]=useState(false)
+  useEffect(()=>{let active=true;getNotificationPermissionState().then(v=>{if(active)setPerm(v)});return()=>{active=false}},[showPush])
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const {isPro:profIsPro}=useSubscription()
@@ -512,7 +515,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [openAppearance,setOpenAppearance]=useState(false)
   const [updMsg,setUpdMsg]=useState('')
   const [delOpen,setDelOpen]=useState(false)
-  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next)}
+  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{})}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
@@ -636,7 +639,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <button type="button" onClick={async()=>{const r=await requestAllNotificationPermissions();setTestMsg(r.msg);if(r.ok)setPerm('granted')}} className="rounded-xl bg-nile px-3.5 py-2 text-xs font-bold text-white dark:bg-brand">🔔 تفعيل وسماح بالإشعارات على الموبايل</button>
-        <button type="button" onClick={async()=>{const r=await scheduleTestNotification();setTestMsg(r.msg)}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold">جرّب تنبيه الصلاة بعد 5 ثواني</button>
+        <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="rf-grad-btn rounded-xl px-3.5 py-2 text-xs font-bold disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
         {testMsg&&<span className="block w-full rounded-xl bg-mint-wash/60 px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night-2 dark:text-mint">{testMsg}</span>}
       </div>
       <div className="space-y-2 pt-1 text-xs">
@@ -676,16 +679,19 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     {showPush&&<div className="mt-5 rounded-2xl border border-line bg-paper p-3.5 dark:border-night-line dark:bg-night">
       <h2 className="mb-1 text-sm font-extrabold text-nile dark:text-white">🔔 حالة وصلاحية الإشعارات على جهازك</h2>
       <p className="mb-2.5 text-xs text-slate-500 dark:text-slate-400">
-        الحالة الحالية: {perm==='granted'?'مفعّلة وجاهزة ✓':perm==='denied'?'مقفولة من إعدادات الموبايل/المتصفح':'تحتاج الضغط على زر التفعيل للسماح بالإشعارات'}
+        الحالة الحالية: {perm==='granted'?'مفعّلة وجاهزة ✓':perm==='denied'?'مقفولة من إعدادات الموبايل/المتصفح':perm==='unsupported'?'غير مدعومة على الجهاز أو المتصفح':'تحتاج الضغط على زر التفعيل للسماح بالإشعارات'}
       </p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={async()=>{
-          const r=await requestAllNotificationPermissions()
-          if(r.ok)setPerm('granted')
-          if(!isNative()){const w=await enablePush(VAPID_KEY).catch(()=>null);if(w?.msg)setPushSt(w.msg);else setPushSt(r.msg)}
-          else setPushSt(r.msg)
-        }} className="inline-flex items-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-xs font-extrabold text-white shadow-sm">
-          <Bell size={15}/>{perm==='granted'?'تحديث وفحص صلاحية الإشعارات':'سماح وتفعيل الإشعارات الآن'}
+        <button type="button" disabled={notifBusy} onClick={async()=>{
+          setNotifBusy(true);setPushSt('جاري فحص صلاحيات الإشعارات...')
+          try{
+            const r=isNative()?await requestAllNotificationPermissions():await enablePush(VAPID_KEY)
+            setPushSt(r.msg||'تعذر تحديد حالة الإشعارات.')
+            const state=await getNotificationPermissionState();setPerm(state)
+          }catch(e){setPushSt('حصلت مشكلة أثناء تفعيل الإشعارات: '+(e?.message||'حاول مرة أخرى.'))}
+          finally{setNotifBusy(false)}
+        }} className="inline-flex items-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-xs font-extrabold text-white shadow-sm disabled:opacity-60">
+          <Bell size={15}/>{notifBusy?'جاري التفعيل...':perm==='granted'?'تحديث وفحص صلاحية الإشعارات':'سماح وتفعيل الإشعارات الآن'}
         </button>
       </div>
       {pushSt&&<p className="mt-2 text-xs font-bold text-brand dark:text-mint">{pushSt}</p>}
@@ -1025,6 +1031,8 @@ function SuperApp({theme,setTheme}){
   const [rateOpen,setRateOpen]=useState(false)
   const [pushBanner,setPushBanner]=useState(null)
   const [pushPrompt,setPushPrompt]=useState(false)
+  const [pushBusy,setPushBusy]=useState(false)
+  const [pushStatus,setPushStatus]=useState('')
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
   const [visited,setVisited]=useState(()=>{const v=ls.getJson('rafeeq_visited_tabs',[]);return Array.isArray(v)?v:[]})
   const myTickets=useMyTickets(),inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
@@ -1054,6 +1062,7 @@ function SuperApp({theme,setTheme}){
 
   useEffect(()=>{log(tab)},[tab])
   useEffect(()=>{if(isNative()){autoScheduleStartupReminders().catch(()=>{});checkForAppUpdate().then(u=>u&&setAppUpdate(u))}},[])
+  useEffect(()=>{if(!ok||isNative()||!('Notification' in window)||Notification.permission!=='granted')return;enablePush(VAPID_KEY).catch(()=>{})},[ok])
   useEffect(()=>{
     const ping=async()=>{try{const u=await ensureAuth();await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
     ping();const iv=setInterval(ping,60000)
@@ -1122,17 +1131,31 @@ function SuperApp({theme,setTheme}){
   const handleDisclaimerAgree=()=>{
     ls.set('disclaimer','1');setOk(true)
     if(ls.get('tour_done')!=='1')setTour(true)
-    if(isNative()){ensurePermission().catch(()=>{})}
-    else if('Notification' in window){
-      if(Notification.permission==='default')setPushPrompt(true)
-      else if(Notification.permission==='denied'&&ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true)
-    }
+    getNotificationPermissionState().then(state=>{
+      if(state==='granted')return
+      if(state==='denied'){
+        if(ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true)
+        return
+      }
+      if(state==='default'||state==='prompt'||String(state).startsWith('prompt-')||state==='unknown')setPushPrompt(true)
+    }).catch(()=>setPushPrompt(true))
   }
 
   const askSystemPush=async()=>{
-    setPushPrompt(false)
-    const r=await enablePush(VAPID_KEY)
-    if(r.state==='denied')setPushDeniedHelp(true)
+    if(pushBusy)return
+    setPushBusy(true);setPushStatus('جاري طلب صلاحية الإشعارات...')
+    try{
+      let r
+      if(isNative()){
+        r=await requestAllNotificationPermissions()
+        if(r.ok){const detail=await ensurePermission();if(!detail.ok)r={...detail,ok:false};else r={...r,msg:'تم تفعيل إشعارات رفيق بنجاح. '+detail.msg}}
+      }else r=await enablePush(VAPID_KEY)
+      setPushStatus(r.msg||'')
+      const state=await getNotificationPermissionState()
+      if(r.ok&&state==='granted'){setPushPrompt(false);if(isNative())autoScheduleStartupReminders().catch(()=>{})}
+      else if(state==='denied')setPushDeniedHelp(true)
+    }catch(e){setPushStatus('تعذر تفعيل الإشعارات: '+(e?.message||'حاول مرة أخرى.'))}
+    finally{setPushBusy(false)}
   }
 
   const lbl=(k,fb)=>(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
@@ -1233,9 +1256,10 @@ function SuperApp({theme,setTheme}){
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>تفعيل إشعارات رفيق</h3>
       <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.</p>
       <div className="flex gap-2">
-        <button onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">سماح بالإشعارات</button>
-        <button onClick={()=>{setPushPrompt(false);setPushDeniedHelp(true)}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700">مش دلوقتي</button>
+        <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60">{pushBusy?'جاري التفعيل...':'سماح بالإشعارات'}</button>
+        <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_dismissed','1')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
       </div>
+      {pushStatus&&<p role="status" className="mt-2 text-xs font-semibold leading-5 text-brand dark:text-mint">{pushStatus}</p>}
     </div>}
 
     {pushDeniedHelp&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
@@ -1243,7 +1267,7 @@ function SuperApp({theme,setTheme}){
         <p className="font-bold">الإشعارات مش مفعّلة على موبايلك</p>
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
       </div>
-      <p className="mt-1">عشان توصلك تذكيرات الأدوية ومواعيد المستندات: افتح إعدادات المتصفح أو التطبيق على الموبايل &gt; الإشعارات (Notifications) &gt; واختار Allow. وتقدر تفعلها في أي وقت من تبويب "حسابي".</p>
+      <p className="mt-1">عشان توصلك تذكيرات الأدوية ومواعيد المستندات: افتح إعدادات الجهاز &gt; التطبيقات &gt; رفيق (أو إعدادات الموقع في المتصفح) &gt; الإشعارات، واسمح بها يدوياً. وتقدر ترجع تفعّلها في أي وقت من تبويب "حسابي".</p>
     </div>}
 
     {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}

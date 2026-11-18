@@ -11,12 +11,14 @@ export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};retu
 export const log=async p=>{try{const u=await ensureAuth();await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
 export const enablePush=async vapidKey=>{
   if(!('Notification' in window))return{ok:false,state:'unsupported',msg:'المتصفح مش بيدعم الإشعارات'}
+  if(window.isSecureContext===false)return{ok:false,state:'insecure',msg:'لازم تفتح رفيق من رابط HTTPS آمن علشان المتصفح يسمح بالإشعارات.'}
+  if(!('serviceWorker' in navigator))return{ok:false,state:'unsupported',msg:'خدمة الإشعارات بالخلفية غير مدعومة في المتصفح ده.'}
   if(Notification.permission==='denied')return{ok:false,state:'denied',msg:'الإشعارات مقفولة من إعدادات الموبايل أو المتصفح. افتح إعدادات الموقع واسمح بالإشعارات.'}
-  const perm=await Notification.requestPermission()
+  const perm=Notification.permission==='granted'?'granted':await Notification.requestPermission()
   if(perm!=='granted')return{ok:false,state:perm,msg:'لو معملتش Allow مش هتوصلك تذكيرات الأدوية أو تجديد الورق.'}
-  if(!vapidKey)return{ok:true,state:'local',msg:'تم تفعيل التذكيرات المحلية (مفتاح السيرفر لسه مش مضاف)'}
+  if(!vapidKey)return{ok:true,state:'permission-only',msg:'تم السماح بإشعارات المتصفح، لكن لم يتم إعداد مفتاح Push Server؛ التذكيرات المحلية تعمل فقط أثناء فتح التطبيق.'}
   try{
-    if(!(await isSupported()))return{ok:true,state:'local',msg:'تم تفعيل التذكيرات المحلية'}
+    if(!(await isSupported()))return{ok:true,state:'unsupported-push',msg:'تم السماح بإشعارات المتصفح، لكن الإشعارات الفورية بالخلفية غير مدعومة على هذا المتصفح. التذكيرات المحلية تعمل أثناء فتح التطبيق فقط.'}
     const reg=await navigator.serviceWorker.register('/firebase-messaging-sw.js')
     const token=await getToken(getMessaging(app),{vapidKey,serviceWorkerRegistration:reg})
     if(token){
@@ -38,4 +40,4 @@ export const onForegroundPush=async cb=>{
 export const syncUser=async()=>{try{const u=await ensureAuth();const ua=navigator.userAgent;const platform=/android/i.test(ua)?'android':/iphone|ipad/i.test(ua)?'ios':'desktop'
 let first=localStorage.getItem('rfq_first');if(!first){first=new Date().toISOString();localStorage.setItem('rfq_first',first)}
 let lastIp='';try{const r=await fetch(apiUrl('/api/ip'));if(r.ok)lastIp=(await r.json()).ip||''}catch{}
-await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',device:ua.slice(0,120),platform,appVersion:APP_VERSION,appBuild:APP_BUILD,lastIp,firstSeen:first,lastSeen:serverTimestamp(),push:('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}
+await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',device:ua.slice(0,120),platform,appVersion:APP_VERSION,appBuild:APP_BUILD,lastIp,firstSeen:first,lastSeen:serverTimestamp(),push:!window.Capacitor?.isNativePlatform?.()&&('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}

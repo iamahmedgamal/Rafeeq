@@ -10,7 +10,7 @@ test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
 
 test('service worker cache is bumped for V2 and purges 1.7 cache', () => {
   const sw = readFileSync('public/sw.js', 'utf8')
-  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v2_000-app'"))
+  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v2_001-app'"))
   assert.ok(sw.includes("'rafeeq-v1_700-app'"))
 })
 
@@ -44,4 +44,37 @@ test('static SEO pages and sitemap exist', () => {
 test('Gemini caller discovers models and reports real errors', () => {
   const api = readFileSync('api/ai.js', 'utf8')
   assert.ok(api.includes('discoverGeminiModels') && api.includes('errs.join'))
+})
+
+test('notification onboarding covers native and web; profile web activation registers FCM', () => {
+  const app = readFileSync('src/App.jsx', 'utf8')
+  const prefs = readFileSync('src/utils/notificationPrefs.js', 'utf8')
+  const firebase = readFileSync('src/firebase.js', 'utf8')
+  assert.ok(app.includes('getNotificationPermissionState().then(state=>'))
+  assert.ok(app.includes("if(isNative()){\n        r=await requestAllNotificationPermissions()"))
+  assert.ok(app.includes("await enablePush(VAPID_KEY)"))
+  assert.ok(app.includes('disabled={pushBusy}') && app.includes('disabled={testBusy}'))
+  assert.ok(prefs.includes('export async function getNotificationPermissionState()'))
+  assert.ok(prefs.includes('await ln.cancel({notifications:[{id:9999}]})'))
+  assert.ok(firebase.includes('getToken(getMessaging(app)'))
+  assert.ok(firebase.includes("window.isSecureContext===false"))
+})
+
+test('notification schedulers do not request OS permission as a background side effect', () => {
+  const prefs = readFileSync('src/utils/notificationPrefs.js', 'utf8')
+  const reminders = readFileSync('src/utils/reminders.js', 'utf8')
+  const worship = prefs.slice(prefs.indexOf('export async function scheduleWorshipNotifications'), prefs.indexOf('export async function stopWorshipNotifications'))
+  const custom = prefs.slice(prefs.indexOf('export async function scheduleCustomFamilyNotification'), prefs.indexOf('export async function autoScheduleStartupReminders'))
+  const group = reminders.slice(reminders.indexOf('export async function syncGroup'), reminders.indexOf('export function takeMissed'))
+  assert.ok(worship.includes('ln.checkPermissions()') && !worship.includes('ln.requestPermissions()'))
+  assert.ok(custom.includes('ln.checkPermissions()') && !custom.includes('ln.requestPermissions()'))
+  assert.ok(group.includes('p.checkPermissions()') && !group.includes('p.requestPermissions()'))
+  assert.ok(group.includes("group === 'fam' ? prefs.family !== false"))
+})
+
+test('Admin broadcast invokes the all-devices push endpoint only once', () => {
+  const admin = readFileSync('src/AdminAudience.jsx', 'utf8')
+  assert.ok(admin.includes("const batches=mode==='all'?[null]:Array.from"))
+  assert.ok(admin.includes("all:mode==='all',uids:batch||[]"))
+  assert.ok(!admin.includes("const list=mode==='all'?Object.values(tokens)"))
 })

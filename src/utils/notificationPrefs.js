@@ -184,6 +184,16 @@ export async function previewRafeeqChime(toneId='tone1'){
   }
 }
 
+export async function getNotificationPermissionState(){
+  if(typeof window==='undefined')return 'unsupported'
+  if(window.Capacitor?.isNativePlatform?.()){
+    const ln=await getLN()
+    if(!ln)return 'unsupported'
+    try{return (await ln.checkPermissions())?.display||'unknown'}catch{return 'unknown'}
+  }
+  return 'Notification' in window?Notification.permission:'unsupported'
+}
+
 export async function requestAllNotificationPermissions(){
   const ln=await getLN()
   const isNat=!!(window.Capacitor?.isNativePlatform?.())
@@ -203,6 +213,7 @@ export async function requestAllNotificationPermissions(){
     }
   }
   if(typeof window!=='undefined'&&'Notification' in window){
+    if(window.isSecureContext===false)return {ok:false,state:'insecure',msg:'لازم تفتح رفيق من رابط HTTPS آمن علشان المتصفح يسمح بالإشعارات.'}
     let p=Notification.permission
     if(p==='default')p=await Notification.requestPermission()
     return p==='granted'
@@ -246,13 +257,14 @@ export async function scheduleTestNotification(){
   const isNative=!!(window.Capacitor?.isNativePlatform?.())
   if(isNative&&ln){
     try{
-      const perm=await ln.requestPermissions()
-      if(perm?.display!=='granted')return {ok:false,msg:'الإذن مقفول — فعّل الإشعارات من إعدادات الموبايل.'}
+      const access=await requestAllNotificationPermissions()
+      if(!access.ok)return {ok:false,msg:access.msg||'الإذن مقفول — فعّل الإشعارات من إعدادات الموبايل.'}
       await ensureAdhanChannel(ln)
       const prefs=getNotifPrefs()
       const ch=adhanChannelFor(prefs.muezzin,prefs.adhanStyle,'Fajr')
       let canExact=true
       try{const ex=await ln.checkExactNotificationSetting?.();if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted')canExact=false}catch{}
+      await ln.cancel({notifications:[{id:9999}]}).catch(()=>{})
       const notifObj={
         id:9999,
         channelId:prefs.adhanStyle==='silent'?undefined:ch.id,
@@ -266,6 +278,7 @@ export async function scheduleTestNotification(){
     }catch(e){return {ok:false,msg:'تعذر جدولة الاختبار: '+(e?.message||'')}}
   }
   if(!('Notification' in window))return {ok:false,msg:'المتصفح لا يدعم الإشعارات.'}
+  if(window.isSecureContext===false)return {ok:false,msg:'لازم تفتح رفيق من رابط HTTPS آمن علشان المتصفح يسمح بالإشعارات.'}
   let p=Notification.permission
   if(p==='default')p=await Notification.requestPermission()
   if(p!=='granted')return {ok:false,msg:'الإذن مقفول من إعدادات المتصفح.'}
@@ -279,7 +292,7 @@ export async function scheduleWorshipNotifications(timings){
   const ln=await getLN()
   if(!ln||!timings)return false
   try{
-    const perm=await ln.requestPermissions()
+    const perm=await ln.checkPermissions()
     if(perm?.display!=='granted')return false
     await ensureAdhanChannel(ln)
     const prefs=getNotifPrefs()
@@ -331,7 +344,7 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
   const ln=await getLN()
   if(!ln||!atDate)return false
   try{
-    const perm=await ln.requestPermissions()
+    const perm=await ln.checkPermissions()
     if(perm?.display!=='granted')return false
     await ensureAdhanChannel(ln)
     const prefs=getNotifPrefs()
@@ -351,6 +364,7 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
 
 export async function autoScheduleStartupReminders() {
   try {
+    if(await getNotificationPermissionState()!=='granted')return false
     const raw = localStorage.getItem('rafeeq_prayer_times')
     if (!raw) return false
     const parsed = JSON.parse(raw)

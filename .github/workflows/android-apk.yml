@@ -33,8 +33,8 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick ffmpeg
           IMG_CMD=$(command -v convert || command -v magick)
           npx cap add android
-          sed -i 's/versionCode 1/versionCode 200/g' android/app/build.gradle
-          sed -i 's/versionName "1.0"/versionName "2.0.0"/g' android/app/build.gradle
+          sed -i 's/versionCode 1/versionCode 201/g' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "2.0.1"/g' android/app/build.gradle
           echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"

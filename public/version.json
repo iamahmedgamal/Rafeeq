@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "build": 200,
+  "version": "2.0.1",
+  "build": 201,
   "bundleUrl": "",
-  "notes": "Rafeeq V2.0.0 Global Release (Build 200): الثورة البصرية الشاملة للموقع التسويقي التفاعلي والداشبورد التنفيذية والتطبيق بنظام Bento Grid، مصحف المدينة المصور مع التلاوة بالضغط المطول، متتبع مصاريف وميزانية البيت بالصوت والرسائل (Say)، مجتمع رفيق 2.0، ومركز الأتمتة والمراقبة الذكية.",
+  "notes": "Rafeeq V2.0.1 (Build 201): Unified notification permission onboarding for Android and Web, fixed browser FCM registration from Profile settings, hardened notification tests and aligned Firebase Messaging service worker SDK.",
   "apkUrl": "https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk"
 }

@@ -36,9 +36,21 @@ export default function AdminAudience(){
       if(mode==='all')d.to='all';else{d.to='group';d.toUids=targets.slice(0,500).map(x=>x.uid)}
       await addDoc(collection(db,'messages'),d)
       let sent=0
-      if(m.push){const list=mode==='all'?Object.values(tokens):targets.map(x=>tokens[x.uid]).filter(Boolean)
-        const auth_='Bearer '+await auth.currentUser.getIdToken()
-        for(let i=0;i<list.length;i+=100){try{const r=await fetch(apiUrl('/api/notify'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:auth_},body:JSON.stringify({all:mode==='all',uids:targets.map(x=>x.uid).filter(Boolean).slice(i,i+100),title:d.title,body:d.body})});sent+=(await r.json()).sent||0}catch{}}}
+      if(m.push){
+        const targetUids=targets.map(x=>x.uid).filter(Boolean)
+        const hasPushTargets=mode==='all'?Object.keys(tokens).length>0:targetUids.some(uid=>!!tokens[uid])
+        if(hasPushTargets){
+          const auth_='Bearer '+await auth.currentUser.getIdToken()
+          const batches=mode==='all'?[null]:Array.from({length:Math.ceil(targetUids.length/100)},(_,i)=>targetUids.slice(i*100,(i+1)*100))
+          for(const batch of batches){
+            try{
+              const r=await fetch(apiUrl('/api/notify'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:auth_},body:JSON.stringify({all:mode==='all',uids:batch||[],title:d.title,body:d.body})})
+              const result=await r.json().catch(()=>({}))
+              sent+=Number(result.sent)||0
+            }catch{}
+          }
+        }
+      }
       audit('إرسال رسالة',(mode==='all'?'للجميع':targets.length+' مستخدم')+' · '+m.kind+' · '+d.title);setSt(`تم الإرسال${m.push?` · Push وصل لـ ${sent} جهاز`:''}`);setM({...m,title:'',body:''});load()
     }catch(e){setSt('فشل: '+e.message)}}
   const o=open?users.find(u=>u.uid===open):null
@@ -72,7 +84,7 @@ export default function AdminAudience(){
       {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
       <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">هيوصل لـ {mode==='all'?'كل المستخدمين':targets.length+' مستخدم'} · Push لـ {pushCount} جهاز</p>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
-        {[['push','Push على الموبايل + التطبيق','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
+        {[['push','Push عبر FCM للمتصفحات المدعومة','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
           const active=(m.kind===kd&&m.push===ps)
           return <button type="button" key={id} onClick={()=>setM({...m,kind:kd,push:ps})} className={'rounded-xl border px-3 py-2 text-xs font-bold '+(active?'border-brand bg-brand text-white':'border-softgray bg-slate-50 dark:border-night-line dark:bg-night')}>{lbl}</button>
         })}

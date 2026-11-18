@@ -63,19 +63,18 @@ export async function ensurePermission() {
 // items: [{key,title,body,at:Date}]. بيستبدل كل تذكيرات المجموعة بالقائمة الجديدة.
 export async function syncGroup(group, items) {
   const now = Date.now()
-  const list = (Array.isArray(items) ? items : []).filter(i => i?.at instanceof Date && Number.isFinite(i.at.getTime()) && i.at.getTime() > now + 2000).sort((a, b) => a.at - b.at).slice(0, 150)
+  const prefs = lsGet('rfq_notif_prefs', {})
+  const groupEnabled = group === 'fam' ? prefs.family !== false : group === 'vault' ? prefs.general !== false : true
+  const list = (groupEnabled && Array.isArray(items) ? items : []).filter(i => i?.at instanceof Date && Number.isFinite(i.at.getTime()) && i.at.getTime() > now + 2000).sort((a, b) => a.at - b.at).slice(0, 150)
   if (isNative()) {
     const p = await ln()
+    const prev = lsGet('rfq_rem_ids', {})
+    try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
     const perm = await p.checkPermissions().catch(() => ({}))
-    if (perm?.display !== 'granted') {
-      const req = await p.requestPermissions().catch(() => ({}))
-      if (req?.display !== 'granted') return 0
-    }
+    if (perm?.display !== 'granted') { prev[group] = []; lsSet('rfq_rem_ids', prev); return 0 }
     await ensureFamilyChannels(p)
     let canExact = true
     try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') canExact = false } catch {}
-    const prev = lsGet('rfq_rem_ids', {})
-    try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
     const notifs = list.map(i => ({
       id: hash(group + ':' + i.key),
       title: i.title,
@@ -113,6 +112,7 @@ export async function testReminder() {
   if (isNative()) {
     const p = await ln()
     await ensureFamilyChannels(p)
+    await p.cancel({ notifications: [{ id: 7 }] }).catch(() => {})
     const notif = { id: 7, channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
     try {
       await p.schedule({ notifications: [notif] })

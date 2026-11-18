@@ -109,3 +109,21 @@
 - Added OLED Pure Black dark mode (`data-oled="true"`), Canva-inspired Pro/Free badges, and Pro frame animations.
 - Expanded `profanityFilter.js`, `services.js`, `schools.js`, `family.js` (`PARENTING_TIPS`), and added `INTERCITY_BUSES` (Go Bus, Blue Bus, SuperJet, East Delta, West Delta, Golden Horse) + remote `intercityData` sync.
 - Added `public/robots.txt` and `public/sitemap.xml`.
+
+## V2.0.1 (Build 201) — 2026-11-18
+
+### Notifications & reliability
+- Added a consistent in-app notification onboarding prompt for Android and supported web browsers after the first-run disclaimer.
+- Android permission requests now happen from the explicit user action; already-denied permissions show actionable settings guidance instead of silently requesting again.
+- Fixed the Profile notification activation path: web now completes Firebase Cloud Messaging token registration instead of only requesting browser permission.
+- Added a shared notification-permission status check so Android status is not inferred from the WebView Notification API. Background schedulers no longer trigger permission prompts unexpectedly; only explicit user actions request access. Startup prayer reminders are restored only after permission is granted.
+- Family and document-vault reminder master switches now cancel their existing scheduled reminders when disabled.
+- Added progress, disabled/loading states, and actionable error feedback to notification activation and test controls.
+- Test notifications now clear their previous scheduled ID before rescheduling, preventing stale/colliding test entries.
+- Added HTTPS/service-worker capability checks for browser push and aligned the Firebase messaging service worker SDK with the app's Firebase version.
+- Added notification-click handling to return users to Rafeeq.
+- Fixed Admin broadcast batching: the previous loop could repeat a full broadcast once per 100-token chunk. Broadcast-all now calls the server endpoint once; targeted notifications remain chunked by UID.
+
+### Validation notes
+- Automated Node tests: 159 existing tests passed, plus 9 release-hotfix checks passed (168 total). The ESLint-spawning check and Vite production build could not run because npm dependency installation timed out in this environment.
+- A real Android device/emulator and deployed Firebase/Vercel environment are still required to verify OS permission dialogs, scheduled delivery, FCM delivery, and lock-screen behavior.
