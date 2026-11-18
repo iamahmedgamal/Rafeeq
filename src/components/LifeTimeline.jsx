@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, CalendarClock, ChevronLeft, CloudSun, DollarSign, FileWarning, Landmark, Pill, ShieldCheck, Sparkles, Syringe, Train } from 'lucide-react'
+import { CalendarClock, FileWarning, Pill, Syringe, ChevronLeft } from 'lucide-react'
 import { FAMILY_VACCINES } from '../data/family'
-import { fetchCairoWeather, fetchExchangeRates } from '../utils/freeApis'
 
 function readJson(key, fb) {
   try {
@@ -13,7 +12,7 @@ function readJson(key, fb) {
 }
 
 async function readVaultSummaries() {
-  if (typeof window === 'undefined' || !('indexedDB' in window)) return []
+  if (!('indexedDB' in window)) return []
   return new Promise(resolve => {
     try {
       const req = indexedDB.open('rafeeq_vault_db', 1)
@@ -32,27 +31,7 @@ async function readVaultSummaries() {
 
 export default function LifeTimeline({ onNavigate }) {
   const [vaultDocs, setVaultDocs] = useState([])
-  const [weather, setWeather] = useState(null)
-  const [fx, setFx] = useState(null)
-
-  useEffect(() => {
-    let live = true
-    readVaultSummaries().then(rows => { if (live) setVaultDocs(rows) })
-    fetchCairoWeather().then(w => { if (live && w) setWeather(w) }).catch(() => {})
-    fetchExchangeRates().then(f => { if (live && f) setFx(f) }).catch(() => {})
-    return () => { live = false }
-  }, [])
-
-  const mushafPage = useMemo(() => {
-    const p = Number(readJson('rfq_mushaf_page', 1))
-    return Number.isFinite(p) && p >= 1 && p <= 604 ? p : 1
-  }, [])
-
-  const savedRoutes = useMemo(() => {
-    const r = readJson('rfq_metro_saved', readJson('rfq_saved_metro', []))
-    return Array.isArray(r) ? r : []
-  }, [])
-
+  useEffect(() => { let live = true; readVaultSummaries().then(rows => { if (live) setVaultDocs(rows) }); return () => { live = false } }, [])
   const items = useMemo(() => {
     const list = []
     const now = Date.now()
@@ -77,7 +56,7 @@ export default function LifeTimeline({ onNavigate }) {
 
     // 2. Active family medications (count only — no sensitive drug names exposed on Home)
     const meds = readJson('rfq_fam_meds', [])
-    const activeMeds = Array.isArray(meds) ? meds.filter(m => m.ongoing || (m.taken || 0) < (m.total || 0)) : []
+    const activeMeds = Array.isArray(meds) ? meds.filter(m => (m.taken || 0) < (m.total || 0)) : []
     if (activeMeds.length > 0) {
       list.push({
         id: 'meds-active',
@@ -118,6 +97,8 @@ export default function LifeTimeline({ onNavigate }) {
     return list.slice(0, 4)
   }, [vaultDocs])
 
+  if (items.length === 0) return null
+
   const iconFor = type => {
     if (type === 'vault') return <FileWarning size={16} className="text-gold" />
     if (type === 'med') return <Pill size={16} className="text-coral" />
@@ -125,96 +106,38 @@ export default function LifeTimeline({ onNavigate }) {
   }
 
   return (
-    <div className="space-y-2.5 my-3">
-      {/* Bento Daily Life Organizer Strip */}
-      <div className="rounded-[20px] border border-line bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-nile dark:text-white">
-            <Sparkles size={15} className="text-brand" />
-            <span>منظّم يومك الذكي (Rafeeq Life Organizer)</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[10px] font-bold">
-            {weather && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-mint">
-                <CloudSun size={12} className="text-brand" />
-                {weather.city}: {weather.temp}°C · {weather.label}
-              </span>
-            )}
-            {fx?.rates?.USD && (
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
-                <DollarSign size={11} />1 = {fx.rates.USD} EGP
-              </span>
-            )}
-          </div>
+    <div className="rounded-2xl border border-softgray bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2">
+      <div className="mb-2.5 flex items-center justify-between">
+        <div className="flex items-center gap-2 text-xs font-bold text-ink dark:text-softgray">
+          <CalendarClock size={16} className="text-emerald" />
+          <span>أولوياتك وتنبيهاتك</span>
         </div>
-
-        {/* Bento 2-Column Smart Widgets */}
-        <div className="grid grid-cols-2 gap-2">
+        <span className="rounded-full bg-mint/50 px-2 py-0.5 text-[10px] font-bold text-navy dark:bg-emerald/20 dark:text-mint">
+          محلي على جهازك
+        </span>
+      </div>
+      <div className="space-y-2">
+        {items.map(item => (
           <button
-            type="button"
-            onClick={() => onNavigate('worship')}
-            className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-2.5 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
+            key={item.id}
+            onClick={() => onNavigate(item.target)}
+            className={
+              'flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-right transition ' +
+              (item.urgent
+                ? 'border-coral/50 bg-coral/10 dark:border-coral/40 dark:bg-coral/15'
+                : 'border-softgray bg-cream hover:border-emerald/40 dark:border-night-line dark:bg-night')
+            }
           >
-            <div className="flex items-center justify-between w-full">
-              <span className="rounded-lg bg-mint-wash p-1.5 text-brand dark:bg-brand/20 dark:text-mint"><BookOpen size={14} /></span>
-              <span className="text-[10px] font-bold text-brand dark:text-mint">صفحة {mushafPage} / 604</span>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="shrink-0">{iconFor(item.type)}</div>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-bold text-ink dark:text-softgray">{item.title}</p>
+                <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{item.sub}</p>
+              </div>
             </div>
-            <div className="mt-2">
-              <p className="text-xs font-extrabold text-nile dark:text-white">ورد المصحف اليومي</p>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">أكمل التلاوة والتفسير أوفلاين</p>
-            </div>
+            <ChevronLeft size={15} className="shrink-0 text-slate-400" />
           </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('transit')}
-            className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-2.5 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
-          >
-            <div className="flex items-center justify-between w-full">
-              <span className="rounded-lg bg-mint-wash p-1.5 text-brand dark:bg-brand/20 dark:text-mint"><Train size={14} /></span>
-              <span className="text-[10px] font-bold text-brand dark:text-mint">
-                {savedRoutes.length > 0 ? `${savedRoutes.length} مسار محفوظ` : 'مقارنة ذكية'}
-              </span>
-            </div>
-            <div className="mt-2">
-              <p className="text-xs font-extrabold text-nile dark:text-white">المسار الأسرع والأوفر</p>
-              <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
-                {savedRoutes[0] ? `${savedRoutes[0].from} ← ${savedRoutes[0].to}` : 'مترو، ترددي BRT، مونوريل، وقطار'}
-              </p>
-            </div>
-          </button>
-        </div>
-
-        {/* Active Alerts (Vault, Meds, Vaccines) */}
-        {items.length > 0 && (
-          <div className="space-y-1.5 border-t border-line pt-2.5 dark:border-night-line">
-            <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
-              <span className="flex items-center gap-1"><CalendarClock size={13} className="text-brand" />أولوياتك وتنبيهاتك العائلية والورقية</span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-emerald"><ShieldCheck size={11} />محلي على جهازك</span>
-            </div>
-            {items.map(item => (
-              <button
-                key={item.id}
-                onClick={() => onNavigate(item.target)}
-                className={
-                  'flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-right transition ' +
-                  (item.urgent
-                    ? 'border-coral/50 bg-coral/10 dark:border-coral/40 dark:bg-coral/15'
-                    : 'border-softgray bg-cream hover:border-emerald/40 dark:border-night-line dark:bg-night')
-                }
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="shrink-0">{iconFor(item.type)}</div>
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-ink dark:text-softgray">{item.title}</p>
-                    <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{item.sub}</p>
-                  </div>
-                </div>
-                <ChevronLeft size={15} className="shrink-0 text-slate-400" />
-              </button>
-            ))}
-          </div>
-        )}
+        ))}
       </div>
     </div>
   )

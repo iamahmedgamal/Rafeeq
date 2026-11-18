@@ -5,9 +5,6 @@ import { normalizePlace, getPlaceFreshness, detectDuplicatePlaces, haversineKm }
 import { createLocationProvider, assertSafeProviderAction, OSM_ATTRIBUTION } from '../src/utils/locationProviders.js'
 import { sanitizeAiQuestion, buildSafeGeminiPrompt } from '../api/ai.js'
 import { RATE_LIMIT_PREFIXES } from '../api/account.js'
-import { AUTOMATION_JOBS, runDeterministicWatchdog } from '../api/automation.js'
-import { canTransitionRadarStatus, RADAR_WORKFLOW_STEPS } from '../src/data/radarSchema.js'
-import { FIRST_AID_GUIDES } from '../src/data/family.js'
 
 test('V1.8.0 Phase 1: placesSchema normalizes all 18 unified fields and detects duplicates', () => {
   const p1 = normalizePlace({ name: 'سجل مدني العباسية', lat: 30.07157, lng: 31.28844, hours: 'السبت إلى الخميس 8 ص - 8 م' }, { category: 'civil', verifiedAt: '2026-11-17' })
@@ -76,34 +73,4 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 
   const stateViews = fs.readFileSync(new URL('../src/components/ui/StateViews.jsx', import.meta.url), 'utf8')
   assert.ok(stateViews.includes('OfflineBanner') && stateViews.includes('FreshnessBadge') && stateViews.includes('SectionCard'))
-})
-
-test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
-  assert.equal(AUTOMATION_JOBS.length, 7)
-  const watchdog = runDeterministicWatchdog()
-  assert.equal(watchdog.status, 'success')
-  assert.ok(watchdog.summary.totalPlacesAudited >= 100)
-  assert.equal(watchdog.summary.invalidCoordinatesCount, 0)
-
-  assert.deepEqual(RADAR_WORKFLOW_STEPS, ['detected', 'needs_verification', 'approved', 'published'])
-  assert.equal(canTransitionRadarStatus('detected', 'needs_verification'), true)
-  assert.equal(canTransitionRadarStatus('needs_verification', 'approved'), true)
-  assert.equal(canTransitionRadarStatus('published', 'rolled_back'), true)
-
-  assert.ok(Array.isArray(FIRST_AID_GUIDES) && FIRST_AID_GUIDES.length >= 4)
-
-  const appSrc = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
-  assert.ok(appSrc.includes('GlobalLandingSections') && appSrc.includes('toggleFavPlace'))
-
-  const adminSrc = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
-  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs'))
-
-  const radarSrc = fs.readFileSync(new URL('../src/AdminRadar.jsx', import.meta.url), 'utf8')
-  assert.ok(radarSrc.includes('rollbackSnapshot') && radarSrc.includes('Before / After Comparison'))
-
-  const transitSrc = fs.readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
-  assert.ok(transitSrc.includes('الأقل تبديلاً') && transitSrc.includes('الأوفر'))
-
-  const lifeSrc = fs.readFileSync(new URL('../src/components/LifeTimeline.jsx', import.meta.url), 'utf8')
-  assert.ok(lifeSrc.includes('Rafeeq Life Organizer') && lifeSrc.includes('fetchCairoWeather'))
 })

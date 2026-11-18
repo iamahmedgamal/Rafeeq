@@ -313,7 +313,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
     {/* Sub-navigation */}
     <div className="flex gap-2 overflow-x-auto pb-1">
-      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة والأدوية',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
+      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة والأدوية',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
         <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-brand text-white':'bg-white dark:bg-night-2')}>
           <I size={15}/>{l}
         </button>
@@ -603,26 +603,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
       </div>)}</div>
     </div>}
 
-    {/* 6. Offline Pediatric & Household First-Aid Guide (Non-diagnostic) */}
-    {tab==='firstaid'&&<div className="space-y-3">
-      <div className="rounded-2xl border border-amber-300/70 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-600/40 dark:bg-amber-950/30 dark:text-amber-100">
-        ⚠️ إرشادات إسعافات أولية عامة من وزارة الصحة المصرية ومنظمة الصحة العالمية (تعمل أوفلاين) — لا تُعد تشخيصاً طبياً ولا تحدد جرعات أدوية. في الطوارئ اتصل بالإسعاف (123).
-      </div>
-      {(FIRST_AID_GUIDES||[]).map(fa=>(
-        <div key={fa.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-extrabold text-nile dark:text-white">{fa.title}</h3>
-            <a href={`tel:${fa.emergencyPhone||'123'}`} className="rounded-xl bg-rose-600 px-3 py-1 text-[11px] font-bold text-white" dir="ltr">📞 طوارئ {fa.emergencyPhone||'123'}</a>
-          </div>
-          <ol className="list-decimal pr-4 space-y-1 text-slate-600 dark:text-slate-300 leading-6">
-            {(fa.steps||[]).map((step,idx)=><li key={idx}>{step}</li>)}
-          </ol>
-          <p className="text-[10px] text-slate-400">المصدر: {fa.source}</p>
-        </div>
-      ))}
-    </div>}
-
-        {/* 5. Parenting Q&A */}
+    {/* 5. Parenting Q&A */}
     {tab==='qa'&&<div className="space-y-3">
       <div className="flex gap-2 overflow-x-auto pb-1">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">

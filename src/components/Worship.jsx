@@ -13,7 +13,7 @@ import {
   juzForPage,
   surahForPage
 } from '../utils/mushafCache'
-import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer, getPrayerIntervalProgress } from '../utils/worshipHelpers'
+import { formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer, getPrayerIntervalProgress } from '../utils/worshipHelpers'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
@@ -42,7 +42,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const [searchQ, setSearchQ] = useState('')
   const [jumpInput, setJumpInput] = useState('')
   const [juzPick, setJuzPick] = useState(1)
-  const [khatmahDays, setKhatmahDays] = useState(() => Number(ls.get('rfq_khatmah_days') || 30))
   const [showTools, setShowTools] = useState(false)
 
   // Tafsir state (Al-Muyassar / Al-Jalalayn)
@@ -832,27 +831,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
-              <p className="font-extrabold text-nile dark:text-white">🕋 اتجاه الكعبة المشرفة (أوفلاين)</p>
-              {(()=>{const q=calcQiblaAngle(30.0444,31.2357);return <p className="text-slate-600 dark:text-slate-300">الزاوية الفلكية من موقعك: <strong className="text-brand">{q.degrees}° ({q.dirLabel})</strong> من الشمال الحقيقي.</p>})()}
-              <p className="text-[10px] text-slate-400">حساب مثلثي فلكي دقيق بدون الحاجة للاتصال بالإنترنت.</p>
-            </div>
-            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between">
-                <p className="font-extrabold text-nile dark:text-white">📖 منظم ختمة القرآن</p>
-                <select value={khatmahDays} onChange={e=>{const d=Number(e.target.value)||30;setKhatmahDays(d);ls.set('rfq_khatmah_days',d)}} className="rounded-lg border border-line bg-paper px-2 py-0.5 text-[11px] font-bold dark:border-night-line dark:bg-night">
-                  <option value={15}>ختمة 15 يوماً</option>
-                  <option value={30}>ختمة 30 يوماً</option>
-                  <option value={60}>ختمة 60 يوماً</option>
-                </select>
-              </div>
-              <p className="text-slate-600 dark:text-slate-300">الورد اليومي: <strong className="text-brand">{Math.ceil(604/khatmahDays)} صفحة يومياً</strong> (~{Math.ceil(604/khatmahDays/5)} صفحات بعد كل صلاة).</p>
-              <p className="text-[10px] text-slate-400">تقدمك الحالي: صفحة {lastPage} من 604 ({Math.round((lastPage/604)*100)}%).</p>
-            </div>
-          </div>
-
-                    <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm">متابعة صلوات اليوم</h3>
               <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[11px] font-bold text-nile dark:bg-brand/20 dark:text-mint">

@@ -13,10 +13,6 @@
     {
       "path": "/api/sync-schools",
       "schedule": "0 3 * * *"
-    },
-    {
-      "path": "/api/automation",
-      "schedule": "0 2 * * *"
     }
   ],
   "headers": [
