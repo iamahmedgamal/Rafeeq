@@ -1,4 +1,4 @@
-# رفيق (Rafeeq) — v1.2.0 (Build 120)
+# رفيق (Rafeeq) — v2.0.1 (Build 201) (Build 120)
 
 تطبيق PWA + Android APK (عبر Capacitor 6) مجاني وغير رسمي لتسهيل الخدمات الحكومية، المواصلات، متابعة الأسرة، العبادات، والخزنة المحلية في مصر — بدعم كامل للغة العربية (RTL) والإنجليزية (LTR) والوضع الليلي والنهاري.
 
@@ -31,7 +31,7 @@ npm test              # اختبارات الوحدة واختبارات أما�
 npm run test:rules    # اختبارات قواعد Firestore على المحاكي (تحتاج Java 11+)
 ```
 
-خطوات النشر لهذا الإصدار في `docs/DEPLOY_v1_2_0.md`.
+خطوات النشر والإعداد راجع `README_APK.md` و`docs/NOTIFICATION_QA.md` و`docs/RELEASE_READINESS.md`.
 
 ## النشر والأمان (Firebase & Vercel)
 - **Vercel Serverless Endpoints (`api/`)**:
@@ -48,3 +48,7 @@ npm run test:rules    # اختبارات قواعد Firestore على المحا�
 - يتم البناء عبر GitHub Actions (`.github/workflows/android-apk.yml`) باستخدام `npm install` و`npm run build` و`npx cap sync android` وGradle.
 - **ملاحظة العمل أوفلاين**: يعتمد المصحف أوفلاين على Cache Storage (`rafeeq-mushaf-v12_1`) بإصدار CDN مثبت (`v1.0.0`) مع معالجة امتلاء المساحة (`QuotaExceededError`).
 - **القيود المعروفة**: لا تتوفر بيئة Firebase Emulator أو Android SDK داخل بيئة الاختبار الآلي المعزولة؛ اختبارات Node تغطي المنطق الخلفي وقواعد التحقق من البيانات وحماية القواعد.
+
+## خطة التطوير والاستمرارية
+
+راجع `UPGRADE_MASTER_PLAN.md` للخطة المعتمدة ومراحل التطوير ومعايير الجودة، و`docs/RELEASE_READINESS.md` لحدود الاختبارات والتحقق.
