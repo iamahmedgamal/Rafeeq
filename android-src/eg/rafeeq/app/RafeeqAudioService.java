@@ -32,6 +32,7 @@ public class RafeeqAudioService extends Service {
   private String curArtist = "بث مباشر";
   private String curUrl = "";
   private boolean isPlaying = false;
+  private boolean preparing = false;
   private boolean pausedByFocusLoss = false;
   private int retryCount = 0;
 
@@ -88,7 +89,7 @@ public class RafeeqAudioService extends Service {
       return START_NOT_STICKY;
     }
     if (ACT_PAUSE.equals(action)) {
-      if (isPlaying) pausePlayback();
+      if (isPlaying || preparing) pausePlayback();
       else resumePlayback();
       return START_STICKY;
     }
@@ -101,6 +102,7 @@ public class RafeeqAudioService extends Service {
       retryCount = 0;
       if (u != null && !u.isEmpty() && !u.equals(curUrl)) {
         curUrl = u;
+        showNotification();
         startUrl(curUrl);
       } else {
         resumePlayback();
@@ -148,7 +150,9 @@ public class RafeeqAudioService extends Service {
         .setUsage(AudioAttributes.USAGE_MEDIA)
         .build());
       player.setDataSource(url);
+      preparing = true;
       player.setOnPreparedListener(mp -> {
+        preparing = false;
         retryCount = 0;
         mp.start();
         isPlaying = true;
@@ -156,21 +160,27 @@ public class RafeeqAudioService extends Service {
         showNotification();
       });
       player.setOnErrorListener((mp, w, e) -> {
+        preparing = false;
         isPlaying = false;
         updateSessionState();
         showNotification();
         if (retryCount < 3 && curUrl != null && !curUrl.isEmpty()) {
           retryCount++;
           handler.postDelayed(() -> startUrl(curUrl), 2500);
+        } else {
+          stopPlayer();
         }
         return true;
       });
       player.prepareAsync();
-    } catch (Exception ignored) {}
+    } catch (Exception ignored) { stopPlayer(); }
   }
 
   private void pausePlayback() {
-    if (player != null && player.isPlaying()) {
+    handler.removeCallbacksAndMessages(null);
+    if (preparing) {
+      stopPlayer();
+    } else if (player != null) {
       try { player.pause(); } catch (Exception ignored) {}
     }
     isPlaying = false;
@@ -179,6 +189,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void resumePlayback() {
+    if (preparing) return;
     if (player != null) {
       if (requestFocus()) {
         try { player.start(); isPlaying = true; } catch (Exception ignored) {}
@@ -191,6 +202,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void stopPlayer() {
+    preparing = false;
     isPlaying = false;
     handler.removeCallbacksAndMessages(null);
     if (player != null) {

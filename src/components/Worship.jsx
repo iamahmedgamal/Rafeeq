@@ -67,7 +67,9 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     } else {
       await LocalNotifications.cancel({ notifications: [{ id: 9901 }] })
     }
-  } catch {}
+  } catch (error) {
+    if (streamUrl) throw error
+  }
 }
 
 const ls = {
@@ -293,6 +295,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const urls = buildEveryAyahUrls(reciter, ayahObj.sura || surahForPage(page), ayahObj.n || 1)
     setActiveAyahIdx(idx)
     for (const u of urls) {
+      let timeout
       try {
         quranAudioRef.current.src = u
         await quranAudioRef.current.play()
@@ -476,22 +479,32 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }, [sub, city])
 
   const radioUrlsRef = useRef(null)
+  const radioOverride = remoteCfg?.radioStreamOverride
   const loadRadioUrls = async () => {
-    if (radioUrlsRef.current) return radioUrlsRef.current
-    const list = [remoteCfg?.radioStreamOverride, WORSHIP_META.radioStream, ...WORSHIP_META.radioFallbacks].filter(Boolean)
+    if (radioUrlsRef.current && radioUrlsRef.current.override === radioOverride) return radioUrlsRef.current.urls
+    const list = [radioOverride, WORSHIP_META.radioStream, ...WORSHIP_META.radioFallbacks]
+      .filter(url => /^https:\/\//i.test(url || ''))
+    const ctrl = new AbortController()
+    const timeout = setTimeout(() => ctrl.abort(), 4000)
     try {
-      const ctrl = new AbortController()
-      const t = setTimeout(() => ctrl.abort(), 4000)
-      const j = await fetch(WORSHIP_META.radioApi, { signal: ctrl.signal }).then(r => r.json())
-      clearTimeout(t)
-      const hit = (j?.radios || []).find(x => /القاهرة/.test(x?.name || '') && /^https:/.test(x?.url || ''))
-      if (hit && !list.includes(hit.url)) list.splice(1, 0, hit.url)
-    } catch {}
-    radioUrlsRef.current = list
-    return list
+      const response = await fetch(WORSHIP_META.radioApi, { signal: ctrl.signal })
+      if (response.ok) {
+        const data = await response.json()
+        const station = (data?.radios || []).find(radio =>
+          /إذاعة القرآن الكريم.*القاهرة/.test(radio?.name || '') && /^https:\/\//i.test(radio?.url || '')
+        )
+        if (station) list.push(station.url)
+      }
+    } catch {} finally {
+      clearTimeout(timeout)
+    }
+    const urls = [...new Set(list)]
+    radioUrlsRef.current = { override: radioOverride, urls }
+    return urls
   }
 
   const toggleRadio = async (forceIdx = null) => {
+    if (radioLoading) return
     const a = radioRef.current
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
     const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
@@ -518,9 +531,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     }
     if (!a) { setRadioLoading(false); return }
     for (const u of urls) {
+      let timeout
       try {
         a.src = u
-        await Promise.race([a.play(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 9000))])
+        await Promise.race([a.play(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 9000) })])
         setRadioOn(true)
         setRadioLoading(false)
         syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
@@ -537,7 +551,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           } catch {}
         }
         return
-      } catch {}
+      } catch {
+        a.pause()
+        a.removeAttribute('src')
+        a.load()
+      } finally {
+        clearTimeout(timeout)
+      }
     }
     setRadioLoading(false)
     setRadioOn(false)
@@ -877,7 +897,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </button>
           ))}
         </div>
-        <audio ref={radioRef} preload="none" onError={() => {}} />
+        <audio ref={radioRef} preload="none" onError={() => {
+          if (!radioLoading && radioOn) {
+            setRadioOn(false)
+            syncMediaPlaybackNotif(false)
+            setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
+          }
+        }} />
       </div>
 
       {sub === 'quran' && (
@@ -1185,11 +1211,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <h3 className="text-base font-extrabold">إذاعة القرآن الكريم من القاهرة</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
-          <button onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
+          <button type="button" disabled={radioLoading} onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
             {radioLoading ? 'جاري الاتصال...' : radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
           </button>
-          <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
-          {radioErr && <p className="text-xs font-semibold text-rose-600">{radioErr}</p>}
+          <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
+          {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}
     </div>
