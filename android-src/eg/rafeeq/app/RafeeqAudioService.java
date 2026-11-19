@@ -3,9 +3,16 @@ package eg.rafeeq.app;
 import android.app.*;
 import android.content.*;
 import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.media.MediaMetadata;
 import android.media.MediaPlayer;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.PowerManager;
 
 public class RafeeqAudioService extends Service {
@@ -16,20 +23,54 @@ public class RafeeqAudioService extends Service {
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
 
   private MediaPlayer player;
+  private MediaSession mediaSession;
+  private AudioManager audioManager;
+  private AudioFocusRequest focusRequest;
+  private BroadcastReceiver noisyReceiver;
+  private final Handler handler = new Handler(Looper.getMainLooper());
   private String curTitle = "إذاعة القرآن الكريم — رفيق";
   private String curArtist = "بث مباشر";
   private String curUrl = "";
   private boolean isPlaying = false;
+  private int retryCount = 0;
+
+  private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
+    if (focusChange == AudioManager.AUDIOFOCUS_LOSS || focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+      pausePlayback();
+    } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK && player != null) {
+      try { player.setVolume(0.25f, 0.25f); } catch (Exception ignored) {}
+    } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN && player != null) {
+      try { player.setVolume(1.0f, 1.0f); } catch (Exception ignored) {}
+    }
+  };
 
   @Override
   public void onCreate() {
     super.onCreate();
+    audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       NotificationChannel ch = new NotificationChannel(CH_ID, "تشغيل الصوت والراديو", NotificationManager.IMPORTANCE_LOW);
       ch.setShowBadge(false);
       NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
       if (nm != null) nm.createNotificationChannel(ch);
     }
+    mediaSession = new MediaSession(this, "RafeeqMediaSession");
+    mediaSession.setCallback(new MediaSession.Callback() {
+      @Override public void onPlay() { resumePlayback(); }
+      @Override public void onPause() { pausePlayback(); }
+      @Override public void onStop() { shutdownService(); }
+    });
+    mediaSession.setActive(true);
+
+    noisyReceiver = new BroadcastReceiver() {
+      @Override
+      public void onReceive(Context context, Intent intent) {
+        if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) {
+          pausePlayback();
+        }
+      }
+    };
+    registerReceiver(noisyReceiver, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
   }
 
   @Override
@@ -37,21 +78,12 @@ public class RafeeqAudioService extends Service {
     if (intent == null) return START_NOT_STICKY;
     String action = intent.getAction();
     if (ACT_STOP.equals(action)) {
-      stopPlayer();
-      stopForeground(true);
-      stopSelf();
+      shutdownService();
       return START_NOT_STICKY;
     }
     if (ACT_PAUSE.equals(action)) {
-      if (player != null && player.isPlaying()) {
-        player.pause();
-        isPlaying = false;
-        showNotification();
-      } else if (player != null) {
-        player.start();
-        isPlaying = true;
-        showNotification();
-      }
+      if (isPlaying) pausePlayback();
+      else resumePlayback();
       return START_STICKY;
     }
     if (ACT_PLAY.equals(action)) {
@@ -60,20 +92,48 @@ public class RafeeqAudioService extends Service {
       String u = intent.getStringExtra("url");
       if (t != null && !t.isEmpty()) curTitle = t;
       if (a != null && !a.isEmpty()) curArtist = a;
+      retryCount = 0;
       if (u != null && !u.isEmpty() && !u.equals(curUrl)) {
         curUrl = u;
         startUrl(curUrl);
       } else {
-        isPlaying = true;
+        resumePlayback();
       }
+      updateSessionState();
       showNotification();
       return START_STICKY;
     }
     return START_NOT_STICKY;
   }
 
+  private boolean requestFocus() {
+    if (audioManager == null) return true;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      AudioAttributes attrs = new AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+        .build();
+      focusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+        .setAudioAttributes(attrs)
+        .setOnAudioFocusChangeListener(focusListener)
+        .build();
+      return audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+    }
+    return audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+  }
+
+  private void abandonFocus() {
+    if (audioManager == null) return;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && focusRequest != null) {
+      audioManager.abandonAudioFocusRequest(focusRequest);
+    } else {
+      audioManager.abandonAudioFocus(focusListener);
+    }
+  }
+
   private void startUrl(String url) {
     stopPlayer();
+    if (!requestFocus()) return;
     try {
       player = new MediaPlayer();
       player.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
@@ -83,26 +143,76 @@ public class RafeeqAudioService extends Service {
         .build());
       player.setDataSource(url);
       player.setOnPreparedListener(mp -> {
+        retryCount = 0;
         mp.start();
         isPlaying = true;
+        updateSessionState();
         showNotification();
       });
       player.setOnErrorListener((mp, w, e) -> {
         isPlaying = false;
+        updateSessionState();
         showNotification();
+        if (retryCount < 3 && curUrl != null && !curUrl.isEmpty()) {
+          retryCount++;
+          handler.postDelayed(() -> startUrl(curUrl), 2500);
+        }
         return true;
       });
       player.prepareAsync();
     } catch (Exception ignored) {}
   }
 
+  private void pausePlayback() {
+    if (player != null && player.isPlaying()) {
+      try { player.pause(); } catch (Exception ignored) {}
+    }
+    isPlaying = false;
+    updateSessionState();
+    showNotification();
+  }
+
+  private void resumePlayback() {
+    if (player != null) {
+      if (requestFocus()) {
+        try { player.start(); isPlaying = true; } catch (Exception ignored) {}
+      }
+    } else if (curUrl != null && !curUrl.isEmpty()) {
+      startUrl(curUrl);
+    }
+    updateSessionState();
+    showNotification();
+  }
+
   private void stopPlayer() {
     isPlaying = false;
+    handler.removeCallbacksAndMessages(null);
     if (player != null) {
       try { if (player.isPlaying()) player.stop(); } catch (Exception ignored) {}
       try { player.release(); } catch (Exception ignored) {}
       player = null;
     }
+    abandonFocus();
+  }
+
+  private void shutdownService() {
+    stopPlayer();
+    if (mediaSession != null) {
+      try { mediaSession.setActive(false); } catch (Exception ignored) {}
+    }
+    stopForeground(true);
+    stopSelf();
+  }
+
+  private void updateSessionState() {
+    if (mediaSession == null) return;
+    mediaSession.setMetadata(new MediaMetadata.Builder()
+      .putString(MediaMetadata.METADATA_KEY_TITLE, curTitle)
+      .putString(MediaMetadata.METADATA_KEY_ARTIST, curArtist)
+      .build());
+    long actions = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP;
+    int state = isPlaying ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED;
+    mediaSession.setPlaybackState(new PlaybackState.Builder().setActions(actions).setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1.0f).build());
   }
 
   private void showNotification() {
@@ -113,17 +223,24 @@ public class RafeeqAudioService extends Service {
     Intent stopIntent = new Intent(this, RafeeqAudioService.class).setAction(ACT_STOP);
     PendingIntent stopPi = PendingIntent.getService(this, 2, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
+    int smallIcon = getResources().getIdentifier("ic_stat_rafeeq", "drawable", getPackageName());
+    if (smallIcon == 0) smallIcon = getApplicationInfo().icon;
+
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
       ? new Notification.Builder(this, CH_ID)
       : new Notification.Builder(this);
-    b.setSmallIcon(getApplicationInfo().icon)
+    b.setSmallIcon(smallIcon)
       .setContentTitle(curTitle)
       .setContentText(curArtist)
       .setContentIntent(openPi)
-      .setOngoing(true)
+      .setOngoing(isPlaying)
       .setOnlyAlertOnce(true)
+      .setVisibility(Notification.VISIBILITY_PUBLIC)
       .addAction(new Notification.Action.Builder(isPlaying ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying ? "إيقاف مؤقت" : "تشغيل", pausePi).build())
       .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إغلاق", stopPi).build());
+    if (mediaSession != null) {
+      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0, 1));
+    }
     Notification n = b.build();
     try {
       startForeground(NOTIF_ID, n);
@@ -136,6 +253,12 @@ public class RafeeqAudioService extends Service {
   @Override
   public void onDestroy() {
     stopPlayer();
+    if (noisyReceiver != null) {
+      try { unregisterReceiver(noisyReceiver); } catch (Exception ignored) {}
+    }
+    if (mediaSession != null) {
+      try { mediaSession.release(); } catch (Exception ignored) {}
+    }
     super.onDestroy();
   }
 

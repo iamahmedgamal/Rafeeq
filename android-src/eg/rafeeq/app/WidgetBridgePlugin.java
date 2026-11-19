@@ -13,7 +13,14 @@ public class WidgetBridgePlugin extends Plugin {
   public void sync(PluginCall call) {
     SharedPreferences sp = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     SharedPreferences.Editor ed = sp.edit();
-    for (String k : new String[]{"prayerTitle","prayerMain","prayerSub","dhikrTitle","dhikrMain","dhikrSub","medTitle","medMain","medSub","quickTitle","quickMain","quickSub"}) {
+    String[] keys = {
+      "prayerTitle","prayerMain","prayerSub","prayerGov",
+      "prayerFajr","prayerDhuhr","prayerAsr","prayerMaghrib","prayerIsha",
+      "dhikrTitle","dhikrMain","dhikrSub",
+      "medTitle","medMain","medSub",
+      "quickTitle","quickMain","quickSub"
+    };
+    for (String k : keys) {
       String v = call.getString(k, null);
       if (v != null) ed.putString(k, v);
     }

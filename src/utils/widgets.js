@@ -11,14 +11,22 @@ export const WIDGET_DEFS = [
 export function buildWidgetSnapshot() {
   let prayerMain = 'مواقيت الصلاة'
   let prayerSub = 'افتح رفيق للتحديث'
+  let prayerGov = 'القاهرة الكبرى'
+  let prayerFajr = '', prayerDhuhr = '', prayerAsr = '', prayerMaghrib = '', prayerIsha = ''
   try {
     const raw = localStorage.getItem('rafeeq_prayer_times')
     const parsed = raw ? JSON.parse(raw) : null
     if (parsed?.timings) {
+      prayerGov = parsed.gov || 'القاهرة الكبرى'
+      prayerFajr = String(parsed.timings.Fajr || '')
+      prayerDhuhr = String(parsed.timings.Dhuhr || '')
+      prayerAsr = String(parsed.timings.Asr || '')
+      prayerMaghrib = String(parsed.timings.Maghrib || '')
+      prayerIsha = String(parsed.timings.Isha || '')
       const nxt = getNextPrayer(parsed.timings)
       if (nxt) {
         prayerMain = `${nxt.name} · ${nxt.time}`
-        prayerSub = parsed.gov || 'القاهرة الكبرى'
+        prayerSub = prayerGov
       }
     }
   } catch {}
@@ -43,6 +51,12 @@ export function buildWidgetSnapshot() {
     prayerTitle: '🕌 الصلاة القادمة',
     prayerMain,
     prayerSub,
+    prayerGov,
+    prayerFajr,
+    prayerDhuhr,
+    prayerAsr,
+    prayerMaghrib,
+    prayerIsha,
     dhikrTitle: '📿 ذكر اليوم',
     dhikrMain,
     dhikrSub,
