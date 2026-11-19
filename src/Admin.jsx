@@ -1,3 +1,4 @@
+import { csvCell } from './utils/csvCell'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
 import { useModal } from './utils/useModal'
@@ -64,8 +65,7 @@ const empty={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:'
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)
 const exportCsv=(filename,headers,rows)=>{
-  const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`
-  const csv='\uFEFF'+[headers.map(esc).join(','),...rows.map(r=>r.map(esc).join(','))].join('\n')
+  const csv='\uFEFF'+[headers.map(csvCell).join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\n')
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
   a.download=filename;a.click()
@@ -253,7 +253,7 @@ function AdminSession({s}){
       try{const al=(await getDocs(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)))).docs.map(x=>x.data());const okC=al.filter(x=>x.ok&&!x.fallbackUsed).length;const fbC=al.filter(x=>x.fallbackUsed).length;const avg=al.length?Math.round(al.reduce((s,x)=>s+(Number(x.latencyMs)||0),0)/al.length):0;setAiStats({total:al.length,ok:okC,fallback:fbC,avgMs:avg})}catch{}
       if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
       setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount}))
-    }catch(e){setMsg('تعذر التحميل: '+e.message)}
+    }catch{setMsg('بيانات لوحة التحكم ما اتحمّلتش. اتأكد من الاتصال وجرّب تحديث الصفحة.')}
   }
 
   useEffect(()=>{

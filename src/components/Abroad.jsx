@@ -45,13 +45,13 @@ export default function Abroad() {
             <span className="font-bold">حاسبة سريعة:</span>
             <input type="number" min="1" value={egpInput} onChange={e => setEgpInput(Math.max(1, Number(e.target.value) || 1))} className="w-20 rounded-xl border border-softgray bg-paper px-2.5 py-1 text-center font-bold dark:border-night-line dark:bg-night" />
             {!egpToForeign ? (
-              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-paper px-2 py-1 font-bold dark:border-night-line dark:bg-night">
+              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="max-w-full rounded-xl border border-softgray bg-paper px-2 py-1 font-bold dark:border-night-line dark:bg-night">
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
               </select>
             ) : <span className="font-bold">جنيه مصري</span>}
             <button type="button" onClick={() => setEgpToForeign(v => !v)} title="عكس التحويل" className="rounded-xl bg-nile px-2.5 py-1 font-bold text-brass">⇄</button>
             {egpToForeign ? (
-              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="rounded-xl border border-softgray bg-paper px-2 py-1 font-bold dark:border-night-line dark:bg-night">
+              <select value={convCur} onChange={e => setConvCur(e.target.value)} className="max-w-full rounded-xl border border-softgray bg-paper px-2 py-1 font-bold dark:border-night-line dark:bg-night">
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
               </select>
             ) : null}
@@ -61,15 +61,15 @@ export default function Abroad() {
       )}
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 font-bold"><Globe size={18} className="text-emerald" />السفارات والقنصليات المصرية ({EMBASSIES.length})</h3>
-          <button onClick={() => setShowGuide(v => !v)} className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex min-w-0 items-center gap-2 font-bold"><Globe size={18} className="shrink-0 text-emerald" />السفارات والقنصليات المصرية ({EMBASSIES.length})</h3>
+          <button type="button" aria-expanded={showGuide} aria-controls="consular-guide" onClick={() => setShowGuide(v => !v)} className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">
             <BookOpen size={14} />{showGuide ? 'إخفاء الدليل' : 'دليل الخدمات القنصلية'}
           </button>
         </div>
 
         {showGuide && (
-          <div className="mb-4 space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+          <div id="consular-guide" className="mb-4 space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
             <p className="text-xs font-bold text-nile dark:text-white">أهم الخدمات التي تقدمها السفارات والقنصليات بالخارج:</p>
             {CONSULAR_SERVICES_GUIDE.map(g => (
               <div key={g.id} className="rounded-xl bg-white p-3 text-xs dark:bg-night-2 space-y-1">
@@ -100,7 +100,7 @@ export default function Abroad() {
           )}
           <div className="flex flex-wrap gap-2 pt-2">
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
-            <a href={`tel:${cur.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} />{cur.phone}</a>
+            <a href={`tel:${cur.phone}`} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{cur.phone}</span></a>
             <a href={cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />الموقع الرسمي</a>
           </div>
         </div>

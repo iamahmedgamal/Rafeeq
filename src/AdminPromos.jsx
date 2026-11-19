@@ -1,3 +1,4 @@
+import { csvCell } from './utils/csvCell'
 import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
@@ -26,7 +27,6 @@ function randCode(prefix = 'RFQ') {
 }
 
 export function exportPromoCodesCsv(codes = []) {
-  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`
   const headers = ['Code', 'Package', 'DurationDays', 'MaxUses', 'UsedCount', 'ExpiresAt', 'Status']
   const rows = codes.map(c => [
     c.code,
@@ -37,7 +37,7 @@ export function exportPromoCodesCsv(codes = []) {
     c.expiresAt || '',
     c.revoked ? 'revoked' : c.paused ? 'paused' : 'active'
   ])
-  const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\n')
+  const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\n')
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
   a.download = `rafeeq-promos-${new Date().toISOString().slice(0, 10)}.csv`
@@ -74,7 +74,7 @@ export default function AdminPromos({ managePricing }) {
   const [reviewing, setReviewing] = useState('')
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
-  useModal(!!receiptModal,()=>setReceiptModal(null))
+  const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
 
   const load = async () => {
     if (managePricing) try {
@@ -420,13 +420,13 @@ export default function AdminPromos({ managePricing }) {
       </>}
 
       {receiptModal && (
-        <div onClick={() => setReceiptModal(null)} className="fixed inset-0 z-50 flex flex-col bg-black/85 p-4">
+        <div ref={receiptDialogRef} role="dialog" aria-modal="true" aria-label="معاينة إيصال الدفع" onClick={() => setReceiptModal(null)} className="fixed inset-0 z-50 flex flex-col bg-black/85 p-4">
           <div onClick={e => e.stopPropagation()} className="flex items-center justify-between pb-3 text-white">
             <span className="text-xs font-bold">معاينة إيصال التحويل</span>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
+              <button type="button" aria-label="صغّر صورة الإيصال" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
               <button type="button" onClick={() => setRcZoom(1)} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">100%</button>
-              <button type="button" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
+              <button type="button" aria-label="كبّر صورة الإيصال" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
               <button type="button" onClick={() => setReceiptModal(null)} className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold">إغلاق</button>
             </div>
           </div>
