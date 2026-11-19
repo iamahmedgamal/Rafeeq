@@ -3,14 +3,15 @@ import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, startAfter, updateDoc, where } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
+import { adminApi } from './admin/api'
+import { REVIEW_STATES } from './admin/paymentMetrics'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const PAGE_SIZE = 25
-const REVIEW_STATES = ['pending', 'processing', 'approved']
 const PAYMENT_TABS = [
   ['pending', 'مستنية المراجعة'], ['activated', 'اتفعّلت'], ['code_sent', 'الكود اتبعت'],
   ['rejected', 'مرفوضة'], ['refunded', 'مستردة'], ['all', 'الكل']
@@ -72,6 +73,7 @@ export default function AdminPromos({ managePricing }) {
   })
   const [msg, setMsg] = useState('')
   const [reviewing, setReviewing] = useState('')
+  const [updatingCode, setUpdatingCode] = useState(false)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
   const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
@@ -164,8 +166,11 @@ export default function AdminPromos({ managePricing }) {
   }
 
   const updatePaymentStatus = async (reqItem, patch) => {
+    if (reviewing) return
     const reason = window.prompt('سبب تعديل حالة الطلب:', patch.isTest !== undefined ? 'تصنيف طلب تجريبي/حقيقي' : 'تحديث حالة الدفع')
     if (!reason || reason.trim().length < 3) return
+    setReviewing(reqItem.id)
+    setMsg('')
     try {
       const tok = await auth.currentUser.getIdToken()
       const res = await fetch(apiUrl('/api/promo'), {
@@ -176,8 +181,12 @@ export default function AdminPromos({ managePricing }) {
       const j = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(j.error || 'فشل التحديث')
       setMsg('تم تحديث حالة الطلب بنجاح ✓')
+    } catch (e) {
+      setMsg('خطأ: ' + e.message)
+    } finally {
       refreshPayments()
-    } catch (e) { setMsg('خطأ: ' + e.message) }
+      setReviewing('')
+    }
   }
 
   const generate = async e => {
@@ -204,46 +213,21 @@ export default function AdminPromos({ managePricing }) {
     }
   }
 
-  const revokeUserPro = async uid => {
-    if (!uid) return
-    try {
-      const tok = await auth.currentUser.getIdToken()
-      const r = await fetch(apiUrl('/api/promo'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_revoke_sub', uid })
-      })
-      const j = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(j.error || 'تعذر سحب الاشتراك')
-      setMsg('تم إيقاف اشتراك Pro وسحب الصلاحية من المستخدم بنجاح ✓')
-      load()
-    } catch (err) {
-      setMsg(err.message || 'تعذر سحب الاشتراك')
-    }
-  }
-
   const toggleFlag = async (c, field) => {
+    if (updatingCode) return
+    const value = !c[field]
+    setUpdatingCode(true)
+    setMsg('')
     try {
-      const next = !c[field]
-      await updateDoc(doc(db, 'promoCodes', c.id), { [field]: next })
-      await audit('promo_toggle', `${c.id}: ${field}=${next}`)
-      if (field === 'revoked' && next) {
-        const affectedUids = [...new Set(redemptions.filter(r => r.code === c.code && r.uid).map(r => r.uid))]
-        if (affectedUids.length) {
-          const tok = await auth.currentUser.getIdToken()
-          await Promise.all(affectedUids.map(uid =>
-            fetch(apiUrl('/api/promo'), {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-              body: JSON.stringify({ action: 'admin_revoke_sub', uid })
-            }).catch(() => {})
-          ))
-          setMsg(`تم إلغاء الكود وسحب Pro من ${affectedUids.length} مستخدم.`)
-        }
-      }
-      load()
+      const result = await adminApi('/api/promo', { action: 'admin_update_code_status', code: c.id, field, value })
+      if (!result.ok) throw new Error(result.error)
+      setCodes(rows => rows.map(row => row.id === c.id ? { ...row, [field]: value } : row))
+      setMsg('تم تحديث حالة كود الخصم.')
     } catch (e) {
       setMsg('فشل التعديل: ' + e.message)
+      load()
+    } finally {
+      setUpdatingCode(false)
     }
   }
 
@@ -316,8 +300,8 @@ export default function AdminPromos({ managePricing }) {
               <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" disabled={!!reviewing} onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
               </>}
-                    <button type="button" onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>
-                    <button type="button" onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
+                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
+                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}
@@ -391,6 +375,7 @@ export default function AdminPromos({ managePricing }) {
             <button type="button" onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
           </div>
         </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
@@ -398,8 +383,8 @@ export default function AdminPromos({ managePricing }) {
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
             </div>
             <div className="flex gap-1.5">
-              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
-              <button onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'ملغى' : 'إلغاء'}</button>
+              <button type="button" disabled={updatingCode || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button type="button" disabled={updatingCode} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
             </div>
           </div>
         ))}

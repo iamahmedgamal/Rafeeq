@@ -151,8 +151,7 @@ service cloud.firestore {
     }
     match /promoCodes/{code} {
       allow read: if can('settings');
-      allow update: if can('settings');
-      allow create, delete: if false;
+      allow write: if false;
     }
     match /promoRedemptions/{id} {
       allow read: if can('settings') || (authed() && resource.data.uid == request.auth.uid);

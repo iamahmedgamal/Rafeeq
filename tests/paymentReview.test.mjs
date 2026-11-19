@@ -3,6 +3,8 @@ import test from 'node:test'
 import { toFsDoc } from '../server/_firebaseAdmin.js'
 import { reviewPayment } from '../server/_paymentReview.js'
 import { getProPlans } from '../src/utils/planPricing.js'
+import { updatePromoStatus } from '../server/_promoStatus.js'
+import { summarizePayments } from '../src/admin/paymentMetrics.js'
 
 const base = 'https://example.test/documents'
 const options = { base, projectId: 'example', headers: {}, staff: { email: 'reviewer@example.test' }, requestId: 'PAY-1' }
@@ -46,4 +48,38 @@ test('Pro plans use configured positive prices and shared fallbacks', () => {
   assert.deepEqual(getProPlans({ monthlyEgp: 60, monthlyUsd: -2 })[0], {
     id: 'monthly', label: 'شهري', days: 30, egp: 60, usd: 1.5
   })
+})
+
+test('revoking a promo updates the code and audit without changing existing subscriptions', async t => {
+  let revoked = false
+  let writes
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (url === base + '/promoCodes/RFQ-TEST') return document({ revoked }, 'promo-version')
+    assert.equal(url, base + ':commit')
+    writes = JSON.parse(init.body).writes
+    revoked = true
+    return Response.json({})
+  })
+  const update = { ...options, code: 'RFQ-TEST', field: 'revoked', value: true }
+  assert.equal((await updatePromoStatus(update)).status, 200)
+  assert.equal(writes.length, 2)
+  assert.match(writes[0].update.name, /\/promoCodes\/RFQ-TEST$/)
+  assert.deepEqual(writes[0].currentDocument, { updateTime: 'promo-version' })
+  assert.equal(writes[0].update.fields.revoked.booleanValue, true)
+  assert.match(writes[1].update.name, /\/auditLog\//)
+  assert.equal((await updatePromoStatus(update)).status, 200)
+  assert.equal((await updatePromoStatus({ ...update, field: 'usedCount' })).status, 400)
+  assert.equal(globalThis.fetch.mock.callCount(), 3)
+})
+
+test('payment metrics include the whole review queue and only real confirmed revenue', () => {
+  const requests = [
+    { status: 'pending' }, { status: 'processing' }, { status: 'approved' },
+    { status: 'activated', currency: 'EGP', amount: '49' },
+    { status: 'code_sent', currency: 'USD', amount: 1.5 },
+    { status: 'activated', currency: 'EGP', amount: 499, isTest: true },
+    { status: 'refunded', currency: 'EGP', amount: 129 },
+    { status: 'activated', currency: 'USD', amount: 'invalid' }
+  ]
+  assert.deepEqual(summarizePayments(requests), { pendingCount: 3, EGP: 49, USD: 1.5 })
 })

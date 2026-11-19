@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { reviewPayment } from '../server/_paymentReview.js'
+import { updatePromoStatus } from '../server/_promoStatus.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
@@ -267,6 +268,13 @@ export default async function handler(req, res) {
     // Staff actions
     const staff = await requireStaff(req, action === 'admin_update_payment' ? ['payments', 'settings'] : 'settings')
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+
+    if (action === 'admin_update_code_status') {
+      const { code, field, value } = req.body || {}
+      const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value })
+      if (changed.error) return res.status(changed.status).json({ error: changed.error })
+      return res.status(200).json({ ok: true })
+    }
 
     if (action === 'admin_create') {
       const { codes = [], packageName = 'Rafeeq Pro', durationDays = 30, maxUses = 1, startsAt = '', expiresAt = '' } = req.body

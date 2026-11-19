@@ -5,10 +5,11 @@ import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sp
 import { BarList, Button, Card, ColumnChart, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, periodDelta, providerOf } from './analytics'
 import { adminApi } from './api'
+import { REVIEW_STATES } from './paymentMetrics'
 
 const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة' },
-  { tab: 'promos', collection: 'paymentRequests', status: 'pending', label: 'طلبات دفع مستنية المراجعة' },
+  { tab: 'promos', collection: 'paymentRequests', statuses: REVIEW_STATES, label: 'طلبات دفع مستنية المراجعة' },
   { tab: 'community', collection: 'communityReports', status: 'open', label: 'بلاغات مجتمع مفتوحة' },
   { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة' }
 ]
@@ -65,7 +66,8 @@ export default function AdminOverview({ allowedTabs, d, proUsersCount, totalEgp,
     setQueueCounts({})
     const allowed = queueKey.split(',')
     for (const item of QUEUES.filter(entry => allowed.includes(entry.tab))) {
-      const records = query(collection(db, item.collection), where('status', '==', item.status))
+      const records = query(collection(db, item.collection),
+        item.statuses ? where('status', 'in', item.statuses) : where('status', '==', item.status))
       getCountFromServer(records).then(snapshot => snapshot.data().count).catch(() => null).then(count => {
         if (active) setQueueCounts(counts => ({ ...counts, [item.tab]: count }))
       })
@@ -86,7 +88,7 @@ export default function AdminOverview({ allowedTabs, d, proUsersCount, totalEgp,
         <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={`جدد هذا الأسبوع: ${fmtNum(newUsers.cur)}`} delta={newUsers.delta} />
         <Stat label="فاتحين التطبيق (النشطين)" value={fmtNum(act.mau)} icon={Activity} foot={`الآن: ${fmtNum(d.onlineCount || 0)} · اليوم: ${fmtNum(act.dau)} · أسبوعي: ${fmtNum(act.wau)}`} />
         <Stat label="تنزيلات وتثبيت التطبيق (APK)" value={fmtNum(totalDownloadsCount)} icon={Wifi} foot={`أجهزة أندرويد: ${fmtNum(androidDevicesCount)} · GitHub APK: ${fmtNum(ghDownloads || 0)}`} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="مشتركين Pro" value={fmtNum(proUsersCount)} icon={Crown} foot={`${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} إجمالي المبيعات`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="مشتركين Pro" value={fmtNum(proUsersCount)} icon={Crown} foot={allowedTabs.includes('promos') ? `مدفوعات مؤكدة في آخر ٢٠٠ طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : undefined} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label="مفعّلين الإشعارات" value={`${pushPct}%`} icon={BellRing} foot={`${fmtNum(d.tokensCount || 0)} جهاز`} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="المساعد الذكي (7 أيام)" value={fmtNum(aiStats?.total || 0)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs || 0)}ms`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />

@@ -78,6 +78,17 @@ test('paymentRequests: payment reviewers can read but cannot write decisions dir
   await assertFails(updateDoc(doc(reviewer, 'paymentRequests', 'review-test'), { status: 'activated' }))
   await assertFails(setDoc(doc(reviewer, 'proAuditLogs', 'direct-write'), { action: 'admin_review_payment' }))
 })
+test('promoCodes: settings staff can read but must use the server to modify codes', async () => {
+  const staff = googleCtx('promo-staff')
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore()
+    await setDoc(doc(db, 'admins', 'promo-staff@gmail.com'), { role: 'admin', perms: { settings: true } })
+    await setDoc(doc(db, 'promoCodes', 'RFQ-TEST'), { revoked: false })
+  })
+  const promo = doc(staff, 'promoCodes', 'RFQ-TEST')
+  await assertSucceeds(getDoc(promo))
+  await assertFails(updateDoc(promo, { revoked: true }))
+})
 test('familyInvites: only signed-in (non-anonymous) users can look up a code', async () => {
   await assertFails(getDoc(doc(anon, 'familyInvites', 'ABC12345')))
   await assertSucceeds(getDoc(doc(g1, 'familyInvites', 'ABC12345')))

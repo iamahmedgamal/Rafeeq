@@ -1,6 +1,7 @@
 import { csvCell } from './utils/csvCell'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
+import { summarizePayments } from './admin/paymentMetrics'
 import { useModal } from './utils/useModal'
 import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
@@ -419,10 +420,7 @@ function AdminSession({s}){
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-dashboard-${today()}.json`;a.click()
   }
   const proUsersCount=(d.cProfs||[]).filter(x=>x.isPro).length
-  const approvedPays=(d.payReqs||[]).filter(x=>x.status==='activated'||x.status==='code_sent')
-  const pendingPays=(d.payReqs||[]).filter(x=>x.status==='pending').length
-  const totalEgp=approvedPays.filter(x=>x.currency==='EGP').reduce((s,x)=>s+(Number(x.amount)||0),0)
-  const totalUsd=approvedPays.filter(x=>x.currency==='USD').reduce((s,x)=>s+(Number(x.amount)||0),0)
+  const {pendingCount:pendingPays,EGP:totalEgp,USD:totalUsd}=summarizePayments(d.payReqs||[])
   const openUser360=(uid)=>{if(!uid)return;const u=(d.users||[]).find(x=>x.uid===uid)||{uid};const cp=(d.cProfs||[]).find(c=>c.uid===uid);setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}
   const dbNeedle=dbQ.trim().toLowerCase()
   const mergedUsersMap={}
@@ -523,7 +521,7 @@ function AdminSession({s}){
               })}
             </div>
           </div>
-          <div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
+          {can(s,'settings')&&<div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
             <label className="block text-[10px] font-bold text-slate-500">إدارة اشتراك Pro (حدد عدد الأيام):</label>
             <div className="flex flex-wrap items-center gap-1.5">
               {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'rounded-lg px-2 py-1 text-[10px] font-bold '+(Number(u360Days)===dn?'bg-brand text-white':'bg-white dark:bg-night-2')}>{dn} يوم</button>)}
@@ -533,7 +531,7 @@ function AdminSession({s}){
               <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_extend',uid:user360.u.uid,addDays:Number(u360Days)||30})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التفعيل');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:true}}:null);setMsg(`تم منح اشتراك Pro (${u360Days} يوم) للمستخدم ✓`);await loadStatic()})} className={btn+' bg-brand-deep text-brand-gold'}>منح Pro ({u360Days} يوم) ★</button>
               <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_revoke_sub',uid:user360.u.uid})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر الإلغاء');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:false}}:null);setMsg('تم سحب اشتراك Pro من المستخدم ✓');await loadStatic()})} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
             </div>
-          </div>
+          </div>}
           <div className="grid grid-cols-2 gap-2">
             <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_ban_mute',targetUid:user360.u.uid,muteHours:24})});setMsg('تم كتم المستخدم 24 ساعة في المجتمع')})} className={btn+' bg-amber-100 text-amber-900'}>كتم 24 ساعة</button>
             <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const nextBan=!user360.cp?.banned;await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_ban_mute',targetUid:user360.u.uid,banned:nextBan})});setUser360(x=>x?{...x,cp:{...(x.cp||{}),banned:nextBan}}:null);setMsg(nextBan?'تم حظر المستخدم من المجتمع':'تم فك حظر المستخدم')})} className={btn+' bg-rose-100 text-rose-800'}>{user360.cp?.banned?'فك الحظر':'حظر من المجتمع'}</button>
