@@ -1,6 +1,6 @@
-import { applyCors } from './_cors.js'
-import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, serverError } from './_firebaseAdmin.js'
+import { applyCors } from '../server/_cors.js'
+import { requireStaff } from '../server/_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, serverError } from '../server/_firebaseAdmin.js'
 
 // Broadcasts can take longer than the default function timeout.
 export const config = { maxDuration: 60 }

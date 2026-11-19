@@ -18,7 +18,7 @@ async function readVaultSummaries() {
   if (typeof window === 'undefined' || !('indexedDB' in window)) return []
   return new Promise(resolve => {
     try {
-      const req = indexedDB.open('rafeeq_vault_db', 1)
+      const req = indexedDB.open('rafeeq_vault_db', 2)
       req.onerror = () => resolve([])
       req.onsuccess = () => {
         const db = req.result
@@ -63,7 +63,7 @@ export default function LifeTimeline({ onNavigate }) {
   }
 
   const mushafPage = useMemo(() => {
-    const p = Number(readJson('rfq_mushaf_page', 1))
+    const p = Number(readJson('rafeeq_last_mushaf_page', 1))
     return Number.isFinite(p) && p >= 1 && p <= 604 ? p : 1
   }, [])
 
@@ -150,7 +150,7 @@ export default function LifeTimeline({ onNavigate }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-extrabold text-nile dark:text-white">
             <Sparkles size={15} className="text-brand" />
-            <span>منظّم يومك الذكي (Rafeeq Life Organizer)</span>
+            <span>كمّل يومك</span>
           </div>
           <div className="flex items-center gap-1.5 text-[10px] font-bold">
             {weather && (
@@ -172,11 +172,11 @@ export default function LifeTimeline({ onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate('worship')}
-            className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-2.5 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
+            className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
           >
             <div className="flex items-center justify-between w-full">
               <span className="rounded-lg bg-mint-wash p-1.5 text-brand dark:bg-brand/20 dark:text-mint"><BookOpen size={14} /></span>
-              <span className="text-[10px] font-bold text-brand dark:text-mint">صفحة {mushafPage} / 604</span>
+              <span className="whitespace-nowrap text-[10px] font-bold text-brand dark:text-mint" dir="ltr">{mushafPage} / 604</span>
             </div>
             <div className="mt-2">
               <p className="text-xs font-extrabold text-nile dark:text-white">ورد المصحف اليومي</p>
@@ -187,12 +187,12 @@ export default function LifeTimeline({ onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate('transit')}
-            className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-2.5 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
+            className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
           >
             <div className="flex items-center justify-between w-full">
               <span className="rounded-lg bg-mint-wash p-1.5 text-brand dark:bg-brand/20 dark:text-mint"><Train size={14} /></span>
               <span className="text-[10px] font-bold text-brand dark:text-mint">
-                {savedRoutes.length > 0 ? `${savedRoutes.length} مسار محفوظ` : 'مقارنة ذكية'}
+                {savedRoutes.length > 0 ? `${savedRoutes.length} محفوظ` : 'مشوارك'}
               </span>
             </div>
             <div className="mt-2">

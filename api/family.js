@@ -1,5 +1,5 @@
-import { applyCors } from './_cors.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
+import { applyCors } from '../server/_cors.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 const ROLE_LABELS = {
   husband: 'الزوج',

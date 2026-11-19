@@ -11,6 +11,11 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.widget.RemoteViews;
 import java.util.Calendar;
+import java.util.Locale;
+import java.util.TimeZone;
+import java.text.SimpleDateFormat;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class PrayerWidgetProvider extends AppWidgetProvider {
   private static int toMins(String hhmm) {
@@ -33,9 +38,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
       if (am == null) return;
       Calendar target = Calendar.getInstance();
-      if (tomorrow) target.add(Calendar.DAY_OF_YEAR, 1);
-      target.set(Calendar.HOUR_OF_DAY, nextMins / 60);
-      target.set(Calendar.MINUTE, nextMins % 60);
+      // Recompute countdown and select the new dated table after midnight.
+      target.add(Calendar.MINUTE, 1);
       target.set(Calendar.SECOND, 2);
       target.set(Calendar.MILLISECOND, 0);
       AppWidgetManager mgr = AppWidgetManager.getInstance(context);
@@ -52,16 +56,29 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
   public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) {
     SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
     String gov = sp.getString("prayerGov", sp.getString("prayerSub", "القاهرة الكبرى"));
-    String f = fmtTime(sp.getString("prayerFajr", ""));
-    String d = fmtTime(sp.getString("prayerDhuhr", ""));
-    String a = fmtTime(sp.getString("prayerAsr", ""));
-    String m = fmtTime(sp.getString("prayerMaghrib", ""));
-    String is = fmtTime(sp.getString("prayerIsha", ""));
+    String timezone = sp.getString("prayerTimezone", "Africa/Cairo");
+    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+    dateFormat.setTimeZone(TimeZone.getTimeZone(timezone));
+    String today = dateFormat.format(new java.util.Date());
+    JSONObject timings = null;
+    boolean fresh = today.equals(sp.getString("prayerDate", ""));
+    try {
+      JSONArray days = new JSONArray(sp.getString("prayerCalendar", "[]"));
+      for (int idx = 0; idx < days.length(); idx++) {
+        JSONObject day = days.getJSONObject(idx);
+        if (today.equals(day.optString("dateKey"))) { timings = day.optJSONObject("timings"); fresh = timings != null; break; }
+      }
+    } catch (Exception ignored) {}
+    String f = fmtTime(timings != null ? timings.optString("Fajr") : fresh ? sp.getString("prayerFajr", "") : "");
+    String d = fmtTime(timings != null ? timings.optString("Dhuhr") : fresh ? sp.getString("prayerDhuhr", "") : "");
+    String a = fmtTime(timings != null ? timings.optString("Asr") : fresh ? sp.getString("prayerAsr", "") : "");
+    String m = fmtTime(timings != null ? timings.optString("Maghrib") : fresh ? sp.getString("prayerMaghrib", "") : "");
+    String is = fmtTime(timings != null ? timings.optString("Isha") : fresh ? sp.getString("prayerIsha", "") : "");
 
     String[][] prayers = {
       {"الفجر", f}, {"الظهر", d}, {"العصر", a}, {"المغرب", m}, {"العشاء", is}
     };
-    Calendar cal = Calendar.getInstance();
+    Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(timezone));
     int nowMins = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
     int nextIdx = 0;
     int nextMins = -1;
@@ -82,7 +99,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       countdown = prayers[nextIdx][0] + " · -" + (hh > 0 ? hh + "س " : "") + mm + "د";
       scheduleNextRefresh(context, nextMins, tomorrow);
     } else {
-      countdown = sp.getString("prayerMain", "افتح رفيق لتحديث المواقيت");
+      countdown = "افتح رفيق لتحديث مواقيت اليوم";
+      scheduleNextRefresh(context, 0, false);
     }
 
     Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());

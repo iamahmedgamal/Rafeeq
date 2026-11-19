@@ -1,17 +1,10 @@
+# Rafeeq Status — 2.6.8 (Build 268)
 
-## v2.5.6 (Build 256)
-- إصلاح نشر المشاركات في المجتمع وجعل العنوان اختيارياً فعلاً كما يظهر للمستخدم.
-- تثبيت رسائل التنبيه في المجتمع بأسفل الشاشة وإصلاح إزالة المشاركات المحذوفة.
-- تحسين مثبت التحديثات داخل التطبيق ومنع فتح المتصفح التلقائي عند أخطاء الشبكة.
-- تحكم كامل في اهتزاز اللمس (خفيف افتراضياً) وزر مستقل لهزاز الإشعارات.
-
-## v2.5.5 (Build 255)
-- إضافة تحكم كامل في اهتزاز اللمس (إيقاف / خفيف افتراضياً / متوسط / قوي) من حسابي.
-- توسيع الاهتزاز اللطيف ليشمل التنقل الرئيسي وتسجيل الصلاة والجرعات والحفظ.
-- إضافة زر تشغيل/إيقاف هزاز الإشعارات بشكل مستقل مع قنوات أندرويد مخصصة.
-- إصلاحات واستقرار شامل لصفحة صلاتك والمجتمع وتحديثات التطبيق المباشرة.
-# Rafeeq Status — V2.5.4 (Build 254)
-
-- Current Version: `2.5.4` (`build 254`)
-- Worship hardened against corrupted localStorage & listener edge cases.
-- Community notifications deep-link directly to postId; 404 auto-refreshes feed.
+- Current version: `2.6.8`, build `268` (2026-11-19).
+- Local checks: lint PASS; 230/230 tests PASS; production web build PASS, no emitted warnings.
+- Local Chrome UI smoke: PASS, 390/320px, light/dark; screenshots in `artifacts/ui/`.
+- API folder: exactly 12 endpoint files; server helpers live outside it.
+- No production deployment or authenticated production writes performed.
+- No local Android compile/install; native acceptance remains required.
+- Background audio service is not yet wired to WebView players; seven-day prayer alerts need renewal; widgets use a cached dated calendar, not autonomous network refresh.
+- Full implementation/validation details and remaining release gates: [docs/RELEASE_2_6_8_QA.md](docs/RELEASE_2_6_8_QA.md).

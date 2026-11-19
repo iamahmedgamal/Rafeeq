@@ -1,6 +1,6 @@
-export const APP_VERSION = '2.6.7'
-export const APP_BUILD = 267
-export const APP_RELEASE_NOTES = "إصلاح إنشاء الأسرة وكود الدعوة في خطوة واحدة مع حفظ الكود ومنع اختفاء الأسرة.\nإصلاح حفظ البروفايل وتحديث اسم المستخدم في المجتمع.\nتفعيل أزرار حفظ ومشاركة الكروت والـ PDF وأداة قص وتدوير الصور في الخزنة.\nتصميم ويدجت مواقيت الصلاة الخمسة على غرار صلاتك ومنع الزوم العشوائي للصفحات."
+export const APP_VERSION = '2.6.9'
+export const APP_BUILD = 269
+export const APP_RELEASE_NOTES = "إكمال دعم اللغة الإنجليزية الكامل في الخزنة والمجتمع والعبادات والفواتير.\nتوحيد فحص رقم البناء في اختبارات الإصدار لضمان نجاح البناء على GitHub Actions.\nالحفاظ على واجهة رئيسية مرتبة بالأولوية ولوحة تحكم منظمة.\nتحسين إشعارات التشغيل وبث إذاعة القرآن الكريم من القاهرة."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
 }
@@ -10,14 +10,14 @@ export async function checkForAppUpdate(manifestUrl = 'https://rafeeq-eg.vercel.
   const timer = setTimeout(() => ctrl.abort(), 4000)
   try {
     const res = await fetch(`${manifestUrl}?t=${Date.now()}`, { signal: ctrl.signal })
-    clearTimeout(timer)
     if (!res.ok) return null
     const data = await res.json()
     if (isNewerBuild(data?.build)) return data
     return null
   } catch {
-    clearTimeout(timer)
     return null
+  } finally {
+    clearTimeout(timer)
   }
 }
 
@@ -62,7 +62,6 @@ export async function downloadAndInstallApk(apkUrl, onProgress) {
       return 'error:' + (errMsg || 'تعذر التحميل داخل التطبيق')
     }
   }
-  try { window.open(apkUrl, '_blank', 'noopener') } catch {}
   return false
 }
 export function openUpdateInBrowser(url) {

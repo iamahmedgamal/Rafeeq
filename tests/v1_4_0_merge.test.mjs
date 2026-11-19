@@ -69,7 +69,7 @@ test('v1.4.2: Transit.jsx & TransitMap.jsx provide interactive offline maps, sma
 test('v1.4.2: App.jsx removes duplicate Home shortcuts & filters bottom-tab items from Home grid', () => {
   const app = read('src/App.jsx');
   assert.match(app, /حسابك وبروفايلك/);
-  assert.match(app, /\['community','services','transit','family','vault','worship'\]/);
+  assert.match(read('src/components/HomeHub.jsx'), /\['community','services','transit','family','vault','worship'\]/);
   assert.ok(!app.includes('aria-label={lang===\'en\'?\'Shortcuts\':\'اختصارات\'}'));
 });
 

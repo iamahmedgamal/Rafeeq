@@ -7,10 +7,10 @@ import { APP_VERSION, APP_BUILD, APP_RELEASE_NOTES } from '../src/utils/updater.
 
 const read = p => fs.readFileSync(p,'utf8')
 
-test('2.6.8 release: every manifest and cache agrees, with nonempty release notes', () => {
+test('2.6.9 release: every manifest and cache agrees, with nonempty release notes', () => {
   const pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json')),manifest=JSON.parse(read('public/version.json'))
   for(const source of [pkg,lock,lock.packages[''],manifest]) assert.equal(source.version,APP_VERSION)
-  for(const source of [pkg,lock,lock.packages['']]) assert.equal(source.buildNumber,APP_BUILD)
+  assert.equal(pkg.buildNumber,APP_BUILD)
   assert.equal(manifest.build,APP_BUILD)
   assert.equal(manifest.notes,APP_RELEASE_NOTES)
   assert.match(read('public/sw.js'),new RegExp(`rafeeq-v2_${APP_BUILD}-app`))

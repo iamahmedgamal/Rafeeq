@@ -1,3 +1,4 @@
+import { syncAllWidgets } from '../utils/widgets'
 import { trEn } from '../utils/i18nContent'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
@@ -119,7 +120,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
   useEffect(()=>{getDocs(collection(db,'familyGuides')).then(s=>{if(!s.empty)setRemoteGuides(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{})},[])
 
   useEffect(()=>{ls.set('rfq_fam_members',members)},[members])
-  useEffect(()=>{ls.set('rfq_fam_meds',meds)},[meds])
+  useEffect(()=>{ls.set('rfq_fam_meds',meds);syncAllWidgets().catch(()=>{})},[meds])
   useEffect(()=>{ls.set('rfq_fam_fevers',fevers)},[fevers])
   useEffect(()=>{ls.set('rfq_fam_growth',growth)},[growth])
   useEffect(()=>{ls.set('rfq_fam_labs',labs)},[labs])

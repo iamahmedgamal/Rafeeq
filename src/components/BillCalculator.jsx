@@ -5,7 +5,7 @@ import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,
 import {haptic} from '../utils/haptics'
 import {sumSmartExpenses, sumTransitExpenses} from '../utils/budgetTotals'
 
-export default function BillCalculator({remoteCfg={}}){
+export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang==='en'
   const [mode,setMode]=useState('elec')
   const [kwh,setKwh]=useState(220)
   const [m3,setM3]=useState(25)

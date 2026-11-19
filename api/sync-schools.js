@@ -1,6 +1,6 @@
-import { applyCors } from './_cors.js'
-import { requireStaff } from './_auth.js'
-import { getGoogleAccessToken, getServiceAccount, toFsValue } from './_firebaseAdmin.js'
+import { applyCors } from '../server/_cors.js'
+import { requireStaff } from '../server/_auth.js'
+import { getGoogleAccessToken, getServiceAccount, toFsValue } from '../server/_firebaseAdmin.js'
 
 const SOURCE_BASE = 'https://egyptschools.info'
 

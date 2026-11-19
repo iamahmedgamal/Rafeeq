@@ -1,6 +1,6 @@
-import { applyCors } from './_cors.js'
-import { handleAuthStats } from './_adminStats.js'
-import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from './_firebaseAdmin.js'
+import { applyCors } from '../server/_cors.js'
+import { handleAuthStats } from '../server/_adminStats.js'
+import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const config = { maxDuration: 60 }
 

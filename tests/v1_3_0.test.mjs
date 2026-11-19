@@ -7,11 +7,11 @@ import { APP_BUILD, APP_VERSION } from '../src/utils/updater.js'
 test('version is consistent across package, version.json and updater (2.3.0 / 256)', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '2.6.7')
-  assert.equal(ver.version, '2.6.7')
-  assert.equal(ver.build, 267)
-  assert.equal(APP_VERSION, '2.6.7')
-  assert.equal(APP_BUILD, 267)
+  assert.equal(pkg.version, '2.6.9')
+  assert.equal(ver.version, '2.6.9')
+  assert.equal(ver.build, 269)
+  assert.equal(APP_VERSION, '2.6.9')
+  assert.equal(APP_BUILD, 269)
 })
 
 test('v1.3.0 adds 8 Egyptian/Arab character avatars (38 total) and circular frames', () => {
@@ -41,7 +41,7 @@ test('v1.3.0 supports clickable @mentions, FCM push on mentions/replies, compact
   assert.ok(comJsx.includes('openUserByUsername') && comJsx.includes('onMentionClick'))
   assert.ok(comApi.includes('sendFcmToUid') && comApi.includes('notifyUserInboxAndPush'))
   assert.ok(subJsx.includes('expanded') && subJsx.includes('الباقة الأساسية'))
-  assert.ok(appJsx.includes('إيه اللي محتاج تخلصه النهارده؟') && appJsx.includes('خلينا نجهز الورق خطوة بخطوة') && appJsx.includes('topToast'))
+  assert.ok(fs.readFileSync('src/components/HomeHub.jsx','utf8').includes('إيه اللي محتاج تخلصه النهارده؟') && appJsx.includes('خلينا نجهز الورق خطوة بخطوة') && appJsx.includes('topToast'))
   assert.ok(admJsx.includes('sidebarCollapsed') && admJsx.includes('disabledTabs') && admJsx.includes('welcomeTitle'))
 })
 
@@ -52,7 +52,7 @@ test('v1.3.0 fixes Worship SURAH_START_PAGES import, currency-isolated Subscript
   const prm = fs.readFileSync('api/promo.js', 'utf8')
   const rad = fs.readFileSync('api/radar.js', 'utf8')
   const adm = fs.readFileSync('src/Admin.jsx', 'utf8')
-  assert.ok(w.includes('SURAH_START_PAGES') && w.slice(0, 600).includes('SURAH_START_PAGES'))
+  assert.match(w, /import \{[^}]*\bSURAH_START_PAGES\b[^}]*\} from '\.\.\/data\/worship'/)
   assert.ok(sub.includes('INSTAPAY') && sub.includes('PAYPAL') && sub.includes("selMethod === 'paypal'"))
   assert.ok(app.includes('pb-28') && !app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
   assert.ok(prm.includes('admin_revoke_sub'))

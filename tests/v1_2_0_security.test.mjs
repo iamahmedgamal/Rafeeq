@@ -102,7 +102,7 @@ test('notify: staff with only the tickets permission cannot broadcast to everyon
 })
 
 test('partial updates keep untouched fields and support nested/delete paths', async () => {
-  const { partialUpdateWrite, isSafeId } = await import('../api/_firebaseAdmin.js')
+  const { partialUpdateWrite, isSafeId } = await import('../server/_firebaseAdmin.js')
   const w = partialUpdateWrite('n', { status: 'hold', 'members.9x': undefined })
   assert.deepEqual(w.updateMask.fieldPaths, ['status', 'members.`9x`'])
   assert.equal(w.update.fields.members.mapValue.fields['9x'], undefined)

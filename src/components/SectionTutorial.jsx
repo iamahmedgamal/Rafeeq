@@ -1,3 +1,4 @@
+import { useModal } from '../utils/useModal'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { HelpCircle, X } from 'lucide-react'
@@ -115,16 +116,17 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
 
   useEffect(() => { if (openSignal && data) setOpen(true) }, [openSignal])
 
-  if (!data || !open) return null
-
   const dismiss = () => {
     try { localStorage.setItem(`rfq_tut_${tab}`, '1') } catch {}
     setOpen(false)
   }
 
+  const panelRef = useModal(open && !!data, dismiss)
+  if (!data || !open) return null
+
   const modal = (
     <div className="fixed inset-0 z-[90] flex items-center justify-center bg-night/60 p-4" onClick={dismiss} role="dialog" aria-modal="true" aria-label={data.title}>
-      <div className="rf-sheet-up w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-2" onClick={e => e.stopPropagation()}>
+      <div ref={panelRef} tabIndex={-1} className="rf-sheet-up w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-2" onClick={e => e.stopPropagation()}>
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line dark:bg-night-line" />
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
