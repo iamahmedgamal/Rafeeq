@@ -230,7 +230,7 @@ public class RafeeqAudioService extends Service {
     PendingIntent stopPi = PendingIntent.getService(this, 2, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
     int smallIcon = getResources().getIdentifier("ic_stat_rafeeq", "drawable", getPackageName());
-    if (smallIcon == 0) smallIcon = getApplicationInfo().icon;
+    if (smallIcon == 0) smallIcon = android.R.drawable.ic_media_play;
 
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
       ? new Notification.Builder(this, CH_ID)

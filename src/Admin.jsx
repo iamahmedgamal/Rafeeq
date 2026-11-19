@@ -71,7 +71,7 @@ export default function Admin(){
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)
   const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(false),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
-  const [labelsCfg,setLabelsCfg]=useState({}),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
+  const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('نوفمبر 2026')
   const [peakLive,setPeakLive]=useState(()=>{try{return Number(localStorage.getItem('rfq_peak_live')||0)}catch{return 0}})
   const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
@@ -199,6 +199,7 @@ export default function Admin(){
     shareUrl:shareUrl.trim(),
     peakLive,
     labels:labelsCfg,
+    communityTags,
     feedbackEnabled:fbOn,
     feedbackIntervalDays:Math.max(1,Number(fbDays)||3),
     customFaqs,
@@ -222,7 +223,7 @@ export default function Admin(){
       const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
       const apd=ap.exists()?ap.data():{}
       setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'نوفمبر 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||49));setProPriceYearly(String(apd.proPriceYearly||399));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
-      if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
+      if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
       let tokensCount=0
@@ -850,7 +851,15 @@ export default function Admin(){
 
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
+                <div className="flex flex-wrap gap-1.5">
+                  {[['app','التطبيق والتحديثات'],['ui','المظهر والأقسام'],['content','الذكاء والأدوات'],['community','المجتمع والهاشتاجات']].map(([sk,sl])=>(
+                    <button key={sk} type="button" onClick={()=>setSetSub(sk)} className={'shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold '+(setSub===sk?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200')}>{sl}</button>
+                  ))}
+                </div>
+              </div>
+              {setSub==='app'&&<div className="space-y-3">
               <div><label className="mb-1 block text-xs font-bold">رابط تحميل الـ APK المباشر (GitHub Releases)</label><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
@@ -858,6 +867,8 @@ export default function Admin(){
               <div><label className="mb-1 block text-xs font-bold">تاريخ تحديث تعريفات الكهرباء والمياه (يظهر في الحاسبة)</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: نوفمبر 2026"/></div>
               <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
 
+              </div>}
+              {setSub==='ui'&&<div className="space-y-3">
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-extrabold text-nile dark:text-mint">تخصيص أسماء الأقسام والغرف (تعديل مباشر)</p>
@@ -870,6 +881,30 @@ export default function Admin(){
                 </div>
               </div>
 
+
+              </div>}
+              {setSub==='community'&&<div className="space-y-3">
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-extrabold text-nile dark:text-mint">إدارة هاشتاجات المجتمع (الفلاتر)</p>
+                  <button type="button" onClick={()=>setCommunityTags(POST_TAGS)} className="text-[11px] font-bold text-rose-600 underline">استعادة الافتراضي</button>
+                </div>
+                <div className="space-y-1.5">
+                  {communityTags.map((tg,idx)=>(
+                    <div key={tg.id+idx} className="flex items-center gap-2">
+                      <input className={inp} value={tg.label} onChange={e=>setCommunityTags(prev=>prev.map((x,i)=>i===idx?{...x,label:e.target.value}:x))} placeholder="اسم الهاشتاج"/>
+                      <button type="button" onClick={()=>setCommunityTags(prev=>prev.filter((_,i)=>i!==idx))} className="shrink-0 rounded-xl bg-rose-100 px-2.5 py-2 text-[11px] font-bold text-rose-700">حذف</button>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 pt-1">
+                  <input className={inp} value={newTagLabel} onChange={e=>setNewTagLabel(e.target.value)} placeholder="هاشتاج جديد (مثال: نصيحة، تجربة، استفسار...)"/>
+                  <button type="button" onClick={()=>{const lbl=newTagLabel.trim();if(!lbl)return;const id='tag_'+Date.now().toString(36);setCommunityTags(prev=>[...prev,{id,label:lbl,color:'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'}]);setNewTagLabel('')}} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">+ إضافة</button>
+                </div>
+              </div>
+
+              </div>}
+              {setSub==='content'&&<div className="space-y-3">
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">نافذة التقييم والدعم الدورية (Feedback Popup)</p>
                 <div className="flex flex-wrap items-center gap-3">
@@ -948,6 +983,8 @@ export default function Admin(){
                 </div>
               </div>
 
+              </div>}
+              {setSub==='community'&&<div className="space-y-3">
               <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">🏆 قواعد النقط في المجتمع (بدون خصم ديسلايك)</p>
                 <div className="grid grid-cols-3 gap-2 text-xs">
@@ -977,6 +1014,7 @@ export default function Admin(){
                 </div>
               </div>
 
+              </div>}
               <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 

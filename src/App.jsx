@@ -35,7 +35,7 @@ import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs} from './utils/inboxFilter'
-import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk} from './utils/updater'
+import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,openUpdateInBrowser} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
@@ -1029,21 +1029,32 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
           <button type="button" onClick={()=>openPortal('vault')} className="rounded-full bg-paper border border-line px-2.5 py-1 text-nile dark:border-night-line dark:bg-night-2 dark:text-white">+ حفظ مستند بالخزنة</button>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2.5">
-        {orderedCards.filter(c=>!['services','worship','family'].includes(c.id)&&!(disabledTabs||[]).includes(c.id)).map(c=>{
-          const Icon=c.I,isNew=!visited.includes(c.id)
-          return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-tap flex min-h-[112px] flex-col gap-3 rounded-[18px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2 '+align}>
-            <span className="flex w-full items-start justify-between">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15"><Icon size={19}/></span>
-              {isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title={lang==='en'?'Not opened yet':'لسه ما فتحتهوش'}/>}
-            </span>
-            <span className="block">
-              <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{cardTitle(c)}</span>
-              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-slate-500 dark:text-slate-400">{cardDesc(c)}</span>
-            </span>
-          </button>
-        })}
-      </div>
+      {[
+        { title: lang==='en'?'Daily Services & Errands':'خدماتك ومشاويرك اليومية', ids: ['services','transit','bills','vault'] },
+        { title: lang==='en'?'Family, Schools & Travel':'الأسرة والمدارس والسفر', ids: ['family','schools','abroad','emergency'] },
+        { title: lang==='en'?'Worship, Community & Goals':'العبادات والمجتمع والأهداف', ids: ['worship','community','goals'] }
+      ].map(grp=>{
+        const items=grp.ids.map(id=>orderedCards.find(c=>c.id===id)).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+        if(!items.length)return null
+        return <div key={grp.title} className="space-y-2 pt-1">
+          <p className="px-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            {items.map(c=>{
+              const Icon=c.I,isNew=!visited.includes(c.id)
+              return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-tap flex min-h-[108px] flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2 '+align}>
+                <span className="flex w-full items-start justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15"><Icon size={18}/></span>
+                  {isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title={lang==='en'?'Not opened yet':'لسه ما فتحتهوش'}/>}
+                </span>
+                <span className="block">
+                  <span className="block text-[13px] font-bold leading-snug text-nile dark:text-white">{cardTitle(c)}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">{cardDesc(c)}</span>
+                </span>
+              </button>
+            })}
+          </div>
+        </div>
+      })}
     </section>
 
     <button onClick={openTour} className="mx-auto flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-brand"><HelpCircle size={15}/>{t('tourBtn')}</button>
@@ -1355,7 +1366,8 @@ function SuperApp({theme,setTheme}){
         <div className="min-w-0"><p className="text-[13px] font-bold text-nile dark:text-white">{lang==='en'?'Update available':'فيه تحديث جديد'} <span className="font-medium text-slate-500 rf-num" dir="ltr">v{appUpdate.version}</span></p><p className="text-xs text-slate-500 dark:text-slate-400">{lang==='en'?'Optional — install whenever you like.':'اختياري، نزّله وقت ما تحب.'}</p></div>
         <div className="flex shrink-0 gap-1.5">
           <button onClick={()=>{ls.set('rfq_upd_dismissed',String(appUpdate.build||0));setAppUpdate(null)}} className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-500">{lang==='en'?'Later':'بعدين'}</button>
-          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
+          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);openUpdateInBrowser(appUpdate.apkUrl||remoteCfg.playStoreUrl||remoteCfg.apkUrl);return}if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
+          {(appUpdate.apkUrl||remoteCfg.apkUrl)&&<button onClick={()=>openUpdateInBrowser(appUpdate.apkUrl||remoteCfg.playStoreUrl||remoteCfg.apkUrl)} className="rounded-xl border border-brand/30 px-2.5 py-2 text-[11px] font-bold text-brand dark:text-mint">{lang==='en'?'Browser':'المتصفح'}</button>}
         </div>
       </div>
       {updPct!==null&&<div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full bg-brand transition-all" style={{width:updPct+'%'}}/></div>}
@@ -1366,7 +1378,8 @@ function SuperApp({theme,setTheme}){
         <h2 className="mt-3 text-lg font-bold text-nile dark:text-white">{lang==='en'?'Please update Rafeeq':'محتاج تحدّث رفيق'}</h2>
         <p className="mt-1.5 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{lang==='en'?'This version is no longer supported. The update keeps your data.':'النسخة دي مبقتش مدعومة. التحديث بيحافظ على بياناتك كلها.'}</p>
         <ul className="mt-3 space-y-1 text-start text-[13px] text-ink dark:text-slate-200">{releaseNotes(remoteCfg,appUpdate,lang).slice(0,4).map((n,i)=><li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
-        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
+        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);openUpdateInBrowser(appUpdate.apkUrl||remoteCfg.playStoreUrl||remoteCfg.apkUrl);return}if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
+        {(appUpdate.apkUrl||remoteCfg.apkUrl)&&<button onClick={()=>openUpdateInBrowser(appUpdate.apkUrl||remoteCfg.playStoreUrl||remoteCfg.apkUrl)} className="mt-2 w-full rounded-2xl border border-brand/30 py-2.5 text-xs font-bold text-brand dark:text-mint">{lang==='en'?'Download in Browser':'فتح رابط التحديث في المتصفح'}</button>}
       </div>
     </div>}
     {whatsNew&&<div className="fixed inset-0 z-[65] flex items-end justify-center bg-night/50 sm:items-center" role="dialog" aria-modal="true" onClick={()=>setWhatsNew(false)}>

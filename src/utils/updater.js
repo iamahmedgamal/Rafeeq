@@ -1,6 +1,6 @@
-export const APP_VERSION = '2.5.6'
-export const APP_BUILD = 256
-export const APP_RELEASE_NOTES = "إصلاح نشر المشاركات في المجتمع وجعل العنوان اختيارياً فعلاً كما يظهر للمستخدم.\nتثبيت رسائل التنبيه في المجتمع بأسفل الشاشة وإصلاح إزالة المشاركات المحذوفة.\nتحسين مثبت التحديثات داخل التطبيق ومنع فتح المتصفح التلقائي عند أخطاء الشبكة.\nتحكم كامل في اهتزاز اللمس (خفيف افتراضياً) وزر مستقل لهزاز الإشعارات."
+export const APP_VERSION = '2.5.8'
+export const APP_BUILD = 258
+export const APP_RELEASE_NOTES = "إعادة تنظيم إعدادات الداشبورد إلى 4 تبويبات فرعية مريحة وسريعة.\nترتيب الشاشة الرئيسية في 3 مجموعات واضحة لتسهيل الوصول.\nتوسيع بيانات القاهرة والجيزة في المصالح الحكومية والمواقف والأتوبيسات والمدارس."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
 }
@@ -64,4 +64,8 @@ export async function downloadAndInstallApk(apkUrl, onProgress) {
   }
   try { window.open(apkUrl, '_blank', 'noopener') } catch {}
   return false
+}
+export function openUpdateInBrowser(url) {
+  if (!url) return false
+  try { window.open(url, '_blank', 'noopener,noreferrer'); return true } catch { return false }
 }

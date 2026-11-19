@@ -20,7 +20,7 @@ import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
 
-async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '') {
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق') {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
@@ -31,12 +31,21 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     if (!cap?.isNativePlatform?.()) return
     const mn = cap?.Plugins?.MediaNotif
     if (mn) {
-      if (playing) await mn.show({ title: `🎧 ${title}`, artist, streamUrl })
+      if (playing) await mn.show({ title: `🎧 ${title}`, artist })
       else await mn.hide()
       return
     }
     const { LocalNotifications } = await import('@capacitor/local-notifications')
     if (playing) {
+      try {
+        await LocalNotifications.createChannel({
+          id: 'rafeeq_media_playback',
+          name: 'تشغيل الصوت والقرآن',
+          importance: 3,
+          visibility: 1,
+          vibration: false
+        })
+      } catch {}
       await LocalNotifications.schedule({
         notifications: [{
           id: 9901,
@@ -44,7 +53,7 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
           body: `${artist} · اضغط للعودة إلى المشغل`,
           ongoing: true,
           autoCancel: false,
-          channelId: 'rafeeq_adhan_silent_v2'
+          channelId: 'rafeeq_media_playback'
         }]
       })
     } else {
@@ -491,7 +500,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             navigator.mediaSession.setActionHandler('play', () => radioRef.current?.play().then(() => setRadioOn(true)).catch(() => {}))
             navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
             navigator.mediaSession.setActionHandler('stop', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
-            syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', u)
+            syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
           } catch {}
         }
         return
@@ -1190,13 +1199,23 @@ function SurahPlayer(){
   const [err,setErr]=useState('')
   const ref=useRef(null)
   const urlFor=(r,n)=>`${RECITER_URLS[r]}/${String(n).padStart(3,'0')}.mp3`
+  useEffect(()=>{
+    const mn=typeof window!=='undefined'?window.Capacitor?.Plugins?.MediaNotif:null
+    if(!mn?.addListener)return
+    let h=null
+    try{Promise.resolve(mn.addListener('mediaAction',ev=>{if(ev?.action==='stop'){try{ref.current?.pause()}catch{};setOn(false);syncMediaPlaybackNotif(false)}})).then(l=>{h=l}).catch(()=>{})}catch{}
+    return()=>{try{h?.remove?.()}catch{}}
+  },[])
   const meta=(r,n)=>{
+    const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]
+    const art=(RECITERS.find(x=>x.id===r)||{}).name||'تطبيق رفيق'
+    syncMediaPlaybackNotif(true,'سورة '+nm,art)
     try{
       if('mediaSession' in navigator){
-        const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]
-        navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+nm,artist:(RECITERS.find(x=>x.id===r)||{}).name||'',album:'رفيق'})
-        navigator.mediaSession.setActionHandler('play',()=>ref.current&&ref.current.play().then(()=>setOn(true)).catch(()=>{}))
-        navigator.mediaSession.setActionHandler('pause',()=>{ref.current&&ref.current.pause();setOn(false)})
+        navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+nm,artist:art,album:'رفيق'})
+        navigator.mediaSession.setActionHandler('play',()=>ref.current&&ref.current.play().then(()=>{setOn(true);syncMediaPlaybackNotif(true,'سورة '+nm,art)}).catch(()=>{}))
+        navigator.mediaSession.setActionHandler('pause',()=>{ref.current&&ref.current.pause();setOn(false);syncMediaPlaybackNotif(false)})
+        navigator.mediaSession.setActionHandler('stop',()=>{ref.current&&ref.current.pause();setOn(false);syncMediaPlaybackNotif(false)})
         navigator.mediaSession.setActionHandler('nexttrack',()=>go(n<114?n+1:1,r))
         navigator.mediaSession.setActionHandler('previoustrack',()=>go(n>1?n-1:114,r))
       }
@@ -1209,7 +1228,7 @@ function SurahPlayer(){
     a.src=urlFor(r,n)
     a.play().then(()=>{setOn(true);meta(r,n)}).catch(()=>{setOn(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')})
   }
-  const stop=()=>{const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false)}
+  const stop=()=>{const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false);syncMediaPlaybackNotif(false)}
   return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
     <h3 className="text-base font-extrabold">استماع للقرآن بدون فتح المصحف</h3>
     <p className="text-xs text-slate-500 dark:text-slate-400">اختر القارئ والسورة، وتنتقل للسورة التالية تلقائياً.</p>

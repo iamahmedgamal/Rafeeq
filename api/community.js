@@ -440,7 +440,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (postRl && now - Number(postRl.lastAttemptMs || 0) < POST_RATE_MS) {
         return res.status(429).json({ error: 'استنى دقيقة بين كل منشور والتاني' })
       }
-      const cleanTag = ALLOWED_TAGS.has(tag) ? tag : 'question'
+      const cleanTag = (ALLOWED_TAGS.has(tag) || /^[a-z0-9_-]{2,32}$/i.test(String(tag || '').trim())) ? String(tag).trim() : 'question'
       const cleanTitle = String(title || '').trim().slice(0, 120)
       const cleanBody = String(body || '').trim().slice(0, 1500)
       if (cleanBody.length < 4) {
@@ -547,7 +547,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const er = await patchFields(base, docPath('communityPosts', postId), {
         title: cleanTitle,
         body: cleanBody,
-        tag: ALLOWED_TAGS.has(tag) ? tag : (post.tag || 'question'),
+        tag: (ALLOWED_TAGS.has(tag) || /^[a-z0-9_-]{2,32}$/i.test(String(tag || '').trim())) ? String(tag).trim() : (post.tag || 'question'),
         updatedAt: nowIso
       }, fsHeaders)
       if (!er.ok) return res.status(409).json({ error: 'تعذر حفظ التعديل' })

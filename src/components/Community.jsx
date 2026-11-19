@@ -57,7 +57,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [helperWait, setHelperWait] = useState('')
   const [helperFee, setHelperFee] = useState('')
   const [newBody, setNewBody] = useState('')
-  const [newTag, setNewTag] = useState('question')
+  const activeTags = (Array.isArray(remoteCfg?.communityTags) && remoteCfg.communityTags.length)
+    ? remoteCfg.communityTags.filter(t => t && t.id && t.label).map(t => ({ id: String(t.id), label: String(t.label), color: t.color || 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' }))
+    : POST_TAGS
+  const [newTag, setNewTag] = useState(() => activeTags[0]?.id || 'question')
   const [asOfficial, setAsOfficial] = useState(false)
   const [busy, setBusy] = useState(false)
 
@@ -249,7 +252,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       return
     }
     setBusy(true); setMsg('')
-    const fullBody = [newBody.trim(), helperLoc.trim() ? `📍 المنطقة: ${helperLoc.trim()}` : '', helperType.trim() ? `🏷️ النوع/الوسيلة: ${helperType.trim()}` : '', helperWait.trim() ? `⏱️ وقت الانتظار: ${helperWait.trim()}` : '', helperFee.trim() ? `💵 الرسوم الفعلية: ${helperFee.trim()}` : ''].filter(Boolean).join('\n')
+    const fullBody = newBody.trim()
     const res = await callApi({ action: 'create_post', room, tag: newTag, title: newTitle.trim(), body: fullBody, asOfficialRafeeq: isAdminUser && asOfficial })
     setBusy(false)
     if (res?.post) {
@@ -378,7 +381,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         : posts.filter(p => (p.tag || 'question') === tagFilter))
     .filter(p => !blockedUids.includes(p.uid) && !p.deletedByUser && p.status !== 'deleted_by_user')
     .filter(p => {
-      if (commGovFilter !== 'all' && !`${p.title || ''} ${p.body || ''}`.includes(commGovFilter)) return false
       if (!commSearch.trim()) return true
       const q = commSearch.trim().toLowerCase()
       return `${p.title || ''} ${p.body || ''} ${p.authorName || ''}`.toLowerCase().includes(q)
@@ -451,7 +453,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         {viewMode === 'feed' && (
           <div className="flex flex-wrap gap-1.5">
             <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>الكل</button>
-            {POST_TAGS.map(tg => (
+            {activeTags.map(tg => (
               <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
             ))}
             <button onClick={() => setTagFilter('solved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'solved' ? 'bg-emerald-600 text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
@@ -463,23 +465,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           </div>
         )}
         {viewMode === 'feed' && (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 pt-1">
+          <div className="pt-1">
             <input
               value={commSearch}
               onChange={e => setCommSearch(e.target.value)}
-              placeholder="🔍 ابحث في تجارب وأسئلة الأعضاء (بطاقة، جواز، مترو...)"
-              className="sm:col-span-2 w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-semibold outline-none focus:border-brand dark:border-night-line dark:bg-night"
+              placeholder="🔍 ابحث في المجتمع..."
+              className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-semibold outline-none focus:border-brand dark:border-night-line dark:bg-night"
             />
-            <select
-              value={commGovFilter}
-              onChange={e => setCommGovFilter(e.target.value)}
-              className="w-full rounded-xl border border-softgray bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night"
-            >
-              <option value="all">📍 كل المحافظات والمناطق</option>
-              {['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الدقهلية', 'الشرقية', 'طنطا', 'أسيوط', 'سوهاج'].map(g => (
-                <option key={g} value={g}>📍 {g}</option>
-              ))}
-            </select>
           </div>
         )}
         <p className="text-[11px] text-slate-500 dark:text-slate-400">{getRoomDesc(curRoomObj)}</p>
@@ -514,40 +506,12 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       {showNew && (
         <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
-            {POST_TAGS.map(tg => (
+            {activeTags.map(tg => (
               <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-paper dark:bg-night')}>{tg.label}</button>
             ))}
           </div>
-          <div>
-            <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={room === 'transit' ? 'عنوان اختياري (مثال: أروح التجمع الخامس من رمسيس إزاي؟)' : room === 'services' ? 'عنوان اختياري (مثال: الأوراق المطلوبة في سجل مدني...)' : 'عنوان اختياري (مثال: أفضل روتين نوم أو دكتور أطفال في...)'} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
-            <div className="mt-1 flex justify-between text-[10px]">
-              <span className="text-brand font-bold">العنوان اختياري — أو اكتب سؤالك/مساعدتك مباشرة</span>
-              <span className="text-slate-400">{titleLen}/120</span>
-            </div>
-          </div>
-          {similarExistingPosts.length > 0 && (
-            <div className="rounded-2xl border border-brand/30 bg-mint-wash/50 p-2.5 text-[11px] dark:bg-night space-y-1">
-              <p className="font-extrabold text-brand dark:text-mint">💡 وجدنا تجارب مشابهة لسؤالك في المجتمع — راجعها قبل النشر:</p>
-              {similarExistingPosts.map(sp => (
-                <button key={sp.id} type="button" onClick={() => { setShowNew(false); setCommSearch(sp.title || '') }} className="block w-full truncate text-right font-bold text-nile underline dark:text-slate-200">
-                  • {sp.title || sp.body?.slice(0, 60)}
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <input value={helperLoc} onChange={e => setHelperLoc(e.target.value)} placeholder="📍 الموقع / المحافظة / المكتب (اختياري)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
-            <input value={helperType} onChange={e => setHelperType(e.target.value)} placeholder={room === 'transit' ? '🚐 الوسيلة (ميكروباص، مترو، أتوبيس...)' : '🏷️ نوع الخدمة أو الموضوع (اختياري)'} className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
-            <input value={helperWait} onChange={e => setHelperWait(e.target.value)} placeholder="⏱️ وقت الانتظار الفعلي (مثال: 20 دقيقة)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
-            <input value={helperFee} onChange={e => setHelperFee(e.target.value)} placeholder="💵 الرسوم/التكلفة الفعلية (مثال: 175 ج.م)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
-          </div>
-          <div>
-            <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب التفاصيل..." className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
-            <div className="mt-1 flex justify-between text-[10px]">
-              <span className={bodyLen >= 6 ? 'text-brand font-bold' : 'text-amber-700 dark:text-amber-300'}>التفاصيل: {bodyLen} / 6 أحرف على الأقل</span>
-              <span className="text-slate-400">{bodyLen}/1500</span>
-            </div>
-          </div>
+          <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="العنوان (اختياري)" className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
+          <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="اكتب البوست هنا..." className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
           {isAdminUser && (
             <label className="flex items-center gap-2 text-xs font-bold text-nile dark:text-mint">
               <input type="checkbox" checked={asOfficial} onChange={e => setAsOfficial(e.target.checked)} />
@@ -604,7 +568,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           {!loading && !visiblePosts.length && <div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">لا توجد مشاركات مطابقة هنا بعد. ابدأ بأول سؤال أو نصيحة!</div>}
           {visiblePosts.map(p => {
             const tr = getTierForPoints(p.authorPoints || 0)
-            const tagObj = POST_TAGS.find(t => t.id === (p.tag || 'question')) || POST_TAGS[0]
+            const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]
             const myV = myVotes[`post_${p.id}`] || 0
             const isOwner = user?.uid === p.uid
             const isSaved = bookmarkedIds.includes(p.id)
