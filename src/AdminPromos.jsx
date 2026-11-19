@@ -2,12 +2,18 @@ import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, updateDoc } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, startAfter, updateDoc, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
+const PAGE_SIZE = 25
+const REVIEW_STATES = ['pending', 'processing', 'approved']
+const PAYMENT_TABS = [
+  ['pending', 'مستنية المراجعة'], ['activated', 'اتفعّلت'], ['code_sent', 'الكود اتبعت'],
+  ['rejected', 'مرفوضة'], ['refunded', 'مستردة'], ['all', 'الكل']
+]
 const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300'
 
 function randCode(prefix = 'RFQ') {
@@ -43,6 +49,10 @@ export default function AdminPromos({ managePricing }) {
   const [redemptions, setRedemptions] = useState([])
   const [payReqs, setPayReqs] = useState([])
   const [reqFilter, setReqFilter] = useState('pending')
+  const [cursors, setCursors] = useState([])
+  const [nextCursor, setNextCursor] = useState(null)
+  const [paymentLoad, setPaymentLoad] = useState('loading')
+  const [paymentRefresh, setPaymentRefresh] = useState(0)
   const [pkg, setPkg] = useState('Rafeeq Pro')
   const [days, setDays] = useState(30)
   const [maxUses, setMaxUses] = useState(1)
@@ -79,13 +89,32 @@ export default function AdminPromos({ managePricing }) {
       const pSnap = await getDoc(doc(db, 'settings', 'pricing'))
       if (pSnap.exists()) setPricing(p => ({ ...p, ...pSnap.data() }))
     } catch {}
-    try {
-      const prSnap = await getDocs(query(collection(db, 'paymentRequests'), orderBy('createdAt', 'desc'), limit(60)))
-      setPayReqs(prSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load() }, [managePricing])
+
+  useEffect(() => {
+    let active = true
+    setPaymentLoad('loading')
+    const cursor = cursors.at(-1)
+    const filters = reqFilter === 'all' ? [] : [
+      reqFilter === 'pending' ? where('status', 'in', REVIEW_STATES) : where('status', '==', reqFilter)
+    ]
+    const requests = query(collection(db, 'paymentRequests'), ...filters, orderBy('createdAt', 'desc'),
+      ...(cursor ? [startAfter(cursor)] : []), limit(PAGE_SIZE + 1))
+    getDocs(requests).then(snapshot => {
+      if (!active) return
+      const page = snapshot.docs.slice(0, PAGE_SIZE)
+      setPayReqs(page.map(item => ({ ...item.data(), id: item.id })))
+      setNextCursor(snapshot.size > PAGE_SIZE ? page.at(-1) : null)
+      setPaymentLoad('ready')
+    }).catch(() => {
+      if (active) setPaymentLoad('error')
+    })
+    return () => { active = false }
+  }, [reqFilter, cursors, paymentRefresh])
+
+  const refreshPayments = () => setPaymentRefresh(n => n + 1)
 
   const savePricing = async e => {
     e.preventDefault()
@@ -129,7 +158,7 @@ export default function AdminPromos({ managePricing }) {
     } catch (err) {
       setMsg(err.message)
     } finally {
-      await load()
+      refreshPayments()
       setReviewing('')
     }
   }
@@ -147,7 +176,7 @@ export default function AdminPromos({ managePricing }) {
       const j = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(j.error || 'فشل التحديث')
       setMsg('تم تحديث حالة الطلب بنجاح ✓')
-      load()
+      refreshPayments()
     } catch (e) { setMsg('خطأ: ' + e.message) }
   }
 
@@ -240,22 +269,20 @@ export default function AdminPromos({ managePricing }) {
 
   const nq = searchQ.trim().toLowerCase()
   const filteredCodes = codes.filter(c => !nq || `${c.code || ''} ${c.packageName || ''}`.toLowerCase().includes(nq))
-  const filteredReqs = payReqs.filter(r => reqFilter === 'all' || (r.status || 'pending') === reqFilter)
-
   return (
     <div className="space-y-4">
       {msg && <p role="status" className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
 
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">طلبات الدفع والتفعيل ({payReqs.filter(r => (r.status || 'pending') === 'pending').length} جديد)</h2>
+          <h2 className="font-bold">طلبات الدفع والتفعيل</h2>
           <div className="flex flex-wrap gap-1">
-            {[['pending', 'بانتظار المراجعة'], ['activated', 'تم التفعيل'], ['code_sent', 'تم إرسال الكود'], ['rejected', 'مرفوض'], ['refunded', 'مسترد'], ['all', 'الكل']].map(([k, l]) => (
-              <button key={k} type="button" onClick={() => setReqFilter(k)} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+            {PAYMENT_TABS.map(([k, l]) => (
+              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
             ))}
           </div>
         </div>
-        {filteredReqs.map(rq => (
+        {paymentLoad === 'ready' && payReqs.map(rq => (
           <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -284,17 +311,24 @@ export default function AdminPromos({ managePricing }) {
               </button>
             )}
             <div className="flex flex-wrap gap-1.5">
-              {!rq.delivered && ['pending', 'processing', 'approved'].includes(rq.status || 'pending') && <>
+              {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
               <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
               <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" disabled={!!reviewing} onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
               </>}
-                    <button type="button" onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">استرداد (Refund)</button>
+                    <button type="button" onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>
                     <button type="button" onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}
-        {!filteredReqs.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد طلبات دفع في هذا التصنيف حالياً.</p>}
+        {paymentLoad === 'loading' && <p role="status" className="text-sm">جاري تحميل طلبات الدفع…</p>}
+        {paymentLoad === 'error' && <p role="status" className="text-sm">طلبات الدفع ما اتحمّلتش. <button type="button" onClick={refreshPayments} className="font-bold underline">جرّب تاني</button></p>}
+        {paymentLoad === 'ready' && payReqs.length === 0 && <p className="text-sm">مفيش طلبات دفع في الصفحة دي.</p>}
+        {paymentLoad === 'ready' && (cursors.length > 0 || nextCursor) && <div className="flex items-center justify-between gap-3 text-sm">
+          <button type="button" disabled={!cursors.length} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => value.slice(0, -1))}}>السابق</button>
+          <span>صفحة {cursors.length + 1}</span>
+          <button type="button" disabled={!nextCursor} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => [...value, nextCursor])}}>التالي</button>
+        </div>}
       </div>
 
       {managePricing && <>
