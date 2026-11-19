@@ -273,7 +273,7 @@ export default async function handler(req, res) {
     const ownProfileWrite = changes => {
       const name = `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`
       return profRaw
-        ? partialUpdateWrite(name, changes, { updateTime: profRaw.updateTime })
+        ? partialUpdateWrite(name, changes)
         : { currentDocument: { exists: false }, update: { name, fields: toFsDoc({ ...curProf, ...changes }) } }
     }
 
@@ -444,7 +444,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const cleanTitle = String(title || '').trim().slice(0, 120)
       const cleanBody = String(body || '').trim().slice(0, 1500)
       if (cleanBody.length < 4) {
-        return res.status(400).json({ error: 'اكتب عنواناً (4 أحرف على الأقل) وتفاصيل (6 أحرف على الأقل) للمشاركة' })
+        return res.status(400).json({ error: 'اكتب تفاصيل واضحة للمشاركة (4 أحرف على الأقل).' })
       }
 
       const modCfg = await getModerationConfig(base, fsHeaders)
@@ -511,13 +511,17 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         headers: fsHeaders,
         body: JSON.stringify({
           writes: [
-            { currentDocument: postRlRaw?.updateTime ? { updateTime: postRlRaw.updateTime } : { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${postRlId}`, fields: toFsDoc({ uid: user.uid, lastAttemptMs: now, updatedAt: nowIso }) } },
+            { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${postRlId}`, fields: toFsDoc({ uid: user.uid, lastAttemptMs: now, updatedAt: nowIso }) } },
             { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries(postFields).map(([k, v]) => [k, toFsValue(v)])) } },
             ownProfileWrite(profFields)
           ]
         })
       })
-      if (!r.ok) return res.status(500).json({ error: 'تعذر نشر المشاركة' })
+      if (!r.ok) {
+        const errTxt = await r.text().catch(() => '')
+        console.error('create_post commit failed:', r.status, errTxt.slice(0, 300))
+        return res.status(500).json({ error: 'تعذر نشر المشاركة، حاول مرة أخرى.' })
+      }
       await notifyMentions(sa, base, fsHeaders, `${cleanTitle} ${cleanBody}`, postFields.authorName, user.uid, postId)
       const postDelta = nextPoints - (Number(curProf.points) || 0)
       if (postDelta) await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: postDelta, category: 'interaction', reason: 'نشر مشاركة في المجتمع', refId: postId, actor: user.uid })
@@ -631,7 +635,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         headers: fsHeaders,
         body: JSON.stringify({
           writes: [
-            { currentDocument: rlRaw?.updateTime ? { updateTime: rlRaw.updateTime } : { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`, fields: { uid: toFsValue(user.uid), lastAttemptMs: toFsValue(now) } } },
+            { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`, fields: { uid: toFsValue(user.uid), lastAttemptMs: toFsValue(now) } } },
             { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}/comments/${commentId}`, fields: Object.fromEntries(Object.entries(cFields).map(([k, v]) => [k, toFsValue(v)])) } },
             partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, { commentsCount: (Number(post.commentsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
             ownProfileWrite(profFields)

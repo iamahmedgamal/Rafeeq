@@ -127,14 +127,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         ? query(collection(db, 'communityPosts'), where('room', '==', room), where('status', '==', 'active'), orderBy('pinned', 'desc'), orderBy('createdAt', 'desc'), limit(15))
         : query(collection(db, 'communityPosts'), where('room', '==', room), where('status', '==', 'active'), orderBy('pinned', 'desc'), orderBy('createdAt', 'desc'), startAfter(lastDoc), limit(15))
       const snap = await getDocs(q)
-      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      const list = snap.docs.map(d => ({ ...d.data(), id: d.id }))
       setPosts(prev => reset ? list : [...prev, ...list])
       setLastDoc(snap.docs[snap.docs.length - 1] || null)
       setHasMore(snap.docs.length === 15)
     } catch {
       try {
         const snap = await getDocs(query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'), limit(50)))
-        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        const list = snap.docs.map(d => ({ ...d.data(), id: d.id }))
           .filter(p => p.room === room && p.status === 'active')
           .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0))
         setPosts(list)
@@ -239,10 +239,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const submitPost = async e => {
     e.preventDefault()
     if (busy) return
-    const tLen = newTitle.trim().length
     const bLen = newBody.trim().length
-    if (tLen < 4 || bLen < 6) {
-      setMsg(`اكتب عنواناً (4 أحرف على الأقل — الحالي ${tLen}) وتفاصيل واضحة (6 أحرف على الأقل — الحالي ${bLen}).`)
+    if (bLen < 4) {
+      setMsg(`اكتب تفاصيل واضحة للمشاركة (4 أحرف على الأقل — الحالي ${bLen}).`)
       return
     }
     if (/\b[23]\d{13}\b/.test(newBody + ' ' + newTitle) || /\b01[0125]\d{8}\b/.test(newBody + ' ' + newTitle)) {
@@ -327,8 +326,17 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }
 
   const deleteItem = async (targetType, postId, commentId) => {
-    const res = await callApi({ action: 'delete_item', targetType, postId, commentId })
-    if (!res) return
+    if (!auth.currentUser || !auth.currentUser.email) { setMsg('سجّل الدخول بجوجل أولاً.'); return }
+    const token = await auth.currentUser.getIdToken()
+    const r = await fetch(apiUrl('/api/community'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ action: 'delete_item', targetType, postId, commentId }) })
+    const j = await r.json().catch(() => ({}))
+    if (r.status === 404) {
+      if (targetType === 'post') setPosts(p => p.filter(x => x.id !== postId))
+      else setCommentsByPost(p => ({ ...p, [postId]: (p[postId] || []).filter(c => c.id !== commentId) }))
+      setMsg('تمت إزالة المشاركة من القائمة.')
+      return
+    }
+    if (!r.ok || !j.ok) { setMsg(j.error || 'تعذر الحذف.'); return }
     if (targetType === 'post') setPosts(p => p.filter(x => x.id !== postId))
     else setCommentsByPost(p => ({ ...p, [postId]: (p[postId] || []).filter(c => c.id !== commentId) }))
   }
@@ -501,7 +509,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         </button>
       </div>
 
-      {msg && <div className="rounded-2xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">{msg}</div>}
+      {msg && <div className="fixed inset-x-4 bottom-20 z-50 mx-auto flex max-w-md items-center justify-between gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-950 shadow-lg dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"><span>{msg}</span><button type="button" onClick={() => setMsg('')} className="shrink-0 rounded-lg p-1 hover:bg-amber-200/50" aria-label="إغلاق"><X size={14} /></button></div>}
 
       {showNew && (
         <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
@@ -665,7 +673,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   </div>
                 ) : (
                   <div>
-                    <h4 className="text-sm font-extrabold text-nile dark:text-white">{p.title}</h4>
+                    {p.title && <h4 className="text-sm font-extrabold text-nile dark:text-white">{p.title}</h4>}
                     <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300 whitespace-pre-line">{renderMentionText(p.body, openUserByUsername)}</p>
                   </div>
                 )}

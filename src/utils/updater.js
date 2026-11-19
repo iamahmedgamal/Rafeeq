@@ -1,6 +1,6 @@
-export const APP_VERSION = '2.5.5'
-export const APP_BUILD = 255
-export const APP_RELEASE_NOTES = "إضافة تحكم كامل في اهتزاز اللمس (إيقاف / خفيف افتراضياً / متوسط / قوي) من حسابي.\nتوسيع الاهتزاز اللطيف ليشمل التنقل الرئيسي وتسجيل الصلاة والجرعات والحفظ.\nإضافة زر تشغيل/إيقاف هزاز الإشعارات بشكل مستقل مع قنوات أندرويد مخصصة.\nإصلاحات واستقرار شامل لصفحة صلاتك والمجتمع وتحديثات التطبيق المباشرة."
+export const APP_VERSION = '2.5.6'
+export const APP_BUILD = 256
+export const APP_RELEASE_NOTES = "إصلاح نشر المشاركات في المجتمع وجعل العنوان اختيارياً فعلاً كما يظهر للمستخدم.\nتثبيت رسائل التنبيه في المجتمع بأسفل الشاشة وإصلاح إزالة المشاركات المحذوفة.\nتحسين مثبت التحديثات داخل التطبيق ومنع فتح المتصفح التلقائي عند أخطاء الشبكة.\nتحكم كامل في اهتزاز اللمس (خفيف افتراضياً) وزر مستقل لهزاز الإشعارات."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
 }
@@ -56,7 +56,11 @@ export async function downloadAndInstallApk(apkUrl, onProgress) {
       }
     }
   } catch (e) {
-    if (String(e?.message || e || '').includes('NEEDS_PERMISSION')) return 'needs_permission'
+    const errMsg = String(e?.message || e || '')
+    if (errMsg.includes('NEEDS_PERMISSION')) return 'needs_permission'
+    if (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.ApkInstaller?.downloadAndInstall) {
+      return 'error:' + (errMsg || 'تعذر التحميل داخل التطبيق')
+    }
   }
   try { window.open(apkUrl, '_blank', 'noopener') } catch {}
   return false

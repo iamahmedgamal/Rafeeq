@@ -12,9 +12,9 @@ import { APP_TONES, LEGACY_NOTIFICATION_CHANNELS, PRAYER_VOICES } from '../src/u
 test('V1.7.0 Global Release: version 1.7.0 / build 180 & restored GitHub Actions workflow', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '2.5.5')
-  assert.equal(ver.version, '2.5.5')
-  assert.equal(ver.build, 255)
+  assert.equal(pkg.version, '2.5.6')
+  assert.equal(ver.version, '2.5.6')
+  assert.equal(ver.build, 256)
   assert.ok(fs.existsSync('.github/workflows/android-apk.yml'))
   assert.ok(fs.existsSync('.eslintrc.json'))
   assert.ok(fs.existsSync('.gitignore'))
@@ -32,9 +32,9 @@ test('V1.7.0 Mushaf fixes: non-clipping viewBox padding, PNG/SVG MIME separation
 
   assert.equal(RECITERS.length, 8)
   assert.equal(Object.keys(EVERYAYAH_FOLDERS).length, 8)
-  const urls = buildEveryAyahUrls('ar.husary', 2, 255)
-  assert.equal(urls[0], 'https://everyayah.com/data/Husary_128kbps/002255.mp3')
-  assert.equal(urls[1], 'https://mirrors.quranicaudio.com/everyayah/Husary_128kbps/002255.mp3')
+  const urls = buildEveryAyahUrls('ar.husary', 2, 256)
+  assert.equal(urls[0], 'https://everyayah.com/data/Husary_128kbps/002256.mp3')
+  assert.equal(urls[1], 'https://mirrors.quranicaudio.com/everyayah/Husary_128kbps/002256.mp3')
   assert.ok(TAFSIR_EDITIONS.some(e => e.id === 'ar.muyassar'))
   assert.ok(TAFSIR_EDITIONS.some(e => e.id === 'ar.jalalayn'))
 
