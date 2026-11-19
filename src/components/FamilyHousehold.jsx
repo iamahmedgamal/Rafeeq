@@ -1,6 +1,6 @@
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
-import { addDoc, arrayRemove, collection, doc, onSnapshot, orderBy, query, updateDoc } from 'firebase/firestore'
+import { addDoc, arrayRemove, collection, doc, getDocs, limit, onSnapshot, orderBy, query, updateDoc, where } from 'firebase/firestore'
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
 import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES } from '../utils/familySafety'
@@ -23,6 +23,8 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const [inviteRole, setInviteRole] = useState('wife')
   const [generatedInvite, setGeneratedInvite] = useState('')
   const [copied, setCopied] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [localMsg, setLocalMsg] = useState('')
 
   const [selectedMedId, setSelectedMedId] = useState('')
   const [actualDose, setActualDose] = useState('')
@@ -30,7 +32,19 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const [dupWarning, setDupWarning] = useState(null)
 
   useEffect(() => {
-    ensureAuth().then(u => setMyUid(u.uid)).catch(() => {})
+    ensureAuth().then(async u => {
+      setMyUid(u.uid)
+      if (!familyId && u?.uid && !u.isAnonymous) {
+        try {
+          const snap = await getDocs(query(collection(db, 'families'), where('memberUids', 'array-contains', u.uid), limit(1)))
+          if (!snap.empty) {
+            const fid = snap.docs[0].id
+            setFamilyId(fid)
+            try { localStorage.setItem('rfq_family_id', fid) } catch {}
+          }
+        } catch {}
+      }
+    }).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -52,11 +66,15 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const myMemberRole = family?.members?.[myUid]?.role || null
   const isAdmin = canManageFamily(myMemberRole)
 
+  const notifyMsg = txt => { setLocalMsg(txt); onNotice?.(txt) }
+
   const createFamily = async () => {
+    if (busy) return
+    setBusy(true); setLocalMsg('')
     try {
       const u = await ensureAuth()
       if (!u.email || u.isAnonymous) {
-        onNotice?.('سجّل الدخول بحساب Google أولاً لإنشاء أسرة مشتركة.')
+        notifyMsg('سجّل الدخول بحساب Google أولاً لإنشاء أسرة مشتركة.')
         return
       }
       const token = await u.getIdToken()
@@ -67,20 +85,36 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        onNotice?.(data.error || 'تعذر إنشاء الأسرة — تأكد من تسجيل الدخول بجوجل واتصالك بالإنترنت.')
+        notifyMsg(data.error || 'تعذر إنشاء الأسرة — تأكد من تسجيل الدخول بجوجل واتصالك بالإنترنت.')
         return
       }
       setFamilyId(data.familyId)
       try { localStorage.setItem('rfq_family_id', data.familyId) } catch {}
       window.dispatchEvent(new Event('rfq_family_changed'))
-      onNotice?.('تم إنشاء الأسرة المشتركة بنجاح. يمكنك الآن إنشاء كود دعوة لشريكك.')
+      // Auto-generate initial invite code immediately
+      try {
+        const code = genInviteCode()
+        const invRes = await fetch(apiUrl('/api/family'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ action: 'create_invite', familyId: data.familyId, role: inviteRole, code })
+        })
+        const invData = await invRes.json().catch(() => ({}))
+        if (invRes.ok && invData.ok) setGeneratedInvite(invData.code || code)
+      } catch {}
+      notifyMsg('تم إنشاء الأسرة المشتركة وكود الدعوة بنجاح.')
     } catch {
-      onNotice?.('تعذر إنشاء الأسرة — تأكد من اتصالك بالإنترنت.')
+      notifyMsg('تعذر إنشاء الأسرة — تأكد من اتصالك بالإنترنت.')
+    } finally {
+      setBusy(false)
     }
   }
 
   const createInvite = async () => {
-    if (!familyId || !isAdmin) return
+    if (busy) return
+    if (!familyId) { notifyMsg('أنشئ أسرة مشتركة أولاً ثم أنشئ كود الدعوة.'); return }
+    if (!isAdmin) { notifyMsg('إنشاء كود الدعوة متاح لمنشئ الأسرة أو ولي الأمر فقط.'); return }
+    setBusy(true); setLocalMsg('')
     try {
       const u = await ensureAuth()
       const token = await u.getIdToken()
@@ -92,12 +126,15 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        onNotice?.(data.error || 'تعذر إنشاء كود الدعوة.')
+        notifyMsg(data.error || 'تعذر إنشاء كود الدعوة.')
         return
       }
       setGeneratedInvite(data.code || code)
+      notifyMsg('تم إنشاء كود الدعوة بنجاح.')
     } catch {
-      onNotice?.('تعذر إنشاء كود الدعوة.')
+      notifyMsg('تعذر إنشاء كود الدعوة — تأكد من اتصالك بالإنترنت.')
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -190,6 +227,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         1. اضغط إنشاء كود دعوة وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لفرد واحد فيكم بيفتح مزايا البرو للعائلة كلها تلقائياً.
       </p>
 
+      {localMsg && <p className="rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand dark:text-mint">{localMsg}</p>}
       {!family ? (
         <div className="space-y-3 text-xs">
           <div className="flex flex-wrap gap-2">
@@ -198,7 +236,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               <option value="wife">دوري: الزوجة</option>
               <option value="parent">دوري: ولي أمر</option>
             </select>
-            <button onClick={createFamily} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">إنشاء أسرة مشتركة</button>
+            <button type="button" disabled={busy} onClick={createFamily} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}</button>
           </div>
           <form onSubmit={acceptInvite} className="flex gap-2">
             <input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />
@@ -213,7 +251,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
                 <select value={inviteRole} onChange={e => setInviteRole(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 dark:border-night-line dark:bg-night-2">
                   {Object.entries(FAMILY_ROLES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                 </select>
-                <button onClick={createInvite} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white">
+                <button type="button" disabled={busy} onClick={createInvite} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white disabled:opacity-50">
                   <UserPlus size={13} /> إنشاء كود دعوة (24 ساعة)
                 </button>
               </div>

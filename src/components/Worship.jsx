@@ -19,6 +19,34 @@ import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalend
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
+
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق') {
+  try {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
+    }
+  } catch {}
+  try {
+    const isNat = typeof window !== 'undefined' && window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()
+    if (!isNat) return
+    const { LocalNotifications } = await import('@capacitor/local-notifications')
+    if (playing) {
+      await LocalNotifications.schedule({
+        notifications: [{
+          id: 9901,
+          title: `🎧 ${title}`,
+          body: `${artist} · اضغط للعودة إلى المشغل`,
+          ongoing: true,
+          autoCancel: false,
+          channelId: 'rafeeq_adhan_silent_v2'
+        }]
+      })
+    } else {
+      await LocalNotifications.cancel({ notifications: [{ id: 9901 }] })
+    }
+  } catch {}
+}
+
 const ls = {
   get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch { return null } },
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
@@ -258,7 +286,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
             })
             navigator.mediaSession.setActionHandler('play', () => quranAudioRef.current?.play().then(() => setPlayingAudio(true)).catch(() => {}))
-            navigator.mediaSession.setActionHandler('pause', () => { quranAudioRef.current?.pause(); setPlayingAudio(false) })
+            navigator.mediaSession.setActionHandler('pause', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
+            navigator.mediaSession.setActionHandler('stop', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
+            syncMediaPlaybackNotif(true, `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`, RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
           } catch {}
         }
         return true
@@ -307,6 +337,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     if (playingAudio) {
       quranAudioRef.current?.pause()
       setPlayingAudio(false)
+      syncMediaPlaybackNotif(false)
       setAutoAdvancePage(false)
       return
     }
@@ -339,7 +370,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
           })
           navigator.mediaSession.setActionHandler('play', () => quranAudioRef.current?.play().then(() => setPlayingAudio(true)).catch(() => {}))
-          navigator.mediaSession.setActionHandler('pause', () => { quranAudioRef.current?.pause(); setPlayingAudio(false) })
+          navigator.mediaSession.setActionHandler('pause', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
+          navigator.mediaSession.setActionHandler('stop', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
+          syncMediaPlaybackNotif(true, curSurahName || 'تلاوة القرآن الكريم', RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
         } catch {}
       }
     }).catch(() => setPlayingAudio(false))
@@ -414,7 +447,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     if (!a) return
     setRadioErr('')
     haptic(10)
-    if (radioOn && forceIdx === null) { a.pause(); a.removeAttribute('src'); a.load(); setRadioOn(false); return }
+    if (radioOn && forceIdx === null) { a.pause(); a.removeAttribute('src'); a.load(); setRadioOn(false); syncMediaPlaybackNotif(false); return }
     if (forceIdx !== null) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
     setRadioLoading(true)
     const rawUrls = await loadRadioUrls()
@@ -434,7 +467,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
             })
             navigator.mediaSession.setActionHandler('play', () => radioRef.current?.play().then(() => setRadioOn(true)).catch(() => {}))
-            navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false) })
+            navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
+            navigator.mediaSession.setActionHandler('stop', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
+            syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
           } catch {}
         }
         return

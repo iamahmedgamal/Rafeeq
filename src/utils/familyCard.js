@@ -170,10 +170,50 @@ function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في كل خ
   ctx.fillText(RAFEEQ_OFFICIAL_URL, 48, y + 43)
 }
 
+function openPngPreviewOverlay(dataUrl, blob, filename, title) {
+  if (typeof document === 'undefined') return
+  const existing = document.getElementById('rfq-png-preview-modal')
+  if (existing) existing.remove()
+  const wrap = document.createElement('div')
+  wrap.id = 'rfq-png-preview-modal'
+  wrap.dir = 'rtl'
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(11,37,41,0.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;'
+  wrap.innerHTML = `
+    <div style="background:#fff;border-radius:24px;max-width:440px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
+        <strong style="font-size:13px;color:#0B2529;">${String(title || 'بطاقة رفيق').replace(/</g, '&lt;')}</strong>
+        <button id="rfq-png-close" style="background:#f1f5f9;border:none;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;color:#0B2529;cursor:pointer;">إغلاق</button>
+      </div>
+      <div style="padding:12px;overflow:auto;background:#F7F8F4;display:flex;justify-content:center;">
+        <img src="${dataUrl}" alt="Rafeeq Card" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+      </div>
+      <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
+        <a id="rfq-png-dl" href="${dataUrl}" download="${String(filename || 'rafeeq-card.png').replace(/"/g, '')}" style="flex:1;text-align:center;background:#168B78;color:#fff;text-decoration:none;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;">حفظ الصورة</a>
+        <button id="rfq-png-share" style="flex:1;background:#0B2529;color:#F4B942;border:none;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;">مشاركة</button>
+      </div>
+    </div>
+  `
+  document.body.appendChild(wrap)
+  wrap.querySelector('#rfq-png-close').onclick = () => wrap.remove()
+  wrap.onclick = e => { if (e.target === wrap) wrap.remove() }
+  wrap.querySelector('#rfq-png-share').onclick = async () => {
+    try {
+      const file = new File([blob], filename, { type: 'image/png' })
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title, text: `${title} — ${RAFEEQ_OFFICIAL_URL}` })
+        return
+      }
+      if (navigator.share) {
+        await navigator.share({ title, text: `${title} — ${RAFEEQ_OFFICIAL_URL}`, url: RAFEEQ_OFFICIAL_URL })
+      }
+    } catch {}
+  }
+}
+
 export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق') {
   if (!blob) return false
-  const file = new File([blob], filename, { type: 'image/png' })
   try {
+    const file = new File([blob], filename, { type: 'image/png' })
     if (typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
         files: [file],
@@ -183,12 +223,22 @@ export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png',
       return true
     }
   } catch {}
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 4000)
+  try {
+    const dataUrl = await new Promise((res, rej) => {
+      const r = new FileReader()
+      r.onload = () => res(String(r.result || ''))
+      r.onerror = rej
+      r.readAsDataURL(blob)
+    })
+    openPngPreviewOverlay(dataUrl, blob, filename, title)
+  } catch {
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 4000)
+  }
   return true
 }
 

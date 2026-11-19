@@ -60,7 +60,6 @@ export default function AdminDesk({onOpenUser}){
               {cur.ip && <span className="rounded-lg bg-paper px-2 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-night" dir="ltr">IP: {cur.ip}</span>}
               {cur.screenRes && <span className="rounded-lg bg-paper px-2 py-0.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{cur.screenRes}</span>}
             </div>
-            {cur.device && <p className="mt-0.5 truncate text-[10px] text-slate-400" dir="ltr" title={cur.device}>{cur.device}</p>}
             <p className="text-xs text-slate-500 dark:text-slate-400">{subj(cur)} · إجمالي رسائل العميل: {history.length}</p></div>
           <div className="flex gap-1.5">{cur.status==='closed'?<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('open')}>إعادة فتح</button>:<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" onClick={()=>setStatus('closed')}>إغلاق</button>}</div>
         </div>

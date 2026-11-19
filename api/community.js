@@ -325,13 +325,14 @@ export default async function handler(req, res) {
         if (curProf.username) {
           writes.push({ delete: `projects/${sa.project_id}/databases/(default)/documents/usernames/${curProf.username}` })
         }
-        writes.push({
-          currentDocument: uRes.ok ? undefined : { exists: false },
+        const uWrite = {
           update: {
             name: `projects/${sa.project_id}/databases/(default)/documents/usernames/${rawUsername}`,
             fields: { uid: toFsValue(user.uid), updatedAt: toFsValue(nowIso) }
           }
-        })
+        }
+        if (!uRes.ok) uWrite.currentDocument = { exists: false }
+        writes.push(uWrite)
       }
 
       const badges = computeEarnedBadges({ ...curProf, isPro })
@@ -341,7 +342,8 @@ export default async function handler(req, res) {
           const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
       const updated = { ...curProf, ...changes }
       writes.push({ update: { name: `projects/${sa.project_id}/databases/(default)/documents/referralCodes/${myRefCode}`, fields: toFsDoc({ uid: user.uid, code: myRefCode, createdAt: curProf.createdAt || nowIso }) } })
-          writes.push(ownProfileWrite(changes))
+          const profName = `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`
+          writes.push(profRaw ? partialUpdateWrite(profName, changes) : { currentDocument: { exists: false }, update: { name: profName, fields: toFsDoc({ ...curProf, ...changes }) } })
 
       const wr = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!wr.ok) return res.status(409).json({ error: 'تعذر حفظ البروفايل، حاول مرة أخرى' })
