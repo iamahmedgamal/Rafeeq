@@ -1030,9 +1030,9 @@ function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWor
         </div>
       </div>
       {[
-        { title: lang==='en'?'Daily Services & Errands':'خدماتك ومشاويرك اليومية', ids: ['services','transit','bills','vault'] },
-        { title: lang==='en'?'Family, Schools & Travel':'الأسرة والمدارس والسفر', ids: ['family','schools','abroad','emergency'] },
-        { title: lang==='en'?'Worship, Community & Goals':'العبادات والمجتمع والأهداف', ids: ['worship','community','goals'] }
+        { title: lang==='en'?'Essentials & Most Used':'الأهم والأكثر استخداماً', ids: ['community','services','transit','family','vault','worship'] },
+        { title: lang==='en'?'Home, Schools & Goals':'البيت والمدارس والأهداف', ids: ['bills','schools','goals'] },
+        { title: lang==='en'?'Travel & Emergency':'السفر والطوارئ', ids: ['abroad','emergency'] }
       ].map(grp=>{
         const items=grp.ids.map(id=>orderedCards.find(c=>c.id===id)).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null

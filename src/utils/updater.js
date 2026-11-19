@@ -1,6 +1,6 @@
-export const APP_VERSION = '2.5.9'
-export const APP_BUILD = 259
-export const APP_RELEASE_NOTES = "إعادة تنظيم إعدادات الداشبورد إلى 4 تبويبات فرعية مريحة وسريعة.\nترتيب الشاشة الرئيسية في 3 مجموعات واضحة لتسهيل الوصول.\nتوسيع بيانات القاهرة والجيزة في المصالح الحكومية والمواقف والأتوبيسات والمدارس."
+export const APP_VERSION = '2.6.0'
+export const APP_BUILD = 260
+export const APP_RELEASE_NOTES = "ترتيب أقسام الشاشة الرئيسية حسب الأولوية (المجتمع، الورق، المواصلات، الأسرة، الخزنة، صلاتك أولاً).\nتنظيم إعدادات الداشبورد في 4 تبويبات فرعية وإصلاح أخطاء البناء.\nتوسيع بيانات القاهرة والجيزة في المصالح والمواقف والأتوبيسات والمدارس."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
 }

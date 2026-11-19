@@ -22,7 +22,7 @@ import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
 import {APP_TONES,ADHAN_STYLES,DEFAULT_SMART_TEMPLATES,PRAYER_VOICES,SMART_NOTIF_CATEGORIES,previewAdhanSound,previewRafeeqChime} from './utils/notificationPrefs'
 import {ADHKAR_CATS} from './data/worship'
-import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS} from './utils/communityProfile'
+import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import AdminOverview from './admin/AdminOverview'
 import AdminUsers from './admin/AdminUsers'
@@ -67,7 +67,7 @@ const exportCsv=(filename,headers,rows)=>{
 
 export default function Admin(){
   const s=useAuthRole(),{user,role,loading}=s
-  const [tab,setTab]=useState('home'),[msg,setMsg]=useState('')
+  const [tab,setTab]=useState('home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)
   const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(false),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
