@@ -814,7 +814,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             </div>
           </div>
         )}
-        {tafsirModal}
+        {tafsirModal && createPortal(tafsirModal, document.body)}
         <audio ref={quranAudioRef} onEnded={handleAudioEnded} />
       </div>
     )
@@ -935,7 +935,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
               </div>
             )}
           </div>
-          {tafsirModal}
+          {tafsirModal && createPortal(tafsirModal, document.body)}
           <audio ref={quranAudioRef} onEnded={handleAudioEnded} />
         </div>
       )}
