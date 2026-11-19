@@ -5,7 +5,7 @@ import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/famil
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,limit,onSnapshot,orderBy,query,serverTimestamp,setDoc,where} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,limit,onSnapshot,orderBy,query,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
@@ -120,10 +120,10 @@ export default function Admin(){
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
-  const [schoolImportText,setSchoolImportText]=useState('')
   const [patchJson,setPatchJson]=useState('')
   const [uniJson,setUniJson]=useState('')
   const [uniPreview,setUniPreview]=useState(null)
+  const [importing,setImporting]=useState(false)
   const [aiDiag,setAiDiag]=useState('')
   const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
@@ -339,19 +339,64 @@ export default function Admin(){
     setF(empty);setEid(null)})
   const editSvc=x=>{setEid(x.id);setF({name:x.name||'',online:x.online||'',docs:(x.docs||[]).join('\n'),steps:(x.steps||[]).join('\n'),fees:(x.fees||[]).map(z=>z.label+':'+z.price).join('\n'),link:x.link||'',note:x.note||'',source:x.source||''});scrollTo(0,0)}
 
+  const writeCatalogBatch=async entries=>{
+    if(!entries.length||entries.length>200)throw new Error('اختر من عنصر واحد إلى ٢٠٠ عنصر لكل عملية.')
+    const batch=writeBatch(db)
+    const paths=new Set()
+    for(const [name,item] of entries){
+      if(!item||typeof item!=='object'||Array.isArray(item))throw new Error('كل عنصر يجب أن يكون كائن JSON.')
+      if(item.id!=null&&(typeof item.id!=='string'||!item.id.trim()||item.id.includes('/')||['.','..'].includes(item.id)||item.id.length>200))throw new Error('معرّف عنصر غير صالح.')
+      const ref=item.id?doc(db,name,item.id):doc(col(name))
+      if(paths.has(ref.path))throw new Error('يوجد معرّف مكرر في الملف.')
+      paths.add(ref.path)
+      batch.set(ref,{...item,id:ref.id},{merge:true})
+    }
+    await batch.commit()
+  }
+
   const applyJsonPatch=()=>run(async()=>{
     const parsed=JSON.parse(patchJson.trim())
-    const colName=parsed.collection||'services'
+    const name=parsed.collection||'services'
+    if(!['services','schoolsCatalog','transitData','familyGuides'].includes(name))throw new Error('اختر مجموعة بيانات من دليل الخدمات أو المدارس أو المواصلات أو الأسرة.')
     const items=Array.isArray(parsed)?parsed:(parsed.items||[parsed])
-    let n=0
-    for(const it of items.slice(0,200)){
-      const docId=it.id||`p_${Date.now()}_${n}`
-      await setDoc(doc(db,colName,docId),{...it,id:docId,updatedAt:today()},{merge:true})
-      n++
-    }
+    if(!Array.isArray(items))throw new Error('أرسل العناصر في قائمة JSON.')
+    await writeCatalogBatch(items.map(item=>[name,item&&typeof item==='object'&&!Array.isArray(item)?{...item,updatedAt:today()}:item]))
     setPatchJson('')
-    setMsg(`تم تطبيق ${n} تحديث في ${colName} لحظياً على التطبيق والويبسايت!`)
   })
+
+  const previewCatalog=()=>run(async()=>{
+    setUniPreview(null)
+    const p=JSON.parse(uniJson)
+    const sch=p.schools||p.schools_delta||[]
+    const trB=p.transport_delta?.group_transport_routes||[]
+    const trD=p.transit||p.transitData||[]
+    const fam=p.family||p.familyGuides||p.family_parenting_delta?.content||[]
+    const svc=p.services||(p.collection==='services'?p.items:[])||[]
+    const groups=[sch,trB,trD,fam,svc]
+    if(groups.some(list=>!Array.isArray(list)||list.some(item=>!item||typeof item!=='object'||Array.isArray(item))))throw new Error('أرسل كل مجموعة في قائمة من كائنات JSON.')
+    const total=groups.reduce((sum,list)=>sum+list.length,0)
+    if(!total||total>200)throw new Error('اختر من عنصر واحد إلى ٢٠٠ عنصر لكل عملية.')
+    setUniPreview({sch,trB,trD,fam,svc})
+  })
+
+  const importCatalog=async()=>{
+    if(importing||!uniPreview)return
+    setImporting(true)
+    try{
+      const {sch,trB,trD,fam,svc}=uniPreview
+      await writeCatalogBatch([
+        ...sch.map(item=>['schoolsCatalog',{id:item.id,name:item.name||item.name_ar||'',gov:item.gov||item.city||'',area:item.area||'',type:item.type||(Array.isArray(item.curricula)?item.curricula.join(' / '):''),fees:typeof item.fees==='string'?item.fees:'وفق الدليل',updatedAt:today()}]),
+        ...trB.map(item=>['transitData',{id:item.id,type:'bus',no:`نقل جماعي ${item.route_number||''}`,route:item.stops_sequence_text||'',updatedAt:today()}]),
+        ...trD.map(item=>['transitData',{...item,updatedAt:serverTimestamp()}]),
+        ...fam.map(item=>['familyGuides',{id:item.id,type:'qa',age:item.age||'0–3 سنوات',q:item.q||item.title_ar||'',a:item.a||item.content_ar||'',updatedAt:serverTimestamp()}]),
+        ...svc.map(item=>['services',{...item,verifiedAt:today()}])
+      ])
+      setUniJson('')
+      setUniPreview(null)
+      setMsg('تم استيراد جميع العناصر.')
+    }catch(e){setMsg('تعذر استيراد الملف: '+e.message)}
+    finally{setImporting(false)}
+  }
 
   const resetTestAnalytics=async()=>{
     setConfirmDlg({title:'تصفير الإحصائيات التجريبية',message:'هل أنت متأكد من تصفير الأحداث وتثبيت PWA وذروة المتصلين؟ لن يتم حذف المستخدمين.',onConfirm:()=>run(async()=>{
@@ -395,7 +440,7 @@ export default function Admin(){
   }
   const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>signOut(auth)}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
-    <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
+    <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
     {mobileNavOpen&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
@@ -1028,21 +1073,13 @@ export default function Admin(){
               <p className="font-bold text-sm">📦 مستورد JSON الموحد الذكي (يرفع ويوزع كل الأقسام تلقائياً)</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">ارفع أو الصق ملف JSON واحد (مدارس، خطوط مواصلات/باصات، إرشادات أسرة، أو خدمات)، وسيتم فرزهم وتوزيعهم تلقائياً بعد المعاينة.</p>
               <div className="flex flex-wrap items-center gap-2">
-                <label className="cursor-pointer rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand">📁 اختيار ملف JSON<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(f)setUniJson(await f.text())}}/></label>
-                <button type="button" onClick={()=>{try{const p=JSON.parse(uniJson);const sch=p.schools||p.schools_delta||[];const trB=p.transport_delta?.group_transport_routes||[];const trD=p.transit||p.transitData||[];const fam=p.family||p.familyGuides||p.family_parenting_delta?.content||[];const svc=p.services||(p.collection==='services'?p.items:[])||[];setUniPreview({sch,trB,trD,fam,svc})}catch{setMsg('تنسيق JSON غير صالح')}}} className={btn+' bg-nile text-white text-xs'}>معاينة وتصنيف الملف</button>
+                <label className="cursor-pointer rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand">📁 اختيار ملف JSON<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(f){setUniPreview(null);setUniJson(await f.text())}}}/></label>
+                <button type="button" onClick={previewCatalog} disabled={importing} className={btn+' bg-nile text-white text-xs'}>معاينة وتصنيف الملف</button>
               </div>
-              <textarea rows={4} className={inp} dir="ltr" value={uniJson} onChange={e=>setUniJson(e.target.value)} placeholder='{"schools":[...],"transit":[...],"familyGuides":[...],"services":[...]}'/>
+              <textarea rows={4} className={inp} dir="ltr" value={uniJson} disabled={importing} onChange={e=>{setUniJson(e.target.value);setUniPreview(null)}} placeholder='{"schools":[...],"transit":[...],"familyGuides":[...],"services":[...]}'/>
               {uniPreview&&<div className="rounded-xl bg-paper p-3 text-xs space-y-2 dark:bg-night">
                 <p className="font-bold text-nile dark:text-mint">المعاينة: مدارس ({uniPreview.sch.length}) · باصات/مواصلات ({uniPreview.trB.length+uniPreview.trD.length}) · إرشادات أسرة ({uniPreview.fam.length}) · خدمات ({uniPreview.svc.length})</p>
-                <button type="button" onClick={()=>run(async()=>{
-                  let total=0
-                  for(const sItem of uniPreview.sch){const id=sItem.id||('sc_'+Date.now()+'_'+total);await setDoc(doc(db,'schoolsCatalog',id),{id,name:sItem.name||sItem.name_ar||'',gov:sItem.gov||sItem.city||'',area:sItem.area||'',type:sItem.type||(Array.isArray(sItem.curricula)?sItem.curricula.join(' / '):''),fees:typeof sItem.fees==='string'?sItem.fees:'وفق الدليل',updatedAt:today()},{merge:true});total++}
-                  for(const bItem of uniPreview.trB){await setDoc(doc(db,'transitData',bItem.id||('bus_'+Date.now()+'_'+total)),{id:bItem.id,type:'bus',no:`نقل جماعي ${bItem.route_number||''}`,route:bItem.stops_sequence_text||'',updatedAt:today()},{merge:true});total++}
-                  for(const tItem of uniPreview.trD){await addDoc(col('transitData'),{...tItem,updatedAt:serverTimestamp()});total++}
-                  for(const fItem of uniPreview.fam){await addDoc(col('familyGuides'),{id:fItem.id,type:'qa',age:fItem.age||'0–3 سنوات',q:fItem.q||fItem.title_ar||'',a:fItem.a||fItem.content_ar||'',updatedAt:serverTimestamp()});total++}
-                  for(const svItem of uniPreview.svc){const sid=svItem.id||('svc_'+Date.now()+'_'+total);await setDoc(doc(db,'services',sid),{...svItem,id:sid,verifiedAt:today()},{merge:true});total++}
-                  setUniJson('');setUniPreview(null);setMsg(`تم استيراد وتوزيع ${total} عنصر بنجاح ✓`);await loadStatic()
-                })} className={btn+' bg-brand text-white'}>اعتماد واستيراد الكل للسحابة</button>
+                <button type="button" disabled={importing} onClick={importCatalog} className={btn+' bg-brand text-white'}>{importing?'جاري الاستيراد…':'اعتماد واستيراد جميع العناصر'}</button>
               </div>}
             </div>
 

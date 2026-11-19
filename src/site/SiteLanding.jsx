@@ -92,7 +92,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
 
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
-      <a href="#features" className="sr-only focus:not-sr-only">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
+      <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
       {cfg.landingNotice?.trim() && <div className="bg-brand px-4 py-2 text-center text-[13px] font-semibold text-white">{cfg.landingNotice}</div>}
 
       <header className="rs-nav">
@@ -120,6 +120,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
         </div>}
       </header>
 
+      <main id="site-content" tabIndex={-1}>
       <section id="top" className="rs-hero">
         <div className="rs-wrap grid items-center gap-12 pb-20 pt-14 lg:grid-cols-[1.05fr_.95fr] lg:pb-24 lg:pt-12">
           <div className="text-center lg:text-start">
@@ -229,6 +230,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
         </div>
       </section>
 
+      </main>
       <footer className="border-t border-line bg-white dark:border-night-line dark:bg-night-2">
         <div className="rs-wrap grid gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>
