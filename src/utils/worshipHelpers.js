@@ -40,18 +40,19 @@ const PRAYER_LIST=[
 function parseMins(hhmm){
   const m=String(hhmm||'').match(/(\d{1,2}):(\d{2})/)
   if(!m)return null
-  return Number(m[1])*60+Number(m[2])
+  const hours = Number(m[1]), minutes = Number(m[2])
+  return hours < 24 && minutes < 60 ? hours * 60 + minutes : null
 }
 
-export function getNextPrayer(timings,now=new Date()){
+export function getNextPrayer(timings,now=new Date(),tomorrowTimings=timings){
   if(!timings)return null
   const cur=now.getHours()*60+now.getMinutes()
   for(const [k,label] of PRAYER_LIST){
     const pm=parseMins(timings[k])
     if(pm!==null&&pm>cur)return{key:k,label,time:timings[k],minsLeft:pm-cur}
   }
-  const fajr=parseMins(timings.Fajr)
-  if(fajr!==null)return{key:'Fajr',label:'الفجر',time:timings.Fajr,minsLeft:(24*60-cur)+fajr}
+  const fajr=parseMins(tomorrowTimings?.Fajr)
+  if(fajr!==null)return{key:'Fajr',label:'الفجر',time:tomorrowTimings.Fajr,minsLeft:(24*60-cur)+fajr}
   return null
 }
 
@@ -73,7 +74,7 @@ export function getMonthPrayerCalendar(log={},year,month){
   return{startWeekday:first.getDay(),cells}
 }
 
-export function getPrayerIntervalProgress(timings, now = new Date()) {
+export function getPrayerIntervalProgress(timings, now = new Date(), tomorrowTimings = timings) {
   if (!timings) return null
   const cur = now.getHours() * 60 + now.getMinutes()
   const mins = PRAYER_LIST.map(([k, label]) => ({ k, label, m: parseMins(timings[k]) })).filter(x => x.m !== null)
@@ -82,7 +83,9 @@ export function getPrayerIntervalProgress(timings, now = new Date()) {
   let prev, next, elapsed, total
   if (nextIdx === -1) {
     prev = mins[mins.length - 1]
-    next = mins[0]
+    const fajr = parseMins(tomorrowTimings?.Fajr)
+    if (fajr === null) return null
+    next = { k: 'Fajr', label: 'الفجر', m: fajr }
     elapsed = cur - prev.m
     total = (1440 - prev.m) + next.m
   } else if (nextIdx === 0) {
@@ -99,5 +102,5 @@ export function getPrayerIntervalProgress(timings, now = new Date()) {
   const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((elapsed / total) * 100))) : 0
   const minsLeft = Math.max(0, total - elapsed)
   const urgencyColor = pct >= 85 ? '#DC2626' : pct >= 65 ? '#EA580C' : pct >= 40 ? '#F59E0B' : '#10B981'
-  return { prevLabel: prev.label, nextLabel: next.label, nextKey: next.k, nextTime: timings[next.k], minsLeft, pct, urgencyColor }
+  return { prevLabel: prev.label, nextLabel: next.label, nextKey: next.k, nextTime: nextIdx === -1 ? tomorrowTimings.Fajr : timings[next.k], minsLeft, pct, urgencyColor }
 }

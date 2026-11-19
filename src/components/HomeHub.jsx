@@ -18,8 +18,14 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
   const [weather,setWeather]=useState(null)
   const [fx,setFx]=useState(null)
   const [,setTick]=useState(0)
+  const todayKey=localDateKey()
 
-  useEffect(()=>{const iv=setInterval(()=>setTick(x=>x+1),60000);return()=>clearInterval(iv)},[])
+  useEffect(()=>{
+    const tick=()=>setTick(x=>x+1)
+    const iv=setInterval(()=>setTick(x=>x+1),60000)
+    document.addEventListener('visibilitychange',tick)
+    return()=>{clearInterval(iv);document.removeEventListener('visibilitychange',tick)}
+  },[])
 
   useEffect(()=>{
     let live=true
@@ -30,12 +36,13 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
       const coords=pos?.ok&&pos.lat&&pos.lng?{lat:pos.lat,lng:pos.lng}:null
       fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
       const cached=ls.getJson('rafeeq_prayer_times',null)
-      const today=localDateKey()
-      if(!cached?.timings||cached.dateKey!==today||Boolean(coords)!==Boolean(cached.locationIsGps)){
+      const today=todayKey
+      const city=ls.getJson('rafeeq_prayer_city','Cairo')
+      if(!cached?.timings||cached.dateKey!==today||Boolean(coords)!==Boolean(cached.locationIsGps)||(!coords&&cached.city!==city)){
         try{
           const url=coords
             ?`https://api.aladhan.com/v1/timings?latitude=${coords.lat}&longitude=${coords.lng}&method=5`
-            :`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(localStorage.getItem('rafeeq_prayer_city')||'Cairo')}&country=Egypt&method=5`
+            :`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Egypt&method=5`
           const j=await fetch(url).then(r=>r.json())
           if(live&&j?.code===200&&j?.data?.timings){
             const tm=j.data.timings
@@ -45,13 +52,16 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
               dateKey:String(j.data.date?.gregorian?.date||'').split('-').reverse().join('-')||today,
               gov,
               locationIsGps:Boolean(coords),
+              city,
               hijri:j.data.date?.hijri?.date||'',
               timings:{Fajr:tm.Fajr,Sunrise:tm.Sunrise,Dhuhr:tm.Dhuhr,Asr:tm.Asr,Maghrib:tm.Maghrib,Isha:tm.Isha}
             }
             ls.setJson('rafeeq_prayer_times',payload)
             setTick(x=>x+1)
-            const cal=await fetchPrayerCalendar({latitude:coords?.lat,longitude:coords?.lng,city:'Cairo'}).catch(()=>[])
-            if(cal.length)ls.setJson('rfq_prayer_calendar',cal)
+            const cal=await fetchPrayerCalendar({latitude:coords?.lat,longitude:coords?.lng,city}).catch(()=>[])
+            if(!live)return
+            ls.setJson('rfq_prayer_calendar',cal)
+            setTick(x=>x+1)
             scheduleWorshipNotifications(payload.timings,cal).catch(()=>{})
             syncAllWidgets().catch(()=>{})
           }
@@ -62,7 +72,7 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
     }
     syncLocationData()
     return()=>{live=false}
-  },[])
+  },[todayKey])
 
   const cardTitle=c=>(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
   const cardDesc=c=>t('card_'+c.id+'_d')||c.d
@@ -86,9 +96,14 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
   })()
 
   const pt=ls.getJson('rafeeq_prayer_times',null)
-  const np=pt?.timings?getNextPrayer(pt.timings):null
-  const prayerProgress=pt?.timings?getPrayerIntervalProgress(pt.timings):null
-  const fr=pt?.hijri?getFastingReminder(pt.hijri):null
+  const now=new Date()
+  const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)
+  const calendar=ls.getJson('rfq_prayer_calendar',[])
+  const todayTimings=pt?.dateKey===todayKey?pt.timings:calendar.find(day=>day.dateKey===todayKey)?.timings
+  const tomorrowTimings=calendar.find(day=>day.dateKey===localDateKey(tomorrow))?.timings
+  const np=getNextPrayer(todayTimings,now,tomorrowTimings)
+  const prayerProgress=getPrayerIntervalProgress(todayTimings,now,tomorrowTimings)
+  const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||'إيه اللي محتاج تخلصه النهارده؟'

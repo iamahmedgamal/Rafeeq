@@ -441,7 +441,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const timeout = setTimeout(()=>calendarCtrl.abort(),15000)
     setLoadingPrayers(true)
     ls.set('rafeeq_prayer_city', city)
-    const applyRes = (j, label = '') => {
+    const applyRes = async (j, label = '') => {
       if (cancelled) return
       if (j?.code === 200 && j?.data?.timings) {
         const t = j.data.timings
@@ -449,21 +449,21 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           date: j.data.date?.readable || '',
           dateKey: String(j.data.date?.gregorian?.date || '').split('-').reverse().join('-') || localDateKey(),
           gov: label || city,
+          city,
+          locationIsGps: Boolean(label),
           hijri: j.data.date?.hijri?.date || '',
           timings: { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha }
         }
         setPrayers(payload)
         if (label) { setGeoLabel(label); ls.set('rafeeq_prayer_geo_label', label) }
         ls.set('rafeeq_prayer_times', payload)
-        scheduleWorshipNotifications(payload.timings).catch(() => {})
         ls.set('rfq_prayer_calendar', [])
         syncAllWidgets().catch(()=>{})
-        fetchPrayerCalendar({latitude:j.data.meta?.latitude,longitude:j.data.meta?.longitude,city},new Date(),calendarCtrl.signal).then(calendar=>{
-          if(cancelled)return
-          ls.set('rfq_prayer_calendar',calendar)
-          scheduleWorshipNotifications(payload.timings,calendar).catch(()=>{})
-          syncAllWidgets().catch(()=>{})
-        }).catch(()=>{})
+        const calendar = await fetchPrayerCalendar({latitude:j.data.meta?.latitude,longitude:j.data.meta?.longitude,city},new Date(),calendarCtrl.signal).catch(()=>[])
+        if (cancelled) return
+        ls.set('rfq_prayer_calendar',calendar)
+        await scheduleWorshipNotifications(payload.timings,calendar)
+        syncAllWidgets().catch(()=>{})
       }
     }
     getCoordsIfAllowed().then(res => {

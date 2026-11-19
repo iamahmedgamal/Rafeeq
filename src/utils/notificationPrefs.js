@@ -329,7 +329,14 @@ export async function scheduleTestNotification(){
   return {ok:true,msg:'سيصلك تنبيه التجربة خلال 5 ثواني.'}
 }
 
+let prayerNotificationUpdate=Promise.resolve()
+
 export async function scheduleWorshipNotifications(timings,calendar=[]){
+  prayerNotificationUpdate=prayerNotificationUpdate.then(()=>writeWorshipNotifications(timings,calendar))
+  return prayerNotificationUpdate
+}
+
+async function writeWorshipNotifications(timings,calendar){
   const ln=getLN()
   if(!ln||!timings)return false
   try{
