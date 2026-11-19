@@ -1,0 +1,174 @@
+import crypto from 'node:crypto'
+
+const b64url = s => Buffer.from(s).toString('base64url')
+
+// Public Firebase Web API key (identifies the project; it is not a secret).
+// Read from the environment so the server never drifts from the configured project.
+export function getWebApiKey() {
+  return process.env.FIREBASE_WEB_API_KEY || process.env.VITE_FIREBASE_API_KEY || ''
+}
+
+export function getServiceAccount() {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT
+  if (!raw) return null
+  return JSON.parse(raw)
+}
+
+// Access tokens are cached per scope set for ~50 minutes (they live 60) to avoid one OAuth round-trip per request.
+const tokenCache = new Map()
+export async function getGoogleAccessToken(sa, scopes = ['https://www.googleapis.com/auth/datastore', 'https://www.googleapis.com/auth/firebase.messaging']) {
+  const key = `${sa.client_email}|${scopes.join(' ')}`
+  const hit = tokenCache.get(key)
+  if (hit && hit.exp > Date.now()) return hit.token
+  const now = Math.floor(Date.now() / 1000)
+  const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
+  const claim = b64url(JSON.stringify({
+    iss: sa.client_email,
+    scope: scopes.join(' '),
+    aud: 'https://oauth2.googleapis.com/token',
+    iat: now,
+    exp: now + 3600
+  }))
+  const sig = crypto.sign('RSA-SHA256', Buffer.from(`${header}.${claim}`), sa.private_key).toString('base64url')
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${header}.${claim}.${sig}`
+  })
+  const j = await r.json()
+  if (!j.access_token) throw new Error(j.error_description || 'OAuth failed')
+  tokenCache.set(key, { token: j.access_token, exp: Date.now() + 50 * 60 * 1000 })
+  return j.access_token
+}
+
+// Returns null when the token is missing/invalid.
+// isAnonymous is true for Firebase anonymous sessions (no email and no linked provider).
+export async function verifyUserToken(req) {
+  const h = req.headers.authorization || ''
+  const token = h.startsWith('Bearer ') ? h.slice(7) : ''
+  if (!token) return null
+  const apiKey = getWebApiKey()
+  if (!apiKey) throw new Error('FIREBASE_WEB_API_KEY not configured')
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${apiKey}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ idToken: token })
+  })
+  const j = await r.json()
+  const u = j.users && j.users[0]
+  if (!u || !u.localId) return null
+  const providers = Array.isArray(u.providerUserInfo) ? u.providerUserInfo : []
+  return {
+    uid: u.localId,
+    email: (u.email || '').toLowerCase(),
+    emailVerified: !!u.emailVerified,
+    isAnonymous: !u.email && providers.length === 0,
+    idToken: token
+  }
+}
+
+// ---------- Safe document ids & paths ----------
+// Every id that comes from a request body must pass this check before it is placed in a Firestore path.
+// It blocks "../" path traversal, extra "/" segments and encoded tricks.
+export const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,128}$/
+export function isSafeId(id) {
+  return typeof id === 'string' && SAFE_ID_RE.test(id)
+}
+
+// Builds "collection/id/sub/id" after validating every id segment (odd positions).
+export function docPath(...segments) {
+  for (let i = 1; i < segments.length; i += 2) {
+    if (!isSafeId(segments[i])) throw Object.assign(new Error('Invalid id'), { status: 400 })
+  }
+  return segments.join('/')
+}
+
+// ---------- Value conversion ----------
+export function toFsValue(v) {
+  if (v === null || v === undefined) return { nullValue: null }
+  if (typeof v === 'boolean') return { booleanValue: v }
+  if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }
+  if (typeof v === 'string') return { stringValue: v }
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(toFsValue) } }
+  if (typeof v === 'object') {
+    const fields = {}
+    for (const [k, val] of Object.entries(v)) fields[k] = toFsValue(val)
+    return { mapValue: { fields } }
+  }
+  return { stringValue: String(v) }
+}
+
+export const toFsDoc = obj => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k, toFsValue(v)]))
+
+export function fromFsValue(v) {
+  if (!v) return null
+  if ('nullValue' in v) return null
+  if ('booleanValue' in v) return v.booleanValue
+  if ('integerValue' in v) return Number(v.integerValue)
+  if ('doubleValue' in v) return Number(v.doubleValue)
+  if ('stringValue' in v) return v.stringValue
+  if ('timestampValue' in v) return v.timestampValue
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fromFsValue)
+  if ('mapValue' in v) {
+    const out = {}
+    for (const [k, val] of Object.entries(v.mapValue.fields || {})) out[k] = fromFsValue(val)
+    return out
+  }
+  return null
+}
+
+export function fromFsDoc(doc) {
+  const out = {}
+  for (const [k, val] of Object.entries(doc.fields || {})) out[k] = fromFsValue(val)
+  return out
+}
+
+// ---------- Partial-update writes ----------
+// Keys may be nested with "." (e.g. "members.<uid>"); each segment must be a plain key without dots.
+// Only the listed paths are touched — every other field (and its type, e.g. timestamps) is preserved.
+function buildMasked(obj) {
+  const fields = {}
+  const paths = []
+  for (const [key, val] of Object.entries(obj)) {
+    const segs = key.split('.')
+    let cur = fields
+    for (let i = 0; i < segs.length - 1; i++) {
+      cur[segs[i]] = cur[segs[i]] || { mapValue: { fields: {} } }
+      cur = cur[segs[i]].mapValue.fields
+    }
+    // undefined → the path is in the mask but not in the data, which deletes that field
+    if (val !== undefined) cur[segs[segs.length - 1]] = toFsValue(val)
+    paths.push(segs.map(maskSegment).join('.'))
+  }
+  return { fields, paths }
+}
+
+export function partialUpdateWrite(name, obj, precondition) {
+  const { fields, paths } = buildMasked(obj)
+  const w = { update: { name, fields }, updateMask: { fieldPaths: paths } }
+  if (precondition) w.currentDocument = precondition
+  return w
+}
+
+// Firestore field-path segments need backticks unless they are simple identifiers.
+function maskSegment(k) {
+  return /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) ? k : '`' + k.replace(/\\/g, '\\\\').replace(/`/g, '\\`') + '`'
+}
+
+// Query string for a REST PATCH that only touches the given fields.
+export function updateMaskQuery(keys) {
+  return keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k.split('.').map(maskSegment).join('.'))}`).join('&')
+}
+
+// PATCH only the listed fields of an existing document. Missing document → 404 instead of silently creating one.
+export async function patchFields(base, path, obj, headers, { mustExist = true } = {}) {
+  const qs = updateMaskQuery(Object.keys(obj)) + (mustExist ? '&currentDocument.exists=true' : '')
+  return fetch(`${base}/${path}?${qs}`, { method: 'PATCH', headers, body: JSON.stringify({ fields: buildMasked(obj).fields }) })
+}
+
+// Generic error reply: details go to the server log, never to the client.
+export function serverError(res, e) {
+  if (e && e.status === 400) return res.status(400).json({ error: 'بيانات غير صالحة' })
+  console.error('[api]', e)
+  return res.status(500).json({ error: 'حصل خطأ في الخادم، حاول مرة أخرى' })
+}

@@ -1,3 +1,5 @@
+import { normalizeCommunityTags } from '../utils/communityTags'
+import { useModal } from '../utils/useModal'
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
@@ -57,10 +59,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [helperWait, setHelperWait] = useState('')
   const [helperFee, setHelperFee] = useState('')
   const [newBody, setNewBody] = useState('')
-  const activeTags = (Array.isArray(remoteCfg?.communityTags) && remoteCfg.communityTags.length)
-    ? remoteCfg.communityTags.filter(t => t && t.id && t.label).map(t => ({ id: String(t.id), label: String(t.label), color: t.color || 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' }))
-    : POST_TAGS
+  const activeTags = normalizeCommunityTags(remoteCfg?.communityTags)
   const [newTag, setNewTag] = useState(() => activeTags[0]?.id || 'question')
+  const tagIds = activeTags.map(tag => tag.id).join(',')
+  useEffect(() => {
+    if (!activeTags.some(tag => tag.id === newTag)) setNewTag(activeTags[0].id)
+    if (tagFilter !== 'all' && !activeTags.some(tag => tag.id === tagFilter)) setTagFilter('all')
+  }, [tagIds])
   const [asOfficial, setAsOfficial] = useState(false)
   const [busy, setBusy] = useState(false)
 
@@ -76,6 +81,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [reportReason, setReportReason] = useState('spam')
   const [profileModal, setProfileModal] = useState(null)
   const [sortBy, setSortBy] = useState('latest')
+  const profilePanelRef = useModal(!!profileModal, () => setProfileModal(null))
+  const reportPanelRef = useModal(!!reportTarget, () => setReportTarget(null))
   const [blockedUids, setBlockedUids] = useState(() => { try { return JSON.parse(localStorage.getItem('rfq_blocked_uids') || '[]') } catch { return [] } })
   const blockUser = (uid) => {
     if (!uid) return
@@ -802,7 +809,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       )}
 
       {profileModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4" onClick={() => setProfileModal(null)}>
+        <div ref={profilePanelRef} role="dialog" aria-modal="true" aria-label="الملف الشخصي" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4" onClick={() => setProfileModal(null)}>
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-3">
@@ -844,7 +851,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       )}
 
       {reportTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
+        <div ref={reportPanelRef} role="dialog" aria-modal="true" aria-label="الإبلاغ عن مشاركة" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
             <h3 className="flex items-center gap-2 text-sm font-bold"><ShieldCheck size={17} className="text-amber-600" />إبلاغ عن مخالفة</h3>
             <select value={reportReason} onChange={e => setReportReason(e.target.value)} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">

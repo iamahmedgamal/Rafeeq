@@ -1,0 +1,26 @@
+import { useState } from 'react'
+import { LayoutDashboard, LogOut } from 'lucide-react'
+
+export default function AdminNavigation({ sidebarCollapsed, NAV, NAV_GROUPS, TAB_ICONS, tab, go, user, role, onSignOut }) {
+  const [search,setSearch]=useState('')
+  return <nav className="flex h-full flex-col" aria-label="أقسام لوحة التحكم">
+    <div className="flex items-center gap-2.5 px-4 pb-4 pt-5">
+      <img src="/icon.svg" alt="" className="h-9 w-9 rounded-xl"/>
+      {!sidebarCollapsed&&<div className="min-w-0 leading-tight"><p className="text-[15px] font-bold text-white">رفيق</p><p className="text-[11px] text-white/55">لوحة التحكم</p></div>}
+    </div>
+    {!sidebarCollapsed&&<div className="px-3 pb-4"><label className="sr-only" htmlFor="admin-nav-search">بحث في الأقسام</label><input id="admin-nav-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="ابحث عن قسم…" className="w-full rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/60 focus:outline-white"/></div>}
+    <div className="flex-1 space-y-4 overflow-y-auto px-3 pb-4 rf-admin-scroll">
+      {NAV_GROUPS.map(([g,gl])=>{const items=NAV.filter(n=>n[2]===g&&(!search.trim()||n[1].includes(search.trim())||n[0].includes(search.trim().toLowerCase())));if(!items.length)return null;return <div key={g}>
+        {!sidebarCollapsed&&<p className="mb-1 px-2.5 text-[11px] font-medium text-white/45">{gl}</p>}
+        <ul className="space-y-0.5">{items.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={'group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors '+(sidebarCollapsed?'justify-center ':'')+(on?'bg-white/12 font-semibold text-white':'text-white/70 hover:bg-white/[.06] hover:text-white')}><Icon size={17} className={'shrink-0 '+(on?'text-brand-light':'')}/>{!sidebarCollapsed&&<span className="flex-1 truncate text-start">{l}</span>}{!sidebarCollapsed&&badge>0&&<span className="rounded-md bg-brass px-1.5 text-[11px] font-bold text-nile rf-num">{badge}</span>}</button></li>})}</ul>
+      </div>})}
+    </div>
+    <div className="border-t border-white/10 p-3">
+      <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-bold text-white">{(user.email||'?')[0].toUpperCase()}</span>
+        {!sidebarCollapsed&&<div className="min-w-0 flex-1 leading-tight"><p className="truncate text-xs font-semibold text-white" dir="ltr" style={{textAlign:'start'}}>{user.email}</p><p className="text-[11px] text-white/50">{{owner:'المالك',superadmin:'مدير عام',admin:'مشرف',moderator:'مراقب',community_mod:'مشرف مجتمع'}[role]||role}</p></div>}
+        {!sidebarCollapsed&&<button type="button" onClick={onSignOut} title="تسجيل الخروج" className="rounded-lg p-1.5 text-white/60 hover:bg-white/10 hover:text-white"><LogOut size={16}/></button>}
+      </div>
+    </div>
+  </nav>
+}

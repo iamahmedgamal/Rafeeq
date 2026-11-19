@@ -1,3 +1,6 @@
+import { useModal } from '../utils/useModal'
+import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
+import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getUserCoordinates, getCurrentCoords } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
@@ -160,13 +163,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
 
-  useEffect(() => {
-    if (!readingOpen) return
-    history.pushState({ mushafReader: true }, '')
-    const onPop = () => setReadingOpen(false)
-    addEventListener('popstate', onPop)
-    return () => removeEventListener('popstate', onPop)
-  }, [readingOpen])
+  useModal(readingOpen, () => setReadingOpen(false))
+  useModal(tafsirOpen, () => setTafsirOpen(false))
 
   const ensurePageMeta = async (pNum, signal) => {
     const cacheKey = `rafeeq_mushaf_p_v2_${pNum}`
@@ -293,6 +291,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
         quranAudioRef.current.src = u
         await quranAudioRef.current.play()
         setPlayingAudio(true)
+        syncMediaPlaybackNotif(true, `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`, RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
         if ('mediaSession' in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
@@ -303,13 +302,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             navigator.mediaSession.setActionHandler('play', () => quranAudioRef.current?.play().then(() => setPlayingAudio(true)).catch(() => {}))
             navigator.mediaSession.setActionHandler('pause', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
             navigator.mediaSession.setActionHandler('stop', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
-            syncMediaPlaybackNotif(true, `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`, RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
           } catch {}
         }
         return true
       } catch {}
     }
     setPlayingAudio(false)
+    syncMediaPlaybackNotif(false)
     return false
   }
 
@@ -393,6 +392,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     quranAudioRef.current.src = baseUrl ? `${baseUrl}/${String(sNum).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${sNum}.mp3`
     quranAudioRef.current.play().then(() => {
       setPlayingAudio(true)
+      syncMediaPlaybackNotif(true, curSurahName || 'تلاوة القرآن الكريم', RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
       if ('mediaSession' in navigator) {
         try {
           navigator.mediaSession.metadata = new MediaMetadata({
@@ -403,10 +403,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
           navigator.mediaSession.setActionHandler('play', () => quranAudioRef.current?.play().then(() => setPlayingAudio(true)).catch(() => {}))
           navigator.mediaSession.setActionHandler('pause', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
           navigator.mediaSession.setActionHandler('stop', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
-          syncMediaPlaybackNotif(true, curSurahName || 'تلاوة القرآن الكريم', RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
         } catch {}
       }
-    }).catch(() => setPlayingAudio(false))
+    }).catch(() => { setPlayingAudio(false); syncMediaPlaybackNotif(false) })
   }
 
   const handleAudioEnded = () => {
@@ -423,12 +422,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
       }
     }
     setPlayingAudio(false)
+    syncMediaPlaybackNotif(false)
   }
 
   const [geoLabel, setGeoLabel] = useState(() => ls.get('rafeeq_prayer_geo_label') || '')
   useEffect(() => {
     if (sub !== 'prayers') return
     let cancelled = false
+    const calendarCtrl = new AbortController()
+    const timeout = setTimeout(()=>calendarCtrl.abort(),15000)
     setLoadingPrayers(true)
     ls.set('rafeeq_prayer_city', city)
     const applyRes = (j, label = '') => {
@@ -437,6 +439,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
         const t = j.data.timings
         const payload = {
           date: j.data.date?.readable || '',
+          dateKey: String(j.data.date?.gregorian?.date || '').split('-').reverse().join('-') || localDateKey(),
+          gov: label || city,
           hijri: j.data.date?.hijri?.date || '',
           timings: { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha }
         }
@@ -444,6 +448,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
         if (label) { setGeoLabel(label); ls.set('rafeeq_prayer_geo_label', label) }
         ls.set('rafeeq_prayer_times', payload)
         scheduleWorshipNotifications(payload.timings).catch(() => {})
+        ls.set('rfq_prayer_calendar', [])
+        syncAllWidgets().catch(()=>{})
+        fetchPrayerCalendar({latitude:j.data.meta?.latitude,longitude:j.data.meta?.longitude,city},new Date(),calendarCtrl.signal).then(calendar=>{
+          if(cancelled)return
+          ls.set('rfq_prayer_calendar',calendar)
+          scheduleWorshipNotifications(payload.timings,calendar).catch(()=>{})
+          syncAllWidgets().catch(()=>{})
+        }).catch(()=>{})
       }
     }
     getCurrentCoords().then(res => {
@@ -454,7 +466,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     }).catch(() => {
       return fetch(`${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`).then(r => r.json()).then(j => applyRes(j))
     }).catch(() => {}).finally(() => { if (!cancelled) setLoadingPrayers(false) })
-    return () => { cancelled = true }
+    return () => { cancelled = true; clearTimeout(timeout); calendarCtrl.abort() }
   }, [sub, city])
 
   const radioUrlsRef = useRef(null)
@@ -490,6 +502,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
         await Promise.race([a.play(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 9000))])
         setRadioOn(true)
         setRadioLoading(false)
+        syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
         if ('mediaSession' in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
@@ -500,7 +513,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             navigator.mediaSession.setActionHandler('play', () => radioRef.current?.play().then(() => setRadioOn(true)).catch(() => {}))
             navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
             navigator.mediaSession.setActionHandler('stop', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
-            syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
           } catch {}
         }
         return
@@ -508,6 +520,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     }
     setRadioLoading(false)
     setRadioOn(false)
+    syncMediaPlaybackNotif(false)
     setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت وجرّب بعد شوية.')
   }
 
@@ -827,7 +840,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
           </div>
         )}
         {tafsirModal && createPortal(tafsirModal, document.body)}
-        <audio ref={quranAudioRef} onEnded={handleAudioEnded} />
+        <audio ref={quranAudioRef} onEnded={handleAudioEnded} onError={()=>{setPlayingAudio(false);syncMediaPlaybackNotif(false)}} />
       </div>
     )
     return typeof document !== 'undefined' ? createPortal(readerEl, document.body) : readerEl
@@ -1226,7 +1239,7 @@ function SurahPlayer(){
     if(!a)return
     setErr('');setSura(n);ls.set('rafeeq_listen_surah',String(n));ls.set('rafeeq_listen_reciter',r)
     a.src=urlFor(r,n)
-    a.play().then(()=>{setOn(true);meta(r,n)}).catch(()=>{setOn(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')})
+    a.play().then(()=>{setOn(true);meta(r,n)}).catch(()=>{setOn(false);syncMediaPlaybackNotif(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')})
   }
   const stop=()=>{const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false);syncMediaPlaybackNotif(false)}
   return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
@@ -1246,6 +1259,6 @@ function SurahPlayer(){
       <button type="button" onClick={()=>go(sura<114?sura+1:1)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">التالية</button>
     </div>
     {err&&<p className="text-xs font-semibold text-rose-600">{err}</p>}
-    <audio ref={ref} preload="none" onEnded={()=>go(sura<114?sura+1:1)} onError={()=>{}} />
+    <audio ref={ref} preload="none" onEnded={()=>go(sura<114?sura+1:1)} onError={()=>{setOn(false);syncMediaPlaybackNotif(false);setErr('تعذر تشغيل التلاوة. تحقق من اتصالك.')}} />
   </div>
 }

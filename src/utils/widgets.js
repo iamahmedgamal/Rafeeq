@@ -1,3 +1,4 @@
+import { localDateKey } from './prayerCalendar.js'
 import { ADHKAR } from '../data/worship'
 import { getNextPrayer } from './worshipHelpers'
 
@@ -12,10 +13,17 @@ export function buildWidgetSnapshot() {
   let prayerMain = 'مواقيت الصلاة'
   let prayerSub = 'افتح رفيق للتحديث'
   let prayerGov = 'القاهرة الكبرى'
+  let prayerDate = '', prayerTimezone = 'Africa/Cairo', prayerCalendar = '[]'
   let prayerFajr = '', prayerDhuhr = '', prayerAsr = '', prayerMaghrib = '', prayerIsha = ''
   try {
     const raw = localStorage.getItem('rafeeq_prayer_times')
-    const parsed = raw ? JSON.parse(raw) : null
+    const cached = raw ? JSON.parse(raw) : null
+    const days = JSON.parse(localStorage.getItem('rfq_prayer_calendar') || '[]')
+    prayerCalendar = JSON.stringify(Array.isArray(days)?days:[])
+    const current = Array.isArray(days)?days.find(day=>day.dateKey===localDateKey()):null
+    const parsed = current?{...cached,...current}:cached?.dateKey===localDateKey()?cached:null
+    prayerDate = parsed?.dateKey || ''
+    prayerTimezone = parsed?.timezone || 'Africa/Cairo'
     if (parsed?.timings) {
       prayerGov = parsed.gov || 'القاهرة الكبرى'
       prayerFajr = String(parsed.timings.Fajr || '')
@@ -25,7 +33,7 @@ export function buildWidgetSnapshot() {
       prayerIsha = String(parsed.timings.Isha || '')
       const nxt = getNextPrayer(parsed.timings)
       if (nxt) {
-        prayerMain = `${nxt.name} · ${nxt.time}`
+        prayerMain = `${nxt.label} · ${nxt.time}`
         prayerSub = prayerGov
       }
     }
@@ -39,15 +47,19 @@ export function buildWidgetSnapshot() {
   let medMain = 'لا توجد أدوية مسجلة'
   let medSub = 'أضف دواء من قسم بيتك'
   try {
-    const meds = JSON.parse(localStorage.getItem('rfq_meds') || '[]')
+    const meds = JSON.parse(localStorage.getItem('rfq_fam_meds') || '[]')
     if (Array.isArray(meds) && meds.length) {
-      const m = meds[0]
+      const m = meds.find(m=>(m.taken||0)<(m.total||1))
+      if(!m)throw new Error('No pending medication')
       medMain = `${m.name || 'دواء'}${m.dose ? ' · ' + m.dose : ''}`
       medSub = m.hrs ? `كل ${m.hrs} ساعات` : 'تذكير يومي'
     }
   } catch {}
 
   return {
+    prayerDate,
+    prayerTimezone,
+    prayerCalendar,
     prayerTitle: '🕌 الصلاة القادمة',
     prayerMain,
     prayerSub,

@@ -58,7 +58,7 @@ test('V13.2 SectionTutorial covers all core sections', () => {
   }
   assert.ok(!appSrc.includes('<LandingMockups'))
   assert.ok(appSrc.includes('<SectionTutorial tab={tab} openSignal={helpSignal}/>'))
-  assert.ok(appSrc.includes('setInterval(()=>setTick(x=>x+1),60000)'))
+  assert.ok(fs.readFileSync('src/components/HomeHub.jsx','utf8').includes('setInterval(()=>setTick(x=>x+1),60000)'))
 })
 
 import { fetchRatesToEgp, fetchExchangeRates } from '../src/utils/freeApis.js'

@@ -6,7 +6,7 @@
    One set of variables drives every color. Tailwind tokens (brand, nile, paper…)
    read them, so light/dark mode and the app themes switch the whole app at once. */
 :root, [data-theme="classic"] {
-  --c-brand: 22 139 120;      /* #168B78 Rafeeq emerald — actions */
+  --c-brand: 15 118 110;      /* #0F766E — readable white action labels (WCAG AA) */
   --c-brand-light: 126 218 199;/* mint-teal brand text on dark */
   --c-nile: 18 63 70;         /* #123F46 headings, dark surfaces */
   --c-paper: 244 247 246;     /* #F4F7F6 Crisp Porcelain background */
@@ -491,3 +491,40 @@ html.amoled .rf-appbar { background: rgb(0 0 0 / .92); }
 html.amoled .rf-today { background-color: #0a0a0a; outline: 1px solid #262626; background-image: radial-gradient(circle at 100% 0%, rgb(var(--c-brand) / .35), transparent 55%); }
 
 html, body { touch-action: pan-x pan-y; overscroll-behavior-y: contain; }
+
+/* Rafeeq 2.6.8: quiet, touch-first surfaces without changing Mushaf pages. */
+html { scrollbar-gutter: stable; }
+body { margin: 0; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+button, a, input, select, textarea { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; }
+button:disabled { cursor: not-allowed; }
+.rf-appbar button, .rf-admin-shell > div > header button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.rf-icon-btn { flex-shrink: 0; min-width: 40px; }
+.rf-home h2 { text-wrap: balance; }
+.rf-service-card { transition: border-color .16s ease, background-color .16s ease, transform .16s ease; }
+.rf-service-card:focus-visible { outline-offset: 3px; }
+@media (hover: hover) {
+  .rf-service-card:hover { border-color: rgb(var(--c-brand) / .55); background: rgb(var(--c-mint-wash) / .45); }
+  .dark .rf-service-card:hover { background: rgb(var(--c-brand) / .12); }
+}
+.rf-dialog-panel { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.rf-admin-shell { min-height: 100dvh; }
+.rf-admin-main table { width: 100%; border-collapse: collapse; }
+.rf-admin-main th { text-align: start; white-space: nowrap; }
+.rf-admin-main th, .rf-admin-main td { padding: 12px 14px; vertical-align: middle; }
+.rf-admin-scroll { overscroll-behavior: contain; scrollbar-width: thin; }
+.dark :focus-visible { outline-color: rgb(var(--c-brand-light)); }
+@media (max-width: 640px) {
+  /* 16px prevents focus zoom in mobile WebViews; layout still uses compact labels. */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+  .rf-appbar { gap: 8px; }
+  .rf-admin-main { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

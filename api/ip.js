@@ -1,4 +1,4 @@
-import { applyCors } from './_cors.js'
+import { applyCors } from '../server/_cors.js'
 
 const COUNTRY_NAMES_AR = {
   EG: '🇪🇬 مصر',

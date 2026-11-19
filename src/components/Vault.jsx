@@ -1,3 +1,4 @@
+import { useModal } from '../utils/useModal'
 import { syncGroup } from '../utils/reminders'
 import {useEffect,useState} from 'react'
 import {useSubscription} from '../utils/pro'
@@ -87,7 +88,8 @@ function buildPdfFromJpegs(dataUrls = []) {
     const bin = atob(b64)
     const bytes = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
-    let w = 595, h = 842
+    if(bytes[0]!==0xFF||bytes[1]!==0xD8)throw new Error('Invalid JPEG image')
+    let w = 0, h = 0
     for (let i = 0; i < bytes.length - 9; i++) {
       if (bytes[i] === 0xFF && (bytes[i + 1] === 0xC0 || bytes[i + 1] === 0xC2)) {
         h = (bytes[i + 5] << 8) | bytes[i + 6]
@@ -95,6 +97,7 @@ function buildPdfFromJpegs(dataUrls = []) {
         break
       }
     }
+    if(!w||!h)throw new Error('Invalid image dimensions')
     imgs.push({ bytes, w, h })
   }
   if (!imgs.length) return null
@@ -171,6 +174,8 @@ export default function Vault({remoteCfg={}}){
   const [saving,setSaving]=useState(false)
 
   const [view,setView]=useState(null)
+  const viewPanelRef=useModal(!!view,()=>setView(null))
+  const cropPanelRef=useModal(!!cropSrc,()=>setCropSrc(null))
 
   // Loads all docs; with a key, decrypts them and seals any still-plain ones (migration).
   const loadDocs=async k=>{
@@ -339,7 +344,15 @@ export default function Vault({remoteCfg={}}){
   const exportPdfDoc=async(doc,mode='share')=>{
     try{
       const list=doc.images||[doc.front,doc.back].filter(Boolean)
-      const pdfBytes=buildPdfFromJpegs(list)
+      const normalized=await Promise.all(list.map(src=>new Promise((resolve,reject)=>{
+        if(!String(src).startsWith('data:image/')){reject(new Error('Invalid image'));return}
+        const image=new Image();image.onload=()=>{
+          const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight
+          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0)
+          resolve(canvas.toDataURL('image/jpeg',0.9))
+        };image.onerror=reject;image.src=src
+      })))
+      const pdfBytes=buildPdfFromJpegs(normalized)
       if(!pdfBytes){setErr('تعذر إنشاء ملف PDF');return}
       const fname=`rafeeq-${doc.id}.pdf`
       const cap=typeof window!=='undefined'?window.Capacitor:null
@@ -347,7 +360,7 @@ export default function Vault({remoteCfg={}}){
         const sys=cap.Plugins.RafeeqSystem
         const b64=uint8ToBase64(pdfBytes)
         if(mode==='download'&&sys.saveFile){
-          try{await sys.saveFile({filename:fname,base64:b64,mimeType:'application/pdf'});setErr('تم حفظ ملف PDF في التنزيلات ✓');return}catch{}
+          try{const saved=await sys.saveFile({filename:fname,base64:b64,mimeType:'application/pdf'});setErr(saved?.location==='app'?'تم حفظ PDF في ملفات التطبيق ✓':'تم حفظ ملف PDF في التنزيلات ✓');return}catch{setErr('تعذر الحفظ. جرّب مشاركة PDF لحفظه في المكان الذي تختاره.');return}
         }
         if(sys.shareFile){
           await sys.shareFile({filename:fname,base64:b64,mimeType:'application/pdf',title:doc.title||'مستند رفيق'})
@@ -359,7 +372,7 @@ export default function Vault({remoteCfg={}}){
         const file=new File([blob],fname,{type:'application/pdf'})
         if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:doc.title});return}
       }
-      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;a.click()
+      const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fname;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
     }catch{setErr('تعذر تصدير PDF')}
   }
 
@@ -481,13 +494,13 @@ export default function Vault({remoteCfg={}}){
     {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">الخزنة فاضية. اضغط "إضافة مستند" لحفظ بطاقتك أو أوراقك على جهازك بأمان.</div>}
 
     {view&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
+      <div ref={viewPanelRef} role="dialog" aria-modal="true" aria-label="عرض المستند" tabIndex={-1} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between"><h3 className="font-bold">{view.title}</h3><button onClick={()=>setView(null)}><X size={20}/></button></div>
         {(view.images||[view.front,view.back].filter(Boolean)).map((src,i)=><img key={i} src={src} alt="" className="w-full rounded-xl"/>)}
       </div>
     </div>}
     {cropSrc&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="w-full max-w-md rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3">
+      <div ref={cropPanelRef} role="dialog" aria-modal="true" aria-label="قص وتدوير المستند" tabIndex={-1} className="w-full max-w-md rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3">
         <div className="flex items-center justify-between"><h3 className="font-bold text-sm">قص وتدوير المستند</h3><button type="button" onClick={()=>setCropSrc(null)}><X size={18}/></button></div>
         <div className="relative mx-auto max-h-64 overflow-hidden rounded-2xl bg-slate-900 flex items-center justify-center">
           <img src={cropSrc} alt="" className="max-h-64 object-contain" style={{transform:`rotate(${cropRect.rot}deg)`}}/>

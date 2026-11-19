@@ -1,6 +1,6 @@
-import { applyCors } from './_cors.js'
-import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken , patchFields } from './_firebaseAdmin.js'
+import { applyCors } from '../server/_cors.js'
+import { requireStaff } from '../server/_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken , patchFields } from '../server/_firebaseAdmin.js'
 
 export const RATE_WINDOW_MS = 15000
 export const HOURLY_WINDOW_MS = 3600000
