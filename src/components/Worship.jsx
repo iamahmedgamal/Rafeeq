@@ -23,7 +23,7 @@ import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
 
-async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '') {
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = []) {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
@@ -35,7 +35,7 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     const mn = cap?.Plugins?.MediaNotif
     if (mn) {
       if (playing) {
-        if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist })
+        if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives })
         else await mn.show({ title, artist })
       } else {
         if (mn.stopNative) await mn.stopNative()
@@ -295,7 +295,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const urls = buildEveryAyahUrls(reciter, ayahObj.sura || surahForPage(page), ayahObj.n || 1)
     setActiveAyahIdx(idx)
     for (const u of urls) {
-      let timeout
       try {
         quranAudioRef.current.src = u
         await quranAudioRef.current.play()
@@ -523,7 +522,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
     if (isAndroidNative && urls[0]) {
       try {
-        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0])
+        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1))
         setRadioOn(true)
         setRadioLoading(false)
         return

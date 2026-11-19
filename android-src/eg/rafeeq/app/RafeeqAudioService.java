@@ -14,6 +14,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import java.util.ArrayList;
 
 public class RafeeqAudioService extends Service {
   public static final String CH_ID = "rafeeq_media_playback";
@@ -34,7 +35,9 @@ public class RafeeqAudioService extends Service {
   private boolean isPlaying = false;
   private boolean preparing = false;
   private boolean pausedByFocusLoss = false;
+  private ArrayList<String> alternatives = new ArrayList<>();
   private int retryCount = 0;
+  private final Runnable prepareTimeout = this::handleStreamFailure;
 
   private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
     if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
@@ -102,6 +105,8 @@ public class RafeeqAudioService extends Service {
       retryCount = 0;
       if (u != null && !u.isEmpty() && !u.equals(curUrl)) {
         curUrl = u;
+        ArrayList<String> nextSources = intent.getStringArrayListExtra("alternatives");
+        alternatives = nextSources == null ? new ArrayList<>() : nextSources;
         showNotification();
         startUrl(curUrl);
       } else {
@@ -152,28 +157,36 @@ public class RafeeqAudioService extends Service {
       player.setDataSource(url);
       preparing = true;
       player.setOnPreparedListener(mp -> {
+        handler.removeCallbacks(prepareTimeout);
         preparing = false;
-        retryCount = 0;
         mp.start();
         isPlaying = true;
         updateSessionState();
         showNotification();
       });
-      player.setOnErrorListener((mp, w, e) -> {
-        preparing = false;
-        isPlaying = false;
-        updateSessionState();
-        showNotification();
-        if (retryCount < 3 && curUrl != null && !curUrl.isEmpty()) {
-          retryCount++;
-          handler.postDelayed(() -> startUrl(curUrl), 2500);
-        } else {
-          stopPlayer();
-        }
+      player.setOnErrorListener((mp, what, extra) -> {
+        handleStreamFailure();
         return true;
       });
+      player.setOnCompletionListener(mp -> shutdownService());
       player.prepareAsync();
-    } catch (Exception ignored) { stopPlayer(); }
+      handler.postDelayed(prepareTimeout, 12000);
+    } catch (Exception ignored) {
+      handleStreamFailure();
+    }
+  }
+
+  private void handleStreamFailure() {
+    stopPlayer();
+    if (!alternatives.isEmpty()) {
+      curUrl = alternatives.remove(0);
+    } else if (retryCount++ >= 2) {
+      shutdownService();
+      return;
+    }
+    updateSessionState();
+    showNotification();
+    handler.postDelayed(() -> startUrl(curUrl), 2000);
   }
 
   private void pausePlayback() {
