@@ -422,18 +422,23 @@ export default function Family({onOpenCommunity,lang='ar'}){
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
           <input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم / 4 نقط)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
-          <input type="text" list="rfq_doctors_list" value={medDoctor} onChange={e=>setMedDoctor(e.target.value)} placeholder="اسم الطبيب المعالج (اختياري — يُحفظ تلقائياً)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
-          <datalist id="rfq_doctors_list">{knownDoctors.map(d=><option key={d} value={d}/>)}</datalist>
-          <input type="text" value={medDiag} onChange={e=>setMedDiag(e.target.value)} placeholder="سبب الزيارة أو التشخيص (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
-          <select value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night">
+          <select value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night sm:col-span-2">
             <option value="4">كل 4 ساعات</option><option value="6">كل 6 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option><option value="24">كل 24 ساعة (يومياً)</option>
           </select>
-          <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-bold cursor-pointer dark:border-night-line dark:bg-night">
-            <input type="checkbox" checked={medOngoing} onChange={e=>setMedOngoing(e.target.checked)} className="accent-brand h-4 w-4"/>
-            <span>مستمر يومياً (فيتامين / مكمل بدون تاريخ انتهاء)</span>
-          </label>
-          <label className="col-span-1 text-[11px] font-bold text-slate-500 sm:col-span-2">ميعاد أول جرعة<input type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
-          {!medOngoing&&<div className="space-y-1 sm:col-span-2"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام (مثلاً 5 أيام مضاد حيوي)</label><input type="number" min="1" max="90" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/></div>}
+          <details className="sm:col-span-2 rounded-2xl border border-softgray bg-paper p-2.5 dark:border-night-line dark:bg-night">
+            <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">خيارات إضافية (الطبيب، التشخيص، ميعاد أول جرعة، مدة الكورس)</summary>
+            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" list="rfq_doctors_list" value={medDoctor} onChange={e=>setMedDoctor(e.target.value)} placeholder="اسم الطبيب المعالج (اختياري)" className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
+              <datalist id="rfq_doctors_list">{knownDoctors.map(d=><option key={d} value={d}/>)}</datalist>
+              <input type="text" value={medDiag} onChange={e=>setMedDiag(e.target.value)} placeholder="سبب الزيارة أو التشخيص (اختياري)" className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
+              <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-bold cursor-pointer dark:border-night-line dark:bg-night-2 sm:col-span-2">
+                <input type="checkbox" checked={medOngoing} onChange={e=>setMedOngoing(e.target.checked)} className="accent-brand h-4 w-4"/>
+                <span>مستمر يومياً (فيتامين / مكمل بدون تاريخ انتهاء)</span>
+              </label>
+              <label className="text-[11px] font-bold text-slate-500 sm:col-span-2">ميعاد أول جرعة<input type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-normal dark:border-night-line dark:bg-night-2"/></label>
+              {!medOngoing&&<div className="space-y-1 sm:col-span-2"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام</label><input type="number" min="1" max="90" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/></div>}
+            </div>
+          </details>
         </div>
         <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ الدواء في الروشتة</button>
       </form>

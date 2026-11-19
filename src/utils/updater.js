@@ -1,5 +1,5 @@
-export const APP_VERSION = '2.6.3'
-export const APP_BUILD = 263
+export const APP_VERSION = '2.6.4'
+export const APP_BUILD = 264
 export const APP_RELEASE_NOTES = "إصلاح إنشاء الأسرة وكود الدعوة في خطوة واحدة مع حفظ الكود ومنع اختفاء الأسرة.\nإصلاح حفظ البروفايل وتحديث اسم المستخدم في المجتمع.\nتفعيل أزرار حفظ ومشاركة الكروت والـ PDF وأداة قص وتدوير الصور في الخزنة.\nتصميم ويدجت مواقيت الصلاة الخمسة على غرار صلاتك ومنع الزوم العشوائي للصفحات."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
