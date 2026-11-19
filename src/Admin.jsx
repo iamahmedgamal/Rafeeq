@@ -72,7 +72,13 @@ const exportCsv=(filename,headers,rows)=>{
 }
 
 export default function Admin(){
-  const s=useAuthRole(),{user,role,loading}=s
+  const session=useAuthRole()
+  const key=JSON.stringify([session.user?.uid,session.role,session.perms])
+  return <AdminSession key={key} s={session}/>
+}
+
+function AdminSession({s}){
+  const {user,role,loading}=s
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)

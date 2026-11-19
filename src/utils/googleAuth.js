@@ -1,4 +1,4 @@
-import {GoogleAuthProvider,linkWithCredential,signInWithCredential,signInWithPopup,signOut} from 'firebase/auth'
+import {GoogleAuthProvider,linkWithCredential,linkWithPopup,signInWithCredential,signInWithPopup,signOut} from 'firebase/auth'
 import {auth} from '../firebase'
 import {isNative} from './reminders'
 
@@ -29,7 +29,16 @@ export async function signInWithGoogle(){
     if(!idToken)throw new Error('missing-id-token')
     return finish(GoogleAuthProvider.credential(idToken,r?.credential?.accessToken||undefined))
   }
-  return signInWithPopup(auth,new GoogleAuthProvider())
+  const provider=new GoogleAuthProvider()
+  if(!auth.currentUser?.isAnonymous)return signInWithPopup(auth,provider)
+  try{
+    return await linkWithPopup(auth.currentUser,provider)
+  }catch(error){
+    const existing=error?.code==='auth/credential-already-in-use'||error?.code==='auth/email-already-in-use'
+    const credential=existing?GoogleAuthProvider.credentialFromError(error):null
+    if(!credential)throw error
+    return signInWithCredential(auth,credential)
+  }
 }
 
 export async function signOutEverywhere(){
