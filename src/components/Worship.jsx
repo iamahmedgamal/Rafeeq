@@ -23,7 +23,7 @@ import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
 
-async function syncMediaPlaybackNotif(playing, title = '{en ? 'Cairo Quran Radio (Live)' : 'إذاعة القرآن الكريم — القاهرة'}', artist = 'تطبيق رفيق') {
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق') {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
@@ -503,11 +503,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         await Promise.race([a.play(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 9000))])
         setRadioOn(true)
         setRadioLoading(false)
-        syncMediaPlaybackNotif(true, '{en ? 'Cairo Quran Radio (Live)' : 'إذاعة القرآن الكريم — القاهرة'}', 'بث مباشر · تطبيق رفيق')
+        syncMediaPlaybackNotif(true, en ? 'Cairo Quran Radio (Live)' : 'إذاعة القرآن الكريم — القاهرة', en ? 'Live Stream · Rafeeq' : 'بث مباشر · تطبيق رفيق')
         if ('mediaSession' in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
-              title: '{en ? 'Cairo Quran Radio (Live)' : 'إذاعة القرآن الكريم — القاهرة'}',
+              title: en ? 'Cairo Quran Radio (Live)' : 'إذاعة القرآن الكريم — القاهرة',
               artist: 'بث مباشر · تطبيق رفيق',
               artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
             })

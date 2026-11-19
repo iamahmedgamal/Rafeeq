@@ -254,20 +254,20 @@ export default function Vault({remoteCfg={},lang='ar'}){
 
   // Turning the lock off decrypts the documents back to plain storage (only possible while unlocked).
   const removePin=async()=>{
-    if(!key&&meta){setErr('ا{en?'Unlock Vault':'فتح الخزنة'} الأول');return}
-    if(!confirm('{en?'Remove Lock':'إلغاء القفل'} هيفك تشفير مستنداتك على الجهاز. متأكد؟'))return
+    if(!key&&meta){setErr(en?'Unlock Vault first':'افتح الخزنة الأول');return}
+    if(!confirm(en?'Remove lock? This will decrypt your documents on this device. Are you sure?':'إلغاء القفل هيفك تشفير مستنداتك على الجهاز. متأكد؟'))return
     setBusy(true)
     try{
       for(const d of await dbGetAll())if(d.enc)await dbPut(await unsealDoc(key,d))
       localStorage.removeItem(VAULT_META_KEY);localStorage.removeItem(LEGACY_PIN_KEY);localStorage.removeItem('rfq_vault_bio')
       await keyDel()
       setMeta(null);setLegacyHash('');setBioId('');setKey(null);setErr('')
-    }catch{setErr('تعذر {en?'Remove Lock':'إلغاء القفل'}')}
+    }catch{setErr(en?'Failed to remove lock':'تعذر إلغاء القفل')}
     finally{setBusy(false)}
   }
 
   const registerBio=async()=>{
-    if(!key){setErr('ا{en?'Unlock Vault':'فتح الخزنة'} بالرقم السري الأول');return}
+    if(!key){setErr(en?'Unlock Vault with PIN first':'افتح الخزنة بالرقم السري الأول');return}
     try{
       if(window.Capacitor?.isNativePlatform?.()){
         const {BiometricAuth}=await import('@aparajita/capacitor-biometric-auth')
@@ -290,7 +290,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
       await keyPut(key)
       const id=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))
       localStorage.setItem('rfq_vault_bio',id);setBioId(id);setErr('تم ربط بصمة الجهاز بنجاح')
-    }catch{setErr('لم يتم {en?'Enable Biometrics':'تفعيل البصمة'}')}
+    }catch{setErr(en?'Failed to enable biometrics':'لم يتم تفعيل البصمة')}
   }
 
   const unlockBio=async()=>{
@@ -361,7 +361,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
         const sys=cap.Plugins.RafeeqSystem
         const b64=uint8ToBase64(pdfBytes)
         if(mode==='download'&&sys.saveFile){
-          try{const saved=await sys.saveFile({filename:fname,base64:b64,mimeType:'application/pdf'});setErr(saved?.location==='app'?'تم حفظ PDF في ملفات التطبيق ✓':'تم حفظ ملف PDF في التنزيلات ✓');return}catch{setErr('تعذر الحفظ. جرّب {en?'Share PDF':'مشاركة PDF'} لحفظه في المكان الذي تختاره.');return}
+          try{const saved=await sys.saveFile({filename:fname,base64:b64,mimeType:'application/pdf'});setErr(saved?.location==='app'?'تم حفظ PDF في ملفات التطبيق ✓':'تم حفظ ملف PDF في التنزيلات ✓');return}catch{setErr(en?'Save failed. Try Share PDF to save it where you choose.':'تعذر الحفظ. جرّب مشاركة PDF لحفظه في المكان الذي تختاره.');return}
         }
         if(sys.shareFile){
           await sys.shareFile({filename:fname,base64:b64,mimeType:'application/pdf',title:doc.title||'مستند رفيق'})
@@ -443,7 +443,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
         {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>{en?'Enable Biometrics':'تفعيل البصمة'}</button>}
         <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>{en?'Remove Lock':'إلغاء القفل'}</button></>}
         <button type="button" onClick={async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">{en?'💾 Encrypted Backup':'💾 نسخة احتياطية مشفّرة'}</button>
-        <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'📥 Restore Backup':'📥 استيراد نسخة'}<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j?.docs))throw new Error();if(j.meta)localStorage.setItem(VAULT_META_KEY,JSON.stringify(j.meta));for(const rec of j.docs){if(rec?.id)await dbPut(rec)}setErr('تم استيراد النسخة الاحتياطية بنجاح — أعد {en?'Unlock Vault':'فتح الخزنة'} بالـ PIN الخاص بها ✓');setUnlocked(false);setKey(null)}catch{setErr('ملف النسخة الاحتياطية غير صالح.')}}}/></label>
+        <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'📥 Restore Backup':'📥 استيراد نسخة'}<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j?.docs))throw new Error();if(j.meta)localStorage.setItem(VAULT_META_KEY,JSON.stringify(j.meta));for(const rec of j.docs){if(rec?.id)await dbPut(rec)}setErr(en?'Backup restored — re-unlock Vault with its PIN ✓':'تم استيراد النسخة الاحتياطية بنجاح — أعد فتح الخزنة بالـ PIN الخاص بها ✓');setUnlocked(false);setKey(null)}catch{setErr('ملف النسخة الاحتياطية غير صالح.')}}}/></label>
       </div>
       {err&&<p className="text-xs text-red-600">{err}</p>}
     </div>
@@ -470,7 +470,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
         </div>)}</div>}
       </div>
       <div className="flex gap-2">
-        <button disabled={saving} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white">{saving?'جاري الحفظ...':'{en?'Save to Vault':'حفظ في الخزنة'}'}</button>
+        <button disabled={saving} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white">{saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
         <button onClick={()=>{setAdding(false);setImgs([])}} className="rounded-2xl bg-slate-100 px-4 py-2.5 font-bold dark:bg-slate-700">إلغاء</button>
       </div>
     </div>}
@@ -492,7 +492,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
       </div>
     })}
 
-    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">الخزنة فاضية. اضغط "{en?'Add Document':'إضافة مستند'}" لحفظ بطاقتك أو أوراقك على جهازك بأمان.</div>}
+    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">{en?'Vault is empty. Tap "Add Document" to safely store your ID or papers on this device.':'الخزنة فاضية. اضغط "إضافة مستند" لحفظ بطاقتك أو أوراقك على جهازك بأمان.'}</div>}
 
     {view&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
       <div ref={viewPanelRef} role="dialog" aria-modal="true" aria-label="عرض المستند" tabIndex={-1} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
@@ -501,7 +501,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
       </div>
     </div>}
     {cropSrc&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div ref={cropPanelRef} role="dialog" aria-modal="true" aria-label="{en?'Crop & Rotate Document':'قص وتدوير المستند'}" tabIndex={-1} className="w-full max-w-md rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3">
+      <div ref={cropPanelRef} role="dialog" aria-modal="true" aria-label={en?'Crop & Rotate Document':'قص وتدوير المستند'} tabIndex={-1} className="w-full max-w-md rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3">
         <div className="flex items-center justify-between"><h3 className="font-bold text-sm">{en?'Crop & Rotate Document':'قص وتدوير المستند'}</h3><button type="button" onClick={()=>setCropSrc(null)}><X size={18}/></button></div>
         <div className="relative mx-auto max-h-64 overflow-hidden rounded-2xl bg-slate-900 flex items-center justify-center">
           <img src={cropSrc} alt="" className="max-h-64 object-contain" style={{transform:`rotate(${cropRect.rot}deg)`}}/>
