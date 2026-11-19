@@ -2,36 +2,34 @@
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
-  echo "Usage: verify-apk-signer.sh <apksigner> <official.apk> <candidate.apk>" >&2
+  echo "Usage: verify-apk-signer.sh <apksigner> <approved-fingerprint-file> <candidate.apk>" >&2
   exit 2
 fi
 
 apksigner=$1
-certificate_fingerprints() {
-  LC_ALL=C "$apksigner" verify --print-certs "$1" |
-    awk '/^Signer #[0-9]+ certificate SHA-256 digest: [0-9a-fA-F]+$/ && length($NF) == 64 { print tolower($NF) }' |
-    sort -u
-}
-
-if ! official=$(certificate_fingerprints "$2") || [[ -z "$official" ]]; then
-  echo "::error::Could not verify or read the published Rafeeq APK signing certificate." >&2
+if ! approved=$(cat -- "$2") || [[ ! "$approved" =~ ^[0-9a-f]{64}$ ]]; then
+  echo "::error::Expected exactly one approved SHA-256 signing certificate fingerprint." >&2
   exit 1
 fi
-if ! candidate=$(certificate_fingerprints "$3") || [[ -z "$candidate" ]]; then
-  echo "::error::Could not verify or read the beta APK signing certificate." >&2
+if ! certificates=$(LC_ALL=C "$apksigner" verify --print-certs "$3"); then
+  echo "::error::Could not verify or read the APK signing certificate." >&2
   exit 1
 fi
 
-# Certificate fingerprints are public metadata. Print only the validated SHA-256 digests.
-while IFS= read -r fingerprint; do
-  printf 'Published APK signer SHA-256: %s\n' "$fingerprint"
-done <<< "$official"
-while IFS= read -r fingerprint; do
-  printf 'Beta APK signer SHA-256: %s\n' "$fingerprint"
-done <<< "$candidate"
-
-if [[ "$official" != "$candidate" ]]; then
-  echo "::error::The beta APK signing certificate does not match the published Rafeeq APK." >&2
+candidate=$(awk '/^Signer #[0-9]+ certificate SHA-256 digest: [0-9a-fA-F]+$/ && length($NF) == 64 { print tolower($NF) }' <<< "$certificates" | sort -u)
+sha1=$(awk '/^Signer #[0-9]+ certificate SHA-1 digest: [0-9a-fA-F]+$/ && length($NF) == 40 { print tolower($NF) }' <<< "$certificates" | sort -u)
+if [[ -z "$candidate" ]]; then
+  echo "::error::The APK signature has no readable SHA-256 certificate fingerprint." >&2
   exit 1
 fi
-echo "Verified: beta APK certificate SHA-256 matches the published Rafeeq APK."
+
+# The APK signer fingerprint is public metadata.
+printf 'Approved APK signer SHA-256: %s\n' "$approved"
+printf 'Built APK signer SHA-256: %s\n' "$candidate"
+printf 'Built APK signer SHA-1: %s\n' "$sha1"
+
+if [[ "$candidate" != "$approved" ]]; then
+  echo "::error::The APK signing certificate is not approved for Rafeeq." >&2
+  exit 1
+fi
+echo "Verified: the APK signing certificate matches Rafeeq's approved certificate."

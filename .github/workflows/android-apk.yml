@@ -10,7 +10,7 @@ jobs:
   apk:
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/codex/rafeeq-control-center'
     outputs:
-      signed_release: ${{ steps.signed.outputs.built }}
+      signed_release: ${{ steps.verify.outputs.approved }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -219,18 +219,17 @@ jobs:
             -Pandroid.injected.signing.key.password="$KEY_PASS"
           test -s app/build/outputs/apk/release/app-release.apk
           echo "built=true" >> "$GITHUB_OUTPUT"
-      - name: Verify beta signature against the published APK
-        if: github.event_name == 'workflow_dispatch'
+      - name: Verify APK against the approved signing certificate
+        id: verify
+        if: steps.signed.outputs.built == 'true'
         shell: bash
         run: |
-          reference="$RUNNER_TEMP/rafeeq-official.apk"
-          curl --fail --silent --show-error --location --proto '=https' --retry 2 --max-time 120 \
-            --output "$reference" https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk
           apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           test -x "$apksigner"
-          bash scripts/verify-apk-signer.sh "$apksigner" "$reference" android/app/build/outputs/apk/release/app-release.apk
+          bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 android/app/build/outputs/apk/release/app-release.apk
+          echo "approved=true" >> "$GITHUB_OUTPUT"
       - name: Upload verified beta APK
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && steps.verify.outputs.approved == 'true'
         uses: actions/upload-artifact@v5
         with:
           name: rafeeq-beta-signed-${{ github.run_number }}
@@ -261,6 +260,12 @@ jobs:
         with:
           name: rafeeq-apk
           path: ${{ runner.temp }}/rafeeq-official
+      - name: Verify downloaded APK before publication
+        shell: bash
+        run: |
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$apksigner"
+          bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 "$RUNNER_TEMP/rafeeq-official/apk/release/app-release.apk"
       - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
         env:
           RELEASE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
