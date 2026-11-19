@@ -27,8 +27,14 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     }
   } catch {}
   try {
-    const isNat = typeof window !== 'undefined' && window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()
-    if (!isNat) return
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null
+    if (!cap?.isNativePlatform?.()) return
+    const mn = cap?.Plugins?.MediaNotif
+    if (mn) {
+      if (playing) await mn.show({ title: `🎧 ${title}`, artist })
+      else await mn.hide()
+      return
+    }
     const { LocalNotifications } = await import('@capacitor/local-notifications')
     if (playing) {
       await LocalNotifications.schedule({
@@ -332,6 +338,20 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     setDlState({ busy: false, ...res })
     countCachedMushafPages().then(setCachedCount)
   }
+
+  useEffect(() => {
+    const mn = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.MediaNotif : null
+    if (!mn?.addListener) return
+    let h = null
+    mn.addListener('mediaAction', ev => {
+      if (ev?.action === 'stop') {
+        try { radioRef.current?.pause(); setRadioOn(false) } catch {}
+        try { quranAudioRef.current?.pause(); setPlayingAudio(false) } catch {}
+        syncMediaPlaybackNotif(false)
+      }
+    }).then(l => { h = l }).catch(() => {})
+    return () => { try { h?.remove?.() } catch {} }
+  }, [])
 
   const toggleSurahAudio = async () => {
     if (playingAudio) {

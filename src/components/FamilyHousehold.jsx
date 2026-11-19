@@ -56,7 +56,11 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         try { localStorage.removeItem('rfq_family_id') } catch {}
         window.dispatchEvent(new Event('rfq_family_changed'))
       }
-    }, () => {})
+    }, () => {
+      setFamily(null); setFamilyId('')
+      try { localStorage.removeItem('rfq_family_id') } catch {}
+      window.dispatchEvent(new Event('rfq_family_changed'))
+    })
     const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc')), snap => {
       setMedLogs(snap.docs.map(d => ({ id: d.id, ...d.data() })))
     }, () => {})
@@ -126,7 +130,14 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        notifyMsg(data.error || 'تعذر إنشاء كود الدعوة.')
+        if (res.status === 404 || String(data.error || '').includes('غير موجودة')) {
+          setFamily(null); setFamilyId('')
+          try { localStorage.removeItem('rfq_family_id') } catch {}
+          window.dispatchEvent(new Event('rfq_family_changed'))
+          notifyMsg('بيانات الأسرة السابقة لم تعد موجودة — اضغط «إنشاء أسرة مشتركة» الآن.')
+        } else {
+          notifyMsg(data.error || 'تعذر إنشاء كود الدعوة.')
+        }
         return
       }
       setGeneratedInvite(data.code || code)
