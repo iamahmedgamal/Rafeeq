@@ -1,3 +1,4 @@
+import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
@@ -53,19 +54,14 @@ export default function AdminPromos({ managePricing }) {
   const [searchQ, setSearchQ] = useState('')
   const [pricing, setPricing] = useState({
     showPlans: false,
-    monthlyEgp: 49,
-    quarterlyEgp: 129,
-    yearlyEgp: 399,
-    monthlyUsd: 1.5,
-    quarterlyUsd: 3.5,
-    yearlyUsd: 9.9,
+    ...PLAN_PRICES,
     instapayHandle: 'instapay.me/rafeeq',
     paypalUrl: '',
     paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
     note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
   })
   const [msg, setMsg] = useState('')
-  const [showTest, setShowTest] = useState(false)
+  const [reviewing, setReviewing] = useState('')
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
   useModal(!!receiptModal,()=>setReceiptModal(null))
@@ -116,68 +112,27 @@ export default function AdminPromos({ managePricing }) {
     }
   }
 
-  const handlePayRequest = async (reqItem, mode) => {
+  const handlePayRequest = async (reqItem, decision) => {
+    if (reviewing) return
+    setReviewing(reqItem.id)
     setMsg('')
     try {
       const tok = await auth.currentUser.getIdToken()
-      const dCount = Number(reqItem.days) || 30
-      if (mode === 'activate') {
-        const res = await fetch(apiUrl('/api/community'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-          body: JSON.stringify({ action: 'admin_grant_pro', targetUid: reqItem.uid, days: dCount })
-        })
-        const j = await res.json().catch(() => ({}))
-        if (!res.ok) throw new Error(j.error || 'فشل التفعيل')
-        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
-          status: 'activated',
-          delivered: true,
-          handledBy: auth.currentUser.email,
-          handledAt: new Date().toISOString()
-        })
-        setMsg(`تم تفعيل رفيق برو للطلب ${reqItem.requestId} (${dCount} يوم).`)
-      } else if (mode === 'send_code') {
-        const newCode = randCode('PRO')
-        const cRes = await fetch(apiUrl('/api/promo'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-          body: JSON.stringify({ action: 'admin_create', codes: [newCode], packageName: `Rafeeq Pro (${reqItem.plan || 'Pro'})`, durationDays: dCount, maxUses: 1 })
-        })
-        if (!cRes.ok) throw new Error('تعذر توليد الكود')
-        await fetch(apiUrl('/api/community'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-          body: JSON.stringify({
-            action: 'admin_dm_user',
-            targetUid: reqItem.uid,
-            targetEmail: reqItem.email || '',
-            targetName: reqItem.displayName || '',
-            body: `تم تأكيد الدفع لطلبك (${reqItem.requestId}). كود تفعيل رفيق برو (${dCount} يوم): ${newCode}`
-          })
-        })
-        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
-          status: 'code_sent',
-          delivered: true,
-          sentCode: newCode,
-          handledBy: auth.currentUser.email,
-          handledAt: new Date().toISOString()
-        })
-        setMsg(`تم توليد الكود ${newCode} وإرساله للعميل في الدعم.`)
-      } else if (mode === 'reject') {
-        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
-          status: 'rejected',
-          delivered: false,
-          handledBy: auth.currentUser.email,
-          handledAt: new Date().toISOString()
-        })
-        setMsg(`تم رفض الطلب ${reqItem.requestId}.`)
-      }
-      load()
+      const res = await fetch(apiUrl('/api/promo'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ action: 'admin_review_payment', requestId: reqItem.id, decision })
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'تعذر حفظ قرار المراجعة')
+      setMsg({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status])
     } catch (err) {
-      setMsg('خطأ: ' + err.message)
+      setMsg(err.message)
+    } finally {
+      await load()
+      setReviewing('')
     }
   }
-
 
   const updatePaymentStatus = async (reqItem, patch) => {
     const reason = window.prompt('سبب تعديل حالة الطلب:', patch.isTest !== undefined ? 'تصنيف طلب تجريبي/حقيقي' : 'تحديث حالة الدفع')
@@ -289,14 +244,14 @@ export default function AdminPromos({ managePricing }) {
 
   return (
     <div className="space-y-4">
-      {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
+      {msg && <p role="status" className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
 
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">طلبات الدفع والتفعيل — Checklist ({payReqs.filter(r => (r.status || 'pending') === 'pending').length} جديد)</h2>
+          <h2 className="font-bold">طلبات الدفع والتفعيل ({payReqs.filter(r => (r.status || 'pending') === 'pending').length} جديد)</h2>
           <div className="flex flex-wrap gap-1">
-            {[['pending', 'بانتظار المراجعة'], ['activated', 'تم التفعيل'], ['code_sent', 'تم إرسال الكود'], ['rejected', 'مرفوض'], ['all', 'الكل']].map(([k, l]) => (
-              <button key={k} type="button" onClick={() => setReqFilter(k)} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+            {[['pending', 'بانتظار المراجعة'], ['activated', 'تم التفعيل'], ['code_sent', 'تم إرسال الكود'], ['rejected', 'مرفوض'], ['refunded', 'مسترد'], ['all', 'الكل']].map(([k, l]) => (
+              <button key={k} type="button" onClick={() => setReqFilter(k)} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
             ))}
           </div>
         </div>
@@ -310,7 +265,7 @@ export default function AdminPromos({ managePricing }) {
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
               </div>
               <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
-                {rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة'}
+                {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة'}
               </span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
@@ -329,9 +284,11 @@ export default function AdminPromos({ managePricing }) {
               </button>
             )}
             <div className="flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
-              <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
-              <button type="button" onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              {!rq.delivered && ['pending', 'processing', 'approved'].includes(rq.status || 'pending') && <>
+              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
+              <button type="button" disabled={!!reviewing} onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              </>}
                     <button type="button" onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">استرداد (Refund)</button>
                     <button type="button" onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>

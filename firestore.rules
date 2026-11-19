@@ -320,7 +320,7 @@ service cloud.firestore {
         && str(request.resource.data.get('displayName', ''), 80)
         && str(request.resource.data.get('device', ''), 160);
       allow read: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
-      allow update: if can('payments') || can('settings');
+      allow update: if false;
     }
   }
 }

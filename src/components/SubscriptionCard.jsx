@@ -1,3 +1,4 @@
+import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
@@ -48,12 +49,7 @@ export default function SubscriptionCard({ lang = 'ar' }) {
   const [msg, setMsg] = useState({ type: '', text: '' })
   const [pricing, setPricing] = useState({
     showPlans: false,
-    monthlyEgp: 49,
-    quarterlyEgp: 129,
-    yearlyEgp: 399,
-    monthlyUsd: 1.5,
-    quarterlyUsd: 3.5,
-    yearlyUsd: 9.9,
+    ...PLAN_PRICES,
     instapayHandle: '',
     paypalUrl: '',
     paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
@@ -89,11 +85,8 @@ export default function SubscriptionCard({ lang = 'ar' }) {
     }
   }
 
-  const planDetails = selPlan === 'yearly'
-    ? { label: 'سنوي', days: 365, egp: pricing.yearlyEgp, usd: pricing.yearlyUsd }
-    : selPlan === 'quarterly'
-      ? { label: '3 شهور', days: 90, egp: pricing.quarterlyEgp, usd: pricing.quarterlyUsd }
-      : { label: 'شهري', days: 30, egp: pricing.monthlyEgp, usd: pricing.monthlyUsd }
+  const plans = getProPlans(pricing)
+  const planDetails = plans.find(plan => plan.id === selPlan)
 
   const resolveInstaUrl = () => {
     const raw = String(pricing.instapayHandle || '').trim()
@@ -141,11 +134,9 @@ export default function SubscriptionCard({ lang = 'ar' }) {
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
         body: JSON.stringify({
           action: 'submit_payment_proof',
-          planLabel: planDetails.label,
           days: planDetails.days,
           method: methodLabel,
           amount: amountVal,
-          currency: currencyVal,
           payerAccount: payerAccount.trim(),
           txRef: txRef.trim(),
           receiptData
@@ -240,24 +231,20 @@ export default function SubscriptionCard({ lang = 'ar' }) {
           {!isPro && pricing.showPlans && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <button type="button" onClick={() => setSelMethod('instapay')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
+                <button type="button" onClick={() => setSelMethod('instapay')} aria-pressed={selMethod === 'instapay'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <InstaPayLogo className="h-5 w-5 shrink-0" />
                   <div><p className="font-bold">InstaPay</p><p className="text-[10px] text-slate-400">بالجنيه المصري</p></div>
                 </button>
-                <button type="button" onClick={() => setSelMethod('paypal')} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'paypal' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
+                <button type="button" onClick={() => setSelMethod('paypal')} aria-pressed={selMethod === 'paypal'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'paypal' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <PayPalLogo className="h-5 w-5 shrink-0" />
                   <div><p className="font-bold">PayPal</p><p className="text-[10px] text-slate-400">بالدولار (USD)</p></div>
                 </button>
               </div>
 
               <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-                {[
-                  ['monthly', 'شهري', pricing.monthlyEgp, pricing.monthlyUsd],
-                  ['quarterly', '3 شهور', pricing.quarterlyEgp, pricing.quarterlyUsd],
-                  ['yearly', 'سنوي', pricing.yearlyEgp, pricing.yearlyUsd]
-                ].map(([k, l, egp, usd]) => (
-                  <button type="button" key={k} onClick={() => setSelPlan(k)} className={'rounded-xl p-2.5 transition ' + (selPlan === k ? 'border-2 border-brand bg-white shadow-sm dark:bg-night-2' : 'bg-white/60 dark:bg-night-2/60')}>
-                    <p className="text-slate-500">{l}</p>
+                {plans.map(({ id, label, egp, usd }) => (
+                  <button type="button" key={id} onClick={() => setSelPlan(id)} aria-pressed={selPlan === id} className={'rounded-xl p-2.5 transition ' + (selPlan === id ? 'border-2 border-brand bg-white shadow-sm dark:bg-night-2' : 'bg-white/60 dark:bg-night-2/60')}>
+                    <p className="text-slate-500">{label}</p>
                     {selMethod === 'paypal'
                       ? <p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums" dir="ltr">${usd}</p>
                       : <p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums">{egp} ج</p>}

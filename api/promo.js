@@ -1,3 +1,6 @@
+import { randomUUID } from 'node:crypto'
+import { getProPlans } from '../src/utils/planPricing.js'
+import { reviewPayment } from '../server/_paymentReview.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken , patchFields } from '../server/_firebaseAdmin.js'
@@ -123,6 +126,7 @@ export default async function handler(req, res) {
       const promoDoc = await promoRes.json()
       const promo = fromFsDoc(promoDoc)
 
+      if (promo.reservedForUid && promo.reservedForUid !== user.uid) return res.status(404).json({ error: 'كود الخصم غير موجود' })
       if (!promo.active || promo.paused || promo.revoked) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
       if (promo.startsAt && new Date(promo.startsAt).getTime() > now) return res.status(400).json({ error: 'الكود لم يبدأ تفعيله بعد' })
       if (promo.expiresAt && new Date(promo.expiresAt).getTime() < now) return res.status(400).json({ error: 'انتهت صلاحية هذا الكود' })
@@ -133,10 +137,13 @@ export default async function handler(req, res) {
       if (redCheck.ok) return res.status(400).json({ error: 'لقد استخدمت هذا الكود من قبل' })
 
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
-      const curSub = subRes.ok ? fromFsDoc(await subRes.json()) : null
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      const subDoc = subRes.ok ? await subRes.json() : null
+      const curSub = subDoc ? fromFsDoc(subDoc) : null
       const days = Math.max(1, Number(promo.durationDays || 30))
-      const baseStart = curSub?.expiresAt && new Date(curSub.expiresAt).getTime() > now ? new Date(curSub.expiresAt).getTime() : now
-      const startsAt = curSub?.startsAt && new Date(curSub.expiresAt || 0).getTime() > now ? curSub.startsAt : nowIso
+      const active = curSub?.tier === 'pro' && curSub.status === 'active' && Date.parse(curSub.expiresAt) > now
+      const baseStart = active ? Date.parse(curSub.expiresAt) : now
+      const startsAt = (active && curSub.startsAt) || nowIso
       const expiresAt = new Date(baseStart + days * 86400000).toISOString()
 
       const commitBody = {
@@ -157,6 +164,7 @@ export default async function handler(req, res) {
             }
           },
           {
+            currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false },
             update: {
               name: `projects/${sa.project_id}/databases/(default)/documents/subscriptions/${user.uid}`,
               fields: {
@@ -185,16 +193,32 @@ export default async function handler(req, res) {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
       if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
-      const { planLabel = 'Pro', days = 30, method = 'InstaPay (EGP)', amount = 49, currency = 'EGP', payerAccount = '', txRef = '', receiptData = '' } = req.body || {}
+      const { days, method, amount, payerAccount = '', txRef = '', receiptData = '' } = req.body || {}
+      const pricesRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
+      if (!pricesRes.ok) {
+        return res.status(pricesRes.status === 404 ? 409 : 503).json({ error: 'خطط الدفع غير متاحة حالياً' })
+      }
+      const pricing = fromFsDoc(await pricesRes.json())
+      if (pricing.showPlans !== true) return res.status(409).json({ error: 'خطط الدفع غير متاحة حالياً' })
+      const plan = getProPlans(pricing).find(item => item.days === days)
+      const isPaypal = method === 'PayPal (USD)'
+      if (!plan || (!isPaypal && method !== 'InstaPay (EGP)')) {
+        return res.status(400).json({ error: 'اختر باقة وطريقة دفع صالحتين' })
+      }
+      const currency = isPaypal ? 'USD' : 'EGP'
+      const price = isPaypal ? plan.usd : plan.egp
+      if (Number(amount) !== price) {
+        return res.status(409).json({ error: 'تغيّر سعر الباقة. حدّث الصفحة وتواصل مع الدعم إذا كنت قد حوّلت المبلغ.' })
+      }
       const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
       const cleanReceipt = (typeof receiptData === 'string' && receiptData.startsWith('data:image/') && receiptData.length <= 220000) ? receiptData : ''
-      const requestId = `PAY-${Date.now().toString(36).toUpperCase().slice(-4)}${Math.floor(100 + Math.random() * 900)}`
+      const requestId = `PAY-${randomUUID().toUpperCase()}`
       const nowIso = new Date().toISOString()
       let prof = {}
       const pr = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
       if (pr.ok) prof = fromFsDoc(await pr.json())
-      const wRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, {
+      const wRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}?currentDocument.exists=false`, {
         method: 'PATCH',
         headers: fsHeaders,
         body: JSON.stringify({
@@ -204,12 +228,12 @@ export default async function handler(req, res) {
             email: user.email || '',
             displayName: String(prof.displayName || user.name || ''),
             username: String(prof.username || ''),
-            plan: String(planLabel || 'Pro').slice(0, 60),
-            planLabel: String(planLabel || 'Pro').slice(0, 60),
-            days: Math.max(1, Math.min(365, Number(days) || 30)),
-            method: String(method || 'InstaPay (EGP)').slice(0, 40),
-            amount: Number(amount) || 0,
-            currency: String(currency || 'EGP').slice(0, 10),
+            plan: plan.label,
+            planLabel: plan.label,
+            days: plan.days,
+            method,
+            amount: price,
+            currency,
             payerAccount: cleanPayer,
             txRef: String(txRef || '').trim().slice(0, 80),
             receiptData: cleanReceipt,
@@ -223,8 +247,20 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, requestId })
     }
 
+    if (action === 'admin_review_payment') {
+      const staff = await requireStaff(req, ['payments', 'settings'])
+      if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+      const { requestId, decision } = req.body || {}
+      const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision })
+      if (reviewed.error) return res.status(reviewed.status).json({ error: reviewed.error })
+      if (reviewed.result.expiresAt) {
+        await syncUserFamiliesPro(base, fsHeaders, reviewed.uid, reviewed.result.expiresAt)
+      }
+      return res.status(reviewed.status).json(reviewed.result)
+    }
+
     // Staff actions
-    const staff = await requireStaff(req, 'settings')
+    const staff = await requireStaff(req, action === 'admin_update_payment' ? ['payments', 'settings'] : 'settings')
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
 
     if (action === 'admin_create') {
@@ -313,8 +349,6 @@ export default async function handler(req, res) {
 
 
     if (action === 'admin_update_payment') {
-      const staff = await requireStaff(req, ['payments', 'settings'])
-      if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       const { requestId, status: newStatus, isTest, reason } = req.body || {}
       if (!isSafeId(requestId)) return res.status(400).json({ error: 'requestId غير صالح' })
       if (!reason || String(reason).trim().length < 3) return res.status(400).json({ error: 'يجب كتابة سبب التعديل' })
@@ -322,13 +356,17 @@ export default async function handler(req, res) {
       if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus)) return res.status(400).json({ error: 'حالة دفع غير صالحة' })
       const curRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, { headers: fsHeaders })
       if (!curRes.ok) return res.status(404).json({ error: 'الطلب غير موجود' })
-      const cur = fromFsDoc(await curRes.json())
+      const raw = await curRes.json()
+      const cur = fromFsDoc(raw)
+      if ((cur.delivered || ['activated', 'code_sent', 'refunded'].includes(cur.status)) && newStatus !== undefined && newStatus !== 'refunded') {
+        return res.status(409).json({ error: 'لا يمكن إعادة فتح طلب دفع تمت تسويته' })
+      }
       const nowIso = new Date().toISOString()
       const patch = { updatedAt: nowIso, updatedBy: staff.email, lastReason: String(reason).trim().slice(0, 200) }
       if (newStatus !== undefined) patch.status = newStatus
       if (isTest !== undefined) patch.isTest = Boolean(isTest)
       const mask = Object.keys(patch).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&')
-      const uRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}?${mask}`, {
+      const uRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}?${mask}&currentDocument.updateTime=${encodeURIComponent(raw.updateTime)}`, {
         method: 'PATCH',
         headers: fsHeaders,
         body: JSON.stringify({ fields: toFsDoc(patch) })
