@@ -399,10 +399,9 @@ export default function Admin(){
   }
 
   const resetTestAnalytics=async()=>{
-    setConfirmDlg({title:'تصفير الإحصائيات التجريبية',message:'هل أنت متأكد من تصفير الأحداث وتثبيت PWA وذروة المتصلين؟ لن يتم حذف المستخدمين.',onConfirm:()=>run(async()=>{
-      const evSnap=await getDocs(query(col('events'),limit(300)))
-      for(const docSnap of evSnap.docs)await deleteDoc(docSnap.ref)
-      await setDoc(doc(db,'settings','app'),{peakLive:0,analyticsResetAt:new Date().toISOString()},{merge:true})
+    setConfirmDlg({title:'تصفير ذروة المتصلين',message:'هنبدأ حساب أعلى عدد للمتصلين من جديد.',onConfirm:()=>run(async()=>{
+      await setDoc(doc(db,'settings','app'),{peakLive:0},{merge:true})
+      await audit('reset_peak_live','تصفير ذروة المتصلين')
       setPeakLive(0)
       try{localStorage.removeItem('rfq_peak_live')}catch{}
       await loadStatic()
@@ -598,18 +597,18 @@ export default function Admin(){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
-            <AdminOverview d={d} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={loadStatic} lang={lang}/>
+            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={loadStatic} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
-                <span>أدوات التصدير (JSON / CSV) وتصفير التجارب</span>
+                <span>تصدير البيانات وإدارة الإحصائيات</span>
                 <span className="text-xs text-brand">{openSet.dashTools?'إخفاء ▲':'فتح ▼'}</span>
               </button>
               {openSet.dashTools&&<div className="mt-3 flex flex-wrap gap-2">
-              <button className={btn+' bg-brand text-white'} onClick={exportFullDashboardJson}>تصدير الداشبورد كاملة (JSON)</button>
+              {top&&<button className={btn+' bg-brand text-white'} onClick={exportFullDashboardJson}>تصدير بيانات الداشبورد (JSON)</button>}
               <button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['UID','الاسم','البريد','المنصة','PWA'],(d.users||[]).map(u=>[u.uid,u.name,u.email,u.platform,u.standalone?'yes':'no']))}>تصدير المستخدمين (CSV)</button>
               <button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['ID','المستخدم','البريد','الباقة','الطريقة','المبلغ','العملة','الحالة'],(d.payReqs||[]).map(r=>[r.id,r.username,r.email,r.planLabel,r.method,r.amount,r.currency,r.status]))}>تصدير المدفوعات (CSV)</button>
               <button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['ID','الاسم','البريد','القسم','الحالة','الرسالة','الرد','الجهاز'],d.tickets.map(x=>[x.id,x.name,x.email,x.serviceName,x.status,x.text,x.reply,x.device]))}>تصدير التذاكر (CSV)</button>
-              <button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>تصفير الإحصائيات التجريبية</button>
+              {can(s,'settings')&&<button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>تصفير ذروة المتصلين</button>}
             </div>}</div>
           </div>}
 
