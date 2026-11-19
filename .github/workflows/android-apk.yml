@@ -5,12 +5,17 @@ on:
     branches: [main]
   pull_request:
 permissions:
-  contents: write   # lets the job create a release in this repo when a signed APK exists
+  contents: read
 jobs:
   apk:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/codex/rafeeq-control-center'
+    outputs:
+      signed_release: ${{ steps.signed.outputs.built }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 20
@@ -138,7 +143,7 @@ jobs:
           grep -q "class MainActivity" android/app/src/main/java/eg/rafeeq/app/MainActivity.java
           npx cap sync android
       - name: Use stable debug key (so the SHA-1 for Google sign-in never changes)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p ~/.android
           if [ -f android-debug.keystore ]; then
@@ -149,7 +154,7 @@ jobs:
           echo "=== SHA-1 of the persistent debug key (registered in google-services.json) ==="
           keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA256"
       - name: Build Play Store AAB (clean manifest without REQUEST_INSTALL_PACKAGES)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         working-directory: android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -175,32 +180,65 @@ jobs:
           grep -q "USE_EXACT_ALARM" "$M" || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />#' "$M"
           grep -q "POST_NOTIFICATIONS" "$M"
       - name: Build Debug APK
+        if: github.event_name != 'workflow_dispatch'
         working-directory: android
         run: |
           ./gradlew assembleDebug
           keytool -printcert -jarfile app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1|SHA256" || true
           find app/build/generated/res -name "values.xml" -exec grep -q "google_app_id" {} +
-      - name: Build Signed Release APK (if Keystore secret is set)
-        if: github.event_name != 'pull_request'
+      - name: Build Signed Release APK
+        id: signed
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         working-directory: android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS || secrets.ANDROID_KEY_PASSWORD }}
+          MANUAL_BUILD: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
         run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
-            ./gradlew assembleRelease \
-              -Pandroid.injected.signing.store.file="$PWD/app/release.keystore" \
-              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
-              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$KEY_PASS"
-          else
-            echo "Skipping signed release: ANDROID_KEYSTORE_BASE64 secret not set."
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            if [ "$MANUAL_BUILD" = "true" ]; then
+              echo "::error::Release signing requires the existing keystore, store password, key alias, and key password Secrets."
+              exit 1
+            fi
+            echo "::warning::Release signing Secrets are incomplete. Skipping the signed APK."
+            exit 0
           fi
+
+          umask 077
+          keystore="$(mktemp "$RUNNER_TEMP/rafeeq-keystore.XXXXXX")"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          unset ANDROID_KEYSTORE_BASE64
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$keystore" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+          test -s app/build/outputs/apk/release/app-release.apk
+          echo "built=true" >> "$GITHUB_OUTPUT"
+      - name: Verify beta signature against the published APK
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          reference="$RUNNER_TEMP/rafeeq-official.apk"
+          curl --fail --silent --show-error --location --proto '=https' --retry 2 --max-time 120 \
+            --output "$reference" https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$apksigner"
+          bash scripts/verify-apk-signer.sh "$apksigner" "$reference" android/app/build/outputs/apk/release/app-release.apk
+      - name: Upload verified beta APK
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v5
+        with:
+          name: rafeeq-beta-signed-${{ github.run_number }}
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v5
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: rafeeq-apk
           path: |
@@ -209,13 +247,27 @@ jobs:
             android/app/build/outputs/apk/release/app-release-unsigned.apk
             android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: ignore
+  publish:
+    needs: apk
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.apk.outputs.signed_release == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: rafeeq-apk
+          path: ${{ runner.temp }}/rafeeq-official
       - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
-        if: github.event_name != 'pull_request'
         env:
+          RELEASE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT || secrets.GITHUB_TOKEN }}
           PUBLIC_REPO: "iamahmedgamal/Rafeeq-eg"
         run: |
-          APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
+          APK_SRC="$RUNNER_TEMP/rafeeq-official/apk/release/app-release.apk"
           if [ ! -f "$APK_SRC" ]; then
             # not an error: the debug APK is still built and uploaded as an artifact above
             echo "::warning::No signed release APK (ANDROID_KEYSTORE_BASE64 secret not set), so nothing was published to Releases. Download the APK from this run's artifacts."
@@ -231,6 +283,6 @@ jobs:
               echo "Published rafeeq.apk to public repo $PUBLIC_REPO release $TAG"
             fi
             # 2) Also publish to current repo release if permissions allow
-            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release view "$TAG" >/dev/null 2>&1 || GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release create "$TAG" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" || true
-            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release upload "$TAG" rafeeq.apk --clobber || true
+            GH_TOKEN="$RELEASE_GITHUB_TOKEN" gh release view "$TAG" >/dev/null 2>&1 || GH_TOKEN="$RELEASE_GITHUB_TOKEN" gh release create "$TAG" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" || true
+            GH_TOKEN="$RELEASE_GITHUB_TOKEN" gh release upload "$TAG" rafeeq.apk --clobber || true
           fi
