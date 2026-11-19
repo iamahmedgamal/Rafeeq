@@ -10,8 +10,8 @@ export const WORSHIP_META = {
   // Tried in order if the main stream fails (free mp3quran / qurango live streams)
   radioFallbacks: [
     'https://n0a.radiojar.com/8s5u5tpdtwzuv',
-    'https://backup.qurango.net/radio/tarateel',
-    'https://backup.qurango.net/radio/mix'
+    'https://n12.radiojar.com/8s5u5tpdtwzuv',
+    'https://n02.radiojar.com/8s5u5tpdtwzuv'
   ],
   // mp3quran.net public API: used to look up the current Cairo station URL
   radioApi: 'https://www.mp3quran.net/api/v3/radios?language=ar',

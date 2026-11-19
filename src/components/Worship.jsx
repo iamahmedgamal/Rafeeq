@@ -354,7 +354,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     let h = null
     try {
       Promise.resolve(mn.addListener('mediaAction', ev => {
-        if (ev?.action === 'stop') {
+        if (ev?.action === 'stop' || ev?.action === 'toggle') {
           try { radioRef.current?.pause(); setRadioOn(false) } catch {}
           try { quranAudioRef.current?.pause(); setPlayingAudio(false) } catch {}
           syncMediaPlaybackNotif(false)
@@ -1203,7 +1203,7 @@ function SurahPlayer(){
     const mn=typeof window!=='undefined'?window.Capacitor?.Plugins?.MediaNotif:null
     if(!mn?.addListener)return
     let h=null
-    try{Promise.resolve(mn.addListener('mediaAction',ev=>{if(ev?.action==='stop'){try{ref.current?.pause()}catch{};setOn(false);syncMediaPlaybackNotif(false)}})).then(l=>{h=l}).catch(()=>{})}catch{}
+    try{Promise.resolve(mn.addListener('mediaAction',ev=>{if(ev?.action==='stop'||ev?.action==='toggle'){try{ref.current?.pause()}catch{};setOn(false);syncMediaPlaybackNotif(false)}})).then(l=>{h=l}).catch(()=>{})}catch{}
     return()=>{try{h?.remove?.()}catch{}}
   },[])
   const meta=(r,n)=>{
