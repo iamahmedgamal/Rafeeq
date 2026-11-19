@@ -1,6 +1,6 @@
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
@@ -55,6 +55,19 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const [feature, setFeature] = useState('services')
   const [faq, setFaq] = useState(0)
   const [menu, setMenu] = useState(false)
+  const menuButton = useRef(null)
+  const links = [
+    ['#features', tx('المميزات', 'Features')],
+    ['#how', tx('إزاي تبدأ', 'Get started')],
+    cfg.landingShowPlans !== false && ['#pro', tx('رفيق برو', 'Pro')],
+    cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')]
+  ].filter(Boolean)
+  const closeMenuOnEscape = event => {
+    if (event.key === 'Escape' && menu) {
+      setMenu(false)
+      menuButton.current?.focus()
+    }
+  }
   const [installHelp, setInstallHelp] = useState(false)
 
   useEffect(() => {
@@ -99,29 +112,26 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
       <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
       {cfg.landingNotice?.trim() && <div className="bg-brand px-4 py-2 text-center text-[13px] font-semibold text-white">{cfg.landingNotice}</div>}
 
-      <header className="rs-nav">
+      <header className="rs-nav" onKeyDown={closeMenuOnEscape}>
         <div className="rs-wrap flex h-16 items-center gap-4">
           <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label={tx('رفيق', 'Rafeeq')}>
             <img src="/icon.svg" width="36" height="36" alt="" className="rounded-[28%]" />
             <span className="text-[17px] font-extrabold text-nile dark:text-white">{tx('رفيق', 'Rafeeq')}</span>
           </a>
-          <nav className="ms-6 hidden items-center gap-6 text-[14px] font-semibold text-slate-600 md:flex dark:text-slate-300">
-            <a href="#features" className="hover:text-brand">{tx('المميزات', 'Features')}</a>
-            <a href="#how" className="hover:text-brand">{tx('إزاي تبدأ', 'Get started')}</a>
-            {cfg.landingShowPlans !== false && <a href="#pro" className="hover:text-brand">{tx('رفيق برو', 'Pro')}</a>}
-            {cfg.landingShowFaq !== false && <a href="#faq" className="hover:text-brand">{tx('الأسئلة', 'FAQ')}</a>}
+          <nav aria-label={tx('أقسام الموقع', 'Site sections')} className="ms-3 hidden items-center gap-4 text-[14px] font-semibold text-slate-600 lg:flex dark:text-slate-300">
+            {links.map(([href, label]) => <a key={href} href={href} className="hover:text-brand">{label}</a>)}
           </nav>
           <div className="ms-auto flex items-center gap-1.5">
             <button onClick={() => setTheme(dark ? 'light' : 'dark')} className="rs-icon-btn" aria-label={tx('تغيير المظهر', 'Toggle theme')}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
             <button onClick={() => setLang(en ? 'ar' : 'en')} className="rs-icon-btn w-auto px-2.5 text-[13px] font-bold">{en ? 'عربي' : 'EN'}</button>
             <span className="hidden sm:inline-flex"><Cta /></span>
-            <button onClick={() => setMenu(m => !m)} className="rs-icon-btn md:hidden" aria-label={tx('القائمة', 'Menu')} aria-expanded={menu}>{menu ? <X size={18} /> : <ChevronDown size={18} />}</button>
+            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn lg:hidden" aria-controls="site-mobile-nav" aria-label={tx('القائمة', 'Menu')} aria-expanded={menu}>{menu ? <X size={18} /> : <ChevronDown size={18} />}</button>
           </div>
         </div>
-        {menu && <div className="border-t border-line bg-white px-4 py-3 md:hidden dark:border-night-line dark:bg-night-2">
-          {[['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي تبدأ', 'Get started')], ['#faq', tx('الأسئلة', 'FAQ')]].map(([h, l]) => <a key={h} href={h} onClick={() => setMenu(false)} className="block py-2.5 text-[15px] font-semibold text-nile dark:text-white">{l}</a>)}
+        <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="border-t border-line bg-white px-4 py-3 lg:hidden dark:border-night-line dark:bg-night-2">
+          {links.map(([href, label]) => <a key={href} href={href} onClick={() => setMenu(false)} className="block py-2.5 text-[15px] font-semibold text-nile dark:text-white">{label}</a>)}
           <Cta className="mt-2 w-full justify-center" />
-        </div>}
+        </nav>
       </header>
 
       <main id="site-content" tabIndex={-1}>

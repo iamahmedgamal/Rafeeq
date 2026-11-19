@@ -1386,9 +1386,9 @@ function SuperApp({theme,setTheme}){
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
-          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex flex-1 flex-col items-center gap-1 pb-2 pt-2.5 text-[10px] whitespace-nowrap '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
+          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-1 pb-2 pt-2.5 text-center text-[10px] leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
             <span className={'absolute top-0 h-[3px] w-7 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
-            <I size={19} strokeWidth={active?2.3:1.8}/>{l}
+            <I size={19} aria-hidden="true" strokeWidth={active?2.3:1.8}/><span className="break-words">{l}</span>
           </button>
         })}
       </div>
