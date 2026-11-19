@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
 import LifeTimeline from './LifeTimeline'
 import { fetchLocalWeather, fetchExchangeRates } from '../utils/freeApis'
-import { getNextPrayer, getFastingReminder, getPrayerIntervalProgress } from '../utils/worshipHelpers'
+import { getDatedPrayerState, getFastingReminder } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
 import { getCoordsIfAllowed } from '../utils/location'
 import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
@@ -18,7 +18,8 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
   const [weather,setWeather]=useState(null)
   const [fx,setFx]=useState(null)
   const [,setTick]=useState(0)
-  const todayKey=localDateKey()
+  const pt=ls.getJson('rafeeq_prayer_times',null)
+  const todayKey=localDateKey(new Date(),pt?.timezone||'Africa/Cairo')
 
   useEffect(()=>{
     const tick=()=>setTick(x=>x+1)
@@ -46,11 +47,12 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
           const j=await fetch(url).then(r=>r.json())
           if(live&&j?.code===200&&j?.data?.timings){
             const tm=j.data.timings
-            const gov=coords?(pos.label&&pos.label!=='موقعك الحالي'?pos.label:'حسب موقع الجهاز'):(localStorage.getItem('rafeeq_prayer_city')||'القاهرة')
+            const gov=coords?(pos.label&&pos.label!=='موقعك الحالي'?pos.label:'حسب موقع الجهاز'):(city==='Cairo'?'القاهرة':city)
             const payload={
               date:j.data.date?.readable||'',
               dateKey:String(j.data.date?.gregorian?.date||'').split('-').reverse().join('-')||today,
               gov,
+              timezone:j.data.meta?.timezone||'Africa/Cairo',
               locationIsGps:Boolean(coords),
               city,
               hijri:j.data.date?.hijri?.date||'',
@@ -62,7 +64,7 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
             if(!live)return
             ls.setJson('rfq_prayer_calendar',cal)
             setTick(x=>x+1)
-            scheduleWorshipNotifications(payload.timings,cal).catch(()=>{})
+            scheduleWorshipNotifications(payload.timings,cal,payload).catch(()=>{})
             syncAllWidgets().catch(()=>{})
           }
         }catch{}
@@ -95,14 +97,8 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
     return null
   })()
 
-  const pt=ls.getJson('rafeeq_prayer_times',null)
-  const now=new Date()
-  const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)
   const calendar=ls.getJson('rfq_prayer_calendar',[])
-  const todayTimings=pt?.dateKey===todayKey?pt.timings:calendar.find(day=>day.dateKey===todayKey)?.timings
-  const tomorrowTimings=calendar.find(day=>day.dateKey===localDateKey(tomorrow))?.timings
-  const np=getNextPrayer(todayTimings,now,tomorrowTimings)
-  const prayerProgress=getPrayerIntervalProgress(todayTimings,now,tomorrowTimings)
+  const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
   const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0

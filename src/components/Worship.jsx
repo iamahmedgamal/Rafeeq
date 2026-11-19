@@ -18,12 +18,12 @@ import {
   mushafDirectImageCandidates,
   surahForPage
 } from '../utils/mushafCache'
-import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalendar, getNextPrayer, getPrayerIntervalProgress } from '../utils/worshipHelpers'
+import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
 
-async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = []) {
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = [], live = false) {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
@@ -35,7 +35,7 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     const mn = cap?.Plugins?.MediaNotif
     if (mn) {
       if (playing) {
-        if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives })
+        if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives, live })
         else await mn.show({ title, artist })
       } else {
         if (mn.stopNative) await mn.stopNative()
@@ -151,6 +151,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const [city, setCity] = useState(() => ls.get('rafeeq_prayer_city') || 'Cairo')
   const [prayers, setPrayers] = useState(() => ls.get('rafeeq_prayer_times') || null)
+  const [prayerCalendar, setPrayerCalendar] = useState(() => ls.get('rfq_prayer_calendar'))
+  const [prayerClock, setPrayerClock] = useState(() => new Date())
+  const prayerDateKey = localDateKey(prayerClock, prayers?.timezone || 'Africa/Cairo')
   const [loadingPrayers, setLoadingPrayers] = useState(false)
   const [prayerLog, setPrayerLog] = useState(() => { const p = ls.get('rfq_prayer_log'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {} })
 
@@ -291,7 +294,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return () => ctrl.abort()
   }, [tafsirOpen, page, tafsirEdition])
 
-  const playSpecificAyah = async (ayahObj, idx = 0) => {
+  const playSpecificAyah = async (ayahObj, idx = 0, mode = 'page') => {
     if (!quranAudioRef.current || !ayahObj) return
     const urls = buildEveryAyahUrls(reciter, ayahObj.sura || surahForPage(page), ayahObj.n || 1)
     setActiveAyahIdx(idx)
@@ -299,7 +302,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       try {
         quranAudioRef.current.src = u
         await quranAudioRef.current.play()
-        playingModeRef.current = 'page'
+        playingModeRef.current = mode
         setPlayingAudio(true)
         syncMediaPlaybackNotif(true, `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`, RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
         if ('mediaSession' in navigator) {
@@ -436,6 +439,18 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     syncMediaPlaybackNotif(false)
   }
 
+  useEffect(() => {
+    if (sub !== 'prayers') return
+    const updateClock = () => setPrayerClock(new Date())
+    updateClock()
+    const timer = setInterval(updateClock, 30000)
+    document.addEventListener('visibilitychange', updateClock)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', updateClock)
+    }
+  }, [sub])
+
   const [geoLabel, setGeoLabel] = useState(() => ls.get('rafeeq_prayer_geo_label') || '')
   useEffect(() => {
     if (sub !== 'prayers') return
@@ -452,20 +467,24 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           date: j.data.date?.readable || '',
           dateKey: String(j.data.date?.gregorian?.date || '').split('-').reverse().join('-') || localDateKey(),
           gov: label || city,
+          timezone: j.data.meta?.timezone || 'Africa/Cairo',
           city,
           locationIsGps: Boolean(label),
           hijri: j.data.date?.hijri?.date || '',
           timings: { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha }
         }
         setPrayers(payload)
-        if (label) { setGeoLabel(label); ls.set('rafeeq_prayer_geo_label', label) }
+        setGeoLabel(label)
+        ls.set('rafeeq_prayer_geo_label', label)
         ls.set('rafeeq_prayer_times', payload)
         ls.set('rfq_prayer_calendar', [])
+        setPrayerCalendar([])
         syncAllWidgets().catch(()=>{})
         const calendar = await fetchPrayerCalendar({latitude:j.data.meta?.latitude,longitude:j.data.meta?.longitude,city},new Date(),calendarCtrl.signal).catch(()=>[])
         if (cancelled) return
         ls.set('rfq_prayer_calendar',calendar)
-        await scheduleWorshipNotifications(payload.timings,calendar)
+        setPrayerCalendar(calendar)
+        await scheduleWorshipNotifications(payload.timings,calendar,payload)
         syncAllWidgets().catch(()=>{})
       }
     }
@@ -478,7 +497,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       return fetch(`${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`).then(r => r.json()).then(j => applyRes(j))
     }).catch(() => {}).finally(() => { if (!cancelled) setLoadingPrayers(false) })
     return () => { cancelled = true; clearTimeout(timeout); calendarCtrl.abort() }
-  }, [sub, city])
+  }, [sub, city, prayerDateKey])
 
   const radioUrlsRef = useRef(null)
   const radioOverride = remoteCfg?.radioStreamOverride
@@ -525,7 +544,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
     if (isAndroidNative && urls[0]) {
       try {
-        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1))
+        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
         setRadioOn(true)
         setRadioLoading(false)
         return
@@ -578,9 +597,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     ls.set('rfq_prayer_log', next)
     return next
   }) }
-  const fasting = getFastingReminder(prayers?.hijri, now)
-  const nextPrayer = getNextPrayer(prayers?.timings, now)
-  const prayerProg = getPrayerIntervalProgress(prayers?.timings, now)
+  const { today: prayerToday, next: nextPrayer, progress: prayerProg } = getDatedPrayerState(prayers, prayerCalendar, prayerClock)
+  const fasting = getFastingReminder(prayerToday?.hijri, now)
 
   const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
   const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
@@ -653,7 +671,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{item.surahName} · آية {item.n}</span>
                   <button
                     type="button"
-                    onClick={() => playSpecificAyah({ sura: item.sura, n: item.n, surah: item.surahName }, idx)}
+                    onClick={() => playSpecificAyah({ sura: item.sura, n: item.n, surah: item.surahName }, idx, 'ayah')}
                     className="inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-[10px] font-bold text-white"
                   >
                     <Volume2 size={12} /> استمع للآية
@@ -1054,14 +1072,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </select>
             </div>
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
-            {prayers?.timings && (
+            {prayerToday?.timings && (
               <div className="space-y-2">
-                {prayers.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayers.hijri} · {prayers.date}</p>}
+                {prayerToday.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayerToday.hijri} · {prayerToday.date}</p>}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {prayerNames.map(([k, label]) => (
-                    <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
+                    <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
                       <span className="font-bold">{label}</span>
-                      <span className="font-bold text-brand dark:text-emerald" dir="ltr">{prayers?.timings?.[k] || '—'}</span>
+                      <span className="font-bold text-brand dark:text-emerald" dir="ltr">{prayerToday.timings[k] || '—'}</span>
                     </div>
                   ))}
                 </div>

@@ -331,12 +331,14 @@ export async function scheduleTestNotification(){
 
 let prayerNotificationUpdate=Promise.resolve()
 
-export async function scheduleWorshipNotifications(timings,calendar=[]){
-  prayerNotificationUpdate=prayerNotificationUpdate.then(()=>writeWorshipNotifications(timings,calendar))
+export async function scheduleWorshipNotifications(timings,calendar=[],snapshot={}){
+  prayerNotificationUpdate=prayerNotificationUpdate.then(()=>writeWorshipNotifications(timings,calendar,snapshot))
   return prayerNotificationUpdate
 }
 
-async function writeWorshipNotifications(timings,calendar){
+const prayerNotificationIds=[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i)]
+
+async function writeWorshipNotifications(timings,calendar,snapshot){
   const ln=getLN()
   if(!ln||!timings)return false
   try{
@@ -344,12 +346,13 @@ async function writeWorshipNotifications(timings,calendar){
     if(perm?.display!=='granted')return false
     await ensureAdhanChannel(ln)
     const prefs=getNotifPrefs()
-    const ids=[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i)]
-    await ln.cancel({notifications:ids.map(id=>({id}))}).catch(()=>{})
+    await ln.cancel({notifications:prayerNotificationIds.map(id=>({id}))}).catch(()=>{})
 
     const map=[['Fajr','الفجر',9101],['Dhuhr','الظهر',9102],['Asr','العصر',9103],['Maghrib','المغرب',9104],['Isha','العشاء',9105]]
     const notifs=[]
-    const days=upcomingPrayerDays(calendar.length?calendar:[{dateKey:localDateKey(),timings,timezone:'Africa/Cairo'}])
+    const timezone=snapshot.timezone||'Africa/Cairo'
+    const dateKey=snapshot.dateKey||localDateKey(new Date(),timezone)
+    const days=upcomingPrayerDays(calendar.length?calendar:[{dateKey,timings,timezone}])
     for(const [dayIndex,day] of days.entries())for(const [prayerIndex,[k,label]] of map.entries()){
       const mode=prefs.prayers?.[k]||'adhan'
       if(mode==='off')continue
@@ -387,9 +390,12 @@ async function writeWorshipNotifications(timings,calendar){
 }
 
 export async function stopWorshipNotifications(){
-  const ln=getLN()
-  if(!ln)return
-  try{await ln.cancel({notifications:[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i)].map(id=>({id}))})}catch{}
+  prayerNotificationUpdate=prayerNotificationUpdate.then(async()=>{
+    const ln=getLN()
+    if(!ln)return
+    try{await ln.cancel({notifications:prayerNotificationIds.map(id=>({id}))})}catch{}
+  })
+  return prayerNotificationUpdate
 }
 
 export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}){
@@ -490,7 +496,7 @@ export async function autoScheduleStartupReminders(customTemplates=null) {
     const parsed = raw ? JSON.parse(raw) : null
     const calendar=JSON.parse(localStorage.getItem('rfq_prayer_calendar')||'[]')
     if (upcomingPrayerDays(calendar).length) await scheduleWorshipNotifications(parsed?.timings||{},calendar)
-    else if (parsed?.dateKey===localDateKey()&&parsed?.timings) await scheduleWorshipNotifications(parsed.timings)
+    else if (parsed?.dateKey===localDateKey(new Date(),parsed?.timezone||'Africa/Cairo')&&parsed?.timings) await scheduleWorshipNotifications(parsed.timings,[],parsed)
     else await stopWorshipNotifications()
     await scheduleSmartNotifications(customTemplates)
     return true

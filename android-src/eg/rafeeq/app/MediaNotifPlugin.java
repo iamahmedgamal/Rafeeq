@@ -73,6 +73,7 @@ public class MediaNotifPlugin extends Plugin {
     Intent svc = new Intent(ctx, RafeeqAudioService.class);
     svc.setAction(RafeeqAudioService.ACT_PLAY);
     svc.putExtra("url", url);
+    svc.putExtra("live", Boolean.TRUE.equals(call.getBoolean("live", false)));
     com.getcapacitor.JSArray urls = call.getArray("alternatives");
     if (urls != null) {
       java.util.ArrayList<String> alternatives = new java.util.ArrayList<>();

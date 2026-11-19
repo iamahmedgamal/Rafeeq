@@ -1,3 +1,5 @@
+import { localDateKey, prayerInstant } from './prayerCalendar.js'
+
 const KAABA={lat:21.4225,lng:39.8262}
 
 export function calcQiblaAngle(lat,lng){
@@ -103,4 +105,33 @@ export function getPrayerIntervalProgress(timings, now = new Date(), tomorrowTim
   const minsLeft = Math.max(0, total - elapsed)
   const urgencyColor = pct >= 85 ? '#DC2626' : pct >= 65 ? '#EA580C' : pct >= 40 ? '#F59E0B' : '#10B981'
   return { prevLabel: prev.label, nextLabel: next.label, nextKey: next.k, nextTime: nextIdx === -1 ? tomorrowTimings.Fajr : timings[next.k], minsLeft, pct, urgencyColor }
+}
+
+
+export function getDatedPrayerState(snapshot, calendar, now = new Date()) {
+  const days = new Map()
+  const timezone = snapshot?.timezone || calendar?.find?.(day => day?.timezone)?.timezone || 'Africa/Cairo'
+  const todayKey = localDateKey(now, timezone)
+  const date = Date.parse(`${todayKey}T00:00:00Z`)
+  const nearbyKeys = [-1, 0, 1].map(offset => new Date(date + offset * 86400000).toISOString().slice(0, 10))
+  if (Array.isArray(calendar)) {
+    for (const day of calendar) {
+      if (day?.timings && nearbyKeys.includes(day.dateKey)) days.set(day.dateKey, day)
+    }
+  }
+  if (snapshot?.timings && nearbyKeys.includes(snapshot.dateKey)) days.set(snapshot.dateKey, snapshot)
+
+  const prayers = [...days.values()].flatMap(day => PRAYER_LIST.map(([key, label]) => ({
+    key, label, dateKey: day.dateKey, time: day.timings[key],
+    at: prayerInstant(day.dateKey, day.timings[key], day.timezone || timezone)
+  }))).filter(prayer => prayer.at).sort((a, b) => a.at - b.at)
+  const upcoming = prayers.find(prayer => prayer.at > now)
+  const previous = prayers.filter(prayer => prayer.at <= now).pop()
+  const next = upcoming ? { ...upcoming, minsLeft: Math.ceil((upcoming.at - now) / 60000) } : null
+  const pct = next && previous ? Math.round(100 * (now - previous.at) / (next.at - previous.at)) : null
+  const urgencyColor = pct >= 85 ? '#DC2626' : pct >= 65 ? '#EA580C' : pct >= 40 ? '#F59E0B' : '#10B981'
+  return {
+    todayKey, timezone, today: days.get(todayKey), next,
+    progress: pct === null ? null : { nextLabel: next.label, minsLeft: next.minsLeft, pct, urgencyColor }
+  }
 }

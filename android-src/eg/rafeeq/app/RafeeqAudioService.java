@@ -32,6 +32,7 @@ public class RafeeqAudioService extends Service {
   private String curTitle = "إذاعة القرآن الكريم — رفيق";
   private String curArtist = "بث مباشر";
   private String curUrl = "";
+  private boolean liveStream = false;
   private boolean isPlaying = false;
   private boolean preparing = false;
   private boolean pausedByFocusLoss = false;
@@ -103,6 +104,7 @@ public class RafeeqAudioService extends Service {
       if (t != null && !t.isEmpty()) curTitle = t;
       if (a != null && !a.isEmpty()) curArtist = a;
       retryCount = 0;
+      liveStream = intent.getBooleanExtra("live", false);
       if (u != null && !u.isEmpty() && !u.equals(curUrl)) {
         curUrl = u;
         ArrayList<String> nextSources = intent.getStringArrayListExtra("alternatives");
@@ -168,7 +170,10 @@ public class RafeeqAudioService extends Service {
         handleStreamFailure();
         return true;
       });
-      player.setOnCompletionListener(mp -> shutdownService());
+      player.setOnCompletionListener(mp -> {
+        if (liveStream) handleStreamFailure();
+        else shutdownService();
+      });
       player.prepareAsync();
       handler.postDelayed(prepareTimeout, 12000);
     } catch (Exception ignored) {

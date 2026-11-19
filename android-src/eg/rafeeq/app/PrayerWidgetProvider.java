@@ -23,7 +23,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     try {
       String clean = hhmm.trim().split(" ")[0];
       String[] p = clean.split(":");
-      return Integer.parseInt(p[0]) * 60 + Integer.parseInt(p[1]);
+      int hours = Integer.parseInt(p[0]), minutes = Integer.parseInt(p[1]);
+      return hours >= 0 && hours < 24 && minutes >= 0 && minutes < 60 ? hours * 60 + minutes : -1;
     } catch (Exception e) { return -1; }
   }
 
@@ -102,7 +103,12 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     }
     String countdown;
     if (nextMins >= 0) {
-      int diff = tomorrow ? (1440 - nowMins + nextMins) : (nextMins - nowMins);
+      Calendar target = (Calendar) (tomorrow ? nextDay : cal).clone();
+      target.set(Calendar.HOUR_OF_DAY, nextMins / 60);
+      target.set(Calendar.MINUTE, nextMins % 60);
+      target.set(Calendar.SECOND, 0);
+      target.set(Calendar.MILLISECOND, 0);
+      int diff = (int) Math.max(0, Math.ceil((target.getTimeInMillis() - cal.getTimeInMillis()) / 60000.0));
       int hh = diff / 60, mm = diff % 60;
       countdown = prayers[nextIdx][0] + " · -" + (hh > 0 ? hh + "س " : "") + mm + "د";
 
