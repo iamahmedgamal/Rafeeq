@@ -1,5 +1,5 @@
-export const APP_VERSION = '2.6.1'
-export const APP_BUILD = 261
+export const APP_VERSION = '2.6.2'
+export const APP_BUILD = 262
 export const APP_RELEASE_NOTES = "ترتيب أقسام الشاشة الرئيسية حسب الأولوية (المجتمع، الورق، المواصلات، الأسرة، الخزنة، صلاتك أولاً).\nتنظيم إعدادات الداشبورد في 4 تبويبات فرعية مريحة وسريعة.\nتبسيط نشر البوستات في المجتمع وإدارة الهاشتاجات من الداشبورد.\nتوسيع بيانات القاهرة والجيزة في المصالح والمواقف والأتوبيسات والمدارس وإصلاح إشعار الصوت."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)

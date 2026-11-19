@@ -86,8 +86,8 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 })
 
 test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
-  assert.equal(APP_VERSION, '2.6.1')
-  assert.equal(APP_BUILD, 261)
+  assert.equal(APP_VERSION, '2.6.2')
+  assert.equal(APP_BUILD, 262)
   assert.equal(AUTOMATION_JOBS.length, 7)
   const watchdog = runDeterministicWatchdog()
   assert.equal(watchdog.status, 'success')
@@ -213,7 +213,7 @@ test('V2.0.0 Static Bundle Integrity: every import in src/ and api/ resolves to 
 
   // Verify Community 2.0 and Gemini AI upgrades
   const comm = fs.readFileSync('src/components/Community.jsx', 'utf8')
-  assert.ok(comm.includes('commSearch') && comm.includes('similarExistingPosts') && comm.includes('helperWait'))
+  assert.ok(comm.includes('commSearch') && comm.includes('activeTags'))
   const aiApi = fs.readFileSync('api/ai.js', 'utf8')
   assert.ok(aiApi.includes('callGeminiWithFallback') && aiApi.includes('gemini-2.0-flash'))
 })
