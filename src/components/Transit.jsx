@@ -4,9 +4,10 @@ import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
 import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords } from '../utils/location'
+import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod } from '../utils/catalogBrowse'
 import { useEffect, useState } from 'react'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp,Bus,X,Plus} from 'lucide-react'
-import {METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
+import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
 
@@ -17,7 +18,7 @@ function distKm(lat1,lng1,lat2,lng2){
 }
 
 function findNearest(list,cb){
-  const valid=(Array.isArray(list)?list:[]).filter(item=>Number.isFinite(Number(item?.lat))&&Number.isFinite(Number(item?.lng)))
+  const valid=(Array.isArray(list)?list:[]).filter(hasCatalogCoordinates)
   if(!valid.length){cb({error:'لا تتوفر حالياً إحداثيات موثوقة لهذا النوع من المواصلات، لذلك لن نعرض أقرب مكان بشكل تخميني.'});return}
   const pick=(lat,lng,fb=false)=>{
     let best=valid[0],min=Infinity
@@ -25,9 +26,9 @@ function findNearest(list,cb){
     cb({item:best,km:min.toFixed(1),url:`https://www.google.com/maps/dir/?api=1&destination=${best.lat},${best.lng}`,fb})
   }
   getCurrentCoords().then(res=>{
-    if(res.ok)pick(res.lat,res.lng,false)
-    else cb({error:res.error})
-  })
+    if(res.ok&&hasCatalogCoordinates(res))pick(res.lat,res.lng,false)
+    else cb({error:res.error||'مش قادرين نحدد موقعك دلوقتي.'})
+  }).catch(()=>cb({error:'مش قادرين نحدد موقعك دلوقتي.'}))
 }
 
 const LINE_STYLE={
@@ -49,7 +50,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [suggestSignal,setSuggestSignal]=useState(0)
   const [fromSt,setFromSt]=useState('عدلي منصور')
   const [toSt,setToSt]=useState('السادات')
-  const [incLine4,setIncLine4]=useState(false)
+  const [line4Choice,setIncLine4]=useState(null)
+  const incLine4=line4Choice??remoteCfg.metroLine4Enabled===true
   const [nearest,setNearest]=useState(null)
   const [trainQ,setTrainQ]=useState('')
   const [trainPeriod,setTrainPeriod]=useState('all')
@@ -84,8 +86,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [busQ,setBusQ]=useState('')
   const [showAllSteps,setShowAllSteps]=useState(false)
   const [picker,setPicker]=useState(null) // 'from' | 'to' | null
-  useModal(!!picker,()=>setPicker(null))
-  useModal(metroMapOpen,()=>setMetroMapOpen(false))
+  const pickerRef=useModal(!!picker,()=>setPicker(null))
+  const metroMapRef=useModal(metroMapOpen,()=>setMetroMapOpen(false))
   const [stQ,setStQ]=useState('')
   const [stLine,setStLine]=useState('all')
   const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
@@ -102,8 +104,15 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')]
   const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
-  const allTrains=[...TRAINS,...remoteTransit.filter(x=>x.type==='train')]
-  const allMetro=[...METRO_STATIONS,...remoteTransit.filter(x=>x.type==='metro')].map(s=>({...s,lines:Array.isArray(s.lines)?s.lines:[]}))
+  const allTrains=[...TRAINS,...remoteTransit.filter(x=>x.type==='train')].map(train=>({
+    ...train,
+    stops:Array.isArray(train.stops)?train.stops.filter(stop=>typeof stop==='string'):[]
+  }))
+  const metroLocations=new Map(remoteTransit.filter(x=>x.type==='metro'&&hasCatalogCoordinates(x)).map(s=>[s.name,s]))
+  const allMetro=METRO_STATIONS.map(station=>{
+    const location=metroLocations.get(station.name)
+    return location?{...station,lat:location.lat,lng:location.lng}:station
+  })
 
   const route=solveMetroRoute(fromSt,toSt,incLine4)
   const brtSolved=solveBrtRoute(brtFrom,brtTo)
@@ -118,11 +127,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       try{localStorage.setItem('rfq_metro_recent',JSON.stringify(next))}catch{}
       return next
     })
-  },[fromSt,toSt])
-  const visibleStations=incLine4?allMetro:allMetro.filter(s=>!(s.lines.length===1&&s.lines[0]==='line4'))
+  },[fromSt,toSt,incLine4])
+  const routedLines=Object.values(METRO_LINES).filter(line=>incLine4||line.id!=='line4')
+  const routedStations=new Set(routedLines.flatMap(line=>[...line.stations,...(line.branch||[])]))
+  const visibleStations=allMetro.filter(station=>routedStations.has(station.name))
   const pickerStations=visibleStations.filter(s=>{
     if(stLine!=='all'&&!s.lines.includes(stLine))return false
-    if(stQ.trim()&&!s.name.includes(stQ.trim()))return false
+    if(!catalogSearchKey(s.name).includes(catalogSearchKey(stQ)))return false
     return true
   })
   const tier=route?ticketTier(route.count):null
@@ -135,24 +146,15 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     const next=[{id,from:route.from,to:route.to,count:route.count,fare:route.fare},...saved]
     setSaved(next);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(next))}catch{}
   }
-  const filteredTrains=allTrains.filter(t=>{
-    const q=trainQ.trim().toLowerCase()
-    const matchQ=!q||String(t.no||'').includes(q)||String(t.type||'').toLowerCase().includes(q)||String(t.line||'').toLowerCase().includes(q)||(Array.isArray(t.stops)&&t.stops.some(s=>String(s).toLowerCase().includes(q)))
-    if(!matchQ)return false
-    if(trainClass!=='all'&&!String(t.type||'').includes(trainClass))return false
-    const stopsArr=Array.isArray(t.stops)?t.stops:[]
-    const lineStr=String(t.line||'')
-    if(trainFrom!=='الكل'&&!lineStr.startsWith(trainFrom)&&!stopsArr[0]?.includes(trainFrom))return false
-    if(trainTo!=='الكل'&&!lineStr.includes('← '+trainTo)&&!stopsArr.some(s=>s.includes(trainTo)))return false
-    if(trainPeriod==='all')return true
-    const m=String(t.dep||'').match(/(\d{1,2})/)
-    const h=m?Number(m[1]):12
-    const isPm=String(t.dep||'').includes('م')
-    const h24=isPm&&h<12?h+12:(!isPm&&h===12?0:h)
-    if(trainPeriod==='dawn')return h24<6
-    if(trainPeriod==='morning')return h24>=6&&h24<12
-    if(trainPeriod==='afternoon')return h24>=12&&h24<18
-    return h24>=18
+  const filteredTrains=allTrains.filter(train=>{
+    const q=catalogSearchKey(trainQ)
+    const matches=[train.no,train.type,train.line,...train.stops].some(value=>catalogSearchKey(value).includes(q))
+    if(!matches)return false
+    if(trainClass!=='all'&&!String(train.type||'').includes(trainClass))return false
+    const line=String(train.line||'')
+    if(trainFrom!=='الكل'&&!line.startsWith(trainFrom)&&!train.stops[0]?.includes(trainFrom))return false
+    if(trainTo!=='الكل'&&!line.includes('← '+trainTo)&&!train.stops.some(stop=>stop.includes(trainTo)))return false
+    return trainPeriod==='all'||trainDeparturePeriod(train.dep)===trainPeriod
   })
 
   const filteredBrt=BRT_ROUTE.stations.filter(s=>!brtQ.trim()||s.includes(brtQ.trim()))
@@ -183,7 +185,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 : sub==='monorail'
                   ? LRT_AND_MONORAIL.filter(n=>n.id.startsWith('monorail')).flatMap(n=>n.stations)
                   : sub==='metro'
-                    ? allMetro.filter(st=>incLine4||remoteCfg?.metroLine4Enabled||!st.lines?.every(l=>l==='line4'))
+                    ? visibleStations
                     : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
@@ -556,17 +558,18 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <a href="https://obs.enr.gov.eg" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white">موقع الحجز الرسمي (سكك حديد مصر)<ExternalLink size={13}/></a>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <select value={trainFrom} onChange={e=>setTrainFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+          <select aria-label="محطة قيام القطار" value={trainFrom} onChange={e=>setTrainFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
             {['الكل','القاهرة','الجيزة','الإسكندرية','المنصورة','أسوان'].map(f=><option key={f} value={f}>{f==='الكل'?'من: الكل':`من: ${f}`}</option>)}
           </select>
-          <select value={trainTo} onChange={e=>setTrainTo(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+          <select aria-label="محطة وصول القطار" value={trainTo} onChange={e=>setTrainTo(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
             {['الكل','الإسكندرية','أسوان','الأقصر','أسيوط','سوهاج','المنصورة','طنطا','بورسعيد','دمياط','السويس','مرسى مطروح'].map(t=><option key={t} value={t}>{t==='الكل'?'إلى: الكل':`إلى: ${t}`}</option>)}
           </select>
         </div>
-        <input type="text" value={trainQ} onChange={e=>setTrainQ(e.target.value)} placeholder="ابحث برقم القطار أو المحطة أو الدرجة (مثال: 2023، تالجو، بشتيل، أسيوط)..." className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
+        <input type="search" aria-label="ابحث عن قطار" value={trainQ} onChange={e=>setTrainQ(e.target.value)} placeholder="ابحث برقم القطار أو المحطة أو الدرجة (مثال: 2023، تالجو، بشتيل، أسيوط)..." className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
       </div>
-      {filteredTrains.map(t=><div key={t.no} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
-        <div className="flex items-center justify-between gap-2 font-bold">
+      {!filteredTrains.length&&<p role="status" className="text-center text-xs text-slate-500">مفيش قطارات مطابقة للبحث ده.</p>}
+      {filteredTrains.map(t=><div key={t.id||t.no} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
           <span className="text-sm">قطار {t.no} — {t.type}</span>
           <div className="flex items-center gap-1.5">
             <span className="text-brand">{t.line}</span>
@@ -581,14 +584,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     </div>}
 
     {picker&&<div onClick={()=>setPicker(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
-      <div onClick={e=>e.stopPropagation()} className="rf-sheet-panel flex max-h-[82vh] w-full max-w-md flex-col rounded-t-3xl bg-white p-4 shadow-xl dark:bg-night-2 sm:rounded-3xl space-y-3">
+      <div ref={pickerRef} role="dialog" aria-modal="true" aria-label={picker==='from'?'محطة الركوب':'محطة النزول'} onClick={e=>e.stopPropagation()} className="rf-sheet-panel flex max-h-[82vh] w-full max-w-md flex-col rounded-t-3xl bg-white p-4 shadow-xl dark:bg-night-2 sm:rounded-3xl space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-extrabold">{picker==='from'?'اختر محطة الركوب':'اختر محطة النزول'}</h3>
           <button onClick={()=>setPicker(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night" aria-label="إغلاق"><X size={16}/></button>
         </div>
         <div className="flex items-center gap-2 rounded-xl border border-softgray bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
           <Search size={15} className="text-slate-400"/>
-          <input autoFocus value={stQ} onChange={e=>setStQ(e.target.value)} placeholder="اكتب اسم المحطة..." className="w-full bg-transparent text-xs outline-none"/>
+          <input autoFocus type="search" aria-label="اسم محطة المترو" value={stQ} onChange={e=>setStQ(e.target.value)} placeholder="اكتب اسم المحطة..." className="w-full bg-transparent text-xs outline-none"/>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {[['all','الكل'],['line1','الخط 1'],['line2','الخط 2'],['line3','الخط 3'],...(incLine4?[['line4','الخط 4']]:[])].map(([lk,ll])=>
@@ -596,7 +599,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           )}
         </div>
         <div className="flex-1 overflow-y-auto space-y-1">
-          {pickerStations.map(s=><button key={s.name} onClick={()=>{haptic(8);if(picker==='from')setFromSt(s.name);else setToSt(s.name);setPicker(null)}} className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-right text-xs font-bold hover:bg-paper dark:hover:bg-night">
+          {pickerStations.map(s=><button key={s.name} onClick={()=>{haptic(8);if(picker==='from')setFromSt(s.name);else setToSt(s.name);setPicker(null)}} className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-start text-xs font-bold hover:bg-paper dark:hover:bg-night">
             <span>{s.name}</span>
             <span className="flex gap-1">{s.lines.map(l=><span key={l} className={'h-2.5 w-2.5 rounded-full '+(LINE_STYLE[l]?.dot||'bg-slate-400')}/>)}</span>
           </button>)}
@@ -660,7 +663,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </div>)}
       </div>
     })()}
-    {metroMapOpen&&<div onClick={()=>setMetroMapOpen(false)} className="fixed inset-0 z-50 flex flex-col bg-black/95 p-3 select-none">
+    {metroMapOpen&&<div ref={metroMapRef} role="dialog" aria-modal="true" aria-label="خريطة مترو القاهرة" onClick={()=>setMetroMapOpen(false)} className="fixed inset-0 z-50 flex flex-col bg-black/95 p-3 select-none">
       <div onClick={e=>e.stopPropagation()} className="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-white">
         <span className="text-xs font-extrabold truncate">🗺️ خريطة مترو القاهرة (اسحب وكبّر بإصبعين)</span>
         <div className="flex shrink-0 items-center gap-1.5" dir="ltr">

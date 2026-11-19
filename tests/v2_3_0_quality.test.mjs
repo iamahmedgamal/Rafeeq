@@ -37,7 +37,7 @@ test('nearest-place UI is limited to datasets with coordinates and never falls b
   const source = read('src/components/Transit.jsx')
   assert.ok(source.includes("['community','trains','lrt','monorail','metro'].includes(sub)"))
   assert.ok(source.includes("sub==='monorail'"))
-  assert.ok(source.includes('Number.isFinite(Number(item?.lat))'))
+  assert.ok(source.includes('filter(hasCatalogCoordinates)'))
   assert.ok(source.includes('لا تتوفر حالياً إحداثيات موثوقة'))
 })
 

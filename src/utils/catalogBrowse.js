@@ -1,0 +1,52 @@
+import { getGovernorate } from './placeStatus.js'
+
+export function catalogSearchKey(value) {
+  return String(value ?? '').normalize('NFKC').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/[٠-٩۰-۹]/g, char => String(char.codePointAt(0) & 15))
+    .replace(/\s+/g, ' ').trim()
+}
+
+export function hasCatalogCoordinates(item) {
+  const valid = (value, max) => (typeof value === 'number' || (typeof value === 'string' && value.trim() !== ''))
+    && Number.isFinite(Number(value)) && Math.abs(Number(value)) <= max
+  return valid(item?.lat, 90) && valid(item?.lng, 180)
+}
+
+export function schoolRegion(school) {
+  const explicit = getGovernorate(school.gov)
+  return explicit === 'أخرى' ? getGovernorate(`${school.area || ''} ${school.address || ''} ${school.name || ''}`) : explicit
+}
+
+export function mergeSchoolDirectory(...catalogs) {
+  const schools = new Map()
+  const ids = new Map()
+  for (const catalog of catalogs) {
+    if (!Array.isArray(catalog)) continue
+    for (const school of catalog) {
+      if (typeof school?.name !== 'string' || !school.name.trim()) continue
+      const location = catalogSearchKey(school.area || school.address || school.gov)
+      const identity = JSON.stringify([catalogSearchKey(school.name), location])
+      const key = ids.get(school.id) || identity
+      const fields = Object.fromEntries(Object.entries(school).filter(([, value]) => value != null && value !== ''))
+      schools.set(key, { ...schools.get(key), ...fields })
+      if (school.id) ids.set(school.id, key)
+    }
+  }
+  return [...schools.values()]
+}
+
+export function trainDeparturePeriod(value) {
+  const time = String(value ?? '').replace(/[٠-٩۰-۹]/g, char => String(char.codePointAt(0) & 15))
+  const match = time.match(/^\s*(\d{1,2}):(\d{2})\s*([صم]|am|pm)?\s*$/i)
+  if (!match) return null
+  const [, hours, minutes, period] = match
+  const hour = Number(hours)
+  if (Number(minutes) >= 60 || (period ? hour < 1 || hour > 12 : hour > 23)) return null
+  const h24 = period ? hour % 12 + (/م|pm/i.test(period) ? 12 : 0) : hour
+  if (h24 < 6) return 'dawn'
+  if (h24 < 12) return 'morning'
+  return h24 < 18 ? 'afternoon' : 'night'
+}
