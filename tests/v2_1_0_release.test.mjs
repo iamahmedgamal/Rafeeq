@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { decideUpdateUi, shouldShowWhatsNew, releaseNotes } from '../src/utils/releases.js'
 import { dailySeries, activeUsers, periodDelta, providerOf, breakdown, toDate } from '../src/admin/analytics.js'
-import { summarizeAccounts } from '../server/_adminStats.js'
+import { summarizeAccounts } from '../api/_adminStats.js'
 import { sanitizeHistory, buildSafeGeminiPrompt, MODEL_CALL_TIMEOUT_MS, TOTAL_DEADLINE_MS, conversationSummary } from '../api/ai.js'
 
 const read = p => fs.readFileSync(p, 'utf8')

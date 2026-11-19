@@ -13,7 +13,7 @@ test('v1.0.1 firestore.rules calls only defined helper functions', () => {
 })
 test('v1.0.1 community.js defines toFsDoc used by notifyMentions', () => {
   const src = read('api/community.js')
-  assert.ok(/import \{[^}]*\btoFsDoc\b[^}]*\} from '\.\.\/server\/_firebaseAdmin\.js'/.test(src))
+  assert.ok(/import \{[^}]*\btoFsDoc\b[^}]*\} from '\.\/_firebaseAdmin\.js'/.test(src))
 })
 test('v1.0.1 promo.js audit logs use service-account headers and in-scope vars', () => {
   const p = read('api/promo.js')

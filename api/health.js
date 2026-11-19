@@ -1,5 +1,5 @@
-import { applyCors } from '../server/_cors.js'
-import { requireStaff } from '../server/_auth.js'
+import { applyCors } from './_cors.js'
+import { requireStaff } from './_auth.js'
 
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return

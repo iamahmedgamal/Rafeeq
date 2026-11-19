@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.*
+*.pem
+*serviceAccount*
+*service-account*
+*.keystore
+*.jks
+.DS_Store
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+

@@ -1,5 +1,5 @@
-import { applyCors } from '../server/_cors.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { applyCors } from './_cors.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 
 export const ALLOWED_REPORT_REASONS = new Set([
   'inaccurate',

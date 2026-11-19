@@ -1,4 +1,3 @@
-import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, updateDoc } from 'firebase/firestore'
@@ -68,7 +67,6 @@ export default function AdminPromos() {
   const [showTest, setShowTest] = useState(false)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
-  useModal(!!receiptModal,()=>setReceiptModal(null))
 
   const load = async () => {
     try {

@@ -4,9 +4,6 @@ import android.app.AlarmManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
-import android.content.ContentValues;
-import android.provider.MediaStore;
-import java.io.OutputStream;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -131,40 +128,13 @@ public class RafeeqSystemPlugin extends Plugin {
       String b64 = call.getString("base64", "");
       if (b64.isEmpty()) { call.reject("missing_data"); return; }
       byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
-      String mime = call.getString("mimeType", "application/octet-stream");
+      File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+      if (dir == null || (!dir.exists() && !dir.mkdirs())) dir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
+      File out = new File(dir, filename);
+      try (FileOutputStream fos = new FileOutputStream(out)) { fos.write(bytes); }
       JSObject r = new JSObject();
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        ContentValues values = new ContentValues();
-        values.put(MediaStore.Downloads.DISPLAY_NAME, filename);
-        values.put(MediaStore.Downloads.MIME_TYPE, mime);
-        values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Rafeeq");
-        values.put(MediaStore.Downloads.IS_PENDING, 1);
-        Uri uri = getContext().getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-        if (uri == null) throw new java.io.IOException("Cannot create download");
-        try {
-          try (OutputStream out = getContext().getContentResolver().openOutputStream(uri)) {
-            if (out == null) throw new java.io.IOException("Cannot open download");
-            out.write(bytes);
-          }
-          values.clear();
-          values.put(MediaStore.Downloads.IS_PENDING, 0);
-          getContext().getContentResolver().update(uri, values, null, null);
-        } catch (Exception error) {
-          getContext().getContentResolver().delete(uri, null, null);
-          throw error;
-        }
-        r.put("path", uri.toString());
-        r.put("location", "downloads");
-      } else {
-        // App-specific storage needs no broad legacy storage permission.
-        File dir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
-        if (dir == null) dir = getContext().getFilesDir();
-        File out = new File(dir, filename);
-        try (FileOutputStream fos = new FileOutputStream(out)) { fos.write(bytes); }
-        r.put("path", out.getAbsolutePath());
-        r.put("location", "app");
-      }
       r.put("ok", true);
+      r.put("path", out.getAbsolutePath());
       call.resolve(r);
     } catch (Exception e) {
       call.reject(e.getMessage());

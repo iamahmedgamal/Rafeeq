@@ -1,5 +1,3 @@
-import { registerModal } from './modalStack.js'
-let closePngPreview = null
 // Unified Rafeeq Branded Image Card Generator (V2.0.0)
 // Renders high-resolution RTL Arabic PNG cards using the official 'Alexandria' font,
 // the official Rafeeq R-emblem logo (matching public/icon.svg), and https://rafeeq-eg.vercel.app/
@@ -174,13 +172,10 @@ function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في كل خ
 
 function openPngPreviewOverlay(dataUrl, blob, filename, title) {
   if (typeof document === 'undefined') return
-  closePngPreview?.()
+  const existing = document.getElementById('rfq-png-preview-modal')
+  if (existing) existing.remove()
   const wrap = document.createElement('div')
   wrap.id = 'rfq-png-preview-modal'
-  wrap.setAttribute('role','dialog')
-  wrap.setAttribute('aria-modal','true')
-  wrap.setAttribute('aria-label',title)
-  const previousFocus=document.activeElement
   wrap.dir = 'rtl'
   wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(11,37,41,0.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;'
   wrap.innerHTML = `
@@ -200,13 +195,8 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
   `
   document.body.appendChild(wrap)
   const toBase64 = () => String(dataUrl || '').split(',')[1] || ''
-  let unregister=()=>{}
-  const close=()=>{wrap.remove();unregister();closePngPreview=null;previousFocus?.focus?.({preventScroll:true})}
-  unregister=registerModal(close)
-  closePngPreview=close
-  wrap.querySelector('#rfq-png-close').onclick = close
-  wrap.querySelector('#rfq-png-close').focus()
-  wrap.onclick = e => { if (e.target === wrap) close() }
+  wrap.querySelector('#rfq-png-close').onclick = () => wrap.remove()
+  wrap.onclick = e => { if (e.target === wrap) wrap.remove() }
   const dlBtn = wrap.querySelector('#rfq-png-dl')
   dlBtn.onclick = async e => {
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
@@ -216,8 +206,8 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
       const sys = cap?.Plugins?.RafeeqSystem
       const b64 = toBase64()
       if (sys?.saveFile) {
-        const saved=await sys.saveFile({ filename, base64: b64, mimeType: 'image/png' })
-        dlBtn.textContent = saved?.location==='app'?'تم الحفظ في ملفات التطبيق ✓':'تم الحفظ في التنزيلات ✓'
+        await sys.saveFile({ filename, base64: b64, mimeType: 'image/png' })
+        dlBtn.textContent = 'تم الحفظ في التنزيلات ✓'
         return
       }
       if (sys?.shareFile) {

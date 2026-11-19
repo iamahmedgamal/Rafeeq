@@ -1,7 +1,7 @@
 import crypto from 'node:crypto'
-import { applyCors } from '../server/_cors.js'
-import { requireStaff } from '../server/_auth.js'
-import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { applyCors } from './_cors.js'
+import { requireStaff } from './_auth.js'
+import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from './_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
 import { computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
 

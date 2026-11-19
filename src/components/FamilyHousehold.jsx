@@ -145,9 +145,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const acceptInvite = async e => {
     e.preventDefault()
     const code = joinCode.trim().toUpperCase()
-    if (busy) return
-    if (!/^[A-Z2-9]{8}$/.test(code)) { notifyMsg('أدخل كود الدعوة المكوّن من 8 حروف وأرقام.'); return }
-    setBusy(true); setLocalMsg('')
+    if (code.length < 6) return
     try {
       const u = await ensureAuth()
       const token = await u.getIdToken()
@@ -161,20 +159,17 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        notifyMsg(data.error || 'تعذر قبول الدعوة.')
+        onNotice?.(data.error || 'تعذر قبول الدعوة.')
         return
       }
-      setSyncErr(false)
       setFamilyId(data.familyId)
-      setGeneratedInvite(''); setCopied(false)
-      try { localStorage.removeItem('rfq_family_invite') } catch {}
       setJoinCode('')
       try { localStorage.setItem('rfq_family_id', data.familyId) } catch {}
       window.dispatchEvent(new Event('rfq_family_changed'))
-      notifyMsg(data.alreadyMember ? 'أنت عضو في هذه الأسرة بالفعل.' : 'تم الانضمام للأسرة المشتركة بنجاح.')
+      onNotice?.(data.alreadyMember ? 'أنت عضو في هذه الأسرة بالفعل.' : 'تم الانضمام للأسرة المشتركة بنجاح.')
     } catch {
-      notifyMsg('تعذر قبول الدعوة — تأكد من اتصالك بالإنترنت.')
-    } finally { setBusy(false) }
+      onNotice?.('تعذر قبول الدعوة — تأكد من اتصالك بالإنترنت.')
+    }
   }
 
   const revokeMember = async uid => {
@@ -236,8 +231,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         1. اضغط إنشاء كود دعوة وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لفرد واحد فيكم بيفتح مزايا البرو للعائلة كلها تلقائياً.
       </p>
 
-      {syncErr && <p role="status" className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">تعذرت مزامنة الأسرة. تحقق من الاتصال والحساب المستخدم؛ بياناتك المحفوظة لم تُحذف.</p>}
-      {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand dark:text-mint">{localMsg}</p>}
+      {localMsg && <p className="rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand dark:text-mint">{localMsg}</p>}
       {!family ? (
         <div className="space-y-3 text-xs">
           <div className="flex flex-wrap gap-2">
@@ -249,8 +243,8 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
             <button type="button" disabled={busy} onClick={createFamily} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}</button>
           </div>
           <form onSubmit={acceptInvite} className="flex gap-2">
-            <input aria-label="كود دعوة الأسرة" maxLength={8} autoCapitalize="characters" autoComplete="off" value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />
-            <button type="submit" disabled={busy} className="shrink-0 whitespace-nowrap rounded-xl bg-nile px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الانضمام…' : 'انضمام'}</button>
+            <input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />
+            <button type="submit" className="rounded-xl bg-nile px-4 py-2 font-bold text-white">انضمام</button>
           </form>
         </div>
       ) : (
@@ -268,7 +262,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               {generatedInvite && (
                 <div className="mt-2 flex items-center justify-between rounded-xl bg-white px-3 py-2 dark:bg-night-2">
                   <span className="font-bold tracking-wider" dir="ltr">{generatedInvite}</span>
-                  <button onClick={() => { navigator.clipboard?.writeText(generatedInvite).then(() => setCopied(true)).catch(() => notifyMsg('تعذر النسخ؛ يمكنك تحديد الكود ونسخه يدوياً.')) }} className="inline-flex items-center gap-1 text-brand font-bold">
+                  <button onClick={() => { navigator.clipboard?.writeText(generatedInvite); setCopied(true) }} className="inline-flex items-center gap-1 text-brand font-bold">
                     {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'اتنسخ' : 'نسخ'}
                   </button>
                 </div>

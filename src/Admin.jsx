@@ -1,25 +1,22 @@
-import { normalizeCommunityTags } from './utils/communityTags'
-import AdminNavigation from './admin/AdminNavigation'
-import { useModal } from './utils/useModal'
 import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
-import {lazy,Suspense,useEffect,useState} from 'react'
+import {useEffect,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
 import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,limit,onSnapshot,orderBy,query,serverTimestamp,setDoc,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
-const AdminDesk=lazy(()=>import('./AdminDesk'))
-const AdminAudience=lazy(()=>import('./AdminAudience'))
-const AdminPrices=lazy(()=>import('./AdminPrices'))
-const AdminHealth=lazy(()=>import('./AdminHealth'))
-const AdminPromos=lazy(()=>import('./AdminPromos'))
-const AdminRadar=lazy(()=>import('./AdminRadar'))
-const AdminTransit=lazy(()=>import('./AdminTransit'))
-const AdminCharts=lazy(()=>import('./AdminCharts'))
-const AdminCommunity=lazy(()=>import('./AdminCommunity'))
-const AdminAutomation=lazy(()=>import('./AdminAutomation'))
+import AdminDesk from './AdminDesk'
+import AdminAudience from './AdminAudience'
+import AdminPrices from './AdminPrices'
+import AdminHealth from './AdminHealth'
+import AdminPromos from './AdminPromos'
+import AdminRadar from './AdminRadar'
+import AdminTransit from './AdminTransit'
+import AdminCharts from './AdminCharts'
+import AdminCommunity from './AdminCommunity'
+import AdminAutomation from './AdminAutomation'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
@@ -27,12 +24,10 @@ import {APP_TONES,ADHAN_STYLES,DEFAULT_SMART_TEMPLATES,PRAYER_VOICES,SMART_NOTIF
 import {ADHKAR_CATS} from './data/worship'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
-const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
-const AdminUsers=lazy(()=>import('./admin/AdminUsers'))
-const AdminAI=lazy(()=>import('./admin/AdminAI'))
-const AdminReferrals=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.AdminReferrals})))
-const AdminReleases=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.AdminReleases})))
-const NotifyTools=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.NotifyTools})))
+import AdminOverview from './admin/AdminOverview'
+import AdminUsers from './admin/AdminUsers'
+import AdminAI from './admin/AdminAI'
+import {AdminReferrals,AdminReleases,NotifyTools} from './admin/AdminGrowth'
 import {adminApi} from './admin/api'
 import {Bot,ChevronsUpDown,LogOut,Menu,Moon,Rocket,Search,Share2,Sun,UserRound,X as XIcon} from 'lucide-react'
 import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2} from 'lucide-react'
@@ -137,9 +132,6 @@ export default function Admin(){
   const [cmdOpen,setCmdOpen]=useState(false)
   const [cmdQuery,setCmdQuery]=useState('')
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
-  useModal(mobileNavOpen,()=>setMobileNavOpen(false))
-  useModal(!!user360,()=>setUser360(null))
-  useModal(cmdOpen,()=>setCmdOpen(false))
   const [previewKey,setPreviewKey]=useState(0)
   const [customFaqs,setCustomFaqs]=useState([])
   const [customAdhkar,setCustomAdhkar]=useState([])
@@ -207,7 +199,7 @@ export default function Admin(){
     shareUrl:shareUrl.trim(),
     peakLive,
     labels:labelsCfg,
-    communityTags:normalizeCommunityTags(communityTags),
+    communityTags,
     feedbackEnabled:fbOn,
     feedbackIntervalDays:Math.max(1,Number(fbDays)||3),
     customFaqs,
@@ -379,10 +371,28 @@ export default function Admin(){
   const curNav=NAV.find(n=>n[0]===tab)||NAV[0]
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
   const go=k=>{setTab(k);setMobileNavOpen(false);try{window.scrollTo({top:0})}catch{}}
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>signOut(auth)}/>
+  const sidebar=<nav className="flex h-full flex-col" aria-label="أقسام لوحة التحكم">
+    <div className="flex items-center gap-2.5 px-4 pb-4 pt-5">
+      <img src="/icon.svg" alt="" className="h-9 w-9 rounded-xl"/>
+      {!sidebarCollapsed&&<div className="min-w-0 leading-tight"><p className="text-[15px] font-bold text-white">رفيق</p><p className="text-[11px] text-white/55">لوحة التحكم</p></div>}
+    </div>
+    <div className="flex-1 space-y-4 overflow-y-auto px-3 pb-4 rf-admin-scroll">
+      {NAV_GROUPS.map(([g,gl])=>{const items=NAV.filter(n=>n[2]===g);if(!items.length)return null;return <div key={g}>
+        {!sidebarCollapsed&&<p className="mb-1 px-2.5 text-[11px] font-medium text-white/45">{gl}</p>}
+        <ul className="space-y-0.5">{items.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={'group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors '+(sidebarCollapsed?'justify-center ':'')+(on?'bg-white/12 font-semibold text-white':'text-white/70 hover:bg-white/[.06] hover:text-white')}><Icon size={17} className={'shrink-0 '+(on?'text-brand-light':'')}/>{!sidebarCollapsed&&<span className="flex-1 truncate text-start">{l}</span>}{!sidebarCollapsed&&badge>0&&<span className="rounded-md bg-brass px-1.5 text-[11px] font-bold text-nile rf-num">{badge}</span>}</button></li>})}</ul>
+      </div>})}
+    </div>
+    <div className="border-t border-white/10 p-3">
+      <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-bold text-white">{(user.email||'?')[0].toUpperCase()}</span>
+        {!sidebarCollapsed&&<div className="min-w-0 flex-1 leading-tight"><p className="truncate text-xs font-semibold text-white" dir="ltr" style={{textAlign:'start'}}>{user.email}</p><p className="text-[11px] text-white/50">{{owner:'المالك',superadmin:'مدير عام',admin:'مشرف',moderator:'مراقب',community_mod:'مشرف مجتمع'}[role]||role}</p></div>}
+        {!sidebarCollapsed&&<button type="button" onClick={()=>signOut(auth)} title="تسجيل الخروج" className="rounded-lg p-1.5 text-white/60 hover:bg-white/10 hover:text-white"><LogOut size={16}/></button>}
+      </div>
+    </div>
+  </nav>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
-    {mobileNavOpen&&<div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
+    {mobileNavOpen&&<div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[270px] bg-nile" style={{insetInlineStart:0}}>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
       <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur dark:border-night-line dark:bg-night-2/90 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
@@ -536,7 +546,6 @@ export default function Admin(){
 
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
-          <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
             <AdminOverview d={d} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={loadStatic} lang={lang}/>
             <div className={card}>
@@ -1042,7 +1051,6 @@ export default function Admin(){
               <button className={btn+' bg-nile text-white dark:bg-brand'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button></div>}
             </div>
           </div>}
-          </Suspense>
         </ErrorBoundary>
       </main>
     </div>

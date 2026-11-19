@@ -1,4 +1,3 @@
-import { localDateKey, prayerInstant, upcomingPrayerDays } from './prayerCalendar.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
 const KEY='rfq_notif_prefs'
 const REMOTE_AUDIO_KEY='rfq_remote_audio_cfg'
@@ -329,7 +328,7 @@ export async function scheduleTestNotification(){
   return {ok:true,msg:'سيصلك تنبيه التجربة خلال 5 ثواني.'}
 }
 
-export async function scheduleWorshipNotifications(timings,calendar=[]){
+export async function scheduleWorshipNotifications(timings){
   const ln=getLN()
   if(!ln||!timings)return false
   try{
@@ -337,26 +336,25 @@ export async function scheduleWorshipNotifications(timings,calendar=[]){
     if(perm?.display!=='granted')return false
     await ensureAdhanChannel(ln)
     const prefs=getNotifPrefs()
-    const ids=[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i)]
+    const ids=[9101,9102,9103,9104,9105,9106]
     await ln.cancel({notifications:ids.map(id=>({id}))}).catch(()=>{})
 
     const map=[['Fajr','الفجر',9101],['Dhuhr','الظهر',9102],['Asr','العصر',9103],['Maghrib','المغرب',9104],['Isha','العشاء',9105]]
     const notifs=[]
-    const days=upcomingPrayerDays(calendar.length?calendar:[{dateKey:localDateKey(),timings,timezone:'Africa/Cairo'}])
-    for(const [dayIndex,day] of days.entries())for(const [prayerIndex,[k,label]] of map.entries()){
+    for(const [k,label,id] of map){
       const mode=prefs.prayers?.[k]||'adhan'
       if(mode==='off')continue
-      const at=prayerInstant(day.dateKey,day.timings?.[k],day.timezone)
-      if(!at||at<=new Date())continue
+      const m=String(timings[k]||'').match(/(\d{1,2}):(\d{2})/)
+      if(!m)continue
       const vib=prefs.vibration!==false
       const useSound=mode==='adhan'&&prefs.adhanStyle!=='silent'
       const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k,vib):{id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
       notifs.push({
-        id:9200+dayIndex*5+prayerIndex,
+        id,
         channelId:ch.id,
         title:`حان الآن موعد صلاة ${label}`,
         body:'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
-        schedule:{at,allowWhileIdle:true},
+        schedule:{on:{hour:Number(m[1]),minute:Number(m[2])},repeats:true,allowWhileIdle:true},
         sound:ch.sound,
         extra: { targetTab: 'worship' }
       })
@@ -382,7 +380,7 @@ export async function scheduleWorshipNotifications(timings,calendar=[]){
 export async function stopWorshipNotifications(){
   const ln=getLN()
   if(!ln)return
-  try{await ln.cancel({notifications:[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i)].map(id=>({id}))})}catch{}
+  try{await ln.cancel({notifications:[9101,9102,9103,9104,9105,9106].map(id=>({id}))})}catch{}
 }
 
 export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}){
@@ -480,11 +478,8 @@ export async function autoScheduleStartupReminders(customTemplates=null) {
   try {
     if(await getNotificationPermissionState()!=='granted')return false
     const raw = localStorage.getItem('rafeeq_prayer_times')
-    const parsed = raw ? JSON.parse(raw) : null
-    const calendar=JSON.parse(localStorage.getItem('rfq_prayer_calendar')||'[]')
-    if (upcomingPrayerDays(calendar).length) await scheduleWorshipNotifications(parsed?.timings||{},calendar)
-    else if (parsed?.dateKey===localDateKey()&&parsed?.timings) await scheduleWorshipNotifications(parsed.timings)
-    else await stopWorshipNotifications()
+    const parsed = raw ? JSON.parse(raw) : { timings: { Fajr: '04:52', Dhuhr: '11:40', Asr: '14:38', Maghrib: '16:58', Isha: '18:18' } }
+    if (parsed?.timings) await scheduleWorshipNotifications(parsed.timings)
     await scheduleSmartNotifications(customTemplates)
     return true
   } catch {}

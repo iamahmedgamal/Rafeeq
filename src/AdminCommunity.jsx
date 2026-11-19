@@ -1,4 +1,3 @@
-import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
 import { addDoc, collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc } from 'firebase/firestore'
@@ -56,8 +55,6 @@ export default function AdminCommunity({ onInspectUser }) {
     } catch {}
   }
 
-  useModal(!!editUser,()=>setEditUser(null))
-  useModal(!!dmTarget,()=>setDmTarget(null))
   useEffect(() => {
     getDocs(query(collection(db, 'userReports'), orderBy('createdAt', 'desc'), limit(30))).then(s => setReports(s.docs.map(d => ({ id: d.id, ...d.data() })))).catch(() => {});
     loadAll() }, [])

@@ -1,5 +1,3 @@
-import { useModal } from './utils/useModal'
-import { dismissActiveModal } from './utils/modalStack'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import AiAssistant from './components/AiAssistant'
 import { autoScheduleStartupReminders, requestAllNotificationPermissions } from './utils/notificationPrefs'
@@ -28,7 +26,8 @@ import {METRO_STATIONS,MICROBUS_HUBS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import {useAuthRole} from './adminAuth'
 const Admin=lazy(()=>import('./Admin'))
-import HomeHub from './components/HomeHub'
+import LifeTimeline from './components/LifeTimeline'
+import {fetchCairoWeather} from './utils/freeApis'
 import {getServiceGovernance} from './data/governance'
 import {canReplyToTicket,getTicketStatusMeta} from './utils/tickets'
 import {LoadingState,StatusBadge} from './components/ui/StateViews'
@@ -48,7 +47,9 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {getNextPrayer,getFastingReminder,getPrayerIntervalProgress} from './utils/worshipHelpers'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
+import {FAMILY_VACCINES} from './data/family'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
 import { getPlaceFreshness, normalizePlace, haversineKm } from './utils/placesSchema'
@@ -408,11 +409,21 @@ function Emergency({lang='ar',extra=[]}){
 }
 
 function PfSheet({open,onClose,title,children}){
-  const panelRef=useModal(open,onClose)
+  useEffect(()=>{
+    if(!open)return
+    const prev=document.body.style.overflow
+    document.body.style.overflow='hidden'
+    try{history.pushState({rfqPfSheet:true},'')}catch{}
+    const k=e=>{if(e.key==='Escape')onClose()}
+    const onPop=()=>{onClose()}
+    addEventListener('keydown',k)
+    addEventListener('popstate',onPop)
+    return()=>{document.body.style.overflow=prev;removeEventListener('keydown',k);removeEventListener('popstate',onPop)}
+  },[open,onClose])
   if(!open)return null
   // portal: the page wrapper and the tab bar would otherwise clip or cover the sheet
   return createPortal(<div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/45 sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-    <div ref={panelRef} tabIndex={-1} onClick={e=>e.stopPropagation()} className="rf-sheet-up max-h-[88vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[26px] bg-white px-4 pb-8 pt-3 dark:bg-night-2 sm:rounded-[26px]">
+    <div onClick={e=>e.stopPropagation()} className="rf-sheet-up max-h-[88vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[26px] bg-white px-4 pb-8 pt-3 dark:bg-night-2 sm:rounded-[26px]">
       <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-slate-200 dark:bg-night-line sm:hidden"/>
       <div className="sticky -top-3 z-10 -mx-4 mb-3 flex items-center justify-between bg-white px-4 py-2 dark:bg-night-2"><h2 className="text-base font-bold text-nile dark:text-white">{title}</h2><button type="button" onClick={onClose} aria-label="إغلاق" className="grid h-9 w-9 place-items-center rounded-full bg-paper text-slate-500 dark:bg-night dark:text-slate-300"><X size={17}/></button></div>
       {children}
@@ -464,7 +475,6 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [testMsg,setTestMsg]=useState('')
   const [previewPlaying,setPreviewPlaying]=useState(false)
   const [updMsg,setUpdMsg]=useState('')
-  const checkingUpdateRef=useRef(false)
   const [delOpen,setDelOpen]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false||next.smartFamily==='off')syncGroup('fam',[]).catch(()=>{});if(next.general===false||next.smartServices==='off')syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
@@ -488,24 +498,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
   }
   const deleteAccount=async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}
-  const checkUpdates=async()=>{
-    if(checkingUpdateRef.current)return
-    checkingUpdateRef.current=true
-    setUpdMsg('جاري الفحص...')
-    try{
-      const manifest=await checkForAppUpdate()
-      const rb=Number(remoteCfg.latestBuild||0)
-      const info=manifest||(rb>APP_BUILD?{version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.apkUrl||remoteCfg.playStoreUrl}:null)
-      if(!info){setUpdMsg('لا يوجد تحديث أحدث متاح حالياً.');return}
-      setUpdMsg('يتوفر إصدار أحدث ('+info.version+')')
-      const result=await downloadAndInstallApk(info.apkUrl||remoteCfg.apkUrl,p=>setUpdMsg('جاري تحميل التحديث '+p+'%...'))
-      if(result==='needs_permission'){setUpdMsg('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط مرة أخرى.');return}
-      if(typeof result==='string'&&result.startsWith('error:')){setUpdMsg('تعذر التحميل داخل التطبيق: '+result.slice(6));return}
-      if(result){setUpdMsg('تم التحميل. أكمل التثبيت من نافذة أندرويد.');return}
-      await applyOtaOrStoreUpdate(info,remoteCfg.playStoreUrl||remoteCfg.apkUrl)
-    }catch{setUpdMsg('تعذر فحص التحديث. تأكد من الاتصال وحاول مرة أخرى.')}
-    finally{checkingUpdateRef.current=false}
-  }
+  const checkUpdates=async()=>{setUpdMsg('جاري الفحص...');const u=await checkForAppUpdate();const rb=Number(remoteCfg.latestBuild||0);if(u){setUpdMsg(`يتوفر إصدار أحدث (${u.version})`);const ok=await downloadAndInstallApk(u.apkUrl||remoteCfg.apkUrl,p=>setUpdMsg(`جاري تحميل التحديث ${p}%...`));if(ok==='needs_permission'){setUpdMsg('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdMsg('تعذر تنزيل التحديث داخل التطبيق ('+ok.slice(6)+'). تأكد من الإنترنت وحاول مجدداً.');return}if(!ok)applyOtaOrStoreUpdate(u,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else if(rb>APP_BUILD){setUpdMsg(`يتوفر إصدار أحدث (Build ${rb})`);const info={version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.playStoreUrl||remoteCfg.apkUrl};const ok=await downloadAndInstallApk(info.apkUrl,p=>setUpdMsg(`جاري تحميل التحديث ${p}%...`));if(!ok)applyOtaOrStoreUpdate(info,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}else{setUpdMsg('أنت على أحدث إصدار ✓')}}
 
   const tier=getTierForPoints(cStats.points||0)
   const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
@@ -929,6 +922,144 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
   </div>
 }
 
+function HomeHub({openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
+  const [weather,setWeather]=useState(null)
+  const [,setTick]=useState(0)
+  useEffect(()=>{const iv=setInterval(()=>setTick(x=>x+1),60000);return()=>clearInterval(iv)},[])
+  useEffect(()=>{fetchCairoWeather().then(w=>w&&setWeather(w))},[])
+  const cardTitle=c=>(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
+  const cardDesc=c=>t('card_'+c.id+'_d')||c.d
+  const orderedCards=HOME_CARDS
+
+  const famMeds=ls.getJson('rfq_fam_meds',[])
+  const famMembers=ls.getJson('rfq_fam_members',[])
+  const nextMed=Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
+  const savedTrips=ls.getJson('rfq_trips',[])
+  const nextTrip=Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
+  const nextVac=(()=>{
+    if(!Array.isArray(famMembers))return null
+    for(const mm of famMembers){
+      if(!mm?.birthDate)continue
+      const b=new Date(mm.birthDate);if(isNaN(b.getTime()))continue
+      const months=Math.max(0,(new Date().getFullYear()-b.getFullYear())*12+(new Date().getMonth()-b.getMonth()))
+      const due=FAMILY_VACCINES.find(st=>st.months>=months&&st.mandatory.some(v=>!(mm.vaccines||[]).includes(v.id)))
+      if(due)return {member:mm.name,stage:due.label,monthsLeft:Math.max(0,due.months-months)}
+    }
+    return null
+  })()
+
+  const pt=ls.getJson('rafeeq_prayer_times',null)
+  const np=pt?.timings?getNextPrayer(pt.timings):null
+  const pProg=pt?.timings?getPrayerIntervalProgress(pt.timings):null
+  const fr=pt?.hijri?getFastingReminder(pt.hijri):null
+  const hrs=np?Math.floor(np.minsLeft/60):0
+  const mins=np?np.minsLeft%60:0
+  const pct=np?Math.max(8,Math.min(100,Math.round(100-(np.minsLeft/360)*100))):0
+  const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What do you need to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
+  const Chev=lang==='en'?ChevronRight:ChevronLeft
+
+  const todayStr=new Date().toLocaleDateString(lang==='en'?'en-GB':'ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})
+  const quick=[
+    {id:'transit',lbl:lang==='en'?'Transit':'المواصلات',I:MapPin},
+    {id:'vault',lbl:lang==='en'?'My vault':'خزنة أوراقي',I:ShieldCheck},
+    {id:'bills',lbl:lang==='en'?'Bills':'فواتيرك',I:Zap},
+    {id:'schools',lbl:lang==='en'?'Schools':'المدارس',I:GraduationCap}
+  ].filter(x=>!(disabledTabs||[]).includes(x.id))
+  const align=lang==='en'?'text-left':'text-right'
+
+  return <div className="space-y-6">
+    <section className="space-y-3">
+      <div className="px-1">
+        <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400">{todayStr}</p>
+        <h2 className="mt-1 text-[22px] font-bold leading-[1.45] text-nile dark:text-white">{welcomeTitle}</h2>
+      </div>
+      <GlobalSearch openPortal={openPortal} openService={openService} t={t} lang={lang} remoteCfg={remoteCfg}/>
+    </section>
+
+    {/* Today: the one bold surface on the home screen */}
+    <section aria-label={lang==='en'?'Today':'النهارده'} className="rf-today overflow-hidden rounded-[22px] bg-nile text-white">
+      <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap block w-full px-5 pb-5 pt-4 '+align}>
+        <div className="flex items-center justify-between gap-3 text-[13px] text-white/75">
+          <span className="font-medium">{np?(lang==='en'?'Next prayer':'الصلاة الجاية'):(lang==='en'?'Prayer times':'مواقيت الصلاة')}</span>
+          <span className="flex items-center gap-1.5">
+            {weather&&<span className="rounded-full bg-white/12 px-2.5 py-0.5 font-semibold rf-num" dir="ltr">{weather.temp}°C</span>}
+            <Chev size={16} className="text-white/60"/>
+          </span>
+        </div>
+        {np
+          ?<>
+            <div className="mt-2 flex items-baseline justify-between gap-3">
+              <p className="text-[26px] font-bold leading-none">{np.label}</p>
+              <p className="text-[26px] font-bold leading-none rf-num" dir="ltr">{np.time}</p>
+            </div>
+            <p className="mt-2 text-[13px] text-white/80 rf-num">{`${t('remainingPrefix')} ${hrs?hrs+' '+t('hourUnit')+' ':''}${mins} ${t('minUnit')}`}</p>
+            <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-brass" style={{width:pct+'%'}}/></div>
+          </>
+          :<p className="mt-2 text-[17px] font-bold">{t('tapForPrayer')}</p>}
+        {fr&&<p className="mt-3 inline-block rounded-full bg-brass/20 px-3 py-1 text-xs font-semibold text-brass">{fr.title}</p>}
+      </button>
+      {(nextVac||nextMed||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/10">
+        {nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-3 px-5 py-3 '+align}>
+          <Syringe size={17} className="shrink-0 text-brass"/>
+          <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{nextVac.monthsLeft<=1?(lang==='en'?'Vaccination due soon':'تطعيم قرّب ميعاده'):(lang==='en'?`Next vaccination (in ${nextVac.monthsLeft} mo)`:`التطعيم القادم (بعد ${nextVac.monthsLeft} شهور)`)}</span><span className="block truncate text-xs text-white/70">{nextVac.member} · {nextVac.stage}</span></span>
+          <Chev size={15} className="shrink-0 text-white/50"/>
+        </button>}
+        {nextMed&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-3 px-5 py-3 '+align}>
+          <Pill size={17} className="shrink-0 text-mint"/>
+          <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{lang==='en'?'Medication':'ميعاد دوا'}</span><span className="block truncate text-xs text-white/70">{nextMed.name} ({nextMed.dose})</span></span>
+          <Chev size={15} className="shrink-0 text-white/50"/>
+        </button>}
+        {nextTrip&&<button onClick={()=>openPortal('services')} className={'rf-tap flex w-full items-center gap-3 px-5 py-3 '+align}>
+          <FileText size={17} className="shrink-0 text-brass"/>
+          <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{lang==='en'?'Upcoming errand':'مشوار قادم'}</span><span className="block truncate text-xs text-white/70">{nextTrip.name}</span></span>
+          <Chev size={15} className="shrink-0 text-white/50"/>
+        </button>}
+      </div>}
+    </section>
+
+
+
+    <LifeTimeline onNavigate={openPortal}/>
+
+    <section className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 className="text-[15px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
+        <div className="flex flex-wrap gap-1.5 text-[10px] font-extrabold">
+          <button type="button" onClick={()=>openPortal('family')} className="rounded-full bg-mint-wash px-2.5 py-1 text-brand dark:bg-brand/20 dark:text-mint">+ تسجيل حرارة/دواء</button>
+          <button type="button" onClick={()=>openPortal('vault')} className="rounded-full bg-paper border border-line px-2.5 py-1 text-nile dark:border-night-line dark:bg-night-2 dark:text-white">+ حفظ مستند بالخزنة</button>
+        </div>
+      </div>
+      {[
+        { title: lang==='en'?'Essentials & Most Used':'الأهم والأكثر استخداماً', ids: ['community','services','transit','family','vault','worship'] },
+        { title: lang==='en'?'Home, Schools & Goals':'البيت والمدارس والأهداف', ids: ['bills','schools','goals'] },
+        { title: lang==='en'?'Travel & Emergency':'السفر والطوارئ', ids: ['abroad','emergency'] }
+      ].map(grp=>{
+        const items=grp.ids.map(id=>orderedCards.find(c=>c.id===id)).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+        if(!items.length)return null
+        return <div key={grp.title} className="space-y-2 pt-1">
+          <p className="px-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            {items.map(c=>{
+              const Icon=c.I,isNew=!visited.includes(c.id)
+              return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-tap flex min-h-[108px] flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2 '+align}>
+                <span className="flex w-full items-start justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15"><Icon size={18}/></span>
+                  {isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title={lang==='en'?'Not opened yet':'لسه ما فتحتهوش'}/>}
+                </span>
+                <span className="block">
+                  <span className="block text-[13px] font-bold leading-snug text-nile dark:text-white">{cardTitle(c)}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">{cardDesc(c)}</span>
+                </span>
+              </button>
+            })}
+          </div>
+        </div>
+      })}
+    </section>
+
+    <button onClick={openTour} className="mx-auto flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-brand"><HelpCircle size={15}/>{t('tourBtn')}</button>
+  </div>
+}
 
 function SuperApp({theme,setTheme}){
   const {isPro:appIsPro}=useSubscription()
@@ -1064,7 +1195,7 @@ function SuperApp({theme,setTheme}){
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
   useEffect(()=>{const on=()=>setIsOffline(false),off=()=>setIsOffline(true);window.addEventListener('online',on);window.addEventListener('offline',off);return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off)}},[])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}if(isNative()&&Number(x.latestBuild)>APP_BUILD){const m=decideUpdateUi({currentBuild:APP_BUILD,remote:{build:x.latestBuild,version:x.latestVersion},cfg:x,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)});if(m!=='none')setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.apkUrl||x.playStoreUrl||'',mode:m})}}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}if(isNative()&&Number(x.latestBuild)>APP_BUILD){const m=decideUpdateUi({currentBuild:APP_BUILD,remote:{build:x.latestBuild,version:x.latestVersion},cfg:x,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)});if(m!=='none')setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||'',mode:m})}}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{
@@ -1081,7 +1212,6 @@ function SuperApp({theme,setTheme}){
   useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
   useEffect(()=>{
     const handleBack=(isCap=false)=>{
-      if(dismissActiveModal())return true
       const m=modalRef.current
       if(m.needUname){dismissNeedUname();return true}
       if(m.rateOpen){setRateOpen(false);return true}
@@ -1236,7 +1366,7 @@ function SuperApp({theme,setTheme}){
         <div className="min-w-0"><p className="text-[13px] font-bold text-nile dark:text-white">{lang==='en'?'Update available':'فيه تحديث جديد'} <span className="font-medium text-slate-500 rf-num" dir="ltr">v{appUpdate.version}</span></p><p className="text-xs text-slate-500 dark:text-slate-400">{lang==='en'?'Optional — install whenever you like.':'اختياري، نزّله وقت ما تحب.'}</p></div>
         <div className="flex shrink-0 gap-1.5">
           <button onClick={()=>{ls.set('rfq_upd_dismissed',String(appUpdate.build||0));setAppUpdate(null)}} className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-500">{lang==='en'?'Later':'بعدين'}</button>
-          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl);else setNotice('تم تحميل التحديث. أكمل التثبيت من نافذة أندرويد.')}} className="shrink-0 whitespace-nowrap rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
+          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="shrink-0 whitespace-nowrap rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
         </div>
       </div>
       {updPct!==null&&<div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full bg-brand transition-all" style={{width:updPct+'%'}}/></div>}
@@ -1247,7 +1377,7 @@ function SuperApp({theme,setTheme}){
         <h2 className="mt-3 text-lg font-bold text-nile dark:text-white">{lang==='en'?'Please update Rafeeq':'محتاج تحدّث رفيق'}</h2>
         <p className="mt-1.5 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{lang==='en'?'This version is no longer supported. The update keeps your data.':'النسخة دي مبقتش مدعومة. التحديث بيحافظ على بياناتك كلها.'}</p>
         <ul className="mt-3 space-y-1 text-start text-[13px] text-ink dark:text-slate-200">{releaseNotes(remoteCfg,appUpdate,lang).slice(0,4).map((n,i)=><li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
-        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl);else setNotice('تم تحميل التحديث. أكمل التثبيت من نافذة أندرويد.')}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
+        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}if(!ok){setUpdPct(null);applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl)}}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
       </div>
     </div>}
     {whatsNew&&<div className="fixed inset-0 z-[65] flex items-end justify-center bg-night/50 sm:items-center" role="dialog" aria-modal="true" onClick={()=>setWhatsNew(false)}>
@@ -1324,7 +1454,7 @@ function SuperApp({theme,setTheme}){
     </div>}
 
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
-      {tab==='home'&&<HomeHub cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {tab==='home'&&<HomeHub setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}

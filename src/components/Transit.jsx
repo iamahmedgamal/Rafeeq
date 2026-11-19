@@ -1,4 +1,3 @@
-import { useModal } from '../utils/useModal'
 import { generateTransitRouteCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -84,8 +83,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [busQ,setBusQ]=useState('')
   const [showAllSteps,setShowAllSteps]=useState(false)
   const [picker,setPicker]=useState(null) // 'from' | 'to' | null
-  useModal(!!picker,()=>setPicker(null))
-  useModal(metroMapOpen,()=>setMetroMapOpen(false))
   const [stQ,setStQ]=useState('')
   const [stLine,setStLine]=useState('all')
   const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})

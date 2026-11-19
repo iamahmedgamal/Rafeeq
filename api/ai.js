@@ -1,7 +1,7 @@
 import crypto from 'node:crypto'
-import { applyCors } from '../server/_cors.js'
-import { requireStaff } from '../server/_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, patchFields, serverError, toFsDoc, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { applyCors } from './_cors.js'
+import { requireStaff } from './_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, patchFields, serverError, toFsDoc, verifyUserToken } from './_firebaseAdmin.js'
 
 // The whole request must finish well inside the hosting limit, otherwise the platform kills the
 // function and the app keeps showing "typing…" forever (the bug reported in Build 201).
