@@ -13,9 +13,24 @@ certificate_fingerprints() {
     sort -u
 }
 
-official=$(certificate_fingerprints "$2")
-candidate=$(certificate_fingerprints "$3")
-if [[ -z "$official" || -z "$candidate" || "$official" != "$candidate" ]]; then
+if ! official=$(certificate_fingerprints "$2") || [[ -z "$official" ]]; then
+  echo "::error::Could not verify or read the published Rafeeq APK signing certificate." >&2
+  exit 1
+fi
+if ! candidate=$(certificate_fingerprints "$3") || [[ -z "$candidate" ]]; then
+  echo "::error::Could not verify or read the beta APK signing certificate." >&2
+  exit 1
+fi
+
+# Certificate fingerprints are public metadata. Print only the validated SHA-256 digests.
+while IFS= read -r fingerprint; do
+  printf 'Published APK signer SHA-256: %s\n' "$fingerprint"
+done <<< "$official"
+while IFS= read -r fingerprint; do
+  printf 'Beta APK signer SHA-256: %s\n' "$fingerprint"
+done <<< "$candidate"
+
+if [[ "$official" != "$candidate" ]]; then
   echo "::error::The beta APK signing certificate does not match the published Rafeeq APK." >&2
   exit 1
 fi
