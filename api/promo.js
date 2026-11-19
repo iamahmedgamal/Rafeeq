@@ -309,46 +309,33 @@ export default async function handler(req, res) {
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
       if (!Number.isInteger(daysNum) || daysNum < 1 || daysNum > 365) return res.status(400).json({ error: 'عدد الأيام يجب أن يكون بين 1 و 365' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
-      const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك' })
+      const raw = subRes.ok ? await subRes.json() : null
+      const cur = raw ? fromFsDoc(raw) : {}
       const now = Date.now()
-      const baseTime = cur.expiresAt && new Date(cur.expiresAt).getTime() > now ? new Date(cur.expiresAt).getTime() : now
-      const expiresAt = new Date(baseTime + daysNum * 86400000).toISOString()
-      const startsAt = cur.startsAt || new Date(now).toISOString()
-      await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            uid: toFsValue(uid),
-            email: toFsValue(cur.email || ''),
-            tier: toFsValue('pro'),
-            packageName: toFsValue(cur.packageName || 'Pro (Admin Extended)'),
-            status: toFsValue('active'),
-            startsAt: toFsValue(startsAt),
-            expiresAt: toFsValue(expiresAt),
-            updatedAt: toFsValue(new Date(now).toISOString()),
-            extendedBy: toFsValue(staff.email)
-          }
-        })
+      const nowIso = new Date(now).toISOString()
+      const currentExpiry = Date.parse(cur.expiresAt)
+      const active = cur.tier === 'pro' && cur.status === 'active' && currentExpiry > now
+      const expiresAt = new Date((active ? currentExpiry : now) + daysNum * 86400000).toISOString()
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const response = await fetch(`${base}:commit`, {
+        method: 'POST', headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
+            uid, email: cur.email || '', tier: 'pro', packageName: cur.packageName || 'Pro (Admin Extended)',
+            status: 'active', startsAt: (active && cur.startsAt) || nowIso, expiresAt,
+            updatedAt: nowIso, extendedBy: staff.email
+          }, raw ? { updateTime: raw.updateTime } : { exists: false }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: true, updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
+            action: 'admin_extend', uid, by: staff.email, days: daysNum, at: nowIso
+          }, { exists: false }),
+          partialUpdateWrite(`${docPath}/auditLog/${randomUUID()}`, {
+            action: 'promo_extend', detail: `${uid} (+${daysNum}d)`, by: staff.email, ts: nowIso
+          }, { exists: false })
+        ] })
       })
-      await fetch(`${base}/auditLog`, {
-        method: 'POST',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            action: toFsValue('promo_extend'),
-            detail: toFsValue(`${uid} (+${daysNum}d)`),
-            by: toFsValue(staff.email),
-            ts: toFsValue(new Date(now).toISOString())
-          }
-        })
-      }).catch(() => {})
-      await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}?updateMask.fieldPaths=isPro&updateMask.fieldPaths=updatedAt`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { isPro: toFsValue(true), updatedAt: toFsValue(new Date(now).toISOString()) } })
-      }).catch(() => {})
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_extend' }, uid: { stringValue: String(String(uid||'')) }, code: { stringValue: String('') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
+      if (!response.ok) return res.status(409).json({ error: 'تعذر تمديد الاشتراك. حدّث القائمة وجرّب تاني.' })
     return res.status(200).json({ ok: true, expiresAt })
     }
 
@@ -356,6 +343,9 @@ export default async function handler(req, res) {
     if (action === 'admin_update_payment') {
       const { requestId, status: newStatus, isTest, reason } = req.body || {}
       if (!isSafeId(requestId)) return res.status(400).json({ error: 'requestId غير صالح' })
+      if ((isTest !== undefined && typeof isTest !== 'boolean') || (newStatus === undefined && isTest === undefined)) {
+        return res.status(400).json({ error: 'اختار تعديل صالح للطلب' })
+      }
       if (!reason || String(reason).trim().length < 3) return res.status(400).json({ error: 'يجب كتابة سبب التعديل' })
       const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
       if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus)) return res.status(400).json({ error: 'حالة دفع غير صالحة' })
@@ -370,30 +360,21 @@ export default async function handler(req, res) {
       const patch = { updatedAt: nowIso, updatedBy: staff.email, lastReason: String(reason).trim().slice(0, 200) }
       if (newStatus !== undefined) patch.status = newStatus
       if (isTest !== undefined) patch.isTest = Boolean(isTest)
-      const mask = Object.keys(patch).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&')
-      const uRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}?${mask}&currentDocument.updateTime=${encodeURIComponent(raw.updateTime)}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: toFsDoc(patch) })
-      })
-      if (!uRes.ok) return res.status(500).json({ error: 'تعذر تحديث الطلب' })
-      await fetch(`${base}/proAuditLogs`, {
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const history = {
+        action: 'admin_update_payment', requestId, by: staff.email, reason: patch.lastReason,
+        prevStatus: cur.status || 'pending', nextStatus: patch.status ?? cur.status ?? 'pending',
+        prevIsTest: Boolean(cur.isTest), nextIsTest: patch.isTest ?? Boolean(cur.isTest), ts: nowIso
+      }
+      const uRes = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
-        body: JSON.stringify({
-          fields: toFsDoc({
-            action: 'admin_update_payment',
-            requestId,
-            by: staff.email,
-            reason: String(reason).trim().slice(0, 200),
-            prevStatus: cur.status || 'pending',
-            nextStatus: patch.status ?? cur.status ?? 'pending',
-            prevIsTest: Boolean(cur.isTest),
-            nextIsTest: patch.isTest ?? Boolean(cur.isTest),
-            ts: nowIso
-          })
-        })
-      }).catch(() => {})
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/paymentRequests/${requestId}`, patch, { updateTime: raw.updateTime }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, history, { exists: false })
+        ] })
+      })
+      if (!uRes.ok) return res.status(409).json({ error: 'تعذر تحديث الطلب. حدّث القائمة وجرّب تاني.' })
       return res.status(200).json({ ok: true, requestId, ...patch })
     }
 
@@ -401,25 +382,20 @@ export default async function handler(req, res) {
       const { uid } = req.body || {}
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
       const nowIso = new Date().toISOString()
-      await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            uid: toFsValue(uid),
-            tier: toFsValue('free'),
-            status: toFsValue('revoked'),
-            expiresAt: toFsValue(nowIso),
-            updatedAt: toFsValue(nowIso)
-          }
-        })
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const response = await fetch(`${base}:commit`, {
+        method: 'POST', headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
+            uid, tier: 'free', status: 'revoked', expiresAt: nowIso, updatedAt: nowIso
+          }, { exists: true }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: false, updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
+            action: 'admin_revoke_sub', uid, by: staff.email, at: nowIso
+          }, { exists: false })
+        ] })
       })
-      await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}?updateMask.fieldPaths=isPro&updateMask.fieldPaths=updatedAt`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { isPro: toFsValue(false), updatedAt: toFsValue(nowIso) } })
-      }).catch(() => {})
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_revoke_sub' }, uid: { stringValue: String(uid) }, by: { stringValue: String(staff.email) }, at: { stringValue: nowIso } } }) }).catch(() => {})
+      if (!response.ok) return res.status(409).json({ error: 'تعذر إلغاء الاشتراك. حدّث القائمة وجرّب تاني.' })
       return res.status(200).json({ ok: true, uid, revoked: true })
     }
 

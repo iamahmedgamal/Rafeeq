@@ -59,11 +59,11 @@ test('events: oversized payload and foreign uid rejected', async () => {
   await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'someone-else' }))
   await assertSucceeds(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'anon1' }))
 })
-test('paymentRequests: extra fields rejected, real request accepted', async () => {
+test('paymentRequests: direct submissions rejected for signed-in and anonymous users', async () => {
   const base = { requestId: 'q1', uid: 'g1', email: 'g1@gmail.com', displayName: 'G', username: 'g', plan: 'شهري', days: 30, method: 'InstaPay', amount: '50 EGP', device: 'ua', status: 'pending', delivered: false, createdAt: 'x' }
   await assertFails(setDoc(doc(g1, 'paymentRequests', 'q0'), { ...base, approved: true }))
   await assertFails(setDoc(doc(anon, 'paymentRequests', 'q2'), { ...base, uid: 'anon1', email: '' }))
-  await assertSucceeds(setDoc(doc(g1, 'paymentRequests', 'q1'), base))
+  await assertFails(setDoc(doc(g1, 'paymentRequests', 'q1'), base))
 })
 test('paymentRequests: payment reviewers can read but cannot write decisions directly', async () => {
   const reviewer = googleCtx('reviewer')
@@ -76,6 +76,7 @@ test('paymentRequests: payment reviewers can read but cannot write decisions dir
   await assertSucceeds(getDoc(doc(g1, 'paymentRequests', 'review-test')))
   await assertFails(getDoc(doc(googleCtx('other'), 'paymentRequests', 'review-test')))
   await assertFails(updateDoc(doc(reviewer, 'paymentRequests', 'review-test'), { status: 'activated' }))
+  await assertFails(setDoc(doc(reviewer, 'proAuditLogs', 'direct-write'), { action: 'admin_review_payment' }))
 })
 test('familyInvites: only signed-in (non-anonymous) users can look up a code', async () => {
   await assertFails(getDoc(doc(anon, 'familyInvites', 'ABC12345')))

@@ -307,20 +307,12 @@ service cloud.firestore {
       allow read, update, delete: if isStaff();
     }
     match /proAuditLogs/{lid} {
-      allow read, create: if isStaff();
+      allow read: if can('payments') || can('settings');
+      allow write: if false;
     }
     match /paymentRequests/{rid} {
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending'
-        && request.resource.data.keys().hasOnly(['requestId','uid','email','displayName','username','plan','days','method','amount','device','status','delivered','createdAt'])
-        && request.resource.data.delivered == false
-        && request.resource.data.get('email', '') in ['', myEmail()]
-        && request.resource.data.days is int && request.resource.data.days > 0 && request.resource.data.days <= 366
-        && str(request.resource.data.get('plan', ''), 60)
-        && str(request.resource.data.get('method', ''), 60)
-        && str(request.resource.data.get('displayName', ''), 80)
-        && str(request.resource.data.get('device', ''), 160);
       allow read: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
-      allow update: if false;
+      allow write: if false;
     }
   }
 }
