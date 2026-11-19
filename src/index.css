@@ -489,3 +489,5 @@ html.amoled { --c-night: 0 0 0; --c-night-2: 10 10 10; --c-night-line: 38 38 38;
 html.amoled body { background: #000 !important; }
 html.amoled .rf-appbar { background: rgb(0 0 0 / .92); }
 html.amoled .rf-today { background-color: #0a0a0a; outline: 1px solid #262626; background-image: radial-gradient(circle at 100% 0%, rgb(var(--c-brand) / .35), transparent 55%); }
+
+html, body { touch-action: pan-x pan-y; overscroll-behavior-y: contain; }

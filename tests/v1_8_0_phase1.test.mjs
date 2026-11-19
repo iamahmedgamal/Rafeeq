@@ -86,8 +86,8 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 })
 
 test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
-  assert.equal(APP_VERSION, '2.6.2')
-  assert.equal(APP_BUILD, 262)
+  assert.equal(APP_VERSION, '2.6.3')
+  assert.equal(APP_BUILD, 263)
   assert.equal(AUTOMATION_JOBS.length, 7)
   const watchdog = runDeterministicWatchdog()
   assert.equal(watchdog.status, 'success')

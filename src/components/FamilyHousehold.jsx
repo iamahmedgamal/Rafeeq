@@ -21,7 +21,8 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const [myRole, setMyRole] = useState('husband')
   const [joinCode, setJoinCode] = useState('')
   const [inviteRole, setInviteRole] = useState('wife')
-  const [generatedInvite, setGeneratedInvite] = useState('')
+  const [generatedInvite, setGeneratedInvite] = useState(() => { try { const j = JSON.parse(localStorage.getItem('rfq_family_invite') || 'null'); return (j && j.code && j.expiresAt > Date.now()) ? j.code : '' } catch { return '' } })
+  const [syncErr, setSyncErr] = useState(false)
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
   const [localMsg, setLocalMsg] = useState('')
@@ -50,16 +51,11 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   useEffect(() => {
     if (!familyId) { setFamily(null); setMedLogs([]); return }
     const u1 = onSnapshot(doc(db, 'families', familyId), snap => {
+      setSyncErr(false)
       if (snap.exists()) setFamily({ id: snap.id, ...snap.data() })
-      else {
-        setFamily(null); setFamilyId('')
-        try { localStorage.removeItem('rfq_family_id') } catch {}
-        window.dispatchEvent(new Event('rfq_family_changed'))
-      }
+      else setSyncErr(true)
     }, () => {
-      setFamily(null); setFamilyId('')
-      try { localStorage.removeItem('rfq_family_id') } catch {}
-      window.dispatchEvent(new Event('rfq_family_changed'))
+      setSyncErr(true)
     })
     const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc')), snap => {
       setMedLogs(snap.docs.map(d => ({ id: d.id, ...d.data() })))
@@ -82,30 +78,27 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         return
       }
       const token = await u.getIdToken()
+      const code = genInviteCode()
       const res = await fetch(apiUrl('/api/family'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ action: 'create_family', role: myRole })
+        body: JSON.stringify({ action: 'create_family', role: myRole, inviteRole, code })
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        notifyMsg(data.error || 'تعذر إنشاء الأسرة — تأكد من تسجيل الدخول بجوجل واتصالك بالإنترنت.')
+        notifyMsg(data.error || `تعذر إنشاء الأسرة (${res.status})`)
         return
       }
+      setSyncErr(false)
       setFamilyId(data.familyId)
-      try { localStorage.setItem('rfq_family_id', data.familyId) } catch {}
-      window.dispatchEvent(new Event('rfq_family_changed'))
-      // Auto-generate initial invite code immediately
+      if (data.family) setFamily({ id: data.familyId, ...data.family })
+      const finalCode = data.inviteCode || code
+      setGeneratedInvite(finalCode)
       try {
-        const code = genInviteCode()
-        const invRes = await fetch(apiUrl('/api/family'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify({ action: 'create_invite', familyId: data.familyId, role: inviteRole, code })
-        })
-        const invData = await invRes.json().catch(() => ({}))
-        if (invRes.ok && invData.ok) setGeneratedInvite(invData.code || code)
+        localStorage.setItem('rfq_family_id', data.familyId)
+        localStorage.setItem('rfq_family_invite', JSON.stringify({ code: finalCode, expiresAt: Date.now() + 24 * 3600 * 1000 }))
       } catch {}
+      window.dispatchEvent(new Event('rfq_family_changed'))
       notifyMsg('تم إنشاء الأسرة المشتركة وكود الدعوة بنجاح.')
     } catch {
       notifyMsg('تعذر إنشاء الأسرة — تأكد من اتصالك بالإنترنت.')
@@ -140,7 +133,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         }
         return
       }
-      setGeneratedInvite(data.code || code)
+      const c = data.code || code; setGeneratedInvite(c); try { localStorage.setItem('rfq_family_invite', JSON.stringify({ code: c, expiresAt: Date.now() + 24 * 3600 * 1000 })) } catch {}
       notifyMsg('تم إنشاء كود الدعوة بنجاح.')
     } catch {
       notifyMsg('تعذر إنشاء كود الدعوة — تأكد من اتصالك بالإنترنت.')

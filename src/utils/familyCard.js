@@ -194,10 +194,38 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
     </div>
   `
   document.body.appendChild(wrap)
+  const toBase64 = () => String(dataUrl || '').split(',')[1] || ''
   wrap.querySelector('#rfq-png-close').onclick = () => wrap.remove()
   wrap.onclick = e => { if (e.target === wrap) wrap.remove() }
+  const dlBtn = wrap.querySelector('#rfq-png-dl')
+  dlBtn.onclick = async e => {
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null
+    if (!cap?.isNativePlatform?.()) return
+    e.preventDefault()
+    try {
+      const { Filesystem, Directory } = await import('@capacitor/filesystem')
+      const { Share } = await import('@capacitor/share')
+      const b64 = toBase64()
+      try {
+        await Filesystem.writeFile({ path: `Rafeeq/${filename}`, data: b64, directory: Directory.Documents, recursive: true })
+        dlBtn.textContent = 'تم الحفظ في المستندات ✓'
+        return
+      } catch {
+        const res = await Filesystem.writeFile({ path: filename, data: b64, directory: Directory.Cache })
+        await Share.share({ title, url: res.uri })
+      }
+    } catch {}
+  }
   wrap.querySelector('#rfq-png-share').onclick = async () => {
     try {
+      const cap = typeof window !== 'undefined' ? window.Capacitor : null
+      if (cap?.isNativePlatform?.()) {
+        const { Filesystem, Directory } = await import('@capacitor/filesystem')
+        const { Share } = await import('@capacitor/share')
+        const res = await Filesystem.writeFile({ path: filename, data: toBase64(), directory: Directory.Cache })
+        await Share.share({ title, text: `${title} — ${RAFEEQ_OFFICIAL_URL}`, url: res.uri })
+        return
+      }
       const file = new File([blob], filename, { type: 'image/png' })
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title, text: `${title} — ${RAFEEQ_OFFICIAL_URL}` })

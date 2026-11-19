@@ -78,6 +78,78 @@ function printAllPdf(doc){
   w.document.write(html);w.document.close()
 }
 
+
+function buildPdfFromJpegs(dataUrls = []) {
+  const imgs = []
+  for (const src of dataUrls) {
+    const b64 = String(src || '').split(',')[1]
+    if (!b64) continue
+    const bin = atob(b64)
+    const bytes = new Uint8Array(bin.length)
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+    let w = 595, h = 842
+    for (let i = 0; i < bytes.length - 9; i++) {
+      if (bytes[i] === 0xFF && (bytes[i + 1] === 0xC0 || bytes[i + 1] === 0xC2)) {
+        h = (bytes[i + 5] << 8) | bytes[i + 6]
+        w = (bytes[i + 7] << 8) | bytes[i + 8]
+        break
+      }
+    }
+    imgs.push({ bytes, w, h })
+  }
+  if (!imgs.length) return null
+  const enc = new TextEncoder()
+  const chunks = []
+  const offsets = []
+  let len = 0
+  const pushStr = s => { const u = enc.encode(s); chunks.push(u); len += u.length }
+  const pushBytes = u => { chunks.push(u); len += u.length }
+  pushStr('%PDF-1.4\n')
+  const pageIds = []
+  let objId = 3
+  const imgObjs = imgs.map((im, idx) => {
+    const imgId = objId++, cntId = objId++, pgId = objId++
+    pageIds.push(pgId)
+    return { ...im, imgId, cntId, pgId, name: `Im${idx + 1}` }
+  })
+  const writeObj = (id, bodyFn) => {
+    offsets[id] = len
+    pushStr(`${id} 0 obj\n`)
+    bodyFn()
+    pushStr('\nendobj\n')
+  }
+  writeObj(1, () => pushStr('<< /Type /Catalog /Pages 2 0 R >>'))
+  writeObj(2, () => pushStr(`<< /Type /Pages /Kids [${pageIds.map(p => `${p} 0 R`).join(' ')}] /Count ${pageIds.length} >>`))
+  for (const im of imgObjs) {
+    const pw = 595, ph = 842
+    const scale = Math.min((pw - 40) / im.w, (ph - 40) / im.h)
+    const dw = Math.round(im.w * scale), dh = Math.round(im.h * scale)
+    const dx = Math.round((pw - dw) / 2), dy = Math.round((ph - dh) / 2)
+    writeObj(im.imgId, () => {
+      pushStr(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`)
+      pushBytes(im.bytes)
+      pushStr('\nendstream')
+    })
+    const streamStr = `q ${dw} 0 0 ${dh} ${dx} ${dy} cm /${im.name} Do Q`
+    writeObj(im.cntId, () => pushStr(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream`))
+    writeObj(im.pgId, () => pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /${im.name} ${im.imgId} 0 R >> >> /Contents ${im.cntId} 0 R >>`))
+  }
+  const xrefPos = len
+  pushStr(`xref\n0 ${objId}\n0000000000 65535 f \n`)
+  for (let i = 1; i < objId; i++) pushStr(`${String(offsets[i] || 0).padStart(10, '0')} 00000 n \n`)
+  pushStr(`trailer\n<< /Size ${objId} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`)
+  const out = new Uint8Array(len)
+  let p = 0
+  for (const c of chunks) { out.set(c, p); p += c.length }
+  return out
+}
+
+function uint8ToBase64(u8) {
+  let bin = ''
+  for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i])
+  return btoa(bin)
+}
+
 export default function Vault({remoteCfg={}}){
   const {isPro}=useSubscription()
   const [meta,setMeta]=useState(()=>readJSON(VAULT_META_KEY,null))
@@ -94,6 +166,8 @@ export default function Vault({remoteCfg={}}){
   const [adding,setAdding]=useState(false)
   const [cat,setCat]=useState(CATS[0]),[title,setTitle]=useState(''),[expiry,setExpiry]=useState('')
   const [imgs,setImgs]=useState([])
+  const [cropSrc,setCropSrc]=useState(null)
+  const [cropRect,setCropRect]=useState({t:4,b:4,l:4,r:4,rot:0})
   const [saving,setSaving]=useState(false)
 
   const [view,setView]=useState(null)
@@ -231,9 +305,66 @@ export default function Vault({remoteCfg={}}){
   const addImageFiles=async fileList=>{
     const arr=[...(fileList||[])]
     if(!arr.length)return
+    if(arr.length===1){
+      const dataUrl=await compressImg(arr[0])
+      setCropRect({t:4,b:4,l:4,r:4,rot:0})
+      setCropSrc(dataUrl)
+      return
+    }
     const out=[]
     for(const f of arr)out.push(await compressImg(f))
     setImgs(prev=>[...prev,...out])
+  }
+  const applyCrop=async(keepFull=false)=>{
+    if(!cropSrc)return
+    if(keepFull&&cropRect.rot===0){setImgs(prev=>[...prev,cropSrc]);setCropSrc(null);return}
+    const img=new Image()
+    img.onload=()=>{
+      const rot=cropRect.rot%360
+      const cw=rot===90||rot===270?img.height:img.width
+      const ch=rot===90||rot===270?img.width:img.height
+      const tmp=document.createElement('canvas');tmp.width=cw;tmp.height=ch
+      const tctx=tmp.getContext('2d')
+      tctx.translate(cw/2,ch/2);tctx.rotate((rot*Math.PI)/180);tctx.drawImage(img,-img.width/2,-img.height/2)
+      const t=keepFull?0:(cropRect.t/100)*ch, b=keepFull?0:(cropRect.b/100)*ch
+      const l=keepFull?0:(cropRect.l/100)*cw, r=keepFull?0:(cropRect.r/100)*cw
+      const sw=Math.max(40,cw-l-r), sh=Math.max(40,ch-t-b)
+      const outC=document.createElement('canvas');outC.width=sw;outC.height=sh
+      outC.getContext('2d').drawImage(tmp,l,t,sw,sh,0,0,sw,sh)
+      setImgs(prev=>[...prev,outC.toDataURL('image/jpeg',0.85)])
+      setCropSrc(null)
+    }
+    img.src=cropSrc
+  }
+  const exportPdfDoc=async(doc,mode='share')=>{
+    try{
+      const list=doc.images||[doc.front,doc.back].filter(Boolean)
+      const pdfBytes=buildPdfFromJpegs(list)
+      if(!pdfBytes){setErr('تعذر إنشاء ملف PDF');return}
+      const fname=`rafeeq-${doc.id}.pdf`
+      const cap=typeof window!=='undefined'?window.Capacitor:null
+      if(cap?.isNativePlatform?.()){
+        const {Filesystem,Directory}=await import('@capacitor/filesystem')
+        const {Share}=await import('@capacitor/share')
+        const b64=uint8ToBase64(pdfBytes)
+        if(mode==='download'){
+          try{
+            await Filesystem.writeFile({path:`Rafeeq/${fname}`,data:b64,directory:Directory.Documents,recursive:true})
+            setErr('تم حفظ ملف PDF في مجلد المستندات ✓')
+            return
+          }catch{}
+        }
+        const res=await Filesystem.writeFile({path:fname,data:b64,directory:Directory.Cache})
+        await Share.share({title:doc.title||'مستند رفيق',url:res.uri})
+        return
+      }
+      const blob=new Blob([pdfBytes],{type:'application/pdf'})
+      if(mode==='share'&&navigator.canShare){
+        const file=new File([blob],fname,{type:'application/pdf'})
+        if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:doc.title});return}
+      }
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;a.click()
+    }catch{setErr('تعذر تصدير PDF')}
   }
 
   const saveDoc=async()=>{
@@ -344,8 +475,9 @@ export default function Vault({remoteCfg={}}){
         <div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line"/>)}</div>
         <div className="flex flex-wrap gap-2 text-xs">
           <button onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>
-          <button onClick={()=>shareDoc(d)} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><Share2 size={13}/>مشاركة / واتساب</button>
-          <button onClick={()=>printAllPdf(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Printer size={13}/>طباعة / PDF</button>
+          <button onClick={()=>shareDoc(d)} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><Share2 size={13}/>مشاركة صورة</button>
+          <button onClick={()=>exportPdfDoc(d,'share')} className="inline-flex items-center gap-1 rounded-xl bg-nile px-3 py-1.5 font-bold text-white"><Share2 size={13}/>مشاركة PDF</button>
+          <button onClick={()=>exportPdfDoc(d,'download')} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Printer size={13}/>تحميل PDF</button>
         </div>
       </div>
     })}
@@ -356,6 +488,26 @@ export default function Vault({remoteCfg={}}){
       <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between"><h3 className="font-bold">{view.title}</h3><button onClick={()=>setView(null)}><X size={20}/></button></div>
         {(view.images||[view.front,view.back].filter(Boolean)).map((src,i)=><img key={i} src={src} alt="" className="w-full rounded-xl"/>)}
+      </div>
+    </div>}
+    {cropSrc&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+      <div className="w-full max-w-md rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3">
+        <div className="flex items-center justify-between"><h3 className="font-bold text-sm">قص وتدوير المستند</h3><button type="button" onClick={()=>setCropSrc(null)}><X size={18}/></button></div>
+        <div className="relative mx-auto max-h-64 overflow-hidden rounded-2xl bg-slate-900 flex items-center justify-center">
+          <img src={cropSrc} alt="" className="max-h-64 object-contain" style={{transform:`rotate(${cropRect.rot}deg)`}}/>
+          <div className="pointer-events-none absolute border-2 border-brass bg-brass/10" style={{top:`${cropRect.t}%`,bottom:`${cropRect.b}%`,left:`${cropRect.l}%`,right:`${cropRect.r}%`}}/>
+        </div>
+        <div className="grid grid-cols-2 gap-2 text-[11px]">
+          <label>أعلى ({cropRect.t}%)<input type="range" min="0" max="40" value={cropRect.t} onChange={e=>setCropRect(p=>({...p,t:Number(e.target.value)}))} className="w-full"/></label>
+          <label>أسفل ({cropRect.b}%)<input type="range" min="0" max="40" value={cropRect.b} onChange={e=>setCropRect(p=>({...p,b:Number(e.target.value)}))} className="w-full"/></label>
+          <label>يسار ({cropRect.l}%)<input type="range" min="0" max="40" value={cropRect.l} onChange={e=>setCropRect(p=>({...p,l:Number(e.target.value)}))} className="w-full"/></label>
+          <label>يمين ({cropRect.r}%)<input type="range" min="0" max="40" value={cropRect.r} onChange={e=>setCropRect(p=>({...p,r:Number(e.target.value)}))} className="w-full"/></label>
+        </div>
+        <div className="flex flex-wrap gap-2 text-xs">
+          <button type="button" onClick={()=>setCropRect(p=>({...p,rot:(p.rot+90)%360}))} className="rounded-xl bg-slate-100 px-3 py-2 font-bold dark:bg-night">تدوير 90°</button>
+          <button type="button" onClick={()=>applyCrop(true)} className="rounded-xl bg-slate-100 px-3 py-2 font-bold dark:bg-night">بدون قص</button>
+          <button type="button" onClick={()=>applyCrop(false)} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">اعتماد القص ✓</button>
+        </div>
       </div>
     </div>}
   </div>

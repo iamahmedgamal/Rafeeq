@@ -87,6 +87,7 @@ export default async function handler(req, res) {
 
     if (action === 'create_family') {
       const role = ROLE_LABELS[req.body?.role] ? req.body.role : 'parent'
+      const inviteRole = ROLE_LABELS[req.body?.inviteRole] ? req.body.inviteRole : (role === 'husband' ? 'wife' : 'husband')
       const fid = `fam_${now}_${user.uid.slice(0, 6)}`
       const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, [user.uid], now)
       const famData = {
@@ -98,18 +99,34 @@ export default async function handler(req, res) {
         createdAt: nowIso,
         updatedAt: nowIso
       }
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+      let code = cleanInviteCode(req.body?.code || '')
+      if (code.length < 6) {
+        code = ''
+        for (let i = 0; i < 8; i++) code += chars[Math.floor(Math.random() * chars.length)]
+      }
+      const expiresAt = new Date(now + 24 * 3600 * 1000).toISOString()
       const wr = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({
-          writes: [{
-            currentDocument: { exists: false },
-            update: { name: `projects/${sa.project_id}/databases/(default)/documents/families/${fid}`, fields: toFsDoc(famData) }
-          }]
+          writes: [
+            {
+              currentDocument: { exists: false },
+              update: { name: `projects/${sa.project_id}/databases/(default)/documents/families/${fid}`, fields: toFsDoc(famData) }
+            },
+            {
+              currentDocument: { exists: false },
+              update: { name: `projects/${sa.project_id}/databases/(default)/documents/familyInvites/${code}`, fields: toFsDoc({ familyId: fid, role: inviteRole, createdBy: user.uid, expiresAt, used: false, revoked: false, createdAt: nowIso }) }
+            }
+          ]
         })
       })
-      if (!wr.ok) return res.status(500).json({ error: 'تعذر إنشاء الأسرة' })
-      return res.status(200).json({ ok: true, familyId: fid, proExpiresAt })
+      if (!wr.ok) {
+        const errTxt = await wr.text().catch(() => '')
+        return res.status(500).json({ error: `تعذر إنشاء الأسرة (${wr.status}) ${errTxt.slice(0, 120)}` })
+      }
+      return res.status(200).json({ ok: true, familyId: fid, inviteCode: code, inviteExpiresAt: expiresAt, proExpiresAt, family: famData })
     }
 
     if (action === 'create_invite') {

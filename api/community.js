@@ -341,12 +341,17 @@ export default async function handler(req, res) {
       const myRefCode = curProf.referralCode || referralCodeForUid(user.uid)
           const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
       const updated = { ...curProf, ...changes }
+      const profName = `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`
+      const profWrite = profRaw ? partialUpdateWrite(profName, changes) : { currentDocument: { exists: false }, update: { name: profName, fields: toFsDoc({ ...curProf, ...changes }) } }
+      const wr = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [profWrite] }) })
+      if (!wr.ok) {
+        const errTxt = await wr.text().catch(() => '')
+        return res.status(500).json({ error: `تعذر حفظ البروفايل (${wr.status}): ${errTxt.slice(0, 120)}` })
+      }
       writes.push({ update: { name: `projects/${sa.project_id}/databases/(default)/documents/referralCodes/${myRefCode}`, fields: toFsDoc({ uid: user.uid, code: myRefCode, createdAt: curProf.createdAt || nowIso }) } })
-          const profName = `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`
-          writes.push(profRaw ? partialUpdateWrite(profName, changes) : { currentDocument: { exists: false }, update: { name: profName, fields: toFsDoc({ ...curProf, ...changes }) } })
-
-      const wr = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
-      if (!wr.ok) return res.status(409).json({ error: 'تعذر حفظ البروفايل، حاول مرة أخرى' })
+      if (writes.length) {
+        await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) }).catch(() => {})
+      }
 
       await cascadeAuthorUpdates(base, sa, fsHeaders, user.uid, {
         authorName: displayName,
