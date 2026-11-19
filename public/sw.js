@@ -5,10 +5,19 @@ const LEGACY_APP_CACHES = ['rafeeq-v2_270-app', 'rafeeq-v2_220-app', 'rafeeq-v2_
 const MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'
 
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(APP_CACHE).then(c => c.addAll(['/', '/icon.svg', '/manifest.json']))
-  )
-  self.skipWaiting()
+  e.waitUntil((async () => {
+    const cache = await caches.open(APP_CACHE)
+    const page = await fetch('/', { cache: 'reload' })
+    if (!page.ok) throw new Error('Rafeeq app shell is unavailable')
+    const html = await page.clone().text()
+    const assets = [...new Set(Array.from(
+      html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g),
+      match => match[1]
+    ))]
+    await cache.addAll([...assets, '/icon.svg', '/manifest.json'])
+    await cache.put('/', page)
+    await self.skipWaiting()
+  })())
 })
 
 self.addEventListener('activate', e => {
