@@ -38,7 +38,7 @@ import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs} from './utils/inboxFilter'
 import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
-import BillCalculator from './components/BillCalculator'
+const BillCalculator=lazy(()=>import('./components/BillCalculator'))
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic,HAPTIC_LEVELS,getHapticLevel,setHapticLevel} from './utils/haptics'
 import {playNotificationChime,playReplySound} from './utils/soundFx'
