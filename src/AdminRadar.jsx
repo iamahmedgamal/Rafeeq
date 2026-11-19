@@ -1,6 +1,6 @@
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
-import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
@@ -84,6 +84,7 @@ export default function AdminRadar() {
       const tok = await auth.currentUser.getIdToken()
       const r = await fetch(apiUrl(`/api/radar?mode=${section}`), { headers: { Authorization: 'Bearer ' + tok } })
       const j = await r.json()
+      if (!r.ok) throw new Error(j.error || 'تعذر قراءة المصدر')
       const items = j.items || []
       setRss({ loading: false, items, checkedAt: j.checkedAt || '' })
       const added = await stageItemsToQueue(items, section)
@@ -112,6 +113,7 @@ export default function AdminRadar() {
         body: JSON.stringify({ targetMode: section, url: extractUrl.trim(), rawText: extractRaw.trim() })
       })
       const j = await r.json()
+      if (!r.ok) throw new Error(j.error || 'تعذر قراءة المصدر')
       const items = j.items || []
       const added = await stageItemsToQueue(items, section)
       setExtractUrl('')
@@ -128,85 +130,97 @@ export default function AdminRadar() {
   const approveQueueItem = async (item) => {
     try {
       const reviewer = auth.currentUser?.email || 'admin'
-      if (item.mode === 'schools') {
-        await addDoc(collection(db, 'schools'), {
-          name: item.title,
-          area: item.area || 'القاهرة الكبرى',
-          type: item.type || 'لغات / حكومي',
-          sourceUrl: item.sourceUrl || '',
+      const ref = doc(db, 'radarQueue', item.id)
+      await runTransaction(db, async transaction => {
+        const current = await transaction.get(ref)
+        if (!current.exists() || current.data().status !== 'pending') throw new Error('العنصر اتراجع بالفعل')
+        const item = current.data()
+        const publish = (name, data) => {
+          const target = doc(collection(db, name))
+          transaction.set(target, { ...data, id: target.id })
+        }
+        if (item.mode === 'schools') {
+          publish('schoolsCatalog', {
+            name: item.title,
+            area: item.area || '',
+            gov: item.gov || '',
+            type: item.type || '',
+            sourceUrl: item.sourceUrl || '',
+            reviewedBy: reviewer,
+            verifiedAt: new Date().toISOString().slice(0, 10),
+            createdAt: serverTimestamp()
+          })
+        } else if (item.mode === 'transit') {
+          publish('transitData', {
+            type: 'bus',
+            no: item.no || 'خط جديد',
+            typeLabel: item.description || 'مواصلات عامة',
+            route: item.route || item.summary || item.title,
+            fare: item.fare || 'حسب التعريفة',
+            sourceUrl: item.sourceUrl || '',
+            reviewedBy: reviewer,
+            verifiedAt: new Date().toISOString().slice(0, 10),
+            createdAt: serverTimestamp()
+          })
+        } else if (item.mode === 'trains') {
+          publish('transitData', {
+            type: 'train',
+            no: item.no || item.title,
+            line: item.route || 'القاهرة ← المحافظات',
+            dep: item.dep || 'راجع الجدول',
+            arr: item.arr || 'راجع الجدول',
+            price: item.fare || 'حسب الدرجة',
+            stops: Array.isArray(item.stops) && item.stops.length ? item.stops : [item.summary || item.title],
+            sourceUrl: item.sourceUrl || 'https://obs.enr.gov.eg',
+            reviewedBy: reviewer,
+            createdAt: serverTimestamp()
+          })
+        } else if (item.mode === 'family') {
+          publish('familyTips', {
+            title: item.title,
+            description: item.summary || item.description || item.title,
+            ageGroup: item.ageGroup || 'الكل',
+            sourceUrl: item.sourceUrl || '',
+            reviewedBy: reviewer,
+            createdAt: serverTimestamp()
+          })
+          publish('familyGuides', {
+            type: 'qa',
+            age: item.ageGroup || 'الكل',
+            q: item.title,
+            a: item.summary || item.description || item.title,
+            source: item.sourceName || 'دليل الأسرة',
+            createdAt: serverTimestamp()
+          })
+        } else if (item.mode === 'tips') {
+          publish('messages', {
+            title: item.title,
+            body: item.summary || item.description || item.title,
+            kind: 'inbox',
+            to: 'all',
+            from: reviewer,
+            ts: serverTimestamp()
+          })
+        } else {
+          publish('services', {
+            name: item.title,
+            online: 'راجع الرابط الرسمي',
+            docs: [],
+            note: item.summary || item.description || '',
+            steps: ['مراجعة التفاصيل من المصدر الرسمي'],
+            fees: [{ label: 'الرسوم', price: item.fare || 'تحدد حسب المصلحة' }],
+            link: item.sourceUrl || 'https://digital.gov.eg',
+            source: item.sourceName || 'رادار رفيق',
+            reviewedBy: reviewer,
+            verifiedAt: new Date().toISOString().slice(0, 10)
+          })
+        }
+        transaction.update(ref, {
+          status: 'published',
+          workflowStage: 'published',
           reviewedBy: reviewer,
-          verifiedAt: new Date().toISOString().slice(0, 10),
-          createdAt: serverTimestamp()
+          publishedAt: serverTimestamp()
         })
-      } else if (item.mode === 'transit') {
-        await addDoc(collection(db, 'transitData'), {
-          type: 'bus',
-          no: item.no || 'خط جديد',
-          typeLabel: item.description || 'مواصلات عامة',
-          route: item.route || item.summary || item.title,
-          fare: item.fare || 'حسب التعريفة',
-          sourceUrl: item.sourceUrl || '',
-          reviewedBy: reviewer,
-          verifiedAt: new Date().toISOString().slice(0, 10),
-          createdAt: serverTimestamp()
-        })
-      } else if (item.mode === 'trains') {
-        await addDoc(collection(db, 'transitData'), {
-          type: 'train',
-          no: item.no || item.title,
-          line: item.route || 'القاهرة ← المحافظات',
-          dep: item.dep || 'راجع الجدول',
-          arr: item.arr || 'راجع الجدول',
-          price: item.fare || 'حسب الدرجة',
-          stops: Array.isArray(item.stops) && item.stops.length ? item.stops : [item.summary || item.title],
-          sourceUrl: item.sourceUrl || 'https://obs.enr.gov.eg',
-          reviewedBy: reviewer,
-          createdAt: serverTimestamp()
-        })
-      } else if (item.mode === 'family') {
-        await addDoc(collection(db, 'familyTips'), {
-          title: item.title,
-          description: item.summary || item.description || item.title,
-          ageGroup: item.ageGroup || 'الكل',
-          sourceUrl: item.sourceUrl || '',
-          reviewedBy: reviewer,
-          createdAt: serverTimestamp()
-        })
-        await addDoc(collection(db, 'familyGuides'), {
-          type: 'qa',
-          age: item.ageGroup || 'الكل',
-          q: item.title,
-          a: item.summary || item.description || item.title,
-          source: item.sourceName || 'دليل الأسرة',
-          createdAt: serverTimestamp()
-        })
-      } else if (item.mode === 'tips') {
-        await addDoc(collection(db, 'messages'), {
-          title: item.title,
-          body: item.summary || item.description || item.title,
-          kind: 'inbox',
-          to: 'all',
-          from: reviewer,
-          ts: serverTimestamp()
-        })
-      } else {
-        await addDoc(collection(db, 'services'), {
-          name: item.title,
-          online: 'راجع الرابط الرسمي',
-          docs: [item.summary || item.description || 'البطاقة الشخصية'],
-          steps: ['مراجعة التفاصيل من المصدر الرسمي'],
-          fees: [{ label: 'الرسوم', price: item.fare || 'تحدد حسب المصلحة' }],
-          link: item.sourceUrl || 'https://digital.gov.eg',
-          source: item.sourceName || 'رادار رفيق',
-          reviewedBy: reviewer,
-          verifiedAt: new Date().toISOString().slice(0, 10)
-        })
-      }
-      await updateDoc(doc(db, 'radarQueue', item.id), {
-        status: 'published',
-        workflowStage: 'published',
-        reviewedBy: reviewer,
-        publishedAt: serverTimestamp()
       })
       await audit('radar_queue_publish', `${item.mode}: ${item.title} (by ${reviewer})`)
       setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة مع توثيق هوية المراجع!')
@@ -239,60 +253,62 @@ export default function AdminRadar() {
   }
 
   const decide = async (item, status) => {
-    const by = auth.currentUser?.email || ''
-    const history = [...(item.approvalHistory || []), { status, by, at: new Date().toISOString() }]
-    await updateDoc(doc(db, 'radarChanges', item.id), {
-      reviewStatus: status,
-      workflowStage: status,
-      reviewerEmail: by,
-      lastVerified: new Date().toISOString().slice(0, 10),
-      approvalHistory: history
-    })
-    if ((status === 'approved' || status === 'published') && item.serviceId) {
-      const svc = BUILTIN.find(x => x.id === item.serviceId)
-      if (svc) {
-        await addDoc(collection(db, 'serviceVersions'), {
-          serviceId: svc.id,
-          serviceName: svc.name,
-          radarChangeId: item.id,
-          previousInfo: item.previousInfo || '',
-          newInfo: item.newInfo || '',
-          snapshot: svc,
-          archivedAt: serverTimestamp(),
-          by
+    try {
+      const by = auth.currentUser?.email || ''
+      const changeRef = doc(db, 'radarChanges', item.id)
+      await runTransaction(db, async transaction => {
+        const change = await transaction.get(changeRef)
+        if (!change.exists()) throw new Error('التغيير مش موجود')
+        const record = change.data()
+        if (['approved', 'published', 'rejected', 'rolled_back'].includes(record.reviewStatus)) throw new Error('التغيير اتراجع بالفعل')
+        const verifiedAt = new Date().toISOString().slice(0, 10)
+        if (status === 'approved' && record.serviceId) {
+          const serviceRef = doc(db, 'services', record.serviceId)
+          const service = await transaction.get(serviceRef)
+          const live = service.exists() ? service.data() : BUILTIN.find(entry => entry.id === record.serviceId)
+          if (!live) throw new Error('الخدمة مش موجودة')
+          transaction.set(doc(collection(db, 'serviceVersions')), {
+            serviceId: record.serviceId, serviceName: live.name, radarChangeId: item.id,
+            previousInfo: record.previousInfo || '', newInfo: record.newInfo || '',
+            snapshot: live, archivedAt: serverTimestamp(), by
+          })
+          transaction.set(serviceRef, {
+            ...live, verifiedAt, source: record.sourceAuthority || live.source || '',
+            link: record.officialSourceUrl || live.link || '',
+            lastChangeNote: record.userExplanation || record.newInfo || '',
+            reviewedBy: by, radarChangeId: item.id
+          })
+        }
+        transaction.update(changeRef, {
+          reviewStatus: status, workflowStage: status, reviewerEmail: by, lastVerified: verifiedAt,
+          approvalHistory: [...(record.approvalHistory || []), { status, by, at: new Date().toISOString() }]
         })
-        await setDoc(doc(db, 'services', svc.id), {
-          ...svc,
-          verifiedAt: new Date().toISOString().slice(0, 10),
-          source: item.sourceAuthority || svc.source,
-          link: item.officialSourceUrl || svc.link,
-          lastChangeNote: item.userExplanation || item.newInfo,
-          reviewedBy: by
-        }, { merge: true })
-      }
+      })
+      await audit('radar_decide', `${item.id} → ${status}`)
+      setMsg(`تم تحديث حالة السجل إلى (${RADAR_REVIEW_STATUSES[status]?.label || status}).`)
+      loadAll()
+    } catch (e) {
+      setMsg('تعذر اعتماد التغيير: ' + e.message)
     }
-    await audit('radar_decide', `${item.id} -> ${status} (by ${by})`)
-    setMsg(`تم تحديث حالة السجل إلى (${RADAR_REVIEW_STATUSES[status]?.label || status}).`)
-    loadAll()
   }
 
   const rollbackSnapshot = async snap => {
-    if (!snap?.serviceId || !snap?.snapshot) return
+    if (!snap?.serviceId || !snap?.snapshot || !snap.radarChangeId) return
     try {
       const by = auth.currentUser?.email || ''
-      await setDoc(doc(db, 'services', snap.serviceId), {
-        ...snap.snapshot,
-        rolledBackAt: new Date().toISOString().slice(0, 10),
-        rolledBackBy: by
-      }, { merge: true })
-      if (snap.radarChangeId) {
-        await updateDoc(doc(db, 'radarChanges', snap.radarChangeId), {
-          reviewStatus: 'rolled_back',
-          workflowStage: 'rolled_back'
-        }).catch(() => {})
-      }
+      const serviceRef = doc(db, 'services', snap.serviceId)
+      await runTransaction(db, async transaction => {
+        const service = await transaction.get(serviceRef)
+        if (service.data()?.radarChangeId !== snap.radarChangeId) throw new Error('فيه نسخة أحدث أو النسخة دي اتراجعت بالفعل')
+        transaction.set(serviceRef, {
+          ...snap.snapshot, rolledBackAt: new Date().toISOString().slice(0, 10), rolledBackBy: by
+        })
+        transaction.update(doc(db, 'radarChanges', snap.radarChangeId), {
+          reviewStatus: 'rolled_back', workflowStage: 'rolled_back'
+        })
+      })
       await audit('radar_rollback', `${snap.serviceId} restored by ${by}`)
-      setMsg(`تم التراجع واستعادة النسخة السابقة من «${snap.serviceName || snap.serviceId}» بنجاح!`)
+      setMsg(`تم استرجاع النسخة السابقة من «${snap.serviceName || snap.serviceId}».`)
       loadAll()
     } catch (e) {
       setMsg('فشل استعادة النسخة السابقة: ' + e.message)

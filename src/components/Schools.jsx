@@ -1,6 +1,6 @@
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useEffect, useMemo, useState } from 'react'
-import { doc, getDoc } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
@@ -97,6 +97,18 @@ export default function Schools({ onOpenService }) {
     }
   })
 
+  const [managedSchools, setManagedSchools] = useState([])
+  useEffect(() => {
+    if (sub !== 'dir') return
+    let active = true
+    getDocs(query(collection(db, 'schoolsCatalog'), orderBy('name'), limit(400)))
+      .then(snapshot => {
+        if (active) setManagedSchools(snapshot.docs.map(item => ({ ...item.data(), id: item.id })))
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [sub])
+
   useEffect(() => {
     getDoc(doc(db, 'schoolsCatalog', 'egyptschools_info'))
       .then(snap => {
@@ -118,8 +130,11 @@ export default function Schools({ onOpenService }) {
     for (const s of (syncedSchools.items || [])) {
       if (s?.name && !map.has(s.name)) map.set(s.name, s)
     }
+    for (const school of managedSchools) {
+      if (school.name) map.set(school.name, { ...map.get(school.name), ...school })
+    }
     return [...map.values()]
-  }, [syncedSchools])
+  }, [syncedSchools, managedSchools])
 
   const types = useMemo(() => {
     const set = new Set(['مدارس النيل', 'المدارس اليابانية', 'مدارس المتفوقين STEM', 'مدارس التكنولوجيا التطبيقية'])
