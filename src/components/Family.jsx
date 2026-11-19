@@ -10,6 +10,7 @@ import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
 import { generateFamilyHealthCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useSubscription} from '../utils/pro'
+import { haptic } from '../utils/haptics'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
@@ -181,6 +182,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
     e.preventDefault();if(!medName.trim()||!medDose.trim())return
     const hrs=Math.max(1,Number(medHrs)||8),days=medOngoing?365:Math.max(1,Number(medDays)||5)
     const total=Math.max(1,Math.round((days*24)/hrs))
+    haptic(10)
     setMeds([{
       id:'med_'+Date.now(),
       memberId:active.id,
@@ -203,6 +205,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
     e.preventDefault();if(!tempVal)return
     const remHrs=Number(tempRemHrs)||0
     const remindAt=remHrs>0?new Date(Date.now()+remHrs*3600000).toISOString():''
+    haptic(10)
     setFevers([{
       id:'fv_'+Date.now(),
       memberId:active.id,
@@ -455,12 +458,12 @@ export default function Family({onOpenCommunity,lang='ar'}){
             {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=m.ongoing?(Math.floor((m.taken||0)/perDay)+1):Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
               <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · {m.ongoing?`اليوم ${curDay}`:`يوم ${curDay} من ${m.days}`}</span>
               <div className="flex items-center gap-1.5">
-                {Array.from({length:perDay}).map((_,di)=>{const done=di<dayTaken||(!m.ongoing&&m.taken>=m.total);return <button type="button" key={di} onClick={()=>{if(!done&&!m.stopped)setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))}} className={'grid h-6 w-6 place-items-center rounded-lg border text-[11px] font-bold '+(done?'border-brand bg-brand text-white':'border-slate-300 bg-white dark:border-night-line dark:bg-night-2')}>{done?'✓':''}</button>})}
+                {Array.from({length:perDay}).map((_,di)=>{const done=di<dayTaken||(!m.ongoing&&m.taken>=m.total);return <button type="button" key={di} onClick={()=>{if(!done&&!m.stopped){haptic(10);setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))}}} className={'grid h-6 w-6 place-items-center rounded-lg border text-[11px] font-bold '+(done?'border-brand bg-brand text-white':'border-slate-300 bg-white dark:border-night-line dark:bg-night-2')}>{done?'✓':''}</button>})}
               </div>
             </div>})()}
             <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full rounded-full bg-brand" style={{width:pct+'%'}}/></div>
             <div className="flex gap-2 pt-1">
-              {!m.stopped&&<button onClick={()=>setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))} className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-brand py-2 font-bold text-white"><Check size={14}/>تسجيل جرعة</button>}
+              {!m.stopped&&<button onClick={()=>{haptic(10);setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))}} className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-brand py-2 font-bold text-white"><Check size={14}/>تسجيل جرعة</button>}
               {m.ongoing&&<button type="button" onClick={()=>setMeds(meds.map(x=>x.id===m.id?{...x,stopped:!x.stopped}:x))} className="rounded-xl bg-slate-100 px-3 py-2 font-bold text-slate-700 dark:bg-night">{m.stopped?'إعادة تفعيل':'إيقاف المكمل'}</button>}
             </div>
           </div>

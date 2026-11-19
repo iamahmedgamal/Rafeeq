@@ -87,14 +87,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     window.addEventListener('rfq-worship-intent', applyIntent)
     return () => window.removeEventListener('rfq-worship-intent', applyIntent)
   }, [])
-  const [lastPage, setLastPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
+  const [lastPage, setLastPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
   const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
-  const [bookmarks, setBookmarks] = useState(() => ls.get('rafeeq_mushaf_bookmarks') || [])
+  const [bookmarks, setBookmarks] = useState(() => { const b = ls.get('rafeeq_mushaf_bookmarks'); return Array.isArray(b) ? b : [] })
   const [readingOpen, setReadingOpen] = useState(false)
   const [readerControls, setReaderControls] = useState(true)
   const [readerMode, setReaderMode] = useState(() => ls.get('rafeeq_mushaf_mode') || (ls.get('rafeeq_mushaf_night') === '1' ? 'night' : 'day'))
   const readerNight = readerMode === 'night'
-  const [page, setPage] = useState(() => ls.get('rafeeq_last_mushaf_page') || 1)
+  const [page, setPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
   const [pageMeta, setPageMeta] = useState(null)
   const [topSurah, setTopSurah] = useState(0)
   const [blobUrl, setBlobUrl] = useState(null)
@@ -131,7 +131,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const [city, setCity] = useState(() => ls.get('rafeeq_prayer_city') || 'Cairo')
   const [prayers, setPrayers] = useState(() => ls.get('rafeeq_prayer_times') || null)
   const [loadingPrayers, setLoadingPrayers] = useState(false)
-  const [prayerLog, setPrayerLog] = useState(() => ls.get('rfq_prayer_log') || {})
+  const [prayerLog, setPrayerLog] = useState(() => { const p = ls.get('rfq_prayer_log'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {} })
 
   const touchXRef = useRef(null)
 
@@ -343,13 +343,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
     const mn = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.MediaNotif : null
     if (!mn?.addListener) return
     let h = null
-    mn.addListener('mediaAction', ev => {
-      if (ev?.action === 'stop') {
-        try { radioRef.current?.pause(); setRadioOn(false) } catch {}
-        try { quranAudioRef.current?.pause(); setPlayingAudio(false) } catch {}
-        syncMediaPlaybackNotif(false)
-      }
-    }).then(l => { h = l }).catch(() => {})
+    try {
+      Promise.resolve(mn.addListener('mediaAction', ev => {
+        if (ev?.action === 'stop') {
+          try { radioRef.current?.pause(); setRadioOn(false) } catch {}
+          try { quranAudioRef.current?.pause(); setPlayingAudio(false) } catch {}
+          syncMediaPlaybackNotif(false)
+        }
+      })).then(l => { h = l }).catch(() => {})
+    } catch {}
     return () => { try { h?.remove?.() } catch {} }
   }, [])
 
@@ -504,13 +506,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   const cal = getMonthPrayerCalendar(prayerLog, now.getFullYear(), now.getMonth())
   const todayKey = formatDateKey(now)
   const todayPrayers = prayerLog[todayKey] || {}
-  const togglePrayerDone = k => setPrayerLog(prev => {
+  const togglePrayerDone = k => { haptic(10); setPrayerLog(prev => {
     const day = { ...(prev[todayKey] || {}) }
     day[k] = !day[k]
     const next = { ...prev, [todayKey]: day }
     ls.set('rfq_prayer_log', next)
     return next
-  })
+  }) }
   const fasting = getFastingReminder(prayers?.hijri, now)
   const nextPrayer = getNextPrayer(prayers?.timings, now)
   const prayerProg = getPrayerIntervalProgress(prayers?.timings, now)
@@ -541,6 +543,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
   }
 
   const cycleReaderMode = () => {
+    haptic(6)
     const order = ['day', 'sepia', 'night']
     const next = order[(order.indexOf(readerMode) + 1) % order.length]
     setReaderMode(next)

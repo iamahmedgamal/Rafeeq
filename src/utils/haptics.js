@@ -3,13 +3,44 @@
 let hapticsImport=null
 const getHapticsModule=()=>(hapticsImport||=import('@capacitor/haptics'))
 
-export function haptic(ms=10){
+const HAPTIC_KEY='rfq_haptic_level'
+const VALID_LEVELS=new Set(['off','light','medium','heavy'])
+
+export const HAPTIC_LEVELS=[
+  {id:'off',label:'إيقاف'},
+  {id:'light',label:'خفيف'},
+  {id:'medium',label:'متوسط'},
+  {id:'heavy',label:'قوي'}
+]
+
+export function getHapticLevel(){
   try{
-    if(typeof window!=='undefined'&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+    if(typeof localStorage==='undefined')return 'light'
+    const v=localStorage.getItem(HAPTIC_KEY)
+    return VALID_LEVELS.has(v)?v:'light'
+  }catch{return 'light'}
+}
+
+export function setHapticLevel(level,preview=false){
+  const next=VALID_LEVELS.has(level)?level:'light'
+  try{if(typeof localStorage!=='undefined')localStorage.setItem(HAPTIC_KEY,next)}catch{}
+  if(preview&&next!=='off')haptic(12,true)
+  return next
+}
+
+export function haptic(ms=10,force=false){
+  try{
+    if(!force&&typeof window!=='undefined'&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+    const level=getHapticLevel()
+    if(level==='off')return
     if(typeof window!=='undefined'&&window.Capacitor?.isNativePlatform?.()){
-      getHapticsModule().then(m=>m.Haptics.impact({style:'LIGHT'}).catch(()=>{})).catch(()=>{})
+      const style=level==='heavy'?'HEAVY':level==='medium'?'MEDIUM':'LIGHT'
+      getHapticsModule().then(m=>m.Haptics.impact({style}).catch(()=>{})).catch(()=>{})
       return
     }
-    if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function')navigator.vibrate(ms)
+    if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'){
+      const mult=level==='heavy'?2.6:level==='medium'?1.5:0.7
+      navigator.vibrate(Math.max(4,Math.round((Number(ms)||10)*mult)))
+    }
   }catch{}
 }

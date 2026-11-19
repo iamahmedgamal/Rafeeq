@@ -57,17 +57,19 @@ export function syncRemoteAudioConfig(cfg){
 }
 
 // Android plays a channel's sound, so each selectable sound gets its own channel.
-export function adhanChannelFor(muezzinId,style='voice',prayerKey='Fajr'){
-  if(style==='silent')return {id:'rafeeq_adhan_silent_v3',sound:undefined}
+const withVibSuffix=(id,vib=true)=>vib?id:`${id}_novib`
+
+export function adhanChannelFor(muezzinId,style='voice',prayerKey='Fajr',vib=true){
+  if(style==='silent')return {id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
   const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
-  return {id:pv.channelId,sound:pv.raw}
+  return {id:withVibSuffix(pv.channelId,vib),sound:pv.raw}
 }
 
 /** Channel for general/family app notifications; respects default system tone. */
-export function appToneChannelFor(toneId='tone1'){
+export function appToneChannelFor(toneId='tone1',vib=true){
   const t=APP_TONES.find(x=>x.id===toneId)||APP_TONES.find(x=>x.id==='default')||APP_TONES[0]
-  if(!t||t.id==='default'||!t.raw)return {id:'rafeeq_family_default_v2',sound:undefined}
-  return {id:t.channelId,sound:t.raw}
+  if(!t||t.id==='default'||!t.raw)return {id:withVibSuffix('rafeeq_family_default_v2',vib),sound:undefined}
+  return {id:withVibSuffix(t.channelId,vib),sound:t.raw}
 }
 
 export const ADHAN_STYLES=[
@@ -100,6 +102,7 @@ export const DEFAULT_NOTIF_PREFS={
   adhanStyle:'voice',
   muezzin:'cairo_abdulbasit',
   appTone:'tone1',
+  vibration:true,
   fasting:true,
   family:true,
   general:true,
@@ -125,6 +128,7 @@ export function getNotifPrefs(){
       adhanStyle:style,
       muezzin:p.muezzin||'cairo_abdulbasit',
       appTone:tone,
+      vibration:p.vibration!==undefined?!!p.vibration:true,
       fasting:p.fasting!==undefined?!!p.fasting:true,
       family:p.family!==undefined?!!p.family:true,
       general:p.general!==undefined?!!p.general:true,
@@ -266,15 +270,18 @@ async function ensureAdhanChannel(ln){
     for(const oldId of LEGACY_NOTIFICATION_CHANNELS){
       try{await ln.deleteChannel?.({id:oldId})}catch{}
     }
-    await ln.createChannel({id:'rafeeq_adhan_silent_v3',name:'تنبيهات الصلاة الصامتة',description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:true}).catch(()=>{})
-    for(const [,pv] of Object.entries(PRAYER_VOICES)){
-      await ln.createChannel({id:pv.channelId,name:`تنبيه صلاة ${pv.label}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:String(pv.raw||'').replace(/\.mp3$/i,''),vibration:true}).catch(()=>{})
-    }
-    for(const t of APP_TONES){
-      if(!t.raw){
-        await ln.createChannel({id:t.channelId,name:'إشعارات رفيق (افتراضي)',description:'يستخدم نغمة النظام الافتراضية',importance:4,visibility:1,vibration:true}).catch(()=>{})
-      }else{
-        await ln.createChannel({id:t.channelId,name:`نغمة رفيق — ${t.label}`,description:'نغمة إشعارات التطبيق والعائلة',importance:4,visibility:1,sound:String(t.raw||'').replace(/\.mp3$/i,''),vibration:true}).catch(()=>{})
+    for(const vib of [true,false]){
+      const sfx=vib?'':' (بدون هزاز)'
+      await ln.createChannel({id:withVibSuffix('rafeeq_adhan_silent_v3',vib),name:`تنبيهات الصلاة الصامتة${sfx}`,description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:vib}).catch(()=>{})
+      for(const [,pv] of Object.entries(PRAYER_VOICES)){
+        await ln.createChannel({id:withVibSuffix(pv.channelId,vib),name:`تنبيه صلاة ${pv.label}${sfx}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:String(pv.raw||'').replace(/\.mp3$/i,''),vibration:vib}).catch(()=>{})
+      }
+      for(const t of APP_TONES){
+        if(!t.raw){
+          await ln.createChannel({id:withVibSuffix(t.channelId,vib),name:`إشعارات رفيق (افتراضي)${sfx}`,description:'يستخدم نغمة النظام الافتراضية',importance:4,visibility:1,vibration:vib}).catch(()=>{})
+        }else{
+          await ln.createChannel({id:withVibSuffix(t.channelId,vib),name:`نغمة رفيق — ${t.label}${sfx}`,description:'نغمة إشعارات التطبيق والعائلة',importance:4,visibility:1,sound:String(t.raw||'').replace(/\.mp3$/i,''),vibration:vib}).catch(()=>{})
+        }
       }
     }
   }catch{}
@@ -289,13 +296,14 @@ export async function scheduleTestNotification(){
       if(!access.ok)return {ok:false,msg:access.msg||'الإذن مقفول — فعّل الإشعارات من إعدادات الموبايل.'}
       await ensureAdhanChannel(ln)
       const prefs=getNotifPrefs()
-      const ch=adhanChannelFor(prefs.muezzin,prefs.adhanStyle,'Fajr')
+      const vib=prefs.vibration!==false
+      const ch=adhanChannelFor(prefs.muezzin,prefs.adhanStyle,'Fajr',vib)
       let canExact=true
       try{const ex=await ln.checkExactNotificationSetting?.();if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted')canExact=false}catch{}
       await ln.cancel({notifications:[{id:9999}]}).catch(()=>{})
       const notifObj={
         id:9999,
-        channelId:prefs.adhanStyle==='silent'?undefined:ch.id,
+        channelId:ch.id,
         title:'تجربة تنبيه الصلاة — رفيق',
         body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن موعد أذان الفجر — التنبيهات شغّالة بنجاح!',
         schedule:canExact?{at:new Date(Date.now()+5000),allowWhileIdle:true}:{at:new Date(Date.now()+5000)},
@@ -338,8 +346,9 @@ export async function scheduleWorshipNotifications(timings){
       if(mode==='off')continue
       const m=String(timings[k]||'').match(/(\d{1,2}):(\d{2})/)
       if(!m)continue
+      const vib=prefs.vibration!==false
       const useSound=mode==='adhan'&&prefs.adhanStyle!=='silent'
-      const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k):{id:'rafeeq_adhan_silent_v3',sound:undefined}
+      const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k,vib):{id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
       notifs.push({
         id,
         channelId:ch.id,
@@ -353,7 +362,7 @@ export async function scheduleWorshipNotifications(timings){
     if(prefs.fasting){
       notifs.push({
         id:9106,
-        channelId:'rafeeq_adhan_silent_v3',
+        channelId:withVibSuffix('rafeeq_adhan_silent_v3',prefs.vibration!==false),
         title:'تذكير الصيام والمأثورات',
         body:'افتح قسم صلاتك لمراجعة أذكار الصباح وصيام الأيام الفاضلة.',
         schedule:{on:{hour:20,minute:30},repeats:true},
@@ -382,7 +391,7 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
     if(perm?.display!=='granted')return false
     await ensureAdhanChannel(ln)
     const prefs=getNotifPrefs()
-    const ch=appToneChannelFor(prefs.appTone||'default')
+    const ch=appToneChannelFor(prefs.appTone||'default',prefs.vibration!==false)
     const fNotif={
       id:Number(idNum)||Math.floor(2000+Math.random()*7000),
       channelId:ch.id,
@@ -430,8 +439,9 @@ export async function scheduleSmartNotifications(customTemplates=null){
       try{localStorage.setItem('rfq_smart_templates',JSON.stringify(templates))}catch{}
     }
     const list=templates||DEFAULT_SMART_TEMPLATES
-    const soundCh=appToneChannelFor(prefs.appTone||'tone1')
-    const silentCh={id:'rafeeq_adhan_silent_v3',sound:undefined}
+    const vib=prefs.vibration!==false
+    const soundCh=appToneChannelFor(prefs.appTone||'tone1',vib)
+    const silentCh={id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
     const notifs=[]
     list.slice(0,35).forEach((tpl,idx)=>{
       if(!tpl||tpl.enabled===false)return

@@ -63,6 +63,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
   const [editingPost, setEditingPost] = useState(null)
   const [openPostId, setOpenPostId] = useState(null)
+  const [focusPostId, setFocusPostId] = useState(() => { try { const v = sessionStorage.getItem('rfq_focus_post') || ''; if (v) sessionStorage.removeItem('rfq_focus_post'); return v } catch { return '' } })
   const [commentsByPost, setCommentsByPost] = useState({})
   const [commentDraft, setCommentDraft] = useState({})
   const [commentOfficial, setCommentOfficial] = useState(false)
@@ -607,7 +608,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             })
 
             return (
-              <div key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 ' + (p.pinned ? 'border-brass' : 'border-softgray dark:border-night-line')}>
+              <div id={'rfq-post-' + p.id} key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 ' + (p.pinned ? 'border-brass' : 'border-softgray dark:border-night-line')}>
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
                     <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-center gap-2.5 text-right">

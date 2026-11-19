@@ -1,3 +1,13 @@
+
+## v2.5.5 (Build 255)
+- إضافة تحكم كامل في اهتزاز اللمس (إيقاف / خفيف افتراضياً / متوسط / قوي) من حسابي.
+- توسيع الاهتزاز اللطيف ليشمل التنقل الرئيسي وتسجيل الصلاة والجرعات والحفظ.
+- إضافة زر تشغيل/إيقاف هزاز الإشعارات بشكل مستقل مع قنوات أندرويد مخصصة.
+- إصلاحات واستقرار شامل لصفحة صلاتك والمجتمع وتحديثات التطبيق المباشرة.
+## [2.5.4] - Build 254
+- Hardened `Worship.jsx` state initializers and native media listener.
+- Deep-linked Community push/inbox notifications directly to `postId` and auto-refreshed feed on 404.
+
 ## [2.5.2] - Build 252
 - Upgraded `RafeeqAudioService` with `MediaSession`/`MediaStyle`, `AudioFocus` (auto-pause & auto-resume on calls), headphone-unplug pause, monochrome status-bar icon, and 3x stream reconnect.
 - Upgraded `PrayerWidgetProvider` with exact-minute `AlarmManager` refresh at each prayer time.

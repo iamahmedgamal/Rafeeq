@@ -168,7 +168,7 @@ async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
 }
 
 
-async function sendFcmToUid(sa, base, fsHeaders, targetUid, title, body) {
+async function sendFcmToUid(sa, base, fsHeaders, targetUid, title, body, dataPayload = {}) {
   if (!sa || !isSafeId(targetUid)) return
   try {
     const tr = await fetch(`${base}/fcmTokens/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
@@ -179,7 +179,7 @@ async function sendFcmToUid(sa, base, fsHeaders, targetUid, title, body) {
     await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${fcmToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: { token: td.token, notification: { title: String(title).slice(0, 80), body: String(body).slice(0, 200) } } })
+      body: JSON.stringify({ message: { token: td.token, notification: { title: String(title).slice(0, 80), body: String(body).slice(0, 200) }, data: Object.fromEntries(Object.entries(dataPayload || {}).map(([k, v]) => [k, String(v ?? '')])) } })
     }).catch(() => {})
   } catch {}
 }
@@ -203,7 +203,7 @@ async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, bod
         })
       })
     })
-    await sendFcmToUid(sa, base, fsHeaders, targetUid, title, body)
+    await sendFcmToUid(sa, base, fsHeaders, targetUid, title, body, { targetTab: 'community', postId: String(postId || '') })
   } catch {}
 }
 

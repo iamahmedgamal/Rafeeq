@@ -39,7 +39,7 @@ import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAn
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
-import {haptic} from './utils/haptics'
+import {haptic,HAPTIC_LEVELS,getHapticLevel,setHapticLevel} from './utils/haptics'
 import {playNotificationChime,playReplySound} from './utils/soundFx'
 import {ensurePermission,isNative,syncGroup} from './utils/reminders'
 import {getCurrentCoords} from './utils/location'
@@ -460,6 +460,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [testBusy,setTestBusy]=useState(false)
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
+  const [hapticLvl,setHapticLvl]=useState(()=>getHapticLevel())
   const {isPro:profIsPro}=useSubscription()
   const [cName,setCName]=useState('')
   const [cAv,setCAv]=useState('av_1')
@@ -476,7 +477,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [updMsg,setUpdMsg]=useState('')
   const [delOpen,setDelOpen]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
-  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false||next.smartFamily==='off')syncGroup('fam',[]).catch(()=>{});if(next.general===false||next.smartServices==='off')syncGroup('vault',[]).catch(()=>{});if(isNative())scheduleSmartNotifications(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
+  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false||next.smartFamily==='off')syncGroup('fam',[]).catch(()=>{});if(next.general===false||next.smartServices==='off')syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
@@ -569,6 +570,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',Smartphone]]}/>
         <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Language':'اللغة'}</p>
         <PfSegment value={lang} onChange={setLang} options={[['ar','العربية'],['en','English']]}/>
+        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Touch vibration (Haptic)':'اهتزاز اللمس (Haptic)'}</p>
+        <PfSegment value={hapticLvl} onChange={v=>{const next=setHapticLevel(v,true);setHapticLvl(next)}} options={HAPTIC_LEVELS.map(h=>[h.id,h.label])}/>
       </div>
       <PfRow icon={Palette} label={en?'Color themes':'ثيمات الألوان'} hint={themeName} onClick={()=>setSheet('themes')}/>
     </PfGroup>
@@ -650,6 +653,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
           </div>
           <PfSegment value={nprefs.adhanStyle} onChange={v=>updPref({...nprefs,adhanStyle:v})} options={ADHAN_STYLES.map(s=>[s.id,s.label])}/>
+        </div>
+        <div>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">هزاز الإشعارات</p>
+          <PfSegment value={nprefs.vibration!==false?'on':'off'} onChange={v=>updPref({...nprefs,vibration:v==='on'})} options={[['on','مفعّل'],['off','بدون هزاز']]}/>
         </div>
         <div>
           <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نغمة الأدوية والأسرة والرسائل</p>
@@ -1214,7 +1221,7 @@ function SuperApp({theme,setTheme}){
     }
     return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
   },[])
-  const openPortal=id=>{if(id!=='home'){try{history.pushState({rfqTab:id},'')}catch{}}
+  const openPortal=id=>{haptic(6);if(id!=='home'){try{history.pushState({rfqTab:id},'')}catch{}}
     if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
     if(id==='inbox'&&inbox.length){const ids=[...new Set([...seenInbox,...inbox.map(x=>x.id)])];setSeenInbox(ids);ls.set('rfq_seen_inbox',JSON.stringify(ids))}
     setTab(id);ls.set('rfq_last_tab',id)
@@ -1278,7 +1285,7 @@ function SuperApp({theme,setTheme}){
     if(c)return (lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||t('card_'+k+'_t')||c.t
     return {profile:t('profile'),inbox:lang==='en'?'Notifications':'الإشعارات',suggest:lang==='en'?'Contact us':'تواصل معانا',goals:lang==='en'?'Goals':'أهدافك'}[k]||''
   }
-  const goHome=()=>{setTab('home');ls.set('rfq_last_tab','home')}
+  const goHome=()=>{haptic(6);setTab('home');ls.set('rfq_last_tab','home')}
 
   if(!ok){
     const slides=[
@@ -1305,7 +1312,7 @@ function SuperApp({theme,setTheme}){
 
   return <div className="mx-auto max-w-xl px-4 pb-28" dir={lang==='en'?'ltr':'rtl'}>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto max-w-md">
-      <button type="button" onClick={()=>{const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.postId;setTopToast(null);openPortal(isComm?'community':'inbox')}} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-brand/30 bg-nile px-4 py-3 text-right text-white shadow-xl">
+      <button type="button" onClick={()=>{const pid=topToast.postId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid}}))}openPortal(isComm?'community':'inbox')}} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-brand/30 bg-nile px-4 py-3 text-right text-white shadow-xl">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-white"><Bell size={15}/></span>
           <div className="min-w-0">
