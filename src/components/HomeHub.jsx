@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
 import LifeTimeline from './LifeTimeline'
 import { fetchLocalWeather, fetchExchangeRates } from '../utils/freeApis'
-import { getNextPrayer, getFastingReminder } from '../utils/worshipHelpers'
+import { getNextPrayer, getFastingReminder, getPrayerIntervalProgress } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
 import { getCoordsIfAllowed } from '../utils/location'
 import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
@@ -31,7 +31,7 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
       fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
       const cached=ls.getJson('rafeeq_prayer_times',null)
       const today=localDateKey()
-      if(!cached?.timings||cached.dateKey!==today||coords){
+      if(!cached?.timings||cached.dateKey!==today||Boolean(coords)!==Boolean(cached.locationIsGps)){
         try{
           const url=coords
             ?`https://api.aladhan.com/v1/timings?latitude=${coords.lat}&longitude=${coords.lng}&method=5`
@@ -39,11 +39,12 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
           const j=await fetch(url).then(r=>r.json())
           if(live&&j?.code===200&&j?.data?.timings){
             const tm=j.data.timings
-            const gov=coords?(pos.label||'موقعك الحالي'):(localStorage.getItem('rafeeq_prayer_city')||'القاهرة')
+            const gov=coords?(pos.label&&pos.label!=='موقعك الحالي'?pos.label:'حسب موقع الجهاز'):(localStorage.getItem('rafeeq_prayer_city')||'القاهرة')
             const payload={
               date:j.data.date?.readable||'',
               dateKey:String(j.data.date?.gregorian?.date||'').split('-').reverse().join('-')||today,
               gov,
+              locationIsGps:Boolean(coords),
               hijri:j.data.date?.hijri?.date||'',
               timings:{Fajr:tm.Fajr,Sunrise:tm.Sunrise,Dhuhr:tm.Dhuhr,Asr:tm.Asr,Maghrib:tm.Maghrib,Isha:tm.Isha}
             }
@@ -86,6 +87,7 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
 
   const pt=ls.getJson('rafeeq_prayer_times',null)
   const np=pt?.timings?getNextPrayer(pt.timings):null
+  const prayerProgress=pt?.timings?getPrayerIntervalProgress(pt.timings):null
   const fr=pt?.hijri?getFastingReminder(pt.hijri):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
@@ -124,6 +126,11 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
               <p className="text-[21px] font-extrabold leading-none rf-num" dir="ltr">{np.time}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
+          {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
+              <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${prayerProgress.pct}%`}}/>
+            </div>
+          </div>}
         </button>
         {(nextVac||nextMed||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/15">
           {nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>

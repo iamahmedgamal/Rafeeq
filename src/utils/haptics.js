@@ -1,6 +1,7 @@
 // The module (not the plugin Proxy) is what the promise resolves to: a resolved Proxy would be
 // treated as a thenable and never settle on Android.
 let hapticsImport=null
+let lastHapticAt=0
 const getHapticsModule=()=>(hapticsImport||=import('@capacitor/haptics'))
 
 const HAPTIC_KEY='rfq_haptic_level'
@@ -33,6 +34,10 @@ export function haptic(ms=10,force=false){
     if(!force&&typeof window!=='undefined'&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
     const level=getHapticLevel()
     if(level==='off')return
+    // Avoid a vibration burst when multiple nested UI handlers fire together.
+    const now=Date.now()
+    if(!force&&now-lastHapticAt<350)return
+    lastHapticAt=now
     if(typeof window!=='undefined'&&window.Capacitor?.isNativePlatform?.()){
       const style=level==='heavy'?'HEAVY':level==='medium'?'MEDIUM':'LIGHT'
       getHapticsModule().then(m=>m.Haptics.impact({style}).catch(()=>{})).catch(()=>{})
