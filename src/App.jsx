@@ -14,7 +14,7 @@ import SiteLanding from './site/SiteLanding'
 import {openNotificationSettings} from './utils/nativeSystem'
 import {addRanges,formatFeeRange,parseFeeRange} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
-import {Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight} from 'lucide-react'
+import {Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
@@ -36,6 +36,7 @@ import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs} from './utils/inboxFilter'
 import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk} from './utils/updater'
+import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 import BillCalculator from './components/BillCalculator'
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic} from './utils/haptics'
@@ -597,6 +598,20 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
     <p className="pb-2 text-center text-[11px] text-slate-400" dir="ltr">Rafeeq v{APP_VERSION} · build {APP_BUILD}</p>
 
+        <PfSheet open={sheet==='widgets'} onClose={closeSheet} title={en?'Home screen widgets':'ويدجت الشاشة الرئيسية'}>
+      <div className="space-y-3 text-xs">
+        <p className="rounded-2xl bg-paper px-3 py-2.5 leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
+          {en?'Long-press your Android home screen → Widgets → Rafeeq to add any of these 4 widgets:':'اضغط مطولاً على شاشة الموبايل الرئيسية ← الويدجت (Widgets) ← رفيق لإضافة أي من الـ 4 ويدجت:'}
+        </p>
+        <div className="space-y-2">
+          {WIDGET_DEFS.map(w=><div key={w.id} className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night">
+            <p className="font-extrabold text-nile dark:text-white">{w.title}</p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{w.desc}</p>
+          </div>)}
+        </div>
+        <button type="button" onClick={async()=>{const r=await syncAllWidgets();setCMsg(r.ok?'تمت مزامنة بيانات الويدجت بنجاح ✓':'تعذرت المزامنة');closeSheet()}} className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">تحديث ومزامنة بيانات الويدجت الآن</button>
+      </div>
+    </PfSheet>
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
         <div className="flex justify-center"><AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="md"/></div>
@@ -1060,6 +1075,7 @@ function SuperApp({theme,setTheme}){
   },[remoteCfg.showWhatsNew])
   const [rateOpen,setRateOpen]=useState(false)
   const [pushBanner,setPushBanner]=useState(null)
+  const [isOffline,setIsOffline]=useState(()=>typeof navigator!=='undefined'?navigator.onLine===false:false)
   const [pushPrompt,setPushPrompt]=useState(false)
   const [pushBusy,setPushBusy]=useState(false)
   const [pushStatus,setPushStatus]=useState('')
@@ -1116,6 +1132,7 @@ function SuperApp({theme,setTheme}){
     }catch{}
     if(isNative()){
       autoScheduleStartupReminders().catch(()=>{})
+      syncAllWidgets().catch(()=>{})
       checkForAppUpdate().then(u=>u&&setRemoteVersion(u))
       import('@capacitor/local-notifications').then(m=>{
         const ln=m?.LocalNotifications
@@ -1159,6 +1176,7 @@ function SuperApp({theme,setTheme}){
       }
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
+  useEffect(()=>{const on=()=>setIsOffline(false),off=()=>setIsOffline(true);window.addEventListener('online',on);window.addEventListener('offline',off);return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off)}},[])
   useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}if(isNative()&&Number(x.latestBuild)>APP_BUILD){const m=decideUpdateUi({currentBuild:APP_BUILD,remote:{build:x.latestBuild,version:x.latestVersion},cfg:x,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)});if(m!=='none')setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.playStoreUrl||x.apkUrl||'',mode:m})}}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
@@ -1319,6 +1337,7 @@ function SuperApp({theme,setTheme}){
       </div>
     </header>
 
+    {isOffline&&<div className="mb-3 flex items-center gap-2 rounded-2xl border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/40 dark:bg-amber-950/40 dark:text-amber-200"><span>📡</span><span>{lang==='en'?'You are offline — Offline Mushaf, Adhkar, Transit & Gov Services are still available.':'أنت في وضع عدم الاتصال — المصحف والأذكار والمواصلات والخدمات الحكومية شغالة معاك أوفلاين.'}</span></div>}
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>

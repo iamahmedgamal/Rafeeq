@@ -397,6 +397,19 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
   }catch{return false}
 }
 
+
+export function isWithinQuietHours(hour, minute, qh) {
+  if (!qh?.enabled) return false
+  const [fh, fm] = String(qh.from || '23:00').split(':').map(Number)
+  const [th, tm] = String(qh.to || '07:00').split(':').map(Number)
+  if (![fh, fm, th, tm].every(Number.isFinite)) return false
+  const cur = (Number(hour) || 0) * 60 + (Number(minute) || 0)
+  const start = fh * 60 + fm
+  const end = th * 60 + tm
+  if (start === end) return false
+  return start < end ? (cur >= start && cur < end) : (cur >= start || cur < end)
+}
+
 export async function scheduleSmartNotifications(customTemplates=null){
   const ln=getLN()
   if(!ln)return false
@@ -425,8 +438,9 @@ export async function scheduleSmartNotifications(customTemplates=null){
       const catKey=tpl.cat||'smartGeneral'
       const mode=prefs[catKey]||'sound'
       if(mode==='off')return
-      const ch=mode==='silent'?silentCh:soundCh
       const onObj={hour:Math.max(0,Math.min(23,Number(tpl.hour)||8)),minute:Math.max(0,Math.min(59,Number(tpl.minute)||0))}
+      const inQuiet=isWithinQuietHours(onObj.hour,onObj.minute,prefs.quietHours)
+      const ch=(mode==='silent'||inQuiet)?silentCh:soundCh
       if(Number(tpl.weekday)>=1&&Number(tpl.weekday)<=7)onObj.weekday=Number(tpl.weekday)
       notifs.push({
         id:9300+idx,

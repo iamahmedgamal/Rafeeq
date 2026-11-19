@@ -61,8 +61,9 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   }, [])
   useEffect(() => { document.title = en ? 'Rafeeq — your everyday companion in Egypt' : 'رفيق — كل مشاويرك ومصالحك في تطبيق واحد' }, [en])
 
+  const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '')
   const dlUrl = cfg.playStoreUrl || cfg.apkUrl
-  const dlLabel = cfg.landingCta?.trim() || (cfg.playStoreUrl ? tx('حمّله من Google Play', 'Get it on Google Play') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
+  const dlLabel = cfg.landingCta?.trim() || (cfg.playStoreUrl ? tx('حمّله من Google Play', 'Get it on Google Play') : (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android')))
   const trackDl = () => { try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} if (!cfg.playStoreUrl) setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(x => x[2])
   const dark = theme === 'dark' || theme === 'amoled' || (theme === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))

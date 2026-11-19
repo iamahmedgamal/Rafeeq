@@ -20,7 +20,7 @@ import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
 
-async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق') {
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '') {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
@@ -31,7 +31,7 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     if (!cap?.isNativePlatform?.()) return
     const mn = cap?.Plugins?.MediaNotif
     if (mn) {
-      if (playing) await mn.show({ title: `🎧 ${title}`, artist })
+      if (playing) await mn.show({ title: `🎧 ${title}`, artist, streamUrl })
       else await mn.hide()
       return
     }
@@ -489,7 +489,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
             navigator.mediaSession.setActionHandler('play', () => radioRef.current?.play().then(() => setRadioOn(true)).catch(() => {}))
             navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
             navigator.mediaSession.setActionHandler('stop', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
-            syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
+            syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', u)
           } catch {}
         }
         return
