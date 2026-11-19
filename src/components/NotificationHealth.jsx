@@ -7,17 +7,18 @@ import { getNotificationPermissionState, requestAllNotificationPermissions, sche
 import { testReminder } from '../utils/reminders'
 import { getDeviceNotificationInfo, isAggressiveOem, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings, showNativeNow } from '../utils/nativeSystem'
 import { APP_BUILD, APP_VERSION } from '../utils/updater'
+import { registerNativePushToken } from '../firebase'
 
 async function instantNotification() {
   if (isNativeApp()) {
-    const nativeShown = await showNativeNow('رفيق', 'الإشعار الفوري وصل ✓')
+    // the native plugin posts straight to the tray; the Capacitor path is the fallback for older APKs
+    if (await showNativeNow('رفيق', 'الإشعار الفوري وصل ✓')) return { ok: true, msg: 'اتبعت إشعار فوري. لو مظهرش فوق، «رفيق» مكتوم من إعدادات الموبايل.' }
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications')
       // no `schedule` → Android shows it immediately, without going through AlarmManager
       await LocalNotifications.schedule({ notifications: [{ id: 9998, title: 'رفيق', body: 'الإشعار الفوري وصل ✓' }] })
       return { ok: true, msg: 'اتبعت إشعار فوري. لو مظهرش فوق، الإشعارات مقفولة أو «رفيق» مكتوم من إعدادات الموبايل.' }
     } catch {
-      if (nativeShown) return { ok: true, msg: 'اتبعت إشعار فوري.' }
       return { ok: false, msg: 'أندرويد رفض يعرض الإشعار. افتح إعدادات الإشعارات وفعّلها.' }
     }
   }
@@ -56,7 +57,11 @@ export default function NotificationHealth() {
   const native = isNativeApp()
 
   const refresh = async () => {
-    try { setState(await getNotificationPermissionState()) } catch { setState('unknown') }
+    let s = 'unknown'
+    try { s = await getNotificationPermissionState() } catch {}
+    setState(s)
+    // coming back from Android settings with notifications now on: register for server pushes too
+    if (s === 'granted' && native) registerNativePushToken(false).catch(() => {})
     if (native) setInfo(await getDeviceNotificationInfo())
   }
   useEffect(() => {
@@ -84,6 +89,8 @@ export default function NotificationHealth() {
     }
     run('perm', async () => {
       const r = await requestAllNotificationPermissions()
+      // same Android permission covers server pushes: link this device right away instead of on the next launch
+      if (r.ok && native) await registerNativePushToken(false).catch(() => {})
       if (!r.ok && native && r.state === 'denied') await openNotificationSettings()
       if (r.ok && info && info.sdk < 33) return { ok: true, msg: 'نسخة أندرويد بتاعتك بتفعّل الإشعارات تلقائي من غير ما تسأل، وهي شغالة دلوقتي ✓' }
       return r

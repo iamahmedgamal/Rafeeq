@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: write   # lets the job create a release in this repo when a signed APK exists
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -216,8 +218,9 @@ jobs:
         run: |
           APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
           if [ ! -f "$APK_SRC" ]; then
-            echo "No signed release APK: refusing to publish a debug build as a production update."
-            exit 1
+            # not an error: the debug APK is still built and uploaded as an artifact above
+            echo "::warning::No signed release APK (ANDROID_KEYSTORE_BASE64 secret not set), so nothing was published to Releases. Download the APK from this run's artifacts."
+            exit 0
           fi
           if [ -f "$APK_SRC" ]; then
             cp "$APK_SRC" rafeeq.apk

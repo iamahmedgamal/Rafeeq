@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { REL, SW_CACHE } from './_release.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -86,8 +87,8 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 })
 
 test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
-  assert.equal(APP_VERSION, '2.7.0')
-  assert.equal(APP_BUILD, 270)
+  assert.equal(APP_VERSION, REL.version)
+  assert.equal(APP_BUILD, REL.build)
   assert.equal(AUTOMATION_JOBS.length, 7)
   const watchdog = runDeterministicWatchdog()
   assert.equal(watchdog.status, 'success')
@@ -128,7 +129,8 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(schSrc.includes('nearestSchool') && schSrc.includes('أقرب مدرسة لي الآن'))
 
   const lifeSrc = fs.readFileSync(new URL('../src/components/LifeTimeline.jsx', import.meta.url), 'utf8')
-  assert.ok(lifeSrc.includes('كمّل يومك') && lifeSrc.includes('fetchCairoWeather'))
+  // 2.7: «كمّل يومك» became the floating «إجراءات سريعة» bubble and the weather moved to the home strip
+  assert.ok(lifeSrc.includes('إجراءات سريعة') && fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8').includes('fetchLocalWeather'))
 })
 
 test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Parser, APK versionCode 201, SuperJet & EgyptSchools', () => {

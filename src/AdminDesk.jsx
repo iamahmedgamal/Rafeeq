@@ -25,8 +25,8 @@ export default function AdminDesk({onOpenUser}){
       await addDoc(collection(db,'tickets',cur.id,'thread'),{by:'staff',text:t,staff:auth.currentUser?.email||'',ts:serverTimestamp()})
       await updateDoc(doc(db,'tickets',cur.id),{status:'answered',lastBy:'staff',lastReply:t,updatedAt:serverTimestamp(),unreadUser:true})
       setDraft('')
-      try{const tk=await getDoc(doc(db,'fcmTokens',cur.uid));const token=tk.exists()&&tk.data().token
-        if(token)await fetch(apiUrl('/api/notify'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await auth.currentUser.getIdToken()},body:JSON.stringify({tokens:[token],title:'رد جديد من فريق رفيق',body:t.slice(0,100)})})}catch{}
+      // push to the user's device (the API looks the token up server-side; tapping it opens Support)
+      try{if(cur.uid)await fetch(apiUrl('/api/notify'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await auth.currentUser.getIdToken()},body:JSON.stringify({uids:[cur.uid],title:'رد جديد من فريق رفيق',body:t.slice(0,100),targetTab:'support'})})}catch{}
     }catch(e){setMsg('فشل الإرسال: '+e.message)}}
   const setStatus=s=>updateDoc(doc(db,'tickets',cur.id),{status:s,updatedAt:serverTimestamp()}).catch(e=>setMsg('فشل: '+e.message))
   const Bubble=({by,text,ts,staff})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>

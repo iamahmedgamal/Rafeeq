@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { AVATARS, AVATAR_FRAMES, getFrameById } from '../src/utils/communityProfile.js'
@@ -7,11 +8,11 @@ import { APP_BUILD, APP_VERSION } from '../src/utils/updater.js'
 test('version is consistent across package, version.json and updater (2.3.0 / 256)', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '2.7.0')
-  assert.equal(ver.version, '2.7.0')
-  assert.equal(ver.build, 270)
-  assert.equal(APP_VERSION, '2.7.0')
-  assert.equal(APP_BUILD, 270)
+  assert.equal(pkg.version, REL.version)
+  assert.equal(ver.version, REL.version)
+  assert.equal(ver.build, REL.build)
+  assert.equal(APP_VERSION, REL.version)
+  assert.equal(APP_BUILD, REL.build)
 })
 
 test('v1.3.0 adds 8 Egyptian/Arab character avatars (38 total) and circular frames', () => {

@@ -1,7 +1,7 @@
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
 import { computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
 
@@ -200,8 +200,8 @@ async function sendFcmToUid(sa, base, fsHeaders, targetUid, title, body, dataPay
     await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${fcmToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: { token: td.token, notification: { title: String(title).slice(0, 80), body: String(body).slice(0, 200) }, data: Object.fromEntries(Object.entries(dataPayload || {}).map(([k, v]) => [k, String(v ?? '')])) } })
-    }).catch(() => {})
+      body: JSON.stringify(fcmMessage(td.token, title, String(body).slice(0, 200), dataPayload))
+    }).then(async r => { if (await isDeadTokenResponse(r)) await fetch(`${base}/fcmTokens/${encodeURIComponent(targetUid)}`, { method: 'DELETE', headers: fsHeaders }).catch(() => {}) }).catch(() => {})
   } catch {}
 }
 

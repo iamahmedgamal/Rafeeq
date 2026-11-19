@@ -1027,8 +1027,10 @@ function SuperApp({theme,setTheme}){
         if(found){setTargetSvc(found);setTab('services');ls.set('rfq_last_tab','services');return}
       }
       const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
-      if(target&&['worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','support'].includes(target)){
-        setTab(target);ls.set('rfq_last_tab',target)
+      // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
+      const dest=target==='support'?'suggest':target
+      if(dest&&['worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','suggest'].includes(dest)){
+        setTab(dest);ls.set('rfq_last_tab',dest)
       }
     }
     try{
@@ -1043,19 +1045,19 @@ function SuperApp({theme,setTheme}){
       import('@capacitor/local-notifications').then(m=>{
         const ln=m?.LocalNotifications
         if(ln?.addListener){
-          ln.addListener('localNotificationActionPerformed',ev=>{
+          Promise.resolve(ln.addListener('localNotificationActionPerformed',ev=>{
             const n=ev?.notification||{}
             routeFromNotif(n.extra||{},n.title,n.body)
-          }).catch(()=>{})
+          })).catch(()=>{})
         }
       }).catch(()=>{})
       import('@capacitor/push-notifications').then(m=>{
         const pn=m?.PushNotifications
         if(pn?.addListener){
-          pn.addListener('pushNotificationActionPerformed',ev=>{
+          Promise.resolve(pn.addListener('pushNotificationActionPerformed',ev=>{
             const n=ev?.notification||{}
             routeFromNotif(n.data||{},n.title,n.body)
-          }).catch(()=>{})
+          })).catch(()=>{})
         }
       }).catch(()=>{})
     }

@@ -204,8 +204,8 @@ export function BarList({ items, total, emptyText = 'لا توجد بيانات'
   const max = Math.max(1, ...rows.map(r => r.value))
   return (
     <ul className="space-y-2.5">
-      {rows.map(r => (
-        <li key={r.label} title={`${r.label}: ${format(r.value)}`}>
+      {rows.map((r, i) => (
+        <li key={`${r.label}-${i}`} title={`${r.label}: ${format(r.value)}`}>
           <div className="mb-1 flex items-baseline justify-between gap-2 text-[13px]">
             <span className="truncate font-medium text-nile dark:text-slate-200">{r.label}{r.hint && <span className="ms-1.5 text-xs font-normal text-slate-400">{r.hint}</span>}</span>
             <span className="shrink-0 text-slate-500 rf-num dark:text-slate-400" dir="ltr"><b className="font-semibold text-nile dark:text-white">{format(r.value)}</b> · {sort ? `${sum ? Math.round((r.value / sum) * 100) : 0}%` : `${Math.round((r.value / max) * 100)}%`}</span>

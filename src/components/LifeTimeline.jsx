@@ -169,7 +169,7 @@ export default function LifeTimeline({ onNavigate }) {
         aria-label="إجراءات سريعة"
         title="إجراءات سريعة (اسحب للتحريك)"
         style={{ left: pos.x, bottom: pos.y, touchAction: 'none' }}
-        className="fixed z-40 grid h-13 w-13 place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-xl transition-transform active:scale-95 dark:border-night-line"
+        className="fixed z-40 grid h-[52px] w-[52px] place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-xl transition-transform active:scale-95 dark:border-night-line"
       >
         <Sparkles size={20} />
         {items.length > 0 && (

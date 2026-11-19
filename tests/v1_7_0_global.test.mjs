@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { APP_THEMES, AVATARS, getAvatarById } from '../src/utils/communityProfile.js'
@@ -12,9 +13,9 @@ import { APP_TONES, LEGACY_NOTIFICATION_CHANNELS, PRAYER_VOICES } from '../src/u
 test('V1.7.0 Global Release: version 1.7.0 / build 180 & restored GitHub Actions workflow', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '2.7.0')
-  assert.equal(ver.version, '2.7.0')
-  assert.equal(ver.build, 270)
+  assert.equal(pkg.version, REL.version)
+  assert.equal(ver.version, REL.version)
+  assert.equal(ver.build, REL.build)
   assert.ok(fs.existsSync('.github/workflows/android-apk.yml'))
   assert.ok(fs.existsSync('.eslintrc.json'))
   assert.ok(fs.existsSync('.gitignore'))

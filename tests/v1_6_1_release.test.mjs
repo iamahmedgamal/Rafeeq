@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -12,13 +13,13 @@ test('V1.6.1 release metadata is aligned across package, lockfile, updater and p
   const lock = JSON.parse(read('package-lock.json'))
   const ver = JSON.parse(read('public/version.json'))
   const updater = read('src/utils/updater.js')
-  assert.equal(pkg.version, '2.7.0')
-  assert.equal(lock.version, '2.7.0')
-  assert.equal(lock.packages[''].version, '2.7.0')
-  assert.equal(ver.version, '2.7.0')
-  assert.equal(ver.build, 270)
-  assert.match(updater, /APP_VERSION = '2\.6\.9'/)
-  assert.match(updater, /APP_BUILD = 270/)
+  assert.equal(pkg.version, REL.version)
+  assert.equal(lock.version, REL.version)
+  assert.equal(lock.packages[''].version, REL.version)
+  assert.equal(ver.version, REL.version)
+  assert.equal(ver.build, REL.build)
+  assert.ok(updater.includes(`APP_VERSION = '${REL.version}'`))
+  assert.ok(updater.includes(`APP_BUILD = ${REL.build}`))
 })
 
 test('brand themes use valid RGB triplets for Tailwind alpha color utilities', () => {

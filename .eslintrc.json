@@ -16,11 +16,23 @@
     "globalThis": "readonly",
     "BigInt": "readonly"
   },
-  "plugins": ["react-hooks"],
+  "plugins": [
+    "react",
+    "react-hooks"
+  ],
   "rules": {
     "react-hooks/exhaustive-deps": "off",
     "no-undef": "error",
     "no-unreachable": "error",
-    "no-dupe-keys": "error"
+    "no-dupe-keys": "error",
+    "react/jsx-no-undef": "error",
+    "react/jsx-uses-vars": "error",
+    "react/jsx-key": "warn",
+    "react/no-unknown-property": "off"
+  },
+  "settings": {
+    "react": {
+      "version": "18.3"
+    }
   }
 }

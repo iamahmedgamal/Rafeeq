@@ -214,8 +214,8 @@ export default function AdminAutomation({ setMsg }) {
           <span className="rounded-full bg-mint-wash px-3 py-1 text-[11px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">✓ جميع النطاقات مفعّلة ومؤمّنة بـ HTTPS</span>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 text-xs">
-          {VERIFIED_SOURCES.map(src => (
-            <div key={src.sourceId} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
+          {VERIFIED_SOURCES.map((src, i) => (
+            <div key={src.sourceId || src.id || i} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
               <div className="min-w-0">
                 <p className="truncate font-bold text-nile dark:text-white">{src.sourceName}</p>
                 <p className="truncate text-[10px] text-slate-500" dir="ltr">{src.domain} · {src.lastVerifiedAt}</p>

@@ -42,6 +42,8 @@ export const registerNativePushToken=async(requestIfNeeded=false)=>{
         }catch{}
       })).catch(()=>{})
     }
+    // high-importance channel the server targets (android.notification.channel_id = 'rafeeq_push')
+    await Promise.resolve(PushNotifications.createChannel?.({id:'rafeeq_push',name:'رسائل رفيق',description:'ردود الدعم والمجتمع والتنبيهات المهمة',importance:4,visibility:1,vibration:true,lights:true})).catch(()=>{})
     await PushNotifications.register()
     return{ok:true,state:'fcm-native',msg:'تم تفعيل إشعارات الأندرويد وربط جهازك بنجاح'}
   }catch(e){

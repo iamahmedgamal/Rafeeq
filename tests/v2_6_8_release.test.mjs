@@ -7,7 +7,7 @@ import { APP_VERSION, APP_BUILD, APP_RELEASE_NOTES } from '../src/utils/updater.
 
 const read = p => fs.readFileSync(p,'utf8')
 
-test('2.6.9 release: every manifest and cache agrees, with nonempty release notes', () => {
+test('current release: every manifest and cache agrees, with nonempty release notes', () => {
   const pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json')),manifest=JSON.parse(read('public/version.json'))
   for(const source of [pkg,lock,lock.packages[''],manifest]) assert.equal(source.version,APP_VERSION)
   assert.equal(pkg.buildNumber,APP_BUILD)

@@ -4,7 +4,7 @@ import LifeTimeline from './LifeTimeline'
 import { fetchLocalWeather, fetchExchangeRates } from '../utils/freeApis'
 import { getNextPrayer, getFastingReminder } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
-import { getCurrentCoords } from '../utils/location'
+import { getCoordsIfAllowed } from '../utils/location'
 import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
@@ -25,7 +25,8 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
     let live=true
     fetchExchangeRates().then(f=>{if(live&&f)setFx(f)}).catch(()=>{})
     const syncLocationData=async()=>{
-      const pos=await getCurrentCoords().catch(()=>({ok:false}))
+      // no permission dialog on launch: use GPS only if already allowed, otherwise the saved city
+      const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
       const coords=pos?.ok&&pos.lat&&pos.lng?{lat:pos.lat,lng:pos.lng}:null
       fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
       const cached=ls.getJson('rafeeq_prayer_times',null)
@@ -150,7 +151,7 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
             <CloudSun size={14} className="shrink-0 text-brand"/>
             <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span>
           </span>
-          :<span className="text-slate-400">الطقس المحلي</span>}
+          :<span/>}
         {fx?.rates?.USD&&<button type="button" onClick={()=>openPortal('abroad')} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
           <DollarSign size={11}/>1 USD = {fx.rates.USD} ج.م
         </button>}

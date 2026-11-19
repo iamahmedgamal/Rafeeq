@@ -172,3 +172,26 @@ export function serverError(res, e) {
   console.error('[api]', e)
   return res.status(500).json({ error: 'حصل خطأ في الخادم، حاول مرة أخرى' })
 }
+
+// One FCM v1 message shape for every server push: high priority on Android, posted to the app's
+// "rafeeq_push" channel (created by the app), with string-only data for deep links.
+export const PUSH_CHANNEL_ID = 'rafeeq_push'
+export function fcmMessage(token, title, body, data = {}) {
+  const d = Object.fromEntries(Object.entries(data || {}).map(([k, v]) => [k, String(v ?? '')]))
+  return {
+    message: {
+      token,
+      notification: { title: String(title || 'رفيق').slice(0, 80), body: String(body || '').slice(0, 400) },
+      ...(Object.keys(d).length ? { data: d } : {}),
+      android: { priority: 'HIGH', notification: { channel_id: PUSH_CHANNEL_ID, default_sound: true, icon: 'ic_stat_rafeeq', color: '#0F766E' } },
+      webpush: { headers: { Urgency: 'high' } }
+    }
+  }
+}
+
+// FCM answers 404 / UNREGISTERED (or 400 INVALID_ARGUMENT for a malformed token) when a device token is dead.
+export async function isDeadTokenResponse(r) {
+  if (r.ok) return false
+  if (r.status === 404) return true
+  try { const j = await r.clone().json(); const s = JSON.stringify(j); return /UNREGISTERED|registration-token-not-registered/.test(s) || (r.status === 400 && /INVALID_ARGUMENT/.test(s) && /token/i.test(s)) } catch { return false }
+}

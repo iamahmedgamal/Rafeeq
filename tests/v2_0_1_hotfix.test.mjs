@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
@@ -10,7 +11,7 @@ test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
 
 test('service worker cache is bumped for V2 and purges 1.7 cache', () => {
   const sw = readFileSync('public/sw.js', 'utf8')
-  assert.ok(sw.includes("APP_CACHE = 'rafeeq-v2_270-app'"))
+  assert.ok(sw.includes(`APP_CACHE = '${SW_CACHE}'`))
   assert.ok(sw.includes("'rafeeq-v1_700-app'"))
 })
 

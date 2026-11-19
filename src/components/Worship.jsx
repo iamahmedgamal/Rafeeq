@@ -2,7 +2,7 @@ import { useModal } from '../utils/useModal'
 import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
 import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { getUserCoordinates, getCurrentCoords } from '../utils/location'
+import { getCoordsIfAllowed, getUserCoordinates, getCurrentCoords } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X } from 'lucide-react'
@@ -464,7 +464,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         }).catch(()=>{})
       }
     }
-    getCurrentCoords().then(res => {
+    getCoordsIfAllowed().then(res => {
       const url = (res?.ok && res.lat && res.lng)
         ? `https://api.aladhan.com/v1/timings?latitude=${res.lat}&longitude=${res.lng}&method=5`
         : `${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`

@@ -37,3 +37,23 @@ export function getUserCoordinates(onSuccess, onError) {
     else onError(res.error || '')
   })
 }
+
+// Location only when the person already allowed it — never pops a permission dialog.
+// Used for background conveniences (home weather, prayer times) at app start.
+export async function getCoordsIfAllowed() {
+  try {
+    if (isNative()) {
+      const { Geolocation } = await import('@capacitor/geolocation')
+      const perm = await Geolocation.checkPermissions()
+      if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') return { ok: false, error: 'not_granted' }
+      const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 8000, maximumAge: 15 * 60 * 1000 })
+      return { ok: true, lat: pos.coords.latitude, lng: pos.coords.longitude }
+    }
+    if (typeof navigator === 'undefined' || !navigator.permissions || !('geolocation' in navigator)) return { ok: false, error: 'not_granted' }
+    const st = await navigator.permissions.query({ name: 'geolocation' })
+    if (st.state !== 'granted') return { ok: false, error: 'not_granted' }
+    return await getCurrentCoords()
+  } catch {
+    return { ok: false, error: 'unavailable' }
+  }
+}
