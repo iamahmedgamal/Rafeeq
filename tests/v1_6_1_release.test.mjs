@@ -17,7 +17,7 @@ test('V1.6.1 release metadata is aligned across package, lockfile, updater and p
   assert.equal(lock.packages[''].version, '2.4.1')
   assert.equal(ver.version, '2.4.1')
   assert.equal(ver.build, 241)
-  assert.match(updater, /APP_VERSION = '2\.4\.0'/)
+  assert.match(updater, /APP_VERSION = '2\.4\.1'/)
   assert.match(updater, /APP_BUILD = 241/)
 })
 
