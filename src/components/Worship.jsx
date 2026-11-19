@@ -706,34 +706,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
                   className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : '')}
                 />
               </div>
-              {readerControls && pageMeta?.ayahs?.length > 0 && (
-                <div
-                  onClick={e => e.stopPropagation()}
-                  className={'mt-1 flex w-full shrink-0 items-center gap-1 overflow-x-auto border-t pt-1 pb-0.5 ' + (night ? 'border-white/10' : 'border-amber-200/70')}
-                >
-                  <span className={'shrink-0 text-[9px] font-bold ' + (night ? 'text-mint' : 'text-slate-500')}>اضغط مطولاً على الآية لتلاوتها:</span>
-                  {pageMeta.ayahs.map((a, idx) => {
-                    const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onTouchStart={() => startLongPressAyah(a, idx)}
-                        onTouchEnd={cancelLongPressAyah}
-                        onTouchMove={cancelLongPressAyah}
-                        onMouseDown={() => startLongPressAyah(a, idx)}
-                        onMouseUp={cancelLongPressAyah}
-                        onMouseLeave={cancelLongPressAyah}
-                        onClick={() => { setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
-                        className={'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (night ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
-                        title={`اضغط مطولاً أو المس لتلاوة الآية ${a.n}`}
-                      >
-                        ﴿{a.n}﴾
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
+
             </div>
           ) : pageMeta?.ayahs?.length ? (
             <div className={'mx-auto max-h-full overflow-y-auto max-w-xl rounded-2xl border-2 p-4 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : 'border-brass-deep/50 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
@@ -771,6 +744,25 @@ export default function Worship({ remoteCfg = {}, initialSub = '' }) {
 
         {readerControls && (
           <div className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-[11px] backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
+            {pageMeta?.ayahs?.length > 0 && (
+              <div onClick={e => e.stopPropagation()} className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                <span className={'shrink-0 text-[10px] font-bold ' + (night ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
+                {pageMeta.ayahs.map((a, idx) => {
+                  const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => { haptic(12); setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
+                      className={'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (night ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
+                      title={`تلاوة الآية ${a.n}`}
+                    >
+                      ﴿{a.n}﴾
+                    </button>
+                  )
+                })}
+              </div>
+            )}
             {pageMeta?.ayahs?.length > 0 && (
               <div className="flex items-center justify-between gap-1.5">
                 <span className="truncate text-[10px] font-bold text-brand dark:text-mint">
