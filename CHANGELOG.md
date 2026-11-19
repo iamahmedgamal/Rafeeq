@@ -1,3 +1,8 @@
+## [2.5.2] - Build 252
+- Upgraded `RafeeqAudioService` with `MediaSession`/`MediaStyle`, `AudioFocus` (auto-pause & auto-resume on calls), headphone-unplug pause, monochrome status-bar icon, and 3x stream reconnect.
+- Upgraded `PrayerWidgetProvider` with exact-minute `AlarmManager` refresh at each prayer time.
+- Aligned `APP_RELEASE_NOTES`, `public/version.json`, and `PROJECT_STATUS.md`.
+
 ## v2.2.0 (Build 220) — 2026-11-18
 
 ### الإشعارات على أندرويد (إصلاح أساسي)

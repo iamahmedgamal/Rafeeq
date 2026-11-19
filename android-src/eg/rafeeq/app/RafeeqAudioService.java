@@ -32,15 +32,21 @@ public class RafeeqAudioService extends Service {
   private String curArtist = "بث مباشر";
   private String curUrl = "";
   private boolean isPlaying = false;
+  private boolean pausedByFocusLoss = false;
   private int retryCount = 0;
 
   private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
-    if (focusChange == AudioManager.AUDIOFOCUS_LOSS || focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+    if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
+      pausedByFocusLoss = false;
+      pausePlayback();
+    } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+      pausedByFocusLoss = isPlaying;
       pausePlayback();
     } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK && player != null) {
       try { player.setVolume(0.25f, 0.25f); } catch (Exception ignored) {}
     } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN && player != null) {
       try { player.setVolume(1.0f, 1.0f); } catch (Exception ignored) {}
+      if (pausedByFocusLoss) { pausedByFocusLoss = false; resumePlayback(); }
     }
   };
 
