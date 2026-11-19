@@ -12,9 +12,9 @@ import { APP_TONES, LEGACY_NOTIFICATION_CHANNELS, PRAYER_VOICES } from '../src/u
 test('V1.7.0 Global Release: version 1.7.0 / build 180 & restored GitHub Actions workflow', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   const ver = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
-  assert.equal(pkg.version, '2.6.4')
-  assert.equal(ver.version, '2.6.4')
-  assert.equal(ver.build, 264)
+  assert.equal(pkg.version, '2.6.5')
+  assert.equal(ver.version, '2.6.5')
+  assert.equal(ver.build, 265)
   assert.ok(fs.existsSync('.github/workflows/android-apk.yml'))
   assert.ok(fs.existsSync('.eslintrc.json'))
   assert.ok(fs.existsSync('.gitignore'))

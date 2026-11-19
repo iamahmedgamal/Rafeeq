@@ -343,20 +343,16 @@ export default function Vault({remoteCfg={}}){
       if(!pdfBytes){setErr('تعذر إنشاء ملف PDF');return}
       const fname=`rafeeq-${doc.id}.pdf`
       const cap=typeof window!=='undefined'?window.Capacitor:null
-      if(cap?.isNativePlatform?.()){
-        const {Filesystem,Directory}=await import('@capacitor/filesystem')
-        const {Share}=await import('@capacitor/share')
+      if(cap?.isNativePlatform?.()&&cap?.Plugins?.RafeeqSystem){
+        const sys=cap.Plugins.RafeeqSystem
         const b64=uint8ToBase64(pdfBytes)
-        if(mode==='download'){
-          try{
-            await Filesystem.writeFile({path:`Rafeeq/${fname}`,data:b64,directory:Directory.Documents,recursive:true})
-            setErr('تم حفظ ملف PDF في مجلد المستندات ✓')
-            return
-          }catch{}
+        if(mode==='download'&&sys.saveFile){
+          try{await sys.saveFile({filename:fname,base64:b64,mimeType:'application/pdf'});setErr('تم حفظ ملف PDF في التنزيلات ✓');return}catch{}
         }
-        const res=await Filesystem.writeFile({path:fname,data:b64,directory:Directory.Cache})
-        await Share.share({title:doc.title||'مستند رفيق',url:res.uri})
-        return
+        if(sys.shareFile){
+          await sys.shareFile({filename:fname,base64:b64,mimeType:'application/pdf',title:doc.title||'مستند رفيق'})
+          return
+        }
       }
       const blob=new Blob([pdfBytes],{type:'application/pdf'})
       if(mode==='share'&&navigator.canShare){

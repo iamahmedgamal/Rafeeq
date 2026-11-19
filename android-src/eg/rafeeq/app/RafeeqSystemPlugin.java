@@ -8,7 +8,12 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.PowerManager;
+import android.os.Environment;
 import android.provider.Settings;
+import android.util.Base64;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import com.getcapacitor.JSArray;
@@ -112,6 +117,55 @@ public class RafeeqSystemPlugin extends Plugin {
       call.resolve();
     } catch (SecurityException e) {
       call.reject("permission_denied");
+    }
+  }
+
+
+  @PluginMethod
+  public void saveFile(PluginCall call) {
+    try {
+      String filename = call.getString("filename", "rafeeq-file.png").replaceAll("[^a-zA-Z0-9._-]", "_");
+      String b64 = call.getString("base64", "");
+      if (b64.isEmpty()) { call.reject("missing_data"); return; }
+      byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+      File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+      if (dir == null || (!dir.exists() && !dir.mkdirs())) dir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
+      File out = new File(dir, filename);
+      try (FileOutputStream fos = new FileOutputStream(out)) { fos.write(bytes); }
+      JSObject r = new JSObject();
+      r.put("ok", true);
+      r.put("path", out.getAbsolutePath());
+      call.resolve(r);
+    } catch (Exception e) {
+      call.reject(e.getMessage());
+    }
+  }
+
+  @PluginMethod
+  public void shareFile(PluginCall call) {
+    try {
+      String filename = call.getString("filename", "rafeeq-file.png").replaceAll("[^a-zA-Z0-9._-]", "_");
+      String b64 = call.getString("base64", "");
+      String mime = call.getString("mimeType", "application/octet-stream");
+      String title = call.getString("title", "مشاركة من تطبيق رفيق");
+      if (b64.isEmpty()) { call.reject("missing_data"); return; }
+      byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+      File cacheDir = new File(getContext().getCacheDir(), "share");
+      if (!cacheDir.exists()) cacheDir.mkdirs();
+      File out = new File(cacheDir, filename);
+      try (FileOutputStream fos = new FileOutputStream(out)) { fos.write(bytes); }
+      Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", out);
+      Intent share = new Intent(Intent.ACTION_SEND);
+      share.setType(mime);
+      share.putExtra(Intent.EXTRA_STREAM, uri);
+      share.putExtra(Intent.EXTRA_SUBJECT, title);
+      share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+      Intent chooser = Intent.createChooser(share, title);
+      chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      getContext().startActivity(chooser);
+      call.resolve();
+    } catch (Exception e) {
+      call.reject(e.getMessage());
     }
   }
 
