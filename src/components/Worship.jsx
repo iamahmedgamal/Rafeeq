@@ -147,6 +147,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [activeAyahIdx, setActiveAyahIdx] = useState(0)
   const [autoAdvancePage, setAutoAdvancePage] = useState(false)
   const quranAudioRef = useRef(null)
+  const playingModeRef = useRef('')
 
   const [city, setCity] = useState(() => ls.get('rafeeq_prayer_city') || 'Cairo')
   const [prayers, setPrayers] = useState(() => ls.get('rafeeq_prayer_times') || null)
@@ -298,6 +299,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       try {
         quranAudioRef.current.src = u
         await quranAudioRef.current.play()
+        playingModeRef.current = 'page'
         setPlayingAudio(true)
         syncMediaPlaybackNotif(true, `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`, RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
         if ('mediaSession' in navigator) {
@@ -399,6 +401,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const baseUrl = RECITER_URLS[reciter]
     quranAudioRef.current.src = baseUrl ? `${baseUrl}/${String(sNum).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${sNum}.mp3`
     quranAudioRef.current.play().then(() => {
+      playingModeRef.current = 'surah'
       setPlayingAudio(true)
       syncMediaPlaybackNotif(true, curSurahName || 'تلاوة القرآن الكريم', RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
       if ('mediaSession' in navigator) {
@@ -417,7 +420,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   const handleAudioEnded = () => {
-    if (playMode === 'page' && pageMeta?.page === page && pageMeta?.ayahs?.length) {
+    if (playingModeRef.current === 'page' && pageMeta?.page === page && pageMeta?.ayahs?.length) {
       const nextIdx = activeAyahIdx + 1
       if (nextIdx < pageMeta.ayahs.length) {
         playSpecificAyah(pageMeta.ayahs[nextIdx], nextIdx)
@@ -669,7 +672,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     </div>
   )
 
-  if (readingOpen) {
+  const renderReader = () => {
     const night = readerNight
     const sepia = readerMode === 'sepia'
     const bgClass = night ? 'bg-[#091A1D] text-[#E8F0EE]' : sepia ? 'bg-[#F5E9D3] text-[#2B1E12]' : 'bg-[#FFFDF7] text-[#1A1A1A]'
@@ -880,14 +883,22 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           </div>
         )}
         {tafsirModal && createPortal(tafsirModal, document.body)}
-        <audio ref={quranAudioRef} onEnded={handleAudioEnded} onError={()=>{setPlayingAudio(false);syncMediaPlaybackNotif(false)}} />
+
       </div>
     )
     return typeof document !== 'undefined' ? createPortal(readerEl, document.body) : readerEl
   }
 
-  return (
-    <div className="space-y-4">
+  return <>
+    <audio ref={quranAudioRef} preload="none" onEnded={handleAudioEnded} />
+        <audio ref={radioRef} preload="none" onError={() => {
+          if (!radioLoading && radioOn) {
+            setRadioOn(false)
+            syncMediaPlaybackNotif(false)
+            setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
+          }
+        }} />
+    {readingOpen ? renderReader() : <div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
         <div className="grid grid-cols-5 gap-1">
           {[['prayers', 'المواقيت'], ['quran', 'المصحف'], ['adhkar', en ? 'Adhkar' : 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'الاستماع']].map(([k, l]) => (
@@ -896,13 +907,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </button>
           ))}
         </div>
-        <audio ref={radioRef} preload="none" onError={() => {
-          if (!radioLoading && radioOn) {
-            setRadioOn(false)
-            syncMediaPlaybackNotif(false)
-            setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
-          }
-        }} />
+
       </div>
 
       {sub === 'quran' && (
@@ -1007,7 +1012,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
           </div>
           {tafsirModal && createPortal(tafsirModal, document.body)}
-          <audio ref={quranAudioRef} onEnded={handleAudioEnded} />
+
         </div>
       )}
 
@@ -1217,8 +1222,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}
-    </div>
-  )
+    </div>}
+  </>
 }
 
 
