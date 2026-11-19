@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark,
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
+import { getProPlans } from '../utils/planPricing'
 import { APP_VERSION } from '../utils/updater'
 import { useAppLang } from '../utils/i18n'
 import { BUILTIN } from '../data/services'
@@ -50,17 +51,20 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 49, proPriceYearly: 399 })
+  const [pricing, setPricing] = useState(null)
   const [feature, setFeature] = useState('services')
   const [faq, setFaq] = useState(0)
   const [menu, setMenu] = useState(false)
   const [installHelp, setInstallHelp] = useState(false)
 
   useEffect(() => {
+    getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) setPricing(snapshot.data()) }).catch(() => {})
     try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })) } }).catch(() => {}) } catch {}
     try { if (!sessionStorage.getItem('rfq_visit_logged')) { sessionStorage.setItem('rfq_visit_logged', '1'); ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_visit', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } } catch {}
   }, [])
   useEffect(() => { document.title = en ? 'Rafeeq — your everyday companion in Egypt' : 'رفيق — كل مشاويرك ومصالحك في تطبيق واحد' }, [en])
 
+  const [monthly, , yearly] = getProPlans(pricing || { monthlyEgp: cfg.proPriceMonthly, yearlyEgp: cfg.proPriceYearly })
   const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '')
   const dlUrl = cfg.playStoreUrl || cfg.apkUrl
   const dlLabel = cfg.landingCta?.trim() || (cfg.playStoreUrl ? tx('حمّله من Google Play', 'Get it on Google Play') : (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android')))
@@ -204,8 +208,8 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div className="relative rounded-[24px] border-2 border-brass bg-white p-7 shadow-[0_24px_60px_-34px_rgba(138,106,43,.6)] dark:bg-night-2">
             <span className="absolute -top-3 rounded-full bg-brass px-3 py-1 text-[11px] font-extrabold text-nile [inset-inline-start:24px]"><Star size={11} className="-mt-0.5 me-1 inline" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
             <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('برو', 'Pro')}</h3>
-            <p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white"><span className="rf-num">{cfg.proPriceMonthly}</span> <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه / شهر', 'EGP / month')}</span></p>
-            <p className="text-[13px] text-slate-500">{tx(`أو ${cfg.proPriceYearly} جنيه في السنة`, `or ${cfg.proPriceYearly} EGP a year`)}</p>
+            <p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white"><span className="rf-num">{monthly.egp}</span> <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه / شهر', 'EGP / month')}</span></p>
+            <p className="text-[13px] text-slate-500">{tx(`أو ${yearly.egp} جنيه في السنة`, `or ${yearly.egp} EGP a year`)}</p>
             <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx('كل حاجة في المجاني', 'Everything in Free'), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brass-deep dark:text-brass" />{p}</li>)}</ul>
           </div>
         </div>

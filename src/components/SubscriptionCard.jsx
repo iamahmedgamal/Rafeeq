@@ -2,7 +2,8 @@ import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useState } from 'react'
-import { doc, getDoc } from 'firebase/firestore'
+import { onAuthStateChanged } from 'firebase/auth'
+import { collection, doc, getDoc, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
 import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { INSTAPAY, PAYPAL } from '../config'
@@ -62,6 +63,31 @@ export default function SubscriptionCard({ lang = 'ar' }) {
   const [receiptData, setReceiptData] = useState('')
   const [proofBusy, setProofBusy] = useState(false)
   const [lastProofText, setLastProofText] = useState('')
+  const [payments, setPayments] = useState([])
+  const [paymentsStatus, setPaymentsStatus] = useState('')
+
+  useEffect(() => {
+    if (!expanded) return
+    let unsubscribe = () => {}
+    const stopAuth = onAuthStateChanged(auth, user => {
+      unsubscribe()
+      setPayments([])
+      if (!user || user.isAnonymous) {
+        setPaymentsStatus('')
+        return
+      }
+      setPaymentsStatus(lang === 'en' ? 'Loading payment requests…' : 'جاري تحميل طلبات الدفع…')
+      const requests = query(collection(db, 'paymentRequests'), where('uid', '==', user.uid), orderBy('createdAt', 'desc'), limit(10))
+      unsubscribe = onSnapshot(requests, snapshot => {
+        setPayments(snapshot.docs.map(item => ({ ...item.data(), id: item.id })))
+        setPaymentsStatus('')
+      }, () => {
+        setPayments([])
+        setPaymentsStatus(lang === 'en' ? 'Could not load payment requests.' : 'تعذر تحميل طلبات الدفع.')
+      })
+    })
+    return () => { stopAuth(); unsubscribe() }
+  }, [expanded, lang])
 
   useEffect(() => {
     getDoc(doc(db, 'settings', 'pricing')).then(s => {
@@ -87,6 +113,19 @@ export default function SubscriptionCard({ lang = 'ar' }) {
 
   const plans = getProPlans(pricing)
   const planDetails = plans.find(plan => plan.id === selPlan)
+  const paymentLabels = {
+    activated: ['تم التفعيل', 'Activated'],
+    code_sent: ['تم إرسال الكود', 'Code sent'],
+    rejected: ['مرفوض', 'Rejected'],
+    refunded: ['مسترد', 'Refunded'],
+    processing: ['قيد المراجعة', 'Under review'],
+    approved: ['تم اعتماد الدفع', 'Payment approved'],
+    cancelled: ['ملغى', 'Cancelled'],
+    completed: ['مكتمل', 'Completed'],
+    failed: ['تعذر الدفع', 'Failed'],
+    trial: ['تجريبي', 'Trial'],
+    pending: ['بانتظار المراجعة', 'Awaiting review']
+  }
 
   const resolveInstaUrl = () => {
     const raw = String(pricing.instapayHandle || '').trim()
@@ -227,6 +266,20 @@ export default function SubscriptionCard({ lang = 'ar' }) {
             <p>• شارة «رفيق برو» + تعديل منشوراتك + مشاركة الأسرة مع شريكك + خزنة مفتوحة.</p>
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
+
+          {paymentsStatus && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{paymentsStatus}</p>}
+          {payments.length > 0 && <section className="space-y-2" aria-label={lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}>
+            <h3 className="text-xs font-bold">{lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}</h3>
+            <ul className="space-y-2">
+              {payments.map(payment => <li key={payment.id} className="rounded-xl bg-paper p-3 text-xs dark:bg-night">
+                <div className="flex flex-wrap justify-between gap-2">
+                  <bdi className="break-all">{payment.requestId || payment.id}</bdi>
+                  <strong>{(paymentLabels[payment.status] || paymentLabels.pending)[lang === 'en' ? 1 : 0]}</strong>
+                </div>
+                {payment.status === 'code_sent' && payment.sentCode && <bdi className="mt-1 block font-mono">{payment.sentCode}</bdi>}
+              </li>)}
+            </ul>
+          </section>}
 
           {!isPro && pricing.showPlans && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">

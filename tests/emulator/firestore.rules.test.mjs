@@ -65,6 +65,18 @@ test('paymentRequests: extra fields rejected, real request accepted', async () =
   await assertFails(setDoc(doc(anon, 'paymentRequests', 'q2'), { ...base, uid: 'anon1', email: '' }))
   await assertSucceeds(setDoc(doc(g1, 'paymentRequests', 'q1'), base))
 })
+test('paymentRequests: payment reviewers can read but cannot write decisions directly', async () => {
+  const reviewer = googleCtx('reviewer')
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore()
+    await setDoc(doc(db, 'admins', 'reviewer@gmail.com'), { role: 'admin', perms: { payments: true } })
+    await setDoc(doc(db, 'paymentRequests', 'review-test'), { uid: 'g1', status: 'pending' })
+  })
+  await assertSucceeds(getDoc(doc(reviewer, 'paymentRequests', 'review-test')))
+  await assertSucceeds(getDoc(doc(g1, 'paymentRequests', 'review-test')))
+  await assertFails(getDoc(doc(googleCtx('other'), 'paymentRequests', 'review-test')))
+  await assertFails(updateDoc(doc(reviewer, 'paymentRequests', 'review-test'), { status: 'activated' }))
+})
 test('familyInvites: only signed-in (non-anonymous) users can look up a code', async () => {
   await assertFails(getDoc(doc(anon, 'familyInvites', 'ABC12345')))
   await assertSucceeds(getDoc(doc(g1, 'familyInvites', 'ABC12345')))

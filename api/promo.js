@@ -3,7 +3,7 @@ import { getProPlans } from '../src/utils/planPricing.js'
 import { reviewPayment } from '../server/_paymentReview.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken , patchFields } from '../server/_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const RATE_WINDOW_MS = 15000
 export const HOURLY_WINDOW_MS = 3600000
@@ -59,8 +59,13 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso) {
     const rows = await fq.json()
     for (const row of rows) {
       if (!row?.document?.name) continue
-      const famId = row.document.name.split('/').pop()
-      await patchFields(base, `families/${famId}`, { proExpiresAt: newExpIso || '', proUpdatedAt: new Date().toISOString() }, fsHeaders).catch(() => {})
+      const family = fromFsDoc(row.document)
+      if (Date.parse(family.proExpiresAt) >= Date.parse(newExpIso)) continue
+      const write = partialUpdateWrite(row.document.name, {
+        proExpiresAt: newExpIso,
+        proUpdatedAt: new Date().toISOString()
+      }, { updateTime: row.document.updateTime })
+      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) }).catch(() => {})
     }
   } catch {}
 }
