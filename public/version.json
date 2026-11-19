@@ -1,6 +1,6 @@
 {
-  "version": "2.5.8",
-  "build": 258,
+  "version": "2.5.9",
+  "build": 259,
   "apkUrl": "https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk",
   "bundleUrl": "",
   "notes": "إعادة تنظيم إعدادات الداشبورد إلى 4 تبويبات فرعية مريحة وسريعة.\nترتيب الشاشة الرئيسية في 3 مجموعات واضحة لتسهيل الوصول.\nتوسيع بيانات القاهرة والجيزة في المصالح الحكومية والمواقف والأتوبيسات والمدارس."

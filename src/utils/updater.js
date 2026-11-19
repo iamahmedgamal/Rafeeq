@@ -1,5 +1,5 @@
-export const APP_VERSION = '2.5.8'
-export const APP_BUILD = 258
+export const APP_VERSION = '2.5.9'
+export const APP_BUILD = 259
 export const APP_RELEASE_NOTES = "إعادة تنظيم إعدادات الداشبورد إلى 4 تبويبات فرعية مريحة وسريعة.\nترتيب الشاشة الرئيسية في 3 مجموعات واضحة لتسهيل الوصول.\nتوسيع بيانات القاهرة والجيزة في المصالح الحكومية والمواقف والأتوبيسات والمدارس."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
