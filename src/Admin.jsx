@@ -40,6 +40,7 @@ import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activ
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
   catalog:'المدارس والمواصلات',
+  payments:'مراجعة طلبات الدفع',
   tickets:'التذاكر وخدمة العملاء',
   outbound:'الرسائل والإشعارات',
   analytics:'الاطلاع على الإحصائيات',
@@ -49,7 +50,7 @@ const ROLE_PRESETS={
   support:{tickets:true,outbound:true,analytics:true},
   community_mod:{tickets:true,analytics:true},
   editor:{services:true,catalog:true,analytics:true},
-  full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,settings:true}
+  full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,payments:true,settings:true}
 }
 export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
@@ -72,10 +73,10 @@ const exportCsv=(filename,headers,rows)=>{
 
 export default function Admin(){
   const s=useAuthRole(),{user,role,loading}=s
-  const [tab,setTab]=useState('home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
+  const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)
-  const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(false),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
+  const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('نوفمبر 2026')
   const [peakLive,setPeakLive]=useState(()=>{try{return Number(localStorage.getItem('rfq_peak_live')||0)}catch{return 0}})
@@ -137,9 +138,9 @@ export default function Admin(){
   const [cmdOpen,setCmdOpen]=useState(false)
   const [cmdQuery,setCmdQuery]=useState('')
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
-  useModal(mobileNavOpen,()=>setMobileNavOpen(false))
-  useModal(!!user360,()=>setUser360(null))
-  useModal(cmdOpen,()=>setCmdOpen(false))
+  const mobileNavRef=useModal(mobileNavOpen,()=>setMobileNavOpen(false))
+  const userPanelRef=useModal(!!user360,()=>setUser360(null))
+  const commandRef=useModal(cmdOpen,()=>setCmdOpen(false))
   const [previewKey,setPreviewKey]=useState(0)
   const [customFaqs,setCustomFaqs]=useState([])
   const [customAdhkar,setCustomAdhkar]=useState([])
@@ -273,6 +274,12 @@ export default function Admin(){
     return()=>unsubs.forEach(u=>u())
   },[role])
 
+  useEffect(()=>{
+    const restoreTab=()=>setTab(window.history.state?.rafeeqAdminTab||'home')
+    window.addEventListener('popstate',restoreTab)
+    return()=>window.removeEventListener('popstate',restoreTab)
+  },[])
+
   const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ بنجاح')}catch(e){setMsg('فشل: '+e.message)}}
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
   useEffect(()=>{
@@ -306,7 +313,7 @@ export default function Admin(){
     ['transit','المواصلات المجتمعية','content',can(s,'catalog')],
     ['schools','المدارس','content',can(s,'catalog')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
-    ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')],
+    ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
     ['releases','الإصدارات والتحديثات','product',can(s,'settings')],
     ['website','الموقع','product',can(s,'settings')],
     ['audio','الأذان والنغمات','product',can(s,'settings')],
@@ -376,13 +383,21 @@ export default function Admin(){
     return [u.name,u.email,u.uid,u.device,cp?.username,cp?.displayName].some(v=>String(v||'').toLowerCase().includes(dbNeedle))
   }).slice(0,15):[]
 
-  const curNav=NAV.find(n=>n[0]===tab)||NAV[0]
+  const curNav=NAV.find(n=>n[0]===selectedTab)||NAV[0]
+  const tab=curNav[0]
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
-  const go=k=>{setTab(k);setMobileNavOpen(false);try{window.scrollTo({top:0})}catch{}}
+  const go=k=>{
+    if(!NAV.some(([key])=>key===k))return
+    if(k!==tab)window.history.pushState({...window.history.state,rafeeqAdminTab:k},'')
+    setTab(k)
+    setMobileNavOpen(false)
+    window.scrollTo({top:0})
+  }
   const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>signOut(auth)}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
+    <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
-    {mobileNavOpen&&<div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
+    {mobileNavOpen&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
       <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur dark:border-night-line dark:bg-night-2/90 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
@@ -394,18 +409,18 @@ export default function Admin(){
         <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
         <button type="button" onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})} className="hidden rounded-lg px-2 py-1.5 text-xs font-bold hover:bg-paper sm:inline-flex dark:hover:bg-night">{lang==='ar'?'EN':'ع'}</button>
       </header>
-      <main className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
+      <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-4 py-2.5 text-xs font-bold text-nile dark:text-brass">
           <span>تنبيهات تحتاج مراجعتك الآن: {openCount>0?`تذاكر مفتوحة (${openCount}) `:''}{pendingPays>0?`· طلبات دفع معلّقة (${pendingPays})`:''}</span>
           <div className="flex gap-1.5">
-            {openCount>0&&<button type="button" onClick={()=>setTab('tickets')} className="rounded-xl bg-nile px-2.5 py-1 text-[11px] text-white">فتح التذاكر</button>}
-            {pendingPays>0&&<button type="button" onClick={()=>setTab('promos')} className="rounded-xl bg-brand px-2.5 py-1 text-[11px] text-white">مراجعة الدفع</button>}
+            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="rounded-xl bg-nile px-2.5 py-1 text-[11px] text-white">فتح التذاكر</button>}
+            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="rounded-xl bg-brand px-2.5 py-1 text-[11px] text-white">مراجعة الدفع</button>}
           </div>
         </div>}
         {msg&&<div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-brand/25 bg-mint-wash px-4 py-2.5 text-[13px] font-medium text-nile dark:border-brand/30 dark:bg-brand/15 dark:text-white"><span>{msg}</span><button type="button" onClick={()=>setMsg('')} className="shrink-0 text-slate-500 hover:text-nile dark:hover:text-white" aria-label="إغلاق"><XIcon size={15}/></button></div>}
 
         {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
-      <div className="w-full max-w-4xl max-h-[88vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
+      <div ref={userPanelRef} role="dialog" aria-modal="true" aria-label="ملف المستخدم" className="w-full max-w-4xl max-h-[88vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-softgray pb-2 dark:border-night-line">
           <div><h3 className="font-extrabold text-base">ملف المستخدم — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {user360.cp?.referralCode||'—'} · مدعو من: {user360.cp?.referredBy||'مباشر'} · عدد دعواته: {(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
@@ -504,14 +519,14 @@ export default function Admin(){
 
         {cmdOpen&&<div className="fixed inset-0 z-50 flex items-start justify-center bg-navy/70 p-4 pt-16 backdrop-blur-sm" onClick={()=>setCmdOpen(false)}>
           <div className="w-full max-w-lg rounded-3xl border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-line pb-2 dark:border-night-line">
+            <div ref={commandRef} role="dialog" aria-modal="true" aria-label="بحث وأوامر" className="flex items-center justify-between border-b border-line pb-2 dark:border-night-line">
               <span className="text-xs font-extrabold text-nile dark:text-mint">⚡ لوحة الأوامر والانتقال الفوري (Command Palette)</span>
               <button type="button" onClick={()=>setCmdOpen(false)} className="rounded-lg bg-paper px-2 py-0.5 text-xs font-bold dark:bg-night">ESC ✕</button>
             </div>
             <input autoFocus className={inp} value={cmdQuery} onChange={e=>setCmdQuery(e.target.value)} placeholder="اكتب اسم قسم، مصلحة حكومية، أو اسم مستخدم للقفز فوراً..."/>
             <div className="max-h-64 overflow-y-auto space-y-1 text-xs">
               {tabs.filter(([k,l])=>!cmdQuery.trim()||l.toLowerCase().includes(cmdQuery.toLowerCase())||k.includes(cmdQuery.toLowerCase())).map(([k,l])=>(
-                <button key={k} type="button" onClick={()=>{setTab(k);setCmdOpen(false);setCmdQuery('')}} className="flex w-full items-center justify-between rounded-xl bg-paper px-3 py-2 text-right font-bold hover:bg-mint-wash dark:bg-night dark:hover:bg-night-line">
+                <button key={k} type="button" onClick={()=>{go(k);setCmdOpen(false);setCmdQuery('')}} className="flex w-full items-center justify-between rounded-xl bg-paper px-3 py-2 text-right font-bold hover:bg-mint-wash dark:bg-night dark:hover:bg-night-line">
                   <span>انتقال إلى قسم: {l}</span>
                   <span className="text-[10px] text-brand">فتح ←</span>
                 </button>
@@ -535,7 +550,7 @@ export default function Admin(){
         </div>}
 
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
-        <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>setTab('home')}>
+        <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
             <AdminOverview d={d} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={loadStatic} lang={lang}/>
@@ -567,7 +582,7 @@ export default function Admin(){
           {tab==='radar'&&can(s,'services')&&<AdminRadar/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
-          {tab==='promos'&&can(s,'settings')&&<AdminPromos/>}
+          {tab==='promos'&&<AdminPromos managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience/></div>}

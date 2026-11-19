@@ -37,7 +37,7 @@ export function exportPromoCodesCsv(codes = []) {
   a.click()
 }
 
-export default function AdminPromos() {
+export default function AdminPromos({ managePricing }) {
   const [codes, setCodes] = useState([])
   const [redemptions, setRedemptions] = useState([])
   const [payReqs, setPayReqs] = useState([])
@@ -71,15 +71,15 @@ export default function AdminPromos() {
   useModal(!!receiptModal,()=>setReceiptModal(null))
 
   const load = async () => {
-    try {
+    if (managePricing) try {
       const cSnap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'), limit(80)))
       setCodes(cSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
-    try {
+    if (managePricing) try {
       const rSnap = await getDocs(query(collection(db, 'promoRedemptions'), orderBy('redeemedAt', 'desc'), limit(40)))
       setRedemptions(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
-    try {
+    if (managePricing) try {
       const pSnap = await getDoc(doc(db, 'settings', 'pricing'))
       if (pSnap.exists()) setPricing(p => ({ ...p, ...pSnap.data() }))
     } catch {}
@@ -340,6 +340,7 @@ export default function AdminPromos() {
         {!filteredReqs.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد طلبات دفع في هذا التصنيف حالياً.</p>}
       </div>
 
+      {managePricing && <>
       <form onSubmit={savePricing} className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
@@ -424,6 +425,8 @@ export default function AdminPromos() {
         ))}
         {!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
+
+      </>}
 
       {receiptModal && (
         <div onClick={() => setReceiptModal(null)} className="fixed inset-0 z-50 flex flex-col bg-black/85 p-4">
