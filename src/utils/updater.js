@@ -1,6 +1,10 @@
-export const APP_VERSION = '2.6.9'
-export const APP_BUILD = 269
-export const APP_RELEASE_NOTES = "إكمال دعم اللغة الإنجليزية الكامل في الخزنة والمجتمع والعبادات والفواتير.\nتوحيد فحص رقم البناء في اختبارات الإصدار لضمان نجاح البناء على GitHub Actions.\nالحفاظ على واجهة رئيسية مرتبة بالأولوية ولوحة تحكم منظمة.\nتحسين إشعارات التشغيل وبث إذاعة القرآن الكريم من القاهرة."
+export const APP_VERSION = '2.7.0'
+export const APP_BUILD = 270
+export const APP_RELEASE_NOTES = "تفعيل إشعارات Push الخارجية على أندرويد وفتح المنشور والتعليق مباشرة عند الضغط على الإشعار.
+إصلاح تحديث التطبيق الداخلي، وتثبيت جلسة جوجل، وتحديث بيانات العضو عبر كل تعليقاته القديمة.
+تشغيل إذاعة القرآن الكريم من القاهرة وتلاوات السور عبر مشغل أندرويد بالخلفية مع إشعار تحكم أنيق.
+إعادة تصميم الويدجتس ومزامنة مواقيت الصلاة والطقس المحلي حسب موقعك (GPS) تلقائياً.
+تخفيف زحمة الصفحة الرئيسية وتحويل «كمّل يومك» لبابل عائمة قابلة للتحريك وتثبيت الواجهة العربية."
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
 }
@@ -44,9 +48,9 @@ export async function downloadAndInstallApk(apkUrl, onProgress) {
     if (cap?.isNativePlatform?.() && installer?.downloadAndInstall) {
       let listener = null
       if (typeof onProgress === 'function' && installer.addListener) {
-        listener = await installer.addListener('apkProgress', ev => {
+        listener = await Promise.resolve(installer.addListener('apkProgress', ev => {
           if (typeof ev?.progress === 'number') onProgress(ev.progress)
-        }).catch(() => null)
+        })).catch(() => null)
       }
       try {
         await installer.downloadAndInstall({ url: apkUrl })

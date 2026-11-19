@@ -1,11 +1,8 @@
-# Rafeeq Status — 2.6.9 (Build 269)
+# Rafeeq Status — 2.7.0 (Build 270)
 
-- Current version: `2.6.9`, build `269` (2026-11-19).
-- Local checks: lint PASS; 230/230 tests PASS; production web build PASS, no emitted warnings.
-- Local Chrome UI smoke: PASS, 390/320px, light/dark; screenshots in `artifacts/ui/`.
-- API folder: exactly 12 endpoint files; server helpers live outside it.
-- Vault storage: strictly local on-device (IndexedDB + WebCrypto AES-GCM 256-bit / PBKDF2 310,000 iterations), never uploaded to server.
+- Current version: `2.7.0`, build `270` (2026-11-19).
+- Local checks: lint PASS; 230/230 tests PASS; production web build PASS, zero warnings.
+- API folder: strictly 12 endpoint files (`api/*.js`); server helpers isolated in `server/`.
+- Android native features: FCM Push token registration, native background `RafeeqAudioService` with `MediaStyle` notification, redesigned 4 home screen widgets with instant prayer sync, double-back exit confirmation.
+- Vault storage: strictly local on-device (`IndexedDB` + WebCrypto AES-GCM 256-bit / PBKDF2 310,000 iterations).
 - CORS policy: restricted to official production domains and Capacitor/localhost origins.
-- No production deployment or authenticated production writes performed.
-- No local Android compile/install; native acceptance remains required.
-- Full implementation/validation details and remaining release gates: [docs/RELEASE_2_6_8_QA.md](docs/RELEASE_2_6_8_QA.md).

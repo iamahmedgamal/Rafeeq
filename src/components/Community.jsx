@@ -73,6 +73,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [editingPost, setEditingPost] = useState(null)
   const [openPostId, setOpenPostId] = useState(null)
   const [focusPostId, setFocusPostId] = useState(() => { try { const v = sessionStorage.getItem('rfq_focus_post') || ''; if (v) sessionStorage.removeItem('rfq_focus_post'); return v } catch { return '' } })
+  const [focusCommentId, setFocusCommentId] = useState(() => { try { const v = sessionStorage.getItem('rfq_focus_comment') || ''; if (v) sessionStorage.removeItem('rfq_focus_comment'); return v } catch { return '' } })
+  const [liveProfiles, setLiveProfiles] = useState({})
   const [commentsByPost, setCommentsByPost] = useState({})
   const [commentDraft, setCommentDraft] = useState({})
   const [commentOfficial, setCommentOfficial] = useState(false)
@@ -106,6 +108,59 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
   useEffect(() => { if (initialRoom) setRoom(initialRoom) }, [initialRoom])
   useEffect(() => onAuthStateChanged(auth, u => setUser(u)), [])
+  useEffect(() => {
+    const onOpenPost = ev => {
+      const pid = ev?.detail?.postId || ''
+      const cid = ev?.detail?.commentId || ''
+      if (pid) setFocusPostId(pid)
+      if (cid) setFocusCommentId(cid)
+    }
+    const onProfUpd = ev => {
+      const pr = ev?.detail
+      if (pr?.uid) setLiveProfiles(m => ({ ...m, [pr.uid]: pr }))
+    }
+    window.addEventListener('rfq_open_post', onOpenPost)
+    window.addEventListener('rfq_profile_updated', onProfUpd)
+    return () => {
+      window.removeEventListener('rfq_open_post', onOpenPost)
+      window.removeEventListener('rfq_profile_updated', onProfUpd)
+    }
+  }, [])
+  useEffect(() => {
+    if (!focusPostId || !user?.email) return
+    let live = true
+    const jumpToTarget = async () => {
+      try {
+        const pSnap = await getDoc(doc(db, 'communityPosts', focusPostId))
+        if (!live) return
+        if (pSnap.exists()) {
+          const pObj = { id: pSnap.id, ...pSnap.data() }
+          if (pObj.room && pObj.room !== room) setRoom(pObj.room)
+          setPosts(prev => prev.some(x => x.id === pObj.id) ? prev : [pObj, ...prev])
+        }
+        setOpenPostId(focusPostId)
+        const cSnap = await getDocs(query(collection(db, 'communityPosts', focusPostId, 'comments'), orderBy('createdAt', 'asc'), limit(80)))
+        if (!live) return
+        const cList = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active')
+        setCommentsByPost(p => ({ ...p, [focusPostId]: cList }))
+        setTimeout(() => {
+          const el = (focusCommentId && document.getElementById('rfq-cmt-' + focusCommentId)) || document.getElementById('rfq-post-' + focusPostId)
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            el.classList.add('ring-2', 'ring-brand')
+            setTimeout(() => el.classList.remove('ring-2', 'ring-brand'), 2600)
+          }
+          setFocusPostId('')
+          setFocusCommentId('')
+        }, 280)
+      } catch {
+        setFocusPostId('')
+        setFocusCommentId('')
+      }
+    }
+    jumpToTarget()
+    return () => { live = false }
+  }, [focusPostId, focusCommentId, user])
 
   useEffect(() => {
     if (!user || !user.email) { setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); setPosts([]); return }
@@ -139,7 +194,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         : query(collection(db, 'communityPosts'), where('room', '==', room), where('status', '==', 'active'), orderBy('pinned', 'desc'), orderBy('createdAt', 'desc'), startAfter(lastDoc), limit(15))
       const snap = await getDocs(q)
       const list = snap.docs.map(d => ({ ...d.data(), id: d.id }))
-      setPosts(prev => reset ? list : [...prev, ...list])
+      setPosts(prev => reset ? list : [...prev, ...list]); hydrateProfiles(list)
       setLastDoc(snap.docs[snap.docs.length - 1] || null)
       setHasMore(snap.docs.length === 15)
     } catch {
@@ -282,12 +337,45 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     }
   }
 
+  const hydrateProfiles = async (items = []) => {
+    const uids = [...new Set(items.filter(x => x?.uid && !x.isOfficialRafeeq).map(x => x.uid))].filter(uid => !liveProfiles[uid]).slice(0, 20)
+    if (!uids.length) return
+    const entries = await Promise.all(uids.map(async uid => {
+      try {
+        const s = await getDoc(doc(db, 'communityProfiles', uid))
+        return s.exists() ? [uid, s.data()] : null
+      } catch { return null }
+    }))
+    const valid = entries.filter(Boolean)
+    if (valid.length) setLiveProfiles(prev => ({ ...prev, ...Object.fromEntries(valid) }))
+  }
+
+  const resolveAuthor = item => {
+    if (!item || item.isOfficialRafeeq) return item
+    const lp = liveProfiles[item.uid]
+    if (!lp) return item
+    return {
+      ...item,
+      authorName: lp.displayName || item.authorName,
+      authorUsername: lp.username || item.authorUsername,
+      authorAvatar: lp.avatarId || item.authorAvatar,
+      authorFrame: lp.frameId || item.authorFrame,
+      authorNameColor: lp.nameColor ?? item.authorNameColor,
+      authorIsPro: lp.isPro ?? item.authorIsPro,
+      authorVerified: lp.isVerified ?? item.authorVerified,
+      authorCustomTag: lp.customTag ?? item.authorCustomTag,
+      authorPoints: lp.points ?? item.authorPoints
+    }
+  }
+
   const toggleComments = async postId => {
     if (openPostId === postId) { setOpenPostId(null); return }
     setOpenPostId(postId)
     try {
       const snap = await getDocs(query(collection(db, 'communityPosts', postId, 'comments'), orderBy('createdAt', 'asc'), limit(80)))
-      setCommentsByPost(p => ({ ...p, [postId]: snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active') }))
+      const cList = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active')
+      setCommentsByPost(p => ({ ...p, [postId]: cList }))
+      hydrateProfiles(cList)
     } catch {}
   }
 
@@ -574,7 +662,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             </div>
           </div>
           {!loading && !visiblePosts.length && <div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">لا توجد مشاركات مطابقة هنا بعد. ابدأ بأول سؤال أو نصيحة!</div>}
-          {visiblePosts.map(p => {
+          {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]
             const myV = myVotes[`post_${p.id}`] || 0
@@ -665,14 +753,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
                 {openPostId === p.id && (
                   <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-night-line">
-                    {topCmts.map(c => {
+                    {topCmts.map(rawC => { const c = resolveAuthor(rawC)
                       const cVote = myVotes[`comment_${c.id}`] || 0
                       const isBest = p.acceptedCommentId === c.id || c.isAccepted
                       const children = repliesMap[c.id] || []
                       const replyKey = `reply_${c.id}`
                       const isReplying = replyTarget?.postId === p.id && replyTarget?.parentId === c.id
                       return (
-                        <div key={c.id} className="space-y-1.5">
+                        <div id={'rfq-cmt-' + c.id} key={c.id} className="space-y-1.5 rounded-2xl transition-all">
                           <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-[11px] space-y-1 ' + (isBest ? 'border-brand bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
                             <div className="flex items-center justify-between gap-2">
                               <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
@@ -720,10 +808,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           </div>
 
                           {/* Nested Replies */}
-                          {children.map(rc => {
+                          {children.map(rawRc => { const rc = resolveAuthor(rawRc)
                             const rVote = myVotes[`comment_${rc.id}`] || 0
                             return (
-                              <div key={rc.id} className="mr-7 rounded-2xl border-r-2 border-amber-400/60 bg-white/80 p-2 text-[10px] shadow-sm dark:bg-[#0D2A2F] space-y-1">
+                              <div id={'rfq-cmt-' + rc.id} key={rc.id} className="mr-7 rounded-2xl border-r-2 transition-all border-amber-400/60 bg-white/80 p-2 text-[10px] shadow-sm dark:bg-[#0D2A2F] space-y-1">
                                 <div className="flex items-center justify-between gap-2">
                                   <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro, rc.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
                                     <AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />

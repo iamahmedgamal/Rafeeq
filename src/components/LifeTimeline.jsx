@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, CalendarClock, ChevronLeft, CloudSun, DollarSign, FileWarning, Landmark, Pill, ShieldCheck, Sparkles, Syringe, Train } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X } from 'lucide-react'
 import { FAMILY_VACCINES } from '../data/family'
-import { fetchCairoWeather, fetchExchangeRates } from '../utils/freeApis'
 import { METRO_STATION_COORDS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
+import { useModal } from '../utils/useModal'
 
 function readJson(key, fb) {
   try {
@@ -34,32 +35,35 @@ async function readVaultSummaries() {
 
 export default function LifeTimeline({ onNavigate }) {
   const [vaultDocs, setVaultDocs] = useState([])
-  const [weather, setWeather] = useState(null)
-  const [fx, setFx] = useState(null)
   const [nearestMetro, setNearestMetro] = useState(null)
-  const [quickModalOpen, setQuickModalOpen] = useState(false)
+  const [locBusy, setLocBusy] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [pos, setPos] = useState(() => readJson('rfq_quick_bubble_pos', { x: 16, y: 144 }))
+  const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, origX: 16, origY: 144 })
+  const panelRef = useModal(open, () => setOpen(false))
 
   useEffect(() => {
     let live = true
     readVaultSummaries().then(rows => { if (live) setVaultDocs(rows) })
-    fetchCairoWeather().then(w => { if (live && w) setWeather(w) }).catch(() => {})
-    fetchExchangeRates().then(f => { if (live && f) setFx(f) }).catch(() => {})
     return () => { live = false }
   }, [])
 
-
   const locateNearestStation = async () => {
+    if (locBusy) return
+    setLocBusy(true)
     try {
-      const pos = await getCurrentCoords()
-      if (!pos?.lat || !pos?.lng) return
+      const posRes = await getCurrentCoords()
+      if (!posRes?.lat || !posRes?.lng) return
       let best = null
       for (const [name, coords] of Object.entries(METRO_STATION_COORDS || {})) {
         const [lat, lng] = coords
-        const dKm = Math.hypot((lat - pos.lat) * 111, (lng - pos.lng) * 96)
+        const dKm = Math.hypot((lat - posRes.lat) * 111, (lng - posRes.lng) * 96)
         if (!best || dKm < best.dKm) best = { name, dKm: Math.round(dKm * 10) / 10 }
       }
       if (best) setNearestMetro(best)
-    } catch {}
+    } catch {} finally {
+      setLocBusy(false)
+    }
   }
 
   const mushafPage = useMemo(() => {
@@ -67,16 +71,9 @@ export default function LifeTimeline({ onNavigate }) {
     return Number.isFinite(p) && p >= 1 && p <= 604 ? p : 1
   }, [])
 
-  const savedRoutes = useMemo(() => {
-    const r = readJson('rfq_metro_saved', readJson('rfq_saved_metro', []))
-    return Array.isArray(r) ? r : []
-  }, [])
-
   const items = useMemo(() => {
     const list = []
     const now = Date.now()
-
-    // 1. Vault expiry summaries read locally from the vault IndexedDB database
     if (Array.isArray(vaultDocs)) {
       vaultDocs.forEach(d => {
         if (!d?.expiry) return
@@ -93,186 +90,182 @@ export default function LifeTimeline({ onNavigate }) {
         }
       })
     }
-
-    // 2. Active family medications (count only — no sensitive drug names exposed on Home)
     const meds = readJson('rfq_fam_meds', [])
     const activeMeds = Array.isArray(meds) ? meds.filter(m => m.ongoing || (m.taken || 0) < (m.total || 0)) : []
     if (activeMeds.length > 0) {
       list.push({
         id: 'meds-active',
         type: 'med',
-        title: `لديك ${activeMeds.length} جدول دواء نشط للأسرة`,
-        sub: 'افتح ملف الأسرة لمتابعة المواعيد والجرعات المسجلة',
+        title: `${activeMeds.length} جدول دواء نشط`,
+        sub: 'متابعة الجرعات والمواعيد',
         urgent: false,
         target: 'family'
       })
     }
-
-    // 3. Pending MOH mandatory vaccines for registered children
     const members = readJson('rfq_fam_members', [])
     const children = Array.isArray(members) ? members.filter(m => m.relation === 'طفل' && m.birthDate) : []
     if (children.length > 0) {
       const child = children[0]
       const doneArr = Array.isArray(child.vaccines) ? child.vaccines : []
-      let nextVac = null
       for (const st of FAMILY_VACCINES) {
         const pending = (st.mandatory || []).find(v => !doneArr.includes(v.id))
         if (pending) {
-          nextVac = { stage: st.label, name: pending.name }
+          list.push({
+            id: 'vac-next-' + child.id,
+            type: 'vac',
+            title: `تطعيم ${st.label}: ${pending.name}`,
+            sub: child.name,
+            urgent: false,
+            target: 'family'
+          })
           break
         }
       }
-      if (nextVac) {
-        list.push({
-          id: 'vac-next-' + child.id,
-          type: 'vac',
-          title: `تطعيم قادم (${nextVac.stage}): ${nextVac.name}`,
-          sub: `${child.name} · تطعيم وزارة الصحة`,
-          urgent: false,
-          target: 'family'
-        })
-      }
     }
-
-    return list.slice(0, 4)
+    return list.slice(0, 3)
   }, [vaultDocs])
 
-  const iconFor = type => {
-    if (type === 'vault') return <FileWarning size={16} className="text-gold" />
-    if (type === 'med') return <Pill size={16} className="text-coral" />
-    return <Syringe size={16} className="text-emerald" />
+  const onPointerDown = e => {
+    const pt = e.touches ? e.touches[0] : e
+    dragRef.current = { active: true, moved: false, startX: pt.clientX, startY: pt.clientY, origX: pos.x, origY: pos.y }
+  }
+  const onPointerMove = e => {
+    if (!dragRef.current.active) return
+    const pt = e.touches ? e.touches[0] : e
+    const dx = pt.clientX - dragRef.current.startX
+    const dy = pt.clientY - dragRef.current.startY
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) dragRef.current.moved = true
+    const maxX = Math.max(16, (typeof window !== 'undefined' ? window.innerWidth : 380) - 68)
+    const maxY = Math.max(120, (typeof window !== 'undefined' ? window.innerHeight : 760) - 96)
+    const nx = Math.min(maxX, Math.max(12, dragRef.current.origX + dx))
+    const ny = Math.min(maxY, Math.max(88, dragRef.current.origY - dy))
+    setPos({ x: nx, y: ny })
+  }
+  const onPointerUp = () => {
+    if (!dragRef.current.active) return
+    dragRef.current.active = false
+    try { localStorage.setItem('rfq_quick_bubble_pos', JSON.stringify(pos)) } catch {}
+    if (!dragRef.current.moved) setOpen(true)
   }
 
+  const iconFor = type => {
+    if (type === 'vault') return <FileWarning size={15} className="text-amber-600" />
+    if (type === 'med') return <Pill size={15} className="text-rose-500" />
+    return <Syringe size={15} className="text-brand" />
+  }
+
+  const go = target => { setOpen(false); onNavigate(target) }
+
   return (
-    <div className="space-y-2.5 my-3">
-      {/* Bento Daily Life Organizer Strip */}
-      <div className="rounded-[20px] border border-line bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-nile dark:text-white">
-            <Sparkles size={15} className="text-brand" />
-            <span>كمّل يومك</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[10px] font-bold">
-            {weather && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-mint">
-                <CloudSun size={12} className="text-brand" />
-                {weather.city}: {weather.temp}°C · {weather.label}
-              </span>
-            )}
-            {fx?.rates?.USD && (
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
-                <DollarSign size={11} />1 = {fx.rates.USD} EGP
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Bento 2-Column Smart Widgets */}
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('worship')}
-            className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
-          >
-            <div className="flex items-center justify-between w-full">
-              <span className="rounded-lg bg-mint-wash p-1.5 text-brand dark:bg-brand/20 dark:text-mint"><BookOpen size={14} /></span>
-              <span className="whitespace-nowrap text-[10px] font-bold text-brand dark:text-mint" dir="ltr">{mushafPage} / 604</span>
-            </div>
-            <div className="mt-2">
-              <p className="text-xs font-extrabold text-nile dark:text-white">ورد المصحف اليومي</p>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">أكمل التلاوة والتفسير أوفلاين</p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('transit')}
-            className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night"
-          >
-            <div className="flex items-center justify-between w-full">
-              <span className="rounded-lg bg-mint-wash p-1.5 text-brand dark:bg-brand/20 dark:text-mint"><Train size={14} /></span>
-              <span className="text-[10px] font-bold text-brand dark:text-mint">
-                {savedRoutes.length > 0 ? `${savedRoutes.length} محفوظ` : 'مشوارك'}
-              </span>
-            </div>
-            <div className="mt-2">
-              <p className="text-xs font-extrabold text-nile dark:text-white">المسار الأسرع والأوفر</p>
-              <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
-                {nearestMetro ? `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)` : savedRoutes[0] ? `${savedRoutes[0].from} ← ${savedRoutes[0].to}` : 'مترو، ترددي BRT، مونوريل، وقطار'}
-              </p>
-            </div>
-          </button>
-        </div>
-
-
-        {/* Quick Action Launcher Strip + Nearest Metro GPS Trigger */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-line pt-2.5 dark:border-night-line">
-          <button
-            type="button"
-            onClick={locateNearestStation}
-            className="inline-flex items-center gap-1 rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold text-nile hover:border-brand border border-line dark:border-night-line dark:bg-night dark:text-mint"
-          >
-            <Train size={12} className="text-brand" />
-            <span>{nearestMetro ? `📍 أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)` : '📍 تحديد أقرب محطة مترو لموقعي'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setQuickModalOpen(v => !v)}
-            className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm"
-          >
-            <Sparkles size={12} />
-            <span>⚡ إجراء سريع</span>
-          </button>
-        </div>
-
-        {quickModalOpen && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-2xl border border-brand/30 bg-mint-wash/40 p-2.5 dark:bg-night">
-            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('bills') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
-              🎤 تسجيل مصروف بالصوت
-            </button>
-            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('family') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
-              🌡️ تسجيل حرارة / دواء
-            </button>
-            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('vault') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
-              🔒 حفظ مستند بالخزنة
-            </button>
-            <button type="button" onClick={() => { setQuickModalOpen(false); onNavigate('transit') }} className="rounded-xl bg-white p-2 text-right text-[11px] font-extrabold text-nile shadow-sm dark:bg-night-2 dark:text-white">
-              🚇 حساب مشوار مترو/قطار
-            </button>
-          </div>
-        )}
-
-        {/* Active Alerts (Vault, Meds, Vaccines) */}
+    <>
+      <button
+        type="button"
+        onMouseDown={onPointerDown}
+        onMouseMove={onPointerMove}
+        onMouseUp={onPointerUp}
+        onTouchStart={onPointerDown}
+        onTouchMove={onPointerMove}
+        onTouchEnd={onPointerUp}
+        aria-label="إجراءات سريعة"
+        title="إجراءات سريعة (اسحب للتحريك)"
+        style={{ left: pos.x, bottom: pos.y, touchAction: 'none' }}
+        className="fixed z-40 grid h-13 w-13 place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-xl transition-transform active:scale-95 dark:border-night-line"
+      >
+        <Sparkles size={20} />
         {items.length > 0 && (
-          <div className="space-y-1.5 border-t border-line pt-2.5 dark:border-night-line">
-            <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
-              <span className="flex items-center gap-1"><CalendarClock size={13} className="text-brand" />أولوياتك وتنبيهاتك العائلية والورقية</span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-emerald"><ShieldCheck size={11} />محلي على جهازك</span>
-            </div>
-            {items.map(item => (
-              <button
-                key={item.id}
-                onClick={() => onNavigate(item.target)}
-                className={
-                  'flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-right transition ' +
-                  (item.urgent
-                    ? 'border-coral/50 bg-coral/10 dark:border-coral/40 dark:bg-coral/15'
-                    : 'border-softgray bg-cream hover:border-emerald/40 dark:border-night-line dark:bg-night')
-                }
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="shrink-0">{iconFor(item.type)}</div>
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-ink dark:text-softgray">{item.title}</p>
-                    <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{item.sub}</p>
-                  </div>
-                </div>
-                <ChevronLeft size={15} className="shrink-0 text-slate-400" />
-              </button>
-            ))}
-          </div>
+          <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-[16px] place-items-center rounded-full bg-amber-500 px-1 text-[9px] font-extrabold text-nile ring-2 ring-white dark:ring-night">
+            {items.length}
+          </span>
         )}
-      </div>
-    </div>
+      </button>
+
+      {open && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-[75] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-3 sm:items-center" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label="إجراءات سريعة">
+          <div ref={panelRef} tabIndex={-1} dir="rtl" onClick={e => e.stopPropagation()} className="rf-sheet-up w-full max-w-md space-y-3 rounded-[26px] border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
+            <div className="mx-auto h-1 w-10 rounded-full bg-slate-200 dark:bg-night-line" />
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="grid h-8 w-8 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/20"><Sparkles size={16} /></span>
+                <div>
+                  <h3 className="text-sm font-extrabold text-nile dark:text-white">إجراءات سريعة</h3>
+                  <p className="text-[10px] text-slate-500">اختصاراتك اليومية في ضغطة واحدة</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => setOpen(false)} className="rf-icon-btn" aria-label="إغلاق"><X size={17} /></button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => go('worship')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+                <BookOpen size={17} className="shrink-0 text-brand" />
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">ورد المصحف</p>
+                  <p className="text-[10px] font-bold text-brand" dir="ltr">ص {mushafPage} / 604</p>
+                </div>
+              </button>
+              <button type="button" onClick={() => go('bills')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+                <span className="text-base">🎤</span>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">مصروف بالصوت</p>
+                  <p className="text-[10px] text-slate-500">سجّل مصاريفك</p>
+                </div>
+              </button>
+              <button type="button" onClick={() => go('family')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+                <span className="text-base">💊</span>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">حرارة / دواء</p>
+                  <p className="text-[10px] text-slate-500">ملف الأسرة</p>
+                </div>
+              </button>
+              <button type="button" onClick={() => go('vault')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+                <span className="text-base">🔒</span>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">حفظ مستند</p>
+                  <p className="text-[10px] text-slate-500">الخزنة المشفّرة</p>
+                </div>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={locateNearestStation}
+              className="flex w-full items-center justify-between gap-2 rounded-2xl border border-line bg-paper px-3.5 py-2.5 text-xs font-bold text-nile hover:border-brand dark:border-night-line dark:bg-night dark:text-mint"
+            >
+              <span className="flex items-center gap-2">
+                <Train size={15} className="text-brand" />
+                <span>{locBusy ? 'جاري تحديد أقرب محطة...' : nearestMetro ? `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)` : 'تحديد أقرب محطة مترو لموقعي'}</span>
+              </span>
+              <ChevronLeft size={15} className="text-slate-400" />
+            </button>
+
+            {items.length > 0 && (
+              <div className="space-y-1.5 border-t border-line pt-2.5 dark:border-night-line">
+                <p className="flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                  <CalendarClock size={13} className="text-brand" />
+                  <span>تنبيهاتك القادمة</span>
+                </p>
+                {items.map(item => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => go(item.target)}
+                    className="flex w-full items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-right dark:border-night-line dark:bg-night"
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      {iconFor(item.type)}
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold text-nile dark:text-white">{item.title}</p>
+                        <p className="truncate text-[10px] text-slate-500">{item.sub}</p>
+                      </div>
+                    </div>
+                    <ChevronLeft size={14} className="shrink-0 text-slate-400" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>,
+        document.body
+      )}
+    </>
   )
 }

@@ -154,13 +154,14 @@ export const DICT={
 }
 
 export function getSavedLang(){
-  try{return localStorage.getItem('rfq_lang')==='en'?'en':'ar'}catch{return 'ar'}
+  try{localStorage.setItem('rfq_lang','ar')}catch{}
+  return 'ar'
 }
 
-export function applyLangDoc(lang){
+export function applyLangDoc(){
   try{
-    document.documentElement.lang=lang
-    document.documentElement.dir=lang==='en'?'ltr':'rtl'
-    localStorage.setItem('rfq_lang',lang)
+    document.documentElement.lang='ar'
+    document.documentElement.dir='rtl'
+    localStorage.setItem('rfq_lang','ar')
   }catch{}
 }

@@ -92,7 +92,7 @@ export default function Admin(){
   const [aiOn,setAiOn]=useState(true)
   const [aiFreeLim,setAiFreeLim]=useState('5')
   const [aiProLim,setAiProLim]=useState('25')
-  const [ptsCfg,setPtsCfg]=useState({post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5})
+  const [ptsCfg,setPtsCfg]=useState({post:1,comment:1,like:5,bestAnswer:20,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,transitApprove:10})
   const [playOn,setPlayOn]=useState(false)
   const [widgetsOn,setWidgetsOn]=useState(true)
   const [uiScale,setUiScale]=useState('normal')
@@ -979,7 +979,7 @@ export default function Admin(){
               <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">🏆 قواعد النقط في المجتمع (بدون خصم ديسلايك)</p>
                 <div className="grid grid-cols-3 gap-2 text-xs">
-                  {[['post','بوست'],['comment','تعليق'],['like','لايك'],['bestAnswer','أفضل إجابة'],['dailyActionCap','سقف يومي'],['dailyLikeCap','سقف لايكات'],['referralInviter','نقاط الداعي'],['referralInvitee','نقاط المدعو']].map(([k,lb])=>(
+                  {[['post','بوست'],['comment','تعليق'],['like','لايك'],['bestAnswer','أفضل إجابة'],['dailyActionCap','سقف يومي'],['dailyLikeCap','سقف لايكات'],['referralInviter','نقاط الداعي'],['referralInvitee','نقاط المدعو'],['transitApprove','اعتماد خط مواصلات']].map(([k,lb])=>(
                     <label key={k} className="space-y-0.5"><span className="text-[10px] font-bold">{lb}</span><input type="number" className={inp} value={ptsCfg[k]??0} onChange={e=>setPtsCfg(p=>({...p,[k]:Number(e.target.value)||0}))}/></label>
                   ))}
                 </div>

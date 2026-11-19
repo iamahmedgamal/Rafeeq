@@ -23,7 +23,7 @@ import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
 
-async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق') {
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '') {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
@@ -34,8 +34,13 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     if (!cap?.isNativePlatform?.()) return
     const mn = cap?.Plugins?.MediaNotif
     if (mn) {
-      if (playing) await mn.show({ title: `🎧 ${title}`, artist })
-      else await mn.hide()
+      if (playing) {
+        if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist })
+        else await mn.show({ title, artist })
+      } else {
+        if (mn.stopNative) await mn.stopNative()
+        await mn.hide()
+      }
       return
     }
     const { LocalNotifications } = await import('@capacitor/local-notifications')
@@ -488,22 +493,37 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const toggleRadio = async (forceIdx = null) => {
     const a = radioRef.current
-    if (!a) return
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null
+    const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
     setRadioErr('')
     haptic(10)
-    if (radioOn && forceIdx === null) { a.pause(); a.removeAttribute('src'); a.load(); setRadioOn(false); syncMediaPlaybackNotif(false); return }
-    if (forceIdx !== null) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+    if (radioOn && forceIdx === null) {
+      if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+      setRadioOn(false)
+      syncMediaPlaybackNotif(false)
+      return
+    }
+    if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
     setRadioLoading(true)
     const rawUrls = await loadRadioUrls()
     const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
     const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
+    if (isAndroidNative && urls[0]) {
+      try {
+        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0])
+        setRadioOn(true)
+        setRadioLoading(false)
+        return
+      } catch {}
+    }
+    if (!a) { setRadioLoading(false); return }
     for (const u of urls) {
       try {
         a.src = u
         await Promise.race([a.play(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 9000))])
         setRadioOn(true)
         setRadioLoading(false)
-        syncMediaPlaybackNotif(true, en ? 'Cairo Quran Radio (Live)' : 'إذاعة القرآن الكريم — القاهرة', en ? 'Live Stream · Rafeeq' : 'بث مباشر · تطبيق رفيق')
+        syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
         if ('mediaSession' in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
@@ -1237,9 +1257,17 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   }
   const go=(n,r=rec)=>{
     const a=ref.current
-    if(!a)return
+    const srcUrl=urlFor(r,n)
+    const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]
+    const art=(RECITERS.find(x=>x.id===r)||{}).name||'تطبيق رفيق'
+    const cap=typeof window!=='undefined'?window.Capacitor:null
     setErr('');setSura(n);ls.set('rafeeq_listen_surah',String(n));ls.set('rafeeq_listen_reciter',r)
-    a.src=urlFor(r,n)
+    if(cap?.isNativePlatform?.()&&cap?.Plugins?.MediaNotif?.playUrl){
+      syncMediaPlaybackNotif(true,'سورة '+nm,art,srcUrl).then(()=>setOn(true)).catch(()=>setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت.'))
+      return
+    }
+    if(!a)return
+    a.src=srcUrl
     a.play().then(()=>{setOn(true);meta(r,n)}).catch(()=>{setOn(false);syncMediaPlaybackNotif(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')})
   }
   const stop=()=>{const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false);syncMediaPlaybackNotif(false)}

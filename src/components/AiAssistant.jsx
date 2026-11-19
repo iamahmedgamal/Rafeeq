@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useModal } from '../utils/useModal'
 import { Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
@@ -125,15 +126,14 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
   const abortRef = useRef(null)
 
   useEffect(() => { if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight }, [open, messages, busy, view])
+  const panelRef = useModal(open, () => setOpen(false))
   // While the chat is open the page behind it must not scroll (the bug where swiping in the chat moved the app).
   useEffect(() => {
     if (!open) return
     const html = document.documentElement, body = document.body
     const prev = [html.style.overflow, body.style.overflow, body.style.overscrollBehavior]
     html.style.overflow = 'hidden'; body.style.overflow = 'hidden'; body.style.overscrollBehavior = 'none'
-    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => { [html.style.overflow, body.style.overflow, body.style.overscrollBehavior] = prev; window.removeEventListener('keydown', onKey) }
+    return () => { [html.style.overflow, body.style.overflow, body.style.overscrollBehavior] = prev }
   }, [open])
   useEffect(() => () => abortRef.current?.abort(), [])
 
@@ -207,10 +207,11 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-night/50 sm:items-center sm:p-6" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={isEn ? 'Rafeeq assistant' : 'مساعد رفيق'}>
-          <div dir={isEn ? 'ltr' : 'rtl'} onClick={e => e.stopPropagation()}
-            className="rf-sheet-up flex h-[calc(100dvh-24px)] max-h-[720px] w-full flex-col overflow-hidden rounded-t-[26px] bg-white sm:h-[640px] sm:max-w-[420px] sm:rounded-[26px] dark:bg-night-2">
-            <header className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-3 dark:border-night-line">
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-2.5 sm:items-center sm:p-6" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={isEn ? 'Rafeeq assistant' : 'مساعد رفيق'}>
+          <div ref={panelRef} tabIndex={-1} dir={isEn ? 'ltr' : 'rtl'} onClick={e => e.stopPropagation()}
+            className="rf-sheet-up flex h-[76dvh] max-h-[600px] w-full max-w-[440px] flex-col overflow-hidden rounded-[28px] border border-line/80 bg-white shadow-2xl sm:h-[580px] dark:border-night-line dark:bg-night-2">
+            <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-slate-200 dark:bg-night-line" />
+            <header className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-2.5 dark:border-night-line">
               <div className="relative"><Avatar size={38} /><span className="absolute bottom-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 dark:border-night-2" style={{ insetInlineEnd: 0 }} /></div>
               <div className="min-w-0 flex-1">
                 <h3 className="truncate text-[15px] font-bold text-nile dark:text-white">{isEn ? 'Rafeeq' : 'رفيق'}</h3>

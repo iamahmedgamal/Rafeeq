@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore'
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, increment, limit, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
 import { db } from './firebase'
 import { ROUTE_STATUSES } from './utils/transitModeration'
 import { audit } from './audit'
@@ -57,8 +57,32 @@ export default function AdminTransit() {
 
   const setStatus = async (r, status) => {
     const history = [...(r.history || []), { prevStatus: r.status, nextStatus: status, at: new Date().toISOString() }]
-    await updateDoc(doc(db, 'transitRoutes', r.id), { status, history })
-    await audit('transit_moderate', `${r.id} -> ${status}`)
+    const alreadyRewarded = !!r.pointsAwarded
+    const shouldReward = (status === 'verified' || status === 'community_confirmed') && !alreadyRewarded && !!(r.uid || r.createdBy)
+    let rewardPts = 0
+    if (shouldReward) {
+      try {
+        const cfgSnap = await getDoc(doc(db, 'settings', 'app'))
+        const cpr = cfgSnap.exists() ? (cfgSnap.data()?.communityPointsRules || {}) : {}
+        rewardPts = Math.max(0, Number(cpr.transitApprove ?? 10))
+      } catch { rewardPts = 10 }
+      const targetUid = r.uid || r.createdBy
+      if (rewardPts > 0 && targetUid) {
+        await setDoc(doc(db, 'communityProfiles', targetUid), { points: increment(rewardPts), updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {})
+        await addDoc(collection(db, 'messages'), {
+          title: `مكافأة مساهمة (+${rewardPts} نقطة)`,
+          body: `تم اعتماد خط المواصلات المقترح «${r.name || ''}» وإضافة ${rewardPts} نقطة لحسابك!`,
+          kind: 'inbox',
+          to: 'group',
+          toUids: [targetUid],
+          targetTab: 'transit',
+          from: 'transit_reward',
+          ts: serverTimestamp()
+        }).catch(() => {})
+      }
+    }
+    await updateDoc(doc(db, 'transitRoutes', r.id), { status, history, ...(shouldReward ? { pointsAwarded: true, rewardedPts: rewardPts } : {}) })
+    await audit('transit_moderate', `${r.id} -> ${status}${shouldReward && rewardPts ? ` (+${rewardPts} pts)` : ''}`)
     load()
   }
 

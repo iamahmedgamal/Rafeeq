@@ -235,15 +235,23 @@ public class RafeeqAudioService extends Service {
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
       ? new Notification.Builder(this, CH_ID)
       : new Notification.Builder(this);
+    android.graphics.Bitmap art = null;
+    try {
+      int appIcon = getApplicationInfo().icon;
+      if (appIcon != 0) art = android.graphics.BitmapFactory.decodeResource(getResources(), appIcon);
+    } catch (Exception ignored) {}
     b.setSmallIcon(smallIcon)
       .setContentTitle(curTitle)
       .setContentText(curArtist)
+      .setSubText("رفيق · صوتيات")
       .setContentIntent(openPi)
       .setOngoing(isPlaying)
       .setOnlyAlertOnce(true)
+      .setColor(0xFF168B78)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
       .addAction(new Notification.Action.Builder(isPlaying ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying ? "إيقاف مؤقت" : "تشغيل", pausePi).build())
       .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إغلاق", stopPi).build());
+    if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {
       b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0, 1));
     }

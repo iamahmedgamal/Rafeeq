@@ -1,6 +1,6 @@
-const WEATHER_KEY = 'rafeeq_weather_cache_v1'
+const WEATHER_KEY = 'rafeeq_weather_cache_v2'
 const FX_KEY = 'rafeeq_fx_cache_v1'
-const WEATHER_TTL = 3 * 60 * 60 * 1000 // 3 hours
+const WEATHER_TTL = 2 * 60 * 60 * 1000 // 2 hours
 const FX_TTL = 6 * 60 * 60 * 1000 // 6 hours
 
 function readCache(key, ttl) {
@@ -31,14 +31,20 @@ function wmoToArabic(code) {
   return 'تقلبات جوية'
 }
 
-export async function fetchCairoWeather() {
+export async function fetchLocalWeather(coords = null) {
+  const hasCoords = coords && Number.isFinite(Number(coords.lat)) && Number.isFinite(Number(coords.lng))
+  const lat = hasCoords ? Number(coords.lat) : 30.0444
+  const lng = hasCoords ? Number(coords.lng) : 31.2357
+  const coordTag = `${lat.toFixed(2)},${lng.toFixed(2)}`
   const cached = readCache(WEATHER_KEY, WEATHER_TTL)
-  if (cached?.fresh) return { ...cached, fromCache: true }
+  if (cached?.fresh && (!hasCoords || cached.coordTag === coordTag)) {
+    return { ...cached, fromCache: true }
+  }
   const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), 4500)
+  const timer = setTimeout(() => ctrl.abort(), 5000)
   try {
     const res = await fetch(
-      'https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&current=temperature_2m,weather_code&timezone=Africa%2FCairo',
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code&timezone=auto`,
       { signal: ctrl.signal }
     )
     clearTimeout(timer)
@@ -46,10 +52,27 @@ export async function fetchCairoWeather() {
     const json = await res.json()
     const temp = Math.round(json?.current?.temperature_2m ?? 0)
     const code = Number(json?.current?.weather_code ?? 0)
+    let city = hasCoords ? (coords.city || (cached?.coordTag === coordTag ? cached?.city : '')) : 'القاهرة'
+    if (hasCoords && !city) {
+      try {
+        const geoRes = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=ar`,
+          { headers: { 'Accept-Language': 'ar' } }
+        )
+        if (geoRes.ok) {
+          const g = await geoRes.json()
+          const a = g?.address || {}
+          city = a.city_district || a.suburb || a.city || a.town || a.state || 'موقعك الحالي'
+        }
+      } catch {}
+    }
+    if (!city) city = hasCoords ? 'موقعك الحالي' : 'القاهرة'
     const payload = {
       temp,
       label: wmoToArabic(code),
-      city: 'القاهرة',
+      city,
+      coordTag,
+      isGps: !!hasCoords,
       updatedAt: new Date().toISOString()
     }
     writeCache(WEATHER_KEY, payload)
@@ -59,6 +82,8 @@ export async function fetchCairoWeather() {
     return cached ? { ...cached, fromCache: true, stale: true } : null
   }
 }
+
+export const fetchCairoWeather = () => fetchLocalWeather(null)
 
 export async function fetchExchangeRates() {
   const cached = readCache(FX_KEY, FX_TTL)

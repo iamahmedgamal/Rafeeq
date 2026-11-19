@@ -141,6 +141,7 @@ function isUserBlocked(profile, nowMs = Date.now()) {
 
 async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
   try {
+    const writes = []
     const qRes = await fetch(`${base}:runQuery`, {
       method: 'POST',
       headers: fsHeaders,
@@ -148,21 +149,41 @@ async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
         structuredQuery: {
           from: [{ collectionId: 'communityPosts' }],
           where: { fieldFilter: { field: { fieldPath: 'uid' }, op: 'EQUAL', value: { stringValue: uid } } },
-          limit: 30
+          limit: 200
         }
       })
     })
-    if (!qRes.ok) return
-    const rows = await qRes.json()
-    const writes = []
-    for (const row of rows) {
-      if (!row?.document?.name) continue
-      const docData = fromFsDoc(row.document)
-      if (docData.isOfficialRafeeq) continue
-      writes.push(partialUpdateWrite(row.document.name, fields, { exists: true }))
+    if (qRes.ok) {
+      const rows = await qRes.json()
+      for (const row of rows) {
+        if (!row?.document?.name) continue
+        const docData = fromFsDoc(row.document)
+        if (docData.isOfficialRafeeq) continue
+        writes.push(partialUpdateWrite(row.document.name, fields, { exists: true }))
+      }
     }
-    if (writes.length) {
-      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: writes.slice(0, 50) }) }).catch(() => {})
+    const cRes = await fetch(`${base}:runQuery`, {
+      method: 'POST',
+      headers: fsHeaders,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'comments', allDescendants: true }],
+          where: { fieldFilter: { field: { fieldPath: 'uid' }, op: 'EQUAL', value: { stringValue: uid } } },
+          limit: 300
+        }
+      })
+    })
+    if (cRes.ok) {
+      const cRows = await cRes.json()
+      for (const row of cRows) {
+        if (!row?.document?.name) continue
+        const docData = fromFsDoc(row.document)
+        if (docData.isOfficialRafeeq) continue
+        writes.push(partialUpdateWrite(row.document.name, fields, { exists: true }))
+      }
+    }
+    for (let i = 0; i < writes.length; i += 200) {
+      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: writes.slice(i, i + 200) }) }).catch(() => {})
     }
   } catch {}
 }
@@ -184,7 +205,7 @@ async function sendFcmToUid(sa, base, fsHeaders, targetUid, title, body, dataPay
   } catch {}
 }
 
-async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, body, postId, fromType = 'community_mention') {
+async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, body, postId, fromType = 'community_mention', commentId = '') {
   if (!targetUid || !isSafeId(targetUid)) return
   try {
     await fetch(`${base}/messages`, {
@@ -198,12 +219,13 @@ async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, bod
           to: 'group',
           toUids: [targetUid],
           postId: postId || '',
+          commentId: commentId || '',
           from: fromType,
           ts: new Date().toISOString()
         })
       })
     })
-    await sendFcmToUid(sa, base, fsHeaders, targetUid, title, body, { targetTab: 'community', postId: String(postId || '') })
+    await sendFcmToUid(sa, base, fsHeaders, targetUid, title, body, { targetTab: 'community', postId: String(postId || ''), commentId: String(commentId || '') })
   } catch {}
 }
 
@@ -656,13 +678,13 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
             const pc = fromFsDoc(await pcRes.json())
             if (pc?.uid && pc.uid !== user.uid && !mentionedUids.has(pc.uid)) {
               mentionedUids.add(pc.uid)
-              await notifyUserInboxAndPush(sa, base, fsHeaders, pc.uid, `رد جديد من ${cFields.authorName}`, cleanBody, postId, 'community_reply')
+              await notifyUserInboxAndPush(sa, base, fsHeaders, pc.uid, `رد جديد من ${cFields.authorName}`, cleanBody, postId, 'community_reply', commentId)
             }
           }
         } catch {}
       }
       if (post.uid && post.uid !== user.uid && !mentionedUids.has(post.uid)) {
-        await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, `تعليق جديد على مشاركتك من ${cFields.authorName}`, cleanBody, postId, 'community_reply')
+        await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, `تعليق جديد على مشاركتك من ${cFields.authorName}`, cleanBody, postId, 'community_reply', commentId)
       }
       const cDelta = nextPoints - (Number(curProf.points) || 0)
       if (cDelta) await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: cDelta, category: 'interaction', reason: 'إضافة تعليق في المجتمع', refId: postId, actor: user.uid })
@@ -714,8 +736,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تحديث التقييم' })
       if (evalVote.nextVote === 1 && evalVote.likeDelta > 0 && target.uid && target.uid !== user.uid) {
-        const likerName = String(user.name || user.email?.split('@')[0] || 'عضو')
-        await notifyUserInboxAndPush(sa, base, fsHeaders, target.uid, `إعجاب جديد من ${likerName}`, targetType === 'post' ? `أعجب بمشاركتك: ${String(target.title || '').slice(0, 60)}` : `أعجب بتعليقك: ${String(target.body || '').slice(0, 60)}`, postId, 'community_like').catch(() => {})
+        const profDisp = curProf?.displayName && !curProf.displayName.startsWith('عضو رفيق ') ? curProf.displayName : ''
+        const likerName = String(profDisp || (curProf?.username ? `@${curProf.username}` : '') || user.name || 'عضو في رفيق')
+        await notifyUserInboxAndPush(sa, base, fsHeaders, target.uid, `إعجاب جديد من ${likerName}`, targetType === 'post' ? `أعجب بمشاركتك: ${String(target.title || target.body || '').slice(0, 60)}` : `أعجب بتعليقك: ${String(target.body || '').slice(0, 60)}`, postId, 'community_like', commentId || '').catch(() => {})
       }
       return res.status(200).json({ ok: true, myVote: evalVote.nextVote, likesCount: nextLikes, dislikesCount: nextDislikes })
     }

@@ -17,7 +17,7 @@ import {openNotificationSettings} from './utils/nativeSystem'
 import {addRanges,formatFeeRange,parseFeeRange} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
 import {Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
-import {auth,db,enablePush,ensureAuth,log,onForegroundPush,syncUser} from './firebase'
+import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
 import {VARIANTS,VARIANTS_NOTE} from './data/variants'
@@ -387,7 +387,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   return <div className="space-y-3">
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
-        <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="دوّر على المصلحة أو نوع الطلب..." value={q} onChange={e=>setQ(e.target.value)}/>
+        <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث بالاسم (مثال: تجديد بطاقة، جواز سفر، فيش جنائي، شهر عقاري...)" value={q} onChange={e=>setQ(e.target.value)}/>
         <div className="flex items-center gap-2">
           <button onClick={()=>setView('trips')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}
@@ -571,12 +571,11 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </section>
 
-    <PfGroup id="pf-look" title={en?'Appearance & language':'المظهر واللغة'}>
+    <PfGroup id="pf-look" title="المظهر والاهتزاز">
       <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
         <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
         <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',Smartphone]]}/>
-        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Language':'اللغة'}</p>
-        <PfSegment value={lang} onChange={setLang} options={[['ar','العربية'],['en','English']]}/>
+
         <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Touch vibration (Haptic)':'اهتزاز اللمس (Haptic)'}</p>
         <PfSegment value={hapticLvl} onChange={v=>{const next=setHapticLevel(v,true);setHapticLvl(next)}} options={HAPTIC_LEVELS.map(h=>[h.id,h.label])}/>
       </div>
@@ -845,13 +844,20 @@ function Support({tickets}){
   </div>
 }
 
-function Inbox({msgs}){
-  const [u,setU]=useState(auth.currentUser),[err,setErr]=useState('')
-  useEffect(()=>onAuthStateChanged(auth,setU),[])
-  return <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2">
-    <h2 className="mb-3 font-bold">رسائل وإشعارات من رفيق</h2>
-    {msgs.length?msgs.map((x,i)=><div key={x.id||i} className="border-b border-slate-200 py-2 dark:border-night-line"><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p><p className="text-[10px] text-slate-500">{tAgo(x.ts)}</p></div>):<p className="text-sm text-slate-500">مفيش رسائل دلوقتي.</p>}
-    {err&&<p className="mt-2 text-xs text-red-600">{err}</p>}
+function Inbox({msgs,onOpenMsg}){
+  return <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+    <h2 className="mb-3 text-sm font-extrabold text-nile dark:text-white">رسائل وإشعارات من رفيق</h2>
+    {msgs.length?<div className="divide-y divide-slate-200/80 dark:divide-night-line">{msgs.map((x,i)=>{
+      const isActionable=!!(x.postId||x.targetTab||String(x.from||'').startsWith('community'))
+      return <button type="button" key={x.id||i} onClick={()=>onOpenMsg?.(x)} className={'flex w-full items-start justify-between gap-3 py-3 text-right transition '+(isActionable?'cursor-pointer hover:bg-paper/70 active:scale-[0.99] dark:hover:bg-night/60 rounded-xl px-2':'px-1')}>
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <p className="text-[13px] font-bold text-nile dark:text-white">{x.title}</p>
+          <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{x.body}</p>
+          <p className="text-[10px] text-slate-400">{tAgo(x.ts)}{isActionable?' · اضغط لفتح المشاركة ←':''}</p>
+        </div>
+        {isActionable&&<ChevronLeft size={16} className="mt-1 shrink-0 text-brand"/>}
+      </button>
+    })}</div>:<p className="py-6 text-center text-xs text-slate-500">مفيش رسائل أو إشعارات دلوقتي.</p>}
   </div>
 }
 
@@ -918,10 +924,9 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
   return <div className="relative">
     <div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-sm dark:bg-night-2">
       <Search size={17} className="text-slate-400"/>
-      <input value={q} onChange={e=>setQ(e.target.value)} placeholder={t("searchPh")} className="w-full bg-transparent text-sm outline-none"/>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="ابحث عن خدمة أو محطة (مثال: تجديد بطاقة، جواز سفر، فيش جنائي، شهر عقاري...)" className="w-full bg-transparent text-xs font-medium outline-none"/>
       {q&&<button onClick={()=>setQ('')} aria-label={t("clearSearch")}><X size={15}/></button>}
     </div>
-    {!q&&<div className="mt-2 flex flex-wrap gap-1.5">{(lang==='en'?['National ID','Passport','Criminal Record','Notary']:['تجديد بطاقة','جواز سفر','فيش جنائي','الشهر العقاري']).map(chip=><button key={chip} onClick={()=>setQ(chip)} className="rounded-xl border border-softgray bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300">{chip}</button>)}</div>}
     {n.length>=2&&<div className="mt-2 space-y-1 rounded-2xl bg-white p-2 shadow-sm dark:bg-night-2">
       {res.map((r,i)=><button key={i} onClick={()=>{r.go();setQ('')}} className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm hover:bg-slate-50 dark:hover:bg-slate-700"><span className="font-semibold">{r.t}</span><span className="shrink-0 rounded-lg bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-brand dark:text-emerald">{r.k}</span></button>)}
       {!res.length&&<p className="px-3 py-2 text-xs text-slate-500">{t("noResults")}</p>}
@@ -983,12 +988,16 @@ function SuperApp({theme,setTheme}){
   useEffect(()=>onAuthStateChanged(auth,u=>{
     syncUser()
     if(u?.email){
+      if(isNative())registerNativePushToken(false).catch(()=>{})
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
         const d=sn.exists()?sn.data():null
-        if(!d?.username||d.username.length<3){
+        if(d?.username&&d.username.length>=3){
+          ls.set('rfq_has_uname_'+u.uid,'1')
+          setNeedUname(null)
+        }else if(ls.get('rfq_has_uname_'+u.uid)!=='1'&&ls.get('rfq_skip_uname_'+u.uid)!=='1'){
           setUnameVal(suggestUsername(u.displayName,u.email,u.uid,Number(remoteCfg?.minUsernameLen)||5))
           setNeedUname(u)
-        }else setNeedUname(null)
+        }
       }).catch(()=>{})
     }else setNeedUname(null)
   }),[])
@@ -1004,11 +1013,20 @@ function SuperApp({theme,setTheme}){
         }catch{}
         if(extra.worshipIntent.sub)setWorshipSub(extra.worshipIntent.sub)
       }
+      if(extra?.postId){
+        try{
+          sessionStorage.setItem('rfq_focus_post',String(extra.postId))
+          if(extra.commentId)sessionStorage.setItem('rfq_focus_comment',String(extra.commentId))
+        }catch{}
+        window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:String(extra.postId),commentId:String(extra.commentId||'')}}))
+        setTab('community');ls.set('rfq_last_tab','community')
+        return
+      }
       if(extra?.serviceId){
         const found=BUILTIN.find(x=>x.id===extra.serviceId)
         if(found){setTargetSvc(found);setTab('services');ls.set('rfq_last_tab','services');return}
       }
-      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع/.test(txt)?'community':extra?.tab||'')
+      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       if(target&&['worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','support'].includes(target)){
         setTab(target);ls.set('rfq_last_tab',target)
       }
@@ -1019,6 +1037,7 @@ function SuperApp({theme,setTheme}){
     }catch{}
     if(isNative()){
       autoScheduleStartupReminders().catch(()=>{})
+      registerNativePushToken(false).catch(()=>{})
       syncAllWidgets().catch(()=>{})
       checkForAppUpdate().then(u=>u&&setRemoteVersion(u))
       import('@capacitor/local-notifications').then(m=>{
@@ -1075,9 +1094,11 @@ function SuperApp({theme,setTheme}){
     return()=>unsub()
   },[])
 
+  const [exitToast,setExitToast]=useState(false)
+  const lastBackPressRef=useRef(0)
   const modalRef=useRef({})
   modalRef.current={needUname,tour,rateOpen,popup,seenPop}
-  const dismissNeedUname=()=>{setNeedUname(null);setUnameErr('');signOutEverywhere().catch(()=>{})}
+  const dismissNeedUname=()=>{if(needUname?.uid)ls.set('rfq_skip_uname_'+needUname.uid,'1');setNeedUname(null);setUnameErr('')}
   useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
   useEffect(()=>{
     const handleBack=(isCap=false)=>{
@@ -1088,7 +1109,18 @@ function SuperApp({theme,setTheme}){
       if(m.tour){ls.set('tour_done','1');setTour(false);return true}
       if(m.popup){const n=[...m.seenPop,m.popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n));return true}
       if(isCap){
-        setTab(cur=>{if(cur!=='home')return 'home';import('@capacitor/app').then(({App})=>App.exitApp()).catch(()=>{});return cur})
+        setTab(cur=>{
+          if(cur!=='home'){ls.set('rfq_last_tab','home');return 'home'}
+          const nowMs=Date.now()
+          if(nowMs-lastBackPressRef.current<2200){
+            import('@capacitor/app').then(({App})=>App.exitApp()).catch(()=>{})
+          }else{
+            lastBackPressRef.current=nowMs
+            setExitToast(true)
+            setTimeout(()=>setExitToast(false),2100)
+          }
+          return cur
+        })
       }else{
         setTab(cur=>cur!=='home'?'home':cur)
       }
@@ -1129,6 +1161,7 @@ function SuperApp({theme,setTheme}){
       let r
       if(isNative()){
         r=await requestAllNotificationPermissions()
+        await registerNativePushToken(true).catch(()=>{})
         if(r.ok){const detail=await ensurePermission();if(!detail.ok)r={...detail,ok:false};else r={...r,msg:'تم تفعيل إشعارات رفيق بنجاح. '+detail.msg}}
       }else r=await enablePush(VAPID_KEY)
       setPushStatus(r.msg||'')
@@ -1193,7 +1226,7 @@ function SuperApp({theme,setTheme}){
 
   return <div className="mx-auto max-w-xl px-4 pb-28" dir={lang==='en'?'ltr':'rtl'}>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto max-w-md">
-      <button type="button" onClick={()=>{const pid=topToast.postId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid}}))}openPortal(isComm?'community':'inbox')}} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-brand/30 bg-nile px-4 py-3 text-right text-white shadow-xl">
+      <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-brand/30 bg-nile px-4 py-3 text-right text-white shadow-xl">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-white"><Bell size={15}/></span>
           <div className="min-w-0">
@@ -1205,7 +1238,7 @@ function SuperApp({theme,setTheme}){
       </button>
     </div>}
 
-    <header className="rf-appbar sticky top-0 z-30 -mx-4 mb-4 flex items-center justify-between gap-2 px-4 pb-3 pt-[calc(env(safe-area-inset-top,0px)+12px)]">
+    <header className="rf-appbar sticky top-0 z-30 -mx-4 mb-2 flex items-center justify-between gap-2 px-4 pb-2 pt-[calc(env(safe-area-inset-top,0px)+8px)]">
       {isHome
         ?<div className="flex min-w-0 items-center gap-2.5">
           <Logo s={34}/>
@@ -1337,11 +1370,12 @@ function SuperApp({theme,setTheme}){
       {tab==='abroad'&&<Abroad lang={lang}/>}
       {tab==='goals'&&<Goals/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
-      {tab==='inbox'&&<div className="space-y-3"><div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><h2 className="font-bold text-sm">الإشعارات وآخر الأخبار</h2></div><Inbox msgs={inbox}/></div>}
+      {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
       {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang}/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
 
+    {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
     <AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab}/>
     <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur dark:border-night-line dark:bg-night-2/95" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
       <div className="mx-auto flex max-w-xl">

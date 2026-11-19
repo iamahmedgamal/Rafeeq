@@ -1,11 +1,12 @@
 import { apiUrl } from './utils/apiBase'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {initializeApp} from 'firebase/app'
-import {connectAuthEmulator,getAuth,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
+import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
 import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,serverTimestamp,setDoc} from 'firebase/firestore'
 import {getMessaging,getToken,isSupported,onMessage} from 'firebase/messaging'
 const app=initializeApp({apiKey:'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8',authDomain:'rafeeq-22196.firebaseapp.com',projectId:'rafeeq-22196',storageBucket:'rafeeq-22196.firebasestorage.app',messagingSenderId:'734830815787',appId:'1:734830815787:web:3f4352b81a7b3a6a40986e',measurementId:'G-J6B6YKFM8P'})
 export const auth=getAuth(app)
+setPersistence(auth,indexedDBLocalPersistence).catch(()=>setPersistence(auth,browserLocalPersistence).catch(()=>{}))
 // Local development against the Firebase emulators (npm run dev:emulators). Never active in production builds
 // unless VITE_FIREBASE_EMULATORS=1 is set explicitly at build time.
 const USE_EMULATORS=import.meta.env.VITE_FIREBASE_EMULATORS==='1'
@@ -17,7 +18,42 @@ if(USE_EMULATORS){
 }
 export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
 export const log=async p=>{try{const u=await ensureAuth();await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
+
+let nativePushWired=false
+export const registerNativePushToken=async(requestIfNeeded=false)=>{
+  try{
+    const cap=typeof window!=='undefined'?window.Capacitor:null
+    if(!cap?.isNativePlatform?.())return{ok:false,state:'web'}
+    const {PushNotifications}=await import('@capacitor/push-notifications')
+    if(!PushNotifications)return{ok:false,state:'unsupported'}
+    let perm=await PushNotifications.checkPermissions()
+    if(perm.receive!=='granted'){
+      if(!requestIfNeeded)return{ok:false,state:perm.receive||'prompt'}
+      perm=await PushNotifications.requestPermissions()
+    }
+    if(perm.receive!=='granted')return{ok:false,state:perm.receive||'denied',msg:'الإشعارات مقفولة من إعدادات الموبايل.'}
+    if(!nativePushWired){
+      nativePushWired=true
+      await Promise.resolve(PushNotifications.addListener('registration',async tok=>{
+        try{
+          if(!tok?.value)return
+          const u=await ensureAuth()
+          await setDoc(doc(db,'fcmTokens',u.uid),{token:tok.value,email:(u.email||'').toLowerCase(),platform:'android',device:navigator.userAgent.slice(0,120),ts:serverTimestamp()},{merge:true})
+        }catch{}
+      })).catch(()=>{})
+    }
+    await PushNotifications.register()
+    return{ok:true,state:'fcm-native',msg:'تم تفعيل إشعارات الأندرويد وربط جهازك بنجاح'}
+  }catch(e){
+    return{ok:false,state:'error',msg:'تعذر تسجيل إشعارات الجهاز: '+(e?.message||'حاول مرة أخرى')}
+  }
+}
+
 export const enablePush=async vapidKey=>{
+  const cap=typeof window!=='undefined'?window.Capacitor:null
+  if(cap?.isNativePlatform?.()){
+    return registerNativePushToken(true)
+  }
   if(!('Notification' in window))return{ok:false,state:'unsupported',msg:'المتصفح مش بيدعم الإشعارات'}
   if(window.isSecureContext===false)return{ok:false,state:'insecure',msg:'لازم تفتح رفيق من رابط HTTPS آمن علشان المتصفح يسمح بالإشعارات.'}
   if(!('serviceWorker' in navigator))return{ok:false,state:'unsupported',msg:'خدمة الإشعارات بالخلفية غير مدعومة في المتصفح ده.'}
