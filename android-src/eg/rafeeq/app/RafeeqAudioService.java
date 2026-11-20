@@ -14,7 +14,12 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.net.Uri;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RafeeqAudioService extends Service {
   public static final String CH_ID = "rafeeq_media_playback";
@@ -160,13 +165,48 @@ public class RafeeqAudioService extends Service {
       return;
     }
     try {
+      final String targetUrl = url;
+      new Thread(() -> {
+        String resolved = targetUrl;
+        try {
+          String current = targetUrl;
+          for (int hop = 0; hop < 4; hop++) {
+            HttpURLConnection conn = (HttpURLConnection) new URL(current).openConnection();
+            conn.setInstanceFollowRedirects(false);
+            conn.setConnectTimeout(4500);
+            conn.setReadTimeout(4500);
+            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
+            int code = conn.getResponseCode();
+            String loc = conn.getHeaderField("Location");
+            conn.disconnect();
+            if (code >= 300 && code < 400 && loc != null && !loc.isEmpty()) {
+              current = loc.startsWith("http") ? loc : new URL(new URL(current), loc).toString();
+            } else {
+              break;
+            }
+          }
+          resolved = current;
+        } catch (Exception ignored) {}
+        final String finalUrl = resolved;
+        handler.post(() -> startResolvedUrl(finalUrl));
+      }).start();
+      return;
+    } catch (Exception ignored) {
+      handleStreamFailure();
+    }
+  }
+
+  private void startResolvedUrl(String url) {
+    try {
       player = new MediaPlayer();
       player.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
       player.setAudioAttributes(new AudioAttributes.Builder()
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
         .setUsage(AudioAttributes.USAGE_MEDIA)
         .build());
-      player.setDataSource(url);
+      Map<String, String> headers = new HashMap<>();
+      headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
+      player.setDataSource(getApplicationContext(), Uri.parse(url), headers);
       preparing = true;
       updateSessionState();
       showNotification();

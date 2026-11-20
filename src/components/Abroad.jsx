@@ -31,7 +31,7 @@ export default function Abroad() {
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />أسعار الصرف مقابل الجنيه المصري</h3>
-            <span className="text-[10px] text-slate-400">تحديث: {(rates.updatedAt || "").slice(0, 10)}</span>
+            <span className="text-[10px] text-slate-400">تحديث: {rates.updatedAt ? (Number.isFinite(Date.parse(rates.updatedAt)) ? new Date(rates.updatedAt).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric' }) : String(rates.updatedAt).slice(0, 16)) : ''}</span>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {Object.entries(rates.rates).map(([k, v]) => (
@@ -55,7 +55,7 @@ export default function Abroad() {
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
               </select>
             ) : null}
-            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (egpToForeign ? (egpInput / rates.rates[convCur]).toFixed(2) + ' ' + convCur : (egpInput * rates.rates[convCur]).toFixed(0) + ' ج.م') : '—'}</strong></span>
+            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (egpToForeign ? (egpInput / rates.rates[convCur]).toFixed(2) + ' ' + convCur : (egpInput * rates.rates[convCur]).toFixed(2) + ' ج.م') : '—'}</strong></span>
           </div>
         </div>
       )}

@@ -177,6 +177,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
+  useEffect(() => {
+    if (!radioLoading) return
+    const radioLoadingTimeout = setTimeout(() => {
+      setRadioLoading(false)
+      if (!radioOn) setRadioErr('البث أخد وقت طويل في الاتصال. جرّب تبديل السيرفر أو حاول تاني.')
+    }, 10000)
+    return () => clearTimeout(radioLoadingTimeout)
+  }, [radioLoading, radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
 
@@ -380,7 +388,16 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (!active) return
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
-      if (state === 'failed') setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.')
+      if (state === 'failed') {
+        const a = radioRef.current
+        if (a && radioUrlsRef.current?.urls?.length) {
+          a.src = radioUrlsRef.current.urls[0]
+          a.play().then(() => { if (active) { setRadioOn(true); setRadioLoading(false); setRadioErr('') } })
+            .catch(() => { if (active) setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.') })
+        } else {
+          setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.')
+        }
+      }
     }
     listen('mediaAction', ev => {
       if (ev?.action === 'stop' || ev?.action === 'toggle') {

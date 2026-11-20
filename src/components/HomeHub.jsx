@@ -189,9 +189,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map(c=>{
               const Icon=c.I,isNew=!visited.includes(c.id)
-              const tone=['services','transit'].includes(c.id)?'bg-nile text-white':
-                ['worship','cards'].includes(c.id)?'bg-brass/20 text-nile dark:text-brass':
-                'bg-mint-wash text-brand dark:bg-brand/15'
+              const tone='bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint'
               return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-service-card rf-tap flex min-h-[116px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
                 <span className="flex w-full items-start justify-between">
                   <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>

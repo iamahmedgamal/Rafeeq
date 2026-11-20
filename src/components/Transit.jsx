@@ -223,10 +223,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة 🔍</button>
         </div>}
       </div>
-      <div className="grid grid-cols-3 gap-2">
-        <button type="button" onClick={() => setMetroPanel(p => p === 'calc' ? null : 'calc')} className={'rounded-2xl border p-2.5 text-center text-[11px] font-extrabold whitespace-nowrap ' + (metroPanel === 'calc' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🧮 احسب تكلفة مشوارك</button>
-        <button type="button" onClick={() => setMetroPanel(p => p === 'subs' ? null : 'subs')} className={'rounded-2xl border p-2.5 text-center text-[11px] font-extrabold whitespace-nowrap ' + (metroPanel === 'subs' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🎫 باقات المترو</button>
-        <button type="button" onClick={() => setMetroPanel(p => p === 'timeline' ? null : 'timeline')} className={'rounded-2xl border p-2.5 text-center text-[11px] font-extrabold whitespace-nowrap ' + (metroPanel === 'timeline' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🚇 مسار الخطوط</button>
+      <div className="grid grid-cols-3 gap-1.5">
+        <button type="button" onClick={() => setMetroPanel(p => p === 'calc' ? null : 'calc')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'calc' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🧮 احسب تكلفة مشوارك</button>
+        <button type="button" onClick={() => setMetroPanel(p => p === 'subs' ? null : 'subs')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'subs' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🎫 باقات المترو</button>
+        <button type="button" onClick={() => setMetroPanel(p => p === 'timeline' ? null : 'timeline')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'timeline' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🚇 مسار الخطوط</button>
       </div>
       {metroPanel === 'calc' && route && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
@@ -243,7 +243,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 font-extrabold text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 font-extrabold text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">
             <span>الإجمالي: {(paxReg * route.fare) + (paxSen * Math.max(4, Math.round(route.fare * 0.5))) + (paxDis * 5)} جنيه</span>
             <button
               type="button"

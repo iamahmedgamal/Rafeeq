@@ -3,7 +3,8 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, ExternalLink, PackageSearch, Search } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { codeFromScan, currentProductClassification, gs1CountryHint, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productCriteria, productSearchText } from '../utils/products'
+import { codeFromScan, currentProductClassification, gs1CountryHint, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
+import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
@@ -16,6 +17,21 @@ const label = {
   unknown: ['غير مؤكد أو قيد المراجعة', 'Unconfirmed or under review', 'bg-amber-100 text-amber-900']
 }
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
+
+
+const seedProductsList = EGYPT_PRODUCTS_SEED.map(row => ({
+  ...row,
+  searchKeys: productSearchKeys(row),
+  browseKeys: productBrowseKeys(row)
+}))
+function filterSeedProducts(term, browseKey, exact) {
+  if (exact) return seedProductsList.filter(r => r.gtin === exact || r.id === exact)
+  return seedProductsList.filter(r => {
+    if (term && !r.searchKeys.includes(term)) return false
+    if (browseKey && browseKey !== '[]' && !r.browseKeys.includes(browseKey)) return false
+    return true
+  })
+}
 
 export default function ProductsDirectory({ lang = 'ar', title }) {
   const en = lang === 'en'
@@ -65,17 +81,26 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     }
     return payload
   }
+  const applySeedFallback = () => {
+    const seed = filterSeedProducts(term, browseKey, exact)
+    setRecords(seed)
+    setPage(null)
+    setBrowseFallback(true)
+    setState('ready')
+  }
   const applyPublicPage=(result,append)=>{
     setServerPage(true)
     setBrowseFallback(true)
-    setRecords(previous=>append?[...previous,...result.rows]:result.rows)
+    const finalRows = (!append && !result.rows.length) ? filterSeedProducts(term, browseKey, exact) : result.rows
+    setRecords(previous=>append?[...previous,...finalRows]:finalRows)
     setPage(result.next)
     setState('ready')
   }
   const applyPage = (result, append) => {
     const docs=result.docs.slice(0,size)
     const rows=docs.map(row=>({...row.data(),id:row.id}))
-    setRecords(previous=>append?[...previous,...rows]:rows)
+    const finalRows = (!append && !rows.length) ? filterSeedProducts(term, browseKey, exact) : rows
+    setRecords(previous=>append?[...previous,...finalRows]:finalRows)
     setPage(result.docs.length>size ? docs.at(-1) : null)
     setState('ready')
   }
@@ -109,7 +134,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
               return
             }catch(retryError){error=retryError}
           }
-          if(current)setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')
+          if(current){const seed=filterSeedProducts(term,browseKey,exact);if(seed.length){applySeedFallback()}else setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')}
         }
       }
       run()
@@ -128,13 +153,13 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     let current = true
     setMatch(undefined)
     if (exact) getDocFromServer(doc(db, 'products', exact)).then(result => {
-      if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : null)
+      if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : (filterSeedProducts('', '[]', exact)[0] || null))
     }).catch(async error => {
       try{
         if(error.code!=='permission-denied')throw error
         const result=await readPublicPage('',exact)
-        if(current)setMatch(result.rows[0]||null)
-      }catch{if(current)setMatch(false)}
+        if(current)setMatch(result.rows[0]||filterSeedProducts('', '[]', exact)[0]||null)
+      }catch{if(current)setMatch(filterSeedProducts('', '[]', exact)[0]||false)}
     })
     return () => { current = false }
   }, [exact,reload])
