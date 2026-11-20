@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase'
-import { CARD_PALETTES, cardsStudio } from '../utils/cardsStudio'
+import { CARD_PALETTES, cardsStudio, STARTER_CARDS } from '../utils/cardsStudio'
 import { CardPreview } from '../components/CardsGallery'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
@@ -26,7 +26,7 @@ export default function AdminCardsStudio(){
       ])
       const id=head.data()?.version||''
       const saved=versions.docs.map(row=>({id:row.id,...row.data()}))
-      setTemplates(cardsStudio(saved.find(row=>row.id===id)?.value||head.data())?.templates||[])
+      setTemplates(head.exists()?(cardsStudio(saved.find(row=>row.id===id)?.value||head.data())?.templates||[]):STARTER_CARDS)
       setHistory(saved);setVersion(id)
     }catch{setMessage('إعدادات البطاقات وسجلها ما اتحمّلوش.')}
   }

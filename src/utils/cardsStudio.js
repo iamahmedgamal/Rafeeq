@@ -6,6 +6,15 @@ export const CARD_PALETTES = Object.freeze({
   sea:{ label:'البحر', background:'#EFF7FF', accent:'#0C4A6E' }
 })
 
+// Rafeeq-authored layouts and copy. Religious quotations link to their verse.
+export const STARTER_CARDS = [
+  {id:'rabbi-zidni-ilma',title:'رَبِّ زِدْنِي عِلْمًا',body:'رَبِّ زِدْنِي عِلْمًا\nطه · الآية ١١٤',source:'https://quran.com/20/114',palette:'nile',published:true},
+  {id:'dhikr-reminder',title:'طمأنينة الذكر',body:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ\nالرعد · جزء من الآية ٢٨',source:'https://quran.com/13/28',palette:'sand',published:true},
+  {id:'check-the-source',title:'راجع المصدر قبل المشوار',body:'افتح رابط الجهة المختصة قبل ما تتحرّك. راجع الأوراق المطلوبة والمواعيد من المصدر، واحتفظ بعنوان المكان عندك.',source:'https://rafeeq-eg.vercel.app/services',palette:'sea',published:true}
+]
+
+export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
+
 const text=(value,max)=>typeof value==='string'?value.trim().slice(0,max):''
 export function cardsStudio(raw) {
   if (raw?.schemaVersion!==1 || !Array.isArray(raw.templates) || raw.templates.length>20) return null

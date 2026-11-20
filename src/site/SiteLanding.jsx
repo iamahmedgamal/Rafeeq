@@ -100,11 +100,11 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     return () => { root.lang = previousLang; root.dir = previousDir }
   }, [lang, en])
 
-  const { monthly, yearly, playStoreUrl, apkUrl, showMockups, copy, customFaqs } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
+  const { showMockups, copy, customFaqs } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '')
-  const dlUrl = playStoreUrl || apkUrl
-  const dlLabel = copy.landingCta || (playStoreUrl ? tx('حمّله من Google Play', 'Get it on Google Play') : (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android')))
-  const trackDl = () => { try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} if (!playStoreUrl) setInstallHelp(true) }
+  const dlUrl = APK_URL
+  const dlLabel = copy.landingCta || (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
+  const trackDl = () => { try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
   const dark = theme === 'dark' || theme === 'amoled' || (theme === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
 
@@ -261,10 +261,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div className="relative rounded-[24px] border-2 border-brass bg-white p-7 shadow-[0_24px_60px_-34px_rgba(138,106,43,.6)] dark:bg-night-2">
             <span className="absolute -top-3 rounded-full bg-brass px-3 py-1 text-[11px] font-extrabold text-nile [inset-inline-start:24px]"><Star size={11} className="-mt-0.5 me-1 inline" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
             <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('برو', 'Pro')}</h3>
-            {pricing?.showPlans===false
-              ? <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{tx('الأسعار مش متاحة حاليًا.', 'Prices are currently unavailable.')}</p>
-              : <><p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white"><span className="rf-num">{monthly.egp}</span> <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه / شهر', 'EGP / month')}</span></p>
-            <p className="text-[13px] text-slate-500">{tx(`أو ${yearly.egp} جنيه في السنة`, `or ${yearly.egp} EGP a year`)}</p></>}
             <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx(`خزنة بسعة لحد ${policy.proDocuments} مستند`, `Vault with up to ${policy.proDocuments} document slots`), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brass-deep dark:text-brass" />{p}</li>)}</ul>
           </div>
         </div>

@@ -244,6 +244,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const lock=()=>{setKey(null);setDocs([]);setView(null);setUnlocked(false)}
 
   const unlockPin=async()=>{
+    if(busy||!pinIn.trim())return
     setErr('')
     const st=readJSON(ATTEMPTS_KEY,{fails:0,lastFail:0})
     const wait=lockoutRemainingMs(st)
@@ -443,6 +444,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <p>• احفظ صور البطاقة، جواز السفر، الرخص، وشهادات الميلاد مع تنبيه قبل انتهاء الصلاحية.</p>
       <p>• كل المستندات بتتحفظ محلياً جوه تليفونك ومش بتترفع على أي سيرفر.</p>
       <p>• تقدر تقفل الخزنة برقم سري (PIN) وتربطها ببصمة الجهاز في الخطوة الجاية.</p>
+      <p>{en?'Keep your PIN and an encrypted backup in separate safe places. Support cannot recover the PIN or decrypt your files.':'احتفظ بالرقم السري والنسخة الاحتياطية المشفّرة في مكانين آمنين. الدعم ما يقدرش يسترجع الرقم أو يفك تشفير ملفاتك.'}</p>
     </div>
     <button onClick={()=>{try{localStorage.setItem('rfq_vault_intro','1')}catch{};setIntroDone(true)}} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{en?'Set up Vault':'ابدأ إعداد الخزنة'}</button>
   </div>
@@ -451,10 +453,16 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-brand"><Lock size={26}/></div>
     <h2 className="text-lg font-bold">{en?'Vault Locked':'الخزنة مقفولة'}</h2>
     <p className="text-xs text-slate-500">{en?'Your documents are encrypted and stored locally.':'مستنداتك محفوظة ومشفّرة بخصوصية تامة.'}</p>
-    <input type="password" inputMode="numeric" value={pinIn} onChange={e=>setPinIn(e.target.value)} placeholder={en?"Enter PIN":"أدخل الرقم السري"} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
-    <button onClick={unlockPin} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{en?'Unlock Vault':'فتح الخزنة'}</button>
+    <form onSubmit={event=>{event.preventDefault();unlockPin()}} className="space-y-3">
+      <input type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={en?'Vault PIN':'الرقم السري للخزنة'} placeholder={en?"Enter PIN":"أدخل الرقم السري"} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
+      <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{busy?(en?'Checking…':'جاري التحقق…'):(en?'Unlock Vault':'فتح الخزنة')}</button>
+    </form>
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>{en?'Unlock with Biometrics':'فتح ببصمة الجهاز'}</button>}
-    {err&&<p className="text-xs text-red-600">{err}</p>}
+    {err&&<p role="alert" className="text-xs text-red-600">{err}</p>}
+    <details className="text-start text-xs leading-6">
+      <summary className="cursor-pointer font-semibold">{en?'Forgot the PIN?':'نسيت الرقم السري؟'}</summary>
+      <p>{en?'Try device biometrics if you enabled them. An encrypted backup still needs its original PIN. The files stay on this device, and support cannot unlock them.':'جرّب البصمة لو كنت فعّلتها. النسخة الاحتياطية المشفّرة بتحتاج الرقم السري الأصلي. الملفات هتفضل على جهازك، والدعم ما يقدرش يفتحها.'}</p>
+    </details>
   </div>
 
 

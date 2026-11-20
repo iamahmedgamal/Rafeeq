@@ -614,10 +614,10 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         title: cleanTitle,
         body: cleanBody,
         tag: (ALLOWED_TAGS.has(tag) || /^[a-z0-9_-]{2,32}$/i.test(String(tag || '').trim())) ? String(tag).trim() : (post.tag || 'question'),
-        updatedAt: nowIso
+        updatedAt: nowIso, editedAt: nowIso
       }, fsHeaders)
       if (!er.ok) return res.status(409).json({ error: 'تعذر حفظ التعديل' })
-      return res.status(200).json({ ok: true, title: cleanTitle, body: cleanBody })
+      return res.status(200).json({ ok: true, title: cleanTitle, body: cleanBody, editedAt: nowIso })
     }
 
     if (action === 'create_comment') {
@@ -942,7 +942,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     if (action === 'admin_edit') {
       const { targetType, postId, commentId, title, body } = req.body || {}
       const targetPath = targetPathOf(targetType, postId, commentId)
-      const fields = { updatedAt: nowIso, editedByAdmin: staff.email }
+      const fields = { updatedAt: nowIso, editedAt: nowIso, editedByAdmin: staff.email }
       if (targetType === 'post' && title !== undefined) fields.title = String(title).trim().slice(0, 120)
       if (body !== undefined) fields.body = String(body).trim().slice(0, 1500)
       const r = await patchFields(base, targetPath, fields, fsHeaders)

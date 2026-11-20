@@ -49,6 +49,9 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const {isPro,hasFamilyPro,ownExpiresAt:expiresAt,loading}=useSubscription()
   const famPro=isPro
   const [freeChildren,setFreeChildren]=useState(()=>ls.get('rfq_free_children',[]))
+  const [cardOptions,setCardOptions]=useState(false)
+  const [includeVaccines,setIncludeVaccines]=useState(false)
+  const [cardWorking,setCardWorking]=useState(false)
   const [legacyGrace,setLegacyGrace]=useState(()=>ls.get('rfq_med_grace_end',0))
   const isAdultMem=m=>['شخصي','الزوجة','الزوج','أم','أب','بالغ'].includes(m?.relation)||m?.role==='adult'
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
@@ -263,11 +266,16 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   ].sort((a,b)=>new Date(b.at).getTime()-new Date(a.at).getTime()).slice(0,25)
 
   const shareHealthCard=async()=>{
-    if(!active)return
-    const dueList=isAdultMem(active)?[]:FAMILY_VACCINES.filter(g=>g.mandatory.some(v=>!(active.vaccines||[]).includes(v.id))).flatMap(g=>g.mandatory.filter(v=>!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age})))
-    const blob=await generateFamilyHealthCardPng({member:active,meds:mMeds,vaccines:dueList,fevers:mFevers,calcAge})
-    if(!blob)return
-    await shareOrDownloadPngBlob(blob,`rafeeq-health-${active.name||'family'}.png`,`بطاقة ${active.name} الصحية — رفيق`)
+    if(!active||cardWorking)return
+    setCardWorking(true)
+    try{
+      const include=includeVaccines&&!isAdultMem(active)
+      const dueList=include?FAMILY_VACCINES.flatMap(g=>g.mandatory.filter(v=>!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age}))):[]
+      const blob=await generateFamilyHealthCardPng({meds:mMeds,vaccines:dueList,includeVaccines:include})
+      if(!blob)throw new Error('empty card')
+      await shareOrDownloadPngBlob(blob,'rafeeq-medications.png','بطاقة متابعة الأدوية — رفيق',{preview:true})
+    }catch{setNotice('ما قدرناش نجهّز معاينة البطاقة. جرّب تاني.')}
+    finally{setCardWorking(false)}
   }
   const mGrowth=growth.filter(x=>x.memberId===active?.id)
   const mLabs=labs.filter(x=>x.memberId===active?.id)
@@ -299,13 +307,17 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       </div>
 
       <div className="space-y-1"><div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>أفراد الأسرة</span><span>{members.length>3?'← اسحب للتبديل':''}</span></div><div className="flex gap-2 overflow-x-auto pb-1">
-        {members.map(m=><button key={m.id} onClick={()=>setSelId(m.id)} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
+        {members.map(m=><button key={m.id} onClick={()=>{setIncludeVaccines(false);setSelId(m.id)}} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}
       </div></div>
 
       {active&&<div className="flex flex-wrap gap-2 text-xs">
-        <button type="button" onClick={shareHealthCard} className="whitespace-nowrap rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">📸 بطاقة الصحة والأدوية (صورة)</button>
+        <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="whitespace-nowrap rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">بطاقة متابعة الأدوية</button>
+        {cardOptions&&<div className="flex flex-wrap items-center gap-2">
+          {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> تضمين التطعيمات</label>}
+          <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?'جاري تجهيز الصورة…':'معاينة الصورة'}</button>
+        </div>}
         <button disabled={locked} onClick={startEdit} className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
         {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
       </div>}

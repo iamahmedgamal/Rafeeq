@@ -245,11 +245,11 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
   }
 }
 
-export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق') {
+export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق', {preview=false}={}) {
   if (!blob) return false
   try {
     const file = new File([blob], filename, { type: 'image/png' })
-    if (typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (!preview && typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
         files: [file],
         title,
@@ -298,19 +298,16 @@ export function isAdultFamilyMember(member = {}, calcAge = null) {
 }
 
 // 1. Family Health, Medications & Vaccinations Summary Card (قسم أسرتك)
-export async function generateFamilyHealthCardPng({ member, meds = [], vaccines = [], fevers = [], calcAge }) {
+export async function generateFamilyHealthCardPng({ meds = [], vaccines = [], includeVaccines = false }) {
   await ensureFontsReady()
   const w = 960
-  const activeMeds = Array.isArray(meds) ? meds : []
-  const isAdult = isAdultFamilyMember(member, calcAge)
-  const upcomingVacs = isAdult ? [] : (Array.isArray(vaccines) ? vaccines : [])
-  const recentFevers = Array.isArray(fevers) ? fevers.slice(0, 3) : []
-  const vacSectionHeight = isAdult ? 0 : (Math.max(1, Math.min(upcomingVacs.length, 6)) * 38 + 76)
+  const activeMeds = meds.filter(m=>!m.stopped&&(m.ongoing||Number(m.taken||0)<Number(m.total)))
+  const upcomingVacs = includeVaccines ? vaccines : []
+  const vacSectionHeight = includeVaccines ? Math.max(1, Math.min(upcomingVacs.length, 6)) * 38 + 76 : 0
   const h = Math.max(
-    isAdult ? 520 : 640,
+    includeVaccines ? 640 : 520,
     185 +
       Math.max(1, activeMeds.length) * 86 +
-      (recentFevers.length ? 95 : 0) +
       vacSectionHeight +
       115
   )
@@ -324,12 +321,10 @@ export async function generateFamilyHealthCardPng({ member, meds = [], vaccines 
   ctx.fillStyle = '#F7F8F4'
   ctx.fillRect(0, 0, w, h)
 
-  const ageObj = calcAge && member?.birthDate ? calcAge(member.birthDate) : { months: 0, label: '' }
-  const ageTxt = ageObj?.label || ''
   drawBrandedHeader(ctx, w, {
-    badge: isAdult ? 'رفيق العائلة · بطاقة متابعة الأدوية والجرعات' : 'رفيق العائلة · سجل صحة الطفل والأدوية والتطعيمات',
-    title: `بطاقة متابعة: ${member?.name || 'الأسرة'}`,
-    subtitle: `${member?.relation || 'فرد بالأسرة'}${ageTxt ? ' · السن: ' + ageTxt : ''}`
+    badge: 'رفيق | Rafeeq',
+    title: 'بطاقة متابعة الأدوية',
+    subtitle: includeVaccines ? 'جرعات ومواعيد · تشمل التطعيمات' : 'أسماء الأدوية والجرعات والمواعيد'
   })
 
   let y = 182
@@ -370,40 +365,20 @@ export async function generateFamilyHealthCardPng({ member, meds = [], vaccines 
       ctx.fillStyle = '#0B2529'
       ctx.font = `800 19px ${RAFEEQ_FONT_FAMILY}`
       const title = `${m.name || 'دواء'} — الجرعة: ${m.dose || 'حسب إرشاد الطبيب'}`
-      ctx.fillText(title.slice(0, 62), w - 60, y + 30)
+      ctx.fillText(title, w - 60, y + 30, w - 134)
 
-      const lastHist = Array.isArray(m.doseHistory) && m.doseHistory.length ? m.doseHistory[0] : null
-      const lastStr = lastHist ? new Date(lastHist).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : 'لم تُسجّل بعد'
-      const modeStr = m.ongoing ? `مستمر يومياً (${m.taken || 0} جرعة)` : `الجرعات: ${m.taken || 0}/${m.total || 0}`
+      const interval = Number(m.hrs)
+      const start = Date.parse(m.startAt)
+      const next = Number.isFinite(start) && interval > 0 ? start + Number(m.taken||0)*interval*3600000 : NaN
+      const when = Number.isFinite(next) ? new Date(next).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'}) : 'غير مسجّل'
       ctx.fillStyle = '#475569'
       ctx.font = `600 15px ${RAFEEQ_FONT_FAMILY}`
-      ctx.fillText(`كل ${m.hrs || 8} ساعات · ${modeStr} · آخر جرعة: ${lastStr}`, w - 60, y + 56)
+      ctx.fillText(`ميعاد الجرعة المسجّل: ${when}`, w - 60, y + 56, w - 134)
       y += 84
     })
   }
 
-  // Optional Section: Recent Fever Readings
-  if (recentFevers.length > 0) {
-    y += 8
-    ctx.fillStyle = '#123F46'
-    ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(`🌡️ آخر قياسات الحرارة المسجلة`, w - 36, y)
-    y += 16
-    drawRoundedRect(ctx, 36, y, w - 72, 54, 14)
-    ctx.fillStyle = '#FFFBEB'
-    ctx.fill()
-    ctx.strokeStyle = '#FDE68A'
-    ctx.lineWidth = 1.5
-    ctx.stroke()
-    ctx.fillStyle = '#92400E'
-    ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-    const fSummary = recentFevers.map(f => `${f.temp}°C (${new Date(f.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })})`).join('  ·  ')
-    ctx.fillText(fSummary, w - 56, y + 34)
-    y += 70
-  }
-
-  // Section 2: Upcoming Vaccinations — ONLY rendered for children (never for adults!)
-  if (!isAdult) {
+  if (includeVaccines) {
     y += 12
     ctx.fillStyle = '#123F46'
     ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`

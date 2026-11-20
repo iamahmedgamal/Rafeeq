@@ -57,7 +57,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     if (exact||term.length===1) return
     const timer = setTimeout(() => {
       fetchPage().then(result=>{if(current)applyPage(result,false)})
-        .catch(()=>{if(current)setState('error')})
+        .catch(error=>{if(current)setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')})
     }, term?250:0)
     return () => { current = false;clearTimeout(timer) }
   }, [term, exact, reload])
@@ -76,7 +76,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : null)
     }).catch(error => { if (current) setMatch(error.code === 'permission-denied' ? null : false) })
     return () => { current = false }
-  }, [exact])
+  }, [exact,reload])
   const visible = exact ? (match ? [match] : []) : records
   const scan = async event => {
     const image = event.target.files?.[0]
@@ -126,8 +126,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     <div className="flex items-center gap-2"><Search size={18} aria-hidden="true"/><input className={input} type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
     {typeof globalThis.BarcodeDetector === 'function'&&<><input hidden ref={file} type="file" accept="image/*" capture="environment" onChange={scan}/><button className="inline-flex items-center gap-2 text-sm font-bold text-brand dark:text-mint" type="button" onClick={()=>file.current?.click()}><Camera size={18}/>{tr('اقرأ باركود من صورة', 'Scan a barcode from a photo')}</button></>}
     {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
-    <p className="text-sm" role="status">{(exact ? match === undefined : state === 'loading') ? tr('جاري البحث…', 'Searching…') : (exact ? match === false : state === 'error') ? tr('الدليل ما اتحمّلش. اتأكد من الاتصال وجرّب تاني.', 'Could not load the directory. Check your connection and try again.') : term.length===1&&!exact ? tr('اكتب حرفين على الأقل.', 'Enter at least two characters.') : !visible.length ? tr('مفيش سجل مطابق منشور.', 'No matching published record.') : ''}</p>
-    {!exact&&state==='error'&&<button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>}
+    <p className="text-sm" role="status">{(exact ? match === undefined : state === 'loading') ? tr('جاري البحث…', 'Searching…') : (exact ? match === false : state === 'error') ? tr('الدليل ما اتحمّلش. اتأكد من الاتصال وجرّب تاني.', 'Could not load the directory. Check your connection and try again.') : term.length===1&&!exact ? tr('اكتب حرفين على الأقل.', 'Enter at least two characters.') : state === 'index' || state === 'denied' ? '' : !visible.length ? (exact||term ? tr('مفيش سجل مطابق منشور.', 'No matching published record.') : tr('لسه مفيش منتجات منشورة.', 'No products have been published yet.')) : ''}</p>
+    {!exact&&state==='index'&&<p role="alert">{tr('فهرس البحث لسه مش جاهز. جرّب إدخال الباركود كامل.', 'The search index is not ready. Try the full barcode.')}</p>}
+    {!exact&&state==='denied'&&<p role="alert">{tr('النشر العام للدليل مش متاح حاليًا.', 'Public access to the directory is currently unavailable.')}</p>}
+    {(exact?match===false:state==='error'||state==='index'||state==='denied')&&<button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>}
     {visible.map(row => {
       const classification=currentProductClassification(row,criteria)
       const [ar, english, tone] = label[classification]

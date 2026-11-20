@@ -33,6 +33,15 @@ function renderMentionText(text = '', onMentionClick = null) {
   )
 }
 
+function CommunityTime({ row, lang }) {
+  const format=new Intl.DateTimeFormat(lang==='en'?'en-EG':'ar-EG',{timeZone:'Africa/Cairo',dateStyle:'long',timeStyle:'short'})
+  const render=(value, edited=false)=>{
+    const date=value?.toDate?.()||new Date(value||'')
+    return Number.isFinite(date.getTime())&&<time dateTime={date.toISOString()}>{edited&&(lang==='en'?'Edited ':'اتعدّل ')}{format.format(date)}</time>
+  }
+  return <span className="flex flex-wrap gap-x-2 text-[10px] text-slate-500 dark:text-slate-400">{render(row.createdAt)}{render(row.editedAt,true)}</span>
+}
+
 export default function Community({ initialRoom = 'services', remoteCfg = {}, lang = 'ar', studioAssets=[] }) {
   const en = lang === 'en'
   const { isPro } = useSubscription()
@@ -325,7 +334,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     const res = await callApi({ action: 'edit_own_post', postId: editingPost.id, title: editingPost.title, body: editingPost.body, tag: editingPost.tag })
     setBusy(false)
     if (res?.ok) {
-      setPosts(p => p.map(x => x.id === editingPost.id ? { ...x, title: res.title, body: res.body } : x))
+      setPosts(p => p.map(x => x.id === editingPost.id ? { ...x, title: res.title, body: res.body, editedAt: res.editedAt } : x))
       setEditingPost(null)
     }
   }
@@ -658,7 +667,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           {!p.isOfficialRafeeq && <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label} · {formatPoints(p.authorPoints || 0)} نقطة</span>}
                           {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900"><Pin size={9} />مثبت</span>}
                           {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-[9px] font-bold text-slate-700"><Lock size={9} />مغلق</span>}
-                          <span>· {p.createdAt ? new Date(p.createdAt).toLocaleDateString('ar-EG-u-nu-latn') : ''}</span>
+                          <CommunityTime row={p} lang={lang}/>
                         </div>
                       </div>
                     </button>
@@ -742,6 +751,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id, targetUid: c.uid })} className="text-slate-400"><Flag size={12} /></button>
                               </div>
                             </div>
+                            <CommunityTime row={c} lang={lang}/>
                             <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body, openUserByUsername)}</p>
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
                               <button onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-night-2')}>
@@ -786,7 +796,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   </div>
                                 </div>
                                 {rc.replyToUsername && <p className="text-[9px] font-bold text-brand dark:text-mint">↩ رداً على @{rc.replyToUsername}</p>}
-                                <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.replyToUsername ? String(rc.body || '').replace(new RegExp(`(^|\\s)@${rc.replyToUsername}\\b`, 'gi'), '').trim() : rc.body, openUserByUsername)}</p>
+                                <CommunityTime row={rc} lang={lang}/>
+                            <p className="leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.replyToUsername ? String(rc.body || '').replace(new RegExp(`(^|\\s)@${rc.replyToUsername}\\b`, 'gi'), '').trim() : rc.body, openUserByUsername)}</p>
                                 <div className="flex items-center gap-2">
                                   <button onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-paper dark:bg-night-2')}>
                                     <ThumbsUp size={10} />{rc.likesCount || 0}
