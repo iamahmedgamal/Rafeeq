@@ -1,3 +1,4 @@
+import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useState } from 'react'
 import { Download, Search } from 'lucide-react'
 import { Badge, Button, Card, DataTable, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
@@ -22,14 +23,14 @@ export default function AdminUsers({ d, openUser360, exportCsv }) {
     return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', isPro: !!cp.isPro, points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
   }), [d.users, profiles])
 
-  const needle = q.trim().toLowerCase()
+  const needle = catalogSearchKey(q)
   const filtered = rows.filter(r => {
     if (prov !== 'all' && r.provider !== prov) return false
     if (seg === 'active' && Date.now() - r.lastAt > 30 * DAY) return false
     if (seg === 'dormant' && Date.now() - r.lastAt <= 30 * DAY) return false
     if (seg === 'pro' && !r.isPro) return false
     if (!needle) return true
-    return [r.displayName, r.username, r.email, r.uid, r.device].some(x => String(x || '').toLowerCase().includes(needle))
+    return [r.displayName, r.username, r.email, r.uid, r.device].some(x => catalogSearchKey(x).includes(needle))
   })
   const act = activeUsers(d.users || [])
   const google = rows.filter(r => r.provider === 'google.com').length
@@ -37,7 +38,7 @@ export default function AdminUsers({ d, openUser360, exportCsv }) {
   const columns = [
     { key: 'displayName', label: 'المستخدم', render: r => (
       <div className="min-w-0">
-        <p className="truncate font-semibold">{r.displayName || (r.provider === 'anonymous' ? 'زائر' : 'بدون اسم')}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</p>
+        <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{r.displayName || (r.provider === 'anonymous' ? 'زائر' : 'بدون اسم')}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
         <p className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
       </div>) },
     { key: 'provider', label: 'التسجيل', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
@@ -60,9 +61,9 @@ export default function AdminUsers({ d, openUser360, exportCsv }) {
       </div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
-          <div className="relative min-w-[220px] flex-1">
+          <div className="relative w-full flex-1 basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو الإيميل أو @username أو UID" className={inputCls + ' ps-9'} />
+            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو الإيميل أو @username أو UID" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
             <option value="all">كل طرق التسجيل</option>
@@ -70,7 +71,7 @@ export default function AdminUsers({ d, openUser360, exportCsv }) {
           </select>
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
         </div>
-        <DataTable columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} initialSort={{ key: 'lastAt', dir: 'desc' }} />
+        <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} initialSort={{ key: 'lastAt', dir: 'desc' }} />
       </Card>
     </div>
   )

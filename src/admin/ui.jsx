@@ -1,6 +1,6 @@
 // Rafeeq admin design system — shared building blocks for every dashboard page.
 // One card style, one table style, one stat style, one chart style, so pages look like one product.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowDownUp, Inbox } from 'lucide-react'
 
 export const cx = (...a) => a.filter(Boolean).join(' ')
@@ -101,7 +101,7 @@ export function Skeleton({ className = '' }) {
 }
 
 // Sortable, searchable table. columns: [{key, label, render?, sort?, align?, width?}]
-export function DataTable({ columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false }) {
+export function DataTable({ label = 'جدول البيانات', columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false }) {
   const [sort, setSort] = useState(initialSort || null)
   const [page, setPage] = useState(0)
   const sorted = useMemo(() => {
@@ -115,19 +115,21 @@ export function DataTable({ columns, rows, rowKey = r => r.id, onRowClick, empty
     })
   }, [rows, sort, columns])
   const pages = Math.max(1, Math.ceil(sorted.length / pageSize))
-  const view = sorted.slice(page * pageSize, page * pageSize + pageSize)
+  const currentPage = Math.min(page, pages - 1)
+  useEffect(() => setPage(previous => Math.min(previous, pages - 1)), [pages])
+  const view = sorted.slice(currentPage * pageSize, (currentPage + 1) * pageSize)
   if (!rows.length) return empty || <Empty title="لا توجد بيانات بعد" />
   return (
     <div>
-      <div className="overflow-x-auto">
+      <div role="region" aria-label={label} tabIndex={0} className="max-w-full overflow-x-auto focus-visible:outline-offset-[-2px]">
         <table className="w-full min-w-[640px] border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-xs text-slate-500 dark:border-night-line dark:text-slate-400">
               {columns.map(c => (
-                <th key={c.key} className={cx('whitespace-nowrap px-4 py-2.5 font-semibold', c.align === 'end' ? 'text-end' : 'text-start')} style={c.width ? { width: c.width } : undefined}>
+                <th key={c.key} scope="col" aria-sort={sort?.key===c.key?(sort.dir==='asc'?'ascending':'descending'):undefined} className={cx('whitespace-nowrap px-4 py-2.5 font-semibold', c.align === 'end' ? 'text-end' : 'text-start')} style={c.width ? { width: c.width } : undefined}>
                   {c.sortable === false ? c.label : (
-                    <button type="button" className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white" onClick={() => setSort(s => ({ key: c.key, dir: s?.key === c.key && s.dir === 'desc' ? 'asc' : 'desc' }))}>
-                      {c.label}<ArrowDownUp size={11} className={sort?.key === c.key ? 'text-brand' : 'opacity-40'} />
+                    <button type="button" className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white" onClick={() => {setPage(0);setSort(s => ({ key: c.key, dir: s?.key === c.key && s.dir === 'desc' ? 'asc' : 'desc' }))}}>
+                      {c.label}<ArrowDownUp size={11} aria-hidden="true" className={sort?.key === c.key ? 'text-brand' : 'opacity-40'} />
                     </button>
                   )}
                 </th>
@@ -145,10 +147,10 @@ export function DataTable({ columns, rows, rowKey = r => r.id, onRowClick, empty
       </div>
       {pages > 1 && (
         <div className="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-slate-500 dark:border-night-line">
-          <span className="rf-num">{fmtNum(page * pageSize + 1)}–{fmtNum(Math.min(sorted.length, (page + 1) * pageSize))} من {fmtNum(sorted.length)}</span>
+          <span role="status" className="rf-num">{fmtNum(currentPage * pageSize + 1)}–{fmtNum(Math.min(sorted.length, (currentPage + 1) * pageSize))} من {fmtNum(sorted.length)}</span>
           <div className="flex gap-1">
-            <Button size="sm" onClick={() => setPage(p => Math.max(0, p - 1))} disabled={page === 0}>السابق</Button>
-            <Button size="sm" onClick={() => setPage(p => Math.min(pages - 1, p + 1))} disabled={page >= pages - 1}>التالي</Button>
+            <Button size="sm" onClick={() => setPage(currentPage - 1)} disabled={currentPage === 0}>السابق</Button>
+            <Button size="sm" onClick={() => setPage(currentPage + 1)} disabled={currentPage >= pages - 1}>التالي</Button>
           </div>
         </div>
       )}
