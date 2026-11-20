@@ -4,7 +4,7 @@ export const DICT={
     tagline:'معاك في كل خطوة',
     home:'الرئيسية',
     services:'ورقك',
-    transit:'المواصلات',
+    transit:'مواصلات',
     worship:'صلاتك',
     family:'بيتك',
     profile:'حسابي',

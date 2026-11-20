@@ -182,7 +182,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const radioLoadingTimeout = setTimeout(() => {
       setRadioLoading(false)
       if (!radioOn) setRadioErr('البث أخد وقت طويل في الاتصال. جرّب تبديل السيرفر أو حاول تاني.')
-    }, 10000)
+    }, 25000)
     return () => clearTimeout(radioLoadingTimeout)
   }, [radioLoading, radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
@@ -561,8 +561,21 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (isAndroidNative && urls[0]) {
       try {
         await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
-        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); setRadioLoading(false) }
-        return
+        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); setRadioLoading(false); return }
+        const okNative = await new Promise(resolve => {
+          let done = false
+          const finish = val => { if (!done) { done = true; resolve(val) } }
+          const t = setTimeout(() => finish(false), 6000)
+          const poll = setInterval(() => {
+            cap.Plugins.MediaNotif.getRadioState().then(r => {
+              if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
+              else if (r?.state === 'failed') { clearTimeout(t); clearInterval(poll); finish(false) }
+            }).catch(() => {})
+          }, 500)
+          setTimeout(() => clearInterval(poll), 6200)
+        })
+        if (okNative) { setRadioOn(true); setRadioLoading(false); return }
+        syncMediaPlaybackNotif(false)
       } catch {}
     }
     if (!a) { setRadioLoading(false); return }
@@ -570,7 +583,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       let timeout
       try {
         a.src = u
-        await Promise.race([a.play(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 9000) })])
+        await Promise.race([a.play(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 4500) })])
         setRadioOn(true)
         setRadioLoading(false)
         syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')

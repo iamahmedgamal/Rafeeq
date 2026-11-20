@@ -60,6 +60,25 @@ function compressProductThumb(file) {
   })
 }
 
+
+const BRAND_BADGE_COLORS = {
+  'Coca-Cola': '#E11D48', 'Sprite': '#16A34A', 'Pepsi': '#1D4ED8', 'Nescafe': '#78350F',
+  'Oreo': '#1E3A8A', 'Heinz': '#B91C1C', 'Lipton': '#CA8A04', 'Pampers': '#0D9488',
+  'Carrefour': '#1D4ED8', "McDonald's": '#DC2626', 'Pizza Hut': '#B91C1C', 'Burger King': '#D97706',
+  "Domino's": '#0369A1', "Papa John's": '#15803D', 'Intel': '#0284C7', 'Microsoft': '#2563EB',
+  'Siemens': '#0F766E', 'Chevron': '#1D4ED8', 'AXA': '#1E40AF', 'Disney+': '#1D4ED8',
+  'HP': '#0284C7', 'Dell': '#0369A1', 'Reebok': '#111827', "Lay's": '#CA8A04',
+  'Persil': '#15803D', 'Dettol': '#16A34A', 'Juhayna': '#0F766E', 'V7': '#EA580C',
+  'Panda': '#0F766E', 'Spiro Spathis': '#15803D', 'Domty': '#B45309', 'Obour Land': '#166534',
+  'Edita': '#7C3AED', 'Corona': '#991B1B', 'Bisco Misr': '#0369A1', 'Lamar': '#0284C7',
+  'Safi': '#0369A1', 'Baraka': '#0284C7', 'Elano': '#0EA5E9'
+}
+function brandInitials(row) {
+  const b = String(row.brand || row.nameEn || row.name || '?').trim()
+  const parts = b.split(/\s+/).filter(Boolean)
+  return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : b.slice(0, 2).toUpperCase()
+}
+
 export default function ProductsDirectory({ lang = 'ar', title }) {
   const en = lang === 'en'
   const criteria=usePublishedConfig('productCriteria',productCriteria)
@@ -306,9 +325,9 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         <button type="button" aria-pressed={filters.classification==='reviewed'} className="rf-tap rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-900 aria-pressed:bg-brand aria-pressed:text-white dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200" onClick={()=>setFilters({classification:'reviewed'})}>{tr('بدائل مصرية','Alternatives')}</button>
         <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','With alternatives')}</button>
       </div>
-      <div className="flex flex-wrap gap-2" aria-label={tr('التصنيفات','Categories')}>
+      <div className="flex gap-1.5 overflow-x-auto pb-1" aria-label={tr('التصنيفات','Categories')}>
         {[['',tr('الكل','All')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
-          <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap rounded-full border border-line px-3 py-1.5 text-sm aria-pressed:bg-brand aria-pressed:text-white" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
+          <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1 text-xs font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
       </div>
       <details>
         <summary className="cursor-pointer text-sm font-bold">{tr('فلترة السجلات','Filter records')}</summary>
@@ -350,26 +369,35 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         <div className="flex items-center gap-3">
           {isValidProductImage(row.imageUrl)
             ?<img src={row.imageUrl} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
-            :<span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-wash text-sm font-extrabold text-brand dark:bg-brand/15 dark:text-mint">{(row.brand||row.nameEn||row.name||'?').slice(0,2).toUpperCase()}</span>}
+            :<span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xs font-extrabold text-white shadow-sm" style={{backgroundColor:BRAND_BADGE_COLORS[row.brand]||(classification==='listed'?'#BE123C':'#0F766E')}}>{brandInitials(row)}</span>}
           <div className="min-w-0 flex-1">
             <h2 dir="auto" className="text-lg font-bold leading-snug">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
             {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
           </div>
         </div>
         
-        <p><span className={'inline-block rounded-full px-2 py-1 text-xs font-bold '+tone}>{en?english:ar}</span></p>
-        {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-3 text-sm dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
-        <p className="text-xs">{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
-        {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
-        {classification==='unknown'&&<p className="text-xs">{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
-        {classification!=='unknown'&&row.campaign&&<div className="text-sm"><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة','Campaign source')}</a></div>}
-        {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
-          <p className="text-sm break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
-        {!!row.alternatives?.length&&<div><h3 className="text-sm font-bold">{tr('بدائل لها مصادر','Alternatives with sources')}</h3><ul className="mt-1 space-y-1 text-sm">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<p>{item.reason}</p>}</li>)}</ul></div>}
-        <div className="flex flex-wrap gap-3">
-          <button type="button" className={link} onClick={()=>loadHistory(row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
-          {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>}
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
+          {row.brand&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
+          {row.origin&&<span className="text-slate-500">· {row.origin}</span>}
         </div>
+        {!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('البدائل المتاحة:','Alternatives:')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        <details className="text-xs">
+          <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>
+          <div className="mt-2 space-y-2">
+            {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
+            <p>{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
+            {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
+            {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
+            {classification!=='unknown'&&row.campaign&&<div><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة','Campaign source')}</a></div>}
+            {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
+              <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button type="button" className={link} onClick={()=>loadHistory(row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
+              {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>}
+            </div>
+          </div>
+        </details>
         {history?.id===row.id&&<div className="space-y-1 text-sm" role="status">{history.state==='loading'?tr('جاري التحميل…','Loading…'):history.state==='error'?tr('السجل ما اتحمّلش.','Could not load history.'):history.rows.map(item=><p key={item.at}><bdi>{item.at.slice(0,10)}</bdi> · {(label[item.classification]||label.unknown)[en?1:0]} {item.campaign&&<a className={link} href={item.campaignSource} target="_blank" rel="noreferrer">{item.campaign}</a>}</p>)}</div>}
       </article>
     })}
