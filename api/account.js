@@ -1,3 +1,5 @@
+import { handleCatalogImport } from '../server/_catalogImport.js'
+import { handlePublishedSettings } from '../server/_publishedSettings.js'
 import { handleCustomerExport } from '../server/_customerExport.js'
 import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
@@ -53,6 +55,8 @@ export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
+  if (req.body?.action === 'publish_settings') return handlePublishedSettings(req, res)
   if (req.body?.action === 'customer_export') return handleCustomerExport(req, res)
   if ((req.body || {}).action === 'auth_stats') return handleAuthStats(req, res)
   if ((req.body || {}).action !== 'delete_account' || req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action' })

@@ -36,8 +36,8 @@ test('V12.2 radio has https primary and fallbacks', () => {
 test('V12.2 firestore.rules isProUser checks expiry and invites need expiresAt', () => {
   const r = read('firestore.rules')
   assert.match(r, /function subIsLive\(sub\)[\s\S]*sub\.expiresAt > request\.time/)
-  assert.match(r, /isProUser\(\)[\s\S]*subIsLive\(get/)
-  assert.match(r, /request\.resource\.data\.expiresAt is string/)
+  assert.match(r, /function hasPro\(uid\)[\s\S]*subIsLive\(get/)
+  assert.match(r, /match \/familyInvites\/\{code\}[^}]*allow create: if false;/)
 })
 
 test('V12.2 radar: unlisted .gov.eg is never verified', () => {

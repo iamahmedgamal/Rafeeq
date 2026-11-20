@@ -1,0 +1,223 @@
+import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { createHash, randomUUID } from 'node:crypto'
+import { requireStaff } from './_auth.js'
+import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { APP_THEMES, AVATAR_FRAMES } from '../src/utils/communityProfile.js'
+
+export const QUALIFIED_POINTS = Object.freeze({ usefulPost:10, bestAnswer:15, radarApproved:25, qualifiedLike:1, correctReport:10, recipientDailyLikes:5 })
+export function qualifiedRules(input) {
+  return Object.fromEntries(Object.entries(QUALIFIED_POINTS).map(([key, fallback])=>{
+    const value=input?.[key]
+    return [key,Number.isInteger(value)&&value>=0&&value<=100?value:fallback]
+  }))
+}
+const hash=value=>createHash('sha256').update(value).digest('hex')
+const counter=(name,fields,values)=>{
+  const write=partialUpdateWrite(name,fields)
+  write.updateTransforms=Object.entries(values).map(([fieldPath,value])=>({fieldPath,increment:{integerValue:String(value)}}))
+  return write
+}
+export const awardKey=(kind,reference)=>hash(JSON.stringify([kind,reference]))
+export const cairoPeriod=(now=new Date())=>{
+  const formatted=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now)
+  return ['year','month','day'].map(key=>formatted.find(part=>part.type===key).value).join('-')
+}
+
+export function qualifiedAwardWrites({root,kind,reference,uid,actor,points,at}) {
+  if(!isSafeId(uid)||uid===actor||!Number.isInteger(points)||points<=0||!Object.hasOwn(QUALIFIED_POINTS,kind))return []
+  const month=cairoPeriod(new Date(at)).slice(0,7)
+  return [
+    partialUpdateWrite(`${root}/qualifiedAwards/${awardKey(kind,reference)}`,{kind,reference,uid,actor,points,at},{exists:false}),
+    counter(`${root}/pointsBalances/${uid}`,{uid},{reputationXp:points,balance:points}),
+    counter(`${root}/pointsMonths/${month}/members/${uid}`,{uid},{reputationXp:points})
+  ]
+}
+
+export function redemptionWrites({root,uid,balance,reward,grant,requestId,now}) {
+  const credits=fromFsDoc(balance||{}).balance||0
+  const rules=fromFsDoc(reward||{})
+  const current=fromFsDoc(grant||{})
+  if(!rules.enabled||!normalizeReward(rules))return {error:'المكافأة مش متاحة.'}
+  if(Date.parse(current.expiresAt)>now)return {error:'المكافأة مفعّلة بالفعل.'}
+  if(credits<rules.cost)return {error:'الرصيد غير كافي.'}
+  if((fromFsDoc(balance||{}).reputationXp||0)<rules.minXp)return {error:'المكافأة تحتاج سمعة أعلى.'}
+  if((rules.stock>0&&(rules.redeemed||0)>=rules.stock)||(current.redeemed||0)>=rules.perUser)return {error:'تم الوصول لحد الاستبدال.'}
+  if(!balance?.updateTime||!reward?.updateTime)return {error:'تعذر تأكيد الرصيد أو المكافأة.'}
+  const id=hash(uid+'|'+requestId)
+  const expiresAt=new Date(now+rules.days*86400000).toISOString()
+  const at=new Date(now).toISOString()
+  const rewardId=reward.name.split('/').at(-1)
+  const writes=[
+    partialUpdateWrite(balance.name,{balance:credits-rules.cost,uid},{updateTime:balance.updateTime}),
+    partialUpdateWrite(reward.name,{redeemed:(rules.redeemed||0)+1},{updateTime:reward.updateTime}),
+    partialUpdateWrite(`${root}/rewardGrants/${uid}/items/${rewardId}`,{kind:rules.kind,target:rules.target,expiresAt,redeemed:(current.redeemed||0)+1},grant?{updateTime:grant.updateTime}:{exists:false}),
+    partialUpdateWrite(`${root}/rewardRedemptions/${id}`,{uid,rewardId,cost:rules.cost,at,expiresAt},{exists:false})
+  ]
+  return {writes,expiresAt}
+}
+
+export function normalizeReward(value) {
+  const title=typeof value?.title==='string'?value.title.trim().slice(0,80):''
+  const targets=value?.kind==='theme'?APP_THEMES.map(row=>row.id):value?.kind==='frame'?AVATAR_FRAMES.filter(row=>!row.vipOnly).map(row=>row.id):[]
+  const bounds={cost:[1,100000],days:[1,365],stock:[0,100000],perUser:[1,30],minXp:[0,1000000]}
+  if(!title||!targets.includes(value.target)||Object.entries(bounds).some(([key,[min,max]])=>!Number.isInteger(value[key])||value[key]<min||value[key]>max))return null
+  return { title,titleEn:typeof value.titleEn==='string'?value.titleEn.trim().slice(0,80):'',kind:value.kind,target:value.target,enabled:value.enabled===true,...Object.fromEntries(Object.keys(bounds).map(key=>[key,value[key]])) }
+}
+
+export async function handleRewards({req,res,action,user,base,root,headers,now}) {
+  const error=(code,message)=>res.status(code).json({error:message})
+  const read=async path=>{
+    const response=await fetch(base+'/'+path,{headers})
+    if(response.status===404)return null
+    if(!response.ok)throw new Error('Firestore read unavailable')
+    return response.json()
+  }
+  const commit=async writes=>(await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes})})).ok
+  const query=async(parent,collection,order,limit)=>{
+    const response=await fetch(base+parent+':runQuery',{method:'POST',headers,body:JSON.stringify({structuredQuery:{
+      from:[{collectionId:collection}],orderBy:[{field:{fieldPath:order},direction:'DESCENDING'}],limit
+    }})})
+    if(!response.ok)throw new Error('Firestore query unavailable')
+    return (await response.json()).filter(row=>row.document).map(row=>({id:row.document.name.split('/').at(-1),...fromFsDoc(row.document)}))
+  }
+  if(action==='points_board'){
+    const monthly=req.body?.period!=='all'
+    const month=cairoPeriod(new Date(now)).slice(0,7)
+    const list=await query(monthly?'/pointsMonths/'+month:'',monthly?'members':'pointsBalances','reputationXp',100)
+    const published=[]
+    for(let i=0;i<list.length&&published.length<10;i+=10){
+      const slice=await Promise.all(list.slice(i,i+10).map(async row=>{
+        const prefs=fromFsDoc(await read('leaderboardPreferences/'+row.id)||{})
+        if(!prefs.visible)return null
+        const profile=fromFsDoc(await read('communityProfiles/'+row.id)||{})
+        return !profile.banned&&/^\w{3,20}$/.test(profile.username||'')&&row.reputationXp>0?{name:profile.username,xp:row.reputationXp}:null
+      }))
+      published.push(...slice.filter(Boolean))
+    }
+    return res.status(200).json({ok:true,rows:published.slice(0,10),partial:list.length===100&&published.length<10})
+  }
+  if(action==='points_visibility'){
+    await commit([partialUpdateWrite(`${root}/leaderboardPreferences/${user.uid}`,{visible:req.body?.visible===true})]).then(ok=>{if(!ok)throw new Error('Preference write unavailable')})
+    return res.status(200).json({ok:true})
+  }
+  if(action==='points_store'){
+    const [catalog,balance,prefs]=await Promise.all([query('','rewardsCatalog','updatedAt',100),read('pointsBalances/'+user.uid),read('leaderboardPreferences/'+user.uid)])
+    const data=fromFsDoc(balance||{})
+    return res.status(200).json({ok:true,rewards:catalog.filter(row=>row.enabled).map(({id,...row})=>({id,...normalizeReward(row)})),balance:data.balance||0,xp:data.reputationXp||0,visible:fromFsDoc(prefs||{}).visible===true})
+  }
+  if(action==='points_redeem'){
+    const {rewardId,requestId}=req.body||{}
+    if(!isSafeId(rewardId)||!isSafeId(requestId))return error(400,'طلب الاستبدال غير صالح.')
+    const receiptPath='rewardRedemptions/'+hash(user.uid+'|'+requestId)
+    const retry=async()=>{
+      const receipt=fromFsDoc(await read(receiptPath)||{})
+      return receipt.uid===user.uid&&receipt.rewardId===rewardId?receipt:null
+    }
+    const result=receipt=>res.status(200).json({ok:true,expiresAt:receipt.expiresAt})
+    const existing=await retry()
+    if(existing)return result(existing)
+    const [balance,reward,grant]=await Promise.all([read('pointsBalances/'+user.uid),read('rewardsCatalog/'+rewardId),read(`rewardGrants/${user.uid}/items/${rewardId}`)])
+    const plan=redemptionWrites({root,uid:user.uid,balance,reward,grant,requestId,now})
+    if(plan.error)return error(409,plan.error)
+    if(await commit(plan.writes))return result(plan)
+    const repeated=await retry()
+    return repeated?result(repeated):error(409,'الرصيد أو المكافأة اتغيّروا. حدّث المتجر وحاول تاني.')
+  }
+  if(['points_knowledge_stage','points_knowledge_publish','points_knowledge_reject'].includes(action)){
+    const staging=action==='points_knowledge_stage'
+    const staff=await requireStaff(req,staging?'tickets':'services')
+    if(!staff.ok)return error(staff.status,staff.error)
+    if(action==='points_knowledge_publish'){
+      const editor=await requireStaff(req,['catalog','settings'])
+      if(!editor.ok)return error(editor.status,'تحتاج صلاحية تحرير دليل الأسرة.')
+    }
+    const ref=req.body?.reference
+    if(!isSafeId(ref))return error(400,'مرجع المشاركة غير صالح.')
+    const at=new Date(now).toISOString()
+    if(staging){
+      const post=fromFsDoc(await read('communityPosts/'+ref)||{})
+      if(post.status!=='active'||!isSafeId(post.uid))return error(409,'المشاركة غير متاحة للترشيح.')
+      const draft=partialUpdateWrite(`${root}/radarQueue/knowledge_${awardKey('knowledge',ref).slice(0,24)}`,{
+        mode:'family',status:'pending',workflowStage:'needs_verification',title:'مساهمة مجتمع للمراجعة',sourceName:'مجتمع رفيق',
+        sourcePostId:ref,knowledgeCandidate:true,submittedBy:staff.email
+      },{exists:false})
+      draft.updateTransforms=[{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}]
+      return await commit([draft])?res.status(200).json({ok:true}):error(409,'المشاركة موجودة في المراجعة بالفعل.')
+    }
+    const candidate=await read('radarQueue/'+ref)
+    const draft=fromFsDoc(candidate||{})
+    if(!candidate?.updateTime||draft.status!=='pending'||draft.knowledgeCandidate!==true||!isSafeId(draft.sourcePostId))return error(409,'الترشيح مش متاح للنشر.')
+    if(action==='points_knowledge_reject'){
+      return await commit([
+        partialUpdateWrite(candidate.name,{status:'rejected',workflowStage:'rejected',reviewedAt:at,reviewedBy:staff.email},{updateTime:candidate.updateTime}),
+        partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'knowledge_reject',detail:ref,by:staff.email,ts:at},{exists:false})
+      ])?res.status(200).json({ok:true}):error(409,'تعذر حفظ الرفض.')
+    }
+    const original=fromFsDoc(await read('communityPosts/'+draft.sourcePostId)||{})
+    if(original.status!=='active'||!isSafeId(original.uid))return error(409,'المشاركة الأصلية مش متاحة.')
+    const eligible=fromFsDoc(await read('users/'+original.uid)||{})
+    if(original.uid===user.uid||eligible.email?.toLowerCase()===staff.email)return error(403,'المشرف ما يعتمدش مساهمة حسابه.')
+    const {title,summary,sourceUrl,confirmed}=req.body||{}
+    if(confirmed!==true||typeof title!=='string'||!title.trim()||title.length>100||typeof summary!=='string'||!summary.trim()||summary.length>750||
+        !isValidHttpsUrl(sourceUrl)||sourceUrl.length>500||!['mohp.gov.eg','www.mohp.gov.eg','digital.gov.eg','www.unicef.org','www.who.int'].includes(new URL(sourceUrl).hostname)){
+      return error(400,'اكتب ملخص من غير بيانات شخصية، ورابط مصدر من الجهات المعتمدة، وأكد المراجعة والحقوق.')
+    }
+    const app=fromFsDoc(await read('settings/app')||{})
+    const reward=qualifiedRules(app.communityPointsRules).radarApproved
+    const writes=[
+      partialUpdateWrite(`${root}/familyGuides/${ref}`,{type:'qa',age:'الكل',q:title.trim(),a:summary.trim(),sourceUrl,source:'مراجعة بشرية · اقتراح مجتمع',sourcePostId:draft.sourcePostId,verifiedAt:at.slice(0,10),updatedAt:at},{exists:false}),
+      partialUpdateWrite(candidate.name,{status:'published',workflowStage:'published',publishedAt:at,reviewedBy:staff.email,sourceUrl},{updateTime:candidate.updateTime}),
+      partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'knowledge_publish',detail:ref,by:staff.email,ts:at},{exists:false}),
+      ...qualifiedAwardWrites({root,kind:'radarApproved',reference:draft.sourcePostId,uid:original.uid,actor:user.uid,points:reward,at})
+    ]
+    return await commit(writes)?res.status(200).json({ok:true}):error(409,'الترشيح اتراجع قبل كده أو اتغير.')
+  }
+  const staff=await requireStaff(req,action.startsWith('points_catalog')?null:'tickets')
+  if(!staff.ok)return error(staff.status,staff.error)
+  if(action.startsWith('points_catalog')&&staff.role!=='owner')return error(403,'إدارة المكافآت متاحة للمالك.')
+  if(action==='points_catalog_list') {
+    const [rows,redemptions]=await Promise.all([query('','rewardsCatalog','updatedAt',100),query('','rewardRedemptions','at',25)])
+    return res.status(200).json({ok:true,rows,redemptions})
+  }
+  if(action==='points_catalog_save'){
+    const value=normalizeReward(req.body?.value)
+    const id=req.body?.id||randomUUID()
+    if(!isSafeId(id)||!value)return error(400,'راجع التكلفة والمدة والهدف والحدود.')
+    const existing=await read('rewardsCatalog/'+id)
+    const at=new Date(now).toISOString()
+    const saved=await commit([
+      partialUpdateWrite(`${root}/rewardsCatalog/${id}`,{...value,updatedAt:at},existing?{updateTime:existing.updateTime}:{exists:false}),
+      partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'reward_catalog_save',detail:id,by:staff.email,ts:at},{exists:false})
+    ])
+    return saved?res.status(200).json({ok:true,id}):error(409,'تعذر حفظ المكافأة.')
+  }
+  const ref=req.body?.reference
+  if(!isSafeId(ref)||!['points_post_award','points_report_award'].includes(action))return error(400,'مرجع التقييم مش صالح.')
+  const isPost=action==='points_post_award'
+  const kind=isPost?'usefulPost':'correctReport'
+  const raw=await read((isPost?'communityPosts/':'communityReports/')+ref)
+  const subject=fromFsDoc(raw||{})
+  const uid=isPost?subject.uid:subject.reporterUid
+  if(!raw?.updateTime||!uid||(isPost?subject.status!=='active':subject.reason!=='misleading'||subject.status!=='open')){
+    return error(409,'السجل مش متاح للاعتماد.')
+  }
+  const subjectAccount=fromFsDoc(await read('users/'+uid)||{})
+  if(subjectAccount.email?.toLowerCase()===staff.email)return error(403,'المشرف ما يراجعش مكافأة حسابه.')
+  const profile=fromFsDoc(await read('communityProfiles/'+uid)||{})
+  if(profile.banned)return error(409,'حساب المساهم موقوف.')
+  const app=fromFsDoc(await read('settings/app')||{})
+  const at=new Date(now).toISOString()
+  const writes=qualifiedAwardWrites({root,kind,reference:ref,uid,actor:user.uid,points:qualifiedRules(app.communityPointsRules)[kind],at})
+  if(!writes.length)return error(409,'المراجعة دي غير مؤهلة للنقاط.')
+  writes.push(partialUpdateWrite(raw.name,isPost?{qualifiedAt:at}:{status:'resolved',resolvedAt:at,resolvedBy:staff.email},{updateTime:raw.updateTime}))
+  return (await commit(writes))?res.status(200).json({ok:true}):error(409,'السجل اتراجع قبل كده أو اتغير.')
+}
+
+export async function rewardTargetActive(base,headers,uid,kind,target,now) {
+  const response=await fetch(`${base}/rewardGrants/${uid}/items?pageSize=100`,{headers})
+  if(!response.ok)return false
+  return ((await response.json()).documents||[]).some(row=>{
+    const grant=fromFsDoc(row)
+    return grant.kind===kind&&grant.target===target&&Date.parse(grant.expiresAt)>now
+  })
+}

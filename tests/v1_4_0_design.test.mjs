@@ -43,5 +43,7 @@ test('hooks are declared before the onboarding early return (no hook-order crash
 
 test('family page leads with the family data; sharing and reminders follow', () => {
   const fam = read('src/components/Family.jsx')
-  assert.ok(fam.indexOf('{/* Family Switcher */}') < fam.indexOf('<FamilyHousehold activeChild={active}'))
+  const switcher = fam.indexOf('{/* Family Switcher */}')
+  assert.ok(switcher >= 0)
+  assert.ok(switcher < fam.indexOf('<FamilyHousehold '))
 })

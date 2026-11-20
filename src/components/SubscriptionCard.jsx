@@ -1,3 +1,4 @@
+import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
 import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
@@ -42,7 +43,7 @@ function compressReceiptImage(file) {
   })
 }
 
-export default function SubscriptionCard({ lang = 'ar' }) {
+export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEFAULTS }) {
   const { isPro, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
   const [expanded, setExpanded] = useState(false)
   const [code, setCode] = useState('')
@@ -291,6 +292,11 @@ export default function SubscriptionCard({ lang = 'ar' }) {
             </ul>
           </section>}
 
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="rounded-xl bg-paper p-3 dark:bg-night"><b>Free</b><p>{policy.freeChildren} {lang==='en'?'children':'طفل'} · {policy.freeDocuments} {lang==='en'?'documents':'مستند'}</p><p>{policy.freeMedication} {lang==='en'?'active medication reminders':'تذكير دواء نشط'}</p></div>
+            <div className="rounded-xl bg-paper p-3 dark:bg-night"><b>Pro</b><p>{policy.proMembers} {lang==='en'?'family members':'فرد في الأسرة'} · {policy.proDocuments} {lang==='en'?'documents':'مستند'}</p><p>{policy.proMedication} {lang==='en'?'active medication reminders':'تذكير دواء نشط'}</p></div>
+          </div>
+          <p className="text-xs">{lang==='en'?`Data stays saved after expiry. Extra medication schedules have a ${policy.medicationGraceDays}-day transition.`:`بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. التذكيرات الإضافية ليها فترة انتقالية ${policy.medicationGraceDays} أيام.`}</p>
           {!isPro && pricing.showPlans && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <div className="grid grid-cols-2 gap-2 text-xs">

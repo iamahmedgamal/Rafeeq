@@ -1,3 +1,5 @@
+import { handleRewards, qualifiedAwardWrites, qualifiedRules, rewardTargetActive, awardKey, cairoPeriod } from '../server/_rewards.js'
+import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
@@ -19,26 +21,28 @@ export function referralCodeForUid(uid = '') {
   return 'RFQ' + crypto.createHash('sha256').update(String(uid)).digest('hex').slice(0, 6).toUpperCase()
 }
 
-export const POINTS = { post: 1, comment: 1, like: 5, dislike: 0, bestAnswer: 20, dailyActionCap: 10, dailyLikeCap: 25, minAccountAgeHours: 0 }
+export const POINTS = { post: 0, comment: 0, like: 1, dislike: 0, bestAnswer: 15, dailyActionCap: 10, dailyLikeCap: 25, minAccountAgeHours: 0 }
 
 export async function loadPointsRules(base, fsHeaders) {
   try {
     const r = await fetch(`${base}/settings/app`, { headers: fsHeaders })
-    if (!r.ok) return { ...POINTS }
+    if (!r.ok) return { ...POINTS,...qualifiedRules() }
     const cfg = fromFsDoc(await r.json())
     const cpr = cfg?.communityPointsRules && typeof cfg.communityPointsRules === 'object' ? cfg.communityPointsRules : {}
     return {
-      post: Math.max(0, Math.min(20, Number(cpr.post ?? POINTS.post))),
-      comment: Math.max(0, Math.min(20, Number(cpr.comment ?? POINTS.comment))),
+      ...qualifiedRules(cpr),
+      post: 0,
+      comment: 0,
+      referralInviter: Number.isInteger(cpr.referralInviter)?Math.min(100,Math.max(0,cpr.referralInviter)):15,
+      referralInvitee: Number.isInteger(cpr.referralInvitee)?Math.min(100,Math.max(0,cpr.referralInvitee)):5,
       like: Math.max(0, Math.min(50, Number(cpr.like ?? POINTS.like))),
       dislike: 0, // Dislike never deducts points per V1.5.0 policy
-      bestAnswer: Math.max(0, Math.min(100, Number(cpr.bestAnswer ?? POINTS.bestAnswer))),
       dailyActionCap: Math.max(1, Math.min(100, Number(cpr.dailyActionCap ?? POINTS.dailyActionCap))),
       dailyLikeCap: Math.max(5, Math.min(200, Number(cpr.dailyLikeCap ?? POINTS.dailyLikeCap))),
       minAccountAgeHours: Math.max(0, Math.min(720, Number(cpr.minAccountAgeHours ?? POINTS.minAccountAgeHours)))
     }
   } catch {
-    return { ...POINTS }
+    return { ...POINTS,...qualifiedRules() }
   }
 }
 
@@ -106,7 +110,7 @@ async function checkUserIsPro(base, fsHeaders, uid, nowMs = Date.now()) {
     const r = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
     if (r.ok) {
       const sub = fromFsDoc(await r.json())
-      if (sub.tier === 'pro' && sub.status === 'active' && (!sub.expiresAt || new Date(sub.expiresAt).getTime() > nowMs)) return true
+      return computeSubscriptionStatus(sub,nowMs).isPro
     }
     return false
   } catch {
@@ -264,6 +268,9 @@ export default async function handler(req, res) {
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+    const root=`projects/${sa.project_id}/databases/(default)/documents`
+    if(typeof action==='string'&&action.startsWith('points_'))return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now})
+    const ptsRules = await loadPointsRules(base, fsHeaders)
     const isPro = await checkUserIsPro(base, fsHeaders, user.uid, now)
 
     const profRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
@@ -358,7 +365,8 @@ export default async function handler(req, res) {
       }
 
       const badges = computeEarnedBadges({ ...curProf, isPro })
-      const safeFrame = (frameId.startsWith('vip_') && curProf.frameId !== frameId) ? (curProf.frameId || 'default') : (!isPro && (frameId === 'gold' || frameId === 'flame') ? 'default' : frameId)
+      const rewardedFrame = !isPro && await rewardTargetActive(base,fsHeaders,user.uid,'frame',frameId,now)
+      const safeFrame = rewardedFrame?frameId:(frameId.startsWith('vip_') && curProf.frameId !== frameId) ? (curProf.frameId || 'default') : (!isPro && (frameId === 'gold' || frameId === 'flame') ? 'default' : frameId)
       const safeEmote = (emoteId.startsWith('vip_') && curProf.emoteId !== emoteId) ? (curProf.emoteId || 'none') : (!isPro && (emoteId === 'crown' || emoteId === 'flame') ? 'none' : emoteId)
       const myRefCode = curProf.referralCode || referralCodeForUid(user.uid)
           const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
@@ -455,7 +463,6 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
   }
 }
 
-    const ptsRules = await loadPointsRules(base, fsHeaders)
     if (action === 'create_post') {
       if (!(await isStaffOrOwner(base, fsHeaders, user)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
       const { room, title, body, tag = 'question', asOfficialRafeeq = false } = req.body || {}
@@ -733,6 +740,24 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         }
       }
 
+      if(evalVote.nextVote===1&&evalVote.likeDelta>0&&target.status==='active'&&isTrustedReporter(curProf,now)&&isSafeId(target.uid)){
+        const ref=user.uid+'|'+target.uid
+        const awarded=await fetch(`${base}/qualifiedAwards/${awardKey('qualifiedLike',ref)}`,{headers:fsHeaders})
+        if(awarded.status===404){
+          const day=cairoPeriod(new Date(now))
+          const capId=awardKey('daily',target.uid+'|'+day)
+          const quotaResponse=await fetch(`${base}/qualifiedLikeDays/${capId}`,{headers:fsHeaders})
+          if(quotaResponse.ok||quotaResponse.status===404){
+            const quota=quotaResponse.ok?await quotaResponse.json():null
+            const previous=fromFsDoc(quota||{}).count||0
+            const amount=Math.min(ptsRules.qualifiedLike,ptsRules.recipientDailyLikes-previous)
+            if(amount>0){
+              writes.push(...qualifiedAwardWrites({root,kind:'qualifiedLike',reference:ref,uid:target.uid,actor:user.uid,points:amount,at:nowIso}))
+              writes.push(partialUpdateWrite(`${root}/qualifiedLikeDays/${capId}`,{count:previous+amount,day},{...(quota?{updateTime:quota.updateTime}:{exists:false})}))
+            }
+          }
+        }
+      }
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تحديث التقييم' })
       if (evalVote.nextVote === 1 && evalVote.likeDelta > 0 && target.uid && target.uid !== user.uid) {
@@ -758,6 +783,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!cRes.ok) return res.status(404).json({ error: 'التعليق غير موجود' })
       const cDoc = await cRes.json()
       const comment = fromFsDoc(cDoc)
+      if(post.uid===comment.uid||post.status!=='active'||comment.status!=='active')return res.status(400).json({error:'الإجابة دي مش مؤهلة للاختيار.'})
       if (post.acceptedCommentId === commentId) return res.status(200).json({ ok: true, acceptedCommentId: commentId })
 
       const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
@@ -797,6 +823,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         writes.push(partialUpdateWrite(docName(`communityProfiles/${uid}`), { points: nextPts, bestAnswersCount: nextBest, badges: nextBadges }, { updateTime: aRaw.updateTime }))
       }
 
+      if(!post.acceptedCommentId&&post.uid===user.uid&&isTrustedReporter(curProf,now)){
+        writes.push(...qualifiedAwardWrites({root,kind:'bestAnswer',reference:postId,uid:comment.uid,actor:user.uid,points:ptsRules.bestAnswer,at:nowIso}))
+      }
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تعيين أفضل إجابة' })
       return res.status(200).json({ ok: true, acceptedCommentId: commentId })

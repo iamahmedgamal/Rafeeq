@@ -1,0 +1,53 @@
+import { randomUUID } from 'node:crypto'
+import { requireStaff } from './_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements.js'
+import { liveConfiguration } from '../src/utils/liveControl.js'
+
+export function validatePublication(kind, input) {
+  if (kind==='liveControl') return liveConfiguration(input)
+  if (kind!=='entitlements'||input?.schemaVersion!==1) return null
+  if(Object.entries(ENTITLEMENT_BOUNDS).some(([key,[min,max]])=>!Number.isInteger(input[key])||input[key]<min||input[key]>max)) return null
+  const result=entitlementPolicy(input)
+  return result.vaultMiB>=result.documentMiB ? result : null
+}
+
+export async function handlePublishedSettings(req,res) {
+  const staff=await requireStaff(req,'settings')
+  if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
+  const {kind,value,version,baseVersion=''}=req.body||{}
+  if(!['entitlements','liveControl'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+    return res.status(400).json({error:'طلب النشر غير صالح.'})
+  }
+  const account=getServiceAccount()
+  if(!account)return res.status(503).json({error:'حفظ الإعدادات مش متاح حاليًا.'})
+  try{
+    const root=`projects/${account.project_id}/databases/(default)/documents`
+    const base='https://firestore.googleapis.com/v1/'+root
+    const token=await getGoogleAccessToken(account,['https://www.googleapis.com/auth/datastore'])
+    const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
+    let input=value
+    if(version){
+      const published=await fetch(`${base}/settings/${kind}/versions/${version}`,{headers})
+      if(!published.ok)return res.status(404).json({error:'النسخة مش موجودة.'})
+      input=fromFsDoc(await published.json()).value
+    }
+    const normalized=validatePublication(kind,input)
+    if(!normalized)return res.status(400).json({error:'راجع الحقول والحدود قبل النشر.'})
+    const current=await fetch(`${base}/settings/${kind}`,{headers})
+    if(!current.ok&&current.status!==404)throw new Error('settings unavailable')
+    const document=current.ok?await current.json():null
+    if((document?fromFsDoc(document).version||'':'')!==baseVersion)return res.status(409).json({error:'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل النشر.'})
+    const id=randomUUID()
+    const publishedAt=new Date().toISOString()
+    const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
+      partialUpdateWrite(`${root}/settings/${kind}`,{...normalized,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
+      partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:normalized,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),
+      partialUpdateWrite(`${root}/auditLog/${id}`,{action:version?'restore_settings':'publish_settings',detail:kind,ts:publishedAt,by:staff.email},{exists:false})
+    ]})})
+    if(!result.ok)return res.status(409).json({error:'النشر ما اتأكدش. حدّث الصفحة وحاول تاني.'})
+    return res.status(200).json({ok:true,version:id})
+  }catch{
+    return res.status(503).json({error:'تعذر حفظ الإعدادات.'})
+  }
+}

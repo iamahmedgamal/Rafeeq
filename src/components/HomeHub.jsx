@@ -1,3 +1,4 @@
+import { applyLiveCards, LIVE_CARD_IDS } from '../utils/liveControl'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
 import LifeTimeline from './LifeTimeline'
@@ -14,7 +15,7 @@ const ls={
   setJson:(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
 }
 
-export default function HomeHub({cards,SearchComponent,openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
+export default function HomeHub({live,cards,SearchComponent,openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
   const [weather,setWeather]=useState(null)
   const [fx,setFx]=useState(null)
   const [,setTick]=useState(0)
@@ -176,18 +177,21 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
       </div>}
     </div>
 
+    {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<section className="rounded-2xl border border-line bg-white p-3 text-sm dark:bg-night-2">
+      {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
+    </section>}
     <LifeTimeline onNavigate={openPortal}/>
 
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
       </div>
-      {[
+      {(live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: 'الأهم والأكثر استخداماً', ids: ['community','services','transit','family','vault','worship'] },
         { title: 'البيت والمدارس والأهداف', ids: ['bills','schools','goals'] },
         { title: 'السفر والطوارئ', ids: ['abroad','emergency'] }
-      ].map(grp=>{
-        const items=grp.ids.map(id=>orderedCards.find(c=>c.id===id)).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+      ]).map(grp=>{
+        const items=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           <p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>
@@ -200,8 +204,8 @@ export default function HomeHub({cards,SearchComponent,openPortal,openService,vi
                   {isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
                 <span className="block">
-                  <span className="block text-[13px] font-bold leading-snug text-nile dark:text-white">{cardTitle(c)}</span>
-                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">{cardDesc(c)}</span>
+                  <span className="block text-[13px] font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>
                 </span>
               </button>
             })}

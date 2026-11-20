@@ -26,7 +26,7 @@ test('V12.1 firestore.rules hardens families, familyInvites, transitRoutes, and 
   assert.match(routes, /allow update: if false;/)
   assert.match(routes, /allow delete: if can\('catalog'\);/)
   assert.match(rules, /match \/transitVotes\/\{vid\}[\s\S]*allow write: if false;/)
-  assert.match(rules, /!\('subscription' in request\.resource\.data\)/)
+  assert.match(rules, /match \/families\/\{fid\}[^}]*allow create: if false;/)
 })
 
 test('V12.1 api/family.js invite validation enforces expiry, revocation, and single-use', () => {

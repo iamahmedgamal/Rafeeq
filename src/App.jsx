@@ -1,3 +1,8 @@
+import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
+import { useRewardGrants } from './utils/rewardGrants'
+import { usePublishedConfig } from './utils/publishedConfig'
+import { entitlementPolicy } from './utils/entitlements'
+import { liveConfiguration } from './utils/liveControl'
 import { parseAppDeepLink } from './utils/appDeepLinks'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { useModal } from './utils/useModal'
@@ -53,6 +58,7 @@ import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
 import { getPlaceFreshness, normalizePlace, haversineKm } from './utils/placesSchema'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
+const RewardsCenter=lazy(()=>import('./components/RewardsCenter'))
 const Family=lazy(()=>import('./components/Family'))
 const Community=lazy(()=>import('./components/Community'))
 const Transit=lazy(()=>import('./components/Transit'))
@@ -426,7 +432,7 @@ function PfSegment({value,onChange,options}){
   return <div className="flex gap-1 rounded-2xl bg-paper p-1 dark:bg-night">{options.map(([k,l,I])=><button key={k} type="button" onClick={()=>{haptic(6);onChange(k)}} aria-pressed={value===k} className={'flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition-colors '+(value===k?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{I&&<I size={14}/>}{l}</button>)}</div>
 }
 
-function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{}}){
+function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{},rewardGrants=[]}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
   const [testBusy,setTestBusy]=useState(false)
@@ -496,6 +502,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const shareLink=(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://rafeeq-eg.vercel.app/')
   const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:shareBase,url:shareLink,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')}
   const prayersOn=Object.values(nprefs.prayers||{}).filter(v=>v!=='off').length
+  const frameOwned=frame=>rewardGrants.some(item=>item.kind==='frame'&&item.target===frame)
+  const shownFrame=profIsPro||frameOwned(cFrame)||!AVATAR_FRAMES.find(row=>row.id===cFrame)?.proOnly?cFrame:'default'
+  const shownAvatar=profIsPro||!AVATARS.find(row=>row.id===cAv)?.proOnly?cAv:'av_1'
   const themeName=(APP_THEMES.find(t=>t.id===appTheme)||{}).label||''
   const socials=[['فيسبوك',remoteCfg.fbUrl],['إنستجرام',remoteCfg.igUrl],['تيك توك',remoteCfg.ttUrl],['يوتيوب',remoteCfg.ytUrl]].filter(([,u])=>u)
 
@@ -505,7 +514,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <div className="relative bg-nile px-4 pb-4 pt-5 text-white">
           <div className="pointer-events-none absolute inset-0 opacity-[0.14]" style={{background:'radial-gradient(circle at 85% 0%,#5fd3b6 0,transparent 55%)'}}/>
           <div className="relative flex items-center gap-3.5">
-            <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="md"/></div>
+            <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} isPro={profIsPro} size="md"/></div>
             <div className="min-w-0 flex-1">
               <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:{color:'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" style={{textAlign:'start'}}>@{cUsername}</p>}
@@ -610,14 +619,14 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </PfSheet>
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
-        <div className="flex justify-center"><AvatarSvg avatarId={cAv} frameId={cFrame} isPro={profIsPro} size="md"/></div>
+        <div className="flex justify-center"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} isPro={profIsPro} size="md"/></div>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
           <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=a.proOnly&&!profIsPro;return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
-        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame).map(f=>{const lk=f.proOnly&&!profIsPro;return <button type="button" key={f.id} disabled={lk} onClick={()=>setCFrame(f.id)} className={'rounded-xl px-2.5 py-1.5 text-[11px] font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame).map(f=>{const lk=f.proOnly&&!profIsPro&&!frameOwned(f.id);return <button type="button" key={f.id} disabled={lk} onClick={()=>setCFrame(f.id)} className={'rounded-xl px-2.5 py-1.5 text-[11px] font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">لون الاسم المتوهج (Pro)</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
         {cMsg&&<p className="text-[12px] font-bold text-brand">{cMsg}</p>}
         <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{cBusy?'جاري الحفظ...':'حفظ'}</button>
@@ -696,7 +705,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfSheet open={sheet==='themes'} onClose={closeSheet} title={en?'Color themes':'ثيمات الألوان'}>
       <p className="mb-3 text-[12px] text-slate-500">{profIsPro?'كل الثيمات مفتوحة لك.':'بعض الثيمات حصرية لمشتركي رفيق برو.'}</p>
       <div className="grid grid-cols-2 gap-2">
-        {APP_THEMES.map(th=>{const isThPro=Array.isArray(remoteCfg?.proThemes)?remoteCfg.proThemes.includes(th.id):th.proOnly;const lk=isThPro&&!profIsPro;return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
+        {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
           <span className="h-7 w-7 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="flex-1 truncate">{th.label}</span>
           {lk&&<span className="rounded bg-nile px-1.5 text-[9px] text-brass">PRO</span>}
@@ -944,9 +953,14 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
 
 
 export default function SuperApp({theme,setTheme}){
-  const {isPro:appIsPro}=useSubscription()
+  const {isPro:appIsPro,ownExpiresAt:proExpiry,loading:entitlementLoading}=useSubscription()
+  const policy=usePublishedConfig('entitlements',entitlementPolicy)
+  const live=usePublishedConfig('liveControl',liveConfiguration)
   const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
-  useEffect(()=>{document.documentElement.setAttribute('data-theme',appTheme||'classic');try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme])
+  const rewardGrants=useRewardGrants()
+  const preferredTheme=APP_THEMES.find(theme=>theme.id===appTheme)
+  const effectiveTheme=preferredTheme&&(!preferredTheme.proOnly||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
+  useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
   const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile','community','bills','inbox']
   const [worshipSub,setWorshipSub]=useState('prayers')
@@ -956,6 +970,11 @@ export default function SuperApp({theme,setTheme}){
   const [onbStep,setOnbStep]=useState(0)
   const [tour,setTour]=useState(false)
   const [notice,setNotice]=useState('')
+  useEffect(()=>{
+    if(entitlementLoading)return
+    syncProExpiryNotices(proExpiry,policy).catch(()=>{})
+    if(tab!=='family')loadLocalFamilySchedule({isPro:appIsPro,expiresAt:proExpiry},policy).catch(()=>{})
+  },[appIsPro,proExpiry,entitlementLoading,policy])
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
   const [appUpdate,setAppUpdate]=useState(null)
   const [updPct,setUpdPct]=useState(null)
@@ -1378,14 +1397,14 @@ export default function SuperApp({theme,setTheme}){
 
     <main id="app-content" tabIndex={-1}>
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
-      {tab==='home'&&<HomeHub cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
+      {tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='vault'&&<Vault remoteCfg={remoteCfg} lang={lang}/>}
+      {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang}/>}
       
       {tab==='abroad'&&<Abroad lang={lang}/>}
@@ -1393,7 +1412,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
-      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang}/><Profile theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
+      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/><Profile rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
     </Suspense></div></ErrorBoundary>
     </main>
 

@@ -1,3 +1,4 @@
+import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlements'
 import { useModal } from '../utils/useModal'
 import { syncGroup } from '../utils/reminders'
 import {useEffect,useState} from 'react'
@@ -41,6 +42,37 @@ function tx(store,mode,fn){
 }
 const dbGetAll=()=>tx(STORE,'readonly',s=>s.getAll()).then(r=>(r||[]).sort((a,b)=>b.createdAt-a.createdAt))
 const dbPut=item=>tx(STORE,'readwrite',s=>{s.put(item)})
+const storedBytes=record=>new Blob([JSON.stringify(record)]).size
+async function saveManagedDocument(record,{edit,pro,selection,policy}){
+  const db=await openVaultDB()
+  try {
+    await new Promise((resolve,reject)=>{
+      const transaction=db.transaction(STORE,'readwrite')
+      const store=transaction.objectStore(STORE)
+      let message=''
+      const read=store.getAll()
+      read.onsuccess=()=>{
+        const rows=read.result
+        const existing=rows.some(row=>row.id===record.id)
+        const canChange=pro||selectionWithinLimit(rows,selection,policy.freeDocuments).includes(record.id)
+        if((edit&&(!existing||!canChange))||(!edit&&(existing||rows.length>=(pro?policy.proDocuments:policy.freeDocuments)))){
+          message='الملف مقفول أو وصلت لحد المستندات في باقتك.'
+          transaction.abort()
+          return
+        }
+        if(storedBytes(record)>policy.documentMiB*1048576||rows.reduce((total,row)=>total+(row.id===record.id?0:storedBytes(row)),storedBytes(record))>policy.vaultMiB*1048576){
+          message='حجم المستند أو مساحة الخزنة تجاوزوا الحد.'
+          transaction.abort()
+          return
+        }
+        store.put(record)
+      }
+      transaction.oncomplete=resolve
+      transaction.onabort=()=>reject(new Error(message||'تعذر الحفظ على الجهاز.'))
+      transaction.onerror=()=>reject(transaction.error||new Error('تعذر الحفظ على الجهاز.'))
+    })
+  }finally{db.close()}
+}
 const dbDel=id=>tx(STORE,'readwrite',s=>{s.delete(id)})
 const keyGet=()=>tx(KEYS,'readonly',s=>s.get('bio')).then(r=>r?.key||null).catch(()=>null)
 const keyPut=key=>tx(KEYS,'readwrite',s=>{s.put({id:'bio',key})})
@@ -153,8 +185,9 @@ function uint8ToBase64(u8) {
   return btoa(bin)
 }
 
-export default function Vault({remoteCfg={},lang='ar'}){
-  const {isPro}=useSubscription()
+export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar'}){
+  const {isPro,loading}=useSubscription()
+  const [freeDocs,setFreeDocs]=useState(()=>readJSON('rfq_vault_active',[]))
   const [meta,setMeta]=useState(()=>readJSON(VAULT_META_KEY,null))
   const [legacyHash,setLegacyHash]=useState(()=>{try{return localStorage.getItem(LEGACY_PIN_KEY)||''}catch{return ''}})
   const hasPin=!!meta||!!legacyHash
@@ -168,6 +201,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
   const en=lang==='en'
   const [docs,setDocs]=useState([])
   const [adding,setAdding]=useState(false)
+  const [editDoc,setEditDoc]=useState(null)
   const [cat,setCat]=useState(CATS[0]),[title,setTitle]=useState(''),[expiry,setExpiry]=useState('')
   const [imgs,setImgs]=useState([])
   const [cropSrc,setCropSrc]=useState(null)
@@ -378,17 +412,18 @@ export default function Vault({remoteCfg={},lang='ar'}){
   }
 
   const saveDoc=async()=>{
-    if(!isPro&&docs.length>=2){setErr('الباقة المجانية تدعم حفظ مستندين محلياً. فعّل Pro من «حسابي» لحفظ مستندات غير محدودة.');return}
+    if(loading||saving)return
     if(!imgs.length){setErr('أضف صورة واحدة على الأقل');return}
     if(cat==='أوراق أخرى'&&!title.trim()){setErr('اكتب اسم المستند (إجباري عند اختيار أوراق أخرى)');return}
     setSaving(true);setErr('')
     try{
-      const item={id:'v_'+Date.now(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:Date.now()}
-      await dbPut(key?await sealDoc(key,item):item)
-      setDocs([item,...docs])
-      setAdding(false);setTitle('');setExpiry('');setImgs([])
-    }catch{setErr('تعذر الحفظ على الجهاز')}
-    setSaving(false)
+      const item={id:editDoc?.id||'v_'+crypto.randomUUID(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:editDoc?.createdAt||Date.now()}
+      const raw=key?await sealDoc(key,item):item
+      await saveManagedDocument(raw,{edit:!!editDoc,pro:isPro,selection:freeDocs,policy})
+      setDocs(old=>editDoc?old.map(row=>row.id===item.id?item:row):[item,...old])
+      setAdding(false);setEditDoc(null);setTitle('');setExpiry('');setImgs([])
+    }catch(error){setErr(error.message||'تعذر الحفظ على الجهاز.')}
+    finally{setSaving(false)}
   }
 
   const shareDoc=async doc=>{
@@ -429,13 +464,19 @@ export default function Vault({remoteCfg={},lang='ar'}){
 
 
 
+  const activeFree=selectionWithinLimit(docs,freeDocs,policy.freeDocuments)
+  const chooseActive=id=>{
+    const next=[...freeDocs.filter(chosen=>chosen!==id),id].slice(-policy.freeDocuments)
+    try{localStorage.setItem('rfq_vault_active',JSON.stringify(next))}catch{}
+    setFreeDocs(next)
+  }
   const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 
   return <div className="space-y-4">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">{en?'Local Vault':'الخزنة المحلية'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{en?'Stored privately on-device · Never uploaded':'محفوظة بخصوصية تامة · بدون رفع على السيرفر'}</p></div>
-        <button onClick={()=>{setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>{en?'Add Document':'إضافة مستند'}</button>
+        <button onClick={()=>{setEditDoc(null);setTitle('');setExpiry('');setImgs([]);setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>{en?'Add Document':'إضافة مستند'}</button>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {!hasPin?<div className="flex flex-1 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (6+ أرقام)" className="flex-1 rounded-xl border border-slate-300 bg-paper px-3 py-1.5 dark:border-night-line dark:bg-night"/><button onClick={saveNewPin} className="rounded-xl bg-navy px-3 py-1.5 font-bold text-white">حفظ القفل</button></div>
@@ -443,7 +484,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
         {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>{en?'Enable Biometrics':'تفعيل البصمة'}</button>}
         <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>{en?'Remove Lock':'إلغاء القفل'}</button></>}
         <button type="button" onClick={async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">{en?'💾 Encrypted Backup':'💾 نسخة احتياطية مشفّرة'}</button>
-        <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'📥 Restore Backup':'📥 استيراد نسخة'}<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j?.docs))throw new Error();if(j.meta)localStorage.setItem(VAULT_META_KEY,JSON.stringify(j.meta));for(const rec of j.docs){if(rec?.id)await dbPut(rec)}setErr(en?'Backup restored — re-unlock Vault with its PIN ✓':'تم استيراد النسخة الاحتياطية بنجاح — أعد فتح الخزنة بالـ PIN الخاص بها ✓');setUnlocked(false);setKey(null)}catch{setErr('ملف النسخة الاحتياطية غير صالح.')}}}/></label>
+        <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'📥 Restore Backup':'📥 استيراد نسخة'}<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j?.docs)||loading||(await dbGetAll()).length||j.docs.length>(isPro?policy.proDocuments:policy.freeDocuments)||f.size>policy.vaultMiB*1048576||j.docs.some(row=>new Blob([JSON.stringify(row)]).size>policy.documentMiB*1048576))throw new Error();if(j.meta)localStorage.setItem(VAULT_META_KEY,JSON.stringify(j.meta));for(const rec of j.docs){if(rec?.id)await dbPut(rec)}setErr(en?'Backup restored — re-unlock Vault with its PIN ✓':'تم استيراد النسخة الاحتياطية بنجاح — أعد فتح الخزنة بالـ PIN الخاص بها ✓');setUnlocked(false);setKey(null)}catch{setErr('الاستيراد يحتاج خزنة فارغة وملف صالح ضمن حدود باقتك.')}}}/></label>
       </div>
       {err&&<p className="text-xs text-red-600">{err}</p>}
     </div>
@@ -453,7 +494,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
     </div>}
 
     {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
-      <h3 className="font-bold text-sm">{en?'New Document':'مستند جديد'}</h3>
+      <h3 className="font-bold text-sm">{editDoc?(en?'Edit document':'تعديل المستند'):(en?'New Document':'مستند جديد')}</h3>
       <select value={cat} onChange={e=>setCat(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night">
         {CATS.map(c=><option key={c} value={c}>{c}</option>)}
       </select>
@@ -475,16 +516,20 @@ export default function Vault({remoteCfg={},lang='ar'}){
       </div>
     </div>}
 
+    {!isPro&&docs.length>policy.freeDocuments&&<p className="rounded-xl bg-paper p-3 text-sm dark:bg-night">{en?'Choose the documents to keep active. You can still download or delete all stored files.':'اختار المستندات النشطة مجانًا. تقدر تحمل أو تحذف كل الملفات المحفوظة.'}</p>}
     {docs.map(d=>{
+      const locked=!isPro&&!activeFree.includes(d.id)
       const list=d.images||[d.front,d.back].filter(Boolean)
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${d.expiry}`:''}</p></div>
           <button onClick={()=>{if(confirm('حذف المستند من الجهاز؟'))dbDel(d.id).then(()=>setDocs(docs.filter(x=>x.id!==d.id)))}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
-        <div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line"/>)}</div>
+        {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}
+        {!locked&&<div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line"/>)}</div>}
         <div className="flex flex-wrap gap-2 text-xs">
-          <button onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>
+          <button type="button" disabled={locked||loading||saving} onClick={()=>{setEditDoc(d);setCat(d.cat);setTitle(d.title);setExpiry(d.expiry||'');setImgs(list);setAdding(true)}} className="rounded-xl border border-line px-3 py-1.5 font-bold">{en?'Edit':'تعديل'}</button>
+          <button disabled={locked} onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>
           <button onClick={()=>shareDoc(d)} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><Share2 size={13}/>{en?'Share Image':'مشاركة صورة'}</button>
           <button onClick={()=>exportPdfDoc(d,'share')} className="inline-flex items-center gap-1 rounded-xl bg-nile px-3 py-1.5 font-bold text-white"><Share2 size={13}/>{en?'Share PDF':'مشاركة PDF'}</button>
           <button onClick={()=>exportPdfDoc(d,'download')} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Printer size={13}/>{en?'Download PDF':'تحميل PDF'}</button>

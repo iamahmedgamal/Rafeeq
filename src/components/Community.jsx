@@ -1,3 +1,4 @@
+import RewardsCenter from './RewardsCenter'
 import { normalizeCommunityTags } from '../utils/communityTags'
 import { useModal } from '../utils/useModal'
 import { apiUrl } from '../utils/apiBase'
@@ -42,7 +43,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [tagFilter, setTagFilter] = useState('all')
   const [viewMode, setViewMode] = useState('feed')
   const [posts, setPosts] = useState([])
-  const [leaders, setLeaders] = useState([])
+  const [feedError,setFeedError]=useState('')
   const [bookmarkedIds, setBookmarkedIds] = useState([])
   const [lastDoc, setLastDoc] = useState(null)
   const [hasMore, setHasMore] = useState(false)
@@ -188,38 +189,21 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const loadFeed = async (reset = true) => {
     if (!user?.email) return
     setLoading(true)
+    setFeedError('')
     try {
-      const q = reset || !lastDoc
-        ? query(collection(db, 'communityPosts'), where('room', '==', room), where('status', '==', 'active'), orderBy('pinned', 'desc'), orderBy('createdAt', 'desc'), limit(15))
-        : query(collection(db, 'communityPosts'), where('room', '==', room), where('status', '==', 'active'), orderBy('pinned', 'desc'), orderBy('createdAt', 'desc'), startAfter(lastDoc), limit(15))
-      const snap = await getDocs(q)
-      const list = snap.docs.map(d => ({ ...d.data(), id: d.id }))
-      setPosts(prev => reset ? list : [...prev, ...list]); hydrateProfiles(list)
-      setLastDoc(snap.docs[snap.docs.length - 1] || null)
-      setHasMore(snap.docs.length === 15)
-    } catch {
-      try {
-        const snap = await getDocs(query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'), limit(50)))
-        const list = snap.docs.map(d => ({ ...d.data(), id: d.id }))
-          .filter(p => p.room === room && p.status === 'active')
-          .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0))
-        setPosts(list)
-        setHasMore(false)
-      } catch {}
-    } finally {
-      setLoading(false)
-    }
+      const q=query(collection(db,'communityPosts'),where('status','==','active'),orderBy('createdAt','desc'),...(!reset&&lastDoc?[startAfter(lastDoc)]:[]),limit(15))
+      const snap=await getDocs(q)
+      const list=snap.docs.map(d=>({...d.data(),id:d.id}))
+      setPosts(previous=>reset?list:[...new Map([...previous,...list].map(item=>[item.id,item])).values()])
+      hydrateProfiles(list)
+      setLastDoc(snap.docs.at(-1)||null)
+      setHasMore(snap.docs.length===15)
+    }catch{
+      setFeedError(en?'Could not load the feed. Try again.':'المشاركات ما اتحمّلتش. حاول تاني.')
+    }finally{setLoading(false)}
   }
 
-  useEffect(() => {
-    if (!user?.email) return
-    if (viewMode === 'feed') loadFeed(true)
-    else {
-      getDocs(query(collection(db, 'communityProfiles'), orderBy('points', 'desc'), limit(20)))
-        .then(s => setLeaders(s.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => !x.banned)))
-        .catch(() => {})
-    }
-  }, [room, viewMode, user])
+  useEffect(()=>{if(viewMode==='feed')loadFeed(true)},[viewMode,user?.uid])
 
   const openUserByUsername = async (rawUname = '') => {
     const clean = String(rawUname || '').replace(/^@+/, '').trim().toLowerCase()
@@ -459,8 +443,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     family: { label: 'Parents & Family', desc: 'Parenting tips & shared experiences (not medical advice)' }
   }
   const getRoomLabel = r => (lang === 'ar' && remoteCfg?.labels?.['room_' + r.id]?.trim()) || (lang === 'en' ? (EN_ROOMS[r.id]?.label || r.label) : r.label)
-  const getRoomDesc = r => lang === 'en' ? (EN_ROOMS[r.id]?.desc || r.desc) : r.desc
-  const curRoomObj = COMMUNITY_ROOMS.find(r => r.id === room) || COMMUNITY_ROOMS[0]
   const similarExistingPosts = (newTitle.trim().length >= 4
     ? posts.filter(p => {
         const words = newTitle.trim().split(/\s+/).filter(w => w.length > 3)
@@ -533,17 +515,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} className="rf-theme-text" />}
             </button>
             <button onClick={() => setViewMode(v => v === 'feed' ? 'leaderboard' : 'feed')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold ' + (viewMode === 'leaderboard' ? 'bg-brass text-nile' : 'bg-paper text-nile dark:bg-night dark:text-white')}>
-              <Trophy size={14} />{viewMode === 'leaderboard' ? (en ? 'Back to Rooms' : 'الرجوع للغرف') : (en ? 'Top Helpers' : 'الأكثر مساعدة')}
+              <Trophy size={14} />{viewMode === 'leaderboard' ? (en ? 'Back to feed' : 'الرجوع للمشاركات') : (en ? 'Top Helpers' : 'الأكثر مساعدة')}
             </button>
           </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-1.5">
-          {COMMUNITY_ROOMS.map(r => (
-            <button key={r.id} onClick={() => { setRoom(r.id); setViewMode('feed') }} className={'rounded-2xl px-2 py-2 text-xs font-bold transition ' + (room === r.id && viewMode === 'feed' ? 'rf-grad-btn' : 'bg-paper text-slate-700 dark:bg-night dark:text-slate-300')}>
-              {getRoomLabel(r)}
-            </button>
-          ))}
         </div>
 
         {viewMode === 'feed' && (
@@ -570,7 +544,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             />
           </div>
         )}
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">{getRoomDesc(curRoomObj)}</p>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">{en?'One feed for all of Egypt. Topics are optional.':'مجتمع واحد لكل مصر. اختار التصنيف اللي يهمك.'}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-night-2">
@@ -601,6 +575,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
       {showNew && (
         <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
+          <label className="grid gap-1 text-xs font-bold">{en?'Topic':'موضوع المشاركة'}<select value={room} onChange={e=>setRoom(e.target.value)} className="rounded-xl border border-line bg-paper p-2 dark:bg-night">{COMMUNITY_ROOMS.map(row=><option key={row.id} value={row.id}>{getRoomLabel(row)}</option>)}</select></label>
+          <p className="text-xs text-slate-600 dark:text-slate-300">{en?'Health posts are personal experiences. Keep health and identifying details private.':'مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.'}</p>
           <div className="flex flex-wrap gap-1.5">
             {activeTags.map(tg => (
               <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-paper dark:bg-night')}>{tg.label}</button>
@@ -614,47 +590,22 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               النشر كحساب «رفيق» الرسمي الموثّق
             </label>
           )}
-          <button type="submit" disabled={busy || !postReady} className="rf-grad-btn w-full rounded-2xl py-2.5 text-xs font-bold disabled:opacity-45">{busy ? (en ? 'Posting...' : 'جاري النشر...') : (en ? 'Post to Room' : 'نشر في الغرفة')}</button>
+          <button type="submit" disabled={busy || !postReady} className="rf-grad-btn w-full rounded-2xl py-2.5 text-xs font-bold disabled:opacity-45">{busy ? (en ? 'Posting...' : 'جاري النشر...') : (en ? 'Publish post' : 'نشر المشاركة')}</button>
         </form>
       )}
 
       {viewMode === 'leaderboard' ? (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
-          <h3 className="flex items-center gap-2 text-sm font-bold"><Trophy size={17} className="text-brass" />{en ? 'Top Rafeeq Helpers' : 'أبطال المساعدة في رفيق'}</h3>
-          {leaders.map((l, idx) => {
-            const tr = getTierForPoints(l.points || 0)
-            return (
-              <button key={l.id || idx} onClick={() => openUserModal(l.uid || l.id, l.displayName, l.avatarId, l.isPro)} className="flex w-full items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2.5 text-right dark:bg-night">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-5 text-center text-xs font-extrabold text-brand">#{idx + 1}</span>
-                  <AvatarSvg avatarId={l.avatarId} isPro={l.isPro} size="sm" />
-                  <div>
-                    <p className="text-xs font-bold">
-                      <span className={l.isPro && l.nameColor ? 'rf-glow-name' : ''} style={l.isPro && l.nameColor ? { color: l.nameColor } : undefined}>{l.displayName || 'مستخدم رفيق'}</span>
-                      {l.username && <span className="mr-1 text-[10px] font-normal text-slate-400" dir="ltr">@{l.username}</span>}
-                      {l.isPro && <span className={`mr-1 rounded bg-nile text-brass ${badgeCls}`}>PRO</span>}
-                    </p>
-                    <div className="mt-0.5 flex flex-wrap gap-1">
-                      <span className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label}</span>
-                      {(l.badges || []).slice(0, 2).map(b => BADGE_DEFS[b] && <span key={b} className={`whitespace-nowrap rounded-full font-bold ${badgeCls} ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs font-extrabold text-brand">{formatPoints(l.points || 0)} نقطة</span>
-              </button>
-            )
-          })}
-          {!leaders.length && <p className="text-xs text-slate-500">لا توجد نقاط مسجلة بعد — كن أول من يشارك!</p>}
-        </div>
+        <RewardsCenter lang={lang}/>
       ) : (
         <div className="space-y-3">
+          {feedError&&<div role="status" className="flex items-center justify-between gap-2 rounded-xl bg-paper p-3 text-sm dark:bg-night">{feedError}<button type="button" disabled={loading} onClick={()=>loadFeed(true)} className="font-bold text-brand dark:text-mint">{en?'Retry':'حاول تاني'}</button></div>}
           {loading && !posts.length && (
             <div className="space-y-3">
               {[1, 2, 3].map(i => <div key={i} className="rf-skeleton h-28 rounded-3xl" />)}
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
-            <span>قواعد الغرفة: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع.</span>
+            <span>قواعد المجتمع: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع.</span>
             <div className="flex flex-wrap items-center gap-1.5">
               <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
               <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>

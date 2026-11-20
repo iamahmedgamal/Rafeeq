@@ -21,10 +21,12 @@ service cloud.firestore {
         && ((sub.expiresAt is timestamp && sub.expiresAt > request.time)
           || (sub.expiresAt is string && timestamp.value(sub.expiresAt) > request.time));
     }
-    function isProUser() {
-      return authed()
-        && exists(/databases/$(database)/documents/subscriptions/$(request.auth.uid))
-        && subIsLive(get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data);
+    function hasPro(uid) {
+      return exists(/databases/$(database)/documents/subscriptions/$(uid))
+        && subIsLive(get(/databases/$(database)/documents/subscriptions/$(uid)).data);
+    }
+    function familyHasPro(fid) {
+      return hasPro(get(/databases/$(database)/documents/families/$(fid)).data.ownerUid);
     }
     function isFamilyMember(fid) {
       return authed()
@@ -36,6 +38,14 @@ service cloud.firestore {
     match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
 
     match /intercityData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+    match /catalogImports/{id} {
+      allow read: if can('catalog');
+      allow write: if false;
+    }
+    match /rewardGrants/{uid}/items/{id} {
+      allow read: if authed() && request.auth.uid == uid;
+      allow write: if false;
+    }
     match /pointsLedger/{lid} {
       allow read: if (authed() && resource.data.uid == request.auth.uid) || can('community') || can('settings');
       allow write: if false;
@@ -60,7 +70,9 @@ service cloud.firestore {
     match /familyGuides/{id} { allow read: if true; allow write: if can('catalog') || can('settings'); }
     match /serviceVersions/{id} { allow read: if true; allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
-    match /settings/{id} { allow read: if true; allow write: if isOwner() || isSuper() || can('settings'); }
+    match /settings/{id} { allow read: if true; allow write: if !(id in ['entitlements','liveControl']) && can('settings'); }
+
+    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl'] && can('settings'); allow write: if false; }
 
     match /tickets/{id} {
       allow create: if authed() && request.resource.data.uid == request.auth.uid
@@ -167,29 +179,23 @@ service cloud.firestore {
 
     // Family Pro (strict household isolation, field-level protection & server-side invite acceptance)
     match /families/{fid} {
-      allow create: if isProUser()
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.auth.uid in request.resource.data.memberUids
-        && !('subscription' in request.resource.data)
-        && !('pro' in request.resource.data)
-        && !('tier' in request.resource.data);
+      allow create: if false;
       allow read: if isFamilyMember(fid);
-      allow update: if (isProUser()
-          && resource.data.ownerUid == request.auth.uid
-          && request.resource.data.ownerUid == resource.data.ownerUid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids','members','name','updatedAt']))
-        // the owner can always REMOVE members (even after Pro expired) but cannot add new ones without Pro
-        || (authed() && resource.data.ownerUid == request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids','members','updatedAt'])
+      allow update: if isFamilyMember(fid) && resource.data.ownerUid == request.auth.uid && (
+        (familyHasPro(fid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','updatedAt']))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids','members','updatedAt'])
+          && request.resource.data.memberUids is list
           && request.auth.uid in request.resource.data.memberUids
-          && resource.data.memberUids.hasAll(request.resource.data.memberUids))
-        || (isFamilyMember(fid)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','updatedAt']));
+          && resource.data.memberUids.hasAll(request.resource.data.memberUids)
+          && request.resource.data.memberUids.size() < resource.data.memberUids.size()
+          && request.resource.data.get('members', {}).diff(resource.data.get('members', {})).changedKeys().size() == 0
+          && request.resource.data.get('members', {}).diff(resource.data.get('members', {})).addedKeys().size() == 0)
+      );
       allow delete: if false;
       match /medLogs/{lid} {
         allow read: if isFamilyMember(fid);
         // a dose is always logged under the caller's own uid (no impersonating another caregiver)
-        allow create: if isFamilyMember(fid)
+        allow create: if isFamilyMember(fid) && familyHasPro(fid)
           && request.resource.data.administeredByUid == request.auth.uid
           && request.resource.data.keys().hasOnly(['childId','childName','medId','medName','prescribedDose','actualDose','administeredAt','administeredByUid','administeredByRole','notes','overrideDuplicate'])
           && str(request.resource.data.get('notes', ''), 500);
@@ -199,7 +205,8 @@ service cloud.firestore {
         allow read: if isFamilyMember(fid);
         allow create: if isFamilyMember(fid)
           && request.resource.data.by == request.auth.uid
-          && request.resource.data.action in ['invite_created','member_revoked']
+          && get(/databases/$(database)/documents/families/$(fid)).data.ownerUid == request.auth.uid
+          && request.resource.data.action == 'member_revoked'
           && request.resource.data.keys().hasOnly(['action','role','targetUid','by','ts']);
         allow update, delete: if false;
       }
@@ -207,11 +214,7 @@ service cloud.firestore {
     match /familyInvites/{code} {
       allow get: if signedIn();
       allow list: if false;
-      allow create: if isProUser()
-        && isFamilyMember(request.resource.data.familyId)
-        && request.resource.data.createdBy == request.auth.uid
-        && request.resource.data.used == false
-        && request.resource.data.expiresAt is string;
+      allow create: if false;
       allow update, delete: if false;
     }
 
@@ -293,7 +296,10 @@ service cloud.firestore {
       allow write: if false;
     }
     match /radarQueue/{qid} {
-      allow read, write: if can('services');
+      allow read: if can('services');
+      allow create: if can('services') && !request.resource.data.get('knowledgeCandidate', false);
+      allow update: if can('services') && !resource.data.get('knowledgeCandidate', false) && !request.resource.data.get('knowledgeCandidate', false);
+      allow delete: if can('services') && !resource.data.get('knowledgeCandidate', false);
     }
     match /automationRuns/{id} {
       allow read: if can('services') || can('settings');

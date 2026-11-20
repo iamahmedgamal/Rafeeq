@@ -27,7 +27,7 @@ test('no fabricated testimonials and community promotion needs review', () => {
   const land = readFileSync('src/site/SiteLanding.jsx', 'utf8')
   assert.ok(!/testimonial|تقييم المستخدمين/i.test(land), 'the website shows no invented reviews')
   const com = readFileSync('src/AdminCommunity.jsx', 'utf8')
-  assert.ok(com.includes("verified: false") && !com.includes('customFaqs'))
+  assert.ok(com.includes("points_knowledge_stage") && !com.includes('customFaqs'))
 })
 
 test('Qibla uses real GPS on demand, not fixed Cairo only', () => {

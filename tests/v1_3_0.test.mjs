@@ -30,7 +30,7 @@ test('v1.3.0 supports Family Pro inheritance across api/family.js, pro.js, and F
   assert.ok(famApi.includes('resolveFamilyProExpiry') && famApi.includes('create_family') && famApi.includes('sync_pro'))
   assert.ok(proJs.includes('proExpiresAt') && proJs.includes('rfq_family_changed'))
   assert.ok(!famJsx.includes('{isPro?<FamilyHousehold'))
-  assert.ok(hhJsx.includes('اشتراك Pro لفرد واحد'))
+  assert.ok(hhJsx.includes('اشتراك Pro لصاحب الأسرة'))
 })
 
 test('v1.3.0 supports clickable @mentions, FCM push on mentions/replies, compact SubscriptionCard, and calm Home/Services UI', () => {

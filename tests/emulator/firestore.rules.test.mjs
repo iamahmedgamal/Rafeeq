@@ -115,12 +115,15 @@ test('medLogs: cannot log a dose as another caregiver', async () => {
   const m2 = googleCtx('m2')
   const dose = by => ({ childId: 'c', childName: 'x', medId: 'm', medName: 'y', prescribedDose: '5', actualDose: '5', administeredAt: 'now', administeredByUid: by, administeredByRole: 'r', notes: '' })
   await assertFails(addDoc(collection(m2, 'families/f1/medLogs'), dose('owner1')))
+  await assertFails(addDoc(collection(m2, 'families/f1/medLogs'), dose('m2')))
+  await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'subscriptions','owner1'),{tier:'pro',status:'active',expiresAt:future})})
   await assertSucceeds(addDoc(collection(m2, 'families/f1/medLogs'), dose('m2')))
+  await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'subscriptions','owner1'),{tier:'pro',status:'active',expiresAt:past})})
 })
 test('family audit: forged entries rejected', async () => {
   const m2 = googleCtx('m2')
   await assertFails(addDoc(collection(m2, 'families/f1/audit'), { action: 'member_removed', by: 'owner1', ts: 1 }))
-  await assertSucceeds(addDoc(collection(m2, 'families/f1/audit'), { action: 'invite_created', role: 'parent', by: 'm2', ts: 1 }))
+  await assertFails(addDoc(collection(m2, 'families/f1/audit'), { action: 'invite_created', role: 'parent', by: 'm2', ts: 1 }))
 })
 test('families: owner with expired Pro can still remove members but not add', async () => {
   const o = googleCtx('owner1')
@@ -168,4 +171,13 @@ test('customer export audit is owner-readable and cannot be written by any clien
   await assertFails(getDoc(doc(superAdmin,'customerExportAudit','record')))
   await assertFails(getDoc(doc(g1,'customerExportAudit','record')))
   await assertFails(setDoc(doc(owner,'customerExportAudit','new-record'),{status:'completed'}))
+})
+
+test('clients cannot mint a family, reward grant, published policy, or catalog batch', async () => {
+  const owner=googleCtx('release-owner','iamahmedgamal.ag@gmail.com')
+  await assertFails(setDoc(doc(owner,'settings','entitlements'),{schemaVersion:1,freeChildren:999}))
+  await assertFails(setDoc(doc(owner,'settings','liveControl'),{schemaVersion:1}))
+  await assertFails(setDoc(doc(owner,'catalogImports','arbitrary'),{stage:'published'}))
+  await assertFails(setDoc(doc(g1,'rewardGrants','g1','items','fake'),{kind:'theme',target:'royal_gold'}))
+  await assertFails(setDoc(doc(g1,'families','forged'),{ownerUid:'g1',memberUids:['g1']}))
 })

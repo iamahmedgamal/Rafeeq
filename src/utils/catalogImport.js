@@ -1,0 +1,47 @@
+export const CATALOG_TYPES = {
+  schools:{collection:'schoolsCatalog',label:'المدارس',fields:['name','gov','area','type','fees','url'],required:['name','gov']},
+  transit:{collection:'transitData',label:'المواصلات',fields:['type','no','line','route','hub','dep','arr','fare','price','stops'],required:['type']},
+  services:{collection:'services',label:'الخدمات والأسعار',fields:['name','online','docs','steps','fees','link','note'],required:['name']},
+  guides:{collection:'familyGuides',label:'الأدلة',fields:['type','age','q','a'],required:['q','a']}
+}
+
+export function parseCatalogCSV(text) {
+  const rows=[]
+  let row=[],cell='',state='plain'
+  for(let i=0;i<=text.length;i++){
+    const char=i===text.length?'\n':text[i]
+    if(state==='quoted'){
+      if(char!=='"')cell+=char
+      else if(text[i+1]==='"'){cell+='"';i++}
+      else state='closed'
+      continue
+    }
+    if(char===','||char==='\r'||char==='\n'){
+      row.push(cell)
+      cell='';state='plain'
+      if(char!==','){
+        if(char==='\r'&&text[i+1]==='\n')i++
+        if(row.some(value=>value.trim()))rows.push(row)
+        row=[]
+      }
+    }else if(state==='closed')throw new Error('راجع علامات الاقتباس في CSV.')
+    else if(char==='"'){
+      if(cell)throw new Error('راجع علامات الاقتباس في CSV.')
+      state='quoted'
+    }else cell+=char
+  }
+  if(state==='quoted'||!rows.length)throw new Error('ملف CSV غير مكتمل.')
+  const heads=rows.shift().map(value=>value.replace(/^\uFEFF/,'').trim())
+  if(heads.some(key=>!key)||new Set(heads).size!==heads.length)throw new Error('عناوين CSV ناقصة أو مكررة.')
+  return rows.map((values,index)=>{
+    if(values.length!==heads.length)throw new Error('عدد الأعمدة غلط عند الصف '+(index+2))
+    return Object.fromEntries(heads.map((key,i)=>[key,values[i].trim()]).filter(([,value])=>value!==''))
+  })
+}
+
+export function parseImport(text,format) {
+  if(format==='csv')return parseCatalogCSV(text)
+  const data=JSON.parse(text)
+  if(data?.schemaVersion!==1||!Array.isArray(data.rows))throw new Error('ملف JSON لازم يحتوي على schemaVersion: 1 وقائمة rows.')
+  return data.rows
+}

@@ -1,3 +1,6 @@
+import { usePublishedConfig } from '../utils/publishedConfig'
+import { liveConfiguration } from '../utils/liveControl'
+import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
 import { useEffect, useRef, useState } from 'react'
@@ -59,7 +62,10 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   })
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
-  const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 49, proPriceYearly: 399 })
+  const live=usePublishedConfig('liveControl',liveConfiguration)
+  const policy=usePublishedConfig('entitlements',entitlementPolicy)
+  const liveNotice=live?.banner?.showOnSite&&(en?live.banner.textEn:live.banner.text)
+  const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 39, proPriceYearly: 299 })
   const [pricing, setPricing] = useState(null)
   const [feature, setFeature] = useState('services')
   const [faq, setFaq] = useState(0)
@@ -141,6 +147,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
       <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
+      {liveNotice&&<p className="bg-mint-wash px-4 py-2 text-center text-sm font-bold text-nile">{liveNotice}</p>}
       {copy.landingNotice && <div className="bg-brand px-4 py-2 text-center text-[13px] font-semibold text-white">{copy.landingNotice}</div>}
 
       <header className="rs-nav" onKeyDown={closeMenuOnEscape}>
@@ -242,7 +249,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div className="rounded-[24px] border border-line bg-paper p-7 dark:border-night-line dark:bg-night">
             <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('مجاني', 'Free')}</h3>
             <p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white">0 <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه', 'EGP')}</span></p>
-            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx('كل المصالح والمواصلات والصلاة والأسرة', 'All services, transit, prayer and family'), tx('المصحف أوفلاين والخزنة', 'Offline Mushaf and vault'), tx('المساعد الذكي بعدد أسئلة يومي', 'Assistant with daily questions'), tx('المجتمع والنقاط وكود الدعوة', 'Community, points and invite code')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brand" />{p}</li>)}</ul>
+            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx('كل المصالح والمواصلات والصلاة والأسرة', 'All services, transit, prayer and family'), tx(`خزنة بسعة ${policy.freeDocuments} مستند في المجاني`, `Vault with ${policy.freeDocuments} document slots on Free`), tx('المساعد الذكي بعدد أسئلة يومي', 'Assistant with daily questions'), tx('المجتمع والنقاط وكود الدعوة', 'Community, points and invite code')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brand" />{p}</li>)}</ul>
           </div>
           <div className="relative rounded-[24px] border-2 border-brass bg-white p-7 shadow-[0_24px_60px_-34px_rgba(138,106,43,.6)] dark:bg-night-2">
             <span className="absolute -top-3 rounded-full bg-brass px-3 py-1 text-[11px] font-extrabold text-nile [inset-inline-start:24px]"><Star size={11} className="-mt-0.5 me-1 inline" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
@@ -251,7 +258,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               ? <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{tx('الأسعار مش متاحة حاليًا.', 'Prices are currently unavailable.')}</p>
               : <><p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white"><span className="rf-num">{monthly.egp}</span> <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه / شهر', 'EGP / month')}</span></p>
             <p className="text-[13px] text-slate-500">{tx(`أو ${yearly.egp} جنيه في السنة`, `or ${yearly.egp} EGP a year`)}</p></>}
-            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx('كل حاجة في المجاني', 'Everything in Free'), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brass-deep dark:text-brass" />{p}</li>)}</ul>
+            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx(`خزنة بسعة لحد ${policy.proDocuments} مستند`, `Vault with up to ${policy.proDocuments} document slots`), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brass-deep dark:text-brass" />{p}</li>)}</ul>
           </div>
         </div>
       </Section>}

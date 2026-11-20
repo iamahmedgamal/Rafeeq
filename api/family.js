@@ -1,3 +1,6 @@
+import { randomInt } from 'node:crypto'
+import { entitlementPolicy, ENTITLEMENT_DEFAULTS } from '../src/utils/entitlements.js'
+import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import { applyCors } from '../server/_cors.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
@@ -41,25 +44,25 @@ export function validateInviteRecord(inv, nowMs = Date.now()) {
   return { ok: true }
 }
 
-async function resolveFamilyProExpiry(base, fsHeaders, memberUids = [], nowMs = Date.now()) {
-  let maxExpMs = 0
-  let maxExpIso = ''
-  const unique = [...new Set((memberUids || []).filter(isSafeId))].slice(0, MAX_FAMILY_MEMBERS)
-  await Promise.all(unique.map(async uid => {
-    try {
-      const r = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
-      if (!r.ok) return
-      const sub = fromFsDoc(await r.json())
-      if (sub.tier === 'pro' && sub.status === 'active') {
-        const expMs = sub.expiresAt ? new Date(sub.expiresAt).getTime() : (nowMs + 365 * 86400000)
-        if (Number.isFinite(expMs) && expMs > nowMs && expMs > maxExpMs) {
-          maxExpMs = expMs
-          maxExpIso = sub.expiresAt || new Date(expMs).toISOString()
-        }
-      }
-    } catch {}
-  }))
-  return maxExpIso
+export async function resolveFamilyProExpiry(base, headers, ownerUid, now) {
+  if (!isSafeId(ownerUid)) return ''
+  const response = await fetch(`${base}/subscriptions/${ownerUid}`, { headers })
+  if (response.status === 404) return ''
+  if (!response.ok) throw new Error('Subscription unavailable')
+  const subscription = computeSubscriptionStatus(fromFsDoc(await response.json()), now)
+  return subscription.isPro ? subscription.expiresAt : ''
+}
+
+async function loadPolicy(base, headers) {
+  const response=await fetch(`${base}/settings/entitlements`, { headers })
+  if(response.status===404)return ENTITLEMENT_DEFAULTS
+  if(!response.ok)throw new Error('Entitlement policy unavailable')
+  return entitlementPolicy(fromFsDoc(await response.json()))
+}
+
+function randomInviteCode() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  return Array.from({ length: 10 }, () => alphabet[randomInt(alphabet.length)]).join('')
 }
 
 export default async function handler(req, res) {
@@ -71,8 +74,9 @@ export default async function handler(req, res) {
 
   const user = await verifyUserToken(req)
   if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
-  if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تنضم للأسرة', code: 'login_required' })
+  if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تنضم للأسرة', code: 'login_required' })
 
+  if (!isSafeId(user.uid)) return res.status(400).json({error:'الحساب غير صالح.'})
   const { action } = req.body || {}
   if (!['accept_invite', 'create_family', 'create_invite', 'sync_pro'].includes(action)) {
     return res.status(400).json({ error: 'Unknown action' })
@@ -89,7 +93,8 @@ export default async function handler(req, res) {
       const role = ROLE_LABELS[req.body?.role] ? req.body.role : 'parent'
       const inviteRole = ROLE_LABELS[req.body?.inviteRole] ? req.body.inviteRole : (role === 'husband' ? 'wife' : 'husband')
       const fid = `fam_${now}_${user.uid.slice(0, 6)}`
-      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, [user.uid], now)
+      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, user.uid, now)
+      if (!proExpiresAt) return res.status(403).json({ error: 'إنشاء أسرة مشتركة يحتاج اشتراك Pro ساري.' })
       const famData = {
         ownerUid: user.uid,
         memberUids: [user.uid],
@@ -99,12 +104,7 @@ export default async function handler(req, res) {
         createdAt: nowIso,
         updatedAt: nowIso
       }
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-      let code = cleanInviteCode(req.body?.code || '')
-      if (code.length < 6) {
-        code = ''
-        for (let i = 0; i < 8; i++) code += chars[Math.floor(Math.random() * chars.length)]
-      }
+      const code = randomInviteCode()
       const expiresAt = new Date(now + 24 * 3600 * 1000).toISOString()
       const wr = await fetch(`${base}:commit`, {
         method: 'POST',
@@ -136,11 +136,13 @@ export default async function handler(req, res) {
       if (!famRes.ok) return res.status(404).json({ error: 'الأسرة غير موجودة' })
       const fam = fromFsDoc(await famRes.json())
       const members = Array.isArray(fam.memberUids) ? fam.memberUids : []
-      if (!members.includes(user.uid)) return res.status(403).json({ error: 'لست عضواً في هذه الأسرة' })
+      if (fam.ownerUid !== user.uid || !members.includes(user.uid)) return res.status(403).json({ error: 'لست عضواً في هذه الأسرة' })
 
       const role = ROLE_LABELS[req.body?.role] ? req.body.role : 'wife'
-      const code = cleanInviteCode(req.body?.code || Math.random().toString(36).slice(2, 10))
-      if (code.length < 6) return res.status(400).json({ error: 'تعذر توليد كود دعوة صالح' })
+      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, fam.ownerUid, now)
+      if (!proExpiresAt) return res.status(403).json({ error: 'دعوات الأسرة بتحتاج اشتراك Pro ساري.' })
+      if (members.length >= (await loadPolicy(base, fsHeaders)).proMembers) return res.status(409).json({ error: 'الأسرة وصلت للحد الأقصى لعدد الأعضاء' })
+      const code = randomInviteCode()
       const expiresAt = new Date(now + 24 * 3600 * 1000).toISOString()
       const auditId = `inv_${user.uid}_${now}`
       const wr = await fetch(`${base}:commit`, {
@@ -178,7 +180,7 @@ export default async function handler(req, res) {
       const fam = fromFsDoc(famDoc)
       const currentMembers = Array.isArray(fam.memberUids) ? fam.memberUids : []
       if (!currentMembers.includes(user.uid)) return res.status(403).json({ error: 'لست عضواً في هذه الأسرة' })
-      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, currentMembers, now)
+      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, fam.ownerUid, now)
       await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -242,11 +244,13 @@ export default async function handler(req, res) {
 
     const currentMembers = Array.isArray(fam.memberUids) ? fam.memberUids : []
     if (currentMembers.includes(user.uid)) {
-      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, currentMembers, now)
+      const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, fam.ownerUid, now)
       return res.status(200).json({ ok: true, familyId: inv.familyId, alreadyMember: true, proExpiresAt })
     }
 
-    if (currentMembers.length >= MAX_FAMILY_MEMBERS) {
+    const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, fam.ownerUid, now)
+    if (!proExpiresAt) return res.status(403).json({ error: 'اشتراك صاحب الأسرة محتاج تجديد قبل قبول الدعوة.' })
+    if (currentMembers.length >= (await loadPolicy(base, fsHeaders)).proMembers) {
       return res.status(409).json({ error: 'الأسرة وصلت للحد الأقصى لعدد الأعضاء' })
     }
 
@@ -260,7 +264,6 @@ export default async function handler(req, res) {
         joinedAt: nowIso
       }
     }
-    const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, nextMemberUids, now)
 
     const auditId = `join_${user.uid}_${now}`
     const commitBody = {

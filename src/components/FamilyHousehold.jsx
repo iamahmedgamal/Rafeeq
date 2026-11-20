@@ -13,7 +13,7 @@ function genInviteCode() {
   return out
 }
 
-export default function FamilyHousehold({ activeChild, meds = [], isPro = false, onNotice }) {
+export default function FamilyHousehold({ activeChild, meds = [], isPro = false, hasFamilyPro = false, onNotice }) {
   const [familyId, setFamilyId] = useState(() => { try { return localStorage.getItem('rfq_family_id') || '' } catch { return '' } })
   const [family, setFamily] = useState(null)
   const [medLogs, setMedLogs] = useState([])
@@ -69,7 +69,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const notifyMsg = txt => { setLocalMsg(txt); onNotice?.(txt) }
 
   const createFamily = async () => {
-    if (busy) return
+    if (busy || !isPro) return
     setBusy(true); setLocalMsg('')
     try {
       const u = await ensureAuth()
@@ -108,7 +108,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   }
 
   const createInvite = async () => {
-    if (busy) return
+    if (busy || !isPro || family?.ownerUid!==myUid) return
     if (!familyId) { notifyMsg('أنشئ أسرة مشتركة أولاً ثم أنشئ كود الدعوة.'); return }
     if (!isAdmin) { notifyMsg('إنشاء كود الدعوة متاح لمنشئ الأسرة أو ولي الأمر فقط.'); return }
     setBusy(true); setLocalMsg('')
@@ -192,7 +192,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
 
   const logDose = async (force = false) => {
     const med = meds.find(m => m.id === selectedMedId) || meds[0]
-    if (!med || !activeChild || !familyId) return
+    if (!med || !activeChild || !familyId || !hasFamilyPro) return
     const minInterval = Math.max(60, Math.round((Number(med.hrs) || 8) * 60 * 0.5))
     const dup = checkDuplicateAdministration(medLogs, activeChild.id, med.id, minInterval)
     if (dup.duplicate && !force) {
@@ -233,9 +233,10 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       </div>
 
       <p className="rounded-2xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
-        1. اضغط إنشاء كود دعوة وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لفرد واحد فيكم بيفتح مزايا البرو للعائلة كلها تلقائياً.
+        1. اضغط إنشاء كود دعوة وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لصاحب الأسرة بيفتح مزايا البرو للعائلة كلها تلقائياً.
       </p>
 
+      {!hasFamilyPro&&family&&<p role="status" className="rounded-xl bg-paper p-3 text-xs dark:bg-night">الأسرة المشتركة محفوظة للقراءة. تسجيل الجرعات المشتركة والدعوات يحتاجوا اشتراك صاحب الأسرة.</p>}
       {syncErr && <p role="status" className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">تعذرت مزامنة الأسرة. تحقق من الاتصال والحساب المستخدم؛ بياناتك المحفوظة لم تُحذف.</p>}
       {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand dark:text-mint">{localMsg}</p>}
       {!family ? (
@@ -246,7 +247,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               <option value="wife">دوري: الزوجة</option>
               <option value="parent">دوري: ولي أمر</option>
             </select>
-            <button type="button" disabled={busy} onClick={createFamily} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}</button>
+            <button type="button" disabled={busy||!isPro} onClick={createFamily} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}</button>
           </div>
           <form onSubmit={acceptInvite} className="flex gap-2">
             <input aria-label="كود دعوة الأسرة" maxLength={8} autoCapitalize="characters" autoComplete="off" value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />

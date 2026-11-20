@@ -1,3 +1,4 @@
+import { adminApi } from './admin/api'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { Button, PageHeader } from './admin/ui'
 import { apiUrl } from './utils/apiBase'
@@ -146,6 +147,18 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   }
 
   const approveQueueItem = async (item) => {
+    if(item.knowledgeCandidate){
+      const title=window.prompt('عنوان الدليل بعد المراجعة:')
+      if(!title)return
+      const summary=window.prompt('ملخص جديد من غير بيانات شخصية أو جرعات علاجية:')
+      if(!summary)return
+      const sourceUrl=window.prompt('الرابط الرسمي اللي راجعت منه المعلومة:')
+      if(!sourceUrl||!window.confirm('راجعت صحة الملخص، والحقوق، والخصوصية؟'))return
+      const result=await adminApi('/api/community',{action:'points_knowledge_publish',reference:item.id,title,summary,sourceUrl,confirmed:true})
+      setMsg(result.ok?'تم نشر الدليل وتسجيل الاعتماد.':result.error)
+      if(result.ok)await loadAll()
+      return
+    }
     try {
       const reviewer = auth.currentUser?.email || 'admin'
       const ref = doc(db, 'radarQueue', item.id)
@@ -248,8 +261,11 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     }
   }
 
-  const removeQueueItem = async (id) => {
-    await deleteDoc(doc(db, 'radarQueue', id))
+  const removeQueueItem = async (id,knowledge) => {
+    if(knowledge){
+      const result=await adminApi('/api/community',{action:'points_knowledge_reject',reference:id})
+      if(!result.ok)throw new Error(result.error)
+    }else await deleteDoc(doc(db, 'radarQueue', id))
     setMsg('تم حذف العنصر من طابور المراجعة.')
     await loadAll()
   }
@@ -336,7 +352,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     }
   }
 
-  const visibleQueue = queue.filter(q => q.mode === section && q.status !== 'published')
+  const visibleQueue = queue.filter(q => q.mode === section && !['published','rejected'].includes(q.status))
 
   const SECTION_LABELS = {
     gov: 'المصالح الحكومية والرسوم',
@@ -353,7 +369,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       {readState==='loading'&&<p role="status" className="text-sm">جاري تحميل سجلات المراجعة…</p>}
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
       <ConfirmModal open={!!confirmRemove} danger title="حذف نتيجة من طابور المراجعة" message="النتيجة هتتشال من طابور المراجعة."
-        onCancel={()=>setConfirmRemove(null)} onConfirm={()=>{const id=confirmRemove.id;setConfirmRemove(null);review(()=>removeQueueItem(id))}}/>
+        onCancel={()=>setConfirmRemove(null)} onConfirm={()=>{const {id,knowledgeCandidate}=confirmRemove;setConfirmRemove(null);review(()=>removeQueueItem(id,knowledgeCandidate))}}/>
       {/* Workflow Pipeline Banner */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs dark:bg-night">
         <span className="font-extrabold text-nile dark:text-mint">مسار حوكمة البيانات الصارم:</span>
@@ -427,6 +443,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                   <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">{item.workflowStage || 'detected'}</span>
                   <p className="font-bold text-sm">{item.title}</p>
                 </div>
+                {item.sourcePostId&&<p dir="auto">مرجع مشاركة المجتمع: {item.sourcePostId}</p>}
                 {item.summary && <p className="text-slate-600 dark:text-slate-300 leading-5">{item.summary}</p>}
                 {(item.route || item.fare) && <p className="text-[11px] font-bold text-nile dark:text-mint">{item.route ? `المسار: ${item.route}` : ''} {item.fare ? `· السعر: ${item.fare}` : ''}</p>}
                 <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
