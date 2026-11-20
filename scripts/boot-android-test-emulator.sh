@@ -33,7 +33,7 @@ for attempt in 1 2; do
     fail "AVD creation failed. See avd-$attempt.log."
   nohup "$emu" -avd "$name" -port 5554 -accel on -no-window -gpu swiftshader_indirect \
     -no-snapshot -no-boot-anim -no-audio -camera-back none -camera-front none \
-    -memory 2048 -cores 2 >"$out/emulator-$attempt.log" 2>&1 </dev/null &
+    -memory 2048 -cores 2 -partition-size 1024 -no-metrics >"$out/emulator-$attempt.log" 2>&1 </dev/null &
   pid=$!
   deadline=$((SECONDS + 105))
   while ((SECONDS < deadline)) && kill -0 "$pid" 2>/dev/null; do
@@ -58,5 +58,6 @@ for attempt in 1 2; do
   kill -KILL "$pid" 2>/dev/null || true
   wait "$pid" 2>/dev/null || true
   pid=''
+  rm -rf "$ANDROID_AVD_HOME/${name}.avd" "$ANDROID_AVD_HOME/${name}.ini"
 done
 fail 'Android did not finish booting within either attempt. The signed APK remains available as a private artifact.'
