@@ -6,6 +6,9 @@ import { checkForAppUpdate } from '../src/utils/updater.js'
 import { cardsStudio, publicCardsStudio, STARTER_CARDS, studioCardCopy } from '../src/utils/cardsStudio.js'
 import { codeFromBarcodeDetection, productBrowseKey, productBrowseKeys, productSearchKeys } from '../src/utils/products.js'
 import { profileAssets } from '../src/utils/profileAssets.js'
+import { cairoDay, dailyCardOn, dailyCardHistory, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
+import { parseAppDeepLink } from '../src/utils/appDeepLinks.js'
+import { productReviewBatch, PRODUCT_REVIEW_LEADS } from '../src/utils/productReviewBatch.js'
 
 const url='https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.8.1/'
 const signer='8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73'
@@ -39,8 +42,8 @@ test('updater reads the installed native build and ignores unverified website me
 })
 
 test('starter cards validate and an explicitly empty publication stays empty',()=>{
-  assert.equal(cardsStudio({schemaVersion:1,templates:STARTER_CARDS}).templates.length,5)
-  assert.equal(publicCardsStudio(null).templates.length,5)
+  assert.equal(cardsStudio({schemaVersion:1,templates:STARTER_CARDS}).templates.length,6)
+  assert.equal(publicCardsStudio(null).templates.length,6)
   assert.deepEqual(publicCardsStudio({schemaVersion:1,templates:[]}).templates,[])
   assert.equal(studioCardCopy(STARTER_CARDS[0]).title,'')
   assert.equal(cardsStudio({schemaVersion:1,templates:[{...STARTER_CARDS[0],kind:'unknown'}]}),null)
@@ -64,4 +67,39 @@ test('the original starter profile images meet the same validation as uploads',(
   assert.equal(profileAssets({schemaVersion:1,assets:[{...row,motion:'untrusted'}]}),null)
   assert.ok(profileAssets({schemaVersion:1,assets:[{...row,kind:'avatar',image:data('nile-sail.jpg','image/jpeg')}]}))
   assert.ok(profileAssets({schemaVersion:1,assets:[{...row,kind:'background',motion:'',image:data('mint-horizon.jpg','image/jpeg')}]}))
+})
+
+test('daily cards rotate by Cairo date, honor a time-bounded pin and omit drafts',()=>{
+  const draft={...STARTER_CARDS[0],id:'draft',published:false}
+  const templates=[...STARTER_CARDS,draft]
+  const today=cairoDay(Date.parse('2026-11-20T22:15:00Z'))
+  assert.equal(today,'2026-11-21')
+  const config={templates}
+  const history=dailyCardHistory(config,today,6)
+  assert.equal(new Set(history.map(row=>row.card.id)).size,6)
+  const daily={pin:'check-the-source',from:'2026-11-20',through:'2026-11-22',hour:12,interval:1,notices:true}
+  assert.equal(dailyCardOn({templates,daily},today).id,'check-the-source')
+  assert.equal(normalizeDailyCards({...daily,pin:'draft'},templates),null)
+  assert.equal(normalizeDailyCards({...daily,through:'2026-12-31'},templates),null)
+})
+
+test('daily reminder is opt-in by configuration, skips quiet hours and routes to the actual card',()=>{
+  const now=Date.parse('2026-11-20T07:00:00Z')
+  const daily={notices:true,hour:12,interval:2}
+  const config={daily,templates:STARTER_CARDS}
+  const items=dailyCardReminders(config,now)
+  assert.ok(items.length>0&&items.length<=4)
+  assert.equal(new Set(items.map(item=>item.key)).size,items.length)
+  assert.equal(items[0].at.toISOString().slice(11,16),'10:00')
+  assert.equal(items[0].extra.cardId,dailyCardOn(config,items[0].key).id)
+  assert.equal(dailyCardReminders(config,now,()=>true).length,0)
+  assert.equal(dailyCardReminders({...config,daily:{...daily,notices:false}},now).length,0)
+  assert.deepEqual(parseAppDeepLink('eg.rafeeq.app://open?tab=cards&card=check-the-source'),{targetTab:'cards',cardId:'check-the-source'})
+})
+
+test('product drafts accept bounded source leads and reject forged or duplicate input',()=>{
+  assert.equal(productReviewBatch(PRODUCT_REVIEW_LEADS).length,4)
+  assert.equal(productReviewBatch([PRODUCT_REVIEW_LEADS[0],PRODUCT_REVIEW_LEADS[0]]),null)
+  assert.equal(productReviewBatch([{name:'Unsafe',source:'javascript:alert(1)'}]),null)
+  assert.equal(productReviewBatch([{name:'Wrong checksum',source:'https://example.test',gtin:'1234567890123'}]),null)
 })

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { collection, doc, documentId, getCountFromServer, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
 import { currentProductClassification, normalizeProduct, productCriteria, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { readAdminSource, sourceMessage } from './sourceStatus'
+import { productReviewBatch, PRODUCT_REVIEW_LEADS } from '../utils/productReviewBatch'
 
 const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج HTTPS',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو قائمة الحملات المراجعة',campaignSource:'مصدر الحملة HTTPS',reason:'السبب أو نطاق المراجعة'}
 const clean = () => ({classification:'unknown',alternatives:[]})
@@ -18,6 +19,8 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const [reviewed,setReviewed] = useState(false)
   const [busy,setBusy] = useState(false)
   const [message,setMessage] = useState('')
+  const [batchText,setBatchText]=useState('')
+  const [batchPreview,setBatchPreview]=useState(null)
   const [criteria,setCriteria]=useState(undefined)
   const [candidateCriteria,setCandidateCriteria]=useState(['campaign'])
   const [cursor,setCursor]=useState(null)
@@ -57,11 +60,15 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const refresh = async () => {
     setResult({})
     const load = (ref,cap) => async () => (await getDocsFromServer(query(ref,limit(cap)))).docs.map(row=>({...row.data(),id:row.id}))
-    const [products,pending] = await Promise.all([
+    const pendingQuery=query(collection(db,'radarQueue'),where('productCandidate','==',true),where('status','==','pending'))
+    const count=ref=>readAdminSource(async()=>(await getCountFromServer(ref)).data().count)
+    const [products,pending,publishedCount,pendingCount] = await Promise.all([
       readAdminSource(()=>pageProducts()),
-      readAdminSource(load(query(collection(db,'radarQueue'),where('productCandidate','==',true),where('status','==','pending')),100))
+      readAdminSource(load(pendingQuery,100)),
+      count(query(collection(db,'products'),where('listed','==',true))),
+      count(pendingQuery)
     ])
-    setResult({products,pending})
+    setResult({products,pending,publishedCount,pendingCount})
   }
   useEffect(()=>{refresh();loadCriteria()},[])
   const change = patch => {
@@ -93,10 +100,34 @@ export default function AdminProducts({ canSetCriteria=false }) {
     } finally { setBusy(false) }
   }
   const normalized = normalizeProduct(draft)
+  const inspectBatch=()=>{
+    try{
+      const rows=productReviewBatch(JSON.parse(batchText))
+      if(rows){setBatchPreview(rows);setMessage('');return}
+    }catch{}
+    setBatchPreview(null);setMessage('راجع صيغة JSON وعناوين المصادر. الحد ١٢ سجل.')
+  }
+  const stageBatch=async()=>{
+    if(!batchPreview||busy)return
+    setBusy(true)
+    try{
+      const response=await adminApi('/api/account',{action:'product_stage_batch',value:batchPreview})
+      if(response.ok){setBatchText('');setBatchPreview(null);await refresh()}
+      setMessage(response.ok?`اتحفظ ${response.staged} سجل في Radar للمراجعة.`:response.error)
+    }finally{setBusy(false)}
+  }
   const products = result.products?.value || []
   const suggestions = (result.pending?.value || []).filter(row=>row.status==='pending')
   return <div className="space-y-4">
     <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button onClick={()=>{refresh();loadCriteria()}}>تحديث</Button>}/>
+    <p role="status" className="text-sm">منشور: {result.publishedCount?.value??'—'} · قيد المراجعة: {result.pendingCount?.value??'—'}</p>
+    <Card title="استيراد دفعة للمراجعة">
+      <div className="space-y-2">
+        <label className="grid gap-1 text-sm">سجلات JSON<textarea dir="ltr" rows={4} maxLength={16000} className={inputCls} value={batchText} onChange={event=>{setBatchText(event.target.value);setBatchPreview(null)}}/></label>
+        <div className="flex flex-wrap gap-2"><Button onClick={()=>{setBatchText(JSON.stringify(PRODUCT_REVIEW_LEADS,null,2));setBatchPreview(null)}}>حمّل مراجع البحث المرشحة</Button><Button onClick={inspectBatch}>معاينة الدفعة</Button><Button disabled={busy||!batchPreview} onClick={stageBatch}>حفظ في Radar</Button></div>
+        {batchPreview&&<ul className="space-y-1">{batchPreview.map(row=><li key={row.key} className="break-words text-sm">{row.name} · <a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر المرشح</a></li>)}</ul>}
+      </div>
+    </Card>
     {canSetCriteria&&<Card title="معايير التصنيف">
       <p className="text-sm">كل معيار محدد محتاج مصدر وتاريخ وسبب. إدراج منتج في حملة محتاج دليل من الحملة نفسها؛ بلد أو جنسية الشركة وحدها مش سبب للإدراج.</p>
       <div className="my-3 flex flex-wrap gap-3">{Object.entries(PRODUCT_REVIEW_DIMENSIONS).map(([key,label])=><label key={key} className="flex items-center gap-1 text-sm">
@@ -135,7 +166,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
       </fieldset>)}
       <div className="mt-4 space-y-2">
         {draft.alternatives.map((item,index)=><div key={index} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-          {['name','source'].map(key=><input key={key} aria-label={key==='name'?'اسم البديل':'مصدر البديل'} placeholder={key==='name'?'اسم البديل':'رابط المصدر'} className={inputCls} value={item[key]} onChange={event=>change({alternatives:draft.alternatives.map((entry,i)=>i===index?{...entry,[key]:event.target.value}:entry)})}/>)}
+          {['name','source','reason'].map(key=><input key={key} aria-label={key==='name'?'اسم البديل':key==='reason'?'سبب الترشيح':'مصدر البديل'} placeholder={key==='name'?'اسم البديل':key==='reason'?'سبب الترشيح':'رابط المصدر'} className={inputCls} value={item[key]||''} onChange={event=>change({alternatives:draft.alternatives.map((entry,i)=>i===index?{...entry,[key]:event.target.value}:entry)})}/>)}
           <Button onClick={()=>change({alternatives:draft.alternatives.filter((_,i)=>i!==index)})}>حذف البديل</Button>
         </div>)}
         {draft.alternatives.length<5&&<Button onClick={()=>change({alternatives:[...draft.alternatives,{name:'',source:''}]})}>أضف بديل</Button>}

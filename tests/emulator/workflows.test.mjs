@@ -125,14 +125,33 @@ test('Owner Export needs recent owner auth and audits an export against isolated
   assert.ok(rows.documents.some(entry=>fromFsDoc(entry).exportId===exported.data.id))
 })
 
+test('product batch staging is atomic, staff only and leaves candidates unpublished',async t=>{
+  installBoundary(t)
+  const value=[{name:'Isolated batch fixture',source:'https://example.test/fixture',note:'Needs review only'}]
+  const body={action:'product_stage_batch',value}
+  assert.equal((await call(account,'one@example.test',body)).code,403)
+  const first=await call(account,owner,body)
+  assert.equal(first.code,200,JSON.stringify(first))
+  assert.equal(first.data.staged,1)
+  assert.equal((await call(account,owner,body)).code,409)
+  const response=await client(root+'/radarQueue',{headers:authHeaders}).then(res=>res.json())
+  const staged=response.documents.filter(row=>row.name.includes('/product_batch_')).map(fromFsDoc)
+  assert.equal(staged.length,1)
+  assert.equal(staged[0].status,'pending')
+  assert.equal(staged[0].listed,undefined)
+})
+
 test('published card settings keep drafts private and community pause blocks direct mutations',async t=>{
   installBoundary(t)
   const fixture={id:'fixture',title:'Local card',body:'Fixture text',source:'https://example.test/source',palette:'sand'}
-  const value={schemaVersion:1,templates:[{...fixture,published:true},{...fixture,id:'draft',published:false}]}
+  const daily={pin:'fixture',from:'2026-11-20',through:'2026-11-22',hour:13,interval:2,notices:false}
+  const value={schemaVersion:1,templates:[{...fixture,published:true},{...fixture,id:'draft',published:false}],daily}
   assert.equal((await call(account,'reviewer@example.test',{action:'publish_settings',kind:'cardTemplates',value})).code,403)
   const published=await call(account,owner,{action:'publish_settings',kind:'cardTemplates',value})
   assert.equal(published.code,200,JSON.stringify(published))
   assert.deepEqual((await get('settings/cardTemplates')).templates.map(row=>row.id),['fixture'])
+  assert.deepEqual((await get('settings/cardTemplates')).daily,daily)
+  assert.equal((await call(account,owner,{action:'publish_settings',kind:'cardTemplates',baseVersion:published.data.version,value:{...value,daily:{...daily,pin:'draft'}}})).code,400)
   assert.equal((await get('settings/cardTemplates/versions/'+published.data.version)).value.templates.length,2)
   assert.equal((await get('auditLog/'+published.data.version)).action,'publish_settings')
   await write('settings/liveControl',{schemaVersion:1,cards:[{id:'community',state:'hidden'}],states:{community:'hidden'}})

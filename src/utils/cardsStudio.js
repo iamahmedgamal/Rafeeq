@@ -1,4 +1,5 @@
 import { isValidHttpsUrl } from './dataValidation.js'
+import { normalizeDailyCards } from './dailyCards.js'
 
 export const CARD_PALETTES = Object.freeze({
   nile:{ label:'النيل', background:'#F0F8F4', accent:'#123F46' },
@@ -9,7 +10,9 @@ export const CARD_KINDS = Object.freeze({
   devotional:['دعاء وذكر','Supplication'],
   information:['معلومات وخدمات','Information'],
   family:['أسرة','Family'],
-  community:['مجتمع','Community']
+  community:['مجتمع','Community'],
+  product:['منتج وبدائل','Product and alternatives'],
+  promo:['دعوة للتطبيق','App invitation']
 })
 export const CARD_FORMATS = Object.freeze({
   square:[1080,1080,'1:1'],
@@ -24,7 +27,8 @@ export const STARTER_CARDS = [
   {id:'dhikr-reminder',title:'طمأنينة الذكر',body:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',attribution:'الرعد · من الآية ٢٨',source:'https://quran.com/13/28',kind:'devotional',palette:'sand',published:true},
   {id:'check-the-source',title:'راجع المصدر قبل المشوار',body:'افتح رابط الجهة المختصة قبل ما تتحرّك. راجع الأوراق المطلوبة والمواعيد من المصدر، واحتفظ بعنوان المكان عندك.',source:'https://rafeeq-eg.vercel.app/services',kind:'information',palette:'sea',published:true},
   {id:'family-privacy',title:'خصوصية أسرتك في إيدك',body:'قبل مشاركة أي بطاقة، راجع المعاينة واختار بس المعلومات اللي محتاج تشاركها.',source:'https://rafeeq-eg.vercel.app/privacy',kind:'family',palette:'sand',published:true},
-  {id:'help-the-next-person',title:'خلّي تجربتك تفيد غيرك',body:'لو كتبت عن مشوار أو خدمة، حط المصدر وتاريخ تجربتك وسيب أي بيانات شخصية برا المنشور.',source:'https://rafeeq-eg.vercel.app/',kind:'community',palette:'nile',published:true}
+  {id:'help-the-next-person',title:'خلّي تجربتك تفيد غيرك',body:'لو كتبت عن مشوار أو خدمة، حط المصدر وتاريخ تجربتك وسيب أي بيانات شخصية برا المنشور.',source:'https://rafeeq-eg.vercel.app/',kind:'community',palette:'nile',published:true},
+  {id:'discover-rafeeq',title:'رفيق معاك في مشاويرك',body:'دليل الخدمات والمواصلات والبطاقات في مكان واحد. افتح رفيق وشوف اللي ينفعك النهاردة.',source:'https://rafeeq-eg.vercel.app/',kind:'promo',palette:'nile',published:true}
 ]
 
 export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
@@ -53,5 +57,7 @@ export function cardsStudio(raw) {
     templates.push({id,title,body,source,palette:template.palette,published:template.published===true,
       ...(template.kind?{kind:template.kind}:{}),...(attribution?{attribution}:{})})
   }
-  return {schemaVersion:1,templates}
+  const daily=raw.daily?normalizeDailyCards(raw.daily,templates):undefined
+  if(daily===null)return null
+  return {schemaVersion:1,templates,...(daily?{daily}:{})}
 }

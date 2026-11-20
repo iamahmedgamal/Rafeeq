@@ -4,12 +4,13 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUp
 import { liveSection } from '../src/utils/liveControl.js'
 import { normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence } from '../src/utils/products.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { productReviewBatch } from '../src/utils/productReviewBatch.js'
 
 export async function handleProducts(req, res) {
   const { action, value, id, revision, suggestionId, cursor } = req.body || {}
   const fail = (status, error) => res.status(status).json({ error })
   const submitting = action === 'product_suggest'
-  if (!submitting && !['product_publish', 'product_unpublish', 'product_reject', 'product_reindex'].includes(action)) return fail(400, 'طلب غير صالح.')
+  if (!submitting && !['product_publish', 'product_unpublish', 'product_reject', 'product_reindex','product_stage_batch'].includes(action)) return fail(400, 'طلب غير صالح.')
   const sa = getServiceAccount()
   if (!sa) return fail(503, 'خدمة الدليل غير مهيأة.')
   const actor = submitting ? await verifyUserToken(req) : await requireStaff(req, ['catalog', 'services'])
@@ -28,6 +29,22 @@ export async function handleProducts(req, res) {
     const commit = async writes => {
       const result = await fetch(base + ':commit', { method: 'POST', headers, body: JSON.stringify({ writes }) })
       return result.ok
+    }
+    if(action==='product_stage_batch'){
+      const rows=productReviewBatch(value)
+      if(!rows)return fail(400,'راجع أسماء ومصادر الدفعة. الحد ١٢ سجل من غير تكرار.')
+      const at=new Date().toISOString()
+      const writes=rows.map(row=>{
+        const id=createHash('sha256').update(row.key).digest('hex').slice(0,32)
+        const write=partialUpdateWrite(`${root}/radarQueue/product_batch_${id}`,{
+          mode:'products',productCandidate:true,status:'pending',title:row.name,sourceUrl:row.source,notes:row.note,
+          gtin:row.gtin,productId:'',submittedAt:at,submittedBy:actor.email
+        },{exists:false})
+        write.updateTransforms=[{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}]
+        return write
+      })
+      writes.push(partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action,detail:String(rows.length),by:actor.email,ts:at},{exists:false}))
+      return await commit(writes)?res.status(200).json({ok:true,staged:rows.length}):fail(409,'الدفعة ما اتحفظتش. راجع السجلات المكررة وحالة الاتصال.')
     }
     if(action==='product_reindex'){
       if(cursor && !isSafeId(cursor))return fail(400,'صفحة الفهرسة غير صالحة.')

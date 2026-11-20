@@ -1,4 +1,6 @@
 import { usePublishedConfig } from '../utils/publishedConfig'
+import DailyCardHome from '../components/DailyCardHome'
+import { publicCardsStudio } from '../utils/cardsStudio'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
 import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
@@ -10,7 +12,6 @@ import { db, ensureAuth } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { resolveLandingSettings } from './settings'
-import { APP_VERSION } from '../utils/updater'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import './site.css'
 
@@ -21,6 +22,7 @@ const SHOTS = {
   worship: '/landing/screens/worship.webp',
   family: '/landing/screens/family.webp',
   ai: '/landing/screens/ai.webp',
+  cards: '/landing/screens/cards.webp',
   dark: '/landing/screens/home_dark.webp'
 }
 
@@ -63,10 +65,12 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)
+  const dailyConfig=usePublishedConfig('cardTemplates',publicCardsStudio)
   const policy=usePublishedConfig('entitlements',entitlementPolicy)
   const liveNotice=live?.banner?.showOnSite&&(en?live.banner.textEn:live.banner.text)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 39, proPriceYearly: 299 })
   const [pricing, setPricing] = useState(null)
+  const [androidRelease,setAndroidRelease]=useState(null)
   const [feature, setFeature] = useState('services')
   const [faq, setFaq] = useState(0)
   const [menu, setMenu] = useState(false)
@@ -86,9 +90,14 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const [installHelp, setInstallHelp] = useState(false)
 
   useEffect(() => {
+    const controller=new AbortController()
+    fetch('/api/account?action=android_release',{signal:controller.signal}).then(response=>response.ok?response.json():null).then(data=>{
+      if(data?.packageName==='eg.rafeeq.app'&&/^\d+\.\d+\.\d+$/.test(data.version)&&Number.isInteger(data.build))setAndroidRelease(data)
+    }).catch(()=>{})
     getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) setPricing(snapshot.data()) }).catch(() => {})
     try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })) } }).catch(() => {}) } catch {}
     try { if (!sessionStorage.getItem('rfq_visit_logged')) { sessionStorage.setItem('rfq_visit_logged', '1'); ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_visit', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } } catch {}
+    return()=>controller.abort()
   }, [])
   useEffect(() => {
     const root = document.documentElement
@@ -181,7 +190,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
       <section id="top" className="rs-hero">
         <div className={'rs-wrap grid items-center gap-12 pb-16 pt-14 lg:pb-20 lg:pt-12 '+(showMockups?'lg:grid-cols-[1.05fr_.95fr]':'justify-items-center')}>
           <div className={showMockups?'text-center lg:text-start':'max-w-2xl text-center'}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-bold text-mint"><Sparkles size={14} />{copy.landingBadge || tx(`الإصدار ${APP_VERSION} · جديد`, `Version ${APP_VERSION}`)}</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-bold text-mint"><Sparkles size={14} />{androidRelease?tx(`Android · الإصدار ${androidRelease.version}`,`Android · Version ${androidRelease.version}`):tx('رفيق لأندرويد','Rafeeq for Android')}</span>
             <h1 className="mt-5 text-[38px] font-extrabold leading-[1.3] sm:text-[52px]" style={{ color: '#fff' }}>{copy.landingTitle || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="text-brand-light">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
             <p className="mx-auto mt-5 max-w-xl text-[16px] leading-8 text-white/80 lg:mx-0">{copy.landingSubtitle || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.')}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -195,11 +204,13 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           {showMockups && <><div className="flex justify-center lg:hidden" aria-hidden="true"><Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
           <div className="rs-hero-art" aria-hidden="true">
             <Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-main" eager />
-            {liveSection(live,'worship').state==='active'&&<Phone src={SHOTS.worship} alt="" className="rs-phone-back" />}
+            {liveSection(live,'cards').state==='active'?<Phone src={SHOTS.cards} alt="" className="rs-phone-back" />:
+              liveSection(live,'worship').state==='active'&&<Phone src={SHOTS.worship} alt="" className="rs-phone-back" />}
           </div></>}
         </div>
       </section>
 
+      {liveSection(live,'cards').state==='active'&&dailyConfig?.templates?.some(row=>row.published)&&<Section id="daily-card"><DailyCardHome config={dailyConfig} lang={lang}/></Section>}
       {active&&<Section id="features" eyebrow={tx('المميزات', 'Features')} title={tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')} sub={showMockups?tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.'):undefined}>
         <div className="flex flex-wrap justify-center gap-2 lg:justify-start" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
           {FEATURES.map(({ id, icon: Icon, title }) => {
@@ -312,7 +323,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
             </div>}
           </div>
         </div>
-        <p className="border-t border-line py-4 text-center text-[12px] text-slate-400 dark:border-night-line" dir="ltr">© {new Date().getFullYear()} Rafeeq · v{APP_VERSION}</p>
+        <p className="border-t border-line py-4 text-center text-[12px] text-slate-400 dark:border-night-line" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
       </footer>
 
       {installHelp && <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:bottom-4 sm:left-auto sm:right-4 sm:max-w-sm" role="dialog" aria-label={tx('خطوات التثبيت', 'Install steps')}>

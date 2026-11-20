@@ -12,6 +12,8 @@ export function parseAppDeepLink(value) {
     if ((!native && !web) || url.username || url.password) return null
     const targetTab = url.searchParams.get('tab')
     if (!TABS.has(targetTab)) return null
+    const cardId=url.searchParams.get('card')
+    if(targetTab==='cards'&&/^[a-z0-9_-]{1,40}$/.test(cardId||''))return {targetTab,cardId}
     const sub = url.searchParams.get('sub')
     return targetTab === 'worship' && WORSHIP.has(sub) ? { targetTab, worshipIntent:{sub} } : {targetTab}
   } catch { return null }

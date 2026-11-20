@@ -5,7 +5,9 @@ const kindColors = {
   devotional:['#092E2D','#176457','#FFF9E9','#D9BC7F'],
   information:['#F9FCF9','#D4ECE1','#123F46','#168B78'],
   family:['#FFF9EB','#EDDCC2','#263D37','#85613D'],
-  community:['#183A45','#27576A','#F5FBFA','#A9E1D0']
+  community:['#183A45','#27576A','#F5FBFA','#A9E1D0'],
+  product:['#F8FBF7','#E1EFE6','#123F46','#4B7965'],
+  promo:['#0B2529','#095D53','#F7F8F4','#F4B942']
 }
 const textDirection=value=>/\p{Script=Arabic}/u.test(value.match(/\p{L}/u)?.[0]||'')?'rtl':'ltr'
 
@@ -92,6 +94,8 @@ export async function generateStudioCardPng(template, format='square') {
     ctx.fillStyle=accent
     if(kind==='information')ctx.fillRect(w-60,64,10,h-164)
     if(kind==='family')ctx.strokeRect(42,42,w-84,h-84)
+    if(kind==='product')ctx.strokeRect(60,60,w-120,h-180)
+    if(kind==='promo')ctx.fillRect(w*.38,63,w*.24,7)
     if(kind==='community'){
       ctx.fillRect(54,52,92,6)
       ctx.fillRect(54,69,54,6)
@@ -101,7 +105,7 @@ export async function generateStudioCardPng(template, format='square') {
 
   const copy=studioCardCopy({...template,kind})
   const rtl=textDirection(copy.title||copy.body)==='rtl'
-  const centered=devotional||kind==='family'
+  const centered=devotional||kind==='family'||kind==='promo'
   const margin=w*.12
   const textWidth=w-2*margin
   const x=centered?w/2:rtl?w-margin:margin
@@ -118,7 +122,8 @@ export async function generateStudioCardPng(template, format='square') {
   if(heading)drawBlock(ctx,heading,x,top,textWidth)
   drawBlock(ctx,body,x,top+(heading?.height||0)+gap,textWidth)
 
-  const source=template.attribution||(!devotional&&template.source?new URL(template.source).hostname:'')
+  const host=!devotional&&template.source?new URL(template.source).hostname:''
+  const source=template.attribution||(host==='rafeeq-eg.vercel.app'?'':host)
   if(source){
     ctx.fillStyle=ink
     ctx.direction=textDirection(source)

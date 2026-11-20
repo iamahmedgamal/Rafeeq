@@ -133,6 +133,7 @@ export function getNotifPrefs(){
       fasting:p.fasting!==undefined?!!p.fasting:true,
       family:p.family!==undefined?!!p.family:true,
       general:p.general!==undefined?!!p.general:true,
+      quietHours:p.quietHours,
       smartAdhkar:['sound','silent','off'].includes(p.smartAdhkar)?p.smartAdhkar:'sound',
       smartFasting:['sound','silent','off'].includes(p.smartFasting)?p.smartFasting:(p.fasting===false?'off':'sound'),
       smartFamily:['sound','silent','off'].includes(p.smartFamily)?p.smartFamily:(p.family===false?'off':'sound'),
@@ -146,6 +147,7 @@ export function getNotifPrefs(){
 
 export function saveNotifPrefs(prefs){
   try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch{}
+  if(typeof window!=='undefined')window.dispatchEvent(new Event('rfq_notification_prefs'))
 }
 
 let previewAudio=null

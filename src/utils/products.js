@@ -59,7 +59,8 @@ export function normalizeProduct(raw, now = Date.now()) {
   if (classification !== 'unknown' && (!campaign || !isValidHttpsUrl(campaignSource) || !reason)) return null
 
   const alternatives = Array.isArray(raw.alternatives) ? raw.alternatives.slice(0, 5).map(item => ({
-    name:field(item?.name, 100), source:sourceOf(item)
+    name:field(item?.name, 100), source:sourceOf(item),
+    ...(field(item?.reason,180)?{reason:field(item.reason,180)}:{})
   })) : []
   if (alternatives.some(item => !item.name || !isValidHttpsUrl(item.source))) return null
   const category=raw.category||''
@@ -94,12 +95,13 @@ export function productSearchKeys(product) {
   return [...keys]
 }
 
-const browseFields=['category','origin','company','campaign','classification']
+const browseFields=['category','origin','company','campaign','classification','alternatives']
 const browseEntry=(key,value)=>key==='classification'?value:productSearchText(value).slice(0,90)
 export const productBrowseKey=filters=>JSON.stringify(browseFields.map(key=>[key,browseEntry(key,filters[key])]).filter(([,value])=>value))
 
 export function productBrowseKeys(product) {
   const common={category:product.category,origin:product.origin,campaign:product.campaign,
+    alternatives:product.alternatives?.length?'yes':'',
     classification:`${product.criteriaVersion||'_'}:${product.classification||'unknown'}`}
   const keys=new Set()
   for(const company of new Set([product.parent,product.brand,''])){

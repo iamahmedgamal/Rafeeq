@@ -4,6 +4,8 @@ import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
 import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
+import { publicCardsStudio } from './utils/cardsStudio'
+import DailyCardHome, { useDailyCardNotifications } from './components/DailyCardHome'
 import { entitlementPolicy } from './utils/entitlements'
 import { liveConfiguration, liveSection, LIVE_SECTION_IDS } from './utils/liveControl'
 import { parseAppDeepLink } from './utils/appDeepLinks'
@@ -993,7 +995,11 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},li
 export default function SuperApp({theme,setTheme}){
   const {isPro:appIsPro,ownExpiresAt:proExpiry,loading:entitlementLoading}=useSubscription()
   const policy=usePublishedConfig('entitlements',entitlementPolicy)
-  const live=usePublishedConfig('liveControl',liveConfiguration)
+  const {value:live,status:liveStatus}=usePublishedConfig('liveControl',liveConfiguration,true)
+  const {value:dailyConfig,status:dailyStatus}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
+  const cardsActive=liveSection(live,'cards').state==='active'
+  useDailyCardNotifications(dailyConfig,cardsActive&&liveStatus==='ready'&&dailyStatus==='ready')
+  const [cardId,setCardId]=useState('')
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
   const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
   const rewardGrants=useRewardGrants()
@@ -1097,12 +1103,14 @@ export default function SuperApp({theme,setTheme}){
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
       const dest=target==='support'?'suggest':target
       if(dest&&VALID_TABS.includes(dest)){
+        if(dest==='cards')setCardId(/^[a-z0-9_-]{1,40}$/.test(extra?.cardId||'')?extra.cardId:'')
         setTab(dest);ls.set('rfq_last_tab',dest)
       }
     }
     try{
-      const urlTab=new URLSearchParams(window.location.search).get('tab')
-      if(urlTab)routeFromNotif({targetTab:urlTab})
+      const params=new URLSearchParams(window.location.search)
+      const urlTab=params.get('tab')
+      if(urlTab)routeFromNotif({targetTab:urlTab,cardId:params.get('card')})
     }catch{}
     let active=true
     const listeners=[]
@@ -1448,6 +1456,7 @@ export default function SuperApp({theme,setTheme}){
         <button type="button" className="rounded-xl bg-brand px-4 py-2 font-bold text-white" onClick={()=>openPortal('home')}>{t('home')}</button>
       </section>}
       {activePane&&<>
+      {tab==='home'&&cardsActive&&<div className="mb-4"><DailyCardHome config={dailyConfig} lang={lang} openCard={id=>{setCardId(id);openPortal('cards')}}/></div>}
       {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
@@ -1456,7 +1465,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='community'&&<Community studioAssets={studio?.assets} initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='cards'&&<CardsGallery lang={lang} title={section.title}/>}
+      {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title}/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang}/>}
       

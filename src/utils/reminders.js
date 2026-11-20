@@ -76,9 +76,10 @@ export async function syncGroup(group, items) {
   if (isNative()) {
     const p = ln()
     const prev = lsGet('rfq_rem_ids', {})
+    const saveIds = ids => lsSet('rfq_rem_ids', { ...lsGet('rfq_rem_ids', {}), [group]: ids })
     try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
     const perm = await p.checkPermissions().catch(() => ({}))
-    if (perm?.display !== 'granted') { prev[group] = []; lsSet('rfq_rem_ids', prev); return 0 }
+    if (perm?.display !== 'granted') { saveIds([]); return 0 }
     await ensureFamilyChannels(p)
     let canExact = true
     try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') canExact = false } catch {}
@@ -96,7 +97,7 @@ export async function syncGroup(group, items) {
         await p.schedule({ notifications: notifs.map(n => ({ ...n, schedule: { at: n.schedule.at } })) })
       }
     }
-    prev[group] = notifs.map(n => n.id); lsSet('rfq_rem_ids', prev)
+    saveIds(notifs.map(n => n.id))
     return notifs.length
   }
   ;(timers[group] || []).forEach(clearTimeout); timers[group] = []

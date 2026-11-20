@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CARD_FORMATS, publicCardsStudio } from '../utils/cardsStudio'
+import { cairoDay, dailyCardHistory } from '../utils/dailyCards'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { generateStudioCardPng, RAFEEQ_OFFICIAL_URL, shareOrDownloadPngBlob } from '../utils/familyCard'
 
@@ -35,6 +36,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const [message,setMessage]=useState('')
   const templates=config?.templates?.filter(row=>row.published)||[]
   const current=templates.find(row=>row.id===selected)||(!selected?templates[0]:null)
+  const archive=dailyCardHistory(config,cairoDay())
   const unavailable=status==='denied'||status==='offline'||status==='invalid'
   const share=async()=>{
     if(busy||!current)return
@@ -70,6 +72,10 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     {unavailable&&<p role="status" className="text-sm">{status==='offline'
       ? (en?'Could not refresh cards. Check your connection.':'ما قدرناش نحدّث البطاقات. راجع الاتصال.')
       : (en?'Published cards could not be loaded right now.':'البطاقات المنشورة مش متاحة حاليًا.')}</p>}
+    {!!archive.length&&<details className="rounded-xl border border-line p-3">
+      <summary className="cursor-pointer text-sm font-bold">{en?'Recent daily cards':'أرشيف بطاقات اليوم'}</summary>
+      <ul className="mt-2 space-y-2">{archive.map(({day,card})=><li key={day}><button className="w-full text-start text-sm underline" type="button" onClick={()=>setSelected(card.id)}><time dateTime={day} dir="ltr">{day}</time> · <bdi>{card.title}</bdi></button></li>)}</ul>
+    </details>}
     {message&&<p role="status" className="text-sm">{message}</p>}
   </section>
 }

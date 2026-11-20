@@ -33,6 +33,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [showSuggest, setShowSuggest] = useState(false)
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
+  const [sharing,setSharing]=useState('')
   const file = useRef(null)
   const size = 25
   const exact = codeFromScan(search)
@@ -142,6 +143,22 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     finally { setBusy(false) }
   }
 
+  const shareProduct=async(row,classification)=>{
+    if(sharing)return
+    setSharing(row.id);setStatus('')
+    try{
+      const {generateStudioCardPng,shareOrDownloadPngBlob}=await import('../utils/familyCard')
+      const name=(en?row.nameEn:row.name)||row.name||row.nameEn
+      const facts=[label[classification][en?1:0],row.campaign&&classification!=='unknown'?row.campaign+' · '+row.reason:'',
+        row.alternatives?.length?tr('بدائل لها مصادر: ','Sourced alternatives: ')+row.alternatives.map(item=>item.name).join(' · '):''].filter(Boolean)
+      const image=await generateStudioCardPng({title:name,kind:'product',source:row.source,
+        body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+row.verifiedAt+' · '+new URL(row.source).hostname},'portrait')
+      if(!image)throw new Error('empty card')
+      await shareOrDownloadPngBlob(image,'rafeeq-product.png',name,{preview:true})
+    }catch{setStatus(tr('بطاقة المنتج ما اتجهّزتش.','The product card could not be generated.'))}
+    finally{setSharing('')}
+  }
+
   return <div className="mx-auto max-w-4xl space-y-4 p-1">
     <header className="space-y-2 rounded-3xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2">
       <h1 className="text-2xl font-extrabold text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
@@ -151,6 +168,11 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     {typeof globalThis.BarcodeDetector === 'function'&&<><input hidden ref={file} type="file" accept="image/*" capture="environment" onChange={scan}/><button className="inline-flex items-center gap-2 text-sm font-bold text-brand dark:text-mint" type="button" onClick={()=>file.current?.click()}><Camera size={18}/>{tr('اقرأ باركود من صورة', 'Scan a barcode from a photo')}</button></>}
     {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="rf-tap rounded-lg px-3 py-1.5 text-sm font-bold underline" onClick={()=>setFilters({})}>{tr('آخر المراجعات','Latest reviews')}</button>
+        <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-lg px-3 py-1.5 text-sm font-bold underline aria-pressed:bg-paper dark:aria-pressed:bg-night" onClick={()=>setFilters({classification:'listed'})}>{tr('ضمن حملات موثقة','Documented campaigns')}</button>
+        <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-lg px-3 py-1.5 text-sm font-bold underline aria-pressed:bg-paper dark:aria-pressed:bg-night" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','Products with alternatives')}</button>
+      </div>
       <div className="flex flex-wrap gap-2" aria-label={tr('التصنيفات','Categories')}>
         {[['',tr('الكل','All')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
           <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap rounded-full border border-line px-3 py-1.5 text-sm aria-pressed:bg-brand aria-pressed:text-white" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
@@ -160,7 +182,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         <form key={Object.keys(filters).length===0?'empty':'filtered'} className="mt-3 grid gap-2 sm:grid-cols-2" onSubmit={event=>{
           event.preventDefault()
           const entries=Object.fromEntries(new FormData(event.currentTarget))
-          setFilters(current=>({...entries,category:current.category}))
+          setFilters(current=>({...entries,category:current.category,alternatives:current.alternatives}))
         }}>
           {[['origin',tr('بلد المنشأ','Country of origin')],['company',tr('العلامة أو الشركة','Brand or company')],['campaign',tr('اسم الحملة','Campaign name')]].map(([key,name])=><label key={key} className="grid gap-1 text-sm">{name}<input name={key} maxLength={90} defaultValue={filters[key]||''} className={input}/></label>)}
           <label className="grid gap-1 text-sm">{tr('نتيجة المراجعة','Review result')}<select name="classification" defaultValue={filters.classification||''} className={input}>
@@ -191,8 +213,11 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         {classification!=='unknown'&&row.campaign&&<div className="text-sm"><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة','Campaign source')}</a></div>}
         {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
           <p className="text-sm break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
-        {!!row.alternatives?.length&&<div><h3 className="text-sm font-bold">{tr('بدائل لها مصادر','Alternatives with sources')}</h3><ul className="mt-1 space-y-1 text-sm">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a></li>)}</ul></div>}
-        <button type="button" className={link} onClick={()=>loadHistory(row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
+        {!!row.alternatives?.length&&<div><h3 className="text-sm font-bold">{tr('بدائل لها مصادر','Alternatives with sources')}</h3><ul className="mt-1 space-y-1 text-sm">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<p>{item.reason}</p>}</li>)}</ul></div>}
+        <div className="flex flex-wrap gap-3">
+          <button type="button" className={link} onClick={()=>loadHistory(row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
+          <button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>
+        </div>
         {history?.id===row.id&&<div className="space-y-1 text-sm" role="status">{history.state==='loading'?tr('جاري التحميل…','Loading…'):history.state==='error'?tr('السجل ما اتحمّلش.','Could not load history.'):history.rows.map(item=><p key={item.at}><bdi>{item.at.slice(0,10)}</bdi> · {(label[item.classification]||label.unknown)[en?1:0]} {item.campaign&&<a className={link} href={item.campaignSource} target="_blank" rel="noreferrer">{item.campaign}</a>}</p>)}</div>}
       </article>
     })}

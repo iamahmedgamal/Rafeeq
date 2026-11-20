@@ -105,6 +105,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         subtitle="كل مؤشر موضح بمصدره. الشرطة (—) معناها إن الرقم مش متاح."
         actions={<><Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /><Button onClick={() => { setRefresh(value => value + 1); onRefresh() }}><RefreshCw size={14} />تحديث</Button></>}
       />
+      {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
+        Web · v{import.meta.env.VITE_RAFEEQ_WEB_BUILD.version} · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
+      </p>}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
