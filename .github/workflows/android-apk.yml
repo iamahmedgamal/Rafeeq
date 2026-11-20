@@ -317,6 +317,20 @@ jobs:
         timeout-minutes: 27
         shell: bash
         run: bash scripts/install-android-test-image.sh 2>&1 | tee "$RUNNER_TEMP/rafeeq-emulator-diagnostics/image-install.log"
+      - name: Verify or install Android SDK Platform Tools
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          adb="$ANDROID_HOME/platform-tools/adb"
+          if [[ ! -x "$adb" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" platform-tools
+          fi
+          if [[ ! -x "$adb" ]]; then
+            echo "::error title=Android emulator infrastructure::SDK Platform Tools did not provide an executable at $adb."
+            exit 1
+          fi
+          "$adb" version 2>&1 | tee "$RUNNER_TEMP/rafeeq-emulator-diagnostics/adb-version.log"
       - name: Boot Android emulator and check infrastructure
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 6
@@ -342,7 +356,10 @@ jobs:
       - name: Stop test emulator
         if: always() && steps.verify.outputs.approved == 'true'
         run: |
-          timeout 5s adb -s emulator-5554 emu kill || true
+          adb="$ANDROID_HOME/platform-tools/adb"
+          if [[ -x "$adb" ]]; then
+            timeout 5s "$adb" -s emulator-5554 emu kill || true
+          fi
           if [[ -s "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid" ]]; then
             kill "$(cat "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid")" 2>/dev/null || true
           fi

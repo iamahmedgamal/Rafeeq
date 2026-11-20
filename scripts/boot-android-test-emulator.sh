@@ -5,6 +5,7 @@ export ANDROID_SERIAL=emulator-5554
 out="$RUNNER_TEMP/rafeeq-emulator-diagnostics"
 mkdir -p "$ANDROID_AVD_HOME" "$out"
 emu="${ANDROID_HOME:?}/emulator/emulator"
+adb="${ANDROID_HOME}/platform-tools/adb"
 sdk_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 image='system-images;android-34;google_apis;x86_64'
 pid=''
@@ -14,6 +15,8 @@ fail() {
   exit 1
 }
 trap 'if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
+[[ -x "$adb" ]] || fail "SDK Platform Tools executable is missing: $adb"
+timeout 5s "$adb" version 2>&1 | tee "$out/adb-version.log" || fail 'ADB version check failed.'
 {
   uname -m
   free -m
@@ -23,7 +26,7 @@ trap 'if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
   "$emu" -accel-check
 } 2>&1 | tee "$out/host.log" || fail 'KVM or emulator preflight failed.'
 [[ -r /dev/kvm && -w /dev/kvm ]] || fail 'The runner cannot access /dev/kvm.'
-timeout 20s adb start-server || fail 'ADB server failed to start.'
+timeout 20s "$adb" start-server || fail 'ADB server failed to start.'
 
 for attempt in 1 2; do
   name="rafeeq_upgrade_$attempt"
@@ -36,11 +39,11 @@ for attempt in 1 2; do
   pid=$!
   deadline=$((SECONDS + 105))
   while ((SECONDS < deadline)) && kill -0 "$pid" 2>/dev/null; do
-    booted=$(timeout 4s adb shell getprop sys.boot_completed 2>/dev/null || true)
-    if [[ "${booted//$'\r'/}" == 1 ]] && timeout 5s adb shell pm path android >/dev/null 2>&1; then
-      timeout 10s adb root >"$out/root.log" 2>&1 || fail 'ADB root request failed.'
-      timeout 15s adb wait-for-device || fail 'ADB did not reconnect after restarting adbd.'
-      uid=$(timeout 5s adb shell id -u | tr -d '\r') || fail 'ADB identity check failed.'
+    booted=$(timeout 4s "$adb" shell getprop sys.boot_completed 2>/dev/null || true)
+    if [[ "${booted//$'\r'/}" == 1 ]] && timeout 5s "$adb" shell pm path android >/dev/null 2>&1; then
+      timeout 10s "$adb" root >"$out/root.log" 2>&1 || fail 'ADB root request failed.'
+      timeout 15s "$adb" wait-for-device || fail 'ADB did not reconnect after restarting adbd.'
+      uid=$(timeout 5s "$adb" shell id -u | tr -d '\r') || fail 'ADB identity check failed.'
       [[ "$uid" == 0 ]] || fail 'The test image does not support adb root; private-data survival cannot be checked.'
       printf '%s\n' "$pid" >"$out/pid"
       printf 'Android emulator ready after attempt %s.\n' "$attempt"
@@ -49,9 +52,9 @@ for attempt in 1 2; do
     fi
     sleep 3
   done
-  timeout 8s adb logcat -d -t 300 >"$out/logcat-$attempt.log" 2>&1 || true
+  timeout 8s "$adb" logcat -d -t 300 >"$out/logcat-$attempt.log" 2>&1 || true
   tail -30 "$out/emulator-$attempt.log"
-  timeout 5s adb emu kill >/dev/null 2>&1 || true
+  timeout 5s "$adb" emu kill >/dev/null 2>&1 || true
   kill "$pid" 2>/dev/null || true
   sleep 2
   kill -KILL "$pid" 2>/dev/null || true
