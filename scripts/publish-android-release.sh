@@ -76,12 +76,17 @@ rollback() {
 trap rollback EXIT
 gh release edit "$tag" --repo "$repo" --draft=false --latest
 official=false
-for attempt in 1 2 3 4; do
-  if bash scripts/read-public-android-apk.sh "$work/official.apk" && cmp -s "$asset" "$work/official.apk"; then
-    official=true
-    break
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  latest_loc=$(curl -sIL -o /dev/null -w '%{url_effective}' -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "https://github.com/$repo/releases/latest" || true)
+  if [[ "$latest_loc" == *"/releases/tag/$tag"* ]]; then
+    if bash scripts/read-public-android-apk.sh "$work/official.apk" && cmp -s "$asset" "$work/official.apk"; then
+      official=true
+      break
+    fi
+  else
+    echo "Waiting for GitHub /releases/latest to switch to $tag (attempt $attempt/10, currently: $latest_loc)..."
   fi
-  sleep $((attempt * 3))
+  sleep 12
 done
 if [[ "$official" != true ]]; then
   echo "::error::The public latest APK does not match the signed build. Restoring the previous release."
