@@ -37,6 +37,20 @@ export function SectionCard({ children, className = '' }) {
   )
 }
 
+export function SectionSwitch({ label, value, onChange, options }) {
+  return <div role="group" aria-label={label} className="flex flex-wrap gap-1.5 rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night">
+    {options.map(([key, name, Icon]) => {
+      const selected = key === value
+      return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}
+        className={'rf-press inline-flex min-h-11 min-w-0 flex-auto items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition-colors ' +
+          (selected ? 'bg-nile text-white dark:bg-brand-deep' : 'bg-white text-nile hover:bg-mint-wash dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night-line')}>
+        {Icon && <Icon aria-hidden="true" size={15} className="shrink-0" />}
+        <span className="break-words">{name}</span>
+      </button>
+    })}
+  </div>
+}
+
 export function LoadingState({ text = 'جاري التحميل...' }) {
   return (
     <div className="space-y-3">

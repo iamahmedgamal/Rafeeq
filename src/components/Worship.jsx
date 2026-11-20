@@ -1,3 +1,4 @@
+import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
 import { syncAllWidgets } from '../utils/widgets'
@@ -917,16 +918,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           }
         }} />
     {readingOpen ? renderReader() : <div className="space-y-4">
-      <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
-        <div className="grid grid-cols-5 gap-1">
-          {[['prayers', 'المواقيت'], ['quran', 'المصحف'], ['adhkar', en ? 'Adhkar' : 'الأذكار'], ['tasbih', 'المسبحة'], ['radio', 'الاستماع']].map(([k, l]) => (
-            <button key={k} onClick={() => { haptic(6); setSub(k) }} className={'rf-press rounded-2xl px-1.5 py-2 text-[11px] font-bold transition-all text-center truncate ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'bg-[#F6F7F4] text-slate-700 dark:bg-night dark:text-slate-200')}>
-              {l}
-            </button>
-          ))}
-        </div>
-
-      </div>
+      <SectionSwitch label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
+        options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['tasbih','المسبحة'],['radio','الاستماع']] } />
 
       {sub === 'quran' && (
         <div className="space-y-3">

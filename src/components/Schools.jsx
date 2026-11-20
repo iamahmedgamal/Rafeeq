@@ -1,3 +1,4 @@
+import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useEffect, useMemo, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
@@ -158,13 +159,8 @@ export default function Schools({ onOpenService }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-2">
-        {[['wizard', 'عايز تعمل إيه؟'], ['portals', 'بوابات التقديم'], ['dir', `دليل المدارس (${allSchools.length})`]].map(([k, l]) => (
-          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-white shadow-sm dark:bg-night-2')}>
-            {l}
-          </button>
-        ))}
-      </div>
+      <SectionSwitch label="أقسام المدارس" value={sub} onChange={setSub}
+        options={ [['wizard','خطوات التقديم'],['portals','بوابات التقديم'],['dir',`دليل المدارس (${allSchools.length})`]] } />
 
       {sub === 'wizard' && (
         <div className="space-y-3">

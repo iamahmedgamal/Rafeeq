@@ -1,3 +1,4 @@
+import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { generateTransitRouteCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { collection, getDocs } from 'firebase/firestore'
@@ -162,16 +163,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const totalLoggedSpend=tripLogs.reduce((s,x)=>s+(Number(x.cost)||0),0)
 
   return <div className="space-y-4">
-    {/* Mode switcher first: one scrollable row */}
-    <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="نوع المواصلة">
-      {[['metro', '🚇 ' + trEn('المترو', lang), Navigation], ['community', '🚐 ' + trEn('المواقف', lang), MapPin], ['buses', '🚌 ' + trEn('النقل العام', lang), Bus], ['brt', '🚄 ' + trEn('الترددي BRT', lang), Bus], ['lrt', '🚈 ' + trEn('قطار العاصمة LRT', lang), Train], ['monorail', '🚝 ' + trEn('المونوريل', lang), Train], ['trains', '🚆 ' + trEn('القطارات', lang), Search], ['intercity', '🚍 ' + trEn('سوبر جيت', lang), Bus]].map(([k, l, Icon]) =>
-        <button key={k} role="tab" aria-selected={sub === k} onClick={() => { haptic(8); setSub(k); if(k==='lrt')setLrtNet('lrt'); if(k==='monorail')setLrtNet('monorail_east') }} className={'shrink-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-3.5 py-2.5 text-[11px] font-bold transition-all ' + (sub === k ? 'bg-nile text-white shadow-sm dark:bg-brand' : 'border border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
-          <Icon size={13} className="shrink-0" /><span>{l}</span>
-        </button>
-      )}
-    </div>
+    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub}
+      onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
+      options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة LRT',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
-      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">89 محطة مترو، 30 محطة ترددي، 13 محطة قطار العاصمة LRT، و37 محطة مونوريل شرق وغرب النيل</p>
       <div className="flex flex-wrap gap-2">
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)

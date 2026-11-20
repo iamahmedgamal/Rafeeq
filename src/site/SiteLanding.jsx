@@ -34,7 +34,7 @@ function Phone({ src, alt, className = '', eager = false }) {
 
 function Section({ id, eyebrow, title, sub, children, className = '' }) {
   return (
-    <section id={id} className={'rs-section ' + className}>
+    <section id={id} tabIndex={id ? -1 : undefined} className={'rs-section ' + className}>
       <div className="rs-wrap">
         {(eyebrow || title) && <header className="mx-auto mb-10 max-w-2xl text-center">
           {eyebrow && <p className="mb-3 text-[13px] font-bold tracking-wide text-brand dark:text-brand-light">{eyebrow}</p>}
@@ -153,7 +153,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           </div>
         </div>
         <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="border-t border-line bg-white px-4 py-3 lg:hidden dark:border-night-line dark:bg-night-2">
-          {links.map(([href, label]) => <a key={href} href={href} onClick={() => setMenu(false)} className="block py-2.5 text-[15px] font-semibold text-nile dark:text-white">{label}</a>)}
+          {links.map(([href, label]) => <a key={href} href={href} onClick={() => {setMenu(false);document.getElementById(href.slice(1))?.focus({preventScroll:true})}} className="block py-2.5 text-[15px] font-semibold text-nile dark:text-white">{label}</a>)}
           <DownloadLink {...download} className="mt-2 w-full justify-center" />
         </nav>
       </header>

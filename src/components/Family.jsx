@@ -1,3 +1,4 @@
+import { SectionSwitch } from './ui/StateViews'
 import { syncAllWidgets } from '../utils/widgets'
 import { trEn } from '../utils/i18nContent'
 import ConfirmModal from './ui/ConfirmModal'
@@ -312,14 +313,8 @@ export default function Family({onOpenCommunity,lang='ar'}){
       </form>}
     </div>
 
-    {/* Sub-navigation */}
-    <div className="flex gap-2 overflow-x-auto pb-1">
-      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة والأدوية',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
-        <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-brand text-white':'bg-white dark:bg-night-2')}>
-          <I size={15}/>{l}
-        </button>
-      )}
-    </div>
+    <SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab}
+      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } />
 
     {/* 1. Vaccines */}
     {tab==='vaccines'&&<div className="space-y-3">
