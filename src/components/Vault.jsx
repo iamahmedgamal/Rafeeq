@@ -406,7 +406,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   }
 
   const saveDoc=async()=>{
-    if(loading||saving)return
+    if(saving||cropBusy)return
     if(!key){setErr(en?'Set a vault PIN before saving new scans.':'عيّن رقم سري للخزنة عشان الصور تتحفظ مشفّرة.');return}
     if(!imgs.length){setErr('أضف صورة واحدة على الأقل');return}
     if(cat==='أوراق أخرى'&&!title.trim()){setErr('اكتب اسم المستند (إجباري عند اختيار أوراق أخرى)');return}
@@ -508,8 +508,9 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           <button onClick={()=>setImgs(imgs.filter((_,i)=>i!==idx))} className="absolute -top-1.5 -left-1.5 rounded-full bg-red-600 p-0.5 text-white"><X size={12}/></button>
         </div>)}</div>}
       </div>
+      {loading&&<p role="status" className="text-xs">{en?'You can save within Free limits while we confirm your plan.':'تقدر تحفظ ضمن حدود المجاني لحد ما الباقة تتأكد.'}</p>}
       <div className="flex gap-2">
-        <button disabled={saving||loading||cropBusy} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white disabled:opacity-50">{loading?(en?'Checking your plan…':'جاري مراجعة الباقة…'):saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
+        <button disabled={saving||cropBusy} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white disabled:opacity-50">{saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
         <button onClick={()=>{setAdding(false);setImgs([])}} className="rounded-2xl bg-slate-100 px-4 py-2.5 font-bold dark:bg-slate-700">إلغاء</button>
       </div>
     </div>}
