@@ -70,8 +70,17 @@ const accept = (raw, scope, dateFields) => {
 
 const scalar = value => value === null || ['boolean', 'string', 'number'].includes(typeof value)
 const allowedArray = new Set(['toUids', 'badges', 'manualBadges', 'stops'])
-const safeValue = (key, value) => scalar(value) ? value
-  : allowedArray.has(key) && Array.isArray(value) ? value.filter(scalar) : undefined
+export function redactExportCredentials(text) {
+  return text
+    .replace(/-----BEGIN [^-\r\n]*PRIVATE KEY-----[\s\S]*?(?:-----END [^-\r\n]*PRIVATE KEY-----|$)/gi, '[redacted private key]')
+    .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[redacted token]')
+    .replace(/\bBearer[ \t]+[A-Za-z0-9._~+\/-]{12,}={0,2}/gi, 'Bearer [redacted]')
+    .replace(/(["']?\b(?:password|passwd|access[ _-]?token|refresh[ _-]?token|api[ _-]?key|client[ _-]?secret|session[ _-]?token)\b["']?\s*[:=]\s*)(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\s,;<>]+)/gi, '$1[redacted]')
+}
+
+const sanitizeScalar = value => typeof value === 'string' ? redactExportCredentials(value) : value
+const safeValue = (key, value) => scalar(value) ? sanitizeScalar(value)
+  : allowedArray.has(key) && Array.isArray(value) ? value.filter(scalar).map(sanitizeScalar) : undefined
 
 const shapeAccount = account => ({
   uid: account.localId, email: account.email, verified: account.emailVerified,

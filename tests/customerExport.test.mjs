@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { authorizeExport, createExportHandler, loadExportPage, parseExportScope } from '../server/_customerExport.js'
+import { authorizeExport, createExportHandler, loadExportPage, parseExportScope, redactExportCredentials } from '../server/_customerExport.js'
 import { createExportWriter } from '../src/admin/customerExportFormat.js'
 import { toFsDoc } from '../server/_firebaseAdmin.js'
 
@@ -119,4 +119,12 @@ test('JSON export parts preserve source paths and counts; CSV quotes user spread
   assert.deepEqual(parsed.summary, { counts: { tickets: 1 }, total: 1, partial: true })
   const csv = createExportWriter('csv', {})
   assert.match(csv.page(page), /'=FORMULA\(\)/)
+})
+
+test('obvious credentials are removed from otherwise preserved support text', () => {
+  const text = 'Please keep my message. password="do not export" api_key=key-test-value Bearer abcdefghijklmnopqrstuvwxyz'
+  const cleaned = redactExportCredentials(text)
+  assert.match(cleaned, /^Please keep my message/)
+  assert.doesNotMatch(cleaned, /do not export|key-test-value|abcdefghijklmnopqrstuvwxyz/)
+  assert.match(cleaned, /password=\[redacted\]/)
 })
