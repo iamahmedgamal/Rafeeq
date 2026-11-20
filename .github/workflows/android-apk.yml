@@ -37,7 +37,7 @@ jobs:
   apk:
     if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center'))
     outputs:
-      signed_release: ${{ steps.verify.outputs.approved }}
+      signed_release: ${{ steps.upgrade.outputs.verified }}
       version: ${{ steps.plan.outputs.version }}
       build: ${{ steps.plan.outputs.build }}
     runs-on: ubuntu-latest
@@ -97,6 +97,7 @@ jobs:
           echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera.any" android:required="false" />#' "$M"
           R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
@@ -304,23 +305,51 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          mkdir -p "$RUNNER_TEMP/rafeeq-emulator-diagnostics"
+          ls -l /dev/kvm >"$RUNNER_TEMP/rafeeq-emulator-diagnostics/kvm.log" 2>&1 || true
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            echo '::error title=Android emulator infrastructure::Runner has no usable /dev/kvm.'
+            exit 1
+          fi
       - name: Install Android upgrade test image with bounded retry
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 27
-        run: bash scripts/install-android-test-image.sh
-      - name: Test signed Android upgrade on emulator
+        shell: bash
+        run: bash scripts/install-android-test-image.sh 2>&1 | tee "$RUNNER_TEMP/rafeeq-emulator-diagnostics/image-install.log"
+      - name: Boot Android emulator and check infrastructure
         if: steps.verify.outputs.approved == 'true'
-        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 6
+        run: bash scripts/boot-android-test-emulator.sh
+      - name: Test signed Android upgrade on emulator
+        id: upgrade
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 4
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/rafeeq-baseline.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/android-plan.json"
+          echo 'verified=true' >> "$GITHUB_OUTPUT"
+          echo 'Signed upgrade passed and preserved private application data.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect Android emulator diagnostics
+        if: failure() && steps.verify.outputs.approved == 'true'
+        uses: actions/upload-artifact@v5
         with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis
-          disable-animations: true
-          script: bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/rafeeq-baseline.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/android-plan.json"
+          name: Android-emulator-diagnostics-${{ github.run_number }}
+          path: ${{ runner.temp }}/rafeeq-emulator-diagnostics
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop test emulator
+        if: always() && steps.verify.outputs.approved == 'true'
+        run: |
+          timeout 5s adb -s emulator-5554 emu kill || true
+          if [[ -s "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid" ]]; then
+            kill "$(cat "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid")" 2>/dev/null || true
+          fi
   publish:
     needs: apk
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) && needs.apk.outputs.signed_release == 'true'
-    name: Rafeeq v${{ needs.apk.outputs.version }} (Build ${{ needs.apk.outputs.build }}) — Android Release
+    name: نشر إصدار رفيق المتحقق منه
     permissions:
       contents: write
     runs-on: ubuntu-latest
