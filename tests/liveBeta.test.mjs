@@ -9,6 +9,7 @@ import { profileAssets } from '../src/utils/profileAssets.js'
 import { cairoDay, dailyCardOn, dailyCardHistory, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
 import { parseAppDeepLink } from '../src/utils/appDeepLinks.js'
 import { productReviewBatch, PRODUCT_REVIEW_LEADS } from '../src/utils/productReviewBatch.js'
+import { planAndroidRelease } from '../scripts/plan-android-release.mjs'
 
 const url='https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.8.1/'
 const signer='8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73'
@@ -18,6 +19,14 @@ const assets=[
   {name:'android-release.json',browser_download_url:url+'android-release.json',state:'uploaded',size:500}
 ]
 
+test('Android release plan advances from the installed APK floor and never reuses a public build',()=>{
+  const floor={version:'2.8.1',build:281}
+  assert.equal(planAndroidRelease(floor,{version:'2.8.0',build:280}).build,281)
+  assert.deepEqual(planAndroidRelease(floor,{version:'2.8.1',build:281}),{version:'2.8.2',build:282,notes:'',baselineBuild:281,baselineVersion:'2.8.1'})
+  assert.equal(planAndroidRelease(floor,{version:'2.9.10',build:400}).version,'2.9.11')
+  assert.throws(()=>planAndroidRelease(floor,{version:'2.8.1',build:0}),/metadata/)
+})
+
 test('published update requires a matching uploaded APK and verified release receipt',async()=>{
   const lookup=(release,manifest=record)=>link=>Promise.resolve(Response.json(link===url+'android-release.json'?manifest:release))
   const release={tag_name:'v2.8.1',assets,draft:false}
@@ -25,7 +34,18 @@ test('published update requires a matching uploaded APK and verified release rec
   assert.equal(await publishedAndroidRelease(lookup(release,{...record,apkSha256:'0'.repeat(64)})),null)
   assert.equal(await publishedAndroidRelease(lookup(release,{...record,signer:'0'.repeat(64)})),null)
   assert.equal(await publishedAndroidRelease(lookup({...release,draft:true})),null)
-  assert.deepEqual(await publishedAndroidRelease(lookup(release)),{...record,apkUrl:url+'rafeeq.apk'})
+  assert.deepEqual(await publishedAndroidRelease(lookup(release)),{...record,apkUrl:url+'rafeeq.apk',size:10})
+})
+
+test('an unfinalized public alias keeps serving the prior verified manifest',async()=>{
+  const oldTag='v2.8.0'
+  const oldUrl=url.replace('v2.8.1',oldTag)+'rafeeq.apk'
+  const oldSha='abb11907ff9e7971ed9d600fd7941ca260d625a65d1f55cc1d766b68e5066ea5'
+  const previous={tag_name:oldTag,assets:[{name:'rafeeq.apk',browser_download_url:oldUrl,state:'uploaded',size:10,digest:'sha256:'+oldSha}]}
+  const pending={tag_name:'v2.8.1',assets:[assets[0]]}
+  const found=await publishedAndroidRelease(link=>Promise.resolve(Response.json(link.endsWith('/latest')?pending:[pending,previous])))
+  assert.equal(found.build,280)
+  assert.equal(found.apkUrl,oldUrl)
 })
 
 test('updater reads the installed native build and ignores unverified website metadata',async t=>{

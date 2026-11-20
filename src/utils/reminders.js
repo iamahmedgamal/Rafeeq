@@ -1,3 +1,4 @@
+import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
 // محرك التذكيرات: أوفلاين كامل داخل تطبيق الأندرويد (Capacitor)، ومؤقتات أثناء فتح التطبيق على الويب.
 export const isNative = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
@@ -87,6 +88,7 @@ export async function syncGroup(group, items) {
       id: hash(group + ':' + i.key),
       title: i.title,
       body: i.body,
+      ...ANDROID_NOTIFICATION_BRAND,
       channelId: getFamilyChannelId(),
           extra: i.extra || { targetTab: group === 'wor' ? 'worship' : group === 'vault' ? 'services' : 'family', serviceId: i.serviceId || '' },
       schedule: canExact ? { at: i.at, allowWhileIdle: true } : { at: i.at }
@@ -122,7 +124,8 @@ export async function testReminder() {
     const p = ln()
     await ensureFamilyChannels(p)
     await p.cancel({ notifications: [{ id: 7 }] }).catch(() => {})
-    const notif = { id: 7, channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
+    const notif = { ...ANDROID_NOTIFICATION_BRAND, id: 7,
+      channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
     let exact = true
     try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') exact = false } catch {}
     try {

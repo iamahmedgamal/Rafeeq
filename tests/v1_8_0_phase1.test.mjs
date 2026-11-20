@@ -152,7 +152,7 @@ test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Pa
   assert.equal(exp2.category, 'food')
 
   const wf = fs.readFileSync(new URL('../.github/workflows/android-apk.yml', import.meta.url), 'utf8')
-  assert.ok(wf.includes("require('./public/version.json').build") && wf.includes('versionCode $BUILD'), 'APK version comes from version.json')
+  assert.ok(wf.includes("android-plan.json').build") && wf.includes('versionCode $BUILD'), 'APK version comes from the verified release plan')
 
   assert.ok(INTERCITY_BUSES.some(b => b.id === 'ic_superjet_qena_esna'))
   assert.ok(SCHOOLS.some(s => s.name.includes('EJS Nasr City')))

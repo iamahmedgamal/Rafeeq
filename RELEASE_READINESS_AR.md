@@ -80,7 +80,7 @@
 لتشغيل الاختبار اليدوي بعد الدمج بعنوان من ملف الإصدار الحالي استخدم الأمر ده من آخر `main`:
 
 ```sh
-gh workflow run android-apk.yml --ref main -f "release_title=$(node scripts/android-release-title.mjs)"
+gh workflow run android-apk.yml --ref main -f publish=false
 ```
 
 الـPR بيشغّل فحوص الويب وقواعد Firestore. تحديثات `main` بتوصل للموقع عن طريق ربط Vercel بفرع الإنتاج، وتقدر ترجع لنشر سابق من Vercel أو تعمل revert للـMerge في Git. قبل النشر العام الـworkflow بيتأكد إن الحزمة ثابتة، وشهادتها مطابقة للـAPK المنشور، ورقم البناء أحدث منه.

@@ -5,7 +5,7 @@ import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyRemi
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { publicCardsStudio } from './utils/cardsStudio'
-import DailyCardHome, { useDailyCardNotifications } from './components/DailyCardHome'
+import { useDailyCardNotifications } from './components/DailyCardHome'
 import { entitlementPolicy } from './utils/entitlements'
 import { liveConfiguration, liveSection, LIVE_SECTION_IDS } from './utils/liveControl'
 import { parseAppDeepLink } from './utils/appDeepLinks'
@@ -1456,7 +1456,6 @@ export default function SuperApp({theme,setTheme}){
         <button type="button" className="rounded-xl bg-brand px-4 py-2 font-bold text-white" onClick={()=>openPortal('home')}>{t('home')}</button>
       </section>}
       {activePane&&<>
-      {tab==='home'&&cardsActive&&<div className="mb-4"><DailyCardHome config={dailyConfig} lang={lang} openCard={id=>{setCardId(id);openPortal('cards')}}/></div>}
       {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}

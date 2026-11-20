@@ -291,8 +291,6 @@ public class RafeeqAudioService extends Service {
     Intent stopIntent = new Intent(this, RafeeqAudioService.class).setAction(ACT_STOP);
     PendingIntent stopPi = PendingIntent.getService(this, 2, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-    int smallIcon = getResources().getIdentifier("ic_stat_rafeeq", "drawable", getPackageName());
-    if (smallIcon == 0) smallIcon = android.R.drawable.ic_media_play;
 
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
       ? new Notification.Builder(this, CH_ID)
@@ -302,14 +300,14 @@ public class RafeeqAudioService extends Service {
       int appIcon = getApplicationInfo().icon;
       if (appIcon != 0) art = android.graphics.BitmapFactory.decodeResource(getResources(), appIcon);
     } catch (Exception ignored) {}
-    b.setSmallIcon(smallIcon)
+    b.setSmallIcon(R.drawable.ic_stat_rafeeq)
       .setContentTitle(curTitle)
       .setContentText(curArtist)
       .setSubText("رفيق · صوتيات")
       .setContentIntent(openPi)
       .setOngoing(isPlaying || preparing)
       .setOnlyAlertOnce(true)
-      .setColor(0xFF168B78)
+      .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
       .addAction(new Notification.Action.Builder(isPlaying || preparing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying || preparing ? "إيقاف مؤقت" : "تشغيل", pausePi).build())
       .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إغلاق", stopPi).build());

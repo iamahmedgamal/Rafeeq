@@ -18,6 +18,7 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.app.NotificationManagerCompat;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -110,7 +111,9 @@ public class RafeeqSystemPlugin extends Plugin {
       }
     }
     NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, channelId)
-      .setSmallIcon(android.R.drawable.ic_popup_reminder)
+      .setSmallIcon(R.drawable.ic_stat_rafeeq)
+      .setColor(ContextCompat.getColor(ctx, R.color.rafeeq_notification))
+      .setLargeIcon(android.graphics.BitmapFactory.decodeResource(ctx.getResources(), R.mipmap.ic_launcher))
       .setContentTitle(call.getString("title", "رفيق"))
       .setContentText(call.getString("body", "الإشعار الفوري وصل"))
       .setPriority(NotificationCompat.PRIORITY_HIGH)

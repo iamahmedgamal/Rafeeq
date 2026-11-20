@@ -10,7 +10,7 @@ export default function RewardsCenter({ lang='ar' }) {
   const t=(ar,eng)=>en?eng:ar
   const [opened,setOpened]=useState(false)
   const [authorized,setAuthorized]=useState(()=>!!auth.currentUser?.email)
-  const [view,setView]=useState('store')
+  const [view,setView]=useState('board')
   const [period,setPeriod]=useState('month')
   const [data,setData]=useState(null)
   const [board,setBoard]=useState(null)
@@ -22,12 +22,13 @@ export default function RewardsCenter({ lang='ar' }) {
   useEffect(()=>{
     if(!opened||!authorized)return
     let active=true
+    adminApi('/api/community',{action:'points_store'}).then(result=>{if(active&&result.ok)setData(result)})
+    return()=>{active=false}
+  },[opened,authorized])
+  useEffect(()=>{
+    if(!opened||!authorized||view!=='board')return
+    let active=true
     const load=async()=>{
-      if(view==='store'){
-        const result=await adminApi('/api/community',{action:'points_store'})
-        if(active){if(result.ok)setData(result);else setMessage(result.error)}
-        return
-      }
       let cursor=null
       const rows=[]
       do{
@@ -49,7 +50,7 @@ export default function RewardsCenter({ lang='ar' }) {
       const out=await adminApi('/api/community',body)
       if(out.ok&&refresh){
         const latest=await adminApi('/api/community',{action:'points_store'})
-        if(latest.ok)setData(latest)
+        if(latest.ok){setData(latest);if(!latest.rewards.length)setView('board')}
       }
       setMessage(out.ok?t('تم الحفظ.','Saved.'):out.error)
       return out.ok
@@ -58,11 +59,12 @@ export default function RewardsCenter({ lang='ar' }) {
   return <section className="space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
     <button type="button" aria-expanded={opened} onClick={()=>setOpened(!opened)} className="min-h-11 w-full text-start text-sm font-bold text-brand dark:text-mint">{t('المكافآت وترتيب المساهمين','Rewards and leaderboard')}</button>
     {opened&&(!authorized?<p className="text-sm">{t('سجّل دخول بجوجل عشان تتابع نقاطك.','Sign in with Google to see your points.')}</p>:<>
-      <div className="flex flex-wrap gap-2">{[['store',t('المتجر','Store')],['board',t('الترتيب','Leaderboard')]].map(([key,label])=><button key={key} type="button" aria-pressed={view===key} onClick={()=>{setMessage('');setView(key)}} className="rounded-lg border border-line px-3 py-2 text-sm">{label}</button>)}</div>
-      {view==='store'&&(data?<div className="space-y-3 text-sm">
+      {data&&<div className="space-y-2 text-sm">
         <p>{t('رصيد المكافآت','Reward balance')}: <b>{data.balance}</b> · {t('السمعة','Reputation XP')}: <b>{data.xp}</b></p>
         <label className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={data.visible} onChange={e=>submit({action:'points_visibility',visible:e.target.checked})}/>{t('إظهار اسم المستخدم في الترتيب','Show my username on the leaderboard')}</label>
-        {!data.rewards.length&&<p>{t('مفيش مكافآت منشورة حاليًا.','No rewards are published yet.')}</p>}
+      </div>}
+      {!!data?.rewards.length&&<div className="flex flex-wrap gap-2">{[['board',t('الترتيب','Leaderboard')],['store',t('المتجر','Store')]].map(([key,label])=><button key={key} type="button" aria-pressed={view===key} onClick={()=>{setMessage('');setView(key)}} className="rounded-lg border border-line px-3 py-2 text-sm">{label}</button>)}</div>}
+      {view==='store'&&(data?<div className="space-y-3 text-sm">
         {data.rewards.map(row=>{
           const preview=cosmeticTargets(row.kind).find(item=>item.id===row.target)
           return <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 dark:bg-night">

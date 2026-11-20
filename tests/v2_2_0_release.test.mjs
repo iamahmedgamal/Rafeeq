@@ -28,7 +28,7 @@ test('the thenable trap is real: awaiting a Capacitor-style proxy never settles'
 test('notification card: real Android state, one-tap fixes, and an immediate test that skips AlarmManager', () => {
   const card = read('src/components/NotificationHealth.jsx')
   for (const s of ['openNotificationSettings', 'openExactAlarmSettings', 'getDeviceNotificationInfo', 'showNativeNow', 'تفاصيل للدعم الفني']) assert.ok(card.includes(s), s)
-  assert.ok(/schedule\(\{ notifications: \[\{ id: 9998, title: 'رفيق', body: '[^']+' \}\] \}\)/.test(card), 'instant test has no schedule')
+  assert.ok(/schedule\(\{ notifications: \[\{ \.\.\.ANDROID_NOTIFICATION_BRAND, id: 9998, title: 'رفيق', body: '[^']+' \}\] \}\)/.test(card), 'instant test has no schedule')
   const np = read('src/utils/notificationPrefs.js')
   assert.ok(np.includes('getPending') && np.includes('needsExact'), 'prayer test confirms the alarm is queued and reports exact-alarm state')
 })

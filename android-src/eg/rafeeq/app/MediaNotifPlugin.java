@@ -154,20 +154,18 @@ public class MediaNotifPlugin extends Plugin {
     Intent stopIntent = new Intent(ACT_STOP).setPackage(ctx.getPackageName());
     PendingIntent stopPi = PendingIntent.getBroadcast(ctx, 1, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-    int smallIcon = ctx.getResources().getIdentifier("ic_stat_rafeeq", "drawable", ctx.getPackageName());
-    if (smallIcon == 0) smallIcon = android.R.drawable.ic_media_play;
 
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
       ? new Notification.Builder(ctx, CH_ID)
       : new Notification.Builder(ctx);
-    b.setSmallIcon(smallIcon)
+    b.setSmallIcon(R.drawable.ic_stat_rafeeq)
       .setContentTitle(title)
       .setContentText(artist)
       .setSubText("رفيق · صوتيات")
       .setContentIntent(openPi)
       .setOngoing(true)
       .setOnlyAlertOnce(true)
-      .setColor(0xFF168B78)
+      .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
       .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_pause, "إيقاف مؤقت", togglePi).build())
       .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إغلاق", stopPi).build());

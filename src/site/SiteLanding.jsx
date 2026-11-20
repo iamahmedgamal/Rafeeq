@@ -1,6 +1,4 @@
 import { usePublishedConfig } from '../utils/publishedConfig'
-import DailyCardHome from '../components/DailyCardHome'
-import { publicCardsStudio } from '../utils/cardsStudio'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
 import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
@@ -65,7 +63,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)
-  const dailyConfig=usePublishedConfig('cardTemplates',publicCardsStudio)
   const policy=usePublishedConfig('entitlements',entitlementPolicy)
   const liveNotice=live?.banner?.showOnSite&&(en?live.banner.textEn:live.banner.text)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 39, proPriceYearly: 299 })
@@ -111,7 +108,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
 
   const { showMockups, copy, customFaqs } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '')
-  const dlUrl = APK_URL
+  const dlUrl = androidRelease?.apkUrl || APK_URL
   const dlLabel = copy.landingCta || (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
   const trackDl = () => { try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
@@ -210,7 +207,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
         </div>
       </section>
 
-      {liveSection(live,'cards').state==='active'&&dailyConfig?.templates?.some(row=>row.published)&&<Section id="daily-card"><DailyCardHome config={dailyConfig} lang={lang}/></Section>}
       {active&&<Section id="features" eyebrow={tx('المميزات', 'Features')} title={tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')} sub={showMockups?tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.'):undefined}>
         <div className="flex flex-wrap justify-center gap-2 lg:justify-start" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
           {FEATURES.map(({ id, icon: Icon, title }) => {

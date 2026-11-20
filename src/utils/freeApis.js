@@ -37,7 +37,7 @@ export async function fetchLocalWeather(coords = null) {
   const lng = hasCoords ? Number(coords.lng) : 31.2357
   const coordTag = `${lat.toFixed(2)},${lng.toFixed(2)}`
   const cached = readCache(WEATHER_KEY, WEATHER_TTL)
-  if (cached?.fresh && (!hasCoords || cached.coordTag === coordTag)) {
+  if (cached?.fresh && cached.coordTag === coordTag && Boolean(cached.isGps) === Boolean(hasCoords)) {
     return { ...cached, fromCache: true }
   }
   const ctrl = new AbortController()

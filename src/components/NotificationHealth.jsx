@@ -1,3 +1,4 @@
+import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 // "Are notifications working?" card at the top of the profile. It checks every link in the chain on
 // Android (permission, exact alarms, battery restrictions, blocked channels), offers a one-tap fix
 // for each broken link, and runs three separate tests. Every test reports success or the exact reason.
@@ -16,7 +17,7 @@ async function instantNotification() {
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications')
       // no `schedule` → Android shows it immediately, without going through AlarmManager
-      await LocalNotifications.schedule({ notifications: [{ id: 9998, title: 'رفيق', body: 'الإشعار الفوري وصل ✓' }] })
+      await LocalNotifications.schedule({ notifications: [{ ...ANDROID_NOTIFICATION_BRAND, id: 9998, title: 'رفيق', body: 'الإشعار الفوري وصل ✓' }] })
       return { ok: true, msg: 'اتبعت إشعار فوري. لو مظهرش فوق، الإشعارات مقفولة أو «رفيق» مكتوم من إعدادات الموبايل.' }
     } catch {
       return { ok: false, msg: 'أندرويد رفض يعرض الإشعار. افتح إعدادات الإشعارات وفعّلها.' }

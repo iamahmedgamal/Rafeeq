@@ -2,6 +2,7 @@ package eg.rafeeq.app;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -14,6 +15,7 @@ import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
+import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 @CapacitorPlugin(name = "ApkInstaller")
@@ -44,7 +46,8 @@ public class ApkInstallerPlugin extends Plugin {
       try {
         PackageManager packages = getContext().getPackageManager();
         String packageName = getContext().getPackageName();
-        PackageInfo current = packages.getPackageInfo(packageName, 0);
+        int signatureFlags = Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+        PackageInfo current = packages.getPackageInfo(packageName, signatureFlags);
         if (expectedBuild <= PackageInfoCompat.getLongVersionCode(current)) {
           call.reject("ALREADY_INSTALLED");
           return;
@@ -102,10 +105,16 @@ public class ApkInstallerPlugin extends Plugin {
         }
         StringBuilder actual = new StringBuilder(64);
         for (byte b : digest.digest()) actual.append(String.format(java.util.Locale.ROOT, "%02x", b & 0xff));
-        PackageInfo downloaded = packages.getPackageArchiveInfo(outFile.getAbsolutePath(), 0);
+        PackageInfo downloaded = packages.getPackageArchiveInfo(outFile.getAbsolutePath(), signatureFlags);
         if (!sha256.equals(actual.toString()) || downloaded == null || !packageName.equals(downloaded.packageName)
             || expectedBuild != PackageInfoCompat.getLongVersionCode(downloaded)) {
           call.reject("INVALID_APK");
+          return;
+        }
+        Signature[] oldSigners = signers(current);
+        Signature[] newSigners = signers(downloaded);
+        if (oldSigners == null || oldSigners.length != 1 || !Arrays.equals(oldSigners, newSigners)) {
+          call.reject("SIGNATURE_MISMATCH");
           return;
         }
         Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", outFile);
@@ -129,5 +138,10 @@ public class ApkInstallerPlugin extends Plugin {
         downloading.set(false);
       }
     }).start();
+  }
+
+  private Signature[] signers(PackageInfo info) {
+    if (Build.VERSION.SDK_INT < 28) return info.signatures;
+    return info.signingInfo == null ? null : info.signingInfo.getApkContentsSigners();
   }
 }

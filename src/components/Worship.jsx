@@ -1,3 +1,5 @@
+import { PRAYER_CITIES } from '../utils/prayerCities'
+import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
@@ -57,6 +59,7 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
       } catch {}
       await LocalNotifications.schedule({
         notifications: [{
+          ...ANDROID_NOTIFICATION_BRAND,
           id: 9901,
           title: `🎧 ${title}`,
           body: `${artist} · اضغط للعودة إلى المشغل`,
@@ -509,7 +512,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       const url = (res?.ok && res.lat && res.lng)
         ? `https://api.aladhan.com/v1/timings?latitude=${res.lat}&longitude=${res.lng}&method=5`
         : `${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`
-      return fetch(url).then(r => r.json()).then(j => applyRes(j, res?.ok ? (res.label || 'موقعك الحالي (GPS)') : ''))
+      return fetch(url).then(r => r.json()).then(j => applyRes(j, res?.ok ? (res.label || 'حسب موقع الجهاز') : ''))
     }).catch(() => {
       return fetch(`${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`).then(r => r.json()).then(j => applyRes(j))
     }).catch(() => {}).finally(() => { if (!cancelled) setLoadingPrayers(false) })
@@ -1074,7 +1077,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-brand">الصلاة القادمة: {nextPrayer.label} ({nextPrayer.time})</p>}
               </div>
               <select value={city} onChange={e => setCity(e.target.value)} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                {[['Cairo','القاهرة'],['Giza','الجيزة'],['Alexandria','الإسكندرية'],['Dakahlia','الدقهلية (المنصورة)'],['Sharqia','الشرقية'],['Gharbia','الغربية'],['Menoufia','المنوفية'],['Beheira','البحيرة'],['Kafr El Sheikh','كفر الشيخ'],['Qalyubia','القليوبية'],['Damietta','دمياط'],['Port Said','بورسعيد'],['Ismailia','الإسماعيلية'],['Suez','السويس'],['Faiyum','الفيوم'],['Beni Suef','بني سويف'],['Minya','المنيا'],['Asyut','أسيوط'],['Sohag','سوهاج'],['Qena','قنا'],['Luxor','الأقصر'],['Aswan','أسوان'],['Red Sea','البحر الأحمر'],['New Valley','الوادي الجديد'],['Matrouh','مطروح'],['North Sinai','شمال سيناء'],['South Sinai','جنوب سيناء']].map(([v, l]) => (
+                {PRAYER_CITIES.map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
               </select>

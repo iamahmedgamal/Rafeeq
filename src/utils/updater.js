@@ -1,5 +1,5 @@
-export const APP_VERSION = '2.8.1'
-export const APP_BUILD = 281
+export const APP_VERSION = import.meta.env?.VITE_ANDROID_RELEASE_VERSION || '2.8.1'
+export const APP_BUILD = Number(import.meta.env?.VITE_ANDROID_RELEASE_BUILD) || 281
 export const APP_RELEASE_NOTES = "تحسين بحث دليل المنتجات وترتيب المساهمين.\nإضافة استكمال طلبات الدفع وحماية المرفقات وتحسين تجربة تجديد Pro.\nتحديث استوديو أصول البروفايل.\nتوضيح حالة مراجعة بيانات الأدلة."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
@@ -73,7 +73,7 @@ export async function downloadAndInstallApk(update, onProgress) {
     const errMsg = String(e?.message || e || '')
     if (errMsg.includes('NEEDS_PERMISSION')) return 'needs_permission'
     if (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.ApkInstaller?.downloadAndInstall) {
-      const reasons={INVALID_APK:'الملف اللي اتحمّل ما طابقش الإصدار المنشور.',ALREADY_INSTALLED:'الإصدار ده موجود بالفعل.',DOWNLOAD_IN_PROGRESS:'التنزيل شغّال بالفعل.'}
+      const reasons={INVALID_APK:'الملف اللي اتحمّل ما طابقش الإصدار المنشور.',SIGNATURE_MISMATCH:'توقيع التحديث مختلف عن توقيع النسخة المثبّتة.',ALREADY_INSTALLED:'الإصدار ده موجود بالفعل.',DOWNLOAD_IN_PROGRESS:'التنزيل شغّال بالفعل.'}
       return 'error:' + (reasons[errMsg] || 'التحديث ما اكتملش. جرّب تاني.')
     }
   }

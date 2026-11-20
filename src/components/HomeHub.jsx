@@ -1,3 +1,4 @@
+import { prayerCityLabel } from '../utils/prayerCities'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
@@ -39,12 +40,14 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       // no permission dialog on launch: use GPS only if already allowed, otherwise the saved city
       const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
       const coords=pos?.ok&&pos.lat&&pos.lng?{lat:pos.lat,lng:pos.lng}:null
+      const coordTag=coords?`${coords.lat.toFixed(2)},${coords.lng.toFixed(2)}`:''
       fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
       if(!worshipActive)return
       const cached=ls.getJson('rafeeq_prayer_times',null)
       const today=todayKey
       const city=ls.getJson('rafeeq_prayer_city','Cairo')
-      if(!cached?.timings||cached.dateKey!==today||Boolean(coords)!==Boolean(cached.locationIsGps)||(!coords&&cached.city!==city)){
+      if(!cached?.timings||cached.dateKey!==today||Boolean(coords)!==Boolean(cached.locationIsGps)||
+          (coords?cached.coordTag!==coordTag:cached.city!==city)){
         try{
           const url=coords
             ?`https://api.aladhan.com/v1/timings?latitude=${coords.lat}&longitude=${coords.lng}&method=5`
@@ -52,13 +55,14 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
           const j=await fetch(url).then(r=>r.json())
           if(live&&j?.code===200&&j?.data?.timings){
             const tm=j.data.timings
-            const gov=coords?(pos.label&&pos.label!=='موقعك الحالي'?pos.label:'حسب موقع الجهاز'):(city==='Cairo'?'القاهرة':city)
+            const gov=coords?(pos.label&&pos.label!=='موقعك الحالي'?pos.label:'حسب موقع الجهاز'):prayerCityLabel(city)
             const payload={
               date:j.data.date?.readable||'',
               dateKey:String(j.data.date?.gregorian?.date||'').split('-').reverse().join('-')||today,
               gov,
               timezone:j.data.meta?.timezone||'Africa/Cairo',
               locationIsGps:Boolean(coords),
+              coordTag,
               city,
               hijri:j.data.date?.hijri?.date||'',
               timings:{Fajr:tm.Fajr,Sunrise:tm.Sunrise,Dhuhr:tm.Dhuhr,Asr:tm.Asr,Maghrib:tm.Maghrib,Isha:tm.Isha}
@@ -104,6 +108,11 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
 
   const calendar=ls.getJson('rfq_prayer_calendar',[])
   const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
+  const prayerPlace=pt?.locationIsGps
+    ? (weather?.isGps&&weather.city!=='موقعك الحالي'?weather.city:
+        pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
+    : prayerCityLabel(pt?.city||pt?.gov)
+
   const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
@@ -127,7 +136,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       {(sectionActive('worship')||nextVac||nextMed||nextTrip)&&<section aria-label="النهارده" className="rf-today overflow-hidden rounded-[20px] bg-nile text-white shadow-sm">
         {sectionActive('worship')&&<button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap block w-full px-4 py-3 '+align}>
           <div className="flex items-center justify-between gap-2 text-[11px] text-white/75">
-            <span className="font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{pt?.gov?` · ${pt.gov}`:''}</span>
+            <span className="font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{prayerPlace?` · ${prayerPlace}`:''}</span>
             <span className="flex items-center gap-1">
               {fr&&<span className="rounded-full bg-brass/20 px-2 py-0.5 text-[10px] font-bold text-brass">{fr.title}</span>}
               <Chev size={14} className="text-white/60"/>
@@ -202,9 +211,12 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {items.map(c=>{
               const Icon=c.I,isNew=!visited.includes(c.id)
+              const tone=['services','transit'].includes(c.id)?'bg-nile text-white':
+                ['worship','cards'].includes(c.id)?'bg-brass/20 text-nile dark:text-brass':
+                'bg-mint-wash text-brand dark:bg-brand/15'
               return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-service-card rf-tap flex min-h-[100px] flex-col gap-2 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
                 <span className="flex w-full items-start justify-between">
-                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15"><Icon size={17}/></span>
+                  <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>
                   {isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
                 <span className="block">

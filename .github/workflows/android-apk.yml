@@ -1,21 +1,41 @@
 name: Rafeeq — Android Release
-run-name: ${{ inputs.release_title || format('Rafeeq — Android Release · {0}', github.ref_name) }}
+run-name: ${{ format('Rafeeq — Android Release · {0} · #{1}', github.ref_name, github.run_number) }}
 on:
   workflow_dispatch:
     inputs:
-      release_title:
-        description: 'Optional display title, generated from public/version.json'
-        type: string
       publish:
         description: 'Publish the verified APK to Rafeeq-eg (main only)'
         type: boolean
         default: false
   pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'android-src/**'
+      - 'public/**'
+      - 'api/**'
+      - 'server/**'
+      - 'scripts/*android*'
+      - 'scripts/verify-apk-signer.sh'
+      - 'capacitor.config.json'
+      - 'google-services.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
+      - 'index.html'
+      - 'tailwind.config.js'
+      - 'postcss.config.js'
+      - 'firestore.rules'
+      - '.github/workflows/android-apk.yml'
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   apk:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center'))
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center'))
     outputs:
       signed_release: ${{ steps.verify.outputs.approved }}
     runs-on: ubuntu-latest
@@ -30,39 +50,45 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Check release metadata
-        env:
-          REQUESTED_TITLE: ${{ inputs.release_title }}
-          PUBLISH: ${{ inputs.publish }}
+      - name: Install dependencies and verify project
         run: |
-          TITLE=$(node scripts/android-release-title.mjs)
-          if [[ "$PUBLISH" == "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
-            echo "::error::Publishing a Release APK requires dispatching from main."
-            exit 1
-          fi
-          if [[ -n "$REQUESTED_TITLE" && "$REQUESTED_TITLE" != "$TITLE" ]]; then
-            echo "::error::Run title must match public/version.json: $TITLE"
-            exit 1
-          fi
-          printf '## %s\n' "$TITLE" >> "$GITHUB_STEP_SUMMARY"
-      - name: Install, check and build web app
-        run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run lint
           npm test
           npm audit --omit=dev --audit-level=high
-          npm run build
       - name: Firestore rules tests (emulator)
         run: npm run test:rules
+      - name: Plan from the actual signed APK on the public link
+        id: plan
+        if: github.event_name != 'pull_request'
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [[ "$PUBLISH" == "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Publishing a Release APK requires running from main."
+            exit 1
+          fi
+          metadata=$(bash scripts/read-public-android-apk.sh "$RUNNER_TEMP/rafeeq-baseline.apk")
+          read -r package build version <<< "$metadata"
+          test "$package" = eg.rafeeq.app
+          node scripts/plan-android-release.mjs "$version" "$build" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/rafeeq-baseline.apk"
+      - name: Build web application
+        env:
+          VITE_ANDROID_RELEASE_VERSION: ${{ steps.plan.outputs.version }}
+          VITE_ANDROID_RELEASE_BUILD: ${{ steps.plan.outputs.build }}
+        run: |
+          npm run build
+          if [[ -f "$RUNNER_TEMP/android-plan.json" ]]; then
+            cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+          fi
       - name: Create Android project
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick ffmpeg
           IMG_CMD=$(command -v convert || command -v magick)
           npx cap add android
-          # version comes from public/version.json so the in-app updater and the APK always agree
-          BUILD=$(node -p "require('./public/version.json').build")
-          VER=$(node -p "require('./public/version.json').version")
+          BUILD=$(node -p "require(process.env.RUNNER_TEMP+'/android-plan.json').build")
+          VER=$(node -p "require(process.env.RUNNER_TEMP+'/android-plan.json').version")
           sed -i "s/versionCode 1$/versionCode $BUILD/" android/app/build.gradle
           sed -i "s/versionName \"1.0\"/versionName \"$VER\"/" android/app/build.gradle
           grep -q "versionCode $BUILD" android/app/build.gradle
@@ -91,6 +117,8 @@ jobs:
           # Firebase config (needed for Google sign-in on Android)
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
           mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
+          cp -R android-src/res/. "$R/"
+          cp public/icon-192.png "$R/drawable/ic_notification_rafeeq_large.png"
           cp android-src/eg/rafeeq/app/*.java android/app/src/main/java/eg/rafeeq/app/
           echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
           cp android-src/eg/rafeeq/app/ApkInstallerPlugin.java android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
@@ -119,9 +147,15 @@ jobs:
           for perm in ['android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK', 'android.permission.WAKE_LOCK']:
               if perm not in ms:
                   ms = ms.replace('<application', f'<uses-permission android:name="{perm}" />\n    <application', 1)
+          metadata = {
+              'com.google.firebase.messaging.default_notification_icon': '@drawable/ic_stat_rafeeq',
+              'com.google.firebase.messaging.default_notification_color': '@color/rafeeq_notification',
+          }
+          for name, resource in metadata.items():
+              if name not in ms:
+                  ms = ms.replace('</application>', f'<meta-data android:name="{name}" android:resource="{resource}"/>\n    </application>', 1)
           mp.write_text(ms, encoding='utf-8')
           pathlib.Path('android/app/src/main/res/drawable').mkdir(parents=True, exist_ok=True)
-          pathlib.Path('android/app/src/main/res/drawable/ic_stat_rafeeq.xml').write_text('<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M7,4h6.5c2.5,0 4.5,1.8 4.5,4.2c0,1.9 -1.1,3.3 -2.9,3.9L18,20h-3l-2.6,-7.3H10V20H7V4zM10,6.6v3.7h3.2c1.1,0 1.8,-0.7 1.8,-1.85S14.3,6.6 13.2,6.6H10z"/></vector>', encoding='utf-8')
           pathlib.Path('android/app/src/main/res/layout').mkdir(parents=True, exist_ok=True)
           pathlib.Path('android/app/src/main/res/drawable/widget_bg_card.xml').write_text('<shape xmlns:android="http://schemas.android.com/apk/res/android"><gradient android:startColor="#0E2D32" android:endColor="#164B52" android:angle="135"/><corners android:radius="22dp"/><stroke android:width="1dp" android:color="#265961"/></shape>', encoding='utf-8')
           pathlib.Path('android/app/src/main/res/drawable/widget_pill_bg.xml').write_text('<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#1F5D66"/><corners android:radius="12dp"/></shape>', encoding='utf-8')
@@ -193,7 +227,7 @@ jobs:
             echo "Skipping Play AAB: ANDROID_KEYSTORE_BASE64 secret not set."
           fi
       - name: Enable self-update permission for direct APKs
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         run: |
           M=android/app/src/main/AndroidManifest.xml
           grep -q "REQUEST_INSTALL_PACKAGES" "$M" || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' "$M"
@@ -202,7 +236,7 @@ jobs:
           grep -q "POST_NOTIFICATIONS" "$M"
       - name: Build Signed Release APK
         id: signed
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         working-directory: android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -236,13 +270,23 @@ jobs:
           apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           test -x "$apksigner"
           bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 android/app/build/outputs/apk/release/app-release.apk
+          metadata="$("$(dirname "$apksigner")/aapt" dump badging android/app/build/outputs/apk/release/app-release.apk | awk -F"'" '/^package: / {print $2, $4, $6}')"
+          read -r package build version <<< "$metadata"
+          test "$package" = eg.rafeeq.app
+          test "$build" = "${{ steps.plan.outputs.build }}"
+          test "$version" = "${{ steps.plan.outputs.version }}"
           echo "approved=true" >> "$GITHUB_OUTPUT"
+      - name: Keep verified release metadata with the APK
+        if: steps.verify.outputs.approved == 'true'
+        run: cp "$RUNNER_TEMP/android-plan.json" android/app/build/outputs/apk/release/android-plan.json
       - name: Upload verified beta APK
-        if: github.event_name == 'workflow_dispatch' && steps.verify.outputs.approved == 'true'
+        if: steps.verify.outputs.approved == 'true'
         uses: actions/upload-artifact@v5
         with:
           name: rafeeq-beta-signed-${{ github.run_number }}
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/apk/release/android-plan.json
           if-no-files-found: error
           retention-days: 14
       - name: Upload Play Store bundle
@@ -252,9 +296,24 @@ jobs:
           name: rafeeq-play-bundle-${{ github.run_number }}
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
+      - name: Enable emulator KVM
+        if: steps.verify.outputs.approved == 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test signed Android upgrade on emulator
+        if: steps.verify.outputs.approved == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/rafeeq-baseline.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/android-plan.json"
   publish:
     needs: apk
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish && needs.apk.outputs.signed_release == 'true'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) && needs.apk.outputs.signed_release == 'true'
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -274,4 +333,4 @@ jobs:
           RELEASE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT }}
         run: |
-          bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/app-release.apk"
+          bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/app-release.apk" "$RUNNER_TEMP/rafeeq-official/android-plan.json"

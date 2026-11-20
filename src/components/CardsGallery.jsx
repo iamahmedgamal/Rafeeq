@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CARD_FORMATS, publicCardsStudio } from '../utils/cardsStudio'
+import DailyCardHome from './DailyCardHome'
 import { cairoDay, dailyCardHistory } from '../utils/dailyCards'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { generateStudioCardPng, RAFEEQ_OFFICIAL_URL, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -56,6 +57,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   }
   return <section className="space-y-3">
     <h1 className="text-2xl font-extrabold">{title||(en?'Rafeeq cards':'بطاقات رفيق')}</h1>
+    <DailyCardHome config={config} lang={lang} openCard={setSelected}/>
     {!!templates.length&&<label className="grid gap-1 text-sm">{en?'Choose a card':'اختار بطاقة'}<select className="w-full rounded-xl border border-line bg-white px-3 py-2 dark:border-night-line dark:bg-night-2" value={current?.id||''} onChange={event=>setSelected(event.target.value)}>
       {!current&&<option value="">{en?'Select a published card':'اختار بطاقة منشورة'}</option>}
       {templates.map(row=><option key={row.id} value={row.id}>{row.title}</option>)}</select></label>}

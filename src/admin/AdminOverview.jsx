@@ -23,6 +23,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const [queueCounts, setQueueCounts] = useState({})
   const [refresh, setRefresh] = useState(0)
   const [downloads, setDownloads] = useState({ state: 'loading', value: null })
+  const [androidRelease,setAndroidRelease]=useState(null)
+  useEffect(()=>{
+    const controller=new AbortController()
+    fetch('/api/account?action=android_release',{signal:controller.signal})
+      .then(response=>response.ok?response.json():null)
+      .then(setAndroidRelease).catch(()=>{})
+    return()=>controller.abort()
+  },[refresh])
   const [eventStatus, setEventStatus] = useState('loading')
   const days = Number(range)
   const users = d.users || []
@@ -108,6 +116,15 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         Web · v{import.meta.env.VITE_RAFEEQ_WEB_BUILD.version} · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
       </p>}
+      <div className="mb-3 rounded-xl border border-line p-3 text-sm">
+        <b>آخر Android منشور ومتحقق</b>
+        {androidRelease?<div className="mt-1 flex flex-wrap gap-2">
+          <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>
+          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{new Date(androidRelease.publishedAt).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'})}</time>}
+          <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
+          {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
+        </div>:<p className="mt-1 text-slate-500">بيانات النشر المتحقق مش متاحة حاليًا.</p>}
+      </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />

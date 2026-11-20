@@ -84,9 +84,9 @@ test('widgets select dated tables and medication storage matches the Family page
 
 test('production Android publication never silently substitutes a debug APK', () => {
   const workflow=read('.github/workflows/android-apk.yml')
-  assert.doesNotMatch(workflow, /\n  push:/)
-  assert.match(workflow, /- name: Create Android project\n\s+if: github\.event_name == 'workflow_dispatch'/)
-  assert.match(workflow, /\n  publish:\n\s+needs: apk\n\s+if: github\.event_name == 'workflow_dispatch' && github\.ref == 'refs\/heads\/main' && inputs\.publish/)
+  assert.match(workflow, /\n  push:\n\s+branches: \[main\]/)
+  assert.match(workflow, /- name: Test signed Android upgrade on emulator/)
+  assert.match(workflow, /\n  publish:\n\s+needs: apk\n\s+if: github\.ref == 'refs\/heads\/main' && \(github\.event_name == 'push' \|\| inputs\.publish\)/)
   assert.doesNotMatch(workflow, /app-debug\.apk|app-release-unsigned\.apk/)
 })
 

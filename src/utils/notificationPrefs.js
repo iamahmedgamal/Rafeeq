@@ -1,3 +1,4 @@
+import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
 import { localDateKey, prayerInstant, upcomingPrayerDays } from './prayerCalendar.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
 const KEY='rfq_notif_prefs'
@@ -306,7 +307,7 @@ export async function scheduleTestNotification(){
       await ln.cancel({notifications:[{id:9999}]}).catch(()=>{})
       const notifObj={
         id:9999,
-        channelId:ch.id,
+        ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:'تجربة تنبيه الصلاة — رفيق',
         body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن موعد أذان الفجر — التنبيهات شغّالة بنجاح!',
         schedule:canExact?{at:new Date(Date.now()+5000),allowWhileIdle:true}:{at:new Date(Date.now()+5000)},
@@ -365,7 +366,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
       const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k,vib):{id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
       notifs.push({
         id:9200+dayIndex*5+prayerIndex,
-        channelId:ch.id,
+        ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:`حان الآن موعد صلاة ${label}`,
         body:'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
         schedule:{at,allowWhileIdle:true},
@@ -376,7 +377,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
     if(prefs.fasting){
       notifs.push({
         id:9106,
-        channelId:withVibSuffix('rafeeq_adhan_silent_v3',prefs.vibration!==false),
+        ...ANDROID_NOTIFICATION_BRAND,channelId:withVibSuffix('rafeeq_adhan_silent_v3',prefs.vibration!==false),
         title:'تذكير الصيام والمأثورات',
         body:'افتح قسم صلاتك لمراجعة أذكار الصباح وصيام الأيام الفاضلة.',
         schedule:{on:{hour:20,minute:30},repeats:true},
@@ -411,7 +412,7 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
     const ch=appToneChannelFor(prefs.appTone||'default',prefs.vibration!==false)
     const fNotif={
       id:Number(idNum)||Math.floor(2000+Math.random()*7000),
-      channelId:ch.id,
+      ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
       title,
       body,
       schedule:{at:new Date(atDate),allowWhileIdle:true},
@@ -471,7 +472,7 @@ export async function scheduleSmartNotifications(customTemplates=null){
       if(Number(tpl.weekday)>=1&&Number(tpl.weekday)<=7)onObj.weekday=Number(tpl.weekday)
       notifs.push({
         id:9300+idx,
-        channelId:ch.id,
+        ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:tpl.title||'رفيق',
         body:tpl.body||'',
         schedule:{on:onObj,repeats:true,allowWhileIdle:true},
