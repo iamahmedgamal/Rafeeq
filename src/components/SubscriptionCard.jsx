@@ -6,7 +6,7 @@ import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
-import { collection, doc, getDoc, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
 import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { INSTAPAY, PAYPAL } from '../config'
@@ -121,9 +121,9 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
 
   useEffect(() => {
     if (!expanded) return
-    let unsubscribe = () => {}
+    let stopRequests = () => {}
     const stopAuth = onAuthStateChanged(auth, user => {
-      unsubscribe()
+      stopRequests()
       setPayments([])
       if (!user || user.isAnonymous) {
         setPaymentsStatus('')
@@ -131,15 +131,35 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       }
       setPaymentsStatus(lang === 'en' ? 'Loading payment requests…' : 'جاري تحميل طلبات الدفع…')
       const requests = query(collection(db, 'paymentRequests'), where('uid', '==', user.uid), orderBy('createdAt', 'desc'), limit(10))
-      unsubscribe = onSnapshot(requests, snapshot => {
+      let active = true
+      let watcherConfirmed = false
+      const show = snapshot => {
+        if (!active) return
         setPayments(snapshot.docs.map(item => ({ ...item.data(), id: item.id })))
-        setPaymentsStatus('')
-      }, () => {
-        setPayments([])
-        setPaymentsStatus(lang === 'en' ? 'Could not load payment requests.' : 'تعذر تحميل طلبات الدفع.')
-      })
+        setPaymentsStatus(snapshot.empty ? (lang === 'en' ? 'No payment requests yet.' : 'مفيش طلبات دفع لسه.') : '')
+      }
+      const showError = error => {
+        if (!active || watcherConfirmed) return
+        setPaymentsStatus(error?.code === 'permission-denied'
+          ? (lang === 'en' ? 'Your account cannot open these requests.' : 'حسابك معندوش صلاحية يفتح الطلبات دي.')
+          : (lang === 'en' ? 'Could not reach payment requests. Reopen to retry.' : 'ما قدرناش نوصل لطلبات الدفع. افتحها تاني للمحاولة.'))
+      }
+      const timeout = setTimeout(showError, 8000)
+      const retry = setTimeout(() => {
+        if (!watcherConfirmed) getDocsFromServer(requests).then(snapshot => {
+          if (!watcherConfirmed) { clearTimeout(timeout);show(snapshot) }
+        }, error => { clearTimeout(timeout);showError(error) })
+      }, 1000)
+      const unsubscribe = onSnapshot(requests, {includeMetadataChanges:true}, snapshot => {
+        if (snapshot.metadata.fromCache) return
+        watcherConfirmed = true
+        clearTimeout(timeout)
+        clearTimeout(retry)
+        show(snapshot)
+      }, showError)
+      stopRequests = () => { active = false;clearTimeout(timeout);clearTimeout(retry);unsubscribe() }
     })
-    return () => { stopAuth(); unsubscribe() }
+    return () => { stopAuth(); stopRequests() }
   }, [expanded, lang])
 
   useEffect(() => {
@@ -301,6 +321,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       {/* Compact Slim Banner */}
       <button
         type="button"
+        aria-expanded={expanded}
         onClick={() => setExpanded(e => !e)}
         className="flex w-full items-center justify-between gap-2 px-4 py-3 text-right transition hover:bg-paper/70 dark:hover:bg-night/40"
       >
