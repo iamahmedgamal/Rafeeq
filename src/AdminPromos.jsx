@@ -1,4 +1,4 @@
-import { isReceiptImage } from './utils/receiptImage'
+import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from './utils/receiptImage'
 import { Button, PageHeader } from './admin/ui'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { isValidHttpsUrl } from './utils/dataValidation'
@@ -49,7 +49,7 @@ export function exportPromoCodesCsv(codes = []) {
   a.click()
 }
 
-export default function AdminPromos({ managePricing }) {
+export default function AdminPromos({ managePricing, canApprove = false }) {
   const [codes, setCodes] = useState([])
   const [redemptions, setRedemptions] = useState([])
   const [payReqs, setPayReqs] = useState([])
@@ -77,6 +77,7 @@ export default function AdminPromos({ managePricing }) {
   })
   const [msg, setMsg] = useState('')
   const [reviewing, setReviewing] = useState('')
+  const [reviewReference, setReviewReference] = useState('')
   const [decision, setDecision] = useState(null)
   const reviewLock = useRef(false)
   const pricingLock = useRef(false)
@@ -141,6 +142,8 @@ export default function AdminPromos({ managePricing }) {
     try {
       await setDoc(doc(db, 'settings', 'pricing'), {
         showPlans: !!pricing.showPlans,
+        instapayEnabled: pricing.instapayEnabled !== false,
+        paypalEnabled: pricing.paypalEnabled !== false,
         ...amounts,
         instapayHandle: String(pricing.instapayHandle || '').trim(),
         paypalUrl: String(pricing.paypalUrl || '').trim(),
@@ -155,7 +158,7 @@ export default function AdminPromos({ managePricing }) {
     } finally { pricingLock.current = false; setPricingSaving(false) }
   }
 
-  const handlePayRequest = async (reqItem, decision) => {
+  const handlePayRequest = async (reqItem, decision, verifiedReference) => {
     if (reviewLock.current) return
     reviewLock.current = true
     setReviewing(reqItem.id)
@@ -165,7 +168,7 @@ export default function AdminPromos({ managePricing }) {
       const res = await fetch(apiUrl('/api/promo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_review_payment', requestId: reqItem.id, decision })
+        body: JSON.stringify({ action: 'admin_review_payment', requestId: reqItem.id, decision, verifiedReference, confirmedTransfer:decision!=='reject' })
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'تعذر حفظ قرار المراجعة')
@@ -177,6 +180,23 @@ export default function AdminPromos({ managePricing }) {
       reviewLock.current = false
       setReviewing('')
     }
+  }
+
+  const openReceipt = async item => {
+    try {
+      let data = item.receiptData
+      if (item.hasReceipt) {
+        const result = await getDocFromServer(doc(db,'paymentReceipts',item.id))
+        data = result.data()?.data || data
+      }
+      if (isReceiptImage(data)) { setRcZoom(1);setReceiptModal(data);return }
+      if (!isReceiptPdf(data)) throw new Error('الإيصال غير متاح.')
+      const bytes = Uint8Array.from(atob(data.split(',')[1]), char=>char.charCodeAt(0))
+      const url = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+      const anchor = document.createElement('a')
+      anchor.href=url;anchor.download='rafeeq-receipt.pdf';anchor.click()
+      setTimeout(()=>URL.revokeObjectURL(url),1000)
+    } catch { setMsg('الإيصال ما اتحمّلش. راجع الصلاحيات والاتصال وحاول تاني.') }
   }
 
   const updatePaymentStatus = async (reqItem, patch) => {
@@ -273,8 +293,13 @@ export default function AdminPromos({ managePricing }) {
     <div className="space-y-4">
       <PageHeader title="الاشتراكات والمدفوعات" subtitle="راجع طلبات الدفع وأكواد Pro وإعدادات الأسعار." />
       <ConfirmModal open={!!decision} danger={decision?.value==='reject'} title="تأكيد قرار الدفع"
-        message={{ activate:'هيتم تفعيل Pro للحساب المرتبط بالطلب.', send_code:'هيتم إنشاء كود تفعيل وإرساله داخل رفيق.', reject:'الطلب هيتسجل كمرفوض.' }[decision?.value]}
-        onCancel={()=>setDecision(null)} onConfirm={()=>{const {item,value}=decision;setDecision(null);handlePayRequest(item,value)}}/>
+        confirmText={decision?.value==='reject'?'تأكيد الرفض':'أكدت وصول التحويل'}
+        confirmDisabled={!!decision&&decision.value!=='reject'&&!cleanPaymentReference(reviewReference)}
+        message={decision?.value==='reject'?'الطلب هيتسجل كمرفوض.':<span className="block space-y-2">
+          <span className="block">راجع التحويل الفعلي في حساب الاستلام وطابق المبلغ والعملة. اكتب رقم العملية من حساب الاستلام.</span>
+          <label className="block">مرجع العملية اللي اتأكدت منها<input value={reviewReference} onChange={event=>setReviewReference(event.target.value)} className={inp} dir="ltr" maxLength={80}/></label>
+        </span>}
+        onCancel={()=>setDecision(null)} onConfirm={()=>{const {item,value}=decision;setDecision(null);handlePayRequest(item,value,reviewReference)}}/>
       {msg && <p role="status" className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
 
       <div className={card + ' space-y-3'}>
@@ -296,7 +321,7 @@ export default function AdminPromos({ managePricing }) {
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
               </div>
               <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
-                {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة'}
+                {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : rq.status==='needs_info'?'مطلوب استكمال':rq.status==='processing'?'قيد المراجعة':'جديد'}
               </span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
@@ -308,17 +333,15 @@ export default function AdminPromos({ managePricing }) {
                 {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
               </p>
             )}
-            {isReceiptImage(rq.receiptData) && (
-              <button type="button" onClick={() => { setRcZoom(1); setReceiptModal(rq.receiptData) }} className="inline-block text-right">
-                <img src={rq.receiptData} alt="إيصال التحويل" className="h-24 rounded-xl border border-line object-cover hover:opacity-90" />
-                <span className="mt-1 block text-[10px] font-bold text-brand">اضغط للتكبير 🔍</span>
-              </button>
-            )}
+            {(rq.hasReceipt||isReceiptImage(rq.receiptData))&&<Button onClick={()=>openReceipt(rq)}>فتح الإيصال أو تنزيل PDF</Button>}
             <div className="flex flex-wrap gap-1.5">
               {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
-              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => setDecision({ item: rq, value: 'activate' })} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
-              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => setDecision({ item: rq, value: 'send_code' })} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              {rq.status==='pending'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>بدء المراجعة</Button>}
+              {rq.status!=='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'needs_info'})}>اطلب استكمال</Button>}
+              {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}
               </>}
                     {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
                     <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
@@ -343,6 +366,9 @@ export default function AdminPromos({ managePricing }) {
             <input type="checkbox" checked={!!pricing.showPlans} onChange={e => setPricing(p => ({ ...p, showPlans: e.target.checked }))} />
             إظهار الأسعار وطرق الدفع للمستخدمين
           </label>
+        </div>
+        <div className="flex flex-wrap gap-3 text-xs">
+          {[['instapayEnabled','InstaPay'],['paypalEnabled','PayPal']].map(([key,label])=><label key={key} className="flex items-center gap-2"><input type="checkbox" checked={pricing[key]!==false} onChange={event=>setPricing(value=>({...value,[key]:event.target.checked}))}/> إظهار {label}</label>)}
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
           <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>

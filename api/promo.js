@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { isReceiptImage } from '../src/utils/receiptImage.js'
+import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
 import { reviewPayment } from '../server/_paymentReview.js'
@@ -200,7 +200,7 @@ export default async function handler(req, res) {
     if (action === 'submit_payment_proof') {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
-      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
+      if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
       const { days, method, amount, payerAccount = '', txRef = '', receiptData = '', submissionId = '' } = req.body || {}
       const pricesRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
       if (!pricesRes.ok) {
@@ -213,6 +213,7 @@ export default async function handler(req, res) {
       if (!plan || (!isPaypal && method !== 'InstaPay (EGP)')) {
         return res.status(400).json({ error: 'اختر باقة وطريقة دفع صالحتين' })
       }
+      if (pricing[isPaypal ? 'paypalEnabled' : 'instapayEnabled'] === false) return res.status(409).json({ error:'طريقة الدفع غير متاحة حاليًا.' })
       const currency = isPaypal ? 'USD' : 'EGP'
       const price = isPaypal ? plan.usd : plan.egp
       if (Number(amount) !== price) {
@@ -220,16 +221,19 @@ export default async function handler(req, res) {
       }
       const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
-      const cleanReceipt = isReceiptImage(receiptData) ? receiptData : ''
+      const reference = cleanPaymentReference(txRef)
+      if (!reference) return res.status(400).json({ error:'اكتب رقم عملية صحيح من الإيصال.' })
+      const cleanReceipt = isReceiptImage(receiptData) || isReceiptPdf(receiptData) ? receiptData : ''
+      if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.' })
       if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
       const nowIso = new Date().toISOString()
       let prof = {}
       const pr = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
       if (pr.ok) prof = fromFsDoc(await pr.json())
-      const result = await savePaymentSubmission({ base, headers: fsHeaders, proof: {
+      const result = await savePaymentSubmission({ base, headers: fsHeaders, projectId:sa.project_id, proof: {
         submissionId, uid: user.uid, email: user.email, displayName: String(prof.displayName || user.name || ''),
         username: String(prof.username || ''), plan: plan.label, planLabel: plan.label, days: plan.days,
-        method, amount: price, currency, payerAccount: cleanPayer, txRef: String(txRef || '').trim().slice(0, 80),
+        method, amount: price, currency, payerAccount: cleanPayer, txRef: reference,
         receiptData: cleanReceipt, createdAt: nowIso
       } })
       if (result.error) return res.status(result.status).json({ error: result.error })
@@ -239,8 +243,8 @@ export default async function handler(req, res) {
     if (action === 'admin_review_payment') {
       const staff = await requireStaff(req, ['payments', 'settings'])
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
-      const { requestId, decision } = req.body || {}
-      const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision })
+      const { requestId, decision, confirmedTransfer, verifiedReference } = req.body || {}
+      const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision, confirmedTransfer, verifiedReference })
       if (reviewed.error) return res.status(reviewed.status).json({ error: reviewed.error })
       if (reviewed.result.expiresAt) {
         await syncUserFamiliesPro(base, fsHeaders, reviewed.uid, reviewed.result.expiresAt)
@@ -338,7 +342,7 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'اختار تعديل صالح للطلب' })
       }
       if (!reason || String(reason).trim().length < 3) return res.status(400).json({ error: 'يجب كتابة سبب التعديل' })
-      const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
+      const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'needs_info', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
       if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus)) return res.status(400).json({ error: 'حالة دفع غير صالحة' })
       const curRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, { headers: fsHeaders })
       if (!curRes.ok) return res.status(404).json({ error: 'الطلب غير موجود' })

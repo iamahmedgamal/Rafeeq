@@ -1,5 +1,7 @@
+import { LIVE_SECTION_IDS } from './liveControl.js'
+
 const WEB_HOSTS = new Set(['eg.rafeeq.app', 'rafeeq.app', 'www.rafeeq.app', 'rafeeq-eg.vercel.app'])
-const TABS = new Set(['home', 'services', 'schools', 'transit', 'family', 'worship', 'bills', 'vault', 'community', 'abroad', 'emergency', 'inbox', 'support', 'suggest', 'profile'])
+const TABS = new Set(['home', 'support', ...LIVE_SECTION_IDS])
 const WORSHIP = new Set(['prayers', 'quran', 'adhkar', 'tasbih', 'radio'])
 
 export function parseAppDeepLink(value) {

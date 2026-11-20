@@ -2,3 +2,20 @@ export function isReceiptImage(value) {
   return typeof value === 'string' && value.length <= 220000 &&
     /^data:image\/(?:jpeg|png|webp|gif|avif|bmp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)
 }
+
+export const MAX_RECEIPT_PDF_BYTES = 480000
+
+export function isReceiptPdf(value) {
+  if (typeof value !== 'string' || value.length > 640028 ||
+      !/^data:application\/pdf;base64,JVBERi0[A-Za-z0-9+/]*={0,2}$/.test(value)) return false
+  try {
+    const data = atob(value.split(',')[1])
+    return data.length <= MAX_RECEIPT_PDF_BYTES && /^%PDF-\d\.\d/.test(data) && /%%EOF\s*$/.test(data.slice(-1024))
+  } catch { return false }
+}
+
+export function cleanPaymentReference(value) {
+  const digits = '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'
+  const text = typeof value === 'string' ? value.normalize('NFKC').trim().toUpperCase().replace(/[٠-٩۰-۹]/g, char => digits.indexOf(char) % 10).replace(/[\s-]/g, '') : ''
+  return /^[A-Z0-9]{5,64}$/.test(text) ? text : ''
+}

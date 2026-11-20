@@ -2,16 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase'
 import { entitlementPolicy, ENTITLEMENT_BOUNDS } from '../utils/entitlements'
-import { liveConfiguration, LIVE_CARD_IDS } from '../utils/liveControl'
+import { liveConfiguration, LIVE_CARD_IDS, LIVE_SECTION_IDS, LIVE_STATES } from '../utils/liveControl'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 
-const labels={services:'الخدمات',transit:'المواصلات',family:'الأسرة',worship:'العبادات',community:'المجتمع',vault:'الخزنة',schools:'المدارس',bills:'الفواتير',abroad:'السفر',emergency:'الطوارئ',goals:'الأهداف'}
+const labels={services:'الخدمات',transit:'المواصلات',family:'الأسرة',worship:'العبادات',community:'المجتمع',vault:'الخزنة',schools:'المدارس',bills:'الفواتير',abroad:'السفر',emergency:'الطوارئ',goals:'الأهداف',products:'دليل المنتجات والبدائل',inbox:'الإشعارات',profile:'الحساب',suggest:'الدعم الفني',ask:'اسأل رفيق'}
+const stateLabels={active:'نشط',maintenance:'صيانة',hidden:'مخفي من الأقسام'}
 const fields={freeChildren:'الأطفال في Free',proMembers:'أفراد الأسرة في Pro',freeDocuments:'مستندات Free',proDocuments:'مستندات Pro',documentMiB:'حجم المستند بالميجابايت',vaultMiB:'إجمالي مساحة الخزنة بالميجابايت',freeMedication:'الأدوية النشطة في Free',proMedication:'الأدوية النشطة في Pro',medicationGraceDays:'الفترة الانتقالية للأدوية بالأيام'}
 const draftOf=(kind,raw)=>{
   if(kind==='entitlements')return entitlementPolicy(raw)
   const value=liveConfiguration(raw)||{schemaVersion:1,cards:[],banner:{}}
-  return {...value,cards:[...value.cards,...LIVE_CARD_IDS.filter(id=>!value.cards.some(row=>row.id===id)).map(id=>({id}))]}
+  return {...value,cards:[...value.cards,...LIVE_SECTION_IDS.filter(id=>!value.cards.some(row=>row.id===id)).map(id=>({id}))]}
 }
 
 export default function AdminLiveSettings({ kind }) {
@@ -69,18 +70,18 @@ export default function AdminLiveSettings({ kind }) {
           <label className="grid gap-1 text-sm">يفتح قسم<select className={inputCls} value={draft.banner.target||''} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,target:e.target.value}}))}><option value="">بدون إجراء</option>{LIVE_CARD_IDS.map(id=><option key={id} value={id}>{labels[id]}</option>)}</select></label>
         </div>
         {draft.cards.map((row,index)=><details key={row.id} className="rounded-xl border border-line p-3 dark:border-night-line">
-          <summary className="cursor-pointer font-bold">{index+1}. {labels[row.id]} {row.hidden?'· مخفية':''}</summary>
+          <summary className="cursor-pointer font-bold">{index+1}. {labels[row.id]} {row.state ? '· '+stateLabels[row.state] : row.hidden?'· البطاقة مخفية':''}</summary>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Button disabled={!index} onClick={()=>move(index,-1)}>حرّك لفوق</Button>
             <Button disabled={index===draft.cards.length-1} onClick={()=>move(index,1)}>حرّك لتحت</Button>
-            {!['emergency','services','worship'].includes(row.id)&&<label><input type="checkbox" checked={!!row.hidden} onChange={e=>edit(index,{hidden:e.target.checked})}/> إخفاء البطاقة</label>}
+            <label className="grid gap-1 text-sm">حالة القسم<select className={inputCls} value={row.state||''} onChange={e=>edit(index,{state:e.target.value})}><option value="">السلوك الحالي</option>{LIVE_STATES.map(state=><option key={state} value={state}>{stateLabels[state]}</option>)}</select></label>
           </div>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">{[['title','عنوان عربي',65],['titleEn','عنوان إنجليزي',65],['description','وصف عربي',140],['descriptionEn','وصف إنجليزي',140]].map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}</div>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">{(row.state==='maintenance'?[['maintenance','رسالة الصيانة بالعربي',180],['maintenanceEn','رسالة الصيانة بالإنجليزي',180]]:[]).map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}{[['title','عنوان عربي',65],['titleEn','عنوان إنجليزي',65],['description','وصف عربي',140],['descriptionEn','وصف إنجليزي',140]].map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}</div>
         </details>)}
       </div>}
       <div className="mt-4 flex gap-2"><Button onClick={()=>setPreview(!preview)}>معاينة</Button><Button variant="primary" disabled={busy||version===null||!preview} onClick={()=>publish()}>نشر المسودة</Button></div>
       {preview&&<div className="mt-3 rounded-xl bg-paper p-3 text-sm dark:bg-night" aria-label="معاينة المسودة">
-        {kind==='entitlements'?<ul>{Object.keys(fields).map(key=><li key={key}>{fields[key]} · {draft[key]}</li>)}</ul>:<><p>{draft.banner.text||draft.banner.textEn}</p><ol className="mt-2 grid gap-2 sm:grid-cols-2">{draft.cards.filter(row=>!row.hidden).map(row=><li key={row.id} className="rounded-lg border border-line p-2"><b>{row.title||labels[row.id]}</b><p>{row.description}</p></li>)}</ol></>}
+        {kind==='entitlements'?<ul>{Object.keys(fields).map(key=><li key={key}>{fields[key]} · {draft[key]}</li>)}</ul>:<><p>{draft.banner.text||draft.banner.textEn}</p><ol className="mt-2 grid gap-2 sm:grid-cols-2">{draft.cards.filter(row=>row.state ? row.state!=='hidden' : !row.hidden).map(row=><li key={row.id} className="rounded-lg border border-line p-2"><b>{row.title||labels[row.id]}</b><p>{row.state==='maintenance' ? row.maintenance||'القسم تحت الصيانة' : row.description}</p></li>)}</ol></>}
       </div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>

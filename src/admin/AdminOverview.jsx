@@ -5,6 +5,7 @@ import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sp
 import { BarList, Button, Card, ColumnChart, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, providerOf } from './analytics'
 import { adminApi } from './api'
+import { readAdminSource, sourceMessage } from './sourceStatus'
 import { REVIEW_STATES } from './paymentMetrics'
 
 const QUEUES = [
@@ -21,7 +22,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const [authErr, setAuthErr] = useState('')
   const [queueCounts, setQueueCounts] = useState({})
   const [refresh, setRefresh] = useState(0)
-  const [ghDownloads, setGhDownloads] = useState(null)
+  const [downloads, setDownloads] = useState({ state: 'loading', value: null })
+  const [eventStatus, setEventStatus] = useState('loading')
   const days = Number(range)
   const users = d.users || []
 
@@ -32,22 +34,30 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     setEvents(undefined)
     setAuthErr('')
     setAuthStats(null)
-    setGhDownloads(null)
-    getDocsFromServer(query(collection(db, 'events'), where('ts', '>=', since), orderBy('ts', 'desc'), limit(5000)))
-      .then(s => { if(active)setEvents(s.docs.map(x => x.data())) })
-      .catch(() => { if(active)setEvents(null) })
-    if(canReadAuthStats)adminApi('/api/account', { action: 'auth_stats' }).then(r => {
-      if(!active)return
-      if(r.ok)setAuthStats(r)
-      else setAuthErr('تعذر تحميل إحصائيات تسجيل الدخول.')
+    setDownloads({ state: 'loading', value: null })
+    setEventStatus('loading')
+    readAdminSource(async () => {
+      const snapshot = await getDocsFromServer(query(collection(db, 'events'), where('ts', '>=', since), orderBy('ts', 'desc'), limit(5000)))
+      return snapshot.docs.map(x => x.data())
+    }).then(result => {
+      if (active) { setEvents(result.value); setEventStatus(result.state) }
     })
-    fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest', {signal:ctrl.signal}).then(r => {
-      if (!r.ok) throw new Error()
-      return r.json()
-    }).then(release => {
-      const downloads=release.assets?.find(asset=>asset.name==='rafeeq.apk')?.download_count
-      if(active&&Number.isFinite(downloads))setGhDownloads(downloads)
-    }).catch(() => {})
+    if (canReadAuthStats) readAdminSource(async () => {
+      const result = await adminApi('/api/account', { action: 'auth_stats' }, 10000)
+      if (!result.ok) throw result
+      if (!result.byProvider || typeof result.byProvider !== 'object') throw { code: 'invalid-response' }
+      return result
+    }).then(result => {
+      if (active) { setAuthStats(result.value); setAuthErr(sourceMessage(result.state)) }
+    })
+    readAdminSource(async () => {
+      const response = await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest', { signal: ctrl.signal })
+      if (!response.ok) throw { status: response.status }
+      const release = await response.json()
+      if (!Array.isArray(release.assets)) throw { code: 'invalid-response' }
+      const count = release.assets.find(asset => asset.name === 'rafeeq.apk')?.download_count
+      return Number.isFinite(count) ? count : null
+    }).then(result => { if (active) setDownloads(result) }).finally(() => ctrl.abort())
     return () => { active=false;ctrl.abort() }
   }, [refresh, canReadAuthStats])
 
@@ -67,7 +77,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const guestsCount = providerCount('anonymous')
   const pushPct = Number.isFinite(d.tokensCount) && total > 0 && d.tokensCount <= total ? pct(d.tokensCount, total) : null
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
-  const openTickets = queueCounts.tickets
+  const openTickets = queueCounts.tickets?.value
+  const sources = d.sources || {}
+  const status = key => sourceMessage(sources[key] || 'loading')
+  const providerFoot = authStats ? (authStats.truncated ? 'من نتائج Firebase Auth المحدودة' : 'من Firebase Auth') : d.usersLoaded ? 'من سجلات التطبيق المحمّلة' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const queueKey = allowedTabs.join(',')
 
@@ -78,8 +91,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     for (const item of QUEUES.filter(entry => allowed.includes(entry.tab))) {
       const records = query(collection(db, item.collection),
         item.statuses ? where('status', 'in', item.statuses) : where('status', '==', item.status))
-      getCountFromServer(records).then(snapshot => snapshot.data().count).catch(() => null).then(count => {
-        if (active) setQueueCounts(counts => ({ ...counts, [item.tab]: count }))
+      readAdminSource(async () => (await getCountFromServer(records)).data().count).then(result => {
+        if (active) setQueueCounts(counts => ({ ...counts, [item.tab]: result }))
       })
     }
     return () => { active = false }
@@ -94,19 +107,19 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={authStats?(authStats.truncated?'من نتائج Firebase Auth المحدودة':'من Firebase Auth'):'من سجلات التطبيق المحمّلة'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={authStats?'حسابات مجهولة في Firebase Auth':'حسابات مجهولة من سجلات التطبيق المحمّلة'} />
-        <Stat label="نشطين آخر ٣٠ يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`متصلين آخر ٣ دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':'سجلات التطبيق مش متاحة'}`} />
-        <Stat label="تنزيلات أحدث APK" value={fmtNum(ghDownloads)} icon={Wifi} foot="من GitHub Releases" onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={d.paymentsLoaded ? `مدفوعات مؤكدة في آخر ٢٠٠ طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : 'من ملفات المجتمع المحمّلة'} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
-        <Stat label="سجلات مرتبطة بالإشعارات" value={pushPct===null?'—':`${pushPct}%`} icon={BellRing} foot={`${fmtNum(d.tokensCount)} جهاز`} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
-        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
-        <Stat label="المساعد الذكي (آخر ١٠٠ سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?undefined:`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs)}ms`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
+        <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
+        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={providerFoot} />
+        <Stat label="نشطين آخر ٣٠ يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`متصلين آخر ٣ دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':status('users')}`} />
+        <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من GitHub Releases'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={d.paymentsLoaded ? `مدفوعات مؤكدة في آخر ٢٠٠ طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('profiles') || 'من ملفات المجتمع المحمّلة'} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="سجلات مرتبطة بالإشعارات" value={pushPct===null?'—':`${pushPct}%`} icon={BellRing} foot={status('tokens') || `${fmtNum(d.tokensCount)} جهاز`} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
+        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?'loading':'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
+        <Stat label="المساعد الذكي (آخر ١٠٠ سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs)}ms`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="حسابات جديدة يومياً" subtitle={`آخر ${days} يوم من سجلات التطبيق المحمّلة`}>
-          {d.usersLoaded?<ColumnChart data={signups} label="حسابات جديدة يومياً" valueLabel="حساب جديد" />:<Empty title="سجلات التطبيق مش متاحة" />}
+          {d.usersLoaded?<ColumnChart data={signups} label="حسابات جديدة يومياً" valueLabel="حساب جديد" />:<Empty title={status('users')} />}
         </Card>
         {queue.length > 0 && <Card title="مستني المراجعة" pad={false}>
           <ul className="divide-y divide-line dark:divide-night-line">
@@ -115,7 +128,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               return <li key={item.tab}>
                 <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
                   <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
-                  <span className="shrink-0 text-sm font-bold text-brand dark:text-mint">{count === undefined ? 'جاري التحميل' : count === null ? 'العدد مش متاح' : fmtNum(count)}</span>
+                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? sourceMessage(count?.state || 'loading') : fmtNum(count.value)}</span>
                 </button>
               </li>
             })}
@@ -125,7 +138,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث الاستخدام المسجلة (فتح أقسام، زيارات، تثبيت) · آخر ${days} يوم من أحدث ٥٠٠٠ حدث`}>
-          {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title="تعذر تحميل نشاط التطبيق" />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
+          {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
         </Card>
         <Card title="طريقة التسجيل" subtitle={authStats ? 'من Firebase Authentication مباشرة' : 'من سجل المستخدمين داخل التطبيق'}>
           <BarList items={providers} />
@@ -147,6 +160,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           ].filter(item=>item.value!=null)} />
         </Card>
       </div>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
+        <summary className="cursor-pointer font-bold">حالة مصادر الداشبورد</summary>
+        <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+          {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', guides:'دليل الأسرة', ai:'سجل المساعد' }).map(([key,label]) =>
+            <div key={key}><dt className="font-semibold">{label}</dt><dd>{status(key) || 'اتحمّل من السيرفر'}</dd></div>
+          )}
+        </dl>
+      </details>
       <p className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {fmtNum(d.usersLoaded?users.length:null)} · الإجمالي من Firestore: {fmtNum(total)}.</p>
     </div>
   )

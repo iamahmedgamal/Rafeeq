@@ -1,4 +1,6 @@
 import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
+import { cleanPaymentReference, isReceiptImage, isReceiptPdf, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
+import { isValidHttpsUrl } from '../utils/dataValidation'
 import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
@@ -26,8 +28,8 @@ function compressReceiptImage(file) {
     reader.onload = () => {
       const img = new Image()
       img.onload = () => {
-        const maxW = 540
-        const scale = Math.min(1, maxW / Math.max(1, img.width))
+        const maxEdge = 950
+        const scale = Math.min(1, maxEdge / Math.max(1, img.width, img.height))
         const canvas = document.createElement('canvas')
         canvas.width = Math.round(img.width * scale)
         canvas.height = Math.round(img.height * scale)
@@ -122,13 +124,19 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     rejected: ['مرفوض', 'Rejected'],
     refunded: ['مسترد', 'Refunded'],
     processing: ['قيد المراجعة', 'Under review'],
+    needs_info: ['مطلوب استكمال', 'More details needed'],
     approved: ['تم اعتماد الدفع', 'Payment approved'],
     cancelled: ['ملغى', 'Cancelled'],
     completed: ['مكتمل', 'Completed'],
     failed: ['تعذر الدفع', 'Failed'],
     trial: ['تجريبي', 'Trial'],
-    pending: ['بانتظار المراجعة', 'Awaiting review']
+    pending: ['جديد', 'New']
   }
+
+  useEffect(() => {
+    if (selMethod==='instapay' && pricing.instapayEnabled===false && pricing.paypalEnabled!==false) setSelMethod('paypal')
+    if (selMethod==='paypal' && pricing.paypalEnabled===false && pricing.instapayEnabled!==false) setSelMethod('instapay')
+  },[selMethod,pricing.instapayEnabled,pricing.paypalEnabled])
 
   const resolveInstaUrl = () => {
     const raw = String(pricing.instapayHandle || '').trim()
@@ -143,14 +151,29 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
 
   const openPaymentLink = () => {
     const url = selMethod === 'paypal' ? resolvePaypalUrl() : resolveInstaUrl()
-    if (url) window.open(url, '_blank', 'noopener,noreferrer')
+    if (isValidHttpsUrl(url)) window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   const onPickReceipt = async e => {
     const f = e.target.files?.[0]
+    e.target.value = ''
     if (!f) return
-    const compressed = await compressReceiptImage(f)
-    if (compressed) setReceiptData(compressed)
+    setReceiptData('')
+    try {
+      let data
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+        if (f.size > MAX_RECEIPT_PDF_BYTES) throw new Error('حجم ملف PDF أكبر من ٤٨٠ كيلوبايت.')
+        const bytes = new Uint8Array(await f.arrayBuffer())
+        let binary = ''
+        for (const chunk of bytes) binary += String.fromCharCode(chunk)
+        data = 'data:application/pdf;base64,'+btoa(binary)
+      } else {
+        if (f.size > 10000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(f.type)) throw new Error('اختار صورة إيصال صالحة أقل من ١٠ ميجابايت.')
+        data = await compressReceiptImage(f)
+      }
+      if (!isReceiptImage(data) && !isReceiptPdf(data)) throw new Error('الإيصال ما اتقراش أو حجمه أكبر من الحد.')
+      setReceiptData(data);setMsg({type:'',text:''})
+    } catch (error) { setMsg({type:'err',text:error.message}) }
   }
 
   const submitDirectProof = async () => {
@@ -163,6 +186,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setMsg({ type: 'err', text: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه.' })
       return
     }
+    if (!cleanPaymentReference(txRef) || !receiptData) { setMsg({type:'err',text:'اكتب رقم العملية وارفق صورة الإيصال أو PDF.'});return }
     if (proofLock.current) return
     proofLock.current = true
     setProofBusy(true)
@@ -287,6 +311,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                   <bdi className="break-all">{payment.requestId || payment.id}</bdi>
                   <strong>{(paymentLabels[payment.status] || paymentLabels.pending)[lang === 'en' ? 1 : 0]}</strong>
                 </div>
+                {payment.status==='needs_info'&&payment.lastReason&&<p className="mt-1 break-words">{payment.lastReason}</p>}
                 {payment.status === 'code_sent' && payment.sentCode && <bdi className="mt-1 block font-mono">{payment.sentCode}</bdi>}
               </li>)}
             </ul>
@@ -297,17 +322,17 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             <div className="rounded-xl bg-paper p-3 dark:bg-night"><b>Pro</b><p>{policy.proMembers} {lang==='en'?'family members':'فرد في الأسرة'} · {policy.proDocuments} {lang==='en'?'documents':'مستند'}</p><p>{policy.proMedication} {lang==='en'?'active medication reminders':'تذكير دواء نشط'}</p></div>
           </div>
           <p className="text-xs">{lang==='en'?`Data stays saved after expiry. Extra medication schedules have a ${policy.medicationGraceDays}-day transition.`:`بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. التذكيرات الإضافية ليها فترة انتقالية ${policy.medicationGraceDays} أيام.`}</p>
-          {!isPro && pricing.showPlans && (
+          {pricing.showPlans && (pricing.instapayEnabled!==false||pricing.paypalEnabled!==false) && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <button type="button" onClick={() => setSelMethod('instapay')} aria-pressed={selMethod === 'instapay'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
+                {pricing.instapayEnabled!==false&&<button type="button" onClick={() => setSelMethod('instapay')} aria-pressed={selMethod === 'instapay'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <InstaPayLogo className="h-5 w-5 shrink-0" />
                   <div><p className="font-bold">InstaPay</p><p className="text-[10px] text-slate-400">بالجنيه المصري</p></div>
-                </button>
-                <button type="button" onClick={() => setSelMethod('paypal')} aria-pressed={selMethod === 'paypal'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'paypal' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
+                </button>}
+                {pricing.paypalEnabled!==false&&<button type="button" onClick={() => setSelMethod('paypal')} aria-pressed={selMethod === 'paypal'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'paypal' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <PayPalLogo className="h-5 w-5 shrink-0" />
                   <div><p className="font-bold">PayPal</p><p className="text-[10px] text-slate-400">بالدولار (USD)</p></div>
-                </button>
+                </button>}
               </div>
 
               <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
@@ -337,13 +362,13 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                 <input
                   value={txRef}
                   onChange={e => setTxRef(e.target.value)}
-                  placeholder="رقم مرجع التحويل أو وقته (اختياري)"
+                  aria-label="رقم عملية التحويل" placeholder="رقم عملية التحويل" maxLength={80}
                   className="w-full rounded-xl border border-slate-200 bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"
                 />
                 <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-brand/50 bg-paper px-3 py-2 text-[11px] font-bold text-brand dark:bg-night">
                   <Upload size={14} />
-                  <span>{receiptData ? 'تم إرفاق صورة الإيصال ✓ (اضغط للتغيير)' : 'إرفاق صورة الإيصال (Screenshot — اختياري)'}</span>
-                  <input type="file" accept="image/*" onChange={onPickReceipt} className="hidden" />
+                  <span>{receiptData ? 'الإيصال مرفق · اضغط للتغيير' : 'ارفق صورة أو PDF للإيصال'}</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp,application/pdf" onChange={onPickReceipt} className="hidden" />
                 </label>
                 <button type="button" onClick={submitDirectProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-nile py-2.5 text-xs font-bold text-brass disabled:opacity-50">
                   <Send size={14} />{proofBusy ? 'جاري إرسال الإثبات...' : 'تأكيد إرسال إثبات الدفع'}

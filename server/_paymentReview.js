@@ -1,9 +1,10 @@
-import { randomBytes, randomUUID } from 'node:crypto'
+import { cleanPaymentReference } from '../src/utils/receiptImage.js'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 
 const reviewable = new Set(['pending', 'processing', 'approved'])
 
-export async function reviewPayment({ base, projectId, headers, staff, requestId, decision }) {
+export async function reviewPayment({ base, projectId, headers, staff, requestId, decision, confirmedTransfer, verifiedReference }) {
   if (!isSafeId(requestId) || !['activate', 'send_code', 'reject'].includes(decision)) {
     return { status: 400, error: 'بيانات مراجعة الدفع غير صالحة' }
   }
@@ -23,11 +24,25 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
     return { status: 400, error: 'تعذر تفعيل طلب تجريبي أو طلب ببيانات باقة غير صالحة' }
   }
 
+  const reference = cleanPaymentReference(verifiedReference)
+  const submittedReference = cleanPaymentReference(payment.txRef)
+  if (delivered && staff.role !== 'owner') return { status:403, error:'اعتماد التحويل وتفعيل الاشتراك محتاج المالك.' }
+  if (delivered && (confirmedTransfer !== true || !reference || submittedReference && reference !== submittedReference ||
+    !['InstaPay (EGP)', 'PayPal (USD)'].includes(payment.method) ||
+    payment.currency !== (payment.method === 'InstaPay (EGP)' ? 'EGP' : 'USD') || !(Number(payment.amount) > 0))) {
+    return { status:400, error:'راجع التحويل الفعلي والمبلغ والعملة، واكتب مرجع العملية المطابق قبل الاعتماد.' }
+  }
+
   const now = Date.now()
   const nowIso = new Date(now).toISOString()
   const path = (collection, id) => `projects/${projectId}/databases/(default)/documents/${collection}/${id}`
   const patch = { status, delivered, handledBy: staff.email, handledAt: nowIso }
   const writes = []
+  if (delivered) {
+    const key = createHash('sha256').update(JSON.stringify([payment.method, reference])).digest('hex')
+    writes.push(partialUpdateWrite(path('confirmedPaymentReferences', key), { requestId, matchedAt:nowIso }, { exists:false }))
+    patch.transferVerifiedAt = nowIso
+  }
   let expiresAt
   if (decision === 'activate') {
     const readSub = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers })
@@ -43,6 +58,12 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
       startsAt: (active && sub.startsAt) || nowIso, expiresAt, updatedAt: nowIso
     }, rawSub ? { updateTime: rawSub.updateTime } : { exists: false }))
     writes.push(partialUpdateWrite(path('communityProfiles', uid), { isPro: true, updatedAt: nowIso }))
+    const notice = `تم تأكيد طلب الدفع (${requestId}) وتفعيل رفيق برو لحد ${expiresAt.slice(0, 10)}.`
+    writes.push(partialUpdateWrite(path('messages', `payment_${requestId}`), {
+      toUids:[uid], title:'تم تفعيل رفيق برو', body:notice, kind:'notification', targetTab:'profile',
+      from:'payment', ts:nowIso
+    }, { exists:false }))
+    patch.subscriptionExpiresAt = expiresAt
   }
 
   if (decision === 'send_code') {

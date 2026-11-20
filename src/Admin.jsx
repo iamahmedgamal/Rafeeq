@@ -8,6 +8,7 @@ import { catalogSearchKey } from './utils/catalogBrowse'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
 import { summarizePayments } from './admin/paymentMetrics'
+import { readAdminSource, sourceHasData } from './admin/sourceStatus'
 import { useModal } from './utils/useModal'
 import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
@@ -18,6 +19,7 @@ import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
+const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
 const AdminRewards=lazy(()=>import('./admin/AdminRewards'))
 const AdminCatalogImport=lazy(()=>import('./admin/AdminCatalogImport'))
 const AdminLiveSettings=lazy(()=>import('./admin/AdminLiveSettings'))
@@ -68,7 +70,8 @@ export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
 
 const col=n=>collection(db,n)
-const cnt=async q=>{try{return (await getCountFromServer(q)).data().count}catch{return null}}
+const cnt=async q=>(await getCountFromServer(q)).data().count
+const rows=async (ref, map)=>(await getDocsFromServer(ref)).docs.map(map)
 const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
 const card='rf-admin-card rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
@@ -94,6 +97,7 @@ function AdminSession({s}){
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false})
   const [staticLoading,setStaticLoading]=useState(true)
+  const loadRevision=useRef(0)
   const [settingsReady,setSettingsReady]=useState(false)
   const [servicesState,setServicesState]=useState('loading')
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)
@@ -276,36 +280,55 @@ function AdminSession({s}){
   })
 
   const loadStatic=async()=>{
+    const revision=++loadRevision.current
     setStaticLoading(true)
     setSettingsReady(false)
-    try{
-      const [eventsTotal,installs,usersTotal]=await Promise.all([cnt(col('events')),cnt(query(col('events'),where('p','==','install'))),(can(s,'outbound')||can(s,'tickets'))?cnt(col('users')):null])
-      const st={events:eventsTotal,installs,usersTotal}
-      const ap=await getDocFromServer(doc(db,'settings','app'))
+    const canReadUsers=can(s,'outbound')||can(s,'tickets')
+    const canReadPayments=can(s,'payments')||can(s,'settings')
+    const canReadAi=can(s,'ai')||can(s,'settings')
+    const canReadGuides=can(s,'catalog')
+    const sources={
+      settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
+      eventsTotal:()=>cnt(col('events')),
+      installs:()=>cnt(query(col('events'),where('p','==','install'))),
+      usersTotal:canReadUsers?()=>cnt(col('users')):null,
+      staff:role==='owner'||role==='superadmin'?()=>rows(col('admins'),x=>({...x.data(),email:x.id})):null,
+      users:canReadUsers?()=>rows(query(col('users'),orderBy('lastSeen','desc'),limit(1000)),x=>({...x.data(),uid:x.id})):null,
+      events:()=>rows(query(col('events'),orderBy('ts','desc'),limit(200)),x=>x.data()),
+      redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
+      payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)),x=>({id:x.id,...x.data()})):null,
+      profiles:()=>rows(query(col('communityProfiles'),limit(1000)),x=>({uid:x.id,...x.data()})),
+      guides:canReadGuides?()=>rows(query(col('familyGuides'),limit(100)),x=>({...x.data(),id:x.id})):null,
+      ai:canReadAi?()=>rows(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)),x=>x.data()):null,
+      tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
+    }
+    setD(prev=>({...prev,sources:Object.fromEntries(Object.entries(sources).map(([key,read])=>[key,read?'loading':'forbidden']))}))
+    const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
+    if(revision!==loadRevision.current)return
+    const {settings,eventsTotal,installs,usersTotal,staff,users,events,redemptions,payments,profiles,guides,ai,tokens}=result
+    const apd=settings.value||{}
+    const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
+    if(sourceHasData(settings.state)){
       setSettingsReady(true)
-      const apkUrl=ap.exists()?ap.data().apkUrl||'':'',appNotice=ap.exists()?ap.data().notice||'':''
-      const apd=ap.exists()?ap.data():{}
       setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'نوفمبر 2026');setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||39));setProPriceYearly(String(apd.proPriceYearly||299));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
-      let staff=[]
-      if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
-      let tokensCount=null,usersLoaded=false,paymentsLoaded=false,profilesLoaded=false
-      let users=[],events=[],redemptions=[],payReqs=[],cProfs=[]
-      if(can(s,'outbound')||can(s,'tickets')){
-        try{users=(await getDocsFromServer(query(col('users'),orderBy('lastSeen','desc'),limit(1000)))).docs.map(x=>({...x.data(),uid:x.id}));usersLoaded=true}
-        catch{try{users=(await getDocsFromServer(query(col('users'),limit(1000)))).docs.map(x=>({...x.data(),uid:x.id}));usersLoaded=true}catch{}}
-      }
-      try{events=(await getDocs(query(col('events'),orderBy('ts','desc'),limit(200)))).docs.map(x=>x.data())}catch{}
-      try{redemptions=(await getDocs(query(col('promoRedemptions'),limit(100)))).docs.map(x=>x.data())}catch{}
-      if(can(s,'payments')||can(s,'settings'))try{payReqs=(await getDocsFromServer(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}));paymentsLoaded=true}catch{}
-      try{cProfs=(await getDocsFromServer(query(col('communityProfiles'),limit(1000)))).docs.map(x=>({uid:x.id,...x.data()}));profilesLoaded=true}catch{}
-      if(can(s,'catalog'))try{setFamGuides((await getDocsFromServer(query(col('familyGuides'),limit(100)))).docs.map(x=>({...x.data(),id:x.id})));setFamilyState('ready')}catch{setFamilyState('error')}
-      if(can(s,'ai')||can(s,'settings'))try{const al=(await getDocsFromServer(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)))).docs.map(x=>x.data());const okC=al.filter(x=>x.ok&&!x.fallbackUsed).length;const fbC=al.filter(x=>x.fallbackUsed).length;const avg=al.length?Math.round(al.reduce((s,x)=>s+(Number(x.latencyMs)||0),0)/al.length):0;setAiStats({total:al.length,ok:okC,fallback:fbC,avgMs:avg})}catch{setAiStats({total:null,ok:null,fallback:null,avgMs:null})}
-      if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
-      setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount,usersLoaded,paymentsLoaded,profilesLoaded}))
-    }catch{setFamilyState('error');setMsg('بيانات لوحة التحكم ما اتحمّلتش. اتأكد من الاتصال وجرّب تحديث الصفحة.')}
-    finally{setStaticLoading(false)}
+    }
+    if(canReadGuides){
+      if(guides.value)setFamGuides(guides.value)
+      setFamilyState(guides.value?'ready':'error')
+    }
+    const logs=ai.value
+    setAiStats(logs?{total:logs.length,ok:logs.filter(x=>x.ok&&!x.fallbackUsed).length,fallback:logs.filter(x=>x.fallbackUsed).length,avgMs:logs.length?Math.round(logs.reduce((sum,x)=>sum+(Number(x.latencyMs)||0),0)/logs.length):0}:{total:null,ok:null,fallback:null,avgMs:null})
+    setD(prev=>({...prev,
+      st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value},
+      staff:staff.value||[],users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
+      payReqs:payments.value||[],cProfs:profiles.value||[],apk:sourceHasData(settings.state)?apkUrl:prev.apk,
+      notice:sourceHasData(settings.state)?appNotice:prev.notice,tokensCount:tokens.value,
+      usersLoaded:sourceHasData(users.state),paymentsLoaded:sourceHasData(payments.state),profilesLoaded:sourceHasData(profiles.state),
+      sources:Object.fromEntries(Object.entries(result).map(([key,entry])=>[key,entry.state]))
+    }))
+    setStaticLoading(false)
   }
 
   useEffect(()=>{
@@ -333,7 +356,7 @@ function AdminSession({s}){
         return next
       })
     },()=>setD(p=>({...p,onlineCount:null}))))
-    return()=>unsubs.forEach(u=>u())
+    return()=>{loadRevision.current++;unsubs.forEach(u=>u())}
   },[role])
 
   useEffect(()=>{
@@ -390,6 +413,7 @@ function AdminSession({s}){
     ['automation','المهام التلقائية','content',can(s,'services')||can(s,'settings')],
     ['data','استيراد ومراجعة الدليل','content',can(s,'catalog')],
     ['transit','المواصلات المجتمعية','content',can(s,'catalog')],
+    ['products','دليل المنتجات والبدائل','content',can(s,'catalog')||can(s,'services')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
     ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
@@ -743,7 +767,7 @@ function AdminSession({s}){
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
-          {tab==='promos'&&<AdminPromos managePricing={can(s,'settings')}/>}
+          {tab==='promos'&&<AdminPromos canApprove={role==='owner'} managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
@@ -1017,6 +1041,7 @@ function AdminSession({s}){
 
           {tab==='rewards'&&role==='owner'&&<AdminRewards/>}
           {tab==='data'&&<AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/> }
+          {tab==='products'&&<AdminProducts/>}
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">

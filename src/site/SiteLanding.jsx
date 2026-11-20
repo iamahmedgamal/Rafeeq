@@ -1,10 +1,10 @@
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { liveConfiguration } from '../utils/liveControl'
+import { liveConfiguration, liveSection } from '../utils/liveControl'
 import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
@@ -113,8 +113,12 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx('محطات المترو والتحويلات وأسعار التذاكر', 'Metro stations, transfers and fares'), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
     { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، وصفحات المصحف المحفوظة للقراءة أوفلاين، والأذكار والمسبحة.', 'Prayer times with audio alerts, saved Mushaf pages for offline reading, adhkar and tasbih.'), points: [tx('احفظ صفحات المصحف للقراءة من غير نت', 'Save Mushaf pages to read offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('اتجاه القبلة ومنظم ختمة', 'Qibla and a khatma planner')] },
     { id: 'family', icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('جدول التطعيمات الرسمي لكل طفل', 'Official vaccine schedule per child'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] },
+    { id: 'products', icon: ShoppingBag, title: tx('دليل المنتجات والبدائل','Products & alternatives'), body: tx('ابحث عن المنتجات بالمصادر والباركود من دليل رفيق.','Look up products and review sources by name or barcode.'), points: [] },
     { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('بيقولك المصدر والرسوم المحدثة', 'Points you to the source and current fees'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
-  ]
+  ].map(row => {
+    const section=liveSection(live,row.id==='ai'?'ask':row.id,lang)
+    return { ...row, title:section.title||row.title, state:section.state, maintenance:section.message }
+  }).filter(row=>row.state!=='hidden')
   const active = FEATURES.find(f => f.id === feature) || FEATURES[0]
 
   const FAQ = [...customFaqs,
@@ -190,15 +194,15 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           {showMockups && <><div className="flex justify-center lg:hidden" aria-hidden="true"><Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
           <div className="rs-hero-art" aria-hidden="true">
             <Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-main" eager />
-            <Phone src={SHOTS.worship} alt="" className="rs-phone-back" />
+            {liveSection(live,'worship').state==='active'&&<Phone src={SHOTS.worship} alt="" className="rs-phone-back" />}
           </div></>}
         </div>
       </section>
 
-      <Section id="features" eyebrow={tx('المميزات', 'Features')} title={tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')} sub={showMockups?tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.'):undefined}>
+      {active&&<Section id="features" eyebrow={tx('المميزات', 'Features')} title={tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')} sub={showMockups?tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.'):undefined}>
         <div className="flex flex-wrap justify-center gap-2 lg:justify-start" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
           {FEATURES.map(({ id, icon: Icon, title }) => {
-            const selected = id === feature
+            const selected = id === active.id
             return <button type="button" key={id} id={`feature-tab-${id}`} role="tab" tabIndex={selected ? 0 : -1}
               aria-selected={selected} aria-controls="feature-panel" onClick={() => setFeature(id)}
               className={'flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition ' + (selected ? 'bg-nile text-white shadow-md dark:bg-brand' : 'bg-white text-slate-600 ring-1 ring-line hover:text-nile dark:bg-night-2 dark:text-slate-300 dark:ring-night-line')}>
@@ -211,19 +215,20 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
             <div key={active.id} className="rs-fade rounded-[24px] border border-line bg-white p-6 sm:p-8 dark:border-night-line dark:bg-night-2">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light"><active.icon size={22} /></span>
               <h3 className="mt-4 text-[22px] font-extrabold text-nile dark:text-white">{active.title}</h3>
-              <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.body}</p>
-              <ul className="mt-5 space-y-3">{active.points.map(p => <li key={p} className="flex items-start gap-2.5 text-[15px] text-nile dark:text-slate-100"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check size={12} /></span>{p}</li>)}</ul>
+              <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
+              {active.id==='products'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href={'?directory=products&lang='+lang}>{tx('افتح الدليل','Open directory')}</a>}
+              <ul className="mt-5 space-y-3">{active.state==='active'&&active.points.map(p => <li key={p} className="flex items-start gap-2.5 text-[15px] text-nile dark:text-slate-100"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check size={12} /></span>{p}</li>)}</ul>
             </div>
           </div>
-          {showMockups && <div className="mx-auto"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" /></div>}
+          {showMockups && active.state==='active' && SHOTS[active.id] && <div className="mx-auto"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" /></div>}
         </div>
-      </Section>
+      </Section>}
 
       <Section id="how" className="bg-white dark:bg-night-2" eyebrow={tx('إزاي تبدأ', 'Get started')} title={tx('3 خطوات وتبقى جاهز', 'Ready in three steps')}>
         <ol className="grid gap-5 md:grid-cols-3">
           {[[Download, tx('حمّل رفيق', 'Download Rafeeq'), tx('من الزرار هنا، والتحديثات الجاية بتوصلك جوه التطبيق.', 'From the button here; updates arrive inside the app.')],
             [ShieldCheck, tx('ادخل بجوجل أو من غير حساب', 'Sign in or skip'), tx('التطبيق شغال من غير حساب. الحساب بيحفظ رسايلك ويديلك كود دعوة.', 'Works without an account. Signing in keeps your messages and gives you an invite code.')],
-            [Bot, tx('اسأل أو اختار اللي محتاجه', 'Ask or browse'), tx('دوّر على أي مصلحة أو محطة، أو اسأل المساعد بالمصري.', 'Search any office or station, or ask the assistant.')]].map(([I, t, b], i) => (
+            [Bot, tx('اختار اللي محتاجه', 'Browse sections'), tx('افتح القسم اللي محتاجه من الصفحة الرئيسية أو البحث.','Open a section from the home screen or search.')]].map(([I, t, b], i) => (
             <li key={t} className="relative rounded-[22px] border border-line bg-paper p-6 dark:border-night-line dark:bg-night">
               <span className="rf-num absolute top-5 text-[44px] font-extrabold leading-none text-brand/15 [inset-inline-end:20px]">{i + 1}</span>
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white"><I size={20} /></span>

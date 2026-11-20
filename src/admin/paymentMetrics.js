@@ -1,4 +1,4 @@
-export const REVIEW_STATES = ['pending', 'processing', 'approved']
+export const REVIEW_STATES = ['pending', 'processing', 'approved', 'needs_info']
 
 export function summarizePayments(requests) {
   const totals = { pendingCount: 0, EGP: 0, USD: 0 }

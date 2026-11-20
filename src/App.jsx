@@ -2,7 +2,7 @@ import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyRemi
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { entitlementPolicy } from './utils/entitlements'
-import { liveConfiguration } from './utils/liveControl'
+import { liveConfiguration, liveSection, LIVE_SECTION_IDS } from './utils/liveControl'
 import { parseAppDeepLink } from './utils/appDeepLinks'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { useModal } from './utils/useModal'
@@ -885,7 +885,9 @@ function Tour({onClose}){
   </div>
 }
 
+const ProductsDirectory=lazy(()=>import('./components/ProductsDirectory'))
 const HOME_CARDS=[
+  {id:'products',t:'دليل المنتجات والبدائل',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
   {id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true},
@@ -901,7 +903,7 @@ const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
 const searchKey=value=>catalogSearchKey(value).replace(/ة/g,'ه')
 
-function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
+function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},live=null}){
   const [q,setQ]=useState('')
   const input=useRef(null)
   const en=lang==='en'
@@ -915,12 +917,14 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
     ...MICROBUS_HUBS.map(x=>({title:x.hub,label:en?'Microbus stop':'موقف ميكروباص',tab:'transit',keywords:[x.gov,...(x.routes||[])].filter(Boolean).join(' ')})),
     ...EMERGENCY.map(([name,number])=>({title:`${name} (${number})`,label:en?'Emergency':'طوارئ',tab:'emergency'})),
     ...Object.entries(PLACES_BY_SERVICE).flatMap(([serviceId,places])=>(places||[]).map(place=>({title:place.name,label:en?'Office':'مكتب',tab:'services',serviceId}))),
-    ...HOME_CARDS.map(x=>({title:en?(t('card_'+x.id+'_t')||x.t):x.t,label:en?'Section':'قسم',tab:x.id,keywords:x.t+' '+x.d}))
-  ].map(record=>({...record,titleKey:searchKey(record.title),keywordKey:searchKey(record.keywords)})),[lang])
+    ...HOME_CARDS.map(x=>({title:en?(t('card_'+x.id+'_t')||x.t):x.t,label:en?'Section':'قسم',tab:x.id,keywords:x.t+' '+x.d})),
+    {title:en?'Ask Rafeeq':'اسأل رفيق',label:en?'Assistant':'مساعد',tab:'ask'},
+    ...(live?.cards||[]).filter(row=>liveSection(live,row.id,lang).title).map(row=>({title:liveSection(live,row.id,lang).title,label:en?'Section':'قسم',tab:row.id}))
+  ].map(record=>({...record,titleKey:searchKey(record.title),keywordKey:searchKey(record.keywords)})),[lang,live])
   const queryKey=searchKey(q)
-  const disabledTabs=Array.isArray(remoteCfg.disabledTabs)?remoteCfg.disabledTabs:[]
+  const disabledTabs=(Array.isArray(remoteCfg.disabledTabs)?remoteCfg.disabledTabs:[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))
   const results=queryKey.length<2?[]:index
-    .filter(record=>!disabledTabs.includes(record.tab)&&(record.titleKey.includes(queryKey)||record.keywordKey.includes(queryKey)))
+    .filter(record=>liveSection(live,record.tab).state!=='hidden'&&!disabledTabs.includes(record.tab)&&(record.titleKey.includes(queryKey)||record.keywordKey.includes(queryKey)))
     .map(record=>({record,rank:record.titleKey===queryKey?0:record.titleKey.startsWith(queryKey)?1:record.titleKey.includes(queryKey)?2:3}))
     .sort((a,b)=>a.rank-b.rank).slice(0,8).map(({record})=>record)
   const choose=result=>{
@@ -962,9 +966,12 @@ export default function SuperApp({theme,setTheme}){
   const effectiveTheme=preferredTheme&&(!preferredTheme.proOnly||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
   useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
   const {lang,setLang,t}=useAppLang()
-  const VALID_TABS=['home','services','transit','family','worship','vault','schools','abroad','goals','emergency','suggest','profile','community','bills','inbox']
+  const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [tab,setTab]=useState('home')
+  const section=liveSection(live,tab,lang)
+  const visible=id=>liveSection(live,id).state!=='hidden'
+  const activePane=section.state==='active'
   const [targetSvc,setTargetSvc]=useState(null)
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
   const [onbStep,setOnbStep]=useState(0)
@@ -1053,7 +1060,7 @@ export default function SuperApp({theme,setTheme}){
       const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
       const dest=target==='support'?'suggest':target
-      if(dest&&['home','worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','suggest','profile'].includes(dest)){
+      if(dest&&VALID_TABS.includes(dest)){
         setTab(dest);ls.set('rfq_last_tab',dest)
       }
     }
@@ -1168,7 +1175,7 @@ export default function SuperApp({theme,setTheme}){
     return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
   },[])
   useEffect(()=>{window.scrollTo(0,0)},[tab])
-  const openPortal=(id,worshipIntent)=>{haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
+  const openPortal=(id,worshipIntent)=>{if(!VALID_TABS.includes(id))return;haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
     if(id==='worship'&&worshipIntent?.sub){
       setWorshipSub(worshipIntent.sub)
       queueWorshipIntent(worshipIntent)
@@ -1210,8 +1217,8 @@ export default function SuperApp({theme,setTheme}){
     finally{setPushBusy(false)}
   }
 
-  const lbl=(k,fb)=>(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
-  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]]
+  const lbl=(k,fb)=>liveSection(live,k,lang).title||(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
+  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]].filter(([id])=>visible(id))
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
   const seenToastIdsRef=useRef(null)
@@ -1292,8 +1299,8 @@ export default function SuperApp({theme,setTheme}){
         </div>}
       <div className="flex shrink-0 items-center gap-1">
         {!isHome&&hasTutorial(tab)&&<button onClick={()=>setHelpSignal(x=>x+1)} className="rf-icon-btn" aria-label={lang==='en'?'How this section works':'شرح القسم'}><HelpCircle size={19}/></button>}
-        {unread>0&&<button onClick={()=>openPortal('suggest')} className="rf-icon-btn relative" aria-label={t('supportAria')}><MessageSquare size={18}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-paper dark:ring-night"/></button>}
-        <button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>
+        {unread>0&&visible('suggest')&&<button onClick={()=>openPortal('suggest')} className="rf-icon-btn relative" aria-label={t('supportAria')}><MessageSquare size={18}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-paper dark:ring-night"/></button>}
+        {visible('inbox')&&<button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>}
       </div>
     </header>
 
@@ -1396,8 +1403,14 @@ export default function SuperApp({theme,setTheme}){
     </div>}
 
     <main id="app-content" tabIndex={-1}>
-    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
-      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
+      {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
+        <h1 className="text-xl font-extrabold">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):(section.title||(lang==='en'?'Under maintenance':'القسم تحت الصيانة'))}</h1>
+        {section.state==='maintenance'&&<p>{section.message||(lang==='en'?'Please try again later.':'جرّب تاني بعد شوية.')}</p>}
+        <button type="button" className="rounded-xl bg-brand px-4 py-2 font-bold text-white" onClick={()=>openPortal('home')}>{t('home')}</button>
+      </section>}
+      {activePane&&<>
+      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
@@ -1405,6 +1418,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
+      {tab==='products'&&<ProductsDirectory lang={lang} title={section.title}/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang}/>}
       
       {tab==='abroad'&&<Abroad lang={lang}/>}
@@ -1412,12 +1426,15 @@ export default function SuperApp({theme,setTheme}){
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
+      {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
       {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/><Profile rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={()=>openPortal('suggest')} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
+      </>}
     </Suspense></div></ErrorBoundary>
     </main>
 
     {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
-    <AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab}/>
+    {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
+    {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} className="fixed bottom-20 end-4 z-40 rounded-full bg-nile px-4 py-2 text-sm font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
     <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur dark:border-night-line dark:bg-night-2/95" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{

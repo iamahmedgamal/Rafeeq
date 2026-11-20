@@ -1,9 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useAuthRole } from './adminAuth'
 import ErrorBoundary from './components/ui/ErrorBoundary'
+import { usePublishedConfig } from './utils/publishedConfig'
+import { liveConfiguration, liveSection } from './utils/liveControl'
 import SiteLanding from './site/SiteLanding'
 
 const AndroidApp = lazy(() => import('./App'))
+const ProductsDirectory = lazy(() => import('./components/ProductsDirectory'))
 const Admin = lazy(() => import('./Admin'))
 
 function useTheme(){
@@ -43,6 +46,22 @@ function AppPreview({ theme, setTheme }) {
   return <Landing theme={theme} setTheme={setTheme}/>
 }
 
+function ProductsPage() {
+  const config = usePublishedConfig('liveControl', liveConfiguration)
+  const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar'
+  const section = liveSection(config, 'products', lang)
+  const en = lang === 'en'
+  return <main className="mx-auto max-w-3xl space-y-4 px-4 py-6" dir={en?'ltr':'rtl'} lang={lang}>
+    <nav className="flex justify-between gap-2 text-sm font-bold text-brand dark:text-mint">
+      <a href="/">{en?'Rafeeq home':'رئيسية رفيق'}</a>
+      <a href={'?directory=products&lang='+ (en?'ar':'en')}>{en?'عربي':'English'}</a>
+    </nav>
+    {section.state==='active'?<ProductsDirectory lang={lang} title={section.title}/>:<p role="status">
+      {section.state==='maintenance'?(section.message||(en?'This section is under maintenance.':'القسم تحت الصيانة.')):(en?'Section unavailable.':'القسم غير متاح.')}
+    </p>}
+  </main>
+}
+
 export default function RafeeqRoot() {
   const [hash, setHash] = useState(location.hash)
   const { theme, setTheme } = useTheme()
@@ -54,7 +73,10 @@ export default function RafeeqRoot() {
   const admin = hash === '#admin'
   const native = window.Capacitor?.isNativePlatform?.()
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
-  if (!admin && !native && !preview) return <Landing theme={theme} setTheme={setTheme}/>
+  if (!admin && !native && !preview) {
+    if (new URLSearchParams(location.search).get('directory')==='products') return <Suspense fallback={<LoadingScreen/>}><ProductsPage/></Suspense>
+    return <Landing theme={theme} setTheme={setTheme}/>
+  }
   return <ErrorBoundary>
     <Suspense fallback={<LoadingScreen admin={admin}/>}>
       {admin ? <Admin/> : native ? <AndroidApp theme={theme} setTheme={setTheme}/> : <AppPreview theme={theme} setTheme={setTheme}/>}

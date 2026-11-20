@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { fromFsDoc, toFsDoc } from './_firebaseAdmin.js'
+import { fromFsDoc, partialUpdateWrite, toFsDoc } from './_firebaseAdmin.js'
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 
@@ -11,17 +11,23 @@ export function paymentSubmissionKey(proof) {
   return 'PAY-' + digest([proof.uid, proof.method, ...identifiers]).slice(0, 32).toUpperCase()
 }
 
-export async function savePaymentSubmission({ base, headers, proof, fetcher = fetch }) {
+export async function savePaymentSubmission({ base, headers, proof, fetcher = fetch, projectId }) {
   const requestId = paymentSubmissionKey(proof)
   const path = `${base}/paymentRequests/${requestId}`
-  const payload = { ...proof, requestId, status: 'pending', delivered: false }
-  delete payload.submissionId
-  const written = await fetcher(path + '?currentDocument.exists=false', {
+  const { receiptData, submissionId, ...details } = proof
+  const payload = { ...details, requestId, status: 'pending', delivered: false, hasReceipt: Boolean(receiptData) }
+  const root = `projects/${projectId}/databases/(default)/documents`
+  const written = receiptData ? await fetcher(base + ':commit', {
+    method:'POST', headers, body:JSON.stringify({writes:[
+      partialUpdateWrite(`${root}/paymentRequests/${requestId}`, payload, { exists:false }),
+      partialUpdateWrite(`${root}/paymentReceipts/${requestId}`, { uid:proof.uid, data:receiptData }, { exists:false })
+    ]})
+  }) : await fetcher(path + '?currentDocument.exists=false', {
     method: 'PATCH', headers, body: JSON.stringify({ fields: toFsDoc(payload) })
   })
   if (written.ok) return { status: 200, requestId }
-  const details = await written.json().catch(() => ({}))
-  if (written.status === 409 || ['ALREADY_EXISTS', 'FAILED_PRECONDITION'].includes(details.error?.status)) {
+  const failure = await written.json().catch(() => ({}))
+  if (written.status === 409 || ['ALREADY_EXISTS', 'FAILED_PRECONDITION'].includes(failure.error?.status)) {
     const previous = await fetcher(path, { headers })
     if (previous.ok) {
       const fields = fromFsDoc(await previous.json())

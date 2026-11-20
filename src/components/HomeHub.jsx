@@ -1,4 +1,4 @@
-import { applyLiveCards, LIVE_CARD_IDS } from '../utils/liveControl'
+import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
 import LifeTimeline from './LifeTimeline'
@@ -16,6 +16,9 @@ const ls={
 }
 
 export default function HomeHub({live,cards,SearchComponent,openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
+  const sectionActive=id=>liveSection(live,id).state==='active'
+  const worshipActive=sectionActive('worship')
+  const abroadActive=sectionActive('abroad')
   const [weather,setWeather]=useState(null)
   const [fx,setFx]=useState(null)
   const [,setTick]=useState(0)
@@ -31,12 +34,13 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
 
   useEffect(()=>{
     let live=true
-    fetchExchangeRates().then(f=>{if(live&&f)setFx(f)}).catch(()=>{})
+    if(abroadActive)fetchExchangeRates().then(f=>{if(live&&f)setFx(f)}).catch(()=>{})
     const syncLocationData=async()=>{
       // no permission dialog on launch: use GPS only if already allowed, otherwise the saved city
       const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
       const coords=pos?.ok&&pos.lat&&pos.lng?{lat:pos.lat,lng:pos.lng}:null
       fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
+      if(!worshipActive)return
       const cached=ls.getJson('rafeeq_prayer_times',null)
       const today=todayKey
       const city=ls.getJson('rafeeq_prayer_city','Cairo')
@@ -75,19 +79,19 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     }
     syncLocationData()
     return()=>{live=false}
-  },[todayKey])
+  },[todayKey,worshipActive,abroadActive])
 
-  const cardTitle=c=>(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
-  const cardDesc=c=>t('card_'+c.id+'_d')||c.d
+  const cardTitle=c=>c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
+  const cardDesc=c=>c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
   const orderedCards=cards
 
   const famMeds=ls.getJson('rfq_fam_meds',[])
   const famMembers=ls.getJson('rfq_fam_members',[])
-  const nextMed=Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
+  const nextMed=sectionActive('family')&&Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
   const savedTrips=ls.getJson('rfq_trips',[])
-  const nextTrip=Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
+  const nextTrip=sectionActive('services')&&Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
   const nextVac=(()=>{
-    if(!Array.isArray(famMembers))return null
+    if(!sectionActive('family')||!Array.isArray(famMembers))return null
     for(const mm of famMembers){
       if(!mm?.birthDate)continue
       const b=new Date(mm.birthDate);if(isNaN(b.getTime()))continue
@@ -115,13 +119,13 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
         <h2 className="text-[18px] font-extrabold leading-snug text-nile dark:text-white">{welcomeTitle}</h2>
       </div>
-      <SearchComponent openPortal={openPortal} openService={openService} t={t} lang={lang} remoteCfg={remoteCfg}/>
+      <SearchComponent openPortal={openPortal} openService={openService} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
 
     {/* Compact Today Card */}
     <div className="space-y-2">
-      <section aria-label="النهارده" className="rf-today overflow-hidden rounded-[20px] bg-nile text-white shadow-sm">
-        <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap block w-full px-4 py-3 '+align}>
+      {(sectionActive('worship')||nextVac||nextMed||nextTrip)&&<section aria-label="النهارده" className="rf-today overflow-hidden rounded-[20px] bg-nile text-white shadow-sm">
+        {sectionActive('worship')&&<button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap block w-full px-4 py-3 '+align}>
           <div className="flex items-center justify-between gap-2 text-[11px] text-white/75">
             <span className="font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{pt?.gov?` · ${pt.gov}`:''}</span>
             <span className="flex items-center gap-1">
@@ -143,7 +147,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
               <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${prayerProgress.pct}%`}}/>
             </div>
           </div>}
-        </button>
+        </button>}
         {(nextVac||nextMed||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/15">
           {nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
             <Syringe size={14} className="shrink-0 text-brass"/>
@@ -161,17 +165,17 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
             <Chev size={13} className="shrink-0 text-white/50"/>
           </button>}
         </div>}
-      </section>
+      </section>}
 
       {/* Thin GPS Weather + USD/EGP Ticker Strip */}
-      {(weather||fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-[11px] font-bold shadow-sm dark:border-night-line dark:bg-night-2">
+      {(weather||abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-[11px] font-bold shadow-sm dark:border-night-line dark:bg-night-2">
         {weather
           ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
             <CloudSun size={14} className="shrink-0 text-brand"/>
             <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span>
           </span>
           :<span/>}
-        {fx?.rates?.USD&&<button type="button" onClick={()=>openPortal('abroad')} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
+        {sectionActive('abroad')&&fx?.rates?.USD&&<button type="button" onClick={()=>openPortal('abroad')} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
           <DollarSign size={11}/>1 USD = {fx.rates.USD} ج.م
         </button>}
       </div>}
@@ -180,7 +184,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<section className="rounded-2xl border border-line bg-white p-3 text-sm dark:bg-night-2">
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
     </section>}
-    <LifeTimeline onNavigate={openPortal}/>
+    {sectionActive('worship')&&sectionActive('family')&&sectionActive('vault')&&<LifeTimeline onNavigate={openPortal}/>}
 
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
@@ -188,7 +192,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       </div>
       {(live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: 'الأهم والأكثر استخداماً', ids: ['community','services','transit','family','vault','worship'] },
-        { title: 'البيت والمدارس والأهداف', ids: ['bills','schools','goals'] },
+        { title: 'البيت والمدارس والأهداف', ids: ['bills','schools','goals','products'] },
         { title: 'السفر والطوارئ', ids: ['abroad','emergency'] }
       ]).map(grp=>{
         const items=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))

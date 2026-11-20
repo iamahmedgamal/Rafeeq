@@ -38,6 +38,21 @@ service cloud.firestore {
     match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
 
     match /intercityData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+    function productsActive() {
+      return !exists(/databases/$(database)/documents/settings/liveControl)
+        || get(/databases/$(database)/documents/settings/liveControl).data.get('states', {}).get('products', 'active') == 'active';
+    }
+    function canReviewProducts() { return can('catalog') || can('services'); }
+
+    match /products/{id} {
+      allow read: if canReviewProducts() || (productsActive() && resource.data.listed == true);
+      allow write: if false;
+      match /history/{revision} {
+        allow read: if canReviewProducts() || (productsActive()
+          && get(/databases/$(database)/documents/products/$(id)).data.listed == true && resource.data.listed == true);
+        allow write: if false;
+      }
+    }
     match /catalogImports/{id} {
       allow read: if can('catalog');
       allow write: if false;
@@ -296,10 +311,11 @@ service cloud.firestore {
       allow write: if false;
     }
     match /radarQueue/{qid} {
-      allow read: if can('services');
-      allow create: if can('services') && !request.resource.data.get('knowledgeCandidate', false);
-      allow update: if can('services') && !resource.data.get('knowledgeCandidate', false) && !request.resource.data.get('knowledgeCandidate', false);
-      allow delete: if can('services') && !resource.data.get('knowledgeCandidate', false);
+      allow read: if can('services') || (can('catalog') && resource.data.productCandidate == true);
+      allow create: if can('services') && !request.resource.data.get('knowledgeCandidate', false) && !request.resource.data.get('productCandidate', false);
+      allow update: if can('services') && !resource.data.get('knowledgeCandidate', false) && !request.resource.data.get('knowledgeCandidate', false)
+        && !resource.data.get('productCandidate', false) && !request.resource.data.get('productCandidate', false);
+      allow delete: if can('services') && !resource.data.get('knowledgeCandidate', false) && !resource.data.get('productCandidate', false);
     }
     match /automationRuns/{id} {
       allow read: if can('services') || can('settings');
@@ -325,6 +341,11 @@ service cloud.firestore {
       allow read: if can('payments') || can('settings');
       allow write: if false;
     }
+    match /paymentReceipts/{rid} {
+      allow get: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow list, write: if false;
+    }
+    match /confirmedPaymentReferences/{id} { allow read, write: if false; }
     match /paymentRequests/{rid} {
       allow read: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
       allow write: if false;

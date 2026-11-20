@@ -109,7 +109,7 @@ function Avatar({ size = 28 }) {
   return <img src="/icon.svg" alt="" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-white dark:ring-night-2" style={{ width: size, height: size }} />
 }
 
-export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' }) {
+export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false }) {
   const isEn = lang === 'en'
   const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR, welcome: true }
   const [open, setOpen] = useState(false)
@@ -126,6 +126,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
   const abortRef = useRef(null)
 
   useEffect(() => { if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight }, [open, messages, busy, view])
+  useEffect(() => { if (autoOpen && remoteCfg.aiEnabled !== false) setOpen(true) }, [autoOpen, remoteCfg.aiEnabled])
   const panelRef = useModal(open, () => setOpen(false))
   // While the chat is open the page behind it must not scroll (the bug where swiping in the chat moved the app).
   useEffect(() => {
@@ -165,11 +166,12 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home' 
       const r = await fetch(apiUrl('/api/ai'), {
         method: 'POST', signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-        body: JSON.stringify({ action: 'ask', question: query, conversationId: chatId, history: historyForServer(base.slice(0, -1)), context: local && !local.startsWith('تقدر تسألني') ? local : '' })
+        body: JSON.stringify({ action: 'ask', question: query, conversationId: chatId, history: historyForServer(base.slice(0, -1)) })
       })
       const j = await r.json().catch(() => ({}))
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
-      if (j?.answer) next = [...base, { role: 'assistant', text: j.answer, mode: 'ai' }]
+      if(j?.reason==='section_disabled')next=[...base,{role:'assistant',text:isEn?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}]
+      else if (j?.answer) next = [...base, { role: 'assistant', text: j.answer, mode: 'ai' }]
       else {
         const why = j?.reason === 'daily_limit' ? (isEn ? 'Daily limit reached.' : 'وصلت للحد اليومي للأسئلة الذكية.') : j?.reason === 'no_key' ? (isEn ? 'Smart answers are not enabled yet.' : 'الإجابات الذكية مش مفعّلة لسه.') : j?.error || (isEn ? 'Smart answers are unavailable right now.' : 'الإجابات الذكية مش متاحة دلوقتي.')
         next = [...base, { role: 'assistant', text: local, mode: 'local', note: why + (isEn ? ' This answer is from Rafeeq’s own data.' : ' الرد ده من بيانات رفيق نفسها.') }]

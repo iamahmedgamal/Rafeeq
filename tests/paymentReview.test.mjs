@@ -7,14 +7,14 @@ import { updatePromoStatus } from '../server/_promoStatus.js'
 import { summarizePayments } from '../src/admin/paymentMetrics.js'
 
 const base = 'https://example.test/documents'
-const options = { base, projectId: 'example', headers: {}, staff: { email: 'reviewer@example.test' }, requestId: 'PAY-1' }
+const options = { base, projectId: 'example', headers: {}, staff: { email: 'reviewer@example.test', role:'owner' }, requestId: 'PAY-1', confirmedTransfer:true, verifiedReference:'REF-12345' }
 const document = (fields, updateTime) => Response.json({ fields: toFsDoc(fields), updateTime })
 
 test('payment approval commits renewal, request decision and audit together', async t => {
   let status = 'pending'
   let writes
   t.mock.method(globalThis, 'fetch', async (url, init) => {
-    if (url === base + '/paymentRequests/PAY-1') return document({ uid: 'user', days: 30, status }, 'request-version')
+    if (url === base + '/paymentRequests/PAY-1') return document({ uid: 'user', days: 30, status, txRef:'REF12345', method:'InstaPay (EGP)', currency:'EGP', amount:39 }, 'request-version')
     if (url === base + '/subscriptions/user') {
       return document({ tier: 'pro', status: 'active', expiresAt: '2099-01-01T00:00:00.000Z' }, 'subscription-version')
     }
@@ -31,6 +31,8 @@ test('payment approval commits renewal, request decision and audit together', as
   assert.deepEqual(writeFor('/subscriptions/').currentDocument, { updateTime: 'subscription-version' })
   assert.ok(writeFor('/communityProfiles/'))
   assert.ok(writeFor('/proAuditLogs/'))
+  assert.ok(writeFor('/messages/'))
+  assert.deepEqual(writeFor('/confirmedPaymentReferences/').currentDocument,{ exists:false })
 
   const retried = await reviewPayment({ ...options, decision: 'activate' })
   assert.equal(retried.status, 200)
@@ -42,6 +44,22 @@ test('payment approval rejects a test request before writing an entitlement', as
   t.mock.method(globalThis, 'fetch', async () => document({ uid: 'user', days: 30, isTest: true }, 'request-version'))
   assert.equal((await reviewPayment({ ...options, decision: 'activate' })).status, 400)
   assert.equal(globalThis.fetch.mock.callCount(), 1)
+})
+
+test('owner approval requires verified transfer details and refuses a reused cross-account reference', async t => {
+  let commits = 0
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    if (url.includes('/paymentRequests/')) return document({uid:'another-user',days:30,status:'processing',method:'InstaPay (EGP)',currency:'EGP',amount:39,txRef:'ref12345'},'req')
+    if (url.includes('/subscriptions/')) return new Response(null,{status:404})
+    commits++
+    return new Response(null,{status:409})
+  })
+  assert.equal((await reviewPayment({...options,decision:'activate',staff:{role:'superadmin'}})).status,403)
+  assert.equal((await reviewPayment({...options,decision:'activate',confirmedTransfer:false})).status,400)
+  assert.equal((await reviewPayment({...options,decision:'activate',verifiedReference:'REF99999'})).status,400)
+  assert.equal(commits,0)
+  assert.equal((await reviewPayment({...options,decision:'activate'})).status,409)
+  assert.equal(commits,1)
 })
 
 test('Pro plans use configured positive prices and shared fallbacks', () => {

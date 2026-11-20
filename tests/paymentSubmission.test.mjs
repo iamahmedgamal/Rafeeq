@@ -31,3 +31,21 @@ test('concurrent payment retries create exactly one pending request', async () =
   const changed = await savePaymentSubmission({ ...args, proof: { ...proof, days: 90, amount: 129 } })
   assert.equal(changed.status, 409)
 })
+
+test('receipt data stays in a separate server-only document in the same commit', async () => {
+  const result = await savePaymentSubmission({
+    base:'https://example.test/documents',headers:{},projectId:'isolated',proof:{...proof,receiptData:'fixture-receipt'},
+    fetcher:async (url, init) => {
+      assert.equal(url,'https://example.test/documents:commit')
+      const {writes}=JSON.parse(init.body)
+      assert.equal(writes.length,2)
+      assert.equal(writes[0].update.fields.receiptData,undefined)
+      assert.deepEqual(writes[0].update.fields.hasReceipt,{booleanValue:true})
+      assert.match(writes[1].update.name,/\/paymentReceipts\//)
+      assert.deepEqual(writes[1].update.fields.data,{stringValue:'fixture-receipt'})
+      assert.deepEqual(writes[1].currentDocument,{exists:false})
+      return Response.json({})
+    }
+  })
+  assert.equal(result.status,200)
+})

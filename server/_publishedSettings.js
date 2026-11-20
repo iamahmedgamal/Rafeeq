@@ -5,7 +5,10 @@ import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements
 import { liveConfiguration } from '../src/utils/liveControl.js'
 
 export function validatePublication(kind, input) {
-  if (kind==='liveControl') return liveConfiguration(input)
+  if (kind==='liveControl') {
+    const result = liveConfiguration(input)
+    return result && { ...result, states:Object.fromEntries(result.cards.filter(row=>row.state).map(row=>[row.id,row.state])) }
+  }
   if (kind!=='entitlements'||input?.schemaVersion!==1) return null
   if(Object.entries(ENTITLEMENT_BOUNDS).some(([key,[min,max]])=>!Number.isInteger(input[key])||input[key]<min||input[key]>max)) return null
   const result=entitlementPolicy(input)

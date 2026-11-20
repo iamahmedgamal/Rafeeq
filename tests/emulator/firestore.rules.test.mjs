@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing'
-import { doc, setDoc, getDoc, addDoc, collection, updateDoc } from 'firebase/firestore'
+import { doc, setDoc, getDoc, addDoc, collection, deleteDoc, getDocs, query, updateDoc, where } from 'firebase/firestore'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
@@ -13,6 +13,7 @@ const env = await initializeTestEnvironment({
   projectId: 'rafeeq-rules-test',
   firestore: { rules: fs.readFileSync(path.join(ROOT, 'firestore.rules'), 'utf8'), host, port: Number(port) }
 })
+await env.clearFirestore()
 const anonCtx = uid => env.authenticatedContext(uid, { firebase: { sign_in_provider: 'anonymous' } }).firestore()
 const googleCtx = (uid, email = `${uid}@gmail.com`) => env.authenticatedContext(uid, { email, email_verified: true, firebase: { sign_in_provider: 'google.com' } }).firestore()
 const anon = anonCtx('anon1')
@@ -92,6 +93,21 @@ test('paymentRequests: payment reviewers can read but cannot write decisions dir
   await assertFails(updateDoc(doc(reviewer, 'paymentRequests', 'review-test'), { status: 'activated' }))
   await assertFails(setDoc(doc(reviewer, 'proAuditLogs', 'direct-write'), { action: 'admin_review_payment' }))
 })
+test('payment receipts are private documents and confirmation claims are server-only', async () => {
+  const reviewer=googleCtx('reviewer')
+  await env.withSecurityRulesDisabled(async context=>{
+    const db=context.firestore()
+    await setDoc(doc(db,'paymentReceipts','isolated'),{uid:'g1',data:'fixture'})
+    await setDoc(doc(db,'confirmedPaymentReferences','used'),{requestId:'isolated'})
+  })
+  await assertSucceeds(getDoc(doc(g1,'paymentReceipts','isolated')))
+  await assertSucceeds(getDoc(doc(reviewer,'paymentReceipts','isolated')))
+  await assertFails(getDoc(doc(googleCtx('other'),'paymentReceipts','isolated')))
+  await assertFails(getDocs(collection(reviewer,'paymentReceipts')))
+  await assertFails(setDoc(doc(g1,'paymentReceipts','isolated'),{uid:'g1',data:'forged'}))
+  await assertFails(getDoc(doc(reviewer,'confirmedPaymentReferences','used')))
+})
+
 test('promoCodes: settings staff can read but must use the server to modify codes', async () => {
   const staff = googleCtx('promo-staff')
   await env.withSecurityRulesDisabled(async context => {
@@ -157,6 +173,35 @@ test('assistant conversations and the referral ledger are never client-writable'
   await assertSucceeds(getDoc(doc(owner, 'aiConversations', 'g1_c1')))
   await assertFails(setDoc(doc(owner, 'aiConversations', 'g1_c1'), { uid: 'g1' }))
 })
+test('product listing, pause, history and Radar are enforced by deployed-rule equivalents', async () => {
+  const owner = googleCtx('local-owner', 'rafeeqapp.eg@gmail.com')
+  const reviewer = googleCtx('product-reviewer')
+  const listing = query(collection(unauth, 'products'), where('listed', '==', true))
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore()
+    await setDoc(doc(db, 'settings', 'liveControl'), { states:{ products:'active' } })
+    await setDoc(doc(db, 'admins', 'product-reviewer@gmail.com'), { role:'admin',perms:{catalog:true} })
+    await setDoc(doc(db, 'products', 'published'), { listed:true })
+    await setDoc(doc(db, 'products', 'draft'), { listed:false })
+    await setDoc(doc(db, 'products/published/history', 'public'), { listed:true })
+    await setDoc(doc(db, 'radarQueue', 'product-example'), { mode:'products',productCandidate:true,status:'pending' })
+  })
+  await assertSucceeds(getDocs(listing))
+  await assertFails(getDoc(doc(unauth, 'products', 'draft')))
+  await assertSucceeds(getDoc(doc(unauth, 'products/published/history', 'public')))
+  await assertFails(setDoc(doc(owner, 'products', 'forged'), { listed:true }))
+  await assertSucceeds(getDocs(query(collection(reviewer, 'radarQueue'), where('productCandidate', '==', true))))
+  await assertFails(getDoc(doc(g1, 'radarQueue', 'product-example')))
+  await assertFails(updateDoc(doc(owner, 'radarQueue', 'product-example'), { status:'published' }))
+  await assertFails(deleteDoc(doc(owner, 'radarQueue', 'product-example')))
+  await env.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), 'settings', 'liveControl'), { states:{ products:'maintenance' } })
+  })
+  await assertFails(getDocs(listing))
+  await assertFails(getDoc(doc(unauth, 'products/published/history', 'public')))
+  await assertSucceeds(getDoc(doc(reviewer, 'products', 'draft')))
+})
+
 test.after(async () => { await env.cleanup() })
 
 test('customer export audit is owner-readable and cannot be written by any client', async () => {
