@@ -1029,7 +1029,7 @@ export default function SuperApp({theme,setTheme}){
       const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
       const dest=target==='support'?'suggest':target
-      if(dest&&['worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','suggest'].includes(dest)){
+      if(dest&&['home','worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','suggest'].includes(dest)){
         setTab(dest);ls.set('rfq_last_tab',dest)
       }
     }
