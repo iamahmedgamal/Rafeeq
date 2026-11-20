@@ -72,18 +72,18 @@
 ## بناء نسخة تجريبية موقّعة من GitHub Actions
 
 1. افتح [Rafeeq — Android Release](https://github.com/iamahmedgamal/Rafeeq/actions/workflows/android-apk.yml)، واضغط **Run workflow**.
-2. اختار فرع `codex/rafeeq-control-center` من قائمة الفروع واضغط **Run workflow**.
+2. اختار `main` بعد الدمج، أو `codex/rafeeq-control-center` لتجربة الفرع القديم. سيب خيار **Publish the verified APK to Rafeeq-eg** مقفول لو عايز Artifact خاص.
 3. بعد نجاح التشغيل، افتح صفحة التشغيل ونزّل `rafeeq-beta-signed-<رقم التشغيل>` من **Artifacts**. فك ضغطه وخد ملف `app-release.apk`. مدة الاحتفاظ بالـArtifact هي 14 يوم.
 
-التشغيل اليدوي متاح للبناء على الفرع ده. بيشغّل الاختبارات وبيستخدم أسرار Release الحالية. قبل الرفع بيتحقق من صحة توقيع الـAPK ويقارن بصمة SHA-256 ببصمة الشهادة المعتمدة في `android-src/release-signer.sha256`. لو الأسرار ناقصة أو التوقيع غير صالح أو الشهادة مختلفة، التشغيل هيفشل قبل رفع الملف. خطوة النشر بتعيد الفحص بعد تنزيل الـArtifact وقبل استخدام بيانات النشر. خطوة النشر مخصصة لـ push على `main` وبتتاخد في job منفصل.
+التشغيل اليدوي بيشغّل الاختبارات وبيستخدم أسرار Release الحالية. قبل الرفع بيتحقق من صحة توقيع الـAPK ويقارن بصمة SHA-256 ببصمة الشهادة المعتمدة في `android-src/release-signer.sha256`. لو الأسرار ناقصة أو التوقيع غير صالح أو الشهادة مختلفة، التشغيل هيفشل قبل رفع الملف. النشر العام محتاج تشغيل يدوي من `main` وتفعيل خيار النشر، ومسار النشر بيعيد الفحص بعد تنزيل الـArtifact.
 
-لتشغيل الاختبار اليدوي بعنوان من ملف الإصدار الحالي استخدم الأمر ده من فرع التطوير:
+لتشغيل الاختبار اليدوي بعد الدمج بعنوان من ملف الإصدار الحالي استخدم الأمر ده من آخر `main`:
 
 ```sh
-gh workflow run android-apk.yml --ref codex/rafeeq-control-center -f "release_title=$(node scripts/android-release-title.mjs)"
+gh workflow run android-apk.yml --ref main -f "release_title=$(node scripts/android-release-title.mjs)"
 ```
 
-تشغيلات push وPR بتعرض الفرع في العنوان، وملخّص التشغيل بيعرض الإصدار ورقم البناء المقروءين من `public/version.json`. قبل النشر العام الـworkflow بيتأكد إن الحزمة ثابتة، وشهادتها مطابقة للـAPK المنشور، ورقم البناء أحدث منه.
+الـPR بيشغّل فحوص الويب وقواعد Firestore. تحديثات `main` بتوصل للموقع عن طريق ربط Vercel بفرع الإنتاج، وتقدر ترجع لنشر سابق من Vercel أو تعمل revert للـMerge في Git. قبل النشر العام الـworkflow بيتأكد إن الحزمة ثابتة، وشهادتها مطابقة للـAPK المنشور، ورقم البناء أحدث منه.
 
 ### اختلاف التوقيع في تشغيل #117
 
