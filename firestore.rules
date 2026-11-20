@@ -116,6 +116,10 @@ service cloud.firestore {
       allow create: if isStaff() && request.resource.data.by == email();
       allow read: if isOwner() || isSuper();
     }
+    match /customerExportAudit/{id} {
+      allow read: if isOwner();
+      allow write: if false;
+    }
     match /priceLog/{id} { allow read, write: if can('services'); }
     match /messages/{id} {
       allow create: if can('outbound');

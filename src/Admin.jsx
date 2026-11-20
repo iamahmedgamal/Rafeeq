@@ -20,6 +20,7 @@ import {BUILTIN} from './data/services'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
+const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
 const AdminPromos=lazy(()=>import('./AdminPromos'))
@@ -42,7 +43,7 @@ const AdminReferrals=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.
 const AdminReleases=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.AdminReleases})))
 const NotifyTools=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.NotifyTools})))
 import {adminApi} from './admin/api'
-import {Bot,ChevronsUpDown,LogOut,Menu,Moon,Rocket,Search,Share2,Sun,UserRound,X as XIcon} from 'lucide-react'
+import {Bot,Download,ChevronsUpDown,LogOut,Menu,Moon,Rocket,Search,Share2,Sun,UserRound,X as XIcon} from 'lucide-react'
 import {LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2} from 'lucide-react'
 
 export const PERMS={
@@ -391,13 +392,14 @@ function AdminSession({s}){
     ['releases','الإصدارات والتحديثات','product',can(s,'settings')],
     ['website','الموقع','product',can(s,'settings')],
     ['audio','الأذان والنغمات','product',can(s,'settings')],
+    ['export','تصدير بيانات العملاء','system',role==='owner'],
     ['health','التكاملات وسجل التدقيق','system',top],
     ['staff','المشرفون والصلاحيات','system',top],
     ['set','الإعدادات العامة','system',can(s,'settings')]
   ].filter(x=>x[3])
   const NAV_GROUPS=[['main','الرئيسية'],['engage','المستخدمون والتفاعل'],['content','المحتوى والبيانات'],['revenue','الإيرادات'],['product','المنتج'],['system','النظام']]
   const tabs=NAV.map(([k,l])=>[k,l])
-  const TAB_ICONS={users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
+  const TAB_ICONS={export:Download,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
     [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
@@ -743,6 +745,7 @@ function AdminSession({s}){
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}
           {tab==='prices'&&can(s,'services')&&<AdminPrices/>}
+          {tab==='export'&&role==='owner'&&<AdminCustomerExport/>}
           {tab==='health'&&top&&<AdminHealth/>}
 
           {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>

@@ -1,0 +1,177 @@
+import { useEffect, useRef, useState } from 'react'
+import { GoogleAuthProvider, reauthenticateWithPopup } from 'firebase/auth'
+import { collection, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { auth, db } from '../firebase'
+import { Button, Card, PageHeader, inputCls } from './ui'
+import { adminApi } from './api'
+import { createExportWriter } from './customerExportFormat'
+
+const SECTIONS = [['all','كل الأقسام'],['accounts','الحسابات والملفات الشخصية'],['payments','الاشتراكات والمدفوعات'],['support','تذاكر الدعم ورسائلها'],['community','المجتمع والبلاغات'],['rewards','الإحالات والنقاط'],['activity','النشاط والمواصلات'],['notifications','الإشعارات والأتمتة']]
+const exclusions = [
+  'مفاتيح وأسرار تسجيل الدخول ورموز الأجهزة وبيانات المصادقة.',
+  'بيانات الخزنة والسجلات المحلية، وبيانات الأسرة والأدوية السحابية اللي سياسة الخصوصية بتقصرها على أفراد الأسرة.',
+  'صور الإيصالات والأكواد القابلة للاستخدام وعناوين IP ونصوص محادثات المساعد. بيانات المعاملات وسجلات استخدام المساعد متاحة.',
+  'السجلات المعلّمة كمحذوفة أو مجهولة الهوية. عند تحديد فترة، السجلات من غير تاريخ بتتستبعد.',
+  'Firestore بيتقرأ من لقطة واحدة. حسابات Firebase Auth بتتقرأ مباشرة وممكن تتغيّر أثناء التصدير.'
+]
+const MAX_BUFFER = 4 * 1024 * 1024
+const emptyScope = { section: 'all', uid: '', from: '', to: '' }
+
+export default function AdminCustomerExport() {
+  const [scope, setScope] = useState(emptyScope)
+  const [format, setFormat] = useState('json')
+  const [authAt,setAuthAt]=useState(0)
+  const [audit,setAudit]=useState([])
+  const [auditState,setAuditState]=useState('idle')
+  const [busy, setBusy] = useState(false)
+  const [status, setStatus] = useState('')
+  const [error, setError] = useState('')
+  const [resume, setResume] = useState(false)
+  const [download, setDownload] = useState(null)
+  const retained = useRef(null)
+  const fallbackUrl = useRef('')
+  const lock = useRef(false)
+  const disposed = useRef(false)
+  useEffect(() => {
+    disposed.current = false
+    return () => {
+      disposed.current = true
+      URL.revokeObjectURL(fallbackUrl.current)
+    }
+  }, [])
+
+  const savePart = (pieces, fileFormat, name) => {
+    URL.revokeObjectURL(fallbackUrl.current)
+    fallbackUrl.current = URL.createObjectURL(new Blob(pieces, { type: fileFormat === 'csv' ? 'text/csv;charset=utf-8' : 'application/json' }))
+    setDownload({ url: fallbackUrl.current, name })
+  }
+
+  const recheck = async () => {
+    if (lock.current || !auth.currentUser) return
+    lock.current = true
+    setBusy(true)
+    setError('')
+    setAuthAt(0)
+    try {
+      const user = auth.currentUser
+      await reauthenticateWithPopup(user, new GoogleAuthProvider())
+      const result = await user.getIdTokenResult(true)
+      if (auth.currentUser?.uid !== user.uid) throw new Error()
+      setAuthAt(Date.parse(result.authTime))
+      setStatus('الدخول اتأكد. تقدر تبدأ التصدير.')
+    } catch { setStatus('');setError('تأكيد الدخول بجوجل ما اكتملش.') }
+    finally { lock.current = false;setBusy(false) }
+  }
+
+  const loadAudit = async () => {
+    setAuditState('loading')
+    try {
+      const records=await getDocsFromServer(query(collection(db,'customerExportAudit'),orderBy('ts','desc'),limit(20)))
+      setAudit(records.docs.map(row=>({...row.data(),id:row.id})))
+      setAuditState('ready')
+    } catch { setAuditState('error') }
+  }
+
+  const exportData = async (continueFromPrevious = false) => {
+    if (lock.current || !auth.currentUser) return
+    if (!authAt || Date.now()-authAt >= 9 * 60000) {
+      setAuthAt(0);setError('مدة تأكيد الدخول خلصت. أكد الدخول بجوجل تاني.')
+      return
+    }
+    lock.current = true
+    setBusy(true)
+    setError('')
+    setStatus('جاري تجهيز التصدير…')
+    let output
+    let progress
+    let writer
+    let partNumber
+    let pieces = []
+    let bytes = 0
+    let next
+    try {
+      progress = continueFromPrevious ? {...retained.current} : { scope: { ...scope, uid: scope.uid.trim() }, format, part: 0, total: 0 }
+      if (!progress) return
+      partNumber = progress.part + 1
+      const fileFormat = progress.format
+      const name = `rafeeq-customer-data-part-${partNumber}.${fileFormat}`
+      // Opening the picker first retains the user gesture. Nothing is written until authorization succeeds.
+      const file = typeof window.showSaveFilePicker === 'function'
+        ? await window.showSaveFilePicker({ suggestedName: name })
+        : null
+      const account = auth.currentUser
+      if (!account) throw new Error('سجّل دخولك الأول.')
+      if (disposed.current) throw new Error('جلسة الإدارة اتغيرت.')
+      if (file) output = await file.createWritable()
+      const write = async value => {
+        if (output) await output.write(value)
+        else { pieces.push(value); bytes += new TextEncoder().encode(value).length }
+      }
+      next = progress.cursor
+      do {
+        if (disposed.current || auth.currentUser?.uid !== account.uid) throw new Error('جلسة الإدارة اتغيرت.')
+        const result = await adminApi('/api/account', { action: 'customer_export', ...(next ? { cursor: next } : progress.scope) }, 55000)
+        if (!result.ok) throw new Error(result.error || 'دفعة التصدير ما اتحمّلتش.')
+        progress.metadata ||= { id: result.id, readTime: result.readTime, scope: result.scope, exclusions: result.exclusions }
+        if (!writer) {
+          writer = createExportWriter(fileFormat, { ...progress.metadata, part: partNumber })
+          await write(writer.start)
+        }
+        await write(writer.page(result))
+        progress.total += result.records.length
+        next = result.cursor
+        setStatus(`اتجهز ${progress.total.toLocaleString('ar-EG')} سجل…`)
+        // Bound browser memory on browsers without direct-to-file writing.
+      } while (next && Date.now()-authAt < 8 * 60000 && (output || bytes < MAX_BUFFER))
+
+      await write(writer.finish(Boolean(next)))
+      if (output) await output.close()
+      else savePart(pieces, fileFormat, name)
+      retained.current = next ? { ...progress, cursor: next, part: partNumber } : null
+      setResume(Boolean(next))
+      setStatus(next ? `الجزء ${partNumber} جاهز. استكمل باقي التصدير بعد حفظ الملف.` : `التصدير اكتمل: ${progress.total.toLocaleString('ar-EG')} سجل.`)
+    } catch (reason) {
+      try { await output?.abort() } catch { /* ignore an already closed destination */ }
+      if (reason?.name === 'AbortError') setStatus('تم إلغاء اختيار الملف.')
+      else { setStatus('');setError(reason?.message || 'التصدير ما اكتملش.') }
+    } finally {
+      lock.current = false
+      setBusy(false)
+    }
+  }
+
+  return <div className="space-y-4">
+    <PageHeader title="تصدير بيانات العملاء" subtitle="التصدير الكامل متاح للمالك فقط. هيتطلب تأكيد الدخول بجوجل وهتتسجل العملية في سجل التدقيق."/>
+    <Card title="نطاق التصدير">
+      <form className="space-y-4" onSubmit={event=>{event.preventDefault();exportData()}}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="grid gap-1 text-sm font-bold">القسم<select className={inputCls} disabled={busy} value={scope.section} onChange={e=>setScope(s=>({...s,section:e.target.value}))}>{SECTIONS.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+          <label className="grid gap-1 text-sm font-bold">معرّف مستخدم محدد<input className={inputCls} dir="ltr" maxLength={128} pattern="[A-Za-z0-9_\-]{1,128}" disabled={busy} placeholder="UID" value={scope.uid} onChange={e=>setScope(s=>({...s,uid:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">من تاريخ <input className={inputCls} type="date" disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">لحد تاريخ <input className={inputCls} type="date" disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">صيغة الملف<select className={inputCls} disabled={busy} value={format} onChange={e=>setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV</option></select></label>
+        </div>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">سيب معرّف المستخدم فاضي لتصدير كل الحسابات في القسم المختار. الفترة بتتحسب بتوقيت UTC. احفظ الملف في مكان خاص.</p>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={recheck} disabled={busy}>تأكيد الدخول بجوجل</Button>
+          <Button type="submit" variant="primary" disabled={busy||!authAt}>{busy?'جاري التحضير…':'بدء التصدير'}</Button>
+          {resume&&<Button onClick={()=>exportData(true)} disabled={busy||!authAt}>استكمال التصدير</Button>}
+          {download&&<a href={download.url} download={download.name} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">تحميل الجزء الجاهز</a>}
+        </div>
+        {status&&<p role="status" className="text-sm">{status}</p>}
+        {error&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}
+      </form>
+    </Card>
+    <Card title="سجل التصدير" actions={<Button disabled={auditState==='loading'} onClick={loadAudit}>تحميل السجل</Button>}>
+      {auditState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
+      {auditState==='error'&&<p role="alert">سجل التصدير ما اتحمّلش.</p>}
+      {auditState==='ready'&&(!audit.length?<p>مفيش عمليات تصدير مسجلة.</p>:<ul className="space-y-2 text-sm">
+        {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
+          <bdi>{row.ts}</bdi><bdi>{row.by}</bdi><bdi>{row.section}</bdi><bdi>{row.collection}</bdi>
+          <span>{({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status} · {row.count} سجل</span>
+        </li>)}
+      </ul>)}
+    </Card>
+    <Card title="البيانات المستثناة"><ul className="list-inside list-disc space-y-2 text-sm">{exclusions.map(item=><li key={item}>{item}</li>)}</ul></Card>
+  </div>
+}

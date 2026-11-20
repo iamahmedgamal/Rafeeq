@@ -155,3 +155,17 @@ test('assistant conversations and the referral ledger are never client-writable'
   await assertFails(setDoc(doc(owner, 'aiConversations', 'g1_c1'), { uid: 'g1' }))
 })
 test.after(async () => { await env.cleanup() })
+
+test('customer export audit is owner-readable and cannot be written by any client', async () => {
+  const owner = googleCtx('export-owner','iamahmedgamal.ag@gmail.com')
+  const superAdmin = googleCtx('export-super')
+  await env.withSecurityRulesDisabled(async context => {
+    const db=context.firestore()
+    await setDoc(doc(db,'admins','export-super@gmail.com'),{role:'superadmin',perms:{}})
+    await setDoc(doc(db,'customerExportAudit','record'),{status:'started'})
+  })
+  await assertSucceeds(getDoc(doc(owner,'customerExportAudit','record')))
+  await assertFails(getDoc(doc(superAdmin,'customerExportAudit','record')))
+  await assertFails(getDoc(doc(g1,'customerExportAudit','record')))
+  await assertFails(setDoc(doc(owner,'customerExportAudit','new-record'),{status:'completed'}))
+})
