@@ -1,6 +1,11 @@
-name: Build Android APK
+name: Rafeeq — Android Release
+run-name: ${{ inputs.release_title || format('Rafeeq — Android Release · {0}', github.ref_name) }}
 on:
   workflow_dispatch:
+    inputs:
+      release_title:
+        description: 'Optional display title, generated from public/version.json'
+        type: string
   push:
     branches: [main]
   pull_request:
@@ -23,6 +28,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Check release metadata
+        env:
+          REQUESTED_TITLE: ${{ inputs.release_title }}
+        run: |
+          TITLE=$(node scripts/android-release-title.mjs)
+          if [[ -n "$REQUESTED_TITLE" && "$REQUESTED_TITLE" != "$TITLE" ]]; then
+            echo "::error::Run title must match public/version.json: $TITLE"
+            exit 1
+          fi
+          printf '## %s\n' "$TITLE" >> "$GITHUB_STEP_SUMMARY"
       - name: Install, check and build web app
         run: |
           npm install --no-audit --no-fund
@@ -203,16 +218,11 @@ jobs:
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS || secrets.ANDROID_KEY_PASSWORD }}
-          MANUAL_BUILD: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
         run: |
           if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
-            if [ "$MANUAL_BUILD" = "true" ]; then
-              echo "::error::Release signing requires the existing keystore, store password, key alias, and key password Secrets."
-              exit 1
-            fi
-            echo "::warning::Release signing Secrets are incomplete. Skipping the signed APK."
-            exit 0
+            echo "::error::Release signing requires the existing keystore, store password, key alias, and key password Secrets."
+            exit 1
           fi
 
           umask 077
@@ -264,38 +274,16 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
       - uses: actions/download-artifact@v5
         with:
           name: rafeeq-apk
           path: ${{ runner.temp }}/rafeeq-official
-      - name: Verify downloaded APK before publication
-        shell: bash
-        run: |
-          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          test -x "$apksigner"
-          bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 "$RUNNER_TEMP/rafeeq-official/apk/release/app-release.apk"
       - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
         env:
           RELEASE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT || secrets.GITHUB_TOKEN }}
-          PUBLIC_REPO: "iamahmedgamal/Rafeeq-eg"
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT }}
         run: |
-          APK_SRC="$RUNNER_TEMP/rafeeq-official/apk/release/app-release.apk"
-          if [ ! -f "$APK_SRC" ]; then
-            # not an error: the debug APK is still built and uploaded as an artifact above
-            echo "::warning::No signed release APK (ANDROID_KEYSTORE_BASE64 secret not set), so nothing was published to Releases. Download the APK from this run's artifacts."
-            exit 0
-          fi
-          if [ -f "$APK_SRC" ]; then
-            cp "$APK_SRC" rafeeq.apk
-            VER=$(node -p "require('./public/version.json').version")
-            TAG="v$VER"
-            # 1) Try publishing directly to the public repo iamahmedgamal/Rafeeq-eg ( keeps https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk always updated )
-            if gh release view "$TAG" --repo "$PUBLIC_REPO" >/dev/null 2>&1 || gh release create "$TAG" --repo "$PUBLIC_REPO" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" 2>/dev/null; then
-              gh release upload "$TAG" rafeeq.apk --repo "$PUBLIC_REPO" --clobber || true
-              echo "Published rafeeq.apk to public repo $PUBLIC_REPO release $TAG"
-            fi
-            # 2) Also publish to current repo release if permissions allow
-            GH_TOKEN="$RELEASE_GITHUB_TOKEN" gh release view "$TAG" >/dev/null 2>&1 || GH_TOKEN="$RELEASE_GITHUB_TOKEN" gh release create "$TAG" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" || true
-            GH_TOKEN="$RELEASE_GITHUB_TOKEN" gh release upload "$TAG" rafeeq.apk --clobber || true
-          fi
+          bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/apk/release/app-release.apk"

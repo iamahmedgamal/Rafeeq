@@ -1,6 +1,6 @@
-export const APP_VERSION = '2.8.0'
-export const APP_BUILD = 280
-export const APP_RELEASE_NOTES = "إشعارات أندرويد بقت بتوصل بأولوية عالية من قناة «رسائل رفيق»، وجهازك بيتربط بالإشعارات أول ما تسمح بيها.\nزر «إشعار فوري» بيبعت إشعار واحد بس، والأجهزة القديمة بتتشال من قائمة الإرسال تلقائياً.\nالتطبيق مبقاش يطلب الموقع أول ما يفتح؛ الطقس ومواقيت الصلاة بيستخدموا موقعك بس لو سمحت بيه قبل كده.\nإصلاح زر «إجراءات سريعة» العائم، وحذف مكاتب مرور مكررة، وتحسينات في لوحة التحكم."
+export const APP_VERSION = '2.8.1'
+export const APP_BUILD = 281
+export const APP_RELEASE_NOTES = "تحسين بحث دليل المنتجات وترتيب المساهمين.\nإضافة استكمال طلبات الدفع وحماية المرفقات وتحسين تجربة تجديد Pro.\nتحديث استوديو أصول البروفايل.\nتوضيح حالة مراجعة بيانات الأدلة."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
