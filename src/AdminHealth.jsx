@@ -1,6 +1,6 @@
 import { apiUrl } from './utils/apiBase'
 import {useEffect,useState} from 'react'
-import {collection,getDocs,limit,orderBy,query} from 'firebase/firestore'
+import {collection,getDocsFromServer,limit,orderBy,query} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
 import {getServiceGovernance} from './data/governance'
@@ -9,16 +9,27 @@ import {PLACES_BY_SERVICE, PUBLIC_HOSPITALS_AND_STATIONS} from './data/places'
 import {SCHOOLS, SCHOOL_PORTALS} from './data/schools'
 import {EMERGENCY} from './data/services'
 import {METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL, TRAINS, TRAIN_STATIONS, TRANSIT_SOURCES} from './data/transit'
+import { Button, Card } from './admin/ui'
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
-const ago=t=>{const s=t?.seconds;if(!s)return '';return new Date(s*1000).toLocaleString('ar-EG-u-nu-latn')}
+const auditDate=value=>value?.toDate?.()||(typeof value==='string'?new Date(value):null)
 const daysSince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/86400000):9999
 
 export default function AdminHealth(){
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
+  const [logState,setLogState]=useState('loading')
   const [showSvcDates,setShowSvcDates]=useState(false)
-  useEffect(()=>{getDocs(query(collection(db,'auditLog'),orderBy('ts','desc'),limit(40))).then(s=>setLog(s.docs.map(d=>({...d.data(),id:d.id})))).catch(()=>{})},[])
+  const loadLog=async()=>{
+    setLogState('loading')
+    try{
+      const snap=await getDocsFromServer(query(collection(db,'auditLog'),orderBy('ts','desc'),limit(50)))
+      const rows=snap.docs.map(d=>({...d.data(),id:d.id,date:auditDate(d.data().ts)}))
+      setLog(rows.sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0)))
+      setLogState('ready')
+    }catch{setLogState('error')}
+  }
+  useEffect(()=>{loadLog()},[])
   const run=async()=>{
     setBusy(true);const out=[]
     const tok='Bearer '+await auth.currentUser.getIdToken()
@@ -63,10 +74,19 @@ export default function AdminHealth(){
       {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">تذكير بأقدم الخدمات مراجعة عشان تراجع مصادرها الرسمية.</p>
       {rows.map(r=><div key={r.id} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span>{r.name}</span><span className={r.status==='سارية'?'text-emerald-700':r.status==='منتهية'?'font-bold text-red-600':'font-bold text-amber-700'}>{r.status} · {r.date}</span></div>)}</div>}
     </div>
-    <div className={card+' space-y-2'}>
-      <h2 className="font-bold">سجل العمليات الحساسة</h2>
-      {log.map(x=><div key={x.id} className="rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-xs"><p className="font-bold">{x.action}</p><p className="text-slate-600">{x.detail}</p><p className="text-slate-500 dark:text-slate-400" dir="ltr">{x.by} · {ago(x.ts)}</p></div>)}
-      {!log.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>}
-    </div>
+    <Card title="سجل العمليات الإدارية" actions={<Button onClick={loadLog} disabled={logState==='loading'}>تحديث السجل</Button>}>
+      {logState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
+      {logState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل العمليات ما اتحمّلش. اتأكد من الاتصال وحاول تاني.</p>}
+      {logState==='ready'&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>:<ul className="space-y-2">
+        {log.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
+          <p className="font-bold" dir="auto">{row.action}</p>
+          <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400">
+            <bdi>{row.by||row.actor||'المنفّذ غير مسجل'}</bdi>
+            {Number.isFinite(row.date?.getTime())&&<time dateTime={row.date.toISOString()}>{row.date.toLocaleString('ar-EG-u-nu-latn')}</time>}
+          </div>
+        </li>)}
+      </ul>)}
+    </Card>
   </div>
 }

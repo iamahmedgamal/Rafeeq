@@ -104,9 +104,11 @@ export default async function handler(req, res) {
   const cronHeader = req.headers['authorization'] || ''
   const isCron = Boolean(process.env.CRON_SECRET && cronHeader === `Bearer ${process.env.CRON_SECRET}`)
 
+  let triggeredBy = "cron"
   if (!isCron) {
     const authCheck = await requireStaff(req, ['services', 'settings'])
     if (!authCheck.ok) return res.status(authCheck.status).json({ error: authCheck.error })
+    triggeredBy = authCheck.email
   }
 
   const sa = getServiceAccount()
@@ -117,6 +119,7 @@ export default async function handler(req, res) {
   }
 
   const startedAt = Date.now()
+  let logged = false
   try {
     let report = null
     if (jobId === 'data_watchdog') {
@@ -139,10 +142,10 @@ export default async function handler(req, res) {
     } else if (jobId === 'ai_usage_monitor') {
       report = {
         jobId,
-        status: sa ? 'success' : 'unavailable',
+        status: 'unavailable',
         durationMs: Math.max(2, Date.now() - startedAt),
         processedCount: 0,
-        summary: { note: sa ? '' : 'خدمة Firebase Admin غير مضبوطة.' },
+        summary: { note: 'سجلات المساعد مش متاحة.' },
         executedAt: new Date().toISOString()
       }
     } else {
@@ -182,15 +185,16 @@ export default async function handler(req, res) {
           }
         }
 
-        await fetch(`${base}/automationRuns`, {
+        const entry = await fetch(`${base}/automationRuns`, {
           method: 'POST',
           headers: fsHeaders,
-          body: JSON.stringify({ fields: toFsDoc(report) })
-        }).catch(() => {})
+          body: JSON.stringify({ fields: toFsDoc({ ...report, triggeredBy }) })
+        })
+        logged = entry.ok
       } catch {}
     }
 
-    return res.status(200).json({ ok: true, report })
+    return res.status(200).json({ ok: true, report, logged })
   } catch (e) {
     return serverError(res, e)
   }

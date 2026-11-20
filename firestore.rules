@@ -215,8 +215,12 @@ service cloud.firestore {
     match /transitRoutes/{rid} {
       allow read: if true;
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['name','description','origin','destination','stops','fare','schedule','status','version','confirmCount','reportCount','history','createdBy','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['name','description','origin','destination','stops','fare','schedule','status','version','confirmCount','reportCount','history','createdBy','createdAt','updatedAt','mode','provider','serviceClass','lineNo'])
         && str(request.resource.data.name, 120)
+        && str(request.resource.data.get('mode', ''), 40)
+        && str(request.resource.data.get('provider', ''), 80)
+        && str(request.resource.data.get('serviceClass', ''), 60)
+        && str(request.resource.data.get('lineNo', ''), 40)
         && str(request.resource.data.get('description', ''), 1000)
         && str(request.resource.data.get('origin', ''), 120)
         && str(request.resource.data.get('destination', ''), 120)
@@ -229,7 +233,8 @@ service cloud.firestore {
         && request.resource.data.version == 1
         && request.resource.data.confirmCount == 0
         && request.resource.data.reportCount == 0;
-      allow update, delete: if can('catalog');
+      allow update: if false;
+      allow delete: if can('catalog');
     }
     match /transitVotes/{vid} {
       allow read: if authed();
@@ -287,7 +292,8 @@ service cloud.firestore {
       allow read, write: if can('services');
     }
     match /automationRuns/{id} {
-      allow read, write: if can('services') || can('settings');
+      allow read: if can('services') || can('settings');
+      allow write: if false;
     }
     match /familyTips/{tid} {
       allow read: if true;

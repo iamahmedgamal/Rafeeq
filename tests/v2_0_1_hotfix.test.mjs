@@ -20,7 +20,7 @@ test('automation never reports success for unimplemented jobs', () => {
   assert.ok(api.includes("'not_implemented'"))
   assert.ok(!api.includes('(100%)'))
   const ui = readFileSync('src/AdminAutomation.jsx', 'utf8')
-  assert.ok(ui.includes("'local_fallback'") && ui.includes('if (!fromServer)'))
+  assert.ok(ui.includes("'local_fallback'") && ui.includes('if (response.logged)') && !ui.includes('addDoc('))
 })
 
 test('no fabricated testimonials and community promotion needs review', () => {

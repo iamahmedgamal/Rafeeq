@@ -1,5 +1,7 @@
+import { adminApi } from './admin/api'
+import { Button, PageHeader } from './admin/ui'
 import { useEffect, useState } from 'react'
-import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, increment, limit, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDocsFromServer, limit, orderBy, query, serverTimestamp, writeBatch } from 'firebase/firestore'
 import { db } from './firebase'
 import { ROUTE_STATUSES } from './utils/transitModeration'
 import { audit } from './audit'
@@ -16,82 +18,76 @@ export default function AdminTransit() {
   const [jsonText, setJsonText] = useState('')
   const [jsonMsg, setJsonMsg] = useState('')
 
+  const [loadState, setLoadState] = useState('loading')
+  const [loadErrors, setLoadErrors] = useState([])
+  const [busy, setBusy] = useState(false)
+  const [reviewing, setReviewing] = useState('')
+  const [reviewMsg, setReviewMsg] = useState('')
+
   const load = async () => {
-    try {
-      const r = await getDocs(query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'), limit(50)))
-      setRoutes(r.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
-    try {
-      const p = await getDocs(query(collection(db, 'transitReports'), orderBy('ts', 'desc'), limit(40)))
-      setReports(p.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
-    try {
-      const td = await getDocs(query(collection(db, 'transitData'), limit(100)))
-      setRemoteItems(td.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
-    try {
-      const ic = await getDocs(query(collection(db, 'intercityData'), limit(100)))
-      setRemoteIc(ic.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
+    setLoadState('loading')
+    const sources = [
+      [query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'), limit(50)), setRoutes, 'اقتراحات الخطوط'],
+      [query(collection(db, 'transitReports'), orderBy('ts', 'desc'), limit(40)), setReports, 'بلاغات الخطوط'],
+      [query(collection(db, 'transitData'), limit(100)), setRemoteItems, 'بيانات المواصلات'],
+      [query(collection(db, 'intercityData'), limit(100)), setRemoteIc, 'بيانات السفر']
+    ]
+    const failures = await Promise.all(sources.map(async ([q, setter, label]) => {
+      try { setter((await getDocsFromServer(q)).docs.map(item => ({ ...item.data(), id: item.id }))) }
+      catch { setter([]);return label }
+      return null
+    }))
+    setLoadErrors(failures.filter(Boolean))
+    setLoadState('ready')
   }
 
   useEffect(() => { load() }, [])
 
   const importJson = async () => {
     setJsonMsg('')
+    setBusy(true)
     try {
-      const arr = JSON.parse(jsonText)
-      if (!Array.isArray(arr) || !arr.length) throw new Error('لازم الملف يكون JSON Array فيه عناصر')
-      let n = 0
-      for (const item of arr) {
-        const payload = jsonTarget === 'transitData' ? { ...item, type: item.type || jsonType, updatedAt: serverTimestamp() } : { ...item, updatedAt: serverTimestamp() }
-        await addDoc(collection(db, jsonTarget), payload)
-        n++
+      const entries = JSON.parse(jsonText)
+      if (!Array.isArray(entries) || !entries.length || entries.length > 200 || entries.some(item=>!item||typeof item!=='object'||Array.isArray(item))) {
+        throw new Error('استخدم قائمة JSON من ١ إلى ٢٠٠ عنصر، وكل عنصر لازم يكون كائن.')
       }
-      await audit('transit_json_import', `${jsonTarget}: +${n}`)
+      const batch=writeBatch(db)
+      for (const item of entries) {
+        const payload=jsonTarget==='transitData'?{...item,type:item.type||jsonType,updatedAt:serverTimestamp()}:{...item,updatedAt:serverTimestamp()}
+        batch.set(doc(collection(db,jsonTarget)),payload)
+      }
+      await batch.commit()
+      await audit('transit_json_import', `${jsonTarget}: +${entries.length}`)
       setJsonText('')
-      setJsonMsg(`تم استيراد ${n} عنصر بنجاح ✓`)
-      load()
-    } catch (e) { setJsonMsg('خطأ: ' + e.message) }
+      setJsonMsg(`تم استيراد ${entries.length} عنصر.`)
+      await load()
+    } catch (e) { setJsonMsg('تعذر الاستيراد: ' + e.message) }
+    finally { setBusy(false) }
   }
 
-  const setStatus = async (r, status) => {
-    const history = [...(r.history || []), { prevStatus: r.status, nextStatus: status, at: new Date().toISOString() }]
-    const alreadyRewarded = !!r.pointsAwarded
-    const shouldReward = (status === 'verified' || status === 'community_confirmed') && !alreadyRewarded && !!(r.uid || r.createdBy)
-    let rewardPts = 0
-    if (shouldReward) {
-      try {
-        const cfgSnap = await getDoc(doc(db, 'settings', 'app'))
-        const cpr = cfgSnap.exists() ? (cfgSnap.data()?.communityPointsRules || {}) : {}
-        rewardPts = Math.max(0, Number(cpr.transitApprove ?? 10))
-      } catch { rewardPts = 10 }
-      const targetUid = r.uid || r.createdBy
-      if (rewardPts > 0 && targetUid) {
-        await setDoc(doc(db, 'communityProfiles', targetUid), { points: increment(rewardPts), updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {})
-        await addDoc(collection(db, 'messages'), {
-          title: `مكافأة مساهمة (+${rewardPts} نقطة)`,
-          body: `تم اعتماد خط المواصلات المقترح «${r.name || ''}» وإضافة ${rewardPts} نقطة لحسابك!`,
-          kind: 'inbox',
-          to: 'group',
-          toUids: [targetUid],
-          targetTab: 'transit',
-          from: 'transit_reward',
-          ts: serverTimestamp()
-        }).catch(() => {})
-      }
-    }
-    await updateDoc(doc(db, 'transitRoutes', r.id), { status, history, ...(shouldReward ? { pointsAwarded: true, rewardedPts: rewardPts } : {}) })
-    await audit('transit_moderate', `${r.id} -> ${status}${shouldReward && rewardPts ? ` (+${rewardPts} pts)` : ''}`)
-    load()
+  const setStatus = async (route, status) => {
+    setReviewing(route.id)
+    setReviewMsg('')
+    try {
+      const result=await adminApi('/api/transit',{ action:'moderate', routeId:route.id, status })
+      if(!result.ok)throw new Error(result.error)
+      setReviewMsg(result.rewardedPts?`تم تحديث حالة الخط وإضافة ${result.rewardedPts} نقطة.`:'تم تحديث حالة الخط.')
+      await load()
+    } catch(error) { setReviewMsg(error.message||'تعذر تحديث حالة الخط.') }
+    finally { setReviewing('') }
   }
 
   return (
     <div className="space-y-4">
+      <PageHeader title="إدارة المواصلات" subtitle="راجع الخطوط المقترحة والبلاغات واستورد بيانات المواصلات."
+        actions={<Button disabled={loadState==='loading'||busy||!!reviewing} onClick={load}>تحديث البيانات</Button>} />
+      {loadState==='loading'&&<p role="status" className="text-sm">جاري تحميل البيانات…</p>}
+      {!!loadErrors.length&&<p role="status" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل: {loadErrors.join('، ')}.</p>}
+      {reviewMsg&&<p role="status" className="text-sm font-semibold">{reviewMsg}</p>}
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">استيراد وتعديل بيانات المواصلات عن بُعد (JSON)</h2>
-          <span className="text-[11px] font-bold text-slate-500">مواقف/قطارات/باصات: {remoteItems.length} · سوبر جيت: {remoteIc.length}</span>
+          <span className="text-[11px] font-bold text-slate-500">مواقف/قطارات/باصات: {loadState==='ready'&&!loadErrors.includes('بيانات المواصلات')?remoteItems.length:'—'} · سوبر جيت: {loadState==='ready'&&!loadErrors.includes('بيانات السفر')?remoteIc.length:'—'}</span>
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">ارفع أو الصق JSON لإضافة أو تحديث خطوط القطارات، النقل العام، المواقف، المترو، أو السوبر جيت فوراً بدون تحديث التطبيق.</p>
         <div className="flex flex-wrap gap-2 text-xs">
@@ -114,8 +110,8 @@ export default function AdminTransit() {
         </div>
         <textarea rows={4} value={jsonText} onChange={e => setJsonText(e.target.value)} dir="ltr" placeholder='[{"no":"990","line":"القاهرة ← المنصورة","dep":"10:00 ص","arr":"12:15 م","price":"حسب الدرجة"}]' className="w-full rounded-xl border border-slate-300 bg-white p-2.5 font-mono text-xs dark:border-night-line dark:bg-night" />
         <div className="flex items-center gap-3">
-          <button type="button" onClick={importJson} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">استيراد إلى التطبيق</button>
-          {jsonMsg && <span className="text-xs font-bold text-brand dark:text-mint">{jsonMsg}</span>}
+          <button type="button" disabled={busy||!!reviewing||!jsonText.trim()} onClick={importJson} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">استيراد إلى التطبيق</button>
+          {jsonMsg && <span role="status" className="text-xs font-bold text-brand dark:text-mint">{jsonMsg}</span>}
         </div>
         {(remoteItems.length > 0 || remoteIc.length > 0) && (
           <div className="max-h-56 space-y-1.5 overflow-y-auto border-t border-slate-200 pt-2 dark:border-night-line">
@@ -138,10 +134,10 @@ export default function AdminTransit() {
             </div>
             <p className="text-slate-500 dark:text-slate-400">تأكيدات: {r.confirmCount || 0} · إبلاغات: {r.reportCount || 0}</p>
             <div className="flex flex-wrap gap-1.5">
-              <button onClick={() => setStatus(r, 'verified')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">توثيق رسمي</button>
-              <button onClick={() => setStatus(r, 'community_confirmed')} className="rounded-lg bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 font-bold">مؤكد مجتمعياً</button>
-              <button onClick={() => setStatus(r, 'stale')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">قديم</button>
-              <button onClick={() => setStatus(r, 'rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
+              <button disabled={!!reviewing||busy} onClick={() => setStatus(r, 'verified')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">توثيق رسمي</button>
+              <button disabled={!!reviewing||busy} onClick={() => setStatus(r, 'community_confirmed')} className="rounded-lg bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 font-bold">مؤكد مجتمعياً</button>
+              <button disabled={!!reviewing||busy} onClick={() => setStatus(r, 'stale')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">قديم</button>
+              <button disabled={!!reviewing||busy} onClick={() => setStatus(r, 'rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
             </div>
           </div>
         ))}

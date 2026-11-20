@@ -1,3 +1,5 @@
+import { requireStaff } from '../server/_auth.js'
+import { moderateTransitRoute } from '../server/_transitModeration.js'
 import { applyCors } from '../server/_cors.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
@@ -25,16 +27,30 @@ export default async function handler(req, res) {
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
 
+  const { action, routeId, reason, note = '', status } = req.body || {}
+  if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
+  const path = `projects/${sa.project_id}/databases/(default)/documents`
+  const base = `https://firestore.googleapis.com/v1/${path}`
+
+  if(action === 'moderate') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const result = await moderateTransitRoute({ base, path, headers, routeId, status, staff })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true, rewardedPts: result.rewardedPts })
+    } catch (error) { return serverError(res, error) }
+  }
+
   const user = await verifyUserToken(req)
   if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
   // Anonymous sessions are free to create, so they cannot vote or report (prevents mass fake confirmations).
   if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تأكد أو تبلّغ عن خط', code: 'login_required' })
 
-  const { action, routeId, reason, note = '' } = req.body || {}
-  if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
   if (action !== 'vote' && action !== 'report') return res.status(400).json({ error: 'Unknown action' })
 
-  const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
   const now = Date.now()
   const nowIso = new Date(now).toISOString()
 

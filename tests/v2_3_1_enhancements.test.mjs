@@ -54,7 +54,7 @@ test('AdminReferrals includes searchable per-user referral codes table and Admin
   assert.ok(growth.includes('filteredCodeHolders'))
   assert.ok(overview.includes('حسابات مسجلة بـ Google'))
   assert.ok(overview.includes('زوار بدون حساب (Guests)'))
-  assert.ok(overview.includes('تنزيلات وتثبيت التطبيق (APK)'))
+  assert.ok(overview.includes('تنزيلات أحدث APK'))
 })
 
 test('Profanity filter blocks expanded Arabic, Franco-Arab, and letter-stretched abuse while allowing clean text', () => {

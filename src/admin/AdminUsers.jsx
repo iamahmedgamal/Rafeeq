@@ -13,7 +13,7 @@ const rel = v => {
   return dd < 60 ? `من ${dd} يوم` : d.toISOString().slice(0, 10)
 }
 
-export default function AdminUsers({ d, openUser360, exportCsv }) {
+export default function AdminUsers({ d, loading, reload, openUser360, exportCsv }) {
   const [q, setQ] = useState('')
   const [prov, setProv] = useState('all')
   const [seg, setSeg] = useState('all')
@@ -43,21 +43,26 @@ export default function AdminUsers({ d, openUser360, exportCsv }) {
       </div>) },
     { key: 'provider', label: 'التسجيل', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
     { key: 'platform', label: 'المنصة', render: r => <span className="text-xs">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
-    { key: 'isPro', label: 'الباقة', sort: r => (r.isPro ? 1 : 0), render: r => (r.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-xs text-slate-400">مجاني</span>) },
-    { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(r.points)}</span> },
+    { key: 'isPro', label: 'الباقة', sort: r => (r.isPro ? 1 : 0), render: r => (r.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-xs text-slate-400">{profiles.has(r.uid)?'مجاني':'—'}</span>) },
+    { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
     { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-xs text-slate-500">{rel(r.firstSeen)}</span> },
     { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-xs">{rel(r.lastSeen || r.firstSeen)}</span> }
   ]
 
+  if (!d.usersLoaded) return <div>
+    <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
+    <Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.</p>}</Card>
+  </div>
+
   return (
     <div>
-      <PageHeader title="المستخدمون" subtitle="كل حساب فتح التطبيق، مع طريقة التسجيل والنشاط. اضغط على أي صف لعرض ملفه الكامل."
-        actions={<Button onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0, 10)}.csv`, ['UID', 'الاسم', 'اليوزر', 'البريد', 'التسجيل', 'المنصة', 'الإصدار', 'Pro', 'النقاط', 'أول دخول', 'آخر ظهور'], filtered.map(r => [r.uid, r.displayName, r.username, r.email, r.provider, r.platform, r.appVersion, r.isPro ? 'نعم' : 'لا', r.points, toDate(r.firstSeen)?.toISOString() || '', toDate(r.lastSeen)?.toISOString() || '']))}><Download size={14} />تصدير CSV</Button>} />
+      <PageHeader title="المستخدمون" subtitle="السجلات المتاحة من التطبيق بحد أقصى 1000. اضغط على أي صف لعرض ملفه."
+        actions={<Button onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0, 10)}.csv`, ['UID', 'الاسم', 'اليوزر', 'البريد', 'التسجيل', 'المنصة', 'الإصدار', 'Pro', 'النقاط', 'أول دخول', 'آخر ظهور'], filtered.map(r => [r.uid, r.displayName, r.username, r.email, r.provider, r.platform, r.appVersion, profiles.has(r.uid)?(r.isPro?'نعم':'لا'):'', profiles.has(r.uid)?r.points:'', toDate(r.firstSeen)?.toISOString() || '', toDate(r.lastSeen)?.toISOString() || '']))}><Download size={14} />تصدير CSV</Button>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal || rows.length)} إجمالي`} />
+        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
         <Stat label="سجّلوا بجوجل" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
         <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)}`} />
-        <Stat label="Pro" value={fmtNum(rows.filter(r => r.isPro).length)} />
+        <Stat label="Pro" value={fmtNum(d.profilesLoaded ? rows.filter(r => r.isPro).length : null)} foot="من الملفات المطابقة" />
       </div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">

@@ -46,7 +46,21 @@ test('transitRoutes: oversized / unknown fields rejected', async () => {
   await assertFails(setDoc(doc(g1, 'transitRoutes', 'r3'), route({ junk: 1 })))
 })
 test('transitRoutes: a normal route from a Google account is accepted', async () => {
-  await assertSucceeds(setDoc(doc(g1, 'transitRoutes', 'r4'), route()))
+  await assertSucceeds(setDoc(doc(g1, 'transitRoutes', 'r4'), route({ mode: 'bus', provider: 'هيئة النقل', serviceClass: '', lineNo: '12' })))
+  const catalogStaff=googleCtx('catalog-staff')
+  await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'admins','catalog-staff@gmail.com'),{role:'admin',perms:{catalog:true}})})
+  await assertFails(updateDoc(doc(catalogStaff,'transitRoutes','r4'),{status:'verified',pointsAwarded:true}))
+})
+test('automationRuns: staff can read runs but cannot fabricate execution history', async () => {
+  const staff = googleCtx('automation-staff')
+  await env.withSecurityRulesDisabled(async ctx => {
+    const db = ctx.firestore()
+    await setDoc(doc(db, 'admins', 'automation-staff@gmail.com'), { role: 'admin', perms: { services: true } })
+    await setDoc(doc(db, 'automationRuns', 'existing'), { status: 'success' })
+  })
+  await assertSucceeds(getDoc(doc(staff, 'automationRuns', 'existing')))
+  await assertFails(getDoc(doc(g1, 'automationRuns', 'existing')))
+  await assertFails(setDoc(doc(staff, 'automationRuns', 'forged'), { status: 'success' }))
 })
 test('tickets: injected staff fields rejected, normal ticket accepted', async () => {
   await assertFails(addDoc(collection(anon, 'tickets'), ticket({ priority: 'urgent', reply: 'fake' })))

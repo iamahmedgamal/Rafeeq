@@ -7,7 +7,7 @@ import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/famil
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,limit,onSnapshot,orderBy,query,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
@@ -58,7 +58,7 @@ export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
 
 const col=n=>collection(db,n)
-const cnt=async q=>{try{return (await getCountFromServer(q)).data().count}catch{return 0}}
+const cnt=async q=>{try{return (await getCountFromServer(q)).data().count}catch{return null}}
 const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
 const card='rf-admin-card rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
@@ -81,7 +81,8 @@ export default function Admin(){
 function AdminSession({s}){
   const {user,role,loading}=s
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
-  const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:0,tokensCount:0})
+  const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false})
+  const [staticLoading,setStaticLoading]=useState(true)
   const [f,setF]=useState(empty),[eid,setEid]=useState(null)
   const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
@@ -105,7 +106,7 @@ function AdminSession({s}){
   const [widgetsOn,setWidgetsOn]=useState(true)
   const [uiScale,setUiScale]=useState('normal')
   const [badgeSize,setBadgeSize]=useState('tiny')
-  const [aiStats,setAiStats]=useState({total:0,ok:0,fallback:0,avgMs:0})
+  const [aiStats,setAiStats]=useState({total:null,ok:null,fallback:null,avgMs:null})
   const [landingCta,setLandingCta]=useState('')
   const [landingBadge,setLandingBadge]=useState('')
   const [landingNotice,setLandingNotice]=useState('')
@@ -123,7 +124,6 @@ function AdminSession({s}){
   const [shareUrl,setShareUrl]=useState('')
   const [famJson,setFamJson]=useState('')
   const [famGuides,setFamGuides]=useState([])
-  const [auditLogs,setAuditLogs]=useState([])
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
@@ -243,6 +243,7 @@ function AdminSession({s}){
   })
 
   const loadStatic=async()=>{
+    setStaticLoading(true)
     try{
       const st={
         events:await cnt(col('events')),
@@ -256,19 +257,22 @@ function AdminSession({s}){
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
       let staff=[]
       if(role==='owner'||role==='superadmin')staff=(await getDocs(col('admins'))).docs.map(x=>({...x.data(),email:x.id}))
-      let tokensCount=0
+      let tokensCount=null,usersLoaded=false,paymentsLoaded=false,profilesLoaded=false
       let users=[],events=[],redemptions=[],payReqs=[],cProfs=[]
-      try{users=(await getDocs(query(col('users'),orderBy('lastSeen','desc'),limit(1000)))).docs.map(x=>({uid:x.id,...x.data()}))}catch{try{users=(await getDocs(query(col('users'),limit(1000)))).docs.map(x=>({uid:x.id,...x.data()}))}catch{}}
+      if(can(s,'outbound')||can(s,'tickets')){
+        try{users=(await getDocsFromServer(query(col('users'),orderBy('lastSeen','desc'),limit(1000)))).docs.map(x=>({...x.data(),uid:x.id}));usersLoaded=true}
+        catch{try{users=(await getDocsFromServer(query(col('users'),limit(1000)))).docs.map(x=>({...x.data(),uid:x.id}));usersLoaded=true}catch{}}
+      }
       try{events=(await getDocs(query(col('events'),orderBy('ts','desc'),limit(200)))).docs.map(x=>x.data())}catch{}
       try{redemptions=(await getDocs(query(col('promoRedemptions'),limit(100)))).docs.map(x=>x.data())}catch{}
-      try{payReqs=(await getDocs(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}))}catch{}
-      try{cProfs=(await getDocs(query(col('communityProfiles'),limit(1000)))).docs.map(x=>({uid:x.id,...x.data()}))}catch{}
+      if(can(s,'payments')||can(s,'settings'))try{payReqs=(await getDocsFromServer(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)))).docs.map(x=>({id:x.id,...x.data()}));paymentsLoaded=true}catch{}
+      try{cProfs=(await getDocsFromServer(query(col('communityProfiles'),limit(1000)))).docs.map(x=>({uid:x.id,...x.data()}));profilesLoaded=true}catch{}
       try{setFamGuides((await getDocs(query(col('familyGuides'),limit(100)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
-      try{setAuditLogs((await getDocs(query(col('auditLog'),orderBy('ts','desc'),limit(50)))).docs.map(x=>({id:x.id,...x.data()})))}catch{}
-      try{const al=(await getDocs(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)))).docs.map(x=>x.data());const okC=al.filter(x=>x.ok&&!x.fallbackUsed).length;const fbC=al.filter(x=>x.fallbackUsed).length;const avg=al.length?Math.round(al.reduce((s,x)=>s+(Number(x.latencyMs)||0),0)/al.length):0;setAiStats({total:al.length,ok:okC,fallback:fbC,avgMs:avg})}catch{}
+      if(can(s,'ai')||can(s,'settings'))try{const al=(await getDocsFromServer(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)))).docs.map(x=>x.data());const okC=al.filter(x=>x.ok&&!x.fallbackUsed).length;const fbC=al.filter(x=>x.fallbackUsed).length;const avg=al.length?Math.round(al.reduce((s,x)=>s+(Number(x.latencyMs)||0),0)/al.length):0;setAiStats({total:al.length,ok:okC,fallback:fbC,avgMs:avg})}catch{setAiStats({total:null,ok:null,fallback:null,avgMs:null})}
       if(can(s,'outbound'))tokensCount=await cnt(col('fcmTokens'))
-      setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount}))
+      setD(prev=>({...prev,st,staff,users,events,redemptions,payReqs,cProfs,apk:apkUrl,notice:appNotice,tokensCount,usersLoaded,paymentsLoaded,profilesLoaded}))
     }catch{setMsg('بيانات لوحة التحكم ما اتحمّلتش. اتأكد من الاتصال وجرّب تحديث الصفحة.')}
+    finally{setStaticLoading(false)}
   }
 
   useEffect(()=>{
@@ -282,7 +286,8 @@ function AdminSession({s}){
     if(can(s,'outbound')){
       unsubs.push(onSnapshot(query(col('messages'),orderBy('ts','desc'),limit(60)),snap=>setD(p=>({...p,msgs:snap.docs.map(x=>({...x.data(),id:x.id}))})),()=>{}))
     }
-    unsubs.push(onSnapshot(col('presence'),snap=>{
+    unsubs.push(onSnapshot(col('presence'),{includeMetadataChanges:true},snap=>{
+      if(snap.metadata.fromCache){setD(p=>({...p,onlineCount:null}));return}
       const cutoff=Date.now()-180000
       const active=snap.docs.filter(x=>{const ts=x.data().ts?.toMillis?.();return ts&&ts>cutoff}).length
       setD(p=>({...p,onlineCount:active}))
@@ -291,7 +296,7 @@ function AdminSession({s}){
         if(next>prev){try{localStorage.setItem('rfq_peak_live',String(next))}catch{}}
         return next
       })
-    },()=>{}))
+    },()=>setD(p=>({...p,onlineCount:null}))))
     return()=>unsubs.forEach(u=>u())
   },[role])
 
@@ -321,7 +326,7 @@ function AdminSession({s}){
   // Navigation: [key, label, group]. Every page from earlier versions is still here.
   const NAV=[
     ['home','نظرة عامة','main',true],
-    ['users','المستخدمون','main',can(s,'analytics')||can(s,'tickets')],
+    ['users','المستخدمون','main',can(s,'outbound')||can(s,'tickets')],
     ['tickets',`الدعم الفني`,'engage',can(s,'tickets'),openCount],
     ['community','المجتمع','engage',can(s,'tickets')],
     ['msgs','الإشعارات والحملات','engage',can(s,'outbound')],
@@ -630,7 +635,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
-            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={loadStatic} lang={lang}/>
+            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={loadStatic} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
                 <span>تصدير البيانات وإدارة الإحصائيات</span>
@@ -663,30 +668,12 @@ function AdminSession({s}){
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience/></div>}
-          {tab==='users'&&<AdminUsers d={d} openUser360={openUser360} exportCsv={exportCsv}/>}
+          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={loadStatic} openUser360={openUser360} exportCsv={exportCsv}/>}
           {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}
           {tab==='prices'&&can(s,'services')&&<AdminPrices/>}
-          {tab==='health'&&top&&<div className="space-y-4">
-            <AdminHealth/>
-            <div className={card+' space-y-2'}>
-              <h3 className="text-sm font-bold">📋 سجل العمليات الإدارية (Audit Logs — آخر {auditLogs.length} عملية)</h3>
-              <div className="max-h-72 overflow-y-auto space-y-1.5 text-xs">
-                {auditLogs.map(al=>(
-                  <div key={al.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
-                    <div>
-                      <span className="font-extrabold text-brand">{al.action}</span>
-                      <span className="mx-1.5 text-slate-500">·</span>
-                      <span>{al.detail}</span>
-                    </div>
-                    <span className="text-[10px] text-slate-400" dir="ltr">{al.actor||''}</span>
-                  </div>
-                ))}
-                {!auditLogs.length&&<p className="text-slate-400">لا توجد عمليات مسجلة بعد.</p>}
-              </div>
-            </div>
-          </div>}
+          {tab==='health'&&top&&<AdminHealth/>}
 
           {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
             <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="community_mod">أدمن مجتمع (Community Admin)</option><option value="moderator">Moderator</option></select>
@@ -1079,7 +1066,7 @@ function AdminSession({s}){
               <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-extrabold text-nile dark:text-mint">🤖 مراقبة اسأل رفيق (AI)</span>
-                  <span className="text-[11px] font-bold text-slate-500">طلبات: {aiStats.total} · نجاح: {aiStats.ok} · محلي: {aiStats.fallback} · متوسط: {aiStats.avgMs}ms</span>
+                  <span className="text-[11px] font-bold text-slate-500">طلبات: {aiStats.total??'—'} · نجاح: {aiStats.ok??'—'} · محلي: {aiStats.fallback??'—'} · متوسط: {aiStats.avgMs==null?'—':aiStats.avgMs+'ms'}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-xs">
                   <label className="flex items-center gap-1.5 font-bold"><input type="checkbox" checked={playOn} onChange={e=>setPlayOn(e.target.checked)}/>تفعيل زر تقييم Google Play</label>
