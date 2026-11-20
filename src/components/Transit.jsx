@@ -6,7 +6,7 @@ import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
 import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords } from '../utils/location'
-import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod } from '../utils/catalogBrowse'
+import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
 import { useEffect, useState } from 'react'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,ChevronDown,ChevronUp,Bus,X,Plus} from 'lucide-react'
 import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
@@ -116,15 +116,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')]
   const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
-  const trainsByNumber=new Map(TRAINS.map(train=>[train.no,train]))
-  remoteTransit.filter(item=>item.type==='train'&&item.no).forEach(item=>{
-    const base=trainsByNumber.get(item.no)
-    trainsByNumber.set(item.no,{...base,...item,
-      type:item.trainClass||base?.type||'قطار',
-      scheduleSource:item.stopTimes?.length?item.source:undefined,
-      scheduleVerifiedAt:item.stopTimes?.length?item.verifiedAt:undefined})
-  })
-  const allTrains=[...trainsByNumber.values()].map(train=>({
+  const trainNumber=no=>catalogSearchKey(no).split(' ')[0]
+  const managedTrains=remoteTransit.filter(item=>item.type==='train'&&item.no)
+  const managedNumbers=new Set(managedTrains.map(item=>trainNumber(item.no)))
+  const allTrains=[
+    ...TRAINS.filter(train=>!managedNumbers.has(trainNumber(train.no))),
+    ...managedTrains.map(item=>({...item,type:item.trainClass||'قطار'})),
+  ].map(train=>({
     ...train,
     stops:Array.isArray(train.stops)?train.stops.filter(stop=>typeof stop==='string'):[]
   }))
@@ -166,17 +164,15 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     const next=[{id,from:route.from,to:route.to,count:route.count,fare:route.fare},...saved]
     setSaved(next);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(next))}catch{}
   }
-  const filteredTrains=allTrains.filter(train=>{
+  const railStations=[...new Set(allTrains.flatMap(train=>train.stops))].sort((a,b)=>a.localeCompare(b,'ar'))
+  const filteredTrains=allTrains.flatMap(train=>{
     const q=catalogSearchKey(trainQ)
-    const matches=[train.no,train.type,train.line,...train.stops].some(value=>catalogSearchKey(value).includes(q))
-    if(!matches)return false
-    if(trainClass!=='all'&&!String(train.type||'').includes(trainClass))return false
-    const line=String(train.line||'')
-    if(trainFrom!=='الكل'&&!line.startsWith(trainFrom)&&!train.stops[0]?.includes(trainFrom))return false
-    if(trainTo!=='الكل'&&!line.includes('← '+trainTo)&&!train.stops.some(stop=>stop.includes(trainTo)))return false
-    return trainPeriod==='all'||trainDeparturePeriod(train.dep)===trainPeriod
+    if(![train.no,train.type,train.line,...train.stops].some(value=>catalogSearchKey(value).includes(q)))return []
+    if(trainClass!=='all'&&!String(train.type||'').includes(trainClass))return []
+    const leg=trainLeg(train,trainFrom,trainTo)
+    if(!leg||(trainPeriod!=='all'&&trainDeparturePeriod(leg.dep)!==trainPeriod))return []
+    return [{...train,leg}]
   })
-
   const filteredBrt=BRT_ROUTE.stations.filter(s=>!brtQ.trim()||s.includes(brtQ.trim()))
   const timelineSteps=route?.steps?((showAllSteps||route.steps.length<=7)?route.steps:route.steps.filter((st,idx)=>idx===0||idx===route.steps.length-1||route.interchanges.some(ic=>ic.station===st.station))):[]
   const totalLoggedSpend=tripLogs.reduce((s,x)=>s+(Number(x.cost)||0),0)
@@ -580,10 +576,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </div>
         <div className="grid grid-cols-2 gap-2">
           <select aria-label="محطة قيام القطار" value={trainFrom} onChange={e=>setTrainFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-            {['الكل','القاهرة','الجيزة','الإسكندرية','المنصورة','أسوان'].map(f=><option key={f} value={f}>{f==='الكل'?'من: الكل':`من: ${f}`}</option>)}
+            {['الكل',...railStations].map(f=><option key={f} value={f}>{f==='الكل'?'من: الكل':`من: ${f}`}</option>)}
           </select>
           <select aria-label="محطة وصول القطار" value={trainTo} onChange={e=>setTrainTo(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-            {['الكل','الإسكندرية','أسوان','الأقصر','أسيوط','سوهاج','المنصورة','طنطا','بورسعيد','دمياط','السويس','مرسى مطروح'].map(t=><option key={t} value={t}>{t==='الكل'?'إلى: الكل':`إلى: ${t}`}</option>)}
+            {['الكل',...railStations].map(t=><option key={t} value={t}>{t==='الكل'?'إلى: الكل':`إلى: ${t}`}</option>)}
           </select>
         </div>
         <input type="search" aria-label="ابحث عن قطار" value={trainQ} onChange={e=>setTrainQ(e.target.value)} placeholder="ابحث برقم القطار أو المحطة أو الدرجة (مثال: 2023، تالجو، بشتيل، أسيوط)..." className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
@@ -594,18 +590,17 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <span className="text-sm">قطار {t.no} — {t.type}</span>
           <div className="flex items-center gap-1.5">
             <span className="text-brand">{t.line}</span>
-            <button type="button" onClick={()=>shareTripCard({title:`قطار ${t.no} · ${t.type}`,from:t.stops[0],to:t.stops.at(-1),price:t.priceVerifiedAt?t.price:undefined,stationsCount:t.stops.length,schedule:t.scheduleVerifiedAt&&t.scheduleSource?`${t.dep} · ${t.arr}`:'راجع جدول الحجز',note:`المحطات المسجّلة: ${t.stops.join(' ← ')} · enr.gov.eg`,modeLabel:'سكك حديد مصر'},`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)} className="rounded-lg bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
+            <button type="button" onClick={()=>shareTripCard({title:`قطار ${t.no} · ${t.type}`,from:t.leg.from,to:t.leg.to,price:t.priceVerifiedAt?t.price:undefined,stationsCount:t.stops.length,schedule:t.leg.scheduled?`${t.leg.dep||'—'} · ${t.leg.arr||'—'}`:'راجع جدول الحجز',note:`المحطات المسجّلة: ${t.stops.join(' ← ')} · enr.gov.eg`,modeLabel:'سكك حديد مصر'},`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)} className="rounded-lg bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>
-        <p className="leading-5">{t.scheduleVerifiedAt&&t.scheduleSource?'المواعيد المسجّلة':'مواعيد استرشادية من الدليل'}: قيام {t.dep||'—'} · وصول {t.arr||'—'}</p>
+        <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد استرشادية من الدليل'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
         <details className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
           <summary className="cursor-pointer font-bold">المحطات والمواعيد</summary>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full text-start text-xs">
               <thead><tr className="border-b border-line text-start"><th scope="col" className="py-2 text-start">المحطة المسجّلة</th><th scope="col" className="text-start">الوصول</th><th scope="col" className="text-start">القيام</th></tr></thead>
               <tbody>{t.stops.map((name,index)=>{
-                const recorded=Array.isArray(t.stopTimes)?t.stopTimes[index]:null
-                const stop=t.scheduleVerifiedAt&&t.scheduleSource&&recorded?.station===name?recorded:null
+                const stop=t.leg.stopTimes[index]
                 return <tr key={name+index} className="border-b border-line"><th scope="row" className="py-2 text-start font-medium">{name}</th><td>{stop?.arrival||'—'}</td><td>{stop?.departure||'—'}</td></tr>
               })}</tbody>
             </table>

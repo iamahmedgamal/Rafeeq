@@ -50,3 +50,22 @@ export function trainDeparturePeriod(value) {
   if (h24 < 12) return 'morning'
   return h24 < 18 ? 'afternoon' : 'night'
 }
+
+export function trainLeg(train, from, to) {
+  const stops = Array.isArray(train.stops) ? train.stops : []
+  const start = from === 'الكل' ? 0 : stops.indexOf(from)
+  const end = to === 'الكل' ? stops.length - 1 : stops.indexOf(to, start + 1)
+  if ((from !== 'الكل' || to !== 'الكل') && (start < 0 || end <= start)) return null
+  const recorded = Array.isArray(train.stopTimes) && stops.length >= 2 &&
+    train.stopTimes.length === stops.length && train.stopTimes.every((row, i) => row?.station === stops[i])
+  const scheduled = Boolean(recorded && train.scheduleSource && train.scheduleVerifiedAt)
+  return {
+    scheduled,
+    dep: scheduled ? train.stopTimes[start]?.departure : start === 0 ? train.dep : '',
+    arr: scheduled ? train.stopTimes[end]?.arrival : end === stops.length - 1 ? train.arr : '',
+    stopTimes: scheduled ? train.stopTimes : [],
+    stops,
+    from: stops[start],
+    to: stops[end],
+  }
+}

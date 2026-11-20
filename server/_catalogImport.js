@@ -40,7 +40,12 @@ export function normalizeCatalogRow(kind,row) {
   if(kind==='transit'&&(!['train','bus','hub','metro'].includes(normalized.type)||!(normalized.no||normalized.hub||normalized.line||normalized.route)))return null
   if(normalized.stopTimes&&(normalized.type!=='train'||!normalized.no||!normalized.stops||
     normalized.stopTimes.length!==normalized.stops.length||
-    normalized.stopTimes.some((stop,index)=>stop.station!==normalized.stops[index])))return null
+    normalized.stopTimes.some((stop,index)=>stop.station!==normalized.stops[index])||
+    !normalized.stopTimes.some(stop=>stop.arrival||stop.departure)))return null
+  if(normalized.stopTimes){
+    normalized.scheduleSource=normalized.source
+    normalized.scheduleVerifiedAt=normalized.verifiedAt
+  }
   if(kind==='guides'&&normalized.type&&normalized.type!=='qa')return null
   if(kind==='guides')normalized.type='qa'
   const identity=[kind,normalized.name||normalized.q||normalized.hub||normalized.no||normalized.line||normalized.route,normalized.gov||normalized.type||''].join('|').normalize('NFKC').replace(/\s+/g,' ').toLowerCase()

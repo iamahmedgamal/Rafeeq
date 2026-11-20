@@ -111,6 +111,31 @@ test('the public product read handler lists sanitized published records and obey
   await write('settings/liveControl',{states:{products:'active'}})
 })
 
+test('owner can review, publish and roll back sourced train stops without filling missing times',async t=>{
+  installBoundary(t)
+  const row={
+    type:'train',no:'9901',line:'اختبار ← اختبار',source:'https://example.test/timetable',verifiedAt:'2026-02-01',
+    stops:['بداية اختبار','وسط اختبار','نهاية اختبار'],
+    stopTimes:[{station:'بداية اختبار',departure:'08:00'},{station:'وسط اختبار'},{station:'نهاية اختبار',arrival:'10:30'}]
+  }
+  const request={action:'catalog_preview',kind:'transit',rows:[row]}
+  assert.equal((await call(account,'one@example.test',request)).code,403)
+  const invalid={...row,stopTimes:[...row.stopTimes.slice(0,2),{station:'نهاية اختبار',arrival:'25:00'}]}
+  assert.equal((await call(account,owner,{...request,rows:[invalid]})).data.rows[0].status,'invalid')
+  const preview=await call(account,owner,request)
+  assert.equal(preview.code,200)
+  const [{id}]=preview.data.rows
+  const batchId=preview.data.batchId
+  assert.equal(await get('transitData/'+id),null)
+  assert.equal((await call(account,owner,{action:'catalog_publish',kind:'transit',batchId,selected:[id]})).code,200)
+  const published=await get('transitData/'+id)
+  assert.equal(published.scheduleSource,row.source)
+  assert.equal(published.scheduleVerifiedAt,row.verifiedAt)
+  assert.deepEqual(published.stopTimes[1],{station:'وسط اختبار',arrival:'',departure:''})
+  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId})).code,200)
+  assert.equal(await get('transitData/'+id),null)
+})
+
 test('product publications and suggestions respect the published pause in real Firestore commits',async t=>{
   installBoundary(t)
   await write('settings/liveControl',{schemaVersion:1,cards:[{id:'products',state:'active'}],states:{products:'active'}})
