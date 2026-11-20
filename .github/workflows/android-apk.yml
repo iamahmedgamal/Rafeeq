@@ -130,10 +130,10 @@ jobs:
           mp = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           ms = mp.read_text(encoding='utf-8')
           prov = '<provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" /></provider>'
-          if 'file_paths' not in ms and 'androidx.core.content.FileProvider' not in ms:
-              if 'usesCleartextTraffic' not in ms:
+          if 'usesCleartextTraffic' not in ms:
               ms = ms.replace('<application ', '<application android:usesCleartextTraffic="true" ', 1)
-          ms = ms.replace('</application>', prov + '\n    </application>', 1)
+          if 'file_paths' not in ms and 'androidx.core.content.FileProvider' not in ms:
+              ms = ms.replace('</application>', prov + '\n    </application>', 1)
           svc_and_widgets = '''    <service android:name="eg.rafeeq.app.RafeeqAudioService" android:foregroundServiceType="mediaPlayback" android:exported="false" />
               <receiver android:name="eg.rafeeq.app.PrayerWidgetProvider" android:exported="false" android:label="رفيق — مواقيت الصلاة"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_info" /></receiver>
               <receiver android:name="eg.rafeeq.app.DhikrWidgetProvider" android:exported="true" android:label="رفيق — ذكر اليوم"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dhikr_info" /></receiver>
@@ -148,9 +148,7 @@ jobs:
                   </intent-filter>'''
               ms = ms.replace('</activity>', links + '\n        </activity>', 1)
           if 'RafeeqAudioService' not in ms:
-              if 'usesCleartextTraffic' not in ms:
-              ms = ms.replace('<application ', '<application android:usesCleartextTraffic="true" ', 1)
-          ms = ms.replace('</application>', svc_and_widgets + '\n    </application>', 1)
+              ms = ms.replace('</application>', svc_and_widgets + '\n    </application>', 1)
           for perm in ['android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK', 'android.permission.WAKE_LOCK']:
               if perm not in ms:
                   ms = ms.replace('<application', f'<uses-permission android:name="{perm}" />\n    <application', 1)
@@ -160,9 +158,7 @@ jobs:
           }
           for name, resource in metadata.items():
               if name not in ms:
-                  if 'usesCleartextTraffic' not in ms:
-              ms = ms.replace('<application ', '<application android:usesCleartextTraffic="true" ', 1)
-          ms = ms.replace('</application>', f'<meta-data android:name="{name}" android:resource="{resource}"/>\n    </application>', 1)
+                  ms = ms.replace('</application>', f'<meta-data android:name="{name}" android:resource="{resource}"/>\n    </application>', 1)
           mp.write_text(ms, encoding='utf-8')
           pathlib.Path('android/app/src/main/res/drawable').mkdir(parents=True, exist_ok=True)
           pathlib.Path('android/app/src/main/res/layout').mkdir(parents=True, exist_ok=True)

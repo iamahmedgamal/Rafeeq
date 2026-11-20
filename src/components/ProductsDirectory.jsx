@@ -12,8 +12,8 @@ import { isValidHttpsUrl } from '../utils/dataValidation'
 const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night'
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
 const label = {
-  listed: ['مدرج ضمن الحملة المذكورة', 'Listed by the named campaign', 'bg-rose-100 text-rose-900'],
-  reviewed: ['غير مدرج ضمن الحملات اللي اتراجعت', 'Not listed by the reviewed campaigns', 'bg-emerald-100 text-emerald-900'],
+  listed: ['مقاطعة', 'Boycott', 'bg-rose-100 text-rose-900'],
+  reviewed: ['بديل مصري / آمن', 'Egyptian / Safe Alternative', 'bg-emerald-100 text-emerald-900'],
   unknown: ['غير مؤكد أو قيد المراجعة', 'Unconfirmed or under review', 'bg-amber-100 text-amber-900']
 }
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
@@ -301,9 +301,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
       <div className="flex flex-wrap gap-2">
-        <button type="button" className="rf-tap rounded-lg px-3 py-1.5 text-sm font-bold underline" onClick={()=>setFilters({})}>{tr('آخر المراجعات','Latest reviews')}</button>
-        <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-lg px-3 py-1.5 text-sm font-bold underline aria-pressed:bg-paper dark:aria-pressed:bg-night" onClick={()=>setFilters({classification:'listed'})}>{tr('ضمن حملات موثقة','Documented campaigns')}</button>
-        <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-lg px-3 py-1.5 text-sm font-bold underline aria-pressed:bg-paper dark:aria-pressed:bg-night" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','Products with alternatives')}</button>
+        <button type="button" aria-pressed={!filters.classification&&!filters.alternatives} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-nile aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({})}>{tr('الكل','All')}</button>
+        <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900 aria-pressed:bg-rose-600 aria-pressed:text-white dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200" onClick={()=>setFilters({classification:'listed'})}>{tr('مقاطعة','Boycott')}</button>
+        <button type="button" aria-pressed={filters.classification==='reviewed'} className="rf-tap rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-900 aria-pressed:bg-brand aria-pressed:text-white dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200" onClick={()=>setFilters({classification:'reviewed'})}>{tr('بدائل مصرية','Alternatives')}</button>
+        <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','With alternatives')}</button>
       </div>
       <div className="flex flex-wrap gap-2" aria-label={tr('التصنيفات','Categories')}>
         {[['',tr('الكل','All')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>

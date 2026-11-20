@@ -1,6 +1,6 @@
-# Rafeeq Status — 2.8.7 (Build 287)
+# Rafeeq Status — 2.8.8 (Build 288)
 
-- Current version: `2.8.7`, build `287` (2026-11-20).
+- Current version: `2.8.8`, build `288` (2026-11-20).
 - Local checks: lint PASS; 230/230 tests PASS; production web build PASS, zero warnings.
 - API folder: strictly 12 endpoint files (`api/*.js`); server helpers isolated in `server/`.
 - Android native features: FCM Push token registration, native background `RafeeqAudioService` with `MediaStyle` notification, redesigned 4 home screen widgets with instant prayer sync, double-back exit confirmation.
