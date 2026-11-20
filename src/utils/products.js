@@ -1,0 +1,165 @@
+import { isValidHttpsUrl } from './dataValidation.js'
+
+const arabicDigits = '٠١٢٣٤٥٦٧٨٩'
+const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
+export const PRODUCT_CLASSIFICATIONS = ['listed', 'reviewed', 'unknown']
+export const PRODUCT_CATEGORIES = Object.freeze({
+  drinks:['مشروبات','Drinks'], food:['أغذية','Food'], restaurants:['مطاعم','Restaurants'],
+  personal:['عناية شخصية','Personal care'], cleaning:['منظفات','Cleaning'], home:['مستلزمات البيت','Household'], other:['أخرى','Other']
+})
+
+export function productBarcode(value) {
+  const code = String(value || '').trim().replace(/[٠-٩]/g, char => arabicDigits.indexOf(char)).replace(/[۰-۹]/g, char => persianDigits.indexOf(char))
+  if (!/^([0-9]{8}|[0-9]{12,14})$/.test(code)) return ''
+  const digits = [...code].map(Number)
+  const check = digits.pop()
+  const sum = digits.reverse().reduce((total, digit, index) => total + digit * (index % 2 ? 1 : 3), 0)
+  return (10 - sum % 10) % 10 === check ? code.padStart(14, '0') : ''
+}
+
+export function codeFromScan(value) {
+  return productBarcode(value) || productBarcode(String(value || '').match(/^https:\/\/id\.gs1\.org\/01\/([0-9]{14})(?:[/?#]|$)/)?.[1])
+}
+
+export function codeFromBarcodeDetection({rawValue,format}) {
+  if(format!=='upc_e')return codeFromScan(rawValue)
+  if(!/^[01]\d{7}$/.test(rawValue))return ''
+  const [ns,a,b,c,d,e,f,check]=rawValue
+  if(f<='2')return productBarcode(ns+a+b+f+'0000'+c+d+e+check)
+  if(f==='3')return productBarcode(ns+a+b+c+'00000'+d+e+check)
+  if(f==='4')return productBarcode(ns+a+b+c+d+'00000'+e+check)
+  return productBarcode(ns+a+b+c+d+e+'0000'+f+check)
+}
+
+const field = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : ''
+const sourceOf = row => field(row?.source, 500)
+function reviewedDate(value, now) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return ''
+  const date = new Date(value + 'T00:00:00Z')
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date.getTime() <= now ? value : ''
+}
+
+export function normalizeProduct(raw, now = Date.now()) {
+  const name = field(raw?.name, 100)
+  const nameEn = field(raw?.nameEn, 100)
+  const source = sourceOf(raw)
+  const verifiedAt = reviewedDate(raw?.verifiedAt, now)
+  const classification = raw?.classification
+  const gtin = productBarcode(raw?.gtin)
+  if ((!name && !nameEn) || !isValidHttpsUrl(source) || !verifiedAt || !PRODUCT_CLASSIFICATIONS.includes(classification) || (raw.gtin && !gtin)) return null
+
+  const brand = field(raw.brand, 90)
+  const parent = field(raw.parent, 90)
+  const origin = field(raw.origin, 60)
+  const manufacture = field(raw.manufacture, 60)
+  const ownership = field(raw.ownership, 60)
+  const campaign = field(raw.campaign, 140)
+  const reason = field(raw.reason, 360)
+  const campaignSource = sourceOf({ source: raw.campaignSource })
+  if (classification !== 'unknown' && (!campaign || !isValidHttpsUrl(campaignSource) || !reason)) return null
+
+  const alternatives = Array.isArray(raw.alternatives) ? raw.alternatives.slice(0, 5).map(item => ({
+    name:field(item?.name, 100), source:sourceOf(item),
+    ...(field(item?.reason,180)?{reason:field(item.reason,180)}:{})
+  })) : []
+  if (alternatives.some(item => !item.name || !isValidHttpsUrl(item.source))) return null
+  const category=raw.category||''
+  if(category&&!Object.hasOwn(PRODUCT_CATEGORIES,category))return null
+  const aliases=Array.isArray(raw.aliases)?[...new Set(raw.aliases.slice(0,6).map(value=>field(value,60)).filter(Boolean))]:[]
+  return {
+    name, nameEn, source, verifiedAt, gtin, classification, brand, parent, origin, manufacture, ownership,
+    ...(classification === 'unknown' ? { campaign:'', reason:'', campaignSource:'' } : { campaign, reason, campaignSource }),
+    alternatives,...(category?{category}:{}),...(aliases.length?{aliases}:{})
+  }
+}
+
+export const PRODUCT_SEARCH_MAX = 80
+
+export function productSearchText(value) {
+  return String(value || '').normalize('NFKD').replace(/\p{M}/gu, '').replace(/ـ/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim().replace(/\s+/g, ' ').replace(/(^| )ال(?=[\p{Script=Arabic}]{3})/gu,'$1')
+}
+
+export function productSearchKeys(product) {
+  const keys = new Set()
+  for (const value of [product.name, product.nameEn, product.brand, product.parent,...(Array.isArray(product.aliases)?product.aliases.slice(0,6):[])]) {
+    const words = productSearchText(value).slice(0,100).split(' ')
+    for (let start = 0; start < words.length; start++) {
+      const phrase = words.slice(start).join(' ').slice(0, PRODUCT_SEARCH_MAX)
+      for (let size = 2; size <= phrase.length; size++) {
+        if (phrase[size - 1] !== ' ') keys.add(phrase.slice(0, size))
+      }
+    }
+  }
+  return [...keys]
+}
+
+const browseFields=['category','origin','company','campaign','classification','alternatives']
+const browseEntry=(key,value)=>key==='classification'?value:productSearchText(value).slice(0,90)
+export const productBrowseKey=filters=>JSON.stringify(browseFields.map(key=>[key,browseEntry(key,filters[key])]).filter(([,value])=>value))
+
+export function productBrowseKeys(product) {
+  const common={category:product.category,origin:product.origin,campaign:product.campaign,
+    alternatives:product.alternatives?.length?'yes':'',
+    classification:`${product.criteriaVersion||'_'}:${product.classification||'unknown'}`}
+  const keys=new Set()
+  for(const company of new Set([product.parent,product.brand,''])){
+    const facets={...common,company}
+    const present=browseFields.filter(key=>facets[key])
+    for(let mask=1;mask<(1<<present.length);mask++){
+      keys.add(productBrowseKey(Object.fromEntries(present.filter((_,i)=>mask&(1<<i)).map(key=>[key,facets[key]]))))
+    }
+  }
+  return [...keys]
+}
+
+export const PRODUCT_REVIEW_DIMENSIONS = {
+  origin:'بلد المنشأ', nationality:'جنسية الشركة', ownership:'الملكية',
+  campaign:'الحملات المعلنة', relationships:'العلاقات الموثقة'
+}
+
+export function productCriteria(value) {
+  const required=value?.required
+  if (!Array.isArray(required) || !required.includes('campaign') ||
+      required.some(key=>!Object.hasOwn(PRODUCT_REVIEW_DIMENSIONS,key))) return null
+  return {required:[...new Set(required)],version:typeof value.version==='string'?value.version:''}
+}
+
+export function productEvidence(raw, required, now=Date.now()) {
+  const evidence={}
+  for(const key of required){
+    const input=raw?.[key]
+    const reason=field(input?.reason,360)
+    const source=field(input?.source,500)
+    const date=reviewedDate(input?.date,now)
+    if(!reason||!date||!isValidHttpsUrl(source))return null
+    evidence[key]={reason,source,date}
+  }
+  return evidence
+}
+
+export function currentProductClassification(row, criteria) {
+  return (criteria?.version||'')===(row.criteriaVersion||'') ?
+    (PRODUCT_CLASSIFICATIONS.includes(row.classification)?row.classification:'unknown') : 'unknown'
+}
+
+export function gs1CountryHint(gtin) {
+  const code = productBarcode(gtin)
+  if (!code) return null
+  const ean = code.startsWith('0') ? code.slice(1) : code
+  const p3 = ean.slice(0, 3)
+  const p2 = Number(ean.slice(0, 2))
+  if (p3 === '622') return { code: '622', ar: 'مصر (GS1 622)', en: 'Egypt (GS1 622)' }
+  if (p3 === '628') return { code: '628', ar: 'السعودية (GS1 628)', en: 'Saudi Arabia (GS1 628)' }
+  if (p3 === '629') return { code: '629', ar: 'الإمارات (GS1 629)', en: 'UAE (GS1 629)' }
+  if (p3 === '729') return { code: '729', ar: 'مسجّل بإسرائيل (GS1 729)', en: 'Israel prefix (GS1 729)' }
+  if (p2 >= 0 && p2 <= 13) return { code: ean.slice(0, 2), ar: 'أمريكا / كندا', en: 'USA / Canada' }
+  if (p2 >= 30 && p2 <= 37) return { code: ean.slice(0, 2), ar: 'فرنسا', en: 'France' }
+  if (p2 >= 40 && p2 <= 44) return { code: ean.slice(0, 2), ar: 'ألمانيا', en: 'Germany' }
+  if (p2 === 50) return { code: '50', ar: 'المملكة المتحدة', en: 'United Kingdom' }
+  if (p2 === 54) return { code: '54', ar: 'بلجيكا / لوكسمبورج', en: 'Belgium / Luxembourg' }
+  if (p2 === 76) return { code: '76', ar: 'سويسرا', en: 'Switzerland' }
+  if (p2 === 87) return { code: '87', ar: 'هولندا', en: 'Netherlands' }
+  return null
+}

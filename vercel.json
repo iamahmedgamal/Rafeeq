@@ -1,4 +1,8 @@
 {
+  "buildCommand": "npm run lint && npm test && npm run build",
+  "redirects": [
+    { "source": "/version.json", "destination": "/api/account?action=android_release", "permanent": false }
+  ],
   "rewrites": [
     {
       "source": "/privacy",
@@ -29,7 +33,7 @@
       "destination": "/about/index.html"
     },
     {
-      "source": "/((?!api/|privacy\\.html).*)",
+      "source": "/((?!api/|privacy\\.html|build-info\\.json).*)",
       "destination": "/index.html"
     }
   ],
@@ -44,6 +48,14 @@
     }
   ],
   "headers": [
+    {
+      "source": "/build-info.json",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
+      "source": "/version.json",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
     {
       "source": "/(.*)",
       "headers": [

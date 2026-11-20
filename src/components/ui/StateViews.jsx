@@ -23,7 +23,7 @@ export function FreshnessBadge({ status = 'fresh', label = 'محدّث' }) {
 export function OfflineBanner({ message = 'أنت تعمل الآن بدون اتصال — يتم عرض البيانات المحفوظة محلياً.' }) {
   return (
     <div className="flex items-center gap-2 rounded-2xl border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
-      <WifiOff size={15} className="shrink-0" />
+      <WifiOff aria-hidden="true" size={15} className="shrink-0" />
       <span>{message}</span>
     </div>
   )
@@ -37,11 +37,25 @@ export function SectionCard({ children, className = '' }) {
   )
 }
 
+export function SectionSwitch({ label, value, onChange, options }) {
+  return <div role="group" aria-label={label} className="flex flex-wrap gap-1.5 rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night">
+    {options.map(([key, name, Icon]) => {
+      const selected = key === value
+      return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}
+        className={'rf-press inline-flex min-h-11 min-w-0 flex-auto items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition-colors ' +
+          (selected ? 'bg-nile text-white dark:bg-brand-deep' : 'bg-white text-nile hover:bg-mint-wash dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night-line')}>
+        {Icon && <Icon aria-hidden="true" size={15} className="shrink-0" />}
+        <span className="break-words">{name}</span>
+      </button>
+    })}
+  </div>
+}
+
 export function LoadingState({ text = 'جاري التحميل...' }) {
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-5 text-center shadow-sm dark:border-night-line dark:bg-night-2">
-        <Loader2 size={18} className="animate-spin text-emerald" />
+      <div role="status" className="flex items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-5 text-center shadow-sm dark:border-night-line dark:bg-night-2">
+        <Loader2 aria-hidden="true" size={18} className="motion-safe:animate-spin text-emerald" />
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-300">{text}</p>
       </div>
       <div className="grid grid-cols-2 gap-3">

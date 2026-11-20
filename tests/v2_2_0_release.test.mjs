@@ -28,7 +28,7 @@ test('the thenable trap is real: awaiting a Capacitor-style proxy never settles'
 test('notification card: real Android state, one-tap fixes, and an immediate test that skips AlarmManager', () => {
   const card = read('src/components/NotificationHealth.jsx')
   for (const s of ['openNotificationSettings', 'openExactAlarmSettings', 'getDeviceNotificationInfo', 'showNativeNow', 'تفاصيل للدعم الفني']) assert.ok(card.includes(s), s)
-  assert.ok(/schedule\(\{ notifications: \[\{ id: 9998, title: 'رفيق', body: '[^']+' \}\] \}\)/.test(card), 'instant test has no schedule')
+  assert.ok(/schedule\(\{ notifications: \[\{ \.\.\.ANDROID_NOTIFICATION_BRAND, id: 9998, title: 'رفيق', body: '[^']+' \}\] \}\)/.test(card), 'instant test has no schedule')
   const np = read('src/utils/notificationPrefs.js')
   assert.ok(np.includes('getPending') && np.includes('needsExact'), 'prayer test confirms the alarm is queued and reports exact-alarm state')
 })
@@ -36,7 +36,7 @@ test('notification card: real Android state, one-tap fixes, and an immediate tes
 test('native RafeeqSystem plugin ships with the APK and the APK version follows version.json', () => {
   const java = read('android-src/eg/rafeeq/app/RafeeqSystemPlugin.java')
   for (const m of ['getInfo', 'openNotificationSettings', 'openExactAlarmSettings', 'openAppSettings', 'showNow']) assert.ok(java.includes(`public void ${m}(PluginCall call)`), m)
-  assert.ok(java.includes('@CapacitorPlugin(name = "RafeeqSystem")'))
+  assert.match(java, /@CapacitorPlugin\(\s*name = "RafeeqSystem"/)
   const wf = read('.github/workflows/android-apk.yml')
   assert.ok(wf.includes('cp android-src/eg/rafeeq/app/*.java') && wf.includes('registerPlugin(RafeeqSystemPlugin.class);'))
   assert.ok(wf.includes('USE_EXACT_ALARM'), 'direct APK can deliver prayer alerts on time')

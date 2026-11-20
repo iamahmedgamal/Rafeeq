@@ -1,19 +1,32 @@
-export const APP_VERSION = '2.8.0'
-export const APP_BUILD = 280
-export const APP_RELEASE_NOTES = "إشعارات أندرويد بقت بتوصل بأولوية عالية من قناة «رسائل رفيق»، وجهازك بيتربط بالإشعارات أول ما تسمح بيها.\nزر «إشعار فوري» بيبعت إشعار واحد بس، والأجهزة القديمة بتتشال من قائمة الإرسال تلقائياً.\nالتطبيق مبقاش يطلب الموقع أول ما يفتح؛ الطقس ومواقيت الصلاة بيستخدموا موقعك بس لو سمحت بيه قبل كده.\nإصلاح زر «إجراءات سريعة» العائم، وحذف مكاتب مرور مكررة، وتحسينات في لوحة التحكم."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.8.2'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 282
+export const APP_RELEASE_NOTES = "إضافة طلب إذن الكاميرا الفوري لأندرويد عند مسح الباركود.\nدعم الاستيراد الجماعي للمنتجات والبدائل من لوحة الإدارة.\nتبسيط التبليغ عن الباركود المفقود وإظهار بلد تسجيل الكود.\nتنظيف بيانات المدارس من الأرقام الوهمية والسجلات المكررة."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
 }
 
-export async function checkForAppUpdate(manifestUrl = 'https://rafeeq-eg.vercel.app/version.json') {
+export async function installedAppVersion() {
+  try {
+    const info=await globalThis.window?.Capacitor?.Plugins?.App?.getInfo()
+    const build=Number(info?.build)
+    if(info?.version&&Number.isSafeInteger(build)&&build>0)return {version:info.version,build}
+  }catch{}
+  return {version:APP_VERSION,build:APP_BUILD}
+}
+
+export async function checkForAppUpdate(manifestUrl = 'https://rafeeq-eg.vercel.app/api/account?action=android_release') {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 4000)
   try {
-    const res = await fetch(`${manifestUrl}?t=${Date.now()}`, { signal: ctrl.signal })
+    const installed=await installedAppVersion()
+    const res = await fetch(manifestUrl, { signal: ctrl.signal, cache:'no-store' })
     if (!res.ok) return null
     const data = await res.json()
-    if (isNewerBuild(data?.build)) return data
+    const expected='https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v'+data?.version+'/rafeeq.apk'
+    if (data?.packageName==='eg.rafeeq.app' && /^\d+\.\d+\.\d+$/.test(data.version) &&
+      Number.isInteger(data.build) && /^[a-f0-9]{64}$/.test(data.apkSha256) &&
+      data.apkUrl===expected && isNewerBuild(data.build, installed.build)) return data
     return null
   } catch {
     return null
@@ -37,8 +50,8 @@ export async function applyOtaOrStoreUpdate(updateInfo, fallbackStoreUrl = '') {
   return { mode: 'none', ok: false }
 }
 
-export async function downloadAndInstallApk(apkUrl, onProgress) {
-  if (!apkUrl) return false
+export async function downloadAndInstallApk(update, onProgress) {
+  if (!update?.apkUrl || !update.apkSha256) return false
   try {
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
     const installer = cap?.Plugins?.ApkInstaller
@@ -50,7 +63,7 @@ export async function downloadAndInstallApk(apkUrl, onProgress) {
         })).catch(() => null)
       }
       try {
-        await installer.downloadAndInstall({ url: apkUrl })
+        await installer.downloadAndInstall({ url:update.apkUrl, build:update.build, sha256:update.apkSha256 })
         return true
       } finally {
         listener?.remove?.()
@@ -60,7 +73,8 @@ export async function downloadAndInstallApk(apkUrl, onProgress) {
     const errMsg = String(e?.message || e || '')
     if (errMsg.includes('NEEDS_PERMISSION')) return 'needs_permission'
     if (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.ApkInstaller?.downloadAndInstall) {
-      return 'error:' + (errMsg || 'تعذر التحميل داخل التطبيق')
+      const reasons={INVALID_APK:'الملف اللي اتحمّل ما طابقش الإصدار المنشور.',SIGNATURE_MISMATCH:'توقيع التحديث مختلف عن توقيع النسخة المثبّتة.',ALREADY_INSTALLED:'الإصدار ده موجود بالفعل.',DOWNLOAD_IN_PROGRESS:'التنزيل شغّال بالفعل.'}
+      return 'error:' + (reasons[errMsg] || 'التحديث ما اكتملش. جرّب تاني.')
     }
   }
   return false

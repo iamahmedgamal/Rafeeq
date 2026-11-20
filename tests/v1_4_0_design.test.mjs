@@ -25,7 +25,7 @@ test('every section that existed in v1.3.0 is still rendered and reachable', () 
   const rendered = new Set([...app.matchAll(/\{tab==='(\w+)'&&</g)].map(m => m[1]))
   for (const k of ['home', 'services', 'transit', 'family', 'worship', 'bills', 'community', 'vault', 'schools', 'abroad', 'goals', 'emergency', 'inbox', 'suggest', 'profile']) assert.ok(rendered.has(k), k)
   const cards = [...app.matchAll(/\{id:'(\w+)',t:'/g)].map(m => m[1])
-  assert.deepEqual(cards, ['services', 'transit', 'family', 'worship', 'community', 'bills', 'vault', 'schools', 'abroad', 'emergency'])
+  assert.deepEqual(cards, ['cards', 'products', 'services', 'transit', 'family', 'worship', 'community', 'bills', 'vault', 'schools', 'abroad', 'emergency'])
 })
 
 test('app shell: docked tab bar, section title + help in the app bar', () => {
@@ -43,5 +43,7 @@ test('hooks are declared before the onboarding early return (no hook-order crash
 
 test('family page leads with the family data; sharing and reminders follow', () => {
   const fam = read('src/components/Family.jsx')
-  assert.ok(fam.indexOf('{/* Family Switcher */}') < fam.indexOf('<FamilyHousehold activeChild={active}'))
+  const switcher = fam.indexOf('{/* Family Switcher */}')
+  assert.ok(switcher >= 0)
+  assert.ok(switcher < fam.indexOf('<FamilyHousehold '))
 })

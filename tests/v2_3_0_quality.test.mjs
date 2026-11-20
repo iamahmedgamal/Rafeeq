@@ -18,8 +18,8 @@ test('transit expenses support current cost schema and legacy fare schema', () =
 test('BillCalculator uses the real transit storage key and includes smart expenses in summaries', () => {
   const source = read('src/components/BillCalculator.jsx')
   assert.ok(source.includes("rfq_transit_expense_log"))
-  assert.ok(source.includes('sumSmartExpenses'))
-  assert.ok(source.includes('sumTransitExpenses'))
+  assert.ok(source.includes('monthBudget(expenses,trips,month)'))
+  assert.ok(source.includes('const transitSpend=budget.transit'))
   assert.ok(source.includes('transitSpend+smartExpenseTotal'))
 })
 
@@ -37,7 +37,7 @@ test('nearest-place UI is limited to datasets with coordinates and never falls b
   const source = read('src/components/Transit.jsx')
   assert.ok(source.includes("['community','trains','lrt','monorail','metro'].includes(sub)"))
   assert.ok(source.includes("sub==='monorail'"))
-  assert.ok(source.includes('Number.isFinite(Number(item?.lat))'))
+  assert.ok(source.includes('filter(hasCatalogCoordinates)'))
   assert.ok(source.includes('لا تتوفر حالياً إحداثيات موثوقة'))
 })
 

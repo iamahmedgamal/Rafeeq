@@ -1,6 +1,14 @@
+import { grantRenewalGrace } from '../server/_renewalGrace.js'
+import { submitPaymentReply } from '../server/_paymentReply.js'
+import { randomUUID } from 'node:crypto'
+import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
+import { getProPlans } from '../src/utils/planPricing.js'
+import { savePaymentSubmission } from '../server/_paymentSubmission.js'
+import { reviewPayment } from '../server/_paymentReview.js'
+import { updatePromoStatus } from '../server/_promoStatus.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken , patchFields } from '../server/_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const RATE_WINDOW_MS = 15000
 export const HOURLY_WINDOW_MS = 3600000
@@ -39,7 +47,7 @@ export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
   }
 }
 
-async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso) {
+async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrevious='') {
   try {
     const fq = await fetch(`${base}:runQuery`, {
       method: 'POST',
@@ -56,8 +64,14 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso) {
     const rows = await fq.json()
     for (const row of rows) {
       if (!row?.document?.name) continue
-      const famId = row.document.name.split('/').pop()
-      await patchFields(base, `families/${famId}`, { proExpiresAt: newExpIso || '', proUpdatedAt: new Date().toISOString() }, fsHeaders).catch(() => {})
+      const family = fromFsDoc(row.document)
+      if (family.ownerUid!==uid) continue
+      if (expectedPrevious ? family.proExpiresAt!==expectedPrevious : Date.parse(family.proExpiresAt)>=Date.parse(newExpIso)) continue
+      const write = partialUpdateWrite(row.document.name, {
+        proExpiresAt: newExpIso,
+        proUpdatedAt: new Date().toISOString()
+      }, { updateTime: row.document.updateTime })
+      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) }).catch(() => {})
     }
   } catch {}
 }
@@ -123,6 +137,7 @@ export default async function handler(req, res) {
       const promoDoc = await promoRes.json()
       const promo = fromFsDoc(promoDoc)
 
+      if (promo.reservedForUid && promo.reservedForUid !== user.uid) return res.status(404).json({ error: 'كود الخصم غير موجود' })
       if (!promo.active || promo.paused || promo.revoked) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
       if (promo.startsAt && new Date(promo.startsAt).getTime() > now) return res.status(400).json({ error: 'الكود لم يبدأ تفعيله بعد' })
       if (promo.expiresAt && new Date(promo.expiresAt).getTime() < now) return res.status(400).json({ error: 'انتهت صلاحية هذا الكود' })
@@ -133,10 +148,13 @@ export default async function handler(req, res) {
       if (redCheck.ok) return res.status(400).json({ error: 'لقد استخدمت هذا الكود من قبل' })
 
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
-      const curSub = subRes.ok ? fromFsDoc(await subRes.json()) : null
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      const subDoc = subRes.ok ? await subRes.json() : null
+      const curSub = subDoc ? fromFsDoc(subDoc) : null
       const days = Math.max(1, Number(promo.durationDays || 30))
-      const baseStart = curSub?.expiresAt && new Date(curSub.expiresAt).getTime() > now ? new Date(curSub.expiresAt).getTime() : now
-      const startsAt = curSub?.startsAt && new Date(curSub.expiresAt || 0).getTime() > now ? curSub.startsAt : nowIso
+      const active = curSub?.tier === 'pro' && curSub.status === 'active' && Date.parse(curSub.expiresAt) > now
+      const baseStart = active ? Date.parse(curSub.expiresAt) : now
+      const startsAt = (active && curSub.startsAt) || nowIso
       const expiresAt = new Date(baseStart + days * 86400000).toISOString()
 
       const commitBody = {
@@ -157,6 +175,7 @@ export default async function handler(req, res) {
             }
           },
           {
+            currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false },
             update: {
               name: `projects/${sa.project_id}/databases/(default)/documents/subscriptions/${user.uid}`,
               fields: {
@@ -171,61 +190,98 @@ export default async function handler(req, res) {
                 updatedAt: toFsValue(nowIso)
               }
             }
-          }
+          },
+          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`,{isPro:true,proAppearanceUntil:expiresAt})
         ]
       }
 
       const commitRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify(commitBody) })
       if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, code: { stringValue: String(code) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
+    }
+
+    if(action==='reply_payment_request'){
+      const user=await verifyUserToken(req)
+      if(!user?.emailVerified||user.isAnonymous)return res.status(401).json({error:'سجّل الدخول بحساب ببريد مؤكد.'})
+      const result=await submitPaymentReply({base,root:`projects/${sa.project_id}/databases/(default)/documents`,headers:fsHeaders,uid:user.uid,body:req.body})
+      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,duplicate:Boolean(result.duplicate)})
     }
 
     if (action === 'submit_payment_proof') {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
-      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
-      const { planLabel = 'Pro', days = 30, method = 'InstaPay (EGP)', amount = 49, currency = 'EGP', payerAccount = '', txRef = '', receiptData = '' } = req.body || {}
+      if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
+      const { days, method, amount, payerAccount = '', txRef = '', receiptData = '', submissionId = '' } = req.body || {}
+      const pricesRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
+      if (!pricesRes.ok) {
+        return res.status(pricesRes.status === 404 ? 409 : 503).json({ error: 'خطط الدفع غير متاحة حالياً' })
+      }
+      const pricing = fromFsDoc(await pricesRes.json())
+      if (pricing.showPlans !== true) return res.status(409).json({ error: 'خطط الدفع غير متاحة حالياً' })
+      const plan = getProPlans(pricing).find(item => item.days === days)
+      const isPaypal = method === 'PayPal (USD)'
+      if (!plan || (!isPaypal && method !== 'InstaPay (EGP)')) {
+        return res.status(400).json({ error: 'اختر باقة وطريقة دفع صالحتين' })
+      }
+      if (pricing[isPaypal ? 'paypalEnabled' : 'instapayEnabled'] === false) return res.status(409).json({ error:'طريقة الدفع غير متاحة حاليًا.' })
+      const currency = isPaypal ? 'USD' : 'EGP'
+      const price = isPaypal ? plan.usd : plan.egp
+      if (Number(amount) !== price) {
+        return res.status(409).json({ error: 'تغيّر سعر الباقة. حدّث الصفحة وتواصل مع الدعم إذا كنت قد حوّلت المبلغ.' })
+      }
       const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
-      const cleanReceipt = (typeof receiptData === 'string' && receiptData.startsWith('data:image/') && receiptData.length <= 220000) ? receiptData : ''
-      const requestId = `PAY-${Date.now().toString(36).toUpperCase().slice(-4)}${Math.floor(100 + Math.random() * 900)}`
+      const reference = cleanPaymentReference(txRef)
+      if (!reference) return res.status(400).json({ error:'اكتب رقم عملية صحيح من الإيصال.' })
+      const cleanReceipt = isReceiptImage(receiptData) || isReceiptPdf(receiptData) ? receiptData : ''
+      if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.' })
+      if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
       const nowIso = new Date().toISOString()
       let prof = {}
       const pr = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
       if (pr.ok) prof = fromFsDoc(await pr.json())
-      const wRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: toFsDoc({
-            requestId,
-            uid: user.uid,
-            email: user.email || '',
-            displayName: String(prof.displayName || user.name || ''),
-            username: String(prof.username || ''),
-            plan: String(planLabel || 'Pro').slice(0, 60),
-            planLabel: String(planLabel || 'Pro').slice(0, 60),
-            days: Math.max(1, Math.min(365, Number(days) || 30)),
-            method: String(method || 'InstaPay (EGP)').slice(0, 40),
-            amount: Number(amount) || 0,
-            currency: String(currency || 'EGP').slice(0, 10),
-            payerAccount: cleanPayer,
-            txRef: String(txRef || '').trim().slice(0, 80),
-            receiptData: cleanReceipt,
-            status: 'pending',
-            delivered: false,
-            createdAt: nowIso
-          })
-        })
-      })
-      if (!wRes.ok) return res.status(500).json({ error: 'تعذر حفظ طلب الدفع، حاول مرة أخرى' })
-      return res.status(200).json({ ok: true, requestId })
+      const result = await savePaymentSubmission({ base, headers: fsHeaders, projectId:sa.project_id, proof: {
+        submissionId, uid: user.uid, email: user.email, displayName: String(prof.displayName || user.name || ''),
+        username: String(prof.username || ''), plan: plan.label, planLabel: plan.label, days: plan.days,
+        method, amount: price, currency, payerAccount: cleanPayer, txRef: reference,
+        receiptData: cleanReceipt, createdAt: nowIso
+      } })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true, requestId: result.requestId, duplicate: !!result.duplicate })
+    }
+
+    if(action==='admin_grant_renewal_grace'){
+      const staff=await requireStaff(req,['payments','settings'])
+      if(!staff.ok)return res.status(staff.status).json({error:staff.error})
+      const result=await grantRenewalGrace({base,root:`projects/${sa.project_id}/databases/(default)/documents`,headers:fsHeaders,staff,body:req.body})
+      if(result.graceUntil)await syncUserFamiliesPro(base,fsHeaders,result.uid,result.graceUntil)
+      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,graceUntil:result.graceUntil})
+    }
+
+    if (action === 'admin_review_payment') {
+      const staff = await requireStaff(req, ['payments', 'settings'])
+      if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+      const { requestId, decision, confirmedTransfer, verifiedReference } = req.body || {}
+      const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision, confirmedTransfer, verifiedReference })
+      if (reviewed.error) return res.status(reviewed.status).json({ error: reviewed.error })
+      if(reviewed.clearedGrace)await syncUserFamiliesPro(base,fsHeaders,reviewed.uid,reviewed.clearedGrace.expiresAt,reviewed.clearedGrace.was)
+      if (reviewed.result.expiresAt) {
+        await syncUserFamiliesPro(base, fsHeaders, reviewed.uid, reviewed.result.expiresAt)
+      }
+      return res.status(reviewed.status).json(reviewed.result)
     }
 
     // Staff actions
-    const staff = await requireStaff(req, 'settings')
+    const staff = await requireStaff(req, action === 'admin_update_payment' ? ['payments', 'settings'] : 'settings')
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+
+    if (action === 'admin_update_code_status') {
+      const { code, field, value } = req.body || {}
+      const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value })
+      if (changed.error) return res.status(changed.status).json({ error: changed.error })
+      return res.status(200).json({ ok: true })
+    }
 
     if (action === 'admin_create') {
       const { codes = [], packageName = 'Rafeeq Pro', durationDays = 30, maxUses = 1, startsAt = '', expiresAt = '' } = req.body
@@ -258,7 +314,7 @@ export default async function handler(req, res) {
       }))
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(400).json({ error: 'فشل حفظ الأكواد (ربما يوجد كود مكرر)' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_create' }, uid: { stringValue: String(staff.email) }, code: { stringValue: String((cleanList||[]).join(',').slice(0,200)) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_create' }, uid: { stringValue: String(staff.email) }, createdCount: { integerValue: String(cleanList.length) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, created: cleanList.length })
     }
 
@@ -268,89 +324,80 @@ export default async function handler(req, res) {
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
       if (!Number.isInteger(daysNum) || daysNum < 1 || daysNum > 365) return res.status(400).json({ error: 'عدد الأيام يجب أن يكون بين 1 و 365' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
-      const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك' })
+      const raw = subRes.ok ? await subRes.json() : null
+      const cur = raw ? fromFsDoc(raw) : {}
       const now = Date.now()
-      const baseTime = cur.expiresAt && new Date(cur.expiresAt).getTime() > now ? new Date(cur.expiresAt).getTime() : now
-      const expiresAt = new Date(baseTime + daysNum * 86400000).toISOString()
-      const startsAt = cur.startsAt || new Date(now).toISOString()
-      await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            uid: toFsValue(uid),
-            email: toFsValue(cur.email || ''),
-            tier: toFsValue('pro'),
-            packageName: toFsValue(cur.packageName || 'Pro (Admin Extended)'),
-            status: toFsValue('active'),
-            startsAt: toFsValue(startsAt),
-            expiresAt: toFsValue(expiresAt),
-            updatedAt: toFsValue(new Date(now).toISOString()),
-            extendedBy: toFsValue(staff.email)
-          }
-        })
+      const nowIso = new Date(now).toISOString()
+      const currentExpiry = Date.parse(cur.expiresAt)
+      const active = cur.tier === 'pro' && cur.status === 'active' && currentExpiry > now
+      const expiresAt = new Date((active ? currentExpiry : now) + daysNum * 86400000).toISOString()
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const response = await fetch(`${base}:commit`, {
+        method: 'POST', headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
+            uid, email: cur.email || '', tier: 'pro', packageName: cur.packageName || 'Pro (Admin Extended)',
+            status: 'active', startsAt: (active && cur.startsAt) || nowIso, expiresAt,
+            updatedAt: nowIso, extendedBy: staff.email
+          }, raw ? { updateTime: raw.updateTime } : { exists: false }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
+            action: 'admin_extend', uid, by: staff.email, days: daysNum, at: nowIso
+          }, { exists: false }),
+          partialUpdateWrite(`${docPath}/auditLog/${randomUUID()}`, {
+            action: 'promo_extend', detail: `${uid} (+${daysNum}d)`, by: staff.email, ts: nowIso
+          }, { exists: false })
+        ] })
       })
-      await fetch(`${base}/auditLog`, {
-        method: 'POST',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            action: toFsValue('promo_extend'),
-            detail: toFsValue(`${uid} (+${daysNum}d)`),
-            by: toFsValue(staff.email),
-            ts: toFsValue(new Date(now).toISOString())
-          }
-        })
-      }).catch(() => {})
-      await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}?updateMask.fieldPaths=isPro&updateMask.fieldPaths=updatedAt`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { isPro: toFsValue(true), updatedAt: toFsValue(new Date(now).toISOString()) } })
-      }).catch(() => {})
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_extend' }, uid: { stringValue: String(String(uid||'')) }, code: { stringValue: String('') }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
+      if (!response.ok) return res.status(409).json({ error: 'تعذر تمديد الاشتراك. حدّث القائمة وجرّب تاني.' })
     return res.status(200).json({ ok: true, expiresAt })
     }
 
 
     if (action === 'admin_update_payment') {
-      const staff = await requireStaff(req, ['payments', 'settings'])
-      if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       const { requestId, status: newStatus, isTest, reason } = req.body || {}
       if (!isSafeId(requestId)) return res.status(400).json({ error: 'requestId غير صالح' })
+      if ((isTest !== undefined && typeof isTest !== 'boolean') || (newStatus === undefined && isTest === undefined)) {
+        return res.status(400).json({ error: 'اختار تعديل صالح للطلب' })
+      }
       if (!reason || String(reason).trim().length < 3) return res.status(400).json({ error: 'يجب كتابة سبب التعديل' })
-      const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
+      const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'needs_info', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
       if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus)) return res.status(400).json({ error: 'حالة دفع غير صالحة' })
       const curRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, { headers: fsHeaders })
       if (!curRes.ok) return res.status(404).json({ error: 'الطلب غير موجود' })
-      const cur = fromFsDoc(await curRes.json())
+      const raw = await curRes.json()
+      const cur = fromFsDoc(raw)
+      if ((cur.delivered || ['activated', 'code_sent', 'refunded'].includes(cur.status)) && newStatus !== undefined && newStatus !== 'refunded') {
+        return res.status(409).json({ error: 'لا يمكن إعادة فتح طلب دفع تمت تسويته' })
+      }
+      if(cur.renewalGraceUntil&&!cur.delivered&&['rejected','cancelled','failed','refunded'].includes(newStatus)){
+        return res.status(409).json({error:'راجع وارفُض طلب التجديد الأول عشان وقف المهلة يتسجّل مع القرار.'})
+      }
       const nowIso = new Date().toISOString()
       const patch = { updatedAt: nowIso, updatedBy: staff.email, lastReason: String(reason).trim().slice(0, 200) }
       if (newStatus !== undefined) patch.status = newStatus
+      if (newStatus==='needs_info') {
+        if (cur.status==='needs_info') return res.status(409).json({ error:'فيه طلب استكمال مفتوح بالفعل.' })
+        if (Array.isArray(cur.replies)&&cur.replies.length>=10) return res.status(409).json({error:'الطلب وصل للحد الأقصى من جولات الاستكمال.'})
+        patch.infoRequestId=randomUUID()
+      }
       if (isTest !== undefined) patch.isTest = Boolean(isTest)
-      const mask = Object.keys(patch).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&')
-      const uRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}?${mask}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: toFsDoc(patch) })
-      })
-      if (!uRes.ok) return res.status(500).json({ error: 'تعذر تحديث الطلب' })
-      await fetch(`${base}/proAuditLogs`, {
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const history = {
+        action: 'admin_update_payment', requestId, by: staff.email, reason: patch.lastReason,
+        prevStatus: cur.status || 'pending', nextStatus: patch.status ?? cur.status ?? 'pending',
+        prevIsTest: Boolean(cur.isTest), nextIsTest: patch.isTest ?? Boolean(cur.isTest), ts: nowIso
+      }
+      const uRes = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
-        body: JSON.stringify({
-          fields: toFsDoc({
-            action: 'admin_update_payment',
-            requestId,
-            by: staff.email,
-            reason: String(reason).trim().slice(0, 200),
-            prevStatus: cur.status || 'pending',
-            nextStatus: patch.status ?? cur.status ?? 'pending',
-            prevIsTest: Boolean(cur.isTest),
-            nextIsTest: patch.isTest ?? Boolean(cur.isTest),
-            ts: nowIso
-          })
-        })
-      }).catch(() => {})
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/paymentRequests/${requestId}`, patch, { updateTime: raw.updateTime }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, history, { exists: false })
+        ] })
+      })
+      if (!uRes.ok) return res.status(409).json({ error: 'تعذر تحديث الطلب. حدّث القائمة وجرّب تاني.' })
       return res.status(200).json({ ok: true, requestId, ...patch })
     }
 
@@ -358,25 +405,20 @@ export default async function handler(req, res) {
       const { uid } = req.body || {}
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
       const nowIso = new Date().toISOString()
-      await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: {
-            uid: toFsValue(uid),
-            tier: toFsValue('free'),
-            status: toFsValue('revoked'),
-            expiresAt: toFsValue(nowIso),
-            updatedAt: toFsValue(nowIso)
-          }
-        })
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const response = await fetch(`${base}:commit`, {
+        method: 'POST', headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
+            uid, tier: 'free', status: 'revoked', expiresAt: nowIso, updatedAt: nowIso
+          }, { exists: true }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil:'', updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
+            action: 'admin_revoke_sub', uid, by: staff.email, at: nowIso
+          }, { exists: false })
+        ] })
       })
-      await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}?updateMask.fieldPaths=isPro&updateMask.fieldPaths=updatedAt`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { isPro: toFsValue(false), updatedAt: toFsValue(nowIso) } })
-      }).catch(() => {})
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_revoke_sub' }, uid: { stringValue: String(uid) }, by: { stringValue: String(staff.email) }, at: { stringValue: nowIso } } }) }).catch(() => {})
+      if (!response.ok) return res.status(409).json({ error: 'تعذر إلغاء الاشتراك. حدّث القائمة وجرّب تاني.' })
       return res.status(200).json({ ok: true, uid, revoked: true })
     }
 

@@ -1,0 +1,175 @@
+import { createHash, randomUUID } from 'node:crypto'
+import { requireStaff } from './_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { CATALOG_TYPES } from '../src/utils/catalogImport.js'
+import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { normalizeProduct, productBrowseKeys, productSearchKeys } from '../src/utils/products.js'
+
+const listFields=new Set(['docs','steps','stops','stopTimes'])
+const text=(value,max)=>typeof value==='string'&&value.trim()&&value.length<=max?value.trim():null
+const clock=value=>typeof value==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+export function normalizeCatalogRow(kind,row) {
+  if(!Object.hasOwn(CATALOG_TYPES,kind)||!row||Object.getPrototypeOf(row)!==Object.prototype)return null
+  const target=CATALOG_TYPES[kind]
+  if(kind==='products'){
+    if(Object.keys(row).some(key=>!['id','source','verifiedAt',...target.fields].includes(key)))return null
+    let alts=row.alternatives, aliases=row.aliases
+    if(typeof alts==='string'){try{alts=JSON.parse(alts)}catch{return null}}
+    if(typeof aliases==='string'){try{aliases=JSON.parse(aliases)}catch{aliases=aliases.split('|').map(x=>x.trim()).filter(Boolean)}}
+    const product=normalizeProduct({...row,alternatives:alts,aliases})
+    if(!product)return null
+    if(row.id&&!isSafeId(row.id))return null
+    const id=row.id||product.gtin||'prod_'+createHash('sha256').update([product.name,product.brand,product.parent].join('|').toLowerCase()).digest('hex').slice(0,24)
+    return {id,value:{...product,listed:true,searchKeys:productSearchKeys(product),browseKeys:productBrowseKeys(product)}}
+  }
+  if (Object.keys(row).some(key=>!['id','source','verifiedAt',...target.fields].includes(key)))return null
+  if(!isValidHttpsUrl(row.source)||row.source.length>500||!/^\d{4}-\d{2}-\d{2}$/.test(row.verifiedAt||''))return null
+  const time=new Date(row.verifiedAt)
+  if(!Number.isFinite(+time)||time.toISOString().slice(0,10)!==row.verifiedAt||time.getTime()>Date.now())return null
+  const normalized={source:row.source,verifiedAt:row.verifiedAt}
+  for(const key of target.fields){
+    if(row[key]===undefined)continue
+    let value=row[key]
+    if(kind==='schools'&&['lat','lng'].includes(key)){
+      if((typeof value!=='number'&&typeof value!=='string')||String(value).trim()==='')return null
+      value=Number(value)
+      const [min,max]=key==='lat'?[21.5,32]:[24.5,37.5]
+      if(!Number.isFinite(value)||value<min||value>max)return null
+    }else if(kind==='services'&&key==='fees'||listFields.has(key)){
+      if(typeof value==='string'){try{value=JSON.parse(value)}catch{return null}}
+      if(!Array.isArray(value)||!value.length||value.length>35)return null
+      if(key==='fees'){
+        if(value.some(item=>!text(item?.label,120)||!text(item?.price,100)))return null
+        value=value.map(item=>({label:item.label.trim(),price:item.price.trim()}))
+      }else if(key==='stopTimes'){
+        if(value.some(item=>!text(item?.station,120)||
+          item.arrival&&!clock(item.arrival)||item.departure&&!clock(item.departure)))return null
+        value=value.map(item=>({station:item.station.trim(),arrival:item.arrival||'',departure:item.departure||''}))
+      }else if(value.some(item=>!text(item,250)))return null
+      else value=value.map(item=>item.trim())
+    }else{
+      value=text(value,key==='a'||key==='note'?1600:450)
+      if(!value||(['url','link'].includes(key)&&!isValidHttpsUrl(value)))return null
+    }
+    normalized[key]=value
+  }
+  if(target.required.some(key=>!normalized[key]))return null
+  if(kind==='schools'&&(normalized.lat===undefined)!==(normalized.lng===undefined))return null
+  if(kind==='transit'&&(!['train','bus','hub','metro'].includes(normalized.type)||!(normalized.no||normalized.hub||normalized.line||normalized.route)))return null
+  if(normalized.stopTimes&&(normalized.type!=='train'||!normalized.no||!normalized.stops||
+    normalized.stopTimes.length!==normalized.stops.length||
+    normalized.stopTimes.some((stop,index)=>stop.station!==normalized.stops[index])||
+    !normalized.stopTimes.some(stop=>stop.arrival||stop.departure)))return null
+  if(normalized.stopTimes){
+    normalized.scheduleSource=normalized.source
+    normalized.scheduleVerifiedAt=normalized.verifiedAt
+  }
+  if(kind==='guides'&&normalized.type&&normalized.type!=='qa')return null
+  if(kind==='guides')normalized.type='qa'
+  const identity=[kind,normalized.name||normalized.q||normalized.hub||normalized.no||normalized.line||normalized.route,normalized.gov||normalized.type||''].join('|').normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
+  if(row.id&&!isSafeId(row.id))return null
+  return { id:row.id||'cat_'+createHash('sha256').update(identity).digest('hex').slice(0,24), value:normalized }
+}
+const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value
+const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b))
+export function compareCatalogRow(row,before){
+  if(!before)return 'new'
+  if(typeof before.verifiedAt==='string'&&before.verifiedAt>row.verifiedAt)return 'older'
+  return Object.entries(row).every(([key,value])=>equal(before[key],value))?'same':'changed'
+}
+
+export function planCatalogRollback(batchId,batch,reads) {
+  const writes=[]
+  for(const [index,row] of batch.entries.entries()){
+    const current=reads[index]
+    const value=fromFsDoc(current||{})
+    if(!current?.updateTime||value.catalogBatch!==batchId||value.updatedAt!==batch.reviewedAt||
+        Object.entries(row.value).some(([key,field])=>!equal(value[key],field)))return null
+    const revision={updateTime:current.updateTime}
+    if(!row.revision){
+      if(Object.keys(value).some(key=>!Object.hasOwn(row.value,key)&&!['catalogBatch','updatedAt'].includes(key)))return null
+      writes.push({delete:current.name,currentDocument:revision})
+    }else{
+      const fields=Object.fromEntries([...Object.keys(row.value),'catalogBatch','updatedAt'].map(key=>[key,row.previous[key]]))
+      writes.push(partialUpdateWrite(current.name,fields,revision))
+    }
+  }
+  return writes
+}
+
+export async function handleCatalogImport(req,res){
+  const {action,kind,batchId,rows}=req.body||{}
+  const staff=await requireStaff(req,'catalog')
+  if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية إدارة الدليل.'})
+  const fail=(status,error)=>res.status(status).json({error})
+  if(!Object.hasOwn(CATALOG_TYPES,kind))return fail(400,'نوع البيانات غير صالح.')
+  if(['services','guides'].includes(kind)){
+    const content=await requireStaff(req,kind==='services'?'services':'settings')
+    if(!content.ok)return fail(content.status,'تحتاج صلاحية تعديل المحتوى كمان.')
+  }
+  const sa=getServiceAccount()
+  if(!sa)return fail(503,'خدمة الاستيراد مش متاحة.')
+  try{
+    const root=`projects/${sa.project_id}/databases/(default)/documents`,base='https://firestore.googleapis.com/v1/'+root
+    const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore'])
+    const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
+    const read=async path=>{
+      const result=await fetch(base+'/'+path,{headers})
+      if(result.status===404)return null
+      if(!result.ok)throw new Error('Firestore read failed')
+      return result.json()
+    }
+    const commit=async writes=>(await fetch(base+':commit',{headers,method:'POST',body:JSON.stringify({writes})})).ok
+    const c=CATALOG_TYPES[kind].collection
+    const now=new Date().toISOString()
+    if(action==='catalog_preview'){
+      if(!Array.isArray(rows)||!rows.length||rows.length>25)return fail(400,'كل دفعة من 1 لحد 25 صف.')
+      const ids=new Set()
+      const checked=rows.map((raw,index)=>{
+        const row=normalizeCatalogRow(kind,raw)
+        if(!row)return {index,status:'invalid'}
+        if(ids.has(row.id))return {index,id:row.id,status:'duplicate'}
+        ids.add(row.id)
+        return {index,...row}
+      })
+      const result=await Promise.all(checked.map(async row=>{
+        if(row.status)return row
+        const before=await read(c+'/'+row.id)
+        const fields=before?fromFsDoc(before):null
+        const status=compareCatalogRow(row.value,fields)
+        const previous=Object.fromEntries([...Object.keys(row.value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
+        return {...row,status,previous,revision:before?.updateTime||''}
+      }))
+      const entries=result.filter(row=>['new','changed'].includes(row.status))
+      const id=randomUUID()
+      if(entries.length&&!await commit([partialUpdateWrite(`${root}/catalogImports/${id}`,{kind,stage:'review',entries,actor:staff.email,at:now},{exists:false})]))return fail(409,'تعذر حفظ مسودة المراجعة.')
+      return res.status(200).json({ok:true,batchId:entries.length?id:'',rows:result})
+    }
+    if(!isSafeId(batchId))return fail(400,'معرّف الدفعة غلط.')
+    const raw=await read('catalogImports/'+batchId)
+    const batch=fromFsDoc(raw||{})
+    if(!raw||batch.kind!==kind)return fail(404,'دفعة الاستيراد مش موجودة.')
+    const state={updateTime:raw.updateTime}
+    const audit=outcome=>partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'catalog_'+outcome,detail:kind+' '+batchId,by:staff.email,ts:now},{exists:false})
+    if(action==='catalog_publish'||action==='catalog_reject'){
+      if(batch.stage!=='review')return fail(409,'الدفعة دي اتراجعت قبل كده.')
+      const selected=new Set(Array.isArray(req.body.selected)?req.body.selected:[])
+      const entries=batch.entries.filter(row=>selected.has(row.id))
+      const publish=action==='catalog_publish'
+      if(publish&&!entries.length)return fail(400,'اختار الصفوف المقبولة الأول.')
+      const writes=publish?entries.map(row=>partialUpdateWrite(`${root}/${c}/${row.id}`,{...row.value,catalogBatch:batchId,updatedAt:now},row.revision?{updateTime:row.revision}:{exists:false})):[]
+      const stage=publish?'published':'rejected'
+      writes.push(partialUpdateWrite(raw.name,{stage,entries:publish?entries:batch.entries,reviewedBy:staff.email,reviewedAt:now},state),audit(stage))
+      return await commit(writes)?res.status(200).json({ok:true,count:publish?entries.length:0}):fail(409,'البيانات اتغيرت. اعمل معاينة جديدة قبل النشر.')
+    }
+    if(action==='catalog_rollback'){
+      if(batch.stage!=='published')return fail(409,'الدفعة مش في حالة تسمح بالتراجع.')
+      const reads=await Promise.all(batch.entries.map(row=>read(c+'/'+row.id)))
+      const writes=planCatalogRollback(batchId,batch,reads)
+      if(!writes)return fail(409,'فيه سجلات اتعدلت بعد النشر. التراجع ما اتنفذش.')
+      writes.push(partialUpdateWrite(raw.name,{stage:'rolled_back',rolledBackAt:now},state),audit('rolled_back'))
+      return await commit(writes)?res.status(200).json({ok:true,count:batch.entries.length}):fail(409,'التراجع ما اتأكدش. حدّث البيانات.')
+    }
+    return fail(400,'العملية غير معروفة.')
+  }catch{return fail(503,'تعذر حفظ أو تحميل دفعة الدليل.')}
+}

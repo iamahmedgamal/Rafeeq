@@ -1,12 +1,17 @@
+import { handleProducts, handlePublicProducts } from '../server/_products.js'
+import { handleCatalogImport } from '../server/_catalogImport.js'
+import { handlePublishedSettings } from '../server/_publishedSettings.js'
+import { handleCustomerExport } from '../server/_customerExport.js'
 import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
+import { handleAndroidRelease } from '../server/_androidRelease.js'
 import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const config = { maxDuration: 60 }
 
 // Collections keyed by uid that are deleted outright.
 export const UID_DOCS = ['communityProfiles', 'users', 'fcmTokens', 'presence', 'subscriptions', 'communityModeration']
-export const RATE_LIMIT_PREFIXES = ['promo_', 'family_', 'transit_', 'comm_', 'post_', 'ai_']
+export const RATE_LIMIT_PREFIXES = ['promo_', 'family_', 'transit_', 'comm_', 'post_', 'ai_', 'payment_']
 const DELETED_NAME = 'عضو محذوف'
 
 // Plans what happens to one shared family when a member deletes their account.
@@ -51,7 +56,13 @@ async function commitAll(base, headers, writes) {
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res)
+  if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
+  if (req.body?.action === 'publish_settings') return handlePublishedSettings(req, res)
+  if (req.body?.action === 'customer_export') return handleCustomerExport(req, res)
   if ((req.body || {}).action === 'auth_stats') return handleAuthStats(req, res)
   if ((req.body || {}).action !== 'delete_account' || req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action' })
   const sa = getServiceAccount()
@@ -102,7 +113,13 @@ export default async function handler(req, res) {
     }
     // Payment requests are kept for bookkeeping but stripped of personal data
     for (const d of await runQuery(base, headers, 'paymentRequests', 'uid', 'EQUAL', uid)) {
-      writes.push(partialUpdateWrite(d.name, { uid: '', email: '', displayName: '', username: '', device: '', accountDeletedAt: nowIso }))
+      const paymentId=d.name.split('/').at(-1)
+      del(`${root}/paymentReceipts/${paymentId}`)
+      for(const reply of fromFsDoc(d).replies||[]){
+        if(isSafeId(reply.attachmentId))del(`${root}/paymentReceipts/${reply.attachmentId}`)
+      }
+      del(`${root}/messages/payment_${paymentId}`)
+      writes.push(partialUpdateWrite(d.name, { uid: '', email: '', displayName: '', username: '', device: '', receiptData: '', payerAccount: '', txRef: '', replies: [], hasReceipt: false, accountDeletedAt: nowIso }))
     }
     // Shared families: leave, hand over ownership, or delete an empty family with its logs
     for (const f of await runQuery(base, headers, 'families', 'memberUids', 'ARRAY_CONTAINS', uid)) {

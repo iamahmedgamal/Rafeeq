@@ -1,0 +1,20 @@
+name: Rafeeq production smoke
+on:
+  deployment_status:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && (github.event.deployment.production_environment || github.event.deployment_status.environment == 'Production'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.deployment.sha || 'refs/heads/main' }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Verify public site and expected revision
+        run: node scripts/smoke-production.mjs "$(git rev-parse HEAD)"

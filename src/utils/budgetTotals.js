@@ -15,3 +15,19 @@ export function sumTransitExpenses(entries = []) {
     return Number.isFinite(amount) && amount > 0 ? sum + amount : sum
   }, 0)
 }
+
+export function budgetPeriod(date = new Date()) {
+  const value = date instanceof Date ? date : new Date(date)
+  if (!Number.isFinite(value.getTime())) return ''
+  const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo',year:'numeric',month:'2-digit'}).formatToParts(value)
+  return `${parts.find(part=>part.type==='year').value}-${parts.find(part=>part.type==='month').value}`
+}
+
+export function monthBudget(entries, trips, month) {
+  const rows = (Array.isArray(entries)?entries:[]).filter(item=>typeof item?.date==='string'&&item.date.slice(0,7)===month)
+  const incomes = rows.filter(item=>item.kind==='income')
+  const expenses = rows.filter(item=>item.kind!=='income')
+  const transit = (Array.isArray(trips)?trips:[]).filter(item=>item?.at&&budgetPeriod(item.at)===month)
+  const transitTotal = sumTransitExpenses(transit)
+  return { rows, spending:sumSmartExpenses(expenses)+transitTotal, income:sumSmartExpenses(incomes), transit:transitTotal }
+}

@@ -2,7 +2,7 @@ import { apiUrl } from './utils/apiBase'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
-import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,serverTimestamp,setDoc} from 'firebase/firestore'
+import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
 import {getMessaging,getToken,isSupported,onMessage} from 'firebase/messaging'
 const app=initializeApp({apiKey:'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8',authDomain:'rafeeq-22196.firebaseapp.com',projectId:'rafeeq-22196',storageBucket:'rafeeq-22196.firebasestorage.app',messagingSenderId:'734830815787',appId:'1:734830815787:web:3f4352b81a7b3a6a40986e',measurementId:'G-J6B6YKFM8P'})
 export const auth=getAuth(app)
@@ -19,36 +19,82 @@ if(USE_EMULATORS){
 export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
 export const log=async p=>{try{const u=await ensureAuth();await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
 
-let nativePushWired=false
+let nativePushListeners
+let pendingNativeRegistration
+let nativeBinding
+let nativeRegistrationAllowed = true
+
+// The native register() promise only starts token retrieval. Confirm the FCM event and the Firestore write.
 export const registerNativePushToken=async(requestIfNeeded=false)=>{
-  try{
+  try {
     const cap=typeof window!=='undefined'?window.Capacitor:null
-    if(!cap?.isNativePlatform?.())return{ok:false,state:'web'}
+    if(!cap?.isNativePlatform?.())return {ok:false,state:'web'}
+    if(!nativeRegistrationAllowed)return {ok:false,state:'signing-out'}
     const {PushNotifications}=await import('@capacitor/push-notifications')
-    if(!PushNotifications)return{ok:false,state:'unsupported'}
-    let perm=await PushNotifications.checkPermissions()
-    if(perm.receive!=='granted'){
-      if(!requestIfNeeded)return{ok:false,state:perm.receive||'prompt'}
-      perm=await PushNotifications.requestPermissions()
+    let permission=await PushNotifications.checkPermissions()
+    if(permission.receive!=='granted'){
+      if(!requestIfNeeded)return {ok:false,state:permission.receive||'prompt'}
+      permission=await PushNotifications.requestPermissions()
     }
-    if(perm.receive!=='granted')return{ok:false,state:perm.receive||'denied',msg:'الإشعارات مقفولة من إعدادات الموبايل.'}
-    if(!nativePushWired){
-      nativePushWired=true
-      await Promise.resolve(PushNotifications.addListener('registration',async tok=>{
-        try{
-          if(!tok?.value)return
-          const u=await ensureAuth()
-          await setDoc(doc(db,'fcmTokens',u.uid),{token:tok.value,email:(u.email||'').toLowerCase(),platform:'android',device:navigator.userAgent.slice(0,120),ts:serverTimestamp()},{merge:true})
-        }catch{}
-      })).catch(()=>{})
-    }
-    // high-importance channel the server targets (android.notification.channel_id = 'rafeeq_push')
-    await Promise.resolve(PushNotifications.createChannel?.({id:'rafeeq_push',name:'رسائل رفيق',description:'ردود الدعم والمجتمع والتنبيهات المهمة',importance:4,visibility:1,vibration:true,lights:true})).catch(()=>{})
-    await PushNotifications.register()
-    return{ok:true,state:'fcm-native',msg:'تم تفعيل إشعارات الأندرويد وربط جهازك بنجاح'}
-  }catch(e){
-    return{ok:false,state:'error',msg:'تعذر تسجيل إشعارات الجهاز: '+(e?.message||'حاول مرة أخرى')}
+    if(permission.receive!=='granted')return {ok:false,state:'denied',msg:'الإشعارات مقفولة من إعدادات الموبايل.'}
+    const user=await ensureAuth()
+    if(!nativeRegistrationAllowed||auth.currentUser?.uid!==user.uid)return {ok:false,state:'session-changed'}
+    nativePushListeners ||= Promise.all([
+      PushNotifications.addListener('registration',async event=>{
+        const request=pendingNativeRegistration
+        const current=auth.currentUser
+        const uid=request?.uid||nativeBinding?.uid
+        if(!event?.value||!uid||current?.uid!==uid||!nativeRegistrationAllowed)return
+        try {
+          await setDoc(doc(db,'fcmTokens',uid),{token:event.value,email:(current.email||'').toLowerCase(),platform:'android',device:navigator.userAgent.slice(0,120),ts:serverTimestamp()},{merge:true})
+          if(auth.currentUser?.uid===uid&&nativeRegistrationAllowed){
+            nativeBinding={uid,token:event.value}
+            request?.finish({ok:true,state:'fcm-native',msg:'تم تفعيل إشعارات الأندرويد وربط جهازك بنجاح'})
+          }
+        } catch { request?.finish({ok:false,state:'error',msg:'الجهاز ما اتربطش بإشعارات رفيق. اتأكد من الاتصال.'}) }
+      }),
+      PushNotifications.addListener('registrationError',()=>pendingNativeRegistration?.finish({ok:false,state:'error',msg:'تعذر استلام رمز الإشعارات.'}))
+    ]).catch(error=>{nativePushListeners=null;throw error})
+    await nativePushListeners
+    await PushNotifications.createChannel({id:'rafeeq_push',name:'رسائل رفيق',description:'ردود الدعم والمجتمع والتنبيهات المهمة',importance:4,visibility:1,vibration:true,lights:true}).catch(()=>{})
+    if(!nativeRegistrationAllowed||auth.currentUser?.uid!==user.uid)return {ok:false,state:'session-changed'}
+    if(pendingNativeRegistration?.uid===user.uid)return pendingNativeRegistration.promise
+    pendingNativeRegistration?.finish({ok:false,state:'session-changed'})
+    const request={uid:user.uid}
+    request.promise=new Promise(resolve=>{
+      const timeout=setTimeout(()=>request.finish({ok:false,state:'timeout',msg:'تأكيد ربط الإشعارات اتأخر. جرّب تاني مع اتصال ثابت.'}),10000)
+      request.finish=result=>{
+        clearTimeout(timeout)
+        if(pendingNativeRegistration===request)pendingNativeRegistration=null
+        resolve(result)
+      }
+    })
+    pendingNativeRegistration=request
+    Promise.resolve(PushNotifications.register()).catch(()=>request.finish({ok:false,state:'error',msg:'تعذر بدء تسجيل الإشعارات.'}))
+    return request.promise
+  } catch {
+    return {ok:false,state:'error',msg:'تعذر تسجيل إشعارات الجهاز. حاول تاني.'}
   }
+}
+
+export async function releaseNativePushToken(signOut) {
+  nativeRegistrationAllowed=false
+  pendingNativeRegistration?.finish({ok:false,state:'session-changed'})
+  try {
+    const {PushNotifications}=await import('@capacitor/push-notifications')
+    const binding=nativeBinding
+    nativeBinding=null
+    if(binding&&auth.currentUser?.uid===binding.uid){
+      const ref=doc(db,'fcmTokens',binding.uid)
+      await Promise.race([runTransaction(db,async tx=>{
+        const row=await tx.get(ref)
+        if(row.data()?.token===binding.token)tx.delete(ref)
+      }).catch(()=>{}), new Promise(resolve=>setTimeout(resolve,2000))])
+    }
+    await PushNotifications.unregister().catch(()=>{})
+    await PushNotifications.removeAllDeliveredNotifications().catch(()=>{})
+  } catch { /* native cleanup should not prevent leaving the account */ }
+  try { await signOut() } finally { nativeRegistrationAllowed=true }
 }
 
 export const enablePush=async vapidKey=>{

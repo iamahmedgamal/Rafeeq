@@ -1,5 +1,5 @@
-import {GoogleAuthProvider,linkWithCredential,signInWithCredential,signInWithPopup,signOut} from 'firebase/auth'
-import {auth} from '../firebase'
+import {GoogleAuthProvider,linkWithCredential,linkWithPopup,signInWithCredential,signInWithPopup,signOut} from 'firebase/auth'
+import {auth,releaseNativePushToken} from '../firebase'
 import {isNative} from './reminders'
 
 // Turns a Google credential into a Firebase session. If the user is currently
@@ -29,12 +29,22 @@ export async function signInWithGoogle(){
     if(!idToken)throw new Error('missing-id-token')
     return finish(GoogleAuthProvider.credential(idToken,r?.credential?.accessToken||undefined))
   }
-  return signInWithPopup(auth,new GoogleAuthProvider())
+  const provider=new GoogleAuthProvider()
+  if(!auth.currentUser?.isAnonymous)return signInWithPopup(auth,provider)
+  try{
+    return await linkWithPopup(auth.currentUser,provider)
+  }catch(error){
+    const existing=error?.code==='auth/credential-already-in-use'||error?.code==='auth/email-already-in-use'
+    const credential=existing?GoogleAuthProvider.credentialFromError(error):null
+    if(!credential)throw error
+    return signInWithCredential(auth,credential)
+  }
 }
 
 export async function signOutEverywhere(){
-  await signOut(auth)
-  if(isNative()){
+  if(!isNative())return signOut(auth)
+  await releaseNativePushToken(async()=>{
     try{const {FirebaseAuthentication}=await import('@capacitor-firebase/authentication');await FirebaseAuthentication.signOut()}catch{}
-  }
+    await signOut(auth)
+  })
 }

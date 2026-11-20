@@ -1,3 +1,4 @@
+import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
 // محرك التذكيرات: أوفلاين كامل داخل تطبيق الأندرويد (Capacitor)، ومؤقتات أثناء فتح التطبيق على الويب.
 export const isNative = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
@@ -76,9 +77,10 @@ export async function syncGroup(group, items) {
   if (isNative()) {
     const p = ln()
     const prev = lsGet('rfq_rem_ids', {})
+    const saveIds = ids => lsSet('rfq_rem_ids', { ...lsGet('rfq_rem_ids', {}), [group]: ids })
     try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
     const perm = await p.checkPermissions().catch(() => ({}))
-    if (perm?.display !== 'granted') { prev[group] = []; lsSet('rfq_rem_ids', prev); return 0 }
+    if (perm?.display !== 'granted') { saveIds([]); return 0 }
     await ensureFamilyChannels(p)
     let canExact = true
     try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') canExact = false } catch {}
@@ -86,6 +88,7 @@ export async function syncGroup(group, items) {
       id: hash(group + ':' + i.key),
       title: i.title,
       body: i.body,
+      ...ANDROID_NOTIFICATION_BRAND,
       channelId: getFamilyChannelId(),
           extra: i.extra || { targetTab: group === 'wor' ? 'worship' : group === 'vault' ? 'services' : 'family', serviceId: i.serviceId || '' },
       schedule: canExact ? { at: i.at, allowWhileIdle: true } : { at: i.at }
@@ -96,7 +99,7 @@ export async function syncGroup(group, items) {
         await p.schedule({ notifications: notifs.map(n => ({ ...n, schedule: { at: n.schedule.at } })) })
       }
     }
-    prev[group] = notifs.map(n => n.id); lsSet('rfq_rem_ids', prev)
+    saveIds(notifs.map(n => n.id))
     return notifs.length
   }
   ;(timers[group] || []).forEach(clearTimeout); timers[group] = []
@@ -121,7 +124,8 @@ export async function testReminder() {
     const p = ln()
     await ensureFamilyChannels(p)
     await p.cancel({ notifications: [{ id: 7 }] }).catch(() => {})
-    const notif = { id: 7, channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
+    const notif = { ...ANDROID_NOTIFICATION_BRAND, id: 7,
+      channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
     let exact = true
     try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') exact = false } catch {}
     try {

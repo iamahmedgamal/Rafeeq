@@ -20,19 +20,19 @@ test('automation never reports success for unimplemented jobs', () => {
   assert.ok(api.includes("'not_implemented'"))
   assert.ok(!api.includes('(100%)'))
   const ui = readFileSync('src/AdminAutomation.jsx', 'utf8')
-  assert.ok(ui.includes("'local_fallback'") && ui.includes('if (!fromServer)'))
+  assert.ok(ui.includes("'local_fallback'") && ui.includes('if (response.logged)') && !ui.includes('addDoc('))
 })
 
 test('no fabricated testimonials and community promotion needs review', () => {
   const land = readFileSync('src/site/SiteLanding.jsx', 'utf8')
   assert.ok(!/testimonial|تقييم المستخدمين/i.test(land), 'the website shows no invented reviews')
   const com = readFileSync('src/AdminCommunity.jsx', 'utf8')
-  assert.ok(com.includes("verified: false") && !com.includes('customFaqs'))
+  assert.ok(com.includes("points_knowledge_stage") && !com.includes('customFaqs'))
 })
 
-test('Qibla uses real GPS on demand, not fixed Cairo only', () => {
+test('Worship hides the unverified Qibla angle interface', () => {
   const w = readFileSync('src/components/Worship.jsx', 'utf8')
-  assert.ok(w.includes('getCurrentPosition') && !w.includes('calcQiblaAngle(30.0444,31.2357)'))
+  assert.ok(!w.includes('QiblaAngle') && !w.includes('من الشمال الحقيقي'))
 })
 
 test('static SEO pages and sitemap exist', () => {
@@ -73,12 +73,16 @@ test('notification schedulers do not request OS permission as a background side 
   assert.ok(group.includes("group === 'fam' ? prefs.family !== false"))
 })
 
-test('Admin broadcast invokes the all-devices push endpoint only once', () => {
-  const admin = readFileSync('src/AdminAudience.jsx', 'utf8')
-  assert.ok(admin.includes("const batches=mode==='all'?[null]:Array.from"))
-  assert.ok(admin.includes("all:mode==='all',uids:batch||[]"))
-  assert.ok(!admin.includes("const list=mode==='all'?Object.values(tokens)"))
+test('Admin broadcast invokes the all-devices endpoint once and targeted pushes respect the group limit', async () => {
+  const { campaignPushBatches, CAMPAIGN_GROUP_LIMIT } = await import('../src/admin/campaign.js')
+  const uids = Array.from({ length: 600 }, (_, index) => `user-${index}`)
+  assert.deepEqual(campaignPushBatches(true, uids), [{ all: true, uids: [] }])
+  const batches = campaignPushBatches(false, [uids[0], ...uids])
+  assert.ok(batches.every(batch => !batch.all && batch.uids.length <= 100))
+  assert.deepEqual(batches.flatMap(batch => batch.uids), uids.slice(0, CAMPAIGN_GROUP_LIMIT))
+  assert.deepEqual(campaignPushBatches(false, []), [])
 })
+
 
 
 test('V2.4.0: Adhkar encyclopedia includes Istikhara, Travel/Home/Food, and 70+ items', async () => {

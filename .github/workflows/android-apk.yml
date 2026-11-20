@@ -1,16 +1,50 @@
-name: Build Android APK
+name: Rafeeq — Android Release
+run-name: "Rafeeq — Android Release · ${{ github.ref_name }} · #${{ github.run_number }}"
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the verified APK to Rafeeq-eg (main only)'
+        type: boolean
+        default: false
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+    paths:
+      - 'src/**'
+      - 'android-src/**'
+      - 'public/**'
+      - 'api/**'
+      - 'server/**'
+      - 'scripts/*android*'
+      - 'scripts/verify-apk-signer.sh'
+      - 'capacitor.config.json'
+      - 'google-services.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
+      - 'index.html'
+      - 'tailwind.config.js'
+      - 'postcss.config.js'
+      - 'firestore.rules'
+      - '.github/workflows/android-apk.yml'
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
-  contents: write   # lets the job create a release in this repo when a signed APK exists
+  contents: read
 jobs:
   apk:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center'))
+    outputs:
+      signed_release: ${{ steps.upgrade.outputs.verified }}
+      version: ${{ steps.plan.outputs.version }}
+      build: ${{ steps.plan.outputs.build }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 20
@@ -18,29 +52,52 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Install, check and build web app
+      - name: Install dependencies and verify project
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run lint
           npm test
           npm audit --omit=dev --audit-level=high
-          npm run build
       - name: Firestore rules tests (emulator)
         run: npm run test:rules
+      - name: Plan from the actual signed APK on the public link
+        id: plan
+        if: github.event_name != 'pull_request'
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [[ "$PUBLISH" == "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Publishing a Release APK requires running from main."
+            exit 1
+          fi
+          metadata=$(bash scripts/read-public-android-apk.sh "$RUNNER_TEMP/rafeeq-baseline.apk")
+          read -r package build version <<< "$metadata"
+          test "$package" = eg.rafeeq.app
+          node scripts/plan-android-release.mjs "$version" "$build" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/rafeeq-baseline.apk"
+      - name: Build web application
+        env:
+          VITE_ANDROID_RELEASE_VERSION: ${{ steps.plan.outputs.version }}
+          VITE_ANDROID_RELEASE_BUILD: ${{ steps.plan.outputs.build }}
+        run: |
+          npm run build
+          if [[ -f "$RUNNER_TEMP/android-plan.json" ]]; then
+            cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+          fi
       - name: Create Android project
+        if: github.event_name != 'pull_request'
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick ffmpeg
           IMG_CMD=$(command -v convert || command -v magick)
           npx cap add android
-          # version comes from public/version.json so the in-app updater and the APK always agree
-          BUILD=$(node -p "require('./public/version.json').build")
-          VER=$(node -p "require('./public/version.json').version")
+          BUILD=$(node -p "require(process.env.RUNNER_TEMP+'/android-plan.json').build")
+          VER=$(node -p "require(process.env.RUNNER_TEMP+'/android-plan.json').version")
           sed -i "s/versionCode 1$/versionCode $BUILD/" android/app/build.gradle
           sed -i "s/versionName \"1.0\"/versionName \"$VER\"/" android/app/build.gradle
           grep -q "versionCode $BUILD" android/app/build.gradle
           echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera.any" android:required="false" />#' "$M"
           R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
@@ -63,10 +120,11 @@ jobs:
           # Firebase config (needed for Google sign-in on Android)
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
           mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
+          cp -R android-src/res/. "$R/"
+          cp public/icon-192.png "$R/drawable/ic_notification_rafeeq_large.png"
           cp android-src/eg/rafeeq/app/*.java android/app/src/main/java/eg/rafeeq/app/
           echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
-          echo "cGFja2FnZSBlZy5yYWZlZXEuYXBwOwppbXBvcnQgYW5kcm9pZC5jb250ZW50LkludGVudDsKaW1wb3J0IGFuZHJvaWQubmV0LlVyaTsKaW1wb3J0IGFuZHJvaWQub3MuQnVpbGQ7CmltcG9ydCBhbmRyb2lkLm9zLkVudmlyb25tZW50OwppbXBvcnQgYW5kcm9pZC5wcm92aWRlci5TZXR0aW5nczsKaW1wb3J0IGFuZHJvaWR4LmNvcmUuY29udGVudC5GaWxlUHJvdmlkZXI7CmltcG9ydCBjb20uZ2V0Y2FwYWNpdG9yLio7CmltcG9ydCBjb20uZ2V0Y2FwYWNpdG9yLmFubm90YXRpb24uQ2FwYWNpdG9yUGx1Z2luOwppbXBvcnQgamF2YS5pby4qOwppbXBvcnQgamF2YS5uZXQuSHR0cFVSTENvbm5lY3Rpb247CmltcG9ydCBqYXZhLm5ldC5VUkw7CgpAQ2FwYWNpdG9yUGx1Z2luKG5hbWUgPSAiQXBrSW5zdGFsbGVyIikKcHVibGljIGNsYXNzIEFwa0luc3RhbGxlclBsdWdpbiBleHRlbmRzIFBsdWdpbiB7CiAgQFBsdWdpbk1ldGhvZAogIHB1YmxpYyB2b2lkIGRvd25sb2FkQW5kSW5zdGFsbChQbHVnaW5DYWxsIGNhbGwpIHsKICAgIFN0cmluZyB1cmxTdHIgPSBjYWxsLmdldFN0cmluZygidXJsIiwgIiIpOwogICAgaWYgKHVybFN0ci5pc0VtcHR5KCkpIHsgY2FsbC5yZWplY3QoIk1pc3NpbmcgdXJsIik7IHJldHVybjsgfQogICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSBCdWlsZC5WRVJTSU9OX0NPREVTLk8gJiYgIWdldENvbnRleHQoKS5nZXRQYWNrYWdlTWFuYWdlcigpLmNhblJlcXVlc3RQYWNrYWdlSW5zdGFsbHMoKSkgewogICAgICBJbnRlbnQgcGVybUludGVudCA9IG5ldyBJbnRlbnQoU2V0dGluZ3MuQUNUSU9OX01BTkFHRV9VTktOT1dOX0FQUF9TT1VSQ0VTLCBVcmkucGFyc2UoInBhY2thZ2U6IiArIGdldENvbnRleHQoKS5nZXRQYWNrYWdlTmFtZSgpKSk7CiAgICAgIHBlcm1JbnRlbnQuYWRkRmxhZ3MoSW50ZW50LkZMQUdfQUNUSVZJVFlfTkVXX1RBU0spOwogICAgICBnZXRDb250ZXh0KCkuc3RhcnRBY3Rpdml0eShwZXJtSW50ZW50KTsKICAgICAgY2FsbC5yZWplY3QoIk5FRURTX1BFUk1JU1NJT04iKTsKICAgICAgcmV0dXJuOwogICAgfQogICAgbmV3IFRocmVhZCgoKSAtPiB7CiAgICAgIHRyeSB7CiAgICAgICAgRmlsZSBkaXIgPSBnZXRDb250ZXh0KCkuZ2V0RXh0ZXJuYWxGaWxlc0RpcihFbnZpcm9ubWVudC5ESVJFQ1RPUllfRE9XTkxPQURTKTsKICAgICAgICBpZiAoZGlyICE9IG51bGwgJiYgIWRpci5leGlzdHMoKSkgZGlyLm1rZGlycygpOwogICAgICAgIEZpbGUgb3V0RmlsZSA9IG5ldyBGaWxlKGRpciwgInJhZmVlcS11cGRhdGUuYXBrIik7CiAgICAgICAgaWYgKG91dEZpbGUuZXhpc3RzKCkpIG91dEZpbGUuZGVsZXRlKCk7CiAgICAgICAgU3RyaW5nIGN1clVybCA9IHVybFN0cjsKICAgICAgICBIdHRwVVJMQ29ubmVjdGlvbiBjb25uID0gbnVsbDsKICAgICAgICBpbnQgY29kZSA9IDA7CiAgICAgICAgZm9yIChpbnQgaG9wID0gMDsgaG9wIDwgODsgaG9wKyspIHsKICAgICAgICAgIGNvbm4gPSAoSHR0cFVSTENvbm5lY3Rpb24pIG5ldyBVUkwoY3VyVXJsKS5vcGVuQ29ubmVjdGlvbigpOwogICAgICAgICAgY29ubi5zZXRJbnN0YW5jZUZvbGxvd1JlZGlyZWN0cyhmYWxzZSk7CiAgICAgICAgICBjb25uLnNldFJlcXVlc3RQcm9wZXJ0eSgiVXNlci1BZ2VudCIsICJSYWZlZXEtQW5kcm9pZC1VcGRhdGVyLzIuNiIpOwogICAgICAgICAgY29ubi5zZXRSZXF1ZXN0UHJvcGVydHkoIkFjY2VwdCIsICJhcHBsaWNhdGlvbi92bmQuYW5kcm9pZC5wYWNrYWdlLWFyY2hpdmUsYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtLCovKiIpOwogICAgICAgICAgY29ubi5zZXRDb25uZWN0VGltZW91dCgyMDAwMCk7CiAgICAgICAgICBjb25uLnNldFJlYWRUaW1lb3V0KDEyMDAwMCk7CiAgICAgICAgICBjb25uLmNvbm5lY3QoKTsKICAgICAgICAgIGNvZGUgPSBjb25uLmdldFJlc3BvbnNlQ29kZSgpOwogICAgICAgICAgaWYgKGNvZGUgPT0gMzAxIHx8IGNvZGUgPT0gMzAyIHx8IGNvZGUgPT0gMzAzIHx8IGNvZGUgPT0gMzA3IHx8IGNvZGUgPT0gMzA4KSB7CiAgICAgICAgICAgIFN0cmluZyBsb2MgPSBjb25uLmdldEhlYWRlckZpZWxkKCJMb2NhdGlvbiIpOwogICAgICAgICAgICBjb25uLmRpc2Nvbm5lY3QoKTsKICAgICAgICAgICAgaWYgKGxvYyA9PSBudWxsIHx8IGxvYy5pc0VtcHR5KCkpIGJyZWFrOwogICAgICAgICAgICBjdXJVcmwgPSBuZXcgVVJMKG5ldyBVUkwoY3VyVXJsKSwgbG9jKS50b1N0cmluZygpOwogICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGlmIChjb25uID09IG51bGwgfHwgY29kZSA8IDIwMCB8fCBjb2RlID49IDMwMCkgewogICAgICAgICAgY2FsbC5yZWplY3QoIkhUVFBfIiArIGNvZGUpOwogICAgICAgICAgcmV0dXJuOwogICAgICAgIH0KICAgICAgICBpbnQgdG90YWwgPSBjb25uLmdldENvbnRlbnRMZW5ndGgoKTsKICAgICAgICB0cnkgKElucHV0U3RyZWFtIGluID0gY29ubi5nZXRJbnB1dFN0cmVhbSgpOyBGaWxlT3V0cHV0U3RyZWFtIG91dCA9IG5ldyBGaWxlT3V0cHV0U3RyZWFtKG91dEZpbGUpKSB7CiAgICAgICAgICBieXRlW10gYnVmID0gbmV3IGJ5dGVbODE5Ml07CiAgICAgICAgICBpbnQgbiwgcmVhZCA9IDAsIGxhc3RQY3QgPSAtMTsKICAgICAgICAgIHdoaWxlICgobiA9IGluLnJlYWQoYnVmKSkgIT0gLTEpIHsKICAgICAgICAgICAgb3V0LndyaXRlKGJ1ZiwgMCwgbik7CiAgICAgICAgICAgIHJlYWQgKz0gbjsKICAgICAgICAgICAgaWYgKHRvdGFsID4gMCkgewogICAgICAgICAgICAgIGludCBwY3QgPSAoaW50KSAoKHJlYWQgKiAxMDBMKSAvIHRvdGFsKTsKICAgICAgICAgICAgICBpZiAocGN0ICE9IGxhc3RQY3QpIHsgbGFzdFBjdCA9IHBjdDsgSlNPYmplY3QgZCA9IG5ldyBKU09iamVjdCgpOyBkLnB1dCgicHJvZ3Jlc3MiLCBwY3QpOyBub3RpZnlMaXN0ZW5lcnMoImFwa1Byb2dyZXNzIiwgZCk7IH0KICAgICAgICAgICAgfQogICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBpZiAob3V0RmlsZS5sZW5ndGgoKSA8IDEwMDAwMCkgeyBjYWxsLnJlamVjdCgiSU5WQUxJRF9BUEsiKTsgcmV0dXJuOyB9CiAgICAgICAgVXJpIHVyaSA9IEZpbGVQcm92aWRlci5nZXRVcmlGb3JGaWxlKGdldENvbnRleHQoKSwgZ2V0Q29udGV4dCgpLmdldFBhY2thZ2VOYW1lKCkgKyAiLmZpbGVwcm92aWRlciIsIG91dEZpbGUpOwogICAgICAgIEludGVudCBpbnRlbnQgPSBuZXcgSW50ZW50KEludGVudC5BQ1RJT05fVklFVyk7CiAgICAgICAgaW50ZW50LnNldERhdGFBbmRUeXBlKHVyaSwgImFwcGxpY2F0aW9uL3ZuZC5hbmRyb2lkLnBhY2thZ2UtYXJjaGl2ZSIpOwogICAgICAgIGludGVudC5hZGRGbGFncyhJbnRlbnQuRkxBR19HUkFOVF9SRUFEX1VSSV9QRVJNSVNTSU9OIHwgSW50ZW50LkZMQUdfQUNUSVZJVFlfTkVXX1RBU0spOwogICAgICAgIGlmIChnZXRBY3Rpdml0eSgpICE9IG51bGwpIHsKICAgICAgICAgIGdldEFjdGl2aXR5KCkucnVuT25VaVRocmVhZCgoKSAtPiB7CiAgICAgICAgICAgIHRyeSB7IGdldEFjdGl2aXR5KCkuc3RhcnRBY3Rpdml0eShpbnRlbnQpOyBjYWxsLnJlc29sdmUoKTsgfQogICAgICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4KSB7IGNhbGwucmVqZWN0KGV4LmdldE1lc3NhZ2UoKSk7IH0KICAgICAgICAgIH0pOwogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICBnZXRDb250ZXh0KCkuc3RhcnRBY3Rpdml0eShpbnRlbnQpOwogICAgICAgICAgY2FsbC5yZXNvbHZlKCk7CiAgICAgICAgfQogICAgICB9IGNhdGNoIChFeGNlcHRpb24gZSkgeyBjYWxsLnJlamVjdChlLmdldE1lc3NhZ2UoKSk7IH0KICAgIH0pLnN0YXJ0KCk7CiAgfQp9Cg==" | base64 -d > android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
-          echo "cGFja2FnZSBlZy5yYWZlZXEuYXBwOwoKaW1wb3J0IGFuZHJvaWQuYXBwLio7CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuKjsKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuQml0bWFwOwppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5CaXRtYXBGYWN0b3J5OwppbXBvcnQgYW5kcm9pZC5tZWRpYS5NZWRpYU1ldGFkYXRhOwppbXBvcnQgYW5kcm9pZC5tZWRpYS5zZXNzaW9uLk1lZGlhU2Vzc2lvbjsKaW1wb3J0IGFuZHJvaWQubWVkaWEuc2Vzc2lvbi5QbGF5YmFja1N0YXRlOwppbXBvcnQgYW5kcm9pZC5vcy5CdWlsZDsKaW1wb3J0IGNvbS5nZXRjYXBhY2l0b3IuKjsKaW1wb3J0IGNvbS5nZXRjYXBhY2l0b3IuYW5ub3RhdGlvbi5DYXBhY2l0b3JQbHVnaW47CgpAQ2FwYWNpdG9yUGx1Z2luKG5hbWUgPSAiTWVkaWFOb3RpZiIpCnB1YmxpYyBjbGFzcyBNZWRpYU5vdGlmUGx1Z2luIGV4dGVuZHMgUGx1Z2luIHsKICBwcml2YXRlIHN0YXRpYyBmaW5hbCBTdHJpbmcgQ0hfSUQgPSAicmFmZWVxX21lZGlhX3BsYXliYWNrX3YyIjsKICBwcml2YXRlIHN0YXRpYyBmaW5hbCBpbnQgTk9USUZfSUQgPSA5OTAxOwogIHByaXZhdGUgc3RhdGljIGZpbmFsIFN0cmluZyBBQ1RfU1RPUCA9ICJlZy5yYWZlZXEuYXBwLk1FRElBX1NUT1AiOwogIHByaXZhdGUgc3RhdGljIGZpbmFsIFN0cmluZyBBQ1RfVE9HR0xFID0gImVnLnJhZmVlcS5hcHAuTUVESUFfVE9HR0xFIjsKICBwcml2YXRlIEJyb2FkY2FzdFJlY2VpdmVyIHJlY2VpdmVyOwogIHByaXZhdGUgTWVkaWFTZXNzaW9uIG1lZGlhU2Vzc2lvbjsKCiAgcHJpdmF0ZSB2b2lkIGVtaXRBY3Rpb24oU3RyaW5nIGFjdCkgewogICAgSlNPYmplY3QgZCA9IG5ldyBKU09iamVjdCgpOwogICAgZC5wdXQoImFjdGlvbiIsIGFjdCk7CiAgICBub3RpZnlMaXN0ZW5lcnMoIm1lZGlhQWN0aW9uIiwgZCk7CiAgfQoKICBAT3ZlcnJpZGUKICBwdWJsaWMgdm9pZCBsb2FkKCkgewogICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSBCdWlsZC5WRVJTSU9OX0NPREVTLk8pIHsKICAgICAgTm90aWZpY2F0aW9uQ2hhbm5lbCBjaCA9IG5ldyBOb3RpZmljYXRpb25DaGFubmVsKENIX0lELCAi2KrYtNi62YrZhCDYp9mE2LXZiNiqINmI2KfZhNmC2LHYotmGIiwgTm90aWZpY2F0aW9uTWFuYWdlci5JTVBPUlRBTkNFX0xPVyk7CiAgICAgIGNoLnNldFNvdW5kKG51bGwsIG51bGwpOwogICAgICBjaC5lbmFibGVWaWJyYXRpb24oZmFsc2UpOwogICAgICBjaC5zZXRTaG93QmFkZ2UoZmFsc2UpOwogICAgICBOb3RpZmljYXRpb25NYW5hZ2VyIG5tID0gKE5vdGlmaWNhdGlvbk1hbmFnZXIpIGdldENvbnRleHQoKS5nZXRTeXN0ZW1TZXJ2aWNlKENvbnRleHQuTk9USUZJQ0FUSU9OX1NFUlZJQ0UpOwogICAgICBpZiAobm0gIT0gbnVsbCkgbm0uY3JlYXRlTm90aWZpY2F0aW9uQ2hhbm5lbChjaCk7CiAgICB9CiAgICBtZWRpYVNlc3Npb24gPSBuZXcgTWVkaWFTZXNzaW9uKGdldENvbnRleHQoKSwgIlJhZmVlcVdlYk1lZGlhU2Vzc2lvbiIpOwogICAgbWVkaWFTZXNzaW9uLnNldENhbGxiYWNrKG5ldyBNZWRpYVNlc3Npb24uQ2FsbGJhY2soKSB7CiAgICAgIEBPdmVycmlkZSBwdWJsaWMgdm9pZCBvblBsYXkoKSB7IGVtaXRBY3Rpb24oInRvZ2dsZSIpOyB9CiAgICAgIEBPdmVycmlkZSBwdWJsaWMgdm9pZCBvblBhdXNlKCkgeyBlbWl0QWN0aW9uKCJ0b2dnbGUiKTsgfQogICAgICBAT3ZlcnJpZGUgcHVibGljIHZvaWQgb25TdG9wKCkgeyBlbWl0QWN0aW9uKCJzdG9wIik7IH0KICAgIH0pOwogICAgcmVjZWl2ZXIgPSBuZXcgQnJvYWRjYXN0UmVjZWl2ZXIoKSB7CiAgICAgIEBPdmVycmlkZQogICAgICBwdWJsaWMgdm9pZCBvblJlY2VpdmUoQ29udGV4dCBjLCBJbnRlbnQgaSkgewogICAgICAgIFN0cmluZyBhID0gaS5nZXRBY3Rpb24oKTsKICAgICAgICBpZiAoQUNUX1NUT1AuZXF1YWxzKGEpKSB7CiAgICAgICAgICBlbWl0QWN0aW9uKCJzdG9wIik7CiAgICAgICAgICBpZiAobWVkaWFTZXNzaW9uICE9IG51bGwpIG1lZGlhU2Vzc2lvbi5zZXRBY3RpdmUoZmFsc2UpOwogICAgICAgICAgTm90aWZpY2F0aW9uTWFuYWdlciBubSA9IChOb3RpZmljYXRpb25NYW5hZ2VyKSBnZXRDb250ZXh0KCkuZ2V0U3lzdGVtU2VydmljZShDb250ZXh0Lk5PVElGSUNBVElPTl9TRVJWSUNFKTsKICAgICAgICAgIGlmIChubSAhPSBudWxsKSBubS5jYW5jZWwoTk9USUZfSUQpOwogICAgICAgIH0gZWxzZSBpZiAoQUNUX1RPR0dMRS5lcXVhbHMoYSkpIHsKICAgICAgICAgIGVtaXRBY3Rpb24oInRvZ2dsZSIpOwogICAgICAgIH0KICAgICAgfQogICAgfTsKICAgIEludGVudEZpbHRlciBmID0gbmV3IEludGVudEZpbHRlcigpOwogICAgZi5hZGRBY3Rpb24oQUNUX1NUT1ApOwogICAgZi5hZGRBY3Rpb24oQUNUX1RPR0dMRSk7CiAgICBpZiAoQnVpbGQuVkVSU0lPTi5TREtfSU5UID49IDMzKSBnZXRDb250ZXh0KCkucmVnaXN0ZXJSZWNlaXZlcihyZWNlaXZlciwgZiwgQ29udGV4dC5SRUNFSVZFUl9OT1RfRVhQT1JURUQpOwogICAgZWxzZSBnZXRDb250ZXh0KCkucmVnaXN0ZXJSZWNlaXZlcihyZWNlaXZlciwgZik7CiAgfQoKICBAUGx1Z2luTWV0aG9kCiAgcHVibGljIHZvaWQgcGxheVVybChQbHVnaW5DYWxsIGNhbGwpIHsKICAgIFN0cmluZyB1cmwgPSBjYWxsLmdldFN0cmluZygidXJsIiwgIiIpOwogICAgU3RyaW5nIHRpdGxlID0gY2FsbC5nZXRTdHJpbmcoInRpdGxlIiwgItil2LDYp9i52Kkg2KfZhNmC2LHYotmGINin2YTZg9ix2YrZhSDigJQg2KfZhNmC2KfZh9ix2KkiKTsKICAgIFN0cmluZyBhcnRpc3QgPSBjYWxsLmdldFN0cmluZygiYXJ0aXN0IiwgItio2Ksg2YXYqNin2LTYsSDCtyDYqti32KjZitmCINix2YHZitmCIik7CiAgICBpZiAodXJsLmlzRW1wdHkoKSkgeyBjYWxsLnJlamVjdCgibWlzc2luZ191cmwiKTsgcmV0dXJuOyB9CiAgICBDb250ZXh0IGN0eCA9IGdldENvbnRleHQoKTsKICAgIEludGVudCBzdmMgPSBuZXcgSW50ZW50KGN0eCwgUmFmZWVxQXVkaW9TZXJ2aWNlLmNsYXNzKTsKICAgIHN2Yy5zZXRBY3Rpb24oUmFmZWVxQXVkaW9TZXJ2aWNlLkFDVF9QTEFZKTsKICAgIHN2Yy5wdXRFeHRyYSgidXJsIiwgdXJsKTsKICAgIHN2Yy5wdXRFeHRyYSgidGl0bGUiLCB0aXRsZSk7CiAgICBzdmMucHV0RXh0cmEoImFydGlzdCIsIGFydGlzdCk7CiAgICB0cnkgewogICAgICBpZiAoQnVpbGQuVkVSU0lPTi5TREtfSU5UID49IEJ1aWxkLlZFUlNJT05fQ09ERVMuTykgY3R4LnN0YXJ0Rm9yZWdyb3VuZFNlcnZpY2Uoc3ZjKTsKICAgICAgZWxzZSBjdHguc3RhcnRTZXJ2aWNlKHN2Yyk7CiAgICAgIGNhbGwucmVzb2x2ZSgpOwogICAgfSBjYXRjaCAoRXhjZXB0aW9uIGUpIHsKICAgICAgY2FsbC5yZWplY3QoZS5nZXRNZXNzYWdlKCkpOwogICAgfQogIH0KCiAgQFBsdWdpbk1ldGhvZAogIHB1YmxpYyB2b2lkIHN0b3BOYXRpdmUoUGx1Z2luQ2FsbCBjYWxsKSB7CiAgICBDb250ZXh0IGN0eCA9IGdldENvbnRleHQoKTsKICAgIHRyeSB7CiAgICAgIEludGVudCBzdmMgPSBuZXcgSW50ZW50KGN0eCwgUmFmZWVxQXVkaW9TZXJ2aWNlLmNsYXNzKTsKICAgICAgc3ZjLnNldEFjdGlvbihSYWZlZXFBdWRpb1NlcnZpY2UuQUNUX1NUT1ApOwogICAgICBjdHguc3RhcnRTZXJ2aWNlKHN2Yyk7CiAgICB9IGNhdGNoIChFeGNlcHRpb24gaWdub3JlZCkge30KICAgIGNhbGwucmVzb2x2ZSgpOwogIH0KCiAgQFBsdWdpbk1ldGhvZAogIHB1YmxpYyB2b2lkIHNob3coUGx1Z2luQ2FsbCBjYWxsKSB7CiAgICBTdHJpbmcgdGl0bGUgPSBjYWxsLmdldFN0cmluZygidGl0bGUiLCAi2KXYsNin2LnYqSDYp9mE2YLYsdii2YYg2KfZhNmD2LHZitmFIOKAlCDYp9mE2YLYp9mH2LHYqSIpOwogICAgU3RyaW5nIGFydGlzdCA9IGNhbGwuZ2V0U3RyaW5nKCJhcnRpc3QiLCAi2KjYqyDZhdio2KfYtNixIMK3INiq2LfYqNmK2YIg2LHZgdmK2YIiKTsKICAgIENvbnRleHQgY3R4ID0gZ2V0Q29udGV4dCgpOwogICAgQml0bWFwIGFydCA9IG51bGw7CiAgICB0cnkgewogICAgICBpbnQgYXBwSWNvbiA9IGN0eC5nZXRBcHBsaWNhdGlvbkluZm8oKS5pY29uOwogICAgICBpZiAoYXBwSWNvbiAhPSAwKSBhcnQgPSBCaXRtYXBGYWN0b3J5LmRlY29kZVJlc291cmNlKGN0eC5nZXRSZXNvdXJjZXMoKSwgYXBwSWNvbik7CiAgICB9IGNhdGNoIChFeGNlcHRpb24gaWdub3JlZCkge30KCiAgICBpZiAobWVkaWFTZXNzaW9uICE9IG51bGwpIHsKICAgICAgTWVkaWFNZXRhZGF0YS5CdWlsZGVyIG1iID0gbmV3IE1lZGlhTWV0YWRhdGEuQnVpbGRlcigpCiAgICAgICAgLnB1dFN0cmluZyhNZWRpYU1ldGFkYXRhLk1FVEFEQVRBX0tFWV9USVRMRSwgdGl0bGUpCiAgICAgICAgLnB1dFN0cmluZyhNZWRpYU1ldGFkYXRhLk1FVEFEQVRBX0tFWV9BUlRJU1QsIGFydGlzdCkKICAgICAgICAucHV0U3RyaW5nKE1lZGlhTWV0YWRhdGEuTUVUQURBVEFfS0VZX0FMQlVNLCAi2KrYt9io2YrZgiDYsdmB2YrZgiIpOwogICAgICBpZiAoYXJ0ICE9IG51bGwpIG1iLnB1dEJpdG1hcChNZWRpYU1ldGFkYXRhLk1FVEFEQVRBX0tFWV9BTEJVTV9BUlQsIGFydCk7CiAgICAgIG1lZGlhU2Vzc2lvbi5zZXRNZXRhZGF0YShtYi5idWlsZCgpKTsKICAgICAgbWVkaWFTZXNzaW9uLnNldFBsYXliYWNrU3RhdGUobmV3IFBsYXliYWNrU3RhdGUuQnVpbGRlcigpCiAgICAgICAgLnNldEFjdGlvbnMoUGxheWJhY2tTdGF0ZS5BQ1RJT05fU1RPUCB8IFBsYXliYWNrU3RhdGUuQUNUSU9OX1BBVVNFIHwgUGxheWJhY2tTdGF0ZS5BQ1RJT05fUExBWSB8IFBsYXliYWNrU3RhdGUuQUNUSU9OX1BMQVlfUEFVU0UpCiAgICAgICAgLnNldFN0YXRlKFBsYXliYWNrU3RhdGUuU1RBVEVfUExBWUlORywgUGxheWJhY2tTdGF0ZS5QTEFZQkFDS19QT1NJVElPTl9VTktOT1dOLCAxLjBmKQogICAgICAgIC5idWlsZCgpKTsKICAgICAgbWVkaWFTZXNzaW9uLnNldEFjdGl2ZSh0cnVlKTsKICAgIH0KCiAgICBJbnRlbnQgb3BlbkludGVudCA9IGN0eC5nZXRQYWNrYWdlTWFuYWdlcigpLmdldExhdW5jaEludGVudEZvclBhY2thZ2UoY3R4LmdldFBhY2thZ2VOYW1lKCkpOwogICAgUGVuZGluZ0ludGVudCBvcGVuUGkgPSBQZW5kaW5nSW50ZW50LmdldEFjdGl2aXR5KGN0eCwgMCwgb3BlbkludGVudCAhPSBudWxsID8gb3BlbkludGVudCA6IG5ldyBJbnRlbnQoKSwgUGVuZGluZ0ludGVudC5GTEFHX1VQREFURV9DVVJSRU5UIHwgUGVuZGluZ0ludGVudC5GTEFHX0lNTVVUQUJMRSk7CiAgICBJbnRlbnQgdG9nZ2xlSW50ZW50ID0gbmV3IEludGVudChBQ1RfVE9HR0xFKS5zZXRQYWNrYWdlKGN0eC5nZXRQYWNrYWdlTmFtZSgpKTsKICAgIFBlbmRpbmdJbnRlbnQgdG9nZ2xlUGkgPSBQZW5kaW5nSW50ZW50LmdldEJyb2FkY2FzdChjdHgsIDIsIHRvZ2dsZUludGVudCwgUGVuZGluZ0ludGVudC5GTEFHX1VQREFURV9DVVJSRU5UIHwgUGVuZGluZ0ludGVudC5GTEFHX0lNTVVUQUJMRSk7CiAgICBJbnRlbnQgc3RvcEludGVudCA9IG5ldyBJbnRlbnQoQUNUX1NUT1ApLnNldFBhY2thZ2UoY3R4LmdldFBhY2thZ2VOYW1lKCkpOwogICAgUGVuZGluZ0ludGVudCBzdG9wUGkgPSBQZW5kaW5nSW50ZW50LmdldEJyb2FkY2FzdChjdHgsIDEsIHN0b3BJbnRlbnQsIFBlbmRpbmdJbnRlbnQuRkxBR19VUERBVEVfQ1VSUkVOVCB8IFBlbmRpbmdJbnRlbnQuRkxBR19JTU1VVEFCTEUpOwoKICAgIGludCBzbWFsbEljb24gPSBjdHguZ2V0UmVzb3VyY2VzKCkuZ2V0SWRlbnRpZmllcigiaWNfc3RhdF9yYWZlZXEiLCAiZHJhd2FibGUiLCBjdHguZ2V0UGFja2FnZU5hbWUoKSk7CiAgICBpZiAoc21hbGxJY29uID09IDApIHNtYWxsSWNvbiA9IGFuZHJvaWQuUi5kcmF3YWJsZS5pY19tZWRpYV9wbGF5OwoKICAgIE5vdGlmaWNhdGlvbi5CdWlsZGVyIGIgPSBCdWlsZC5WRVJTSU9OLlNES19JTlQgPj0gQnVpbGQuVkVSU0lPTl9DT0RFUy5PCiAgICAgID8gbmV3IE5vdGlmaWNhdGlvbi5CdWlsZGVyKGN0eCwgQ0hfSUQpCiAgICAgIDogbmV3IE5vdGlmaWNhdGlvbi5CdWlsZGVyKGN0eCk7CiAgICBiLnNldFNtYWxsSWNvbihzbWFsbEljb24pCiAgICAgIC5zZXRDb250ZW50VGl0bGUodGl0bGUpCiAgICAgIC5zZXRDb250ZW50VGV4dChhcnRpc3QpCiAgICAgIC5zZXRTdWJUZXh0KCLYsdmB2YrZgiDCtyDYtdmI2KrZitin2KoiKQogICAgICAuc2V0Q29udGVudEludGVudChvcGVuUGkpCiAgICAgIC5zZXRPbmdvaW5nKHRydWUpCiAgICAgIC5zZXRPbmx5QWxlcnRPbmNlKHRydWUpCiAgICAgIC5zZXRDb2xvcigweEZGMTY4Qjc4KQogICAgICAuc2V0VmlzaWJpbGl0eShOb3RpZmljYXRpb24uVklTSUJJTElUWV9QVUJMSUMpCiAgICAgIC5hZGRBY3Rpb24obmV3IE5vdGlmaWNhdGlvbi5BY3Rpb24uQnVpbGRlcihhbmRyb2lkLlIuZHJhd2FibGUuaWNfbWVkaWFfcGF1c2UsICLYpdmK2YLYp9mBINmF2KTZgtiqIiwgdG9nZ2xlUGkpLmJ1aWxkKCkpCiAgICAgIC5hZGRBY3Rpb24obmV3IE5vdGlmaWNhdGlvbi5BY3Rpb24uQnVpbGRlcihhbmRyb2lkLlIuZHJhd2FibGUuaWNfbWVudV9jbG9zZV9jbGVhcl9jYW5jZWwsICLYpdi62YTYp9mCIiwgc3RvcFBpKS5idWlsZCgpKTsKICAgIGlmIChhcnQgIT0gbnVsbCkgYi5zZXRMYXJnZUljb24oYXJ0KTsKICAgIGlmIChtZWRpYVNlc3Npb24gIT0gbnVsbCkgewogICAgICBiLnNldFN0eWxlKG5ldyBOb3RpZmljYXRpb24uTWVkaWFTdHlsZSgpLnNldE1lZGlhU2Vzc2lvbihtZWRpYVNlc3Npb24uZ2V0U2Vzc2lvblRva2VuKCkpLnNldFNob3dBY3Rpb25zSW5Db21wYWN0VmlldygwLCAxKSk7CiAgICB9CiAgICBOb3RpZmljYXRpb25NYW5hZ2VyIG5tID0gKE5vdGlmaWNhdGlvbk1hbmFnZXIpIGN0eC5nZXRTeXN0ZW1TZXJ2aWNlKENvbnRleHQuTk9USUZJQ0FUSU9OX1NFUlZJQ0UpOwogICAgaWYgKG5tICE9IG51bGwpIG5tLm5vdGlmeShOT1RJRl9JRCwgYi5idWlsZCgpKTsKICAgIGNhbGwucmVzb2x2ZSgpOwogIH0KCiAgQFBsdWdpbk1ldGhvZAogIHB1YmxpYyB2b2lkIGhpZGUoUGx1Z2luQ2FsbCBjYWxsKSB7CiAgICBDb250ZXh0IGN0eCA9IGdldENvbnRleHQoKTsKICAgIGlmIChtZWRpYVNlc3Npb24gIT0gbnVsbCkgbWVkaWFTZXNzaW9uLnNldEFjdGl2ZShmYWxzZSk7CiAgICBOb3RpZmljYXRpb25NYW5hZ2VyIG5tID0gKE5vdGlmaWNhdGlvbk1hbmFnZXIpIGN0eC5nZXRTeXN0ZW1TZXJ2aWNlKENvbnRleHQuTk9USUZJQ0FUSU9OX1NFUlZJQ0UpOwogICAgaWYgKG5tICE9IG51bGwpIG5tLmNhbmNlbChOT1RJRl9JRCk7CiAgICBjYWxsLnJlc29sdmUoKTsKICB9Cn0K" | base64 -d > android/app/src/main/java/eg/rafeeq/app/MediaNotifPlugin.java
+          cp android-src/eg/rafeeq/app/ApkInstallerPlugin.java android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
           python3 - << 'PYEOF'
           import glob, pathlib
           mp = pathlib.Path('android/app/src/main/AndroidManifest.xml')
@@ -75,18 +133,32 @@ jobs:
           if 'file_paths' not in ms and 'androidx.core.content.FileProvider' not in ms:
               ms = ms.replace('</application>', prov + '\n    </application>', 1)
           svc_and_widgets = '''    <service android:name="eg.rafeeq.app.RafeeqAudioService" android:foregroundServiceType="mediaPlayback" android:exported="false" />
-              <receiver android:name="eg.rafeeq.app.PrayerWidgetProvider" android:exported="true" android:label="رفيق — مواقيت الصلاة"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_info" /></receiver>
+              <receiver android:name="eg.rafeeq.app.PrayerWidgetProvider" android:exported="false" android:label="رفيق — مواقيت الصلاة"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_info" /></receiver>
               <receiver android:name="eg.rafeeq.app.DhikrWidgetProvider" android:exported="true" android:label="رفيق — ذكر اليوم"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dhikr_info" /></receiver>
               <receiver android:name="eg.rafeeq.app.MedWidgetProvider" android:exported="true" android:label="رفيق — متابعة الأدوية"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_med_info" /></receiver>
               <receiver android:name="eg.rafeeq.app.QuickWidgetProvider" android:exported="true" android:label="رفيق — وصول سريع"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_info" /></receiver>'''
+          if 'android:scheme="eg.rafeeq.app"' not in ms:
+              links = '''    <intent-filter>
+                      <action android:name="android.intent.action.VIEW" />
+                      <category android:name="android.intent.category.DEFAULT" />
+                      <category android:name="android.intent.category.BROWSABLE" />
+                      <data android:scheme="eg.rafeeq.app" android:host="open" />
+                  </intent-filter>'''
+              ms = ms.replace('</activity>', links + '\n        </activity>', 1)
           if 'RafeeqAudioService' not in ms:
               ms = ms.replace('</application>', svc_and_widgets + '\n    </application>', 1)
           for perm in ['android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK', 'android.permission.WAKE_LOCK']:
               if perm not in ms:
                   ms = ms.replace('<application', f'<uses-permission android:name="{perm}" />\n    <application', 1)
+          metadata = {
+              'com.google.firebase.messaging.default_notification_icon': '@drawable/ic_stat_rafeeq',
+              'com.google.firebase.messaging.default_notification_color': '@color/rafeeq_notification',
+          }
+          for name, resource in metadata.items():
+              if name not in ms:
+                  ms = ms.replace('</application>', f'<meta-data android:name="{name}" android:resource="{resource}"/>\n    </application>', 1)
           mp.write_text(ms, encoding='utf-8')
           pathlib.Path('android/app/src/main/res/drawable').mkdir(parents=True, exist_ok=True)
-          pathlib.Path('android/app/src/main/res/drawable/ic_stat_rafeeq.xml').write_text('<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M7,4h6.5c2.5,0 4.5,1.8 4.5,4.2c0,1.9 -1.1,3.3 -2.9,3.9L18,20h-3l-2.6,-7.3H10V20H7V4zM10,6.6v3.7h3.2c1.1,0 1.8,-0.7 1.8,-1.85S14.3,6.6 13.2,6.6H10z"/></vector>', encoding='utf-8')
           pathlib.Path('android/app/src/main/res/layout').mkdir(parents=True, exist_ok=True)
           pathlib.Path('android/app/src/main/res/drawable/widget_bg_card.xml').write_text('<shape xmlns:android="http://schemas.android.com/apk/res/android"><gradient android:startColor="#0E2D32" android:endColor="#164B52" android:angle="135"/><corners android:radius="22dp"/><stroke android:width="1dp" android:color="#265961"/></shape>', encoding='utf-8')
           pathlib.Path('android/app/src/main/res/drawable/widget_pill_bg.xml').write_text('<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#1F5D66"/><corners android:radius="12dp"/></shape>', encoding='utf-8')
@@ -111,7 +183,7 @@ jobs:
               <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical"><TextView android:id="@+id/wp_isha_n" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="العشاء" android:textColor="#BDE5D9" android:textSize="10sp"/><TextView android:id="@+id/wp_isha_t" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="--:--" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold"/></LinearLayout>
             </LinearLayout>
           </LinearLayout>''', encoding='utf-8')
-          wp_xml = '<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="100dp" android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_prayer_card" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />'
+          wp_xml = '<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="100dp" android:updatePeriodMillis="0" android:initialLayout="@layout/widget_prayer_card" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />'
           pathlib.Path('android/app/src/main/res/xml/widget_prayer_info.xml').write_text(wp_xml, encoding='utf-8')
           w_xml = '<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="180dp" android:minHeight="72dp" android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_rafeeq_card" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />'
           for wn in ['widget_dhikr_info.xml', 'widget_med_info.xml', 'widget_quick_info.xml']:
@@ -138,19 +210,8 @@ jobs:
           PYEOF
           grep -q "class MainActivity" android/app/src/main/java/eg/rafeeq/app/MainActivity.java
           npx cap sync android
-      - name: Use stable debug key (so the SHA-1 for Google sign-in never changes)
-        if: github.event_name != 'pull_request'
-        run: |
-          mkdir -p ~/.android
-          if [ -f android-debug.keystore ]; then
-            cp android-debug.keystore ~/.android/debug.keystore
-          else
-            echo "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" | base64 -d > ~/.android/debug.keystore
-          fi
-          echo "=== SHA-1 of the persistent debug key (registered in google-services.json) ==="
-          keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA256"
       - name: Build Play Store AAB (clean manifest without REQUEST_INSTALL_PACKAGES)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
         working-directory: android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -169,19 +230,15 @@ jobs:
             echo "Skipping Play AAB: ANDROID_KEYSTORE_BASE64 secret not set."
           fi
       - name: Enable self-update permission for direct APKs
+        if: github.event_name != 'pull_request'
         run: |
           M=android/app/src/main/AndroidManifest.xml
           grep -q "REQUEST_INSTALL_PACKAGES" "$M" || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' "$M"
           # direct APK only: prayer times are alarms, so allow exact delivery without a settings trip (Android 13+)
           grep -q "USE_EXACT_ALARM" "$M" || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />#' "$M"
           grep -q "POST_NOTIFICATIONS" "$M"
-      - name: Build Debug APK
-        working-directory: android
-        run: |
-          ./gradlew assembleDebug
-          keytool -printcert -jarfile app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1|SHA256" || true
-          find app/build/generated/res -name "values.xml" -exec grep -q "google_app_id" {} +
-      - name: Build Signed Release APK (if Keystore secret is set)
+      - name: Build Signed Release APK
+        id: signed
         if: github.event_name != 'pull_request'
         working-directory: android
         env:
@@ -189,49 +246,127 @@ jobs:
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS || secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
         run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
-            ./gradlew assembleRelease \
-              -Pandroid.injected.signing.store.file="$PWD/app/release.keystore" \
-              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
-              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$KEY_PASS"
-          else
-            echo "Skipping signed release: ANDROID_KEYSTORE_BASE64 secret not set."
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            echo "::error::Release signing requires the existing keystore, store password, key alias, and key password Secrets."
+            exit 1
           fi
-      - uses: actions/upload-artifact@v5
-        if: github.event_name != 'pull_request'
+
+          umask 077
+          keystore="$(mktemp "$RUNNER_TEMP/rafeeq-keystore.XXXXXX")"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          unset ANDROID_KEYSTORE_BASE64
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$keystore" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+          test -s app/build/outputs/apk/release/app-release.apk
+          echo "built=true" >> "$GITHUB_OUTPUT"
+      - name: Verify APK against the approved signing certificate
+        id: verify
+        if: steps.signed.outputs.built == 'true'
+        shell: bash
+        run: |
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$apksigner"
+          bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 android/app/build/outputs/apk/release/app-release.apk
+          metadata="$("$(dirname "$apksigner")/aapt" dump badging android/app/build/outputs/apk/release/app-release.apk | awk -F"'" '/^package: / {print $2, $4, $6}')"
+          read -r package build version <<< "$metadata"
+          test "$package" = eg.rafeeq.app
+          test "$build" = "${{ steps.plan.outputs.build }}"
+          test "$version" = "${{ steps.plan.outputs.version }}"
+          echo "approved=true" >> "$GITHUB_OUTPUT"
+      - name: Keep verified release metadata with the APK
+        if: steps.verify.outputs.approved == 'true'
+        run: cp "$RUNNER_TEMP/android-plan.json" android/app/build/outputs/apk/release/android-plan.json
+      - name: Upload verified beta APK
+        if: steps.verify.outputs.approved == 'true'
+        uses: actions/upload-artifact@v5
         with:
-          name: rafeeq-apk
+          name: Rafeeq-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Signed-APK
           path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/apk/release/app-release.apk
-            android/app/build/outputs/apk/release/app-release-unsigned.apk
-            android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: ignore
-      - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
-        if: github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT || secrets.GITHUB_TOKEN }}
-          PUBLIC_REPO: "iamahmedgamal/Rafeeq-eg"
+            android/app/build/outputs/apk/release/android-plan.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Play Store bundle
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Play-Bundle
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+      - name: Enable emulator KVM
+        if: steps.verify.outputs.approved == 'true'
         run: |
-          APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
-          if [ ! -f "$APK_SRC" ]; then
-            # not an error: the debug APK is still built and uploaded as an artifact above
-            echo "::warning::No signed release APK (ANDROID_KEYSTORE_BASE64 secret not set), so nothing was published to Releases. Download the APK from this run's artifacts."
-            exit 0
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          mkdir -p "$RUNNER_TEMP/rafeeq-emulator-diagnostics"
+          ls -l /dev/kvm >"$RUNNER_TEMP/rafeeq-emulator-diagnostics/kvm.log" 2>&1 || true
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            echo '::error title=Android emulator infrastructure::Runner has no usable /dev/kvm.'
+            exit 1
           fi
-          if [ -f "$APK_SRC" ]; then
-            cp "$APK_SRC" rafeeq.apk
-            VER=$(node -p "require('./public/version.json').version")
-            TAG="v$VER"
-            # 1) Try publishing directly to the public repo iamahmedgamal/Rafeeq-eg ( keeps https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk always updated )
-            if gh release view "$TAG" --repo "$PUBLIC_REPO" >/dev/null 2>&1 || gh release create "$TAG" --repo "$PUBLIC_REPO" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" 2>/dev/null; then
-              gh release upload "$TAG" rafeeq.apk --repo "$PUBLIC_REPO" --clobber || true
-              echo "Published rafeeq.apk to public repo $PUBLIC_REPO release $TAG"
-            fi
-            # 2) Also publish to current repo release if permissions allow
-            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release view "$TAG" >/dev/null 2>&1 || GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release create "$TAG" --title "Rafeeq $TAG" --notes "Automated Android APK release for Rafeeq $TAG" || true
-            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release upload "$TAG" rafeeq.apk --clobber || true
+      - name: Install Android upgrade test image with bounded retry
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 27
+        shell: bash
+        run: bash scripts/install-android-test-image.sh 2>&1 | tee "$RUNNER_TEMP/rafeeq-emulator-diagnostics/image-install.log"
+      - name: Boot Android emulator and check infrastructure
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 6
+        run: bash scripts/boot-android-test-emulator.sh
+      - name: Test signed Android upgrade on emulator
+        id: upgrade
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 4
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/rafeeq-baseline.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/android-plan.json"
+          echo 'verified=true' >> "$GITHUB_OUTPUT"
+          echo 'Signed upgrade passed and preserved private application data.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect Android emulator diagnostics
+        if: failure() && steps.verify.outputs.approved == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: Android-emulator-diagnostics-${{ github.run_number }}
+          path: ${{ runner.temp }}/rafeeq-emulator-diagnostics
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop test emulator
+        if: always() && steps.verify.outputs.approved == 'true'
+        run: |
+          timeout 5s adb -s emulator-5554 emu kill || true
+          if [[ -s "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid" ]]; then
+            kill "$(cat "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid")" 2>/dev/null || true
           fi
+  publish:
+    needs: apk
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) && needs.apk.outputs.signed_release == 'true'
+    name: نشر إصدار رفيق المتحقق منه
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - uses: actions/download-artifact@v5
+        with:
+          name: Rafeeq-v${{ needs.apk.outputs.version }}-Build-${{ needs.apk.outputs.build }}-Signed-APK
+          path: ${{ runner.temp }}/rafeeq-official
+      - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
+        env:
+          RELEASE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT }}
+        run: |
+          bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/app-release.apk" "$RUNNER_TEMP/rafeeq-official/android-plan.json"

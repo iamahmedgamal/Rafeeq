@@ -1,0 +1,93 @@
+import { useEffect, useRef, useState } from 'react'
+import { adminApi } from '../admin/api'
+import { auth } from '../firebase'
+import { onAuthStateChanged } from 'firebase/auth'
+import { cosmeticTargets } from '../utils/cosmetics'
+import AvatarSvg from './AvatarSvg'
+import { ChevronDown, Trophy } from 'lucide-react'
+
+export default function RewardsCenter({ lang='ar' }) {
+  const en=lang==='en'
+  const t=(ar,eng)=>en?eng:ar
+  const [opened,setOpened]=useState(false)
+  const [authorized,setAuthorized]=useState(()=>!!auth.currentUser?.email)
+  const [view,setView]=useState('board')
+  const [period,setPeriod]=useState('month')
+  const [data,setData]=useState(null)
+  const [board,setBoard]=useState(null)
+  const [message,setMessage]=useState('')
+  const [busy,setBusy]=useState(false)
+  const lock=useRef(false)
+  const retry=useRef(null)
+  const choice='rf-tap min-h-10 rounded-xl border border-line px-3 py-2 text-sm font-semibold aria-pressed:border-brand aria-pressed:bg-mint-wash aria-pressed:text-brand dark:border-night-line dark:aria-pressed:bg-brand/15 dark:aria-pressed:text-mint'
+  useEffect(()=>onAuthStateChanged(auth,user=>{setAuthorized(!!user?.email);setData(null);setBoard(null)}),[])
+  useEffect(()=>{
+    if(!opened||!authorized)return
+    let active=true
+    adminApi('/api/community',{action:'points_store'}).then(result=>{if(active&&result.ok)setData(result)})
+    return()=>{active=false}
+  },[opened,authorized])
+  useEffect(()=>{
+    if(!opened||!authorized||view!=='board')return
+    let active=true
+    const load=async()=>{
+      let cursor=null
+      const rows=[]
+      do{
+        const page=await adminApi('/api/community',{action:'points_board',period,cursor})
+        if(!active)return
+        if(!page.ok){setMessage(page.error);return}
+        rows.push(...page.rows)
+        cursor=page.next
+      }while(cursor)
+      setBoard({rows})
+    }
+    load()
+    return()=>{active=false}
+  },[opened,authorized,view,period])
+  const submit=async(body,refresh=true)=>{
+    if(lock.current)return
+    lock.current=true;setBusy(true);setMessage('')
+    try{
+      const out=await adminApi('/api/community',body)
+      if(out.ok&&refresh){
+        const latest=await adminApi('/api/community',{action:'points_store'})
+        if(latest.ok){setData(latest);if(!latest.rewards.length)setView('board')}
+      }
+      setMessage(out.ok?t('تم الحفظ.','Saved.'):out.error)
+      return out.ok
+    }finally{lock.current=false;setBusy(false)}
+  }
+  return <section className="space-y-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+    <button type="button" aria-expanded={opened} onClick={()=>setOpened(!opened)} className="flex min-h-11 w-full items-center gap-3 text-start text-sm font-bold text-nile dark:text-white">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Trophy size={17} aria-hidden="true"/></span>
+      <span className="flex-1">{t('المكافآت وترتيب المساهمين','Rewards and leaderboard')}</span>
+      <ChevronDown size={17} className={opened?'rotate-180':''} aria-hidden="true"/>
+    </button>
+    {opened&&(!authorized?<p className="text-sm">{t('سجّل دخول بجوجل عشان تتابع نقاطك.','Sign in with Google to see your points.')}</p>:<>
+      {data&&<div className="space-y-2 text-sm">
+        <dl className="grid grid-cols-2 gap-2">{[[t('رصيد المكافآت','Reward balance'),data.balance],[t('السمعة','Reputation XP'),data.xp]].map(([label,value])=><div key={label} className="rounded-xl bg-paper p-2.5 dark:bg-night"><dt className="text-xs">{label}</dt><dd className="mt-1 text-lg font-bold">{value}</dd></div>)}</dl>
+        <label className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={data.visible} onChange={e=>submit({action:'points_visibility',visible:e.target.checked})}/>{t('إظهار اسم المستخدم في الترتيب','Show my username on the leaderboard')}</label>
+      </div>}
+      {!!data?.rewards.length&&<div className="flex flex-wrap gap-2">{[['board',t('الترتيب','Leaderboard')],['store',t('المتجر','Store')]].map(([key,label])=><button key={key} type="button" aria-pressed={view===key} onClick={()=>{setMessage('');setView(key)}} className={choice}>{label}</button>)}</div>}
+      {view==='store'&&(data?<div className="space-y-3 text-sm">
+        {data.rewards.map(row=>{
+          const preview=cosmeticTargets(row.kind).find(item=>item.id===row.target)
+          return <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 dark:bg-night">
+            <div>{row.kind==='avatar'&&<AvatarSvg avatarId={row.target} size="sm"/>}{row.kind==='frame'&&<AvatarSvg avatarId="av_1" frameId={row.target} size="sm"/>}{preview?.icon||preview?.symbol||''}{preview?.preview&&<span aria-hidden="true" style={{background:preview.preview}} className="me-2 inline-block h-4 w-4 rounded-full"/>}<b>{(en&&row.titleEn)||row.title}</b><p>{preview?.label} · {row.days} {t('يوم','days')} · {row.cost} {t('نقطة','points')}</p></div>
+            <button type="button" disabled={busy||data.balance<row.cost||data.xp<row.minXp} onClick={async()=>{
+              if(!window.confirm(t('تأكد استبدال النقاط بالمكافأة؟','Spend points on this reward?')))return
+              if(!retry.current||retry.current.rewardId!==row.id)retry.current={rewardId:row.id,requestId:crypto.randomUUID()}
+              if(await submit({action:'points_redeem',...retry.current}))retry.current=null
+            }} className="rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{t('استبدال','Redeem')}</button>
+          </div>
+        })}
+      </div>:!message&&<p role="status">{t('جاري تحميل المتجر…','Loading rewards…')}</p>)}
+      {view==='board'&&<div className="space-y-2 text-sm">
+        <div className="flex flex-wrap gap-2">{[['month',t('الشهر الحالي','This month')],['all',t('من البداية','All time')]].map(([key,label])=><button type="button" key={key} aria-pressed={period===key} onClick={()=>{if(period!==key){setBoard(null);setMessage('');setPeriod(key)}}} className={choice}>{label}</button>)}</div>
+        {board?(board.rows.length?<ol className="list-inside list-decimal space-y-1">{board.rows.map(row=><li key={row.name} className="rounded-lg bg-paper p-2 dark:bg-night"><bdi>@{row.name}</bdi> · {row.xp} XP</li>)}</ol>:<p>{t('مفيش مساهمين ظاهرين في الفترة دي.','No visible contributors in this period.')}</p>):!message&&<p role="status">{t('جاري تحميل الترتيب…','Loading leaderboard…')}</p>}
+      </div>}
+    </>)}
+    {message&&<p role="status" className="text-sm">{message}</p>}
+  </section>
+}

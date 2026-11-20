@@ -98,14 +98,16 @@ async function fetchWpListings(maxPages = 10) {
     'Accept': 'application/json, text/plain, */*',
     'Accept-Language': 'ar-EG,ar;q=0.9,en;q=0.8'
   }
-  const endpoints = ['job_listing', 'school', 'posts']
-  let activeEp = 'job_listing'
+  const endpoints = ['job_listing', 'school']
+  let activeEp
   for (const ep of endpoints) {
     try {
-      const probe = await fetch(`${SOURCE_BASE}/wp-json/wp/v2/${ep}?per_page=1`, { headers })
+      const probe = await fetch(`${SOURCE_BASE}/wp-json/wp/v2/${ep}?per_page=1`, { headers, signal:AbortSignal.timeout(5000) })
+      if (probe.status === 403) return []
       if (probe.ok) { activeEp = ep; break }
     } catch {}
   }
+  if (!activeEp) return []
   for (let page = 1; page <= maxPages; page++) {
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), 7000)

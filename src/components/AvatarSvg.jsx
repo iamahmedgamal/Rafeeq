@@ -1,3 +1,4 @@
+import { validAvatarImage } from '../utils/cosmetics'
 import { getAvatarById, getFrameById } from '../utils/communityProfile'
 
 function ShapeGlyph({ shape, fg, accent }) {
@@ -348,7 +349,7 @@ function ShapeGlyph({ shape, fg, accent }) {
   }
 }
 
-export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md' }) {
+export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', studioAvatar, studioFrame }) {
   if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
     return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
   }
@@ -368,6 +369,15 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
     : frameId && frameId !== 'default'
       ? fr.ring
       : (isPro ? 'ring-2 ring-brass' : fr.ring)
+  const source=studioAvatar?.image||(validAvatarImage(avatarId)?avatarId:null)
+  if(source||studioFrame){
+    return <span className={`${dim} relative inline-block shrink-0 rounded-full shadow-sm ${studioFrame?'':frameCls} ${studioAvatar?.motion||studioFrame?.motion?'rf-pop':''}`} style={{backgroundColor:av.bg}}>
+      {source?<img src={source} alt="" className="h-full w-full rounded-full object-cover"/>:
+        <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true"><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></svg>}
+      {studioFrame&&<img src={studioFrame.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-contain"/>}
+    </span>
+  }
+
   return (
     <div
       className={`${dim} shrink-0 overflow-hidden rounded-full shadow-sm ${animCls} ${frameCls}`}

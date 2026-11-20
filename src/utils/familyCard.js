@@ -1,3 +1,6 @@
+import { toLatinDigits } from './fees.js'
+import { generateStudioCardPng } from './studioCardImage.js'
+export { generateStudioCardPng } from './studioCardImage.js'
 import { registerModal } from './modalStack.js'
 let closePngPreview = null
 // Unified Rafeeq Branded Image Card Generator (V2.0.0)
@@ -75,7 +78,7 @@ export function drawRafeeqBrandLogo(ctx, x, y, size = 64) {
 }
 
 function wrapRtlLines(ctx, text = '', maxWidth = 760) {
-  const words = String(text || '').trim().split(/\s+/).filter(Boolean)
+  const words = toLatinDigits(text).trim().split(/\s+/).filter(Boolean)
   if (!words.length) return []
   const lines = []
   let cur = ''
@@ -101,75 +104,43 @@ function drawBrandedHeader(ctx, w, { badge = 'تطبيق رفيق · Rafeeq', ti
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, w, headerH)
 
-  // Subtle decorative glow circle on left
-  ctx.fillStyle = 'rgba(244, 185, 66, 0.10)'
-  ctx.beginPath()
-  ctx.arc(110, 78, 95, 0, Math.PI * 2)
-  ctx.fill()
-
   // Official Rafeeq Logo on the right (RTL start)
   drawRafeeqBrandLogo(ctx, w - 104, 28, 68)
 
-  // Brand badge & title to the left of the logo
   ctx.direction = 'rtl'
   ctx.textAlign = 'right'
   ctx.fillStyle = '#F4B942'
   ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(badge, w - 120, 48)
+  ctx.fillText(toLatinDigits(badge), w - 120, 40, w - 156)
 
   ctx.fillStyle = '#F7F8F4'
-  ctx.font = `800 28px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(String(title || '').slice(0, 48), w - 120, 86)
+  ctx.font = `800 27px ${RAFEEQ_FONT_FAMILY}`
+  const titleLines = wrapRtlLines(ctx, title, w - 156)
+  const shown = titleLines.length > 2 ? [titleLines[0], titleLines.slice(1).join(' ')] : titleLines
+  shown.forEach((line, i) => ctx.fillText(line, w - 120, 73 + i * 32, w - 156))
 
   ctx.fillStyle = '#BDE5D9'
-  ctx.font = `600 18px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(String(subtitle || '').slice(0, 65), w - 120, 120)
-
-  // Top-left URL pill & date
-  ctx.direction = 'ltr'
-  ctx.textAlign = 'left'
-  drawRoundedRect(ctx, 32, 26, 235, 34, 10)
-  ctx.fillStyle = 'rgba(11, 37, 41, 0.55)'
-  ctx.fill()
-  ctx.fillStyle = '#F4B942'
-  ctx.font = `700 14px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText('rafeeq-eg.vercel.app', 48, 48)
-
-  ctx.fillStyle = '#E2E8F0'
-  ctx.font = `600 14px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(new Date().toLocaleDateString('en-GB'), 36, 120)
+  ctx.font = `600 17px ${RAFEEQ_FONT_FAMILY}`
+  ctx.fillText(toLatinDigits(subtitle), w - 120, 135, w - 156)
 }
 
 function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في كل خطوة') {
-  const footerH = 74
-  const y = h - footerH
+  const y = h - 82
   ctx.fillStyle = '#0B2529'
-  ctx.fillRect(0, y, w, footerH)
-
-  // Gold accent line above footer
+  ctx.fillRect(0, y, w, 82)
   ctx.fillStyle = '#F4B942'
   ctx.fillRect(0, y, w, 4)
-
-  drawRafeeqBrandLogo(ctx, w - 76, y + 15, 44)
-
+  drawRafeeqBrandLogo(ctx, w - 80, y + 19, 44)
   ctx.direction = 'rtl'
   ctx.textAlign = 'right'
   ctx.fillStyle = '#F7F8F4'
   ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(note, w - 88, y + 34)
-
-  ctx.fillStyle = '#BDE5D9'
-  ctx.font = `600 13px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText('تم الإنشاء محلياً بخصوصية تامة عبر تطبيق رفيق', w - 88, y + 56)
-
+  ctx.fillText(toLatinDigits(note), w - 96, y + 34, w - 132)
   ctx.direction = 'ltr'
-  ctx.textAlign = 'left'
-  drawRoundedRect(ctx, 32, y + 17, 290, 40, 12)
-  ctx.fillStyle = '#F4B942'
-  ctx.fill()
-  ctx.fillStyle = '#0B2529'
-  ctx.font = `800 16px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(RAFEEQ_OFFICIAL_URL, 48, y + 43)
+  ctx.textAlign = 'right'
+  ctx.fillStyle = '#BDE5D9'
+  ctx.font = `600 14px ${RAFEEQ_FONT_FAMILY}`
+  ctx.fillText(RAFEEQ_OFFICIAL_URL, w - 96, y + 58, w - 132)
 }
 
 function openPngPreviewOverlay(dataUrl, blob, filename, title) {
@@ -184,13 +155,13 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
   wrap.dir = 'rtl'
   wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(11,37,41,0.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;'
   wrap.innerHTML = `
-    <div style="background:#fff;border-radius:24px;max-width:440px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.35);">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
-        <strong style="font-size:13px;color:#0B2529;">${String(title || 'بطاقة رفيق').replace(/</g, '&lt;')}</strong>
-        <button id="rfq-png-close" style="background:#f1f5f9;border:none;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;color:#0B2529;cursor:pointer;">إغلاق</button>
+    <div style="background:#fff;border-radius:24px;max-width:640px;width:100%;max-height:min(90vh, 90dvh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
+        <strong style="min-width:0;overflow-wrap:anywhere;font-size:13px;color:#0B2529;">${String(title || 'بطاقة رفيق').replace(/</g, '&lt;')}</strong>
+        <button id="rfq-png-close" style="flex:none;white-space:nowrap;min-height:40px;background:#f1f5f9;border:none;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;color:#0B2529;cursor:pointer;">إغلاق</button>
       </div>
-      <div style="padding:12px;overflow:auto;background:#F7F8F4;display:flex;justify-content:center;">
-        <img src="${dataUrl}" alt="Rafeeq Card" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+      <div style="padding:12px;min-height:0;overflow:auto;background:#F7F8F4;">
+        <img src="${dataUrl}" alt="Rafeeq Card" style="max-width:100%;width:auto;height:auto;max-height:60dvh;object-fit:contain;margin:auto;border-radius:12px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
       </div>
       <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
         <a id="rfq-png-dl" href="${dataUrl}" download="${String(filename || 'rafeeq-card.png').replace(/"/g, '')}" style="flex:1;text-align:center;background:#168B78;color:#fff;text-decoration:none;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;">حفظ الصورة</a>
@@ -244,11 +215,11 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
   }
 }
 
-export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق') {
+export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق', {preview=false}={}) {
   if (!blob) return false
   try {
     const file = new File([blob], filename, { type: 'image/png' })
-    if (typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (!preview && typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
         files: [file],
         title,
@@ -297,19 +268,16 @@ export function isAdultFamilyMember(member = {}, calcAge = null) {
 }
 
 // 1. Family Health, Medications & Vaccinations Summary Card (قسم أسرتك)
-export async function generateFamilyHealthCardPng({ member, meds = [], vaccines = [], fevers = [], calcAge }) {
+export async function generateFamilyHealthCardPng({ meds = [], vaccines = [], includeVaccines = false }) {
   await ensureFontsReady()
   const w = 960
-  const activeMeds = Array.isArray(meds) ? meds : []
-  const isAdult = isAdultFamilyMember(member, calcAge)
-  const upcomingVacs = isAdult ? [] : (Array.isArray(vaccines) ? vaccines : [])
-  const recentFevers = Array.isArray(fevers) ? fevers.slice(0, 3) : []
-  const vacSectionHeight = isAdult ? 0 : (Math.max(1, Math.min(upcomingVacs.length, 6)) * 38 + 76)
+  const activeMeds = meds.filter(m=>!m.stopped&&(m.ongoing||Number(m.taken||0)<Number(m.total)))
+  const upcomingVacs = includeVaccines ? vaccines : []
+  const vacSectionHeight = includeVaccines ? Math.max(1, Math.min(upcomingVacs.length, 6)) * 38 + 76 : 0
   const h = Math.max(
-    isAdult ? 520 : 640,
+    includeVaccines ? 640 : 520,
     185 +
       Math.max(1, activeMeds.length) * 86 +
-      (recentFevers.length ? 95 : 0) +
       vacSectionHeight +
       115
   )
@@ -323,12 +291,10 @@ export async function generateFamilyHealthCardPng({ member, meds = [], vaccines 
   ctx.fillStyle = '#F7F8F4'
   ctx.fillRect(0, 0, w, h)
 
-  const ageObj = calcAge && member?.birthDate ? calcAge(member.birthDate) : { months: 0, label: '' }
-  const ageTxt = ageObj?.label || ''
   drawBrandedHeader(ctx, w, {
-    badge: isAdult ? 'رفيق العائلة · بطاقة متابعة الأدوية والجرعات' : 'رفيق العائلة · سجل صحة الطفل والأدوية والتطعيمات',
-    title: `بطاقة متابعة: ${member?.name || 'الأسرة'}`,
-    subtitle: `${member?.relation || 'فرد بالأسرة'}${ageTxt ? ' · السن: ' + ageTxt : ''}`
+    badge: 'رفيق | Rafeeq',
+    title: 'بطاقة متابعة الأدوية',
+    subtitle: includeVaccines ? 'جرعات ومواعيد · تشمل التطعيمات' : 'أسماء الأدوية والجرعات والمواعيد'
   })
 
   let y = 182
@@ -369,40 +335,20 @@ export async function generateFamilyHealthCardPng({ member, meds = [], vaccines 
       ctx.fillStyle = '#0B2529'
       ctx.font = `800 19px ${RAFEEQ_FONT_FAMILY}`
       const title = `${m.name || 'دواء'} — الجرعة: ${m.dose || 'حسب إرشاد الطبيب'}`
-      ctx.fillText(title.slice(0, 62), w - 60, y + 30)
+      ctx.fillText(title, w - 60, y + 30, w - 134)
 
-      const lastHist = Array.isArray(m.doseHistory) && m.doseHistory.length ? m.doseHistory[0] : null
-      const lastStr = lastHist ? new Date(lastHist).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : 'لم تُسجّل بعد'
-      const modeStr = m.ongoing ? `مستمر يومياً (${m.taken || 0} جرعة)` : `الجرعات: ${m.taken || 0}/${m.total || 0}`
+      const interval = Number(m.hrs)
+      const start = Date.parse(m.startAt)
+      const next = Number.isFinite(start) && interval > 0 ? start + Number(m.taken||0)*interval*3600000 : NaN
+      const when = Number.isFinite(next) ? new Date(next).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'}) : 'غير مسجّل'
       ctx.fillStyle = '#475569'
       ctx.font = `600 15px ${RAFEEQ_FONT_FAMILY}`
-      ctx.fillText(`كل ${m.hrs || 8} ساعات · ${modeStr} · آخر جرعة: ${lastStr}`, w - 60, y + 56)
+      ctx.fillText(`ميعاد الجرعة المسجّل: ${when}`, w - 60, y + 56, w - 134)
       y += 84
     })
   }
 
-  // Optional Section: Recent Fever Readings
-  if (recentFevers.length > 0) {
-    y += 8
-    ctx.fillStyle = '#123F46'
-    ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(`🌡️ آخر قياسات الحرارة المسجلة`, w - 36, y)
-    y += 16
-    drawRoundedRect(ctx, 36, y, w - 72, 54, 14)
-    ctx.fillStyle = '#FFFBEB'
-    ctx.fill()
-    ctx.strokeStyle = '#FDE68A'
-    ctx.lineWidth = 1.5
-    ctx.stroke()
-    ctx.fillStyle = '#92400E'
-    ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-    const fSummary = recentFevers.map(f => `${f.temp}°C (${new Date(f.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })})`).join('  ·  ')
-    ctx.fillText(fSummary, w - 56, y + 34)
-    y += 70
-  }
-
-  // Section 2: Upcoming Vaccinations — ONLY rendered for children (never for adults!)
-  if (!isAdult) {
+  if (includeVaccines) {
     y += 12
     ctx.fillStyle = '#123F46'
     ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
@@ -439,149 +385,120 @@ export async function generateFamilyHealthCardPng({ member, meds = [], vaccines 
 export async function generateServiceSummaryCardPng(service = {}) {
   await ensureFontsReady()
   const w = 960
-  const docs = Array.isArray(service.docs) ? service.docs.slice(0, 7) : []
-  const steps = Array.isArray(service.steps) ? service.steps.slice(0, 5) : []
-  const h = Math.max(660, 220 + docs.length * 42 + steps.length * 42 + 170)
-
   const canvas = document.createElement('canvas')
   canvas.width = w
-  canvas.height = h
   const ctx = canvas.getContext('2d')
-
+  if (!ctx) return null
+  const rowFont = `600 20px ${RAFEEQ_FONT_FAMILY}`
+  ctx.font = rowFont
+  const groups = [
+    { title: service.detailsTitle || 'الأوراق والمستندات المطلوبة', items: service.docs, limit: 7 },
+    { title: service.stepsTitle || 'خطوات التنفيذ', items: service.steps, limit: 5 },
+  ].filter(group => Array.isArray(group.items) && group.items.some(Boolean)).map(group => {
+    const rows = group.items.filter(Boolean).slice(0, group.limit).map(item => wrapRtlLines(ctx, item, w - 144))
+    return { title: group.title, rows, height: 60 + rows.reduce((total, lines) => total + lines.length * 31 + 10, 0) }
+  })
+  const h = 282 + groups.reduce((total, group) => total + group.height + 20, 0)
+  canvas.height = h
   ctx.fillStyle = '#F7F8F4'
   ctx.fillRect(0, 0, w, h)
-
   drawBrandedHeader(ctx, w, {
-    badge: 'دليل المصالح الحكومية الموثق · تطبيق رفيق',
+    badge: service.badge || 'دليل الخدمات · رفيق',
     title: service.name || 'خدمة حكومية',
-    subtitle: `المصدر: ${service.source || 'بوابة مصر الرقمية'} · أونلاين: ${service.online || 'متاح'}`
+    subtitle: service.subtitle || [service.source && `المصدر: ${service.source}`, service.online].filter(Boolean).join(' · '),
   })
 
-  let y = 186
+  let y = 184
   ctx.direction = 'rtl'
   ctx.textAlign = 'right'
-
-  // Section 1: Required Documents
-  ctx.fillStyle = '#123F46'
-  ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(`📋 الأوراق والمستندات المطلوبة (${docs.length})`, w - 36, y)
-  y += 16
-
-  const docsBoxH = Math.max(64, docs.length * 38 + 24)
-  drawRoundedRect(ctx, 36, y, w - 72, docsBoxH, 16)
-  ctx.fillStyle = '#FFFFFF'
-  ctx.fill()
-  ctx.strokeStyle = '#BDE5D9'
-  ctx.lineWidth = 2
-  ctx.stroke()
-
-  let dy = y + 32
-  docs.forEach((d, idx) => {
-    ctx.fillStyle = '#0B2529'
-    ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(`${idx + 1}. ${String(d).slice(0, 78)}`, w - 58, dy)
-    dy += 36
-  })
-  y += docsBoxH + 22
-
-  // Section 2: Steps
-  if (steps.length > 0) {
-    ctx.fillStyle = '#123F46'
-    ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(`⚡ خطوات التنفيذ السريعة`, w - 36, y)
-    y += 16
-
-    const stepsBoxH = steps.length * 38 + 24
-    drawRoundedRect(ctx, 36, y, w - 72, stepsBoxH, 16)
+  for (const { title, rows, height } of groups) {
+    drawRoundedRect(ctx, 36, y, w - 72, height, 18)
     ctx.fillStyle = '#FFFFFF'
     ctx.fill()
     ctx.strokeStyle = '#DCE6E2'
-    ctx.lineWidth = 1.5
+    ctx.lineWidth = 2
     ctx.stroke()
-
-    let sy = y + 32
-    steps.forEach((s, idx) => {
-      ctx.fillStyle = '#334155'
-      ctx.font = `600 16px ${RAFEEQ_FONT_FAMILY}`
-      ctx.fillText(`• الخطوة ${idx + 1}: ${String(s).slice(0, 76)}`, w - 58, sy)
-      sy += 36
+    ctx.fillStyle = '#123F46'
+    ctx.font = `800 24px ${RAFEEQ_FONT_FAMILY}`
+    ctx.fillText(title, w - 62, y + 42, w - 124)
+    ctx.fillStyle = '#334155'
+    ctx.font = rowFont
+    let rowY = y + 78
+    rows.forEach(lines => {
+      ctx.fillText('•', w - 62, rowY)
+      lines.forEach((line, index) => ctx.fillText(line, w - 88, rowY + 31 * index, w - 144))
+      rowY += lines.length * 31 + 10
     })
+    y += height + 20
   }
-
-  drawBrandedFooter(ctx, w, h, `دليل ${service.name || 'المصالح الحكومية'} · حمّل تطبيق رفيق مجاناً`)
-  return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
+  drawBrandedFooter(ctx, w, h, 'رفيق | Rafeeq')
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
 }
 
 // 3. Transit Route Summary Card (قسم المواصلات — مشاركة بطاقة المشوار كصورة)
-export async function generateTransitRouteCardPng({ title = 'مسار مشوارك من رفيق', from = '', to = '', price = '', stationsCount = '', mins = '', note = '', modeLabel = 'مترو القاهرة الكبرى' }) {
+export async function generateTransitRouteCardPng({
+  title = '', from = '', to = '', price, stationsCount, mins, duration, schedule, note = '',
+  modeLabel = 'مترو القاهرة الكبرى', aspect = '16:9'
+} = {}) {
   await ensureFontsReady()
-  const w = 960
-  const h = 580
+  const sizes = {'1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1440,810]}
+  const [width,height] = sizes[aspect] || sizes['16:9']
   const canvas = document.createElement('canvas')
-  canvas.width = w
-  canvas.height = h
+  canvas.width = width
+  canvas.height = height
   const ctx = canvas.getContext('2d')
-
+  if (!ctx) return null
+  const w = 960
+  const h = height * w / width
+  ctx.scale(width / w, width / w)
   ctx.fillStyle = '#F7F8F4'
   ctx.fillRect(0, 0, w, h)
-
-  drawBrandedHeader(ctx, w, {
-    badge: `دليل المواصلات الذكي · ${modeLabel}`,
-    title: `${from}  ←  ${to}`,
-    subtitle: title
-  })
-
-  let y = 186
-  // 3 KPI boxes (Fare, Stations, Time)
-  const boxW = (w - 96) / 3
-  const kpis = [
-    { label: 'سعر التذكرة التقريبي', val: `${price || '—'} ج.م`, bg: '#FFFBEB', border: '#F4B942', color: '#92400E' },
-    { label: 'عدد المحطات', val: `${stationsCount || '—'} محطة`, bg: '#FFFFFF', border: '#BDE5D9', color: '#123F46' },
-    { label: 'الزمن المتوقع', val: `~${mins || '—'} دقيقة`, bg: '#FFFFFF', border: '#BDE5D9', color: '#168B78' }
+  drawBrandedHeader(ctx,w,{badge:modeLabel,title:[from,to].filter(Boolean).join(' ← ')||title,subtitle:title})
+  const compact = h < 700
+  const slots = [
+    ['التذكرة', typeof price === 'number' ? `${price} ج.م` : price || 'السعر يحتاج تأكيدًا'],
+    ['المحطات المسجّلة', stationsCount || '—'],
+    schedule ? ['القيام والوصول', schedule] : ['مدة تقديرية', duration || (typeof mins === 'number' ? `${mins} دقيقة` : mins) || '—']
   ]
-  kpis.forEach((k, i) => {
-    const bx = w - 36 - (i + 1) * boxW - i * 12
-    drawRoundedRect(ctx, bx, y, boxW, 110, 18)
-    ctx.fillStyle = k.bg
+  const y = 174
+  const boxW = compact ? 288 : 888
+  slots.forEach(([label,value],i) => {
+    const x = compact ? w - 36 - (i+1)*boxW - i*12 : 36
+    const top = compact ? y : y+i*118
+    drawRoundedRect(ctx,x,top,boxW,100,16)
+    ctx.fillStyle = '#FFFFFF'
     ctx.fill()
-    ctx.strokeStyle = k.border
-    ctx.lineWidth = 2
+    ctx.strokeStyle = '#DCE6E2'
     ctx.stroke()
-
     ctx.direction = 'rtl'
-    ctx.textAlign = 'center'
-    ctx.fillStyle = '#64748B'
-    ctx.font = `700 15px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(k.label, bx + boxW / 2, y + 38)
-
-    ctx.fillStyle = k.color
-    ctx.font = `800 28px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(k.val, bx + boxW / 2, y + 82)
+    ctx.textAlign = compact ? 'center' : 'right'
+    const textX = compact ? x+boxW/2 : x+boxW-24
+    ctx.fillStyle = '#475569'
+    ctx.font = `700 18px ${RAFEEQ_FONT_FAMILY}`
+    ctx.fillText(label,textX,top+30,boxW-42)
+    ctx.fillStyle = '#123F46'
+    ctx.font = `800 23px ${RAFEEQ_FONT_FAMILY}`
+    const lines = wrapRtlLines(ctx,value,boxW-42)
+    const display = lines.length > 2 ? [lines[0], lines.slice(1).join(' ')] : lines
+    display.forEach((line,index) => ctx.fillText(line,textX,top+59+index*26,boxW-42))
   })
 
-  y += 136
-  drawRoundedRect(ctx, 36, y, w - 72, 145, 18)
-  ctx.fillStyle = '#FFFFFF'
-  ctx.fill()
-  ctx.strokeStyle = '#DCE6E2'
-  ctx.lineWidth = 1.5
-  ctx.stroke()
-
-  ctx.direction = 'rtl'
+  const top = compact ? 299 : 530
+  const footerStart = h-82
   ctx.textAlign = 'right'
+  ctx.direction = 'rtl'
   ctx.fillStyle = '#123F46'
   ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText('🧭 تفاصيل التحرك والتبديل:', w - 58, y + 40)
-
+  ctx.fillText('تفاصيل الرحلة',w-36,top,888)
   ctx.fillStyle = '#334155'
-  ctx.font = `600 17px ${RAFEEQ_FONT_FAMILY}`
-  const lines = wrapRtlLines(ctx, note || `اركب من محطة ${from} حتى محطة ${to}. راجع خريطة المسار داخل تطبيق رفيق.`, w - 120)
-  lines.slice(0, 3).forEach((ln, idx) => {
-    ctx.fillText(ln, w - 58, y + 76 + idx * 30)
-  })
-
-  drawBrandedFooter(ctx, w, h, 'حاسبة مواصلات رفيق (مترو · ترددي BRT · مونوريل · قطارات)')
-  return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
+  ctx.font = `600 19px ${RAFEEQ_FONT_FAMILY}`
+  const lines = wrapRtlLines(ctx,note || 'راجع المشغّل قبل السفر.',888)
+  const maxLines = Math.floor((footerStart-top-28)/28)
+  const visible = lines.slice(0,maxLines)
+  if (lines.length > maxLines && visible.length) visible[visible.length-1] += '…'
+  visible.forEach((line,i)=>ctx.fillText(line,w-36,top+32+i*28,888))
+  drawBrandedFooter(ctx,w,h,'رفيق | Rafeeq')
+  return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
 }
 
 // 4. Official 1080x1080 Social Media Post Card (لوحة الإدارة ورادار التغييرات)
@@ -680,77 +597,7 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
 }
 
-async function generateBrandedCardPng({ badge = '', title = '', subtitle = '', sections = [], footerNote = '' } = {}) {
-  await ensureFontsReady()
-  const w = 960
-  const maxTextW = w - 72 - 44
-  const measure = document.createElement('canvas').getContext('2d')
-  measure.font = `700 20px ${RAFEEQ_FONT_FAMILY}`
-  const blocks = sections.map(sec => {
-    const lines = []
-    ;(sec.lines || []).forEach(l => wrapRtlLines(measure, l, maxTextW).forEach(x => lines.push(x)))
-    return { ...sec, wrapped: lines }
-  })
-  const lineH = 34
-  let h = 156 + 30
-  blocks.forEach(b => { h += 36 + Math.max(1, b.wrapped.length) * lineH + 40 })
-  h += 74 + 20
-  h = Math.max(h, 600)
-
-  const canvas = document.createElement('canvas')
-  canvas.width = w
-  canvas.height = h
-  const ctx = canvas.getContext('2d')
-  ctx.fillStyle = '#F7F8F4'
-  ctx.fillRect(0, 0, w, h)
-  drawBrandedHeader(ctx, w, { badge, title, subtitle })
-
-  let y = 186
-  ctx.direction = 'rtl'
-  ctx.textAlign = 'right'
-  blocks.forEach(b => {
-    ctx.fillStyle = b.tone || '#123F46'
-    ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(b.heading || '', w - 36, y + 4)
-    y += 16
-    const boxH = Math.max(1, b.wrapped.length) * lineH + 28
-    drawRoundedRect(ctx, 36, y, w - 72, boxH, 16)
-    ctx.fillStyle = '#FFFFFF'
-    ctx.fill()
-    ctx.strokeStyle = '#BDE5D9'
-    ctx.lineWidth = 2
-    ctx.stroke()
-    ctx.fillStyle = '#0B2529'
-    ctx.font = `700 20px ${RAFEEQ_FONT_FAMILY}`
-    b.wrapped.forEach((ln, i) => ctx.fillText(ln, w - 58, y + 36 + i * lineH))
-    y += boxH + 24
-  })
-
-  drawBrandedFooter(ctx, w, h, footerNote || undefined)
-  return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
-}
-
-export async function generateDhikrCardPng({ category: categoryArg, cat, text = '', ref = '', count = 1 } = {}) {
-  const category = categoryArg || cat || 'أذكار وأدعية رفيق'
-  return generateBrandedCardPng({
-    badge: '📿 ' + (category || 'حصن المسلم — رفيق'),
-    title: category || 'أذكار وأدعية رفيق',
-    subtitle: ref ? `المصدر: ${ref}` : 'من صحيح الأذكار والأدعية النبوية',
-    sections: [
-      {
-        heading: '📖 نص الذكر / الدعاء',
-        tone: '#123F46',
-        lines: [String(text || '').trim()]
-      },
-      {
-        heading: '✨ عدد التكرار والمصدر',
-        tone: '#168B78',
-        lines: [
-          `• عدد المرات: ${Number(count) > 1 ? count + ' مرات' : 'مرة واحدة'}`,
-          ref ? `• التخريج / المصدر: ${ref}` : '• حصن المسلم من أذكار الكتاب والسنة'
-        ]
-      }
-    ],
-    footerNote: 'تطبيق رفيق — مصحف أوفلاين، مواقيت الصلاة، وأذكار حصن المسلم'
-  })
+export function generateDhikrCardPng({ text = '', ref = '', count = 1 } = {}) {
+  const attribution=[ref, Number(count)>1?`${count} مرات`:''].filter(Boolean).join(' · ')
+  return generateStudioCardPng({title:'',body:String(text).trim(),attribution,kind:'devotional'})
 }

@@ -122,7 +122,7 @@ export function AdminReferrals({ d, openUser360 }) {
               { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{nameOf(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
               { key: 'status', label: 'الحالة', render: r => <Badge tone="good">{r.status === 'registered' ? 'اتسجّل' : r.status}</Badge> },
-              { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{toDate(r.ts)?.toLocaleDateString('ar-EG') || '—'}</span> }
+              { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{toDate(r.ts)?.toLocaleDateString('ar-EG-u-nu-latn') || '—'}</span> }
             ]} />}
       </Card>
     </div>

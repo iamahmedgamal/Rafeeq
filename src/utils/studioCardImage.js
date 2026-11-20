@@ -1,0 +1,151 @@
+import { toLatinDigits } from './fees.js'
+import { CARD_FORMATS, CARD_KINDS, CARD_PALETTES, studioCardCopy } from './cardsStudio.js'
+
+const font = "Alexandria, system-ui, sans-serif"
+const kindColors = {
+  devotional:['#092E2D','#176457','#FFF9E9','#D9BC7F'],
+  information:['#F9FCF9','#D4ECE1','#123F46','#168B78'],
+  family:['#FFF9EB','#EDDCC2','#263D37','#85613D'],
+  community:['#183A45','#27576A','#F5FBFA','#A9E1D0'],
+  product:['#F8FBF7','#E1EFE6','#123F46','#4B7965'],
+  promo:['#0B2529','#095D53','#F7F8F4','#F4B942']
+}
+const textDirection=value=>/\p{Script=Arabic}/u.test(value.match(/\p{L}/u)?.[0]||'')?'rtl':'ltr'
+
+export function studioCardKind(template) {
+  if (Object.hasOwn(CARD_KINDS,template.kind)) return template.kind
+  return /^https:\/\/quran\.com\//.test(template.source||'')?'devotional':'information'
+}
+
+function wrap(ctx,text,maxWidth) {
+  const lines=[]
+  for(const paragraph of toLatinDigits(text).split('\n')){
+    let line=''
+    for(const word of paragraph.trim().split(/\s+/).filter(Boolean)){
+      const candidate=line?line+' '+word:word
+      if(line&&ctx.measureText(candidate).width>maxWidth){
+        lines.push(line)
+        line=word
+      }else line=candidate
+    }
+    if(line)lines.push(line)
+  }
+  return lines
+}
+
+function block(ctx,text,width,height,max,weight) {
+  for(let size=max;size>=18;size-=2){
+    ctx.font=`${weight} ${size}px ${font}`
+    const lines=wrap(ctx,text,width)
+    if(lines.length*size*1.58<=height) return {lines,size,weight,height:lines.length*size*1.58}
+  }
+  throw new Error('Card copy does not fit this format')
+}
+
+function drawBlock(ctx,copy,x,y,width) {
+  ctx.font=`${copy.weight} ${copy.size}px ${font}`
+  copy.lines.forEach((line,index)=>{
+    ctx.direction=textDirection(line)
+    ctx.fillText(line,x,y+copy.size/2+index*copy.size*1.58,width)
+  })
+}
+
+async function officialLogo() {
+  const logo=new Image()
+  logo.src='/icon.svg'
+  await logo.decode()
+  return logo
+}
+
+export async function generateStudioCardPng(template, format='square') {
+  const kind=studioCardKind(template)
+  const [w,h]=CARD_FORMATS[format]||CARD_FORMATS.square
+  const logo=await officialLogo()
+  await Promise.all([document.fonts?.load(`700 44px ${font}`,template.body),document.fonts?.load(`500 32px ${font}`,template.body)])
+  const canvas=document.createElement('canvas')
+  canvas.width=w
+  canvas.height=h
+  const ctx=canvas.getContext('2d')
+  const [start,end,ink,accent]=kindColors[kind]
+  const devotional=kind==='devotional'
+  const gradient=ctx.createLinearGradient(0,0,w,h)
+  gradient.addColorStop(0,kind==='information'?(CARD_PALETTES[template.palette]?.background||start):start)
+  gradient.addColorStop(1,end)
+  ctx.fillStyle=gradient
+  ctx.fillRect(0,0,w,h)
+
+  ctx.strokeStyle=accent
+  ctx.lineWidth=2
+  ctx.globalAlpha=.32
+  if(devotional){
+    ctx.strokeRect(36,36,w-72,h-72)
+    ctx.strokeRect(47,47,w-94,h-94)
+    for(const x of [95,w-95]){
+      for(const y of [95,h-95]){
+        ctx.save()
+        ctx.translate(x,y)
+        for(let quarter=0;quarter<2;quarter++){
+          ctx.rotate(Math.PI/4)
+          ctx.strokeRect(-22,-22,44,44)
+        }
+        ctx.restore()
+      }
+    }
+  }else{
+    ctx.fillStyle=accent
+    if(kind==='information')ctx.fillRect(w-60,64,10,h-164)
+    if(kind==='family')ctx.strokeRect(42,42,w-84,h-84)
+    if(kind==='product')ctx.strokeRect(60,60,w-120,h-180)
+    if(kind==='promo')ctx.fillRect(w*.38,63,w*.24,7)
+    if(kind==='community'){
+      ctx.fillRect(54,52,92,6)
+      ctx.fillRect(54,69,54,6)
+    }
+  }
+  ctx.globalAlpha=1
+
+  const copy=studioCardCopy({...template,kind})
+  const rtl=textDirection(copy.title||copy.body)==='rtl'
+  const centered=devotional||kind==='family'||kind==='promo'
+  const margin=w*.12
+  const textWidth=w-2*margin
+  const x=centered?w/2:rtl?w-margin:margin
+  ctx.direction=rtl?'rtl':'ltr'
+  ctx.textAlign=centered?'center':rtl?'right':'left'
+  ctx.textBaseline='middle'
+  const available=h-265
+  const heading=copy.title?block(ctx,copy.title,textWidth,available*.34,62,700):null
+  const gap=heading?24:0
+  const body=block(ctx,copy.body,textWidth,available-(heading?.height||0)-gap,devotional?86:44,devotional?700:500)
+  const height=(heading?.height||0)+gap+body.height
+  const top=88+Math.max(0,(available-height)/2)
+  ctx.fillStyle=ink
+  if(heading)drawBlock(ctx,heading,x,top,textWidth)
+  drawBlock(ctx,body,x,top+(heading?.height||0)+gap,textWidth)
+
+  const host=!devotional&&template.source?new URL(template.source).hostname:''
+  const source=template.attribution||(host==='rafeeq-eg.vercel.app'?'':host)
+  if(source){
+    ctx.fillStyle=ink
+    ctx.direction=textDirection(source)
+    ctx.font=`500 22px ${font}`
+    ctx.fillText(toLatinDigits(source),x,devotional?Math.min(h-134,top+height+33):h-134,textWidth)
+  }
+  ctx.strokeStyle=accent
+  ctx.globalAlpha=.48
+  ctx.beginPath()
+  ctx.moveTo(margin,h-105)
+  ctx.lineTo(w-margin,h-105)
+  ctx.stroke()
+  ctx.globalAlpha=1
+  ctx.drawImage(logo,w-margin-42,h-87,42,42)
+  ctx.textAlign='right'
+  ctx.direction='rtl'
+  ctx.font=`700 24px ${font}`
+  ctx.fillText('رفيق | Rafeeq',w-margin-55,h-66)
+  ctx.textAlign='left'
+  ctx.direction='ltr'
+  ctx.font=`500 20px ${font}`
+  ctx.fillText('rafeeq-eg.vercel.app',margin,h-66)
+  return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+}

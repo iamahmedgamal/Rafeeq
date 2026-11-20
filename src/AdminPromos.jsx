@@ -1,12 +1,25 @@
+import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from './utils/receiptImage'
+import { Button, PageHeader } from './admin/ui'
+import ConfirmModal from './components/ui/ConfirmModal'
+import { isValidHttpsUrl } from './utils/dataValidation'
+import { csvCell } from './utils/csvCell'
+import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
-import { useEffect, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, updateDoc } from 'firebase/firestore'
+import { useEffect, useRef, useState } from 'react'
+import { collection, doc, getDocFromServer, getDocs, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
+import { adminApi } from './admin/api'
+import { REVIEW_STATES } from './admin/paymentMetrics'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
+const PAGE_SIZE = 25
+const PAYMENT_TABS = [
+  ['pending', 'مستنية المراجعة'], ['activated', 'اتفعّلت'], ['code_sent', 'الكود اتبعت'],
+  ['rejected', 'مرفوضة'], ['refunded', 'مستردة'], ['all', 'الكل']
+]
 const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300'
 
 function randCode(prefix = 'RFQ') {
@@ -19,7 +32,6 @@ function randCode(prefix = 'RFQ') {
 }
 
 export function exportPromoCodesCsv(codes = []) {
-  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`
   const headers = ['Code', 'Package', 'DurationDays', 'MaxUses', 'UsedCount', 'ExpiresAt', 'Status']
   const rows = codes.map(c => [
     c.code,
@@ -30,18 +42,22 @@ export function exportPromoCodesCsv(codes = []) {
     c.expiresAt || '',
     c.revoked ? 'revoked' : c.paused ? 'paused' : 'active'
   ])
-  const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\n')
+  const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\n')
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
   a.download = `rafeeq-promos-${new Date().toISOString().slice(0, 10)}.csv`
   a.click()
 }
 
-export default function AdminPromos() {
+export default function AdminPromos({ managePricing, canApprove = false }) {
   const [codes, setCodes] = useState([])
   const [redemptions, setRedemptions] = useState([])
   const [payReqs, setPayReqs] = useState([])
   const [reqFilter, setReqFilter] = useState('pending')
+  const [cursors, setCursors] = useState([])
+  const [nextCursor, setNextCursor] = useState(null)
+  const [paymentLoad, setPaymentLoad] = useState('loading')
+  const [paymentRefresh, setPaymentRefresh] = useState(0)
   const [pkg, setPkg] = useState('Rafeeq Pro')
   const [days, setDays] = useState(30)
   const [maxUses, setMaxUses] = useState(1)
@@ -53,56 +69,82 @@ export default function AdminPromos() {
   const [searchQ, setSearchQ] = useState('')
   const [pricing, setPricing] = useState({
     showPlans: false,
-    monthlyEgp: 49,
-    quarterlyEgp: 129,
-    yearlyEgp: 399,
-    monthlyUsd: 1.5,
-    quarterlyUsd: 3.5,
-    yearlyUsd: 9.9,
+    ...PLAN_PRICES,
     instapayHandle: 'instapay.me/rafeeq',
     paypalUrl: '',
     paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
     note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
   })
   const [msg, setMsg] = useState('')
-  const [showTest, setShowTest] = useState(false)
+  const [reviewing, setReviewing] = useState('')
+  const [reviewReference, setReviewReference] = useState('')
+  const [decision, setDecision] = useState(null)
+  const reviewLock = useRef(false)
+  const pricingLock = useRef(false)
+  const [pricingLoad, setPricingLoad] = useState('loading')
+  const [pricingSaving, setPricingSaving] = useState(false)
+  const [updatingCode, setUpdatingCode] = useState(false)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
-  useModal(!!receiptModal,()=>setReceiptModal(null))
+  const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
 
   const load = async () => {
-    try {
+    if (managePricing) try {
       const cSnap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'), limit(80)))
       setCodes(cSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
-    try {
+    if (managePricing) try {
       const rSnap = await getDocs(query(collection(db, 'promoRedemptions'), orderBy('redeemedAt', 'desc'), limit(40)))
       setRedemptions(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
-    try {
-      const pSnap = await getDoc(doc(db, 'settings', 'pricing'))
+    if (managePricing) try {
+      setPricingLoad('loading')
+      const pSnap = await getDocFromServer(doc(db, 'settings', 'pricing'))
       if (pSnap.exists()) setPricing(p => ({ ...p, ...pSnap.data() }))
-    } catch {}
-    try {
-      const prSnap = await getDocs(query(collection(db, 'paymentRequests'), orderBy('createdAt', 'desc'), limit(60)))
-      setPayReqs(prSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
+      setPricingLoad('ready')
+    } catch { setPricingLoad('error') }
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load() }, [managePricing])
+
+  useEffect(() => {
+    let active = true
+    setPaymentLoad('loading')
+    const cursor = cursors.at(-1)
+    const filters = reqFilter === 'all' ? [] : [
+      reqFilter === 'pending' ? where('status', 'in', REVIEW_STATES) : where('status', '==', reqFilter)
+    ]
+    const requests = query(collection(db, 'paymentRequests'), ...filters, orderBy('createdAt', 'desc'),
+      ...(cursor ? [startAfter(cursor)] : []), limit(PAGE_SIZE + 1))
+    getDocsFromServer(requests).then(snapshot => {
+      if (!active) return
+      const page = snapshot.docs.slice(0, PAGE_SIZE)
+      setPayReqs(page.map(item => ({ ...item.data(), id: item.id })))
+      setNextCursor(snapshot.size > PAGE_SIZE ? page.at(-1) : null)
+      setPaymentLoad('ready')
+    }).catch(() => {
+      if (active) setPaymentLoad('error')
+    })
+    return () => { active = false }
+  }, [reqFilter, cursors, paymentRefresh])
+
+  const refreshPayments = () => setPaymentRefresh(n => n + 1)
 
   const savePricing = async e => {
     e.preventDefault()
+    if (pricingLock.current || pricingLoad !== 'ready') return
+    const amounts = Object.fromEntries(Object.keys(PLAN_PRICES).map(key => [key, Number(pricing[key])]))
+    if (Object.values(amounts).some(value => !Number.isFinite(value) || value <= 0)) { setMsg('اكتب أسعار موجبة لكل الباقات.'); return }
+    if (pricing.paypalUrl?.trim() && !isValidHttpsUrl(pricing.paypalUrl.trim())) { setMsg('رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.'); return }
+    pricingLock.current = true
+    setPricingSaving(true)
     setMsg('')
     try {
       await setDoc(doc(db, 'settings', 'pricing'), {
         showPlans: !!pricing.showPlans,
-        monthlyEgp: Number(pricing.monthlyEgp) || 49,
-        quarterlyEgp: Number(pricing.quarterlyEgp) || 129,
-        yearlyEgp: Number(pricing.yearlyEgp) || 399,
-        monthlyUsd: Number(pricing.monthlyUsd) || 1.5,
-        quarterlyUsd: Number(pricing.quarterlyUsd) || 3.5,
-        yearlyUsd: Number(pricing.yearlyUsd) || 9.9,
+        instapayEnabled: pricing.instapayEnabled !== false,
+        paypalEnabled: pricing.paypalEnabled !== false,
+        ...amounts,
         instapayHandle: String(pricing.instapayHandle || '').trim(),
         paypalUrl: String(pricing.paypalUrl || '').trim(),
         paymentEmails: String(pricing.paymentEmails || '').trim(),
@@ -113,75 +155,58 @@ export default function AdminPromos() {
       setMsg('تم حفظ خطط الأسعار وإيميلات الاستلام بنجاح.')
     } catch (err) {
       setMsg('فشل حفظ الأسعار: ' + err.message)
-    }
+    } finally { pricingLock.current = false; setPricingSaving(false) }
   }
 
-  const handlePayRequest = async (reqItem, mode) => {
+  const handlePayRequest = async (reqItem, decision, verifiedReference) => {
+    if (reviewLock.current) return
+    reviewLock.current = true
+    setReviewing(reqItem.id)
     setMsg('')
     try {
       const tok = await auth.currentUser.getIdToken()
-      const dCount = Number(reqItem.days) || 30
-      if (mode === 'activate') {
-        const res = await fetch(apiUrl('/api/community'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-          body: JSON.stringify({ action: 'admin_grant_pro', targetUid: reqItem.uid, days: dCount })
-        })
-        const j = await res.json().catch(() => ({}))
-        if (!res.ok) throw new Error(j.error || 'فشل التفعيل')
-        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
-          status: 'activated',
-          delivered: true,
-          handledBy: auth.currentUser.email,
-          handledAt: new Date().toISOString()
-        })
-        setMsg(`تم تفعيل رفيق برو للطلب ${reqItem.requestId} (${dCount} يوم).`)
-      } else if (mode === 'send_code') {
-        const newCode = randCode('PRO')
-        const cRes = await fetch(apiUrl('/api/promo'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-          body: JSON.stringify({ action: 'admin_create', codes: [newCode], packageName: `Rafeeq Pro (${reqItem.plan || 'Pro'})`, durationDays: dCount, maxUses: 1 })
-        })
-        if (!cRes.ok) throw new Error('تعذر توليد الكود')
-        await fetch(apiUrl('/api/community'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-          body: JSON.stringify({
-            action: 'admin_dm_user',
-            targetUid: reqItem.uid,
-            targetEmail: reqItem.email || '',
-            targetName: reqItem.displayName || '',
-            body: `تم تأكيد الدفع لطلبك (${reqItem.requestId}). كود تفعيل رفيق برو (${dCount} يوم): ${newCode}`
-          })
-        })
-        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
-          status: 'code_sent',
-          delivered: true,
-          sentCode: newCode,
-          handledBy: auth.currentUser.email,
-          handledAt: new Date().toISOString()
-        })
-        setMsg(`تم توليد الكود ${newCode} وإرساله للعميل في الدعم.`)
-      } else if (mode === 'reject') {
-        await updateDoc(doc(db, 'paymentRequests', reqItem.id), {
-          status: 'rejected',
-          delivered: false,
-          handledBy: auth.currentUser.email,
-          handledAt: new Date().toISOString()
-        })
-        setMsg(`تم رفض الطلب ${reqItem.requestId}.`)
-      }
-      load()
+      const res = await fetch(apiUrl('/api/promo'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ action: decision==='grace'?'admin_grant_renewal_grace':'admin_review_payment', requestId: reqItem.id, decision, verifiedReference, confirmedTransfer:decision!=='reject' })
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'تعذر حفظ قرار المراجعة')
+      if(data.graceUntil)setMsg('مهلة التجديد اتسجلت لحد '+data.graceUntil.slice(0,10)+'.')
+      else setMsg({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status])
     } catch (err) {
-      setMsg('خطأ: ' + err.message)
+      setMsg(err.message)
+    } finally {
+      refreshPayments()
+      reviewLock.current = false
+      setReviewing('')
     }
   }
 
+  const openReceipt = async item => {
+    try {
+      let data = item.receiptData
+      if (item.hasReceipt) {
+        const result = await getDocFromServer(doc(db,'paymentReceipts',item.id))
+        data = result.data()?.data || data
+      }
+      if (isReceiptImage(data)) { setRcZoom(1);setReceiptModal(data);return }
+      if (!isReceiptPdf(data)) throw new Error('الإيصال غير متاح.')
+      const bytes = Uint8Array.from(atob(data.split(',')[1]), char=>char.charCodeAt(0))
+      const url = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+      const anchor = document.createElement('a')
+      anchor.href=url;anchor.download='rafeeq-receipt.pdf';anchor.click()
+      setTimeout(()=>URL.revokeObjectURL(url),1000)
+    } catch { setMsg('الإيصال ما اتحمّلش. راجع الصلاحيات والاتصال وحاول تاني.') }
+  }
 
   const updatePaymentStatus = async (reqItem, patch) => {
+    if (reviewLock.current) return
     const reason = window.prompt('سبب تعديل حالة الطلب:', patch.isTest !== undefined ? 'تصنيف طلب تجريبي/حقيقي' : 'تحديث حالة الدفع')
     if (!reason || reason.trim().length < 3) return
+    reviewLock.current = true
+    setReviewing(reqItem.id)
+    setMsg('')
     try {
       const tok = await auth.currentUser.getIdToken()
       const res = await fetch(apiUrl('/api/promo'), {
@@ -192,8 +217,13 @@ export default function AdminPromos() {
       const j = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(j.error || 'فشل التحديث')
       setMsg('تم تحديث حالة الطلب بنجاح ✓')
-      load()
-    } catch (e) { setMsg('خطأ: ' + e.message) }
+    } catch (e) {
+      setMsg('خطأ: ' + e.message)
+    } finally {
+      refreshPayments()
+      reviewLock.current = false
+      setReviewing('')
+    }
   }
 
   const generate = async e => {
@@ -220,46 +250,21 @@ export default function AdminPromos() {
     }
   }
 
-  const revokeUserPro = async uid => {
-    if (!uid) return
-    try {
-      const tok = await auth.currentUser.getIdToken()
-      const r = await fetch(apiUrl('/api/promo'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_revoke_sub', uid })
-      })
-      const j = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(j.error || 'تعذر سحب الاشتراك')
-      setMsg('تم إيقاف اشتراك Pro وسحب الصلاحية من المستخدم بنجاح ✓')
-      load()
-    } catch (err) {
-      setMsg(err.message || 'تعذر سحب الاشتراك')
-    }
-  }
-
   const toggleFlag = async (c, field) => {
+    if (updatingCode) return
+    const value = !c[field]
+    setUpdatingCode(true)
+    setMsg('')
     try {
-      const next = !c[field]
-      await updateDoc(doc(db, 'promoCodes', c.id), { [field]: next })
-      await audit('promo_toggle', `${c.id}: ${field}=${next}`)
-      if (field === 'revoked' && next) {
-        const affectedUids = [...new Set(redemptions.filter(r => r.code === c.code && r.uid).map(r => r.uid))]
-        if (affectedUids.length) {
-          const tok = await auth.currentUser.getIdToken()
-          await Promise.all(affectedUids.map(uid =>
-            fetch(apiUrl('/api/promo'), {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-              body: JSON.stringify({ action: 'admin_revoke_sub', uid })
-            }).catch(() => {})
-          ))
-          setMsg(`تم إلغاء الكود وسحب Pro من ${affectedUids.length} مستخدم.`)
-        }
-      }
-      load()
+      const result = await adminApi('/api/promo', { action: 'admin_update_code_status', code: c.id, field, value })
+      if (!result.ok) throw new Error(result.error)
+      setCodes(rows => rows.map(row => row.id === c.id ? { ...row, [field]: value } : row))
+      setMsg('تم تحديث حالة كود الخصم.')
     } catch (e) {
       setMsg('فشل التعديل: ' + e.message)
+      load()
+    } finally {
+      setUpdatingCode(false)
     }
   }
 
@@ -285,22 +290,29 @@ export default function AdminPromos() {
 
   const nq = searchQ.trim().toLowerCase()
   const filteredCodes = codes.filter(c => !nq || `${c.code || ''} ${c.packageName || ''}`.toLowerCase().includes(nq))
-  const filteredReqs = payReqs.filter(r => reqFilter === 'all' || (r.status || 'pending') === reqFilter)
-
   return (
     <div className="space-y-4">
-      {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
+      <PageHeader title="الاشتراكات والمدفوعات" subtitle="راجع طلبات الدفع وأكواد Pro وإعدادات الأسعار." />
+      <ConfirmModal open={!!decision} danger={decision?.value==='reject'} title="تأكيد قرار الدفع"
+        confirmText={decision?.value==='reject'?'تأكيد الرفض':decision?.value==='grace'?'منح مهلة مؤقتة':'أكدت وصول التحويل'}
+        confirmDisabled={!!decision&&decision.value!=='reject'&&!cleanPaymentReference(reviewReference)}
+        message={decision?.value==='reject'?'الطلب هيتسجل كمرفوض.':<span className="block space-y-2">
+          <span className="block">راجع التحويل الفعلي في حساب الاستلام وطابق المبلغ والعملة. اكتب رقم العملية من حساب الاستلام.</span>
+          <label className="block">مرجع العملية اللي اتأكدت منها<input value={reviewReference} onChange={event=>setReviewReference(event.target.value)} className={inp} dir="ltr" maxLength={80}/></label>
+        </span>}
+        onCancel={()=>setDecision(null)} onConfirm={()=>{const {item,value}=decision;setDecision(null);handlePayRequest(item,value,reviewReference)}}/>
+      {msg && <p role="status" className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
 
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">طلبات الدفع والتفعيل — Checklist ({payReqs.filter(r => (r.status || 'pending') === 'pending').length} جديد)</h2>
+          <h2 className="font-bold">طلبات الدفع والتفعيل</h2>
           <div className="flex flex-wrap gap-1">
-            {[['pending', 'بانتظار المراجعة'], ['activated', 'تم التفعيل'], ['code_sent', 'تم إرسال الكود'], ['rejected', 'مرفوض'], ['all', 'الكل']].map(([k, l]) => (
-              <button key={k} type="button" onClick={() => setReqFilter(k)} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+            {PAYMENT_TABS.map(([k, l]) => (
+              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
             ))}
           </div>
         </div>
-        {filteredReqs.map(rq => (
+        {paymentLoad === 'ready' && payReqs.map(rq => (
           <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -310,7 +322,7 @@ export default function AdminPromos() {
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
               </div>
               <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
-                {rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة'}
+                {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : rq.status==='needs_info'?'مطلوب استكمال':rq.status==='processing'?'قيد المراجعة':'جديد'}
               </span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
@@ -322,24 +334,38 @@ export default function AdminPromos() {
                 {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
               </p>
             )}
-            {rq.receiptData && (
-              <button type="button" onClick={() => { setRcZoom(1); setReceiptModal(rq.receiptData) }} className="inline-block text-right">
-                <img src={rq.receiptData} alt="إيصال التحويل" className="h-24 rounded-xl border border-line object-cover hover:opacity-90" />
-                <span className="mt-1 block text-[10px] font-bold text-brand">اضغط للتكبير 🔍</span>
-              </button>
-            )}
+            {rq.renewalGraceUntil&&<p>مهلة التجديد لحد <bdi>{rq.renewalGraceUntil}</bdi></p>}
+            {(rq.replies||[]).map(reply=><div key={reply.id} className="rounded-lg border border-line p-2 dark:border-night-line">
+              <p className="whitespace-pre-wrap break-words">{reply.text}</p>
+              {reply.attachmentId&&<Button onClick={()=>openReceipt({id:reply.attachmentId,hasReceipt:true})}>فتح إثبات الاستكمال</Button>}
+            </div>)}
+            {(rq.hasReceipt||isReceiptImage(rq.receiptData))&&<Button onClick={()=>openReceipt(rq)}>فتح الإيصال أو تنزيل PDF</Button>}
             <div className="flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
-              <button type="button" onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
-              <button type="button" onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
-                    <button type="button" onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">استرداد (Refund)</button>
-                    <button type="button" onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
+              {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
+              <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              {canApprove&&!rq.isTest&&!rq.renewalGraceUntil&&<Button disabled={!!reviewing} onClick={()=>{setReviewReference('');setDecision({item:rq,value:'grace'})}}>منح مهلة تجديد بعد مراجعة التحويل</Button>}
+              {rq.status==='pending'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>بدء المراجعة</Button>}
+              {rq.status!=='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'needs_info'})}>اطلب استكمال</Button>}
+              {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}
+              </>}
+                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
+                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}
-        {!filteredReqs.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد طلبات دفع في هذا التصنيف حالياً.</p>}
+        {paymentLoad === 'loading' && <p role="status" className="text-sm">جاري تحميل طلبات الدفع…</p>}
+        {paymentLoad === 'error' && <p role="status" className="text-sm">طلبات الدفع ما اتحمّلتش. <button type="button" onClick={refreshPayments} className="font-bold underline">جرّب تاني</button></p>}
+        {paymentLoad === 'ready' && payReqs.length === 0 && <p className="text-sm">مفيش طلبات دفع في الصفحة دي.</p>}
+        {paymentLoad === 'ready' && (cursors.length > 0 || nextCursor) && <div className="flex items-center justify-between gap-3 text-sm">
+          <button type="button" disabled={!cursors.length} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => value.slice(0, -1))}}>السابق</button>
+          <span>صفحة {cursors.length + 1}</span>
+          <button type="button" disabled={!nextCursor} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => [...value, nextCursor])}}>التالي</button>
+        </div>}
       </div>
 
+      {managePricing && <>
       <form onSubmit={savePricing} className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
@@ -348,15 +374,18 @@ export default function AdminPromos() {
             إظهار الأسعار وطرق الدفع للمستخدمين
           </label>
         </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
-          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
-          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
+        <div className="flex flex-wrap gap-3 text-xs">
+          {[['instapayEnabled','InstaPay'],['paypalEnabled','PayPal']].map(([key,label])=><label key={key} className="flex items-center gap-2"><input type="checkbox" checked={pricing[key]!==false} onChange={event=>setPricing(value=>({...value,[key]:event.target.checked}))}/> إظهار {label}</label>)}
         </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
-          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
-          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور InstaPay" required min="0.01" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="سنوي InstaPay" required min="0.01" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="شهري PayPal" required min="0.01" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور PayPal" required min="0.01" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="سنوي PayPal" required min="0.01" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /></div>
@@ -364,7 +393,9 @@ export default function AdminPromos() {
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
-        <button type="submit" className="rounded-xl bg-nile px-5 py-2 text-xs font-bold text-white dark:bg-brand">حفظ الإعدادات</button>
+        <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'حفظ إعدادات الأسعار'}</Button>
+        {pricingLoad==='loading'&&<p role="status" className="text-sm">جاري تحميل إعدادات الأسعار…</p>}
+        {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={load}>حاول تاني</Button></p>}
       </form>
 
       <form onSubmit={generate} className={card + ' space-y-3'}>
@@ -399,6 +430,7 @@ export default function AdminPromos() {
             <button type="button" onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
           </div>
         </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
@@ -406,8 +438,8 @@ export default function AdminPromos() {
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
             </div>
             <div className="flex gap-1.5">
-              <button onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
-              <button onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'ملغى' : 'إلغاء'}</button>
+              <button type="button" disabled={updatingCode || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button type="button" disabled={updatingCode} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
             </div>
           </div>
         ))}
@@ -425,14 +457,16 @@ export default function AdminPromos() {
         {!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
 
+      </>}
+
       {receiptModal && (
-        <div onClick={() => setReceiptModal(null)} className="fixed inset-0 z-50 flex flex-col bg-black/85 p-4">
+        <div ref={receiptDialogRef} role="dialog" aria-modal="true" aria-label="معاينة إيصال الدفع" onClick={() => setReceiptModal(null)} className="fixed inset-0 z-50 flex flex-col bg-black/85 p-4">
           <div onClick={e => e.stopPropagation()} className="flex items-center justify-between pb-3 text-white">
             <span className="text-xs font-bold">معاينة إيصال التحويل</span>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
+              <button type="button" aria-label="صغّر صورة الإيصال" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
               <button type="button" onClick={() => setRcZoom(1)} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">100%</button>
-              <button type="button" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
+              <button type="button" aria-label="كبّر صورة الإيصال" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
               <button type="button" onClick={() => setReceiptModal(null)} className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold">إغلاق</button>
             </div>
           </div>

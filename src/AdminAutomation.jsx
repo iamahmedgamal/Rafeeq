@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Activity, AlertTriangle, CheckCircle2, Clock, Play, RefreshCw, ShieldCheck, Sparkles, ToggleLeft, ToggleRight } from 'lucide-react'
-import { addDoc, collection, getDocs, limit, orderBy, query, serverTimestamp } from 'firebase/firestore'
-import { auth, db } from './firebase'
-import { apiUrl } from './utils/apiBase'
+import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
+import { collection, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { db } from './firebase'
+import { adminApi } from './admin/api'
+import { Button, Empty, PageHeader } from './admin/ui'
 import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
-import { audit } from './audit'
 
 export default function AdminAutomation({ setMsg }) {
   const [jobsState, setJobsState] = useState(() => {
@@ -15,14 +15,17 @@ export default function AdminAutomation({ setMsg }) {
     }
   })
   const [runs, setRuns] = useState([])
+  const [historyState, setHistoryState] = useState('loading')
   const [busyJob, setBusyJob] = useState('')
-  const [lastReport, setLastReport] = useState(() => runDeterministicWatchdog())
+  const [lastReport, setLastReport] = useState(null)
 
   const loadRuns = async () => {
+    setHistoryState('loading')
     try {
-      const snap = await getDocs(query(collection(db, 'automationRuns'), orderBy('executedAt', 'desc'), limit(25)))
-      setRuns(snap.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
+      const snap = await getDocsFromServer(query(collection(db, 'automationRuns'), orderBy('executedAt', 'desc'), limit(25)))
+      setRuns(snap.docs.map(d => ({ ...d.data(), id: d.id })))
+      setHistoryState('ready')
+    } catch { setRuns([]);setHistoryState('error') }
   }
 
   useEffect(() => {
@@ -37,39 +40,19 @@ export default function AdminAutomation({ setMsg }) {
     }
     setJobsState(next)
     try { localStorage.setItem('rfq_admin_auto_jobs', JSON.stringify(next)) } catch {}
-    audit('automation_toggle', `${id}: ${!cur ? 'enabled' : 'disabled'}`)
   }
 
   const executeJobNow = async job => {
     setBusyJob(job.id)
-    const started = Date.now()
     try {
-      let report = null
-      let fromServer = false
-      try {
-        const tok = await auth.currentUser?.getIdToken()
-        const r = await fetch(apiUrl('/api/automation'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) },
-          body: JSON.stringify({ action: 'run_job', jobId: job.id })
-        })
-        if (r.ok) {
-          const j = await r.json()
-          report = j.report
-          fromServer = Boolean(report)
-        }
-      } catch {}
-
-      if (!report) {
-        if (job.id === 'data_watchdog') {
-          report = runDeterministicWatchdog()
-          report.jobId = job.id
-          report.status = 'local_fallback'
-          report.durationMs = Math.max(2, Date.now() - started)
-        } else {
-          report = { jobId: job.id, status: 'unavailable', processedCount: 0, durationMs: Math.max(2, Date.now() - started), executedAt: new Date().toISOString(), summary: { note: 'تعذر الوصول للسيرفر ولم تُنفذ المهمة.' } }
-        }
+      const response = await adminApi('/api/automation', { action: 'run_job', jobId: job.id })
+      if (!response.ok && (response.status === 401 || response.status === 403)) {
+        setMsg?.('حسابك معندوش صلاحية لتشغيل المهمة.')
+        return
       }
+      const report = response.ok && response.report ? response.report : job.id === 'data_watchdog'
+        ? { ...runDeterministicWatchdog(), jobId: job.id, status: 'local_fallback' }
+        : { jobId: job.id, status: 'unavailable', summary: { note: 'المهمة ما اتنفذتش.' } }
 
       setLastReport(report)
       const next = {
@@ -86,18 +69,10 @@ export default function AdminAutomation({ setMsg }) {
       setJobsState(next)
       try { localStorage.setItem('rfq_admin_auto_jobs', JSON.stringify(next)) } catch {}
 
-      try {
-        if (!fromServer) await addDoc(collection(db, 'automationRuns'), {
-          ...report,
-          triggeredBy: auth.currentUser?.email || 'admin',
-          ts: serverTimestamp()
-        })
-        await audit('automation_run', `${job.id} (${report.processedCount} items)`)
-        await loadRuns()
-      } catch {}
+      if (response.logged) await loadRuns()
 
       if (setMsg) {
-        if (report.status === 'success') setMsg(`تم تنفيذ «${job.name}» (${report.processedCount} سجل في ${report.durationMs}ms)`)
+        if (report.status === 'success') setMsg(`تم تنفيذ «${job.name}» (${report.processedCount} سجل)${response.logged?'':'، وسجل التشغيل ما اتحفظش.'}`)
         else if (report.status === 'local_fallback') setMsg(`السيرفر غير متاح. تم تشغيل فحص محلي فقط لـ «${job.name}».`)
         else if (report.status === 'not_implemented') setMsg(`«${job.name}» غير مفعّلة بعد ولم يُنفذ أي عمل.`)
         else setMsg(`«${job.name}»: ${report.status === 'warning' ? 'تحذير' : 'غير متاح'}، راجع التقرير.`)
@@ -111,44 +86,15 @@ export default function AdminAutomation({ setMsg }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-line bg-gradient-to-l from-nile to-brand p-4 text-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-brass">
-              <Sparkles size={12} /> المهام التلقائية
-            </span>
-            <h2 className="mt-1 text-base font-extrabold">مهام الفحص والمراقبة (المهام غير المنفذة بعد تظهر «غير مفعّلة» ولا تُحسب نجاحاً)</h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => executeJobNow(AUTOMATION_JOBS[0])}
-            disabled={!!busyJob}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-nile shadow-sm disabled:opacity-50"
-          >
-            <RefreshCw size={14} className={busyJob ? 'animate-spin' : ''} />
-            <span>تشغيل فحص شامل الآن</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Live Watchdog Summary Strip */}
-      {lastReport?.summary && (
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-6">
-          {[
-            ['الأماكن المدققة', lastReport.summary.totalPlacesAudited ?? 110, 'text-nile dark:text-mint'],
-            ['الخدمات الحكومية', lastReport.summary.totalServicesAudited ?? 29, 'text-brand'],
-            ['المصادر المعتمدة', lastReport.summary.verifiedSourcesCount ?? 11, 'text-emerald'],
-            ['إحداثيات غير صالحة', lastReport.summary.invalidCoordinatesCount ?? 0, 'text-emerald'],
-            ['تكرارات مكتشفة', lastReport.summary.duplicatePlacesCount ?? 0, 'text-amber-600'],
-            ['سجلات قديمة (>180ي)', lastReport.summary.staleServicesCount ?? 0, 'text-emerald']
-          ].map(([lbl, val, cls]) => (
-            <div key={lbl} className="rounded-2xl border border-line bg-white p-3 text-center shadow-sm dark:border-night-line dark:bg-night-2">
-              <p className={`text-xl font-extrabold ${cls}`}>{val}</p>
-              <p className="mt-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">{lbl}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      <PageHeader title="الأتمتة" subtitle="شغّل مهام الفحص يدويًا وراجع سجل التنفيذ. إيقاف الزر بيتحفظ على المتصفح ده."
+        actions={<Button onClick={() => executeJobNow(AUTOMATION_JOBS[0])} disabled={!!busyJob || jobsState.data_watchdog?.enabled===false}>تشغيل فحص جودة البيانات</Button>} />
+      {lastReport && <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-live="polite">
+        <h2 className="text-sm font-bold">{AUTOMATION_JOBS.find(job=>job.id===lastReport.jobId)?.name}</h2>
+        <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+          {lastReport.status==='local_fallback'?'فحص محلي لبيانات التطبيق':lastReport.status==='success'?'اكتمل الفحص':lastReport.summary?.note||lastReport.summary?.statusLabel||'راجع حالة التنفيذ في السجل'}
+          {Number.isFinite(lastReport.processedCount)&&` · ${lastReport.processedCount} سجل`}
+        </p>
+      </section>}
 
       {/* 7 Automation Jobs Grid */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -169,7 +115,7 @@ export default function AdminAutomation({ setMsg }) {
                     }`}
                   >
                     {enabled ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
-                    <span>{enabled ? 'مفعّل' : 'متوقف'}</span>
+                    <span>{enabled ? 'الزر متاح' : 'الزر متوقف'}</span>
                   </button>
                 </div>
                 <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{job.description}</p>
@@ -178,7 +124,7 @@ export default function AdminAutomation({ setMsg }) {
                   <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">سياسة الإعادة: {job.retryPolicy}</span>
                   {st.lastRunAt && (
                     <span className="rounded-lg bg-mint-wash/60 px-2 py-0.5 font-bold text-brand dark:bg-brand/15 dark:text-mint">
-                      آخر تشغيل: {new Date(st.lastRunAt).toLocaleTimeString('ar-EG')} ({st.lastDurationMs || 1}ms · {st.lastProcessed || 0} سجل)
+                      آخر تشغيل: {new Date(st.lastRunAt).toLocaleTimeString('ar-EG-u-nu-latn')} ({st.lastDurationMs ?? '—'}ms · {st.lastProcessed ?? '—'} سجل)
                     </span>
                   )}
                 </div>
@@ -190,7 +136,7 @@ export default function AdminAutomation({ setMsg }) {
                 </span>
                 <button
                   type="button"
-                  disabled={!enabled || isRunning}
+                  disabled={!enabled || !!busyJob}
                   onClick={() => executeJobNow(job)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
                 >
@@ -211,7 +157,7 @@ export default function AdminAutomation({ setMsg }) {
             <h3 className="text-sm font-extrabold text-nile dark:text-white">🌐 فاحص البوابات الحكومية والمصادر الرسمية المعتمدة ({VERIFIED_SOURCES.length} بوابة)</h3>
             <p className="text-xs text-slate-500">قائمة النطاقات السيادية الموثقة التي يعتمد عليها الرادار وكتالوج الخدمات</p>
           </div>
-          <span className="rounded-full bg-mint-wash px-3 py-1 text-[11px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">✓ جميع النطاقات مفعّلة ومؤمّنة بـ HTTPS</span>
+          <span className="rounded-full bg-mint-wash px-3 py-1 text-[11px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">قائمة مراجع للبوابات المسجّلة</span>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 text-xs">
           {VERIFIED_SOURCES.map((src, i) => (
@@ -236,16 +182,16 @@ export default function AdminAutomation({ setMsg }) {
           {runs.map(r => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald shrink-0" />
+                <span className="font-semibold">{({success:'اكتمل',warning:'تحذير',unavailable:'غير متاح',not_implemented:'غير منفّذ',local_fallback:'فحص محلي'})[r.status]||'حالة غير معروفة'}</span>
                 <span className="font-bold text-nile dark:text-mint">{r.jobId}</span>
-                <span className="text-slate-500">عولج {r.processedCount || 0} سجل في {r.durationMs || 1}ms</span>
+                <span className="text-slate-500">عولج {r.processedCount ?? '—'} سجل في {r.durationMs ?? '—'}ms</span>
               </div>
               <span className="text-[10px] text-slate-400" dir="ltr">{r.executedAt || ''}</span>
             </div>
           ))}
-          {!runs.length && (
-            <p className="text-slate-400">اضغط «تشغيل يدوي الآن» على أي مهمة أعلاه لتسجيل أول عملية فحص في السجل.</p>
-          )}
+          {historyState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
+          {historyState==='error'&&<Empty title="تعذر تحميل سجل التشغيل" />}
+          {historyState==='ready'&&!runs.length&&<Empty title="مفيش مهام مسجلة لحد دلوقتي" />}
         </div>
       </div>
     </div>

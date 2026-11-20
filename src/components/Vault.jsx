@@ -1,11 +1,13 @@
+import { openVaultDatabase, vaultTransaction, VAULT_DOCUMENTS as STORE, VAULT_KEYS as KEYS } from '../utils/vaultStorage'
+import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
+import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlements'
 import { useModal } from '../utils/useModal'
 import { syncGroup } from '../utils/reminders'
-import {useEffect,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
 import {ATTEMPTS_KEY,LEGACY_PIN_KEY,VAULT_META_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
 
-const DB_NAME='rafeeq_vault_db',STORE='docs',KEYS='keys'
 const CATS=[
   'بطاقة الرقم القومي (وجه وظهر)',
   'جواز السفر',
@@ -16,35 +18,43 @@ const CATS=[
   'أوراق أخرى'
 ]
 
-// v2 adds a "keys" store that can hold the non-extractable vault key for biometric unlock.
-function openVaultDB(){
-  return new Promise((res,rej)=>{
-    const req=indexedDB.open(DB_NAME,2)
-    req.onupgradeneeded=()=>{
-      if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id'})
-      if(!req.result.objectStoreNames.contains(KEYS))req.result.createObjectStore(KEYS,{keyPath:'id'})
-    }
-    req.onsuccess=()=>res(req.result)
-    req.onerror=()=>rej(req.error)
-  })
+const dbGetAll=()=>vaultTransaction(STORE,'readonly',s=>s.getAll()).then(r=>(r||[]).sort((a,b)=>b.createdAt-a.createdAt))
+const dbPut=item=>vaultTransaction(STORE,'readwrite',s=>{s.put(item)})
+const storedBytes=record=>new Blob([JSON.stringify(record)]).size
+async function saveManagedDocument(record,{edit,pro,selection,policy}){
+  const db=await openVaultDatabase()
+  try {
+    await new Promise((resolve,reject)=>{
+      const transaction=db.transaction(STORE,'readwrite')
+      const store=transaction.objectStore(STORE)
+      let message=''
+      const read=store.getAll()
+      read.onsuccess=()=>{
+        const rows=read.result
+        const existing=rows.some(row=>row.id===record.id)
+        const canChange=pro||selectionWithinLimit(rows,selection,policy.freeDocuments).includes(record.id)
+        if((edit&&(!existing||!canChange))||(!edit&&(existing||rows.length>=(pro?policy.proDocuments:policy.freeDocuments)))){
+          message='الملف مقفول أو وصلت لحد المستندات في باقتك.'
+          transaction.abort()
+          return
+        }
+        if(storedBytes(record)>policy.documentMiB*1048576||rows.reduce((total,row)=>total+(row.id===record.id?0:storedBytes(row)),storedBytes(record))>policy.vaultMiB*1048576){
+          message='حجم المستند أو مساحة الخزنة تجاوزوا الحد.'
+          transaction.abort()
+          return
+        }
+        store.put(record)
+      }
+      transaction.oncomplete=resolve
+      transaction.onabort=()=>reject(new Error(message||'تعذر الحفظ على الجهاز.'))
+      transaction.onerror=()=>reject(transaction.error||new Error('تعذر الحفظ على الجهاز.'))
+    })
+  }finally{db.close()}
 }
-
-function tx(store,mode,fn){
-  return openVaultDB().then(db=>new Promise((res,rej)=>{
-    const t=db.transaction(store,mode),s=t.objectStore(store)
-    let out
-    const r=fn(s)
-    if(r)r.onsuccess=()=>{out=r.result}
-    t.oncomplete=()=>res(out)
-    t.onerror=()=>rej(t.error)
-  }))
-}
-const dbGetAll=()=>tx(STORE,'readonly',s=>s.getAll()).then(r=>(r||[]).sort((a,b)=>b.createdAt-a.createdAt))
-const dbPut=item=>tx(STORE,'readwrite',s=>{s.put(item)})
-const dbDel=id=>tx(STORE,'readwrite',s=>{s.delete(id)})
-const keyGet=()=>tx(KEYS,'readonly',s=>s.get('bio')).then(r=>r?.key||null).catch(()=>null)
-const keyPut=key=>tx(KEYS,'readwrite',s=>{s.put({id:'bio',key})})
-const keyDel=()=>tx(KEYS,'readwrite',s=>{s.delete('bio')}).catch(()=>{})
+const dbDel=id=>vaultTransaction(STORE,'readwrite',s=>{s.delete(id)})
+const keyGet=()=>vaultTransaction(KEYS,'readonly',s=>s.get('bio')).then(r=>r?.key||null).catch(()=>null)
+const keyPut=key=>vaultTransaction(KEYS,'readwrite',s=>{s.put({id:'bio',key})})
+const keyDel=()=>vaultTransaction(KEYS,'readwrite',s=>{s.delete('bio')}).catch(()=>{})
 
 const readJSON=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
 
@@ -56,7 +66,7 @@ function compressImg(file){
       img.onload=()=>{
         const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height))
         const c=document.createElement('canvas')
-        c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale)
+        c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
         c.getContext('2d').drawImage(img,0,0,c.width,c.height)
         res(c.toDataURL('image/jpeg',0.82))
       }
@@ -153,8 +163,9 @@ function uint8ToBase64(u8) {
   return btoa(bin)
 }
 
-export default function Vault({remoteCfg={},lang='ar'}){
-  const {isPro}=useSubscription()
+export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar'}){
+  const {isPro,loading}=useSubscription()
+  const [freeDocs,setFreeDocs]=useState(()=>readJSON('rfq_vault_active',[]))
   const [meta,setMeta]=useState(()=>readJSON(VAULT_META_KEY,null))
   const [legacyHash,setLegacyHash]=useState(()=>{try{return localStorage.getItem(LEGACY_PIN_KEY)||''}catch{return ''}})
   const hasPin=!!meta||!!legacyHash
@@ -168,15 +179,31 @@ export default function Vault({remoteCfg={},lang='ar'}){
   const en=lang==='en'
   const [docs,setDocs]=useState([])
   const [adding,setAdding]=useState(false)
+  const [editDoc,setEditDoc]=useState(null)
   const [cat,setCat]=useState(CATS[0]),[title,setTitle]=useState(''),[expiry,setExpiry]=useState('')
   const [imgs,setImgs]=useState([])
   const [cropSrc,setCropSrc]=useState(null)
-  const [cropRect,setCropRect]=useState({t:4,b:4,l:4,r:4,rot:0})
+  const [corners,setCorners]=useState(DEFAULT_DOCUMENT_CORNERS)
+  const [cropRotation,setCropRotation]=useState(0)
+  const [cropEnhance,setCropEnhance]=useState(false)
+  const [cropBusy,setCropBusy]=useState(false)
+  const scanBusy=useRef(false)
+  const cropQueue=useRef([])
+  const [scanError,setScanError]=useState('')
+  const [cropPreview,setCropPreview]=useState('')
+  const skipScan=()=>{if(scanBusy.current)return;cropQueue.current=[];setCropSrc(null);setCropPreview('')}
+  useEffect(()=>{
+    if(!cropSrc)return
+    let active=true
+    setCropPreview('')
+    rotateDocument(cropSrc,cropRotation).then(canvas=>{if(active)setCropPreview(canvas.toDataURL('image/jpeg',0.78))}).catch(()=>{if(active)setScanError('الصورة ما اتحمّلتش للمعاينة.')})
+    return()=>{active=false}
+  },[cropSrc,cropRotation])
   const [saving,setSaving]=useState(false)
 
   const [view,setView]=useState(null)
   const viewPanelRef=useModal(!!view,()=>setView(null))
-  const cropPanelRef=useModal(!!cropSrc,()=>setCropSrc(null))
+  const cropPanelRef=useModal(!!cropSrc,skipScan)
 
   // Loads all docs; with a key, decrypts them and seals any still-plain ones (migration).
   const loadDocs=async k=>{
@@ -217,6 +244,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
   const lock=()=>{setKey(null);setDocs([]);setView(null);setUnlocked(false)}
 
   const unlockPin=async()=>{
+    if(busy||!pinIn.trim())return
     setErr('')
     const st=readJSON(ATTEMPTS_KEY,{fails:0,lastFail:0})
     const wait=lockoutRemainingMs(st)
@@ -245,9 +273,8 @@ export default function Vault({remoteCfg={},lang='ar'}){
     setBusy(true)
     try{
       const {key:k,meta:m}=await createVaultMeta(pin)
-      for(const d of await dbGetAll())if(!d.enc)await dbPut(await sealDoc(k,d))
       localStorage.setItem(VAULT_META_KEY,JSON.stringify(m));localStorage.removeItem(LEGACY_PIN_KEY)
-      setMeta(m);setLegacyHash('');setKey(k);setPinSet('');setErr('تم تشفير مستنداتك بالرقم السري')
+      setMeta(m);setLegacyHash('');setKey(k);setPinSet('');setErr('تم تفعيل القفل. المستندات القديمة هتتشفّر على الجهاز.')
     }catch{setErr('تعذر تفعيل القفل')}
     finally{setBusy(false)}
   }
@@ -308,39 +335,41 @@ export default function Vault({remoteCfg={},lang='ar'}){
     }catch{setErr('فشل التحقق بالبصمة، استخدم الرقم السري')}
   }
 
+  const openNextPage=()=>{
+    setCorners(DEFAULT_DOCUMENT_CORNERS)
+    setCropRotation(0)
+    setCropEnhance(false)
+    setScanError('')
+    setCropSrc(cropQueue.current.shift()||null)
+  }
   const addImageFiles=async fileList=>{
-    const arr=[...(fileList||[])]
-    if(!arr.length)return
-    if(arr.length===1){
-      const dataUrl=await compressImg(arr[0])
-      setCropRect({t:4,b:4,l:4,r:4,rot:0})
-      setCropSrc(dataUrl)
+    const files=[...(fileList||[])]
+    if(!files.length||scanBusy.current||cropSrc)return
+    if(files.length+imgs.length>24||files.some(file=>file.size>12*1048576||!/^image\/(jpeg|png|webp|gif|bmp|avif)$/.test(file.type))){
+      setErr(en?'Select up to 24 image pages, each below 12 MB.':'اختار لحد 24 صفحة صور، كل صورة أقل من 12 ميجابايت.')
       return
     }
-    const out=[]
-    for(const f of arr)out.push(await compressImg(f))
-    setImgs(prev=>[...prev,...out])
+    scanBusy.current=true
+    setCropBusy(true)
+    try{
+      const pages=[]
+      for(const file of files)pages.push(await compressImg(file))
+      cropQueue.current=pages
+      openNextPage()
+    }catch{setErr(en?'Could not read the selected photos.':'الصور المختارة ما اتقرتش.')}
+    finally{scanBusy.current=false;setCropBusy(false)}
   }
   const applyCrop=async(keepFull=false)=>{
-    if(!cropSrc)return
-    if(keepFull&&cropRect.rot===0){setImgs(prev=>[...prev,cropSrc]);setCropSrc(null);return}
-    const img=new Image()
-    img.onload=()=>{
-      const rot=cropRect.rot%360
-      const cw=rot===90||rot===270?img.height:img.width
-      const ch=rot===90||rot===270?img.width:img.height
-      const tmp=document.createElement('canvas');tmp.width=cw;tmp.height=ch
-      const tctx=tmp.getContext('2d')
-      tctx.translate(cw/2,ch/2);tctx.rotate((rot*Math.PI)/180);tctx.drawImage(img,-img.width/2,-img.height/2)
-      const t=keepFull?0:(cropRect.t/100)*ch, b=keepFull?0:(cropRect.b/100)*ch
-      const l=keepFull?0:(cropRect.l/100)*cw, r=keepFull?0:(cropRect.r/100)*cw
-      const sw=Math.max(40,cw-l-r), sh=Math.max(40,ch-t-b)
-      const outC=document.createElement('canvas');outC.width=sw;outC.height=sh
-      outC.getContext('2d').drawImage(tmp,l,t,sw,sh,0,0,sw,sh)
-      setImgs(prev=>[...prev,outC.toDataURL('image/jpeg',0.85)])
-      setCropSrc(null)
-    }
-    img.src=cropSrc
+    if(!cropSrc||scanBusy.current)return
+    scanBusy.current=true
+    setCropBusy(true)
+    setScanError('')
+    try {
+      const canvas=await rotateDocument(cropSrc,cropRotation)
+      const result=scanDocument(canvas,keepFull?FULL_DOCUMENT:corners,cropEnhance)
+      setImgs(prev=>[...prev,result]);openNextPage()
+    }catch{setScanError(en?'Check the four corners so the edges do not cross.':'اضبط الزوايا الأربع بحيث الحواف ما تتقاطعش.')}
+    finally{scanBusy.current=false;setCropBusy(false)}
   }
   const exportPdfDoc=async(doc,mode='share')=>{
     try{
@@ -378,17 +407,19 @@ export default function Vault({remoteCfg={},lang='ar'}){
   }
 
   const saveDoc=async()=>{
-    if(!isPro&&docs.length>=2){setErr('الباقة المجانية تدعم حفظ مستندين محلياً. فعّل Pro من «حسابي» لحفظ مستندات غير محدودة.');return}
+    if(saving||cropBusy)return
+    if(!key){setErr(en?'Set a vault PIN before saving new scans.':'عيّن رقم سري للخزنة عشان الصور تتحفظ مشفّرة.');return}
     if(!imgs.length){setErr('أضف صورة واحدة على الأقل');return}
     if(cat==='أوراق أخرى'&&!title.trim()){setErr('اكتب اسم المستند (إجباري عند اختيار أوراق أخرى)');return}
     setSaving(true);setErr('')
     try{
-      const item={id:'v_'+Date.now(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:Date.now()}
-      await dbPut(key?await sealDoc(key,item):item)
-      setDocs([item,...docs])
-      setAdding(false);setTitle('');setExpiry('');setImgs([])
-    }catch{setErr('تعذر الحفظ على الجهاز')}
-    setSaving(false)
+      const item={id:editDoc?.id||'v_'+crypto.randomUUID(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:editDoc?.createdAt||Date.now()}
+      const raw=await sealDoc(key,item)
+      await saveManagedDocument(raw,{edit:!!editDoc,pro:isPro,selection:freeDocs,policy})
+      setDocs(old=>editDoc?old.map(row=>row.id===item.id?item:row):[item,...old])
+      setAdding(false);setEditDoc(null);setTitle('');setExpiry('');setImgs([])
+    }catch(error){setErr(error.message||'تعذر الحفظ على الجهاز.')}
+    finally{setSaving(false)}
   }
 
   const shareDoc=async doc=>{
@@ -413,6 +444,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
       <p>• احفظ صور البطاقة، جواز السفر، الرخص، وشهادات الميلاد مع تنبيه قبل انتهاء الصلاحية.</p>
       <p>• كل المستندات بتتحفظ محلياً جوه تليفونك ومش بتترفع على أي سيرفر.</p>
       <p>• تقدر تقفل الخزنة برقم سري (PIN) وتربطها ببصمة الجهاز في الخطوة الجاية.</p>
+      <p>{en?'Keep your PIN and an encrypted backup in separate safe places. Support cannot recover the PIN or decrypt your files.':'احتفظ بالرقم السري والنسخة الاحتياطية المشفّرة في مكانين آمنين. الدعم ما يقدرش يسترجع الرقم أو يفك تشفير ملفاتك.'}</p>
     </div>
     <button onClick={()=>{try{localStorage.setItem('rfq_vault_intro','1')}catch{};setIntroDone(true)}} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{en?'Set up Vault':'ابدأ إعداد الخزنة'}</button>
   </div>
@@ -421,29 +453,41 @@ export default function Vault({remoteCfg={},lang='ar'}){
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-brand"><Lock size={26}/></div>
     <h2 className="text-lg font-bold">{en?'Vault Locked':'الخزنة مقفولة'}</h2>
     <p className="text-xs text-slate-500">{en?'Your documents are encrypted and stored locally.':'مستنداتك محفوظة ومشفّرة بخصوصية تامة.'}</p>
-    <input type="password" inputMode="numeric" value={pinIn} onChange={e=>setPinIn(e.target.value)} placeholder={en?"Enter PIN":"أدخل الرقم السري"} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
-    <button onClick={unlockPin} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{en?'Unlock Vault':'فتح الخزنة'}</button>
+    <form onSubmit={event=>{event.preventDefault();unlockPin()}} className="space-y-3">
+      <input type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={en?'Vault PIN':'الرقم السري للخزنة'} placeholder={en?"Enter PIN":"أدخل الرقم السري"} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
+      <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{busy?(en?'Checking…':'جاري التحقق…'):(en?'Unlock Vault':'فتح الخزنة')}</button>
+    </form>
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>{en?'Unlock with Biometrics':'فتح ببصمة الجهاز'}</button>}
-    {err&&<p className="text-xs text-red-600">{err}</p>}
+    {err&&<p role="alert" className="text-xs text-red-600">{err}</p>}
+    <details className="text-start text-xs leading-6">
+      <summary className="cursor-pointer font-semibold">{en?'Forgot the PIN?':'نسيت الرقم السري؟'}</summary>
+      <p>{en?'Try device biometrics if you enabled them. An encrypted backup still needs its original PIN. The files stay on this device, and support cannot unlock them.':'جرّب البصمة لو كنت فعّلتها. النسخة الاحتياطية المشفّرة بتحتاج الرقم السري الأصلي. الملفات هتفضل على جهازك، والدعم ما يقدرش يفتحها.'}</p>
+    </details>
   </div>
 
 
 
+  const activeFree=selectionWithinLimit(docs,freeDocs,policy.freeDocuments)
+  const chooseActive=id=>{
+    const next=[...freeDocs.filter(chosen=>chosen!==id),id].slice(-policy.freeDocuments)
+    try{localStorage.setItem('rfq_vault_active',JSON.stringify(next))}catch{}
+    setFreeDocs(next)
+  }
   const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 
   return <div className="space-y-4">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">{en?'Local Vault':'الخزنة المحلية'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{en?'Stored privately on-device · Never uploaded':'محفوظة بخصوصية تامة · بدون رفع على السيرفر'}</p></div>
-        <button onClick={()=>{setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>{en?'Add Document':'إضافة مستند'}</button>
+        <button onClick={()=>{setEditDoc(null);setTitle('');setExpiry('');setImgs([]);setAdding(!adding);setErr('')}} className="inline-flex items-center gap-1 rounded-2xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>{en?'Add Document':'إضافة مستند'}</button>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {!hasPin?<div className="flex flex-1 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (6+ أرقام)" className="flex-1 rounded-xl border border-slate-300 bg-paper px-3 py-1.5 dark:border-night-line dark:bg-night"/><button onClick={saveNewPin} className="rounded-xl bg-navy px-3 py-1.5 font-bold text-white">حفظ القفل</button></div>
         :<><button onClick={lock} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>{en?'Lock':'قفل الآن'}</button>
         {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>{en?'Enable Biometrics':'تفعيل البصمة'}</button>}
         <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>{en?'Remove Lock':'إلغاء القفل'}</button></>}
-        <button type="button" onClick={async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">{en?'💾 Encrypted Backup':'💾 نسخة احتياطية مشفّرة'}</button>
-        <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'📥 Restore Backup':'📥 استيراد نسخة'}<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j?.docs))throw new Error();if(j.meta)localStorage.setItem(VAULT_META_KEY,JSON.stringify(j.meta));for(const rec of j.docs){if(rec?.id)await dbPut(rec)}setErr(en?'Backup restored — re-unlock Vault with its PIN ✓':'تم استيراد النسخة الاحتياطية بنجاح — أعد فتح الخزنة بالـ PIN الخاص بها ✓');setUnlocked(false);setKey(null)}catch{setErr('ملف النسخة الاحتياطية غير صالح.')}}}/></label>
+        <button type="button" onClick={async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
+        <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'📥 Restore Backup':'📥 استيراد نسخة'}<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j?.docs)||loading||(await dbGetAll()).length||j.docs.length>(isPro?policy.proDocuments:policy.freeDocuments)||f.size>policy.vaultMiB*1048576||j.docs.some(row=>new Blob([JSON.stringify(row)]).size>policy.documentMiB*1048576))throw new Error();if(j.meta)localStorage.setItem(VAULT_META_KEY,JSON.stringify(j.meta));for(const rec of j.docs){if(rec?.id)await dbPut(rec)}setErr(en?'Backup restored — re-unlock Vault with its PIN ✓':'تم استيراد النسخة الاحتياطية بنجاح — أعد فتح الخزنة بالـ PIN الخاص بها ✓');setUnlocked(false);setKey(null)}catch{setErr('الاستيراد يحتاج خزنة فارغة وملف صالح ضمن حدود باقتك.')}}}/></label>
       </div>
       {err&&<p className="text-xs text-red-600">{err}</p>}
     </div>
@@ -453,7 +497,7 @@ export default function Vault({remoteCfg={},lang='ar'}){
     </div>}
 
     {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
-      <h3 className="font-bold text-sm">{en?'New Document':'مستند جديد'}</h3>
+      <h3 className="font-bold text-sm">{editDoc?(en?'Edit document':'تعديل المستند'):(en?'New Document':'مستند جديد')}</h3>
       <select value={cat} onChange={e=>setCat(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night">
         {CATS.map(c=><option key={c} value={c}>{c}</option>)}
       </select>
@@ -462,29 +506,37 @@ export default function Vault({remoteCfg={},lang='ar'}){
       <div className="space-y-2">
         <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-brand bg-emerald/10 px-4 py-2.5 font-bold text-brand">
           <Plus size={15}/>{imgs.length?`إضافة صورة أخرى (تم اختيار ${imgs.length})`:'رفع صور المستند (صورة أو أكثر)'}
-          <input type="file" accept="image/*" multiple className="hidden" onChange={e=>addImageFiles(e.target.files)}/>
+          <input type="file" accept="image/*" multiple disabled={cropBusy} className="hidden" onChange={e=>{addImageFiles(e.target.files);e.target.value=''}}/>
+        </label>
+        <label className="ms-2 inline-flex cursor-pointer items-center rounded-xl border border-line px-3 py-2 font-bold text-brand dark:border-night-line dark:text-mint">{en?'Capture a page':'صوّر صفحة'}
+          <input type="file" accept="image/*" capture="environment" disabled={cropBusy} className="hidden" onChange={e=>{addImageFiles(e.target.files);e.target.value=''}}/>
         </label>
         {!!imgs.length&&<div className="flex flex-wrap gap-2">{imgs.map((src,idx)=><div key={idx} className="relative">
           <img src={src} alt="" className="h-20 w-20 rounded-xl object-cover border border-slate-200"/>
           <button onClick={()=>setImgs(imgs.filter((_,i)=>i!==idx))} className="absolute -top-1.5 -left-1.5 rounded-full bg-red-600 p-0.5 text-white"><X size={12}/></button>
         </div>)}</div>}
       </div>
+      {loading&&<p role="status" className="text-xs">{en?'You can save within Free limits while we confirm your plan.':'تقدر تحفظ ضمن حدود المجاني لحد ما الباقة تتأكد.'}</p>}
       <div className="flex gap-2">
-        <button disabled={saving} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white">{saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
+        <button disabled={saving||cropBusy} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white disabled:opacity-50">{saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
         <button onClick={()=>{setAdding(false);setImgs([])}} className="rounded-2xl bg-slate-100 px-4 py-2.5 font-bold dark:bg-slate-700">إلغاء</button>
       </div>
     </div>}
 
+    {!isPro&&docs.length>policy.freeDocuments&&<p className="rounded-xl bg-paper p-3 text-sm dark:bg-night">{en?'Choose the documents to keep active. You can still download or delete all stored files.':'اختار المستندات النشطة مجانًا. تقدر تحمل أو تحذف كل الملفات المحفوظة.'}</p>}
     {docs.map(d=>{
+      const locked=!isPro&&!activeFree.includes(d.id)
       const list=d.images||[d.front,d.back].filter(Boolean)
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${d.expiry}`:''}</p></div>
           <button onClick={()=>{if(confirm('حذف المستند من الجهاز؟'))dbDel(d.id).then(()=>setDocs(docs.filter(x=>x.id!==d.id)))}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
-        <div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line"/>)}</div>
+        {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}
+        {!locked&&<div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line"/>)}</div>}
         <div className="flex flex-wrap gap-2 text-xs">
-          <button onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>
+          <button type="button" disabled={locked||loading||saving} onClick={()=>{setEditDoc(d);setCat(d.cat);setTitle(d.title);setExpiry(d.expiry||'');setImgs(list);setAdding(true)}} className="rounded-xl border border-line px-3 py-1.5 font-bold">{en?'Edit':'تعديل'}</button>
+          <button disabled={locked} onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>
           <button onClick={()=>shareDoc(d)} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><Share2 size={13}/>{en?'Share Image':'مشاركة صورة'}</button>
           <button onClick={()=>exportPdfDoc(d,'share')} className="inline-flex items-center gap-1 rounded-xl bg-nile px-3 py-1.5 font-bold text-white"><Share2 size={13}/>{en?'Share PDF':'مشاركة PDF'}</button>
           <button onClick={()=>exportPdfDoc(d,'download')} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Printer size={13}/>{en?'Download PDF':'تحميل PDF'}</button>
@@ -500,23 +552,27 @@ export default function Vault({remoteCfg={},lang='ar'}){
         {(view.images||[view.front,view.back].filter(Boolean)).map((src,i)=><img key={i} src={src} alt="" className="w-full rounded-xl"/>)}
       </div>
     </div>}
-    {cropSrc&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div ref={cropPanelRef} role="dialog" aria-modal="true" aria-label={en?'Crop & Rotate Document':'قص وتدوير المستند'} tabIndex={-1} className="w-full max-w-md rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3">
-        <div className="flex items-center justify-between"><h3 className="font-bold text-sm">{en?'Crop & Rotate Document':'قص وتدوير المستند'}</h3><button type="button" onClick={()=>setCropSrc(null)}><X size={18}/></button></div>
-        <div className="relative mx-auto max-h-64 overflow-hidden rounded-2xl bg-slate-900 flex items-center justify-center">
-          <img src={cropSrc} alt="" className="max-h-64 object-contain" style={{transform:`rotate(${cropRect.rot}deg)`}}/>
-          <div className="pointer-events-none absolute border-2 border-brass bg-brass/10" style={{top:`${cropRect.t}%`,bottom:`${cropRect.b}%`,left:`${cropRect.l}%`,right:`${cropRect.r}%`}}/>
+    {cropSrc&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3">
+      <div ref={cropPanelRef} role="dialog" aria-modal="true" aria-label={en?'Scan document page':'ماسح صفحة المستند'} tabIndex={-1} className="max-h-[90dvh] w-full max-w-md space-y-3 overflow-auto rounded-3xl bg-white p-4 dark:bg-night-2">
+        <div className="flex items-center justify-between"><h3 className="font-bold">{en?'Scan document page':'ماسح صفحة المستند'}{cropQueue.current.length>0&&<span className="ms-2 text-xs">{en?'Remaining':'باقي'} {cropQueue.current.length}</span>}</h3><button type="button" aria-label={en?'Close':'إغلاق'} disabled={cropBusy} onClick={skipScan}><X size={18}/></button></div>
+        {cropPreview&&<div className="relative mx-auto w-fit max-w-full overflow-hidden rounded-xl" dir="ltr">
+          <img src={cropPreview} alt={en?'Page preview':'معاينة الصفحة'} className="block max-h-56 max-w-full"/>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full text-brand">
+            <polygon points={corners.map(pair=>pair.join(',')).join(' ')} fill="currentColor" fillOpacity=".2" stroke="white" strokeWidth="1"/>
+          </svg>
+        </div>}
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          {(en?['Top left','Top right','Bottom right','Bottom left']:['فوق شمال','فوق يمين','تحت يمين','تحت شمال']).map((label,index)=><fieldset key={label} className="min-w-0 rounded-lg border border-line px-2 dark:border-night-line">
+            <legend className="px-1 font-semibold">{label}</legend>
+            {(en?['Horizontal','Vertical']:['أفقي','رأسي']).map((axis,coordinate)=><label key={axis} className="block">{axis}<input className="block w-full" type="range" min="0" max="100" dir="ltr" value={corners[index][coordinate]} onChange={event=>{const value=Number(event.target.value);setCorners(points=>points.map((pair,i)=>i===index?pair.map((old,j)=>j===coordinate?value:old):pair))}}/></label>)}
+          </fieldset>)}
         </div>
-        <div className="grid grid-cols-2 gap-2 text-[11px]">
-          <label>أعلى ({cropRect.t}%)<input type="range" min="0" max="40" value={cropRect.t} onChange={e=>setCropRect(p=>({...p,t:Number(e.target.value)}))} className="w-full"/></label>
-          <label>أسفل ({cropRect.b}%)<input type="range" min="0" max="40" value={cropRect.b} onChange={e=>setCropRect(p=>({...p,b:Number(e.target.value)}))} className="w-full"/></label>
-          <label>يسار ({cropRect.l}%)<input type="range" min="0" max="40" value={cropRect.l} onChange={e=>setCropRect(p=>({...p,l:Number(e.target.value)}))} className="w-full"/></label>
-          <label>يمين ({cropRect.r}%)<input type="range" min="0" max="40" value={cropRect.r} onChange={e=>setCropRect(p=>({...p,r:Number(e.target.value)}))} className="w-full"/></label>
-        </div>
+        {scanError&&<p className="text-xs text-rose-700 dark:text-rose-300" role="alert">{scanError}</p>}
+        <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={cropEnhance} onChange={event=>setCropEnhance(event.target.checked)}/>{en?'Enhance contrast':'حسّن التباين'}</label>
         <div className="flex flex-wrap gap-2 text-xs">
-          <button type="button" onClick={()=>setCropRect(p=>({...p,rot:(p.rot+90)%360}))} className="rounded-xl bg-slate-100 px-3 py-2 font-bold dark:bg-night">{en?'Rotate 90°':'تدوير 90°'}</button>
-          <button type="button" onClick={()=>applyCrop(true)} className="rounded-xl bg-slate-100 px-3 py-2 font-bold dark:bg-night">{en?'No Crop':'بدون قص'}</button>
-          <button type="button" onClick={()=>applyCrop(false)} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">{en?'Apply Crop ✓':'اعتماد القص ✓'}</button>
+          <button type="button" disabled={cropBusy} onClick={()=>{setCropRotation(value=>(value+90)%360);setCorners(DEFAULT_DOCUMENT_CORNERS)}} className="rounded-xl bg-slate-100 px-3 py-2 font-bold dark:bg-night">{en?'Rotate 90°':'تدوير 90°'}</button>
+          <button type="button" disabled={cropBusy} onClick={()=>applyCrop(true)} className="rounded-xl bg-slate-100 px-3 py-2 font-bold dark:bg-night">{en?'Keep full image':'احتفظ بالصورة كاملة'}</button>
+          <button type="button" disabled={cropBusy} onClick={()=>applyCrop()} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">{en?'Correct and add page':'صحّح وأضف الصفحة'}</button>
         </div>
       </div>
     </div>}

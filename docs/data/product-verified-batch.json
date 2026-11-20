@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "name": "كوكاكولا 330 مل",
+      "nameEn": "Coca-Cola 330ml Can",
+      "source": "https://world.openfoodfacts.org/product/5449000000996/coca-cola-coca-cola-services-sa-nv",
+      "verifiedAt": "2026-11-20",
+      "gtin": "05449000000996",
+      "classification": "listed",
+      "brand": "Coca-Cola",
+      "parent": "The Coca-Cola Company",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مذكورة في دليل BDS ضمن الحملات الشعبية العضوية اللي بتدعمها الحركة.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [
+        {
+          "name": "سبيرو سباتس (Spiro Spathis)",
+          "source": "https://www.spirospathis.com/",
+          "reason": "مشروب غازي مصري منذ 1920."
+        },
+        {
+          "name": "في كولا / V7",
+          "source": "https://v7-benefits.com/",
+          "reason": "مشروب غازي مصري بدون كافيين."
+        }
+      ],
+      "category": "drinks",
+      "aliases": [
+        "كوكا كولا",
+        "كولا",
+        "Coke"
+      ]
+    },
+    {
+      "name": "سبرايت 330 مل",
+      "nameEn": "Sprite Lemon-Lime 330ml Can",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Sprite",
+      "parent": "The Coca-Cola Company",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مذكورة في دليل BDS ضمن الحملات الشعبية العضوية اللي بتدعمها الحركة.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [
+        {
+          "name": "سبيرو سباتس ليمون (Spiro Spathis)",
+          "source": "https://www.spirospathis.com/explore-spiro-spathis/",
+          "reason": "بديل مصري بنكهات فواكه وليمون."
+        },
+        {
+          "name": "V7 ليمون ونعناع",
+          "source": "https://v7-benefits.com/",
+          "reason": "مشروب غازي مصري بنكهة الليمون."
+        }
+      ],
+      "category": "drinks",
+      "aliases": [
+        "Sprite",
+        "سبرايت ليمون"
+      ]
+    },
+    {
+      "name": "كارفور (سلسلة متاجر)",
+      "nameEn": "Carrefour",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Carrefour",
+      "parent": "Carrefour Group",
+      "origin": "فرنسا",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS بسبب شراكاتها في المستوطنات.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "other",
+      "aliases": [
+        "Carrefour",
+        "كارفور"
+      ]
+    },
+    {
+      "name": "ماكدونالدز",
+      "nameEn": "McDonald's",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "McDonald's",
+      "parent": "McDonald's Corporation",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مذكورة في دليل BDS ضمن الحملات الشعبية العضوية اللي بتدعمها الحركة.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "McDonald's",
+        "ماكدونالدز",
+        "ماك"
+      ]
+    },
+    {
+      "name": "بيتزا هت",
+      "nameEn": "Pizza Hut",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Pizza Hut",
+      "parent": "Yum! Brands",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مذكورة في دليل BDS ضمن الحملات الشعبية العضوية اللي بتدعمها الحركة.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Pizza Hut",
+        "بيتزا هت"
+      ]
+    },
+    {
+      "name": "برجر كنج",
+      "nameEn": "Burger King",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Burger King",
+      "parent": "Restaurant Brands International",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مذكورة في دليل BDS ضمن الحملات الشعبية العضوية اللي بتدعمها الحركة.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Burger King",
+        "برجر كنج"
+      ]
+    },
+    {
+      "name": "دومينوز بيتزا",
+      "nameEn": "Domino's Pizza",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Domino's",
+      "parent": "Domino's Pizza Inc.",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مذكورة في دليل BDS ضمن الحملات الشعبية العضوية اللي بتدعمها الحركة.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Domino's",
+        "دومينوز"
+      ]
+    },
+    {
+      "name": "بابا جونز",
+      "nameEn": "Papa John's",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Papa John's",
+      "parent": "Papa John's International",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مذكورة في دليل BDS ضمن الحملات الشعبية العضوية اللي بتدعمها الحركة.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Papa John's",
+        "بابا جونز"
+      ]
+    },
+    {
+      "name": "بيبسي",
+      "nameEn": "Pepsi",
+      "source": "https://www.irishtimes.com/ireland/2025/09/14/from-pampers-to-pot-noodle-the-israel-linked-goods-you-might-find-in-your-house",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Pepsi",
+      "parent": "PepsiCo",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "حملات المقاطعة الشعبية",
+      "reason": "وردت في قوائم المقاطعة الشعبية بسبب ارتباطات PepsiCo بشركات إسرائيلية، منها شراء سودا ستريم، حسب تقرير صحفي.",
+      "campaignSource": "https://www.irishtimes.com/ireland/2025/09/14/from-pampers-to-pot-noodle-the-israel-linked-goods-you-might-find-in-your-house",
+      "alternatives": [
+        {
+          "name": "سبيرو سباتس (Spiro Spathis)",
+          "source": "https://theweek.com/edition/theweekuk-evening-review-2024-08-06-153037",
+          "reason": "بديل مصري بيفضّله المستهلكون بدل المشروبات الغازية العالمية."
+        },
+        {
+          "name": "في كولا / V7",
+          "source": "https://v7-benefits.com/",
+          "reason": "مشروب غازي مصري."
+        }
+      ],
+      "category": "drinks",
+      "aliases": [
+        "Pepsi",
+        "بيبسي كولا"
+      ]
+    },
+    {
+      "name": "أوريو",
+      "nameEn": "Oreo",
+      "source": "https://www.irishtimes.com/ireland/2025/09/14/from-pampers-to-pot-noodle-the-israel-linked-goods-you-might-find-in-your-house",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Oreo",
+      "parent": "Mondelez International",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "حملات المقاطعة الشعبية",
+      "reason": "وردت في قوائم المقاطعة الشعبية لأن مونديليز عندها استثمارات في شركات إسرائيلية ناشئة، حسب تقرير صحفي.",
+      "campaignSource": "https://www.irishtimes.com/ireland/2025/09/14/from-pampers-to-pot-noodle-the-israel-linked-goods-you-might-find-in-your-house",
+      "alternatives": [
+        {
+          "name": "بسكو مصر (Bisco Misr)",
+          "source": "https://hsagroup.com/about-hsa/media-center/news/egyptian-food-company-bisco-misr.aspx",
+          "reason": "بسكويت مصري."
+        },
+        {
+          "name": "كورونا (Corona)",
+          "source": "https://www.corona.eg/",
+          "reason": "علامة مصرية للشوكولاتة والبسكويت."
+        }
+      ],
+      "category": "food",
+      "aliases": [
+        "Oreo",
+        "اوريو"
+      ]
+    },
+    {
+      "name": "بامبرز",
+      "nameEn": "Pampers",
+      "source": "https://www.uplift.ie/?p=19910",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Pampers",
+      "parent": "Procter & Gamble",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "حملات المقاطعة الشعبية",
+      "reason": "وردت في قوائم المقاطعة الشعبية لأن بروكتر آند جامبل عندها مركز أبحاث في تل أبيب، حسب حملات المقاطعة.",
+      "campaignSource": "https://www.uplift.ie/?p=19910",
+      "alternatives": [],
+      "category": "personal",
+      "aliases": [
+        "Pampers",
+        "حفاضات بامبرز"
+      ]
+    },
+    {
+      "name": "جهينة",
+      "nameEn": "Juhayna",
+      "source": "https://www.juhayna.com/",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "Juhayna",
+      "parent": "Juhayna Food Industries",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "منتج مصري، وغير مذكور في دليل BDS ولا في حملات المقاطعة اللي راجعها فريق رفيق.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "food",
+      "aliases": [
+        "Juhayna",
+        "لبن جهينة",
+        "عصير جهينة"
+      ]
+    },
+    {
+      "name": "في 7",
+      "nameEn": "V7",
+      "source": "https://v7-benefits.com/",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "V7",
+      "parent": "V7 Benefits",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "منتج مصري، وغير مذكور في دليل BDS ولا في حملات المقاطعة اللي راجعها فريق رفيق.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "V7",
+        "في سفن"
+      ]
+    }
+  ]
+}

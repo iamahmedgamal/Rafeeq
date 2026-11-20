@@ -1,4 +1,4 @@
-// 2.8.0: push delivery on Android, no launch-time permission prompts, CI that stays green without a keystore.
+// Android push delivery, launch permissions and release publishing guards.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -47,10 +47,15 @@ test('UI regressions: quick-actions bubble has a real size, no duplicate places'
   }
 })
 
-test('CI: a missing keystore is a warning, not a red build; lint catches undefined JSX components', () => {
+test('CI: missing release credentials fail the signing job and publishing verifies before creating a release', () => {
   const wf = read('.github/workflows/android-apk.yml')
-  const publish = wf.slice(wf.indexOf('Publish rafeeq.apk'))
-  assert.ok(!/\n\s+exit 1\n/.test(publish.slice(0, publish.indexOf('cp "$APK_SRC"'))))
+  const signing = wf.slice(wf.indexOf('- name: Build Signed Release APK'), wf.indexOf('- name: Verify APK against'))
+  assert.match(signing, /Release signing requires[^\n]+\n\s+exit 1/)
+  assert.match(wf, /needs\.apk\.outputs\.signed_release == 'true'/)
+  const publisher = read('scripts/publish-android-release.sh')
+  assert.ok(publisher.indexOf('verify-apk-signer.sh') < publisher.indexOf('gh release create'))
+  assert.match(publisher, /"\$build" -le "\$previous_build"/)
+  assert.match(publisher, /if \[\[ "\$draft" != true \]\]; then[\s\S]*?exit 1[\s\S]*?--clobber/)
   assert.ok(wf.includes('contents: write'))
   const eslint = JSON.parse(read('.eslintrc.json'))
   assert.equal(eslint.rules['react/jsx-no-undef'], 'error')

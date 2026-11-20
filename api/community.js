@@ -1,9 +1,14 @@
+import { isStudioAssetId, profileAssets, visibleProfileAsset } from '../src/utils/profileAssets.js'
+import { liveSection } from '../src/utils/liveControl.js'
+import { validAvatarImage } from '../src/utils/cosmetics.js'
+import { handleRewards, qualifiedAwardWrites, qualifiedRules, rewardTargetExpiry, awardKey, cairoPeriod } from '../server/_rewards.js'
+import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
-import { computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
+import { AVATARS, AVATAR_FRAMES, computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
 
 const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com'])
 export const ALLOWED_ROOMS = new Set(['services', 'transit', 'family'])
@@ -19,26 +24,28 @@ export function referralCodeForUid(uid = '') {
   return 'RFQ' + crypto.createHash('sha256').update(String(uid)).digest('hex').slice(0, 6).toUpperCase()
 }
 
-export const POINTS = { post: 1, comment: 1, like: 5, dislike: 0, bestAnswer: 20, dailyActionCap: 10, dailyLikeCap: 25, minAccountAgeHours: 0 }
+export const POINTS = { post: 0, comment: 0, like: 1, dislike: 0, bestAnswer: 15, dailyActionCap: 10, dailyLikeCap: 25, minAccountAgeHours: 0 }
 
 export async function loadPointsRules(base, fsHeaders) {
   try {
     const r = await fetch(`${base}/settings/app`, { headers: fsHeaders })
-    if (!r.ok) return { ...POINTS }
+    if (!r.ok) return { ...POINTS,...qualifiedRules() }
     const cfg = fromFsDoc(await r.json())
     const cpr = cfg?.communityPointsRules && typeof cfg.communityPointsRules === 'object' ? cfg.communityPointsRules : {}
     return {
-      post: Math.max(0, Math.min(20, Number(cpr.post ?? POINTS.post))),
-      comment: Math.max(0, Math.min(20, Number(cpr.comment ?? POINTS.comment))),
+      ...qualifiedRules(cpr),
+      post: 0,
+      comment: 0,
+      referralInviter: Number.isInteger(cpr.referralInviter)?Math.min(100,Math.max(0,cpr.referralInviter)):15,
+      referralInvitee: Number.isInteger(cpr.referralInvitee)?Math.min(100,Math.max(0,cpr.referralInvitee)):5,
       like: Math.max(0, Math.min(50, Number(cpr.like ?? POINTS.like))),
       dislike: 0, // Dislike never deducts points per V1.5.0 policy
-      bestAnswer: Math.max(0, Math.min(100, Number(cpr.bestAnswer ?? POINTS.bestAnswer))),
       dailyActionCap: Math.max(1, Math.min(100, Number(cpr.dailyActionCap ?? POINTS.dailyActionCap))),
       dailyLikeCap: Math.max(5, Math.min(200, Number(cpr.dailyLikeCap ?? POINTS.dailyLikeCap))),
       minAccountAgeHours: Math.max(0, Math.min(720, Number(cpr.minAccountAgeHours ?? POINTS.minAccountAgeHours)))
     }
   } catch {
-    return { ...POINTS }
+    return { ...POINTS,...qualifiedRules() }
   }
 }
 
@@ -101,16 +108,16 @@ async function isStaffOrOwner(base, fsHeaders, user) {
   return r.ok
 }
 
-async function checkUserIsPro(base, fsHeaders, uid, nowMs = Date.now()) {
+async function readUserSubscription(base, fsHeaders, uid, nowMs = Date.now()) {
   try {
     const r = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
     if (r.ok) {
       const sub = fromFsDoc(await r.json())
-      if (sub.tier === 'pro' && sub.status === 'active' && (!sub.expiresAt || new Date(sub.expiresAt).getTime() > nowMs)) return true
+      return computeSubscriptionStatus(sub,nowMs)
     }
-    return false
+    return computeSubscriptionStatus(null,nowMs)
   } catch {
-    return false
+    return computeSubscriptionStatus(null,nowMs)
   }
 }
 
@@ -264,7 +271,19 @@ export default async function handler(req, res) {
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
-    const isPro = await checkUserIsPro(base, fsHeaders, user.uid, now)
+    const root=`projects/${sa.project_id}/databases/(default)/documents`
+    if (['create_post','edit_own_post','create_comment','vote','best_answer'].includes(action)) {
+      const published=await fetch(`${base}/settings/liveControl`,{headers:fsHeaders})
+      if(!published.ok&&published.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المجتمع.'})
+      if(published.ok&&liveSection(fromFsDoc(await published.json()),'community').state!=='active'){
+        return res.status(403).json({error:'المشاركة في المجتمع متوقفة حاليًا.'})
+      }
+    }
+    if(typeof action==='string'&&action.startsWith('points_'))return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now,secret:sa.private_key})
+    const ptsRules = await loadPointsRules(base, fsHeaders)
+    const subscription = await readUserSubscription(base, fsHeaders, user.uid, now)
+    const isPro=subscription.isPro
+    const proAppearanceUntil=isPro?(subscription.expiresAt||''):''
 
     const profRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
     const profRaw = profRes.ok ? await profRes.json() : null
@@ -321,11 +340,32 @@ export default async function handler(req, res) {
 
       if (displayName.length < 2) return res.status(400).json({ error: 'اكتب اسماً لا يقل عن حرفين' })
       if (rawUsername && rawUsername.length < 3) return res.status(400).json({ error: 'اليوزرنيم يجب أن يكون 3 أحرف إنجليزية/أرقام على الأقل بدون مسافات' })
-      if (avatarId.startsWith('av_vip_') && curProf.avatarId !== avatarId) {
-        return res.status(403).json({ error: 'هذا الأفاتار خاص وممنوح من الإدارة فقط' })
+      const requestedAvatar=AVATARS.find(item=>item.id===avatarId)
+      const requestedFrame=AVATAR_FRAMES.find(item=>item.id===frameId)
+      const backgroundId=typeof req.body?.backgroundId==='string'?req.body.backgroundId:(curProf.backgroundId||'')
+      const selections=[['avatar',avatarId,curProf.avatarId],['frame',frameId,curProf.frameId],['background',backgroundId,curProf.backgroundId||'']]
+      const studioChanges=selections.filter(([,id,previous])=>isStudioAssetId(id)&&id!==previous)
+      if(backgroundId&&!isStudioAssetId(backgroundId))return res.status(400).json({error:'الخلفية غير صالحة.'})
+      if(studioChanges.length){
+        const response=await fetch(`${base}/settings/profileAssets`,{headers:fsHeaders})
+        const assets=response.ok?profileAssets(fromFsDoc(await response.json()))?.assets:[]
+        if(studioChanges.some(([kind,id])=>!visibleProfileAsset(assets,id,kind,isPro))){
+          return res.status(403).json({error:'الأصل مش منشور أو محتاج اشتراك ساري.'})
+        }
       }
-      if (avatarId.startsWith('av_pro_') && !isPro) {
-        return res.status(403).json({ error: 'هذه الصورة الرمزية حصرية لمشتركي رفيق برو' })
+      const avatarRewardUntil=requestedAvatar?.proOnly?await rewardTargetExpiry(base,fsHeaders,user.uid,'avatar',avatarId,now):''
+      const frameRewardUntil=requestedFrame?.proOnly?await rewardTargetExpiry(base,fsHeaders,user.uid,'frame',frameId,now):''
+      if(avatarId!==curProf.avatarId&&!isStudioAssetId(avatarId)){
+        if(!requestedAvatar){
+          const config=validAvatarImage(avatarId)?await fetch(`${base}/settings/app`,{headers:fsHeaders}):null
+          const approved=config?.ok&&fromFsDoc(await config.json()).customAvatars?.some?.(item=>item.public===true&&item.url===avatarId)
+          if(!approved)return res.status(400).json({error:'الصورة الرمزية مش منشورة.'})
+        }else if((requestedAvatar.vipOnly||requestedAvatar.proOnly&&!isPro)&&!avatarRewardUntil){
+          return res.status(403).json({error:'الصورة الرمزية محتاجة صلاحية أو مكافأة سارية.'})
+        }
+      }
+      if(frameId!==curProf.frameId&&!isStudioAssetId(frameId)&&(!requestedFrame||((requestedFrame.vipOnly||requestedFrame.proOnly&&!isPro)&&!frameRewardUntil))){
+        return res.status(403).json({error:'الإطار محتاج صلاحية أو مكافأة سارية.'})
       }
 
       const modCfg = await getModerationConfig(base, fsHeaders)
@@ -358,10 +398,10 @@ export default async function handler(req, res) {
       }
 
       const badges = computeEarnedBadges({ ...curProf, isPro })
-      const safeFrame = (frameId.startsWith('vip_') && curProf.frameId !== frameId) ? (curProf.frameId || 'default') : (!isPro && (frameId === 'gold' || frameId === 'flame') ? 'default' : frameId)
+      const safeFrame = frameId
       const safeEmote = (emoteId.startsWith('vip_') && curProf.emoteId !== emoteId) ? (curProf.emoteId || 'none') : (!isPro && (emoteId === 'crown' || emoteId === 'flame') ? 'none' : emoteId)
       const myRefCode = curProf.referralCode || referralCodeForUid(user.uid)
-          const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
+          const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, backgroundId, avatarRewardUntil, frameRewardUntil, proAppearanceUntil, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
       const updated = { ...curProf, ...changes }
       const profName = `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`
       const profWrite = profRaw ? partialUpdateWrite(profName, changes) : { currentDocument: { exists: false }, update: { name: profName, fields: toFsDoc({ ...curProf, ...changes }) } }
@@ -455,7 +495,6 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
   }
 }
 
-    const ptsRules = await loadPointsRules(base, fsHeaders)
     if (action === 'create_post') {
       if (!(await isStaffOrOwner(base, fsHeaders, user)) && (!curProf.username || curProf.username.length < 3)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
       const { room, title, body, tag = 'question', asOfficialRafeeq = false } = req.body || {}
@@ -532,7 +571,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         updatedAt: nowIso
       }
 
-      const profFields = { isPro, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -575,10 +614,10 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         title: cleanTitle,
         body: cleanBody,
         tag: (ALLOWED_TAGS.has(tag) || /^[a-z0-9_-]{2,32}$/i.test(String(tag || '').trim())) ? String(tag).trim() : (post.tag || 'question'),
-        updatedAt: nowIso
+        updatedAt: nowIso, editedAt: nowIso
       }, fsHeaders)
       if (!er.ok) return res.status(409).json({ error: 'تعذر حفظ التعديل' })
-      return res.status(200).json({ ok: true, title: cleanTitle, body: cleanBody })
+      return res.status(200).json({ ok: true, title: cleanTitle, body: cleanBody, editedAt: nowIso })
     }
 
     if (action === 'create_comment') {
@@ -656,7 +695,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         createdAt: nowIso
       }
 
-      const profFields = { isPro, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -733,6 +772,24 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         }
       }
 
+      if(evalVote.nextVote===1&&evalVote.likeDelta>0&&target.status==='active'&&isTrustedReporter(curProf,now)&&isSafeId(target.uid)){
+        const ref=user.uid+'|'+target.uid
+        const awarded=await fetch(`${base}/qualifiedAwards/${awardKey('qualifiedLike',ref)}`,{headers:fsHeaders})
+        if(awarded.status===404){
+          const day=cairoPeriod(new Date(now))
+          const capId=awardKey('daily',target.uid+'|'+day)
+          const quotaResponse=await fetch(`${base}/qualifiedLikeDays/${capId}`,{headers:fsHeaders})
+          if(quotaResponse.ok||quotaResponse.status===404){
+            const quota=quotaResponse.ok?await quotaResponse.json():null
+            const previous=fromFsDoc(quota||{}).count||0
+            const amount=Math.min(ptsRules.qualifiedLike,ptsRules.recipientDailyLikes-previous)
+            if(amount>0){
+              writes.push(...qualifiedAwardWrites({root,kind:'qualifiedLike',reference:ref,uid:target.uid,actor:user.uid,points:amount,at:nowIso}))
+              writes.push(partialUpdateWrite(`${root}/qualifiedLikeDays/${capId}`,{count:previous+amount,day},{...(quota?{updateTime:quota.updateTime}:{exists:false})}))
+            }
+          }
+        }
+      }
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تحديث التقييم' })
       if (evalVote.nextVote === 1 && evalVote.likeDelta > 0 && target.uid && target.uid !== user.uid) {
@@ -758,6 +815,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!cRes.ok) return res.status(404).json({ error: 'التعليق غير موجود' })
       const cDoc = await cRes.json()
       const comment = fromFsDoc(cDoc)
+      if(post.uid===comment.uid||post.status!=='active'||comment.status!=='active')return res.status(400).json({error:'الإجابة دي مش مؤهلة للاختيار.'})
       if (post.acceptedCommentId === commentId) return res.status(200).json({ ok: true, acceptedCommentId: commentId })
 
       const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
@@ -797,6 +855,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         writes.push(partialUpdateWrite(docName(`communityProfiles/${uid}`), { points: nextPts, bestAnswersCount: nextBest, badges: nextBadges }, { updateTime: aRaw.updateTime }))
       }
 
+      if(!post.acceptedCommentId&&post.uid===user.uid&&isTrustedReporter(curProf,now)){
+        writes.push(...qualifiedAwardWrites({root,kind:'bestAnswer',reference:postId,uid:comment.uid,actor:user.uid,points:ptsRules.bestAnswer,at:nowIso}))
+      }
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تعيين أفضل إجابة' })
       return res.status(200).json({ ok: true, acceptedCommentId: commentId })
@@ -881,7 +942,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     if (action === 'admin_edit') {
       const { targetType, postId, commentId, title, body } = req.body || {}
       const targetPath = targetPathOf(targetType, postId, commentId)
-      const fields = { updatedAt: nowIso, editedByAdmin: staff.email }
+      const fields = { updatedAt: nowIso, editedAt: nowIso, editedByAdmin: staff.email }
       if (targetType === 'post' && title !== undefined) fields.title = String(title).trim().slice(0, 120)
       if (body !== undefined) fields.body = String(body).trim().slice(0, 1500)
       const r = await patchFields(base, targetPath, fields, fsHeaders)
@@ -1002,7 +1063,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
               updatedAt: nowIso
             }),
             // Only touch isPro on the profile (other profile fields are preserved).
-            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, updatedAt: nowIso })
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, proAppearanceUntil:expIso, updatedAt: nowIso })
           ]
         })
       })
@@ -1095,11 +1156,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const { targetUid, verified = true } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       const nowIso = new Date().toISOString()
-      await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}?updateMask.fieldPaths=isVerified&updateMask.fieldPaths=updatedAt`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { isVerified: toFsValue(!!verified), updatedAt: toFsValue(nowIso) } })
-      })
+      const updated = await patchFields(base, `communityProfiles/${encodeURIComponent(targetUid)}`, { isVerified: !!verified, updatedAt: nowIso }, fsHeaders)
+      if (!updated.ok) return res.status(updated.status === 404 ? 404 : 503).json({ error: 'تعذر تحديث توثيق الحساب' })
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, { authorVerified: !!verified })
       return res.status(200).json({ ok: true, targetUid, isVerified: !!verified })
     }

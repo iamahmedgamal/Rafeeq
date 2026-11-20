@@ -112,7 +112,7 @@ export const SCHOOL_PORTALS = [
   }
 ]
 
-export const SCHOOLS = [
+const SCHOOLS_RAW = [
   {
     name: 'المدرسة المصرية اليابانية بزهراء مدينة نصر (EJS Nasr City)',
     type: 'المدارس اليابانية',
@@ -321,7 +321,7 @@ export const SCHOOLS = [
     type: 'مدارس مصرية يابانية',
     area: 'الجيزة · الشيخ زايد',
     address: 'الحي الحادي عشر، الشيخ زايد، الجيزة',
-    phone: '+20238500000',
+    phone: '',
     lat: 30.0432,
     lng: 30.9854,
     url: 'https://ejs4students.moe.gov.eg/'
@@ -331,7 +331,7 @@ export const SCHOOLS = [
     type: 'مدارس المتفوقين STEM',
     area: 'القاهرة · المعادي',
     address: 'زهراء المعادي، القاهرة',
-    phone: '+20225190000',
+    phone: '',
     lat: 29.9688,
     lng: 31.3095,
     url: 'https://moe.gov.eg/'
@@ -341,7 +341,7 @@ export const SCHOOLS = [
     type: 'مدارس المتفوقين STEM',
     area: 'الجيزة · 6 أكتوبر',
     address: 'الحي السابع، القرية الكونية، 6 أكتوبر، الجيزة',
-    phone: '+20238350000',
+    phone: '',
     lat: 29.9355,
     lng: 30.9228,
     url: 'https://moe.gov.eg/'
@@ -351,7 +351,7 @@ export const SCHOOLS = [
     type: 'لغات / فرنسي',
     area: 'الإسكندرية · الشاطبي',
     address: 'شارع بورسعيد، الشاطبي، الإسكندرية',
-    phone: '+2035920000',
+    phone: '',
     lat: 31.2098,
     lng: 29.9147,
     url: 'https://saint-marc.org/'
@@ -361,7 +361,7 @@ export const SCHOOLS = [
     type: 'مدارس النيل الدولية',
     area: 'القليوبية · العبور',
     address: 'الحي السادس، مدينة العبور، القليوبية',
-    phone: '+20244790000',
+    phone: '',
     lat: 30.2321,
     lng: 31.4712,
     url: 'https://nes.moe.gov.eg/'
@@ -371,7 +371,7 @@ export const SCHOOLS = [
     type: 'مدارس التكنولوجيا التطبيقية',
     area: 'مطروح · الضبعة',
     address: 'مدينة الضبعة، محافظة مطروح',
-    phone: '+20464930000',
+    phone: '',
     lat: 31.0285,
     lng: 28.4422,
     url: 'https://moe.gov.eg/'
@@ -392,7 +392,7 @@ export const SCHOOLS = [
     type: 'إنترناشونال (أمريكي/بريطاني)',
     area: 'القاهرة · القاهرة الجديدة',
     address: 'التجمع الخامس، القاهرة الجديدة',
-    phone: '+20226180000',
+    phone: '',
     lat: 30.0154,
     lng: 31.4342,
     url: 'https://egyptschools.info/'
@@ -412,7 +412,7 @@ export const SCHOOLS = [
     type: 'لغات / خاص',
     area: 'الجيزة · فيصل والهرم',
     address: 'الجيزة، مصر',
-    phone: '+20233800000',
+    phone: '',
     lat: 30.0045,
     lng: 31.1682,
     url: 'https://egyptschools.info/'
@@ -422,7 +422,7 @@ export const SCHOOLS = [
     type: 'إنترناشونال (أمريكي/بريطاني)',
     area: 'الجيزة · الشيخ زايد',
     address: 'بيفرلي هيلز، الشيخ زايد، الجيزة',
-    phone: '+20238570000',
+    phone: '',
     lat: 30.0568,
     lng: 30.9465,
     url: 'https://egyptschools.info/'
@@ -432,7 +432,7 @@ export const SCHOOLS = [
     type: 'إنترناشونال (أمريكي/بريطاني)',
     area: 'القاهرة · مدينة نصر',
     address: 'مدينة نصر، القاهرة',
-    phone: '+20222740000',
+    phone: '',
     lat: 30.0561,
     lng: 31.3392,
     url: 'https://egyptschools.info/'
@@ -452,7 +452,7 @@ export const SCHOOLS = [
     type: 'رسمية لغات (تجريبي)',
     area: 'القاهرة · وسط القاهرة',
     address: 'القاهرة، مصر',
-    phone: '+20223900000',
+    phone: '',
     lat: 30.0444,
     lng: 31.2357,
     url: 'https://egyptschools.info/'
@@ -503,7 +503,7 @@ export const SCHOOLS = [
     type: 'رسمية لغات (تجريبي)',
     area: 'القاهرة · مصر الجديدة',
     address: 'مصر الجديدة، القاهرة',
-    phone: '+20224150000',
+    phone: '',
     lat: 30.0912,
     lng: 31.3245,
     url: 'https://egyptschools.info/'
@@ -513,7 +513,7 @@ export const SCHOOLS = [
     type: 'إنترناشونال (أمريكي/بريطاني)',
     area: 'الجيزة · 6 أكتوبر',
     address: 'التوسعات الشمالية، 6 أكتوبر، الجيزة',
-    phone: '+20238240000',
+    phone: '',
     lat: 30.0085,
     lng: 30.9588,
     url: 'https://egyptschools.info/'
@@ -523,7 +523,7 @@ export const SCHOOLS = [
     type: 'مدارس مصرية يابانية',
     area: 'الجيزة · 6 أكتوبر',
     address: 'الحي الثالث، مدينة 6 أكتوبر، الجيزة',
-    phone: '+20238360000',
+    phone: '',
     lat: 29.9675,
     lng: 30.9412,
     url: 'https://ejs4students.moe.gov.eg/'
@@ -533,7 +533,7 @@ export const SCHOOLS = [
     type: 'مدارس المتفوقين STEM',
     area: 'الإسكندرية · برج العرب',
     address: 'مدينة برج العرب الجديدة، الإسكندرية',
-    phone: '+2034590000',
+    phone: '',
     lat: 30.8712,
     lng: 29.5784,
     url: 'https://moe.gov.eg/'
@@ -543,7 +543,7 @@ export const SCHOOLS = [
     type: 'مدارس التكنولوجيا التطبيقية',
     area: 'القاهرة · مدينة نصر',
     address: 'الحي السادس، مدينة نصر، القاهرة',
-    phone: '+20223490000',
+    phone: '',
     lat: 30.0512,
     lng: 31.3215,
     url: 'https://moe.gov.eg/'
@@ -553,7 +553,7 @@ export const SCHOOLS = [
     type: 'لغات / خاص',
     area: 'القاهرة · المعادي',
     address: 'طريق المعادي الدائري، القاهرة',
-    phone: '+20227040000',
+    phone: '',
     lat: 29.9745,
     lng: 31.2945,
     url: 'https://egyptschools.info/'
@@ -563,7 +563,7 @@ export const SCHOOLS = [
     type: 'رسمية لغات (تجريبي)',
     area: 'الجيزة · الدقي',
     address: 'شارع التحرير، الدقي، الجيزة',
-    phone: '+20233370000',
+    phone: '',
     lat: 30.0365,
     lng: 31.2095,
     url: 'https://egyptschools.info/'
@@ -573,7 +573,7 @@ export const SCHOOLS = [
     type: 'لغات / خاص',
     area: 'الإسكندرية · فيكتوريا',
     address: 'فيكتوريا، الرمل، الإسكندرية',
-    phone: '+2035740000',
+    phone: '',
     lat: 31.2465,
     lng: 29.9788,
     url: 'https://egyptschools.info/'
@@ -827,3 +827,7 @@ export const EDUCATION_GUIDE = [
     url: 'https://moe.gov.eg/'
   }
 ]
+
+// Duplicate entries of the same school were removed (v2.8.2). Remaining records still need field verification.
+const DUPLICATE_SCHOOL_NAMES = new Set(['المدرسة المصرية اليابانية — الشيخ زايد', 'المدرسة المصرية اليابانية بالشيخ زايد', 'المدرسة المصرية اليابانية (الشيخ زايد)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالمعادي', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM المعادي للبنات)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالسادس من أكتوبر', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)', 'مدرسة WE للتكنولوجيا التطبيقية (مدينة نصر)', 'مدرسة وي (WE) للتكنولوجيا التطبيقية — مدينة نصر', 'المدرسة المصرية اليابانية — زهراء مدينة نصر', 'مدرسة النيل المصرية الدولية (الشروق)', 'مدرسة النيل المصرية الدولية — فرع الشيخ زايد', 'مدرسة أورمان سمارت للغات — المعادي', 'مدرسة ويست كليف الدولية — المريوطية الهرم', 'مدرسة منارة الفاروق الإسلامية للغات — القاهرة الجديدة'])
+export const SCHOOLS = SCHOOLS_RAW.filter(school => !DUPLICATE_SCHOOL_NAMES.has(school.name))

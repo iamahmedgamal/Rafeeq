@@ -1,0 +1,99 @@
+import { useEffect, useRef, useState } from 'react'
+import { collection,getDocsFromServer,limit,orderBy,query } from 'firebase/firestore'
+import { db } from '../firebase'
+import { CATALOG_TYPES,parseImport } from '../utils/catalogImport'
+import { csvCell } from '../utils/csvCell'
+import { adminApi } from './api'
+import { Button,Card,inputCls,PageHeader } from './ui'
+const states={new:'جديد',changed:'معدّل',same:'مطابق',duplicate:'مكرر',invalid:'غير صالح',older:'مصدر أقدم'}
+const download=(name,content,type)=>{
+  const url=URL.createObjectURL(new Blob([content],{type}))
+  const anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+
+export default function AdminCatalogImport({services,settings}){
+  const [kind,setKind]=useState('schools')
+  const [drafts,setDrafts]=useState([])
+  const [history,setHistory]=useState([])
+  const [message,setMessage]=useState('')
+  const [busy,setBusy]=useState(false)
+  const lock=useRef(false)
+  const types=Object.entries(CATALOG_TYPES).filter(([key])=>(key!=='services'||services)&&(key!=='guides'||settings))
+  const load=async()=>{
+    try{
+      const snapshot=await getDocsFromServer(query(collection(db,'catalogImports'),orderBy('at','desc'),limit(20)))
+      setHistory(snapshot.docs.map(row=>({...row.data(),id:row.id})))
+    }catch{setMessage('سجل الدفعات ما اتحمّلش.')}
+  }
+  useEffect(()=>{load()},[])
+  const preview=async file=>{
+    if(!file||lock.current)return
+    lock.current=true;setBusy(true);setDrafts([]);setMessage('')
+    try{
+      if(file.size>1024*1024)throw new Error('قسّم الملف لملفات أصغر من 1 ميجابايت.')
+      const rows=parseImport(await file.text(),file.name.toLowerCase().endsWith('.csv')?'csv':'json')
+      if(!rows.length||rows.length>250)throw new Error('الملف يقبل من 1 لحد 250 صف.')
+      const groups=[]
+      const seen=new Set()
+      for(let offset=0;offset<rows.length;offset+=25){
+        const result=await adminApi('/api/account',{action:'catalog_preview',kind,rows:rows.slice(offset,offset+25)})
+        if(!result.ok)throw new Error(result.error)
+        const records=result.rows.map(row=>{
+          const duplicate=row.id&&seen.has(row.id)
+          if(row.id)seen.add(row.id)
+          return {...row,index:offset+row.index,status:duplicate?'duplicate':row.status}
+        })
+        groups.push({id:result.batchId,records,selected:records.filter(row=>['new','changed'].includes(row.status)).map(row=>row.id)})
+        setDrafts([...groups])
+      }
+      setMessage('المعاينة جاهزة. راجع الفروق والمصدر قبل اعتماد أي صف.')
+      await load()
+    }catch(e){setMessage(e.message)}
+    finally{lock.current=false;setBusy(false)}
+  }
+  const decide=async(action,id,selected)=>{
+    if(lock.current||!window.confirm(action==='catalog_rollback'?'ترجّع بيانات الدفعة السابقة؟':'تأكيد قرار مراجعة الدفعة؟'))return
+    lock.current=true;setBusy(true)
+    try{
+      const response=await adminApi('/api/account',{action,kind,batchId:id,selected})
+      setMessage(response.ok?'تم حفظ قرار المراجعة.':response.error)
+      if(response.ok){setDrafts(items=>items.filter(item=>item.id!==id));await load()}
+    }finally{lock.current=false;setBusy(false)}
+  }
+  const historyRows=history.filter(row=>row.kind===kind)
+  const recover=row=>setDrafts(items=>items.some(item=>item.id===row.id)?items:[...items,{id:row.id,records:row.entries,selected:row.entries.map(entry=>entry.id)}])
+  return <div className="space-y-4">
+    <PageHeader title="استيراد ومراجعة الدليل" subtitle="JSON وCSV. البيانات بتوصل لمسودة مراجعة، وبعدها تقدر تعتمد أو ترفض الصفوف."/>
+    <Card title="ملف الاستيراد">
+      <div className="flex flex-wrap gap-2">
+        <select aria-label="نوع البيانات" className={inputCls} value={kind} disabled={busy} onChange={e=>{setKind(e.target.value);setDrafts([])}}>
+          {types.map(([key,value])=><option value={key} key={key}>{value.label}</option>)}
+        </select>
+        <Button onClick={()=>download('rafeeq-'+kind+'.csv',['id','source','verifiedAt',...CATALOG_TYPES[kind].fields].join(',')+'\n','text/csv')}>قالب CSV</Button>
+        <Button onClick={()=>download('rafeeq-'+kind+'.json',JSON.stringify({schemaVersion:1,rows:[]},null,2),'application/json')}>قالب JSON</Button>
+        <label className="grid w-full min-w-0 max-w-full gap-1 text-sm font-bold">معاينة ملف<input className="w-full min-w-0 max-w-full text-xs" type="file" accept=".json,.csv" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';preview(file)}}/></label>
+        {!!drafts.length&&<Button onClick={()=>download('rafeeq-import-errors.csv',[['row','id','status'],...drafts.flatMap(item=>item.records.filter(row=>['older','invalid','duplicate'].includes(row.status)).map(row=>[row.index+1,row.id||'',row.status]))].map(row=>row.map(csvCell).join(',')).join('\n'),'text/csv')}>تقرير الأخطاء</Button>}
+      </div>
+      {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
+    </Card>
+    {drafts.map((draft,index)=><Card key={draft.id||'empty'+index} title={'دفعة مراجعة '+(index+1)}>
+      <div className="space-y-2">
+        {draft.records.map(row=><details key={row.index} className="rounded-xl border border-line p-2 dark:border-night-line">
+          <summary className="cursor-pointer text-sm">{row.index+1}. {row.value?.name||row.value?.no||row.value?.q||row.id||'صف'} · {states[row.status]}</summary>
+          {['new','changed'].includes(row.status)&&<label className="mt-2 flex gap-2 text-xs"><input type="checkbox" checked={draft.selected.includes(row.id)} onChange={e=>setDrafts(items=>items.map((item,i)=>i===index?{...item,selected:e.target.checked?[...item.selected,row.id]:item.selected.filter(id=>id!==row.id)}:item))}/> اعتماد الصف ده</label>}
+          {row.value&&<pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-paper p-2 text-xs dark:bg-night" dir="auto">{JSON.stringify({قبل:row.previous,بعد:row.value},null,2)}</pre>}
+        </details>)}
+      </div>
+      {draft.id&&<div className="mt-3 flex gap-2"><Button variant="primary" disabled={busy||!draft.selected.length} onClick={()=>decide('catalog_publish',draft.id,draft.selected)}>نشر الصفوف المختارة</Button><Button disabled={busy} onClick={()=>decide('catalog_reject',draft.id)}>رفض الدفعة</Button></div>}
+    </Card>)}
+    <Card title="سجل الدفعات" actions={<Button disabled={busy} onClick={load}>تحديث</Button>}>
+      {!historyRows.length&&<p className="text-sm">مفيش دفعات معروضة للنوع ده.</p>}
+      {historyRows.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 p-2 text-sm">
+        <bdi>{row.at}</bdi><span>{({review:'مستنية المراجعة',published:'منشورة',rejected:'مرفوضة',rolled_back:'اتعمل تراجع'})[row.stage]}</span>
+        {row.stage==='review'&&<Button disabled={busy} onClick={()=>recover(row)}>فتح المسودة</Button>}
+        {row.stage==='published'&&<Button variant="danger" disabled={busy} onClick={()=>decide('catalog_rollback',row.id)}>تراجع</Button>}
+      </div>)}
+    </Card>
+  </div>
+}

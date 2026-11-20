@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "name": "كوكاكولا 330 مل",
+      "nameEn": "Coca-Cola 330ml Can",
+      "source": "https://world.openfoodfacts.org/product/5449000000996/coca-cola-coca-cola-services-sa-nv",
+      "verifiedAt": "2026-11-20",
+      "gtin": "05449000000996",
+      "classification": "listed",
+      "brand": "Coca-Cola",
+      "parent": "The Coca-Cola Company",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [
+        {
+          "name": "سبيرو سباتس (Spiro Spathis)",
+          "source": "https://www.spirospathis.com/",
+          "reason": "مشروب غازي مصري منذ 1920."
+        },
+        {
+          "name": "في كولا / V7",
+          "source": "https://v7-benefits.com/",
+          "reason": "مشروب غازي مصري بدون كافيين."
+        }
+      ],
+      "category": "drinks",
+      "aliases": [
+        "كوكا كولا",
+        "كولا",
+        "Coke"
+      ]
+    },
+    {
+      "name": "سبرايت 330 مل",
+      "nameEn": "Sprite Lemon-Lime 330ml Can",
+      "source": "https://world.openfoodfacts.org/product/5449000014535/sprite-330-ml",
+      "verifiedAt": "2026-11-20",
+      "gtin": "05449000014535",
+      "classification": "listed",
+      "brand": "Sprite",
+      "parent": "The Coca-Cola Company",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "علامة تابعة لشركة كوكاكولا المدرجة ضمن أهداف المقاطعة المدعومة من حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [
+        {
+          "name": "سبيرو سباتس ليمون (Spiro Spathis)",
+          "source": "https://www.spirospathis.com/explore-spiro-spathis/",
+          "reason": "بديل مصري بنكهات فواكه وليمون."
+        },
+        {
+          "name": "V7 ليمون ونعناع",
+          "source": "https://v7-benefits.com/",
+          "reason": "مشروب غازي مصري بنكهة الليمون."
+        }
+      ],
+      "category": "drinks",
+      "aliases": [
+        "Sprite",
+        "سبرايت ليمون"
+      ]
+    },
+    {
+      "name": "بيبسي كولا 1.25 لتر",
+      "nameEn": "Pepsi Cola 1.25L",
+      "source": "https://www.inlanddistributors.com.au/shop/BEVERAGE?%24Mode=List&%24Sort=Code",
+      "verifiedAt": "2026-11-20",
+      "gtin": "09313820004044",
+      "classification": "unknown",
+      "brand": "Pepsi",
+      "parent": "PepsiCo",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "",
+      "reason": "",
+      "campaignSource": "",
+      "alternatives": [
+        {
+          "name": "في كولا (V Cola)",
+          "source": "https://v7-benefits.com/",
+          "reason": "بديل مصري لمشروبات الكولا."
+        },
+        {
+          "name": "سبيرو سباتس (Spiro Spathis)",
+          "source": "https://www.spirospathis.com/",
+          "reason": "مشروب غازي مصري."
+        }
+      ],
+      "category": "drinks",
+      "aliases": [
+        "Pepsi",
+        "بيبسي"
+      ]
+    },
+    {
+      "name": "نسكافيه كابتشينو",
+      "nameEn": "Nescafe Cappuccino",
+      "source": "https://barcode-list.com/barcode/EN/Search.htm?barcode=Nescafe",
+      "verifiedAt": "2026-11-20",
+      "gtin": "07613036303019",
+      "classification": "listed",
+      "brand": "Nescafe",
+      "parent": "Nestle",
+      "origin": "سويسرا",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "Ethical Consumer / Baby Milk Action",
+      "reason": "شركة نستله مدرجة في حملات مقاطعة مستمرة موثقة لدى Ethical Consumer.",
+      "campaignSource": "https://www.ethicalconsumer.org/company-profile/nestle-sa",
+      "alternatives": [
+        {
+          "name": "شاي وعصائر لمار المصرية",
+          "source": "https://www.lamaregypt.com/",
+          "reason": "مشروبات من إنتاج شركة لمار المصرية."
+        }
+      ],
+      "category": "drinks",
+      "aliases": [
+        "Nescafe",
+        "نسكافيه"
+      ]
+    },
+    {
+      "name": "نسكافيه جولد 100 جم",
+      "nameEn": "Nescafe Gold Rich and Smooth 100g",
+      "source": "https://barcode-list.com/barcode/EN/Search.htm?barcode=NESCAFE",
+      "verifiedAt": "2026-11-20",
+      "gtin": "07613036299503",
+      "classification": "listed",
+      "brand": "Nescafe",
+      "parent": "Nestle",
+      "origin": "سويسرا",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "Ethical Consumer / Baby Milk Action",
+      "reason": "شركة نستله مدرجة في حملات مقاطعة مستمرة موثقة لدى Ethical Consumer.",
+      "campaignSource": "https://www.ethicalconsumer.org/company-profile/nestle-sa",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "Nescafe Gold",
+        "قهوة سريعة الذوبان"
+      ]
+    },
+    {
+      "name": "بسكويت أوريو الأصلي 154 جم",
+      "nameEn": "Oreo Original 154g",
+      "source": "https://world.openfoodfacts.org/product/7622300336738/oreo-original-rol",
+      "verifiedAt": "2026-11-20",
+      "gtin": "07622300336738",
+      "classification": "unknown",
+      "brand": "Oreo",
+      "parent": "Mondelez International",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "",
+      "reason": "",
+      "campaignSource": "",
+      "alternatives": [
+        {
+          "name": "بسكويت بسكو مصر (Bisco Misr)",
+          "source": "https://hsagroup.com/about-hsa/media-center/news/egyptian-food-company-bisco-misr.aspx",
+          "reason": "مصانع بسكويت مصرية منذ 1957."
+        },
+        {
+          "name": "بسكويت وشوكولاتة كورونا (Corona)",
+          "source": "https://www.corona.eg/",
+          "reason": "علامة مصرية عريقة للشوكولاتة والبسكويت."
+        }
+      ],
+      "category": "food",
+      "aliases": [
+        "Oreo",
+        "اوريو"
+      ]
+    },
+    {
+      "name": "كاتشب هاينز 700 جم",
+      "nameEn": "Heinz Tomato Ketchup 700g",
+      "source": "https://barcode-list.com/barcode/EN/Search.htm?barcode=HEINZ",
+      "verifiedAt": "2026-11-20",
+      "gtin": "08715700407760",
+      "classification": "unknown",
+      "brand": "Heinz",
+      "parent": "Kraft Heinz",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "",
+      "reason": "",
+      "campaignSource": "",
+      "alternatives": [],
+      "category": "food",
+      "aliases": [
+        "Heinz",
+        "هاينز"
+      ]
+    },
+    {
+      "name": "شاي ليبتون خوخ ومانجو",
+      "nameEn": "Lipton Black Tea Peach Mango",
+      "source": "https://barcode-list.com/barcode/EN/Search.htm?barcode=LIPTON",
+      "verifiedAt": "2026-11-20",
+      "gtin": "08718114787138",
+      "classification": "unknown",
+      "brand": "Lipton",
+      "parent": "Lipton Teas and Infusions",
+      "origin": "هولندا",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "",
+      "reason": "",
+      "campaignSource": "",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "Lipton",
+        "ليبتون"
+      ]
+    },
+    {
+      "name": "حفاضات بامبرز أكتيف بيبي مقاس 4",
+      "nameEn": "Pampers Active Baby Size 4 (58 pcs)",
+      "source": "https://mallbg.com/en/diapers-pampers-active-baby-size-4-9-14-kg-58-pieces-8001090950819-248518.html",
+      "verifiedAt": "2026-11-20",
+      "gtin": "08001090950819",
+      "classification": "unknown",
+      "brand": "Pampers",
+      "parent": "Procter & Gamble (P&G)",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "",
+      "reason": "",
+      "campaignSource": "",
+      "alternatives": [],
+      "category": "personal",
+      "aliases": [
+        "Pampers",
+        "بامبرز"
+      ]
+    },
+    {
+      "name": "لبن جهينة كامل الدسم 1 لتر",
+      "nameEn": "Juhayna Full Cream Milk 1L",
+      "source": "https://world.openfoodfacts.org/product/6223000350065/juhayna-full-cream-milk",
+      "verifiedAt": "2026-11-20",
+      "gtin": "06223000350065",
+      "classification": "reviewed",
+      "brand": "Juhayna",
+      "parent": "Juhayna Food Industries",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "منتج مصري غير مدرج في دليل المقاطعة الأولي لحركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "food",
+      "aliases": [
+        "جهينة",
+        "لبن جهينة"
+      ]
+    },
+    {
+      "name": "في 7 برتقال فوار 300 مل",
+      "nameEn": "V7 Vitamin Sparkling Drink Orange 300ml",
+      "source": "https://gourmetegypt.com/v7-vitamin-sparkling-drink-orange-soda",
+      "verifiedAt": "2026-11-20",
+      "gtin": "06224011241625",
+      "classification": "reviewed",
+      "brand": "V7",
+      "parent": "V7 Benefits",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "مشروب مصري غير مدرج في دليل المقاطعة الأولي لحركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "V7",
+        "في 7",
+        "في سفن"
+      ]
+    },
+    {
+      "name": "كارفور (سلسلة متاجر)",
+      "nameEn": "Carrefour",
+      "source": "https://bdsmovement.net/boycott-carrefour",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Carrefour",
+      "parent": "Carrefour Group",
+      "origin": "فرنسا",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS بسبب شراكاتها في المستوطنات.",
+      "campaignSource": "https://bdsmovement.net/boycott-carrefour",
+      "alternatives": [],
+      "category": "other",
+      "aliases": [
+        "Carrefour",
+        "كارفور"
+      ]
+    },
+    {
+      "name": "ماكدونالدز",
+      "nameEn": "McDonald's",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "McDonald's",
+      "parent": "McDonald's Corporation",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "McDonald's",
+        "ماكدونالدز",
+        "ماك"
+      ]
+    },
+    {
+      "name": "بيتزا هت",
+      "nameEn": "Pizza Hut",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Pizza Hut",
+      "parent": "Yum! Brands",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Pizza Hut",
+        "بيتزا هت"
+      ]
+    },
+    {
+      "name": "برجر كنج",
+      "nameEn": "Burger King",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Burger King",
+      "parent": "Restaurant Brands International",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Burger King",
+        "برجر كنج"
+      ]
+    },
+    {
+      "name": "دومينوز بيتزا",
+      "nameEn": "Domino's Pizza",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Domino's",
+      "parent": "Domino's Pizza Inc.",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Domino's",
+        "دومينوز"
+      ]
+    },
+    {
+      "name": "بابا جونز",
+      "nameEn": "Papa John's",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Papa John's",
+      "parent": "Papa John's International",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "restaurants",
+      "aliases": [
+        "Papa John's",
+        "بابا جونز"
+      ]
+    }
+  ]
+}

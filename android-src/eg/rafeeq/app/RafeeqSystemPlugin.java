@@ -18,19 +18,29 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.app.NotificationManagerCompat;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import android.Manifest;
+import com.getcapacitor.PermissionState;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 
 /**
  * Device facts the web layer cannot see (exact alarms, battery restrictions, blocked channels)
  * and direct links to the right Android settings screens. Used by the notification health card.
  */
-@CapacitorPlugin(name = "RafeeqSystem")
+@CapacitorPlugin(
+  name = "RafeeqSystem",
+  permissions = {
+    @Permission(strings = { Manifest.permission.CAMERA }, alias = "camera")
+  }
+)
 public class RafeeqSystemPlugin extends Plugin {
 
   @PluginMethod
@@ -110,7 +120,9 @@ public class RafeeqSystemPlugin extends Plugin {
       }
     }
     NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, channelId)
-      .setSmallIcon(android.R.drawable.ic_popup_reminder)
+      .setSmallIcon(R.drawable.ic_stat_rafeeq)
+      .setColor(ContextCompat.getColor(ctx, R.color.rafeeq_notification))
+      .setLargeIcon(android.graphics.BitmapFactory.decodeResource(ctx.getResources(), R.mipmap.ic_launcher))
       .setContentTitle(call.getString("title", "رفيق"))
       .setContentText(call.getString("body", "الإشعار الفوري وصل"))
       .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -197,6 +209,25 @@ public class RafeeqSystemPlugin extends Plugin {
     } catch (Exception e) {
       call.reject(e.getMessage());
     }
+  }
+
+
+  @PluginMethod
+  public void ensureCameraPermission(PluginCall call) {
+    if (getPermissionState("camera") == PermissionState.GRANTED) {
+      JSObject r = new JSObject();
+      r.put("granted", true);
+      call.resolve(r);
+      return;
+    }
+    requestPermissionForAlias("camera", call, "cameraPermissionCallback");
+  }
+
+  @PermissionCallback
+  private void cameraPermissionCallback(PluginCall call) {
+    JSObject r = new JSObject();
+    r.put("granted", getPermissionState("camera") == PermissionState.GRANTED);
+    call.resolve(r);
   }
 
   private void start(PluginCall call, Intent i) {

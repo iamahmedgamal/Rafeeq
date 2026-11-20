@@ -18,8 +18,8 @@ test('V1.6.1 release metadata is aligned across package, lockfile, updater and p
   assert.equal(lock.packages[''].version, REL.version)
   assert.equal(ver.version, REL.version)
   assert.equal(ver.build, REL.build)
-  assert.ok(updater.includes(`APP_VERSION = '${REL.version}'`))
-  assert.ok(updater.includes(`APP_BUILD = ${REL.build}`))
+  assert.ok(updater.includes(`|| '${REL.version}'`))
+  assert.ok(updater.includes(`|| ${REL.build}`))
 })
 
 test('brand themes use valid RGB triplets for Tailwind alpha color utilities', () => {
@@ -34,7 +34,7 @@ test('brand themes use valid RGB triplets for Tailwind alpha color utilities', (
 })
 
 test('public landing page and Admin console are wired to the refined responsive design hooks', () => {
-  const app = read('src/App.jsx')
+  const app = read('src/RafeeqRoot.jsx')
   const admin = read('src/Admin.jsx')
   const css = read('src/index.css')
   const site = read('src/site/SiteLanding.jsx')

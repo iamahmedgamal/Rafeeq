@@ -1,10 +1,12 @@
+import CatalogEvidence from './ui/CatalogEvidence'
+import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useEffect, useMemo, useState } from 'react'
-import { doc, getDoc } from 'firebase/firestore'
-import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search } from 'lucide-react'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
+import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
-import { getGovernorate } from '../utils/placeStatus'
+import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion } from '../utils/catalogBrowse'
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
 
@@ -77,7 +79,7 @@ const SCHOOL_FLOWS = [
   }
 ]
 
-export default function Schools({ onOpenService }) {
+export default function Schools({ onOpenService, lang='ar' }) {
   const [sub, setSub] = useState('wizard')
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
@@ -86,6 +88,35 @@ export default function Schools({ onOpenService }) {
   const [q, setQ] = useState('')
   const [nearestSchool, setNearestSchool] = useState(null)
   const [locBusy, setLocBusy] = useState(false)
+  const [locationError, setLocationError] = useState('')
+  const [cardBusy, setCardBusy] = useState(false)
+  const [cardError, setCardError] = useState('')
+
+  const previewSchool = async (school, index) => {
+    if (cardBusy) return
+    setCardBusy(true)
+    setCardError('')
+    try {
+      const docs = [
+        school.address && `العنوان: ${school.address}`,
+        school.fees && `مصروفات استرشادية: ${school.fees} · راجع المدرسة`,
+        school.phone && `التليفون: ${school.phone}`,
+      ].filter(Boolean)
+      const blob = await generateServiceSummaryCardPng({
+        name: school.name,
+        badge: 'دليل المدارس · رفيق',
+        subtitle: [school.type, school.area].filter(Boolean).join(' · '),
+        detailsTitle: 'بيانات المدرسة المتاحة',
+        docs,
+      })
+      if (!blob) throw new Error('School card image could not be generated')
+      await shareOrDownloadPngBlob(blob, `rafeeq-school-${school.id || index}.png`, school.name, { preview: true })
+    } catch {
+      setCardError(lang === 'en' ? 'Could not generate the school card. Try again.' : 'بطاقة المدرسة ما اتجهزتش. جرّب تاني.')
+    } finally {
+      setCardBusy(false)
+    }
+  }
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [checkedDocs, setCheckedDocs] = useState({})
   const [syncedSchools, setSyncedSchools] = useState(() => {
@@ -96,6 +127,18 @@ export default function Schools({ onOpenService }) {
       return { items: [], syncedAt: '' }
     }
   })
+
+  const [managedSchools, setManagedSchools] = useState([])
+  useEffect(() => {
+    if (sub !== 'dir') return
+    let active = true
+    getDocs(query(collection(db, 'schoolsCatalog'), orderBy('name'), limit(400)))
+      .then(snapshot => {
+        if (active) setManagedSchools(snapshot.docs.map(item => ({ ...item.data(), id: item.id })))
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [sub])
 
   useEffect(() => {
     getDoc(doc(db, 'schoolsCatalog', 'egyptschools_info'))
@@ -112,14 +155,7 @@ export default function Schools({ onOpenService }) {
       .catch(() => {})
   }, [])
 
-  const allSchools = useMemo(() => {
-    const map = new Map()
-    for (const s of SCHOOLS) map.set(s.name, s)
-    for (const s of (syncedSchools.items || [])) {
-      if (s?.name && !map.has(s.name)) map.set(s.name, s)
-    }
-    return [...map.values()]
-  }, [syncedSchools])
+  const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, syncedSchools?.items, managedSchools), [syncedSchools, managedSchools])
 
   const types = useMemo(() => {
     const set = new Set(['مدارس النيل', 'المدارس اليابانية', 'مدارس المتفوقين STEM', 'مدارس التكنولوجيا التطبيقية'])
@@ -127,24 +163,24 @@ export default function Schools({ onOpenService }) {
     return ['الكل', ...set]
   }, [allSchools])
 
-  const regions = ['الكل', 'القاهرة', 'الجيزة و6 أكتوبر', 'الإسكندرية', 'الدلتا والقناة', 'الصعيد']
+  const regions = ['الكل', 'القاهرة', 'الجيزة و6 أكتوبر', 'الإسكندرية', 'الدلتا والقناة', 'الصعيد', 'أخرى']
 
   const areas = useMemo(() => {
     const set = new Set()
-    allSchools.forEach(s => { if (s.area) set.add(s.area) })
-    return ['الكل', ...[...set].slice(0, 40)]
-  }, [allSchools])
+    allSchools.forEach(s => { if (s.area && (region === 'الكل' || schoolRegion(s) === region)) set.add(s.area) })
+    return ['الكل', ...[...set].sort((a, b) => a.localeCompare(b, 'ar'))]
+  }, [allSchools, region])
 
   const curFlow = SCHOOL_FLOWS.find(f => f.id === flowId) || SCHOOL_FLOWS[0]
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
   const list = useMemo(() => {
-    const nq = q.trim().toLowerCase()
+    const nq = catalogSearchKey(q)
     return allSchools.filter(s =>
       (filter === 'الكل' || s.type === filter) &&
-      (region === 'الكل' || getGovernorate(`${s.area || ''} ${s.name || ''} ${s.address || ''}`) === region) &&
+      (region === 'الكل' || schoolRegion(s) === region) &&
       (areaFilter === 'الكل' || s.area === areaFilter) &&
-      (!nq || `${s.name || ''} ${s.area || ''} ${s.address || ''} ${s.type || ''}`.toLowerCase().includes(nq))
+      (!nq || catalogSearchKey([s.name, s.gov, s.area, s.address, s.type].filter(Boolean).join(' ')).includes(nq))
     )
   }, [allSchools, filter, region, areaFilter, q])
 
@@ -152,13 +188,8 @@ export default function Schools({ onOpenService }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-2">
-        {[['wizard', 'عايز تعمل إيه؟'], ['portals', 'بوابات التقديم'], ['dir', `دليل المدارس (${allSchools.length})`]].map(([k, l]) => (
-          <button key={k} onClick={() => setSub(k)} className={'rounded-2xl py-2.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-white shadow-sm dark:bg-night-2')}>
-            {l}
-          </button>
-        ))}
-      </div>
+      <SectionSwitch label="أقسام المدارس" value={sub} onChange={setSub}
+        options={ [['wizard','خطوات التقديم'],['portals','بوابات التقديم'],['dir',`دليل المدارس (${allSchools.length})`]] } />
 
       {sub === 'wizard' && (
         <div className="space-y-3">
@@ -235,55 +266,70 @@ export default function Schools({ onOpenService }) {
               </div>
               <button type="button" disabled={locBusy} onClick={async () => {
                 setLocBusy(true)
-                const c = await getCurrentCoords()
-                setLocBusy(false)
-                if (!c.ok) return
-                let best = null, min = Infinity
-                allSchools.forEach(sc => {
-                  const d = haversineKm(c.lat, c.lng, sc.lat, sc.lng)
-                  if (d !== null && d < min) { min = d; best = sc }
-                })
-                if (best) setNearestSchool({ school: best, km: Number(min.toFixed(1)) })
+                setLocationError('')
+                setNearestSchool(null)
+                try {
+                  const c = await getCurrentCoords()
+                  if (!c.ok || !hasCatalogCoordinates(c)) {
+                    setLocationError(c.error || 'مش قادرين نحدد موقعك دلوقتي.')
+                    return
+                  }
+                  let best = null, min = Infinity
+                  allSchools.filter(hasCatalogCoordinates).forEach(sc => {
+                    const d = haversineKm(c.lat, c.lng, sc.lat, sc.lng)
+                    if (d !== null && d < min) { min = d; best = sc }
+                  })
+                  if (best) setNearestSchool({ school: best, km: Number(min.toFixed(1)) })
+                  else setLocationError('الدليل مفيهوش مدارس بإحداثيات متاحة.')
+                } catch {
+                  setLocationError('مش قادرين نحدد موقعك دلوقتي.')
+                } finally {
+                  setLocBusy(false)
+                }
               }} className="rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">
                 {locBusy ? 'جاري التحديد...' : 'أقرب مدرسة لي الآن'}
               </button>
             </div>
+            {locationError && <p role="status" className="text-xs text-amber-800 dark:text-amber-300">{locationError}</p>}
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700">
               <Search size={15} className="text-slate-400" />
-              <input type="text" value={q} onChange={e => { setQ(e.target.value); setVisibleCount(PAGE_SIZE) }} placeholder="ابحث باسم المدرسة أو المنطقة أو العنوان..." className="w-full bg-transparent text-sm outline-none" />
+              <input type="search" aria-label="ابحث في دليل المدارس" value={q} onChange={e => { setQ(e.target.value); setVisibleCount(PAGE_SIZE) }} placeholder="ابحث باسم المدرسة أو المنطقة أو العنوان..." className="w-full bg-transparent text-sm outline-none" />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {regions.map(r => (<button key={r} onClick={() => { setRegion(r); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{r}</button>))}
+              {regions.map(r => (<button key={r} type="button" aria-pressed={region === r} onClick={() => { setRegion(r); setAreaFilter('الكل'); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{r}</button>))}
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <select value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
+              <select aria-label="المنطقة" value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
                 <option value="الكل">كل المناطق ({areas.length - 1})</option>
                 {areas.filter(a => a !== 'الكل').map(a => <option key={a} value={a}>{a}</option>)}
               </select>
-              <select value={filter} onChange={e => { setFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
+              <select aria-label="نوع المدرسة" value={filter} onChange={e => { setFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
                 {types.map(t => <option key={t} value={t}>{t === 'الكل' ? 'كل أنواع المدارس' : t}</option>)}
               </select>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">عرض {shown.length} من أصل {list.length} مدرسة</p>
           </div>
 
+          {!shown.length && <p role="status" className="text-center text-xs text-slate-500">مفيش مدارس مطابقة للبحث ده.</p>}
+          {cardError&&<p role="alert" className="text-sm text-red-700 dark:text-red-300">{cardError}</p>}
           {shown.map((s, i) => (
-            <div key={s.id || i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-              <div className="mb-1 flex items-start justify-between gap-2">
+            <div key={s.id || i} className="rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+              <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h4 className="font-bold">{s.name}</h4>
+                  <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{s.name}</h4>
                   {s.type && <span className="mt-0.5 inline-block text-[11px] font-semibold text-brand">{s.type}</span>}
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
               </div>
+              <CatalogEvidence record={s} lang={lang}/>
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات التقديرية: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
-              <div className="flex flex-wrap gap-2">
-                {s.lat != null && s.lng != null && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
+              <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 dark:border-night-line">
+                {hasCatalogCoordinates(s) && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
                 {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}</a>}
-                {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
+                {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-emerald">شروط التقديم والأوراق</button>
-                <button type="button" onClick={async () => { const blob = await generateServiceSummaryCardPng({ name: s.name, source: `${s.type || 'مدرسة'} · ${s.area || ''}`, online: s.fees || 'راجع المدرسة', docs: [s.address ? `العنوان: ${s.address}` : 'راجع موقع المدرسة', s.fees ? `المصروفات التقديرية: ${s.fees}` : 'المصروفات حسب المرحلة', s.phone ? `الهاتف: ${s.phone}` : 'التقديم عبر البوابة الرسمية'], steps: ['مراجعة سن القبول والمربع السكني', 'تجهيز شهادة الميلاد المميكنة وصورة بطاقة ولي الأمر', 'متابعة موعد فتح باب التقديم الرسمي'] }); await shareOrDownloadPngBlob(blob, `rafeeq-school-${s.id || i}.png`, `${s.name} — رفيق`); }} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand">📸 بطاقة المدرسة (صورة)</button>
+                <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand disabled:opacity-60 dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':'معاينة بطاقة المدرسة'}</button>
               </div>
             </div>
           ))}
@@ -299,7 +345,7 @@ export default function Schools({ onOpenService }) {
       <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">
         {SCHOOLS_META.note}<br />
         المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
-        {syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · آخر مراجعة: ${SCHOOLS_META.verifiedAt}`}
+        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · تاريخ مذكور في الدليل: ${SCHOOLS_META.verifiedAt}`}
       </p>
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">

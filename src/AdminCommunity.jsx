@@ -1,7 +1,7 @@
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useState } from 'react'
-import { addDoc, collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS } from './utils/profanityFilter'
@@ -175,13 +175,11 @@ export default function AdminCommunity({ onInspectUser }) {
                 <div className="flex flex-wrap gap-1">
                   <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, pinned: !p.pinned })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">{p.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
                   <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, locked: !p.locked })} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">{p.locked ? 'فتح التعليقات' : 'قفل التعليقات'}</button>
-                  <button onClick={async () => {
-                    try {
-                      await addDoc(collection(db, 'familyTips'), { title: p.title || 'نصيحة مجتمعية معتمدة', description: p.body || '', ageGroup: 'الكل', sourceUrl: '', promotedFromPostId: p.id, kind: 'community_experience', status: 'pending_review', verified: false, createdAt: serverTimestamp() })
-                      setMsg('أُرسل المنشور للمراجعة التحريرية كتجربة مجتمعية غير رسمية. لن يظهر كمعلومة رسمية قبل التحقق من مصدر.')
-                    } catch (e) { setMsg('فشل الترقية: ' + e.message) }
-                  }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">📝 إرسال للمراجعة التحريرية</button>
+                  {p.status==='active'&&<button type="button" onClick={async()=>{
+                    if(await callAdmin({action:'points_knowledge_stage',reference:p.id}))setMsg('المرجع وصل لرادار الأسرة للمراجعة، من غير نشر نص المشاركة.')
+                  }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">ترشيح للرادار</button>}
                   <button onClick={() => { setEditId(p.id); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
+                  {p.status==='active'&&!p.qualifiedAt&&<button type="button" onClick={()=>{if(window.confirm('اعتماد المنشور كمساهمة مفيدة؟'))callAdmin({action:'points_post_award',reference:p.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد مساهمة</button>}
                   {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
                   {p.status === 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'hidden' })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}
                   <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'deleted' })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف</button>
@@ -217,6 +215,7 @@ export default function AdminCommunity({ onInspectUser }) {
               </div>
               <p className="rounded-xl bg-slate-50 p-2 dark:bg-night">{r.preview}</p>
               <div className="flex flex-wrap gap-1.5">
+                {r.reason==='misleading'&&r.status==='open'&&<button type="button" onClick={()=>{if(window.confirm('تأكيد إن البلاغ كشف معلومة غلط؟'))callAdmin({action:'points_report_award',reference:r.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد البلاغ</button>}
                 <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'deleted', reportId: r.id })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف المحتوى</button>
                 <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'active', reportId: r.id })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">تجاهل البلاغ وإظهار</button>
                 {r.targetAuthorUid && (

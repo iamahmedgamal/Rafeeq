@@ -4,7 +4,8 @@
   "webDir": "dist",
   "plugins": {
     "LocalNotifications": {
-      "iconColor": "#123F46"
+      "smallIcon": "ic_stat_rafeeq",
+      "iconColor": "#0F766E"
     },
     "FirebaseAuthentication": {
       "skipNativeAuth": true,
