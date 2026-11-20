@@ -50,7 +50,7 @@ self.addEventListener('fetch', e => {
     return
   }
 
-  if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return
+  if (url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname === '/version.json') return
 
   // Vite hashes build assets, so a cache hit already matches the requested content.
   if (url.pathname.startsWith('/assets/')) {

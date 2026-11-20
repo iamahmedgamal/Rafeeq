@@ -43,7 +43,7 @@ import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inboxFilter'
-import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk} from './utils/updater'
+import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 const BillCalculator=lazy(()=>import('./components/BillCalculator'))
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
@@ -457,6 +457,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [testMsg,setTestMsg]=useState('')
   const [previewPlaying,setPreviewPlaying]=useState(false)
   const [updMsg,setUpdMsg]=useState('')
+  const [installed,setInstalled]=useState({version:APP_VERSION,build:APP_BUILD})
+  useEffect(()=>{installedAppVersion().then(setInstalled)},[])
   const checkingUpdateRef=useRef(false)
   const [delOpen,setDelOpen]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
@@ -486,16 +488,15 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     checkingUpdateRef.current=true
     setUpdMsg('جاري الفحص...')
     try{
-      const manifest=await checkForAppUpdate()
-      const rb=Number(remoteCfg.latestBuild||0)
-      const info=manifest||(rb>APP_BUILD?{version:remoteCfg.latestVersion||String(rb),build:rb,bundleUrl:remoteCfg.bundleUrl||'',apkUrl:remoteCfg.apkUrl||remoteCfg.playStoreUrl}:null)
+      const info=await checkForAppUpdate()
+      setInstalled(await installedAppVersion())
       if(!info){setUpdMsg('لا يوجد تحديث أحدث متاح حالياً.');return}
-      setUpdMsg('يتوفر إصدار أحدث ('+info.version+')')
-      const result=await downloadAndInstallApk(info.apkUrl||remoteCfg.apkUrl,p=>setUpdMsg('جاري تحميل التحديث '+p+'%...'))
+      setUpdMsg('المتاح: v'+info.version+' (Build '+info.build+')')
+      const result=await downloadAndInstallApk(info,p=>setUpdMsg('جاري تحميل التحديث '+p+'%...'))
       if(result==='needs_permission'){setUpdMsg('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط مرة أخرى.');return}
       if(typeof result==='string'&&result.startsWith('error:')){setUpdMsg('تعذر التحميل داخل التطبيق: '+result.slice(6));return}
       if(result){setUpdMsg('تم التحميل. أكمل التثبيت من نافذة أندرويد.');return}
-      await applyOtaOrStoreUpdate(info,remoteCfg.playStoreUrl||remoteCfg.apkUrl)
+      await applyOtaOrStoreUpdate(info)
     }catch{setUpdMsg('تعذر فحص التحديث. تأكد من الاتصال وحاول مرة أخرى.')}
     finally{checkingUpdateRef.current=false}
   }
@@ -615,7 +616,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <PfRow icon={Trash2} danger label={en?'Delete my account & data':'حذف حسابي وبياناتي'} hint="نهائي ومش بيرجع" onClick={()=>setDelOpen(true)} end={null}/>
     </PfGroup>}
     <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
-    <p className="pb-2 text-center text-[11px] text-slate-400" dir="ltr">Rafeeq v{APP_VERSION} · build {APP_BUILD}</p>
+    <p className="pb-2 text-center text-[11px] text-slate-400" dir="ltr">Rafeeq v{installed.version} · build {installed.build}</p>
 
         <PfSheet open={sheet==='widgets'} onClose={closeSheet} title={en?'Home screen widgets':'ويدجت الشاشة الرئيسية'}>
       <div className="space-y-3 text-xs">
@@ -1024,9 +1025,9 @@ export default function SuperApp({theme,setTheme}){
   const [whatsNew,setWhatsNew]=useState(false)
   // Update prompt: optional (dismissible), mandatory (blocking) or silent — set from the dashboard
   useEffect(()=>{
-    if(!remoteVersion)return
+    if(!remoteVersion){setAppUpdate(null);return}
     const mode=decideUpdateUi({currentBuild:APP_BUILD,remote:remoteVersion,cfg:remoteCfg,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)})
-    setAppUpdate(mode==='none'?null:{...remoteVersion,apkUrl:remoteVersion.apkUrl||remoteCfg.apkUrl,mode})
+    setAppUpdate(mode==='none'?null:{...remoteVersion,mode})
   },[remoteVersion,remoteCfg])
   // "What's new" once after an update
   useEffect(()=>{
@@ -1114,7 +1115,8 @@ export default function SuperApp({theme,setTheme}){
       autoScheduleStartupReminders().catch(()=>{})
       registerNativePushToken(false).catch(()=>{})
       syncAllWidgets().catch(()=>{})
-      checkForAppUpdate().then(u=>{if(active&&u)setRemoteVersion(u)}).catch(()=>{})
+      const refreshUpdate=()=>checkForAppUpdate().then(u=>{if(active)setRemoteVersion(u)})
+      refreshUpdate().catch(()=>{})
       import('@capacitor/local-notifications').then(({LocalNotifications})=>listen(LocalNotifications,'localNotificationActionPerformed',ev=>{
         const n=ev?.notification||{}
         routeFromNotif(n.extra||{},n.title,n.body)
@@ -1128,6 +1130,7 @@ export default function SuperApp({theme,setTheme}){
           const intent=parseAppDeepLink(url)
           if(active&&intent)routeFromNotif(intent)
         }
+        await listen(App,'appStateChange',({isActive})=>{if(isActive)refreshUpdate().catch(()=>{})})
         await listen(App,'appUrlOpen',routeLink)
         routeLink(await App.getLaunchUrl())
       }).catch(()=>{})
@@ -1157,7 +1160,7 @@ export default function SuperApp({theme,setTheme}){
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
   useEffect(()=>{const on=()=>setIsOffline(false),off=()=>setIsOffline(true);window.addEventListener('online',on);window.addEventListener('offline',off);return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off)}},[])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}if(isNative()&&Number(x.latestBuild)>APP_BUILD){const m=decideUpdateUi({currentBuild:APP_BUILD,remote:{build:x.latestBuild,version:x.latestVersion},cfg:x,dismissedBuild:Number(ls.get('rfq_upd_dismissed')||0)});if(m!=='none')setAppUpdate({version:x.latestVersion||'جديد',build:x.latestBuild,bundleUrl:x.bundleUrl||'',apkUrl:x.apkUrl||x.playStoreUrl||'',mode:m})}}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{
@@ -1350,7 +1353,7 @@ export default function SuperApp({theme,setTheme}){
         <div className="min-w-0"><p className="text-[13px] font-bold text-nile dark:text-white">{lang==='en'?'Update available':'فيه تحديث جديد'} <span className="font-medium text-slate-500 rf-num" dir="ltr">v{appUpdate.version}</span></p><p className="text-xs text-slate-500 dark:text-slate-400">{lang==='en'?'Optional — install whenever you like.':'اختياري، نزّله وقت ما تحب.'}</p></div>
         <div className="flex shrink-0 gap-1.5">
           <button onClick={()=>{ls.set('rfq_upd_dismissed',String(appUpdate.build||0));setAppUpdate(null)}} className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-500">{lang==='en'?'Later':'بعدين'}</button>
-          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl);else setNotice('تم تحميل التحديث. أكمل التثبيت من نافذة أندرويد.')}} className="shrink-0 whitespace-nowrap rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
+          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="shrink-0 whitespace-nowrap rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
         </div>
       </div>
       {updPct!==null&&<div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full bg-brand transition-all" style={{width:updPct+'%'}}/></div>}
@@ -1361,7 +1364,7 @@ export default function SuperApp({theme,setTheme}){
         <h2 className="mt-3 text-lg font-bold text-nile dark:text-white">{lang==='en'?'Please update Rafeeq':'محتاج تحدّث رفيق'}</h2>
         <p className="mt-1.5 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{lang==='en'?'This version is no longer supported. The update keeps your data.':'النسخة دي مبقتش مدعومة. التحديث بيحافظ على بياناتك كلها.'}</p>
         <ul className="mt-3 space-y-1 text-start text-[13px] text-ink dark:text-slate-200">{releaseNotes(remoteCfg,appUpdate,lang).slice(0,4).map((n,i)=><li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
-        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate.apkUrl,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate,remoteCfg.playStoreUrl||remoteCfg.apkUrl);else setNotice('تم تحميل التحديث. أكمل التثبيت من نافذة أندرويد.')}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
+        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
       </div>
     </div>}
     {whatsNew&&<div className="fixed inset-0 z-[65] flex items-end justify-center bg-night/50 sm:items-center" role="dialog" aria-modal="true" onClick={()=>setWhatsNew(false)}>

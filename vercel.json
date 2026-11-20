@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/version.json", "destination": "/api/account?action=android_release", "permanent": false }
+  ],
   "rewrites": [
     {
       "source": "/privacy",
@@ -44,6 +47,10 @@
     }
   ],
   "headers": [
+    {
+      "source": "/version.json",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
     {
       "source": "/(.*)",
       "headers": [

@@ -45,10 +45,16 @@ fi
 # GitHub CLI uploads the assets to a draft before publishing a new release.
 asset="$work/rafeeq.apk"
 cp "$candidate" "$asset"
-gh release create "$tag" "$asset" --repo "$repo" --title "$title" --latest \
+digest=$(sha256sum "$asset" | cut -d ' ' -f 1)
+signer=$(cat "$approved")
+manifest="$work/android-release.json"
+node -e 'const {version,build,notes}=require("./public/version.json"); console.log(JSON.stringify({version,build,notes,packageName:"eg.rafeeq.app",apkSha256:process.argv[1],signer:process.argv[2]}))' "$digest" "$signer" > "$manifest"
+gh release create "$tag" "$asset" "$manifest" --repo "$repo" --title "$title" --latest \
   --notes "Android Release v$version (Build $build)"
 gh release download --repo "$repo" --pattern rafeeq.apk --dir "$work/public"
 cmp "$asset" "$work/public/rafeeq.apk"
+gh release download "$tag" --repo "$repo" --pattern android-release.json --dir "$work/public"
+cmp "$manifest" "$work/public/android-release.json"
 printf '## %s\n\nhttps://github.com/%s/releases/download/%s/rafeeq.apk\n' "$title" "$repo" "$tag" >> "$GITHUB_STEP_SUMMARY"
 
 if ! GH_TOKEN="$RELEASE_GITHUB_TOKEN" gh release create "$tag" "$asset" --repo "$GITHUB_REPOSITORY" \

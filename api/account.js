@@ -4,6 +4,7 @@ import { handlePublishedSettings } from '../server/_publishedSettings.js'
 import { handleCustomerExport } from '../server/_customerExport.js'
 import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
+import { handleAndroidRelease } from '../server/_androidRelease.js'
 import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const config = { maxDuration: 60 }
@@ -55,6 +56,7 @@ async function commitAll(base, headers, writes) {
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
