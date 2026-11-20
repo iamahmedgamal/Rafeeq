@@ -358,6 +358,19 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       {exact&&gs1CountryHint(exact)&&<p className="text-xs text-slate-500 dark:text-slate-400">{tr('بلد تسجيل الباركود (معلومة مساعدة وليست دليل ملكية): ','Barcode prefix (registration only, not ownership): ')}{gs1CountryHint(exact)[en?'en':'ar']}</p>}
       {exact&&<button type="button" className={link} onClick={()=>setShowSuggest(true)}>{tr('الباركود ده مش عندنا. ابلّغ عنه عشان نراجعه','Not in our directory. Report this barcode')}</button>}
     </section>}
+    <button type="button" className={action} onClick={()=>setShowSuggest(value=>!value)}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>
+    {showSuggest&&<form onSubmit={suggest} className="grid gap-2 rounded-xl border border-line p-3 dark:border-night-line">
+      <input type="hidden" name="productId" value={visible.length===1?visible[0].id:''}/>
+      <label>{tr('اسم المنتج','Product name')}<input className={input} name="name" maxLength={100} required defaultValue={visible.length===1?visible[0].name:''}/></label>
+      <label>{exact?tr('المصدر (اختياري مع الباركود)','Source (optional with barcode)'):tr('المصدر','Source')}<input className={input} name="source" type="url" maxLength={500} required={!exact} dir="ltr"/></label>
+      <label>{tr('الباركود لو متاح','Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={exact} dir="ltr"/></label>
+      <label className="grid gap-1 text-sm">{tr('صورة المنتج أو لوجو الشركة (اختياري)','Product photo or brand logo (optional)')}
+        <input type="file" accept="image/*" className="text-xs" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{setSuggestImg(await compressProductThumb(f))}catch{setStatus(tr('الصورة غير صالحة.','Invalid image.'))}}}/>
+        {suggestImg&&<img src={suggestImg} alt="" className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/>}
+      </label>
+      <button className={action} type="submit" disabled={busy}>{tr('ابعته لرادار','Send to Radar')}</button>
+    </form>}
+    {status&&<p role="status" className="text-sm">{status}</p>}
     {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('السجلات المنشورة','Published records'):tr('أحدث المراجعات المطابقة','Latest matching reviews')}</h2>}
     <div className="grid gap-3 lg:grid-cols-2">
     {visible.map(row => {
@@ -405,18 +418,6 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
     </button>}
-    <button type="button" className={action} onClick={()=>setShowSuggest(value=>!value)}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>
-    {showSuggest&&<form onSubmit={suggest} className="grid gap-2 rounded-xl border border-line p-3 dark:border-night-line">
-      <input type="hidden" name="productId" value={visible.length===1?visible[0].id:''}/>
-      <label>{tr('اسم المنتج','Product name')}<input className={input} name="name" maxLength={100} required defaultValue={visible.length===1?visible[0].name:''}/></label>
-      <label>{exact?tr('المصدر (اختياري مع الباركود)','Source (optional with barcode)'):tr('المصدر','Source')}<input className={input} name="source" type="url" maxLength={500} required={!exact} dir="ltr"/></label>
-      <label>{tr('الباركود لو متاح','Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={exact} dir="ltr"/></label>
-      <label className="grid gap-1 text-sm">{tr('صورة المنتج أو لوجو الشركة (اختياري)','Product photo or brand logo (optional)')}
-        <input type="file" accept="image/*" className="text-xs" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{setSuggestImg(await compressProductThumb(f))}catch{setStatus(tr('الصورة غير صالحة.','Invalid image.'))}}}/>
-        {suggestImg&&<img src={suggestImg} alt="" className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/>}
-      </label>
-      <button className={action} type="submit" disabled={busy}>{tr('ابعته لرادار','Send to Radar')}</button>
-    </form>}
-    {status&&<p role="status" className="text-sm">{status}</p>}
+
   </div>
 }

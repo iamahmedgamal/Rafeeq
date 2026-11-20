@@ -984,6 +984,226 @@
         "Disney",
         "ديزني"
       ]
+    },
+    {
+      "name": "سبيرو سباتس تفاح",
+      "nameEn": "Spiro Spathis Apple",
+      "source": "https://www.spirospathis.com/explore-spiro-spathis/",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "Spiro Spathis",
+      "parent": "MYMCO Spiro Spathis",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "مشروب غازي مصري بنكهة التفاح وغير مدرج في دليل BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "سبيرو سباتس تفاح",
+        "Spiro Spathis Apple"
+      ]
+    },
+    {
+      "name": "سبيرو سباتس كولا دايت 330 مل",
+      "nameEn": "Spiro Spathis Cola Diet 330ml",
+      "source": "https://www.talabat.com/egypt/talabat-mart/product/spiro-spathis-cola-diet-soda-330ml/s/939212",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "Spiro Spathis",
+      "parent": "MYMCO Spiro Spathis",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "مشروب كولا مصري دايت غير مدرج في دليل BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "سبيرو كولا",
+        "Spiro Cola"
+      ]
+    },
+    {
+      "name": "في كولا سوبر صودا (V Cola)",
+      "nameEn": "V Super Soda Cola 300ml",
+      "source": "https://gourmetegypt.com/beverages/carbonated/v7-sparkling",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "V7",
+      "parent": "V7 Benefits",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "مشروب كولا مصري غير مدرج في دليل BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "V Cola",
+        "في كولا"
+      ]
+    },
+    {
+      "name": "شوكولاتة كورونا دارك 45 جم",
+      "nameEn": "Corona Dark Chocolate 45g",
+      "source": "https://www.talabat.com/egypt/talabat-mart/product/corona-dark-chocolate-45g/s/911156",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "Corona",
+      "parent": "Alexandria Confectionery & Chocolate Co.",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "شوكولاتة مصرية من إنتاج شركة كورونا وغير مدرجة في دليل BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "food",
+      "aliases": [
+        "كورونا دارك",
+        "Corona Dark"
+      ]
+    },
+    {
+      "name": "بسكويت بسكو مصر لوكس بالكاكاو",
+      "nameEn": "Bisco Misr Luxe Cocoa Biscuits",
+      "source": "https://www.carrefouregypt.com/mafegy/en/assorted-biscuits/bisco-misr-luxe-biscuit-cocoa-9p-12/p/455900",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "Bisco Misr",
+      "parent": "HSA Group (Egypt)",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "بسكويت مصري من مصانع بسكو مصر وغير مدرج في دليل BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "food",
+      "aliases": [
+        "لوكس",
+        "بسكويت لوكس"
+      ]
+    },
+    {
+      "name": "جهينة زبادو خوخ 220 جم",
+      "nameEn": "Juhayna Zabado Peach 220g",
+      "source": "https://gourmetegypt.com/juhayna-zabado-peaches",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "Juhayna",
+      "parent": "Juhayna Food Industries",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "مشروب زبادي مصري من جهينة وغير مدرج في دليل BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "drinks",
+      "aliases": [
+        "زبادو",
+        "جهينة زبادو"
+      ]
+    },
+    {
+      "name": "مسحوق غسيل أوكسي (Oxi)",
+      "nameEn": "Oxi Laundry Detergent",
+      "source": "https://www.carrefouregypt.com/mafegy/en/detergent-liquid/oxi-l-s-gel-3k/p/533156",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "reviewed",
+      "brand": "Oxi",
+      "parent": "Arma Group Egypt",
+      "origin": "مصر",
+      "manufacture": "مصر",
+      "ownership": "مصرية",
+      "campaign": "BDS Movement",
+      "reason": "مسحوق غسيل مصري غير مدرج في دليل المقاطعة لحركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "cleaning",
+      "aliases": [
+        "اوكسي",
+        "Oxi"
+      ]
+    },
+    {
+      "name": "سودا ستريم (SodaStream)",
+      "nameEn": "SodaStream",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "SodaStream",
+      "parent": "PepsiCo",
+      "origin": "إسرائيل",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "home",
+      "aliases": [
+        "SodaStream",
+        "سودا ستريم"
+      ]
+    },
+    {
+      "name": "أمازون (Amazon)",
+      "nameEn": "Amazon",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Amazon",
+      "parent": "Amazon.com Inc.",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة ضمن أهداف الضغط والمقاطعة لدى حركة BDS بسبب مشروع نيمبوس.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "other",
+      "aliases": [
+        "Amazon",
+        "امازون"
+      ]
+    },
+    {
+      "name": "إير بي إن بي (Airbnb)",
+      "nameEn": "Airbnb",
+      "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "verifiedAt": "2026-11-20",
+      "gtin": "",
+      "classification": "listed",
+      "brand": "Airbnb",
+      "parent": "Airbnb Inc.",
+      "origin": "الولايات المتحدة",
+      "manufacture": "",
+      "ownership": "",
+      "campaign": "BDS Movement",
+      "reason": "مدرجة في قاعدة بيانات الأمم المتحدة وضمن أهداف الضغط لدى حركة BDS.",
+      "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+      "alternatives": [],
+      "category": "other",
+      "aliases": [
+        "Airbnb",
+        "اير بي ان بي"
+      ]
     }
   ]
 }
