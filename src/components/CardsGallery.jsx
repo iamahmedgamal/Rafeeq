@@ -18,12 +18,13 @@ export function CardPreview({ template }) {
 
 export default function CardsGallery({ lang='ar', initialId='', title }) {
   const en=lang==='en'
-  const config=usePublishedConfig('cardTemplates',publicCardsStudio)
+  const {value:config,status}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
   const [selected,setSelected]=useState(initialId)
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const templates=config?.templates?.filter(row=>row.published)||[]
   const current=templates.find(row=>row.id===selected)||(!selected?templates[0]:null)
+  const unavailable=status==='denied'||status==='offline'||status==='invalid'
   const share=async()=>{
     if(busy||!current)return
     setBusy(true);setMessage('')
@@ -48,7 +49,13 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     {current?<><div key={current.id} className="rf-page-enter"><CardPreview template={current}/></div>
       <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'مشاركة أو حفظ الصورة'}</button>
       <button type="button" className="rounded-xl border border-line px-3 py-2 text-sm font-bold" onClick={copy}>{en?'Copy public link':'انسخ الرابط العام'}</button></div>
-    </>:<p role="status" className="text-sm">{en?'This card is unavailable, or no cards are published yet.':'البطاقة مش متاحة أو لسه مفيش بطاقات منشورة.'}</p>}
+    </>:status==='loading'?<div role="status" className="space-y-2">
+      <p className="text-sm">{en?'Checking for published cards…':'جاري تحميل البطاقات المنشورة…'}</p>
+      <div className="rf-skeleton h-36 rounded-2xl" aria-hidden="true"/>
+    </div>:!unavailable&&<p role="status" className="text-sm">{selected?(en?'This card is no longer available.':'البطاقة دي مش متاحة.'):(en?'No cards have been published yet.':'لسه مفيش بطاقات منشورة.')}</p>}
+    {unavailable&&<p role="status" className="text-sm">{status==='offline'
+      ? (en?'Could not refresh cards. Check your connection.':'ما قدرناش نحدّث البطاقات. راجع الاتصال.')
+      : (en?'Published cards could not be loaded right now.':'البطاقات المنشورة مش متاحة حاليًا.')}</p>}
     {message&&<p role="status" className="text-sm">{message}</p>}
   </section>
 }
