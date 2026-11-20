@@ -509,7 +509,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         </div>)}</div>}
       </div>
       <div className="flex gap-2">
-        <button disabled={saving} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white">{saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
+        <button disabled={saving||loading||cropBusy} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white disabled:opacity-50">{loading?(en?'Checking your plan…':'جاري مراجعة الباقة…'):saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
         <button onClick={()=>{setAdding(false);setImgs([])}} className="rounded-2xl bg-slate-100 px-4 py-2.5 font-bold dark:bg-slate-700">إلغاء</button>
       </div>
     </div>}

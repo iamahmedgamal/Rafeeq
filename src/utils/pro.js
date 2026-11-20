@@ -49,6 +49,7 @@ export function useSubscription() {
       }
       unsubSub = onSnapshot(
         doc(db, 'subscriptions', user.uid),
+        { includeMetadataChanges:true },
         snap => {
           if(snap.metadata.fromCache&&!snap.exists())return
           setSub(snap.exists() ? snap.data() : null)
