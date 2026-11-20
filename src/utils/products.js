@@ -2,6 +2,13 @@ import { isValidHttpsUrl } from './dataValidation.js'
 
 const arabicDigits = '٠١٢٣٤٥٦٧٨٩'
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
+export function isValidProductImage(value) {
+  if (typeof value !== 'string' || !value.trim()) return false
+  const v = value.trim()
+  if (isValidHttpsUrl(v) && v.length <= 500) return true
+  return v.length <= 160000 && /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/i.test(v)
+}
+
 export const PRODUCT_CLASSIFICATIONS = ['listed', 'reviewed', 'unknown']
 export const PRODUCT_CATEGORIES = Object.freeze({
   drinks:['مشروبات','Drinks'], food:['أغذية','Food'], restaurants:['مطاعم','Restaurants'],
@@ -66,10 +73,11 @@ export function normalizeProduct(raw, now = Date.now()) {
   const category=raw.category||''
   if(category&&!Object.hasOwn(PRODUCT_CATEGORIES,category))return null
   const aliases=Array.isArray(raw.aliases)?[...new Set(raw.aliases.slice(0,6).map(value=>field(value,60)).filter(Boolean))]:[]
+  const imageUrl=isValidProductImage(raw?.imageUrl)?raw.imageUrl.trim():''
   return {
     name, nameEn, source, verifiedAt, gtin, classification, brand, parent, origin, manufacture, ownership,
     ...(classification === 'unknown' ? { campaign:'', reason:'', campaignSource:'' } : { campaign, reason, campaignSource }),
-    alternatives,...(category?{category}:{}),...(aliases.length?{aliases}:{})
+    alternatives,...(category?{category}:{}),...(aliases.length?{aliases}:{}),...(imageUrl?{imageUrl}:{})
   }
 }
 

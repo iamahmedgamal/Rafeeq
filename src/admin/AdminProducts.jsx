@@ -86,7 +86,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
       const snap = id ? await getDocFromServer(doc(db,'products',id)) : null
       if (snap?.exists()) pick({...snap.data(),id:snap.id},row)
       else if (row.productId) setMessage('المنتج المرتبط بالاقتراح مش موجود.')
-      else pick({...clean(),name:row.title,source:row.sourceUrl,gtin:row.gtin},row)
+      else pick({...clean(),name:row.title,source:row.sourceUrl||'',gtin:row.gtin||'',imageUrl:row.imageUrl||''},row)
     } catch { setMessage('المنتج المرتبط بالاقتراح ما اتحمّلش.') }
     finally { setBusy(false) }
   }
@@ -140,7 +140,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
       <p role="status" className="text-sm">{result.pending ? sourceMessage(result.pending.state) || (!suggestions.length?'مفيش اقتراحات مستنية المراجعة ضمن النتائج.':''):'جاري التحميل…'}</p>
       <ul className="space-y-2">{suggestions.map(row=><li key={row.id} className="flex flex-wrap items-center gap-2 text-sm">
         <span className="min-w-0 break-words font-bold">{row.title}</span>
-        <a className="text-brand underline dark:text-mint" href={row.sourceUrl} target="_blank" rel="noreferrer">مصدر الاقتراح</a>
+        {row.sourceUrl&&<a className="text-brand underline dark:text-mint" href={row.sourceUrl} target="_blank" rel="noreferrer">مصدر الاقتراح</a>}
         <Button disabled={busy} onClick={()=>openSuggestion(row)}>مراجعة الاقتراح</Button>
       </li>)}</ul>
     </Card>
@@ -154,6 +154,9 @@ export default function AdminProducts({ canSetCriteria=false }) {
     <Card title={suggestion?'مراجعة اقتراح '+suggestion.title:draft.id?'تعديل المنتج':'سجل جديد'}>
       <div className="grid gap-3 sm:grid-cols-2">
         {Object.entries(fields).map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<input className={inputCls} type={key==='verifiedAt'?'date':key.endsWith('Source')||key==='source'?'url':'text'} value={draft[key]||''} onChange={event=>change({[key]:event.target.value})} disabled={busy} dir={['source','campaignSource','gtin','verifiedAt'].includes(key)?'ltr':undefined}/></label>)}
+                <label className="grid gap-1 text-sm">رابط صورة المنتج / اللوجو (HTTPS اختياري)<input className={inputCls} type="url" dir="ltr" value={draft.imageUrl||''} onChange={event=>change({imageUrl:event.target.value})} disabled={busy}/></label>
+        <label className="grid gap-1 text-sm">أو ارفع صورة المنتج / اللوجو من جهازك<input className="text-xs" type="file" accept="image/*" disabled={busy} onChange={event=>{const f=event.target.files?.[0];event.target.value='';if(!f)return;const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u);const m=256,sc=Math.min(1,m/Math.max(img.width||1,img.height||1)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));c.getContext('2d').drawImage(img,0,0,c.width,c.height);const d=c.toDataURL('image/webp',0.82);change({imageUrl:d.length<=150000?d:c.toDataURL('image/jpeg',0.72)})};img.src=u}}/></label>
+        {draft.imageUrl&&<div className="flex items-center gap-2"><img src={draft.imageUrl} alt="" className="h-12 w-12 rounded-xl border border-line bg-white object-contain p-1"/><Button onClick={()=>change({imageUrl:''})}>حذف الصورة</Button></div>}
         <label className="grid gap-1 text-sm">الفئة<select className={inputCls} value={draft.category||''} onChange={event=>change({category:event.target.value})}><option value="">بدون فئة</option>{Object.entries(PRODUCT_CATEGORIES).map(([id,[name]])=><option value={id} key={id}>{name}</option>)}</select></label>
         <label className="grid gap-1 text-sm">أسماء بديلة للبحث (افصل بفاصلة)<input className={inputCls} maxLength={360} value={(draft.aliases||[]).join('،')} onChange={event=>change({aliases:event.target.value.split(/[,،]/)})}/></label>
         <label className="grid gap-1 text-sm">التصنيف<select className={inputCls} value={draft.classification} onChange={event=>change({classification:event.target.value})}><option value="unknown">غير مؤكد أو قيد المراجعة</option><option value="reviewed">غير مدرج ضمن الحملات المراجعة</option><option value="listed">مدرج ضمن حملة موثقة</option></select></label>

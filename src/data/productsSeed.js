@@ -32,6 +32,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "كولا",
       "Coke"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=coca-cola.com&sz=128",
     "id": "05449000000996",
     "listed": true
   },
@@ -67,6 +68,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Sprite",
       "سبرايت ليمون"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=sprite.com&sz=128",
     "id": "05449000014535",
     "listed": true
   },
@@ -102,6 +104,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Pepsi",
       "بيبسي"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=pepsi.com&sz=128",
     "id": "09313820004044",
     "listed": true
   },
@@ -132,6 +135,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Nescafe",
       "نسكافيه"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=nescafe.com&sz=128",
     "id": "07613036303019",
     "listed": true
   },
@@ -156,6 +160,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Nescafe Gold",
       "قهوة سريعة الذوبان"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=nescafe.com&sz=128",
     "id": "07613036299503",
     "listed": true
   },
@@ -191,6 +196,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Oreo",
       "اوريو"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=oreo.com&sz=128",
     "id": "07622300336738",
     "listed": true
   },
@@ -215,6 +221,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Heinz",
       "هاينز"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=heinz.com&sz=128",
     "id": "08715700407760",
     "listed": true
   },
@@ -239,6 +246,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Lipton",
       "ليبتون"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=lipton.com&sz=128",
     "id": "08718114787138",
     "listed": true
   },
@@ -263,6 +271,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Pampers",
       "بامبرز"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=pampers.com&sz=128",
     "id": "08001090950819",
     "listed": true
   },
@@ -287,6 +296,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "لبن جهينة"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=juhayna.com&sz=128",
     "id": "06223000350065",
     "listed": true
   },
@@ -312,6 +322,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "في 7",
       "في سفن"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=v7-benefits.com&sz=128",
     "id": "06224011241625",
     "listed": true
   },
@@ -336,6 +347,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Carrefour",
       "كارفور"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=carrefour.com&sz=128",
     "id": "seed_12",
     "listed": true
   },
@@ -361,6 +373,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "ماكدونالدز",
       "ماك"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=mcdonalds.com&sz=128",
     "id": "seed_13",
     "listed": true
   },
@@ -385,6 +398,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Pizza Hut",
       "بيتزا هت"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=pizzahut.com&sz=128",
     "id": "seed_14",
     "listed": true
   },
@@ -409,6 +423,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Burger King",
       "برجر كنج"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=bk.com&sz=128",
     "id": "seed_15",
     "listed": true
   },
@@ -433,6 +448,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domino's",
       "دومينوز"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=dominos.com&sz=128",
     "id": "seed_16",
     "listed": true
   },
@@ -457,6 +473,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Papa John's",
       "بابا جونز"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=papajohns.com&sz=128",
     "id": "seed_17",
     "listed": true
   },
@@ -481,6 +498,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "باندا",
       "جبنة باندا"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=arabdairy.com&sz=128",
     "id": "06223000204986",
     "listed": true
   },
@@ -505,6 +523,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "سبيرو سباتس",
       "Spiro Spathis"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=spirospathis.com&sz=128",
     "id": "seed_19",
     "listed": true
   },
@@ -529,6 +548,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "دومتي",
       "جبنة دومتي"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=domty.org&sz=128",
     "id": "seed_20",
     "listed": true
   },
@@ -553,6 +573,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "عبور لاند",
       "جبنة عبور لاند"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=obourland.com&sz=128",
     "id": "seed_21",
     "listed": true
   },
@@ -578,6 +599,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "مولتو",
       "تودو"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=edita.com.eg&sz=128",
     "id": "seed_22",
     "listed": true
   },
@@ -603,6 +625,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "شوكولاتة كورونا",
       "بيمبو"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=corona.eg&sz=128",
     "id": "seed_23",
     "listed": true
   },
@@ -628,6 +651,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "لوكس",
       "ماري"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=biscomisr.com&sz=128",
     "id": "seed_24",
     "listed": true
   },
@@ -653,6 +677,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "عصير لمار",
       "لبن لمار"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=lamaregypt.com&sz=128",
     "id": "seed_25",
     "listed": true
   },
@@ -678,6 +703,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "مياه صافي",
       "سيوة"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=nspo.com.eg&sz=128",
     "id": "seed_26",
     "listed": true
   },
@@ -702,6 +728,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Lays",
       "ليز"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=lays.com&sz=128",
     "id": "08850718802524",
     "listed": true
   },
@@ -726,6 +753,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Persil",
       "برسيل"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=persil.com&sz=128",
     "id": "04015000345019",
     "listed": true
   },
@@ -750,6 +778,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dettol",
       "ديتول"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=dettol.com&sz=128",
     "id": "06001106123956",
     "listed": true
   },
@@ -774,6 +803,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "HP",
       "اتش بي"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=hp.com&sz=128",
     "id": "seed_30",
     "listed": true
   },
@@ -798,6 +828,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dell",
       "ديل"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=dell.com&sz=128",
     "id": "seed_31",
     "listed": true
   },
@@ -822,6 +853,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Reebok",
       "ريبوك"
     ],
+    "imageUrl": "https://www.google.com/s2/favicons?domain=reebok.com&sz=128",
     "id": "seed_32",
     "listed": true
   }

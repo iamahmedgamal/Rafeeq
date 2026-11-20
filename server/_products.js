@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
 import { liveSection } from '../src/utils/liveControl.js'
-import { normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence, productSearchText, productBrowseKey, PRODUCT_SEARCH_MAX, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
+import { isValidProductImage, normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence, productSearchText, productBrowseKey, PRODUCT_SEARCH_MAX, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { productReviewBatch } from '../src/utils/productReviewBatch.js'
 
@@ -134,7 +134,8 @@ export async function handleProducts(req, res) {
       const name = typeof value?.name === 'string' ? value.name.trim() : ''
       const source = typeof value?.source === 'string' ? value.source.trim() : ''
       const gtin = productBarcode(value?.gtin)
-      if (!name || name.length > 100 || (value?.gtin && !gtin) || (source && (!isValidHttpsUrl(source) || source.length > 500)) || (!source && !gtin)) {
+      const imageUrl = typeof value?.imageUrl === 'string' && value.imageUrl.trim() ? value.imageUrl.trim() : ''
+      if (!name || name.length > 100 || (value?.gtin && !gtin) || (source && (!isValidHttpsUrl(source) || source.length > 500)) || (!source && !gtin) || (imageUrl && !isValidProductImage(imageUrl))) {
         return fail(400, 'اكتب اسم المنتج ومعاه رابط مصدر HTTPS أو باركود صحيح.')
       }
       if (value.productId && !isSafeId(value.productId)) return fail(400, 'مرجع المنتج غير صالح.')
@@ -144,7 +145,7 @@ export async function handleProducts(req, res) {
       const candidate = `product_${digest.slice(0, 32)}`
       const write = partialUpdateWrite(`${root}/radarQueue/${candidate}`, {
         mode:'products', productCandidate:true, status:'pending', title:name, sourceUrl:source,
-        gtin, productId:value.productId || '', submittedByUid:actor.uid,
+        gtin, ...(imageUrl?{imageUrl}:{}), productId:value.productId || '', submittedByUid:actor.uid,
         submittedAt:now
       }, { exists:false })
       write.updateTransforms = [{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}]

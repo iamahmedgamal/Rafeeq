@@ -2,7 +2,6 @@ import { prayerCityLabel } from '../utils/prayerCities'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
-import LifeTimeline from './LifeTimeline'
 import { fetchLocalWeather, fetchExchangeRates } from '../utils/freeApis'
 import { getDatedPrayerState, getFastingReminder } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
@@ -171,7 +170,6 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<section className="rounded-2xl border border-line bg-white p-3 text-sm dark:bg-night-2">
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
     </section>}
-    <LifeTimeline onNavigate={openPortal} disabledSections={['worship','bills','family','vault','transit'].filter(id=>!sectionActive(id))}/>
 
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">

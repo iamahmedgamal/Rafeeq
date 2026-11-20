@@ -3,7 +3,7 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, ExternalLink, PackageSearch, Search } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { codeFromScan, currentProductClassification, gs1CountryHint, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
+import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 
 import { usePublishedConfig } from '../utils/publishedConfig'
@@ -33,6 +33,33 @@ function filterSeedProducts(term, browseKey, exact) {
   })
 }
 
+
+function mergeWithSeed(remoteRows, term, browseKey, exact) {
+  const seed = filterSeedProducts(term, browseKey, exact)
+  if (!remoteRows.length) return seed
+  const seen = new Set(remoteRows.flatMap(r => [r.id, r.gtin].filter(Boolean)))
+  return [...remoteRows, ...seed.filter(r => !seen.has(r.id) && !(r.gtin && seen.has(r.gtin)))]
+}
+function compressProductThumb(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    const url = URL.createObjectURL(file)
+    img.onload = () => {
+      URL.revokeObjectURL(url)
+      const max = 256
+      const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1))
+      const c = document.createElement('canvas')
+      c.width = Math.max(1, Math.round(img.width * scale))
+      c.height = Math.max(1, Math.round(img.height * scale))
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+      const data = c.toDataURL('image/webp', 0.82)
+      resolve(data.length <= 150000 ? data : c.toDataURL('image/jpeg', 0.72))
+    }
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('invalid image')) }
+    img.src = url
+  })
+}
+
 export default function ProductsDirectory({ lang = 'ar', title }) {
   const en = lang === 'en'
   const criteria=usePublishedConfig('productCriteria',productCriteria)
@@ -54,6 +81,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [sharing,setSharing]=useState('')
+  const [suggestImg,setSuggestImg]=useState('')
   const file = useRef(null)
   const size = 25
   const exact = codeFromScan(search)
@@ -91,7 +119,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const applyPublicPage=(result,append)=>{
     setServerPage(true)
     setBrowseFallback(true)
-    const finalRows = (!append && !result.rows.length) ? filterSeedProducts(term, browseKey, exact) : result.rows
+    const finalRows = append ? result.rows : mergeWithSeed(result.rows, term, browseKey, exact)
     setRecords(previous=>append?[...previous,...finalRows]:finalRows)
     setPage(result.next)
     setState('ready')
@@ -99,7 +127,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const applyPage = (result, append) => {
     const docs=result.docs.slice(0,size)
     const rows=docs.map(row=>({...row.data(),id:row.id}))
-    const finalRows = (!append && !rows.length) ? filterSeedProducts(term, browseKey, exact) : rows
+    const finalRows = append ? rows : mergeWithSeed(rows, term, browseKey, exact)
     setRecords(previous=>append?[...previous,...finalRows]:finalRows)
     setPage(result.docs.length>size ? docs.at(-1) : null)
     setState('ready')
@@ -230,11 +258,11 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     try {
       const response = await fetch(apiUrl('/api/account'), {
         method:'POST', headers:{'Content-Type':'application/json',Authorization:'Bearer '+await user.getIdToken()},
-        body:JSON.stringify({action:'product_suggest',value:Object.fromEntries(data)})
+        body:JSON.stringify({action:'product_suggest',value:{...Object.fromEntries(data),...(suggestImg?{imageUrl:suggestImg}:{})}})
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error)
-      setShowSuggest(false); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
+      setShowSuggest(false); setSuggestImg(''); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
     } catch (error) { setStatus(error.message || tr('الاقتراح ما اتبعتش.', 'Could not send the suggestion.')) }
     finally { setBusy(false) }
   }
@@ -318,8 +346,16 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       const [ar, english, tone] = label[classification]
       const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم','Parent company'),row.parent],[tr('المنشأ','Origin'),row.origin],[tr('التصنيع','Manufacture'),row.manufacture],[tr('الملكية','Ownership'),row.ownership]].filter(([,value])=>value)
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
-        <h2 dir="auto" className="text-lg font-bold">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
-        {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
+        <div className="flex items-center gap-3">
+          {isValidProductImage(row.imageUrl)
+            ?<img src={row.imageUrl} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
+            :<span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-wash text-sm font-extrabold text-brand dark:bg-brand/15 dark:text-mint">{(row.brand||row.nameEn||row.name||'?').slice(0,2).toUpperCase()}</span>}
+          <div className="min-w-0 flex-1">
+            <h2 dir="auto" className="text-lg font-bold leading-snug">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
+            {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
+          </div>
+        </div>
+        
         <p><span className={'inline-block rounded-full px-2 py-1 text-xs font-bold '+tone}>{en?english:ar}</span></p>
         {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-3 text-sm dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
         <p className="text-xs">{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
@@ -346,6 +382,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <label>{tr('اسم المنتج','Product name')}<input className={input} name="name" maxLength={100} required defaultValue={visible.length===1?visible[0].name:''}/></label>
       <label>{exact?tr('المصدر (اختياري مع الباركود)','Source (optional with barcode)'):tr('المصدر','Source')}<input className={input} name="source" type="url" maxLength={500} required={!exact} dir="ltr"/></label>
       <label>{tr('الباركود لو متاح','Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={exact} dir="ltr"/></label>
+      <label className="grid gap-1 text-sm">{tr('صورة المنتج أو لوجو الشركة (اختياري)','Product photo or brand logo (optional)')}
+        <input type="file" accept="image/*" className="text-xs" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{setSuggestImg(await compressProductThumb(f))}catch{setStatus(tr('الصورة غير صالحة.','Invalid image.'))}}}/>
+        {suggestImg&&<img src={suggestImg} alt="" className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/>}
+      </label>
       <button className={action} type="submit" disabled={busy}>{tr('ابعته لرادار','Send to Radar')}</button>
     </form>}
     {status&&<p role="status" className="text-sm">{status}</p>}
