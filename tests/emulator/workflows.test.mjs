@@ -83,6 +83,11 @@ test('manual payment: protected receipt, owner-only approval, concurrent duplica
   assert.equal((await get('messages/payment_'+one.data.requestId)).targetTab,'profile')
   assert.equal((await call(promo,owner,approval(two.data.requestId))).code,409)
   assert.equal(await get('subscriptions/user_2'),null)
+  const secondProof={...body,txRef:'R-67890'}
+  const attempts=await Promise.all(['one@example.test','two@example.test'].map(email=>call(promo,email,secondProof)))
+  assert.ok(attempts.every(attempt=>attempt.code===200))
+  const reviewed=await Promise.all(attempts.map(attempt=>call(promo,owner,{...approval(attempt.data.requestId),verifiedReference:'R67890'})))
+  assert.deepEqual(reviewed.map(attempt=>attempt.code).sort(),[200,409])
 })
 
 test('product publications and suggestions respect the published pause in real Firestore commits',async t=>{
