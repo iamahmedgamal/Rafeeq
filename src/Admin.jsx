@@ -135,7 +135,21 @@ function AdminSession({s}){
   const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
   const [u360Edit,setU360Edit]=useState(null)
-  const [u360Posts,setU360Posts]=useState([])
+  const [userPosts,setUserPosts]=useState(null)
+  const selectedUserUid=user360?.u.uid
+  const u360Posts=userPosts?.uid===selectedUserUid?userPosts?.items||[]:[]
+  const postsStatus=userPosts?.uid===selectedUserUid?userPosts?.status:'loading'
+  useEffect(()=>{
+    if(!selectedUserUid)return
+    let current=true
+    const posts=query(col('communityPosts'),where('uid','==',selectedUserUid),limit(10))
+    getDocs(posts).then(snapshot=>{
+      if(current)setUserPosts({uid:selectedUserUid,status:'ready',items:snapshot.docs.map(post=>({...post.data(),id:post.id}))})
+    }).catch(()=>{
+      if(current)setUserPosts({uid:selectedUserUid,status:'error',items:[]})
+    })
+    return()=>{current=false}
+  },[selectedUserUid])
   const [u360Days,setU360Days]=useState(30)
   const [u360MsgTitle,setU360MsgTitle]=useState('')
   const [u360MsgBody,setU360MsgBody]=useState('')
@@ -421,7 +435,16 @@ function AdminSession({s}){
   }
   const proUsersCount=(d.cProfs||[]).filter(x=>x.isPro).length
   const {pendingCount:pendingPays,EGP:totalEgp,USD:totalUsd}=summarizePayments(d.payReqs||[])
-  const openUser360=(uid)=>{if(!uid)return;const u=(d.users||[]).find(x=>x.uid===uid)||{uid};const cp=(d.cProfs||[]).find(c=>c.uid===uid);setUser360({u,cp});setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')});getDocs(query(collection(db,'communityPosts'),where('uid','==',uid),limit(10))).then(s=>setU360Posts(s.docs.map(x=>({...x.data(),id:x.id})))).catch(()=>setU360Posts([]))}
+  const openUser360=uid=>{
+    if(!uid)return
+    const u=(d.users||[]).find(x=>x.uid===uid)||{uid}
+    const cp=(d.cProfs||[]).find(c=>c.uid===uid)
+    if(user360?.u.uid!==uid)setUserPosts(null)
+    setUser360({u,cp})
+    setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')})
+    setU360MsgTitle('')
+    setU360MsgBody('')
+  }
   const dbNeedle=dbQ.trim().toLowerCase()
   const mergedUsersMap={}
   ;(d.users||[]).forEach(u=>{if(u?.uid)mergedUsersMap[u.uid]=u})
@@ -473,7 +496,7 @@ function AdminSession({s}){
           <div><h3 className="font-extrabold text-base">ملف المستخدم — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {user360.cp?.referralCode||'—'} · مدعو من: {user360.cp?.referredBy||'مباشر'} · عدد دعواته: {(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
             <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">النقاط: {user360.cp?.points??0}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات: {u360Posts.length}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات: {postsStatus==='ready'?u360Posts.length:'—'}</span>
             <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات: {(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length}</span>
             <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر: {(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length}</span>
           </div></div>
@@ -545,12 +568,18 @@ function AdminSession({s}){
               <button type="button" onClick={()=>run(async()=>{if(!u360MsgBody.trim())return;await addDoc(col('messages'),{title:u360MsgTitle.trim()||'رسالة من إدارة رفيق',body:u360MsgBody.trim(),kind:'inbox',to:'group',toUids:[user360.u.uid],from:user.email,ts:serverTimestamp()});const tok=await auth.currentUser.getIdToken();await fetch(apiUrl('/api/notify'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({uids:[user360.u.uid],title:u360MsgTitle.trim()||'رفيق',body:u360MsgBody.trim()})}).catch(()=>{});setU360MsgTitle('');setU360MsgBody('');setMsg('تم إرسال الرسالة والتنبيه للمستخدم ✓')})} className={btn+' shrink-0 bg-brand text-white'}>إرسال</button>
             </div>
           </div>
-          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:u360Edit.customTag||null,avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?{...x,cp:j.profile}:null);setMsg('تم تحديث بيانات المستخدم بنجاح ✓');await loadStatic()})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
+          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:u360Edit.customTag||null,avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?.u.uid===selectedUserUid?{...x,cp:j.profile}:x);setMsg('تم تحديث بيانات المستخدم بنجاح ✓');await loadStatic()})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
+        {postsStatus==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل منشورات المستخدم…</p>}
+        {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">منشورات المستخدم ما اتحمّلتش.</p>}
         {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم ({u360Posts.length}):</p>
           {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night">
             <span className="truncate flex-1">[{p.status||'active'}] {p.title||p.body?.slice(0,55)}</span>
-            <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'delete_item',targetType:'post',postId:p.id})});setU360Posts(ps=>ps.filter(x=>x.id!==p.id));setMsg('تم حذف المنشور')})} className="text-rose-600 font-bold shrink-0">حذف</button>
+            <button type="button" onClick={()=>run(async()=>{
+              const result=await adminApi('/api/community',{action:'delete_item',targetType:'post',postId:p.id})
+              if(!result.ok)throw new Error(result.error||'تعذر حذف المنشور')
+              setUserPosts(previous=>previous?.uid===selectedUserUid?{...previous,items:previous.items.filter(post=>post.id!==p.id)}:previous)
+            })} className="text-rose-600 font-bold shrink-0">حذف</button>
           </div>)}
         </div>}
         <div><p className="text-xs font-bold mb-1">طلبات الدفع ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
