@@ -3,92 +3,7 @@ import { useModal } from '../utils/useModal'
 import { Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { BUILTIN, EMERGENCY } from '../data/services'
-import { METRO_STATIONS, MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES } from '../data/transit'
-import { SCHOOLS } from '../data/schools'
-import { PARENTING_QA } from '../data/family'
-
-function normalizeAr(str = '') {
-  return String(str || '')
-    .toLowerCase()
-    .replace(/[أإآ]/g, 'ا')
-    .replace(/ة/g, 'ه')
-    .replace(/ى/g, 'ي')
-    .replace(/[ًٌٍَُِّْ]/g, '')
-}
-
-export function localSmartAnswer(q) {
-  const s = String(q || '').trim()
-  if (!s) return 'اكتب سؤالك وهساعدك فوراً.'
-  const nq = normalizeAr(s)
-
-  // 1. Common Egyptian alias shortcuts (e.g., بطاقتي ضاعت, رمسيس, فيش, باسبور, توكيل)
-  if (/بطاقتي|بطاقه|رقم قومي|سجل مدني/.test(nq)) {
-    const idSvc = BUILTIN.find(x => x.id === 'national-id') || BUILTIN[0]
-    if (idSvc) {
-      return `📌 ${idSvc.name} (بدل فاقد / تجديد / أول مرة):\n• أونلاين: متاح عبر بوابة مصر الرقمية (${idSvc.online})\n• الأوراق المطلوبة: ${(idSvc.docs || []).slice(0, 4).join('، ')}\n• نصيحة: لو بطاقتك ضاعت، تقدر تطلب بدل فاقد فوراً من بوابة مصر الرقمية أو أقرب سجل مدني مميكن (موجود في قسم «ورقك»).`
-    }
-  }
-  if (/رمسيس|محطه مصر|الشهداء/.test(nq)) {
-    return '🚇 أقرب محطة مترو لميدان رمسيس ومحطة مصر للقطارات هي محطة «الشهداء» (محطة تبادلية بين الخط الأول المرج–حلوان والخط الثاني شبرا–المنيب). تقدر تحسب سعر التذكرة والمسار من قسم «المواصلات».'
-  }
-  if (/باسبور|جواز سفر|جوازات/.test(nq)) {
-    const pSvc = BUILTIN.find(x => x.id === 'passport' || normalizeAr(x.name).includes('جواز'))
-    if (pSvc) {
-      return `🛂 ${pSvc.name}:\n• الأوراق: ${(pSvc.docs || []).slice(0, 4).join('، ')}\n• الجهة: الإدارة العامة للجوازات بالعباسية أو فروع الجوازات بالمحافظات (راجع أقرب فرع في قسم «ورقك»).`
-    }
-  }
-  if (/فيش|صحيفه الحاله|تشبيه/.test(nq)) {
-    const cSvc = BUILTIN.find(x => x.id === 'criminal-record' || normalizeAr(x.name).includes('فيش'))
-    if (cSvc) {
-      return `📄 ${cSvc.name}:\n• أونلاين: متاح عبر بوابة وزارة الداخلية ومصر الرقمية بشرط سبق تسجيل البصمات.\n• الأوراق: ${(cSvc.docs || []).slice(0, 3).join('، ')}.`
-    }
-  }
-  if (/توكيل|شهر عقاري/.test(nq)) {
-    const nSvc = BUILTIN.find(x => x.id === 'notary' || normalizeAr(x.name).includes('شهر عقاري'))
-    if (nSvc) {
-      return `⚖️ ${nSvc.name}:\n• احجز موعدك مسبقاً عبر تطبيق «أرغب في عمل توكيل» أو بوابة مصر الرقمية.\n• الأوراق: ${(nSvc.docs || []).slice(0, 3).join('، ')}.`
-    }
-  }
-  if (/طوارئ|اسعاف|نجده|مطافي|حريق|سموم/.test(nq)) {
-    return '🚨 أهم أرقام الطوارئ في مصر:\n' + EMERGENCY.slice(0, 5).map(([n, p]) => `• ${n}: ${p}`).join('\n')
-  }
-
-  // 2. Match across all 29+ Government Services
-  const svc = BUILTIN.find(x => {
-    const nx = normalizeAr(x.name)
-    return nx.split(' ').some(w => w.length > 2 && nq.includes(w)) ||
-      (x.docs || []).some(d => normalizeAr(d).split(' ').some(w => w.length > 3 && nq.includes(w)))
-  })
-  if (svc) {
-    return `📌 ${svc.name}\n• أونلاين: ${svc.online}\n• الأوراق: ${(svc.docs || []).slice(0, 4).join('، ')}\n• افتح قسم «ورقك» لمعرفة أقرب مكتب ومواعيد العمل.`
-  }
-
-  // 3. Match Metro Stations, Microbus Hubs, SuperJet & Buses
-  const st = METRO_STATIONS.find(m => nq.includes(normalizeAr(m.name)))
-  if (st) {
-    return `🚇 محطة مترو «${st.name}» تقع على ${st.lines.join(' و ')}. افتح قسم «المواصلات» لحساب سعر التذكرة وأسرع مسار.`
-  }
-  const hub = MICROBUS_HUBS.find(h => nq.includes(normalizeAr(h.hub.split(' ')[1] || h.hub)) || (h.routes || []).some(r => nq.includes(normalizeAr(r))))
-  if (hub) {
-    return `🚐 ${hub.hub} (${hub.gov}): خطوط متاحة نحو ${(hub.routes || []).slice(0, 4).join('، ')}.`
-  }
-  const ic = INTERCITY_BUSES.find(b => nq.includes(normalizeAr(b.company.split(' ')[0])) || /سوبر جيت|جو باص|بلو باص|سفر/.test(nq))
-  if (ic) return `🚌 ${ic.company}: ${ic.route} · السعر التقريبي: ${ic.fare} · ${ic.schedule}`
-  const bus = PUBLIC_BUSES.find(b => s.includes(b.no) || nq.includes(normalizeAr(b.route)))
-  if (bus) {
-    return `🚌 أتوبيس نقل عام رقم ${bus.no}: من ${bus.from} إلى ${bus.to}.`
-  }
-
-  // 4. Match Schools & Family Health
-  const sch = SCHOOLS.find(sc => nq.includes(normalizeAr((sc.name || '').split(' ')[0])) || (sc.area && nq.includes(normalizeAr(sc.area))))
-  if (sch) return `🏫 ${sch.name} (${sch.gov}${sch.area ? ' - ' + sch.area : ''}) · ${sch.type || ''} · المصروفات: ${sch.fees || 'راجع المدرسة للتأكيد'}`
-  const qWords = nq.split(' ').filter(w => w.length > 3)
-  const qa = PARENTING_QA.find(qItem => qItem.q && qWords.filter(w => normalizeAr(qItem.q).split(' ').includes(w)).length >= 2)
-  if (qa) return `👶 ${qa.q}\n${qa.a}`
-
-  return 'تقدر تسألني عن أي مصلحة حكومية (بطاقة، جواز سفر، فيش، شهر عقاري، رخصة)، أو أي محطة مترو وقطار وسوبر جيت، أو مصروفات المدارس وصحة الأسرة!'
-}
+import { localSmartAnswer, maskPrivateQuestion } from '../utils/assistantGuidance'
 
 const WELCOME_AR = 'أهلاً! أنا رفيق. اسألني عن أي مصلحة حكومية، مشوار مترو أو مواصلات، أو حاجة تخص الأسرة والأطفال.'
 const WELCOME_EN = "Hi, I'm Rafeeq. Ask me about government services, metro and transit routes, or family care."
@@ -151,7 +66,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   }
 
   const ask = async (textOverride, { retry = false } = {}) => {
-    const query = (textOverride ?? q).trim()
+    const query = maskPrivateQuestion((textOverride ?? q).trim())
     if (!query || busy) return
     setQ('')
     const base = retry ? messages.filter(m => !m.error) : [...messages, { role: 'user', text: query }]
@@ -162,7 +77,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     let next
     try {
       const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
-      const local = localSmartAnswer(query)
+      const local = localSmartAnswer(query,lang)
       const r = await fetch(apiUrl('/api/ai'), {
         method: 'POST', signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
@@ -174,7 +89,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
       else if (j?.answer) next = [...base, { role: 'assistant', text: j.answer, mode: 'ai' }]
       else {
         const why = j?.reason === 'daily_limit' ? (isEn ? 'Daily limit reached.' : 'وصلت للحد اليومي للأسئلة الذكية.') : j?.reason === 'no_key' ? (isEn ? 'Smart answers are not enabled yet.' : 'الإجابات الذكية مش مفعّلة لسه.') : j?.error || (isEn ? 'Smart answers are unavailable right now.' : 'الإجابات الذكية مش متاحة دلوقتي.')
-        next = [...base, { role: 'assistant', text: local, mode: 'local', note: why + (isEn ? ' This answer is from Rafeeq’s own data.' : ' الرد ده من بيانات رفيق نفسها.') }]
+        next = [...base, { role: 'assistant', text: local, mode: 'local', note: why + (isEn ? ' The guidance below uses Rafeeq’s saved directory.' : ' الإرشاد ده من دليل رفيق المحفوظ.') }]
       }
     } catch (e) {
       const timedOut = e?.name === 'AbortError'

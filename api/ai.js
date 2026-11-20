@@ -1,3 +1,4 @@
+import { maskPrivateQuestion } from '../src/utils/assistantGuidance.js'
 import { liveSection } from '../src/utils/liveControl.js'
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import crypto from 'node:crypto'
@@ -55,6 +56,7 @@ async function loadVerifiedServicesContext(base, fsHeaders, question) {
     const docs = (j.documents || []).map(fromFsDoc)
     const words = String(question || '').toLowerCase().split(/\s+/).filter(w => w.length > 2).slice(0, 6)
     const matched = docs.filter(d => {
+      if(!d.verifiedAt||!(d.sourceUrl||d.link||d.source))return false
       const hay = `${d.name || ''} ${d.note || ''} ${(d.docs || []).join(' ')}`.toLowerCase()
       return words.some(w => hay.includes(w))
     }).slice(0, 4)
@@ -63,11 +65,9 @@ async function loadVerifiedServicesContext(base, fsHeaders, question) {
 }
 
 export function sanitizeAiQuestion(question = '') {
-  return String(question || '')
+  return maskPrivateQuestion(question)
     .replace(/<[^>]*>/g, ' ')
     .replace(/(ignore\s+(all\s+)?previous\s+instructions|system\s*:|assistant\s*:|developer\s*:)/gi, '')
-    .replace(/[0-9٠-٩۰-۹][0-9٠-٩۰-۹ .-]{9,}[0-9٠-٩۰-۹]/g, '[رقم محجوب]')
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[بريد محجوب]')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 400)
