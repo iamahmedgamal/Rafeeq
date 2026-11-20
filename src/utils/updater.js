@@ -1,5 +1,5 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.8.2'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 282
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.8.3'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 283
 export const APP_RELEASE_NOTES = "إضافة طلب إذن الكاميرا الفوري لأندرويد عند مسح الباركود.\nدعم الاستيراد الجماعي للمنتجات والبدائل من لوحة الإدارة.\nتبسيط التبليغ عن الباركود المفقود وإظهار بلد تسجيل الكود.\nتنظيف بيانات المدارس من الأرقام الوهمية والسجلات المكررة."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eEuo pipefail
+export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
 trap 'echo "::error title=Signed APK upgrade failed::See the previous upgrade verification command."' ERR
 package=eg.rafeeq.app
 baseline=${1:?}

@@ -11,7 +11,7 @@ fi
 
 for attempt in 1 2 3; do
   echo "Android test image installation attempt $attempt of 3."
-  if timeout 8m "$sdkmanager" --sdk_root="$sdk_root" "$image" &&
+  if timeout 8m "$sdkmanager" --sdk_root="$sdk_root" "platform-tools" "$image" &&
     [[ -s "$image_path/package.xml" && -s "$image_path/system.img" ]]; then
     exit 0
   fi

@@ -342,6 +342,7 @@ jobs:
       - name: Stop test emulator
         if: always() && steps.verify.outputs.approved == 'true'
         run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           timeout 5s adb -s emulator-5554 emu kill || true
           if [[ -s "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid" ]]; then
             kill "$(cat "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid")" 2>/dev/null || true

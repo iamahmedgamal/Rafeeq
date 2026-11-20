@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
 export ANDROID_AVD_HOME="${RUNNER_TEMP:?}/rafeeq-avd"
 export ANDROID_SERIAL=emulator-5554
 out="$RUNNER_TEMP/rafeeq-emulator-diagnostics"
