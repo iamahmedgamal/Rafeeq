@@ -52,3 +52,5 @@ npm run test:rules    # اختبارات قواعد Firestore على المحا�
 ## خطة التطوير والاستمرارية
 
 راجع `UPGRADE_MASTER_PLAN.md` للخطة المعتمدة ومراحل التطوير ومعايير الجودة، و`docs/RELEASE_READINESS.md` لحدود الاختبارات والتحقق.
+
+Rafeeq v2.8.1 — Build 281
