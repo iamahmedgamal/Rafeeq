@@ -95,11 +95,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={authStats?(authStats.truncated?'من نتائج Firebase Auth المحدودة':'من Firebase Auth'):'من سجلات التطبيق المحمّلة'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={authStats?'من Firebase Auth':'من سجلات التطبيق المحمّلة'} />
-        <Stat label="فاتحين التطبيق (النشطين)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`متصلين آخر ٣ دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':'سجلات التطبيق مش متاحة'}`} />
+        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={authStats?'حسابات مجهولة في Firebase Auth':'حسابات مجهولة من سجلات التطبيق المحمّلة'} />
+        <Stat label="نشطين آخر ٣٠ يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`متصلين آخر ٣ دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':'سجلات التطبيق مش متاحة'}`} />
         <Stat label="تنزيلات أحدث APK" value={fmtNum(ghDownloads)} icon={Wifi} foot="من GitHub Releases" onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="حسابات معلّمة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={d.paymentsLoaded ? `مدفوعات مؤكدة في آخر ٢٠٠ طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : undefined} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
-        <Stat label="مفعّلين الإشعارات" value={pushPct===null?'—':`${pushPct}%`} icon={BellRing} foot={`${fmtNum(d.tokensCount)} جهاز`} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
+        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={d.paymentsLoaded ? `مدفوعات مؤكدة في آخر ٢٠٠ طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : 'من ملفات المجتمع المحمّلة'} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="سجلات مرتبطة بالإشعارات" value={pushPct===null?'—':`${pushPct}%`} icon={BellRing} foot={`${fmtNum(d.tokensCount)} جهاز`} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="المساعد الذكي (آخر ١٠٠ سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?undefined:`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs)}ms`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
       </div>
@@ -139,7 +139,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <BarList sort={false} format={fmtNum} items={[
             { label: 'زيارات الموقع ضمن أحدث ٥٠٠٠ حدث', value: events?.filter(e => e.p === 'landing_visit').length },
-            { label: 'حسابات', value: total },
+            { label: 'أحداث تثبيت مسجلة داخل التطبيق', value: d.st?.installs },
+            { label: 'سجلات مستخدمين في Firestore', value: total },
             { label: 'سجّلوا بجوجل', value: googleAccountsCount },
             { label: 'فعّلوا الإشعارات', value: d.tokensCount },
             { label: 'Pro', value: d.profilesLoaded?proUsersCount:null }

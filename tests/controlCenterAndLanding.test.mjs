@@ -70,3 +70,14 @@ test('payment receipts accept raster data URLs and reject active or external con
   assert.equal(isReceiptImage('https://example.test/receipt.png'), false)
   assert.equal(isReceiptImage('data:image/png;base64,' + 'a'.repeat(220000)), false)
 })
+
+test('dashboard activity skips invalid dates and timestamps ahead of the measurement window', async () => {
+  const { activeUsers } = await import('../src/admin/analytics.js')
+  const now = Date.parse('2026-11-20T12:00:00Z')
+  assert.deepEqual(activeUsers([
+    { lastSeen: '2026-11-20T10:00:00Z' },
+    { lastSeen: '2026-11-20T14:00:00Z' },
+    { lastSeen: { seconds: Infinity } },
+    { firstSeen: '2026-11-15T12:00:00Z' }
+  ], now), { dau: 1, wau: 2, mau: 2 })
+})

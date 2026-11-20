@@ -1,3 +1,4 @@
+import { toDate, providerOf, DAY } from './admin/analytics'
 import { CAMPAIGN_GROUP_LIMIT, campaignPushBatches } from './admin/campaign'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { adminApi } from './admin/api'
@@ -10,7 +11,7 @@ import {audit} from './audit'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
-const days=t=>{const ms=t?.toMillis?.()??(typeof t==='string'?Date.parse(t):NaN);return Number.isFinite(ms)?Math.max(0,(Date.now()-ms)/86400000):Infinity}
+const days=t=>{const date=toDate(t);const age=date?(Date.now()-date.getTime())/DAY:Infinity;return age<0?Infinity:age}
 const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'—'}
 const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
 
@@ -38,9 +39,9 @@ export default function AdminAudience({ canReadTickets }){
   }
   useEffect(()=>{load()},[canReadTickets])
   const nq=catalogSearchKey(q)
-  const isGoogle=user=>user.provider==='google.com'||(!user.provider&&!!user.email)
-  const shown=users.filter(u=>(authFlt==='all'||(authFlt==='google'?isGoogle(u):!u.email))&&(!nq||[u.name,u.email,u.uid,u.device].some(value=>catalogSearchKey(value).includes(nq)))).slice(0,60)
-  const match=u=>(flt.auth==='any'||(flt.auth==='yes'?isGoogle(u):!u.email))&&(flt.push==='any'||!!tokens[u.id])&&(flt.platform==='any'||u.platform===flt.platform)&&(flt.active==='any'||days(u.lastSeen)<=+flt.active)&&(flt.installed==='any'||!!u.standalone)
+  const isGoogle=user=>providerOf(user)==='google.com'
+  const shown=users.filter(u=>(authFlt==='all'||(authFlt==='google'?isGoogle(u):providerOf(u)==='anonymous'))&&(!nq||[u.name,u.email,u.uid,u.device].some(value=>catalogSearchKey(value).includes(nq)))).slice(0,60)
+  const match=u=>(flt.auth==='any'||(flt.auth==='yes'?isGoogle(u):providerOf(u)==='anonymous'))&&(flt.push==='any'||!!tokens[u.id])&&(flt.platform==='any'||u.platform===flt.platform)&&(flt.active==='any'||days(u.lastSeen)<=+flt.active)&&(flt.installed==='any'||!!u.standalone)
   const matches=mode==='all'?[]:mode==='filter'?users.filter(match):users.filter(u=>picked.includes(u.id))
   const targets=matches.slice(0,CAMPAIGN_GROUP_LIMIT)
   const pushCount=mode==='all'?Object.keys(tokens).length:targets.filter(u=>tokens[u.id]).length
