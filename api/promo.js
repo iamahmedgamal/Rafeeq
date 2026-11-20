@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { isReceiptImage } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
+import { savePaymentSubmission } from '../server/_paymentSubmission.js'
 import { reviewPayment } from '../server/_paymentReview.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
 import { applyCors } from '../server/_cors.js'
@@ -200,7 +201,7 @@ export default async function handler(req, res) {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
       if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
-      const { days, method, amount, payerAccount = '', txRef = '', receiptData = '' } = req.body || {}
+      const { days, method, amount, payerAccount = '', txRef = '', receiptData = '', submissionId = '' } = req.body || {}
       const pricesRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
       if (!pricesRes.ok) {
         return res.status(pricesRes.status === 404 ? 409 : 503).json({ error: 'خطط الدفع غير متاحة حالياً' })
@@ -220,38 +221,19 @@ export default async function handler(req, res) {
       const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
       const cleanReceipt = isReceiptImage(receiptData) ? receiptData : ''
-      const requestId = `PAY-${randomUUID().toUpperCase()}`
+      if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
       const nowIso = new Date().toISOString()
       let prof = {}
       const pr = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
       if (pr.ok) prof = fromFsDoc(await pr.json())
-      const wRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}?currentDocument.exists=false`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({
-          fields: toFsDoc({
-            requestId,
-            uid: user.uid,
-            email: user.email || '',
-            displayName: String(prof.displayName || user.name || ''),
-            username: String(prof.username || ''),
-            plan: plan.label,
-            planLabel: plan.label,
-            days: plan.days,
-            method,
-            amount: price,
-            currency,
-            payerAccount: cleanPayer,
-            txRef: String(txRef || '').trim().slice(0, 80),
-            receiptData: cleanReceipt,
-            status: 'pending',
-            delivered: false,
-            createdAt: nowIso
-          })
-        })
-      })
-      if (!wRes.ok) return res.status(500).json({ error: 'تعذر حفظ طلب الدفع، حاول مرة أخرى' })
-      return res.status(200).json({ ok: true, requestId })
+      const result = await savePaymentSubmission({ base, headers: fsHeaders, proof: {
+        submissionId, uid: user.uid, email: user.email, displayName: String(prof.displayName || user.name || ''),
+        username: String(prof.username || ''), plan: plan.label, planLabel: plan.label, days: plan.days,
+        method, amount: price, currency, payerAccount: cleanPayer, txRef: String(txRef || '').trim().slice(0, 80),
+        receiptData: cleanReceipt, createdAt: nowIso
+      } })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true, requestId: result.requestId, duplicate: !!result.duplicate })
     }
 
     if (action === 'admin_review_payment') {

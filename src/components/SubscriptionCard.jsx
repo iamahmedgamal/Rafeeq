@@ -1,7 +1,7 @@
 import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, doc, getDoc, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
 import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
@@ -62,6 +62,8 @@ export default function SubscriptionCard({ lang = 'ar' }) {
   const [txRef, setTxRef] = useState('')
   const [receiptData, setReceiptData] = useState('')
   const [proofBusy, setProofBusy] = useState(false)
+  const pendingProof = useRef(null)
+  const proofLock = useRef(false)
   const [lastProofText, setLastProofText] = useState('')
   const [payments, setPayments] = useState([])
   const [paymentsStatus, setPaymentsStatus] = useState('')
@@ -160,7 +162,8 @@ export default function SubscriptionCard({ lang = 'ar' }) {
       setMsg({ type: 'err', text: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه.' })
       return
     }
-    if (proofBusy) return
+    if (proofLock.current) return
+    proofLock.current = true
     setProofBusy(true)
     setMsg({ type: '', text: '' })
     try {
@@ -168,11 +171,16 @@ export default function SubscriptionCard({ lang = 'ar' }) {
       const methodLabel = selMethod === 'paypal' ? 'PayPal (USD)' : 'InstaPay (EGP)'
       const amountVal = selMethod === 'paypal' ? planDetails.usd : planDetails.egp
       const currencyVal = selMethod === 'paypal' ? 'USD' : 'EGP'
+      const fingerprint = JSON.stringify([u.uid, planDetails.days, methodLabel, amountVal, payerAccount.trim(), txRef.trim()])
+      if (pendingProof.current?.fingerprint !== fingerprint) {
+        pendingProof.current = { fingerprint, id: crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('') }
+      }
       const r = await fetch(apiUrl('/api/promo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
         body: JSON.stringify({
           action: 'submit_payment_proof',
+          submissionId: pendingProof.current.id,
           days: planDetails.days,
           method: methodLabel,
           amount: amountVal,
@@ -182,7 +190,8 @@ export default function SubscriptionCard({ lang = 'ar' }) {
         })
       })
       const j = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(j.error || 'تعذر تسجيل طلب الدفع')
+      if (!r.ok || !j.ok || !j.requestId) throw new Error(j.error || 'تعذر تأكيد حفظ طلب الدفع')
+      pendingProof.current = null
 
       const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
       const bodyText = `رقم الطلب: ${j.requestId}\nالحساب المحول منه: ${payerAccount.trim()}\nالباقة: ${planDetails.label} (${amountVal} ${currencyVal})`
@@ -190,10 +199,11 @@ export default function SubscriptionCard({ lang = 'ar' }) {
       setPayerAccount('')
       setTxRef('')
       setReceiptData('')
-      setMsg({ type: 'ok', text: `تم إرسال إثبات الدفع بنجاح (${j.requestId})! هيتم مراجعته وتفعيل الباقة فوراً. (إيميل الدعم: ${recipients})` })
+      setMsg({ type: 'ok', text: j.duplicate ? `الطلب (${j.requestId}) متسجل بالفعل. تابع حالته من طلباتي.` : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. إيميل الدعم: ${recipients}` })
     } catch (err) {
       setMsg({ type: 'err', text: err.message || 'تعذر تسجيل الطلب' })
     } finally {
+      proofLock.current = false
       setProofBusy(false)
     }
   }
