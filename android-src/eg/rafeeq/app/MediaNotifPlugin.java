@@ -8,13 +8,14 @@ import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Build;
+import androidx.core.content.ContextCompat;
 import com.getcapacitor.*;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 @CapacitorPlugin(name = "MediaNotif")
 public class MediaNotifPlugin extends Plugin {
   private static final String CH_ID = "rafeeq_media_playback_v2";
-  private static final int NOTIF_ID = 9901;
+  private static final int NOTIF_ID = 9902;
   private static final String ACT_STOP = "eg.rafeeq.app.MEDIA_STOP";
   private static final String ACT_TOGGLE = "eg.rafeeq.app.MEDIA_TOGGLE";
   private BroadcastReceiver receiver;
@@ -46,7 +47,11 @@ public class MediaNotifPlugin extends Plugin {
       @Override
       public void onReceive(Context c, Intent i) {
         String a = i.getAction();
-        if (ACT_STOP.equals(a)) {
+        if (RafeeqAudioService.ACT_RADIO_STATE.equals(a)) {
+          JSObject state = new JSObject();
+          state.put("state", RafeeqAudioService.radioStatus);
+          notifyListeners("radioState", state);
+        } else if (ACT_STOP.equals(a)) {
           emitAction("stop");
           if (mediaSession != null) mediaSession.setActive(false);
           NotificationManager nm = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
@@ -59,8 +64,22 @@ public class MediaNotifPlugin extends Plugin {
     IntentFilter f = new IntentFilter();
     f.addAction(ACT_STOP);
     f.addAction(ACT_TOGGLE);
-    if (Build.VERSION.SDK_INT >= 33) getContext().registerReceiver(receiver, f, Context.RECEIVER_NOT_EXPORTED);
-    else getContext().registerReceiver(receiver, f);
+    f.addAction(RafeeqAudioService.ACT_RADIO_STATE);
+    ContextCompat.registerReceiver(getContext(), receiver, f, ContextCompat.RECEIVER_NOT_EXPORTED);
+  }
+
+  @PluginMethod
+  public void getRadioState(PluginCall call) {
+    JSObject state = new JSObject();
+    state.put("state", RafeeqAudioService.radioStatus);
+    call.resolve(state);
+  }
+
+  @Override
+  protected void handleOnDestroy() {
+    if (receiver != null) getContext().unregisterReceiver(receiver);
+    if (mediaSession != null) mediaSession.release();
+    super.handleOnDestroy();
   }
 
   @PluginMethod
@@ -68,7 +87,7 @@ public class MediaNotifPlugin extends Plugin {
     String url = call.getString("url", "");
     String title = call.getString("title", "إذاعة القرآن الكريم — القاهرة");
     String artist = call.getString("artist", "بث مباشر · تطبيق رفيق");
-    if (url.isEmpty()) { call.reject("missing_url"); return; }
+    if (!url.startsWith("https://")) { call.reject("invalid_url"); return; }
     Context ctx = getContext();
     Intent svc = new Intent(ctx, RafeeqAudioService.class);
     svc.setAction(RafeeqAudioService.ACT_PLAY);
@@ -98,9 +117,7 @@ public class MediaNotifPlugin extends Plugin {
   public void stopNative(PluginCall call) {
     Context ctx = getContext();
     try {
-      Intent svc = new Intent(ctx, RafeeqAudioService.class);
-      svc.setAction(RafeeqAudioService.ACT_STOP);
-      ctx.startService(svc);
+      ctx.stopService(new Intent(ctx, RafeeqAudioService.class));
     } catch (Exception ignored) {}
     call.resolve();
   }

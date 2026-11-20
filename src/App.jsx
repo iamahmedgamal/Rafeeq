@@ -1,3 +1,4 @@
+import { parseAppDeepLink } from './utils/appDeepLinks'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { useModal } from './utils/useModal'
 import { dismissActiveModal, hasPendingModalBack } from './utils/modalStack'
@@ -553,11 +554,15 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </section>
 
-    <PfGroup id="pf-look" title="المظهر والاهتزاز">
+    <PfGroup id="pf-look" title={en?'Appearance, language and haptics':'المظهر واللغة والاهتزاز'}>
       <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
         <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
         <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',Smartphone]]}/>
 
+        <div role="group" aria-label={en?'App language':'لغة التطبيق'}>
+          <p className="mb-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'App language':'لغة التطبيق'}</p>
+          <PfSegment value={lang} onChange={setLang} options={[['ar','العربية'],['en','English']]}/>
+        </div>
         <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Touch vibration (Haptic)':'اهتزاز اللمس (Haptic)'}</p>
         <PfSegment value={hapticLvl} onChange={v=>{const next=setHapticLevel(v,true);setHapticLvl(next)}} options={HAPTIC_LEVELS.map(h=>[h.id,h.label])}/>
       </div>
@@ -1029,7 +1034,7 @@ export default function SuperApp({theme,setTheme}){
       const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
       const dest=target==='support'?'suggest':target
-      if(dest&&['home','worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','suggest'].includes(dest)){
+      if(dest&&['home','worship','family','services','transit','community','bills','vault','schools','abroad','emergency','inbox','suggest','profile'].includes(dest)){
         setTab(dest);ls.set('rfq_last_tab',dest)
       }
     }
@@ -1037,30 +1042,36 @@ export default function SuperApp({theme,setTheme}){
       const urlTab=new URLSearchParams(window.location.search).get('tab')
       if(urlTab)routeFromNotif({targetTab:urlTab})
     }catch{}
+    let active=true
+    const listeners=[]
+    const listen=async (plugin,event,listener)=>{
+      const handle=await plugin.addListener(event,data=>{if(active)listener(data)})
+      if(active)listeners.push(handle)
+      else await handle.remove()
+    }
     if(isNative()){
       autoScheduleStartupReminders().catch(()=>{})
       registerNativePushToken(false).catch(()=>{})
       syncAllWidgets().catch(()=>{})
-      checkForAppUpdate().then(u=>u&&setRemoteVersion(u))
-      import('@capacitor/local-notifications').then(m=>{
-        const ln=m?.LocalNotifications
-        if(ln?.addListener){
-          Promise.resolve(ln.addListener('localNotificationActionPerformed',ev=>{
-            const n=ev?.notification||{}
-            routeFromNotif(n.extra||{},n.title,n.body)
-          })).catch(()=>{})
+      checkForAppUpdate().then(u=>{if(active&&u)setRemoteVersion(u)}).catch(()=>{})
+      import('@capacitor/local-notifications').then(({LocalNotifications})=>listen(LocalNotifications,'localNotificationActionPerformed',ev=>{
+        const n=ev?.notification||{}
+        routeFromNotif(n.extra||{},n.title,n.body)
+      })).catch(()=>{})
+      import('@capacitor/push-notifications').then(({PushNotifications})=>listen(PushNotifications,'pushNotificationActionPerformed',ev=>{
+        const n=ev?.notification||{}
+        routeFromNotif(n.data||{},n.title,n.body)
+      })).catch(()=>{})
+      import('@capacitor/app').then(async({App})=>{
+        const routeLink=({url}={})=>{
+          const intent=parseAppDeepLink(url)
+          if(active&&intent)routeFromNotif(intent)
         }
-      }).catch(()=>{})
-      import('@capacitor/push-notifications').then(m=>{
-        const pn=m?.PushNotifications
-        if(pn?.addListener){
-          Promise.resolve(pn.addListener('pushNotificationActionPerformed',ev=>{
-            const n=ev?.notification||{}
-            routeFromNotif(n.data||{},n.title,n.body)
-          })).catch(()=>{})
-        }
+        await listen(App,'appUrlOpen',routeLink)
+        routeLink(await App.getLaunchUrl())
       }).catch(()=>{})
     }
+    return()=>{active=false;listeners.forEach(handle=>{handle.remove().catch(()=>{})})}
   },[])
   useEffect(()=>{if(!ok||isNative()||!('Notification' in window)||Notification.permission!=='granted')return;enablePush(VAPID_KEY).catch(()=>{})},[ok])
   useEffect(()=>{

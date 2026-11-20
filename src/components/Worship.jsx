@@ -364,17 +364,33 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   useEffect(() => {
     const mn = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.MediaNotif : null
     if (!mn?.addListener) return
-    let h = null
-    try {
-      Promise.resolve(mn.addListener('mediaAction', ev => {
-        if (ev?.action === 'stop' || ev?.action === 'toggle') {
-          try { radioRef.current?.pause(); setRadioOn(false) } catch {}
-          try { quranAudioRef.current?.pause(); setPlayingAudio(false) } catch {}
-          syncMediaPlaybackNotif(false)
-        }
-      })).then(l => { h = l }).catch(() => {})
-    } catch {}
-    return () => { try { h?.remove?.() } catch {} }
+    let active = true
+    const listeners = []
+    const listen = (event, fn) => Promise.resolve(mn.addListener(event, fn)).then(handle => {
+      if (active) listeners.push(handle)
+      else handle?.remove?.()
+    })
+    const reflectRadioState = ({ state } = {}) => {
+      if (!active) return
+      setRadioLoading(state === 'loading')
+      setRadioOn(state === 'playing')
+      if (state === 'failed') setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.')
+    }
+    listen('mediaAction', ev => {
+      if (ev?.action === 'stop' || ev?.action === 'toggle') {
+        radioRef.current?.pause()
+        quranAudioRef.current?.pause()
+        setPlayingAudio(false)
+        setRadioOn(false)
+        mn.hide?.().catch(()=>{})
+      }
+    }).catch(()=>{})
+    if (mn.getRadioState) listen('radioState', reflectRadioState)
+      .then(()=>mn.getRadioState()).then(reflectRadioState).catch(()=>{})
+    return () => {
+      active = false
+      listeners.forEach(handle => handle?.remove?.())
+    }
   }, [])
 
   const toggleSurahAudio = async () => {
@@ -546,8 +562,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (isAndroidNative && urls[0]) {
       try {
         await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
-        setRadioOn(true)
-        setRadioLoading(false)
+        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); setRadioLoading(false) }
         return
       } catch {}
     }
@@ -1227,7 +1242,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
           <button type="button" disabled={radioLoading} onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
-            {radioLoading ? 'جاري الاتصال...' : radioOn ? <><Volume2 size={18} />إيقاف الإذاعة</> : <><VolumeX size={18} />تشغيل البث المباشر</>}
+            {radioLoading ? (en?'Connecting…':'جاري الاتصال…') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}

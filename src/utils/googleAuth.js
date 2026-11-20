@@ -1,5 +1,5 @@
 import {GoogleAuthProvider,linkWithCredential,linkWithPopup,signInWithCredential,signInWithPopup,signOut} from 'firebase/auth'
-import {auth} from '../firebase'
+import {auth,releaseNativePushToken} from '../firebase'
 import {isNative} from './reminders'
 
 // Turns a Google credential into a Firebase session. If the user is currently
@@ -42,8 +42,9 @@ export async function signInWithGoogle(){
 }
 
 export async function signOutEverywhere(){
-  await signOut(auth)
-  if(isNative()){
+  if(!isNative())return signOut(auth)
+  await releaseNativePushToken(async()=>{
     try{const {FirebaseAuthentication}=await import('@capacitor-firebase/authentication');await FirebaseAuthentication.signOut()}catch{}
-  }
+    await signOut(auth)
+  })
 }

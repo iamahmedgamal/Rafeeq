@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.net.Uri;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 import java.util.Locale;
@@ -33,27 +34,36 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     return t.trim().split(" ")[0];
   }
 
-  private static void scheduleNextRefresh(Context context) {
-    try {
-      AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-      if (am == null) return;
-      Calendar target = Calendar.getInstance();
-      // Recompute countdown and select the new dated table after midnight.
-      target.add(Calendar.MINUTE, 1);
-      target.set(Calendar.SECOND, 2);
-      target.set(Calendar.MILLISECOND, 0);
-      AppWidgetManager mgr = AppWidgetManager.getInstance(context);
-      int[] ids = mgr.getAppWidgetIds(new ComponentName(context, PrayerWidgetProvider.class));
-      if (ids == null || ids.length == 0) return;
-      Intent i = new Intent(context, PrayerWidgetProvider.class).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-      i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
-      PendingIntent pi = PendingIntent.getBroadcast(context, 9910, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-      am.set(AlarmManager.RTC, target.getTimeInMillis(), pi);
-    } catch (Exception ignored) {}
+  private static PendingIntent refreshIntent(Context context) {
+    Intent intent = new Intent(context, PrayerWidgetProvider.class).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+    return PendingIntent.getBroadcast(context, 9910, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+  }
+
+  private static void scheduleNextRefresh(Context context, long at) {
+    AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    if (alarms != null) alarms.set(AlarmManager.RTC, at, refreshIntent(context));
+  }
+
+  @Override
+  public void onDisabled(Context context) {
+    AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    if (alarms != null) alarms.cancel(refreshIntent(context));
+  }
+
+  @Override
+  public void onReceive(Context context, Intent intent) {
+    String action = intent.getAction();
+    if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+        || Intent.ACTION_TIME_CHANGED.equals(action) || (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)
+        && !intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS))) {
+      AppWidgetManager widgets = AppWidgetManager.getInstance(context);
+      onUpdate(context, widgets, widgets.getAppWidgetIds(new ComponentName(context, PrayerWidgetProvider.class)));
+    } else super.onReceive(context, intent);
   }
 
   @Override
   public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) {
+    if (ids == null || ids.length == 0) return;
     SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
     String gov = sp.getString("prayerGov", sp.getString("prayerSub", "القاهرة الكبرى"));
     String timezone = sp.getString("prayerTimezone", "Africa/Cairo");
@@ -102,6 +112,13 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       tomorrow = true;
     }
     String countdown;
+    Calendar midnight = (Calendar) nextDay.clone();
+    midnight.set(Calendar.HOUR_OF_DAY, 0);
+    midnight.set(Calendar.MINUTE, 0);
+    midnight.set(Calendar.SECOND, 2);
+    midnight.set(Calendar.MILLISECOND, 0);
+    long now = cal.getTimeInMillis();
+    long refreshAt = midnight.getTimeInMillis();
     if (nextMins >= 0) {
       Calendar target = (Calendar) (tomorrow ? nextDay : cal).clone();
       target.set(Calendar.HOUR_OF_DAY, nextMins / 60);
@@ -110,6 +127,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       target.set(Calendar.MILLISECOND, 0);
       int diff = (int) Math.max(0, Math.ceil((target.getTimeInMillis() - cal.getTimeInMillis()) / 60000.0));
       int hh = diff / 60, mm = diff % 60;
+      long interval = diff <= 10 ? 60000L : 5 * 60000L;
+      refreshAt = Math.min(refreshAt, Math.min(target.getTimeInMillis() + 1000, now + interval));
       countdown = prayers[nextIdx][0] + " · -" + (hh > 0 ? hh + "س " : "") + mm + "د";
 
     } else {
@@ -117,10 +136,11 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
 
     }
 
-    scheduleNextRefresh(context);
+    scheduleNextRefresh(context, refreshAt);
 
     Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-    PendingIntent pi = PendingIntent.getActivity(context, 0, launch != null ? launch : new Intent(), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    if (launch != null) launch.setAction(Intent.ACTION_VIEW).setData(Uri.parse("eg.rafeeq.app://open?tab=worship&sub=prayers"));
+    PendingIntent pi = PendingIntent.getActivity(context, 9911, launch != null ? launch : new Intent(), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     String pkg = context.getPackageName();
     int layoutId = context.getResources().getIdentifier("widget_prayer_card", "layout", pkg);
     if (layoutId == 0) layoutId = context.getResources().getIdentifier("widget_rafeeq_card", "layout", pkg);
