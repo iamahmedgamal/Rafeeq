@@ -1,5 +1,5 @@
 name: Rafeeq — Android Release
-run-name: ${{ format('Rafeeq — Android Release · {0} · #{1}', github.ref_name, github.run_number) }}
+run-name: "Rafeeq — Android Release · ${{ github.ref_name }} · #${{ github.run_number }}"
 on:
   workflow_dispatch:
     inputs:
@@ -38,6 +38,8 @@ jobs:
     if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center'))
     outputs:
       signed_release: ${{ steps.verify.outputs.approved }}
+      version: ${{ steps.plan.outputs.version }}
+      build: ${{ steps.plan.outputs.build }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -314,6 +316,7 @@ jobs:
   publish:
     needs: apk
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) && needs.apk.outputs.signed_release == 'true'
+    name: Rafeeq v${{ needs.apk.outputs.version }} (Build ${{ needs.apk.outputs.build }}) — Android Release
     permissions:
       contents: write
     runs-on: ubuntu-latest
