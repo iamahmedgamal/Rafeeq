@@ -34,7 +34,7 @@ function renderMentionText(text = '', onMentionClick = null) {
 }
 
 function CommunityTime({ row, lang }) {
-  const format=new Intl.DateTimeFormat(lang==='en'?'en-EG':'ar-EG',{timeZone:'Africa/Cairo',dateStyle:'long',timeStyle:'short'})
+  const format=new Intl.DateTimeFormat(lang==='en'?'en-EG':'ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',dateStyle:'long',timeStyle:'short'})
   const render=(value, edited=false)=>{
     const date=value?.toDate?.()||new Date(value||'')
     return Number.isFinite(date.getTime())&&<time dateTime={date.toISOString()}>{edited&&(lang==='en'?'Edited ':'اتعدّل ')}{format.format(date)}</time>

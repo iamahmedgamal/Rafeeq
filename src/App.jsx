@@ -266,8 +266,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const ds=docsOf(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const doneDocs=ds.filter((_,i)=>docHave[dk(cur,v,i)]).length
     const activeStep=vs.length&&!v?1:(doneDocs===0?2:(doneDocs<ds.length?3:(inTrip(cur,v)?5:4)))
-    const estDuration=(v&&v.duration)||cur.duration||'3 - 7 أيام'
-    const nearestOffice=cur.office||((PLACES_BY_SERVICE[cur.id]||[])[0]?.n)||'أقرب مكتب'
+    const estDuration=(v&&v.duration)||cur.duration||'اسأل المكتب'
+    const office=cur.office||cur.source||'راجع أقرب مكتب في الدليل'
     return <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <button onClick={back} aria-label="رجوع" className="grid h-10 w-10 place-items-center rounded-full border border-slate-200/80 bg-white text-nile shadow-sm dark:border-night-line dark:bg-night-2 dark:text-white"><ArrowRight size={18}/></button>
@@ -336,7 +336,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
               const lbl=String(pf?.label||'')
               const m=lbl.match(/\(([^)]+)\)/)
               if(m)return m[1]
-              if(lbl.includes('فوري'))return 'فورية (نفس اليوم)'
               return estDuration
             })()
             const totalRange=baseRange?addRanges(baseRange,extraRange):null
@@ -346,9 +345,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
               </div>}
               <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-                <div className="px-2"><p className="text-[10px] text-slate-500">{extraDocsFee>0?'الإجمالي التقديري':'الرسوم'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{formatFeeRange(totalRange)}</p></div>
+                <div className="px-2"><p className="text-[10px] text-slate-500">{extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{formatFeeRange(totalRange)}</p></div>
                 <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
-            <div className="px-2"><p className="text-[10px] text-slate-500">الجهة المختصة</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{cur.source||'مصلحة حكومية'}</p></div>
+            <div className="px-2"><p className="text-[10px] text-slate-500">تروح فين؟</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-[11px] font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
               </div></>
           })()}
 
@@ -437,7 +436,7 @@ function PfSegment({value,onChange,options}){
   return <div className="flex gap-1 rounded-2xl bg-paper p-1 dark:bg-night">{options.map(([k,l,I])=><button key={k} type="button" onClick={()=>{haptic(6);onChange(k)}} aria-pressed={value===k} className={'flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition-colors '+(value===k?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{I&&<I size={14}/>}{l}</button>)}</div>
 }
 
-function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{},rewardGrants=[],studioAssets=[],accountTools}){
+function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],accountTools}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
   const [testBusy,setTestBusy]=useState(false)
@@ -581,15 +580,12 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </section>
 
-    <PfGroup id="pf-look" title={en?'Appearance, language and haptics':'المظهر واللغة والاهتزاز'}>
+    <PfGroup id="pf-look" title={en?'Appearance and haptics':'المظهر والاهتزاز'}>
       <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
         <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
         <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',Smartphone]]}/>
 
-        <div role="group" aria-label={en?'App language':'لغة التطبيق'}>
-          <p className="mb-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'App language':'لغة التطبيق'}</p>
-          <PfSegment value={lang} onChange={setLang} options={[['ar','العربية'],['en','English']]}/>
-        </div>
+
         <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Touch vibration (Haptic)':'اهتزاز اللمس (Haptic)'}</p>
         <PfSegment value={hapticLvl} onChange={v=>{const next=setHapticLevel(v,true);setHapticLvl(next)}} options={HAPTIC_LEVELS.map(h=>[h.id,h.label])}/>
       </div>
@@ -1009,7 +1005,7 @@ export default function SuperApp({theme,setTheme}){
   const preferredThemeIsPaid=preferredTheme?.proOnly||remoteCfg.proThemes?.includes?.(appTheme)
   const effectiveTheme=preferredTheme&&(!preferredThemeIsPaid||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
   useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
-  const {lang,setLang,t}=useAppLang()
+  const {lang,t}=useAppLang()
   const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [tab,setTab]=useState('home')
@@ -1475,7 +1471,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
-      {tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
+      {tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </Suspense></div></ErrorBoundary>
       {['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="mt-4 flex justify-end">

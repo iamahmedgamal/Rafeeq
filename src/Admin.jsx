@@ -109,7 +109,7 @@ function AdminSession({s}){
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('')
   const [tariffsSources,setTariffsSources]=useState({})
   const [peakLive,setPeakLive]=useState(()=>{try{return Number(localStorage.getItem('rfq_peak_live')||0)}catch{return 0}})
-  const [lang,setLang]=useState(()=>{try{return localStorage.getItem('rfq_admin_lang')||'ar'}catch{return 'ar'}})
+  const lang='ar'
   const [radioOverride,setRadioOverride]=useState('')
   const [landingEnglish,setLandingEnglish]=useState({})
   const [websiteSection,setWebsiteSection]=useState('copy')
@@ -273,7 +273,7 @@ function AdminSession({s}){
     event.target.value=''
     if(!file)return
     if(file.size>10*1048576||!['image/jpeg','image/png','image/webp'].includes(file.type)){
-      setMsg('اختار JPEG أو PNG أو WebP أقل من ١٠ ميجابايت.')
+      setMsg('اختار JPEG أو PNG أو WebP أقل من 10 ميجابايت.')
       return
     }
     let image
@@ -288,7 +288,7 @@ function AdminSession({s}){
       const url=canvas.toDataURL('image/jpeg',0.75)
       if(!validAvatarImage(url))throw new Error('Invalid avatar')
       setCustomAvatars(existing=>existing.length>=20?existing:[...existing,{id:'ca_'+crypto.randomUUID(),url,public:false}])
-      setMsg(customAvatars.length>=20?'وصلت لحد ٢٠ أفاتار.':'الصورة اتقصّت واتضافت للمعاينة. اختار إظهارها في القائمة واحفظ الإعدادات.')
+      setMsg(customAvatars.length>=20?'وصلت لحد 20 أفاتار.':'الصورة اتقصّت واتضافت للمعاينة. اختار إظهارها في القائمة واحفظ الإعدادات.')
     }catch{setMsg('الصورة ما اتحمّلتش للمعاينة.')}
     finally{image?.close()}
   }
@@ -483,7 +483,7 @@ function AdminSession({s}){
   const editSvc=x=>{setEid(x.id);setF({name:x.name||'',online:x.online||'',docs:(x.docs||[]).join('\n'),steps:(x.steps||[]).join('\n'),fees:(x.fees||[]).map(z=>z.label+':'+z.price).join('\n'),link:x.link||'',note:x.note||'',source:x.source||''});scrollTo(0,0)}
 
   const writeCatalogBatch=async entries=>{
-    if(!entries.length||entries.length>200)throw new Error('اختر من عنصر واحد إلى ٢٠٠ عنصر لكل عملية.')
+    if(!entries.length||entries.length>200)throw new Error('اختر من عنصر واحد إلى 200 عنصر لكل عملية.')
     const batch=writeBatch(db)
     const paths=new Set()
     for(const [name,item] of entries){
@@ -518,7 +518,7 @@ function AdminSession({s}){
     const groups=[sch,trB,trD,fam,svc]
     if(groups.some(list=>!Array.isArray(list)||list.some(item=>!item||typeof item!=='object'||Array.isArray(item))))throw new Error('أرسل كل مجموعة في قائمة من كائنات JSON.')
     const total=groups.reduce((sum,list)=>sum+list.length,0)
-    if(!total||total>200)throw new Error('اختر من عنصر واحد إلى ٢٠٠ عنصر لكل عملية.')
+    if(!total||total>200)throw new Error('اختر من عنصر واحد إلى 200 عنصر لكل عملية.')
     setUniPreview({sch,trB,trD,fam,svc})
   })
 
@@ -607,7 +607,6 @@ function AdminSession({s}){
         <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night" aria-label="بحث"><Search size={18}/></button>
         <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} className={'hidden rounded-lg p-2 sm:inline-flex '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق"><ChevronsUpDown size={18} className="rotate-90"/></button>
         <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
-        <button type="button" onClick={()=>setLang(l=>{const n=l==='ar'?'en':'ar';try{localStorage.setItem('rfq_admin_lang',n)}catch{};return n})} className="hidden rounded-lg px-2 py-1.5 text-xs font-bold hover:bg-paper sm:inline-flex dark:hover:bg-night">{lang==='ar'?'EN':'ع'}</button>
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-4 py-2.5 text-xs font-bold text-nile dark:text-brass">

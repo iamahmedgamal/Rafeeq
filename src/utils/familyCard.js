@@ -1,3 +1,4 @@
+import { toLatinDigits } from './fees.js'
 import { generateStudioCardPng } from './studioCardImage.js'
 export { generateStudioCardPng } from './studioCardImage.js'
 import { registerModal } from './modalStack.js'
@@ -77,7 +78,7 @@ export function drawRafeeqBrandLogo(ctx, x, y, size = 64) {
 }
 
 function wrapRtlLines(ctx, text = '', maxWidth = 760) {
-  const words = String(text || '').trim().split(/\s+/).filter(Boolean)
+  const words = toLatinDigits(text).trim().split(/\s+/).filter(Boolean)
   if (!words.length) return []
   const lines = []
   let cur = ''
@@ -110,7 +111,7 @@ function drawBrandedHeader(ctx, w, { badge = 'تطبيق رفيق · Rafeeq', ti
   ctx.textAlign = 'right'
   ctx.fillStyle = '#F4B942'
   ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(badge, w - 120, 40, w - 156)
+  ctx.fillText(toLatinDigits(badge), w - 120, 40, w - 156)
 
   ctx.fillStyle = '#F7F8F4'
   ctx.font = `800 27px ${RAFEEQ_FONT_FAMILY}`
@@ -120,7 +121,7 @@ function drawBrandedHeader(ctx, w, { badge = 'تطبيق رفيق · Rafeeq', ti
 
   ctx.fillStyle = '#BDE5D9'
   ctx.font = `600 17px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(subtitle, w - 120, 135, w - 156)
+  ctx.fillText(toLatinDigits(subtitle), w - 120, 135, w - 156)
 }
 
 function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في كل خطوة') {
@@ -134,7 +135,7 @@ function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في كل خ
   ctx.textAlign = 'right'
   ctx.fillStyle = '#F7F8F4'
   ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(note, w - 96, y + 34, w - 132)
+  ctx.fillText(toLatinDigits(note), w - 96, y + 34, w - 132)
   ctx.direction = 'ltr'
   ctx.textAlign = 'right'
   ctx.fillStyle = '#BDE5D9'
@@ -339,7 +340,7 @@ export async function generateFamilyHealthCardPng({ meds = [], vaccines = [], in
       const interval = Number(m.hrs)
       const start = Date.parse(m.startAt)
       const next = Number.isFinite(start) && interval > 0 ? start + Number(m.taken||0)*interval*3600000 : NaN
-      const when = Number.isFinite(next) ? new Date(next).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'}) : 'غير مسجّل'
+      const when = Number.isFinite(next) ? new Date(next).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'}) : 'غير مسجّل'
       ctx.fillStyle = '#475569'
       ctx.font = `600 15px ${RAFEEQ_FONT_FAMILY}`
       ctx.fillText(`ميعاد الجرعة المسجّل: ${when}`, w - 60, y + 56, w - 134)

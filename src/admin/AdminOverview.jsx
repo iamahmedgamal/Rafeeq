@@ -120,7 +120,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <b>آخر Android منشور ومتحقق</b>
         {androidRelease?<div className="mt-1 flex flex-wrap gap-2">
           <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>
-          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{new Date(androidRelease.publishedAt).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'})}</time>}
+          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{new Date(androidRelease.publishedAt).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time>}
           <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
           {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
         </div>:<p className="mt-1 text-slate-500">بيانات النشر المتحقق مش متاحة حاليًا.</p>}
@@ -129,12 +129,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={providerFoot} />
-        <Stat label="نشطين آخر ٣٠ يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`متصلين آخر ٣ دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':status('users')}`} />
+        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`متصلين آخر 3 دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':status('users')}`} />
         <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من GitHub Releases'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={d.paymentsLoaded ? `مدفوعات مؤكدة في آخر ٢٠٠ طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('profiles') || 'من ملفات المجتمع المحمّلة'} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={d.paymentsLoaded ? `مدفوعات مؤكدة في آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('profiles') || 'من ملفات المجتمع المحمّلة'} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label="سجلات مرتبطة بالإشعارات" value={pushPct===null?'—':`${pushPct}%`} icon={BellRing} foot={status('tokens') || `${fmtNum(d.tokensCount)} جهاز`} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?'loading':'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
-        <Stat label="المساعد الذكي (آخر ١٠٠ سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs)}ms`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
+        <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs)}ms`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
@@ -157,7 +157,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث الاستخدام المسجلة (فتح أقسام، زيارات، تثبيت) · آخر ${days} يوم من أحدث ٥٠٠٠ حدث`}>
+        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث الاستخدام المسجلة (فتح أقسام، زيارات، تثبيت) · آخر ${days} يوم من أحدث 5000 حدث`}>
           {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
         </Card>
         <Card title="طريقة التسجيل" subtitle={authStats ? 'من Firebase Authentication مباشرة' : 'من سجل المستخدمين داخل التطبيق'}>
@@ -171,7 +171,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="إصدارات التطبيق المستخدمة" subtitle="آخر إصدار فتح به كل مستخدم"><BarList items={versions} emptyText="لا توجد بيانات إصدار" /></Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <BarList sort={false} format={fmtNum} items={[
-            { label: 'زيارات الموقع ضمن أحدث ٥٠٠٠ حدث', value: events?.filter(e => e.p === 'landing_visit').length },
+            { label: 'زيارات الموقع ضمن أحدث 5000 حدث', value: events?.filter(e => e.p === 'landing_visit').length },
             { label: 'أحداث تثبيت مسجلة داخل التطبيق', value: d.st?.installs },
             { label: 'سجلات مستخدمين في Firestore', value: total },
             { label: 'سجّلوا بجوجل', value: googleAccountsCount },

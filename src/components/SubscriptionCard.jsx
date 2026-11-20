@@ -48,13 +48,13 @@ function compressReceiptImage(file) {
 async function readReceipt(file) {
   let data
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
-    if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error('حجم ملف PDF أكبر من ٤٨٠ كيلوبايت.')
+    if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error('حجم ملف PDF أكبر من 480 كيلوبايت.')
     const bytes = new Uint8Array(await file.arrayBuffer())
     let binary = ''
     for (const chunk of bytes) binary += String.fromCharCode(chunk)
     data = 'data:application/pdf;base64,'+btoa(binary)
   } else {
-    if (file.size > 10000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error('اختار صورة إيصال صالحة أقل من ١٠ ميجابايت.')
+    if (file.size > 10000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error('اختار صورة إيصال صالحة أقل من 10 ميجابايت.')
     data = await compressReceiptImage(file)
   }
   if (!isReceiptImage(data) && !isReceiptPdf(data)) throw new Error('الإيصال ما اتقراش أو حجمه أكبر من الحد.')

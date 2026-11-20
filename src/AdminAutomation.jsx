@@ -124,7 +124,7 @@ export default function AdminAutomation({ setMsg }) {
                   <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">سياسة الإعادة: {job.retryPolicy}</span>
                   {st.lastRunAt && (
                     <span className="rounded-lg bg-mint-wash/60 px-2 py-0.5 font-bold text-brand dark:bg-brand/15 dark:text-mint">
-                      آخر تشغيل: {new Date(st.lastRunAt).toLocaleTimeString('ar-EG')} ({st.lastDurationMs ?? '—'}ms · {st.lastProcessed ?? '—'} سجل)
+                      آخر تشغيل: {new Date(st.lastRunAt).toLocaleTimeString('ar-EG-u-nu-latn')} ({st.lastDurationMs ?? '—'}ms · {st.lastProcessed ?? '—'} سجل)
                     </span>
                   )}
                 </div>

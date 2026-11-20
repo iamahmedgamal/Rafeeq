@@ -332,3 +332,21 @@ test('an owner can grant one verified renewal grace; paid expiry and customer da
   assert.equal(computeSubscriptionStatus(revoked).isPro,false)
   assert.equal((await call(promo,owner,body)).code,409)
 })
+
+test('school import validates coordinates as a pair and stores the reviewed location',async t=>{
+  installBoundary(t)
+  const row={name:'مدرسة اختبار',gov:'القاهرة',address:'عنوان اختبار',phone:'0200000000',
+    lat:'30.05',lng:31.23,source:'https://example.test/school',verifiedAt:'2026-02-01'}
+  const request={action:'catalog_preview',kind:'schools',rows:[row]}
+  const bad=await call(account,owner,{...request,rows:[{...row,lng:undefined},{...row,lat:0}]})
+  assert.deepEqual(bad.data.rows.map(item=>item.status),['invalid','invalid'])
+  const preview=await call(account,owner,request)
+  const [{id}]=preview.data.rows
+  assert.ok(id)
+  const published=await call(account,owner,{action:'catalog_publish',kind:'schools',batchId:preview.data.batchId,selected:[id]})
+  assert.equal(published.code,200)
+  const school=await get('schoolsCatalog/'+id)
+  assert.equal(school.lat,30.05)
+  assert.equal(school.lng,31.23)
+  assert.equal(school.address,row.address)
+})

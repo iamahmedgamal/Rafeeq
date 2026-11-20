@@ -18,7 +18,12 @@ export function normalizeCatalogRow(kind,row) {
   for(const key of target.fields){
     if(row[key]===undefined)continue
     let value=row[key]
-    if(kind==='services'&&key==='fees'||listFields.has(key)){
+    if(kind==='schools'&&['lat','lng'].includes(key)){
+      if((typeof value!=='number'&&typeof value!=='string')||String(value).trim()==='')return null
+      value=Number(value)
+      const [min,max]=key==='lat'?[21.5,32]:[24.5,37.5]
+      if(!Number.isFinite(value)||value<min||value>max)return null
+    }else if(kind==='services'&&key==='fees'||listFields.has(key)){
       if(typeof value==='string'){try{value=JSON.parse(value)}catch{return null}}
       if(!Array.isArray(value)||!value.length||value.length>35)return null
       if(key==='fees'){
@@ -37,6 +42,7 @@ export function normalizeCatalogRow(kind,row) {
     normalized[key]=value
   }
   if(target.required.some(key=>!normalized[key]))return null
+  if(kind==='schools'&&(normalized.lat===undefined)!==(normalized.lng===undefined))return null
   if(kind==='transit'&&(!['train','bus','hub','metro'].includes(normalized.type)||!(normalized.no||normalized.hub||normalized.line||normalized.route)))return null
   if(normalized.stopTimes&&(normalized.type!=='train'||!normalized.no||!normalized.stops||
     normalized.stopTimes.length!==normalized.stops.length||

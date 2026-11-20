@@ -49,16 +49,11 @@ function AppPreview({ theme, setTheme }) {
 
 function PublicDirectoryPage({kind, initialId = ''}) {
   const config = usePublishedConfig('liveControl', liveConfiguration)
-  const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar'
-  const section = liveSection(config, kind, lang)
-  const en = lang === 'en'
-  return <main className="mx-auto max-w-3xl space-y-4 px-4 py-6" dir={en?'ltr':'rtl'} lang={lang}>
-    <nav className="flex justify-between gap-2 text-sm font-bold text-brand dark:text-mint">
-      <a href="/">{en?'Rafeeq home':'رئيسية رفيق'}</a>
-      <a href={(kind==='cards'?'?card='+encodeURIComponent(initialId):'?directory=products')+'&lang='+ (en?'ar':'en')}>{en?'عربي':'English'}</a>
-    </nav>
-    {section.state==='active'?(kind==='cards'?<CardsGallery lang={lang} title={section.title} initialId={initialId}/>:<ProductsDirectory lang={lang} title={section.title}/>):<p role="status">
-      {section.state==='maintenance'?(section.message||(en?'This section is under maintenance.':'القسم تحت الصيانة.')):(en?'Section unavailable.':'القسم غير متاح.')}
+  const section = liveSection(config, kind)
+  return <main className="mx-auto max-w-3xl space-y-4 px-4 py-6" dir="rtl" lang="ar">
+    <nav className="text-sm font-bold text-brand dark:text-mint"><a href="/">رئيسية رفيق</a></nav>
+    {section.state==='active'?(kind==='cards'?<CardsGallery title={section.title} initialId={initialId}/>:<ProductsDirectory title={section.title}/>):<p role="status">
+      {section.state==='maintenance'?(section.message||'القسم تحت الصيانة.'):'القسم غير متاح.'}
     </p>}
   </main>
 }

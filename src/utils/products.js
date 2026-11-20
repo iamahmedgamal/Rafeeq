@@ -5,7 +5,7 @@ const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
 export const PRODUCT_CLASSIFICATIONS = ['listed', 'reviewed', 'unknown']
 export const PRODUCT_CATEGORIES = Object.freeze({
   drinks:['مشروبات','Drinks'], food:['أغذية','Food'], restaurants:['مطاعم','Restaurants'],
-  personal:['عناية شخصية','Personal care'], cleaning:['منظفات','Cleaning'], other:['أخرى','Other']
+  personal:['عناية شخصية','Personal care'], cleaning:['منظفات','Cleaning'], home:['مستلزمات البيت','Household'], other:['أخرى','Other']
 })
 
 export function productBarcode(value) {

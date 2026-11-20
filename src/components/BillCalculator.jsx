@@ -213,7 +213,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
           </div>
           <p>{en?'Recorded income':'الدخل المسجل'} · {budget.income} EGP</p>
           <label className="flex items-center gap-2"><input type="checkbox" checked={budgetAlert} onChange={event=>{setBudgetAlert(event.target.checked);localStorage.setItem('rfq_budget_alert',event.target.checked?'1':'0')}}/>{en?'Show budget warning here':'ورّيني تنبيه الميزانية هنا'}</label>
-          {budgetAlert&&pct>=80&&<p role="status" className="font-bold text-amber-800 dark:text-amber-200">{en?'Recorded spending reached 80% of the monthly limit.':'المصروف المسجل وصل لـ٨٠٪ أو أكتر من الميزانية.'}</p>}
+          {budgetAlert&&pct>=80&&<p role="status" className="font-bold text-amber-800 dark:text-amber-200">{en?'Recorded spending reached 80% of the monthly limit.':'المصروف المسجل وصل لـ80٪ أو أكتر من الميزانية.'}</p>}
           <div className="h-2 w-full overflow-hidden rounded-full bg-white dark:bg-night-2" role="progressbar" aria-label={en?'Monthly budget usage':'المصروف من الميزانية'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
             <div className={'h-full rounded-full transition-all '+(pct>=90?'bg-rose-600':pct>=75?'bg-amber-500':'bg-brand')} style={{width:`${pct}%`}}/>
           </div>
@@ -265,7 +265,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <button type="button" onClick={()=>{
-          const monthLabel=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'})
+          const monthLabel=new Date().toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})
           const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
           const next=[{id:'m_'+Date.now(),month:monthLabel,total,elec:elecRes.total,water:waterRes.total,gas:gasRes.total,transit:transitSpend,smartExpenses:smartExpenseTotal},...savedMonths.slice(0,5)]
           setSavedMonths(next)

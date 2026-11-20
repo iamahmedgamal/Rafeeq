@@ -23,8 +23,8 @@ export const CARD_FORMATS = Object.freeze({
 
 // Rafeeq-authored layouts and copy. Religious quotations link to their verse.
 export const STARTER_CARDS = [
-  {id:'rabbi-zidni-ilma',title:'رَبِّ زِدْنِي عِلْمًا',body:'رَبِّ زِدْنِي عِلْمًا',attribution:'طه · من الآية ١١٤',source:'https://quran.com/20/114',kind:'devotional',palette:'nile',published:true},
-  {id:'dhikr-reminder',title:'طمأنينة الذكر',body:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',attribution:'الرعد · من الآية ٢٨',source:'https://quran.com/13/28',kind:'devotional',palette:'sand',published:true},
+  {id:'rabbi-zidni-ilma',title:'رَبِّ زِدْنِي عِلْمًا',body:'رَبِّ زِدْنِي عِلْمًا',attribution:'طه · من الآية 114',source:'https://quran.com/20/114',kind:'devotional',palette:'nile',published:true},
+  {id:'dhikr-reminder',title:'طمأنينة الذكر',body:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',attribution:'الرعد · من الآية 28',source:'https://quran.com/13/28',kind:'devotional',palette:'sand',published:true},
   {id:'check-the-source',title:'راجع المصدر قبل المشوار',body:'افتح رابط الجهة المختصة قبل ما تتحرّك. راجع الأوراق المطلوبة والمواعيد من المصدر، واحتفظ بعنوان المكان عندك.',source:'https://rafeeq-eg.vercel.app/services',kind:'information',palette:'sea',published:true},
   {id:'family-privacy',title:'خصوصية أسرتك في إيدك',body:'قبل مشاركة أي بطاقة، راجع المعاينة واختار بس المعلومات اللي محتاج تشاركها.',source:'https://rafeeq-eg.vercel.app/privacy',kind:'family',palette:'sand',published:true},
   {id:'help-the-next-person',title:'خلّي تجربتك تفيد غيرك',body:'لو كتبت عن مشوار أو خدمة، حط المصدر وتاريخ تجربتك وسيب أي بيانات شخصية برا المنشور.',source:'https://rafeeq-eg.vercel.app/',kind:'community',palette:'nile',published:true},

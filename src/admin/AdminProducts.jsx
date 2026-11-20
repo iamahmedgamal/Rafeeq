@@ -105,7 +105,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
       const rows=productReviewBatch(JSON.parse(batchText))
       if(rows){setBatchPreview(rows);setMessage('');return}
     }catch{}
-    setBatchPreview(null);setMessage('راجع صيغة JSON وعناوين المصادر. الحد ١٢ سجل.')
+    setBatchPreview(null);setMessage('راجع صيغة JSON وعناوين المصادر. الحد 12 سجل.')
   }
   const stageBatch=async()=>{
     if(!batchPreview||busy)return

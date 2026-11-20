@@ -49,7 +49,7 @@ export default function AdminTransit() {
     try {
       const entries = JSON.parse(jsonText)
       if (!Array.isArray(entries) || !entries.length || entries.length > 200 || entries.some(item=>!item||typeof item!=='object'||Array.isArray(item))) {
-        throw new Error('استخدم قائمة JSON من ١ إلى ٢٠٠ عنصر، وكل عنصر لازم يكون كائن.')
+        throw new Error('استخدم قائمة JSON من 1 إلى 200 عنصر، وكل عنصر لازم يكون كائن.')
       }
       const batch=writeBatch(db)
       for (const item of entries) {

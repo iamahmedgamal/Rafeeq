@@ -35,7 +35,7 @@ export default function AdminProfileAssets() {
   const addStarters=async()=>{
     const missing=starters.filter(item=>!assets.some(asset=>asset.id===item.id))
     if(busy||version===null||!missing.length)return
-    if(assets.length+missing.length>12){setMessage('مفيش مساحة للمجموعة جوه حد الـ١٢ أصل.');return}
+    if(assets.length+missing.length>12){setMessage('مفيش مساحة للمجموعة جوه حد الـ12 أصل.');return}
     setBusy(true)
     try{
       const templates=await Promise.all(missing.map(async({file,...item})=>{
@@ -63,7 +63,7 @@ export default function AdminProfileAssets() {
     event.target.value=''
     if(!file)return
     if(file.size>10*1048576||!['image/jpeg','image/png','image/webp'].includes(file.type)){
-      setMessage('اختار صورة JPG أو PNG أو WebP أقل من ١٠ ميجابايت.')
+      setMessage('اختار صورة JPG أو PNG أو WebP أقل من 10 ميجابايت.')
       return
     }
     let image
@@ -88,7 +88,7 @@ export default function AdminProfileAssets() {
   const save=async restore=>{
     if(busy||version===null)return
     const value=profileAssets({schemaVersion:1,assets:[...assets.filter(row=>row.id!==draft.id),draft]})
-    if(!restore&&!value){setMessage('اكتب اسم وارفع صورة مناسبة. الحد الأقصى ١٢ أصل.');return}
+    if(!restore&&!value){setMessage('اكتب اسم وارفع صورة مناسبة. الحد الأقصى 12 أصل.');return}
     setBusy(true)
     try{
       const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:version,...(restore?{version:restore}:{value})})

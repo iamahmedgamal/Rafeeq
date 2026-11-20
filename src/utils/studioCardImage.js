@@ -1,3 +1,4 @@
+import { toLatinDigits } from './fees.js'
 import { CARD_FORMATS, CARD_KINDS, CARD_PALETTES, studioCardCopy } from './cardsStudio.js'
 
 const font = "Alexandria, system-ui, sans-serif"
@@ -18,7 +19,7 @@ export function studioCardKind(template) {
 
 function wrap(ctx,text,maxWidth) {
   const lines=[]
-  for(const paragraph of text.split('\n')){
+  for(const paragraph of toLatinDigits(text).split('\n')){
     let line=''
     for(const word of paragraph.trim().split(/\s+/).filter(Boolean)){
       const candidate=line?line+' '+word:word
@@ -128,7 +129,7 @@ export async function generateStudioCardPng(template, format='square') {
     ctx.fillStyle=ink
     ctx.direction=textDirection(source)
     ctx.font=`500 22px ${font}`
-    ctx.fillText(source,x,devotional?Math.min(h-134,top+height+33):h-134,textWidth)
+    ctx.fillText(toLatinDigits(source),x,devotional?Math.min(h-134,top+height+33):h-134,textWidth)
   }
   ctx.strokeStyle=accent
   ctx.globalAlpha=.48

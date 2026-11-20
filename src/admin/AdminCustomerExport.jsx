@@ -120,7 +120,7 @@ export default function AdminCustomerExport() {
         await write(writer.page(result))
         progress.total += result.records.length
         next = result.cursor
-        setStatus(`اتجهز ${progress.total.toLocaleString('ar-EG')} سجل…`)
+        setStatus(`اتجهز ${progress.total.toLocaleString('ar-EG-u-nu-latn')} سجل…`)
         // Bound browser memory on browsers without direct-to-file writing.
       } while (next && Date.now()-authAt < 8 * 60000 && (output || bytes < MAX_BUFFER))
 
@@ -129,7 +129,7 @@ export default function AdminCustomerExport() {
       else savePart(pieces, fileFormat, name)
       retained.current = next ? { ...progress, cursor: next, part: partNumber } : null
       setResume(Boolean(next))
-      setStatus(next ? `الجزء ${partNumber} جاهز. استكمل باقي التصدير بعد حفظ الملف.` : `التصدير اكتمل: ${progress.total.toLocaleString('ar-EG')} سجل.`)
+      setStatus(next ? `الجزء ${partNumber} جاهز. استكمل باقي التصدير بعد حفظ الملف.` : `التصدير اكتمل: ${progress.total.toLocaleString('ar-EG-u-nu-latn')} سجل.`)
     } catch (reason) {
       try { await output?.abort() } catch { /* ignore an already closed destination */ }
       if (reason?.name === 'AbortError') setStatus('تم إلغاء اختيار الملف.')

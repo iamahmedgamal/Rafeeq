@@ -27,7 +27,7 @@ const ago = v => {
   if (m < 60) return `${Math.round(m)} د`
   if (m < 1440) return `${Math.round(m / 60)} س`
   if (m < 10080) return `${Math.round(m / 1440)} يوم`
-  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })
+  return d.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' })
 }
 
 function Thread({ conv, who, onClose, onUser, onAllForUser }) {
@@ -51,7 +51,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
         <Button size="sm" variant="ghost" onClick={download} aria-label="تحميل"><Download size={13} /></Button>
       </header>
       <div ref={endRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper p-4 dark:bg-night">
-        <p className="text-center text-[11px] text-slate-400">{toDate(conv.createdAt)?.toLocaleString('ar-EG') || ''} · {(conv.messages || []).length} رسالة</p>
+        <p className="text-center text-[11px] text-slate-400">{toDate(conv.createdAt)?.toLocaleString('ar-EG-u-nu-latn') || ''} · {(conv.messages || []).length} رسالة</p>
         {(conv.messages || []).map((m, i) => {
           const fb = String(m.model || '').startsWith('fallback')
           return (

@@ -60,5 +60,5 @@ export function formatPrayerTime(value, lang = 'ar') {
   const hour = Number(match[1])
   const clock = `${hour % 12 || 12}:${match[2]}`
   if (lang === 'en') return `${clock} ${hour < 12 ? 'AM' : 'PM'}`
-  return `${clock.replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)])} ${hour < 12 ? 'ص' : 'م'}`
+  return `${clock.padStart(5, '0')} ${hour < 12 ? 'ص' : 'م'}`
 }

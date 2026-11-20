@@ -3,7 +3,7 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, ExternalLink, PackageSearch, Search } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { codeFromScan, codeFromBarcodeDetection, currentProductClassification, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productCriteria, productSearchText } from '../utils/products'
+import { codeFromScan, currentProductClassification, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productCriteria, productSearchText } from '../utils/products'
 
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
@@ -31,6 +31,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [match, setMatch] = useState(undefined)
   const [state, setState] = useState('loading')
   const [scanMessage, setScanMessage] = useState('')
+  const [camera, setCamera] = useState(false)
+  const video = useRef(null)
   const [history, setHistory] = useState(null)
   const [showSuggest, setShowSuggest] = useState(false)
   const [status, setStatus] = useState('')
@@ -147,22 +149,38 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     : state === 'denied' && !exact
       ? tr('الدليل العام مش متاح حاليًا.', 'The public directory is currently unavailable.')
       : tr('الدليل ما اتحمّلش. اتأكد من الاتصال وجرّب تاني.', 'Could not load the directory. Check your connection and try again.')
+  useEffect(()=>{
+    if(!camera)return
+    let active=true
+    let scanner
+    const finish=(message,code='')=>{
+      if(!active)return
+      if(code)setSearch(code)
+      setScanMessage(message)
+      setCamera(false)
+    }
+    const timer=setTimeout(()=>finish('ملقيناش باركود. جرّب صورة أو اكتب الرقم.'),45000)
+    import('../utils/productScanner').then(async ({scanProductVideo})=>{
+      if(!active)return
+      const controls=await scanProductVideo(video.current,code=>finish(code?'':'الرمز ده مفيهوش رقم منتج معروف.',code))
+      if(active)scanner=controls
+      else controls.stop()
+    }).catch(()=>finish('الكاميرا ما اتفتحتش. اختار صورة أو اكتب الباركود.'))
+    return ()=>{active=false;clearTimeout(timer);scanner?.stop()}
+  },[camera])
   const scan = async event => {
-    const image = event.target.files?.[0]
-    event.target.value = ''
-    if (!image) return
-    let bitmap
+    const image=event.target.files?.[0]
+    event.target.value=''
+    if(!image)return
+    setScanMessage('جاري قراءة الصورة…')
     try {
-      if (image.size > 12 * 1024 * 1024) throw new Error('large image')
-      const formats = (await globalThis.BarcodeDetector.getSupportedFormats()).filter(format => ['ean_8','ean_13','upc_a','upc_e','qr_code'].includes(format))
-      if (!formats.length) throw new Error('unsupported')
-      bitmap = await createImageBitmap(image)
-      const rows = await new globalThis.BarcodeDetector({ formats }).detect(bitmap)
-      const code = rows.map(codeFromBarcodeDetection).find(Boolean)
-      if (!code) throw new Error('missing')
-      setSearch(code); setScanMessage('')
-    } catch { setScanMessage(tr('الباركود ما اتقراش. جرّب صورة أوضح أو اكتب الرقم.', 'Could not read the barcode. Try a clearer photo or enter the digits.')) }
-    finally { bitmap?.close() }
+      if(image.size>12*1024*1024)throw new Error('large image')
+      const {scanProductImage}=await import('../utils/productScanner')
+      const code=await scanProductImage(image)
+      if(!code)throw new Error('missing code')
+      setSearch(code)
+      setScanMessage('')
+    }catch{setScanMessage('الباركود ما اتقراش. جرّب صورة أوضح أو اكتب الرقم.')}
   }
   const loadHistory = async id => {
     setHistory({ id, state:'loading', rows:[] })
@@ -211,7 +229,15 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <p className="max-w-prose text-sm leading-6">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل.', 'Browse sourced products, review dates and the alternatives documented for each listing.')}</p>
     </header>
     <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
-    {typeof globalThis.BarcodeDetector === 'function'&&<><input hidden ref={file} type="file" accept="image/*" capture="environment" onChange={scan}/><button className="inline-flex items-center gap-2 text-sm font-bold text-brand dark:text-mint" type="button" onClick={()=>file.current?.click()}><Camera size={18}/>{tr('اقرأ باركود من صورة', 'Scan a barcode from a photo')}</button></>}
+    <div className="flex flex-wrap gap-2">
+      <button className={action} type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><Camera className="me-1 inline" size={16} aria-hidden="true"/>{camera?'اقفل الكاميرا':'امسح باركود المنتج'}</button>
+      <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
+      <button className="rounded-xl border border-line px-3 py-2 text-sm font-bold text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
+    </div>
+    {camera&&<div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+      <video ref={video} muted playsInline className="aspect-video w-full rounded-xl bg-night object-contain"/>
+      <p className="text-sm">وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.</p>
+    </div>}
     {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
       <div className="flex flex-wrap gap-2">

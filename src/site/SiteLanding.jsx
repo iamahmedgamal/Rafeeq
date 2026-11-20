@@ -56,10 +56,7 @@ function DownloadLink({ href, label, unavailableLabel, onDownload, big = false, 
 }
 
 export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
-  const [lang, setLang] = useState(() => {
-    try { return localStorage.getItem('rfq_site_lang') === 'en' ? 'en' : 'ar' }
-    catch { return 'ar' }
-  })
+  const lang='ar'
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)
@@ -102,7 +99,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     root.lang = lang
     root.dir = en ? 'ltr' : 'rtl'
     document.title = en ? 'Rafeeq — your everyday companion in Egypt' : 'رفيق — كل مشاويرك ومصالحك في تطبيق واحد'
-    try { localStorage.setItem('rfq_site_lang', lang) } catch {}
     return () => { root.lang = previousLang; root.dir = previousDir }
   }, [lang, en])
 
@@ -172,7 +168,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           </nav>
           <div className="ms-auto flex items-center gap-1.5">
             <button onClick={() => setTheme(dark ? 'light' : 'dark')} className="rs-icon-btn" aria-label={tx('تغيير المظهر', 'Toggle theme')}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
-            <button type="button" lang={en?'ar':'en'} aria-label={tx('English','العربية')} onClick={() => setLang(en ? 'ar' : 'en')} className="rs-icon-btn w-auto px-2.5 text-[13px] font-bold">{en ? 'عربي' : 'EN'}</button>
             <span className="hidden sm:inline-flex"><DownloadLink {...download} /></span>
             <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn lg:hidden" aria-controls="site-mobile-nav" aria-label={tx('القائمة', 'Menu')} aria-expanded={menu}>{menu ? <X size={18} /> : <ChevronDown size={18} />}</button>
           </div>
@@ -195,7 +190,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-white/75 lg:justify-start">
-              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('مصري ١٠٠٪', 'Made for Egypt')]].map(([I, l]) => <li key={l} className="flex items-center gap-1.5"><I size={15} className="text-brand-light" />{l}</li>)}
+              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('مصري 100٪', 'Made for Egypt')]].map(([I, l]) => <li key={l} className="flex items-center gap-1.5"><I size={15} className="text-brand-light" />{l}</li>)}
             </ul>
           </div>
           {showMockups && <><div className="flex justify-center lg:hidden" aria-hidden="true"><Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
@@ -224,8 +219,8 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light"><active.icon size={22} /></span>
               <h3 className="mt-4 text-[22px] font-extrabold text-nile dark:text-white">{active.title}</h3>
               <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
-              {active.id==='products'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href={'?directory=products&lang='+lang}>{tx('افتح الدليل','Open directory')}</a>}
-              {active.id==='cards'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href={'?card=&lang='+lang}>{tx('افتح البطاقات','Open cards')}</a>}
+              {active.id==='products'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href="?directory=products">{tx('افتح الدليل','Open directory')}</a>}
+              {active.id==='cards'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href="?card=">{tx('افتح البطاقات','Open cards')}</a>}
               <ul className="mt-5 space-y-3">{active.state==='active'&&active.points.map(p => <li key={p} className="flex items-start gap-2.5 text-[15px] text-nile dark:text-slate-100"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check size={12} /></span>{p}</li>)}</ul>
             </div>
           </div>

@@ -346,7 +346,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     const files=[...(fileList||[])]
     if(!files.length||scanBusy.current||cropSrc)return
     if(files.length+imgs.length>24||files.some(file=>file.size>12*1048576||!/^image\/(jpeg|png|webp|gif|bmp|avif)$/.test(file.type))){
-      setErr(en?'Select up to 24 image pages, each below 12 MB.':'اختار لحد ٢٤ صفحة صور، كل صورة أقل من ١٢ ميجابايت.')
+      setErr(en?'Select up to 24 image pages, each below 12 MB.':'اختار لحد 24 صفحة صور، كل صورة أقل من 12 ميجابايت.')
       return
     }
     scanBusy.current=true

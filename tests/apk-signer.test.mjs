@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -65,4 +65,12 @@ test('rejects a failed cryptographic verification and a missing APK separately',
   const missing = verify(t, '', { apkExists: false })
   assert.equal(missing.status, 1)
   assert.match(missing.stderr, /APK file is missing/)
+})
+
+test('Android publishing requires the signed upgrade output even though the private APK is uploaded earlier', () => {
+  const workflow=readFileSync('.github/workflows/android-apk.yml','utf8')
+  assert.match(workflow,/signed_release: \$\{\{ steps\.upgrade\.outputs\.verified \}\}/)
+  assert.ok(workflow.indexOf('Upload verified beta APK') < workflow.indexOf('Boot Android emulator'))
+  assert.ok(workflow.indexOf('Boot Android emulator') < workflow.indexOf('id: upgrade'))
+  assert.match(workflow,/needs\.apk\.outputs\.signed_release == 'true'/)
 })
