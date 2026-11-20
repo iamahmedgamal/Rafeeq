@@ -149,6 +149,30 @@ test('exclusive cosmetic grants require the owner and record a private entitleme
   assert.ok(grants.documents.some(entry=>fromFsDoc(entry).target==='av_vip_1'))
 })
 
+test('Avatar Studio publication keeps disabled assets private and restores an audited revision',async t=>{
+  installBoundary(t)
+  const header=Buffer.alloc(29)
+  Buffer.from('89504e470d0a1a0a','hex').copy(header)
+  header.write('IHDR',12)
+  header.writeUInt32BE(160,16)
+  header.writeUInt32BE(160,20)
+  header[25]=6
+  const frame={id:'studio_frame',name:'QA frame',kind:'frame',access:'pro',image:'data:image/png;base64,'+header.toString('base64'),enabled:true}
+  const value={schemaVersion:1,assets:[frame,{...frame,id:'studio_disabled',enabled:false}]}
+  const body={action:'publish_settings',kind:'profileAssets',value}
+  assert.equal((await call(account,'reviewer@example.test',body)).code,403)
+  const published=await call(account,owner,body)
+  assert.equal(published.code,200,JSON.stringify(published))
+  assert.deepEqual((await get('settings/profileAssets')).assets.map(asset=>asset.id),['studio_frame'])
+  assert.equal((await get('settings/profileAssets/versions/'+published.data.version)).value.assets.length,2)
+  const hidden=await call(account,owner,{...body,baseVersion:published.data.version,value:{schemaVersion:1,assets:[]}})
+  assert.equal(hidden.code,200,JSON.stringify(hidden))
+  const restored=await call(account,owner,{...body,baseVersion:hidden.data.version,version:published.data.version})
+  assert.equal(restored.code,200,JSON.stringify(restored))
+  assert.equal((await get('settings/profileAssets')).assets[0].id,'studio_frame')
+  assert.equal((await get('auditLog/'+restored.data.version)).action,'restore_settings')
+})
+
 test('payment replenishment is tied to owner and round, and parallel retries share the original attachment', async t=>{
   installBoundary(t)
   await write('paymentRequests/PAY-reply',{uid:'user_1',status:'processing'})
