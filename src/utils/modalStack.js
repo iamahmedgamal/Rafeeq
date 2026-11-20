@@ -7,6 +7,9 @@ let sequence = 0
 
 export function hasActiveModal() { return stack.length > 0 }
 
+// The shell listener may have been attached before this stack's listener.
+export function hasPendingModalBack() { return pendingBack > 0 }
+
 export function dismissActiveModal() {
   const entry = stack.at(-1)
   if (!entry) return false

@@ -1,5 +1,6 @@
+import { catalogSearchKey } from './utils/catalogBrowse'
 import { useModal } from './utils/useModal'
-import { dismissActiveModal } from './utils/modalStack'
+import { dismissActiveModal, hasPendingModalBack } from './utils/modalStack'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import AiAssistant from './components/AiAssistant'
 import { autoScheduleStartupReminders, requestAllNotificationPermissions } from './utils/notificationPrefs'
@@ -31,7 +32,7 @@ const Admin=lazy(()=>import('./Admin'))
 import HomeHub from './components/HomeHub'
 import {getServiceGovernance} from './data/governance'
 import {canReplyToTicket,getTicketStatusMeta} from './utils/tickets'
-import {LoadingState,StatusBadge} from './components/ui/StateViews'
+import {LoadingState,OfflineBanner,StatusBadge} from './components/ui/StateViews'
 import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
@@ -223,8 +224,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
-  const nq=norm(q)
-  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||(norm(s.name).includes(nq)||norm(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>norm(v.name).includes(nq))))
+  const nq=searchKey(q)
+  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||(searchKey(s.name).includes(nq)||searchKey(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>searchKey(v.name).includes(nq))))
   const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
   const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
@@ -903,35 +904,55 @@ const HOME_CARDS=[
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
-const norm=t=>(t||'').toString().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim()
+const searchKey=value=>catalogSearchKey(value).replace(/ة/g,'ه')
 
 function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
   const [q,setQ]=useState('')
+  const input=useRef(null)
+  const en=lang==='en'
   const index=useMemo(()=>[
-    ...BUILTIN.map(x=>({t:pickLang(x,'name',lang),k:lang==='en'?'Gov Service':'خدمة حكومية',go:()=>openService(x.id),s:norm(x.name+' '+pickLang(x,'name',lang)+' '+(x.docs||[]).join(' ')+' '+(VARIANTS[x.id]||[]).map(v=>v.name).join(' ')+(x.id==='id'?' تجديد بطاقة بدل فاقد':'')+(x.id==='criminal'?' فيش جنائي':'')+(x.id==='birth'?' شهادة ميلاد':''))})),
-    ...SCHOOL_PORTALS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name)})),
-    ...SCHOOLS.map(x=>({t:x.name,k:'مدارس',go:()=>openPortal('schools'),s:norm(x.name+' '+(x.area||'')+' '+(x.type||''))})),
-    ...EMBASSIES.map(x=>({t:x.country,k:'سفارة',go:()=>openPortal('abroad'),s:norm(x.country)})),
-    ...SURAHS.map(x=>({t:'سورة '+x[1],k:'مصحف',go:()=>openPortal('worship'),s:norm(x[1])})),
-    ...METRO_STATIONS.map(x=>({t:'محطة '+x.name,k:'مترو',go:()=>openPortal('transit'),s:norm(x.name)})),
-    ...MICROBUS_HUBS.map(x=>({t:x.hub,k:'موقف ميكروباص',go:()=>openPortal('transit'),s:norm(x.hub+' '+(x.gov||'')+' '+(x.routes||[]).join(' '))})),
-    ...EMERGENCY.map(([nm,num])=>({t:`${nm} (${num})`,k:'طوارئ',go:()=>openPortal('emergency'),s:norm(nm+' '+num)})),
-    ...Object.entries(PLACES_BY_SERVICE).flatMap(([sid,arr])=>(arr||[]).map(p=>({t:p.name,k:'مكتب / مكان',go:()=>openService(sid),s:norm(p.name)}))),
-    ...HOME_CARDS.map(x=>({t:x.t,k:'قسم',go:()=>openPortal(x.id),s:norm(x.t+' '+x.d)}))
-  ],[])
-  const n=norm(q)
-  const res=n.length<2?[]:index.filter(r=>r.s.includes(n)).slice(0,8)
-  return <div className="relative">
-    <div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 shadow-sm dark:bg-night-2">
-      <Search size={17} className="text-slate-400"/>
-      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="ابحث عن خدمة أو محطة (مثال: تجديد بطاقة، جواز سفر، فيش جنائي، شهر عقاري...)" className="w-full bg-transparent text-xs font-medium outline-none"/>
-      {q&&<button onClick={()=>setQ('')} aria-label={t("clearSearch")}><X size={15}/></button>}
-    </div>
-    {n.length>=2&&<div className="mt-2 space-y-1 rounded-2xl bg-white p-2 shadow-sm dark:bg-night-2">
-      {res.map((r,i)=><button key={i} onClick={()=>{r.go();setQ('')}} className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-right text-sm hover:bg-slate-50 dark:hover:bg-slate-700"><span className="font-semibold">{r.t}</span><span className="shrink-0 rounded-lg bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-brand dark:text-emerald">{r.k}</span></button>)}
-      {!res.length&&<p className="px-3 py-2 text-xs text-slate-500">{t("noResults")}</p>}
+    ...BUILTIN.map(x=>({title:pickLang(x,'name',lang),label:en?'Government service':'خدمة حكومية',tab:'services',serviceId:x.id,keywords:[x.name,...(x.docs||[]),...(VARIANTS[x.id]||[]).map(v=>v.name),{id:'تجديد بطاقة بدل فاقد',criminal:'فيش جنائي',birth:'شهادة ميلاد'}[x.id]].filter(Boolean).join(' ')})),
+    ...SCHOOL_PORTALS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools'})),
+    ...SCHOOLS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools',keywords:[x.area,x.type].filter(Boolean).join(' ')})),
+    ...EMBASSIES.map(x=>({title:x.country,label:en?'Embassy':'سفارة',tab:'abroad'})),
+    ...SURAHS.map(x=>({title:'سورة '+x[1],label:en?'Quran':'مصحف',tab:'worship'})),
+    ...METRO_STATIONS.map(x=>({title:'محطة '+x.name,label:en?'Metro':'مترو',tab:'transit'})),
+    ...MICROBUS_HUBS.map(x=>({title:x.hub,label:en?'Microbus stop':'موقف ميكروباص',tab:'transit',keywords:[x.gov,...(x.routes||[])].filter(Boolean).join(' ')})),
+    ...EMERGENCY.map(([name,number])=>({title:`${name} (${number})`,label:en?'Emergency':'طوارئ',tab:'emergency'})),
+    ...Object.entries(PLACES_BY_SERVICE).flatMap(([serviceId,places])=>(places||[]).map(place=>({title:place.name,label:en?'Office':'مكتب',tab:'services',serviceId}))),
+    ...HOME_CARDS.map(x=>({title:en?(t('card_'+x.id+'_t')||x.t):x.t,label:en?'Section':'قسم',tab:x.id,keywords:x.t+' '+x.d}))
+  ].map(record=>({...record,titleKey:searchKey(record.title),keywordKey:searchKey(record.keywords)})),[lang])
+  const queryKey=searchKey(q)
+  const results=queryKey.length<2?[]:index
+    .filter(record=>!remoteCfg.disabledTabs?.includes(record.tab)&&(record.titleKey.includes(queryKey)||record.keywordKey.includes(queryKey)))
+    .map(record=>({record,rank:record.titleKey===queryKey?0:record.titleKey.startsWith(queryKey)?1:record.titleKey.includes(queryKey)?2:3}))
+    .sort((a,b)=>a.rank-b.rank).slice(0,8).map(({record})=>record)
+  const choose=result=>{
+    if(result.serviceId)openService(result.serviceId)
+    else openPortal(result.tab)
+    setQ('')
+  }
+  const clear=()=>{setQ('');input.current?.focus()}
+  return <section className="space-y-2" aria-label={en?'Search Rafeeq':'البحث في رفيق'}>
+    <form role="search" onSubmit={event=>{event.preventDefault();if(results.length)choose(results[0])}} className="rf-search flex items-center gap-2 rounded-2xl border border-line bg-white px-3 shadow-sm dark:border-night-line dark:bg-night-2">
+      <Search size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint"/>
+      <input ref={input} type="search" dir="auto" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)}
+        onKeyDown={e=>{if(e.key==='Escape'&&q){e.preventDefault();clear()}}}
+        aria-label={en?'Search for a service, station or section':'ابحث عن خدمة أو محطة أو قسم'}
+        placeholder={en?'Search for a service or station':'ابحث عن خدمة أو محطة، زي تجديد البطاقة'}
+        className="min-h-12 min-w-0 flex-1 bg-transparent text-sm font-medium outline-none"/>
+      {q&&<button type="button" onClick={clear} aria-label={t('clearSearch')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={17} aria-hidden="true"/></button>}
+    </form>
+    {queryKey.length>=2&&<div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
+      <p role="status" className={results.length?'sr-only':'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>{results.length?(en?`${results.length} results shown`:`${results.length} نتايج معروضة`):t('noResults')}</p>
+      {!!results.length&&<ul>{results.map((record,i)=><li key={`${record.tab}:${record.title}:${i}`}>
+        <button type="button" onClick={()=>choose(record)} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-start text-sm hover:bg-paper dark:hover:bg-night">
+          <span className="min-w-0 break-words font-semibold" dir="auto">{record.title}</span>
+          <span className="shrink-0 rounded-lg bg-mint-wash px-2 py-1 text-[10px] font-bold text-brand dark:bg-brand/20 dark:text-mint">{record.label}</span>
+        </button>
+      </li>)}</ul>}
     </div>}
-  </div>
+  </section>
 }
 
 
@@ -1103,7 +1124,7 @@ function SuperApp({theme,setTheme}){
   const dismissNeedUname=()=>{if(needUname?.uid)ls.set('rfq_skip_uname_'+needUname.uid,'1');setNeedUname(null);setUnameErr('')}
   useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
   useEffect(()=>{
-    const handleBack=(isCap=false)=>{
+    const handleBack=(isCap=false,previousTab)=>{
       if(dismissActiveModal())return true
       const m=modalRef.current
       if(m.needUname){dismissNeedUname();return true}
@@ -1124,11 +1145,12 @@ function SuperApp({theme,setTheme}){
           return cur
         })
       }else{
-        setTab(cur=>cur!=='home'?'home':cur)
+        const destination=VALID_TABS.includes(previousTab)?previousTab:'home'
+        setTab(destination);ls.set('rfq_last_tab',destination)
       }
       return false
     }
-    const onPop=()=>{handleBack(false)}
+    const onPop=event=>{if(!hasPendingModalBack())handleBack(false,event.state?.rfqTab)}
     addEventListener('popstate',onPop)
     let capHandle=null
     if(isNative()){
@@ -1136,7 +1158,8 @@ function SuperApp({theme,setTheme}){
     }
     return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
   },[])
-  const openPortal=id=>{haptic(6);if(id!=='home'){try{history.pushState({rfqTab:id},'')}catch{}}
+  useEffect(()=>{window.scrollTo(0,0)},[tab])
+  const openPortal=id=>{haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
     if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
     if(id==='inbox'&&inbox.length){const ids=[...new Set([...seenInbox,...inbox.map(x=>x.id)])];setSeenInbox(ids);ls.set('rfq_seen_inbox',JSON.stringify(ids))}
     setTab(id);ls.set('rfq_last_tab',id)
@@ -1201,7 +1224,7 @@ function SuperApp({theme,setTheme}){
     if(c)return (lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||t('card_'+k+'_t')||c.t
     return {profile:t('profile'),inbox:lang==='en'?'Notifications':'الإشعارات',suggest:lang==='en'?'Contact us':'تواصل معانا',goals:lang==='en'?'Goals':'أهدافك'}[k]||''
   }
-  const goHome=()=>{haptic(6);setTab('home');ls.set('rfq_last_tab','home')}
+  const goHome=()=>openPortal('home')
 
   if(!ok){
     const slides=[
@@ -1261,7 +1284,7 @@ function SuperApp({theme,setTheme}){
       </div>
     </header>
 
-    {isOffline&&<div className="mb-3 flex items-center gap-2 rounded-2xl border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/40 dark:bg-amber-950/40 dark:text-amber-200"><span>📡</span><span>{lang==='en'?'You are offline — Offline Mushaf, Adhkar, Transit & Gov Services are still available.':'أنت في وضع عدم الاتصال — المصحف والأذكار والمواصلات والخدمات الحكومية شغالة معاك أوفلاين.'}</span></div>}
+    {isOffline&&<div className="mb-3"><OfflineBanner message={lang==='en'?'You’re offline. Saved pages and built-in guides are still available.':'النت مش متاح. تقدر تفتح الصفحات المحفوظة والأدلة الموجودة في التطبيق.'}/></div>}
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>
@@ -1361,7 +1384,7 @@ function SuperApp({theme,setTheme}){
 
     <main id="app-content" tabIndex={-1}>
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
-      {tab==='home'&&<HomeHub cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);setTab('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {tab==='home'&&<HomeHub cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={remoteCfg?.disabledTabs||[]} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='family'&&<Family onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
@@ -1369,7 +1392,7 @@ function SuperApp({theme,setTheme}){
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);setTab('services')}} lang={lang}/>}
+      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang}/>}
       
       {tab==='abroad'&&<Abroad lang={lang}/>}
       {tab==='goals'&&<Goals/>}
