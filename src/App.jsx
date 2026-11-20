@@ -13,7 +13,6 @@ import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
-import SiteLanding from './site/SiteLanding'
 import {openNotificationSettings} from './utils/nativeSystem'
 import {addRanges,formatFeeRange,parseFeeRange} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
@@ -27,8 +26,6 @@ import {EMBASSIES} from './data/abroad'
 import {SURAHS} from './data/worship'
 import {METRO_STATIONS,MICROBUS_HUBS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
-import {useAuthRole} from './adminAuth'
-const Admin=lazy(()=>import('./Admin'))
 import HomeHub from './components/HomeHub'
 import {getServiceGovernance} from './data/governance'
 import {canReplyToTicket,getTicketStatusMeta} from './utils/tickets'
@@ -69,28 +66,7 @@ const ls={
   getJson:(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch{return fb}}
 }
 
-function useTheme(){
-  const [theme,setTheme]=useState(ls.get('theme')||'light')
-  useEffect(()=>{
-    const mq=window.matchMedia?.('(prefers-color-scheme: dark)')
-    const apply=()=>{
-      const dark=theme==='dark'||theme==='amoled'||(theme==='system'&&!!mq?.matches)
-      const root=document.documentElement
-      root.classList.toggle('dark',dark)
-      root.classList.toggle('amoled',theme==='amoled')
-      // status bar / browser chrome follows the surface
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='amoled'?'#000000':dark?'#091D20':'#F4F7F5')
-    }
-    apply();ls.set('theme',theme)
-    if(theme==='system'&&mq){mq.addEventListener?.('change',apply);return()=>mq.removeEventListener?.('change',apply)}
-  },[theme])
-  return {theme,setTheme}
-}
-
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
-
-// The public website lives in src/site/SiteLanding.jsx
-function Landing(props){return <SiteLanding {...props}/>}
 
 function distKm(a,b,c,d){const r=x=>(x*Math.PI)/180,dl=r(c-a),dn=r(d-b),k=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(k),Math.sqrt(1-k))}
 
@@ -956,7 +932,7 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
 }
 
 
-function SuperApp({theme,setTheme}){
+export default function SuperApp({theme,setTheme}){
   const {isPro:appIsPro}=useSubscription()
   const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
   useEffect(()=>{document.documentElement.setAttribute('data-theme',appTheme||'classic');try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme])
@@ -1417,21 +1393,4 @@ function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-}
-
-function Preview({theme,setTheme}){
-  const {role,loading}=useAuthRole()
-  if(loading)return <p className="p-8 text-center">...</p>
-  return role?<ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>:<Landing theme={theme} setTheme={setTheme}/>
-}
-
-export default function App(){
-  const [hash,setHash]=useState(location.hash),{theme,setTheme}=useTheme()
-  useEffect(()=>{const f=()=>setHash(location.hash);addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
-  const nativeApk=isNative()
-  const preview=new URLSearchParams(location.search).get('admin_preview')==='1'
-  if(hash==='#admin')return <ErrorBoundary><Suspense fallback={<div className="p-8 text-center text-sm">جاري تحميل لوحة الإدارة…</div>}><Admin/></Suspense></ErrorBoundary>
-  if(nativeApk)return <ErrorBoundary><SuperApp theme={theme} setTheme={setTheme}/></ErrorBoundary>
-  if(preview)return <Preview theme={theme} setTheme={setTheme}/>
-  return <Landing theme={theme} setTheme={setTheme}/>
 }

@@ -34,7 +34,7 @@ test('brand themes use valid RGB triplets for Tailwind alpha color utilities', (
 })
 
 test('public landing page and Admin console are wired to the refined responsive design hooks', () => {
-  const app = read('src/App.jsx')
+  const app = read('src/RafeeqRoot.jsx')
   const admin = read('src/Admin.jsx')
   const css = read('src/index.css')
   const site = read('src/site/SiteLanding.jsx')

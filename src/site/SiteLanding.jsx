@@ -46,6 +46,14 @@ function Section({ id, eyebrow, title, sub, children, className = '' }) {
   )
 }
 
+function DownloadLink({ href, label, unavailableLabel, onDownload, big = false, className = '' }) {
+  const style = 'rs-cta ' + (big ? 'rs-cta-lg ' : '') + className
+  if (!href) return <span className={style + ' opacity-70'}>{unavailableLabel}</span>
+  return <a href={href} target="_blank" rel="noreferrer" onClick={onDownload} className={style}>
+    <Download size={big ? 20 : 17} aria-hidden="true" className="shrink-0"/>{label}
+  </a>
+}
+
 export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const { lang, setLang } = useAppLang()
   const en = lang === 'en'
@@ -103,9 +111,22 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     [tx('فيه نسخة للآيفون؟', 'Is there an iPhone version?'), tx('حالياً رفيق متاح على أندرويد. نسخة الآيفون في خطتنا.', 'Rafeeq is on Android today; iPhone is on our roadmap.')]
   ]
 
-  const Cta = ({ big = false, className = '' }) => (dlUrl
-    ? <a href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl} className={'rs-cta ' + (big ? 'rs-cta-lg ' : '') + className}><Download size={big ? 20 : 17} />{dlLabel}</a>
-    : <span className={'rs-cta opacity-70 ' + className}>{tx('رابط التحميل قريب', 'Download link coming soon')}</span>)
+  const download = { href: dlUrl, label: dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: trackDl }
+  const selectFeatureByKey = event => {
+    const index = FEATURES.findIndex(item => item.id === feature)
+    const forward = en ? 'ArrowRight' : 'ArrowLeft'
+    const back = en ? 'ArrowLeft' : 'ArrowRight'
+    let next
+    if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = FEATURES.length - 1
+    else if (event.key === forward) next = (index + 1) % FEATURES.length
+    else if (event.key === back) next = (index + FEATURES.length - 1) % FEATURES.length
+    else return
+    event.preventDefault()
+    const id = FEATURES[next].id
+    setFeature(id)
+    document.getElementById(`feature-tab-${id}`)?.focus()
+  }
 
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
@@ -124,13 +145,13 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div className="ms-auto flex items-center gap-1.5">
             <button onClick={() => setTheme(dark ? 'light' : 'dark')} className="rs-icon-btn" aria-label={tx('تغيير المظهر', 'Toggle theme')}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
             <button onClick={() => setLang(en ? 'ar' : 'en')} className="rs-icon-btn w-auto px-2.5 text-[13px] font-bold">{en ? 'عربي' : 'EN'}</button>
-            <span className="hidden sm:inline-flex"><Cta /></span>
+            <span className="hidden sm:inline-flex"><DownloadLink {...download} /></span>
             <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn lg:hidden" aria-controls="site-mobile-nav" aria-label={tx('القائمة', 'Menu')} aria-expanded={menu}>{menu ? <X size={18} /> : <ChevronDown size={18} />}</button>
           </div>
         </div>
         <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="border-t border-line bg-white px-4 py-3 lg:hidden dark:border-night-line dark:bg-night-2">
           {links.map(([href, label]) => <a key={href} href={href} onClick={() => setMenu(false)} className="block py-2.5 text-[15px] font-semibold text-nile dark:text-white">{label}</a>)}
-          <Cta className="mt-2 w-full justify-center" />
+          <DownloadLink {...download} className="mt-2 w-full justify-center" />
         </nav>
       </header>
 
@@ -142,7 +163,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
             <h1 className="mt-5 text-[38px] font-extrabold leading-[1.3] sm:text-[52px]" style={{ color: '#fff' }}>{cfg.landingTitle?.trim() || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="text-brand-light">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
             <p className="mx-auto mt-5 max-w-xl text-[16px] leading-8 text-white/80 lg:mx-0">{cfg.landingSubtitle?.trim() || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.')}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Cta big />
+              <DownloadLink {...download} big />
               <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-white/75 lg:justify-start">
@@ -152,7 +173,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div className="flex justify-center lg:hidden" aria-hidden="true"><Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
           <div className="rs-hero-art" aria-hidden="true">
             <Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-main" eager />
-            <Phone src={SHOTS.worship} alt="" className="rs-phone-back" eager />
+            <Phone src={SHOTS.worship} alt="" className="rs-phone-back" />
           </div>
         </div>
       </section>
@@ -166,13 +187,19 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
       </div>
 
       <Section id="features" eyebrow={tx('المميزات', 'Features')} title={tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')} sub={tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.')}>
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-          <div>
-            <div className="flex flex-wrap justify-center gap-2 lg:justify-start" role="tablist">
-              {FEATURES.map(f => { const I = f.icon; const on = f.id === feature; return (
-                <button key={f.id} role="tab" aria-selected={on} onClick={() => setFeature(f.id)} className={'flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-bold transition ' + (on ? 'bg-nile text-white shadow-md dark:bg-brand' : 'bg-white text-slate-600 ring-1 ring-line hover:text-nile dark:bg-night-2 dark:text-slate-300 dark:ring-night-line')}><I size={16} />{f.title}</button>) })}
-            </div>
-            <div key={active.id} className="rs-fade mt-8 rounded-[24px] border border-line bg-white p-6 sm:p-8 dark:border-night-line dark:bg-night-2">
+        <div className="flex flex-wrap justify-center gap-2 lg:justify-start" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
+          {FEATURES.map(({ id, icon: Icon, title }) => {
+            const selected = id === feature
+            return <button type="button" key={id} id={`feature-tab-${id}`} role="tab" tabIndex={selected ? 0 : -1}
+              aria-selected={selected} aria-controls="feature-panel" onClick={() => setFeature(id)}
+              className={'flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition ' + (selected ? 'bg-nile text-white shadow-md dark:bg-brand' : 'bg-white text-slate-600 ring-1 ring-line hover:text-nile dark:bg-night-2 dark:text-slate-300 dark:ring-night-line')}>
+              <Icon size={16} aria-hidden="true"/>{title}
+            </button>
+          })}
+        </div>
+        <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className="mt-8 grid items-center gap-8 rounded-2xl lg:grid-cols-[1fr_auto]">
+          <div className="min-w-0">
+            <div key={active.id} className="rs-fade rounded-[24px] border border-line bg-white p-6 sm:p-8 dark:border-night-line dark:bg-night-2">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light"><active.icon size={22} /></span>
               <h3 className="mt-4 text-[22px] font-extrabold text-nile dark:text-white">{active.title}</h3>
               <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.body}</p>
@@ -204,7 +231,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
             <h2 className="mt-4 text-[26px] font-extrabold leading-snug sm:text-[32px]" style={{ color: '#fff' }}>{tx('كل صاحب يسجّل بكودك = 15 نقطة ليك', 'Every friend who joins with your code = 15 points')}</h2>
             <p className="mt-3 max-w-xl text-[15px] leading-8 text-white/75">{tx('كل حساب ليه كود دعوة ثابت في صفحة «حسابي». صاحبك بياخد 5 نقط ترحيب، وانت بتطلع في مستويات المجتمع.', 'Every account has a fixed invite code on its profile. Your friend gets 5 welcome points and you climb the community levels.')}</p>
           </div>
-          <Cta big className="justify-self-center" />
+          <DownloadLink {...download} big className="justify-self-center" />
         </div>
       </Section>
 
@@ -240,7 +267,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <img src="/icon.svg" width="64" height="64" alt="" className="mx-auto rounded-[28%] shadow-lg" />
           <h2 className="mt-5 text-[28px] font-extrabold sm:text-[36px]" style={{ color: '#fff' }}>{tx('خلّي رفيق معاك في كل مشوار', 'Take Rafeeq on every errand')}</h2>
           <p className="mx-auto mt-3 max-w-lg text-[15px] leading-8 text-white/75">{tx('مجاني، خفيف، وبيتحدث باستمرار.', 'Free, light, and constantly updated.')}</p>
-          <div className="mt-7 flex justify-center"><Cta big /></div>
+          <div className="mt-7 flex justify-center"><DownloadLink {...download} big /></div>
         </div>
       </section>
 
@@ -276,7 +303,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
 
       {installHelp && <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:bottom-4 sm:left-auto sm:right-4 sm:max-w-sm" role="dialog" aria-label={tx('خطوات التثبيت', 'Install steps')}>
         <div className="rs-fade rounded-2xl border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
-          <div className="flex items-start justify-between gap-3"><p className="text-[15px] font-bold text-nile dark:text-white">{tx('التحميل بدأ ✓', 'Download started ✓')}</p><button onClick={() => setInstallHelp(false)} aria-label={tx('إغلاق', 'Close')} className="text-slate-400"><X size={18} /></button></div>
+          <div className="flex items-start justify-between gap-3"><p className="text-[15px] font-bold text-nile dark:text-white">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button onClick={() => setInstallHelp(false)} aria-label={tx('إغلاق', 'Close')} className="text-slate-400"><X size={18} /></button></div>
           <ol className="mt-2 list-decimal space-y-1 ps-5 text-[13px] leading-6 text-slate-600 dark:text-slate-300">
             <li>{tx('افتح الملف من الإشعارات أو «التنزيلات».', 'Open the file from notifications or Downloads.')}</li>
             <li>{tx('لو ظهر تحذير، اختار «الإعدادات» واسمح بالتثبيت من المتصفح.', 'If warned, allow installs from your browser in Settings.')}</li>
