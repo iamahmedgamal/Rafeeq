@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
-import { currentProductClassification, normalizeProduct, productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
+import { currentProductClassification, normalizeProduct, productCriteria, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { readAdminSource, sourceMessage } from './sourceStatus'
@@ -122,6 +122,8 @@ export default function AdminProducts({ canSetCriteria=false }) {
     <Card title={suggestion?'مراجعة اقتراح '+suggestion.title:draft.id?'تعديل المنتج':'سجل جديد'}>
       <div className="grid gap-3 sm:grid-cols-2">
         {Object.entries(fields).map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<input className={inputCls} type={key==='verifiedAt'?'date':key.endsWith('Source')||key==='source'?'url':'text'} value={draft[key]||''} onChange={event=>change({[key]:event.target.value})} disabled={busy} dir={['source','campaignSource','gtin','verifiedAt'].includes(key)?'ltr':undefined}/></label>)}
+        <label className="grid gap-1 text-sm">الفئة<select className={inputCls} value={draft.category||''} onChange={event=>change({category:event.target.value})}><option value="">بدون فئة</option>{Object.entries(PRODUCT_CATEGORIES).map(([id,[name]])=><option value={id} key={id}>{name}</option>)}</select></label>
+        <label className="grid gap-1 text-sm">أسماء بديلة للبحث (افصل بفاصلة)<input className={inputCls} maxLength={360} value={(draft.aliases||[]).join('،')} onChange={event=>change({aliases:event.target.value.split(/[,،]/)})}/></label>
         <label className="grid gap-1 text-sm">التصنيف<select className={inputCls} value={draft.classification} onChange={event=>change({classification:event.target.value})}><option value="unknown">غير مؤكد أو قيد المراجعة</option><option value="reviewed">غير مدرج ضمن الحملات المراجعة</option><option value="listed">مدرج ضمن حملة موثقة</option></select></label>
       </div>
       {draft.classification!=='unknown'&&criteria?.required.filter(key=>key!=='campaign').map(key=><fieldset key={key} className="mt-3 grid gap-1 rounded-lg border border-line p-2 sm:grid-cols-3 dark:border-night-line">

@@ -3,7 +3,7 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, ExternalLink, Search } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { codeFromScan, currentProductClassification, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productCriteria, productSearchText } from '../utils/products'
+import { codeFromScan, codeFromBarcodeDetection, currentProductClassification, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productCriteria, productSearchText } from '../utils/products'
 
 import { usePublishedConfig } from '../utils/publishedConfig'
 
@@ -21,8 +21,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const criteria=usePublishedConfig('productCriteria',productCriteria)
   const tr = (ar, english) => en ? english : ar
   const [search, setSearch] = useState('')
+  const [filters,setFilters] = useState({})
   const [records, setRecords] = useState([])
   const [page, setPage] = useState(null)
+  const [browseFallback,setBrowseFallback]=useState(false)
   const [reload, setReload] = useState(0)
   const [match, setMatch] = useState(undefined)
   const [state, setState] = useState('loading')
@@ -35,13 +37,18 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const size = 25
   const exact = codeFromScan(search)
   const term = productSearchText(search)
+  const browsing=!term&&!exact
+  const browseKey=browsing?productBrowseKey({...filters,classification:filters.classification?`${criteria?.version||'_'}:${filters.classification}`:''}):'[]'
+  const requestKey=exact||term||browseKey
   const termRef = useRef('')
-  termRef.current = exact || term
-  const fetchPage = async (after = null) => {
+  termRef.current = requestKey
+  const fetchPage = async (after = null, useDefaultOrder=false) => {
     const filters = [where('listed', '==', true)]
     if (term) filters.push(where('searchKeys','array-contains',term))
+    if (browseKey!=='[]') filters.push(where('browseKeys','array-contains',browseKey))
+    const sorting=browsing&&!useDefaultOrder?[orderBy('verifiedAt','desc'),orderBy(documentId(),'desc')]:[orderBy(documentId())]
     const cursor = after ? [startAfter(after)] : []
-    return getDocsFromServer(query(collection(db,'products'), ...filters, orderBy(documentId()), ...cursor, limit(size+1)))
+    return getDocsFromServer(query(collection(db,'products'), ...filters, ...sorting, ...cursor, limit(size+1)))
   }
   const applyPage = (result, append) => {
     const docs=result.docs.slice(0,size)
@@ -52,22 +59,37 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   }
   useEffect(() => {
     let current = true
-    setRecords([]);setPage(null)
+    setRecords([]);setPage(null);setBrowseFallback(false)
     setState(exact||term.length===1?'ready':'loading')
     if (exact||term.length===1) return
     const timer = setTimeout(() => {
-      fetchPage().then(result=>{if(current)applyPage(result,false)})
-        .catch(error=>{if(current)setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')})
+      const run=async()=>{
+        try{
+          const result=await fetchPage()
+          if(current)applyPage(result,false)
+        }catch(error){
+          if(!current)return
+          if(browsing&&browseKey==='[]'&&error.code==='failed-precondition'){
+            try{
+              const result=await fetchPage(null,true)
+              if(current){setBrowseFallback(true);applyPage(result,false)}
+              return
+            }catch(retryError){error=retryError}
+          }
+          if(current)setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')
+        }
+      }
+      run()
     }, term?250:0)
     return () => { current = false;clearTimeout(timer) }
-  }, [term, exact, reload])
+  }, [term, exact, browseKey, reload])
   const more=async()=>{
     if(!page||state==='loadingMore')return
     setState('loadingMore')
     try{
-      const result=await fetchPage(page)
-      if(termRef.current===term)applyPage(result,true)
-    }catch{if(termRef.current===term)setState('errorMore')}
+      const result=await fetchPage(page,browseFallback)
+      if(termRef.current===requestKey)applyPage(result,true)
+    }catch{if(termRef.current===requestKey)setState('errorMore')}
   }
   useEffect(() => {
     let current = true
@@ -89,7 +111,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       if (!formats.length) throw new Error('unsupported')
       bitmap = await createImageBitmap(image)
       const rows = await new globalThis.BarcodeDetector({ formats }).detect(bitmap)
-      const code = rows.map(row => codeFromScan(row.rawValue)).find(Boolean)
+      const code = rows.map(codeFromBarcodeDetection).find(Boolean)
       if (!code) throw new Error('missing')
       setSearch(code); setScanMessage('')
     } catch { setScanMessage(tr('الباركود ما اتقراش. جرّب صورة أوضح أو اكتب الرقم.', 'Could not read the barcode. Try a clearer photo or enter the digits.')) }
@@ -120,22 +142,47 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     finally { setBusy(false) }
   }
 
-  return <div className="mx-auto max-w-2xl space-y-4 p-1">
-    <h1 className="text-2xl font-extrabold text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
-    <p className="text-sm leading-6">{tr('الدليل بيعرض سجلات اتراجعت ومصادرها. غياب المنتج أو عدم إدراجه في حملة معيّنة مش شهادة بعدم وجود أي ارتباط.', 'The directory shows reviewed records and sources. Missing records or absence from a reviewed campaign does not certify that there are no other links.')}</p>
+  return <div className="mx-auto max-w-4xl space-y-4 p-1">
+    <header className="space-y-2 rounded-3xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2">
+      <h1 className="text-2xl font-extrabold text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
+      <p className="max-w-prose text-sm leading-6">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل.', 'Browse sourced products, review dates and the alternatives documented for each listing.')}</p>
+    </header>
     <div className="flex items-center gap-2"><Search size={18} aria-hidden="true"/><input className={input} type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
     {typeof globalThis.BarcodeDetector === 'function'&&<><input hidden ref={file} type="file" accept="image/*" capture="environment" onChange={scan}/><button className="inline-flex items-center gap-2 text-sm font-bold text-brand dark:text-mint" type="button" onClick={()=>file.current?.click()}><Camera size={18}/>{tr('اقرأ باركود من صورة', 'Scan a barcode from a photo')}</button></>}
     {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
+    {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
+      <div className="flex flex-wrap gap-2" aria-label={tr('التصنيفات','Categories')}>
+        {[['',tr('الكل','All')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
+          <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap rounded-full border border-line px-3 py-1.5 text-sm aria-pressed:bg-brand aria-pressed:text-white" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
+      </div>
+      <details>
+        <summary className="cursor-pointer text-sm font-bold">{tr('فلترة السجلات','Filter records')}</summary>
+        <form key={Object.keys(filters).length===0?'empty':'filtered'} className="mt-3 grid gap-2 sm:grid-cols-2" onSubmit={event=>{
+          event.preventDefault()
+          const entries=Object.fromEntries(new FormData(event.currentTarget))
+          setFilters(current=>({...entries,category:current.category}))
+        }}>
+          {[['origin',tr('بلد المنشأ','Country of origin')],['company',tr('العلامة أو الشركة','Brand or company')],['campaign',tr('اسم الحملة','Campaign name')]].map(([key,name])=><label key={key} className="grid gap-1 text-sm">{name}<input name={key} maxLength={90} defaultValue={filters[key]||''} className={input}/></label>)}
+          <label className="grid gap-1 text-sm">{tr('نتيجة المراجعة','Review result')}<select name="classification" defaultValue={filters.classification||''} className={input}>
+            <option value="">{tr('الكل','All')}</option><option value="listed">{tr('مدرج ضمن حملة','Listed by a campaign')}</option><option value="reviewed">{tr('اتراجع نطاق الحملة','Campaign scope reviewed')}</option>
+          </select></label>
+          <div className="flex flex-wrap gap-2"><button className={action}>{tr('طبّق الفلاتر','Apply filters')}</button><button type="button" className={link} onClick={()=>setFilters({})}>{tr('امسح الفلاتر','Clear filters')}</button></div>
+        </form>
+      </details>
+    </div>}
     <p className="text-sm" role="status">{(exact ? match === undefined : state === 'loading') ? tr('جاري البحث…', 'Searching…') : (exact ? match === false : state === 'error') ? tr('الدليل ما اتحمّلش. اتأكد من الاتصال وجرّب تاني.', 'Could not load the directory. Check your connection and try again.') : term.length===1&&!exact ? tr('اكتب حرفين على الأقل.', 'Enter at least two characters.') : state === 'index' || state === 'denied' ? '' : !visible.length ? (exact||term ? tr('مفيش سجل مطابق منشور.', 'No matching published record.') : tr('لسه مفيش منتجات منشورة.', 'No products have been published yet.')) : ''}</p>
     {!exact&&state==='index'&&<p role="alert">{tr('فهرس البحث لسه مش جاهز. جرّب إدخال الباركود كامل.', 'The search index is not ready. Try the full barcode.')}</p>}
     {!exact&&state==='denied'&&<p role="alert">{tr('النشر العام للدليل مش متاح حاليًا.', 'Public access to the directory is currently unavailable.')}</p>}
     {(exact?match===false:state==='error'||state==='index'||state==='denied')&&<button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>}
+    {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('السجلات المنشورة','Published records'):tr('أحدث المراجعات المطابقة','Latest matching reviews')}</h2>}
+    <div className="grid gap-3 lg:grid-cols-2">
     {visible.map(row => {
       const classification=currentProductClassification(row,criteria)
       const [ar, english, tone] = label[classification]
       const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم','Parent company'),row.parent],[tr('المنشأ','Origin'),row.origin],[tr('التصنيع','Manufacture'),row.manufacture],[tr('الملكية','Ownership'),row.ownership]].filter(([,value])=>value)
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
         <h2 dir="auto" className="text-lg font-bold">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
+        {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
         <p><span className={'inline-block rounded-full px-2 py-1 text-xs font-bold '+tone}>{en?english:ar}</span></p>
         <dl className="grid grid-cols-2 gap-2 text-sm">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>
         <p className="text-xs">{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></p>
@@ -149,6 +196,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         {history?.id===row.id&&<div className="space-y-1 text-sm" role="status">{history.state==='loading'?tr('جاري التحميل…','Loading…'):history.state==='error'?tr('السجل ما اتحمّلش.','Could not load history.'):history.rows.map(item=><p key={item.at}><bdi>{item.at.slice(0,10)}</bdi> · {(label[item.classification]||label.unknown)[en?1:0]} {item.campaign&&<a className={link} href={item.campaignSource} target="_blank" rel="noreferrer">{item.campaign}</a>}</p>)}</div>}
       </article>
     })}
+    </div>
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
     </button>}

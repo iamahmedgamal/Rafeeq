@@ -5,7 +5,12 @@ import { ASSET_SIZES, profileAssets } from '../utils/profileAssets'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 
-const empty={name:'',kind:'avatar',image:'',access:'free',enabled:false}
+const empty={name:'',kind:'avatar',image:'',access:'free',enabled:false,motion:''}
+const starters=[
+  {id:'studio_nile-sail',name:'شراع النيل',kind:'avatar',file:'nile-sail.jpg',access:'free'},
+  {id:'studio_mint-compass',name:'بوصلة النعناع',kind:'frame',file:'mint-compass.png',access:'pro',motion:'pulse'},
+  {id:'studio_mint-horizon',name:'أفق النيل',kind:'background',file:'mint-horizon.jpg',access:'free'}
+]
 
 export default function AdminProfileAssets() {
   const [assets,setAssets]=useState([])
@@ -27,6 +32,32 @@ export default function AdminProfileAssets() {
     }catch{setVersion(null);setMessage('الأصول وإصداراتها ما اتحمّلوش.')}
   }
   useEffect(()=>{refresh()},[])
+  const addStarters=async()=>{
+    const missing=starters.filter(item=>!assets.some(asset=>asset.id===item.id))
+    if(busy||version===null||!missing.length)return
+    if(assets.length+missing.length>12){setMessage('مفيش مساحة للمجموعة جوه حد الـ١٢ أصل.');return}
+    setBusy(true)
+    try{
+      const templates=await Promise.all(missing.map(async({file,...item})=>{
+        const response=await fetch('/profile-starter/'+file)
+        if(!response.ok)throw new Error('asset unavailable')
+        const blob=await response.blob()
+        const image=await new Promise((resolve,reject)=>{
+          const reader=new FileReader()
+          reader.onload=()=>resolve(reader.result)
+          reader.onerror=reject
+          reader.readAsDataURL(blob)
+        })
+        return {...item,image,enabled:false}
+      }))
+      const value=profileAssets({schemaVersion:1,assets:[...assets,...templates]})
+      if(!value)throw new Error('invalid asset')
+      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:version,value})
+      if(result.ok)await refresh()
+      setMessage(result.ok?'المجموعة اتحفظت كمسودات. افتح كل أصل لمعاينته وإتاحته.':result.error)
+    }catch{setMessage('المجموعة ما اتحفظتش. جرّب تاني.')}
+    finally{setBusy(false)}
+  }
   const upload=async event=>{
     const file=event.target.files?.[0]
     event.target.value=''
@@ -68,16 +99,17 @@ export default function AdminProfileAssets() {
   return <div className="space-y-4">
     <PageHeader title="استوديو أصول البروفايل" subtitle="اختار صورة أو إطار أو خلفية. التطبيق بيقصّ الصورة من النص ويظبط مقاسها قبل المعاينة." actions={<Button onClick={refresh}>تحديث</Button>}/>
     <Card title="الأصول">
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>setDraft(empty)}>أصل جديد</Button>{assets.map(row=><Button key={row.id} onClick={()=>setDraft(row)}>{row.name} · {row.enabled?'منشور':'مسودة'}</Button>)}</div>
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>setDraft(empty)}>أصل جديد</Button><Button disabled={busy||version===null||starters.every(item=>assets.some(row=>row.id===item.id))} onClick={addStarters}>أضف مجموعة النيل كمسودات</Button>{assets.map(row=><Button key={row.id} onClick={()=>setDraft(row)}>{row.name} · {row.enabled?'منشور':'مسودة'}</Button>)}</div>
     </Card>
     <Card title="تحرير ومعاينة">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="text-sm">الاسم<input className={inputCls} maxLength={60} value={draft.name} onChange={event=>setDraft(old=>({...old,name:event.target.value}))}/></label>
-        <label className="text-sm">النوع<select className={inputCls} value={draft.kind} onChange={event=>setDraft(old=>({...old,kind:event.target.value,image:''}))} disabled={busy||Boolean(draft.id)}>{Object.entries(ASSET_SIZES).map(([kind,row])=><option key={kind} value={kind}>{row.label}</option>)}</select></label>
+        <label className="text-sm">النوع<select className={inputCls} value={draft.kind} onChange={event=>setDraft(old=>({...old,kind:event.target.value,image:'',motion:''}))} disabled={busy||Boolean(draft.id)}>{Object.entries(ASSET_SIZES).map(([kind,row])=><option key={kind} value={kind}>{row.label}</option>)}</select></label>
+        {draft.kind!=='background'&&<label className="text-sm">الحركة<select className={inputCls} value={draft.motion||''} onChange={event=>setDraft(old=>({...old,motion:event.target.value}))}><option value="">ثابت</option><option value="pulse">حركة خفيفة عند الظهور</option></select></label>}
         <label className="text-sm">مسموح لمين<select className={inputCls} value={draft.access} onChange={event=>setDraft(old=>({...old,access:event.target.value}))}><option value="free">الكل</option><option value="pro">Pro</option></select></label>
         <label className="text-sm">رفع صورة<input className="block w-full min-w-0" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={upload}/></label>
       </div>
-      {draft.image&&<img alt="معاينة الأصل" src={draft.image} className="my-3 max-h-40 max-w-full rounded-xl bg-paper dark:bg-night"/>}
+      {draft.image&&<img key={draft.motion||'static'} alt="معاينة الأصل" src={draft.image} className={`my-3 max-h-40 max-w-full rounded-xl bg-paper dark:bg-night ${draft.motion?'rf-pop':''}`}/>}
       <label className="my-3 flex gap-2 text-sm"><input type="checkbox" checked={draft.enabled} onChange={event=>setDraft(old=>({...old,enabled:event.target.checked}))}/> إتاحة الاختيار</label>
       <Button variant="primary" disabled={busy||version===null||!draft.name||!draft.image} onClick={()=>save()}>حفظ الإصدار</Button>
       {message&&<p role="status" className="mt-2 text-sm">{message}</p>}

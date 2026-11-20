@@ -42,9 +42,10 @@ export function profileAssets(value) {
   for(const row of value.assets){
     const name=typeof row?.name==='string'?row.name.trim().slice(0,60):''
     if(!name||!isStudioAssetId(row.id)||seen.has(row.id)||!Object.hasOwn(ASSET_SIZES,row.kind)||
-        !['free','pro'].includes(row.access)||!validStudioImage(row.image,row.kind))return null
+        !['free','pro'].includes(row.access)||!validStudioImage(row.image,row.kind)||
+        (row.motion&&!(row.motion==='pulse'&&row.kind!=='background')))return null
     seen.add(row.id)
-    assets.push({id:row.id,name,kind:row.kind,access:row.access,image:row.image,enabled:row.enabled===true})
+    assets.push({id:row.id,name,kind:row.kind,access:row.access,image:row.image,enabled:row.enabled===true,...(row.motion?{motion:row.motion}:{})})
   }
   return {schemaVersion:1,assets}
 }

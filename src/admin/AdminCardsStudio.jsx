@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase'
-import { CARD_PALETTES, cardsStudio, STARTER_CARDS } from '../utils/cardsStudio'
+import { CARD_KINDS, CARD_PALETTES, cardsStudio, STARTER_CARDS } from '../utils/cardsStudio'
 import { CardPreview } from '../components/CardsGallery'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 
-const empty = {id:'',title:'',body:'',source:'',palette:'nile',published:false}
+const empty = {id:'',title:'',body:'',source:'',kind:'information',palette:'nile',published:false}
 
 export default function AdminCardsStudio(){
   const [draft,setDraft]=useState(empty)
@@ -63,6 +63,8 @@ export default function AdminCardsStudio(){
         <label className="grid gap-1 text-sm">معرّف الرابط<input name="id" className={inputCls} maxLength={40} dir="ltr" value={draft.id} disabled={Boolean(editing)} onChange={change}/></label>
         <label className="grid gap-1 text-sm">عنوان البطاقة<input name="title" className={inputCls} maxLength={64} value={draft.title} onChange={change}/></label>
         <label className="grid gap-1 text-sm">المصدر<input name="source" className={inputCls} maxLength={500} dir="ltr" type="url" value={draft.source} onChange={change}/></label>
+        <label className="grid gap-1 text-sm">النوع<select name="kind" className={inputCls} value={draft.kind||''} onChange={change}><option value="">حسب المحتوى</option>{Object.entries(CARD_KINDS).map(([key,[label]])=><option key={key} value={key}>{label}</option>)}</select></label>
+        <label className="grid gap-1 text-sm">نص المصدر اللي يظهر على الصورة<input name="attribution" className={inputCls} maxLength={100} value={draft.attribution||''} onChange={change}/></label>
         <label className="grid gap-1 text-sm">الخلفية والألوان<select name="palette" className={inputCls} value={draft.palette} onChange={change}>{Object.entries(CARD_PALETTES).map(([key,value])=><option key={key} value={key}>{value.label}</option>)}</select></label>
       </div>
       <label className="mt-3 grid gap-1 text-sm">النص العام<textarea name="body" className={inputCls} maxLength={700} rows={5} value={draft.body} onChange={change}/></label>

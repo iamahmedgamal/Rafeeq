@@ -208,7 +208,7 @@ test('published products support prefix queries and continue past the previous p
     const db=context.firestore()
     await setDoc(doc(db,'settings','liveControl'),{states:{products:'active'}})
     for(const id of ['index_a','index_b','index_draft']){
-      await setDoc(doc(db,'products',id),{listed:id!=='index_draft',searchKeys:['fixture','fixture product']})
+      await setDoc(doc(db,'products',id),{listed:id!=='index_draft',searchKeys:['fixture','fixture product'],browseKeys:['fixture-facet'],verifiedAt:id==='index_a'?'2026-11-10':'2026-11-11'})
     }
   })
   const products=collection(unauth,'products')
@@ -218,6 +218,8 @@ test('published products support prefix queries and continue past the previous p
   const second=await assertSucceeds(getDocs(query(products,...filters,startAfter(first.docs[0]))))
   assert.equal(second.docs[0].id,'index_b')
   assert.equal((await assertSucceeds(getDocs(query(products,...filters,startAfter(second.docs[0]))))).size,0)
+  const browsed=await assertSucceeds(getDocs(query(products,where('listed','==',true),where('browseKeys','array-contains','fixture-facet'),orderBy('verifiedAt','desc'),orderBy(documentId(),'desc'))))
+  assert.deepEqual(browsed.docs.map(row=>row.id),['index_b','index_a'])
 })
 
 test('family access follows the scoped renewal grace and closes after it ends',async()=>{

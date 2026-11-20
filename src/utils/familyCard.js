@@ -1,4 +1,5 @@
-import { CARD_PALETTES } from './cardsStudio.js'
+import { generateStudioCardPng } from './studioCardImage.js'
+export { generateStudioCardPng } from './studioCardImage.js'
 import { registerModal } from './modalStack.js'
 let closePngPreview = null
 // Unified Rafeeq Branded Image Card Generator (V2.0.0)
@@ -656,85 +657,7 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
 }
 
-async function generateBrandedCardPng({ badge = '', title = '', subtitle = '', sections = [], footerNote = '', background = '#F7F8F4' } = {}) {
-  await ensureFontsReady()
-  const w = 960
-  const maxTextW = w - 72 - 44
-  const measure = document.createElement('canvas').getContext('2d')
-  measure.font = `700 20px ${RAFEEQ_FONT_FAMILY}`
-  const blocks = sections.map(sec => {
-    const lines = []
-    ;(sec.lines || []).forEach(l => wrapRtlLines(measure, l, maxTextW).forEach(x => lines.push(x)))
-    return { ...sec, wrapped: lines }
-  })
-  const lineH = 34
-  let h = 156 + 30
-  blocks.forEach(b => { h += 36 + Math.max(1, b.wrapped.length) * lineH + 40 })
-  h += 74 + 20
-  h = Math.max(h, 600)
-
-  const canvas = document.createElement('canvas')
-  canvas.width = w
-  canvas.height = h
-  const ctx = canvas.getContext('2d')
-  ctx.fillStyle = background
-  ctx.fillRect(0, 0, w, h)
-  drawBrandedHeader(ctx, w, { badge, title, subtitle })
-
-  let y = 186
-  ctx.direction = 'rtl'
-  ctx.textAlign = 'right'
-  blocks.forEach(b => {
-    ctx.fillStyle = b.tone || '#123F46'
-    ctx.font = `800 21px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(b.heading || '', w - 36, y + 4)
-    y += 16
-    const boxH = Math.max(1, b.wrapped.length) * lineH + 28
-    drawRoundedRect(ctx, 36, y, w - 72, boxH, 16)
-    ctx.fillStyle = '#FFFFFF'
-    ctx.fill()
-    ctx.strokeStyle = '#BDE5D9'
-    ctx.lineWidth = 2
-    ctx.stroke()
-    ctx.fillStyle = '#0B2529'
-    ctx.font = `700 20px ${RAFEEQ_FONT_FAMILY}`
-    b.wrapped.forEach((ln, i) => ctx.fillText(ln, w - 58, y + 36 + i * lineH))
-    y += boxH + 24
-  })
-
-  drawBrandedFooter(ctx, w, h, footerNote || undefined)
-  return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
-}
-
-export async function generateDhikrCardPng({ category: categoryArg, cat, text = '', ref = '', count = 1 } = {}) {
-  const category = categoryArg || cat || 'أذكار وأدعية رفيق'
-  return generateBrandedCardPng({
-    badge: '📿 ' + (category || 'حصن المسلم — رفيق'),
-    title: category || 'أذكار وأدعية رفيق',
-    subtitle: ref ? `المصدر: ${ref}` : 'من صحيح الأذكار والأدعية النبوية',
-    sections: [
-      {
-        heading: '📖 نص الذكر / الدعاء',
-        tone: '#123F46',
-        lines: [String(text || '').trim()]
-      },
-      {
-        heading: '✨ عدد التكرار والمصدر',
-        tone: '#168B78',
-        lines: [
-          `• عدد المرات: ${Number(count) > 1 ? count + ' مرات' : 'مرة واحدة'}`,
-          ref ? `• التخريج / المصدر: ${ref}` : '• حصن المسلم من أذكار الكتاب والسنة'
-        ]
-      }
-    ],
-    footerNote: 'تطبيق رفيق — مصحف أوفلاين، مواقيت الصلاة، وأذكار حصن المسلم'
-  })
-}
-
-export function generateStudioCardPng(template) {
-  const colors=CARD_PALETTES[template.palette]||CARD_PALETTES.nile
-  return generateBrandedCardPng({ badge:'رفيق | Rafeeq', title:template.title,
-    background:colors.background, sections:[{ heading:'بطاقة رفيق', tone:colors.accent, lines:[template.body] }],
-    footerNote:'رفيق | Rafeeq'
-  })
+export function generateDhikrCardPng({ text = '', ref = '', count = 1 } = {}) {
+  const attribution=[ref, Number(count)>1?`${count} مرات`:''].filter(Boolean).join(' · ')
+  return generateStudioCardPng({title:'',body:String(text).trim(),attribution,kind:'devotional'})
 }

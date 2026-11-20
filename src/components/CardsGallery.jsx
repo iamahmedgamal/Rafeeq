@@ -1,18 +1,28 @@
-import { useState } from 'react'
-import { CARD_PALETTES, publicCardsStudio } from '../utils/cardsStudio'
+import { useEffect, useState } from 'react'
+import { CARD_FORMATS, publicCardsStudio } from '../utils/cardsStudio'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { generateStudioCardPng, RAFEEQ_OFFICIAL_URL, shareOrDownloadPngBlob } from '../utils/familyCard'
 
-export function CardPreview({ template }) {
-  const colors=CARD_PALETTES[template.palette]||CARD_PALETTES.nile
-  return <article dir="rtl" className="space-y-4 overflow-hidden rounded-3xl border border-line p-5 text-nile shadow-sm sm:p-7" style={{background:colors.background,color:colors.accent}}>
-    <div className="flex items-center gap-3 border-b border-current/20 pb-4 text-sm font-extrabold"><img src="/icon.svg" alt="" width="40" height="40"/> رفيق | Rafeeq</div>
-    <h2 dir="auto" className="break-words text-2xl font-extrabold">{template.title}</h2>
-    <p dir="auto" className="whitespace-pre-wrap break-words leading-8">{template.body}</p>
-    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-current/20 pt-3">
-      <a href={template.source} target="_blank" rel="noreferrer" className="text-sm font-bold underline">المصدر</a>
-      <a dir="ltr" href={RAFEEQ_OFFICIAL_URL} className="break-all text-xs font-bold underline">{RAFEEQ_OFFICIAL_URL}</a>
-    </div>
+export function CardPreview({ template, format='square', lang='ar' }) {
+  const [image,setImage]=useState(null)
+  const en=lang==='en'
+  const [width,height]=CARD_FORMATS[format]||CARD_FORMATS.square
+  useEffect(()=>{
+    let active=true
+    let url
+    setImage(null)
+    generateStudioCardPng(template,format).then(blob=>{
+      if(!blob)throw new Error('empty image')
+      if(active){url=URL.createObjectURL(blob);setImage(url)}
+    }).catch(()=>{if(active)setImage(false)})
+    return()=>{active=false;if(url)URL.revokeObjectURL(url)}
+  },[template,format])
+  return <article className="mx-auto max-w-lg space-y-2">
+    <h2 dir="auto" className="sr-only">{template.title}</h2>
+    {image?<img src={image} alt={template.body} width={width} height={height} className="mx-auto h-auto max-h-[72vh] w-auto max-w-full rounded-2xl shadow-sm"/>:
+      image===false?<p role="status">{en?'Preview could not be generated.':'المعاينة ما اتجهّزتش.'}</p>:
+      <div className="rf-skeleton mx-auto w-full max-w-80 rounded-2xl" style={{aspectRatio:`${width}/${height}`}} role="status" aria-label={en?'Generating preview':'جاري تجهيز المعاينة'}/>}
+    <a href={template.source} target="_blank" rel="noreferrer" className="block text-center text-sm font-bold underline">{template.attribution||(en?'Source':'المصدر')}</a>
   </article>
 }
 
@@ -20,6 +30,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const en=lang==='en'
   const {value:config,status}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
   const [selected,setSelected]=useState(initialId)
+  const [format,setFormat]=useState('square')
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const templates=config?.templates?.filter(row=>row.published)||[]
@@ -29,7 +40,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     if(busy||!current)return
     setBusy(true);setMessage('')
     try {
-      const image=await generateStudioCardPng(current)
+      const image=await generateStudioCardPng(current,format)
       if(!image)throw new Error('empty image')
       await shareOrDownloadPngBlob(image,'rafeeq-'+current.id+'.png',current.title,{preview:true})
     } catch { setMessage(en?'Could not export the card.':'البطاقة ما اتصدّرتش.') }
@@ -46,7 +57,10 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     {!!templates.length&&<label className="grid gap-1 text-sm">{en?'Choose a card':'اختار بطاقة'}<select className="w-full rounded-xl border border-line bg-white px-3 py-2 dark:border-night-line dark:bg-night-2" value={current?.id||''} onChange={event=>setSelected(event.target.value)}>
       {!current&&<option value="">{en?'Select a published card':'اختار بطاقة منشورة'}</option>}
       {templates.map(row=><option key={row.id} value={row.id}>{row.title}</option>)}</select></label>}
-    {current?<><div key={current.id} className="rf-page-enter"><CardPreview template={current}/></div>
+    {current?<><label className="grid gap-1 text-sm">{en?'Image format':'مقاس الصورة'}<select value={format} onChange={event=>setFormat(event.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2 dark:border-night-line dark:bg-night-2">
+      {Object.entries(CARD_FORMATS).map(([id,[,,ratio]])=><option key={id} value={id}>{ratio}</option>)}
+    </select></label>
+      <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang}/></div>
       <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'مشاركة أو حفظ الصورة'}</button>
       <button type="button" className="rounded-xl border border-line px-3 py-2 text-sm font-bold" onClick={copy}>{en?'Copy public link':'انسخ الرابط العام'}</button></div>
     </>:status==='loading'?<div role="status" className="space-y-2">

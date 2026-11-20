@@ -3,6 +3,10 @@ import { isValidHttpsUrl } from './dataValidation.js'
 const arabicDigits = '٠١٢٣٤٥٦٧٨٩'
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
 export const PRODUCT_CLASSIFICATIONS = ['listed', 'reviewed', 'unknown']
+export const PRODUCT_CATEGORIES = Object.freeze({
+  drinks:['مشروبات','Drinks'], food:['أغذية','Food'], restaurants:['مطاعم','Restaurants'],
+  personal:['عناية شخصية','Personal care'], cleaning:['منظفات','Cleaning'], other:['أخرى','Other']
+})
 
 export function productBarcode(value) {
   const code = String(value || '').trim().replace(/[٠-٩]/g, char => arabicDigits.indexOf(char)).replace(/[۰-۹]/g, char => persianDigits.indexOf(char))
@@ -15,6 +19,16 @@ export function productBarcode(value) {
 
 export function codeFromScan(value) {
   return productBarcode(value) || productBarcode(String(value || '').match(/^https:\/\/id\.gs1\.org\/01\/([0-9]{14})(?:[/?#]|$)/)?.[1])
+}
+
+export function codeFromBarcodeDetection({rawValue,format}) {
+  if(format!=='upc_e')return codeFromScan(rawValue)
+  if(!/^[01]\d{7}$/.test(rawValue))return ''
+  const [ns,a,b,c,d,e,f,check]=rawValue
+  if(f<='2')return productBarcode(ns+a+b+f+'0000'+c+d+e+check)
+  if(f==='3')return productBarcode(ns+a+b+c+'00000'+d+e+check)
+  if(f==='4')return productBarcode(ns+a+b+c+d+'00000'+e+check)
+  return productBarcode(ns+a+b+c+d+e+'0000'+f+check)
 }
 
 const field = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : ''
@@ -48,10 +62,13 @@ export function normalizeProduct(raw, now = Date.now()) {
     name:field(item?.name, 100), source:sourceOf(item)
   })) : []
   if (alternatives.some(item => !item.name || !isValidHttpsUrl(item.source))) return null
+  const category=raw.category||''
+  if(category&&!Object.hasOwn(PRODUCT_CATEGORIES,category))return null
+  const aliases=Array.isArray(raw.aliases)?[...new Set(raw.aliases.slice(0,6).map(value=>field(value,60)).filter(Boolean))]:[]
   return {
     name, nameEn, source, verifiedAt, gtin, classification, brand, parent, origin, manufacture, ownership,
     ...(classification === 'unknown' ? { campaign:'', reason:'', campaignSource:'' } : { campaign, reason, campaignSource }),
-    alternatives
+    alternatives,...(category?{category}:{}),...(aliases.length?{aliases}:{})
   }
 }
 
@@ -65,13 +82,31 @@ export function productSearchText(value) {
 
 export function productSearchKeys(product) {
   const keys = new Set()
-  for (const value of [product.name, product.nameEn, product.brand, product.parent]) {
+  for (const value of [product.name, product.nameEn, product.brand, product.parent,...(Array.isArray(product.aliases)?product.aliases.slice(0,6):[])]) {
     const words = productSearchText(value).slice(0,100).split(' ')
     for (let start = 0; start < words.length; start++) {
       const phrase = words.slice(start).join(' ').slice(0, PRODUCT_SEARCH_MAX)
       for (let size = 2; size <= phrase.length; size++) {
         if (phrase[size - 1] !== ' ') keys.add(phrase.slice(0, size))
       }
+    }
+  }
+  return [...keys]
+}
+
+const browseFields=['category','origin','company','campaign','classification']
+const browseEntry=(key,value)=>key==='classification'?value:productSearchText(value).slice(0,90)
+export const productBrowseKey=filters=>JSON.stringify(browseFields.map(key=>[key,browseEntry(key,filters[key])]).filter(([,value])=>value))
+
+export function productBrowseKeys(product) {
+  const common={category:product.category,origin:product.origin,campaign:product.campaign,
+    classification:`${product.criteriaVersion||'_'}:${product.classification||'unknown'}`}
+  const keys=new Set()
+  for(const company of new Set([product.parent,product.brand,''])){
+    const facets={...common,company}
+    const present=browseFields.filter(key=>facets[key])
+    for(let mask=1;mask<(1<<present.length);mask++){
+      keys.add(productBrowseKey(Object.fromEntries(present.filter((_,i)=>mask&(1<<i)).map(key=>[key,facets[key]]))))
     }
   }
   return [...keys]

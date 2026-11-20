@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
 import { liveSection } from '../src/utils/liveControl.js'
-import { normalizeProduct, productBarcode, productSearchKeys, productCriteria, productEvidence } from '../src/utils/products.js'
+import { normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence } from '../src/utils/products.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 
 export async function handleProducts(req, res) {
@@ -39,9 +39,10 @@ export async function handleProducts(req, res) {
       const page=rows.slice(0,10)
       const writes=page.flatMap(row=>{
         const data=fromFsDoc(row)
-        const keys=productSearchKeys(data)
-        return JSON.stringify(keys)===JSON.stringify(data.searchKeys)?[]:
-          [partialUpdateWrite(row.name,{searchKeys:keys},{updateTime:row.updateTime})]
+        const searchKeys=productSearchKeys(data)
+        const browseKeys=productBrowseKeys(data)
+        return JSON.stringify(searchKeys)===JSON.stringify(data.searchKeys)&&JSON.stringify(browseKeys)===JSON.stringify(data.browseKeys)?[]:
+          [partialUpdateWrite(row.name,{searchKeys,browseKeys},{updateTime:row.updateTime})]
       })
       if(writes.length&&!await commit(writes))return fail(409,'سجل اتغير. جرّب الصفحة دي تاني.')
       return res.status(200).json({ok:true,updated:writes.length,next:rows.length>10?page.at(-1).name.split('/').at(-1):null})
@@ -102,7 +103,8 @@ export async function handleProducts(req, res) {
     if(!evidence)return fail(400,'سجّل السبب والمصدر وتاريخ التحقق لكل معيار مطلوب.')
     const newRevision = randomUUID()
     const productPath = `${root}/products/${recordId}`
-    const updated = { ...(product || previous), ...(product?{searchKeys:productSearchKeys(product),criteriaVersion,evidence}:{}), listed:publishing, revision:newRevision, updatedAt:now }
+    const indexed=product&&{...product,category:product.category||'',aliases:product.aliases||[],criteriaVersion,evidence}
+    const updated = { ...(indexed || previous), ...(indexed?{searchKeys:productSearchKeys(indexed),browseKeys:productBrowseKeys(indexed)}:{}), listed:publishing, revision:newRevision, updatedAt:now }
     const history = { classification:updated.classification, campaign:updated.campaign, reason:updated.reason, campaignSource:updated.campaignSource, source:updated.source, verifiedAt:updated.verifiedAt, listed:publishing, criteriaVersion:updated.criteriaVersion||'', evidence:updated.evidence||{}, at:now }
     const writes = [
       ...(publishing ? [verifyConfig,{verify:`${root}/settings/productCriteria`,currentDocument:criteriaRaw?{updateTime:criteriaRaw.updateTime}:{exists:false}}] : []),
