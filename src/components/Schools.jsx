@@ -3,7 +3,7 @@ import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useEffect, useMemo, useState } from 'react'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
-import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search } from 'lucide-react'
+import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
 import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion } from '../utils/catalogBrowse'
@@ -89,6 +89,34 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const [nearestSchool, setNearestSchool] = useState(null)
   const [locBusy, setLocBusy] = useState(false)
   const [locationError, setLocationError] = useState('')
+  const [cardBusy, setCardBusy] = useState(false)
+  const [cardError, setCardError] = useState('')
+
+  const previewSchool = async (school, index) => {
+    if (cardBusy) return
+    setCardBusy(true)
+    setCardError('')
+    try {
+      const docs = [
+        school.address && `العنوان: ${school.address}`,
+        school.fees && `مصروفات استرشادية: ${school.fees} · راجع المدرسة`,
+        school.phone && `التليفون: ${school.phone}`,
+      ].filter(Boolean)
+      const blob = await generateServiceSummaryCardPng({
+        name: school.name,
+        badge: 'دليل المدارس · رفيق',
+        subtitle: [school.type, school.area].filter(Boolean).join(' · '),
+        detailsTitle: 'بيانات المدرسة المتاحة',
+        docs,
+      })
+      if (!blob) throw new Error('School card image could not be generated')
+      await shareOrDownloadPngBlob(blob, `rafeeq-school-${school.id || index}.png`, school.name, { preview: true })
+    } catch {
+      setCardError(lang === 'en' ? 'Could not generate the school card. Try again.' : 'بطاقة المدرسة ما اتجهزتش. جرّب تاني.')
+    } finally {
+      setCardBusy(false)
+    }
+  }
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [checkedDocs, setCheckedDocs] = useState({})
   const [syncedSchools, setSyncedSchools] = useState(() => {
@@ -283,11 +311,12 @@ export default function Schools({ onOpenService, lang='ar' }) {
           </div>
 
           {!shown.length && <p role="status" className="text-center text-xs text-slate-500">مفيش مدارس مطابقة للبحث ده.</p>}
+          {cardError&&<p role="alert" className="text-sm text-red-700 dark:text-red-300">{cardError}</p>}
           {shown.map((s, i) => (
-            <div key={s.id || i} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+            <div key={s.id || i} className="rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
               <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h4 className="font-bold">{s.name}</h4>
+                  <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{s.name}</h4>
                   {s.type && <span className="mt-0.5 inline-block text-[11px] font-semibold text-brand">{s.type}</span>}
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
@@ -295,12 +324,12 @@ export default function Schools({ onOpenService, lang='ar' }) {
               <CatalogEvidence record={s} lang={lang}/>
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات التقديرية: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
-              <div className="flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 dark:border-night-line">
                 {hasCatalogCoordinates(s) && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
                 {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}</a>}
                 {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-emerald">شروط التقديم والأوراق</button>
-                <button type="button" onClick={async () => { const blob = await generateServiceSummaryCardPng({ name: s.name, source: `${s.type || 'مدرسة'} · ${s.area || ''}`, online: s.fees || 'راجع المدرسة', docs: [s.address ? `العنوان: ${s.address}` : 'راجع موقع المدرسة', s.fees ? `المصروفات التقديرية: ${s.fees}` : 'المصروفات حسب المرحلة', s.phone ? `الهاتف: ${s.phone}` : 'التقديم عبر البوابة الرسمية'], steps: ['مراجعة سن القبول والمربع السكني', 'تجهيز شهادة الميلاد المميكنة وصورة بطاقة ولي الأمر', 'متابعة موعد فتح باب التقديم الرسمي'] }); await shareOrDownloadPngBlob(blob, `rafeeq-school-${s.id || i}.png`, `${s.name} — رفيق`); }} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand">📸 بطاقة المدرسة (صورة)</button>
+                <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand disabled:opacity-60 dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':'معاينة بطاقة المدرسة'}</button>
               </div>
             </div>
           ))}

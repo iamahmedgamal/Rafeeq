@@ -4,6 +4,7 @@ import { auth } from '../firebase'
 import { onAuthStateChanged } from 'firebase/auth'
 import { cosmeticTargets } from '../utils/cosmetics'
 import AvatarSvg from './AvatarSvg'
+import { ChevronDown, Trophy } from 'lucide-react'
 
 export default function RewardsCenter({ lang='ar' }) {
   const en=lang==='en'
@@ -18,6 +19,7 @@ export default function RewardsCenter({ lang='ar' }) {
   const [busy,setBusy]=useState(false)
   const lock=useRef(false)
   const retry=useRef(null)
+  const choice='rf-tap min-h-10 rounded-xl border border-line px-3 py-2 text-sm font-semibold aria-pressed:border-brand aria-pressed:bg-mint-wash aria-pressed:text-brand dark:border-night-line dark:aria-pressed:bg-brand/15 dark:aria-pressed:text-mint'
   useEffect(()=>onAuthStateChanged(auth,user=>{setAuthorized(!!user?.email);setData(null);setBoard(null)}),[])
   useEffect(()=>{
     if(!opened||!authorized)return
@@ -56,14 +58,18 @@ export default function RewardsCenter({ lang='ar' }) {
       return out.ok
     }finally{lock.current=false;setBusy(false)}
   }
-  return <section className="space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-    <button type="button" aria-expanded={opened} onClick={()=>setOpened(!opened)} className="min-h-11 w-full text-start text-sm font-bold text-brand dark:text-mint">{t('المكافآت وترتيب المساهمين','Rewards and leaderboard')}</button>
+  return <section className="space-y-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+    <button type="button" aria-expanded={opened} onClick={()=>setOpened(!opened)} className="flex min-h-11 w-full items-center gap-3 text-start text-sm font-bold text-nile dark:text-white">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Trophy size={17} aria-hidden="true"/></span>
+      <span className="flex-1">{t('المكافآت وترتيب المساهمين','Rewards and leaderboard')}</span>
+      <ChevronDown size={17} className={opened?'rotate-180':''} aria-hidden="true"/>
+    </button>
     {opened&&(!authorized?<p className="text-sm">{t('سجّل دخول بجوجل عشان تتابع نقاطك.','Sign in with Google to see your points.')}</p>:<>
       {data&&<div className="space-y-2 text-sm">
-        <p>{t('رصيد المكافآت','Reward balance')}: <b>{data.balance}</b> · {t('السمعة','Reputation XP')}: <b>{data.xp}</b></p>
+        <dl className="grid grid-cols-2 gap-2">{[[t('رصيد المكافآت','Reward balance'),data.balance],[t('السمعة','Reputation XP'),data.xp]].map(([label,value])=><div key={label} className="rounded-xl bg-paper p-2.5 dark:bg-night"><dt className="text-xs">{label}</dt><dd className="mt-1 text-lg font-bold">{value}</dd></div>)}</dl>
         <label className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={data.visible} onChange={e=>submit({action:'points_visibility',visible:e.target.checked})}/>{t('إظهار اسم المستخدم في الترتيب','Show my username on the leaderboard')}</label>
       </div>}
-      {!!data?.rewards.length&&<div className="flex flex-wrap gap-2">{[['board',t('الترتيب','Leaderboard')],['store',t('المتجر','Store')]].map(([key,label])=><button key={key} type="button" aria-pressed={view===key} onClick={()=>{setMessage('');setView(key)}} className="rounded-lg border border-line px-3 py-2 text-sm">{label}</button>)}</div>}
+      {!!data?.rewards.length&&<div className="flex flex-wrap gap-2">{[['board',t('الترتيب','Leaderboard')],['store',t('المتجر','Store')]].map(([key,label])=><button key={key} type="button" aria-pressed={view===key} onClick={()=>{setMessage('');setView(key)}} className={choice}>{label}</button>)}</div>}
       {view==='store'&&(data?<div className="space-y-3 text-sm">
         {data.rewards.map(row=>{
           const preview=cosmeticTargets(row.kind).find(item=>item.id===row.target)
@@ -78,7 +84,7 @@ export default function RewardsCenter({ lang='ar' }) {
         })}
       </div>:!message&&<p role="status">{t('جاري تحميل المتجر…','Loading rewards…')}</p>)}
       {view==='board'&&<div className="space-y-2 text-sm">
-        <div className="flex gap-2">{[['month',t('الشهر الحالي','This month')],['all',t('من البداية','All time')]].map(([key,label])=><button type="button" key={key} aria-pressed={period===key} onClick={()=>{if(period!==key){setBoard(null);setMessage('');setPeriod(key)}}} className="rounded-lg border border-line px-3 py-2">{label}</button>)}</div>
+        <div className="flex flex-wrap gap-2">{[['month',t('الشهر الحالي','This month')],['all',t('من البداية','All time')]].map(([key,label])=><button type="button" key={key} aria-pressed={period===key} onClick={()=>{if(period!==key){setBoard(null);setMessage('');setPeriod(key)}}} className={choice}>{label}</button>)}</div>
         {board?(board.rows.length?<ol className="list-inside list-decimal space-y-1">{board.rows.map(row=><li key={row.name} className="rounded-lg bg-paper p-2 dark:bg-night"><bdi>@{row.name}</bdi> · {row.xp} XP</li>)}</ol>:<p>{t('مفيش مساهمين ظاهرين في الفترة دي.','No visible contributors in this period.')}</p>):!message&&<p role="status">{t('جاري تحميل الترتيب…','Loading leaderboard…')}</p>}
       </div>}
     </>)}

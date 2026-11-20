@@ -120,7 +120,8 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const suggestions = (result.pending?.value || []).filter(row=>row.status==='pending')
   return <div className="space-y-4">
     <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button onClick={()=>{refresh();loadCriteria()}}>تحديث</Button>}/>
-    <p role="status" className="text-sm">منشور: {result.publishedCount?.value??'—'} · قيد المراجعة: {result.pendingCount?.value??'—'}</p>
+    <p role="status" className="text-sm">منشور: {result.publishedCount?.value??sourceMessage(result.publishedCount?.state||'loading')} · قيد المراجعة: {result.pendingCount?.value??sourceMessage(result.pendingCount?.state||'loading')}</p>
+    {result.publishedCount?.value===0&&<p className="rounded-xl border border-line p-3 text-sm dark:border-night-line">الدليل مفيهوش سجلات منشورة. افتح سجل جديد أو راجع اقتراح من Radar، سجّل المصدر وتاريخ المراجعة، وانشر السجل من هنا.</p>}
     <Card title="استيراد دفعة للمراجعة">
       <div className="space-y-2">
         <label className="grid gap-1 text-sm">سجلات JSON<textarea dir="ltr" rows={4} maxLength={16000} className={inputCls} value={batchText} onChange={event=>{setBatchText(event.target.value);setBatchPreview(null)}}/></label>

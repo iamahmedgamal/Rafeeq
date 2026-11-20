@@ -288,8 +288,12 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
       <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
     </div>}
-    {paidDeadline>0&&<p className="rounded-xl bg-paper p-3 text-xs dark:bg-night">{Date.now()<paidDeadline?`موعد نهاية الفترة الانتقالية للتذكيرات الإضافية: ${new Date(paidDeadline).toLocaleString('ar-EG')}. راجع جدول الجرعات واعمل بديل قبل الموعد.`:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}</p>}
-    <button type="button" onClick={exportHealth} className="rounded-lg border border-line px-3 py-2 text-sm">تصدير بيانات الأسرة وجدول الأدوية</button>
+    <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+      {paidDeadline>0&&<p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
+        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{new Date(paidDeadline).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
+      </p>}
+      <button type="button" onClick={exportHealth} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">تصدير بيانات الأسرة وجدول الأدوية</button>
+    </section>
     {notice&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
     {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {/* Family Switcher */}
@@ -422,12 +426,13 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
 
     {/* 2. Medications (Manual Entry + Presets + Doctor/Diagnosis + Ongoing Vitamin/Supplement Mode) */}
     {tab==='meds'&&<div className="space-y-4">
-      <form onSubmit={addMed} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+      <form onSubmit={addMed} className="space-y-4 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-bold text-sm">إضافة دواء أو مكمل يومي يدوياً</h3>
-          <span className="text-[10px] font-bold text-slate-400">قوالب سريعة:</span>
+          <h3 className="font-bold text-base text-nile dark:text-white">إضافة دواء أو مكمل</h3>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <details className="rounded-xl border border-line p-3 dark:border-night-line">
+          <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">قوالب سريعة</summary>
+          <div className="mt-2 flex flex-wrap gap-2">
           {MED_PRESETS.map(pr=>(
             <button
               key={pr.label}
@@ -438,11 +443,12 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
               + {pr.label}
             </button>
           ))}
-        </div>
+          </div>
+        </details>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
-          <input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم / 4 نقط)" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
-          <select value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night sm:col-span-2">
+          <label className="grid min-w-0 gap-1.5 text-xs font-bold">اسم الدواء<input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <label className="grid min-w-0 gap-1.5 text-xs font-bold">الجرعة<input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم / 4 نقط)" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <select aria-label="تكرار الجرعة" value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night sm:col-span-2">
             <option value="4">كل 4 ساعات</option><option value="6">كل 6 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option><option value="24">كل 24 ساعة (يومياً)</option>
           </select>
           <details className="sm:col-span-2 rounded-2xl border border-softgray bg-paper p-2.5 dark:border-night-line dark:bg-night">

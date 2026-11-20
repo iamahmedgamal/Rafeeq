@@ -285,7 +285,7 @@ jobs:
         if: steps.verify.outputs.approved == 'true'
         uses: actions/upload-artifact@v5
         with:
-          name: rafeeq-beta-signed-${{ github.run_number }}
+          name: Rafeeq-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Signed-APK
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/apk/release/android-plan.json
@@ -295,7 +295,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
         uses: actions/upload-artifact@v5
         with:
-          name: rafeeq-play-bundle-${{ github.run_number }}
+          name: Rafeeq-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Play-Bundle
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
       - name: Enable emulator KVM
@@ -329,7 +329,7 @@ jobs:
           node-version: 20
       - uses: actions/download-artifact@v5
         with:
-          name: rafeeq-beta-signed-${{ github.run_number }}
+          name: Rafeeq-v${{ needs.apk.outputs.version }}-Build-${{ needs.apk.outputs.build }}-Signed-APK
           path: ${{ runner.temp }}/rafeeq-official
       - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
         env:

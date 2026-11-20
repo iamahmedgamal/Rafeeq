@@ -208,20 +208,20 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         if(!items.length)return null
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           <p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map(c=>{
               const Icon=c.I,isNew=!visited.includes(c.id)
               const tone=['services','transit'].includes(c.id)?'bg-nile text-white':
                 ['worship','cards'].includes(c.id)?'bg-brass/20 text-nile dark:text-brass':
                 'bg-mint-wash text-brand dark:bg-brand/15'
-              return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-service-card rf-tap flex min-h-[100px] flex-col gap-2 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
+              return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-service-card rf-tap flex min-h-[116px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
                 <span className="flex w-full items-start justify-between">
                   <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>
                   {isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
-                <span className="block">
-                  <span className="block text-[13px] font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>
+                <span className="block min-w-0 break-words">
+                  <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>
                 </span>
               </button>
             })}

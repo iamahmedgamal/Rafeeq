@@ -275,8 +275,10 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
           const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
           const blob=await generateServiceSummaryCardPng({
             name:'ملخص فواتير وميزانية البيت الشهرية',
-            source:`إجمالي الشهر التقديري: ${total} ج.م`,
-            online:`الحد الشهري: ${monthlyLimit} ج.م`,
+            badge:'ميزانية البيت · رفيق',
+            subtitle:`إجمالي الشهر التقديري: ${total} ج.م · الحد الشهري: ${monthlyLimit} ج.م`,
+            detailsTitle:'تفاصيل المصروفات',
+            stepsTitle:'المتبقي من الميزانية',
             docs:[
               `⚡ فاتورة الكهرباء (${kwh} ك.و.س): ${elecRes.total} ج.م`,
               `💧 فاتورة المياه (${m3} م³): ${waterRes.total} ج.م`,

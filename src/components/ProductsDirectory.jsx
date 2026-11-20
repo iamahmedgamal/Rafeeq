@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
-import { Camera, ExternalLink, Search } from 'lucide-react'
+import { Camera, ExternalLink, PackageSearch, Search } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { codeFromScan, codeFromBarcodeDetection, currentProductClassification, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productCriteria, productSearchText } from '../utils/products'
 
 import { usePublishedConfig } from '../utils/publishedConfig'
+import { isValidHttpsUrl } from '../utils/dataValidation'
 
 const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night'
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
@@ -67,7 +68,11 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       const run=async()=>{
         try{
           const result=await fetchPage()
-          if(current)applyPage(result,false)
+          if(!current)return
+          if(browsing&&browseKey==='[]'&&result.empty){
+            const byId=await fetchPage(null,true)
+            if(current){setBrowseFallback(true);applyPage(byId,false)}
+          }else applyPage(result,false)
         }catch(error){
           if(!current)return
           if(browsing&&browseKey==='[]'&&error.code==='failed-precondition'){
@@ -101,6 +106,16 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     return () => { current = false }
   }, [exact,reload])
   const visible = exact ? (match ? [match] : []) : records
+  const pending = exact ? match === undefined : state === 'loading'
+  const failed = exact ? match === false : ['error','index','denied'].includes(state)
+  const shortSearch = !exact && term.length === 1
+  const empty = !pending && !failed && !shortSearch && !visible.length
+  const narrowed = Boolean(exact || term || browseKey !== '[]')
+  const errorText = state === 'index' && !exact
+    ? tr('فهرس البحث لسه مش جاهز. جرّب إدخال الباركود كامل.', 'The search index is not ready. Try the full barcode.')
+    : state === 'denied' && !exact
+      ? tr('الدليل العام مش متاح حاليًا.', 'The public directory is currently unavailable.')
+      : tr('الدليل ما اتحمّلش. اتأكد من الاتصال وجرّب تاني.', 'Could not load the directory. Check your connection and try again.')
   const scan = async event => {
     const image = event.target.files?.[0]
     event.target.value = ''
@@ -160,11 +175,11 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   }
 
   return <div className="mx-auto max-w-4xl space-y-4 p-1">
-    <header className="space-y-2 rounded-3xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2">
-      <h1 className="text-2xl font-extrabold text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
+    <header className="space-y-2 rounded-3xl border border-line bg-white p-4 sm:p-5 dark:border-night-line dark:bg-night-2">
+      <h1 className="text-xl font-extrabold leading-snug text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
       <p className="max-w-prose text-sm leading-6">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل.', 'Browse sourced products, review dates and the alternatives documented for each listing.')}</p>
     </header>
-    <div className="flex items-center gap-2"><Search size={18} aria-hidden="true"/><input className={input} type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
+    <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
     {typeof globalThis.BarcodeDetector === 'function'&&<><input hidden ref={file} type="file" accept="image/*" capture="environment" onChange={scan}/><button className="inline-flex items-center gap-2 text-sm font-bold text-brand dark:text-mint" type="button" onClick={()=>file.current?.click()}><Camera size={18}/>{tr('اقرأ باركود من صورة', 'Scan a barcode from a photo')}</button></>}
     {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
@@ -192,23 +207,32 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         </form>
       </details>
     </div>}
-    <p className="text-sm" role="status">{(exact ? match === undefined : state === 'loading') ? tr('جاري البحث…', 'Searching…') : (exact ? match === false : state === 'error') ? tr('الدليل ما اتحمّلش. اتأكد من الاتصال وجرّب تاني.', 'Could not load the directory. Check your connection and try again.') : term.length===1&&!exact ? tr('اكتب حرفين على الأقل.', 'Enter at least two characters.') : state === 'index' || state === 'denied' ? '' : !visible.length ? (exact||term ? tr('مفيش سجل مطابق منشور.', 'No matching published record.') : tr('لسه مفيش منتجات منشورة.', 'No products have been published yet.')) : ''}</p>
-    {!exact&&state==='index'&&<p role="alert">{tr('فهرس البحث لسه مش جاهز. جرّب إدخال الباركود كامل.', 'The search index is not ready. Try the full barcode.')}</p>}
-    {!exact&&state==='denied'&&<p role="alert">{tr('النشر العام للدليل مش متاح حاليًا.', 'Public access to the directory is currently unavailable.')}</p>}
-    {(exact?match===false:state==='error'||state==='index'||state==='denied')&&<button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>}
+    {pending&&<p className="text-sm" role="status">{tr('جاري تحميل السجلات…', 'Loading listings…')}</p>}
+    {shortSearch&&<p className="text-sm" role="status">{tr('اكتب حرفين على الأقل.', 'Enter at least two characters.')}</p>}
+    {failed&&<div className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+      <p role="alert" className="text-sm">{errorText}</p>
+      <button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>
+    </div>}
+    {empty&&<section className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" role="status">
+      <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
+      <h2 className="text-sm font-bold text-nile dark:text-white">{narrowed?tr('مفيش نتائج مطابقة','No matching products'):tr('لسه مفيش منتجات منشورة','No products published yet')}</h2>
+      <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>
+      {narrowed&&<button type="button" className={link} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
+    </section>}
     {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('السجلات المنشورة','Published records'):tr('أحدث المراجعات المطابقة','Latest matching reviews')}</h2>}
     <div className="grid gap-3 lg:grid-cols-2">
     {visible.map(row => {
       const classification=currentProductClassification(row,criteria)
+      const hasSource=isValidHttpsUrl(row.source)
       const [ar, english, tone] = label[classification]
       const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم','Parent company'),row.parent],[tr('المنشأ','Origin'),row.origin],[tr('التصنيع','Manufacture'),row.manufacture],[tr('الملكية','Ownership'),row.ownership]].filter(([,value])=>value)
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
         <h2 dir="auto" className="text-lg font-bold">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
         {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
         <p><span className={'inline-block rounded-full px-2 py-1 text-xs font-bold '+tone}>{en?english:ar}</span></p>
-        <dl className="grid grid-cols-2 gap-2 text-sm">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>
-        <p className="text-xs">{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></p>
-        <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>
+        {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-3 text-sm dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
+        <p className="text-xs">{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
+        {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
         {classification==='unknown'&&<p className="text-xs">{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
         {classification!=='unknown'&&row.campaign&&<div className="text-sm"><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة','Campaign source')}</a></div>}
         {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
@@ -216,7 +240,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         {!!row.alternatives?.length&&<div><h3 className="text-sm font-bold">{tr('بدائل لها مصادر','Alternatives with sources')}</h3><ul className="mt-1 space-y-1 text-sm">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<p>{item.reason}</p>}</li>)}</ul></div>}
         <div className="flex flex-wrap gap-3">
           <button type="button" className={link} onClick={()=>loadHistory(row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
-          <button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>
+          {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>}
         </div>
         {history?.id===row.id&&<div className="space-y-1 text-sm" role="status">{history.state==='loading'?tr('جاري التحميل…','Loading…'):history.state==='error'?tr('السجل ما اتحمّلش.','Could not load history.'):history.rows.map(item=><p key={item.at}><bdi>{item.at.slice(0,10)}</bdi> · {(label[item.classification]||label.unknown)[en?1:0]} {item.campaign&&<a className={link} href={item.campaignSource} target="_blank" rel="noreferrer">{item.campaign}</a>}</p>)}</div>}
       </article>
