@@ -36,14 +36,16 @@ test('receipt data stays in a separate server-only document in the same commit',
   const result = await savePaymentSubmission({
     base:'https://example.test/documents',headers:{},projectId:'isolated',proof:{...proof,receiptData:'fixture-receipt'},
     fetcher:async (url, init) => {
+      if (url.includes('/rateLimits/')) return new Response(null,{status:404})
       assert.equal(url,'https://example.test/documents:commit')
       const {writes}=JSON.parse(init.body)
-      assert.equal(writes.length,2)
+      assert.equal(writes.length,3)
       assert.equal(writes[0].update.fields.receiptData,undefined)
       assert.deepEqual(writes[0].update.fields.hasReceipt,{booleanValue:true})
       assert.match(writes[1].update.name,/\/paymentReceipts\//)
       assert.deepEqual(writes[1].update.fields.data,{stringValue:'fixture-receipt'})
       assert.deepEqual(writes[1].currentDocument,{exists:false})
+      assert.match(writes[2].update.name,/\/rateLimits\/payment_/)
       return Response.json({})
     }
   })

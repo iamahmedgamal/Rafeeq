@@ -1,3 +1,4 @@
+import { CARD_PALETTES } from './cardsStudio.js'
 import { registerModal } from './modalStack.js'
 let closePngPreview = null
 // Unified Rafeeq Branded Image Card Generator (V2.0.0)
@@ -680,7 +681,7 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
 }
 
-async function generateBrandedCardPng({ badge = '', title = '', subtitle = '', sections = [], footerNote = '' } = {}) {
+async function generateBrandedCardPng({ badge = '', title = '', subtitle = '', sections = [], footerNote = '', background = '#F7F8F4' } = {}) {
   await ensureFontsReady()
   const w = 960
   const maxTextW = w - 72 - 44
@@ -701,7 +702,7 @@ async function generateBrandedCardPng({ badge = '', title = '', subtitle = '', s
   canvas.width = w
   canvas.height = h
   const ctx = canvas.getContext('2d')
-  ctx.fillStyle = '#F7F8F4'
+  ctx.fillStyle = background
   ctx.fillRect(0, 0, w, h)
   drawBrandedHeader(ctx, w, { badge, title, subtitle })
 
@@ -752,5 +753,13 @@ export async function generateDhikrCardPng({ category: categoryArg, cat, text = 
       }
     ],
     footerNote: 'تطبيق رفيق — مصحف أوفلاين، مواقيت الصلاة، وأذكار حصن المسلم'
+  })
+}
+
+export function generateStudioCardPng(template) {
+  const colors=CARD_PALETTES[template.palette]||CARD_PALETTES.nile
+  return generateBrandedCardPng({ badge:'رفيق | Rafeeq', title:template.title,
+    background:colors.background, sections:[{ heading:'بطاقة رفيق', tone:colors.accent, lines:[template.body] }],
+    footerNote:'رفيق | Rafeeq'
   })
 }

@@ -38,17 +38,17 @@ service cloud.firestore {
     match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
 
     match /intercityData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
-    function productsActive() {
+    function sectionActive(id) {
       return !exists(/databases/$(database)/documents/settings/liveControl)
-        || get(/databases/$(database)/documents/settings/liveControl).data.get('states', {}).get('products', 'active') == 'active';
+        || get(/databases/$(database)/documents/settings/liveControl).data.get('states', {}).get(id, 'active') == 'active';
     }
     function canReviewProducts() { return can('catalog') || can('services'); }
 
     match /products/{id} {
-      allow read: if canReviewProducts() || (productsActive() && resource.data.listed == true);
+      allow read: if canReviewProducts() || (sectionActive('products') && resource.data.listed == true);
       allow write: if false;
       match /history/{revision} {
-        allow read: if canReviewProducts() || (productsActive()
+        allow read: if canReviewProducts() || (sectionActive('products')
           && get(/databases/$(database)/documents/products/$(id)).data.listed == true && resource.data.listed == true);
         allow write: if false;
       }
@@ -85,9 +85,12 @@ service cloud.firestore {
     match /familyGuides/{id} { allow read: if true; allow write: if can('catalog') || can('settings'); }
     match /serviceVersions/{id} { allow read: if true; allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
-    match /settings/{id} { allow read: if true; allow write: if !(id in ['entitlements','liveControl']) && can('settings'); }
+    match /settings/{id} {
+      allow read: if id != 'cardTemplates' || sectionActive('cards') || can('settings');
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates']) && can('settings');
+    }
 
-    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl'] && can('settings'); allow write: if false; }
+    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates'] && can('settings'); allow write: if false; }
 
     match /tickets/{id} {
       allow create: if authed() && request.resource.data.uid == request.auth.uid

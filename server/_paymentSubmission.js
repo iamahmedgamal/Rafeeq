@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { fromFsDoc, partialUpdateWrite, toFsDoc } from './_firebaseAdmin.js'
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
+const DAILY_RECEIPTS = 5
 
 export function paymentSubmissionKey(proof) {
   // Account scope avoids disclosing whether another user has submitted the same reference.
@@ -16,28 +17,45 @@ export async function savePaymentSubmission({ base, headers, proof, fetcher = fe
   const path = `${base}/paymentRequests/${requestId}`
   const { receiptData, submissionId, ...details } = proof
   const payload = { ...details, requestId, status: 'pending', delivered: false, hasReceipt: Boolean(receiptData) }
-  const root = `projects/${projectId}/databases/(default)/documents`
-  const written = receiptData ? await fetcher(base + ':commit', {
-    method:'POST', headers, body:JSON.stringify({writes:[
-      partialUpdateWrite(`${root}/paymentRequests/${requestId}`, payload, { exists:false }),
-      partialUpdateWrite(`${root}/paymentReceipts/${requestId}`, { uid:proof.uid, data:receiptData }, { exists:false })
-    ]})
-  }) : await fetcher(path + '?currentDocument.exists=false', {
-    method: 'PATCH', headers, body: JSON.stringify({ fields: toFsDoc(payload) })
-  })
+  const unavailable = { status:503, error:'حفظ طلب الدفع ما اتأكدش. جرّب تاني بنفس البيانات.' }
+  const previousRequest = async () => {
+    const previous = await fetcher(path, { headers })
+    if (!previous.ok) return null
+    const fields = fromFsDoc(await previous.json())
+    if (fields.uid === proof.uid && fields.days === proof.days && fields.amount === proof.amount &&
+        fields.payerAccount?.toLowerCase() === proof.payerAccount.toLowerCase() &&
+        fields.txRef?.toLowerCase() === proof.txRef.toLowerCase() && !fields.accountDeletedAt) {
+      return { status:200, requestId, duplicate:true }
+    }
+    return { status:409, error:'المرجع ده مرتبط بطلب سابق. راجع الطلبات أو كلم الدعم قبل الإرسال تاني.' }
+  }
+  let written
+  if (receiptData) {
+    const bucket = 'rateLimits/payment_' + proof.uid
+    const root = `projects/${projectId}/databases/(default)/documents`
+    const response = await fetcher(`${base}/${bucket}`, { headers })
+    if (!response.ok && response.status !== 404) return unavailable
+    const raw = response.ok ? await response.json() : null
+    const rate = fromFsDoc(raw || {})
+    const day = proof.createdAt.slice(0,10)
+    const count = rate.day === day ? Number(rate.count) || 0 : 0
+    if (count >= DAILY_RECEIPTS) return (await previousRequest()) || {status:429,error:'وصلت للحد اليومي للإيصالات. راجع طلباتك الحالية أو تواصل مع الدعم.'}
+    written = await fetcher(base + ':commit', {
+      method:'POST', headers, body:JSON.stringify({writes:[
+        partialUpdateWrite(`${root}/paymentRequests/${requestId}`, payload, { exists:false }),
+        partialUpdateWrite(`${root}/paymentReceipts/${requestId}`, { uid:proof.uid, data:receiptData }, { exists:false }),
+        partialUpdateWrite(`${root}/${bucket}`, { day, count:count+1 }, raw ? { updateTime:raw.updateTime } : { exists:false })
+      ]})
+    })
+  } else {
+    written = await fetcher(path + '?currentDocument.exists=false', {
+      method: 'PATCH', headers, body: JSON.stringify({ fields: toFsDoc(payload) })
+    })
+  }
   if (written.ok) return { status: 200, requestId }
   const failure = await written.json().catch(() => ({}))
-  if (written.status === 409 || ['ALREADY_EXISTS', 'FAILED_PRECONDITION'].includes(failure.error?.status)) {
-    const previous = await fetcher(path, { headers })
-    if (previous.ok) {
-      const fields = fromFsDoc(await previous.json())
-      if (fields.uid === proof.uid && fields.days === proof.days && fields.amount === proof.amount &&
-          fields.payerAccount?.toLowerCase() === proof.payerAccount.toLowerCase() &&
-          fields.txRef?.toLowerCase() === proof.txRef.toLowerCase() && !fields.accountDeletedAt) {
-        return { status: 200, requestId, duplicate: true }
-      }
-      return { status: 409, error: 'المرجع ده مرتبط بطلب سابق. راجع الطلبات أو كلم الدعم قبل الإرسال تاني.' }
-    }
+  if (written.status === 409 || ['ALREADY_EXISTS', 'FAILED_PRECONDITION', 'ABORTED'].includes(failure.error?.status)) {
+    return (await previousRequest()) || unavailable
   }
-  return { status: 503, error: 'حفظ طلب الدفع ما اتأكدش. جرّب تاني بنفس البيانات.' }
+  return unavailable
 }

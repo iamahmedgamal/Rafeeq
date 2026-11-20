@@ -1,6 +1,6 @@
 import { apiUrl } from './utils/apiBase'
-import {useEffect,useState} from 'react'
-import {collection,getDocsFromServer,limit,orderBy,query} from 'firebase/firestore'
+import {useEffect,useMemo,useState} from 'react'
+import {collection,getCountFromServer,getDocsFromServer,limit,orderBy,query,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
 import {getServiceGovernance} from './data/governance'
@@ -9,7 +9,9 @@ import {PLACES_BY_SERVICE, PUBLIC_HOSPITALS_AND_STATIONS} from './data/places'
 import {SCHOOLS, SCHOOL_PORTALS} from './data/schools'
 import {EMERGENCY} from './data/services'
 import {METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL, TRAINS, TRAIN_STATIONS, TRANSIT_SOURCES} from './data/transit'
-import { Button, Card } from './admin/ui'
+import { readAdminSource, sourceMessage } from './admin/sourceStatus'
+import { REVIEW_STATES } from './admin/paymentMetrics'
+import { Button, Card, fmtNum } from './admin/ui'
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
@@ -19,6 +21,16 @@ const daysSince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/86400000):999
 export default function AdminHealth(){
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
   const [logState,setLogState]=useState('loading')
+  const [agedPayments,setAgedPayments]=useState({state:'loading',value:null})
+  const checkAgedPayments=async()=>{
+    setAgedPayments({state:'loading',value:null})
+    const cutoff=new Date(Date.now()-2*86400000).toISOString()
+    const result=await readAdminSource(async()=>{
+      const pending=query(collection(db,'paymentRequests'),where('status','in',REVIEW_STATES),where('createdAt','<=',cutoff),orderBy('createdAt','desc'))
+      return (await getCountFromServer(pending)).data().count
+    })
+    setAgedPayments(result)
+  }
   const [showSvcDates,setShowSvcDates]=useState(false)
   const loadLog=async()=>{
     setLogState('loading')
@@ -29,18 +41,20 @@ export default function AdminHealth(){
       setLogState('ready')
     }catch{setLogState('error')}
   }
-  useEffect(()=>{loadLog()},[])
+  useEffect(()=>{loadLog();checkAgedPayments()},[])
   const run=async()=>{
     setBusy(true);const out=[]
+    try{
     const tok='Bearer '+await auth.currentUser.getIdToken()
     const probe=async(name,fn)=>{const t0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,note:e.message||'فشل'})}setChecks([...out])}
     await probe('طقس القاهرة (Open-Meteo)',async()=>{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.23&current=temperature_2m',{signal:timeout(6000)});if(!r.ok)throw new Error('HTTP '+r.status);return 'شغال'})
     await probe('أسعار الصرف (ExchangeRate)',async()=>{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:timeout(6000)});if(!r.ok)throw new Error('HTTP '+r.status);return 'شغال'})
     await probe('رادار الأخبار (/api/radar)',async()=>{const r=await fetch(apiUrl('/api/radar'),{headers:{Authorization:tok},signal:timeout(15000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return (j.items?.length||0)+' خبر'})
     await probe('الإشعارات (/api/health)',async()=>{const r=await fetch(apiUrl('/api/health'),{headers:{Authorization:tok},signal:timeout(8000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.pushConfigured)throw new Error('مفتاح FIREBASE_SERVICE_ACCOUNT مش مضبوط في Vercel');return 'الإرسال مضبوط'})
-    setBusy(false)
+    }catch{setChecks([{name:'جلسة المشرف',ok:false,ms:0,note:'سجّل الدخول تاني وحاول مرة تانية.'}])}
+    finally{setBusy(false)}
   }
-  const dataQuality=runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}})
+  const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
   const dataIssues=[...dataQuality.places.errors,...dataQuality.schools.errors,...dataQuality.services.errors,...dataQuality.transit.errors]
   const dataWarnings=[...dataQuality.places.warnings,...dataQuality.schools.warnings,...dataQuality.services.warnings,...dataQuality.transit.warnings]
   const rows=BUILTIN.map(s=>{const g=getServiceGovernance?getServiceGovernance(s.id)||{}:{};const d=daysSince(g.lastVerified||s.verifiedAt);return {id:s.id,name:s.name,days:d,status:d>180?'منتهية':d>90?'محتاجة مراجعة':'سارية',date:g.lastVerified||s.verifiedAt||'—'}}).sort((a,b)=>b.days-a.days)
@@ -50,6 +64,9 @@ export default function AdminHealth(){
       {checks.map(c=><div key={c.name} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span>{c.name}</span><span className={c.ok?'font-bold text-emerald-700':'font-bold text-red-600'}>{c.ok?'شغال':'مشكلة'} · {c.ms}ms · {c.note}</span></div>)}
       {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.</p>}
     </div>
+    <Card title="حالة مراجعة المدفوعات" actions={<Button onClick={checkAgedPayments} disabled={agedPayments.state==='loading'}>تحديث</Button>}>
+      <p className="text-sm">طلبات دفع لسه مفتوحة بعد يومين · <strong>{sourceMessage(agedPayments.state)||fmtNum(agedPayments.value)}</strong></p>
+    </Card>
     <div className={card+' space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">جودة بيانات التطبيق</h2>

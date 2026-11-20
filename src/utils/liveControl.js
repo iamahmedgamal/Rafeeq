@@ -1,4 +1,4 @@
-export const LIVE_CARD_IDS = ['community','services','transit','family','vault','worship','bills','schools','abroad','emergency','goals','products']
+export const LIVE_CARD_IDS = ['community','services','transit','family','vault','worship','bills','schools','abroad','emergency','goals','products','cards']
 export const LIVE_SECTION_IDS = [...LIVE_CARD_IDS, 'inbox', 'profile', 'suggest', 'ask']
 export const LIVE_STATES = ['active', 'maintenance', 'hidden']
 const text = (value, limit) => typeof value === 'string' ? value.trim().slice(0,limit) : ''

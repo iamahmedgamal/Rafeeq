@@ -1,3 +1,4 @@
+import { validAvatarImage } from '../utils/cosmetics'
 import { getAvatarById, getFrameById } from '../utils/communityProfile'
 
 function ShapeGlyph({ shape, fg, accent }) {
@@ -368,6 +369,9 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
     : frameId && frameId !== 'default'
       ? fr.ring
       : (isPro ? 'ring-2 ring-brass' : fr.ring)
+  if (validAvatarImage(avatarId)) {
+    return <img src={avatarId} alt="" className={`${dim} shrink-0 rounded-full object-cover shadow-sm ${frameCls}`}/>
+  }
   return (
     <div
       className={`${dim} shrink-0 overflow-hidden rounded-full shadow-sm ${animCls} ${frameCls}`}

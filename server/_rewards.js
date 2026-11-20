@@ -2,7 +2,7 @@ import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
-import { APP_THEMES, AVATAR_FRAMES } from '../src/utils/communityProfile.js'
+import { cosmeticTargets, rewardInSeason } from '../src/utils/cosmetics.js'
 
 export const QUALIFIED_POINTS = Object.freeze({ usefulPost:10, bestAnswer:15, radarApproved:25, qualifiedLike:1, correctReport:10, recipientDailyLikes:5 })
 export function qualifiedRules(input) {
@@ -37,7 +37,7 @@ export function redemptionWrites({root,uid,balance,reward,grant,requestId,now}) 
   const credits=fromFsDoc(balance||{}).balance||0
   const rules=fromFsDoc(reward||{})
   const current=fromFsDoc(grant||{})
-  if(!rules.enabled||!normalizeReward(rules))return {error:'المكافأة مش متاحة.'}
+  if(!rules.enabled||!normalizeReward(rules)||!rewardInSeason(rules,now))return {error:'المكافأة مش متاحة.'}
   if(Date.parse(current.expiresAt)>now)return {error:'المكافأة مفعّلة بالفعل.'}
   if(credits<rules.cost)return {error:'الرصيد غير كافي.'}
   if((fromFsDoc(balance||{}).reputationXp||0)<rules.minXp)return {error:'المكافأة تحتاج سمعة أعلى.'}
@@ -58,10 +58,13 @@ export function redemptionWrites({root,uid,balance,reward,grant,requestId,now}) 
 
 export function normalizeReward(value) {
   const title=typeof value?.title==='string'?value.title.trim().slice(0,80):''
-  const targets=value?.kind==='theme'?APP_THEMES.map(row=>row.id):value?.kind==='frame'?AVATAR_FRAMES.filter(row=>!row.vipOnly).map(row=>row.id):[]
+  const targets=cosmeticTargets(value?.kind).map(row=>row.id)
   const bounds={cost:[1,100000],days:[1,365],stock:[0,100000],perUser:[1,30],minXp:[0,1000000]}
   if(!title||!targets.includes(value.target)||Object.entries(bounds).some(([key,[min,max]])=>!Number.isInteger(value[key])||value[key]<min||value[key]>max))return null
-  return { title,titleEn:typeof value.titleEn==='string'?value.titleEn.trim().slice(0,80):'',kind:value.kind,target:value.target,enabled:value.enabled===true,...Object.fromEntries(Object.keys(bounds).map(key=>[key,value[key]])) }
+  const seasonStart=value.seasonStart||'',seasonEnd=value.seasonEnd||''
+  const validDate = date => !date || typeof date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10)===date
+  if(!validDate(seasonStart)||!validDate(seasonEnd)||(seasonStart&&seasonEnd&&seasonStart>seasonEnd))return null
+  return { seasonStart,seasonEnd,title,titleEn:typeof value.titleEn==='string'?value.titleEn.trim().slice(0,80):'',kind:value.kind,target:value.target,enabled:value.enabled===true,...Object.fromEntries(Object.keys(bounds).map(key=>[key,value[key]])) }
 }
 
 export async function handleRewards({req,res,action,user,base,root,headers,now}) {
@@ -103,7 +106,7 @@ export async function handleRewards({req,res,action,user,base,root,headers,now})
   if(action==='points_store'){
     const [catalog,balance,prefs]=await Promise.all([query('','rewardsCatalog','updatedAt',100),read('pointsBalances/'+user.uid),read('leaderboardPreferences/'+user.uid)])
     const data=fromFsDoc(balance||{})
-    return res.status(200).json({ok:true,rewards:catalog.filter(row=>row.enabled).map(({id,...row})=>({id,...normalizeReward(row)})),balance:data.balance||0,xp:data.reputationXp||0,visible:fromFsDoc(prefs||{}).visible===true})
+    return res.status(200).json({ok:true,rewards:catalog.filter(row=>row.enabled&&rewardInSeason(row,now)&&normalizeReward(row)).map(({id,...row})=>({id,...normalizeReward(row)})),balance:data.balance||0,xp:data.reputationXp||0,visible:fromFsDoc(prefs||{}).visible===true})
   }
   if(action==='points_redeem'){
     const {rewardId,requestId}=req.body||{}
@@ -178,6 +181,22 @@ export async function handleRewards({req,res,action,user,base,root,headers,now})
   if(action==='points_catalog_list') {
     const [rows,redemptions]=await Promise.all([query('','rewardsCatalog','updatedAt',100),query('','rewardRedemptions','at',25)])
     return res.status(200).json({ok:true,rows,redemptions})
+  }
+  if(action==='points_catalog_grant'){
+    const {uid,kind,target,days}=req.body||{}
+    if(!isSafeId(uid)||!['avatar','frame'].includes(kind)||!cosmeticTargets(kind,true).some(item=>item.id===target)||!Number.isInteger(days)||days<1||days>365){
+      return error(400,'اختار حساب وأفاتار أو إطار صالح ومدة من يوم لسنة.')
+    }
+    if(!await read('users/'+uid)&&!await read('communityProfiles/'+uid))return error(404,'الحساب مش موجود.')
+    const at=new Date(now).toISOString()
+    const expiresAt=new Date(now+days*86400000).toISOString()
+    const path=`rewardGrants/${uid}/items/admin_${hash(kind+'|'+target).slice(0,28)}`
+    const previous=await read(path)
+    const saved=await commit([
+      partialUpdateWrite(`${root}/${path}`,{kind,target,expiresAt},previous?{updateTime:previous.updateTime}:{exists:false}),
+      partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'cosmetic_grant',detail:kind+' '+target,targetUid:uid,expiresAt,by:staff.email,ts:at},{exists:false})
+    ])
+    return saved?res.status(200).json({ok:true,expiresAt}):error(409,'تعذر حفظ المنحة. حدّث الصفحة وحاول تاني.')
   }
   if(action==='points_catalog_save'){
     const value=normalizeReward(req.body?.value)

@@ -1,3 +1,5 @@
+import { liveSection } from '../src/utils/liveControl.js'
+import { validAvatarImage } from '../src/utils/cosmetics.js'
 import { handleRewards, qualifiedAwardWrites, qualifiedRules, rewardTargetActive, awardKey, cairoPeriod } from '../server/_rewards.js'
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import crypto from 'node:crypto'
@@ -5,7 +7,7 @@ import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
-import { computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
+import { AVATARS, AVATAR_FRAMES, computeEarnedBadges, normalizeUsername } from '../src/utils/communityProfile.js'
 
 const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com'])
 export const ALLOWED_ROOMS = new Set(['services', 'transit', 'family'])
@@ -269,6 +271,13 @@ export default async function handler(req, res) {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
     const root=`projects/${sa.project_id}/databases/(default)/documents`
+    if (['create_post','edit_own_post','create_comment','vote','best_answer'].includes(action)) {
+      const published=await fetch(`${base}/settings/liveControl`,{headers:fsHeaders})
+      if(!published.ok&&published.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المجتمع.'})
+      if(published.ok&&liveSection(fromFsDoc(await published.json()),'community').state!=='active'){
+        return res.status(403).json({error:'المشاركة في المجتمع متوقفة حاليًا.'})
+      }
+    }
     if(typeof action==='string'&&action.startsWith('points_'))return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now})
     const ptsRules = await loadPointsRules(base, fsHeaders)
     const isPro = await checkUserIsPro(base, fsHeaders, user.uid, now)
@@ -328,11 +337,20 @@ export default async function handler(req, res) {
 
       if (displayName.length < 2) return res.status(400).json({ error: 'اكتب اسماً لا يقل عن حرفين' })
       if (rawUsername && rawUsername.length < 3) return res.status(400).json({ error: 'اليوزرنيم يجب أن يكون 3 أحرف إنجليزية/أرقام على الأقل بدون مسافات' })
-      if (avatarId.startsWith('av_vip_') && curProf.avatarId !== avatarId) {
-        return res.status(403).json({ error: 'هذا الأفاتار خاص وممنوح من الإدارة فقط' })
+      const requestedAvatar=AVATARS.find(item=>item.id===avatarId)
+      const requestedFrame=AVATAR_FRAMES.find(item=>item.id===frameId)
+      if(avatarId!==curProf.avatarId){
+        if(!requestedAvatar){
+          const config=validAvatarImage(avatarId)?await fetch(`${base}/settings/app`,{headers:fsHeaders}):null
+          const approved=config?.ok&&fromFsDoc(await config.json()).customAvatars?.some?.(item=>item.public===true&&item.url===avatarId)
+          if(!approved)return res.status(400).json({error:'الصورة الرمزية مش منشورة.'})
+        }else if((requestedAvatar.vipOnly||requestedAvatar.proOnly&&!isPro)&&!await rewardTargetActive(base,fsHeaders,user.uid,'avatar',avatarId,now)){
+          return res.status(403).json({error:'الصورة الرمزية محتاجة صلاحية أو مكافأة سارية.'})
+        }
       }
-      if (avatarId.startsWith('av_pro_') && !isPro) {
-        return res.status(403).json({ error: 'هذه الصورة الرمزية حصرية لمشتركي رفيق برو' })
+      if(frameId!==curProf.frameId&&(!requestedFrame||((requestedFrame.vipOnly||requestedFrame.proOnly&&!isPro)
+        &&!await rewardTargetActive(base,fsHeaders,user.uid,'frame',frameId,now)))){
+        return res.status(403).json({error:'الإطار محتاج صلاحية أو مكافأة سارية.'})
       }
 
       const modCfg = await getModerationConfig(base, fsHeaders)
@@ -365,8 +383,7 @@ export default async function handler(req, res) {
       }
 
       const badges = computeEarnedBadges({ ...curProf, isPro })
-      const rewardedFrame = !isPro && await rewardTargetActive(base,fsHeaders,user.uid,'frame',frameId,now)
-      const safeFrame = rewardedFrame?frameId:(frameId.startsWith('vip_') && curProf.frameId !== frameId) ? (curProf.frameId || 'default') : (!isPro && (frameId === 'gold' || frameId === 'flame') ? 'default' : frameId)
+      const safeFrame = frameId
       const safeEmote = (emoteId.startsWith('vip_') && curProf.emoteId !== emoteId) ? (curProf.emoteId || 'none') : (!isPro && (emoteId === 'crown' || emoteId === 'flame') ? 'none' : emoteId)
       const myRefCode = curProf.referralCode || referralCodeForUid(user.uid)
           const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }

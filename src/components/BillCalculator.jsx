@@ -1,9 +1,10 @@
+import { isValidHttpsUrl } from '../utils/dataValidation'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useState} from 'react'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
 import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {haptic} from '../utils/haptics'
-import {sumSmartExpenses, sumTransitExpenses} from '../utils/budgetTotals'
+import {budgetPeriod, monthBudget} from '../utils/budgetTotals'
 
 export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang==='en'
   const [mode,setMode]=useState('elec')
@@ -19,12 +20,25 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const [voiceBusy,setVoiceBusy]=useState(false)
   const [voiceMsg,setVoiceMsg]=useState('')
   const [monthlyLimit,setMonthlyLimit]=useState(()=>Number(localStorage.getItem('rfq_monthly_budget_limit')||12000))
+  const [month,setMonth]=useState(budgetPeriod)
+  const [entryKind,setEntryKind]=useState('expense')
+  const [category,setCategory]=useState('')
+  const [newCategory,setNewCategory]=useState('')
+  const [customCategories,setCustomCategories]=useState(()=>{try{const rows=JSON.parse(localStorage.getItem('rfq_budget_categories')||'[]');return Array.isArray(rows)?rows:[]}catch{return []}})
+  const [budgetAlert,setBudgetAlert]=useState(()=>localStorage.getItem('rfq_budget_alert')==='1')
   const [expenses,setExpenses]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_smart_expenses')||'[]')}catch{return []}})
 
   const addSmartExpense=txt=>{
     const parsed=parseSmartExpenseText(txt||smartInput)
+    const chosen=[...EXPENSE_CATEGORIES,...customCategories].find(item=>item.id===category)
+    if(parsed&&chosen){parsed.category=chosen.id;parsed.categoryLabel=chosen.label}
+    if(parsed)parsed.kind=entryKind
     if(!parsed){setVoiceMsg('اكتب أو انطق المبلغ والسبب (مثال: 150 جنيه بنزين أو الصق رسالة البنك)');return}
-    const next=[parsed,...expenses]
+    const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+    parsed.date=['year','month','day'].map(key=>date.find(part=>part.type===key).value).join('-')
+    if(month!==parsed.date.slice(0,7))setMonth(parsed.date.slice(0,7))
+    const {raw,...entry}=parsed
+    const next=[entry,...expenses]
     setExpenses(next)
     setSmartInput('')
     setVoiceMsg(`تم تسجيل ${parsed.amount} ج.م في (${parsed.categoryLabel}) ✓`)
@@ -52,13 +66,23 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       setVoiceBusy(false)
     }
   }
-  // Keep the budget total aligned with the transit logger's current storage schema.
-  const transitSpend=(()=>{try{const raw=localStorage.getItem('rfq_transit_expense_log')??localStorage.getItem('rfq_trip_logs')??'[]';return sumTransitExpenses(JSON.parse(raw))}catch{return 0}})()
-  const smartExpenseTotal=sumSmartExpenses(expenses)
+  const trips=(()=>{try{return JSON.parse(localStorage.getItem('rfq_transit_expense_log')??localStorage.getItem('rfq_trip_logs')??'[]')}catch{return []}})()
+  const budget=monthBudget(expenses,trips,month)
+  const transitSpend=budget.transit
+  const smartExpenseTotal=budget.spending-transitSpend
+  const addCategory=()=>{
+    const label=newCategory.trim().slice(0,30)
+    if(!label||customCategories.length>=20||[...EXPENSE_CATEGORIES,...customCategories].some(item=>item.label===label))return
+    const row={id:'custom_'+crypto.randomUUID(),label}
+    const next=[...customCategories,row]
+    setCustomCategories(next);setCategory(row.id);setNewCategory('')
+    try{localStorage.setItem('rfq_budget_categories',JSON.stringify(next))}catch{}
+  }
 
   const elecSlabs=Array.isArray(remoteCfg.electricitySlabs)&&remoteCfg.electricitySlabs.length===7?remoteCfg.electricitySlabs:DEFAULT_ELECTRICITY_SLABS
   const waterSlabs=Array.isArray(remoteCfg.waterSlabs)&&remoteCfg.waterSlabs.length===4?remoteCfg.waterSlabs:DEFAULT_WATER_SLABS
-  const updatedLabel=remoteCfg.tariffsUpdatedAt||'أغسطس 2026'
+  const tariff=remoteCfg.tariffsSources?.[mode]
+  const source=tariff?.verifiedAt&&isValidHttpsUrl(tariff?.url)?tariff:null
 
   const elecRes=calcElectricityBill(kwh,elecSlabs)
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
@@ -70,7 +94,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 className="font-bold text-sm text-nile dark:text-white">حاسبة الكهرباء والمياه والغاز</h3>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">تقدير فوري للفاتورة المنزلية · آخر تحديث للتعريفة: {updatedLabel}</p>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">{source?<>{en?'Estimated bill. Source reviewed':'تقدير الفاتورة. المصدر اتراجع'} <bdi>{source.verifiedAt}</bdi> · <a className="underline" href={source.url} target="_blank" rel="noreferrer">{en?'Source':'المصدر'}</a></>:en?'Unverified tariff estimate. Check your provider.':'تقدير بتعريفة محتاجة مراجعة. اتأكد من شركة المرافق.'}</p>
       </div>
       <div className="inline-flex rounded-2xl bg-paper p-1 dark:bg-night">
         <button onClick={()=>switchMode('elec')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all '+(mode==='elec'?'bg-brand text-white shadow-sm':'text-slate-600 dark:text-slate-300')}>
@@ -142,19 +166,25 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{gasRes.tier}</span><strong className="text-base text-brand">{gasRes.total} ج.م</strong></div>
     </div>}
 
-        {/* Say-Inspired Hands-Free Voice & SMS Expense Tracker */}
+    {/* Local expense and income log */}
     <div className="rounded-2xl border border-line bg-white p-3.5 text-xs shadow-sm dark:border-night-line dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">🎤 مساعد مصروفات البيت الذكي (بالصوت أو رسائل البنك)</span>
-          <h4 className="mt-1 text-sm font-extrabold text-nile dark:text-white">سجّل مصاريفك اليومية بكلمة واحدة أو الصق رسالة البنك / إنستا باي</h4>
+          <h4 className="text-sm font-extrabold text-nile dark:text-white">{en?'Monthly budget and transactions':'الميزانية الشهرية والحركات'}</h4>
+          <p className="mt-1 text-slate-500">{en?'Records are stored on this device.':'الحركات بتتحفظ على الجهاز ده.'}</p>
         </div>
         <div className="flex items-center gap-1.5 text-[11px]">
-          <span className="text-slate-500">هدف الميزانية:</span>
-          <input type="number" min="1000" step="500" value={monthlyLimit} onChange={e=>{const v=Math.max(500,Number(e.target.value)||10000);setMonthlyLimit(v);try{localStorage.setItem('rfq_monthly_budget_limit',String(v))}catch{}}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
+          <label htmlFor="rfq-monthly-limit" className="text-slate-500">{en?'Monthly limit':'هدف الميزانية'}</label>
+          <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit} onChange={e=>{const v=Math.max(500,Number(e.target.value)||10000);setMonthlyLimit(v);try{localStorage.setItem('rfq_monthly_budget_limit',String(v))}catch{}}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
         </div>
       </div>
 
+      <div className="grid gap-2 sm:grid-cols-3">
+        <label className="grid gap-1">{en?'Month':'الشهر'}<input type="month" className="min-w-0 w-full rounded-lg border border-line bg-paper p-2 dark:border-night-line dark:bg-night" value={month} onChange={event=>setMonth(event.target.value||budgetPeriod())}/></label>
+        <label className="grid gap-1">{en?'Entry type':'نوع الحركة'}<select className="min-w-0 w-full rounded-lg border border-line bg-paper p-2 dark:border-night-line dark:bg-night" value={entryKind} onChange={event=>setEntryKind(event.target.value)}><option value="expense">{en?'Expense':'مصروف'}</option><option value="income">{en?'Income':'دخل'}</option></select></label>
+        <label className="grid gap-1">{en?'Category':'التصنيف'}<select className="min-w-0 w-full rounded-lg border border-line bg-paper p-2 dark:border-night-line dark:bg-night" value={category} onChange={event=>setCategory(event.target.value)}><option value="">{en?'Suggested category':'تصنيف مقترح'}</option>{[...EXPENSE_CATEGORIES,...customCategories].map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+      </div>
+      <details><summary className="cursor-pointer font-bold">{en?'Add a custom category':'إضافة تصنيف مخصص'}</summary><div className="mt-2 flex gap-2"><input className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night" aria-label={en?'New category name':'اسم التصنيف الجديد'} value={newCategory} maxLength={30} onChange={event=>setNewCategory(event.target.value)}/><button type="button" className="rounded-xl bg-brand px-3 py-2 font-bold text-white" onClick={addCategory}>{en?'Add':'أضف'}</button></div></details>
       <div className="flex flex-wrap gap-1.5">
         <input
           value={smartInput}
@@ -173,29 +203,30 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       {voiceMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{voiceMsg}</p>}
 
       {(()=>{
-        const smartSum=expenses.reduce((a,x)=>a+(Number(x.amount)||0),0)
-        const fixedBills=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend)
-        const grandTotal=Math.round(smartSum+fixedBills)
+        const grandTotal=budget.spending
         const rem=monthlyLimit-grandTotal
         const pct=Math.min(100,Math.round((grandTotal/Math.max(1,monthlyLimit))*100))
         return <div className="space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
-            <span>إجمالي الفواتير + المصاريف المسجلة: <strong className="text-brand">{grandTotal} ج.م</strong></span>
+            <span>{en?'Recorded spending':'المصروف الفعلي'} · <strong className="text-brand">{grandTotal} EGP</strong></span>
             <span className={rem>=0?'text-emerald':'text-rose-600'}>{rem>=0?`متبقي من الميزانية: ${rem} ج.م`:`تجاوزت الميزانية بـ ${Math.abs(rem)} ج.م`}</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white dark:bg-night-2">
+          <p>{en?'Recorded income':'الدخل المسجل'} · {budget.income} EGP</p>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={budgetAlert} onChange={event=>{setBudgetAlert(event.target.checked);localStorage.setItem('rfq_budget_alert',event.target.checked?'1':'0')}}/>{en?'Show budget warning here':'ورّيني تنبيه الميزانية هنا'}</label>
+          {budgetAlert&&pct>=80&&<p role="status" className="font-bold text-amber-800 dark:text-amber-200">{en?'Recorded spending reached 80% of the monthly limit.':'المصروف المسجل وصل لـ٨٠٪ أو أكتر من الميزانية.'}</p>}
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white dark:bg-night-2" role="progressbar" aria-label={en?'Monthly budget usage':'المصروف من الميزانية'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
             <div className={'h-full rounded-full transition-all '+(pct>=90?'bg-rose-600':pct>=75?'bg-amber-500':'bg-brand')} style={{width:`${pct}%`}}/>
           </div>
-          {expenses.length>0&&(
+          {budget.rows.length>0&&(
             <div className="max-h-36 overflow-y-auto space-y-1 pt-1">
-              {expenses.slice(0,8).map(ex=>(
+              {budget.rows.slice(0,8).map(ex=>(
                 <div key={ex.id} className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2">
                   <div className="min-w-0 truncate">
                     <span className="font-bold text-nile dark:text-white">{ex.note}</span>
                     <span className="mx-1 text-[10px] text-slate-400">· {ex.categoryLabel}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-extrabold text-brand">{ex.amount} ج.م</span>
+                    <span className="font-extrabold text-brand">{ex.kind==='income'?'+':'−'}{ex.amount} EGP</span>
                     <button type="button" onClick={()=>{const nx=expenses.filter(i=>i.id!==ex.id);setExpenses(nx);try{localStorage.setItem('rfq_smart_expenses',JSON.stringify(nx))}catch{}}} className="text-rose-500 font-bold">✕</button>
                   </div>
                 </div>
@@ -211,7 +242,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-extrabold text-nile dark:text-mint">📒 ميزانية البيت والفواتير الشهرية الموحدة</span>
         <span className="rounded-full bg-brand px-3 py-0.5 text-[11px] font-extrabold text-white">
-          إجمالي الشهر: {Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)} ج.م
+          تقدير الشهر مع الفواتير: {Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)} ج.م
         </span>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-[11px]">

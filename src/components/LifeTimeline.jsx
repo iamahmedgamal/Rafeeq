@@ -1,3 +1,4 @@
+import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X } from 'lucide-react'
@@ -17,23 +18,10 @@ function readJson(key, fb) {
 
 async function readVaultSummaries() {
   if (typeof window === 'undefined' || !('indexedDB' in window)) return []
-  return new Promise(resolve => {
-    try {
-      const req = indexedDB.open('rafeeq_vault_db', 2)
-      req.onerror = () => resolve([])
-      req.onsuccess = () => {
-        const db = req.result
-        if (!db.objectStoreNames.contains('docs')) { db.close(); resolve([]); return }
-        const tx = db.transaction('docs', 'readonly')
-        const get = tx.objectStore('docs').getAll()
-        get.onsuccess = () => { resolve(get.result || []); db.close() }
-        get.onerror = () => { resolve([]); db.close() }
-      }
-    } catch { resolve([]) }
-  })
+  return vaultTransaction(VAULT_DOCUMENTS, 'readonly', store=>store.getAll()).catch(()=>[])
 }
 
-export default function LifeTimeline({ onNavigate }) {
+export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
   const [vaultDocs, setVaultDocs] = useState([])
   const [nearestMetro, setNearestMetro] = useState(null)
   const [locBusy, setLocBusy] = useState(false)
@@ -42,11 +30,13 @@ export default function LifeTimeline({ onNavigate }) {
   const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, origX: 16, origY: 144 })
   const panelRef = useModal(open, () => setOpen(false))
 
+  const vaultEnabled=!disabledSections.includes('vault')
   useEffect(() => {
+    if(!vaultEnabled)return
     let live = true
     readVaultSummaries().then(rows => { if (live) setVaultDocs(rows) })
     return () => { live = false }
-  }, [])
+  }, [vaultEnabled])
 
   const locateNearestStation = async () => {
     if (locBusy) return
@@ -71,7 +61,7 @@ export default function LifeTimeline({ onNavigate }) {
     return Number.isFinite(p) && p >= 1 && p <= 604 ? p : 1
   }, [])
 
-  const items = useMemo(() => {
+  const unfilteredItems = useMemo(() => {
     const list = []
     const now = Date.now()
     if (Array.isArray(vaultDocs)) {
@@ -122,7 +112,7 @@ export default function LifeTimeline({ onNavigate }) {
         }
       }
     }
-    return list.slice(0, 3)
+    return list
   }, [vaultDocs])
 
   const onPointerDown = e => {
@@ -154,8 +144,12 @@ export default function LifeTimeline({ onNavigate }) {
     return <Syringe size={15} className="text-brand" />
   }
 
+  const enabled=id=>!disabledSections.includes(id)
+  const items=unfilteredItems.filter(item=>enabled(item.target)).slice(0,3)
+
   const go = target => { setOpen(false); onNavigate(target) }
 
+  if(!['worship','bills','family','vault','transit'].some(enabled))return null
   return (
     <>
       <button
@@ -195,37 +189,37 @@ export default function LifeTimeline({ onNavigate }) {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => go('worship')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+              {enabled('worship')&&<button type="button" onClick={() => go('worship')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <BookOpen size={17} className="shrink-0 text-brand" />
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">ورد المصحف</p>
                   <p className="text-[10px] font-bold text-brand" dir="ltr">ص {mushafPage} / 604</p>
                 </div>
-              </button>
-              <button type="button" onClick={() => go('bills')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+              </button>}
+              {enabled('bills')&&<button type="button" onClick={() => go('bills')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <span className="text-base">🎤</span>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">مصروف بالصوت</p>
                   <p className="text-[10px] text-slate-500">سجّل مصاريفك</p>
                 </div>
-              </button>
-              <button type="button" onClick={() => go('family')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+              </button>}
+              {enabled('family')&&<button type="button" onClick={() => go('family')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <span className="text-base">💊</span>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">حرارة / دواء</p>
                   <p className="text-[10px] text-slate-500">ملف الأسرة</p>
                 </div>
-              </button>
-              <button type="button" onClick={() => go('vault')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
+              </button>}
+              {enabled('vault')&&<button type="button" onClick={() => go('vault')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <span className="text-base">🔒</span>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">حفظ مستند</p>
                   <p className="text-[10px] text-slate-500">الخزنة المشفّرة</p>
                 </div>
-              </button>
+              </button>}
             </div>
 
-            <button
+            {enabled('transit')&&<button
               type="button"
               onClick={locateNearestStation}
               className="flex w-full items-center justify-between gap-2 rounded-2xl border border-line bg-paper px-3.5 py-2.5 text-xs font-bold text-nile hover:border-brand dark:border-night-line dark:bg-night dark:text-mint"
@@ -235,7 +229,7 @@ export default function LifeTimeline({ onNavigate }) {
                 <span>{locBusy ? 'جاري تحديد أقرب محطة...' : nearestMetro ? `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)` : 'تحديد أقرب محطة مترو لموقعي'}</span>
               </span>
               <ChevronLeft size={15} className="text-slate-400" />
-            </button>
+            </button>}
 
             {items.length > 0 && (
               <div className="space-y-1.5 border-t border-line pt-2.5 dark:border-night-line">

@@ -81,8 +81,8 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     return()=>{live=false}
   },[todayKey,worshipActive,abroadActive])
 
-  const cardTitle=c=>c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
-  const cardDesc=c=>c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
+  const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
+  const cardDesc=c=>c.id==='cards'?(lang==='en'?'Preview and share public cards':c.d):c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
   const orderedCards=cards
 
   const famMeds=ls.getJson('rfq_fam_meds',[])
@@ -184,7 +184,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<section className="rounded-2xl border border-line bg-white p-3 text-sm dark:bg-night-2">
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
     </section>}
-    {sectionActive('worship')&&sectionActive('family')&&sectionActive('vault')&&<LifeTimeline onNavigate={openPortal}/>}
+    <LifeTimeline onNavigate={openPortal} disabledSections={['worship','bills','family','vault','transit'].filter(id=>!sectionActive(id))}/>
 
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
@@ -192,7 +192,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       </div>
       {(live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: 'الأهم والأكثر استخداماً', ids: ['community','services','transit','family','vault','worship'] },
-        { title: 'البيت والمدارس والأهداف', ids: ['bills','schools','goals','products'] },
+        { title: 'البيت والمدارس والأهداف', ids: ['bills','schools','goals','products','cards'] },
         { title: 'السفر والطوارئ', ids: ['abroad','emergency'] }
       ]).map(grp=>{
         const items=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))

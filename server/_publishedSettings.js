@@ -1,3 +1,4 @@
+import { cardsStudio } from '../src/utils/cardsStudio.js'
 import { randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
@@ -5,6 +6,7 @@ import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements
 import { liveConfiguration } from '../src/utils/liveControl.js'
 
 export function validatePublication(kind, input) {
+  if (kind==='cardTemplates') return cardsStudio(input)
   if (kind==='liveControl') {
     const result = liveConfiguration(input)
     return result && { ...result, states:Object.fromEntries(result.cards.filter(row=>row.state).map(row=>[row.id,row.state])) }
@@ -19,7 +21,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!['entitlements','liveControl'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!['entitlements','liveControl','cardTemplates'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()
@@ -43,8 +45,9 @@ export async function handlePublishedSettings(req,res) {
     if((document?fromFsDoc(document).version||'':'')!==baseVersion)return res.status(409).json({error:'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل النشر.'})
     const id=randomUUID()
     const publishedAt=new Date().toISOString()
+    const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:normalized
     const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
-      partialUpdateWrite(`${root}/settings/${kind}`,{...normalized,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
+      partialUpdateWrite(`${root}/settings/${kind}`,{...publicValue,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
       partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:normalized,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),
       partialUpdateWrite(`${root}/auditLog/${id}`,{action:version?'restore_settings':'publish_settings',detail:kind,ts:publishedAt,by:staff.email},{exists:false})
     ]})})

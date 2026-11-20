@@ -4,7 +4,7 @@ import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, Share2, ShoppingBag, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
@@ -113,6 +113,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx('محطات المترو والتحويلات وأسعار التذاكر', 'Metro stations, transfers and fares'), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
     { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، وصفحات المصحف المحفوظة للقراءة أوفلاين، والأذكار والمسبحة.', 'Prayer times with audio alerts, saved Mushaf pages for offline reading, adhkar and tasbih.'), points: [tx('احفظ صفحات المصحف للقراءة من غير نت', 'Save Mushaf pages to read offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('اتجاه القبلة ومنظم ختمة', 'Qibla and a khatma planner')] },
     { id: 'family', icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('جدول التطعيمات الرسمي لكل طفل', 'Official vaccine schedule per child'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] },
+    { id:'cards', icon:Share2, title:tx('بطاقات رفيق','Rafeeq cards'), body:tx('افتح البطاقات العامة وانسخ روابطها أو شاركها.','Preview public cards and share their links.'), points:[] },
     { id: 'products', icon: ShoppingBag, title: tx('دليل المنتجات والبدائل','Products & alternatives'), body: tx('ابحث عن المنتجات بالمصادر والباركود من دليل رفيق.','Look up products and review sources by name or barcode.'), points: [] },
     { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('بيقولك المصدر والرسوم المحدثة', 'Points you to the source and current fees'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
   ].map(row => {
@@ -217,6 +218,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               <h3 className="mt-4 text-[22px] font-extrabold text-nile dark:text-white">{active.title}</h3>
               <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
               {active.id==='products'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href={'?directory=products&lang='+lang}>{tx('افتح الدليل','Open directory')}</a>}
+              {active.id==='cards'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href={'?card=&lang='+lang}>{tx('افتح البطاقات','Open cards')}</a>}
               <ul className="mt-5 space-y-3">{active.state==='active'&&active.points.map(p => <li key={p} className="flex items-start gap-2.5 text-[15px] text-nile dark:text-slate-100"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check size={12} /></span>{p}</li>)}</ul>
             </div>
           </div>
@@ -309,8 +311,8 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               <li><a href="mailto:rafeeqapp.eg@gmail.com" className="hover:text-brand" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
             </ul>
             {cfg.landingShowSupport !== false && <div className="mt-4 flex flex-wrap gap-2">
-              <a href={INSTAPAY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[12px] font-bold text-white"><InstaPayLogo />{tx('ادعمنا', 'Support')}</a>
-              <a href={PAYPAL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile dark:bg-night dark:text-white"><PayPalLogo />PayPal</a>
+              {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[12px] font-bold text-white"><InstaPayLogo />{tx('ادعمنا', 'Support')}</a>}
+              {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile dark:bg-night dark:text-white"><PayPalLogo />PayPal</a>}
             </div>}
           </div>
         </div>

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { adminApi } from '../admin/api'
 import { auth } from '../firebase'
 import { onAuthStateChanged } from 'firebase/auth'
-import { APP_THEMES, AVATAR_FRAMES } from '../utils/communityProfile'
+import { cosmeticTargets } from '../utils/cosmetics'
+import AvatarSvg from './AvatarSvg'
 
 export default function RewardsCenter({ lang='ar' }) {
   const en=lang==='en'
@@ -51,9 +52,9 @@ export default function RewardsCenter({ lang='ar' }) {
         <label className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={data.visible} onChange={e=>submit({action:'points_visibility',visible:e.target.checked})}/>{t('إظهار اسم المستخدم في الترتيب','Show my username on the leaderboard')}</label>
         {!data.rewards.length&&<p>{t('مفيش مكافآت منشورة حاليًا.','No rewards are published yet.')}</p>}
         {data.rewards.map(row=>{
-          const preview=(row.kind==='theme'?APP_THEMES:AVATAR_FRAMES).find(item=>item.id===row.target)
+          const preview=cosmeticTargets(row.kind).find(item=>item.id===row.target)
           return <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 dark:bg-night">
-            <div>{preview?.preview&&<span aria-hidden="true" style={{background:preview.preview}} className="me-2 inline-block h-4 w-4 rounded-full"/>}<b>{(en&&row.titleEn)||row.title}</b><p>{preview?.label} · {row.days} {t('يوم','days')} · {row.cost} {t('نقطة','points')}</p></div>
+            <div>{row.kind==='avatar'&&<AvatarSvg avatarId={row.target} size="sm"/>}{row.kind==='frame'&&<AvatarSvg avatarId="av_1" frameId={row.target} size="sm"/>}{preview?.icon||preview?.symbol||''}{preview?.preview&&<span aria-hidden="true" style={{background:preview.preview}} className="me-2 inline-block h-4 w-4 rounded-full"/>}<b>{(en&&row.titleEn)||row.title}</b><p>{preview?.label} · {row.days} {t('يوم','days')} · {row.cost} {t('نقطة','points')}</p></div>
             <button type="button" disabled={busy||data.balance<row.cost||data.xp<row.minXp} onClick={async()=>{
               if(!window.confirm(t('تأكد استبدال النقاط بالمكافأة؟','Spend points on this reward?')))return
               if(!retry.current||retry.current.rewardId!==row.id)retry.current={rewardId:row.id,requestId:crypto.randomUUID()}
