@@ -23,7 +23,7 @@ import {PLACES_BY_SERVICE} from './data/places'
 import {VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {SCHOOLS,SCHOOL_PORTALS} from './data/schools'
 import {EMBASSIES} from './data/abroad'
-import {SURAHS} from './data/worship'
+import {SURAH_START_PAGES,SURAHS} from './data/worship'
 import {METRO_STATIONS,MICROBUS_HUBS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import HomeHub from './components/HomeHub'
@@ -64,6 +64,11 @@ const ls={
   get:k=>{try{return localStorage.getItem(k)}catch{return null}},
   set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},
   getJson:(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch{return fb}}
+}
+
+function queueWorshipIntent(intent){
+  ls.set('rfq_worship_intent',JSON.stringify(intent))
+  window.dispatchEvent(new Event('rfq-worship-intent'))
 }
 
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
@@ -891,7 +896,7 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
     ...SCHOOL_PORTALS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools'})),
     ...SCHOOLS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools',keywords:[x.area,x.type].filter(Boolean).join(' ')})),
     ...EMBASSIES.map(x=>({title:x.country,label:en?'Embassy':'سفارة',tab:'abroad'})),
-    ...SURAHS.map(x=>({title:'سورة '+x[1],label:en?'Quran':'مصحف',tab:'worship'})),
+    ...SURAHS.map(x=>({title:'سورة '+x[1],label:en?'Quran':'مصحف',tab:'worship',page:SURAH_START_PAGES[x[0]-1]})),
     ...METRO_STATIONS.map(x=>({title:'محطة '+x.name,label:en?'Metro':'مترو',tab:'transit'})),
     ...MICROBUS_HUBS.map(x=>({title:x.hub,label:en?'Microbus stop':'موقف ميكروباص',tab:'transit',keywords:[x.gov,...(x.routes||[])].filter(Boolean).join(' ')})),
     ...EMERGENCY.map(([name,number])=>({title:`${name} (${number})`,label:en?'Emergency':'طوارئ',tab:'emergency'})),
@@ -899,13 +904,14 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={}}){
     ...HOME_CARDS.map(x=>({title:en?(t('card_'+x.id+'_t')||x.t):x.t,label:en?'Section':'قسم',tab:x.id,keywords:x.t+' '+x.d}))
   ].map(record=>({...record,titleKey:searchKey(record.title),keywordKey:searchKey(record.keywords)})),[lang])
   const queryKey=searchKey(q)
+  const disabledTabs=Array.isArray(remoteCfg.disabledTabs)?remoteCfg.disabledTabs:[]
   const results=queryKey.length<2?[]:index
-    .filter(record=>!remoteCfg.disabledTabs?.includes(record.tab)&&(record.titleKey.includes(queryKey)||record.keywordKey.includes(queryKey)))
+    .filter(record=>!disabledTabs.includes(record.tab)&&(record.titleKey.includes(queryKey)||record.keywordKey.includes(queryKey)))
     .map(record=>({record,rank:record.titleKey===queryKey?0:record.titleKey.startsWith(queryKey)?1:record.titleKey.includes(queryKey)?2:3}))
     .sort((a,b)=>a.rank-b.rank).slice(0,8).map(({record})=>record)
   const choose=result=>{
     if(result.serviceId)openService(result.serviceId)
-    else openPortal(result.tab)
+    else openPortal(result.tab,result.page?{sub:'quran',page:result.page}:undefined)
     setQ('')
   }
   const clear=()=>{setQ('');input.current?.focus()}
@@ -1004,10 +1010,7 @@ export default function SuperApp({theme,setTheme}){
     const routeFromNotif=(extra,title='',body='')=>{
       const txt=`${title} ${body}`
       if(extra?.worshipIntent){
-        try{
-          localStorage.setItem('rfq_worship_intent',JSON.stringify(extra.worshipIntent))
-          window.dispatchEvent(new Event('rfq-worship-intent'))
-        }catch{}
+        queueWorshipIntent(extra.worshipIntent)
         if(extra.worshipIntent.sub)setWorshipSub(extra.worshipIntent.sub)
       }
       if(extra?.postId){
@@ -1135,7 +1138,11 @@ export default function SuperApp({theme,setTheme}){
     return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
   },[])
   useEffect(()=>{window.scrollTo(0,0)},[tab])
-  const openPortal=id=>{haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
+  const openPortal=(id,worshipIntent)=>{haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
+    if(id==='worship'&&worshipIntent?.sub){
+      setWorshipSub(worshipIntent.sub)
+      queueWorshipIntent(worshipIntent)
+    }
     if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
     if(id==='inbox'&&inbox.length){const ids=[...new Set([...seenInbox,...inbox.map(x=>x.id)])];setSeenInbox(ids);ls.set('rfq_seen_inbox',JSON.stringify(ids))}
     setTab(id);ls.set('rfq_last_tab',id)

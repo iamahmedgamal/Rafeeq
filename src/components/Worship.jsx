@@ -175,8 +175,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
 
-  useModal(readingOpen, () => setReadingOpen(false))
-  useModal(tafsirOpen, () => setTafsirOpen(false))
+  const readerDialog = useModal(readingOpen, () => setReadingOpen(false))
+  const tafsirDialog = useModal(tafsirOpen, () => setTafsirOpen(false))
 
   const ensurePageMeta = async (pNum, signal) => {
     const cacheKey = `rafeeq_mushaf_p_v2_${pNum}`
@@ -636,10 +636,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const tafsirModal = tafsirOpen && (
     <div onClick={() => setTafsirOpen(false)} className="fixed inset-0 z-[10001] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-4" dir="rtl">
-      <div onClick={e => e.stopPropagation()} className="rf-sheet-panel flex max-h-[84vh] w-full max-w-xl flex-col rounded-t-3xl bg-white p-4 shadow-2xl dark:bg-night-2 sm:rounded-3xl space-y-3">
+      <div ref={tafsirDialog} role="dialog" aria-modal="true" aria-labelledby="tafsir-title" tabIndex={-1} onClick={e => e.stopPropagation()} className="rf-sheet-panel flex max-h-[84vh] w-full max-w-xl flex-col rounded-t-3xl bg-white p-4 shadow-2xl dark:bg-night-2 sm:rounded-3xl space-y-3">
         <div className="flex items-center justify-between gap-2 border-b border-softgray pb-2.5 dark:border-night-line">
           <div>
-            <h3 className="text-sm font-extrabold text-nile dark:text-mint">📖 تفسير آيات صفحة {page} ({curSurahName})</h3>
+            <h3 id="tafsir-title" className="text-sm font-extrabold text-nile dark:text-mint">📖 تفسير آيات صفحة {page} ({curSurahName})</h3>
             <p className="text-[11px] text-slate-500">اضغط على أي آية للاستماع لتلاوتها مباشرة بصوت القارئ المختار</p>
           </div>
           <button onClick={() => setTafsirOpen(false)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night"><X size={16} /></button>
@@ -713,7 +713,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     }
 
     const readerEl = (
-      <div className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
+      <div ref={readerDialog} role="dialog" aria-modal="true" aria-label={en?'Mushaf reader':'قارئ المصحف'} tabIndex={-1} className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
         {readerControls && (
           <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-[11px] font-bold backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
             <button onClick={() => setReadingOpen(false)} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
