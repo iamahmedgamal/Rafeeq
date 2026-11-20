@@ -309,10 +309,10 @@ function AdminSession({s}){
   const run=async fn=>{setMsg('');try{await fn();setMsg('تم الحفظ بنجاح')}catch(e){setMsg('فشل: '+e.message)}}
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
   useEffect(()=>{
-    const onKey=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCmdOpen(v=>!v)}}
+    const onKey=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!mobileNavOpen&&!user360){e.preventDefault();setCmdOpen(v=>!v)}}
     window.addEventListener('keydown',onKey)
     return()=>window.removeEventListener('keydown',onKey)
-  },[])
+  },[mobileNavOpen,user360])
   const shell=c=><div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper p-4 text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-md">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
@@ -464,7 +464,14 @@ function AdminSession({s}){
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
-    if(k!==tab)window.history.pushState({...window.history.state,rafeeqAdminTab:k},'')
+    if(k!==tab){
+      const next={...window.history.state,rafeeqAdminTab:k}
+      if((mobileNavOpen||cmdOpen)&&next.rfqDialog){
+        // Reuse the drawer's history entry so closing it keeps the selected section open.
+        delete next.rfqDialog
+        window.history.replaceState(next,'')
+      }else window.history.pushState(next,'')
+    }
     setTab(k)
     setMobileNavOpen(false)
     window.scrollTo({top:0})
