@@ -90,6 +90,27 @@ test('manual payment: protected receipt, owner-only approval, concurrent duplica
   assert.deepEqual(reviewed.map(attempt=>attempt.code).sort(),[200,409])
 })
 
+test('the public product read handler lists sanitized published records and obeys both Live Control forms',async t=>{
+  installBoundary(t)
+  const load=async query=>{
+    const result={}
+    await account({method:'GET',headers:{},query:{action:'products_public',...query}}, {
+      setHeader(){},status(code){result.code=code;return this},json(value){result.data=value;return this}
+    })
+    return result
+  }
+  const item={name:'منتج اختبار العرض',classification:'unknown',source:'https://example.test/label',verifiedAt:'2026-02-01'}
+  await write('products/public_fixture',{...item,listed:true,privateNote:'internal',searchKeys:['منتج اختبار']})
+  await write('products/private_fixture',{...item,listed:false,searchKeys:['منتج اختبار']})
+  const result=await load({term:'منتج اختبار'})
+  assert.equal(result.code,200,JSON.stringify(result))
+  assert.deepEqual(result.data.rows.map(row=>row.id),['public_fixture'])
+  assert.equal(result.data.rows[0].privateNote,undefined)
+  await write('settings/liveControl',{states:{products:'maintenance'}})
+  assert.equal((await load({})).code,403)
+  await write('settings/liveControl',{states:{products:'active'}})
+})
+
 test('product publications and suggestions respect the published pause in real Firestore commits',async t=>{
   installBoundary(t)
   await write('settings/liveControl',{schemaVersion:1,cards:[{id:'products',state:'active'}],states:{products:'active'}})

@@ -7,7 +7,8 @@ import { fetchLocalWeather, fetchExchangeRates } from '../utils/freeApis'
 import { getDatedPrayerState, getFastingReminder } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
 import { getCoordsIfAllowed } from '../utils/location'
-import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
+import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
+import { loadPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
 
@@ -23,11 +24,13 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
   const [weather,setWeather]=useState(null)
   const [fx,setFx]=useState(null)
   const [,setTick]=useState(0)
-  const pt=ls.getJson('rafeeq_prayer_times',null)
+  const [resume,setResume]=useState(0)
+  const [schedule,setSchedule]=useState({snapshot:null,calendar:[]})
+  const pt=schedule.snapshot
   const todayKey=localDateKey(new Date(),pt?.timezone||'Africa/Cairo')
 
   useEffect(()=>{
-    const tick=()=>setTick(x=>x+1)
+    const tick=()=>{if(!document.hidden){setTick(x=>x+1);setResume(x=>x+1)}}
     const iv=setInterval(()=>setTick(x=>x+1),60000)
     document.addEventListener('visibilitychange',tick)
     return()=>{clearInterval(iv);document.removeEventListener('visibilitychange',tick)}
@@ -39,51 +42,26 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     const syncLocationData=async()=>{
       // no permission dialog on launch: use GPS only if already allowed, otherwise the saved city
       const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
-      const coords=pos?.ok&&pos.lat&&pos.lng?{lat:pos.lat,lng:pos.lng}:null
-      const coordTag=coords?`${coords.lat.toFixed(2)},${coords.lng.toFixed(2)}`:''
+      const coords=pos?.ok&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lng)?{lat:pos.lat,lng:pos.lng}:null
       fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
-      if(!worshipActive)return
-      const cached=ls.getJson('rafeeq_prayer_times',null)
-      const today=todayKey
-      const city=ls.getJson('rafeeq_prayer_city','Cairo')
-      if(!cached?.timings||cached.dateKey!==today||Boolean(coords)!==Boolean(cached.locationIsGps)||
-          (coords?cached.coordTag!==coordTag:cached.city!==city)){
-        try{
-          const url=coords
-            ?`https://api.aladhan.com/v1/timings?latitude=${coords.lat}&longitude=${coords.lng}&method=5`
-            :`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Egypt&method=5`
-          const j=await fetch(url).then(r=>r.json())
-          if(live&&j?.code===200&&j?.data?.timings){
-            const tm=j.data.timings
-            const gov=coords?(pos.label&&pos.label!=='موقعك الحالي'?pos.label:'حسب موقع الجهاز'):prayerCityLabel(city)
-            const payload={
-              date:j.data.date?.readable||'',
-              dateKey:String(j.data.date?.gregorian?.date||'').split('-').reverse().join('-')||today,
-              gov,
-              timezone:j.data.meta?.timezone||'Africa/Cairo',
-              locationIsGps:Boolean(coords),
-              coordTag,
-              city,
-              hijri:j.data.date?.hijri?.date||'',
-              timings:{Fajr:tm.Fajr,Sunrise:tm.Sunrise,Dhuhr:tm.Dhuhr,Asr:tm.Asr,Maghrib:tm.Maghrib,Isha:tm.Isha}
-            }
-            ls.setJson('rafeeq_prayer_times',payload)
-            setTick(x=>x+1)
-            const cal=await fetchPrayerCalendar({latitude:coords?.lat,longitude:coords?.lng,city}).catch(()=>[])
-            if(!live)return
-            ls.setJson('rfq_prayer_calendar',cal)
-            setTick(x=>x+1)
-            scheduleWorshipNotifications(payload.timings,cal,payload).catch(()=>{})
-            syncAllWidgets().catch(()=>{})
-          }
-        }catch{}
-      }else{
-        syncAllWidgets().catch(()=>{})
-      }
+      if(!worshipActive||!live)return
+      const location=prayerLocation(prayerCityPreference(),pos)
+      const cache=readPrayerSchedule(location)
+      setSchedule(cache)
+      try{
+        const next=await loadPrayerSchedule(location)
+        if(!live)return
+        savePrayerSchedule(next)
+        setSchedule(next)
+        if(next.refreshed&&next.snapshot.dateKey===todayKey){
+          scheduleWorshipNotifications(next.snapshot.timings,next.calendar,next.snapshot).catch(()=>{})
+          syncAllWidgets().catch(()=>{})
+        }
+      }catch{}
     }
     syncLocationData()
     return()=>{live=false}
-  },[todayKey,worshipActive,abroadActive])
+  },[todayKey,worshipActive,abroadActive,resume])
 
   const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
   const cardDesc=c=>c.id==='cards'?(lang==='en'?'Preview and share public cards':c.d):c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
@@ -106,10 +84,10 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     return null
   })()
 
-  const calendar=ls.getJson('rfq_prayer_calendar',[])
+  const calendar=schedule.calendar
   const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
   const prayerPlace=pt?.locationIsGps
-    ? (weather?.isGps&&weather.city!=='موقعك الحالي'?weather.city:
+    ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
         pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
     : prayerCityLabel(pt?.city||pt?.gov)
 
@@ -148,7 +126,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
                 <p className="text-[21px] font-extrabold leading-none">{np.label}</p>
                 <span className="text-[11px] text-white/80 rf-num">{`متبقي ${hrs?hrs+' س ':''}${mins} د`}</span>
               </div>
-              <p className="text-[21px] font-extrabold leading-none rf-num" dir="ltr">{np.time}</p>
+              <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
           {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>

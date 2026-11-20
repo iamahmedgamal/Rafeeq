@@ -2,9 +2,69 @@ import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
 import { liveSection } from '../src/utils/liveControl.js'
-import { normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence } from '../src/utils/products.js'
+import { normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence, productSearchText, productBrowseKey, PRODUCT_SEARCH_MAX, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { productReviewBatch } from '../src/utils/productReviewBatch.js'
+
+// Public read path for clients that cannot use the Firestore query directly.
+export async function handlePublicProducts(req,res) {
+  res.setHeader('Cache-Control','no-store')
+  const { term='', facet='[]', cursor='', barcode='' }=req.query||{}
+  const fail=(status,error)=>res.status(status).json({error})
+  if (![term,facet,cursor,barcode].every(value=>typeof value==='string') ||
+      term.length>PRODUCT_SEARCH_MAX || facet.length>750 || cursor&&!isSafeId(cursor) ||
+      barcode&&!productBarcode(barcode) || barcode&&(term||facet!=='[]'||cursor) ||
+      term&&(term.length<2||term!==productSearchText(term)||facet!=='[]')) return fail(400,'invalid_query')
+  try {
+    const entries=JSON.parse(facet)
+    if (!Array.isArray(entries)||entries.some(entry=>!Array.isArray(entry)||entry.length!==2||
+      entry.some(value=>typeof value!=='string'||value.length>90))||productBrowseKey(Object.fromEntries(entries))!==facet)
+      return fail(400,'invalid_query')
+  } catch { return fail(400,'invalid_query') }
+
+  const sa=getServiceAccount()
+  if(!sa)return fail(503,'service_unavailable')
+  try{
+    const root=`projects/${sa.project_id}/databases/(default)/documents`
+    const base='https://firestore.googleapis.com/v1/'+root
+    const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore'])
+    const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
+    const read=path=>fetch(base+'/'+path,{headers,signal:AbortSignal.timeout(6000)})
+    const config=await read('settings/liveControl')
+    if(!config.ok&&config.status!==404)return fail(503,'service_unavailable')
+    const configData=config.ok?fromFsDoc(await config.json()):{}
+    if((configData.states?.products ?? 'active')!=='active'||liveSection(configData,'products').state!=='active')return fail(403,'section_inactive')
+    const listed={fieldFilter:{field:{fieldPath:'listed'},op:'EQUAL',value:{booleanValue:true}}}
+    const criteriaVersion=record=>typeof record.criteriaVersion==='string'?record.criteriaVersion:''
+    const publicRow=doc=>{
+      const record=fromFsDoc(doc)
+      const product=record.listed===true?normalizeProduct(record):null
+      if(!product)return null
+      const checks=Object.keys(PRODUCT_REVIEW_DIMENSIONS).filter(key=>record.evidence?.[key])
+      return {...product,id:doc.name.split('/').at(-1),criteriaVersion:criteriaVersion(record),
+        evidence:productEvidence(record.evidence,checks)||{}}
+    }
+    if(barcode){
+      const response=await read('products/'+productBarcode(barcode))
+      if(response.status===404)return res.status(200).json({rows:[],next:null})
+      if(!response.ok)return fail(503,'service_unavailable')
+      const row=publicRow(await response.json())
+      return res.status(200).json({rows:row?[row]:[],next:null})
+    }
+    const constraint=term||facet!=='[]'?{fieldFilter:{field:{fieldPath:term?'searchKeys':'browseKeys'},op:'ARRAY_CONTAINS',value:{stringValue:term||facet}}}:null
+    const structuredQuery={from:[{collectionId:'products'}],where:constraint?{compositeFilter:{op:'AND',filters:[listed,constraint]}}:listed,
+      orderBy:[{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:26}
+    if(cursor)structuredQuery.startAt={values:[{referenceValue:`${root}/products/${cursor}`}],before:false}
+    const result=await fetch(base+':runQuery',{method:'POST',headers,body:JSON.stringify({structuredQuery}),signal:AbortSignal.timeout(6000)})
+    if(!result.ok){
+      const error=await result.json().catch(()=>null)
+      return error?.error?.status==='FAILED_PRECONDITION'?fail(503,'index_required'):fail(503,'service_unavailable')
+    }
+    const docs=(await result.json()).filter(row=>row.document).map(row=>row.document)
+    const page=docs.slice(0,25)
+    return res.status(200).json({rows:page.map(publicRow).filter(Boolean),next:docs.length>25?page.at(-1).name.split('/').at(-1):null})
+  }catch{return fail(503,'service_unavailable')}
+}
 
 export async function handleProducts(req, res) {
   const { action, value, id, revision, suggestionId, cursor } = req.body || {}

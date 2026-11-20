@@ -26,6 +26,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [records, setRecords] = useState([])
   const [page, setPage] = useState(null)
   const [browseFallback,setBrowseFallback]=useState(false)
+  const [serverPage,setServerPage]=useState(false)
   const [reload, setReload] = useState(0)
   const [match, setMatch] = useState(undefined)
   const [state, setState] = useState('loading')
@@ -52,6 +53,23 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     const cursor = after ? [startAfter(after)] : []
     return getDocsFromServer(query(collection(db,'products'), ...filters, ...sorting, ...cursor, limit(size+1)))
   }
+  const readPublicPage=async (cursor='',barcode='')=>{
+    const params=new URLSearchParams(barcode?{barcode}:{term,facet:browseKey,...(cursor?{cursor}:{})})
+    const response=await fetch(apiUrl('/api/account?action=products_public&'+params),{signal:AbortSignal.timeout(9000)})
+    const payload=await response.json()
+    if(!response.ok){
+      const code={'section_inactive':'permission-denied','index_required':'failed-precondition'}[payload.error]
+      throw Object.assign(new Error('Public products unavailable'),{code})
+    }
+    return payload
+  }
+  const applyPublicPage=(result,append)=>{
+    setServerPage(true)
+    setBrowseFallback(true)
+    setRecords(previous=>append?[...previous,...result.rows]:result.rows)
+    setPage(result.next)
+    setState('ready')
+  }
   const applyPage = (result, append) => {
     const docs=result.docs.slice(0,size)
     const rows=docs.map(row=>({...row.data(),id:row.id}))
@@ -61,7 +79,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   }
   useEffect(() => {
     let current = true
-    setRecords([]);setPage(null);setBrowseFallback(false)
+    setRecords([]);setPage(null);setBrowseFallback(false);setServerPage(false)
     setState(exact||term.length===1?'ready':'loading')
     if (exact||term.length===1) return
     const timer = setTimeout(() => {
@@ -82,6 +100,13 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
               return
             }catch(retryError){error=retryError}
           }
+          if(error.code==='permission-denied'||error.code==='failed-precondition'){
+            try{
+              const result=await readPublicPage()
+              if(current)applyPublicPage(result,false)
+              return
+            }catch(retryError){error=retryError}
+          }
           if(current)setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')
         }
       }
@@ -93,8 +118,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     if(!page||state==='loadingMore')return
     setState('loadingMore')
     try{
-      const result=await fetchPage(page,browseFallback)
-      if(termRef.current===requestKey)applyPage(result,true)
+      const result=serverPage?await readPublicPage(page):await fetchPage(page,browseFallback)
+      if(termRef.current===requestKey)(serverPage?applyPublicPage:applyPage)(result,true)
     }catch{if(termRef.current===requestKey)setState('errorMore')}
   }
   useEffect(() => {
@@ -102,7 +127,13 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     setMatch(undefined)
     if (exact) getDocFromServer(doc(db, 'products', exact)).then(result => {
       if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : null)
-    }).catch(error => { if (current) setMatch(error.code === 'permission-denied' ? null : false) })
+    }).catch(async error => {
+      try{
+        if(error.code!=='permission-denied')throw error
+        const result=await readPublicPage('',exact)
+        if(current)setMatch(result.rows[0]||null)
+      }catch{if(current)setMatch(false)}
+    })
     return () => { current = false }
   }, [exact,reload])
   const visible = exact ? (match ? [match] : []) : records

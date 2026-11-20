@@ -4,8 +4,9 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUp
 import { CATALOG_TYPES } from '../src/utils/catalogImport.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 
-const listFields=new Set(['docs','steps','stops'])
+const listFields=new Set(['docs','steps','stops','stopTimes'])
 const text=(value,max)=>typeof value==='string'&&value.trim()&&value.length<=max?value.trim():null
+const clock=value=>typeof value==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(value)
 export function normalizeCatalogRow(kind,row) {
   if(!Object.hasOwn(CATALOG_TYPES,kind)||!row||Object.getPrototypeOf(row)!==Object.prototype)return null
   const target=CATALOG_TYPES[kind]
@@ -23,6 +24,10 @@ export function normalizeCatalogRow(kind,row) {
       if(key==='fees'){
         if(value.some(item=>!text(item?.label,120)||!text(item?.price,100)))return null
         value=value.map(item=>({label:item.label.trim(),price:item.price.trim()}))
+      }else if(key==='stopTimes'){
+        if(value.some(item=>!text(item?.station,120)||
+          item.arrival&&!clock(item.arrival)||item.departure&&!clock(item.departure)))return null
+        value=value.map(item=>({station:item.station.trim(),arrival:item.arrival||'',departure:item.departure||''}))
       }else if(value.some(item=>!text(item,250)))return null
       else value=value.map(item=>item.trim())
     }else{
@@ -33,6 +38,9 @@ export function normalizeCatalogRow(kind,row) {
   }
   if(target.required.some(key=>!normalized[key]))return null
   if(kind==='transit'&&(!['train','bus','hub','metro'].includes(normalized.type)||!(normalized.no||normalized.hub||normalized.line||normalized.route)))return null
+  if(normalized.stopTimes&&(normalized.type!=='train'||!normalized.no||!normalized.stops||
+    normalized.stopTimes.length!==normalized.stops.length||
+    normalized.stopTimes.some((stop,index)=>stop.station!==normalized.stops[index])))return null
   if(kind==='guides'&&normalized.type&&normalized.type!=='qa')return null
   if(kind==='guides')normalized.type='qa'
   const identity=[kind,normalized.name||normalized.q||normalized.hub||normalized.no||normalized.line||normalized.route,normalized.gov||normalized.type||''].join('|').normalize('NFKC').replace(/\s+/g,' ').toLowerCase()

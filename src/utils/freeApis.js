@@ -31,6 +31,29 @@ function wmoToArabic(code) {
   return 'تقلبات جوية'
 }
 
+const placeRequests = new Map()
+export async function resolveDeviceCity(lat,lng) {
+  const key=`${lat.toFixed(2)},${lng.toFixed(2)}`
+  if(placeRequests.has(key))return placeRequests.get(key)
+  if(placeRequests.size>=12)placeRequests.delete(placeRequests.keys().next().value)
+  const request=(async()=>{
+    try{
+      const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=ar`,{
+        headers:{'Accept-Language':'ar'},signal:AbortSignal.timeout(3500)
+      })
+      if(response.ok){
+        const {address}=await response.json()
+        const city=address?.city||address?.town||address?.village||address?.state
+        if(typeof city==='string'&&city)return city
+      }
+    }catch{}
+    placeRequests.delete(key)
+    return ''
+  })()
+  placeRequests.set(key,request)
+  return request
+}
+
 export async function fetchLocalWeather(coords = null) {
   const hasCoords = coords && Number.isFinite(Number(coords.lat)) && Number.isFinite(Number(coords.lng))
   const lat = hasCoords ? Number(coords.lat) : 30.0444
@@ -53,19 +76,7 @@ export async function fetchLocalWeather(coords = null) {
     const temp = Math.round(json?.current?.temperature_2m ?? 0)
     const code = Number(json?.current?.weather_code ?? 0)
     let city = hasCoords ? (coords.city || (cached?.coordTag === coordTag ? cached?.city : '')) : 'القاهرة'
-    if (hasCoords && !city) {
-      try {
-        const geoRes = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=ar`,
-          { headers: { 'Accept-Language': 'ar' } }
-        )
-        if (geoRes.ok) {
-          const g = await geoRes.json()
-          const a = g?.address || {}
-          city = a.city_district || a.suburb || a.city || a.town || a.state || 'موقعك الحالي'
-        }
-      } catch {}
-    }
+    if (hasCoords && !city) city=await resolveDeviceCity(lat,lng)
     if (!city) city = hasCoords ? 'موقعك الحالي' : 'القاهرة'
     const payload = {
       temp,
@@ -79,7 +90,7 @@ export async function fetchLocalWeather(coords = null) {
     return { ...payload, fromCache: false }
   } catch {
     clearTimeout(timer)
-    return cached ? { ...cached, fromCache: true, stale: true } : null
+    return cached?.coordTag === coordTag && Boolean(cached.isGps) === Boolean(hasCoords) ? { ...cached, fromCache: true, stale: true } : null
   }
 }
 

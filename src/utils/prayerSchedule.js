@@ -1,0 +1,62 @@
+import { fetchPrayerCalendar, localDateKey } from './prayerCalendar.js'
+import { resolveDeviceCity } from './freeApis.js'
+import { prayerCityLabel } from './prayerCities.js'
+
+export const PRAYER_TIMEZONE = 'Africa/Cairo'
+const snapshotKey = 'rafeeq_prayer_times'
+const calendarKey = 'rfq_prayer_calendar'
+const read = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback }
+  catch { return fallback }
+}
+const requests = new Map()
+
+export function prayerCityPreference() {
+  const city=read('rafeeq_prayer_city','Cairo')
+  const mode=read('rafeeq_prayer_city_mode','')
+  return mode==='manual'||(!mode&&city!=='Cairo')?city:''
+}
+
+export function prayerLocation(city, pos) {
+  const coords = !city && pos?.ok && Number.isFinite(pos.lat) && Number.isFinite(pos.lng)
+    ? { latitude: pos.lat, longitude: pos.lng } : {}
+  const coordTag = coords.latitude === undefined ? '' : `${coords.latitude.toFixed(2)},${coords.longitude.toFixed(2)}`
+  return { ...coords, city: city || 'Cairo', coordTag }
+}
+
+export function readPrayerSchedule(location) {
+  const snapshot = read(snapshotKey, null)
+  const calendar = read(calendarKey, [])
+  return snapshot?.city === location.city && (snapshot.coordTag || '') === location.coordTag
+    && Boolean(snapshot.locationIsGps) === Boolean(location.coordTag)
+    ? { snapshot, calendar } : { snapshot: null, calendar: [] }
+}
+
+export function loadPrayerSchedule(location, now = new Date()) {
+  const today = localDateKey(now, PRAYER_TIMEZONE)
+  const cached = readPrayerSchedule(location)
+  if (cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
+    return Promise.resolve(cached)
+  }
+  const key = JSON.stringify([location.city, location.coordTag, today])
+  if (requests.has(key)) return requests.get(key)
+  const promise = (async () => {
+    const calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(15000))
+    const deviceCity=location.coordTag?await resolveDeviceCity(location.latitude,location.longitude):''
+    const current = calendar.find(day => day.dateKey === today)
+    if (!current) throw new Error('Prayer schedule is missing today')
+    const snapshot = { ...current, city: location.city, coordTag: location.coordTag,
+      locationIsGps: Boolean(location.coordTag),
+      gov: location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city) }
+    return { snapshot, calendar, refreshed: true }
+  })().finally(() => requests.delete(key))
+  requests.set(key, promise)
+  return promise
+}
+
+export function savePrayerSchedule({ snapshot, calendar }) {
+  try {
+    localStorage.setItem(snapshotKey, JSON.stringify(snapshot))
+    localStorage.setItem(calendarKey, JSON.stringify(calendar))
+  } catch {}
+}

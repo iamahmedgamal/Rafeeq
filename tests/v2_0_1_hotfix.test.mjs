@@ -30,9 +30,9 @@ test('no fabricated testimonials and community promotion needs review', () => {
   assert.ok(com.includes("points_knowledge_stage") && !com.includes('customFaqs'))
 })
 
-test('Qibla uses real GPS on demand, not fixed Cairo only', () => {
+test('Worship hides the unverified Qibla angle interface', () => {
   const w = readFileSync('src/components/Worship.jsx', 'utf8')
-  assert.ok(w.includes('getCurrentPosition') && !w.includes('calcQiblaAngle(30.0444,31.2357)'))
+  assert.ok(!w.includes('QiblaAngle') && !w.includes('من الشمال الحقيقي'))
 })
 
 test('static SEO pages and sitemap exist', () => {

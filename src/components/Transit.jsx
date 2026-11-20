@@ -55,6 +55,16 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [line4Choice,setIncLine4]=useState(null)
   const incLine4=line4Choice??remoteCfg.metroLine4Enabled===true
   const [nearest,setNearest]=useState(null)
+  const [shareAspect,setShareAspect]=useState('16:9')
+  const [shareStatus,setShareStatus]=useState('')
+  const shareTripCard=async (card, filename, title)=>{
+    setShareStatus('')
+    try{
+      const blob=await generateTransitRouteCardPng({...card,aspect:shareAspect})
+      if(!blob)throw new Error('No transit PNG')
+      await shareOrDownloadPngBlob(blob,filename,title,{preview:true})
+    }catch{setShareStatus('الصورة ما اتجهزتش. جرّب تاني.')}
+  }
   const [trainQ,setTrainQ]=useState('')
   const [trainPeriod,setTrainPeriod]=useState('all')
   const [trainClass,setTrainClass]=useState('all')
@@ -106,7 +116,15 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')]
   const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
-  const allTrains=[...TRAINS,...remoteTransit.filter(x=>x.type==='train')].map(train=>({
+  const trainsByNumber=new Map(TRAINS.map(train=>[train.no,train]))
+  remoteTransit.filter(item=>item.type==='train'&&item.no).forEach(item=>{
+    const base=trainsByNumber.get(item.no)
+    trainsByNumber.set(item.no,{...base,...item,
+      type:item.trainClass||base?.type||'قطار',
+      scheduleSource:item.stopTimes?.length?item.source:undefined,
+      scheduleVerifiedAt:item.stopTimes?.length?item.verifiedAt:undefined})
+  })
+  const allTrains=[...trainsByNumber.values()].map(train=>({
     ...train,
     stops:Array.isArray(train.stops)?train.stops.filter(stop=>typeof stop==='string'):[]
   }))
@@ -538,6 +556,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </div>
       </div>
     </div>}
+    {['trains','intercity'].includes(sub)&&<div className="flex flex-wrap items-center justify-between gap-2">
+      <label className="flex items-center gap-2 text-xs font-semibold">مقاس بطاقة المشاركة
+        <select value={shareAspect} onChange={e=>setShareAspect(e.target.value)} className="rounded-lg border border-line bg-paper px-2 py-1 dark:bg-night" dir="ltr">{['16:9','1:1','4:5','9:16'].map(ratio=><option key={ratio}>{ratio}</option>)}</select>
+      </label>
+      {shareStatus&&<p role="alert" className="text-xs text-red-700 dark:text-red-300">{shareStatus}</p>}
+    </div>}
     {sub==='trains'&&<div className="space-y-3">
       <div className="flex flex-wrap gap-1.5">
         {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
@@ -570,11 +594,25 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <span className="text-sm">قطار {t.no} — {t.type}</span>
           <div className="flex items-center gap-1.5">
             <span className="text-brand">{t.line}</span>
-            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:`قطار ${t.no} (${t.type})`,from:(t.stops||[])[0]||t.line,to:(t.stops||[])[(t.stops||[]).length-1]||t.line,price:t.priceVerifiedAt?t.price:'تحقق من السعر الرسمي',stationsCount:(t.stops||[]).length,mins:`${t.dep} - ${t.arr}`,note:`المحطات: ${(t.stops||[]).join(' ← ')}`,modeLabel:'سكك حديد مصر'});await shareOrDownloadPngBlob(blob,`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)}} className="shrink-0 whitespace-nowrap rounded-lg bg-brand/10 px-2.5 py-1 text-[10px] font-bold text-brand">📸 بطاقة (صورة)</button>
+            <button type="button" onClick={()=>shareTripCard({title:`قطار ${t.no} · ${t.type}`,from:t.stops[0],to:t.stops.at(-1),price:t.priceVerifiedAt?t.price:undefined,stationsCount:t.stops.length,schedule:t.scheduleVerifiedAt&&t.scheduleSource?`${t.dep} · ${t.arr}`:'راجع جدول الحجز',note:`المحطات المسجّلة: ${t.stops.join(' ← ')} · enr.gov.eg`,modeLabel:'سكك حديد مصر'},`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)} className="rounded-lg bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>
-        <p>قيام: {t.dep} · وصول: {t.arr}</p>
-        <p className="text-slate-500">المحطات: {(t.stops||[]).join(' ← ')}</p>
+        <p className="leading-5">{t.scheduleVerifiedAt&&t.scheduleSource?'المواعيد المسجّلة':'مواعيد استرشادية من الدليل'}: قيام {t.dep||'—'} · وصول {t.arr||'—'}</p>
+        <details className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
+          <summary className="cursor-pointer font-bold">المحطات والمواعيد</summary>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-start text-xs">
+              <thead><tr className="border-b border-line text-start"><th scope="col" className="py-2 text-start">المحطة المسجّلة</th><th scope="col" className="text-start">الوصول</th><th scope="col" className="text-start">القيام</th></tr></thead>
+              <tbody>{t.stops.map((name,index)=>{
+                const recorded=Array.isArray(t.stopTimes)?t.stopTimes[index]:null
+                const stop=t.scheduleVerifiedAt&&t.scheduleSource&&recorded?.station===name?recorded:null
+                return <tr key={name+index} className="border-b border-line"><th scope="row" className="py-2 text-start font-medium">{name}</th><td>{stop?.arrival||'—'}</td><td>{stop?.departure||'—'}</td></tr>
+              })}</tbody>
+            </table>
+          </div>
+          <p className="my-2 leading-5 text-slate-600 dark:text-slate-300">الشرطة معناها إن توقيت المحطة مش متوفر من مصدر موثوق هنا. راجع الحجز الرسمي لتاريخ رحلتك.</p>
+          <CatalogEvidence record={{sourceUrl:t.scheduleSource||'https://obs.enr.gov.eg/',verifiedAt:t.scheduleVerifiedAt}} lang={lang}/>
+        </details>
         <p className="font-bold">{t.priceVerifiedAt ? `السعر المنشور: ${t.price}` : 'السعر الحالي غير موثق — راجع منصة الحجز الرسمية قبل السفر'}</p>
       </div>)}
       <CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/>
@@ -651,12 +689,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
             <span>💰 <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
-            <span>🕒 {item.schedule}</span>
+            <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد استرشادي'}: {item.schedule||'راجع الشركة'}</span>
             {item.duration&&<span>⏱️ {item.duration}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
             {item.url&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>الموقع الرسمي للحجز</a>}
-            <button type="button" onClick={async()=>{const blob=await generateTransitRouteCardPng({title:item.company,from:item.from||'القاهرة',to:item.to||item.route,price:item.fareVerifiedAt?item.fare:'تحقق من السعر الرسمي',stationsCount:1,mins:item.duration||item.schedule,note:`${item.route} · المواعيد: ${item.schedule}`,modeLabel:item.company});await shareOrDownloadPngBlob(blob,`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand">📸 بطاقة الخط (صورة)</button>
+            <button type="button" onClick={()=>shareTripCard({title:item.company,from:item.from,to:item.to,price:item.fareVerifiedAt?item.fare:undefined,duration:item.duration,schedule:item.scheduleVerifiedAt?item.schedule:'راجع موقع الشركة',note:item.route,modeLabel:'رحلات الأتوبيس'},`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>)}
       </div>

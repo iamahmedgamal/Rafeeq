@@ -103,12 +103,6 @@ function drawBrandedHeader(ctx, w, { badge = 'تطبيق رفيق · Rafeeq', ti
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, w, headerH)
 
-  // Subtle decorative glow circle on left
-  ctx.fillStyle = 'rgba(244, 185, 66, 0.10)'
-  ctx.beginPath()
-  ctx.arc(110, 78, 95, 0, Math.PI * 2)
-  ctx.fill()
-
   // Official Rafeeq Logo on the right (RTL start)
   drawRafeeqBrandLogo(ctx, w - 104, 28, 68)
 
@@ -441,75 +435,69 @@ export async function generateServiceSummaryCardPng(service = {}) {
 }
 
 // 3. Transit Route Summary Card (قسم المواصلات — مشاركة بطاقة المشوار كصورة)
-export async function generateTransitRouteCardPng({ title = 'مسار مشوارك من رفيق', from = '', to = '', price = '', stationsCount = '', mins = '', note = '', modeLabel = 'مترو القاهرة الكبرى' }) {
+export async function generateTransitRouteCardPng({
+  title = '', from = '', to = '', price, stationsCount, mins, duration, schedule, note = '',
+  modeLabel = 'مترو القاهرة الكبرى', aspect = '16:9'
+} = {}) {
   await ensureFontsReady()
-  const w = 960
-  const h = 580
+  const sizes = {'1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1440,810]}
+  const [width,height] = sizes[aspect] || sizes['16:9']
   const canvas = document.createElement('canvas')
-  canvas.width = w
-  canvas.height = h
+  canvas.width = width
+  canvas.height = height
   const ctx = canvas.getContext('2d')
-
+  if (!ctx) return null
+  const w = 960
+  const h = height * w / width
+  ctx.scale(width / w, width / w)
   ctx.fillStyle = '#F7F8F4'
   ctx.fillRect(0, 0, w, h)
-
-  drawBrandedHeader(ctx, w, {
-    badge: `دليل المواصلات الذكي · ${modeLabel}`,
-    title: `${from}  ←  ${to}`,
-    subtitle: title
-  })
-
-  let y = 186
-  // 3 KPI boxes (Fare, Stations, Time)
-  const boxW = (w - 96) / 3
-  const kpis = [
-    { label: 'سعر التذكرة التقريبي', val: `${price || '—'} ج.م`, bg: '#FFFBEB', border: '#F4B942', color: '#92400E' },
-    { label: 'عدد المحطات', val: `${stationsCount || '—'} محطة`, bg: '#FFFFFF', border: '#BDE5D9', color: '#123F46' },
-    { label: 'الزمن المتوقع', val: `~${mins || '—'} دقيقة`, bg: '#FFFFFF', border: '#BDE5D9', color: '#168B78' }
+  drawBrandedHeader(ctx,w,{badge:modeLabel,title:[from,to].filter(Boolean).join(' ← ')||title,subtitle:title})
+  const compact = h < 700
+  const slots = [
+    ['التذكرة', typeof price === 'number' ? `${price} ج.م` : price || 'السعر يحتاج تأكيدًا'],
+    ['المحطات المسجّلة', stationsCount || '—'],
+    schedule ? ['القيام والوصول', schedule] : ['مدة تقديرية', duration || (typeof mins === 'number' ? `${mins} دقيقة` : mins) || '—']
   ]
-  kpis.forEach((k, i) => {
-    const bx = w - 36 - (i + 1) * boxW - i * 12
-    drawRoundedRect(ctx, bx, y, boxW, 110, 18)
-    ctx.fillStyle = k.bg
+  const y = 174
+  const boxW = compact ? 288 : 888
+  slots.forEach(([label,value],i) => {
+    const x = compact ? w - 36 - (i+1)*boxW - i*12 : 36
+    const top = compact ? y : y+i*118
+    drawRoundedRect(ctx,x,top,boxW,100,16)
+    ctx.fillStyle = '#FFFFFF'
     ctx.fill()
-    ctx.strokeStyle = k.border
-    ctx.lineWidth = 2
+    ctx.strokeStyle = '#DCE6E2'
     ctx.stroke()
-
     ctx.direction = 'rtl'
-    ctx.textAlign = 'center'
-    ctx.fillStyle = '#64748B'
-    ctx.font = `700 15px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(k.label, bx + boxW / 2, y + 38)
-
-    ctx.fillStyle = k.color
-    ctx.font = `800 28px ${RAFEEQ_FONT_FAMILY}`
-    ctx.fillText(k.val, bx + boxW / 2, y + 82)
+    ctx.textAlign = compact ? 'center' : 'right'
+    const textX = compact ? x+boxW/2 : x+boxW-24
+    ctx.fillStyle = '#475569'
+    ctx.font = `700 18px ${RAFEEQ_FONT_FAMILY}`
+    ctx.fillText(label,textX,top+30,boxW-42)
+    ctx.fillStyle = '#123F46'
+    ctx.font = `800 23px ${RAFEEQ_FONT_FAMILY}`
+    const lines = wrapRtlLines(ctx,value,boxW-42)
+    const display = lines.length > 2 ? [lines[0], lines.slice(1).join(' ')] : lines
+    display.forEach((line,index) => ctx.fillText(line,textX,top+59+index*26,boxW-42))
   })
 
-  y += 136
-  drawRoundedRect(ctx, 36, y, w - 72, 145, 18)
-  ctx.fillStyle = '#FFFFFF'
-  ctx.fill()
-  ctx.strokeStyle = '#DCE6E2'
-  ctx.lineWidth = 1.5
-  ctx.stroke()
-
-  ctx.direction = 'rtl'
+  const top = compact ? 299 : 530
+  const footerStart = h-82
   ctx.textAlign = 'right'
+  ctx.direction = 'rtl'
   ctx.fillStyle = '#123F46'
   ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText('🧭 تفاصيل التحرك والتبديل:', w - 58, y + 40)
-
+  ctx.fillText('تفاصيل الرحلة',w-36,top,888)
   ctx.fillStyle = '#334155'
-  ctx.font = `600 17px ${RAFEEQ_FONT_FAMILY}`
-  const lines = wrapRtlLines(ctx, note || `اركب من محطة ${from} حتى محطة ${to}. راجع خريطة المسار داخل تطبيق رفيق.`, w - 120)
-  lines.slice(0, 3).forEach((ln, idx) => {
-    ctx.fillText(ln, w - 58, y + 76 + idx * 30)
-  })
-
-  drawBrandedFooter(ctx, w, h, 'حاسبة مواصلات رفيق (مترو · ترددي BRT · مونوريل · قطارات)')
-  return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
+  ctx.font = `600 19px ${RAFEEQ_FONT_FAMILY}`
+  const lines = wrapRtlLines(ctx,note || 'راجع المشغّل قبل السفر.',888)
+  const maxLines = Math.floor((footerStart-top-28)/28)
+  const visible = lines.slice(0,maxLines)
+  if (lines.length > maxLines && visible.length) visible[visible.length-1] += '…'
+  visible.forEach((line,i)=>ctx.fillText(line,w-36,top+32+i*28,888))
+  drawBrandedFooter(ctx,w,h,'رفيق | Rafeeq')
+  return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
 }
 
 // 4. Official 1080x1080 Social Media Post Card (لوحة الإدارة ورادار التغييرات)

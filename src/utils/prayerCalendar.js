@@ -34,10 +34,11 @@ export function upcomingPrayerDays(days, now = new Date()) {
 }
 
 export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' }, now = new Date(), signal) {
-  const months = [new Date(now.getFullYear(), now.getMonth(), 1), new Date(now.getFullYear(), now.getMonth()+1, 1)]
+  const [year, month] = localDateKey(now, 'Africa/Cairo').split('-').map(Number)
+  const months = [new Date(Date.UTC(year, month-1, 1)), new Date(Date.UTC(year, month, 1))]
   const hasCoords = Number.isFinite(latitude) && Number.isFinite(longitude)
   const days = await Promise.all(months.map(async month => {
-    const query = new URLSearchParams({ method:'5', month:String(month.getMonth()+1), year:String(month.getFullYear()) })
+    const query = new URLSearchParams({ method:'5', month:String(month.getUTCMonth()+1), year:String(month.getUTCFullYear()) })
     if (hasCoords) { query.set('latitude', String(latitude)); query.set('longitude', String(longitude)) }
     else { query.set('city',city); query.set('country','Egypt') }
     const response = await fetch(`https://api.aladhan.com/v1/${hasCoords?'calendar':'calendarByCity'}?${query}`, { signal })
@@ -46,8 +47,18 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
     if (!Array.isArray(payload.data)) throw new Error('Invalid prayer calendar')
     return payload.data.map(day => {
       const [d,m,y] = String(day.date?.gregorian?.date || '').split('-')
-      return { dateKey:`${y}-${m}-${d}`, timezone:day.meta?.timezone || 'Africa/Cairo', timings:day.timings }
+      return { dateKey:`${y}-${m}-${d}`, timezone:'Africa/Cairo', timings:day.timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '' }
     }).filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day.dateKey))
   }))
   return days.flat()
+}
+
+
+export function formatPrayerTime(value, lang = 'ar') {
+  const match = String(value || '').match(/^(\d{1,2}):(\d{2})/)
+  if (!match || Number(match[1]) > 23 || Number(match[2]) > 59) return '—'
+  const hour = Number(match[1])
+  const clock = `${hour % 12 || 12}:${match[2]}`
+  if (lang === 'en') return `${clock} ${hour < 12 ? 'AM' : 'PM'}`
+  return `${clock.replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)])} ${hour < 12 ? 'ص' : 'م'}`
 }

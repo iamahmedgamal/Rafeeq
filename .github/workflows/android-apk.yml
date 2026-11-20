@@ -304,6 +304,10 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Install Android upgrade test image with bounded retry
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 27
+        run: bash scripts/install-android-test-image.sh
       - name: Test signed Android upgrade on emulator
         if: steps.verify.outputs.approved == 'true'
         uses: reactivecircus/android-emulator-runner@v2

@@ -2,10 +2,11 @@ import { PRAYER_CITIES } from '../utils/prayerCities'
 import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
-import { fetchPrayerCalendar, localDateKey } from '../utils/prayerCalendar'
+import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
+import { loadPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { getCoordsIfAllowed, getUserCoordinates, getCurrentCoords } from '../utils/location'
+import { getCoordsIfAllowed, getCurrentCoords } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X } from 'lucide-react'
@@ -21,7 +22,7 @@ import {
   mushafDirectImageCandidates,
   surahForPage
 } from '../utils/mushafCache'
-import { calcQiblaAngle, formatDateKey, getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
+import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 
@@ -153,7 +154,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const quranAudioRef = useRef(null)
   const playingModeRef = useRef('')
 
-  const [city, setCity] = useState(() => ls.get('rafeeq_prayer_city') || 'Cairo')
+  const [city, setCity] = useState(prayerCityPreference)
+  const [prayerResume,setPrayerResume]=useState(0)
+  const [prayerError,setPrayerError]=useState(false)
   const [prayers, setPrayers] = useState(() => ls.get('rafeeq_prayer_times') || null)
   const [prayerCalendar, setPrayerCalendar] = useState(() => ls.get('rfq_prayer_calendar'))
   const [prayerClock, setPrayerClock] = useState(() => new Date())
@@ -464,60 +467,36 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const updateClock = () => setPrayerClock(new Date())
     updateClock()
     const timer = setInterval(updateClock, 30000)
-    document.addEventListener('visibilitychange', updateClock)
+    const resume=()=>{if(!document.hidden){updateClock();setPrayerResume(n=>n+1)}}
+    document.addEventListener('visibilitychange', resume)
     return () => {
       clearInterval(timer)
-      document.removeEventListener('visibilitychange', updateClock)
+      document.removeEventListener('visibilitychange', resume)
     }
   }, [sub])
 
-  const [geoLabel, setGeoLabel] = useState(() => ls.get('rafeeq_prayer_geo_label') || '')
   useEffect(() => {
     if (sub !== 'prayers') return
     let cancelled = false
-    const calendarCtrl = new AbortController()
-    const timeout = setTimeout(()=>calendarCtrl.abort(),15000)
     setLoadingPrayers(true)
-    ls.set('rafeeq_prayer_city', city)
-    const applyRes = async (j, label = '') => {
-      if (cancelled) return
-      if (j?.code === 200 && j?.data?.timings) {
-        const t = j.data.timings
-        const payload = {
-          date: j.data.date?.readable || '',
-          dateKey: String(j.data.date?.gregorian?.date || '').split('-').reverse().join('-') || localDateKey(),
-          gov: label || city,
-          timezone: j.data.meta?.timezone || 'Africa/Cairo',
-          city,
-          locationIsGps: Boolean(label),
-          hijri: j.data.date?.hijri?.date || '',
-          timings: { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha }
-        }
-        setPrayers(payload)
-        setGeoLabel(label)
-        ls.set('rafeeq_prayer_geo_label', label)
-        ls.set('rafeeq_prayer_times', payload)
-        ls.set('rfq_prayer_calendar', [])
-        setPrayerCalendar([])
-        syncAllWidgets().catch(()=>{})
-        const calendar = await fetchPrayerCalendar({latitude:j.data.meta?.latitude,longitude:j.data.meta?.longitude,city},new Date(),calendarCtrl.signal).catch(()=>[])
-        if (cancelled) return
-        ls.set('rfq_prayer_calendar',calendar)
-        setPrayerCalendar(calendar)
-        await scheduleWorshipNotifications(payload.timings,calendar,payload)
+    setPrayerError(false)
+    const apply = ({snapshot,calendar}) => {setPrayers(snapshot);setPrayerCalendar(calendar)}
+    getCoordsIfAllowed().then(async pos => {
+      if(cancelled)return
+      const location=prayerLocation(city,pos)
+      const cache=readPrayerSchedule(location)
+      apply(cache)
+      const next=await loadPrayerSchedule(location)
+      if(cancelled)return
+      savePrayerSchedule(next)
+      apply(next)
+      if(next.refreshed){
+        scheduleWorshipNotifications(next.snapshot.timings,next.calendar,next.snapshot).catch(()=>{})
         syncAllWidgets().catch(()=>{})
       }
-    }
-    getCoordsIfAllowed().then(res => {
-      const url = (res?.ok && res.lat && res.lng)
-        ? `https://api.aladhan.com/v1/timings?latitude=${res.lat}&longitude=${res.lng}&method=5`
-        : `${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`
-      return fetch(url).then(r => r.json()).then(j => applyRes(j, res?.ok ? (res.label || 'حسب موقع الجهاز') : ''))
-    }).catch(() => {
-      return fetch(`${WORSHIP_META.prayerApi}?city=${encodeURIComponent(city)}&country=Egypt&method=5`).then(r => r.json()).then(j => applyRes(j))
-    }).catch(() => {}).finally(() => { if (!cancelled) setLoadingPrayers(false) })
-    return () => { cancelled = true; clearTimeout(timeout); calendarCtrl.abort() }
-  }, [sub, city, prayerDateKey])
+    }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
+    return ()=>{cancelled=true}
+  }, [sub, city, prayerDateKey, prayerResume])
 
   const radioUrlsRef = useRef(null)
   const radioOverride = remoteCfg?.radioStreamOverride
@@ -607,7 +586,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const now = new Date()
   const cal = getMonthPrayerCalendar(prayerLog, now.getFullYear(), now.getMonth())
-  const todayKey = formatDateKey(now)
+  const todayKey = prayerDateKey
   const todayPrayers = prayerLog[todayKey] || {}
   const togglePrayerDone = k => { haptic(10); setPrayerLog(prev => {
     const day = { ...(prev[todayKey] || {}) }
@@ -1047,9 +1026,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
       {sub === 'prayers' && (
         <div className="space-y-3">
-          {(prayerProg || geoLabel) && (
+          {prayerProg && (
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
-              {geoLabel && <p className="text-[11px] font-bold text-brand dark:text-mint">📍 المواقيت حسب موقعك: {geoLabel}</p>}
               {prayerProg && (
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
@@ -1074,14 +1052,18 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
-                {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-brand">الصلاة القادمة: {nextPrayer.label} ({nextPrayer.time})</p>}
+                {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-brand">الصلاة القادمة: {nextPrayer.label} ({formatPrayerTime(nextPrayer.time,lang)})</p>}
               </div>
-              <select value={city} onChange={e => setCity(e.target.value)} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+              <select aria-label="مدينة مواقيت الصلاة" value={city} onChange={e => {const value=e.target.value;setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                <option value="">حسب موقع الجهاز أو القاهرة</option>
                 {PRAYER_CITIES.map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
               </select>
             </div>
+            {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · توقيت مصر</p>}
+            {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
+            <details className="mb-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة الهيئة المصرية العامة للمساحة. قارن المواقيت بأذان مسجدك المحلي.</p></details>
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
             {prayerToday?.timings && (
               <div className="space-y-2">
@@ -1090,7 +1072,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
                       <span className="font-bold">{label}</span>
-                      <span className="font-bold text-brand dark:text-emerald" dir="ltr">{prayerToday.timings[k] || '—'}</span>
+                      <span className="font-bold text-brand dark:text-emerald" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
                     </div>
                   ))}
                 </div>
@@ -1098,11 +1080,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
-              <p className="font-extrabold text-nile dark:text-white">🕋 اتجاه الكعبة المشرفة (أوفلاين)</p>
-              <QiblaAngle/>
-            </div>
+          <div>
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
                 <p className="font-extrabold text-nile dark:text-white">📖 منظم ختمة القرآن</p>
@@ -1252,35 +1230,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         </div>
       )}
     </div>}
-  </>
-}
-
-
-function QiblaAngle(){
-  const [pos,setPos]=useState(null)
-  const [err,setErr]=useState('')
-  const locate=()=>{
-    setErr('')
-    getUserCoordinates(
-      p=>{setPos({lat:p.lat,lng:p.lng});setErr('')},
-      msg=>{
-        if(typeof navigator!=='undefined'&&navigator.geolocation){
-          navigator.geolocation.getCurrentPosition(
-            p=>{setPos({lat:p.coords.latitude,lng:p.coords.longitude});setErr('')},
-            ()=>setErr(msg||'تعذر تحديد موقعك، والعرض حسب القاهرة.'),
-            {timeout:10000,maximumAge:600000}
-          )
-        }else setErr(msg||'جهازك لا يدعم تحديد الموقع، والعرض حسب القاهرة.')
-      }
-    )
-  }
-  const lat=pos?pos.lat:30.0444,lng=pos?pos.lng:31.2357
-  const q=calcQiblaAngle(lat,lng)
-  return <>
-    <p className="text-slate-600 dark:text-slate-300">الزاوية من {pos?'موقعك الحالي':'القاهرة (افتراضي)'}: <strong className="text-brand">{q.degrees}° ({q.dirLabel})</strong> من الشمال الحقيقي.</p>
-    <button type="button" onClick={locate} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">📍 استخدم موقعي</button>
-    {err&&<p className="text-[10px] text-amber-600">{err}</p>}
-    <p className="text-[10px] text-slate-400">حساب فلكي يعمل بدون إنترنت. الموقع يُطلب فقط عند الضغط على الزر.</p>
   </>
 }
 

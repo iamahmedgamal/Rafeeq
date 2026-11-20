@@ -1,6 +1,6 @@
 export const CATALOG_TYPES = {
   schools:{collection:'schoolsCatalog',label:'المدارس',fields:['name','gov','area','type','fees','url'],required:['name','gov']},
-  transit:{collection:'transitData',label:'المواصلات',fields:['type','no','line','route','hub','dep','arr','fare','price','stops'],required:['type']},
+  transit:{collection:'transitData',label:'المواصلات',fields:['type','no','trainClass','line','route','hub','dep','arr','fare','price','stops','stopTimes'],required:['type']},
   services:{collection:'services',label:'الخدمات والأسعار',fields:['name','online','docs','steps','fees','link','note'],required:['name']},
   guides:{collection:'familyGuides',label:'الأدلة',fields:['type','age','q','a'],required:['q','a']}
 }

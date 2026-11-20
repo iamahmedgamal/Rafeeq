@@ -76,11 +76,11 @@ test('Privacy policy opens inside an in-app PfSheet with hardware back button su
   assert.ok(delHtml.includes('الرجوع للتطبيق'))
 })
 
-test('Worship Qibla uses native-aware getUserCoordinates and AdminReleases auto-reads public/version.json', () => {
+test('Prayer location respects existing permissions and AdminReleases auto-reads public/version.json', () => {
   const worship = read('src/components/Worship.jsx')
   const growth = read('src/admin/AdminGrowth.jsx')
   const sw = read('public/firebase-messaging-sw.js')
-  assert.ok(worship.includes('getUserCoordinates'))
+  assert.ok(worship.includes('getCoordsIfAllowed'))
   assert.ok(growth.includes('syncFromManifest'))
   assert.ok(sw.includes('inferTargetUrl'))
 })
