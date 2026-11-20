@@ -86,30 +86,30 @@ export default function AdminTransit() {
       {reviewMsg&&<p role="status" className="text-sm font-semibold">{reviewMsg}</p>}
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">استيراد وتعديل بيانات المواصلات عن بُعد (JSON)</h2>
+          <h2 className="font-bold">استيراد بيانات المواصلات</h2>
           <span className="text-[11px] font-bold text-slate-500">مواقف/قطارات/باصات: {loadState==='ready'&&!loadErrors.includes('بيانات المواصلات')?remoteItems.length:'—'} · سوبر جيت: {loadState==='ready'&&!loadErrors.includes('بيانات السفر')?remoteIc.length:'—'}</span>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">ارفع أو الصق JSON لإضافة أو تحديث خطوط القطارات، النقل العام، المواقف، المترو، أو السوبر جيت فوراً بدون تحديث التطبيق.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">ارفع ملف JSON أو الصق محتواه لإضافة خطوط ومحطات جديدة.</p>
         <div className="flex flex-wrap gap-2 text-xs">
-          <select value={jsonTarget} onChange={e => setJsonTarget(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold dark:border-night-line dark:bg-night">
-            <option value="transitData">مواصلات داخلية (transitData)</option>
-            <option value="intercityData">سفر وسوبر جيت (intercityData)</option>
+          <select aria-label="مجموعة البيانات" value={jsonTarget} onChange={e => setJsonTarget(e.target.value)} className="min-h-11 max-w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold dark:border-night-line dark:bg-night">
+            <option value="transitData">مواصلات داخلية</option>
+            <option value="intercityData">سفر وسوبر جيت</option>
           </select>
           {jsonTarget === 'transitData' && (
-            <select value={jsonType} onChange={e => setJsonType(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold dark:border-night-line dark:bg-night">
-              <option value="train">قطار (train)</option>
-              <option value="bus">نقل عام (bus)</option>
-              <option value="hub">موقف (hub)</option>
-              <option value="metro">محطة مترو (metro)</option>
+            <select aria-label="نوع المواصلة" value={jsonType} onChange={e => setJsonType(e.target.value)} className="min-h-11 max-w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold dark:border-night-line dark:bg-night">
+              <option value="train">قطار</option>
+              <option value="bus">نقل عام</option>
+              <option value="hub">موقف</option>
+              <option value="metro">محطة مترو</option>
             </select>
           )}
-          <label className="cursor-pointer rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-mint">
+          <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-paper px-3 py-1.5 font-bold text-nile focus-within:outline focus-within:outline-2 focus-within:outline-brand dark:bg-night dark:text-mint">
             رفع ملف JSON
-            <input type="file" accept=".json,application/json" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setJsonText(String(r.result || '')); r.readAsText(f) }} />
+            <input type="file" accept=".json,application/json" className="sr-only" onChange={e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setJsonText(String(r.result || '')); r.readAsText(f) }} />
           </label>
         </div>
-        <textarea rows={4} value={jsonText} onChange={e => setJsonText(e.target.value)} dir="ltr" placeholder='[{"no":"990","line":"القاهرة ← المنصورة","dep":"10:00 ص","arr":"12:15 م","price":"حسب الدرجة"}]' className="w-full rounded-xl border border-slate-300 bg-white p-2.5 font-mono text-xs dark:border-night-line dark:bg-night" />
-        <div className="flex items-center gap-3">
+        <textarea aria-label="محتوى JSON" rows={4} value={jsonText} onChange={e => setJsonText(e.target.value)} dir="ltr" placeholder='[{"no":"990","line":"القاهرة ← المنصورة","dep":"10:00 ص","arr":"12:15 م","price":"حسب الدرجة"}]' className="w-full rounded-xl border border-slate-300 bg-white p-2.5 font-mono text-xs dark:border-night-line dark:bg-night" />
+        <div className="flex flex-wrap items-center gap-3">
           <button type="button" disabled={busy||!!reviewing||!jsonText.trim()} onClick={importJson} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">استيراد إلى التطبيق</button>
           {jsonMsg && <span role="status" className="text-xs font-bold text-brand dark:text-mint">{jsonMsg}</span>}
         </div>
