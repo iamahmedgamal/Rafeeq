@@ -1,9 +1,13 @@
+import { isReceiptImage } from './utils/receiptImage'
+import { Button, PageHeader } from './admin/ui'
+import ConfirmModal from './components/ui/ConfirmModal'
+import { isValidHttpsUrl } from './utils/dataValidation'
 import { csvCell } from './utils/csvCell'
 import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
-import { useEffect, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
+import { useEffect, useRef, useState } from 'react'
+import { collection, doc, getDocFromServer, getDocs, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
@@ -73,6 +77,11 @@ export default function AdminPromos({ managePricing }) {
   })
   const [msg, setMsg] = useState('')
   const [reviewing, setReviewing] = useState('')
+  const [decision, setDecision] = useState(null)
+  const reviewLock = useRef(false)
+  const pricingLock = useRef(false)
+  const [pricingLoad, setPricingLoad] = useState('loading')
+  const [pricingSaving, setPricingSaving] = useState(false)
   const [updatingCode, setUpdatingCode] = useState(false)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
@@ -88,9 +97,11 @@ export default function AdminPromos({ managePricing }) {
       setRedemptions(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch {}
     if (managePricing) try {
-      const pSnap = await getDoc(doc(db, 'settings', 'pricing'))
+      setPricingLoad('loading')
+      const pSnap = await getDocFromServer(doc(db, 'settings', 'pricing'))
       if (pSnap.exists()) setPricing(p => ({ ...p, ...pSnap.data() }))
-    } catch {}
+      setPricingLoad('ready')
+    } catch { setPricingLoad('error') }
   }
 
   useEffect(() => { load() }, [managePricing])
@@ -104,7 +115,7 @@ export default function AdminPromos({ managePricing }) {
     ]
     const requests = query(collection(db, 'paymentRequests'), ...filters, orderBy('createdAt', 'desc'),
       ...(cursor ? [startAfter(cursor)] : []), limit(PAGE_SIZE + 1))
-    getDocs(requests).then(snapshot => {
+    getDocsFromServer(requests).then(snapshot => {
       if (!active) return
       const page = snapshot.docs.slice(0, PAGE_SIZE)
       setPayReqs(page.map(item => ({ ...item.data(), id: item.id })))
@@ -120,16 +131,17 @@ export default function AdminPromos({ managePricing }) {
 
   const savePricing = async e => {
     e.preventDefault()
+    if (pricingLock.current || pricingLoad !== 'ready') return
+    const amounts = Object.fromEntries(Object.keys(PLAN_PRICES).map(key => [key, Number(pricing[key])]))
+    if (Object.values(amounts).some(value => !Number.isFinite(value) || value <= 0)) { setMsg('اكتب أسعار موجبة لكل الباقات.'); return }
+    if (pricing.paypalUrl?.trim() && !isValidHttpsUrl(pricing.paypalUrl.trim())) { setMsg('رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.'); return }
+    pricingLock.current = true
+    setPricingSaving(true)
     setMsg('')
     try {
       await setDoc(doc(db, 'settings', 'pricing'), {
         showPlans: !!pricing.showPlans,
-        monthlyEgp: Number(pricing.monthlyEgp) || 49,
-        quarterlyEgp: Number(pricing.quarterlyEgp) || 129,
-        yearlyEgp: Number(pricing.yearlyEgp) || 399,
-        monthlyUsd: Number(pricing.monthlyUsd) || 1.5,
-        quarterlyUsd: Number(pricing.quarterlyUsd) || 3.5,
-        yearlyUsd: Number(pricing.yearlyUsd) || 9.9,
+        ...amounts,
         instapayHandle: String(pricing.instapayHandle || '').trim(),
         paypalUrl: String(pricing.paypalUrl || '').trim(),
         paymentEmails: String(pricing.paymentEmails || '').trim(),
@@ -140,11 +152,12 @@ export default function AdminPromos({ managePricing }) {
       setMsg('تم حفظ خطط الأسعار وإيميلات الاستلام بنجاح.')
     } catch (err) {
       setMsg('فشل حفظ الأسعار: ' + err.message)
-    }
+    } finally { pricingLock.current = false; setPricingSaving(false) }
   }
 
   const handlePayRequest = async (reqItem, decision) => {
-    if (reviewing) return
+    if (reviewLock.current) return
+    reviewLock.current = true
     setReviewing(reqItem.id)
     setMsg('')
     try {
@@ -161,14 +174,16 @@ export default function AdminPromos({ managePricing }) {
       setMsg(err.message)
     } finally {
       refreshPayments()
+      reviewLock.current = false
       setReviewing('')
     }
   }
 
   const updatePaymentStatus = async (reqItem, patch) => {
-    if (reviewing) return
+    if (reviewLock.current) return
     const reason = window.prompt('سبب تعديل حالة الطلب:', patch.isTest !== undefined ? 'تصنيف طلب تجريبي/حقيقي' : 'تحديث حالة الدفع')
     if (!reason || reason.trim().length < 3) return
+    reviewLock.current = true
     setReviewing(reqItem.id)
     setMsg('')
     try {
@@ -185,6 +200,7 @@ export default function AdminPromos({ managePricing }) {
       setMsg('خطأ: ' + e.message)
     } finally {
       refreshPayments()
+      reviewLock.current = false
       setReviewing('')
     }
   }
@@ -255,6 +271,10 @@ export default function AdminPromos({ managePricing }) {
   const filteredCodes = codes.filter(c => !nq || `${c.code || ''} ${c.packageName || ''}`.toLowerCase().includes(nq))
   return (
     <div className="space-y-4">
+      <PageHeader title="الاشتراكات والمدفوعات" subtitle="راجع طلبات الدفع وأكواد Pro وإعدادات الأسعار." />
+      <ConfirmModal open={!!decision} danger={decision?.value==='reject'} title="تأكيد قرار الدفع"
+        message={{ activate:'هيتم تفعيل Pro للحساب المرتبط بالطلب.', send_code:'هيتم إنشاء كود تفعيل وإرساله داخل رفيق.', reject:'الطلب هيتسجل كمرفوض.' }[decision?.value]}
+        onCancel={()=>setDecision(null)} onConfirm={()=>{const {item,value}=decision;setDecision(null);handlePayRequest(item,value)}}/>
       {msg && <p role="status" className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
 
       <div className={card + ' space-y-3'}>
@@ -288,7 +308,7 @@ export default function AdminPromos({ managePricing }) {
                 {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
               </p>
             )}
-            {rq.receiptData && (
+            {isReceiptImage(rq.receiptData) && (
               <button type="button" onClick={() => { setRcZoom(1); setReceiptModal(rq.receiptData) }} className="inline-block text-right">
                 <img src={rq.receiptData} alt="إيصال التحويل" className="h-24 rounded-xl border border-line object-cover hover:opacity-90" />
                 <span className="mt-1 block text-[10px] font-bold text-brand">اضغط للتكبير 🔍</span>
@@ -296,9 +316,9 @@ export default function AdminPromos({ managePricing }) {
             )}
             <div className="flex flex-wrap gap-1.5">
               {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
-              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => handlePayRequest(rq, 'activate')} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
-              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => handlePayRequest(rq, 'send_code')} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
-              <button type="button" disabled={!!reviewing} onClick={() => handlePayRequest(rq, 'reject')} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => setDecision({ item: rq, value: 'activate' })} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" disabled={!!reviewing || rq.isTest} onClick={() => setDecision({ item: rq, value: 'send_code' })} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
+              <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
               </>}
                     {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
                     <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
@@ -324,15 +344,15 @@ export default function AdminPromos({ managePricing }) {
             إظهار الأسعار وطرق الدفع للمستخدمين
           </label>
         </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
-          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
-          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور InstaPay" required min="0.01" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="سنوي InstaPay" required min="0.01" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
         </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
-          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
-          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.1" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="شهري PayPal" required min="0.01" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور PayPal" required min="0.01" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="سنوي PayPal" required min="0.01" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /></div>
@@ -340,7 +360,9 @@ export default function AdminPromos({ managePricing }) {
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
-        <button type="submit" className="rounded-xl bg-nile px-5 py-2 text-xs font-bold text-white dark:bg-brand">حفظ الإعدادات</button>
+        <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'حفظ إعدادات الأسعار'}</Button>
+        {pricingLoad==='loading'&&<p role="status" className="text-sm">جاري تحميل إعدادات الأسعار…</p>}
+        {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={load}>حاول تاني</Button></p>}
       </form>
 
       <form onSubmit={generate} className={card + ' space-y-3'}>

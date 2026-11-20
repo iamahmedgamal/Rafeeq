@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { isReceiptImage } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { reviewPayment } from '../server/_paymentReview.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
@@ -191,7 +192,7 @@ export default async function handler(req, res) {
 
       const commitRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify(commitBody) })
       if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, code: { stringValue: String(code) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
     }
 
@@ -218,7 +219,7 @@ export default async function handler(req, res) {
       }
       const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
-      const cleanReceipt = (typeof receiptData === 'string' && receiptData.startsWith('data:image/') && receiptData.length <= 220000) ? receiptData : ''
+      const cleanReceipt = isReceiptImage(receiptData) ? receiptData : ''
       const requestId = `PAY-${randomUUID().toUpperCase()}`
       const nowIso = new Date().toISOString()
       let prof = {}
@@ -307,7 +308,7 @@ export default async function handler(req, res) {
       }))
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(400).json({ error: 'فشل حفظ الأكواد (ربما يوجد كود مكرر)' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_create' }, uid: { stringValue: String(staff.email) }, code: { stringValue: String((cleanList||[]).join(',').slice(0,200)) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_create' }, uid: { stringValue: String(staff.email) }, createdCount: { integerValue: String(cleanList.length) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, created: cleanList.length })
     }
 

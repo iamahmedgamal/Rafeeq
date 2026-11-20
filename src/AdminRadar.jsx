@@ -1,6 +1,8 @@
+import ConfirmModal from './components/ui/ConfirmModal'
+import { Button, PageHeader } from './admin/ui'
 import { apiUrl } from './utils/apiBase'
-import { useEffect, useState } from 'react'
-import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { useEffect, useRef, useState } from 'react'
+import { addDoc, collection, deleteDoc, doc, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
@@ -9,7 +11,7 @@ import { audit } from './audit'
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
-export default function AdminRadar() {
+export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   const [section, setSection] = useState('gov') // gov | transit | trains | family | schools | tips
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
   const [queue, setQueue] = useState([])
@@ -32,26 +34,42 @@ export default function AdminRadar() {
   })
   const [msg, setMsg] = useState('')
 
+  const [readState,setReadState]=useState('loading')
+  const [readErrors,setReadErrors]=useState([])
+  const [confirmRemove,setConfirmRemove]=useState(null)
+  const [reviewBusy,setReviewBusy]=useState(false)
+  const reviewLock=useRef(false)
   const loadAll = async () => {
-    try {
-      const s = await getDocs(query(collection(db, 'radarChanges'), orderBy('detectedAt', 'desc'), limit(40)))
-      setStaged(s.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
-    try {
-      const q = await getDocs(query(collection(db, 'radarQueue'), orderBy('createdAt', 'desc'), limit(80)))
-      setQueue(q.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
-    try {
-      const v = await getDocs(query(collection(db, 'serviceVersions'), orderBy('archivedAt', 'desc'), limit(20)))
-      setSnapshots(v.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
+    setReadState('loading')
+    const sources=[
+      ['radarChanges','detectedAt',40,setStaged,'التغييرات'],
+      ['radarQueue','createdAt',80,setQueue,'طابور المراجعة'],
+      ['serviceVersions','archivedAt',20,setSnapshots,'النسخ السابقة']
+    ]
+    const results=await Promise.all(sources.map(async ([name,sort,max,setRows,label])=>{
+      try{
+        const snapshot=await getDocsFromServer(query(collection(db,name),orderBy(sort,'desc'),limit(max)))
+        setRows(snapshot.docs.map(row=>({...row.data(),id:row.id})))
+        return null
+      }catch{return label}
+    }))
+    setReadErrors(results.filter(Boolean))
+    setReadState('ready')
   }
 
+  const review=async work=>{
+    if(reviewLock.current)return
+    reviewLock.current=true;setReviewBusy(true)
+    try{await work()}
+    catch{setMsg('التغيير ما اتحفظش. اتأكد من الاتصال والصلاحيات وحاول تاني.')}
+    finally{reviewLock.current=false;setReviewBusy(false)}
+  }
   useEffect(() => { loadAll() }, [])
 
   const stageItemsToQueue = async (items, modeOverride = section) => {
     let added = 0
     for (const item of items.slice(0, 8)) {
+      if (readState!=='ready'||readErrors.includes('طابور المراجعة')) throw new Error('حدّث طابور المراجعة قبل إضافة نتائج جديدة.')
       if (queue.some(q => q.title === item.title && q.mode === (item.mode || modeOverride))) continue
       await addDoc(collection(db, 'radarQueue'), {
         mode: item.mode || modeOverride,
@@ -232,11 +250,13 @@ export default function AdminRadar() {
 
   const removeQueueItem = async (id) => {
     await deleteDoc(doc(db, 'radarQueue', id))
-    loadAll()
+    setMsg('تم حذف العنصر من طابور المراجعة.')
+    await loadAll()
   }
 
-  const stageChange = async e => {
+  const stageChange = e => {
     e.preventDefault()
+    review(async()=>{
     if (!form.newInfo.trim()) return
     const svc = BUILTIN.find(x => x.id === form.serviceId)
     const rec = buildRadarChangeRecord({
@@ -249,7 +269,8 @@ export default function AdminRadar() {
     await audit('radar_stage', `${rec.serviceName}: ${rec.category}`)
     setForm(f => ({ ...f, previousInfo: '', newInfo: '', userExplanation: '' }))
     setMsg('تم حفظ التغيير في مرحلة (Detected → Needs Verification) ولن يُنشر للمستخدمين قبل الاعتماد.')
-    loadAll()
+    await loadAll()
+    })
   }
 
   const decide = async (item, status) => {
@@ -328,6 +349,11 @@ export default function AdminRadar() {
 
   return (
     <div className="space-y-4">
+      <PageHeader title="الرادار ومراجعة البيانات" actions={<Button disabled={readState==='loading'||reviewBusy} onClick={loadAll}>تحديث السجلات</Button>}/>
+      {readState==='loading'&&<p role="status" className="text-sm">جاري تحميل سجلات المراجعة…</p>}
+      {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
+      <ConfirmModal open={!!confirmRemove} danger title="حذف نتيجة من طابور المراجعة" message="النتيجة هتتشال من طابور المراجعة."
+        onCancel={()=>setConfirmRemove(null)} onConfirm={()=>{const id=confirmRemove.id;setConfirmRemove(null);review(()=>removeQueueItem(id))}}/>
       {/* Workflow Pipeline Banner */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs dark:bg-night">
         <span className="font-extrabold text-nile dark:text-mint">مسار حوكمة البيانات الصارم:</span>
@@ -406,9 +432,9 @@ export default function AdminRadar() {
                 <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
               </div>
               <div className="flex flex-wrap gap-1.5 shrink-0">
-                <button onClick={() => approveQueueItem(item)} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
+                <button disabled={reviewBusy||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => review(()=>approveQueueItem(item))} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
                 {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
-                <button onClick={() => removeQueueItem(item.id)} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
+                <button disabled={reviewBusy} onClick={() => setConfirmRemove(item)} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>
             </div>
           ))}
@@ -468,9 +494,9 @@ export default function AdminRadar() {
                   <p className="text-[10px] text-slate-400">آخر مراجع: {item.reviewerEmail} · {item.lastVerified || ''}</p>
                 )}
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  <button onClick={() => decide(item, 'needs_verification')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق (Needs Verification)</button>
-                  <button onClick={() => decide(item, 'approved')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر (Approve & Publish)</button>
-                  <button onClick={() => decide(item, 'rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
+                  <button disabled={reviewBusy} onClick={() => review(()=>decide(item, 'needs_verification'))} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق (Needs Verification)</button>
+                  <button disabled={reviewBusy} onClick={() => review(()=>decide(item, 'approved'))} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر (Approve & Publish)</button>
+                  <button disabled={reviewBusy} onClick={() => review(()=>decide(item, 'rejected'))} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
                 </div>
               </div>
             ))}
@@ -488,7 +514,7 @@ export default function AdminRadar() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => rollbackSnapshot(s)}
+                  disabled={reviewBusy} onClick={() => review(()=>rollbackSnapshot(s))}
                   className="rounded-lg border border-brand px-3 py-1 font-bold text-brand hover:bg-brand hover:text-white transition"
                 >
                   استعادة هذه النسخة (Rollback)

@@ -108,7 +108,7 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(appSrc.includes('requestAllNotificationPermissions'))
 
   const adminSrc = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
-  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8').includes('مؤشرات الاستخدام') && adminSrc.includes('Referral & Share Settings'))
+  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8').includes('مؤشرات الاستخدام') && adminSrc.includes('رسالة الدعوة'))
 
   const autoSrc = fs.readFileSync(new URL('../src/AdminAutomation.jsx', import.meta.url), 'utf8')
   assert.ok(autoSrc.includes('VERIFIED_SOURCES') && autoSrc.includes('فاحص البوابات الحكومية'))

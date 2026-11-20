@@ -19,7 +19,7 @@ export function useModal(open, onClose) {
     const unregister = registerModal(() => closeRef.current?.())
     const panel = panelRef.current
     const frame = requestAnimationFrame(() => {
-      const target = panel?.querySelector('[autofocus]') || panel?.querySelector(focusable) || panel
+      const target = panel?.querySelector('[data-modal-initial-focus], [autofocus]') || panel?.querySelector(focusable) || panel
       target?.focus({ preventScroll: true })
     })
     const trap = event => {

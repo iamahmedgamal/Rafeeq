@@ -1095,11 +1095,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const { targetUid, verified = true } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       const nowIso = new Date().toISOString()
-      await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}?updateMask.fieldPaths=isVerified&updateMask.fieldPaths=updatedAt`, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { isVerified: toFsValue(!!verified), updatedAt: toFsValue(nowIso) } })
-      })
+      const updated = await patchFields(base, `communityProfiles/${encodeURIComponent(targetUid)}`, { isVerified: !!verified, updatedAt: nowIso }, fsHeaders)
+      if (!updated.ok) return res.status(updated.status === 404 ? 404 : 503).json({ error: 'تعذر تحديث توثيق الحساب' })
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, { authorVerified: !!verified })
       return res.status(200).json({ ok: true, targetUid, isVerified: !!verified })
     }

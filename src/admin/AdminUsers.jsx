@@ -1,3 +1,4 @@
+import { publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useState } from 'react'
 import { Download, Search } from 'lucide-react'
@@ -57,7 +58,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
   return (
     <div>
       <PageHeader title="المستخدمون" subtitle="السجلات المتاحة من التطبيق بحد أقصى 1000. اضغط على أي صف لعرض ملفه."
-        actions={<Button onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0, 10)}.csv`, ['UID', 'الاسم', 'اليوزر', 'البريد', 'التسجيل', 'المنصة', 'الإصدار', 'Pro', 'النقاط', 'أول دخول', 'آخر ظهور'], filtered.map(r => [r.uid, r.displayName, r.username, r.email, r.provider, r.platform, r.appVersion, profiles.has(r.uid)?(r.isPro?'نعم':'لا'):'', profiles.has(r.uid)?r.points:'', toDate(r.firstSeen)?.toISOString() || '', toDate(r.lastSeen)?.toISOString() || '']))}><Download size={14} />تصدير CSV</Button>} />
+        actions={<Button onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
         <Stat label="سجّلوا بجوجل" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
