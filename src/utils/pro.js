@@ -1,6 +1,6 @@
 import { apiUrl } from './apiBase'
 import { useEffect, useState } from 'react'
-import { doc, onSnapshot } from 'firebase/firestore'
+import { doc, getDocFromServer, onSnapshot } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db, ensureAuth } from '../firebase'
 import { computeSubscriptionStatus } from './proLogic.js'
@@ -35,9 +35,11 @@ export function useSubscription() {
   useEffect(() => {
     let unsubSub = () => {}
     let unsubFam = () => {}
+    let cancelProbe = () => {}
     const unsubAuth = onAuthStateChanged(auth, user => {
       unsubSub()
       unsubFam()
+      cancelProbe()
       setSub(null)
       setFamilyDoc(null)
       setLoading(true)
@@ -47,13 +49,29 @@ export function useSubscription() {
         setLoading(false)
         return
       }
+      const reference = doc(db, 'subscriptions', user.uid)
+      let current = true
+      let confirmed = false
+      const apply = snapshot => {
+        if (!current) return
+        setSub(snapshot.exists() ? snapshot.data() : null)
+        setLoading(false)
+      }
+      const probe = setTimeout(() => {
+        if (!confirmed) getDocFromServer(reference).then(snapshot => {
+          if (!confirmed) apply(snapshot)
+        }).catch(() => {})
+      }, 3000)
+      cancelProbe = () => { current = false; clearTimeout(probe) }
       unsubSub = onSnapshot(
-        doc(db, 'subscriptions', user.uid),
+        reference,
         { includeMetadataChanges:true },
         snap => {
-          if(snap.metadata.fromCache&&!snap.exists())return
-          setSub(snap.exists() ? snap.data() : null)
-          setLoading(false)
+          if (!snap.metadata.fromCache) {
+            confirmed = true
+            clearTimeout(probe)
+          }
+          if (!snap.metadata.fromCache || snap.exists()) apply(snap)
         },
         () => setLoading(false)
       )
@@ -71,6 +89,7 @@ export function useSubscription() {
       unsubAuth()
       unsubSub()
       unsubFam()
+      cancelProbe()
     }
   }, [familyId])
 
