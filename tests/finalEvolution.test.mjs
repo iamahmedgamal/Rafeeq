@@ -6,7 +6,7 @@ import { applyLiveCards, liveConfiguration } from '../src/utils/liveControl.js'
 import { validatePublication } from '../server/_publishedSettings.js'
 import { parseImport } from '../src/utils/catalogImport.js'
 import { compareCatalogRow, normalizeCatalogRow, planCatalogRollback } from '../server/_catalogImport.js'
-import { qualifiedAwardWrites, redemptionWrites, cairoPeriod, qualifiedRules, normalizeReward } from '../server/_rewards.js'
+import { handleRewards, qualifiedAwardWrites, redemptionWrites, cairoPeriod, qualifiedRules, normalizeReward } from '../server/_rewards.js'
 import { toFsDoc } from '../server/_firebaseAdmin.js'
 
 const start=Date.parse('2026-11-12T00:00:00Z')
@@ -101,6 +101,46 @@ test('reward redemption writes only the spendable balance and protects all race-
   assert.deepEqual(writes.slice(2).map(item=>item.currentDocument),[{exists:false},{exists:false}])
   assert.ok(redemptionWrites({...fixture,balance:{...fixture.balance,fields:toFsDoc({balance:1,reputationXp:50})}}).error)
   assert.equal(normalizeReward({...reward,kind:'cash'}),null)
+})
+
+test('simultaneous redemptions preserve the balance and a retry returns the original receipt',async t=>{
+  const base='https://firestore.example.test/documents'
+  const documents=new Map()
+  let revision=0
+  const put=(path,fields)=>documents.set(`${root}/${path}`,{name:`${root}/${path}`,fields,updateTime:String(++revision)})
+  put('pointsBalances/u1',toFsDoc({balance:30,reputationXp:50}))
+  const reward={title:'Fixture',kind:'theme',target:'royal_gold',cost:20,days:7,stock:0,perUser:1,minXp:0,enabled:true}
+  put('rewardsCatalog/one',toFsDoc(reward))
+  put('rewardsCatalog/two',toFsDoc(reward))
+  t.mock.method(globalThis,'fetch',async (url,options)=>{
+    if(url!==base+':commit'){
+      const document=documents.get(root+url.slice(base.length))
+      return document?Response.json(document):new Response(null,{status:404})
+    }
+    const {writes}=JSON.parse(options.body)
+    for(const {update,currentDocument} of writes){
+      const present=documents.get(update.name)
+      const expected=currentDocument?.updateTime
+      if((expected&&expected!==present?.updateTime)||(currentDocument?.exists===false&&present))return new Response(null,{status:409})
+    }
+    for(const {update} of writes){
+      const previous=documents.get(update.name)?.fields||{}
+      put(update.name.slice(root.length+1),{...previous,...update.fields})
+    }
+    return Response.json({})
+  })
+  const call=async rewardId=>{
+    const result={}
+    const res={status(code){result.code=code;return this},json(body){return {...result,body}}}
+    return handleRewards({req:{body:{rewardId,requestId:'request_'+rewardId}},res,action:'points_redeem',user:{uid:'u1'},base,root,headers:{},now:start})
+  }
+  const ids=['one','two']
+  const results=await Promise.all(ids.map(call))
+  assert.deepEqual(results.map(row=>row.code).sort(),[200,409])
+  const winner=results.findIndex(row=>row.code===200)
+  assert.deepEqual(await call(ids[winner]),results[winner])
+  assert.deepEqual(documents.get(root+'/pointsBalances/u1').fields,toFsDoc({balance:10,reputationXp:50,uid:'u1'}))
+  assert.equal([...documents.keys()].filter(path=>path.includes('/rewardRedemptions/')).length,1)
 })
 
 test('rollback restores exactly the reviewed fields and refuses to erase intervening changes',()=>{
