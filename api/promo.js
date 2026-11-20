@@ -1,3 +1,5 @@
+import { grantRenewalGrace } from '../server/_renewalGrace.js'
+import { submitPaymentReply } from '../server/_paymentReply.js'
 import { randomUUID } from 'node:crypto'
 import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
@@ -45,7 +47,7 @@ export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
   }
 }
 
-async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso) {
+async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrevious='') {
   try {
     const fq = await fetch(`${base}:runQuery`, {
       method: 'POST',
@@ -63,7 +65,8 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso) {
     for (const row of rows) {
       if (!row?.document?.name) continue
       const family = fromFsDoc(row.document)
-      if (Date.parse(family.proExpiresAt) >= Date.parse(newExpIso)) continue
+      if (family.ownerUid!==uid) continue
+      if (expectedPrevious ? family.proExpiresAt!==expectedPrevious : Date.parse(family.proExpiresAt)>=Date.parse(newExpIso)) continue
       const write = partialUpdateWrite(row.document.name, {
         proExpiresAt: newExpIso,
         proUpdatedAt: new Date().toISOString()
@@ -187,7 +190,8 @@ export default async function handler(req, res) {
                 updatedAt: toFsValue(nowIso)
               }
             }
-          }
+          },
+          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`,{isPro:true,proAppearanceUntil:expiresAt})
         ]
       }
 
@@ -195,6 +199,13 @@ export default async function handler(req, res) {
       if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
       await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
+    }
+
+    if(action==='reply_payment_request'){
+      const user=await verifyUserToken(req)
+      if(!user?.emailVerified||user.isAnonymous)return res.status(401).json({error:'سجّل الدخول بحساب ببريد مؤكد.'})
+      const result=await submitPaymentReply({base,root:`projects/${sa.project_id}/databases/(default)/documents`,headers:fsHeaders,uid:user.uid,body:req.body})
+      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,duplicate:Boolean(result.duplicate)})
     }
 
     if (action === 'submit_payment_proof') {
@@ -240,12 +251,21 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, requestId: result.requestId, duplicate: !!result.duplicate })
     }
 
+    if(action==='admin_grant_renewal_grace'){
+      const staff=await requireStaff(req,['payments','settings'])
+      if(!staff.ok)return res.status(staff.status).json({error:staff.error})
+      const result=await grantRenewalGrace({base,root:`projects/${sa.project_id}/databases/(default)/documents`,headers:fsHeaders,staff,body:req.body})
+      if(result.graceUntil)await syncUserFamiliesPro(base,fsHeaders,result.uid,result.graceUntil)
+      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,graceUntil:result.graceUntil})
+    }
+
     if (action === 'admin_review_payment') {
       const staff = await requireStaff(req, ['payments', 'settings'])
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       const { requestId, decision, confirmedTransfer, verifiedReference } = req.body || {}
       const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision, confirmedTransfer, verifiedReference })
       if (reviewed.error) return res.status(reviewed.status).json({ error: reviewed.error })
+      if(reviewed.clearedGrace)await syncUserFamiliesPro(base,fsHeaders,reviewed.uid,reviewed.clearedGrace.expiresAt,reviewed.clearedGrace.was)
       if (reviewed.result.expiresAt) {
         await syncUserFamiliesPro(base, fsHeaders, reviewed.uid, reviewed.result.expiresAt)
       }
@@ -321,7 +341,7 @@ export default async function handler(req, res) {
             status: 'active', startsAt: (active && cur.startsAt) || nowIso, expiresAt,
             updatedAt: nowIso, extendedBy: staff.email
           }, raw ? { updateTime: raw.updateTime } : { exists: false }),
-          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: true, updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }),
           partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
             action: 'admin_extend', uid, by: staff.email, days: daysNum, at: nowIso
           }, { exists: false }),
@@ -351,9 +371,17 @@ export default async function handler(req, res) {
       if ((cur.delivered || ['activated', 'code_sent', 'refunded'].includes(cur.status)) && newStatus !== undefined && newStatus !== 'refunded') {
         return res.status(409).json({ error: 'لا يمكن إعادة فتح طلب دفع تمت تسويته' })
       }
+      if(cur.renewalGraceUntil&&!cur.delivered&&['rejected','cancelled','failed','refunded'].includes(newStatus)){
+        return res.status(409).json({error:'راجع وارفُض طلب التجديد الأول عشان وقف المهلة يتسجّل مع القرار.'})
+      }
       const nowIso = new Date().toISOString()
       const patch = { updatedAt: nowIso, updatedBy: staff.email, lastReason: String(reason).trim().slice(0, 200) }
       if (newStatus !== undefined) patch.status = newStatus
+      if (newStatus==='needs_info') {
+        if (cur.status==='needs_info') return res.status(409).json({ error:'فيه طلب استكمال مفتوح بالفعل.' })
+        if (Array.isArray(cur.replies)&&cur.replies.length>=10) return res.status(409).json({error:'الطلب وصل للحد الأقصى من جولات الاستكمال.'})
+        patch.infoRequestId=randomUUID()
+      }
       if (isTest !== undefined) patch.isTest = Boolean(isTest)
       const docPath = `projects/${sa.project_id}/databases/(default)/documents`
       const history = {
@@ -384,7 +412,7 @@ export default async function handler(req, res) {
           partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
             uid, tier: 'free', status: 'revoked', expiresAt: nowIso, updatedAt: nowIso
           }, { exists: true }),
-          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: false, updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil:'', updatedAt: nowIso }),
           partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
             action: 'admin_revoke_sub', uid, by: staff.email, at: nowIso
           }, { exists: false })

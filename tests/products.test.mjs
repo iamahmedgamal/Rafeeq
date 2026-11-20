@@ -36,3 +36,13 @@ test('published states hide known sections and reject arbitrary routes, while le
   assert.equal(config.banner.target,'')
   assert.deepEqual(validatePublication('liveControl',raw).states,{transit:'maintenance',products:'hidden',ask:'hidden'})
 })
+
+test('indexed names cover Arabic and English whole-word starts without guessing middle letters',async()=>{
+  const {productSearchKeys,productSearchText}=await import('../src/utils/products.js')
+  const keys=productSearchKeys({name:'حليبٌ طازج ممتاز',nameEn:'Fresh Cream Milk',parent:'Dairy Holdings'})
+  for(const text of ['ال','طازج مم','cream mi','hold','fresh cream milk']){
+    if(text==='ال'){assert.ok(!keys.includes(text));continue}
+    assert.ok(keys.includes(productSearchText(text)),text)
+  }
+  assert.ok(!keys.includes('resh'))
+})

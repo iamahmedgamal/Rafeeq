@@ -2,14 +2,14 @@ import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
 import { liveSection } from '../src/utils/liveControl.js'
-import { normalizeProduct, productBarcode } from '../src/utils/products.js'
+import { normalizeProduct, productBarcode, productSearchKeys, productCriteria, productEvidence } from '../src/utils/products.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 
 export async function handleProducts(req, res) {
-  const { action, value, id, revision, suggestionId } = req.body || {}
+  const { action, value, id, revision, suggestionId, cursor } = req.body || {}
   const fail = (status, error) => res.status(status).json({ error })
   const submitting = action === 'product_suggest'
-  if (!submitting && !['product_publish', 'product_unpublish', 'product_reject'].includes(action)) return fail(400, 'طلب غير صالح.')
+  if (!submitting && !['product_publish', 'product_unpublish', 'product_reject', 'product_reindex'].includes(action)) return fail(400, 'طلب غير صالح.')
   const sa = getServiceAccount()
   if (!sa) return fail(503, 'خدمة الدليل غير مهيأة.')
   const actor = submitting ? await verifyUserToken(req) : await requireStaff(req, ['catalog', 'services'])
@@ -28,6 +28,23 @@ export async function handleProducts(req, res) {
     const commit = async writes => {
       const result = await fetch(base + ':commit', { method: 'POST', headers, body: JSON.stringify({ writes }) })
       return result.ok
+    }
+    if(action==='product_reindex'){
+      if(cursor && !isSafeId(cursor))return fail(400,'صفحة الفهرسة غير صالحة.')
+      const structuredQuery={from:[{collectionId:'products'}],orderBy:[{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:11}
+      if(cursor)structuredQuery.startAt={values:[{referenceValue:`${root}/products/${cursor}`}],before:false}
+      const response=await fetch(base+':runQuery',{method:'POST',headers,body:JSON.stringify({structuredQuery})})
+      if(!response.ok)throw new Error('index query failed')
+      const rows=(await response.json()).filter(row=>row.document).map(row=>row.document)
+      const page=rows.slice(0,10)
+      const writes=page.flatMap(row=>{
+        const data=fromFsDoc(row)
+        const keys=productSearchKeys(data)
+        return JSON.stringify(keys)===JSON.stringify(data.searchKeys)?[]:
+          [partialUpdateWrite(row.name,{searchKeys:keys},{updateTime:row.updateTime})]
+      })
+      if(writes.length&&!await commit(writes))return fail(409,'سجل اتغير. جرّب الصفحة دي تاني.')
+      return res.status(200).json({ok:true,updated:writes.length,next:rows.length>10?page.at(-1).name.split('/').at(-1):null})
     }
     const config = await read('settings/liveControl')
     const enabled = liveSection(fromFsDoc(config || {}), 'products').state === 'active'
@@ -74,12 +91,21 @@ export async function handleProducts(req, res) {
     const previous = fromFsDoc(current || {})
     if (current && previous.revision !== revision || !current && id || !publishing && !current) return fail(409, 'المنتج اتغير. حدّث البيانات قبل الحفظ.')
     if (publishing && product.gtin && product.gtin !== recordId && product.gtin !== previous.gtin) return fail(400, 'تغيير باركود المنتج له سجل مستقل بالمعرّف الصحيح.')
+    const criteriaRaw=publishing?await read('settings/productCriteria'):null
+    const criteria=criteriaRaw?productCriteria(fromFsDoc(criteriaRaw)):null
+    if(criteriaRaw&&!criteria)return fail(503,'معايير التصنيف الحالية غير صالحة.')
+    const criteriaVersion=criteria?.version||''
+    if(publishing&&(req.body.criteriaVersion||'')!==criteriaVersion)return fail(409,'معايير المراجعة اتغيرت. حدّث الصفحة وراجعها تاني.')
+    const evidence=product&&criteria&&product.classification!=='unknown'
+      ?productEvidence({...value.evidence,campaign:{reason:product.reason,source:product.campaignSource,date:product.verifiedAt}},criteria.required)
+      :{}
+    if(!evidence)return fail(400,'سجّل السبب والمصدر وتاريخ التحقق لكل معيار مطلوب.')
     const newRevision = randomUUID()
     const productPath = `${root}/products/${recordId}`
-    const updated = { ...(product || previous), listed:publishing, revision:newRevision, updatedAt:now }
-    const history = { classification:updated.classification, campaign:updated.campaign, reason:updated.reason, campaignSource:updated.campaignSource, source:updated.source, verifiedAt:updated.verifiedAt, listed:publishing, at:now }
+    const updated = { ...(product || previous), ...(product?{searchKeys:productSearchKeys(product),criteriaVersion,evidence}:{}), listed:publishing, revision:newRevision, updatedAt:now }
+    const history = { classification:updated.classification, campaign:updated.campaign, reason:updated.reason, campaignSource:updated.campaignSource, source:updated.source, verifiedAt:updated.verifiedAt, listed:publishing, criteriaVersion:updated.criteriaVersion||'', evidence:updated.evidence||{}, at:now }
     const writes = [
-      ...(publishing ? [verifyConfig] : []),
+      ...(publishing ? [verifyConfig,{verify:`${root}/settings/productCriteria`,currentDocument:criteriaRaw?{updateTime:criteriaRaw.updateTime}:{exists:false}}] : []),
       partialUpdateWrite(productPath, updated, current ? {updateTime:current.updateTime} : {exists:false}),
       partialUpdateWrite(`${productPath}/history/${newRevision}`, history, {exists:false}),
       audit(action, recordId)

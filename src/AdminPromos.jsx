@@ -168,11 +168,12 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       const res = await fetch(apiUrl('/api/promo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_review_payment', requestId: reqItem.id, decision, verifiedReference, confirmedTransfer:decision!=='reject' })
+        body: JSON.stringify({ action: decision==='grace'?'admin_grant_renewal_grace':'admin_review_payment', requestId: reqItem.id, decision, verifiedReference, confirmedTransfer:decision!=='reject' })
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'تعذر حفظ قرار المراجعة')
-      setMsg({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status])
+      if(data.graceUntil)setMsg('مهلة التجديد اتسجلت لحد '+data.graceUntil.slice(0,10)+'.')
+      else setMsg({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status])
     } catch (err) {
       setMsg(err.message)
     } finally {
@@ -293,7 +294,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     <div className="space-y-4">
       <PageHeader title="الاشتراكات والمدفوعات" subtitle="راجع طلبات الدفع وأكواد Pro وإعدادات الأسعار." />
       <ConfirmModal open={!!decision} danger={decision?.value==='reject'} title="تأكيد قرار الدفع"
-        confirmText={decision?.value==='reject'?'تأكيد الرفض':'أكدت وصول التحويل'}
+        confirmText={decision?.value==='reject'?'تأكيد الرفض':decision?.value==='grace'?'منح مهلة مؤقتة':'أكدت وصول التحويل'}
         confirmDisabled={!!decision&&decision.value!=='reject'&&!cleanPaymentReference(reviewReference)}
         message={decision?.value==='reject'?'الطلب هيتسجل كمرفوض.':<span className="block space-y-2">
           <span className="block">راجع التحويل الفعلي في حساب الاستلام وطابق المبلغ والعملة. اكتب رقم العملية من حساب الاستلام.</span>
@@ -333,12 +334,18 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
                 {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
               </p>
             )}
+            {rq.renewalGraceUntil&&<p>مهلة التجديد لحد <bdi>{rq.renewalGraceUntil}</bdi></p>}
+            {(rq.replies||[]).map(reply=><div key={reply.id} className="rounded-lg border border-line p-2 dark:border-night-line">
+              <p className="whitespace-pre-wrap break-words">{reply.text}</p>
+              {reply.attachmentId&&<Button onClick={()=>openReceipt({id:reply.attachmentId,hasReceipt:true})}>فتح إثبات الاستكمال</Button>}
+            </div>)}
             {(rq.hasReceipt||isReceiptImage(rq.receiptData))&&<Button onClick={()=>openReceipt(rq)}>فتح الإيصال أو تنزيل PDF</Button>}
             <div className="flex flex-wrap gap-1.5">
               {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
               <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
               <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              {canApprove&&!rq.isTest&&!rq.renewalGraceUntil&&<Button disabled={!!reviewing} onClick={()=>{setReviewReference('');setDecision({item:rq,value:'grace'})}}>منح مهلة تجديد بعد مراجعة التحويل</Button>}
               {rq.status==='pending'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>بدء المراجعة</Button>}
               {rq.status!=='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'needs_info'})}>اطلب استكمال</Button>}
               {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}

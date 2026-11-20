@@ -20,6 +20,7 @@ import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
+const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
 const AdminCardsStudio=lazy(()=>import('./admin/AdminCardsStudio'))
 const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
 const AdminRewards=lazy(()=>import('./admin/AdminRewards'))
@@ -451,6 +452,7 @@ function AdminSession({s}){
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
     ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
     ['releases','الإصدارات والتحديثات','product',can(s,'settings')],
+    ['profileAssets','استوديو أصول البروفايل','product',can(s,'settings')],
     ['cards','استوديو بطاقات رفيق','product',can(s,'settings')],
     ['website','الموقع','product',can(s,'settings')],
     ['audio','الأذان والنغمات','product',can(s,'settings')],
@@ -1075,8 +1077,9 @@ function AdminSession({s}){
 
           {tab==='rewards'&&role==='owner'&&<AdminRewards/>}
           {tab==='data'&&<AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/> }
-          {tab==='products'&&<AdminProducts/>}
+          {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')}/>}
           {tab==='cards'&&<AdminCardsStudio/>}
+          {tab==='profileAssets'&&<AdminProfileAssets/>}
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">

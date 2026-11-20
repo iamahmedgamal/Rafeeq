@@ -1,3 +1,4 @@
+import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { generateTransitRouteCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -394,7 +395,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </div>
       </div>}
 
-      <p className="text-xs text-slate-500 px-2">المصدر: {TRANSIT_SOURCES.metro.source} · آخر مراجعة: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p>
+      <CatalogEvidence record={TRANSIT_SOURCES.metro} lang={lang}/>
+      <p className="text-xs text-slate-500 px-2">المصدر: {TRANSIT_SOURCES.metro.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p>
     </div>}
 
     {sub==='brt'&&<div className="space-y-3">
@@ -575,7 +577,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         <p className="text-slate-500">المحطات: {(t.stops||[]).join(' ← ')}</p>
         <p className="font-bold">{t.priceVerifiedAt ? `السعر المنشور: ${t.price}` : 'السعر الحالي غير موثق — راجع منصة الحجز الرسمية قبل السفر'}</p>
       </div>)}
-      <p className="text-xs text-slate-500 px-2">المصدر: {TRANSIT_SOURCES.rail.source} · آخر مراجعة: {TRANSIT_SOURCES.rail.verifiedAt}. {TRANSIT_SOURCES.rail.note}</p>
+      <CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/>
+      <p className="text-xs text-slate-500 px-2">المصدر: {TRANSIT_SOURCES.rail.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.rail.verifiedAt}. {TRANSIT_SOURCES.rail.note}</p>
     </div>}
 
     {picker&&<div onClick={()=>setPicker(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">

@@ -1,3 +1,4 @@
+import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useEffect, useMemo, useState } from 'react'
@@ -78,7 +79,7 @@ const SCHOOL_FLOWS = [
   }
 ]
 
-export default function Schools({ onOpenService }) {
+export default function Schools({ onOpenService, lang='ar' }) {
   const [sub, setSub] = useState('wizard')
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
@@ -291,6 +292,7 @@ export default function Schools({ onOpenService }) {
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
               </div>
+              <CatalogEvidence record={s} lang={lang}/>
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات التقديرية: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
               <div className="flex flex-wrap gap-2">
@@ -314,7 +316,7 @@ export default function Schools({ onOpenService }) {
       <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">
         {SCHOOLS_META.note}<br />
         المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
-        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · آخر مراجعة: ${SCHOOLS_META.verifiedAt}`}
+        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · تاريخ مذكور في الدليل: ${SCHOOLS_META.verifiedAt}`}
       </p>
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">

@@ -1,7 +1,8 @@
 import { BUILTIN } from '../data/services'
 import { PLACES_BY_SERVICE } from '../data/places'
 import { SCHOOLS } from '../data/schools'
-import { getPlaceFreshness, normalizePlace, validatePlaceRecord } from './placesSchema'
+import { normalizePlace, validatePlaceRecord } from './placesSchema'
+import { catalogEvidence } from './catalogEvidence'
 
 export const VERIFIED_PORTAL_SOURCES = [
   { domain: 'digital.gov.eg', label: 'بوابة مصر الرقمية', category: 'gov_services', url: 'https://digital.gov.eg' },
@@ -86,11 +87,10 @@ export function runDeterministicWatchdog() {
   for (const [cat, list] of Object.entries(PLACES_BY_SERVICE || {})) {
     for (const raw of list || []) {
       totalPlaces++
-      const norm = normalizePlace(raw, { category: cat, verifiedAt: '2026-11-17' })
+      const norm = normalizePlace(raw, { category: cat })
       const v = validatePlaceRecord(norm)
       if (!v.valid) invalidPlaces++
-      const f = getPlaceFreshness(norm)
-      if (f.status === 'stale' || f.status === 'unverified') stalePlaces++
+      if (catalogEvidence(raw).state !== 'recorded') stalePlaces++
     }
   }
 

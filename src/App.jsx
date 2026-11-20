@@ -1,3 +1,5 @@
+import CatalogEvidence from './components/ui/CatalogEvidence'
+import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
 import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
 import { useRewardGrants } from './utils/rewardGrants'
@@ -56,7 +58,7 @@ import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,getNotifPrefs,get
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
-import { getPlaceFreshness, normalizePlace, haversineKm } from './utils/placesSchema'
+import { normalizePlace, haversineKm } from './utils/placesSchema'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
 const RewardsCenter=lazy(()=>import('./components/RewardsCenter'))
@@ -174,7 +176,7 @@ function Places({id}){
         </div>
         <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد: {sheet.hours}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
-          <span className="font-bold text-brand dark:text-mint">✓ بيانات موثقة المصدر ({getPlaceFreshness({verifiedAt:'2026-11-17'}).label})</span>
+          <CatalogEvidence record={sheet}/>
           <button type="button" onClick={e=>toggleFavPlace(e,sheet.name)} className="font-extrabold text-amber-600 dark:text-brass">{favPlaces.includes(sheet.name)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -361,7 +363,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                   {g.feeType === 'official' ? 'رسوم رسمية' : 'تقدير استرشادي — راجع الجهة'}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">آخر مراجعة: {cur.verifiedAt || g.lastVerified} · المراجعة القادمة: {g.nextReview}</p>
+              <CatalogEvidence record={cur} lang={lang}/>
             </div>
           ) })()}
           <Report s={cur}/>
@@ -433,7 +435,7 @@ function PfSegment({value,onChange,options}){
   return <div className="flex gap-1 rounded-2xl bg-paper p-1 dark:bg-night">{options.map(([k,l,I])=><button key={k} type="button" onClick={()=>{haptic(6);onChange(k)}} aria-pressed={value===k} className={'flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition-colors '+(value===k?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{I&&<I size={14}/>}{l}</button>)}</div>
 }
 
-function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{},rewardGrants=[]}){
+function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{},rewardGrants=[],studioAssets=[]}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
   const [testBusy,setTestBusy]=useState(false)
@@ -450,6 +452,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [cUsername,setCUsername]=useState('')
   const [cColor,setCColor]=useState('')
   const [cFrame,setCFrame]=useState('default')
+  const [backgroundId,setBackgroundId]=useState('')
   const [sheet,setSheet]=useState(null)
   const [testMsg,setTestMsg]=useState('')
   const [previewPlaying,setPreviewPlaying]=useState(false)
@@ -462,7 +465,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     setAu(u)
     if(u?.uid){
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
-        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null,referralCode:d.referralCode||'',referredBy:d.referredBy||'',referralsCount:Number(d.referralsCount||0)})}
+        if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setBackgroundId(d.backgroundId||'');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null,referralCode:d.referralCode||'',referredBy:d.referredBy||'',referralsCount:Number(d.referralsCount||0)})}
         else{setCName(u.displayName||u.email?.split('@')[0]||'');setCUsername(suggestUsername(u.displayName,u.email,u.uid));setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
       }).catch(()=>{})
     }
@@ -472,7 +475,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     setCBusy(true);setCMsg('')
     try{
       const tok=await au.getIdToken()
-      const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,gender:cGen,nameColor:cColor})})
+      const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,backgroundId,gender:cGen,nameColor:cColor})})
       const j=await r.json().catch(()=>({}))
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
@@ -508,6 +511,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const allowedCosmetic=(def, owned)=>!def?.proOnly||owned||profIsPro&&!def.vipOnly
   const shownFrame=allowedCosmetic(AVATAR_FRAMES.find(row=>row.id===cFrame),frameOwned(cFrame))?cFrame:'default'
   const shownAvatar=allowedCosmetic(AVATARS.find(row=>row.id===cAv),avatarOwned(cAv))?cAv:'av_1'
+  const studioAvatar=visibleProfileAsset(studioAssets,cAv,'avatar',profIsPro)
+  const studioFrame=visibleProfileAsset(studioAssets,cFrame,'frame',profIsPro)
+  const studioBackground=visibleProfileAsset(studioAssets,backgroundId,'background',profIsPro)
   const seasonalBadges=SEASONAL_BADGES.filter(badge=>rewardGrants.some(item=>item.kind==='badge'&&item.target===badge.id))
   const profileStickers=cosmeticTargets('emote').filter(sticker=>sticker.icon&&rewardGrants.some(item=>item.kind==='emote'&&item.target===sticker.id))
 
@@ -518,9 +524,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     {showPush&&<section id="pf-account" aria-label="حسابك وبروفايلك" className="mb-5 scroll-mt-20">
       {au?.email?<div className="overflow-hidden rounded-[24px] border border-line bg-white dark:border-night-line dark:bg-night-2">
         <div className="relative bg-nile px-4 pb-4 pt-5 text-white">
+          {studioBackground&&<img src={studioBackground.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"/>}
           <div className="pointer-events-none absolute inset-0 opacity-[0.14]" style={{background:'radial-gradient(circle at 85% 0%,#5fd3b6 0,transparent 55%)'}}/>
           <div className="relative flex items-center gap-3.5">
-            <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} isPro={profIsPro} size="md"/></div>
+            <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
             <div className="min-w-0 flex-1">
               <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:{color:'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" style={{textAlign:'start'}}>@{cUsername}</p>}
@@ -626,7 +633,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </PfSheet>
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
-        <div className="flex justify-center"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} isPro={profIsPro} size="md"/></div>
+        <div className="flex justify-center"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
@@ -634,6 +641,23 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} disabled={lk} onClick={()=>setCFrame(f.id)} className={'rounded-xl px-2.5 py-1.5 text-[11px] font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
+        {studioAssets.length>0&&<div className="space-y-3">
+          {Object.entries({avatar:lang==='en'?'Studio avatars':'صور الاستوديو',frame:lang==='en'?'Studio frames':'إطارات الاستوديو',background:lang==='en'?'Backgrounds':'الخلفيات'}).map(([kind,label])=>{
+            const rows=studioAssets.filter(asset=>asset.kind===kind)
+            if(!rows.length)return null
+            const selected={avatar:cAv,frame:cFrame,background:backgroundId}[kind]
+            const choose={avatar:setCAv,frame:setCFrame,background:setBackgroundId}[kind]
+            return <fieldset key={kind}>
+              <legend className="mb-1 text-xs font-bold">{label}</legend>
+              <div className="flex flex-wrap gap-2">
+                {kind==='background'&&<button type="button" className="rounded-lg border border-line px-2 text-xs" onClick={()=>setBackgroundId('')}>{lang==='en'?'Default':'الافتراضية'}</button>}
+                {rows.map(asset=><button type="button" key={asset.id} aria-pressed={selected===asset.id} disabled={asset.access==='pro'&&!profIsPro} onClick={()=>choose(asset.id)} className="flex max-w-32 flex-col items-center gap-1 rounded-lg border border-line p-1 text-xs disabled:opacity-50">
+                  <img src={asset.image} alt="" className={'h-10 object-cover rounded '+(kind==='background'?'w-24':'w-10')}/><span className="break-words">{asset.name}{asset.access==='pro'?' · Pro':''}</span>
+                </button>)}
+              </div>
+            </fieldset>
+          })}
+        </div>}
         {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">لون الاسم المتوهج (Pro)</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
         {cMsg&&<p className="text-[12px] font-bold text-brand">{cMsg}</p>}
         <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{cBusy?'جاري الحفظ...':'حفظ'}</button>
@@ -972,6 +996,7 @@ export default function SuperApp({theme,setTheme}){
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
   const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
   const rewardGrants=useRewardGrants()
+  const studio=usePublishedConfig('profileAssets',profileAssets)
   const preferredTheme=APP_THEMES.find(theme=>theme.id===appTheme)
   const preferredThemeIsPaid=preferredTheme?.proOnly||remoteCfg.proThemes?.includes?.(appTheme)
   const effectiveTheme=preferredTheme&&(!preferredThemeIsPaid||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
@@ -1426,7 +1451,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='community'&&<Community initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
+      {tab==='community'&&<Community studioAssets={studio?.assets} initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='cards'&&<CardsGallery lang={lang} title={section.title}/>}
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title}/>}
@@ -1438,7 +1463,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
-      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/><Profile rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
+      {tab==='profile'&&<div className="space-y-4"><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/><Profile studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang} setLang={setLang}/></div>}
       </>}
     </Suspense></div></ErrorBoundary>
     </main>

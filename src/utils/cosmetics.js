@@ -1,4 +1,4 @@
-import { APP_THEMES, AVATARS, AVATAR_FRAMES, SPECIAL_EMOTES } from './communityProfile.js'
+import { APP_THEMES, AVATARS, AVATAR_FRAMES, SPECIAL_EMOTES, BADGE_DEFS } from './communityProfile.js'
 
 export const SEASONAL_BADGES = [
   { id:'nile_season', label:'موسم النيل', symbol:'✦' },
@@ -20,4 +20,18 @@ export function rewardInSeason(reward, now=Date.now()) {
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now)
   const date=['year','month','day'].map(key=>parts.find(part=>part.type===key).value).join('-')
   return (!reward.seasonStart||reward.seasonStart<=date)&&(!reward.seasonEnd||reward.seasonEnd>=date)
+}
+
+export function publicAppearance(profile, now=Date.now()) {
+  const isPro=profile.isPro===true&&Date.parse(profile.proAppearanceUntil)>now
+  const avatar=AVATARS.find(row=>row.id===profile.avatarId)
+  const frame=AVATAR_FRAMES.find(row=>row.id===profile.frameId)
+  const visible=(def,expiry)=>!def?.proOnly || Date.parse(expiry)>now || isPro&&!def.vipOnly
+  return {
+    isPro,
+    avatarId:visible(avatar,profile.avatarRewardUntil)?profile.avatarId:'av_1',
+    frameId:visible(frame,profile.frameRewardUntil)?profile.frameId:'default',
+    nameColor:isPro?profile.nameColor:'',
+    badges:(Array.isArray(profile.badges)?profile.badges:[]).filter(id=>isPro||!(id==='pro_supporter'||BADGE_DEFS[id]?.proOnly))
+  }
 }

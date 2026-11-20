@@ -14,7 +14,7 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
   const payment = fromFsDoc(raw)
   const status = { activate: 'activated', send_code: 'code_sent', reject: 'rejected' }[decision]
   if (payment.status === status) return { status: 200, result: { ok: true, status } }
-  if (payment.delivered || !reviewable.has(payment.status || 'pending')) {
+  if (payment.delivered || !(reviewable.has(payment.status || 'pending')||decision==='reject'&&payment.status==='needs_info')) {
     return { status: 409, error: 'تمت مراجعة هذا الطلب بالفعل' }
   }
 
@@ -44,6 +44,7 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
     patch.transferVerifiedAt = nowIso
   }
   let expiresAt
+  let clearedGrace
   if (decision === 'activate') {
     const readSub = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers })
     if (!readSub.ok && readSub.status !== 404) {
@@ -57,13 +58,26 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
       uid, email: payment.email || '', tier: 'pro', status: 'active', packageName: 'رفيق برو',
       startsAt: (active && sub.startsAt) || nowIso, expiresAt, updatedAt: nowIso
     }, rawSub ? { updateTime: rawSub.updateTime } : { exists: false }))
-    writes.push(partialUpdateWrite(path('communityProfiles', uid), { isPro: true, updatedAt: nowIso }))
+    writes.push(partialUpdateWrite(path('communityProfiles', uid), { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }))
     const notice = `تم تأكيد طلب الدفع (${requestId}) وتفعيل رفيق برو لحد ${expiresAt.slice(0, 10)}.`
     writes.push(partialUpdateWrite(path('messages', `payment_${requestId}`), {
       toUids:[uid], title:'تم تفعيل رفيق برو', body:notice, kind:'notification', targetTab:'profile',
       from:'payment', ts:nowIso
     }, { exists:false }))
     patch.subscriptionExpiresAt = expiresAt
+  }
+
+  if(decision==='reject'&&payment.renewalGraceUntil&&isSafeId(uid)){
+    const response=await fetch(`${base}/subscriptions/${uid}`,{headers})
+    if(!response.ok&&response.status!==404)return {status:503,error:'تعذر مراجعة مهلة التجديد.'}
+    const current=response.ok?await response.json():null
+    const sub=fromFsDoc(current||{})
+    if(sub.graceRequestId===requestId&&sub.graceUntil===payment.renewalGraceUntil&&sub.graceForExpiry===sub.expiresAt){
+      const paidActive=sub.tier==='pro'&&sub.status==='active'&&Date.parse(sub.expiresAt)>now
+      writes.push(partialUpdateWrite(current.name,{graceUntil:'',graceRequestId:''},{updateTime:current.updateTime}))
+      writes.push(partialUpdateWrite(path('communityProfiles',uid),{isPro:paidActive,proAppearanceUntil:paidActive?sub.expiresAt:''}))
+      clearedGrace={was:sub.graceUntil,expiresAt:sub.expiresAt}
+    }
   }
 
   if (decision === 'send_code') {
@@ -89,5 +103,5 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
   }, { exists: false }))
   const committed = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes }) })
   if (!committed.ok) return { status: 409, error: 'تعذر اعتماد القرار. حدّث القائمة وحاول مرة أخرى.' }
-  return { status: 200, uid, result: { ok: true, status, expiresAt } }
+  return { status: 200, uid, clearedGrace, result: { ok: true, status, expiresAt } }
 }

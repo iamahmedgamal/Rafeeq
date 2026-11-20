@@ -1,6 +1,7 @@
+import { isStudioAssetId, profileAssets, visibleProfileAsset } from '../src/utils/profileAssets.js'
 import { liveSection } from '../src/utils/liveControl.js'
 import { validAvatarImage } from '../src/utils/cosmetics.js'
-import { handleRewards, qualifiedAwardWrites, qualifiedRules, rewardTargetActive, awardKey, cairoPeriod } from '../server/_rewards.js'
+import { handleRewards, qualifiedAwardWrites, qualifiedRules, rewardTargetExpiry, awardKey, cairoPeriod } from '../server/_rewards.js'
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
@@ -107,16 +108,16 @@ async function isStaffOrOwner(base, fsHeaders, user) {
   return r.ok
 }
 
-async function checkUserIsPro(base, fsHeaders, uid, nowMs = Date.now()) {
+async function readUserSubscription(base, fsHeaders, uid, nowMs = Date.now()) {
   try {
     const r = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
     if (r.ok) {
       const sub = fromFsDoc(await r.json())
-      return computeSubscriptionStatus(sub,nowMs).isPro
+      return computeSubscriptionStatus(sub,nowMs)
     }
-    return false
+    return computeSubscriptionStatus(null,nowMs)
   } catch {
-    return false
+    return computeSubscriptionStatus(null,nowMs)
   }
 }
 
@@ -278,9 +279,11 @@ export default async function handler(req, res) {
         return res.status(403).json({error:'المشاركة في المجتمع متوقفة حاليًا.'})
       }
     }
-    if(typeof action==='string'&&action.startsWith('points_'))return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now})
+    if(typeof action==='string'&&action.startsWith('points_'))return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now,secret:sa.private_key})
     const ptsRules = await loadPointsRules(base, fsHeaders)
-    const isPro = await checkUserIsPro(base, fsHeaders, user.uid, now)
+    const subscription = await readUserSubscription(base, fsHeaders, user.uid, now)
+    const isPro=subscription.isPro
+    const proAppearanceUntil=isPro?(subscription.expiresAt||''):''
 
     const profRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
     const profRaw = profRes.ok ? await profRes.json() : null
@@ -339,17 +342,29 @@ export default async function handler(req, res) {
       if (rawUsername && rawUsername.length < 3) return res.status(400).json({ error: 'اليوزرنيم يجب أن يكون 3 أحرف إنجليزية/أرقام على الأقل بدون مسافات' })
       const requestedAvatar=AVATARS.find(item=>item.id===avatarId)
       const requestedFrame=AVATAR_FRAMES.find(item=>item.id===frameId)
-      if(avatarId!==curProf.avatarId){
+      const backgroundId=typeof req.body?.backgroundId==='string'?req.body.backgroundId:(curProf.backgroundId||'')
+      const selections=[['avatar',avatarId,curProf.avatarId],['frame',frameId,curProf.frameId],['background',backgroundId,curProf.backgroundId||'']]
+      const studioChanges=selections.filter(([,id,previous])=>isStudioAssetId(id)&&id!==previous)
+      if(backgroundId&&!isStudioAssetId(backgroundId))return res.status(400).json({error:'الخلفية غير صالحة.'})
+      if(studioChanges.length){
+        const response=await fetch(`${base}/settings/profileAssets`,{headers:fsHeaders})
+        const assets=response.ok?profileAssets(fromFsDoc(await response.json()))?.assets:[]
+        if(studioChanges.some(([kind,id])=>!visibleProfileAsset(assets,id,kind,isPro))){
+          return res.status(403).json({error:'الأصل مش منشور أو محتاج اشتراك ساري.'})
+        }
+      }
+      const avatarRewardUntil=requestedAvatar?.proOnly?await rewardTargetExpiry(base,fsHeaders,user.uid,'avatar',avatarId,now):''
+      const frameRewardUntil=requestedFrame?.proOnly?await rewardTargetExpiry(base,fsHeaders,user.uid,'frame',frameId,now):''
+      if(avatarId!==curProf.avatarId&&!isStudioAssetId(avatarId)){
         if(!requestedAvatar){
           const config=validAvatarImage(avatarId)?await fetch(`${base}/settings/app`,{headers:fsHeaders}):null
           const approved=config?.ok&&fromFsDoc(await config.json()).customAvatars?.some?.(item=>item.public===true&&item.url===avatarId)
           if(!approved)return res.status(400).json({error:'الصورة الرمزية مش منشورة.'})
-        }else if((requestedAvatar.vipOnly||requestedAvatar.proOnly&&!isPro)&&!await rewardTargetActive(base,fsHeaders,user.uid,'avatar',avatarId,now)){
+        }else if((requestedAvatar.vipOnly||requestedAvatar.proOnly&&!isPro)&&!avatarRewardUntil){
           return res.status(403).json({error:'الصورة الرمزية محتاجة صلاحية أو مكافأة سارية.'})
         }
       }
-      if(frameId!==curProf.frameId&&(!requestedFrame||((requestedFrame.vipOnly||requestedFrame.proOnly&&!isPro)
-        &&!await rewardTargetActive(base,fsHeaders,user.uid,'frame',frameId,now)))){
+      if(frameId!==curProf.frameId&&!isStudioAssetId(frameId)&&(!requestedFrame||((requestedFrame.vipOnly||requestedFrame.proOnly&&!isPro)&&!frameRewardUntil))){
         return res.status(403).json({error:'الإطار محتاج صلاحية أو مكافأة سارية.'})
       }
 
@@ -386,7 +401,7 @@ export default async function handler(req, res) {
       const safeFrame = frameId
       const safeEmote = (emoteId.startsWith('vip_') && curProf.emoteId !== emoteId) ? (curProf.emoteId || 'none') : (!isPro && (emoteId === 'crown' || emoteId === 'flame') ? 'none' : emoteId)
       const myRefCode = curProf.referralCode || referralCodeForUid(user.uid)
-          const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
+          const changes = { uid: user.uid, displayName, username: rawUsername, avatarId, frameId: safeFrame, backgroundId, avatarRewardUntil, frameRewardUntil, proAppearanceUntil, emoteId: safeEmote, gender, nameColor, referralCode: myRefCode, isPro, badges, updatedAt: nowIso }
       const updated = { ...curProf, ...changes }
       const profName = `projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`
       const profWrite = profRaw ? partialUpdateWrite(profName, changes) : { currentDocument: { exists: false }, update: { name: profName, fields: toFsDoc({ ...curProf, ...changes }) } }
@@ -556,7 +571,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         updatedAt: nowIso
       }
 
-      const profFields = { isPro, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -680,7 +695,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         createdAt: nowIso
       }
 
-      const profFields = { isPro, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
+      const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -1048,7 +1063,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
               updatedAt: nowIso
             }),
             // Only touch isPro on the profile (other profile fields are preserved).
-            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, updatedAt: nowIso })
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, proAppearanceUntil:expIso, updatedAt: nowIso })
           ]
         })
       })

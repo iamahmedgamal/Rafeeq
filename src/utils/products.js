@@ -54,3 +54,55 @@ export function normalizeProduct(raw, now = Date.now()) {
     alternatives
   }
 }
+
+export const PRODUCT_SEARCH_MAX = 80
+
+export function productSearchText(value) {
+  return String(value || '').normalize('NFKD').replace(/\p{M}/gu, '').replace(/ـ/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim().replace(/\s+/g, ' ').replace(/(^| )ال(?=[\p{Script=Arabic}]{3})/gu,'$1')
+}
+
+export function productSearchKeys(product) {
+  const keys = new Set()
+  for (const value of [product.name, product.nameEn, product.brand, product.parent]) {
+    const words = productSearchText(value).slice(0,100).split(' ')
+    for (let start = 0; start < words.length; start++) {
+      const phrase = words.slice(start).join(' ').slice(0, PRODUCT_SEARCH_MAX)
+      for (let size = 2; size <= phrase.length; size++) {
+        if (phrase[size - 1] !== ' ') keys.add(phrase.slice(0, size))
+      }
+    }
+  }
+  return [...keys]
+}
+
+export const PRODUCT_REVIEW_DIMENSIONS = {
+  origin:'بلد المنشأ', nationality:'جنسية الشركة', ownership:'الملكية',
+  campaign:'الحملات المعلنة', relationships:'العلاقات الموثقة'
+}
+
+export function productCriteria(value) {
+  const required=value?.required
+  if (!Array.isArray(required) || !required.includes('campaign') ||
+      required.some(key=>!Object.hasOwn(PRODUCT_REVIEW_DIMENSIONS,key))) return null
+  return {required:[...new Set(required)],version:typeof value.version==='string'?value.version:''}
+}
+
+export function productEvidence(raw, required, now=Date.now()) {
+  const evidence={}
+  for(const key of required){
+    const input=raw?.[key]
+    const reason=field(input?.reason,360)
+    const source=field(input?.source,500)
+    const date=reviewedDate(input?.date,now)
+    if(!reason||!date||!isValidHttpsUrl(source))return null
+    evidence[key]={reason,source,date}
+  }
+  return evidence
+}
+
+export function currentProductClassification(row, criteria) {
+  return (criteria?.version||'')===(row.criteriaVersion||'') ?
+    (PRODUCT_CLASSIFICATIONS.includes(row.classification)?row.classification:'unknown') : 'unknown'
+}

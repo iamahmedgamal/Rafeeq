@@ -1,3 +1,4 @@
+import assert from "node:assert/strict"
 // Firestore security-rules regression tests — run on the emulator:
 //   npm run test:rules
 import test from 'node:test'
@@ -5,7 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing'
-import { doc, setDoc, getDoc, addDoc, collection, deleteDoc, getDocs, query, updateDoc, where } from 'firebase/firestore'
+import { doc, setDoc, getDoc, addDoc, collection, deleteDoc, documentId, getDocs, limit, orderBy, query, startAfter, updateDoc, where } from 'firebase/firestore'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
@@ -200,6 +201,36 @@ test('product listing, pause, history and Radar are enforced by deployed-rule eq
   await assertFails(getDocs(listing))
   await assertFails(getDoc(doc(unauth, 'products/published/history', 'public')))
   await assertSucceeds(getDoc(doc(reviewer, 'products', 'draft')))
+})
+
+test('published products support prefix queries and continue past the previous page',async()=>{
+  await env.withSecurityRulesDisabled(async context=>{
+    const db=context.firestore()
+    await setDoc(doc(db,'settings','liveControl'),{states:{products:'active'}})
+    for(const id of ['index_a','index_b','index_draft']){
+      await setDoc(doc(db,'products',id),{listed:id!=='index_draft',searchKeys:['fixture','fixture product']})
+    }
+  })
+  const products=collection(unauth,'products')
+  const filters=[where('listed','==',true),where('searchKeys','array-contains','fixture product'),orderBy(documentId()),limit(1)]
+  const first=await assertSucceeds(getDocs(query(products,...filters)))
+  assert.equal(first.docs[0].id,'index_a')
+  const second=await assertSucceeds(getDocs(query(products,...filters,startAfter(first.docs[0]))))
+  assert.equal(second.docs[0].id,'index_b')
+  assert.equal((await assertSucceeds(getDocs(query(products,...filters,startAfter(second.docs[0]))))).size,0)
+})
+
+test('family access follows the scoped renewal grace and closes after it ends',async()=>{
+  const ref='families/f1/medLogs'
+  const m2=googleCtx('m2')
+  const dose={childId:'c',childName:'Fixture',medId:'m',medName:'Fixture',prescribedDose:'5',actualDose:'5',administeredAt:'now',administeredByUid:'m2',administeredByRole:'parent',notes:''}
+  const base=new Date(Date.now()-3600000).toISOString()
+  const replace=graceUntil=>env.withSecurityRulesDisabled(ctx=>setDoc(doc(ctx.firestore(),'subscriptions','owner1'),{tier:'pro',status:'active',expiresAt:base,graceForExpiry:base,graceUntil}))
+  await replace(new Date(Date.now()+86400000).toISOString())
+  const row=await assertSucceeds(addDoc(collection(m2,ref),dose))
+  await replace(new Date(Date.now()-1000).toISOString())
+  await assertFails(addDoc(collection(m2,ref),dose))
+  await assertSucceeds(getDoc(doc(m2,ref,row.id)))
 })
 
 test.after(async () => { await env.cleanup() })

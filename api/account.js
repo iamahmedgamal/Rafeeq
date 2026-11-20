@@ -112,8 +112,11 @@ export default async function handler(req, res) {
     for (const d of await runQuery(base, headers, 'paymentRequests', 'uid', 'EQUAL', uid)) {
       const paymentId=d.name.split('/').at(-1)
       del(`${root}/paymentReceipts/${paymentId}`)
+      for(const reply of fromFsDoc(d).replies||[]){
+        if(isSafeId(reply.attachmentId))del(`${root}/paymentReceipts/${reply.attachmentId}`)
+      }
       del(`${root}/messages/payment_${paymentId}`)
-      writes.push(partialUpdateWrite(d.name, { uid: '', email: '', displayName: '', username: '', device: '', receiptData: '', payerAccount: '', txRef: '', hasReceipt: false, accountDeletedAt: nowIso }))
+      writes.push(partialUpdateWrite(d.name, { uid: '', email: '', displayName: '', username: '', device: '', receiptData: '', payerAccount: '', txRef: '', replies: [], hasReceipt: false, accountDeletedAt: nowIso }))
     }
     // Shared families: leave, hand over ownership, or delete an empty family with its logs
     for (const f of await runQuery(base, headers, 'families', 'memberUids', 'ARRAY_CONTAINS', uid)) {

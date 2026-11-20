@@ -8,7 +8,7 @@ import { Button, Card, PageHeader, inputCls } from './ui'
 
 const labels={services:'الخدمات',transit:'المواصلات',family:'الأسرة',worship:'العبادات',community:'المجتمع',vault:'الخزنة',schools:'المدارس',bills:'الفواتير',abroad:'السفر',emergency:'الطوارئ',goals:'الأهداف',products:'دليل المنتجات والبدائل',cards:'بطاقات رفيق',inbox:'الإشعارات',profile:'الحساب',suggest:'الدعم الفني',ask:'اسأل رفيق'}
 const stateLabels={active:'نشط',maintenance:'صيانة',hidden:'مخفي من الأقسام'}
-const fields={freeChildren:'الأطفال في Free',proMembers:'أفراد الأسرة في Pro',freeDocuments:'مستندات Free',proDocuments:'مستندات Pro',documentMiB:'حجم المستند بالميجابايت',vaultMiB:'إجمالي مساحة الخزنة بالميجابايت',freeMedication:'الأدوية النشطة في Free',proMedication:'الأدوية النشطة في Pro',medicationGraceDays:'الفترة الانتقالية للأدوية بالأيام'}
+const fields={freeChildren:'الأطفال في Free',proMembers:'أفراد الأسرة في Pro',freeDocuments:'مستندات Free',proDocuments:'مستندات Pro',documentMiB:'حجم المستند بالميجابايت',vaultMiB:'إجمالي مساحة الخزنة بالميجابايت',freeMedication:'الأدوية النشطة في Free',proMedication:'الأدوية النشطة في Pro',medicationGraceDays:'الفترة الانتقالية للأدوية بالأيام',renewalGraceHours:'مهلة التجديد الموثق بالساعات (٠ لإيقافها)',proNoticeLeadDays:'التنبيه الأول قبل الانتهاء بالأيام (٠ لإيقافه)',proNoticeFinalDays:'التنبيه الأخير قبل الانتهاء بالأيام (٠ لإيقافه)',proNoticeAtExpiry:'تنبيه لحظة الانتهاء (١ تشغيل أو ٠ إيقاف)',proNoticeFollowUpDays:'التنبيه بعد الانتهاء بالأيام (٠ لإيقافه)'}
 const draftOf=(kind,raw)=>{
   if(kind==='entitlements')return entitlementPolicy(raw)
   const value=liveConfiguration(raw)||{schemaVersion:1,cards:[],banner:{}}

@@ -1,11 +1,13 @@
 export const ENTITLEMENT_DEFAULTS = Object.freeze({
   schemaVersion: 1, freeChildren: 1, proMembers: 12, freeDocuments: 1, proDocuments: 25,
-  documentMiB: 6, vaultMiB: 80, freeMedication: 2, proMedication: 30, medicationGraceDays: 7
+  documentMiB: 6, vaultMiB: 80, freeMedication: 2, proMedication: 30, medicationGraceDays: 7,
+  renewalGraceHours: 48, proNoticeLeadDays: 7, proNoticeFinalDays: 1, proNoticeAtExpiry:1, proNoticeFollowUpDays: 7
 })
 
 export const ENTITLEMENT_BOUNDS = Object.freeze({
   freeChildren: [1, 3], proMembers: [4, 20], freeDocuments: [1, 3], proDocuments: [5, 50],
-  documentMiB: [1, 10], vaultMiB: [10, 200], freeMedication: [2, 5], proMedication: [6, 100], medicationGraceDays: [1, 30]
+  documentMiB: [1, 10], vaultMiB: [10, 200], freeMedication: [2, 5], proMedication: [6, 100], medicationGraceDays: [1, 30], renewalGraceHours:[0,72],
+  proNoticeLeadDays:[0,30], proNoticeFinalDays:[0,14], proNoticeAtExpiry:[0,1], proNoticeFollowUpDays:[0,30]
 })
 
 export function entitlementPolicy(value) {

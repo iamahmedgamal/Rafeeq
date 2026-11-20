@@ -22,12 +22,24 @@ export default function RewardsCenter({ lang='ar' }) {
   useEffect(()=>{
     if(!opened||!authorized)return
     let active=true
-    adminApi('/api/community',view==='store'?{action:'points_store'}:{action:'points_board',period}).then(result=>{
-      if(!active)return
-      if(!result.ok)setMessage(result.error)
-      else if(view==='store')setData(result)
-      else setBoard(result)
-    })
+    const load=async()=>{
+      if(view==='store'){
+        const result=await adminApi('/api/community',{action:'points_store'})
+        if(active){if(result.ok)setData(result);else setMessage(result.error)}
+        return
+      }
+      let cursor=null
+      const rows=[]
+      do{
+        const page=await adminApi('/api/community',{action:'points_board',period,cursor})
+        if(!active)return
+        if(!page.ok){setMessage(page.error);return}
+        rows.push(...page.rows)
+        cursor=page.next
+      }while(cursor)
+      setBoard({rows})
+    }
+    load()
     return()=>{active=false}
   },[opened,authorized,view,period])
   const submit=async(body,refresh=true)=>{
@@ -66,7 +78,6 @@ export default function RewardsCenter({ lang='ar' }) {
       {view==='board'&&<div className="space-y-2 text-sm">
         <div className="flex gap-2">{[['month',t('الشهر الحالي','This month')],['all',t('من البداية','All time')]].map(([key,label])=><button type="button" key={key} aria-pressed={period===key} onClick={()=>{if(period!==key){setBoard(null);setMessage('');setPeriod(key)}}} className="rounded-lg border border-line px-3 py-2">{label}</button>)}</div>
         {board?(board.rows.length?<ol className="list-inside list-decimal space-y-1">{board.rows.map(row=><li key={row.name} className="rounded-lg bg-paper p-2 dark:bg-night"><bdi>@{row.name}</bdi> · {row.xp} XP</li>)}</ol>:<p>{t('مفيش مساهمين ظاهرين في الفترة دي.','No visible contributors in this period.')}</p>):!message&&<p role="status">{t('جاري تحميل الترتيب…','Loading leaderboard…')}</p>}
-        {board?.partial&&<p>{t('النتائج المتاحة من أعلى 100 سجل.','Available results from the top 100 records.')}</p>}
       </div>}
     </>)}
     {message&&<p role="status" className="text-sm">{message}</p>}

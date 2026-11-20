@@ -1,3 +1,5 @@
+import { visibleProfileAsset } from '../utils/profileAssets'
+import { publicAppearance } from '../utils/cosmetics'
 import RewardsCenter from './RewardsCenter'
 import { normalizeCommunityTags } from '../utils/communityTags'
 import { useModal } from '../utils/useModal'
@@ -31,7 +33,7 @@ function renderMentionText(text = '', onMentionClick = null) {
   )
 }
 
-export default function Community({ initialRoom = 'services', remoteCfg = {}, lang = 'ar' }) {
+export default function Community({ initialRoom = 'services', remoteCfg = {}, lang = 'ar', studioAssets=[] }) {
   const en = lang === 'en'
   const { isPro } = useSubscription()
   const [user, setUser] = useState(auth.currentUser)
@@ -83,6 +85,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [myVotes, setMyVotes] = useState({})
   const [reportTarget, setReportTarget] = useState(null)
   const [reportReason, setReportReason] = useState('spam')
+  const [appearanceClock,setAppearanceClock]=useState(Date.now)
+  useEffect(()=>{
+    const update=()=>setAppearanceClock(Date.now())
+    const timer=setInterval(update,60_000)
+    window.addEventListener('focus',update)
+    return()=>{clearInterval(timer);window.removeEventListener('focus',update)}
+  },[])
   const [profileModal, setProfileModal] = useState(null)
   const [sortBy, setSortBy] = useState('latest')
   const profilePanelRef = useModal(!!profileModal, () => setProfileModal(null))
@@ -240,7 +249,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       })
       return
     }
-    setProfileModal({ loading: true, uid, displayName: fallbackName, avatarId: fallbackAvatar, isPro: fallbackIsPro, posts: [] })
+    setProfileModal({ loading: true, uid, displayName: fallbackName, avatarId: fallbackAvatar, isPro: false, posts: [] })
     try {
       const [pSnap, uPostsSnap] = await Promise.all([
         getDoc(doc(db, 'communityProfiles', uid)),
@@ -334,18 +343,19 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     if (valid.length) setLiveProfiles(prev => ({ ...prev, ...Object.fromEntries(valid) }))
   }
 
+  const shownModal=profileModal&&(profileModal.isOfficial?profileModal:{...profileModal,...publicAppearance(profileModal,appearanceClock)})
   const resolveAuthor = item => {
     if (!item || item.isOfficialRafeeq) return item
-    const lp = liveProfiles[item.uid]
-    if (!lp) return item
+    const lp = liveProfiles[item.uid]||{}
+    const appearance=publicAppearance({...lp,avatarId:lp.avatarId||item.authorAvatar,frameId:lp.frameId||item.authorFrame},appearanceClock)
     return {
       ...item,
       authorName: lp.displayName || item.authorName,
       authorUsername: lp.username || item.authorUsername,
-      authorAvatar: lp.avatarId || item.authorAvatar,
-      authorFrame: lp.frameId || item.authorFrame,
-      authorNameColor: lp.nameColor ?? item.authorNameColor,
-      authorIsPro: lp.isPro ?? item.authorIsPro,
+      authorAvatar: appearance.avatarId,
+      authorFrame: appearance.frameId,
+      authorNameColor: appearance.nameColor,
+      authorIsPro: appearance.isPro,
       authorVerified: lp.isVerified ?? item.authorVerified,
       authorCustomTag: lp.customTag ?? item.authorCustomTag,
       authorPoints: lp.points ?? item.authorPoints
@@ -631,7 +641,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
                     <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-center gap-2.5 text-right">
-                      <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
+                      <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,p.authorAvatar,'avatar',p.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,p.authorFrame,'frame',p.authorIsPro)} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 overflow-hidden">
                           <span className={'truncate text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
@@ -715,7 +725,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-[11px] space-y-1 ' + (isBest ? 'border-brand bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
                             <div className="flex items-center justify-between gap-2">
                               <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
-                                <AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
+                                <AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,c.authorAvatar,'avatar',c.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,c.authorFrame,'frame',c.authorIsPro)} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {(c.isOfficialRafeeq || c.authorVerified) && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                                 {c.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{c.authorUsername}</span>}
@@ -765,7 +775,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                               <div id={'rfq-cmt-' + rc.id} key={rc.id} className="mr-7 rounded-2xl border-r-2 transition-all border-amber-400/60 bg-white/80 p-2 text-[10px] shadow-sm dark:bg-[#0D2A2F] space-y-1">
                                 <div className="flex items-center justify-between gap-2">
                                   <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro, rc.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
-                                    <AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
+                                    <AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,rc.authorAvatar,'avatar',rc.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,rc.authorFrame,'frame',rc.authorIsPro)} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
                                     <span className={'font-bold hover:underline ' + (rc.authorIsPro && rc.authorNameColor ? 'rf-glow-name' : '')} style={rc.authorIsPro && rc.authorNameColor ? { color: rc.authorNameColor } : undefined}>{rc.authorName}</span>
                                     {(rc.isOfficialRafeeq || rc.authorVerified) && <BadgeCheck size={12} className="fill-sky-500 text-white" />}
                                     {rc.authorUsername && <span className="text-[9px] text-slate-400" dir="ltr">@{rc.authorUsername}</span>}
@@ -848,37 +858,37 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         </div>
       )}
 
-      {profileModal && (
+      {shownModal && (
         <div ref={profilePanelRef} role="dialog" aria-modal="true" aria-label="الملف الشخصي" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4" onClick={() => setProfileModal(null)}>
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-3">
-                <AvatarSvg avatarId={profileModal.avatarId} frameId={profileModal.frameId} isOfficial={profileModal.isOfficial} isPro={profileModal.isPro} size="lg" />
+                <AvatarSvg avatarId={shownModal.avatarId} frameId={shownModal.frameId} studioAvatar={visibleProfileAsset(studioAssets,shownModal.avatarId,'avatar',shownModal.isPro)} studioFrame={visibleProfileAsset(studioAssets,shownModal.frameId,'frame',shownModal.isPro)} isOfficial={shownModal.isOfficial} isPro={shownModal.isPro} size="lg" />
                 <div>
                   <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
-                    <span className={profileModal.isPro && profileModal.nameColor ? 'rf-glow-name' : ''} style={profileModal.isPro && profileModal.nameColor ? { color: profileModal.nameColor } : undefined}>{profileModal.displayName || 'مستخدم رفيق'}</span>
-                    {profileModal.isPro && <span className={`rounded bg-nile text-brass ${badgeCls}`}>PRO</span>}
+                    <span className={shownModal.isPro && shownModal.nameColor ? 'rf-glow-name' : ''} style={shownModal.isPro && shownModal.nameColor ? { color: shownModal.nameColor } : undefined}>{shownModal.displayName || 'مستخدم رفيق'}</span>
+                    {shownModal.isPro && <span className={`rounded bg-nile text-brass ${badgeCls}`}>PRO</span>}
                   </h3>
-                  {profileModal.username && <p className="text-[11px] text-slate-400" dir="ltr">@{profileModal.username}</p>}
-                  {(() => { const tr = getTierForPoints(profileModal.points || 0); return <span className={`mt-1 inline-block rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label} · {formatPoints(profileModal.points || 0)}</span> })()}
+                  {shownModal.username && <p className="text-[11px] text-slate-400" dir="ltr">@{shownModal.username}</p>}
+                  {(() => { const tr = getTierForPoints(shownModal.points || 0); return <span className={`mt-1 inline-block rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}>{tr.label} · {formatPoints(shownModal.points || 0)}</span> })()}
                 </div>
               </div>
               <button onClick={() => setProfileModal(null)} aria-label="إغلاق"><X size={17} /></button>
             </div>
             <div className="grid grid-cols-3 gap-2 rounded-2xl bg-paper p-3 text-center text-xs dark:bg-night">
-              <div><div className="font-extrabold text-brand">{profileModal.postsCount || 0}</div><div className="text-[10px] text-slate-500">مشاركات</div></div>
-              <div><div className="font-extrabold text-brand">{profileModal.commentsCount || 0}</div><div className="text-[10px] text-slate-500">تعليقات</div></div>
-              <div><div className="font-extrabold text-brass">{profileModal.bestAnswersCount || 0}</div><div className="text-[10px] text-slate-500">أفضل إجابة</div></div>
+              <div><div className="font-extrabold text-brand">{shownModal.postsCount || 0}</div><div className="text-[10px] text-slate-500">مشاركات</div></div>
+              <div><div className="font-extrabold text-brand">{shownModal.commentsCount || 0}</div><div className="text-[10px] text-slate-500">تعليقات</div></div>
+              <div><div className="font-extrabold text-brass">{shownModal.bestAnswersCount || 0}</div><div className="text-[10px] text-slate-500">أفضل إجابة</div></div>
             </div>
-            {!!(profileModal.badges || []).length && (
+            {!!(shownModal.badges || []).length && (
               <div className="flex flex-wrap gap-1.5">
-                {profileModal.badges.map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
+                {shownModal.badges.map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
               </div>
             )}
-            {!!profileModal.posts?.length && (
+            {!!shownModal.posts?.length && (
               <div className="space-y-1.5 pt-1">
                 <p className="text-xs font-bold">آخر المشاركات:</p>
-                {profileModal.posts.map(up => (
+                {shownModal.posts.map(up => (
                   <div key={up.id} className="rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
                     <p className="font-bold truncate">{up.title}</p>
                     <p className="text-slate-500">{up.likesCount || 0} إعجاب · {up.commentsCount || 0} تعليق</p>

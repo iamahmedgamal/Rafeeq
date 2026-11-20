@@ -69,10 +69,28 @@
           "order": "DESCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "products",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "listed",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "searchKeys",
+          "arrayConfig": "CONTAINS"
+        }
+      ]
     }
   ],
   "fieldOverrides": [
-    { "collectionGroup": "paymentReceipts", "fieldPath": "data", "indexes": [] },
+    {
+      "collectionGroup": "paymentReceipts",
+      "fieldPath": "data",
+      "indexes": []
+    },
     {
       "collectionGroup": "comments",
       "fieldPath": "uid",

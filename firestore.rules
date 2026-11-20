@@ -14,12 +14,18 @@ service cloud.firestore {
     function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
     function isStaff() { return isOwner() || hasStaff(); }
     function can(p) { return isOwner() || isSuper() || (hasStaff() && staffDoc().perms[p] == true); }
-    // Pro = tier pro + active + NOT expired (expiresAt is an ISO string written by /api/promo)
+    function proTime(value) { return value is timestamp ? value : timestamp.value(value); }
+    function hasRenewalGrace(sub) {
+      return sub.get('graceUntil', '') is string && sub.get('graceUntil', '') != ''
+        && proTime(sub.graceForExpiry) == proTime(sub.expiresAt)
+        && proTime(sub.graceUntil) > request.time
+        && proTime(sub.graceUntil) <= proTime(sub.expiresAt) + duration.value(72, 'h');
+    }
     function subIsLive(sub) {
       return sub.tier == 'pro'
         && sub.status == 'active'
         && ((sub.expiresAt is timestamp && sub.expiresAt > request.time)
-          || (sub.expiresAt is string && timestamp.value(sub.expiresAt) > request.time));
+          || (sub.expiresAt is string && timestamp.value(sub.expiresAt) > request.time) || hasRenewalGrace(sub));
     }
     function hasPro(uid) {
       return exists(/databases/$(database)/documents/subscriptions/$(uid))
@@ -87,10 +93,10 @@ service cloud.firestore {
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} {
       allow read: if id != 'cardTemplates' || sectionActive('cards') || can('settings');
-      allow write: if !(id in ['entitlements','liveControl','cardTemplates']) && can('settings');
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets']) && can('settings');
     }
 
-    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates'] && can('settings'); allow write: if false; }
+    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'] && can('settings'); allow write: if false; }
 
     match /tickets/{id} {
       allow create: if authed() && request.resource.data.uid == request.auth.uid

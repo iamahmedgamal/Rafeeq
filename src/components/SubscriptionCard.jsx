@@ -45,8 +45,56 @@ function compressReceiptImage(file) {
   })
 }
 
+async function readReceipt(file) {
+  let data
+  if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+    if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error('حجم ملف PDF أكبر من ٤٨٠ كيلوبايت.')
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    let binary = ''
+    for (const chunk of bytes) binary += String.fromCharCode(chunk)
+    data = 'data:application/pdf;base64,'+btoa(binary)
+  } else {
+    if (file.size > 10000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error('اختار صورة إيصال صالحة أقل من ١٠ ميجابايت.')
+    data = await compressReceiptImage(file)
+  }
+  if (!isReceiptImage(data) && !isReceiptPdf(data)) throw new Error('الإيصال ما اتقراش أو حجمه أكبر من الحد.')
+  return data
+}
+
+function PaymentReply({ payment, lang }) {
+  const en=lang==='en'
+  const [text,setText]=useState('')
+  const [file,setFile]=useState(null)
+  const [status,setStatus]=useState('')
+  const [busy,setBusy]=useState(false)
+  const lock=useRef(false)
+  const submit=async event=>{
+    event.preventDefault()
+    if(lock.current)return
+    lock.current=true;setBusy(true);setStatus('')
+    try{
+      const user=auth.currentUser
+      if(!user?.emailVerified)throw new Error(en?'Sign in with a verified email.':'سجّل الدخول ببريد مؤكد.')
+      const attachment=file?await readReceipt(file):''
+      const response=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{
+        'Content-Type':'application/json',Authorization:'Bearer '+await user.getIdToken()
+      },body:JSON.stringify({action:'reply_payment_request',requestId:payment.id,round:payment.infoRequestId||'legacy',text,attachment})})
+      const result=await response.json()
+      if(!response.ok)throw new Error(result.error)
+      setStatus(en?'Reply sent.':'تم إرسال الاستكمال.')
+    }catch(error){setStatus(error.message)}
+    finally{lock.current=false;setBusy(false)}
+  }
+  return <form onSubmit={submit} className="mt-2 space-y-2">
+    <label className="block">{en?'Reply to the review':'رد على طلب الاستكمال'}<textarea className="w-full rounded-lg border border-line bg-white p-2 dark:bg-night-2" rows={2} maxLength={600} value={text} onChange={event=>setText(event.target.value)}/></label>
+    <label className="block">{en?'Additional receipt (optional)':'إثبات إضافي (اختياري)'}<input type="file" className="block w-full min-w-0" accept="image/*,application/pdf" onChange={event=>setFile(event.target.files?.[0]||null)}/></label>
+    <button type="submit" disabled={busy||!text.trim()&&!file} className="rounded-lg bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{en?'Send reply':'إرسال الاستكمال'}</button>
+    {status&&<p role="status">{status}</p>}
+  </form>
+}
+
 export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEFAULTS }) {
-  const { isPro, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
+  const { isPro, inRenewalGrace, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
   const [expanded, setExpanded] = useState(false)
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
@@ -160,18 +208,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     if (!f) return
     setReceiptData('')
     try {
-      let data
-      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
-        if (f.size > MAX_RECEIPT_PDF_BYTES) throw new Error('حجم ملف PDF أكبر من ٤٨٠ كيلوبايت.')
-        const bytes = new Uint8Array(await f.arrayBuffer())
-        let binary = ''
-        for (const chunk of bytes) binary += String.fromCharCode(chunk)
-        data = 'data:application/pdf;base64,'+btoa(binary)
-      } else {
-        if (f.size > 10000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(f.type)) throw new Error('اختار صورة إيصال صالحة أقل من ١٠ ميجابايت.')
-        data = await compressReceiptImage(f)
-      }
-      if (!isReceiptImage(data) && !isReceiptPdf(data)) throw new Error('الإيصال ما اتقراش أو حجمه أكبر من الحد.')
+      const data=await readReceipt(f)
       setReceiptData(data);setMsg({type:'',text:''})
     } catch (error) { setMsg({type:'err',text:error.message}) }
   }
@@ -302,6 +339,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 
+          {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{new Date(expiresAt).toLocaleString(lang==='en'?'en-EG':'ar-EG',{timeZone:'Africa/Cairo'})}</bdi></p>}
           {paymentsStatus && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{paymentsStatus}</p>}
           {payments.length > 0 && <section className="space-y-2" aria-label={lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}>
             <h3 className="text-xs font-bold">{lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}</h3>
@@ -312,6 +350,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                   <strong>{(paymentLabels[payment.status] || paymentLabels.pending)[lang === 'en' ? 1 : 0]}</strong>
                 </div>
                 {payment.status==='needs_info'&&payment.lastReason&&<p className="mt-1 break-words">{payment.lastReason}</p>}
+                {(payment.replies||[]).map(reply=><p key={reply.id} className="mt-1 break-words">{reply.text} {reply.attachmentId&&(lang==='en'?'Receipt attached':'إثبات مرفق')}</p>)}
+                {payment.status==='needs_info'&&<PaymentReply key={payment.infoRequestId||'legacy'} payment={payment} lang={lang}/>}
                 {payment.status === 'code_sent' && payment.sentCode && <bdi className="mt-1 block font-mono">{payment.sentCode}</bdi>}
               </li>)}
             </ul>

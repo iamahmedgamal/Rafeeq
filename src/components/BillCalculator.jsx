@@ -1,4 +1,4 @@
-import { isValidHttpsUrl } from '../utils/dataValidation'
+import CatalogEvidence from './ui/CatalogEvidence'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useState} from 'react'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
@@ -82,7 +82,6 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const elecSlabs=Array.isArray(remoteCfg.electricitySlabs)&&remoteCfg.electricitySlabs.length===7?remoteCfg.electricitySlabs:DEFAULT_ELECTRICITY_SLABS
   const waterSlabs=Array.isArray(remoteCfg.waterSlabs)&&remoteCfg.waterSlabs.length===4?remoteCfg.waterSlabs:DEFAULT_WATER_SLABS
   const tariff=remoteCfg.tariffsSources?.[mode]
-  const source=tariff?.verifiedAt&&isValidHttpsUrl(tariff?.url)?tariff:null
 
   const elecRes=calcElectricityBill(kwh,elecSlabs)
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
@@ -94,7 +93,8 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 className="font-bold text-sm text-nile dark:text-white">حاسبة الكهرباء والمياه والغاز</h3>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">{source?<>{en?'Estimated bill. Source reviewed':'تقدير الفاتورة. المصدر اتراجع'} <bdi>{source.verifiedAt}</bdi> · <a className="underline" href={source.url} target="_blank" rel="noreferrer">{en?'Source':'المصدر'}</a></>:en?'Unverified tariff estimate. Check your provider.':'تقدير بتعريفة محتاجة مراجعة. اتأكد من شركة المرافق.'}</p>
+        <p className="text-xs text-slate-500">{en?'Estimated bill. Check the current tariff with your provider.':'الفاتورة تقديرية. راجع التعريفة الحالية عند شركة المرافق.'}</p>
+        <CatalogEvidence record={tariff} lang={lang}/>
       </div>
       <div className="inline-flex rounded-2xl bg-paper p-1 dark:bg-night">
         <button onClick={()=>switchMode('elec')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all '+(mode==='elec'?'bg-brand text-white shadow-sm':'text-slate-600 dark:text-slate-300')}>

@@ -1,3 +1,5 @@
+import { profileAssets } from '../src/utils/profileAssets.js'
+import { productCriteria } from '../src/utils/products.js'
 import { cardsStudio } from '../src/utils/cardsStudio.js'
 import { randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
@@ -6,13 +8,15 @@ import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements
 import { liveConfiguration } from '../src/utils/liveControl.js'
 
 export function validatePublication(kind, input) {
+  if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
+  if (kind==='profileAssets') return profileAssets(input)
   if (kind==='cardTemplates') return cardsStudio(input)
   if (kind==='liveControl') {
     const result = liveConfiguration(input)
     return result && { ...result, states:Object.fromEntries(result.cards.filter(row=>row.state).map(row=>[row.id,row.state])) }
   }
   if (kind!=='entitlements'||input?.schemaVersion!==1) return null
-  if(Object.entries(ENTITLEMENT_BOUNDS).some(([key,[min,max]])=>!Number.isInteger(input[key])||input[key]<min||input[key]>max)) return null
+  if(Object.entries(ENTITLEMENT_BOUNDS).some(([key,[min,max]])=>input[key]!==undefined&&(!Number.isInteger(input[key])||input[key]<min||input[key]>max))) return null
   const result=entitlementPolicy(input)
   return result.vaultMiB>=result.documentMiB ? result : null
 }
@@ -21,7 +25,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!['entitlements','liveControl','cardTemplates'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()
@@ -45,7 +49,7 @@ export async function handlePublishedSettings(req,res) {
     if((document?fromFsDoc(document).version||'':'')!==baseVersion)return res.status(409).json({error:'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل النشر.'})
     const id=randomUUID()
     const publishedAt=new Date().toISOString()
-    const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:normalized
+    const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:kind==='profileAssets'?{...normalized,assets:normalized.assets.filter(row=>row.enabled)}:normalized
     const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
       partialUpdateWrite(`${root}/settings/${kind}`,{...publicValue,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
       partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:normalized,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),

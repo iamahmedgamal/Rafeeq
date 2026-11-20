@@ -1,3 +1,4 @@
+import { leaderboardPage } from './_leaderboard.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
@@ -67,7 +68,7 @@ export function normalizeReward(value) {
   return { seasonStart,seasonEnd,title,titleEn:typeof value.titleEn==='string'?value.titleEn.trim().slice(0,80):'',kind:value.kind,target:value.target,enabled:value.enabled===true,...Object.fromEntries(Object.keys(bounds).map(key=>[key,value[key]])) }
 }
 
-export async function handleRewards({req,res,action,user,base,root,headers,now}) {
+export async function handleRewards({req,res,action,user,base,root,headers,now,secret}) {
   const error=(code,message)=>res.status(code).json({error:message})
   const read=async path=>{
     const response=await fetch(base+'/'+path,{headers})
@@ -84,20 +85,9 @@ export async function handleRewards({req,res,action,user,base,root,headers,now})
     return (await response.json()).filter(row=>row.document).map(row=>({id:row.document.name.split('/').at(-1),...fromFsDoc(row.document)}))
   }
   if(action==='points_board'){
-    const monthly=req.body?.period!=='all'
-    const month=cairoPeriod(new Date(now)).slice(0,7)
-    const list=await query(monthly?'/pointsMonths/'+month:'',monthly?'members':'pointsBalances','reputationXp',100)
-    const published=[]
-    for(let i=0;i<list.length&&published.length<10;i+=10){
-      const slice=await Promise.all(list.slice(i,i+10).map(async row=>{
-        const prefs=fromFsDoc(await read('leaderboardPreferences/'+row.id)||{})
-        if(!prefs.visible)return null
-        const profile=fromFsDoc(await read('communityProfiles/'+row.id)||{})
-        return !profile.banned&&/^\w{3,20}$/.test(profile.username||'')&&row.reputationXp>0?{name:profile.username,xp:row.reputationXp}:null
-      }))
-      published.push(...slice.filter(Boolean))
-    }
-    return res.status(200).json({ok:true,rows:published.slice(0,10),partial:list.length===100&&published.length<10})
+    const month=req.body?.period==='all'?'':cairoPeriod(new Date(now)).slice(0,7)
+    const result=await leaderboardPage({base,root,headers,uid:user.uid,month,secret,cursor:req.body?.cursor,now})
+    return result.error?error(400,result.error):res.status(200).json({ok:true,...result})
   }
   if(action==='points_visibility'){
     await commit([partialUpdateWrite(`${root}/leaderboardPreferences/${user.uid}`,{visible:req.body?.visible===true})]).then(ok=>{if(!ok)throw new Error('Preference write unavailable')})
@@ -232,11 +222,22 @@ export async function handleRewards({req,res,action,user,base,root,headers,now})
   return (await commit(writes))?res.status(200).json({ok:true}):error(409,'السجل اتراجع قبل كده أو اتغير.')
 }
 
-export async function rewardTargetActive(base,headers,uid,kind,target,now) {
-  const response=await fetch(`${base}/rewardGrants/${uid}/items?pageSize=100`,{headers})
-  if(!response.ok)return false
-  return ((await response.json()).documents||[]).some(row=>{
-    const grant=fromFsDoc(row)
-    return grant.kind===kind&&grant.target===target&&Date.parse(grant.expiresAt)>now
-  })
+export async function rewardTargetExpiry(base,headers,uid,kind,target,now) {
+  let pageToken=''
+  let end=now
+  do{
+    const response=await fetch(`${base}/rewardGrants/${uid}/items?pageSize=100${pageToken?'&pageToken='+encodeURIComponent(pageToken):''}`,{headers})
+    if(!response.ok)return ''
+    const page=await response.json()
+    for(const row of page.documents||[]){
+      const grant=fromFsDoc(row)
+      if(grant.kind===kind&&grant.target===target&&Date.parse(grant.expiresAt)>end)end=Date.parse(grant.expiresAt)
+    }
+    pageToken=page.nextPageToken
+  }while(pageToken)
+  return end>now?new Date(end).toISOString():''
+}
+
+export async function rewardTargetActive(...args) {
+  return Boolean(await rewardTargetExpiry(...args))
 }
