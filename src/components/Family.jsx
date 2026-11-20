@@ -1,3 +1,6 @@
+import { buildFamilyItems } from '../utils/familyReminders'
+import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlements, selectionWithinLimit } from '../utils/entitlements'
+import { SectionSwitch } from './ui/StateViews'
 import { syncAllWidgets } from '../utils/widgets'
 import { trEn } from '../utils/i18nContent'
 import ConfirmModal from './ui/ConfirmModal'
@@ -42,40 +45,11 @@ const nextDoseOf=m=>{
 }
 const hm=d=>d.toLocaleString('ar-EG-u-nu-latn',{weekday:'short',hour:'numeric',minute:'2-digit'})
 
-function buildFamilyItems(members,meds,fevers,showNames){
-  const items=[],now=Date.now()
-  meds.forEach(m=>{
-    if(m.stopped)return
-    const st=medStartOf(m).getTime(),who=members.find(x=>x.id===m.memberId)?.name||''
-    const limit=m.ongoing?Math.min((m.taken||0)+14,365):m.total
-    for(let i=m.taken||0;i<limit;i++){
-      const at=new Date(st+i*m.hrs*3600000);if(at.getTime()<=now)continue
-      items.push({key:`med:${m.id}:${i}`,at,title:showNames&&who?`ميعاد دواء ${who}`:'تذكير دواء',body:showNames?`${who?who+' — ':''}${m.name} (${m.dose})`:'حان موعد جرعة دواء مسجلة في رفيق'})
-    }
-  })
-  ;(fevers||[]).forEach(fv=>{
-    if(!fv.remindAt)return
-    const at=new Date(fv.remindAt)
-    if(isNaN(at.getTime())||at.getTime()<=now)return
-    const who=members.find(x=>x.id===fv.memberId)?.name||''
-    items.push({key:`fev:${fv.id}`,at,title:showNames&&who?`تذكير قياس حرارة ${who}`:'تذكير قياس الحرارة',body:'حان موعد إعادة قياس الحرارة المسجل في سجل الأسرة.'})
-  })
-  members.forEach(mm=>{
-    FAMILY_VACCINES.forEach(st=>{
-      if(!st.months||!st.mandatory.some(v=>!(mm.vaccines||[]).includes(v.id)))return
-      const due=new Date(mm.birthDate);if(isNaN(due.getTime()))return;due.setMonth(due.getMonth()+st.months)
-      const eve=new Date(due);eve.setDate(eve.getDate()-1);eve.setHours(18,0,0,0)
-      const day=new Date(due);day.setHours(9,0,0,0)
-      const body=showNames?`موعد تطعيمات ${mm.name} (${st.label})`:'موعد تطعيمات الأسرة قرّب. افتح رفيق للتفاصيل.'
-      items.push({key:`vac:${mm.id}:${st.stage}:e`,at:eve,title:'تذكير تطعيمات',body},{key:`vac:${mm.id}:${st.stage}:d`,at:day,title:'تذكير تطعيمات',body})
-    })
-  })
-  return items
-}
-
-export default function Family({onOpenCommunity,lang='ar'}){
-  const {isPro,hasFamilyPro}=useSubscription()
-  const famPro=isPro||hasFamilyPro
+export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEFAULTS}){
+  const {isPro,hasFamilyPro,ownExpiresAt:expiresAt,loading}=useSubscription()
+  const famPro=isPro
+  const [freeChildren,setFreeChildren]=useState(()=>ls.get('rfq_free_children',[]))
+  const [legacyGrace,setLegacyGrace]=useState(()=>ls.get('rfq_med_grace_end',0))
   const isAdultMem=m=>['شخصي','الزوجة','الزوج','أم','أب','بالغ'].includes(m?.relation)||m?.role==='adult'
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
@@ -125,11 +99,36 @@ export default function Family({onOpenCommunity,lang='ar'}){
   useEffect(()=>{ls.set('rfq_fam_growth',growth)},[growth])
   useEffect(()=>{ls.set('rfq_fam_labs',labs)},[labs])
   useEffect(()=>{ls.set('rfq_rem_on',remOn);ls.set('rfq_rem_names',showNames)},[remOn,showNames])
-  useEffect(()=>{syncGroup('fam',remOn?buildFamilyItems(members,meds,fevers,showNames):[]).then(n=>{setRemCount(n);setRemMsg(remOn?`تمت جدولة ${n} تذكير على الجهاز.`:'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})},[members,meds,fevers,remOn,showNames])
+  useEffect(()=>{
+    if(loading)return
+    let end=legacyGrace
+    if(!famPro&&!expiresAt&&!end&&meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total)).length>policy.freeMedication){
+      end=Date.now()+policy.medicationGraceDays*86400000
+      ls.set('rfq_med_grace_end',end);setLegacyGrace(end)
+    }
+    const items=reminderEntitlements({items:buildFamilyItems(members,meds,fevers,showNames),members,meds,selected:freeChildren,pro:famPro,expiresAt,graceEndsAt:end,policy})
+    syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?`تمت جدولة ${n} تذكير على الجهاز.`:'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
+  },[members,meds,fevers,remOn,showNames,freeChildren,famPro,expiresAt,loading,policy,legacyGrace])
   useEffect(()=>{const m=takeMissed('fam');if(m.length)setNotice(`فاتك ${m.length} تذكير والتطبيق كان مقفول. راجع الأدوية والتطعيمات.`)},[])
   const toggleRem=async()=>{if(remOn){setRemOn(false);setRemMsg('التذكيرات اتوقفت.');return}const r=await ensurePermission();setRemMsg(r.msg);if(r.ok)setRemOn(true)}
 
   const active=members.find(m=>m.id===selId)||members[0]
+  const children=members.filter(isChildMember)
+  const activeFree=selectionWithinLimit(children,freeChildren,policy.freeChildren)
+  const canEdit=member=>!!member&&(isPersonalMember(member)||(!loading&&(famPro||activeFree.includes(member.id))))
+  const locked=!canEdit(active)
+  const chooseFree=id=>{
+    const next=policy.freeChildren===1?[id]:[...freeChildren.filter(item=>item!==id),id].slice(-policy.freeChildren)
+    ls.set('rfq_free_children',next);setFreeChildren(next)
+  }
+  const paidDeadline=expiresAt?Date.parse(expiresAt)+policy.medicationGraceDays*86400000:legacyGrace
+  const exportHealth=()=>{
+    const data={members,medications:meds,temperature:fevers,growth,labs}
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+    const link=document.createElement('a');link.href=url;link.download='rafeeq-family-health.json';link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
+
   useEffect(()=>{if(isAdultMem(active)&&tab==='vaccines')setTab('meds')},[active?.id,active?.relation])
   const dueVaccines=isAdultMem(active)?0:FAMILY_VACCINES.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
@@ -139,6 +138,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
   const knownLabs=Array.from(new Set(labs.map(l=>l.labCenter).filter(Boolean)))
 
   const toggleVac=(vid)=>{
+    if(locked)return
     setMembers(members.map(m=>{
       if(m.id!==active.id)return m
       const has=(m.vaccines||[]).includes(vid)
@@ -150,6 +150,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
   }
 
   const updateVacMeta=(vid,field,val)=>{
+    if(locked)return
     setMembers(members.map(m=>{
       if(m.id!==active.id)return m
       const prevMeta=m.vacMeta||{}
@@ -158,6 +159,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
   }
 
   const tickPastVaccines=()=>{
+    if(locked)return
     const ids=[]
     FAMILY_VACCINES.forEach(st=>{if(st.months<=age.months)st.mandatory.forEach(v=>ids.push(v.id))})
     setMembers(members.map(m=>m.id===active.id?{...m,vaccines:Array.from(new Set([...(m.vaccines||[]),...ids]))}:m))
@@ -165,22 +167,25 @@ export default function Family({onOpenCommunity,lang='ar'}){
     setTimeout(()=>setNotice(''),3000)
   }
 
-  const startEdit=()=>{if(!active)return;setEditId(active.id);setMName(active.name);setMRel(active.relation);setMBirth(active.birthDate);setShowAddMem(true)}
+  const startEdit=()=>{if(!canEdit(active))return;setEditId(active.id);setMName(active.name);setMRel(active.relation);setMBirth(active.birthDate);setShowAddMem(true)}
   const delMember=()=>{
     if(!active||members.length<2)return
     setDelMemberId(active.id)
   }
   const addMember=(e)=>{
-    e.preventDefault();if(!mName.trim())return
-    if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:(mRel==='شخص بالغ'||mRel==='أخرى')&&mCustomRel.trim()?mCustomRel.trim():mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
+    e.preventDefault();if(!mName.trim()||loading)return
+    const edited=members.find(m=>m.id===editId)
+    if(editId&&(!canEdit(edited)||(!famPro&&!isPersonalMember(edited)&&!isChildMember({relation:mRel}))))return
+    if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:isPersonalMember(m)?m.relation:(mRel==='شخص بالغ'||mRel==='أخرى')&&mCustomRel.trim()?mCustomRel.trim():mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
-    const childCount=members.filter(m=>!isAdultMem(m)).length
-    if(!famPro&&!isAdultMem({relation:mRel})&&childCount>=1){setNotice('الباقة المجانية تدعم ملفك الشخصي + طفل واحد. فعّل باقة Pro لإضافة أكثر من طفل.');return}
+    if(famPro?members.length>=policy.proMembers:!isChildMember(item)||children.length>=policy.freeChildren){setNotice('وصلت لحد ملفات الأسرة في باقتك.');return}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
 
   const addMed=(e)=>{
-    e.preventDefault();if(!medName.trim()||!medDose.trim())return
+    e.preventDefault();if(locked||!medName.trim()||!medDose.trim())return
+    const activeMedication=meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total))
+    if(activeMedication.length>=(famPro?policy.proMedication:policy.freeMedication)){setNotice('وصلت لحد الأدوية النشطة في باقتك. تقدر توقف جدول دواء انتهى أو تصدر الجداول.');return}
     const hrs=Math.max(1,Number(medHrs)||8),days=medOngoing?365:Math.max(1,Number(medDays)||5)
     const total=Math.max(1,Math.round((days*24)/hrs))
     haptic(10)
@@ -203,7 +208,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
   }
 
   const addFever=(e)=>{
-    e.preventDefault();if(!tempVal)return
+    e.preventDefault();if(locked||!tempVal)return
     const remHrs=Number(tempRemHrs)||0
     const remindAt=remHrs>0?new Date(Date.now()+remHrs*3600000).toISOString():''
     haptic(10)
@@ -219,13 +224,13 @@ export default function Family({onOpenCommunity,lang='ar'}){
   }
 
   const addGrowth=(e)=>{
-    e.preventDefault();if(!gW&&!gH)return
+    e.preventDefault();if(locked||(!gW&&!gH))return
     setGrowth([{id:'gr_'+Date.now(),memberId:active.id,date:gDate,w:Number(gW)||0,h:Number(gH)||0,head:Number(gHead)||0},...growth])
     setGW('');setGH('');setGHead('')
   }
 
   const addLab=(e)=>{
-    e.preventDefault();if(!labName.trim()||!labVal.trim())return
+    e.preventDefault();if(locked||!labName.trim()||!labVal.trim())return
     setLabs([{id:'lb_'+Date.now(),memberId:active.id,name:labName.trim(),val:labVal.trim(),min:labMin.trim(),max:labMax.trim(),date:labDate,labCenter:labCenter.trim(),photo:labPhoto,note:labNote.trim()},...labs])
     setLabName('');setLabVal('');setLabMin('');setLabMax('');setLabNote('');setLabPhoto('')
   }
@@ -271,8 +276,14 @@ export default function Family({onOpenCommunity,lang='ar'}){
   const filteredQa=allQa.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
   return <div className="space-y-4"><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
+    {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
+      <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
+      <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
+    </div>}
+    {paidDeadline>0&&<p className="rounded-xl bg-paper p-3 text-xs dark:bg-night">{Date.now()<paidDeadline?`موعد نهاية الفترة الانتقالية للتذكيرات الإضافية: ${new Date(paidDeadline).toLocaleString('ar-EG')}. راجع جدول الجرعات واعمل بديل قبل الموعد.`:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}</p>}
+    <button type="button" onClick={exportHealth} className="rounded-lg border border-line px-3 py-2 text-sm">تصدير بيانات الأسرة وجدول الأدوية</button>
     {notice&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
-    {active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
+    {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex items-start justify-between gap-3">
@@ -295,7 +306,7 @@ export default function Family({onOpenCommunity,lang='ar'}){
 
       {active&&<div className="flex flex-wrap gap-2 text-xs">
         <button type="button" onClick={shareHealthCard} className="whitespace-nowrap rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">📸 بطاقة الصحة والأدوية (صورة)</button>
-        <button onClick={startEdit} className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
+        <button disabled={locked} onClick={startEdit} className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
         {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
       </div>}
 
@@ -312,15 +323,11 @@ export default function Family({onOpenCommunity,lang='ar'}){
       </form>}
     </div>
 
-    {/* Sub-navigation */}
-    <div className="flex gap-2 overflow-x-auto pb-1">
-      {[['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة والأدوية',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([k])=>!(isAdultMem(active)&&k==='vaccines')).map(([k,l,I])=>
-        <button key={k} onClick={()=>setTab(k)} className={'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold '+(tab===k?'bg-brand text-white':'bg-white dark:bg-night-2')}>
-          <I size={15}/>{l}
-        </button>
-      )}
-    </div>
+    <SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab}
+      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } />
 
+    {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
+    <fieldset disabled={locked&&!['qa','firstaid'].includes(tab)} className="min-w-0 space-y-4">
     {/* 1. Vaccines */}
     {tab==='vaccines'&&<div className="space-y-3">
       {(()=>{
@@ -639,8 +646,9 @@ export default function Family({onOpenCommunity,lang='ar'}){
       </div>)}
     </div>}
 
+    </fieldset>
     {/* Reminders and Family Pro sharing come after the family's own data */}
-    <FamilyHousehold activeChild={active} meds={meds} isPro={isPro} onNotice={setNotice}/>
+    <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>
 
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-night-2">
       <div className="flex items-center justify-between gap-3">

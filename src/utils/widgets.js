@@ -1,6 +1,5 @@
-import { localDateKey } from './prayerCalendar.js'
 import { ADHKAR } from '../data/worship'
-import { getNextPrayer } from './worshipHelpers'
+import { getDatedPrayerState } from './worshipHelpers'
 
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
@@ -20,22 +19,20 @@ export function buildWidgetSnapshot() {
     const cached = raw ? JSON.parse(raw) : null
     const days = JSON.parse(localStorage.getItem('rfq_prayer_calendar') || '[]')
     prayerCalendar = JSON.stringify(Array.isArray(days)?days:[])
-    const current = Array.isArray(days)?days.find(day=>day.dateKey===localDateKey()):null
-    const parsed = current?{...cached,...current}:cached?.dateKey===localDateKey()?cached:null
+    const { today: parsed, timezone, next: nxt } = getDatedPrayerState(cached, days)
     prayerDate = parsed?.dateKey || ''
-    prayerTimezone = parsed?.timezone || 'Africa/Cairo'
+    prayerTimezone = timezone
+    prayerGov = cached?.gov || 'القاهرة الكبرى'
     if (parsed?.timings) {
-      prayerGov = parsed.gov || 'القاهرة الكبرى'
       prayerFajr = String(parsed.timings.Fajr || '')
       prayerDhuhr = String(parsed.timings.Dhuhr || '')
       prayerAsr = String(parsed.timings.Asr || '')
       prayerMaghrib = String(parsed.timings.Maghrib || '')
       prayerIsha = String(parsed.timings.Isha || '')
-      const nxt = getNextPrayer(parsed.timings)
-      if (nxt) {
-        prayerMain = `${nxt.label} · ${nxt.time}`
-        prayerSub = prayerGov
-      }
+    }
+    if (nxt) {
+      prayerMain = `${nxt.label} · ${nxt.time}`
+      prayerSub = prayerGov
     }
   } catch {}
 

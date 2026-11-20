@@ -178,7 +178,7 @@ test('V1.1.0 Visual Identity 2.0, ConfirmModal, SWR sw.js, PNG og:image, Family 
 test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab, 27 Govs, Soft Delete, Family Chart, Transit BRT & Structured Radar', () => {
   assert.ok(fs.existsSync('public/instapay-logo.png'))
   const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')
-  assert.ok(w.includes('RECITER_URLS') && w.includes('createPortal') && w.includes('object-contain') && w.includes("['tasbih', 'المسبحة']") && w.includes('South Sinai'))
+  assert.ok(w.includes('RECITER_URLS') && w.includes('createPortal') && w.includes('object-contain') && /\['tasbih',\s*'المسبحة'\]/.test(w) && w.includes('South Sinai'))
   const st = fs.readFileSync('src/components/SectionTutorial.jsx', 'utf8')
   assert.equal(st.includes('بوصلة القبلة'), false)
   const cm = fs.readFileSync('src/components/Community.jsx', 'utf8')

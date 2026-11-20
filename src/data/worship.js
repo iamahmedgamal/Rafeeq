@@ -7,10 +7,8 @@ export const WORSHIP_META = {
   everyAyahMirror: 'https://mirrors.quranicaudio.com/everyayah',
   prayerApi: 'https://api.aladhan.com/v1/timingsByCity',
   radioStream: 'https://stream.radiojar.com/8s5u5tpdtwzuv',
-  // Tried in order if the main stream fails (verified mp3quran & qurango HTTPS streams)
+  // Alternate hosts for the Cairo station stream.
   radioFallbacks: [
-    'https://backup.qurango.net/radio/tarateel',
-    'https://qurango.net/radio/mix',
     'https://n0a.radiojar.com/8s5u5tpdtwzuv',
     'https://n12.radiojar.com/8s5u5tpdtwzuv'
   ],

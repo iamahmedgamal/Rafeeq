@@ -84,9 +84,10 @@ test('widgets select dated tables and medication storage matches the Family page
 
 test('production Android publication never silently substitutes a debug APK', () => {
   const workflow=read('.github/workflows/android-apk.yml')
-  const publish=workflow.slice(workflow.indexOf('- name: Publish rafeeq.apk'))
-  assert.ok(!publish.includes('APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"'))
-  for(const name of ['Create Android project','Build Debug APK']) assert.ok(!workflow.includes(`- name: ${name}\n        if: github.event_name != 'pull_request'`))
+  assert.doesNotMatch(workflow, /\n  push:/)
+  assert.match(workflow, /- name: Create Android project\n\s+if: github\.event_name == 'workflow_dispatch'/)
+  assert.match(workflow, /\n  publish:\n\s+needs: apk\n\s+if: github\.event_name == 'workflow_dispatch' && github\.ref == 'refs\/heads\/main' && inputs\.publish/)
+  assert.doesNotMatch(workflow, /app-debug\.apk|app-release-unsigned\.apk/)
 })
 
 test('modal stack consumes Back once, closes only the top dialog and leaves app navigation untouched', async () => {

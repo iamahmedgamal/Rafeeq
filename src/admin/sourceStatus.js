@@ -1,0 +1,49 @@
+const messages = {
+  loading: 'جاري التحميل',
+  forbidden: 'الحساب معندوش صلاحية للمصدر ده',
+  offline: 'الاتصال بالمصدر مش متاح',
+  timeout: 'مهلة تحميل المصدر انتهت',
+  configuration: 'المصدر محتاج إعداد أو فهرس',
+  unavailable: 'الخدمة مش متاحة على الخادم ده',
+  invalid: 'المصدر رجّع بيانات غير متوقعة',
+  empty: 'مفيش بيانات مسجلة',
+  error: 'حصل خطأ أثناء التحميل'
+}
+
+export function sourceMessage(state) {
+  return messages[state] || ''
+}
+
+export function sourceFailure(error) {
+  const code = String(error?.code || '').split('/').at(-1)
+  const status = error?.status
+  if (['permission-denied', 'unauthenticated'].includes(code) || [401, 403].includes(status)) return 'forbidden'
+  if (code === 'failed-precondition' || status === 503 && error?.configured === false) return 'configuration'
+  if (code === 'deadline-exceeded' || error?.name === 'AbortError') return 'timeout'
+  if (code === 'unavailable' || status === 502 || status === 503 || error instanceof TypeError) return 'offline'
+  if (status === 404) return 'unavailable'
+  if (code === 'invalid-response') return 'invalid'
+  return 'error'
+}
+
+export async function readAdminSource(read, timeout = 12000) {
+  if (!read) return { state: 'forbidden', value: null }
+  let timer
+  try {
+    const value = await Promise.race([
+      Promise.resolve().then(read),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject({ code: 'deadline-exceeded' }), timeout)
+      })
+    ])
+    return { state: value === null || Array.isArray(value) && !value.length ? 'empty' : 'ready', value }
+  } catch (error) {
+    return { state: sourceFailure(error), value: null }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+export function sourceHasData(state) {
+  return state === 'ready' || state === 'empty'
+}

@@ -4,13 +4,12 @@
 export const DAY = 864e5
 
 export function toDate(v) {
-  if (!v) return null
-  if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v
-  if (typeof v === 'number') return new Date(v)
-  if (typeof v === 'object' && typeof v.seconds === 'number') return new Date(v.seconds * 1000)
-  if (typeof v?.toDate === 'function') return v.toDate()
-  const d = new Date(v)
-  return Number.isNaN(d.getTime()) ? null : d
+  if (v == null || v === '') return null
+  const date = v instanceof Date ? v
+    : typeof v?.toDate === 'function' ? v.toDate()
+    : typeof v?.seconds === 'number' ? new Date(v.seconds * 1000)
+    : new Date(v)
+  return date instanceof Date && Number.isFinite(date.getTime()) ? date : null
 }
 
 export const isoDay = d => d.toISOString().slice(0, 10)
@@ -31,7 +30,10 @@ export function dailySeries(items, getDate, days = 30, now = Date.now()) {
 
 export function countSince(items, getDate, ms, now = Date.now()) {
   let n = 0
-  for (const it of items) { const d = toDate(getDate(it)); if (d && now - d.getTime() <= ms) n++ }
+  for (const item of items) {
+    const date = toDate(getDate(item))
+    if (date && date.getTime() <= now && now - date.getTime() <= ms) n++
+  }
   return n
 }
 

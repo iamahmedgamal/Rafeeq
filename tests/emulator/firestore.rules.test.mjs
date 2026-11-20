@@ -1,3 +1,4 @@
+import assert from "node:assert/strict"
 // Firestore security-rules regression tests — run on the emulator:
 //   npm run test:rules
 import test from 'node:test'
@@ -5,7 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing'
-import { doc, setDoc, getDoc, addDoc, collection, updateDoc } from 'firebase/firestore'
+import { doc, setDoc, getDoc, addDoc, collection, deleteDoc, documentId, getDocs, limit, orderBy, query, startAfter, updateDoc, where } from 'firebase/firestore'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
@@ -13,6 +14,7 @@ const env = await initializeTestEnvironment({
   projectId: 'rafeeq-rules-test',
   firestore: { rules: fs.readFileSync(path.join(ROOT, 'firestore.rules'), 'utf8'), host, port: Number(port) }
 })
+await env.clearFirestore()
 const anonCtx = uid => env.authenticatedContext(uid, { firebase: { sign_in_provider: 'anonymous' } }).firestore()
 const googleCtx = (uid, email = `${uid}@gmail.com`) => env.authenticatedContext(uid, { email, email_verified: true, firebase: { sign_in_provider: 'google.com' } }).firestore()
 const anon = anonCtx('anon1')
@@ -46,7 +48,21 @@ test('transitRoutes: oversized / unknown fields rejected', async () => {
   await assertFails(setDoc(doc(g1, 'transitRoutes', 'r3'), route({ junk: 1 })))
 })
 test('transitRoutes: a normal route from a Google account is accepted', async () => {
-  await assertSucceeds(setDoc(doc(g1, 'transitRoutes', 'r4'), route()))
+  await assertSucceeds(setDoc(doc(g1, 'transitRoutes', 'r4'), route({ mode: 'bus', provider: 'هيئة النقل', serviceClass: '', lineNo: '12' })))
+  const catalogStaff=googleCtx('catalog-staff')
+  await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'admins','catalog-staff@gmail.com'),{role:'admin',perms:{catalog:true}})})
+  await assertFails(updateDoc(doc(catalogStaff,'transitRoutes','r4'),{status:'verified',pointsAwarded:true}))
+})
+test('automationRuns: staff can read runs but cannot fabricate execution history', async () => {
+  const staff = googleCtx('automation-staff')
+  await env.withSecurityRulesDisabled(async ctx => {
+    const db = ctx.firestore()
+    await setDoc(doc(db, 'admins', 'automation-staff@gmail.com'), { role: 'admin', perms: { services: true } })
+    await setDoc(doc(db, 'automationRuns', 'existing'), { status: 'success' })
+  })
+  await assertSucceeds(getDoc(doc(staff, 'automationRuns', 'existing')))
+  await assertFails(getDoc(doc(g1, 'automationRuns', 'existing')))
+  await assertFails(setDoc(doc(staff, 'automationRuns', 'forged'), { status: 'success' }))
 })
 test('tickets: injected staff fields rejected, normal ticket accepted', async () => {
   await assertFails(addDoc(collection(anon, 'tickets'), ticket({ priority: 'urgent', reply: 'fake' })))
@@ -59,11 +75,50 @@ test('events: oversized payload and foreign uid rejected', async () => {
   await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'someone-else' }))
   await assertSucceeds(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'anon1' }))
 })
-test('paymentRequests: extra fields rejected, real request accepted', async () => {
+test('paymentRequests: direct submissions rejected for signed-in and anonymous users', async () => {
   const base = { requestId: 'q1', uid: 'g1', email: 'g1@gmail.com', displayName: 'G', username: 'g', plan: 'شهري', days: 30, method: 'InstaPay', amount: '50 EGP', device: 'ua', status: 'pending', delivered: false, createdAt: 'x' }
   await assertFails(setDoc(doc(g1, 'paymentRequests', 'q0'), { ...base, approved: true }))
   await assertFails(setDoc(doc(anon, 'paymentRequests', 'q2'), { ...base, uid: 'anon1', email: '' }))
-  await assertSucceeds(setDoc(doc(g1, 'paymentRequests', 'q1'), base))
+  await assertFails(setDoc(doc(g1, 'paymentRequests', 'q1'), base))
+})
+test('paymentRequests: payment reviewers can read but cannot write decisions directly', async () => {
+  const reviewer = googleCtx('reviewer')
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore()
+    await setDoc(doc(db, 'admins', 'reviewer@gmail.com'), { role: 'admin', perms: { payments: true } })
+    await setDoc(doc(db, 'paymentRequests', 'review-test'), { uid: 'g1', status: 'pending' })
+  })
+  await assertSucceeds(getDoc(doc(reviewer, 'paymentRequests', 'review-test')))
+  await assertSucceeds(getDoc(doc(g1, 'paymentRequests', 'review-test')))
+  await assertFails(getDoc(doc(googleCtx('other'), 'paymentRequests', 'review-test')))
+  await assertFails(updateDoc(doc(reviewer, 'paymentRequests', 'review-test'), { status: 'activated' }))
+  await assertFails(setDoc(doc(reviewer, 'proAuditLogs', 'direct-write'), { action: 'admin_review_payment' }))
+})
+test('payment receipts are private documents and confirmation claims are server-only', async () => {
+  const reviewer=googleCtx('reviewer')
+  await env.withSecurityRulesDisabled(async context=>{
+    const db=context.firestore()
+    await setDoc(doc(db,'paymentReceipts','isolated'),{uid:'g1',data:'fixture'})
+    await setDoc(doc(db,'confirmedPaymentReferences','used'),{requestId:'isolated'})
+  })
+  await assertSucceeds(getDoc(doc(g1,'paymentReceipts','isolated')))
+  await assertSucceeds(getDoc(doc(reviewer,'paymentReceipts','isolated')))
+  await assertFails(getDoc(doc(googleCtx('other'),'paymentReceipts','isolated')))
+  await assertFails(getDocs(collection(reviewer,'paymentReceipts')))
+  await assertFails(setDoc(doc(g1,'paymentReceipts','isolated'),{uid:'g1',data:'forged'}))
+  await assertFails(getDoc(doc(reviewer,'confirmedPaymentReferences','used')))
+})
+
+test('promoCodes: settings staff can read but must use the server to modify codes', async () => {
+  const staff = googleCtx('promo-staff')
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore()
+    await setDoc(doc(db, 'admins', 'promo-staff@gmail.com'), { role: 'admin', perms: { settings: true } })
+    await setDoc(doc(db, 'promoCodes', 'RFQ-TEST'), { revoked: false })
+  })
+  const promo = doc(staff, 'promoCodes', 'RFQ-TEST')
+  await assertSucceeds(getDoc(promo))
+  await assertFails(updateDoc(promo, { revoked: true }))
 })
 test('familyInvites: only signed-in (non-anonymous) users can look up a code', async () => {
   await assertFails(getDoc(doc(anon, 'familyInvites', 'ABC12345')))
@@ -77,12 +132,15 @@ test('medLogs: cannot log a dose as another caregiver', async () => {
   const m2 = googleCtx('m2')
   const dose = by => ({ childId: 'c', childName: 'x', medId: 'm', medName: 'y', prescribedDose: '5', actualDose: '5', administeredAt: 'now', administeredByUid: by, administeredByRole: 'r', notes: '' })
   await assertFails(addDoc(collection(m2, 'families/f1/medLogs'), dose('owner1')))
+  await assertFails(addDoc(collection(m2, 'families/f1/medLogs'), dose('m2')))
+  await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'subscriptions','owner1'),{tier:'pro',status:'active',expiresAt:future})})
   await assertSucceeds(addDoc(collection(m2, 'families/f1/medLogs'), dose('m2')))
+  await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'subscriptions','owner1'),{tier:'pro',status:'active',expiresAt:past})})
 })
 test('family audit: forged entries rejected', async () => {
   const m2 = googleCtx('m2')
   await assertFails(addDoc(collection(m2, 'families/f1/audit'), { action: 'member_removed', by: 'owner1', ts: 1 }))
-  await assertSucceeds(addDoc(collection(m2, 'families/f1/audit'), { action: 'invite_created', role: 'parent', by: 'm2', ts: 1 }))
+  await assertFails(addDoc(collection(m2, 'families/f1/audit'), { action: 'invite_created', role: 'parent', by: 'm2', ts: 1 }))
 })
 test('families: owner with expired Pro can still remove members but not add', async () => {
   const o = googleCtx('owner1')
@@ -116,4 +174,86 @@ test('assistant conversations and the referral ledger are never client-writable'
   await assertSucceeds(getDoc(doc(owner, 'aiConversations', 'g1_c1')))
   await assertFails(setDoc(doc(owner, 'aiConversations', 'g1_c1'), { uid: 'g1' }))
 })
+test('product listing, pause, history and Radar are enforced by deployed-rule equivalents', async () => {
+  const owner = googleCtx('local-owner', 'rafeeqapp.eg@gmail.com')
+  const reviewer = googleCtx('product-reviewer')
+  const listing = query(collection(unauth, 'products'), where('listed', '==', true))
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore()
+    await setDoc(doc(db, 'settings', 'liveControl'), { states:{ products:'active' } })
+    await setDoc(doc(db, 'admins', 'product-reviewer@gmail.com'), { role:'admin',perms:{catalog:true} })
+    await setDoc(doc(db, 'products', 'published'), { listed:true })
+    await setDoc(doc(db, 'products', 'draft'), { listed:false })
+    await setDoc(doc(db, 'products/published/history', 'public'), { listed:true })
+    await setDoc(doc(db, 'radarQueue', 'product-example'), { mode:'products',productCandidate:true,status:'pending' })
+  })
+  await assertSucceeds(getDocs(listing))
+  await assertFails(getDoc(doc(unauth, 'products', 'draft')))
+  await assertSucceeds(getDoc(doc(unauth, 'products/published/history', 'public')))
+  await assertFails(setDoc(doc(owner, 'products', 'forged'), { listed:true }))
+  await assertSucceeds(getDocs(query(collection(reviewer, 'radarQueue'), where('productCandidate', '==', true))))
+  await assertFails(getDoc(doc(g1, 'radarQueue', 'product-example')))
+  await assertFails(updateDoc(doc(owner, 'radarQueue', 'product-example'), { status:'published' }))
+  await assertFails(deleteDoc(doc(owner, 'radarQueue', 'product-example')))
+  await env.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), 'settings', 'liveControl'), { states:{ products:'maintenance' } })
+  })
+  await assertFails(getDocs(listing))
+  await assertFails(getDoc(doc(unauth, 'products/published/history', 'public')))
+  await assertSucceeds(getDoc(doc(reviewer, 'products', 'draft')))
+})
+
+test('published products support prefix queries and continue past the previous page',async()=>{
+  await env.withSecurityRulesDisabled(async context=>{
+    const db=context.firestore()
+    await setDoc(doc(db,'settings','liveControl'),{states:{products:'active'}})
+    for(const id of ['index_a','index_b','index_draft']){
+      await setDoc(doc(db,'products',id),{listed:id!=='index_draft',searchKeys:['fixture','fixture product']})
+    }
+  })
+  const products=collection(unauth,'products')
+  const filters=[where('listed','==',true),where('searchKeys','array-contains','fixture product'),orderBy(documentId()),limit(1)]
+  const first=await assertSucceeds(getDocs(query(products,...filters)))
+  assert.equal(first.docs[0].id,'index_a')
+  const second=await assertSucceeds(getDocs(query(products,...filters,startAfter(first.docs[0]))))
+  assert.equal(second.docs[0].id,'index_b')
+  assert.equal((await assertSucceeds(getDocs(query(products,...filters,startAfter(second.docs[0]))))).size,0)
+})
+
+test('family access follows the scoped renewal grace and closes after it ends',async()=>{
+  const ref='families/f1/medLogs'
+  const m2=googleCtx('m2')
+  const dose={childId:'c',childName:'Fixture',medId:'m',medName:'Fixture',prescribedDose:'5',actualDose:'5',administeredAt:'now',administeredByUid:'m2',administeredByRole:'parent',notes:''}
+  const base=new Date(Date.now()-3600000).toISOString()
+  const replace=graceUntil=>env.withSecurityRulesDisabled(ctx=>setDoc(doc(ctx.firestore(),'subscriptions','owner1'),{tier:'pro',status:'active',expiresAt:base,graceForExpiry:base,graceUntil}))
+  await replace(new Date(Date.now()+86400000).toISOString())
+  const row=await assertSucceeds(addDoc(collection(m2,ref),dose))
+  await replace(new Date(Date.now()-1000).toISOString())
+  await assertFails(addDoc(collection(m2,ref),dose))
+  await assertSucceeds(getDoc(doc(m2,ref,row.id)))
+})
+
 test.after(async () => { await env.cleanup() })
+
+test('customer export audit is owner-readable and cannot be written by any client', async () => {
+  const owner = googleCtx('export-owner','iamahmedgamal.ag@gmail.com')
+  const superAdmin = googleCtx('export-super')
+  await env.withSecurityRulesDisabled(async context => {
+    const db=context.firestore()
+    await setDoc(doc(db,'admins','export-super@gmail.com'),{role:'superadmin',perms:{}})
+    await setDoc(doc(db,'customerExportAudit','record'),{status:'started'})
+  })
+  await assertSucceeds(getDoc(doc(owner,'customerExportAudit','record')))
+  await assertFails(getDoc(doc(superAdmin,'customerExportAudit','record')))
+  await assertFails(getDoc(doc(g1,'customerExportAudit','record')))
+  await assertFails(setDoc(doc(owner,'customerExportAudit','new-record'),{status:'completed'}))
+})
+
+test('clients cannot mint a family, reward grant, published policy, or catalog batch', async () => {
+  const owner=googleCtx('release-owner','iamahmedgamal.ag@gmail.com')
+  await assertFails(setDoc(doc(owner,'settings','entitlements'),{schemaVersion:1,freeChildren:999}))
+  await assertFails(setDoc(doc(owner,'settings','liveControl'),{schemaVersion:1}))
+  await assertFails(setDoc(doc(owner,'catalogImports','arbitrary'),{stage:'published'}))
+  await assertFails(setDoc(doc(g1,'rewardGrants','g1','items','fake'),{kind:'theme',target:'royal_gold'}))
+  await assertFails(setDoc(doc(g1,'families','forged'),{ownerUid:'g1',memberUids:['g1']}))
+})

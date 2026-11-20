@@ -76,8 +76,8 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
 
   assert.ok(RATE_LIMIT_PREFIXES.includes('ai_'))
 
-  const adminSrc = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
-  assert.ok(adminSrc.includes("col('auditLog')") && !adminSrc.includes("col('auditLogs')"))
+  const healthSrc = fs.readFileSync(new URL('../src/AdminHealth.jsx', import.meta.url), 'utf8')
+  assert.ok(healthSrc.includes("collection(db,'auditLog')") && !healthSrc.includes("collection(db,'auditLogs')"))
 
   const css = fs.readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
   assert.ok(css.includes('--c-success:') && css.includes('--r-card:'))
@@ -108,13 +108,13 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(appSrc.includes('requestAllNotificationPermissions'))
 
   const adminSrc = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
-  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8').includes('قمع التحويل') && adminSrc.includes('Referral & Share Settings'))
+  assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8').includes('مؤشرات الاستخدام') && adminSrc.includes('رسالة الدعوة'))
 
   const autoSrc = fs.readFileSync(new URL('../src/AdminAutomation.jsx', import.meta.url), 'utf8')
   assert.ok(autoSrc.includes('VERIFIED_SOURCES') && autoSrc.includes('فاحص البوابات الحكومية'))
 
   const commAdminSrc = fs.readFileSync(new URL('../src/AdminCommunity.jsx', import.meta.url), 'utf8')
-  assert.ok(commAdminSrc.includes('promotedFromPostId') && commAdminSrc.includes('pending_review') && !commAdminSrc.includes('customFaqs'))
+  assert.ok(commAdminSrc.includes('points_knowledge_stage') && !commAdminSrc.includes("collection(db, 'familyTips')") && !commAdminSrc.includes('customFaqs'))
 
   const radarSrc = fs.readFileSync(new URL('../src/AdminRadar.jsx', import.meta.url), 'utf8')
   assert.ok(radarSrc.includes('rollbackSnapshot') && radarSrc.includes('Before / After Comparison'))

@@ -21,6 +21,16 @@ export function isValidHttpUrl(url) {
   }
 }
 
+export function isValidHttpsUrl(value) {
+  if (typeof value !== 'string') return false
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && !url.username && !url.password
+  } catch {
+    return false
+  }
+}
+
 export function validatePlacesDataset(placesByService = {}, publicStations = []) {
   const errors = []
   const warnings = []

@@ -156,8 +156,8 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   }, [stats, logs])
   const perDay = useMemo(() => dailySeries(logs, l => l.ts, 14), [logs])
 
-  const exportList = () => exportCsv?.(`rafeeq-ai-chats-${new Date().toISOString().slice(0, 10)}.csv`, ['المحادثة', 'UID', 'الاسم', 'البريد', 'زائر', 'أول سؤال', 'آخر سؤال', 'رسائل', 'ردود احتياطية', 'بدأت', 'آخر رسالة'],
-    shown.map(c => { const w = whoOf(c); return [c.docId, c.uid, w.name, w.email, c.anonymous ? 'نعم' : 'لا', c.title, c.lastQuestion, c.messageCount, c.fallbacks || 0, c.createdAt, c.updatedAt] }))
+  const exportList = () => exportCsv?.(`rafeeq-ai-usage-${new Date().toISOString().slice(0, 10)}.csv`, ['زائر', 'عدد الرسائل', 'عدد الردود الاحتياطية'],
+    shown.map(c => [c.anonymous ? 'نعم' : 'لا', Number.isSafeInteger(c.messageCount) ? c.messageCount : '', Number.isSafeInteger(c.fallbacks) ? c.fallbacks : '']))
 
   return (
     <div>

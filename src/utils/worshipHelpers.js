@@ -1,3 +1,5 @@
+import { localDateKey, prayerInstant } from './prayerCalendar.js'
+
 const KAABA={lat:21.4225,lng:39.8262}
 
 export function calcQiblaAngle(lat,lng){
@@ -40,18 +42,19 @@ const PRAYER_LIST=[
 function parseMins(hhmm){
   const m=String(hhmm||'').match(/(\d{1,2}):(\d{2})/)
   if(!m)return null
-  return Number(m[1])*60+Number(m[2])
+  const hours = Number(m[1]), minutes = Number(m[2])
+  return hours < 24 && minutes < 60 ? hours * 60 + minutes : null
 }
 
-export function getNextPrayer(timings,now=new Date()){
+export function getNextPrayer(timings,now=new Date(),tomorrowTimings=timings){
   if(!timings)return null
   const cur=now.getHours()*60+now.getMinutes()
   for(const [k,label] of PRAYER_LIST){
     const pm=parseMins(timings[k])
     if(pm!==null&&pm>cur)return{key:k,label,time:timings[k],minsLeft:pm-cur}
   }
-  const fajr=parseMins(timings.Fajr)
-  if(fajr!==null)return{key:'Fajr',label:'الفجر',time:timings.Fajr,minsLeft:(24*60-cur)+fajr}
+  const fajr=parseMins(tomorrowTimings?.Fajr)
+  if(fajr!==null)return{key:'Fajr',label:'الفجر',time:tomorrowTimings.Fajr,minsLeft:(24*60-cur)+fajr}
   return null
 }
 
@@ -73,7 +76,7 @@ export function getMonthPrayerCalendar(log={},year,month){
   return{startWeekday:first.getDay(),cells}
 }
 
-export function getPrayerIntervalProgress(timings, now = new Date()) {
+export function getPrayerIntervalProgress(timings, now = new Date(), tomorrowTimings = timings) {
   if (!timings) return null
   const cur = now.getHours() * 60 + now.getMinutes()
   const mins = PRAYER_LIST.map(([k, label]) => ({ k, label, m: parseMins(timings[k]) })).filter(x => x.m !== null)
@@ -82,7 +85,9 @@ export function getPrayerIntervalProgress(timings, now = new Date()) {
   let prev, next, elapsed, total
   if (nextIdx === -1) {
     prev = mins[mins.length - 1]
-    next = mins[0]
+    const fajr = parseMins(tomorrowTimings?.Fajr)
+    if (fajr === null) return null
+    next = { k: 'Fajr', label: 'الفجر', m: fajr }
     elapsed = cur - prev.m
     total = (1440 - prev.m) + next.m
   } else if (nextIdx === 0) {
@@ -99,5 +104,34 @@ export function getPrayerIntervalProgress(timings, now = new Date()) {
   const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((elapsed / total) * 100))) : 0
   const minsLeft = Math.max(0, total - elapsed)
   const urgencyColor = pct >= 85 ? '#DC2626' : pct >= 65 ? '#EA580C' : pct >= 40 ? '#F59E0B' : '#10B981'
-  return { prevLabel: prev.label, nextLabel: next.label, nextKey: next.k, nextTime: timings[next.k], minsLeft, pct, urgencyColor }
+  return { prevLabel: prev.label, nextLabel: next.label, nextKey: next.k, nextTime: nextIdx === -1 ? tomorrowTimings.Fajr : timings[next.k], minsLeft, pct, urgencyColor }
+}
+
+
+export function getDatedPrayerState(snapshot, calendar, now = new Date()) {
+  const days = new Map()
+  const timezone = snapshot?.timezone || calendar?.find?.(day => day?.timezone)?.timezone || 'Africa/Cairo'
+  const todayKey = localDateKey(now, timezone)
+  const date = Date.parse(`${todayKey}T00:00:00Z`)
+  const nearbyKeys = [-1, 0, 1].map(offset => new Date(date + offset * 86400000).toISOString().slice(0, 10))
+  if (Array.isArray(calendar)) {
+    for (const day of calendar) {
+      if (day?.timings && nearbyKeys.includes(day.dateKey)) days.set(day.dateKey, day)
+    }
+  }
+  if (snapshot?.timings && nearbyKeys.includes(snapshot.dateKey)) days.set(snapshot.dateKey, snapshot)
+
+  const prayers = [...days.values()].flatMap(day => PRAYER_LIST.map(([key, label]) => ({
+    key, label, dateKey: day.dateKey, time: day.timings[key],
+    at: prayerInstant(day.dateKey, day.timings[key], day.timezone || timezone)
+  }))).filter(prayer => prayer.at).sort((a, b) => a.at - b.at)
+  const upcoming = prayers.find(prayer => prayer.at > now)
+  const previous = prayers.filter(prayer => prayer.at <= now).pop()
+  const next = upcoming ? { ...upcoming, minsLeft: Math.ceil((upcoming.at - now) / 60000) } : null
+  const pct = next && previous ? Math.round(100 * (now - previous.at) / (next.at - previous.at)) : null
+  const urgencyColor = pct >= 85 ? '#DC2626' : pct >= 65 ? '#EA580C' : pct >= 40 ? '#F59E0B' : '#10B981'
+  return {
+    todayKey, timezone, today: days.get(todayKey), next,
+    progress: pct === null ? null : { nextLabel: next.label, minsLeft: next.minsLeft, pct, urgencyColor }
+  }
 }

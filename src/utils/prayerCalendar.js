@@ -1,6 +1,11 @@
 export const PRAYER_KEYS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
 
-export function localDateKey(now = new Date()) {
+export function localDateKey(now = new Date(), timezone) {
+  if (timezone) {
+    try {
+      return new Intl.DateTimeFormat('sv-SE', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+    } catch {}
+  }
   return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`
 }
 

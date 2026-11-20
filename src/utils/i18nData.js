@@ -154,14 +154,14 @@ export const DICT={
 }
 
 export function getSavedLang(){
-  try{localStorage.setItem('rfq_lang','ar')}catch{}
-  return 'ar'
+  try{return localStorage.getItem('rfq_lang')==='en'?'en':'ar'}catch{return 'ar'}
 }
 
-export function applyLangDoc(){
-  try{
-    document.documentElement.lang='ar'
-    document.documentElement.dir='rtl'
-    localStorage.setItem('rfq_lang','ar')
-  }catch{}
+export function applyLangDoc(lang){
+  const value=lang==='en'?'en':'ar'
+  if(typeof document!=='undefined'){
+    document.documentElement.lang=value
+    document.documentElement.dir=value==='en'?'ltr':'rtl'
+  }
+  try{localStorage.setItem('rfq_lang',value)}catch{}
 }
