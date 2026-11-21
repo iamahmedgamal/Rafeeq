@@ -1174,7 +1174,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <div className="grid grid-cols-7 gap-1 text-center text-[10px]">
                 {Array.from({ length: cal.startWeekday }).map((_, i) => <span key={'e' + i} />)}
                 {cal.cells.map(c => (
-                  <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-brand text-white' : c.done > 0 ? 'bg-mint text-nile dark:bg-brand/35 dark:text-mint' : 'bg-cream text-slate-400 dark:bg-night')}>
+                  <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-brand text-white' : c.done > 0 ? 'bg-mint text-nile dark:bg-brand/35 dark:text-mint' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-400')}>
                     {c.day}
                   </div>
                 ))}

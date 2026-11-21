@@ -142,12 +142,12 @@ export default function NotificationHealth() {
           {[['prayer', 'تنبيه صلاة', Timer, scheduleTestNotification, 'بعد 5 ثواني'], ['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني'], ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
             <button key={k} type="button" disabled={!!busy || !granted} onClick={() => run(k, fn)} className="flex flex-col items-center gap-1.5 rounded-xl border border-line px-2 py-3 text-xs font-semibold text-nile transition-colors hover:border-brand/40 disabled:opacity-45 dark:border-night-line dark:text-slate-100">
               <I size={18} className="text-brand dark:text-brand-light" />{busy === k ? 'جاري…' : l}
-              <span className="text-[10px] font-normal text-slate-400">{when}</span>
+              <span className="text-[10px] font-normal text-slate-600 dark:text-slate-400">{when}</span>
             </button>
           ))}
         </div>
       )}
-      {!granted && state !== 'unsupported' && <p className="mt-2 text-center text-[11px] text-slate-400">أزرار التجربة بتشتغل بعد ما تسمح بالإشعارات.</p>}
+      {!granted && state !== 'unsupported' && <p className="mt-2 text-center text-[11px] text-slate-600 dark:text-slate-400">أزرار التجربة بتشتغل بعد ما تسمح بالإشعارات.</p>}
 
       {result && (
         <div role="status" className={'mt-3 rounded-xl px-3 py-2.5 text-xs leading-5 ' + (result.ok ? 'bg-mint-wash text-nile dark:bg-brand/15 dark:text-white' : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200')}>

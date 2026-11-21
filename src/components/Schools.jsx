@@ -362,7 +362,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
           ))}
         </div>
       </div>
-      <p className="mt-4 text-center text-[10px] leading-5 text-slate-400">مصدر جزء من البيانات: موقع egyptschools.info. المصروفات والتفاصيل تتغير، راجع المدرسة مباشرة.</p>
+      <p className="mt-4 text-center text-[10px] leading-5 text-slate-600 dark:text-slate-400">مصدر جزء من البيانات: موقع egyptschools.info. المصروفات والتفاصيل تتغير، راجع المدرسة مباشرة.</p>
     </div>
   )
 }

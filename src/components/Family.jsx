@@ -421,7 +421,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           </>}
         </div>
       </div>)}
-      <p className="text-xs text-slate-500 px-2">المصدر: وزارة الصحة والسكان المصرية والمصل واللقاح (VACSERA) · تُراجع المواعيد والأسعار مع مكتب الصحة.</p>
+      <p className="text-xs text-slate-600 px-2 dark:text-slate-400">المصدر: وزارة الصحة والسكان المصرية والمصل واللقاح (VACSERA) · تُراجع المواعيد والأسعار مع مكتب الصحة.</p>
     </div>}
 
     {/* 2. Medications (Manual Entry + Presets + Doctor/Diagnosis + Ongoing Vitamin/Supplement Mode) */}
