@@ -25,6 +25,7 @@ import {
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
+import { apiUrl } from '../utils/apiBase'
 
 
 async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = [], live = false) {
@@ -579,7 +580,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       } catch {}
     }
     if (!a) { setRadioLoading(false); return }
-    for (const u of urls) {
+    // The station redirects to plain http, which a https page blocks; the app's own
+    // endpoint hands back the same stream over https, so try it first.
+    const webUrls = [apiUrl('/api/ip?radio=1'), ...urls]
+    for (const u of webUrls) {
       let timeout
       try {
         a.src = u
@@ -1080,12 +1084,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <div>
+              <div className="min-w-0">
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
                 {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-brand">الصلاة القادمة: {nextPrayer.label} ({formatPrayerTime(nextPrayer.time,lang)})</p>}
               </div>
-              <select aria-label="مدينة مواقيت الصلاة" value={city} onChange={e => {const value=e.target.value;setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                <option value="">حسب موقع الجهاز أو القاهرة</option>
+              <select aria-label="مدينة مواقيت الصلاة" value={city} onChange={e => {const value=e.target.value;setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="min-w-0 max-w-[48%] shrink truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                <option value="">حسب موقعي</option>
                 {PRAYER_CITIES.map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
@@ -1113,7 +1117,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           <div>
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <p className="font-extrabold text-nile dark:text-white">📖 منظم ختمة القرآن</p>
+                <p className="flex items-center gap-1.5 font-extrabold text-nile dark:text-white"><BookOpen size={16} aria-hidden="true"/>منظم ختمة القرآن</p>
                 <select value={khatmahDays} onChange={e=>{const d=Number(e.target.value)||30;setKhatmahDays(d);ls.set('rfq_khatmah_days',d)}} className="rounded-lg border border-line bg-paper px-2 py-0.5 text-[11px] font-bold dark:border-night-line dark:bg-night">
                   <option value={15}>ختمة 15 يوماً</option>
                   <option value={30}>ختمة 30 يوماً</option>
@@ -1132,11 +1136,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
               </span>
             </div>
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-5 gap-1">
               {fardNames.map(([k, label]) => {
                 const done = !!todayPrayers[k]
                 return (
-                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border p-2 text-[11px] font-bold transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
+                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-[11px] font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
                     {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                     <span>{label}</span>
                   </button>
@@ -1176,7 +1180,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           {catCompleted && (
             <div className="rounded-3xl border border-emerald-300 bg-emerald-50/90 p-4 text-center shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40">
-              <p className="text-sm font-extrabold text-emerald-800 dark:text-emerald-200">🎉 تقبّل الله! أتممت جميع «{dhikrCat}» اليوم ✨</p>
+              <p className="text-sm font-extrabold text-emerald-800 dark:text-emerald-200">تقبّل الله! أتممت جميع «{dhikrCat}» اليوم</p>
               <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-300">جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
             </div>
           )}

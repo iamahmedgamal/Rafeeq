@@ -16,7 +16,7 @@ export function useDailyCardNotifications(config,available) {
       pending=pending.catch(()=>{}).then(()=>{
         if(!active)return
         const prefs=getNotifPrefs()
-        const items=available&&optedIn()&&prefs.general&&prefs.smartGeneral!=='off'
+        const items=available&&optedIn()&&prefs.general
           ? dailyCardReminders(config,Date.now(),date=>isWithinQuietHours(date.getHours(),date.getMinutes(),prefs.quietHours))
           : []
         if(!items.length){
