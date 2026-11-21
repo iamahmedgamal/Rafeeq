@@ -1,0 +1,20 @@
+# Manual only (workflow_dispatch). There is no daily schedule: a daily run stays OFF until the owner approves it.
+# It does not run on push or pull_request and does not edit any data.
+name: Source links check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/check-source-links.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-links-report
+          path: reports/source-links.json
