@@ -462,9 +462,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }
 
   const EN_ROOMS = {
-    services: { label: 'Gov Services Q&A', desc: 'Ask about paperwork, fees & real office visits' },
-    transit: { label: 'Transit & Streets', desc: 'Routes, traffic & fare updates' },
-    family: { label: 'Parents & Family', desc: 'Parenting tips & shared experiences (not medical advice)' }
+    services: { label: 'Paperwork & services', desc: 'Paperwork, fees, office steps & government services' },
+    transit: { label: 'Getting around', desc: 'Metro, trains, SuperJet & microbus: routes, traffic, fares & updates' },
+    family: { label: 'Home & family', desc: 'Home, family, kids, school & daily health (not medical advice)' }
   }
   const getRoomLabel = r => (lang === 'ar' && remoteCfg?.labels?.['room_' + r.id]?.trim()) || (lang === 'en' ? (EN_ROOMS[r.id]?.label || r.label) : r.label)
   const similarExistingPosts = (newTitle.trim().length >= 4
