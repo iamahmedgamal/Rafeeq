@@ -1,6 +1,6 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.6'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 298
-export const APP_RELEASE_NOTES = "الأمان: البوستات والتعليقات المحذوفة بقت للمشرفين المصرّح لهم بس.\nالتعليقات تحت بوست محذوف مش بتظهر لحد غير المشرفين.\nزرار «اسأل رفيق» بقى عايم وواضح فوق الشريط السفلي.\nالأسرة: تصدير JSON موضّح إنه ملف خام غير مشفّر، وتحذير التذكيرات بيظهر بس لو البرو مش فعّال."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.7'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 299
+export const APP_RELEASE_NOTES = "زرار «اسأل رفيق» بقى جوه الشاشة وفوق الشريط السفلي، ومبيظهرش فوق بوستات المجتمع.\nكارت البوست على الموبايل: اسم الكاتب بيتقري كامل والشارات في سطر لوحدها.\nأزرار الحفظ والتعديل والحذف والإبلاغ في صف منفصل تحت الاسم.\nإصلاحات صغيرة في ترتيب العرض."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
