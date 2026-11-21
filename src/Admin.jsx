@@ -931,6 +931,7 @@ function AdminSession({s}){
           {tab==='audio'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <h2 className="font-bold text-sm">🔊 إدارة أصوات الأذان ونغمات الإشعارات</h2>
+              <p className="rounded-xl bg-paper p-2.5 text-xs leading-6 dark:bg-night" role="status">ملخص: {smartTemplates.filter(t=>t.enabled!==false).length} قالب مفعّل من {smartTemplates.length} · الحد {advEnabled?advMax:0} نصيحة يوميًا{advQuietOn?` · ساعات الهدوء ${advQuietFrom} إلى ${advQuietTo}`:''}. دي إعدادات القوالب، والجدولة الفعلية بتحصل على كل جهاز، ومش بتظهر هنا.</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-bold">نمط تنبيه الصلاة الافتراضي للمستخدمين الجدد:</label>
