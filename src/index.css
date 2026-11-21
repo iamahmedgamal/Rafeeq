@@ -532,3 +532,7 @@ button:disabled { cursor: not-allowed; }
 /* Keep the focus treatment around the whole search field on touch and keyboard. */
 .rf-search:focus-within { border-color: rgb(var(--c-brand)); box-shadow: 0 0 0 2px rgb(var(--c-brand) / .2); }
 .rf-search input::-webkit-search-cancel-button { display: none; }
+
+/* v2.10: smallest readable text on phones is 11px; 9px labels become 10.5px */
+html .text-\[10px\] { font-size: 11px; }
+html .text-\[9px\] { font-size: 10.5px; }
