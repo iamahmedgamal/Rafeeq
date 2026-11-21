@@ -119,7 +119,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}
-        className={'rf-ai-fab inline-flex items-center gap-2 rounded-full bg-nile py-1.5 text-[13px] font-bold text-white shadow-md transition-transform active:scale-95 dark:bg-brand '+'px-1.5 opacity-90'}>
+        className={'rf-ai-fab inline-flex items-center gap-2 rounded-full bg-nile py-1.5 text-[13px] font-bold text-white shadow-md transition-transform active:scale-95 dark:bg-brand '+'px-1.5 opacity-90 rounded-s-none ps-1'} style={{ marginInlineStart: -20 }}>
         <Avatar size={30} />
       </button>
 
