@@ -42,7 +42,15 @@ export function checkProfanity(text = '', { blockedWords = DEFAULT_BLOCKED_WORDS
   }
 
   const tokens = scanText.split(' ').filter(Boolean)
-  const collapsed = scanText.replace(/\s+/g, '')
+  // Obfuscation like "ك س م ك": join runs of 1-2 letter fragments only. Letters of neighbouring
+  // ordinary words are never joined, so "فوركس مضمون" no longer reads as a blocked word.
+  const spaced = []
+  let run = ''
+  for (const tk of [...tokens, '']) {
+    if (tk && [...tk].length <= 2) { run += tk; continue }
+    if ([...run].length >= 3) spaced.push(run)
+    run = ''
+  }
 
   for (const rawWord of (blockedWords || [])) {
     const w = normalizeModerationText(rawWord)
@@ -51,14 +59,7 @@ export function checkProfanity(text = '', { blockedWords = DEFAULT_BLOCKED_WORDS
       if (scanText.includes(w)) return { ok: false, matchedWord: rawWord }
     } else {
       if (tokens.includes(w)) return { ok: false, matchedWord: rawWord }
-      // Catch obfuscated spacing for longer words (>= 3 chars)
-      if (w.length >= 3 && collapsed.includes(w) && !wlSet.has(w)) {
-        // Avoid false positive when w is an English substring unless exact or clear Arabic root
-        const isAscii = /^[a-z]+$/.test(w)
-        if (!isAscii || tokens.some(tk => tk.includes(w) && tk.length <= w.length + 3)) {
-          return { ok: false, matchedWord: rawWord }
-        }
-      }
+      if (w.length >= 3 && spaced.some(sp => sp.includes(w))) return { ok: false, matchedWord: rawWord }
     }
   }
   return { ok: true, matchedWord: null }

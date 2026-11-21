@@ -9,9 +9,10 @@ import {PLACES_BY_SERVICE, PUBLIC_HOSPITALS_AND_STATIONS} from './data/places'
 import {SCHOOLS, SCHOOL_PORTALS} from './data/schools'
 import {EMERGENCY} from './data/services'
 import {METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL, TRAINS, TRAIN_STATIONS, TRANSIT_SOURCES} from './data/transit'
-import { readAdminSource, sourceMessage } from './admin/sourceStatus'
-import { REVIEW_STATES } from './admin/paymentMetrics'
+import { readAdminSource } from './admin/sourceStatus'
+import { REVIEW_STATES, AGED_FALLBACK_LIMIT, agedPaymentsFallback, isMissingIndexError } from './admin/paymentMetrics'
 import { Button, Card, fmtNum } from './admin/ui'
+import AgedPaymentsStatus from './admin/AgedPaymentsStatus'
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
@@ -27,7 +28,14 @@ export default function AdminHealth(){
     const cutoff=new Date(Date.now()-2*86400000).toISOString()
     const result=await readAdminSource(async()=>{
       const pending=query(collection(db,'paymentRequests'),where('status','in',REVIEW_STATES),where('createdAt','<=',cutoff),orderBy('createdAt','desc'))
-      return (await getCountFromServer(pending)).data().count
+      try{
+        return (await getCountFromServer(pending)).data().count
+      }catch(error){
+        if(!isMissingIndexError(error))throw error
+        // The compound index is not active on this project. Read the newest old requests and count the open ones, and say when that is only a lower bound.
+        const rows=await getDocsFromServer(query(collection(db,'paymentRequests'),where('createdAt','<=',cutoff),orderBy('createdAt','desc'),limit(AGED_FALLBACK_LIMIT)))
+        return agedPaymentsFallback(rows.docs.map(d=>({status:d.data().status})))
+      }
     })
     setAgedPayments(result)
   }
@@ -65,7 +73,7 @@ export default function AdminHealth(){
       {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.</p>}
     </div>
     <Card title="حالة مراجعة المدفوعات" actions={<Button onClick={checkAgedPayments} disabled={agedPayments.state==='loading'}>تحديث</Button>}>
-      <p className="text-sm">طلبات دفع لسه مفتوحة بعد يومين · <strong>{sourceMessage(agedPayments.state)||fmtNum(agedPayments.value)}</strong></p>
+      <AgedPaymentsStatus state={agedPayments.state} value={agedPayments.value}/>
     </Card>
     <div className={card+' space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2">

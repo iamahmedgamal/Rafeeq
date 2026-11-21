@@ -24,6 +24,15 @@ const seedProductsList = EGYPT_PRODUCTS_SEED.map(row => ({
   searchKeys: productSearchKeys(row),
   browseKeys: productBrowseKeys(row)
 }))
+// Neutral catalogue rows (classification 'unknown', no campaign label) taken from Open Food Facts
+// (ODbL). Loaded as a separate chunk the first time the directory opens.
+const offReady = import('../data/productsOpenFoodFacts.json').then(m => {
+  const seen = new Set(seedProductsList.flatMap(r => [r.id, r.gtin]))
+  for (const row of m.default) {
+    if (seen.has(row.id)) continue
+    seedProductsList.push({ ...row, searchKeys: productSearchKeys(row), browseKeys: productBrowseKeys(row) })
+  }
+}).catch(() => {})
 function filterSeedProducts(term, browseKey, exact) {
   if (exact) return seedProductsList.filter(r => r.gtin === exact || r.id === exact)
   return seedProductsList.filter(r => {
@@ -159,6 +168,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     const timer = setTimeout(() => {
       const run=async()=>{
         try{
+          await offReady
           const result=await fetchPage()
           if(!current)return
           if(browsing&&browseKey==='[]'&&result.empty){
@@ -199,7 +209,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   useEffect(() => {
     let current = true
     setMatch(undefined)
-    if (exact) getDocFromServer(doc(db, 'products', exact)).then(result => {
+    if (exact) offReady.then(() => getDocFromServer(doc(db, 'products', exact)).then(result => {
       if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : (filterSeedProducts('', '[]', exact)[0] || null))
     }).catch(async error => {
       try{
@@ -207,7 +217,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         const result=await readPublicPage('',exact)
         if(current)setMatch(result.rows[0]||filterSeedProducts('', '[]', exact)[0]||null)
       }catch{if(current)setMatch(filterSeedProducts('', '[]', exact)[0]||false)}
-    })
+    }))
     return () => { current = false }
   }, [exact,reload])
   const visible = exact ? (match ? [match] : []) : records
@@ -306,6 +316,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     <header className="space-y-2 rounded-3xl border border-line bg-white p-4 sm:p-5 dark:border-night-line dark:bg-night-2">
       <h1 className="text-xl font-extrabold leading-snug text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
       <p className="max-w-prose text-sm leading-6">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل.', 'Browse sourced products, review dates and the alternatives documented for each listing.')}</p>
+      <p className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('منتجات «غير مؤكد أو قيد المراجعة» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked unconfirmed (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('. مفيش حكم مقاطعة عليها، وعدم ظهور منتج كمقاطعة مش معناه إنه آمن.',". No boycott judgement is made on them, and not being listed does not mean a product is safe.")}</p>
     </header>
     <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
     <div className="flex flex-wrap gap-2">

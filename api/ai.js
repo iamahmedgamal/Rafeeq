@@ -40,7 +40,10 @@ const BUILTIN_TIPS = [
 
 const AI_RESPONSE_CACHE = new Map()
 const MEM_RATE_LIMITS = new Map()
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']
+// Fixed list, all free-tier models per https://ai.google.dev/gemini-api/docs/pricing and not on the shutdown list of
+// https://aistudio.google.com/docs/deprecations (checked 21 Nov 2026). No dynamic discovery: it could pick a paid-only model.
+// gemini-2.5-flash is deprecated (routes to 3.5-flash-lite on 1 Dec 2026) and gemini-2.0-flash is shut down, so neither is listed.
+export const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite']
 
 export function guestKeyFromReq(req) {
   const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown').split(',')[0].trim()
@@ -94,30 +97,9 @@ ${cleanQ}
 </user_question>`
 }
 
-let DYNAMIC_MODELS = { ts: 0, list: [] }
-
-async function discoverGeminiModels(apiKey) {
-  if (Date.now() - DYNAMIC_MODELS.ts < 6 * 3600 * 1000) return DYNAMIC_MODELS.list
-  try {
-    const r = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`, {}, 4000)
-    if (r.ok) {
-      const j = await r.json()
-      const list = (j.models || [])
-        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
-        .map(m => String(m.name || '').replace(/^models\//, ''))
-        .filter(n => /flash/.test(n) && !/image|tts|live|audio|embed|robotics|computer/.test(n))
-        .sort((x, y) => (/latest/.test(y) ? 1 : 0) - (/latest/.test(x) ? 1 : 0) || (/lite/.test(x) ? 1 : 0) - (/lite/.test(y) ? 1 : 0))
-        .slice(0, 5)
-      DYNAMIC_MODELS = { ts: Date.now(), list }
-    }
-  } catch {}
-  return DYNAMIC_MODELS.list
-}
-
 export async function callGeminiWithFallback(apiKey, promptText, deadline = Date.now() + TOTAL_DEADLINE_MS) {
   const errs = []
-  const dyn = await discoverGeminiModels(apiKey)
-  const models = [...new Set([...dyn, ...GEMINI_MODELS])].slice(0, 4)
+  const models = GEMINI_MODELS
   for (const model of models) {
     const left = deadline - Date.now()
     if (left < 2500) { errs.push('deadline'); break }

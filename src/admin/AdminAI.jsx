@@ -5,6 +5,8 @@ import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, Shie
 import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Segmented, Stat, Toggle, cx, fmtNum, inputCls } from './ui'
 import { dailySeries, pct, toDate } from './analytics'
 import { adminApi } from './api'
+import { ASSISTANT_MODELS, ASSISTANT_MODEL_NOTES } from '../data/assistantInfo'
+import linksReport from '../data/sourceLinksReport.json'
 
 const REASON_LABELS = { daily_limit: 'وصل للحد اليومي', no_key: 'مفتاح Gemini غير مضبوط', deadline: 'تجاوز المهلة', api_error: 'خطأ من Gemini', cache: 'من الكاش' }
 
@@ -232,6 +234,20 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Field label="حد الأسئلة اليومي (مجاني)"><input className={inputCls} type="number" min="1" value={aiFreeLim} onChange={e => setAiFreeLim(e.target.value)} /></Field>
           <Field label="حد الأسئلة اليومي (Pro)"><input className={inputCls} type="number" min="1" value={aiProLim} onChange={e => setAiProLim(e.target.value)} /></Field>
           <Field label="فحص الاتصال بـ Gemini" hint={aiDiag || 'بيجرب سؤال حقيقي ويعرض الموديل والزمن أو سبب الفشل.'}><Button onClick={runDiagnostic} className="w-full">تشغيل الفحص</Button></Field>
+        </div>
+      </Card>}
+      {view === 'settings' && <Card title="النماذج وفحص المصادر (للقراءة فقط)">
+        <div className="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
+          <div>
+            <p className="font-bold">نماذج المساعد بالترتيب (كلها في الفئة المجانية)</p>
+            <ol className="mt-1 list-decimal ps-5 text-xs" dir="ltr">{ASSISTANT_MODELS.map(m => <li key={m}>{m}{ASSISTANT_MODEL_NOTES.retires[m] ? ' (retires ' + ASSISTANT_MODEL_NOTES.retires[m] + ')' : ''}</li>)}</ol>
+            <p className="mt-2 text-[11px] text-slate-500">راجعتها يوم {ASSISTANT_MODEL_NOTES.checkedAt} من <a className="underline" href={ASSISTANT_MODEL_NOTES.pricing} target="_blank" rel="noreferrer">صفحة الأسعار</a> و<a className="underline" href={ASSISTANT_MODEL_NOTES.deprecations} target="_blank" rel="noreferrer">صفحة الإيقاف</a>. القايمة ثابتة في الكود ومش بتتعدل من هنا عشان ما يتختارش نموذج مدفوع. في الفئة المجانية جوجل ممكن تستخدم المحتوى لتحسين منتجاتها، والشروط ممكن تتغير.</p>
+          </div>
+          <div>
+            <p className="font-bold">آخر تقرير لفحص روابط المصادر</p>
+            <p className="mt-1 text-xs">{linksReport.checkedAt.slice(0, 10)}: {linksReport.total} رابط، ميت {linksReport.dead.length}، غير متحقق منه {linksReport.unverified.length}.</p>
+            <p className="mt-2 text-[11px] text-slate-500">التقرير ده مضمّن في النسخة وقت التجهيز مش حي. «غير متحقق منه» يعني مفيش رد أو رفض من الموقع (مواقع .gov.eg كتير بتمنع الاتصال من الخارج)، مش إنه ميت. الفحص اليومي جاهز في المصدر لكنه مش شغال: مش منشور ولا مفعّل.</p>
+          </div>
         </div>
       </Card>}
     </div>

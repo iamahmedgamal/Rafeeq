@@ -217,7 +217,7 @@ test('V2.0.0 Static Bundle Integrity: every import in src/ and api/ resolves to 
   const comm = fs.readFileSync('src/components/Community.jsx', 'utf8')
   assert.ok(comm.includes('commSearch') && comm.includes('activeTags'))
   const aiApi = fs.readFileSync('api/ai.js', 'utf8')
-  assert.ok(aiApi.includes('callGeminiWithFallback') && aiApi.includes('gemini-2.0-flash'))
+  assert.ok(aiApi.includes('callGeminiWithFallback') && aiApi.includes('gemini-3.6-flash'))
 })
 
 test('V2.0.0 Branded Card Image Engine: uses Alexandria font, draws official Rafeeq logo, and embeds https://rafeeq-eg.vercel.app/', () => {

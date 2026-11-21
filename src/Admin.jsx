@@ -40,7 +40,7 @@ const AdminAutomation=lazy(()=>import('./AdminAutomation'))
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
-import {APP_TONES,ADHAN_STYLES,DEFAULT_SMART_TEMPLATES,PRAYER_VOICES,SMART_NOTIF_CATEGORIES,previewAdhanSound,previewRafeeqChime} from './utils/notificationPrefs'
+import {sanitizeAdvicePolicy,pickAdviceTemplates,APP_TONES,ADHAN_STYLES,DEFAULT_SMART_TEMPLATES,PRAYER_VOICES,SMART_NOTIF_CATEGORIES,previewAdhanSound,previewRafeeqChime} from './utils/notificationPrefs'
 import {ADHKAR_CATS} from './data/worship'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
@@ -141,6 +141,14 @@ function AdminSession({s}){
   const [proPriceYearly,setProPriceYearly]=useState('299')
   const [defaultPrayerStyle,setDefaultPrayerStyle]=useState('voice')
   const [defaultAppTone,setDefaultAppTone]=useState('tone1')
+  const [advEnabled,setAdvEnabled]=useState(true)
+  const [advMax,setAdvMax]=useState(3)
+  const [updNoticeOn,setUpdNoticeOn]=useState(true)
+  const [advQuietOn,setAdvQuietOn]=useState(true)
+  const [advQuietFrom,setAdvQuietFrom]=useState('23:00')
+  const [advQuietTo,setAdvQuietTo]=useState('06:30')
+  const [advCats,setAdvCats]=useState({smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartFamily:'off',smartGeneral:'off'})
+  const [updText,setUpdText]=useState('')
   const [prayerAudioOverrides,setPrayerAudioOverrides]=useState({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:''})
   const [disabledTones,setDisabledTones]=useState([])
   const [shareMsg,setShareMsg]=useState('')
@@ -254,6 +262,7 @@ function AdminSession({s}){
     proPriceYearly:Math.max(1,Number(proPriceYearly)||299),
     defaultPrayerStyle,
     defaultAppTone,
+    advicePolicy:sanitizeAdvicePolicy({enabled:advEnabled,maxPerDay:Math.max(0,Math.min(5,Math.round(Number(advMax))||0)),updateNotice:updNoticeOn,quiet:{enabled:advQuietOn,from:advQuietFrom,to:advQuietTo},categoryDefaults:advCats,updateText:updText}),
     prayerAudioOverrides,
     disabledTones,
     shareMessage:shareMsg.trim(),
@@ -344,7 +353,7 @@ function AdminSession({s}){
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
     if(sourceHasData(settings.state)){
       setSettingsReady(true)
-      setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'');setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||39));setProPriceYearly(String(apd.proPriceYearly||299));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
+      setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'');setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||39));setProPriceYearly(String(apd.proPriceYearly||299));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
     }
@@ -968,6 +977,32 @@ function AdminSession({s}){
                 </div>
                 <button type="button" onClick={()=>setSmartTemplates(DEFAULT_SMART_TEMPLATES)} className="text-xs font-bold text-rose-600 underline">استعادة القوالب الافتراضية</button>
               </div>
+              <div className="grid gap-2 rounded-2xl border border-softgray bg-paper p-3 text-xs dark:border-night-line dark:bg-night sm:grid-cols-3">
+                <label className="flex items-center gap-2 font-bold"><input type="checkbox" checked={advEnabled} onChange={e=>setAdvEnabled(e.target.checked)}/>تفعيل النصائح والتنبيهات الذكية</label>
+                <label className="flex items-center gap-2 font-bold">الحد الأقصى في اليوم<input className={inp+' !w-16'} type="number" min="0" max="5" value={advMax} onChange={e=>setAdvMax(e.target.value)}/></label>
+                <label className="flex items-center gap-2 font-bold"><input type="checkbox" checked={updNoticeOn} onChange={e=>setUpdNoticeOn(e.target.checked)}/>إشعار هادي عند صدور تحديث</label>
+                <div className="grid gap-2 rounded-xl border border-softgray p-2 sm:col-span-3 sm:grid-cols-3 dark:border-night-line">
+                  <label className="flex items-center gap-2 font-bold"><input type="checkbox" checked={advQuietOn} onChange={e=>setAdvQuietOn(e.target.checked)}/>ساعات هدوء افتراضية للنصائح</label>
+                  <label className="flex items-center gap-2 font-bold">من<input className={inp+' !w-32'} type="time" value={advQuietFrom} onChange={e=>setAdvQuietFrom(e.target.value)}/></label>
+                  <label className="flex items-center gap-2 font-bold">إلى<input className={inp+' !w-32'} type="time" value={advQuietTo} onChange={e=>setAdvQuietTo(e.target.value)}/></label>
+                  <p className="text-[11px] text-slate-500 sm:col-span-3">دي القيم الافتراضية لمن لم يضبط ساعاته بنفسه. اختيار المستخدم المحفوظ على جهازه بيغلبها. الصلاة وتذكيراته بره الموضوع.</p>
+                </div>
+                <div className="grid gap-2 rounded-xl border border-softgray p-2 sm:col-span-3 sm:grid-cols-5 dark:border-night-line">
+                  {[['smartAdhkar','الأذكار'],['smartFasting','الصيام'],['smartServices','الخدمات'],['smartFamily','الأسرة'],['smartGeneral','عام']].map(([k,l])=><label key={k} className="flex flex-col gap-1 font-bold">{l}<select className={inp} value={advCats[k]} onChange={e=>setAdvCats(c=>({...c,[k]:e.target.value}))}><option value="sound">بصوت</option><option value="silent">صامت</option><option value="off">إيقاف</option></select></label>)}
+                  <p className="text-[11px] text-slate-500 sm:col-span-5">الحالة الافتراضية لكل نوع نصائح لمن لم يختر بنفسه. اختيار المستخدم المحفوظ بيغلبها.</p>
+                </div>
+                <label className="flex flex-col gap-1 font-bold sm:col-span-3">نص إشعار التحديث (اختياري، 100 حرف، استخدم {'{version}'} للإصدار)<input className={inp} maxLength={100} value={updText} onChange={e=>setUpdText(e.target.value)} placeholder="الإصدار {version} جاهز. افتح رفيق وحدّث من حسابي."/></label>
+                <p className="text-[11px] text-slate-500 sm:col-span-3">الصلاة وتذكيرات المستخدم نفسه (دوا وأسرة ووثائق) مش بتتأثر بالإعدادات دي. اضغط «حفظ إعدادات الأصوات والإشعارات» اللي فوق عشان تتطبق.</p>
+              </div>
+              {(()=>{
+                const on=smartTemplates.filter(t=>t&&t.enabled!==false)
+                const kept=pickAdviceTemplates(on,Math.max(0,Number(advMax)||0))
+                const dropped=on.filter(t=>!kept.includes(t))
+                return <p role="status" className={'rounded-xl px-3 py-2 text-[11px] font-bold '+(dropped.length?'bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-200':'bg-mint-wash text-nile dark:bg-brand/15 dark:text-mint')}>
+                  التطبيق يرسل حد أقصى {advMax} نصائح في اليوم للمستخدم (مواقيت الصلاة وتذكيرات المستخدم نفسه مش محسوبة)، {advQuietOn?<>وبيوقفها بين {advQuietFrom} و{advQuietTo} ما لم يغيّر المستخدم ساعاته أو يقفل الهدوء،</>:<>وساعات الهدوء الافتراضية مقفولة (المستخدم يقدر يفعّلها)،</>} والحالة الافتراضية لكل فئة زي ما محدد فوق ومن غير ما المستخدم يختار.
+                  {dropped.length?` القوالب دي لن تُرسل في الأيام المزدحمة: ${dropped.map(t=>t.title||t.id).join('، ')}.`:' كل القوالب المفعّلة داخل الحد.'}
+                </p>
+              })()}
               <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
                 {smartTemplates.map((tpl,idx)=>(
                   <div key={tpl.id||idx} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">

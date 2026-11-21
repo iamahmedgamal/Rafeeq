@@ -14,7 +14,7 @@ import { useModal } from './utils/useModal'
 import { dismissActiveModal, hasPendingModalBack } from './utils/modalStack'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import AiAssistant from './components/AiAssistant'
-import { autoScheduleStartupReminders, requestAllNotificationPermissions } from './utils/notificationPrefs'
+import { autoScheduleStartupReminders, notifyAppUpdate, requestAllNotificationPermissions } from './utils/notificationPrefs'
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
@@ -27,7 +27,7 @@ import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings} from './utils/nativeSystem'
 import {addRanges,formatFeeRange,parseFeeRange} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
-import {Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
+import {BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
@@ -56,7 +56,7 @@ import {getCurrentCoords} from './utils/location'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
-import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
@@ -380,7 +380,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   return <div className="space-y-3">
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
-        <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث بالاسم (مثال: تجديد بطاقة، جواز سفر، فيش جنائي، شهر عقاري...)" value={q} onChange={e=>setQ(e.target.value)}/>
+        <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث بالاسم، مثل: تجديد بطاقة" value={q} onChange={e=>setQ(e.target.value)}/>
         <div className="flex items-center gap-2">
           <button onClick={()=>setView('trips')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}
@@ -463,7 +463,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const checkingUpdateRef=useRef(false)
   const [delOpen,setDelOpen]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
-  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false||next.smartFamily==='off')syncGroup('fam',[]).catch(()=>{});if(next.general===false||next.smartServices==='off')syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
+  const advicePolicy=getAdvicePolicy()
+  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
@@ -702,10 +703,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           </div>
         </div>
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">🧠 الإشعارات الذكية والتذكيرات اليومية (بصوت / صامت / إيقاف)</p>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">النصائح والتذكيرات الاختيارية (بصوت / صامت / إيقاف)</p>
           <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
             {SMART_NOTIF_CATEGORIES.map(cat=>{
-              const cur=nprefs[cat.key]||'sound'
+              const cur=nprefs[cat.key]||DEFAULT_NOTIF_PREFS[cat.key]||'off'
               return (
                 <div key={cat.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5 last:border-0 dark:border-night-line">
                   <div className="min-w-0 flex-1">
@@ -713,20 +714,27 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
                     {cat.sub&&<span className="block text-[10px] text-slate-400">{cat.sub}</span>}
                   </div>
                   <div className="flex shrink-0 gap-1 rounded-xl bg-paper p-0.5 dark:bg-night">
-                    {[['sound','🔊 بصوت'],['silent','🔕 صامت'],['off','⛔ إيقاف']].map(([m,ml])=>(
+                    {[['sound','بصوت',Volume2],['silent','صامت',BellOff],['off','إيقاف',Ban]].map(([m,ml,Ic])=>(
                       <button key={m} type="button" onClick={()=>{
                         const patch={[cat.key]:m}
                         if(cat.key==='smartFasting')patch.fasting=(m!=='off')
-                        if(cat.key==='smartFamily')patch.family=(m!=='off')
-                        if(cat.key==='smartGeneral')patch.general=(m!=='off')
                         updPref({...nprefs,...patch})
-                      }} className={'whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-bold transition-colors '+(cur===m?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{ml}</button>
+                      }} className={'whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-bold transition-colors '+(cur===m?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}><Ic size={12} className="ml-1 inline" aria-hidden="true"/>{ml}</button>
                     ))}
                   </div>
                 </div>
               )
             })}
           </div>
+        </div>
+        <p className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400">مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً. {advicePolicy.enabled?`النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى ${advicePolicy.maxPerDay} في اليوم.`:'النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.'}</p>
+        <div>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">ساعات الهدوء للنصائح (من 11 مساءً لـ 6:30 صباحاً)</p>
+          <PfSegment value={nprefs.quietHours?.enabled===false?'off':'on'} onChange={v=>updPref({...nprefs,quietHours:{...(nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours),enabled:v==='on'}})} options={[['on','مفعّلة'],['off','مقفولة']]}/>
+        </div>
+        <div>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها</p>
+          <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on','شغّالة'],['off','متوقفة']]}/>
         </div>
         <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="w-full rounded-xl bg-brand py-3 text-[13px] font-bold text-white disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
         {testMsg&&<p role="status" className="rounded-xl bg-mint-wash/70 px-3 py-2 text-[12px] font-bold text-nile dark:bg-brand/15 dark:text-mint">{testMsg}</p>}
@@ -972,7 +980,7 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},li
       <input ref={input} type="search" dir="auto" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)}
         onKeyDown={e=>{if(e.key==='Escape'&&q){e.preventDefault();clear()}}}
         aria-label={en?'Search for a service, station or section':'ابحث عن خدمة أو محطة أو قسم'}
-        placeholder={en?'Search for a service or station':'ابحث عن خدمة أو محطة، زي تجديد البطاقة'}
+        placeholder={en?'Search a service or station':'ابحث عن خدمة أو محطة'}
         className="min-h-12 min-w-0 flex-1 bg-transparent text-sm font-medium outline-none"/>
       {q&&<button type="button" onClick={clear} aria-label={t('clearSearch')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={17} aria-hidden="true"/></button>}
     </form>
@@ -1120,7 +1128,7 @@ export default function SuperApp({theme,setTheme}){
       autoScheduleStartupReminders().catch(()=>{})
       registerNativePushToken(false).catch(()=>{})
       syncAllWidgets().catch(()=>{})
-      const refreshUpdate=()=>checkForAppUpdate().then(u=>{if(active)setRemoteVersion(u)})
+      const refreshUpdate=()=>checkForAppUpdate().then(u=>{if(active)setRemoteVersion(u);if(u)notifyAppUpdate(u)})
       refreshUpdate().catch(()=>{})
       import('@capacitor/local-notifications').then(({LocalNotifications})=>listen(LocalNotifications,'localNotificationActionPerformed',ev=>{
         const n=ev?.notification||{}
@@ -1312,7 +1320,7 @@ export default function SuperApp({theme,setTheme}){
   }
 
 
-  return <div className="mx-auto max-w-xl px-4 pb-28" lang={lang} dir={lang==='en'?'ltr':'rtl'}>
+  return <div className="mx-auto max-w-xl px-4 pb-40" lang={lang} dir={lang==='en'?'ltr':'rtl'}>
     <a href="#app-content" onClick={e=>{e.preventDefault();document.getElementById('app-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{lang==='en'?'Skip to content':'انتقل إلى المحتوى'}</a>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto flex max-w-md items-center gap-1 rounded-2xl border border-brand/30 bg-nile text-white shadow-xl">
       <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start">
@@ -1485,9 +1493,9 @@ export default function SuperApp({theme,setTheme}){
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
-          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-1 pb-2 pt-2.5 text-center text-[10px] leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
+          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-0.5 pb-2 pt-2.5 text-center text-[11px] leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
             <span className={'absolute top-0 h-[3px] w-7 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
-            <I size={19} aria-hidden="true" strokeWidth={active?2.3:1.8}/><span className="break-words">{l}</span>
+            <I size={19} aria-hidden="true" strokeWidth={active?2.3:1.8}/><span className="whitespace-nowrap">{l}</span>
           </button>
         })}
       </div>

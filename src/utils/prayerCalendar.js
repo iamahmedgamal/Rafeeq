@@ -1,3 +1,4 @@
+import { PRAYER_CITY_COORDS } from './prayerCities.js'
 export const PRAYER_KEYS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
 
 export function localDateKey(now = new Date(), timezone) {
@@ -34,6 +35,10 @@ export function upcomingPrayerDays(days, now = new Date()) {
 }
 
 export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' }, now = new Date(), signal) {
+  const byGps = Number.isFinite(latitude) && Number.isFinite(longitude)
+  if (!byGps && PRAYER_CITY_COORDS[city]) {
+    ;[latitude, longitude] = PRAYER_CITY_COORDS[city]
+  }
   const [year, month] = localDateKey(now, 'Africa/Cairo').split('-').map(Number)
   const months = [new Date(Date.UTC(year, month-1, 1)), new Date(Date.UTC(year, month, 1))]
   const hasCoords = Number.isFinite(latitude) && Number.isFinite(longitude)
@@ -45,6 +50,7 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
     if (!response.ok) throw new Error('Prayer calendar unavailable')
     const payload = await response.json()
     if (!Array.isArray(payload.data)) throw new Error('Invalid prayer calendar')
+    if (!byGps && payload.data.some(d => d?.meta?.timezone && d.meta.timezone !== 'Africa/Cairo')) throw new Error('Prayer calendar returned a non-Egypt timezone')
     return payload.data.map(day => {
       const [d,m,y] = String(day.date?.gregorian?.date || '').split('-')
       return { dateKey:`${y}-${m}-${d}`, timezone:'Africa/Cairo', timings:day.timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '' }

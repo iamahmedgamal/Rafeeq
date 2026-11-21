@@ -112,15 +112,51 @@ export const EXPENSE_CATEGORIES = [
   { id: 'other', label: '🛍️ مصروفات متنوعة وتحويلات', keywords: ['تحويل', 'إنستا باي', 'انستا باي', 'شراء', 'هدية', 'لبس', 'ملابس'] }
 ]
 
+// Digits in any script -> western digits; Arabic decimal/thousands marks -> . and ,
+export function normalizeNumberText(text = '') {
+  return String(text || '')
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/\u066B/g, '.')
+    .replace(/\u066C/g, ',')
+}
+
+// One numeric token -> number. Thousands separators (1,500 / 1.500 / 1,500.50) are not decimals.
+export function parseAmountToken(token = '') {
+  const t = String(token).trim()
+  if (!/^\d[\d.,]*$/.test(t)) return NaN
+  // 1,500 / 12,345,678 / 1,500.50 : comma groups of three, optional .dd
+  if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(t)) return Number(t.replace(/,/g, ''))
+  // 1.500 / 1.500.000 : dot groups of three (never a valid 3-digit decimal for EGP), optional ,dd
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) return Number(t.replace(/\./g, '').replace(',', '.'))
+  // 12,5 / 12.50 / 150
+  if (/^\d+([.,]\d{1,2})?$/.test(t)) return Number(t.replace(',', '.'))
+  return NaN
+}
+
+const CURRENCY_WORD = '(?:جنيه|جنية|ج\\.م|ج\\.?م|جم|egp|le|l\\.e|pound)'
+
+export function extractAmount(rawText = '') {
+  const norm = normalizeNumberText(rawText)
+  const NUM = '\\d[\\d.,]*\\d|\\d'
+  const near = new RegExp('(' + NUM + ')\\s*' + CURRENCY_WORD + '(?![\\p{L}])|' + CURRENCY_WORD + '\\s*(' + NUM + ')', 'iu')
+  const cm = norm.match(near)
+  const cands = []
+  if (cm) cands.push(cm[1] || cm[2])
+  for (const m of norm.matchAll(new RegExp(NUM, 'g'))) cands.push(m[0])
+  for (const c of cands) {
+    const v = parseAmountToken(c)
+    if (Number.isFinite(v) && v > 0) return Math.round(v * 100) / 100
+  }
+  return null
+}
+
 export function parseSmartExpenseText(rawText = '') {
   const txt = String(rawText || '').trim()
   if (!txt) return null
-  // Convert Arabic-Indic digits to Western digits
-  const normalizedDigits = txt.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-  const m = normalizedDigits.match(/(\d+(?:[.,]\d{1,2})?)/)
-  if (!m) return null
-  const amount = Math.round(Number(m[1].replace(',', '.')) * 100) / 100
-  if (!Number.isFinite(amount) || amount <= 0) return null
+  const normalizedDigits = normalizeNumberText(txt)
+  const amount = extractAmount(txt)
+  if (amount === null) return null
 
   const lower = normalizedDigits.toLowerCase()
   let matchedCat = EXPENSE_CATEGORIES[EXPENSE_CATEGORIES.length - 1]

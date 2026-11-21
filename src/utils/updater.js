@@ -1,6 +1,6 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.9.1'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 291
-export const APP_RELEASE_NOTES = "إضافة طلب إذن الكاميرا الفوري لأندرويد عند مسح الباركود.\nدعم الاستيراد الجماعي للمنتجات والبدائل من لوحة الإدارة.\nتبسيط التبليغ عن الباركود المفقود وإظهار بلد تسجيل الكود.\nتنظيف بيانات المدارس من الأرقام الوهمية والسجلات المكررة."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.0'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 292
+export const APP_RELEASE_NOTES = "تصحيح قراءة مبالغ المصاريف (1,500 بقت 1500).\nمواقيت الصلاة بالإحداثيات لكل المحافظات، وتصحيح الفيوم والوادي الجديد.\nإشعارات أهدأ: الصلاة دايماً، والنصائح اختيارية وبحد أقصى 3 في اليوم وبدون إزعاج بالليل.\nتحسينات في الشكل: عناوين التبويبات، شريط الصلاة، البحث، وزر اسأل رفيق."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
