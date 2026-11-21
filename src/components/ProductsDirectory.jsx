@@ -248,7 +248,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       }
       const {scanProductVideo}=await import('../utils/productScanner')
       if(!active)return
-      const controls=await scanProductVideo(video.current,code=>finish(code?'':'الرمز ده مفيهوش رقم منتج معروف.',code))
+      const controls=await scanProductVideo(video.current,code=>finish(code?'':'الرمز ده مفيهوش رقم منتج معروف.',code),message=>{if(active)setScanMessage(message)})
       if(active)scanner=controls
       else controls.stop()
     })().catch(()=>finish('الكاميرا ما اتفتحتش. اختار صورة أو اكتب الباركود.'))
