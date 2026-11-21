@@ -25,7 +25,7 @@ test('products: plain browsing keeps the page size, unconfirmed hidden by defaul
 test('barcode result line comes before the empty card and makes no safe or unsafe claim', () => {
   const s = read('src/components/ProductsDirectory.jsx')
   assert.ok(s.indexOf('{exact&&!pending&&!failed&&<p role="status"') < s.indexOf('{empty&&<section'))
-  assert.match(s, /مش معناه إنه آمن أو غير آمن/)
+  assert.match(s, /معندناش معلومات كفاية لتحديد موقفه من المقاطعة/)
 })
 
 test('transit starts empty and the assistant button is icon-only', () => {
