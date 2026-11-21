@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
-import { Camera, ExternalLink, PackageSearch, Search } from 'lucide-react'
+import { Camera, CupSoda, ExternalLink, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
@@ -46,8 +46,10 @@ function filterSeedProducts(term, browseKey, exact) {
 function mergeWithSeed(remoteRows, term, browseKey, exact) {
   const seed = filterSeedProducts(term, browseKey, exact)
   if (!remoteRows.length) return seed
+  // Plain browsing keeps the 25-row page: the bundled seed is only merged into searches.
+  if (!term && !exact) return remoteRows
   const seen = new Set(remoteRows.flatMap(r => [r.id, r.gtin].filter(Boolean)))
-  return [...remoteRows, ...seed.filter(r => !seen.has(r.id) && !(r.gtin && seen.has(r.gtin)))]
+  return [...remoteRows, ...seed.filter(r => !seen.has(r.id) && !(r.gtin && seen.has(r.gtin))).slice(0, 25)]
 }
 function compressProductThumb(file) {
   return new Promise((resolve, reject) => {
@@ -70,23 +72,7 @@ function compressProductThumb(file) {
 }
 
 
-const BRAND_BADGE_COLORS = {
-  'Coca-Cola': '#E11D48', 'Sprite': '#16A34A', 'Pepsi': '#1D4ED8', 'Nescafe': '#78350F',
-  'Oreo': '#1E3A8A', 'Heinz': '#B91C1C', 'Lipton': '#CA8A04', 'Pampers': '#0D9488',
-  'Carrefour': '#1D4ED8', "McDonald's": '#DC2626', 'Pizza Hut': '#B91C1C', 'Burger King': '#D97706',
-  "Domino's": '#0369A1', "Papa John's": '#15803D', 'Intel': '#0284C7', 'Microsoft': '#2563EB',
-  'Siemens': '#0F766E', 'Chevron': '#1D4ED8', 'AXA': '#1E40AF', 'Disney+': '#1D4ED8',
-  'HP': '#0284C7', 'Dell': '#0369A1', 'Reebok': '#111827', "Lay's": '#CA8A04',
-  'Persil': '#15803D', 'Dettol': '#16A34A', 'Juhayna': '#0F766E', 'V7': '#EA580C',
-  'Panda': '#0F766E', 'Spiro Spathis': '#15803D', 'Domty': '#B45309', 'Obour Land': '#166534',
-  'Edita': '#7C3AED', 'Corona': '#991B1B', 'Bisco Misr': '#0369A1', 'Lamar': '#0284C7',
-  'Safi': '#0369A1', 'Baraka': '#0284C7', 'Elano': '#0EA5E9'
-}
-function brandInitials(row) {
-  const b = String(row.brand || row.nameEn || row.name || '?').trim()
-  const parts = b.split(/\s+/).filter(Boolean)
-  return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : b.slice(0, 2).toUpperCase()
-}
+const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Sparkles, cleaning: SprayCan, home: Package, other: Package }
 
 export default function ProductsDirectory({ lang = 'ar', title }) {
   const en = lang === 'en'
@@ -220,7 +206,12 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     }))
     return () => { current = false }
   }, [exact,reload])
-  const visible = exact ? (match ? [match] : []) : records
+  const [showUnconfirmed,setShowUnconfirmed]=useState(false)
+  const isUnconfirmed=row=>currentProductClassification(row,criteria)==='unknown'
+  const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
+  const confirmedRows=records.filter(row=>!isUnconfirmed(row))
+  const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0
+  const visible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:records
   const pending = exact ? match === undefined : state === 'loading'
   const failed = exact ? match === false : ['error','index','denied'].includes(state)
   const shortSearch = !exact && term.length === 1
@@ -383,6 +374,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     </form>}
     {status&&<p role="status" className="text-sm">{status}</p>}
     {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('السجلات المنشورة','Published records'):tr('أحدث المراجعات المطابقة','Latest matching reviews')}</h2>}
+    {exact&&!pending&&!failed&&<p role="status" className="rounded-2xl bg-paper p-3 text-sm leading-6 dark:bg-night-2">{match?(()=>{const c=currentProductClassification(match,criteria);return c==='unknown'?tr('لقينا المنتج بالباركود '+exact+'، لكن تصنيفه غير مؤكد ومفيش عليه حكم مقاطعة.','Found barcode '+exact+', but its classification is unconfirmed and no boycott judgement is made.'):tr('لقينا المنتج بالباركود '+exact+'. التصنيف وتاريخ المراجعة والمصدر في الكارت.','Found barcode '+exact+'. Classification, review date and source are on the card.')})():tr('الباركود '+exact+' مش في بياناتنا. ده مش معناه إنه آمن أو غير آمن.','Barcode '+exact+' is not in our data. That does not mean it is safe or unsafe.')}</p>}
     <div className="grid gap-3 lg:grid-cols-2">
     {visible.map(row => {
       const classification=currentProductClassification(row,criteria)
@@ -393,7 +385,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         <div className="flex items-center gap-3">
           {isValidProductImage(row.imageUrl)
             ?<img src={row.imageUrl} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
-            :<span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xs font-extrabold text-white shadow-sm" style={{backgroundColor:BRAND_BADGE_COLORS[row.brand]||(classification==='listed'?'#BE123C':'#0F766E')}}>{brandInitials(row)}</span>}
+            :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200')}><Icon size={22}/></span>})()}
           <div className="min-w-0 flex-1">
             <h2 dir="auto" className="text-lg font-bold leading-snug">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
             {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
@@ -405,7 +397,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
           {row.brand&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
           {row.origin&&<span className="text-slate-500">· {row.origin}</span>}
         </div>
-        {!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('البدائل المتاحة:','Alternatives:')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('البدائل المتاحة:','Alternatives:')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
         <details className="text-xs">
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>
           <div className="mt-2 space-y-2">
@@ -426,6 +418,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       </article>
     })}
     </div>
+    {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج غير مؤكد (من Open Food Facts)','Show '+hiddenCount+' unconfirmed items (from Open Food Facts)')}</button>}
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
     </button>}

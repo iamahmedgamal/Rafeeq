@@ -50,8 +50,8 @@ function ticketTier(count){
 export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [sub,setSub]=useState('metro')
   const [suggestSignal,setSuggestSignal]=useState(0)
-  const [fromSt,setFromSt]=useState('عدلي منصور')
-  const [toSt,setToSt]=useState('السادات')
+  const [fromSt,setFromSt]=useState('')
+  const [toSt,setToSt]=useState('')
   const [line4Choice,setIncLine4]=useState(null)
   const incLine4=line4Choice??remoteCfg.metroLine4Enabled===true
   const [nearest,setNearest]=useState(null)
@@ -132,7 +132,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     return location?{...station,lat:location.lat,lng:location.lng}:station
   })
 
-  const route=solveMetroRoute(fromSt,toSt,incLine4)
+  const route=fromSt&&toSt&&fromSt!==toSt?solveMetroRoute(fromSt,toSt,incLine4):null
   const brtSolved=solveBrtRoute(brtFrom,brtTo)
   const lrtSolved=solveLrtOrMonorailRoute(lrtNet,lrtFrom,lrtTo)
 
@@ -289,12 +289,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
           <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('from')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
-            <div><span className="block text-[10px] text-slate-500">محطة الركوب</span><span className="text-xs font-extrabold">{fromSt}</span></div>
+            <div><span className="block text-[10px] text-slate-500">محطة الركوب</span><span className={'text-xs font-extrabold '+(fromSt?'':'text-slate-400 font-semibold')}>{fromSt||'اختار محطة الركوب (مثلًا: عدلي منصور)'}</span></div>
             <Search size={14} className="text-brand"/>
           </button>
           <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="sm:col-span-1 flex justify-center p-2.5 rounded-xl bg-slate-100 dark:bg-night active:scale-95 transition-transform" aria-label="تبديل"><ArrowUpDown size={15}/></button>
           <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('to')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
-            <div><span className="block text-[10px] text-slate-500">محطة النزول</span><span className="text-xs font-extrabold">{toSt}</span></div>
+            <div><span className="block text-[10px] text-slate-500">محطة النزول</span><span className={'text-xs font-extrabold '+(toSt?'':'text-slate-400 font-semibold')}>{toSt||'اختار محطة النزول (مثلًا: السادات)'}</span></div>
             <Search size={14} className="text-brand"/>
           </button>
         </div>
@@ -304,6 +304,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </label>
       </div>
 
+      {!route&&<p role="status" className="rounded-3xl bg-white p-4 text-center text-xs leading-6 text-slate-600 shadow-sm dark:bg-night-2 dark:text-slate-300">{fromSt&&toSt&&fromSt===toSt?'محطة الركوب والنزول نفس المحطة. اختار محطتين مختلفتين.':'اختار من أنهي محطة هتركب وفين هتنزل، وهنحسبلك المسار والأجرة وعدد المحطات.'}</p>}
       {route&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -365,7 +366,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
               const hiddenBetween=!showAllSteps&&route.steps.length>7&&hasNext
               return <div key={`${s.station}_${idx}`} className="flex items-stretch gap-3">
                 <div className="flex flex-col items-center w-5 shrink-0">
-                  <span className={'mt-1.5 h-3.5 w-3.5 rounded-full shrink-0 border-2 border-white dark:border-night '+(isFirst?'animate-pulse ring-4 ring-brand/25 ':isXfer?'ring-4 ring-amber-400/30 ':'')+st.dot}/>
+                  <span className={'mt-1.5 h-3.5 w-3.5 rounded-full shrink-0 border-2 border-white dark:border-night '+(isFirst?'motion-safe:animate-pulse ring-4 ring-brand/25 ':isXfer?'ring-4 ring-amber-400/30 ':'')+st.dot}/>
                   {hasNext&&<span className="w-0.5 flex-1 my-0.5 rounded-full" style={{backgroundColor:st.color,minHeight:hiddenBetween?'22px':'16px',opacity:hiddenBetween?0.55:0.9}}/>}
                 </div>
                 <div className="flex-1 pb-2.5 flex items-center justify-between gap-2">
