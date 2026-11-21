@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { communityFeedErrorText } from '../src/utils/communityFeedError.js'
+
+const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8')
+
+test('community feed errors name the failure class and never read as an empty feed', () => {
+  assert.match(communityFeedErrorText('failed-precondition'), /failed-precondition/)
+  assert.match(communityFeedErrorText('permission-denied'), /permission-denied/)
+  assert.match(communityFeedErrorText('unavailable'), /الاتصال/)
+  assert.match(communityFeedErrorText('x', true), /Try again/)
+  assert.match(read('src/components/Community.jsx'), /!loading && !feedError && !visiblePosts\.length/)
+})
+
+test('products: plain browsing keeps the page size, unconfirmed hidden by default, no alternatives on unconfirmed', () => {
+  const s = read('src/components/ProductsDirectory.jsx')
+  assert.match(s, /if \(!term && !exact\) return remoteRows/)
+  assert.match(s, /\.slice\(0, 25\)/)
+  assert.match(s, /showUnconfirmed/)
+  assert.match(s, /classification!=='unknown'&&!!row\.alternatives\?\.length/)
+  assert.doesNotMatch(s, /brandInitials/)
+})
+
+test('barcode result line comes before the empty card and makes no safe or unsafe claim', () => {
+  const s = read('src/components/ProductsDirectory.jsx')
+  assert.ok(s.indexOf('{exact&&!pending&&!failed&&<p role="status"') < s.indexOf('{empty&&<section'))
+  assert.match(s, /مش معناه إنه آمن أو غير آمن/)
+})
+
+test('transit starts empty and the assistant button is icon-only', () => {
+  const t = read('src/components/Transit.jsx')
+  assert.match(t, /const \[fromSt,setFromSt\]=useState\(''\)/)
+  assert.match(t, /const \[toSt,setToSt\]=useState\(''\)/)
+  assert.doesNotMatch(read('src/components/AiAssistant.jsx'), /tab==='home'&&<span>/)
+})
+
+test('khatma has a done mark and an optional, off-by-default reminder', () => {
+  const w = read('src/components/Worship.jsx')
+  assert.match(w, /rfq_khatmah_done/)
+  assert.match(w, /useState\(\(\) => ls\.get\('rfq_khatmah_remind'\) \|\| ''\)/)
+  assert.match(w, /cancelLocalNotification\(7001\)/)
+})
