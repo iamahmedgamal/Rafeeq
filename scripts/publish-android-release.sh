@@ -76,15 +76,20 @@ rollback() {
 trap rollback EXIT
 gh release edit "$tag" --repo "$repo" --draft=false --latest
 official=false
-for attempt in 1 2 3 4 5 6 7 8 9 10; do
+max_attempts=30
+for attempt in $(seq 1 "$max_attempts"); do
   latest_loc=$(curl -sIL -o /dev/null -w '%{url_effective}' -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "https://github.com/$repo/releases/latest" || true)
+  # Diagnostics only (public URLs, no tokens): where the download alias points and its cache headers.
+  alias_probe=$(curl -sIL -o /dev/null -w 'status=%{http_code} final=%{url_effective}' -H 'Cache-Control: no-cache' "https://github.com/$repo/releases/latest/download/rafeeq.apk" | sed 's/[?].*$//' || true)
+  echo "Attempt $attempt/$max_attempts: latest=${latest_loc%%\?*} alias[$alias_probe]"
+  curl -sIL -o /dev/null -D - -H 'Cache-Control: no-cache' "https://github.com/$repo/releases/latest/download/rafeeq.apk" 2>/dev/null | grep -iE '^(age|cache-control|etag|last-modified|x-cache|content-length):' | tail -6 | sed 's/^/  header: /' || true
   if [[ "$latest_loc" == *"/releases/tag/$tag"* ]]; then
     if bash scripts/read-public-android-apk.sh "$work/official.apk" && cmp -s "$asset" "$work/official.apk"; then
       official=true
       break
     fi
   else
-    echo "Waiting for GitHub /releases/latest to switch to $tag (attempt $attempt/10, currently: $latest_loc)..."
+    echo "Waiting for GitHub /releases/latest to switch to $tag (attempt $attempt/$max_attempts, currently: $latest_loc)..."
   fi
   sleep 12
 done

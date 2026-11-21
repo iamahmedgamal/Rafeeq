@@ -84,6 +84,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [page, setPage] = useState(null)
   const [browseFallback,setBrowseFallback]=useState(false)
   const [serverPage,setServerPage]=useState(false)
+  const [seedLimit,setSeedLimit]=useState(25)
   const [reload, setReload] = useState(0)
   const [match, setMatch] = useState(undefined)
   const [state, setState] = useState('loading')
@@ -126,6 +127,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const applySeedFallback = () => {
     const seed = filterSeedProducts(term, browseKey, exact)
     setRecords(seed)
+    setSeedLimit(25)
     setPage(null)
     setBrowseFallback(true)
     setState('ready')
@@ -211,7 +213,11 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
   const confirmedRows=records.filter(row=>!isUnconfirmed(row))
   const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0
-  const visible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:records
+  const allVisible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:records
+  // Offline/seed fallback pages locally: 25 at a time, like the server path.
+  const localPaged = !exact && browseFallback && !serverPage && !page
+  const visible = localPaged ? allVisible.slice(0, seedLimit) : allVisible
+  const hasLocalMore = localPaged && allVisible.length > visible.length
   const pending = exact ? match === undefined : state === 'loading'
   const failed = exact ? match === false : ['error','index','denied'].includes(state)
   const shortSearch = !exact && term.length === 1
@@ -419,6 +425,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     })}
     </div>
     {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج غير مؤكد (من Open Food Facts)','Show '+hiddenCount+' unconfirmed items (from Open Food Facts)')}</button>}
+    {hasLocalMore&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
     </button>}

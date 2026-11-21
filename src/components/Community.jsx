@@ -1,4 +1,5 @@
 import { visibleProfileAsset } from '../utils/profileAssets'
+import { filterPostsByRoom } from '../utils/communityRooms.js'
 import { communityFeedErrorText } from '../utils/communityFeedError.js'
 import { publicAppearance } from '../utils/cosmetics'
 import RewardsCenter from './RewardsCenter'
@@ -53,6 +54,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [profile, setProfile] = useState(null)
   const [room, setRoom] = useState(initialRoom || 'services')
   const [tagFilter, setTagFilter] = useState('all')
+  const [roomFilter, setRoomFilter] = useState('all')
   const [viewMode, setViewMode] = useState('feed')
   const [posts, setPosts] = useState([])
   const [feedError,setFeedError]=useState('')
@@ -460,9 +462,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }
 
   const EN_ROOMS = {
-    services: { label: 'Gov Services Q&A', desc: 'Ask about paperwork, fees & real office visits' },
-    transit: { label: 'Transit & Streets', desc: 'Routes, traffic & fare updates' },
-    family: { label: 'Parents & Family', desc: 'Parenting tips & shared experiences (not medical advice)' }
+    services: { label: 'Paperwork & services', desc: 'Paperwork, fees, office steps & government services' },
+    transit: { label: 'Getting around', desc: 'Metro, trains, SuperJet & microbus: routes, traffic, fares & updates' },
+    family: { label: 'Home & family', desc: 'Home, family, kids, school & daily health (not medical advice)' }
   }
   const getRoomLabel = r => (lang === 'ar' && remoteCfg?.labels?.['room_' + r.id]?.trim()) || (lang === 'en' ? (EN_ROOMS[r.id]?.label || r.label) : r.label)
   const similarExistingPosts = (newTitle.trim().length >= 4
@@ -472,13 +474,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       }).slice(0, 2)
     : [])
 
-  const visiblePosts = (tagFilter === 'all'
+  const visiblePosts = filterPostsByRoom(tagFilter === 'all'
     ? posts
     : tagFilter === 'saved'
       ? posts.filter(p => bookmarkedIds.includes(p.id))
       : tagFilter === 'solved'
         ? posts.filter(p => !!p.acceptedCommentId)
-        : posts.filter(p => (p.tag || 'question') === tagFilter))
+        : posts.filter(p => (p.tag || 'question') === tagFilter), roomFilter)
     .filter(p => !blockedUids.includes(p.uid) && !p.deletedByUser && p.status !== 'deleted_by_user')
     .filter(p => {
       if (!commSearch.trim()) return true
@@ -543,6 +545,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         </div>
 
         {viewMode === 'feed' && (
+          <div className="space-y-2">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={en ? 'Community areas' : 'أقسام المجتمع'}>
+            <button type="button" aria-pressed={roomFilter === 'all'} onClick={() => setRoomFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (roomFilter === 'all' ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All areas' : 'كل الأقسام'}</button>
+            {COMMUNITY_ROOMS.map(r => (
+              <button type="button" key={r.id} aria-pressed={roomFilter === r.id} onClick={() => setRoomFilter(r.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (roomFilter === r.id ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{getRoomLabel(r)}</button>
+            ))}
+          </div>
           <div className="flex flex-wrap gap-1.5">
             <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All' : 'الكل'}</button>
             {activeTags.map(tg => (
@@ -554,6 +563,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-brass text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
               <Bookmark size={11} />المحفوظات ({bookmarkedIds.length})
             </button>
+          </div>
           </div>
         )}
         {viewMode === 'feed' && (
