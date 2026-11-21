@@ -53,3 +53,11 @@ test('seed fallback pages locally 25 at a time and legacy posts without a room s
   assert.deepEqual(filterPostsByRoom(posts, 'services'), [])
   assert.match(read('src/components/Community.jsx'), /filterPostsByRoom\(/)
 })
+
+test('assistant is an edge handle inside the page margin and community areas use the three broad domains', () => {
+  assert.match(read('src/App.jsx'), /fixed bottom-\[76px\] start-0 z-30/)
+  assert.match(read('src/components/AiAssistant.jsx'), /marginInlineStart: -20/)
+  const rooms = read('src/utils/communityProfile.js')
+  for (const label of ['ورقك ومصالحك', 'مواصلاتك', 'بيتك وأسرتك']) assert.ok(rooms.includes(label), label)
+  for (const id of ["'services'", "'transit'", "'family'"]) assert.ok(rooms.includes('id: ' + id), id)
+})

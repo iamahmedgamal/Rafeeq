@@ -17,6 +17,10 @@ function run(publicBytesForAttempt) {
   fs.mkdirSync(path.join(dir, 'scripts'))
   fs.writeFileSync(path.join(bin, 'sleep'), '#!/bin/sh\nexit 0\n', { mode: 0o755 })
   fs.writeFileSync(path.join(bin, 'curl'), '#!/bin/sh\ncase "$*" in *-w*url_effective*) echo "https://github.com/x/y/releases/tag/v9.9.9?token=SECRET";; esac\nexit 0\n', { mode: 0o755 })
+  // Some build images (for example Vercel's) ship without diffutils, so provide a byte-compare stand-in only when cmp is missing.
+  if (spawnSync('cmp', ['--version']).error) {
+    fs.writeFileSync(path.join(bin, 'cmp'), `#!/bin/sh\n[ "$1" = "-s" ] && shift\nexec "${process.execPath}" -e "const f=require('fs');process.exit(f.readFileSync(process.argv[1]).equals(f.readFileSync(process.argv[2]))?0:1)" "$1" "$2"\n`, { mode: 0o755 })
+  }
   fs.writeFileSync(path.join(dir, 'counter'), '0')
   fs.writeFileSync(path.join(dir, 'signed.apk'), 'signed-build')
   // Stand-in for scripts/read-public-android-apk.sh: serves whatever the public alias holds on this attempt.
@@ -38,7 +42,7 @@ test('guard keeps failing while the public APK is not the signed build, for the 
 
 test('guard accepts as soon as the public APK is byte-identical to the signed build', () => {
   const r = run(14)
-  assert.equal(r.status, 0)
+  assert.equal(r.status, 0, r.out)
   assert.match(r.out, /OFFICIAL=true/)
   assert.match(r.out, /Attempt 14\/30/)
   assert.doesNotMatch(r.out, /Attempt 15/)
