@@ -26,6 +26,9 @@ const REPORT_REASONS = [
   ['personal_info', 'نشر أرقام هواتف أو بيانات شخصية']
 ]
 
+const tsMs = v => (v && typeof v.toMillis === 'function') ? v.toMillis() : (typeof v === 'number' ? v : Date.parse(v) || 0)
+const byCreatedAt = (a, b) => tsMs(a.createdAt) - tsMs(b.createdAt)
+
 function renderMentionText(text = '', onMentionClick = null) {
   const parts = String(text || '').split(/(@[a-zA-Z0-9_]{3,20})/g)
   return parts.map((pt, i) =>
@@ -161,9 +164,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           setPosts(prev => prev.some(x => x.id === pObj.id) ? prev : [pObj, ...prev])
         }
         setOpenPostId(focusPostId)
-        const cSnap = await getDocs(query(collection(db, 'communityPosts', focusPostId, 'comments'), orderBy('createdAt', 'asc'), limit(80)))
+        const cSnap = await getDocs(query(collection(db, 'communityPosts', focusPostId, 'comments'), where('status', '==', 'active'), limit(200)))
         if (!live) return
-        const cList = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active')
+        const cList = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active').sort(byCreatedAt).slice(0, 80)
         setCommentsByPost(p => ({ ...p, [focusPostId]: cList }))
         setTimeout(() => {
           const el = (focusCommentId && document.getElementById('rfq-cmt-' + focusCommentId)) || document.getElementById('rfq-post-' + focusPostId)
@@ -267,7 +270,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     try {
       const [pSnap, uPostsSnap] = await Promise.all([
         getDoc(doc(db, 'communityProfiles', uid)),
-        getDocs(query(collection(db, 'communityPosts'), where('uid', '==', uid), limit(10)))
+        getDocs(query(collection(db, 'communityPosts'), where('uid', '==', uid), where('status', '==', 'active'), limit(10)))
       ])
       const prof = pSnap.exists() ? pSnap.data() : { uid, displayName: fallbackName, avatarId: fallbackAvatar, isPro: fallbackIsPro, points: 0, badges: [] }
       const userPosts = uPostsSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => x.status === 'active' && !x.isOfficialRafeeq).slice(0, 5)
@@ -380,8 +383,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     if (openPostId === postId) { setOpenPostId(null); return }
     setOpenPostId(postId)
     try {
-      const snap = await getDocs(query(collection(db, 'communityPosts', postId, 'comments'), orderBy('createdAt', 'asc'), limit(80)))
-      const cList = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active')
+      const snap = await getDocs(query(collection(db, 'communityPosts', postId, 'comments'), where('status', '==', 'active'), limit(200)))
+      const cList = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active').sort(byCreatedAt).slice(0, 80)
       setCommentsByPost(p => ({ ...p, [postId]: cList }))
       hydrateProfiles(cList)
     } catch {}

@@ -279,10 +279,19 @@ service cloud.firestore {
 
     // Community Rooms, Profiles, Usernames, Votes, Bookmarks & Reports (login required to read posts/comments)
     match /communityPosts/{pid} {
-      allow read: if authed() && request.auth.token.email != null;
+      // Deleted and held content is readable only by community moderators. An author may still see their own held post.
+      // List queries must filter on status == 'active' (the feed does). Writes happen only through the server.
+      allow read: if authed() && request.auth.token.email != null
+        && (can('community')
+            || resource.data.status == 'active'
+            || (resource.data.status == 'hold' && resource.data.uid == request.auth.uid));
       allow write: if false;
       match /comments/{cid} {
-        allow read: if authed() && request.auth.token.email != null;
+        // A comment is readable only while it is active and its parent post is active.
+        allow read: if authed() && request.auth.token.email != null
+          && (can('community')
+              || (resource.data.status == 'active'
+                  && get(/databases/$(database)/documents/communityPosts/$(pid)).data.status == 'active'));
         allow write: if false;
       }
     }
