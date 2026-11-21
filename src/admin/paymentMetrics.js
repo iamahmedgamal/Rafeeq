@@ -11,3 +11,18 @@ export function summarizePayments(requests) {
   }
   return totals
 }
+
+export const AGED_FALLBACK_LIMIT = 500
+
+export function isMissingIndexError(error) {
+  return String(error?.code || '').split('/').at(-1) === 'failed-precondition'
+}
+
+// Fallback when the compound index is not active. rows are the newest old requests, at most `limit`.
+// Fewer rows than the limit means every old request was read, so the count is exact.
+// A full page means older ones were not read, so the count is only a lower bound.
+export function agedPaymentsFallback(rows, limit = AGED_FALLBACK_LIMIT) {
+  const list = Array.isArray(rows) ? rows : []
+  const count = list.filter(row => REVIEW_STATES.includes(row?.status)).length
+  return { count, scanned: list.length, partial: list.length >= limit }
+}
