@@ -546,10 +546,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
         {viewMode === 'feed' && (
           <div className="space-y-2">
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={en ? 'Community areas' : 'أقسام المجتمع'}>
-            <button type="button" aria-pressed={roomFilter === 'all'} onClick={() => setRoomFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (roomFilter === 'all' ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All areas' : 'كل الأقسام'}</button>
+          <div className="grid grid-cols-2 gap-1.5" role="group" aria-label={en ? 'Community areas' : 'أقسام المجتمع'}>
+            <button type="button" aria-pressed={roomFilter === 'all'} onClick={() => setRoomFilter('all')} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-[11px] font-bold ' + (roomFilter === 'all' ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All areas' : 'كل الأقسام'}</button>
             {COMMUNITY_ROOMS.map(r => (
-              <button type="button" key={r.id} aria-pressed={roomFilter === r.id} onClick={() => setRoomFilter(r.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (roomFilter === r.id ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{getRoomLabel(r)}</button>
+              <button type="button" key={r.id} aria-pressed={roomFilter === r.id} onClick={() => setRoomFilter(r.id)} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-[11px] font-bold ' + (roomFilter === r.id ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{getRoomLabel(r)}</button>
             ))}
           </div>
           <div className="flex flex-wrap gap-1.5">

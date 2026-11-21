@@ -36,7 +36,7 @@ export default function Abroad() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {Object.entries(rates.rates).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">
-                <span className="block text-[10px] text-slate-500">{CURRENCY_NAMES_AR[k] || k}</span>
+                <span className="block text-[10px] text-slate-600 dark:text-slate-400">{CURRENCY_NAMES_AR[k] || k}</span>
                 <span className="font-extrabold text-brand" dir="ltr">1 {k} = {v} ج.م</span>
               </div>
             ))}
