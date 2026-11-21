@@ -874,7 +874,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
       const isUserSelfDelete = target.uid === user.uid
       const delStatus = isUserSelfDelete ? 'deleted_by_user' : 'deleted'
-      const r = await patchFields(base, targetPath, { status: delStatus, deletedByUser: isUserSelfDelete, updatedAt: nowIso }, fsHeaders)
+      const r = await patchFields(base, targetPath, { status: delStatus, deletedByUser: isUserSelfDelete, deletedAt: nowIso, updatedAt: nowIso }, fsHeaders)
       if (!r.ok) return res.status(409).json({ error: 'تعذر الحذف' })
       return res.status(200).json({ ok: true })
     }
