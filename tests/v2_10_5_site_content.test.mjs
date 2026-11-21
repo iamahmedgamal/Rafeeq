@@ -1,0 +1,50 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { normalizeSiteContent, featureCopy, SITE_LIMITS } from '../src/utils/siteContent.js'
+
+test('missing or invalid content falls back to defaults', () => {
+  assert.deepEqual(normalizeSiteContent(null), { features: {}, trainNotes: {} })
+  assert.deepEqual(normalizeSiteContent('x'), { features: {}, trainNotes: {} })
+  const base = { title: 'أصلي', body: 'وصف أصلي' }
+  assert.deepEqual(featureCopy(normalizeSiteContent({}), 'services', 'ar', base), base)
+})
+
+test('feature copy is plain text, capped, and per-language', () => {
+  const v = normalizeSiteContent({ features: {
+    services: { title: '<b>جديد</b>', body: 'x'.repeat(SITE_LIMITS.body + 1), titleEn: 'New' },
+    unknown: { title: 'no' }
+  } })
+  assert.equal(v.features.services.title, 'جديد')
+  assert.equal(v.features.services.body, '')
+  assert.equal(v.features.unknown, undefined)
+  const base = { title: 'a', body: 'b' }
+  assert.deepEqual(featureCopy(v, 'services', 'ar', base), { title: 'جديد', body: 'b' })
+  assert.deepEqual(featureCopy(v, 'services', 'en', base), { title: 'New', body: 'b' })
+})
+
+test('train notes need a valid number, a note, a review date and an https source', () => {
+  const v = normalizeSiteContent({ trainNotes: {
+    '965': { note: 'محتاج تأكيد', reviewedAt: '2026-11-21', source: 'https://obs.enr.gov.eg/' },
+    '2026': { note: 'x', reviewedAt: '2026-11-21', source: 'http://insecure.example' },
+    '1': { note: 'no date' },
+    'bad no!': { note: 'x', reviewedAt: '2026-11-21' },
+    '7': { note: 'y', reviewedAt: '2026-13-45' }
+  } })
+  assert.deepEqual(Object.keys(v.trainNotes).sort(), ['2026', '965'])
+  assert.equal(v.trainNotes['965'].source, 'https://obs.enr.gov.eg/')
+  assert.equal(v.trainNotes['2026'].source, '')
+})
+
+test('no more than the cap of train notes is read', () => {
+  const trainNotes = Object.fromEntries(Array.from({ length: 100 }, (_, i) => [String(i + 1), { note: 'n', reviewedAt: '2026-11-21' }]))
+  assert.equal(Object.keys(normalizeSiteContent({ trainNotes }).trainNotes).length, SITE_LIMITS.trains)
+})
+
+test('siteContent stays on the existing settings rule: public read, staff write, no rules change', () => {
+  const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
+  assert.match(rules, /match \/settings\/\{id\}[\s\S]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'\]\) && can\('settings'\)/)
+  const admin = fs.readFileSync(new URL('../src/admin/AdminSiteContent.jsx', import.meta.url), 'utf8')
+  assert.doesNotMatch(admin, /apiKey|password|token|secret/i)
+  assert.match(admin, /النسخة السابقة مش محفوظة/)
+})
