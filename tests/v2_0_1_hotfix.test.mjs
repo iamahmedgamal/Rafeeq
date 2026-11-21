@@ -42,9 +42,9 @@ test('static SEO pages and sitemap exist', () => {
   assert.ok(p.includes('rel="canonical"') && p.includes('application/ld+json'))
 })
 
-test('Gemini caller discovers models and reports real errors', () => {
+test('Gemini caller uses a fixed free list (v2.10: dynamic discovery removed) and reports real errors', () => {
   const api = readFileSync('api/ai.js', 'utf8')
-  assert.ok(api.includes('discoverGeminiModels') && api.includes('errs.join'))
+  assert.ok(!api.includes('discoverGeminiModels') && api.includes('errs.join'))
 })
 
 test('notification onboarding covers native and web; profile web activation registers FCM', () => {
@@ -97,6 +97,6 @@ test('V2.4.0: Smart Notifications engine & 3-state preferences are exported and 
   const { SMART_NOTIF_CATEGORIES, DEFAULT_SMART_TEMPLATES, DEFAULT_NOTIF_PREFS, scheduleSmartNotifications } = await import('../src/utils/notificationPrefs.js')
   assert.equal(SMART_NOTIF_CATEGORIES.length, 5)
   assert.ok(DEFAULT_SMART_TEMPLATES.length >= 8)
-  assert.equal(DEFAULT_NOTIF_PREFS.smartAdhkar, 'sound')
+  assert.equal(DEFAULT_NOTIF_PREFS.smartAdhkar, 'silent') // v2.10: advice is quiet by default
   assert.equal(typeof scheduleSmartNotifications, 'function')
 })

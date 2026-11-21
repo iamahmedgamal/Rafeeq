@@ -55,7 +55,7 @@ test('v1.3.0 fixes Worship SURAH_START_PAGES import, currency-isolated Subscript
   const adm = fs.readFileSync('src/Admin.jsx', 'utf8')
   assert.match(w, /import \{[^}]*\bSURAH_START_PAGES\b[^}]*\} from '\.\.\/data\/worship'/)
   assert.ok(sub.includes('INSTAPAY') && sub.includes('PAYPAL') && sub.includes("selMethod === 'paypal'"))
-  assert.ok(app.includes('pb-28') && !app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
+  assert.ok(app.includes('pb-40') && !app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
   assert.ok(prm.includes('admin_revoke_sub'))
   assert.ok(rad.includes('OFF_TOPIC_RE'))
   assert.ok(adm.includes('AVATARS.map') && adm.includes('BADGE_DEFS') && adm.includes('admin_revoke_sub'))
