@@ -1,6 +1,6 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.0'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 292
-export const APP_RELEASE_NOTES = "تصحيح قراءة مبالغ المصاريف (1,500 بقت 1500).\nمواقيت الصلاة بالإحداثيات لكل المحافظات، وتصحيح الفيوم والوادي الجديد.\nإشعارات أهدأ: الصلاة دايماً، والنصائح اختيارية وبحد أقصى 3 في اليوم وبدون إزعاج بالليل.\nتحسينات في الشكل: عناوين التبويبات، شريط الصلاة، البحث، وزر اسأل رفيق."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.1'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 293
+export const APP_RELEASE_NOTES = "دليل المنتجات بقى 25 منتج في الصفحة، والمنتجات غير المؤكدة مخفية افتراضيًا.\nأيقونات تصنيف بدل الحروف، ونتيجة واضحة للباركود.\nالمواصلات تبدأ فاضية برسائل واضحة.\nمنظم الختمة فيه علامة إنجاز يومية وتذكير اختياري.\nزر اسأل رفيق بقى أصغر ومش بيغطي المحتوى."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
