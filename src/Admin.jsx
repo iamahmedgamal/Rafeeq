@@ -26,6 +26,7 @@ const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
 const AdminRewards=lazy(()=>import('./admin/AdminRewards'))
 const AdminCatalogImport=lazy(()=>import('./admin/AdminCatalogImport'))
 const AdminLiveSettings=lazy(()=>import('./admin/AdminLiveSettings'))
+const AdminSiteContent=lazy(()=>import('./admin/AdminSiteContent'))
 const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
 const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
@@ -469,6 +470,7 @@ function AdminSession({s}){
     ['health','التكاملات وسجل التدقيق','system',top],
     ['staff','المشرفون والصلاحيات','system',top],
     ['live','التحكم المباشر','product',can(s,'settings')],
+    ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
     ['rewards','متجر المكافآت','revenue',role==='owner'],
     ['entitlements','حدود Free وPro','revenue',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')]
@@ -1115,6 +1117,7 @@ function AdminSession({s}){
           {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')}/>}
           {tab==='cards'&&<AdminCardsStudio/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
+          {tab==='siteContent'&&<AdminSiteContent/>}
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
