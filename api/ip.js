@@ -28,9 +28,48 @@ const COUNTRY_NAMES_AR = {
   TR: '🇹🇷 تركيا'
 }
 
-export default function handler(req, res) {
+// Quran radio: the station's stream URLs answer with a redirect to a plain
+// http:// address, which browsers and the app WebView block as mixed content.
+// The same tokenised address also works over https, so redirect to that.
+const RADIO_ENTRIES = [
+  'https://stream.radiojar.com/8s5u5tpdtwzuv',
+  'https://n0a.radiojar.com/8s5u5tpdtwzuv',
+  'https://n12.radiojar.com/8s5u5tpdtwzuv'
+]
+
+export function toHttpsRadioUrl(location) {
+  try {
+    const u = new URL(location)
+    if (!/(^|\.)radiojar\.com$/i.test(u.hostname)) return ''
+    u.protocol = 'https:'
+    return u.toString()
+  } catch { return '' }
+}
+
+async function handleRadio(req, res) {
+  const ctrlTimeout = 5000
+  for (const entry of RADIO_ENTRIES) {
+    try {
+      const ctrl = new AbortController()
+      const t = setTimeout(() => ctrl.abort(), ctrlTimeout)
+      const r = await fetch(entry, { redirect: 'manual', signal: ctrl.signal, headers: { 'user-agent': 'Mozilla/5.0 Rafeeq' } })
+      clearTimeout(t)
+      try { r.body?.cancel?.() } catch {}
+      const loc = r.headers.get('location')
+      const target = loc ? toHttpsRadioUrl(loc) : ''
+      if (r.status >= 300 && r.status < 400 && target) {
+        res.setHeader('Cache-Control', 'no-store')
+        return res.redirect(302, target)
+      }
+    } catch {}
+  }
+  res.status(502).json({ error: 'radio_unavailable' })
+}
+
+export default async function handler(req, res) {
   if (applyCors(req, res)) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.query?.radio !== undefined || /[?&]radio(=|&|$)/.test(String(req.url || ''))) return handleRadio(req, res)
   const fwd = req.headers['x-forwarded-for']
   const ip = (typeof fwd === 'string' ? fwd.split(',')[0] : Array.isArray(fwd) ? fwd[0] : '') || req.headers['x-real-ip'] || req.socket?.remoteAddress || ''
   const countryCode = String(req.headers['x-vercel-ip-country'] || req.headers['cf-ipcountry'] || '').trim().toUpperCase()
