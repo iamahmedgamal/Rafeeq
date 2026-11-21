@@ -1,6 +1,6 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.4'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 296
-export const APP_RELEASE_NOTES = "قراءة الباركود بالكاميرا اتحسّنت: وضوح أعلى وتركيز مستمر وبيكمّل لو قراءة غلط.\nالمواصلات: عينة أسعار قطارات من موقع الحجز الرسمي بتاريخها، وبدون الخدمات الإضافية، والباقي لسه محتاج تأكيد.\nأقسام المجتمع بترتيب أوضح، ونصوص صغيرة أوضح في الألوان.\nخطوات المترو بتظهر بحركة هادية."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.5'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 297
+export const APP_RELEASE_NOTES = "دليل المنتجات: المنتج اللي مش في بياناتنا بيظهر «معندناش معلومات كفاية لتحديد موقفه من المقاطعة» من غير أي حكم عليه.\nالداشبورد: قسم جديد لتعديل نصوص بطاقات الموقع وإضافة ملاحظة على قطار، بتاريخ المراجعة.\nقراءة الباركود بالكاميرا اتحسّنت.\nعينات أسعار القطارات بتاريخها وبدون الخدمات الإضافية."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
