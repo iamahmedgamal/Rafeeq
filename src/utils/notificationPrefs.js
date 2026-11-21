@@ -39,6 +39,32 @@ export const APP_TONES=[
   {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_default_v2'}
 ]
 
+// Dashboard-controlled limits for advice notifications. Prayer and the user's own reminders are
+// never affected. Out-of-range or missing values fall back to the safe defaults.
+const ADVICE_CATS=['smartAdhkar','smartFasting','smartServices','smartFamily','smartGeneral']
+const ADVICE_CAT_DEFAULTS={smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartFamily:'off',smartGeneral:'off'}
+const HHMM=/^([01]\d|2[0-3]):[0-5]\d$/
+export function sanitizeAdvicePolicy(raw){
+  const n=Number(raw?.maxPerDay)
+  const q=raw?.quiet&&typeof raw.quiet==='object'?raw.quiet:{}
+  const cd=raw?.categoryDefaults&&typeof raw.categoryDefaults==='object'?raw.categoryDefaults:{}
+  const categoryDefaults={}
+  for(const c of ADVICE_CATS)categoryDefaults[c]=['sound','silent','off'].includes(cd[c])?cd[c]:ADVICE_CAT_DEFAULTS[c]
+  return {
+    enabled:raw?.enabled!==false,
+    maxPerDay:Number.isInteger(n)&&n>=0&&n<=5?n:3,
+    updateNotice:raw?.updateNotice!==false,
+    // Default quiet hours for people who never set their own. A person's saved choice always wins.
+    quiet:{enabled:q.enabled!==false,from:HHMM.test(q.from||'')?q.from:'23:00',to:HHMM.test(q.to||'')?q.to:'06:30'},
+    // Default state of each advice category for people who never chose. A person's saved choice always wins.
+    categoryDefaults,
+    // Optional text of the update notice; {version} is replaced. Plain text only, 100 characters at most.
+    updateText:typeof raw?.updateText==='string'?raw.updateText.replace(/[\u0000-\u001f\u007f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,100):''
+  }
+}
+export const ADVICE_CATEGORIES=ADVICE_CATS
+export function getAdvicePolicy(){return sanitizeAdvicePolicy(getRemoteAudioConfig().advicePolicy)}
+
 export function getRemoteAudioConfig(){
   try{return JSON.parse(localStorage.getItem(REMOTE_AUDIO_KEY)||'{}')||{}}catch{return {}}
 }
@@ -52,7 +78,8 @@ export function syncRemoteAudioConfig(cfg){
       prayerAudioOverrides:cfg.prayerAudioOverrides||{},
       toneOverrides:cfg.toneOverrides||{
       },
-      disabledTones:Array.isArray(cfg.disabledTones)?cfg.disabledTones:[]
+      disabledTones:Array.isArray(cfg.disabledTones)?cfg.disabledTones:[],
+      advicePolicy:sanitizeAdvicePolicy(cfg.advicePolicy)
     }
     localStorage.setItem(REMOTE_AUDIO_KEY,JSON.stringify(next))
   }catch{}
@@ -90,7 +117,7 @@ export const SMART_NOTIF_CATEGORIES=[
 export const DEFAULT_SMART_TEMPLATES=[
   {id:'adhkar_morning',cat:'smartAdhkar',enabled:true,hour:7,minute:30,weekday:0,title:'🌅 أذكار الصباح — نور وبركة ليومك',body:'ابدأ يومك بذكر الله وطمأنينة القلب (اضغط لفتح أذكار الصباح مباشرة).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار الصباح'}},
   {id:'adhkar_evening',cat:'smartAdhkar',enabled:true,hour:16,minute:30,weekday:0,title:'🌇 أذكار المساء — حصنك في مسائك',body:'ختام النهار بذكر الله راحة وسكينة (اضغط لفتح أذكار المساء).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار المساء'}},
-  {id:'adhkar_sleep',cat:'smartAdhkar',enabled:true,hour:22,minute:30,weekday:0,title:'🌙 أذكار قبل النوم والملك',body:'اختم يومك بأذكار النوم والوضوء قبل المنام.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار النوم والأحلام'}},
+  {id:'adhkar_sleep',cat:'smartAdhkar',enabled:false,hour:22,minute:30,weekday:0,title:'🌙 أذكار قبل النوم والملك',body:'اختم يومك بأذكار النوم والوضوء قبل المنام.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار النوم والأحلام'}},
   {id:'fasting_mon',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:1,title:'🌿 تذكير بصيام غدٍ الاثنين',body:'غداً الاثنين يوم تُعرض فيه الأعمال على الله، هنيئاً للصائمين.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
   {id:'fasting_thu',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:4,title:'🌿 تذكير بصيام غدٍ الخميس',body:'غداً الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
   {id:'friday_kahf',cat:'smartAdhkar',enabled:true,hour:9,minute:30,weekday:6,title:'📖 جمعة مباركة — نور سورة الكهف',body:'من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (اضغط لفتح ص 293).',targetTab:'worship',worshipIntent:{sub:'quran',page:293}},
@@ -108,11 +135,51 @@ export const DEFAULT_NOTIF_PREFS={
   fasting:true,
   family:true,
   general:true,
-  smartAdhkar:'sound',
-  smartFasting:'sound',
-  smartFamily:'sound',
-  smartServices:'silent',
-  smartGeneral:'sound'
+  smartAdhkar:'silent',
+  smartFasting:'silent',
+  smartFamily:'off',
+  smartServices:'off',
+  smartGeneral:'off',
+  quietHours:{enabled:true,from:'23:00',to:'06:30'}
+}
+
+// Reminders the user sets up himself (medicine, vaccines, documents) and prayer times are never
+// limited by these rules. Advice, tips and promotions are opt-in, capped per day and held back
+// during quiet hours.
+export const MAX_ADVICE_PER_DAY=3
+const ADVICE_PRIORITY={smartAdhkar:1,smartFasting:2,smartServices:3,smartFamily:4,smartGeneral:5}
+
+// Which advice templates stay scheduled. Rank each template against the others that fire on
+// the same weekdays and keep it only if it is inside the daily cap on all of its days.
+export function pickAdviceTemplates(list,max=getAdvicePolicy().maxPerDay){
+  const rows=list.map((tpl,idx)=>({tpl,idx,pr:ADVICE_PRIORITY[tpl?.cat||'smartGeneral']||5,days:Number(tpl?.weekday)>=1&&Number(tpl?.weekday)<=7?[Number(tpl.weekday)]:[1,2,3,4,5,6,7]}))
+  const keep=new Set()
+  for(const r of rows){
+    const ok=r.days.every(d=>{
+      const day=rows.filter(o=>o.days.includes(d)).sort((a,b)=>a.pr-b.pr||a.idx-b.idx)
+      return day.indexOf(r)<max
+    })
+    if(ok)keep.add(r.idx)
+  }
+  return list.filter((_,i)=>keep.has(i))
+}
+
+const NOTIF_MIGRATION_KEY='rfq_notif_migrated_v2_10'
+// One time, on first launch of this version: advice categories become opt-in again.
+// Prayer settings and the user's own reminders are left as they were.
+function migrateNotifPrefs(p){
+  try{
+    if(localStorage.getItem(NOTIF_MIGRATION_KEY))return p
+    localStorage.setItem(NOTIF_MIGRATION_KEY,'1')
+    const next={...p,smartFamily:'off',smartServices:'off',smartGeneral:'off',quietHours:p.quietHours||DEFAULT_NOTIF_PREFS.quietHours}
+    localStorage.setItem(KEY,JSON.stringify(next))
+    return next
+  }catch{return p}
+}
+
+function adviceDefaultsFromPolicy(){
+  const pol=getAdvicePolicy()
+  return {quietHours:pol.quiet,...pol.categoryDefaults}
 }
 
 export function getNotifPrefs(){
@@ -121,8 +188,8 @@ export function getNotifPrefs(){
   const defTone=APP_TONES.some(t=>t.id===remote.defaultAppTone)?remote.defaultAppTone:'tone1'
   try{
     const raw=localStorage.getItem(KEY)
-    if(!raw)return {...DEFAULT_NOTIF_PREFS,adhanStyle:defStyle,appTone:defTone}
-    const p=JSON.parse(raw)
+    if(!raw)return {...DEFAULT_NOTIF_PREFS,...adviceDefaultsFromPolicy(),adhanStyle:defStyle,appTone:defTone}
+    const p=migrateNotifPrefs(JSON.parse(raw))
     const style=p.adhanStyle==='silent'?'silent':'voice'
     const tone=APP_TONES.some(t=>t.id===p.appTone)?p.appTone:defTone
     return{
@@ -134,12 +201,12 @@ export function getNotifPrefs(){
       fasting:p.fasting!==undefined?!!p.fasting:true,
       family:p.family!==undefined?!!p.family:true,
       general:p.general!==undefined?!!p.general:true,
-      quietHours:p.quietHours,
-      smartAdhkar:['sound','silent','off'].includes(p.smartAdhkar)?p.smartAdhkar:'sound',
-      smartFasting:['sound','silent','off'].includes(p.smartFasting)?p.smartFasting:(p.fasting===false?'off':'sound'),
-      smartFamily:['sound','silent','off'].includes(p.smartFamily)?p.smartFamily:(p.family===false?'off':'sound'),
-      smartServices:['sound','silent','off'].includes(p.smartServices)?p.smartServices:'silent',
-      smartGeneral:['sound','silent','off'].includes(p.smartGeneral)?p.smartGeneral:(p.general===false?'off':'sound')
+      quietHours:p.quietHours&&typeof p.quietHours==='object'?p.quietHours:adviceDefaultsFromPolicy().quietHours,
+      smartAdhkar:['sound','silent','off'].includes(p.smartAdhkar)?p.smartAdhkar:getAdvicePolicy().categoryDefaults.smartAdhkar,
+      smartFasting:['sound','silent','off'].includes(p.smartFasting)?p.smartFasting:(p.fasting===false?'off':getAdvicePolicy().categoryDefaults.smartFasting),
+      smartFamily:['sound','silent','off'].includes(p.smartFamily)?p.smartFamily:getAdvicePolicy().categoryDefaults.smartFamily,
+      smartServices:['sound','silent','off'].includes(p.smartServices)?p.smartServices:getAdvicePolicy().categoryDefaults.smartServices,
+      smartGeneral:['sound','silent','off'].includes(p.smartGeneral)?p.smartGeneral:getAdvicePolicy().categoryDefaults.smartGeneral
     }
   }catch{
     return {...DEFAULT_NOTIF_PREFS,adhanStyle:defStyle,appTone:defTone}
@@ -374,16 +441,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
         extra: { targetTab: 'worship' }
       })
     }
-    if(prefs.fasting){
-      notifs.push({
-        id:9106,
-        ...ANDROID_NOTIFICATION_BRAND,channelId:withVibSuffix('rafeeq_adhan_silent_v3',prefs.vibration!==false),
-        title:'تذكير الصيام والمأثورات',
-        body:'افتح قسم صلاتك لمراجعة أذكار الصباح وصيام الأيام الفاضلة.',
-        schedule:{on:{hour:20,minute:30},repeats:true},
-        extra: { targetTab: 'worship' }
-      })
-    }
+    // id 9106 (a nightly repeating fasting notice) is only cancelled now; Monday/Thursday reminders come from the smart templates
     if(notifs.length){
       try{await ln.schedule({notifications:notifs})}
       catch{await ln.schedule({notifications:notifs.map(n=>({...n,schedule:{...n.schedule,allowWhileIdle:false}}))})}
@@ -461,14 +519,15 @@ export async function scheduleSmartNotifications(customTemplates=null){
     const soundCh=appToneChannelFor(prefs.appTone||'tone1',vib)
     const silentCh={id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
     const notifs=[]
-    list.slice(0,35).forEach((tpl,idx)=>{
+    const active=!getAdvicePolicy().enabled?[]:pickAdviceTemplates(list.slice(0,35).filter(t=>t&&t.enabled!==false&&(prefs[t.cat||'smartGeneral']||'off')!=='off'))
+    active.forEach((tpl,idx)=>{
       if(!tpl||tpl.enabled===false)return
       const catKey=tpl.cat||'smartGeneral'
-      const mode=prefs[catKey]||'sound'
+      const mode=prefs[catKey]||'off'
       if(mode==='off')return
       const onObj={hour:Math.max(0,Math.min(23,Number(tpl.hour)||8)),minute:Math.max(0,Math.min(59,Number(tpl.minute)||0))}
-      const inQuiet=isWithinQuietHours(onObj.hour,onObj.minute,prefs.quietHours)
-      const ch=(mode==='silent'||inQuiet)?silentCh:soundCh
+      if(isWithinQuietHours(onObj.hour,onObj.minute,prefs.quietHours))return
+      const ch=mode==='silent'?silentCh:soundCh
       if(Number(tpl.weekday)>=1&&Number(tpl.weekday)<=7)onObj.weekday=Number(tpl.weekday)
       notifs.push({
         id:9300+idx,
@@ -505,4 +564,31 @@ export async function autoScheduleStartupReminders(customTemplates=null) {
     return true
   } catch {}
   return false
+}
+
+// One quiet notification when a newer build is published. Once per build, only if the user already
+// allowed notifications, sent now (not repeating) on the silent channel.
+export async function notifyAppUpdate(update){
+  try{
+    if(!getAdvicePolicy().updateNotice)return false
+    const build=Number(update?.build)
+    if(!Number.isSafeInteger(build)||build<=0)return false
+    if(Number(localStorage.getItem('rfq_update_notified_build')||0)>=build)return false
+    const ln=getLN()
+    if(!ln||!window.Capacitor?.isNativePlatform?.())return false
+    const perm=await ln.checkPermissions()
+    if(perm?.display!=='granted')return false
+    await ensureAdhanChannel(ln)
+    const vib=getNotifPrefs().vibration!==false
+    await ln.schedule({notifications:[{
+      id:9990,
+      ...ANDROID_NOTIFICATION_BRAND,channelId:withVibSuffix('rafeeq_adhan_silent_v3',vib),
+      title:'تحديث جديد لرفيق',
+      body:getAdvicePolicy().updateText?getAdvicePolicy().updateText.split('{version}').join(String(update.version||'')):`الإصدار ${update.version} جاهز. افتح رفيق وحدّث من حسابي.`,
+      schedule:{at:new Date(Date.now()+2000)},
+      extra:{targetTab:'home'}
+    }]})
+    localStorage.setItem('rfq_update_notified_build',String(build))
+    return true
+  }catch{return false}
 }
