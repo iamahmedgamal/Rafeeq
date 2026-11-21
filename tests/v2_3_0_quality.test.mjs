@@ -60,7 +60,9 @@ test('Cairo Mall civil registry branch has the official MOI address source and n
 test('unverified intercity and train fares are not presented as current confirmed prices', () => {
   const source = read('src/components/Transit.jsx')
   assert.ok(source.includes("item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق"))
-  assert.ok(source.includes("t.priceVerifiedAt ? `السعر المنشور: ${t.price}` : 'السعر الحالي غير موثق"))
+  // A recorded train price is only shown when it is verified; an unverified one without an exact portal sample says so.
+  assert.ok(source.includes('if(!sample&&t.priceVerifiedAt)return <p className="font-bold">{`السعر المنشور: ${t.price}`}</p>'))
+  assert.ok(source.includes('if(!sample)return <div className="space-y-1"><p className="font-bold">السعر الحالي غير موثق'))
   assert.ok(!source.includes('موثوقية 98%'))
 })
 
