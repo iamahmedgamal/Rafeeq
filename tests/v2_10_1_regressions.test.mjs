@@ -41,3 +41,15 @@ test('khatma has a done mark and an optional, off-by-default reminder', () => {
   assert.match(w, /useState\(\(\) => ls\.get\('rfq_khatmah_remind'\) \|\| ''\)/)
   assert.match(w, /cancelLocalNotification\(7001\)/)
 })
+
+test('seed fallback pages locally 25 at a time and legacy posts without a room stay visible', async () => {
+  const s = read('src/components/ProductsDirectory.jsx')
+  assert.match(s, /allVisible\.slice\(0, seedLimit\)/)
+  assert.match(s, /setSeedLimit\(n=>n\+25\)/)
+  const { filterPostsByRoom } = await import('../src/utils/communityRooms.js')
+  const posts = [{ id: 'a', room: 'transit' }, { id: 'b' }, { id: 'c', room: 'family' }]
+  assert.deepEqual(filterPostsByRoom(posts, 'all').map(p => p.id), ['a', 'b', 'c'])
+  assert.deepEqual(filterPostsByRoom(posts, 'transit').map(p => p.id), ['a'])
+  assert.deepEqual(filterPostsByRoom(posts, 'services'), [])
+  assert.match(read('src/components/Community.jsx'), /filterPostsByRoom\(/)
+})
