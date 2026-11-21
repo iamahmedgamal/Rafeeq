@@ -1,0 +1,97 @@
+{
+ "checkedAt": "2026-11-21T12:39:07.069Z",
+ "total": 62,
+ "dead": [],
+ "unverified": [
+  {
+   "url": "https://digital.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://cso.moi.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://moi.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://moi.gov.eg/pdf/mobadra306.pdf",
+   "status": 0
+  },
+  {
+   "url": "https://ejs4students.moe.gov.eg/",
+   "status": 403
+  },
+  {
+   "url": "https://moe.gov.eg/stem/",
+   "status": 403
+  },
+  {
+   "url": "https://stemassiut.tech/",
+   "status": 0
+  },
+  {
+   "url": "https://stemgharbiya.app/",
+   "status": 0
+  },
+  {
+   "url": "https://moe.gov.eg/",
+   "status": 403
+  },
+  {
+   "url": "https://saint-marc.org/",
+   "status": 0
+  },
+  {
+   "url": "https://rern.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://ips-edu.com/",
+   "status": 0
+  },
+  {
+   "url": "https://egyptpost.gov.eg/",
+   "status": 403
+  },
+  {
+   "url": "https://muh.mans.edu.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://tagned.mod.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://tk.moss.gov.eg/",
+   "status": 403
+  },
+  {
+   "url": "https://www.mohp.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://moi.gov.eg/passports/home/getpassport/1",
+   "status": 0
+  },
+  {
+   "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9",
+   "status": 0
+  },
+  {
+   "url": "https://ppo.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://eservices.eehc.gov.eg/",
+   "status": 0
+  },
+  {
+   "url": "https://www.100millionseha.eg/",
+   "status": 0
+  }
+ ],
+ "note": "First run from a cloud network. Unverified means no answer or 403/429/5xx, not a dead link: many .gov.eg sites block foreign IPs.",
+ "scheduled": "inactive: the daily workflow is in the source but not published or enabled"
+}
