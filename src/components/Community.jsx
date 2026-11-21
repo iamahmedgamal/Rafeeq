@@ -1,4 +1,5 @@
 import { visibleProfileAsset } from '../utils/profileAssets'
+import { communityFeedErrorText } from '../utils/communityFeedError.js'
 import { publicAppearance } from '../utils/cosmetics'
 import RewardsCenter from './RewardsCenter'
 import { normalizeCommunityTags } from '../utils/communityTags'
@@ -216,8 +217,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       hydrateProfiles(list)
       setLastDoc(snap.docs.at(-1)||null)
       setHasMore(snap.docs.length===15)
-    }catch{
-      setFeedError(en?'Could not load the feed. Try again.':'المشاركات ما اتحمّلتش. حاول تاني.')
+    }catch(error){
+      const code=String(error?.code||'').replace('firestore/','')
+      try{console.warn('community feed failed',code)}catch{}
+      setFeedError(communityFeedErrorText(code,en))
     }finally{setLoading(false)}
   }
 
@@ -631,7 +634,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="rounded-lg bg-rose-50 px-2 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
             </div>
           </div>
-          {!loading && !visiblePosts.length && <div role="status" className="space-y-2 rounded-3xl bg-white p-6 text-center text-sm leading-6 text-slate-600 dark:bg-night-2 dark:text-slate-300">لسه مفيش مشاركات هنا. ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.{tagFilter!=='all'&&<><br/><button type="button" onClick={()=>setTagFilter('all')} className="font-bold text-brand underline dark:text-mint">اعرض كل المشاركات</button></>}</div>}
+          {!loading && !feedError && !visiblePosts.length && <div role="status" className="space-y-2 rounded-3xl bg-white p-6 text-center text-sm leading-6 text-slate-600 dark:bg-night-2 dark:text-slate-300">لسه مفيش مشاركات هنا. ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.{tagFilter!=='all'&&<><br/><button type="button" onClick={()=>setTagFilter('all')} className="font-bold text-brand underline dark:text-mint">اعرض كل المشاركات</button></>}</div>}
           {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]

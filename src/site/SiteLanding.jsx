@@ -169,7 +169,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div className="ms-auto flex items-center gap-1.5">
             <button onClick={() => setTheme(dark ? 'light' : 'dark')} className="rs-icon-btn" aria-label={tx('تغيير المظهر', 'Toggle theme')}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
             <span className="hidden sm:inline-flex"><DownloadLink {...download} /></span>
-            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn lg:hidden" aria-controls="site-mobile-nav" aria-label={tx('القائمة', 'Menu')} aria-expanded={menu}>{menu ? <X size={18} /> : <ChevronDown size={18} />}</button>
+            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn gap-1 px-3 text-[13px] font-bold lg:hidden" style={{ width: 'auto', display: 'inline-flex', alignItems: 'center' }} aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
           </div>
         </div>
         <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="border-t border-line bg-white px-4 py-3 lg:hidden dark:border-night-line dark:bg-night-2">
