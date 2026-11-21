@@ -664,12 +664,12 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             return (
               <div id={'rfq-post-' + p.id} key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 ' + (p.pinned ? 'border-brass' : 'border-softgray dark:border-night-line')}>
                 <div className="space-y-1.5">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
                     <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-center gap-2.5 text-right">
                       <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,p.authorAvatar,'avatar',p.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,p.authorFrame,'frame',p.authorIsPro)} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 overflow-hidden">
-                          <span className={'truncate text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                          <span className={'max-w-full break-words text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
                           {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={14} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
                           {!p.isOfficialRafeeq && p.authorIsPro && <span className={`shrink-0 whitespace-nowrap rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
                           {p.authorCustomTag?.label && (
@@ -687,7 +687,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         </div>
                       </div>
                     </button>
-                    <div className="flex shrink-0 flex-col items-end gap-1">
+                    <div className="flex shrink-0 items-center justify-between gap-1 sm:flex-col sm:items-end">
                       <div className="flex items-center gap-0.5">
                       <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
