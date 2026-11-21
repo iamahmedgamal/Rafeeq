@@ -14,6 +14,8 @@ import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark
 import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
+import {usePublishedConfig} from '../utils/publishedConfig'
+import {normalizeSiteContent} from '../utils/siteContent'
 
 function distKm(lat1,lng1,lat2,lng2){
   const r=d=>(d*Math.PI)/180,dLat=r(lat2-lat1),dLng=r(lng2-lng1)
@@ -50,6 +52,7 @@ function ticketTier(count){
 }
 
 export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
+  const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const [sub,setSub]=useState('metro')
   const [suggestSignal,setSuggestSignal]=useState(0)
   const [fromSt,setFromSt]=useState('')
@@ -597,6 +600,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           </div>
         </div>
         <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد استرشادية من الدليل'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
+        {siteContent.trainNotes[t.no]&&<p className="rounded-xl bg-amber-50 px-3 py-2 leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة من فريق رفيق (آخر مراجعة {siteContent.trainNotes[t.no].reviewedAt}): {siteContent.trainNotes[t.no].note}{siteContent.trainNotes[t.no].source&&<> <a className="font-bold underline" href={siteContent.trainNotes[t.no].source} target="_blank" rel="noopener noreferrer">المصدر</a></>}</p>}
         <details className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
           <summary className="cursor-pointer font-bold">المحطات والمواعيد</summary>
           <div className="mt-2 overflow-x-auto">
