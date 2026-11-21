@@ -56,7 +56,11 @@ test('seed fallback pages locally 25 at a time and legacy posts without a room s
 
 test('assistant is an edge handle inside the page margin and community areas use the three broad domains', () => {
   assert.match(read('src/App.jsx'), /fixed bottom-\[76px\] start-0 z-30/)
-  assert.match(read('src/components/AiAssistant.jsx'), /marginInlineStart: -20/)
+  const fab = read('src/components/AiAssistant.jsx')
+  // A negative inline margin pushed the handle off-screen in RTL; it must stay inside the viewport with a real tap target.
+  assert.doesNotMatch(fab, /marginInlineStart:\s*-/)
+  assert.match(fab, /min-h-\[48px\] min-w-\[30px\]/)
+  assert.match(fab, /rounded-s-none/)
   const rooms = read('src/utils/communityProfile.js')
   for (const label of ['ورقك ومصالحك', 'مواصلاتك', 'بيتك وأسرتك']) assert.ok(rooms.includes(label), label)
   for (const id of ["'services'", "'transit'", "'family'"]) assert.ok(rooms.includes('id: ' + id), id)
