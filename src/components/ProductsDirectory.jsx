@@ -13,8 +13,8 @@ const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 d
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
 const label = {
   listed: ['مقاطعة', 'Boycott', 'bg-rose-100 text-rose-900'],
-  reviewed: ['بديل مصري / آمن', 'Egyptian / Safe Alternative', 'bg-emerald-100 text-emerald-900'],
-  unknown: ['غير مؤكد أو قيد المراجعة', 'Unconfirmed or under review', 'bg-amber-100 text-amber-900']
+  reviewed: ['بديل مصري', 'Egyptian alternative', 'bg-emerald-100 text-emerald-900'],
+  unknown: ['معندناش معلومات كفاية لتحديد موقفه', 'Not enough information to determine its boycott status', 'bg-amber-100 text-amber-900']
 }
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
 
@@ -313,7 +313,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     <header className="space-y-2 rounded-3xl border border-line bg-white p-4 sm:p-5 dark:border-night-line dark:bg-night-2">
       <h1 className="text-xl font-extrabold leading-snug text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
       <p className="max-w-prose text-sm leading-6">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل.', 'Browse sourced products, review dates and the alternatives documented for each listing.')}</p>
-      <p className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('منتجات «غير مؤكد أو قيد المراجعة» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked unconfirmed (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('. مفيش حكم مقاطعة عليها، وعدم ظهور منتج كمقاطعة مش معناه إنه آمن.',". No boycott judgement is made on them, and not being listed does not mean a product is safe.")}</p>
+      <p className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('. مفيش حكم مقاطعة عليها، وعدم ظهور منتج كمقاطعة مش معناه إننا قررنا إنه مش مقاطعة.',". No boycott judgement is made on them, and not being listed does not mean a product is safe.")}</p>
     </header>
     <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
     <div className="flex flex-wrap gap-2">
@@ -358,7 +358,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <p role="alert" className="text-sm">{errorText}</p>
       <button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>
     </div>}
-    {exact&&!pending&&!failed&&<p role="status" className="rounded-2xl bg-paper p-3 text-sm leading-6 dark:bg-night-2">{match?(()=>{const c=currentProductClassification(match,criteria);return c==='unknown'?tr('لقينا المنتج بالباركود '+exact+'، لكن تصنيفه غير مؤكد ومفيش عليه حكم مقاطعة.','Found barcode '+exact+', but its classification is unconfirmed and no boycott judgement is made.'):tr('لقينا المنتج بالباركود '+exact+'. التصنيف وتاريخ المراجعة والمصدر في الكارت.','Found barcode '+exact+'. Classification, review date and source are on the card.')})():tr('الباركود '+exact+' مش في بياناتنا. ده مش معناه إنه آمن أو غير آمن.','Barcode '+exact+' is not in our data. That does not mean it is safe or unsafe.')}</p>}
+    {exact&&!pending&&!failed&&<p role="status" className="rounded-2xl bg-paper p-3 text-sm leading-6 dark:bg-night-2">{match?(()=>{const c=currentProductClassification(match,criteria);return c==='unknown'?tr('لقينا المنتج بالباركود '+exact+'، بس معندناش معلومات كفاية لتحديد موقفه من المقاطعة. ده مش حكم عليه.','Found barcode '+exact+', but we do not have enough information to determine its boycott status. This is not a judgement.'):tr('لقينا المنتج بالباركود '+exact+'. التصنيف وتاريخ المراجعة والمصدر في الكارت.','Found barcode '+exact+'. Classification, review date and source are on the card.')})():tr('الباركود '+exact+' مش في بياناتنا، فمعندناش معلومات كفاية لتحديد موقفه من المقاطعة. ده مش حكم عليه.','Barcode '+exact+' is not in our data, so we do not have enough information to determine its boycott status. This is not a judgement.')}</p>}
     {empty&&<section className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" role="status">
       <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
       <h2 className="text-sm font-bold text-nile dark:text-white">{exact?tr('مفيش منتج بالباركود ده','No product with this barcode'):narrowed?tr('مفيش نتائج مطابقة','No matching products'):tr('لسه مفيش منتجات منشورة','No products published yet')}</h2>
@@ -424,7 +424,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       </article>
     })}
     </div>
-    {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج غير مؤكد (من Open Food Facts)','Show '+hiddenCount+' unconfirmed items (from Open Food Facts)')}</button>}
+    {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج معندناش معلومات عن موقفه (من Open Food Facts)','Show '+hiddenCount+' items with no boycott status information (from Open Food Facts)')}</button>}
     {hasLocalMore&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
