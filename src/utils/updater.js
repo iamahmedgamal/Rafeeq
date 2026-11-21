@@ -1,6 +1,6 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.5'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 297
-export const APP_RELEASE_NOTES = "دليل المنتجات: المنتج اللي مش في بياناتنا بيظهر «معندناش معلومات كفاية لتحديد موقفه من المقاطعة» من غير أي حكم عليه.\nالداشبورد: قسم جديد لتعديل نصوص بطاقات الموقع وإضافة ملاحظة على قطار، بتاريخ المراجعة.\nقراءة الباركود بالكاميرا اتحسّنت.\nعينات أسعار القطارات بتاريخها وبدون الخدمات الإضافية."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.6'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 298
+export const APP_RELEASE_NOTES = "الأمان: البوستات والتعليقات المحذوفة بقت للمشرفين المصرّح لهم بس.\nالتعليقات تحت بوست محذوف مش بتظهر لحد غير المشرفين.\nزرار «اسأل رفيق» بقى عايم وواضح فوق الشريط السفلي.\nالأسرة: تصدير JSON موضّح إنه ملف خام غير مشفّر، وتحذير التذكيرات بيظهر بس لو البرو مش فعّال."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
