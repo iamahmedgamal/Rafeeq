@@ -10,6 +10,7 @@ import { db, ensureAuth } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { resolveLandingSettings } from './settings'
+import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import './site.css'
 
@@ -61,6 +62,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)
   const policy=usePublishedConfig('entitlements',entitlementPolicy)
+  const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const liveNotice=live?.banner?.showOnSite&&(en?live.banner.textEn:live.banner.text)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 39, proPriceYearly: 299 })
   const [pricing, setPricing] = useState(null)
@@ -120,7 +122,8 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('بيقولك المصدر والرسوم المحدثة', 'Points you to the source and current fees'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
   ].map(row => {
     const section=liveSection(live,row.id==='ai'?'ask':row.id,lang)
-    return { ...row, title:section.title||row.title, state:section.state, maintenance:section.message }
+    const own=featureCopy(siteContent,row.id,lang,{title:row.title,body:row.body})
+    return { ...row, title:section.title||own.title, body:own.body, state:section.state, maintenance:section.message }
   }).filter(row=>row.state!=='hidden')
   const active = FEATURES.find(f => f.id === feature) || FEATURES[0]
 
