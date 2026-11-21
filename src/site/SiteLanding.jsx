@@ -190,7 +190,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-white/75 lg:justify-start">
-              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('مصري 100٪', 'Made for Egypt')]].map(([I, l]) => <li key={l} className="flex items-center gap-1.5"><I size={15} className="text-brand-light" />{l}</li>)}
+              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('معمول لمصر', 'Made for Egypt')]].map(([I, l]) => <li key={l} className="flex items-center gap-1.5"><I size={15} className="text-brand-light" />{l}</li>)}
             </ul>
           </div>
           {showMockups && <><div className="flex justify-center lg:hidden" aria-hidden="true"><Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-sm" eager /></div>

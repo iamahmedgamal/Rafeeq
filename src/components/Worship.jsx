@@ -23,7 +23,7 @@ import {
   surahForPage
 } from '../utils/mushafCache'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
-import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 import { apiUrl } from '../utils/apiBase'
 
@@ -133,6 +133,19 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [searchQ, setSearchQ] = useState('')
   const [jumpInput, setJumpInput] = useState('')
   const [juzPick, setJuzPick] = useState(1)
+  const khatmaDay = new Date().toLocaleDateString('en-CA')
+  const [khatmahDone, setKhatmahDone] = useState(() => { const v = ls.get('rfq_khatmah_done'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} })
+  const [khatmahRemind, setKhatmahRemind] = useState(() => ls.get('rfq_khatmah_remind') || '')
+  const [khatmahNote, setKhatmahNote] = useState('')
+  const toggleKhatmahToday = () => { const next = { ...khatmahDone }; if (next[khatmaDay]) delete next[khatmaDay]; else next[khatmaDay] = true; const keys = Object.keys(next).sort().slice(-400); const trimmed = Object.fromEntries(keys.map(k => [k, true])); setKhatmahDone(trimmed); ls.set('rfq_khatmah_done', trimmed) }
+  const khatmahStreak = (() => { let n = 0; const d = new Date(); if (!khatmahDone[d.toLocaleDateString('en-CA')]) d.setDate(d.getDate() - 1); while (khatmahDone[d.toLocaleDateString('en-CA')]) { n++; d.setDate(d.getDate() - 1) } return n })()
+  const setKhatmahReminder = async time => {
+    setKhatmahRemind(time); ls.set('rfq_khatmah_remind', time); setKhatmahNote('')
+    if (!time) { await cancelLocalNotification(7001); return }
+    const [h, m] = time.split(':').map(Number); const at = new Date(); at.setHours(h, m, 0, 0); if (at <= new Date()) at.setDate(at.getDate() + 1)
+    const ok = await scheduleCustomFamilyNotification({ title: 'وردك اليومي من القرآن', body: 'خد دقايق النهاردة لوردك. ربنا يتقبل منك.', atDate: at, idNum: 7001, every: 'day', openTab: 'worship' })
+    if (!ok) setKhatmahNote('التذكير بيشتغل على تطبيق الأندرويد بعد ما تسمح بالإشعارات.')
+  }
   const [khatmahDays, setKhatmahDays] = useState(() => Number(ls.get('rfq_khatmah_days') || 30))
   const [showTools, setShowTools] = useState(false)
 
@@ -1125,7 +1138,16 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </select>
               </div>
               <p className="text-slate-600 dark:text-slate-300">الورد اليومي: <strong className="text-brand">{Math.ceil(604/khatmahDays)} صفحة يومياً</strong> (~{Math.ceil(604/khatmahDays/5)} صفحات بعد كل صلاة).</p>
-              <p className="text-[10px] text-slate-400">تقدمك الحالي: صفحة {lastPage} من 604 ({Math.round((lastPage/604)*100)}%).</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">تقدمك الحالي: صفحة {lastPage} من 604 ({Math.round((lastPage/604)*100)}%).</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <button type="button" aria-pressed={!!khatmahDone[khatmaDay]} onClick={toggleKhatmahToday} className="rf-tap rounded-xl border border-brand/30 px-3 py-2 text-xs font-extrabold text-brand aria-pressed:bg-brand aria-pressed:text-white dark:text-mint">{khatmahDone[khatmaDay] ? '✓ خلّصت ورد النهاردة' : 'علّم إني خلّصت ورد النهاردة'}</button>
+                {khatmahStreak > 0 && <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{khatmahStreak} {khatmahStreak === 1 ? 'يوم' : 'أيام'} ورا بعض</span>}
+              </div>
+              <label className="mt-2 flex items-center gap-2 text-xs">تذكير يومي اختياري
+                <input type="time" value={khatmahRemind} onChange={e => setKhatmahReminder(e.target.value)} className="rounded-lg border border-line bg-paper px-2 py-1 dark:border-night-line dark:bg-night" dir="ltr" />
+                {khatmahRemind && <button type="button" onClick={() => setKhatmahReminder('')} className="font-bold text-brand underline dark:text-mint">إلغاء</button>}
+              </label>
+              {khatmahNote && <p role="status" className="text-xs text-slate-500">{khatmahNote}</p>}
             </div>
           </div>
 

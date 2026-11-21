@@ -459,7 +459,7 @@ export async function stopWorshipNotifications(){
   return prayerNotificationUpdate
 }
 
-export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}){
+export async function scheduleCustomFamilyNotification({title,body,atDate,idNum,every,openTab}){
   const ln=getLN()
   if(!ln||!atDate)return false
   try{
@@ -473,15 +473,20 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum}
       ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
       title,
       body,
-      schedule:{at:new Date(atDate),allowWhileIdle:true},
+      schedule:{at:new Date(atDate),allowWhileIdle:true,...(every?{every}:{})},
       sound:ch.sound,
-      extra: { targetTab: 'family' }
+      extra: { targetTab: 'family', ...(openTab?{targetTab:openTab}:{}) }
     }
     try{await ln.schedule({notifications:[fNotif]})}catch{await ln.schedule({notifications:[{...fNotif,schedule:{at:new Date(atDate)}}]})}
     return true
   }catch{return false}
 }
 
+export async function cancelLocalNotification(idNum){
+  const ln=getLN()
+  if(!ln)return false
+  try{await ln.cancel({notifications:[{id:Number(idNum)}]});return true}catch{return false}
+}
 
 export function isWithinQuietHours(hour, minute, qh) {
   if (!qh?.enabled) return false
