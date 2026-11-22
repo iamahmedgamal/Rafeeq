@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-11-22",
+  "correction": {
+    "itemId": "v_flu",
+    "change": "Use a generic seasonal influenza vaccine name, without assuming every formulation is quadrivalent."
+  },
+  "limits": [
+    "All twelve optional schedule unverified flags retained.",
+    "No universal new ages, dose counts, volumes, intervals, prices or stock assertions.",
+    "Product assessments do not establish a current clinic offer.",
+    "Existing IDs and historical family ticks remain unchanged."
+  ],
+  "officialSources": [
+    "https://eha.gov.eg/en/medical-info/children-vaccinations-from-day1-to-18-months/children-vaccinations-from-day1-to-18-months/",
+    "https://www.edaegypt.gov.eg/media/wrkj1zbw/influvac.pdf",
+    "https://www.edaegypt.gov.eg/media/icgffa4e/par-vaxigrip.pdf",
+    "https://edaegypt.gov.eg/media/h3xp4etq/par-influvac-tetra_.pdf"
+  ]
+}

@@ -135,7 +135,7 @@ test('privacy page carries the Ahmed-approved free-tier Gemini disclosure (appro
   const html = fs.readFileSync('public/privacy.html', 'utf8')
   assert.ok(html.includes('لو الخدمة شغالة على الفئة المجانية، جوجل ممكن تستخدم المحتوى لتحسين منتجاتها، فمتبعتش بيانات شخصية أو حساسة.'))
   assert.ok(html.includes('سواء داخل بحساب جوجل أو من غير حساب'))
-  assert.ok(html.includes('2026-11-21'))
+  assert.ok(html.includes('2026-11-22'))
 })
 
 test('advice policy: quiet hours, category defaults and update text are sanitized; user choice wins over admin defaults', async () => {

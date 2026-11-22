@@ -1,5 +1,12 @@
 import { getProPlans } from '../utils/planPricing.js'
-import { isValidHttpsUrl } from '../utils/dataValidation.js'
+import { isValidHttpsUrl, isValidIsoDate } from '../utils/dataValidation.js'
+
+export function verifiedGuideFees(service) {
+  return (Array.isArray(service?.fees) ? service.fees : []).filter(fee =>
+    fee?.verified === true && isValidHttpsUrl(fee.sourceUrl) && isValidIsoDate(fee.sourceDate) &&
+    ((typeof fee.price === 'number' && Number.isFinite(fee.price) && fee.price >= 0) ||
+      (typeof fee.price === 'string' && fee.price.trim().length > 0 && fee.price.length <= 120)))
+}
 
 export const LANDING_COPY_KEYS = ['landingTitle', 'landingSubtitle', 'landingCta', 'landingNotice', 'landingBadge']
 

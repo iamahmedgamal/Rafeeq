@@ -1,3 +1,5 @@
+> Current source: 2.10.8/build300, unpublished. Last verified public release: 2.10.7/build299. See [current launch readiness](LAUNCH_READINESS.md) and [local content-editor candidate](docs/LOCAL_CONTENT_EDITOR_CANDIDATE.md). The older release notes below are historical and must not be used as current release status or permission to deploy.
+
 # رفيق — حزمة مراجعة ما قبل الإطلاق (غير معتمدة للنشر)
 
 ## ما تم تغييره بالفعل

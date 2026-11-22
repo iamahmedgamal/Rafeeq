@@ -202,7 +202,7 @@ export function ColumnChart({ data, height = 168, label = '', valueLabel = '', e
 }
 
 // Sorted horizontal bars for a breakdown. items: [{label, value, hint?}]
-export function BarList({ items, total, emptyText = 'لا توجد بيانات', format = fmtNum, sort = true }) {
+export function BarList({ items, total, emptyText = 'لا توجد بيانات', format = fmtNum, sort = true, scaleToTotal = false }) {
   const rows = sort ? items.filter(i => i.value > 0).sort((a, b) => b.value - a.value) : items.filter(i => i.value >= 0)
   if (!rows.length || rows.every(r => !r.value)) return <Empty title={emptyText} />
   const sum = total ?? rows.reduce((s, r) => s + r.value, 0)
@@ -215,7 +215,7 @@ export function BarList({ items, total, emptyText = 'لا توجد بيانات'
             <span className="truncate font-medium text-nile dark:text-slate-200">{r.label}{r.hint && <span className="ms-1.5 text-xs font-normal text-slate-400">{r.hint}</span>}</span>
             <span className="shrink-0 text-slate-500 rf-num dark:text-slate-400" dir="ltr"><b className="font-semibold text-nile dark:text-white">{format(r.value)}</b> · {sort ? `${sum ? Math.round((r.value / sum) * 100) : 0}%` : `${Math.round((r.value / max) * 100)}%`}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full rounded-full bg-brand dark:bg-brand-light" style={{ width: `${Math.max(2, (r.value / max) * 100)}%` }} /></div>
+          <div className="h-2 overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full rounded-full bg-brand dark:bg-brand-light" style={{ width: `${scaleToTotal ? Math.min(100, Math.max(0, sum ? (r.value / sum) * 100 : 0)) : Math.max(2, (r.value / max) * 100)}%` }} /></div>
         </li>
       ))}
     </ul>

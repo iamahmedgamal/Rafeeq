@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { readAdminSource, sourceFailure, sourceHasData, sourceMessage } from '../src/admin/sourceStatus.js'
+import fs from 'node:fs'
+import { pendingAdminSources, readAdminSource, sourceFailure, sourceHasData, sourceMessage } from '../src/admin/sourceStatus.js'
 
 test('dashboard distinguishes verified zero, empty data, and inaccessible sources', async () => {
   assert.deepEqual(await readAdminSource(() => 0), { state: 'ready', value: 0 })
@@ -22,4 +23,47 @@ test('dashboard reads are isolated and distinguish failures without displaying p
   assert.deepEqual(separate.map(result => result.state), ['forbidden', 'configuration', 'offline', 'error', 'timeout', 'ready'])
   assert.ok(separate.slice(0, 5).every(entry => entry.value === null && !sourceMessage(entry.state).includes('internal')))
   assert.equal(sourceFailure({ status: 404 }), 'unavailable')
+})
+
+test('refresh invalidates batch metric readiness and counts without inventing zero',()=>{
+  const prior={usersLoaded:true,paymentsLoaded:true,profilesLoaded:true,st:{events:10,installs:3,usersTotal:4},tokensCount:8}
+  const next=pendingAdminSources(prior,{users:()=>{},payments:()=>{},profiles:()=>{},tokens:null})
+  assert.equal(next.usersLoaded,false);assert.equal(next.paymentsLoaded,false);assert.equal(next.profilesLoaded,false)
+  assert.deepEqual(next.st,{events:null,installs:null,usersTotal:null});assert.equal(next.tokensCount,null)
+  assert.deepEqual(next.sources,{users:'loading',payments:'loading',profiles:'loading',tokens:'forbidden'})
+})
+
+test('refresh preserves cached records, independent realtime streams and the original state',()=>{
+  const rows=Object.freeze([{id:'cached'}]),st=Object.freeze({events:1,installs:0,usersTotal:1,unrelated:7})
+  const prior=Object.freeze({users:rows,cProfs:rows,payReqs:rows,tickets:rows,ticketsLoaded:true,onlineCount:2,st,usersLoaded:true})
+  const next=pendingAdminSources(prior,{users:()=>{}})
+  for(const key of ['users','cProfs','payReqs','tickets'])assert.equal(next[key],rows)
+  assert.equal(next.onlineCount,2);assert.equal(next.ticketsLoaded,true);assert.equal(next.st.unrelated,7)
+  assert.equal(prior.usersLoaded,true);assert.equal(prior.st.events,1);assert.notEqual(next,prior);assert.notEqual(next.st,st)
+})
+
+test('the actual batch loader invalidates AI and batch source readiness before awaiting reads',()=>{
+  const src=fs.readFileSync(new URL('../src/Admin.jsx',import.meta.url),'utf8'),start=src.indexOf('const loadStatic=async'),end=src.indexOf('const result=Object.fromEntries',start),prefix=src.slice(start,end)
+  assert.ok(prefix.includes('setAiStats(summarizeAiUsage(null))'))
+  assert.ok(prefix.includes('setD(prev=>pendingAdminSources(prev,sources))'))
+  assert.ok(src.includes('const pendingPays=d.paymentsLoaded?paymentSummary.pendingCount:null'))
+  assert.ok(prefix.includes('if(reconnect===true)'))
+  assert.ok(prefix.includes('await disableNetwork(db);await enableNetwork(db)'))
+  assert.ok(src.includes('onRefresh={()=>loadStatic(true)}'))
+})
+
+test('Users exposes its guarded shared refresh action after successful loading too',()=>{
+  const src=fs.readFileSync(new URL('../src/admin/AdminUsers.jsx',import.meta.url),'utf8')
+  assert.ok(src.includes('actions={<><Button onClick={reload} disabled={loading}>'))
+  assert.ok(src.indexOf('if (!d.usersLoaded)')<src.indexOf('actions={<><Button'))
+  const parent=fs.readFileSync(new URL('../src/Admin.jsx',import.meta.url),'utf8')
+  assert.ok(parent.includes('loading={staticLoading} reload={()=>loadStatic(true)}'))
+})
+
+test('Users Pro filtering and export require the matching profile source, not only user rows',()=>{
+  const src=fs.readFileSync(new URL('../src/admin/AdminUsers.jsx',import.meta.url),'utf8')
+  assert.ok(src.includes("const proFilterUnavailable = seg === 'pro' && !d.profilesLoaded"))
+  assert.ok(src.includes('<Button disabled={proFilterUnavailable} onClick={() => exportCsv('))
+  assert.ok(src.includes('{proFilterUnavailable ? <p role="alert"'))
+  assert.ok(src.includes(': <DataTable label="جدول المستخدمين"'))
 })

@@ -9,6 +9,7 @@ import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { REVIEW_STATES } from './paymentMetrics'
+import { validAndroidRelease } from './releaseMetrics'
 
 const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة' },
@@ -29,9 +30,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const [androidRelease,setAndroidRelease]=useState(null)
   useEffect(()=>{
     const controller=new AbortController()
+    setAndroidRelease(null)
     fetch('/api/account?action=android_release',{signal:controller.signal})
       .then(response=>response.ok?response.json():null)
-      .then(setAndroidRelease).catch(()=>{})
+      .then(value=>setAndroidRelease(validAndroidRelease(value)?value:null)).catch(()=>{})
     return()=>controller.abort()
   },[refresh])
   const [eventStatus, setEventStatus] = useState('loading')
@@ -163,15 +165,15 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
         </Card>
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
-          <BarList items={providers} total={authStats?.total ?? users.length} />
+          {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من Firebase Auth غير متاحة: {authErr}</p>}
         </Card>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط"><BarList items={platforms} /></Card>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين"><BarList items={versions} total={users.length} emptyText="لا توجد بيانات إصدار" /></Card>
+        <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط">{d.usersLoaded ? <BarList items={platforms} /> : <Empty title={status('users')} />}</Card>
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين">{d.usersLoaded ? <BarList items={versions} total={users.length} emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('users')} />}</Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
             { label: 'زيارات الموقع ضمن أحدث 5000 حدث / 90 يوم', value: events?.filter(e => e.p === 'landing_visit').length },

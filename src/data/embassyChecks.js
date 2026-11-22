@@ -25,5 +25,12 @@ export const EMBASSY_CHECKS = {
   Riyadh: { status: 'matched', supported: 'التليفون والحي والشارع (التليفون اتصحح)', source: 'https://www.emigration.gov.eg/DefaultAr/Pages/mapdetails.aspx?EmID=10', note: 'المصدر صفحة وزارة الهجرة المصرية، وبتصف البعثة بإنها قنصلية عامة. رقم المبنى مش مذكور.' },
   Paris: { status: 'matched', supported: 'العنوان والتليفون', source: 'https://www.diplomatie.gouv.fr/spip.php?id_rubrique=12239&page=mfe_imprime_fiche&titre=France', note: 'دي قنصلية نويي سور سين، والسفارة منفصلة في 56 avenue d\'Iéna.' },
   Jeddah: { status: 'unconfirmed', supported: '', source: 'https://jeddah.egyptconsulates.org/', note: 'الرقم والعنوان ظاهرين في دلائل غير رسمية فقط.' },
-  Manama: { status: 'unconfirmed', supported: '', source: 'https://www.egyptembassy.org/location/bahrain', note: 'الرقم والعنوان ظاهرين في دلائل غير رسمية فقط.' }
+  Manama: {
+  "status": "matched",
+  "supported": "العنوان والتليفون فقط",
+  "source": "https://www.mofa.gov.bh/en/foreign-missions-and-accredited-organizations",
+  "note": "عنوان الماحوز ورقم التليفون من دليل خارجية البحرين، اتقرأ 22/11/2026. الإحداثيات وساعات العمل مش متحققة، فزر الخريطة مش ظاهر.",
+  "hideMap": true,
+  "hoursUnverified": true
+}
 }

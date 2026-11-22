@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from 'react'
 import {collection,getCountFromServer,getDocsFromServer,limit,orderBy,query,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
-import {getServiceGovernance} from './data/governance'
+import {reviewFieldLabel,serviceReviewStatus} from './admin/serviceReviewStatus'
 import {runAllDataValidations} from './utils/dataValidation'
 import {PLACES_BY_SERVICE, PUBLIC_HOSPITALS_AND_STATIONS} from './data/places'
 import {SCHOOLS, SCHOOL_PORTALS} from './data/schools'
@@ -17,7 +17,6 @@ import AgedPaymentsStatus from './admin/AgedPaymentsStatus'
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
 const auditDate=value=>value?.toDate?.()||(typeof value==='string'?new Date(value):null)
-const daysSince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/86400000):9999
 
 export default function AdminHealth(){
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
@@ -65,7 +64,7 @@ export default function AdminHealth(){
   const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
   const dataIssues=[...dataQuality.places.errors,...dataQuality.schools.errors,...dataQuality.services.errors,...dataQuality.transit.errors]
   const dataWarnings=[...dataQuality.places.warnings,...dataQuality.schools.warnings,...dataQuality.services.warnings,...dataQuality.transit.warnings]
-  const rows=BUILTIN.map(s=>{const g=getServiceGovernance?getServiceGovernance(s.id)||{}:{};const d=(s.unresolvedFields?.length&&!g.lastVerified)?9999:daysSince(g.lastVerified||s.checkedAt);return {id:s.id,name:s.name,days:d,status:d>180?'منتهية':d>90?'محتاجة مراجعة':'سارية',date:g.lastVerified||s.verifiedAt||'—'}}).sort((a,b)=>b.days-a.days)
+  const rows=BUILTIN.map(service=>({id:service.id,name:service.name,...serviceReviewStatus(service)})).sort((a,b)=>b.days-a.days)
   return <div className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">صحة التكاملات</h2><button disabled={busy} onClick={run} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy?'بيفحص...':'افحص الآن'}</button></div>
@@ -96,8 +95,8 @@ export default function AdminHealth(){
         <span>مواعيد مراجعة محتوى الخدمات ({rows.length})</span>
         <span className="text-xs text-brand">{showSvcDates?'إخفاء ▲':'فتح ▼'}</span>
       </button>
-      {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">تذكير بأقدم الخدمات مراجعة عشان تراجع مصادرها الرسمية.</p>
-      {rows.map(r=><div key={r.id} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span>{r.name}</span><span className={r.status==='سارية'?'text-emerald-700':r.status==='منتهية'?'font-bold text-red-600':'font-bold text-amber-700'}>{r.status} · {r.date}</span></div>)}</div>}
+      {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">تاريخ فحص بعض الحقول مش تأكيد إن كل الأوراق والرسوم سارية. تواريخ المراجع القديمة مش فحص جديد.</p>
+      {rows.map(r=><div key={r.id} data-service-review={r.id} className="rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-4"><span className="min-w-0">{r.name}</span><div className={'text-start sm:max-w-[65%] sm:text-end '+(r.state==='stale'?'font-bold text-red-600':'font-bold text-amber-700 dark:text-amber-300')}><p>{r.label}</p><p className="mt-1 text-xs font-normal">{r.dateLabel}</p>{r.date&&<p className="text-xs font-normal"><bdi className="whitespace-nowrap">{r.date}</bdi></p>}<p className="text-xs font-normal">حقول مفحوصة: {r.checkedFields.length} · حقول غير محسومة: {r.unresolvedFields.length}</p></div></div><details className="mt-2 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer py-2">نطاق المراجعة والحقول غير المحسومة</summary>{r.unverified&&<p>السجل ما زال مصنفاً بحاجة للتحقق.</p>}<p className="break-words py-1">مفحوص: {r.checkedFields.length?r.checkedFields.map(reviewFieldLabel).join('، '):'لا يوجد فحص حقول مؤهل'}</p><p className="break-words py-1">غير محسوم: {r.unresolvedFields.length?r.unresolvedFields.map(reviewFieldLabel).join('، '):'لا توجد قائمة مسجلة؛ ده مش إثبات إن كل الحقول مفحوصة.'}</p>{r.sourceUrl&&<a href={r.sourceUrl} target="_blank" rel="noreferrer" className="inline-block py-2 text-brand underline">مصدر فحص الحقول</a>}</details></div>)}</div>}
     </div>
     <Card title="سجل العمليات الإدارية" actions={<Button onClick={loadLog} disabled={logState==='loading'}>تحديث السجل</Button>}>
       {logState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}

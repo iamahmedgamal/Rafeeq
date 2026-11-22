@@ -20,18 +20,43 @@ export function schoolRegion(school) {
   return explicit === 'أخرى' ? getGovernorate(`${school.area || ''} ${school.address || ''} ${school.name || ''}`) : explicit
 }
 
+const schoolAliases = value => Array.isArray(value) ? value.filter(x => typeof x === 'string' && x.trim()) : []
+
+export function schoolFieldEvidence(record) {
+  return Object.fromEntries(['name', 'phone', 'address', 'url'].flatMap(field => {
+    const value = record?.fieldSources?.[field]
+    if (!value || typeof value !== 'object' || !/^https:\/\/[^\s]+$/.test(value.url || '') || !/^\d{4}-\d{2}-\d{2}$/.test(value.checkedAt || '')) return []
+    const parsed = new Date(value.checkedAt)
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value.checkedAt ? [[field, value]] : []
+  }))
+}
+
 export function mergeSchoolDirectory(...catalogs) {
   const schools = new Map()
   const ids = new Map()
+  const aliases = new Map()
   for (const catalog of catalogs) {
     if (!Array.isArray(catalog)) continue
     for (const school of catalog) {
       if (typeof school?.name !== 'string' || !school.name.trim()) continue
       const location = catalogSearchKey(school.area || school.address || school.gov)
       const identity = JSON.stringify([catalogSearchKey(school.name), location])
-      const key = ids.get(school.id) || identity
+      const key = ids.get(school.id) || aliases.get(identity) || identity
       const fields = Object.fromEntries(Object.entries(school).filter(([, value]) => value != null && value !== ''))
-      schools.set(key, { ...schools.get(key), ...fields })
+      const previous = schools.get(key)
+      const merged = { ...previous, ...fields }
+      // A stale aggregator cache must not inherit a newer official field's evidence.
+      for (const [field, evidence] of Object.entries(schoolFieldEvidence(previous))) {
+        const incoming = schoolFieldEvidence(fields)[field]
+        const newer = incoming && incoming.checkedAt >= evidence.checkedAt
+        if (!newer) {
+          merged[field] = previous[field]
+          merged.fieldSources = { ...merged.fieldSources, [field]: evidence }
+        }
+      }
+      merged.aliases = [...new Set([...schoolAliases(previous?.aliases), ...schoolAliases(fields.aliases)])]
+      schools.set(key, merged)
+      for (const alias of [merged.name, ...merged.aliases]) aliases.set(JSON.stringify([catalogSearchKey(alias), location]), key)
       if (school.id) ids.set(school.id, key)
     }
   }

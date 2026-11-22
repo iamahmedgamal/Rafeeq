@@ -1,13 +1,15 @@
 // Generates static, indexable public pages (Arabic) into public/. Run: npm run seo
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
+import { verifiedGuideFees } from '../src/site/settings.js'
+import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 
 const ORIGIN = 'https://rafeeq-eg.vercel.app'
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const slug = s => String(s.id || '').replace(/[^a-zA-Z0-9-_]/g, '-')
 const today = new Date().toISOString().slice(0, 10)
 
-const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9}
+const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9;overflow-wrap:anywhere}
 main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#168B78;font-weight:700}
 h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3em 0}
 .card{background:#fff;border:1px solid #dfe8e5;border-radius:18px;padding:16px;margin:12px 0}
@@ -16,7 +18,7 @@ h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3e
 
 function page({ path, title, desc, body }) {
   const url = `${ORIGIN}${path}`
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'رفيق', url: ORIGIN } })
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | رفيق</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
@@ -39,29 +41,30 @@ const list = BUILTIN.filter(s => s && s.id && s.name)
 
 for (const s of list) {
   const p = `/services/${slug(s)}/`
-  const fees = (s.fees || []).map(f => `<li>${esc(f.label)}: ${esc(f.price)}</li>`).join('')
+  const fees = verifiedGuideFees(s).map(f => `<li>${esc(f.label)}: ${esc(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')
   const body = `<h1>${esc(s.name)}</h1>
+<p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
 <p>${esc(s.online || '')}</p>
 <h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
 <h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>
-${fees ? `<h2>الرسوم</h2><ul>${fees}</ul>` : ''}
+${fees ? `<h2>رسوم لها دليل مستقل</h2><ul>${fees}</ul>` : '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'}
 ${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
-<p class="note">المصدر: ${esc(s.source || '')}${s.verifiedAt ? ` · آخر مراجعة: ${esc(s.verifiedAt)}` : ''}${s.link ? ` · <a href="${esc(s.link)}" rel="nofollow noopener">الموقع الرسمي</a>` : ''}</p>`
-  write(p, page({ path: p, title: s.name, desc: `خطوات وأوراق ورسوم ${s.name} في مصر. ${s.online || ''}`.slice(0, 160), body }))
+<p class="note">المصدر المسجل: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · تاريخ مسجل للمرجع، لا لكل حقل: ${esc(s.checkedAt || s.verifiedAt)}` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`
+  write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
   urls.push(p)
 }
 
 write('/services/', page({
   path: '/services/', title: 'دليل الخدمات الحكومية في مصر',
-  desc: 'خطوات وأوراق ورسوم أهم الخدمات الحكومية في مصر: البطاقة، جواز السفر، رخصة القيادة، الفيش، والمزيد.',
+  desc: 'مرجع أولي لأوراق وخطوات خدمات مصر: البطاقة، جواز السفر، رخصة القيادة، الفيش، والمزيد. الرسوم والمتطلبات تحتاج تأكيد الجهة المختصة.',
   body: `<h1>دليل الخدمات الحكومية في مصر</h1><ul>${list.map(s => `<li><a href="/services/${slug(s)}/">${esc(s.name)}</a></li>`).join('')}</ul>`
 }))
 urls.push('/services/')
 
 const simple = [
-  ['/transit/', 'دليل المواصلات في مصر', 'مترو القاهرة والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات والسوبر جيت.', '<h1>دليل المواصلات في مصر</h1><p>احسب سعر التذكرة وأسرع مسار بين محطات المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي، وتصفح القطارات والنقل بين المدن من داخل تطبيق رفيق.</p><p class="note">مصادر البيانات: الهيئة القومية للأنفاق، سكك حديد مصر، وتطبيق «اسلك».</p>'],
-  ['/schools/', 'دليل المدارس في القاهرة والجيزة', 'ابحث عن مدارس القاهرة والجيزة وشروط التقديم والتحويل داخل تطبيق رفيق.', '<h1>دليل المدارس</h1><p>تصفح المدارس وشروط التقديم والتحويل حسب نوع المدرسة داخل تطبيق رفيق.</p><p class="note">مصدر جزء من البيانات: egyptschools.info.</p>'],
-  ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن استخدام تطبيق رفيق.', '<h1>مساعدة</h1><h2>هل التطبيق مجاني؟</h2><p>نعم، الخدمات الأساسية مجانية.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>لا، تُحفظ مشفرة على جهازك.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p>'],
+  ['/transit/', 'دليل المواصلات في مصر', 'مترو القاهرة والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات والسوبر جيت.', '<h1>دليل المواصلات في مصر</h1><p>تصفح أدلة المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي، وقراءات قطارات مرتبطة بتاريخها داخل تطبيق رفيق. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p><p class="note">مصادر وروابط المراجعة وحدود التحقق موجودة في الشاشات ذات الصلة داخل التطبيق.</p>'],
+  ['/schools/', 'دليل المدارس في القاهرة والجيزة', 'ابحث عن مدارس القاهرة والجيزة وشروط التقديم والتحويل داخل تطبيق رفيق.', '<h1>دليل المدارس</h1><p>تصفح دليل المدارس وبوابات التقديم داخل تطبيق رفيق. بعض الحقول لها مصدر مستقل وبعضها لسه محتاج تأكيد، ومش كل مدرسة لها هاتف أو موقع دقيق متحقق.</p><p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'],
+  ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن استخدام تطبيق رفيق.', '<h1>مساعدة</h1><h2>هل التطبيق مجاني؟</h2><p>نعم، الخدمات الأساسية مجانية، وبرو اختياري وحدود مزاياه موضحة داخل التطبيق.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>لا، صور المستندات تبقى على جهازك. التشفير مرتبط بتفعيل قفل الخزنة برقم سري؛ بعض الملفات القديمة غير المقفلة قد تكون محفوظة من غير تشفير.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p><p><a href="/privacy.html">الخصوصية</a> · <a href="/delete-account.html">حذف الحساب وحدوده</a></p>'],
   ['/about/', 'عن رفيق', 'رفيق مبادرة مستقلة تجمع الخدمات الحكومية والمواصلات والعبادات وصحة الأسرة في تطبيق واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق مجاني يساعدك في الخدمات الحكومية والمواصلات والمصحف وصحة الأسرة. معاك في كل خطوة.</p>']
 ]
 for (const [path, title, desc, body] of simple) { write(path, page({ path, title, desc, body })); urls.push(path) }

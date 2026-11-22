@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { registerModal } from './modalStack.js'
+import { acquirePageScrollLock } from './pageScrollLock.js'
 
-let locks = 0
-let previousOverflow = ''
 const focusable = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 export function useModal(open, onClose) {
@@ -12,10 +11,7 @@ export function useModal(open, onClose) {
   useEffect(() => {
     if (!open) return
     const previousFocus = document.activeElement
-    if (locks++ === 0) {
-      previousOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-    }
+    const releaseScroll = acquirePageScrollLock()
     const unregister = registerModal(() => closeRef.current?.())
     const panel = panelRef.current
     const frame = requestAnimationFrame(() => {
@@ -35,7 +31,7 @@ export function useModal(open, onClose) {
       cancelAnimationFrame(frame)
       panel?.removeEventListener('keydown', trap)
       unregister()
-      if (--locks === 0) document.body.style.overflow = previousOverflow
+      releaseScroll()
       if (previousFocus?.isConnected) previousFocus.focus?.({ preventScroll: true })
     }
   }, [!!open])

@@ -41,10 +41,12 @@ test('no more than the cap of train notes is read', () => {
   assert.equal(Object.keys(normalizeSiteContent({ trainNotes }).trainNotes).length, SITE_LIMITS.trains)
 })
 
-test('siteContent stays on the existing settings rule: public read, staff write, no rules change', () => {
+test('siteContent and appContent retain public read while direct writes are server-protected', () => {
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
-  assert.match(rules, /match \/settings\/\{id\}[\s\S]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'\]\) && can\('settings'\)/)
+  assert.match(rules, /match \/settings\/\{id\}[\s\S]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent'\]\) && can\('settings'\)/)
   const admin = fs.readFileSync(new URL('../src/admin/AdminSiteContent.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(admin, /apiKey|password|token|secret/i)
-  assert.match(admin, /النسخة السابقة مش محفوظة/)
+  assert.doesNotMatch(admin, /setDoc|await audit\(/)
+  assert.match(admin, /siteContentApi/)
+  assert.match(admin, /مراجعة المحتوى قبل النشر/)
 })

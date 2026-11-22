@@ -1,3 +1,4 @@
+import { allowAdminNavigation, adminHistoryIndex, adminHistoryRollback } from './admin/draftNavigation'
 import { summarizeAiUsage } from './admin/metricDefinitions'
 import { recentPresenceCount } from './admin/analytics'
 import { customTagText, customTagPatch } from './admin/userProfileEditor'
@@ -9,16 +10,17 @@ import { isValidHttpsUrl } from './utils/dataValidation'
 import { isReceiptImage } from './utils/receiptImage'
 import { csvCell } from './utils/csvCell'
 import { catalogSearchKey } from './utils/catalogBrowse'
+import { canUseCommunityAdmin } from './utils/communityAdminAccess'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
 import { summarizePayments } from './admin/paymentMetrics'
-import { readAdminSource, sourceHasData } from './admin/sourceStatus'
+import { pendingAdminSources, readAdminSource, sourceHasData } from './admin/sourceStatus'
 import { useModal } from './utils/useModal'
 import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,disableNetwork,doc,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
@@ -106,6 +108,8 @@ export default function Admin(){
 function AdminSession({s}){
   const {user,role,loading}=s
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
+  const acceptedNavigation=useRef({ ...window.history.state, rafeeqAdminTab:selectedTab, rfqAdminIndex:adminHistoryIndex(window.history.state) })
+  const rollingBackNavigation=useRef(false)
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false,ticketsLoaded:false})
   const [staticLoading,setStaticLoading]=useState(true)
   const loadRevision=useRef(0)
@@ -178,6 +182,16 @@ function AdminSession({s}){
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
+  const [desktopNavigation,setDesktopNavigation]=useState(()=>window.matchMedia('(min-width: 1024px)').matches)
+  const adminVisible=!loading&&!!user?.email&&!!role
+  const mobileNavVisible=adminVisible&&mobileNavOpen&&!desktopNavigation
+  useEffect(()=>{
+    const media=window.matchMedia('(min-width: 1024px)')
+    const sync=()=>{setDesktopNavigation(media.matches);if(media.matches)setMobileNavOpen(false)}
+    sync();media.addEventListener('change',sync)
+    return()=>media.removeEventListener('change',sync)
+  },[])
+
   const [patchJson,setPatchJson]=useState('')
   const [uniJson,setUniJson]=useState('')
   const [uniPreview,setUniPreview]=useState(null)
@@ -215,9 +229,9 @@ function AdminSession({s}){
   const [cmdOpen,setCmdOpen]=useState(false)
   const [cmdQuery,setCmdQuery]=useState('')
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
-  const mobileNavRef=useModal(mobileNavOpen,()=>setMobileNavOpen(false))
-  const userPanelRef=useModal(!!user360,()=>setUser360(null))
-  const commandRef=useModal(cmdOpen,()=>setCmdOpen(false))
+  const mobileNavRef=useModal(mobileNavVisible,()=>setMobileNavOpen(false))
+  const userPanelRef=useModal(adminVisible&&!!user360,()=>setUser360(null))
+  const commandRef=useModal(adminVisible&&cmdOpen,()=>setCmdOpen(false))
   const [previewKey,setPreviewKey]=useState(0)
   const [customFaqs,setCustomFaqs]=useState([])
   const [customAdhkar,setCustomAdhkar]=useState([])
@@ -342,7 +356,7 @@ function AdminSession({s}){
     return 'تم حفظ إعدادات الموقع.'
   })
 
-  const loadStatic=async()=>{
+  const loadStatic=async(reconnect=false)=>{
     const revision=++loadRevision.current
     setStaticLoading(true)
     setSettingsReady(false)
@@ -365,7 +379,9 @@ function AdminSession({s}){
       ai:canReadAi?()=>rows(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)),x=>x.data()):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
-    setD(prev=>({...prev,sources:Object.fromEntries(Object.entries(sources).map(([key,read])=>[key,read?'loading':'forbidden']))}))
+    setAiStats(summarizeAiUsage(null))
+    setD(prev=>pendingAdminSources(prev,sources))
+    if(reconnect===true){try{await disableNetwork(db);await enableNetwork(db)}catch{/* Source readers below report the current failure. */}}
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
     if(revision!==loadRevision.current)return
     const {settings,eventsTotal,installs,usersTotal,staff,users,events,redemptions,payments,profiles,guides,ai,tokens}=result
@@ -415,7 +431,22 @@ function AdminSession({s}){
   },[role])
 
   useEffect(()=>{
-    const restoreTab=()=>setTab(window.history.state?.rafeeqAdminTab||'home')
+    window.history.replaceState(acceptedNavigation.current,'')
+    const restoreTab=()=>{
+      const incoming=window.history.state||{}
+      const nextTab=incoming.rafeeqAdminTab||'home'
+      if(rollingBackNavigation.current){
+        rollingBackNavigation.current=false
+        if(nextTab===acceptedNavigation.current.rafeeqAdminTab&&adminHistoryIndex(incoming)===adminHistoryIndex(acceptedNavigation.current))return
+      }
+      if(nextTab!==acceptedNavigation.current.rafeeqAdminTab&&!allowAdminNavigation()){
+        rollingBackNavigation.current=true
+        window.history.go(adminHistoryRollback(acceptedNavigation.current,incoming))
+        return
+      }
+      acceptedNavigation.current={...incoming,rafeeqAdminTab:nextTab}
+      setTab(nextTab)
+    }
     window.addEventListener('popstate',restoreTab)
     return()=>window.removeEventListener('popstate',restoreTab)
   },[])
@@ -439,10 +470,10 @@ function AdminSession({s}){
   })
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
   useEffect(()=>{
-    const onKey=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!mobileNavOpen&&!user360){e.preventDefault();setCmdOpen(v=>!v)}}
+    const onKey=e=>{if(!adminVisible)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!mobileNavOpen&&!user360){e.preventDefault();setCmdOpen(v=>!v)}}
     window.addEventListener('keydown',onKey)
     return()=>window.removeEventListener('keydown',onKey)
-  },[mobileNavOpen,user360])
+  },[adminVisible,mobileNavOpen,user360])
   const shell=c=><div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper p-4 text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-md">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
@@ -458,7 +489,7 @@ function AdminSession({s}){
     ['home','نظرة عامة','main',true],
     ['users','المستخدمون','main',can(s,'outbound')||can(s,'tickets')],
     ['tickets',`الدعم الفني`,'engage',can(s,'tickets'),openCount],
-    ['community','المجتمع','engage',can(s,'tickets')],
+    ['community','المجتمع','engage',canUseCommunityAdmin(s)],
     ['msgs','الإشعارات والحملات','engage',can(s,'outbound')],
     ['ai','المساعد الذكي','engage',can(s,'ai')||can(s,'settings')],
     ['referrals','الدعوات','engage',can(s,'analytics')||can(s,'settings')],
@@ -482,7 +513,7 @@ function AdminSession({s}){
     ['staff','المشرفون والصلاحيات','system',top],
     ['live','التحكم المباشر','product',can(s,'settings')],
     ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
-    ['appContent','أوراق وخطوات المصالح','product',can(s,'settings')],
+    ['appContent','محتوى الخدمات والأسرة والسفر','product',can(s,'settings')],
     ['rewards','متجر المكافآت','revenue',role==='owner'],
     ['entitlements','حدود Free وPro','revenue',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')]
@@ -579,7 +610,9 @@ function AdminSession({s}){
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-dashboard-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
   const proUsersCount=(d.cProfs||[]).filter(x=>x.isPro).length
-  const {pendingCount:pendingPays,EGP:totalEgp,USD:totalUsd}=summarizePayments(d.payReqs||[])
+  const paymentSummary=summarizePayments(d.payReqs||[])
+  const {EGP:totalEgp,USD:totalUsd}=paymentSummary
+  const pendingPays=d.paymentsLoaded?paymentSummary.pendingCount:null
   const openUser360=uid=>{
     if(!uid)return
     const u=(d.users||[]).find(x=>x.uid===uid)||{uid}
@@ -605,22 +638,24 @@ function AdminSession({s}){
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
     if(k!==tab){
-      const next={...window.history.state,rafeeqAdminTab:k}
+      if(!allowAdminNavigation())return
+      const next={...window.history.state,rafeeqAdminTab:k,rfqAdminIndex:adminHistoryIndex(window.history.state)+1}
       if((mobileNavOpen||cmdOpen)&&next.rfqDialog){
         // Reuse the drawer's history entry so closing it keeps the selected section open.
         delete next.rfqDialog
         window.history.replaceState(next,'')
       }else window.history.pushState(next,'')
+      acceptedNavigation.current=next
     }
     setTab(k)
     setMobileNavOpen(false)
     window.scrollTo({top:0})
   }
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>signOut(auth)}/>
+  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
     <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
-    {mobileNavOpen&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
+    {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
       <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur dark:border-night-line dark:bg-night-2/90 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
@@ -795,7 +830,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
-            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={loadStatic} lang={lang}/>
+            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={()=>loadStatic(true)} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
                 <span>تصدير البيانات وإدارة الإحصائيات</span>
@@ -828,9 +863,9 @@ function AdminSession({s}){
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
-          {tab==='community'&&<AdminCommunity onInspectUser={openUser360}/>}
+          {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
-          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={loadStatic} openUser360={openUser360} exportCsv={exportCsv}/>}
+          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(true)} openUser360={openUser360} exportCsv={exportCsv}/>}
           {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}
@@ -840,6 +875,7 @@ function AdminSession({s}){
 
           {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
             <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="community_mod">أدمن مجتمع (Community Admin)</option><option value="moderator">Moderator</option></select>
+            {a.role==='community_mod'&&<p className="text-xs text-slate-500 dark:text-slate-400">دور أدمن المجتمع مع صلاحية التذاكر يتيح مراجعة المجتمع وسجل المنشورات والتعليقات المحذوفة. لا يمنح إعدادات أو مدفوعات تلقائيًا.</p>}
             {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">قوالب جاهزة:</span>
               {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
               <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}

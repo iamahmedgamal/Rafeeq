@@ -72,5 +72,5 @@ test('Android publishing requires the signed upgrade output even though the priv
   assert.match(workflow,/signed_release: \$\{\{ steps\.upgrade\.outputs\.verified \}\}/)
   assert.ok(workflow.indexOf('Upload verified beta APK') < workflow.indexOf('Boot Android emulator'))
   assert.ok(workflow.indexOf('Boot Android emulator') < workflow.indexOf('id: upgrade'))
-  assert.match(workflow,/needs\.apk\.outputs\.signed_release == 'true'/)
+  assert.match(workflow,/verify-release-evidence\.mjs run/); assert.match(workflow,/verify-release-evidence\.mjs native/)
 })

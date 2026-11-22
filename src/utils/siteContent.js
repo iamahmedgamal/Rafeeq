@@ -58,3 +58,31 @@ export function siteTrainDraftIssues(rows = []) {
   }
   return issues
 }
+
+// Strict replacement publication. Legacy reads may omit empty maps/schema only;
+// malformed rows and unknown fields are never silently discarded by the editor.
+export function validateSiteContentPublication(input, legacy = false) {
+  const plain = value => value && typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value)) && !Array.isArray(value)
+  if (!plain(input) || Object.keys(input).some(key => !['schemaVersion', 'features', 'trainNotes'].includes(key)) || (input.schemaVersion !== 1 && !(legacy && input.schemaVersion === undefined))) return null
+  if (!legacy && (!Object.hasOwn(input, 'features') || !Object.hasOwn(input, 'trainNotes'))) return null
+  const features = Object.hasOwn(input, 'features') ? input.features : legacy ? {} : null, trainNotes = Object.hasOwn(input, 'trainNotes') ? input.trainNotes : legacy ? {} : null
+  if (!plain(features) || !plain(trainNotes) || Object.keys(trainNotes).length > SITE_LIMITS.trains) return null
+  const limits = { title: SITE_LIMITS.title, body: SITE_LIMITS.body, titleEn: SITE_LIMITS.title, bodyEn: SITE_LIMITS.body }
+  const validText = (value, max, allowEmpty = true) => typeof value === 'string' && value.length <= max && !/<[^>]*>|[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) && (allowEmpty || !!value.trim())
+  for (const [id, row] of Object.entries(features)) {
+    if (!SITE_FEATURE_IDS.includes(id) || !plain(row) || Object.keys(row).some(key => !Object.hasOwn(limits, key) || !validText(row[key], limits[key]))) return null
+  }
+  for (const [no, row] of Object.entries(trainNotes)) {
+    if (!/^[0-9A-Za-z-]{1,8}$/.test(no) || !plain(row) || Object.keys(row).some(key => !['note', 'reviewedAt', 'source'].includes(key)) || !Object.hasOwn(row, 'note') || !Object.hasOwn(row, 'reviewedAt') || (!legacy && !Object.hasOwn(row, 'source')) || !validText(row.note, SITE_LIMITS.note, false) || !isDate(row.reviewedAt)) return null
+    if ((!legacy || row.source !== undefined) && typeof row.source !== 'string') return null
+    const source = row.source?.trim() || ''
+    if (source) {
+      if (source.length > 2048 || !isValidHttpsUrl(source)) return null
+      const url = new URL(source)
+      if (url.username || url.password) return null
+    }
+  }
+  const normalized = normalizeSiteContent({ features, trainNotes: Object.fromEntries(Object.entries(trainNotes).map(([no, row]) => [no, { ...row, source: row.source?.trim() || '' }])) })
+  if (Object.keys(normalized.trainNotes).length !== Object.keys(trainNotes).length) return null
+  return { schemaVersion: 1, ...normalized }
+}

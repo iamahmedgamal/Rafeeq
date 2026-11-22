@@ -37,6 +37,13 @@ export default function VisaGuide() {
         <Block title="الأوراق"><ul className="list-disc ps-5">{t.documents.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ul></Block>
         <Block title="الخطوات"><ol className="list-decimal ps-5">{t.steps.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ol></Block>
         <Block title="تقدّم فين"><ul className="list-disc ps-5">{t.where.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ul></Block>
+        {t.contact && <Block title="بيانات البعثة في القاهرة">
+          <p>{t.contact.address}</p>
+          <p>التليفون: <a href={'tel:'+t.contact.phone} className="font-bold text-brand underline"><bdi dir="ltr">{t.contact.phone}</bdi></a></p>
+          <p>البريد: <a href={'mailto:'+t.contact.email} className="break-all font-bold text-brand underline"><bdi dir="ltr">{t.contact.email}</bdi></a></p>
+          <p>{t.contact.days} · {t.contact.appointmentHours.map((hours,i)=><span key={hours}>{i>0&&' · '}<bdi dir="ltr" className="whitespace-nowrap">{hours}</bdi></span>)}</p>
+          <p>{t.contact.note}<Srcs ids={t.contact.src} byId={byId}/></p>
+        </Block>}
         <Block title="التكلفة">{t.costs.map((c, i) => <p key={i}><b>{c.label}:</b> {c.unknown ? 'غير متاح' : c.amount}{c.kind ? ' (' + ({ base: 'رسم أساسي، مش الإجمالي', appointment: 'رسم موعد، مش تكلفة الفحص', extra: 'رسم إضافي', total: 'الإجمالي' }[c.kind] || c.kind) + ')' : ''}{c.note ? '.' : ''}{c.note ? String(c.note).split('\n').map((line, j) => <span key={j} className="mt-1 block">{line}</span>) : null}<Srcs ids={c.src} byId={byId} /></p>)}</Block>
         <Block title="الفحص الطبي"><p>{t.medical.text}<Srcs ids={t.medical.src} byId={byId} /></p></Block>
         {(() => { const n = visaNoteFor(appContent?.items, g.id, t.id); return n ? <p data-testid="visa-note" className="rounded-xl bg-white p-2 dark:bg-night-2">{n.patch.note} <a href={n.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> (اتقرا {n.sourceDate}).</p> : null })()}
@@ -45,8 +52,8 @@ export default function VisaGuide() {
       {t.id === 'work' && !!g.medicalCenters && (
         <details className="rounded-2xl bg-paper p-3 text-xs dark:bg-night">
           <summary className="cursor-pointer font-bold">مراكز الفحص المعتمدة في مصر ({g.medicalCenters.length})</summary>
-          <p className="py-1 text-slate-600 dark:text-slate-400">منصة وافد بتحدد المركز تلقائيًا حسب المدينة اللي بتختارها، فالقائمة للمعرفة مش للاختيار. أرقام التليفون ما اتنقلتش لأن بعضها ناقص في القائمة.</p>
-          <ul className="space-y-1">{g.medicalCenters.map((m, i) => <li key={i}><b>{m.name}</b> · {m.city} · <bdi>{m.address}</bdi></li>)}</ul>
+          <p className="py-1 text-slate-600 dark:text-slate-400">اختيار المركز والموعد بيتوقف على نوع حجز وافد؛ الخيار المميز بيعرض اختيار المركز والتاريخ. القائمة للمراجعة، ومش عرض مواعيد متاحة أو أسعار كشف. العناوين القديمة اللي ما اتصححتش هنا محتاجة تأكيد قبل الزيارة. أرقام التليفون الناقصة ما اتعملتش روابط.<Srcs ids={['wafid-list', 'wafid-booking']} byId={byId}/></p>
+          <ul className="space-y-1">{g.medicalCenters.map((m, i) => <li key={i}><b>{m.name}</b> · {m.city} · <bdi>{m.address}</bdi>{m.addressNote&&<p className="text-amber-700 dark:text-amber-300">{m.addressNote}</p>}</li>)}</ul>
         </details>
       )}
       {(t.id === 'work' || t.id === 'family') && !!g.visaCenters?.length && (

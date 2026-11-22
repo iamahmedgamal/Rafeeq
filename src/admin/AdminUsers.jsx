@@ -35,6 +35,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
     if (!needle) return true
     return [r.displayName, r.username, r.email, r.uid, r.device].some(x => catalogSearchKey(x).includes(needle))
   })
+  const proFilterUnavailable = seg === 'pro' && !d.profilesLoaded
   const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
 
@@ -60,7 +61,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
   return (
     <div>
       <PageHeader title="المستخدمون" subtitle="أحدث 1000 سجل عنده lastSeen. الطريقة المحفوظة مش كل طرق Auth ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه."
-        actions={<Button onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button>} />
+        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
         <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
@@ -79,7 +80,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
           </select>
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
         </div>
-        <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} cardRender={r => (
+        {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate font-semibold text-brand dark:text-mint">{r.displayName || (r.provider === 'anonymous' ? 'زائر' : r.username || r.uid)}</p>
@@ -90,7 +91,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
               <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge>
               {r.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
-          </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />
+          </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
       </Card>
     </div>
   )

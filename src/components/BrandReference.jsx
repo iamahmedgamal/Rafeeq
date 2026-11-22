@@ -1,31 +1,49 @@
 import { useState } from 'react'
-import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandReference'
+import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
+import { BRAND_LOGOS } from '../data/brandLogos'
+import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
+import { brandPresentation, brandCardPresentation, brandReferenceMatches } from '../utils/brandPresentation'
+import BrandMark from './BrandMark'
 
-const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
-const ORDER = ['bds-priority', 'bds-grassroots', 'bds-pressure', 'egypt-press-documented', 'egypt-press-reported-list']
+const link = 'break-words font-bold text-brand underline dark:text-mint'
+export const BRAND_STATUS_TONES = {
+  boycott: 'bg-rose-600 text-white',
+  pressure: 'bg-orange-100 text-orange-950',
+  unknown: 'bg-slate-200 text-slate-800',
+}
+export function BrandSourceDetails({ row, tr }) {
+  const status = brandPresentation(row)
+  const logo = row ? BRAND_LOGOS[canonicalBrandKey(row.brand)] : null
+  return <div className="space-y-2 text-xs leading-6">
+    <p className="font-bold">{tr('ليه الحالة دي؟', 'Why this status?')}</p><p className="font-semibold">{tr(status.ar,status.en)}</p>
+    <p>{tr(...status.reason)}</p>
+    {row?.identityNoteAr && <p>{tr(row.identityNoteAr, row.identityNoteEn)}</p>}
+    {row && <><p>{tr('الشركة أو العلامة في المصدر:', 'Company or brand in the source:')} <bdi>{row.company}</bdi></p><p>{tr('آخر مراجعة للمصدر:', 'Source checked:')} <bdi className="whitespace-nowrap">{status.checkedAt}</bdi></p><a className={link} href={row.source} target="_blank" rel="noreferrer">{tr('افتح المصدر واقرأ التفاصيل', 'Open the source and read more')}</a>{logo && <p className="pt-1"><a className={link} href={logo.source} target="_blank" rel="noreferrer">{tr('مصدر الشعار', 'Logo source')}</a></p>}{logo?.provenance === 'first-party' && <p className="text-[11px] text-slate-500">{tr('من مصدر الشركة للتعريف بها. المصدر مش ترخيص إعادة استخدام مستقل، وحقوق العلامة لأصحابها.', 'From a company source for identification. Provenance is not a separate reuse license; trademark rights remain with the owner.')}</p>}</>}
+  </div>
+}
 
-// Brand-level reference only. It never labels a product and never says a brand is safe.
 export default function BrandReference({ tr }) {
   const [term, setTerm] = useState('')
-  const q = term.trim().toLowerCase()
-  const rows = BOYCOTT_BRAND_REFERENCE.filter(r => !q || r.brand.toLowerCase().includes(q) || r.company.toLowerCase().includes(q))
-  return <details className="rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-    <summary className="cursor-pointer text-sm font-extrabold text-nile dark:text-white">{tr('مرجع العلامات: مين ذكرها وفين', 'Brand reference: who names which brand')}</summary>
-    <div className="mt-3 space-y-3 text-xs leading-6">
-      <p>{tr('ده مرجع على مستوى العلامة، مش حكم على منتج بعينه. كل سطر فيه المصدر وتاريخ مراجعتنا ليه. اللي مصدره صحفي قديم مكتوب إنه قديم.', 'This is a brand-level reference, not a verdict on a specific product. Each line shows its source and the date we checked it. Older press mentions are marked as older.')}</p>
-      <p className="font-bold">{tr('لو علامة مش موجودة هنا، معندناش معلومات كفاية لتحديد موقفها. ده مش معناه إنها مش مقاطعة.', 'If a brand is not listed here, we do not have enough information to determine its status. That does not mean it is not boycotted.')}</p>
-      <input className="min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2 text-sm dark:border-night-line dark:bg-night" type="search" value={term} maxLength={40} onChange={e => setTerm(e.target.value)} aria-label={tr('ابحث عن علامة', 'Search a brand')} placeholder={tr('ابحث عن علامة', 'Search a brand')}/>
-      {ORDER.map(tier => {
-        const list = rows.filter(r => r.tier === tier)
-        if (!list.length) return null
-        const meta = BOYCOTT_TIERS[tier]
-        return <section key={tier} className="space-y-1.5">
-          <h3 className="font-extrabold">{tr(meta.ar, meta.en)}</h3>
-          <p className="text-slate-600 dark:text-slate-400">{tr('المصدر', 'Source')}: <a className={link} href={list[0].source} target="_blank" rel="noreferrer">{new URL(list[0].source).hostname}</a> · {tr('راجعناه', 'checked')} <bdi>{list[0].checkedAt}</bdi></p>
-          <ul className="flex flex-wrap gap-1.5">{list.map(r => <li key={r.brand + tier} className="rounded-full bg-paper px-2.5 py-1 font-bold dark:bg-night"><bdi>{r.brand}</bdi></li>)}</ul>
-        </section>
-      })}
-      {!rows.length && <p role="status">{tr('معندناش معلومات كفاية عن العلامة دي.', 'We do not have enough information about this brand.')}</p>}
-    </div>
-  </details>
+  const [expanded, setExpanded] = useState(false)
+  const rows = BOYCOTT_BRAND_REFERENCE.filter(row => brandReferenceMatches(row, term)).sort((a, b) => Number(Boolean(BRAND_LOGOS[canonicalBrandKey(b.brand)])) - Number(Boolean(BRAND_LOGOS[canonicalBrandKey(a.brand)])))
+  const shown = term.trim() || expanded ? rows : rows.slice(0, 8)
+  return <section className="space-y-3 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label={tr('الشركات والعلامات ومصادر المقاطعة', 'Companies, brands and boycott sources')}>
+    <div><h2 className="text-base font-extrabold text-nile dark:text-white">{tr('الشركات والعلامات', 'Companies and brands')}</h2><p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('اختار الشركة عشان تشوف السبب والمصدر وتاريخ المراجعة. غير مؤكد يعني معلوماتنا مش كفاية، مش غير مقاطعة.', 'Open a company for its reason, source and review date. Unconfirmed means not enough evidence, not not-boycotted.')}</p></div>
+    <input className="min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2 text-sm dark:border-night-line dark:bg-night" type="search" value={term} maxLength={60} onChange={event => setTerm(event.target.value)} aria-label={tr('ابحث عن شركة بالعربي أو الإنجليزي', 'Search a company in Arabic or English')} placeholder={tr('مثال: ماكدونالدز أو McDonalds', 'e.g. McDonalds or ماكدونالدز')} />
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">{shown.map(row => {
+      const status = brandCardPresentation(row), arabic = brandAliasesFor(row.brand).find(value => /[\u0600-\u06ff]/.test(value))
+      return <details key={row.brand + row.tier} className="group min-w-0 rounded-2xl border border-line p-3 open:col-span-full dark:border-night-line">
+        <summary className="flex cursor-pointer list-none flex-col items-center gap-2 text-center group-open:flex-row group-open:flex-wrap group-open:text-start">
+          <BrandMark brand={row.brand} />
+          <span className="text-sm font-extrabold text-nile dark:text-white" dir="auto">{row.brand}</span>
+          {arabic && <span className="text-xs text-slate-500">{arabic}</span>}
+          <span className={'rounded-lg px-2 py-1 text-[11px] font-bold leading-5 ' + BRAND_STATUS_TONES[status.tone]}>{tr(status.ar, status.en)}</span>
+        </summary>
+        <div className="mt-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={row} tr={tr} /></div>
+      </details>
+    })}</div>
+    {!rows.length && <p role="status" className="text-sm">{tr('الموقف غير مؤكد: معندناش معلومات كفاية عن الشركة دي في المصادر المراجعة.', 'Status unconfirmed: we do not have enough reviewed evidence for this company.')}</p>}
+    {!term.trim() && rows.length > shown.length && <button className={link + ' text-sm'} type="button" onClick={() => setExpanded(true)}>{tr('عرض كل الشركات', 'Show all companies')}</button>}
+    <p className="text-[11px] leading-5 text-slate-500">{tr('الشعارات للتعريف بالشركات فقط، ولا تعني رعاية أو تأييدًا. حقوق العلامات لأصحابها.', 'Logos identify companies only and do not imply sponsorship or endorsement. Trademarks belong to their owners.')}</p>
+  </section>
 }

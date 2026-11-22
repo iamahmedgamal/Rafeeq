@@ -1,3 +1,5 @@
+import { usePublishedConfig } from '../utils/publishedConfig'
+import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appContent'
 import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
 import { buildFamilyItems } from '../utils/familyReminders'
 import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlements, selectionWithinLimit } from '../utils/entitlements'
@@ -49,6 +51,8 @@ const nextDoseOf=m=>{
 const hm=d=>d.toLocaleString('ar-EG-u-nu-latn',{weekday:'short',hour:'numeric',minute:'2-digit'})
 
 export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEFAULTS}){
+  const content = usePublishedConfig('appContent', normalizeAppContent)
+  const vaccines = mergeFamilyVaccineOverrides(FAMILY_VACCINES, content.items)
   const {isPro,hasFamilyPro,ownExpiresAt:expiresAt,loading}=useSubscription()
   const famPro=isPro
   const [freeChildren,setFreeChildren]=useState(()=>ls.get('rfq_free_children',[]))
@@ -143,14 +147,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   }
   const exportHealth=()=>{
     try{
-      const vaccineLabels=Object.fromEntries(FAMILY_VACCINES.flatMap(stage=>[...stage.mandatory,...stage.optional]).map(row=>[row.id,row.name]))
+      const vaccineLabels=Object.fromEntries(vaccines.flatMap(stage=>[...stage.mandatory,...stage.optional]).map(row=>[row.id,row.name]))
       const bytes=familyHealthWorkbook({members,medications:meds,temperature:fevers,growth,labs},{vaccineLabels})
       saveFileOut(bytes,'rafeeq-family-health.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').catch(()=>setNotice('ما قدرناش نحفظ ملف Excel. جرّب تاني.'))
     }catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.')}
   }
 
   useEffect(()=>{if(isAdultMem(active)&&tab==='vaccines')setTab('meds')},[active?.id,active?.relation])
-  const dueVaccines=isAdultMem(active)?0:FAMILY_VACCINES.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.filter(i=>!i.supplement).some(i=>!(active?.vaccines||[]).includes(i.id))).length
+  const dueVaccines=isAdultMem(active)?0:vaccines.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.filter(i=>!i.supplement).some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
 
   // Autocomplete lists from user's own history (Jojo feature)
@@ -179,7 +183,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   }
 
   const [confirmPast,setConfirmPast]=useState(false)
-  const pastItems=()=>{const out=[];FAMILY_VACCINES.forEach(st=>{if(st.months<=age.months)st.mandatory.forEach(v=>{if(!v.supplement&&!(active?.vaccines||[]).includes(v.id))out.push({...v,label:st.label})})});return out}
+  const pastItems=()=>{const out=[];vaccines.forEach(st=>{if(st.months<=age.months)st.mandatory.forEach(v=>{if(!v.supplement&&!(active?.vaccines||[]).includes(v.id))out.push({...v,label:st.label})})});return out}
   const tickPastVaccines=()=>{
     if(locked)return
     setConfirmPast(false)
@@ -289,7 +293,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     setCardWorking(true)
     try{
       const include=includeVaccines&&!isAdultMem(active)
-      const dueList=include?FAMILY_VACCINES.flatMap(g=>g.mandatory.filter(v=>!v.supplement&&!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age}))):[]
+      const dueList=include?vaccines.flatMap(g=>g.mandatory.filter(v=>!v.supplement&&!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age}))):[]
       const blob=await generateFamilyHealthCardPng({meds:mMeds,vaccines:dueList,includeVaccines:include})
       if(!blob)throw new Error('empty card')
       await shareOrDownloadPngBlob(blob,'rafeeq-medications.png','بطاقة متابعة الأدوية — رفيق',{preview:true})
@@ -377,13 +381,13 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     {/* 1. Vaccines */}
     {tab==='vaccines'&&<div className="space-y-3">
       {(()=>{
-        const allMand=FAMILY_VACCINES.flatMap(st=>st.mandatory).filter(v=>!v.supplement)
+        const allMand=vaccines.flatMap(st=>st.mandatory).filter(v=>!v.supplement)
         const doneMand=allMand.filter(v=>(active?.vaccines||[]).includes(v.id)).length
         let nextStage=null,daysLeft=null
         if(active?.birthDate){
           const b=new Date(active.birthDate)
           if(!isNaN(b.getTime())){
-            for(const st of FAMILY_VACCINES){
+            for(const st of vaccines){
               if(st.mandatory.filter(v=>!v.supplement).some(v=>!(active?.vaccines||[]).includes(v.id))){
                 const due=new Date(b);due.setMonth(due.getMonth()+(st.months||0))
                 const diff=Math.ceil((due.getTime()-Date.now())/86400000)
@@ -423,7 +427,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           <div><p className="font-bold">{r.name}</p><p className="text-slate-500">{r.age} · سجل قديم زي ما اتسجل</p><p className="text-amber-700 dark:text-amber-300">{r.note} راجع البنود المصحّحة تحت وعلّم عليها بنفسك.</p></div>
         </label>)}
       </div>}
-      {FAMILY_VACCINES.map(st=><div key={st.stage} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+      {vaccines.map(st=><div key={st.stage} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-night-line">
           <h3 className="font-bold text-sm">{st.label}</h3>
         </div>
@@ -436,7 +440,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
               <label className="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
+                <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
               </label>
               {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                 <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
@@ -453,7 +457,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
               return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                  <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.unverified&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}</div>
+                  <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.unverified&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}</div>
                 </label>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                   <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>

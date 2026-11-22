@@ -1,0 +1,18 @@
+const fs=require('node:fs'),{spawn,spawnSync}=require('node:child_process'),root=require('node:path').resolve(__dirname,'..')
+const steps=[{viewport:[390,1000]}],ev=(eval,wait=220)=>steps.push({eval,wait})
+const pick=(kind,name)=>{ev(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent.includes(${JSON.stringify(kind==='from'?'محطة الركوب':'محطة النزول')})&&!b.closest('[aria-label="ملخص مسار المترو"]'));if(!b)throw Error('Station picker missing');b.click();return true})()`,200);ev(`(()=>{const b=[...document.querySelector('[role=dialog]').querySelectorAll('button')].find(b=>b.textContent.trim()===${JSON.stringify(name)});if(!b)throw Error('Station absent');b.click();return true})()`,350)}
+pick('from','حلوان');pick('to','عدلي منصور')
+ev(`(()=>{window.summary=document.querySelector('[aria-label="ملخص مسار المترو"]');if(!summary||!summary.textContent.includes('حلوان')||!summary.textContent.includes('عدلي منصور')||!summary.textContent.includes('بدّل في'))throw Error('Actual route summary missing');if(summary.textContent.includes('الأسرع')||summary.textContent.includes('الأوفر'))throw Error('Invented alternative ranking');if(!summary.textContent.includes('تقريبية')||!summary.textContent.includes('المعلنة بالمحطة'))throw Error('Fare/time caveat lost');if(document.documentElement.scrollWidth>innerWidth)throw Error('Route horizontal overflow');summary.scrollIntoView();return{actualTransitTransferRouteRenders:true,existingCalculationCaveatsVisible:true}})()`,300)
+steps.push({shot:'/downloads/metro-route-summary-mobile.png'})
+ev(`summary.querySelector('button[aria-expanded]').click();true`,250)
+ev(`(()=>{if(summary.querySelector('button[aria-expanded]').getAttribute('aria-expanded')!=='true'||summary.textContent.includes('محطات بينية'))throw Error('Expand did not reveal all stations');[...summary.querySelectorAll('h4')].find(e=>e.textContent==='خطوات الرحلة').scrollIntoView();return{allStationsExpanded:true}})()`,250)
+steps.push({shot:'/downloads/metro-route-stations-mobile.png'})
+ev(`(()=>{[...summary.querySelectorAll('button')].find(b=>b.textContent==='حفظ المشوار').click();const saved=JSON.parse(localStorage.getItem('rfq_metro_saved'));if(!saved.some(r=>r.from==='حلوان'&&r.to==='عدلي منصور'))throw Error('Save trip broken');summary.querySelector('button[aria-expanded]').click();document.documentElement.classList.add('dark');summary.scrollIntoView();return{existingTripSavePreserved:true}})()`,250)
+steps.push({shot:'/downloads/metro-route-summary-dark.png'},{viewport:[1000,1000]})
+ev(`document.documentElement.classList.remove('dark');summary.scrollIntoView();true`,250)
+steps.push({shot:'/downloads/metro-route-summary-desktop.png'},{viewport:[390,1000]})
+ev(`document.querySelector('input[type=checkbox]').click();true`,250)
+pick('from','حدائق الأشجار');pick('to','الفسطاط')
+ev(`(()=>{const s=document.querySelector('[aria-label="ملخص مسار المترو"]');if(!s?.textContent.includes('مش رحلة تشغيل حالية'))throw Error('Planned line presented as operational');return{lineFourPlanningWarningVisible:true}})()`,200)
+async function main(){const server=spawn(root+'/node_modules/.bin/vite',['--host','127.0.0.1','--port','8806'],{cwd:root,env:{...process.env,VITE_FIREBASE_EMULATORS:'1'},stdio:'ignore'});try{await new Promise(r=>setTimeout(r,700));const r=spawnSync('node',[root+'/harness-local/cdp-driver.cjs','http://127.0.0.1:8806/harness-local/metro-route-preview.html','/downloads/metro-route-proof-final.png',JSON.stringify(steps)],{encoding:'utf8',timeout:45000});fs.writeFileSync('/tmp/metro-route-ui.log',r.stdout+r.stderr);console.log(r.stdout.slice(-3200));if(r.status)throw Error(r.stderr)}finally{server.kill()}}
+main().catch(e=>{console.error(e);process.exitCode=1})

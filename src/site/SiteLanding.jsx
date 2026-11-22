@@ -3,7 +3,7 @@ import { liveConfiguration, liveSection } from '../utils/liveControl'
 import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, Share2, ShoppingBag, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
@@ -71,12 +71,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const [faq, setFaq] = useState(0)
   const [menu, setMenu] = useState(false)
   const menuButton = useRef(null)
-  const links = [
-    ['#features', tx('المميزات', 'Features')],
-    ['#how', tx('إزاي تبدأ', 'Get started')],
-    cfg.landingShowPlans !== false && ['#pro', tx('رفيق برو', 'Pro')],
-    cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')]
-  ].filter(Boolean)
   const closeMenuOnEscape = event => {
     if (event.key === 'Escape' && menu) {
       setMenu(false)
@@ -84,11 +78,19 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     }
   }
   const [installHelp, setInstallHelp] = useState(false)
+  const lastDownload = useRef(null)
+  const closeInstallHelp = useCallback(() => { setInstallHelp(false); lastDownload.current?.focus?.() }, [])
+  useEffect(() => {
+    if (!installHelp) return
+    const escape = event => { if (event.key === 'Escape') closeInstallHelp() }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [installHelp, closeInstallHelp])
 
   useEffect(() => {
     const controller=new AbortController()
     fetch('/api/account?action=android_release',{signal:controller.signal}).then(response=>response.ok?response.json():null).then(data=>{
-      if(data?.packageName==='eg.rafeeq.app'&&/^\d+\.\d+\.\d+$/.test(data.version)&&Number.isInteger(data.build))setAndroidRelease(data)
+      if(data?.packageName==='eg.rafeeq.app'&&/^\d+\.\d+\.\d+$/.test(data.version)&&Number.isSafeInteger(data.build)&&data.build>0&&isValidHttpsUrl(data.apkUrl))setAndroidRelease(data)
     }).catch(()=>{})
     getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) setPricing(snapshot.data()) }).catch(() => {})
     try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })) } }).catch(() => {}) } catch {}
@@ -108,31 +110,37 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '')
   const dlUrl = androidRelease?.apkUrl || APK_URL
   const dlLabel = copy.landingCta || (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
-  const trackDl = () => { try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
+  const trackDl = event => { lastDownload.current = event.currentTarget; try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
   const dark = theme === 'dark' || theme === 'amoled' || (theme === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
 
   const FEATURES = [
-    { id: 'services', icon: Landmark, title: tx('المصالح الحكومية', 'Government services'), body: tx('الورق المطلوب والرسوم والخطوات لكل مصلحة، مع أقرب مكتب ومواعيده، ومن غير ما تلف على حد.', 'Papers, fees and steps for every office, plus the nearest branch and its hours.'), points: [tx('البطاقة والفيش والجواز والمرور والشهر العقاري', 'ID, criminal record, passport, traffic and notary services'), tx('حساب تقديري للرسوم قبل ما تروح', 'Fee estimate before you go'), tx('شارك المطلوب مع أي حد على واتساب', 'Share the checklist on WhatsApp')] },
+    { id: 'services', icon: Landmark, title: tx('المصالح الحكومية', 'Government services'), body: tx('أدلة للأوراق والخطوات والرسوم المتاحة، مع مصادر وتواريخ مراجعة حيث تتوفر. اتأكد من الجهة الرسمية قبل ما تروح.', 'Guides to available papers, steps and fees, with sources and review dates where available. Check with the official authority before visiting.'), points: [tx('البطاقة والفيش والجواز والمرور والشهر العقاري', 'ID, criminal record, passport, traffic and notary services'), tx('حساب تقديري للرسوم قبل ما تروح', 'Fee estimate before you go'), tx('شارك المطلوب مع أي حد على واتساب', 'Share the checklist on WhatsApp')] },
     { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx('محطات المترو والتحويلات وأسعار التذاكر', 'Metro stations, transfers and fares'), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
     { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، وصفحات المصحف المحفوظة للقراءة أوفلاين، والأذكار والمسبحة.', 'Prayer times with audio alerts, saved Mushaf pages for offline reading, adhkar and tasbih.'), points: [tx('احفظ صفحات المصحف للقراءة من غير نت', 'Save Mushaf pages to read offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('اتجاه القبلة ومنظم ختمة', 'Qibla and a khatma planner')] },
-    { id: 'family', icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('جدول التطعيمات الرسمي لكل طفل', 'Official vaccine schedule per child'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] },
+    { id: 'family', icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('متابعة تطعيمات كل طفل مع توضيح حدود التحقق', 'Track each child’s vaccines with verification limits shown'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] },
     { id:'cards', icon:Share2, title:tx('بطاقات رفيق','Rafeeq cards'), body:tx('افتح البطاقات العامة وانسخ روابطها أو شاركها.','Preview public cards and share their links.'), points:[] },
     { id: 'products', icon: ShoppingBag, title: tx('دليل المنتجات والبدائل','Products & alternatives'), body: tx('ابحث عن المنتجات بالمصادر والباركود من دليل رفيق.','Look up products and review sources by name or barcode.'), points: [] },
-    { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('بيقولك المصدر والرسوم المحدثة', 'Points you to the source and current fees'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
+    { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('يرجع لبيانات رفيق، ومش بديل للمصدر الرسمي', 'Uses Rafeeq data and does not replace official sources'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
   ].map(row => {
     const section=liveSection(live,row.id==='ai'?'ask':row.id,lang)
     const own=featureCopy(siteContent,row.id,lang,{title:row.title,body:row.body})
     return { ...row, title:section.title||own.title, body:own.body, state:section.state, maintenance:section.message }
   }).filter(row=>row.state!=='hidden')
   const active = FEATURES.find(f => f.id === feature) || FEATURES[0]
+  const links = [
+    active && ['#features', tx('المميزات', 'Features')],
+    ['#how', tx('إزاي تبدأ', 'Get started')],
+    cfg.landingShowPlans !== false && ['#pro', tx('رفيق برو', 'Pro')],
+    cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')]
+  ].filter(Boolean)
 
   const FAQ = [...customFaqs,
-    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، كل الأقسام الأساسية مجانية. فيه باقة «رفيق برو» اختيارية لمزايا شكلية إضافية ولدعم استمرار التطبيق.', 'Yes. All core sections are free. An optional Pro plan adds cosmetic extras and supports the project.')],
-    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق مبادرة مستقلة ومش تابع لأي جهة حكومية. بنجمّع المعلومات من المصادر الرسمية وبنكتب جنب كل خدمة تاريخ آخر مراجعة، وبننصحك تتأكد من المصدر الرسمي قبل أي إجراء.', 'No. Rafeeq is independent. We collect information from official sources, show when each service was last reviewed, and recommend checking the official source.')],
+    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، الأقسام الأساسية مجانية. باقة «رفيق برو» اختيارية، ومزاياها وحدود الاستخدام موضحة جوه التطبيق.', 'Core sections are free. Pro is optional; its features and usage limits are explained in the app.')],
+    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق مبادرة مستقلة ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق. اتأكد من المصدر الرسمي قبل أي إجراء.', 'Rafeeq is independent, not a government app. Sources and review dates appear where available; some data still needs verification. Check official sources before acting.')],
     [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق.', 'Tap Download, open the file, allow installs from your browser if asked, then Install. Future updates arrive inside the app.')],
     [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('صفحات المصحف المحفوظة والخزنة متاحين من غير نت. المساعد الذكي وتحديث الأسعار محتاجين نت.', 'Saved Mushaf pages and the vault work offline. The assistant and fee updates need a connection.')],
-    [tx('بياناتي في أمان؟', 'Is my data safe?'), tx('صور أوراقك في الخزنة بتتحفظ على موبايلك بس ومش بتترفع. أسئلة المساعد بتتحفظ عشان تكمّل المحادثة ولتحسين الخدمة، ومتكتبش فيها رقمك القومي. تقدر تمسح حسابك وكل بياناتك من التطبيق في أي وقت.', 'Vault documents stay on your phone. Assistant chats are saved to continue them and improve the service. You can delete your account and data any time.')],
+    [tx('بياناتي في أمان؟', 'Is my data safe?'), tx('صور الخزنة بتتحفظ على جهازك ومش بتترفع. محادثات المساعد بتتحفظ، فمتكتبش فيها بيانات حساسة. تقدر تحذف حسابك من التطبيق؛ سجلات المعاملات والتدقيق ليها استثناءات موضحة في سياسة الخصوصية.', 'Vault images stay on your device. Assistant chats are stored, so do not enter sensitive data. Account deletion is available in the app; transaction and audit-record exceptions are explained in the privacy policy.')],
     [tx('فيه نسخة للآيفون؟', 'Is there an iPhone version?'), tx('حالياً رفيق متاح على أندرويد. ', 'Rafeeq is on Android today.')]
   ]
 
@@ -172,7 +180,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div className="ms-auto flex items-center gap-1.5">
             <button onClick={() => setTheme(dark ? 'light' : 'dark')} className="rs-icon-btn" aria-label={tx('تغيير المظهر', 'Toggle theme')}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
             <span className="hidden sm:inline-flex"><DownloadLink {...download} /></span>
-            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn gap-1 px-3 text-[13px] font-bold lg:hidden" style={{ width: 'auto', display: 'inline-flex', alignItems: 'center' }} aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
+            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle gap-1 px-3 text-[13px] font-bold" style={{ width: 'auto' }} aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
           </div>
         </div>
         <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="border-t border-line bg-white px-4 py-3 lg:hidden dark:border-night-line dark:bg-night-2">
@@ -190,7 +198,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
             <p className="mx-auto mt-5 max-w-xl text-[16px] leading-8 text-white/80 lg:mx-0">{copy.landingSubtitle || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.')}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <DownloadLink {...download} big />
-              <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>
+              {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-white/75 lg:justify-start">
               {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('معمول لمصر', 'Made for Egypt')]].map(([I, l]) => <li key={l} className="flex items-center gap-1.5"><I size={15} className="text-brand-light" />{l}</li>)}
@@ -249,8 +257,8 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
         <div className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-nile p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto]">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-bold text-brass"><Gift size={14} />{tx('ادعُ صحابك', 'Invite friends')}</span>
-            <h2 className="mt-4 text-[26px] font-extrabold leading-snug sm:text-[32px]" style={{ color: '#fff' }}>{tx('كل صاحب يسجّل بكودك = 15 نقطة ليك', 'Every friend who joins with your code = 15 points')}</h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-8 text-white/75">{tx('كل حساب ليه كود دعوة ثابت في صفحة «حسابي». صاحبك بياخد 5 نقط ترحيب، وانت بتطلع في مستويات المجتمع.', 'Every account has a fixed invite code on its profile. Your friend gets 5 welcome points and you climb the community levels.')}</p>
+            <h2 className="mt-4 text-[26px] font-extrabold leading-snug sm:text-[32px]" style={{ color: '#fff' }}>{tx('شارك كود دعوتك مع صحابك', 'Share your invite code with friends')}</h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-8 text-white/75">{tx('كودك موجود في صفحة «حسابي». شروط احتساب نقاط الدعوة وقيمتها بتتحدد من الإعدادات الموضحة داخل التطبيق.', 'Your code is on your profile. Referral point amounts and eligibility follow the settings explained in the app.')}</p>
           </div>
           <DownloadLink {...download} big className="justify-self-center" />
         </div>
@@ -320,9 +328,9 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
         <p className="border-t border-line py-4 text-center text-[12px] text-slate-400 dark:border-night-line" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
       </footer>
 
-      {installHelp && <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:bottom-4 sm:left-auto sm:right-4 sm:max-w-sm" role="dialog" aria-label={tx('خطوات التثبيت', 'Install steps')}>
+      {installHelp && <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:bottom-4 sm:left-auto sm:right-4 sm:max-w-sm" role="dialog" aria-labelledby="install-help-title">
         <div className="rs-fade rounded-2xl border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
-          <div className="flex items-start justify-between gap-3"><p className="text-[15px] font-bold text-nile dark:text-white">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button onClick={() => setInstallHelp(false)} aria-label={tx('إغلاق', 'Close')} className="text-slate-400"><X size={18} /></button></div>
+          <div className="flex items-start justify-between gap-3"><p id="install-help-title" className="text-[15px] font-bold text-nile dark:text-white">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn shrink-0 text-slate-400"><X size={18} /></button></div>
           <ol className="mt-2 list-decimal space-y-1 ps-5 text-[13px] leading-6 text-slate-600 dark:text-slate-300">
             <li>{tx('افتح الملف من الإشعارات أو «التنزيلات».', 'Open the file from notifications or Downloads.')}</li>
             <li>{tx('لو ظهر تحذير، اختار «الإعدادات» واسمح بالتثبيت من المتصفح.', 'If warned, allow installs from your browser in Settings.')}</li>

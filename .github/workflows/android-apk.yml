@@ -7,6 +7,18 @@ on:
         description: 'Publish the verified APK to Rafeeq-eg (main only)'
         type: boolean
         default: false
+      verified_run:
+        description: 'Publish the exact inspected successful main-run artifact, without rebuilding'
+        type: string
+        default: ''
+      smoke_only:
+        description: 'Only launch an existing private signed candidate offline'
+        type: boolean
+        default: false
+      smoke_run:
+        description: 'Existing successful private candidate run ID'
+        type: string
+        default: '45044142745'
   pull_request:
   push:
     branches: [main]
@@ -35,7 +47,7 @@ permissions:
   contents: read
 jobs:
   apk:
-    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center'))
+    if: (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center' || (startsWith(github.ref, 'refs/heads/staging/') && inputs.publish == false)))) && inputs.smoke_only != true && !inputs.verified_run
     outputs:
       signed_release: ${{ steps.upgrade.outputs.verified }}
       version: ${{ steps.plan.outputs.version }}
@@ -339,6 +351,23 @@ jobs:
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/rafeeq-baseline.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/android-plan.json"
           echo 'verified=true' >> "$GITHUB_OUTPUT"
           echo 'Signed upgrade passed and preserved private application data.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test the exact signed candidate critical navigation offline
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 10
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/test-android-native-smoke.py
+          node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
+      - name: Keep final native evidence for inspection before publication
+        if: always() && steps.verify.outputs.approved == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-final-native-evidence-${{ github.run_number }}
+          path: ${{ runner.temp }}/rafeeq-native-smoke
+          if-no-files-found: error
+          retention-days: 14
       - name: Collect Android emulator diagnostics
         if: failure() && steps.verify.outputs.approved == 'true'
         uses: actions/upload-artifact@v5
@@ -355,12 +384,90 @@ jobs:
           if [[ -s "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid" ]]; then
             kill "$(cat "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid")" 2>/dev/null || true
           fi
+  native_smoke:
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/staging/') && inputs.smoke_only == true && inputs.publish == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Read and verify the existing private artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SMOKE_RUN: ${{ inputs.smoke_run }}
+        run: |
+          [[ "$SMOKE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN" > "$RUNNER_TEMP/smoke-source-run.json"
+          jq -e '.conclusion == "success" and .event == "workflow_dispatch" and (.head_branch | startswith("staging/"))' "$RUNNER_TEMP/smoke-source-run.json"
+          artifact_name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN/artifacts" --jq '.artifacts | map(select(.name | endswith("Signed-APK"))) | if length == 1 then .[0].name else error("Expected exactly one signed APK artifact") end')
+          gh run download "$SMOKE_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$RUNNER_TEMP/smoke-candidate"
+          test -s "$RUNNER_TEMP/smoke-candidate/app-release.apk"
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 "$RUNNER_TEMP/smoke-candidate/app-release.apk"
+          "$(dirname "$apksigner")/aapt" dump badging "$RUNNER_TEMP/smoke-candidate/app-release.apk" > "$RUNNER_TEMP/smoke-apk-metadata.txt"
+          grep -q "package: name='eg.rafeeq.app'" "$RUNNER_TEMP/smoke-apk-metadata.txt"
+          python3 - <<'PYVERIFY'
+          import json,os,zipfile
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          with zipfile.ZipFile(root/'smoke-candidate/app-release.apk') as z:
+              info=json.loads(z.read('assets/public/build-info.json'))
+          run=json.loads((root/'smoke-source-run.json').read_text())
+          assert info.get('commit')==run['head_sha'] or info.get('sha')==run['head_sha'],info
+          PYVERIFY
+      - name: Enable emulator KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          mkdir -p "$RUNNER_TEMP/rafeeq-emulator-diagnostics"
+          test -r /dev/kvm && test -w /dev/kvm
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/share/boost || true
+      - name: Install Android test image
+        timeout-minutes: 27
+        run: bash scripts/install-android-test-image.sh
+      - name: Boot Android test emulator
+        timeout-minutes: 6
+        run: bash scripts/boot-android-test-emulator.sh
+      - name: Launch signed APK offline and capture actual screens
+        timeout-minutes: 10
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb install "$RUNNER_TEMP/smoke-candidate/app-release.apk"
+          python3 scripts/test-android-native-smoke.py
+      - name: Keep native launch evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-native-launch-evidence-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/rafeeq-native-smoke
+            ${{ runner.temp }}/smoke-source-run.json
+            ${{ runner.temp }}/smoke-apk-metadata.txt
+            ${{ runner.temp }}/rafeeq-emulator-diagnostics
+          if-no-files-found: error
+          retention-days: 7
+      - name: Stop test emulator
+        if: always()
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          timeout 5s adb -s emulator-5554 emu kill || true
   publish:
-    needs: apk
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) && needs.apk.outputs.signed_release == 'true'
-    name: نشر إصدار رفيق المتحقق منه
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.verified_run != ''
+    name: Publish the inspected exact-source Android artifact
     permissions:
       contents: write
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -369,11 +476,24 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 20
-      - uses: actions/download-artifact@v5
-        with:
-          name: Rafeeq-v${{ needs.apk.outputs.version }}-Build-${{ needs.apk.outputs.build }}-Signed-APK
-          path: ${{ runner.temp }}/rafeeq-official
-      - name: Publish rafeeq.apk to Public Repo (iamahmedgamal/Rafeeq-eg) & Current Repo Releases
+      - name: Read the exact previously verified artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_RUN: ${{ inputs.verified_run }}
+        run: |
+          [[ "$VERIFIED_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VERIFIED_RUN" > "$RUNNER_TEMP/verified-run.json"
+          node scripts/verify-release-evidence.mjs run "$RUNNER_TEMP/verified-run.json" "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VERIFIED_RUN/artifacts" > "$RUNNER_TEMP/verified-artifacts.json"
+          node scripts/verify-release-evidence.mjs artifacts "$RUNNER_TEMP/verified-artifacts.json" > "$RUNNER_TEMP/selected-artifacts.json"
+          apk_name=$(node -p "require(process.env.RUNNER_TEMP+'/selected-artifacts.json').apk")
+          native_name=$(node -p "require(process.env.RUNNER_TEMP+'/selected-artifacts.json').native")
+          gh run download "$VERIFIED_RUN" --repo "$GITHUB_REPOSITORY" --name "$apk_name" --dir "$RUNNER_TEMP/rafeeq-official"
+          gh run download "$VERIFIED_RUN" --repo "$GITHUB_REPOSITORY" --name "$native_name" --dir "$RUNNER_TEMP/rafeeq-inspected-evidence"
+          node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-inspected-evidence/result.json"
+          unzip -p "$RUNNER_TEMP/rafeeq-official/app-release.apk" assets/public/build-info.json > "$RUNNER_TEMP/embedded-source.json"
+          node scripts/verify-release-evidence.mjs source "$RUNNER_TEMP/embedded-source.json" "$GITHUB_SHA"
+      - name: Publish the unchanged verified APK to the existing public channel
         env:
           RELEASE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT }}

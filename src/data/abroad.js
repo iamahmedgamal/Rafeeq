@@ -76,7 +76,24 @@ export const EMBASSIES = [
   { country: 'الكويت', cityEn: 'Kuwait City', countryEn: 'Kuwait', method: 9, name: 'القنصلية العامة بالكويت', address: 'جنوب السرة، منطقة السلام، قطعة 5، شارع 403', phone: '+96525234491', hours: 'الأحد – الخميس: 8:30 ص – 2 م', lat: 29.2775, lng: 47.9912, url: 'https://egyconskwt.com/', services: ['جوازات السفر', 'التوكيلات', 'الفيش الجنائي'] },
   { country: 'قطر — الدوحة', cityEn: 'Doha', countryEn: 'Qatar', method: 10, name: 'سفارة مصر بالدوحة', address: 'منطقة الدفنة، الحي الدبلوماسي، الدوحة', phone: '+97444832424', hours: 'الأحد – الخميس: 9 ص – 2 م', lat: 25.3338, lng: 51.5245, url: 'https://www.mfa.gov.eg/', services: ['جوازات السفر', 'التوكيلات والتصديقات', 'المواليد'] },
   { country: 'عُمان — مسقط', cityEn: 'Muscat', countryEn: 'Oman', method: 8, name: 'سفارة مصر بمسقط', address: 'المنطقة الدبلوماسية، شارع جامعة الدول العربية، مبنى 46، الخوير، مسقط', phone: '+96824600411', hours: 'الأحد – الخميس: 9 ص – 2 م', lat: 23.6002, lng: 58.4418, url: 'https://www.mfa.gov.eg/', services: ['جوازات السفر', 'التصديقات', 'الأحوال المدنية'] },
-  { country: 'البحرين — المنامة', cityEn: 'Manama', countryEn: 'Bahrain', method: 8, name: 'سفارة مصر بالمنامة', address: 'منطقة العدلية، المنامة', phone: '+97317720005', hours: 'الأحد – الخميس: 9 ص – 2 م', lat: 26.2124, lng: 50.5882, url: 'https://www.mfa.gov.eg/', services: ['جوازات السفر', 'التوكيلات', 'التصديقات'] },
+  {
+  "country": "البحرين — المنامة",
+  "cityEn": "Manama",
+  "countryEn": "Bahrain",
+  "method": 8,
+  "name": "سفارة مصر بالمنامة",
+  "address": "فيلا 18، طريق 33، مجمع 332، الماحوز، المنامة",
+  "phone": "+97317720005",
+  "hours": "الأحد – الخميس: 9 ص – 2 م",
+  "lat": 26.2124,
+  "lng": 50.5882,
+  "url": "https://www.mfa.gov.eg/",
+  "services": [
+    "جوازات السفر",
+    "التوكيلات",
+    "التصديقات"
+  ]
+},
   { country: 'الأردن — عمّان', cityEn: 'Amman', countryEn: 'Jordan', method: 5, name: 'سفارة مصر بعمّان', address: 'عبدون، شارع محمد علي بدير، مبنى 7، عمّان', phone: '+96265605175', hours: 'الأحد – الخميس: 9 ص – 2 م', lat: 31.9419, lng: 35.8935, url: 'https://www.mfa.gov.eg/', services: ['جوازات السفر', 'العمالة والتصديقات', 'الأحوال المدنية'] },
   { country: 'المملكة المتحدة — لندن', cityEn: 'London', countryEn: 'United Kingdom', method: 3, name: 'القنصلية العامة بلندن', address: '2 Lowndes Street, London SW1X 9ET', phone: '+442072359777', hours: 'الإثنين – الجمعة: 9:30 ص – 1 م', lat: 51.4988, lng: -0.1566, url: 'https://egyptconsulate.co.uk/', services: ['جوازات السفر', 'التوكيلات والتصديقات', 'المواليد'] },
   { country: 'ألمانيا — برلين', cityEn: 'Berlin', countryEn: 'Germany', method: 3, name: 'سفارة مصر ببرلين', address: 'Stauffenbergstraße 6-7, 10785 Berlin', phone: '+49304775470', hours: 'الإثنين – الجمعة: 9:30 ص – 12 ظهرًا (القسم القنصلي)', lat: 52.5072, lng: 13.3647, url: 'https://www.mfa.gov.eg/', services: ['جوازات السفر', 'التصديقات', 'شؤون الطلبة'] },

@@ -5,12 +5,13 @@ import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
-import { BRAND_ALIASES, brandAliasesFor } from '../data/brandAliases'
+import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { productSearchText as normalizeBrandText } from '../utils/products'
-const ALIAS_TO_BRAND = new Map(Object.entries(BRAND_ALIASES).flatMap(([latin, list]) => list.map(item => [normalizeBrandText(item), latin])))
-const brandGroupKey = name => { const text = normalizeBrandText(name); return ALIAS_TO_BRAND.get(text) || text }
+const brandGroupKey = canonicalBrandKey
 
-import BrandReference from './BrandReference'
+import BrandReference, { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
+import BrandMark from './BrandMark'
+import { brandCardPresentation, findBrandReference } from '../utils/brandPresentation'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 
@@ -318,7 +319,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     <header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
       <h1 className="text-lg font-extrabold leading-snug text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
       <p className="max-w-prose text-xs leading-5 text-slate-600 dark:text-slate-300">{tr('«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.','"Not enough information" means we have no judgement, not that a product is not boycotted.')}</p>
-      <details className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{tr('عن البيانات والمصادر والرخصة','About the data, sources and licence')}</summary><p className="mt-1">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ','Browse sourced products, review dates and documented alternatives. Not being listed as boycotted does not mean a product is not boycotted. ')}{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr(' (ومعاه مشروعيه الشقيقين: ',' (and its sister projects: ')}<bdi className="whitespace-nowrap">Open Beauty Facts</bdi>{tr(' و ',' and ')}<bdi className="whitespace-nowrap">Open Products Facts</bdi>{tr(')',')')}{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('.','.')}</p></details>
+      <details className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{tr('عن البيانات والمصادر والرخصة','About the data, sources and licence')}</summary><p className="mt-1">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ','Browse sourced products, review dates and documented alternatives. Not being listed as boycotted does not mean a product is not boycotted. ')}{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr(' (ومعاه مشروعيه الشقيقين: ',' (and its sister projects: ')}<bdi className="whitespace-nowrap">Open Beauty Facts</bdi>{tr(' و ',' and ')}<bdi className="whitespace-nowrap">Open Products Facts</bdi>{tr(')',')')}{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('.','.')}</p><p className="mt-2">{tr('الإضافات اختيرت عبر مرشح مصر في المصدر، ومش تحقق مستقل من بلد التصنيع أو توافر المنتج حاليًا. التغطية جزئية، والتصنيف غير المؤكد مش حكم بالمقاطعة أو عدمها.', 'Additions were selected with the source Egypt filter, not independent verification of manufacturing origin or current availability. Coverage is partial; unknown status is not a boycott or no-boycott verdict.')}</p></details>
     </header>
     <BrandReference tr={tr}/>
     <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
@@ -385,7 +386,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <button className={action} type="submit" disabled={busy}>{tr('ابعته لرادار','Send to Radar')}</button>
     </form>}
     {status&&<p role="status" className="text-sm">{status}</p>}
-    {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('السجلات المنشورة','Published records'):tr('أحدث المراجعات المطابقة','Latest matching reviews')}</h2>}
+    {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('منتجات للشركات','Products by company'):tr('الشركات المطابقة','Matching companies')}</h2>}
     <div className="grid gap-3 lg:grid-cols-2">
     {(()=>{const renderRow=row => {
       const rawClass=currentProductClassification(row,criteria)
@@ -441,20 +442,15 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     }
     return <>
       {[...groups.values()].map(group=>{
-        const counts={listed:0,reviewed:0,unknown:0}
-        for(const row of group.rows)counts[currentProductClassification(row,criteria)==='listed'?'listed':'unknown']++
-        const alias=brandAliasesFor(brandGroupKey(group.brand)).find(item=>normalizeBrandText(item)!==normalizeBrandText(group.brand))
-        const parts=[counts.listed&&tr(counts.listed+' سجل مرتبط بالإدراج',counts.listed+' records tied to the listing'),counts.unknown&&tr(counts.unknown+' سجل هوية بدون حكم',counts.unknown+' identity records, no verdict')].filter(Boolean)
-        const tone=counts.listed?label.listed[2]:'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200'
-        const mention=group.rows.find(row=>currentProductClassification(row,criteria)==='listed'&&row.campaign&&isValidHttpsUrl(row.campaignSource))
+        const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
+        const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
         return <details key={group.brand} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
-          <summary className="flex cursor-pointer flex-wrap items-center gap-2">
-            <span dir="auto" className="text-base font-extrabold text-nile dark:text-white">{group.brand}{alias&&!en?' · '+alias:''}</span>
-            <span className="text-xs font-semibold text-slate-500">{en?group.rows.length+' product records':group.rows.length+' سجل منتج'}</span>
-            <span className={'rounded-full px-2.5 py-0.5 text-[11px] font-bold '+tone}>{parts.join(' · ')}</span>
-            {mention&&<span className="basis-full text-xs leading-5 text-slate-700 dark:text-slate-200">{tr('العلامة أو شركتها مذكورة في '+mention.campaign+' (على مستوى العلامة، مش حكم على كل منتج). آخر مراجعة ','Brand or company named by '+mention.campaign+' (brand level, not a verdict on each product). Last reviewed ')}<bdi>{mention.verifiedAt}</bdi> · <a className={link} href={mention.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a></span>}
+          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3">
+            <BrandMark brand={group.brand}/>
+            <span className="min-w-0 flex-1"><span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{group.brand}</span>{alias&&!en&&<span className="text-xs text-slate-500">{alias}</span>}</span>
+            <span className={'rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
           </summary>
-          <div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div>
+          <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/><details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details></div>
         </details>
       })}
       {browsing?(loose.length>0&&<p className="text-xs leading-5 text-slate-500 lg:col-span-2">{tr(loose.length+' سجل بدون علامة تجارية معروفة بيظهر بالبحث بالاسم أو الباركود بس.',loose.length+' records without a known brand appear only in name or barcode search.')}</p>):loose.map(renderRow)}

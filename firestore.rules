@@ -14,6 +14,13 @@ service cloud.firestore {
     function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
     function isStaff() { return isOwner() || hasStaff(); }
     function can(p) { return isOwner() || isSuper() || (hasStaff() && staffDoc().perms[p] == true); }
+    // Compatibility for the existing explicitly assigned community moderator role only.
+    // A tickets-only support account is not a community-history reader.
+    function legacyCommunityModerator() {
+      return hasStaff() && staffDoc().get('role', '') == 'community_mod'
+        && staffDoc().get('perms', {}).get('tickets', false) == true
+        && staffDoc().get('perms', {}).get('community', true) == true;
+    }
     function proTime(value) { return value is timestamp ? value : timestamp.value(value); }
     function hasRenewalGrace(sub) {
       return sub.get('graceUntil', '') is string && sub.get('graceUntil', '') != ''
@@ -93,7 +100,7 @@ service cloud.firestore {
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} {
       allow read: if id != 'cardTemplates' || sectionActive('cards') || can('settings');
-      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets']) && can('settings');
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent']) && can('settings');
     }
 
     match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'] && can('settings'); allow write: if false; }
@@ -287,14 +294,14 @@ service cloud.firestore {
       // Deleted and held content is readable only by community moderators. An author may still see their own held post.
       // List queries must filter on status == 'active' (the feed does). Writes happen only through the server.
       allow read: if authed() && request.auth.token.email != null
-        && (can('community')
+        && (can('community') || legacyCommunityModerator()
             || resource.data.status == 'active'
             || (resource.data.status == 'hold' && resource.data.uid == request.auth.uid));
       allow write: if false;
       match /comments/{cid} {
         // A comment is readable only while it is active and its parent post is active.
         allow read: if authed() && request.auth.token.email != null
-          && (can('community')
+          && (can('community') || legacyCommunityModerator()
               || (resource.data.status == 'active'
                   && get(/databases/$(database)/documents/communityPosts/$(pid)).data.status == 'active'));
         allow write: if false;

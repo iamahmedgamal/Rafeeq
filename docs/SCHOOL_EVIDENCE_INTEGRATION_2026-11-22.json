@@ -1,0 +1,185 @@
+{
+  "checkedAt": "2026-11-22",
+  "portalSchoolRowsMoved": 10,
+  "alexandriaIdentityMergedWithAliases": true,
+  "alexandriaConflictingCoordinatesNotUsed": true,
+  "newOfficialNesRows": 5,
+  "changes": [
+    {
+      "record": "مدرسة القاهرة الإنجليزية (CES - Cairo English School)",
+      "field": "phone",
+      "source": "https://www.cesegypt.com/about/contact-information"
+    },
+    {
+      "record": "مدرسة القاهرة الإنجليزية (CES - Cairo English School)",
+      "field": "url",
+      "source": "https://www.cesegypt.com/about/contact-information"
+    },
+    {
+      "record": "المدرسة البريطانية الدولية بالمعادي (BISC)",
+      "field": "phone",
+      "source": "https://www.bisc.edu.eg/home-test.html"
+    },
+    {
+      "record": "المدرسة البريطانية الدولية بالمعادي (BISC)",
+      "field": "url",
+      "source": "https://www.bisc.edu.eg/home-test.html"
+    },
+    {
+      "record": "المدرسة البريطانية الدولية بالمعادي (BISC)",
+      "field": "name",
+      "source": "https://www.bisc.edu.eg/home-test.html"
+    },
+    {
+      "record": "مدرسة القاهرة الجديدة البريطانية الدولية (NCBIS)",
+      "field": "url",
+      "source": "https://ncbis.co.uk/contact/"
+    },
+    {
+      "record": "مدرسة سانت فاتيما للغات — مدينة نصر",
+      "field": "address",
+      "source": "https://www.stfatima.edu.eg/british/contact/"
+    },
+    {
+      "record": "مدرسة سانت فاتيما للغات — مدينة نصر",
+      "field": "phone",
+      "source": "https://www.stfatima.edu.eg/british/contact/"
+    },
+    {
+      "record": "مدرسة سانت فاتيما للغات — مدينة نصر",
+      "field": "url",
+      "source": "https://www.stfatima.edu.eg/british/contact/"
+    },
+    {
+      "record": "مدرسة منارة هليوبليس الدولية",
+      "field": "address",
+      "source": "https://mhischool.net/contact/"
+    },
+    {
+      "record": "مدرسة منارة هليوبليس الدولية",
+      "field": "phone",
+      "source": "https://mhischool.net/contact/"
+    },
+    {
+      "record": "مدرسة منارة هليوبليس الدولية",
+      "field": "url",
+      "source": "https://mhischool.net/contact/"
+    },
+    {
+      "record": "كلية القاهرة الأمريكية (CAC) — المعادي",
+      "field": "phone",
+      "source": "https://www.cacegypt.org/index.php/contact-us"
+    },
+    {
+      "record": "مدرسة الشويفات الدولية (ISC) — القاهرة الجديدة",
+      "field": "phone",
+      "source": "https://isccairo.sabis.net/contact-us"
+    },
+    {
+      "record": "مدرسة الشويفات الدولية (ISC) — القاهرة الجديدة",
+      "field": "url",
+      "source": "https://isccairo.sabis.net/contact-us"
+    },
+    {
+      "record": "مدرسة ويست كليف الدولية (Westcliff International)",
+      "field": "phone",
+      "source": "https://www.westcliffschool.com/"
+    },
+    {
+      "record": "مدرسة ويست كليف الدولية (Westcliff International)",
+      "field": "url",
+      "source": "https://www.westcliffschool.com/"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع 6 أكتوبر",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع 6 أكتوبر",
+      "field": "phone",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدارس النيل المصرية الدولية — فرع الشيخ زايد",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع الشروق",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل الدولية بالعبور",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل الدولية بالعبور",
+      "field": "phone",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع المنيا",
+      "field": "phone",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع السادات",
+      "field": "phone",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع السادات",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع قنا",
+      "field": "phone",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع قنا",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع بورسعيد",
+      "field": "phone",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع بورسعيد",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة النيل المصرية الدولية — فرع أسيوط الجديدة",
+      "field": "address",
+      "source": "https://nes.moe.gov.eg/NIES/Home/Accredited"
+    },
+    {
+      "record": "مدرسة بيفرلي هيلز الأمريكية (Beverly Hills)",
+      "field": "url",
+      "source": "https://asbhc.edupage.org/"
+    },
+    {
+      "record": "مدرسة طيبة الدولية بالمعادي",
+      "field": "url",
+      "source": "https://www.tiba.school/"
+    },
+    {
+      "record": "المدارس المصرية اليابانية (all EJS records)",
+      "status": "not-applied-no-exact-identity"
+    }
+  ],
+  "limits": [
+    "Only individual sourced fields reviewed. No record-wide coordinate, fee or admissions verification.",
+    "No AIS, CMIS, MLS or NGIS campus identity replacement.",
+    "No STEM threshold, uniform EJS fees or precise applied-tech fees promoted.",
+    "Official NES additions have no invented coordinates.",
+    "School facts in old excluded duplicate rows do not imply extra directory identities."
+  ]
+}

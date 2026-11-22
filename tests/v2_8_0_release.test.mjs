@@ -51,7 +51,7 @@ test('CI: missing release credentials fail the signing job and publishing verifi
   const wf = read('.github/workflows/android-apk.yml')
   const signing = wf.slice(wf.indexOf('- name: Build Signed Release APK'), wf.indexOf('- name: Verify APK against'))
   assert.match(signing, /Release signing requires[^\n]+\n\s+exit 1/)
-  assert.match(wf, /needs\.apk\.outputs\.signed_release == 'true'/)
+  assert.match(wf, /verify-release-evidence\.mjs run/); assert.match(wf, /verify-release-evidence\.mjs native/)
   const publisher = read('scripts/publish-android-release.sh')
   assert.ok(publisher.indexOf('verify-apk-signer.sh') < publisher.indexOf('gh release create'))
   assert.match(publisher, /"\$build" -le "\$previous_build"/)

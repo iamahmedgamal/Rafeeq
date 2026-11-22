@@ -1,6 +1,6 @@
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
 import { useEffect, useMemo, useState } from 'react'
-import { collection, disableNetwork, enableNetwork, doc, getDoc, getDocsFromServer, limit, orderBy, query, setDoc } from 'firebase/firestore'
+import { collection, disableNetwork, enableNetwork, doc, getDoc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc } from 'firebase/firestore'
 import { db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
@@ -12,6 +12,7 @@ import { referralMetrics } from './referralMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
+import { notificationAcceptance, releaseFormError, releaseSample, validReleaseManifest, validReleaseSettings } from './releaseMetrics'
 
 export function AdminReferrals({ d, openUser360 }) {
   const metricNow = useMetricClock()
@@ -132,27 +133,44 @@ export function AdminReleases({ d, setMsg }) {
   const [manifest, setManifest] = useState(null)
   const [saving, setSaving] = useState(false)
   const [sending, setSending] = useState(false)
+  const [settingsState, setSettingsState] = useState('loading')
+  const [manifestState, setManifestState] = useState('loading')
+  const [reloadRelease, setReloadRelease] = useState(0)
   useEffect(() => {
-    Promise.all([
-      getDoc(doc(db, 'settings', 'app')).catch(() => null),
-      fetch('/version.json?t=' + Date.now()).then(x => x.json()).catch(() => null)
-    ]).then(([s, mf]) => {
-      if (mf) setManifest(mf)
-      const x = s && s.exists() ? s.data() : {}
-      const mfNotes = Array.isArray(mf?.notes) ? mf.notes.join('\n') : (mf?.notes || '')
+    let active = true
+    const controller = new AbortController()
+    setSettingsState('loading'); setManifestState('loading'); setManifest(null)
+    readAdminSource(async () => {
+      const response = await fetch('/version.json?t=' + Date.now(), { signal: controller.signal })
+      if (!response.ok) throw { status: response.status }
+      const value = await response.json()
+      if (!validReleaseManifest(value)) throw { code: 'invalid-response' }
+      return value
+    }).then(result => { if (active) { setManifestState(result.state); setManifest(result.value) } })
+    readAdminSource(async () => {
+      const snapshot = await getDocFromServer(doc(db, 'settings', 'app'))
+      const value = snapshot.exists() ? snapshot.data() : {}
+      if (!validReleaseSettings(value)) throw { code: 'invalid-response' }
+      return value
+    }).then(result => {
+      if (!active) return
+      setSettingsState(result.state)
+      if (result.state !== 'ready') return
+      const x = result.value
       setR({
         ...EMPTY_RELEASE,
         ...Object.fromEntries(Object.keys(EMPTY_RELEASE).filter(k => x[k] !== undefined).map(k => [k, x[k]])),
-        latestVersion: x.latestVersion || mf?.version || APP_VERSION,
-        latestBuild: String(x.latestBuild || mf?.build || APP_BUILD),
-        apkUrl: x.apkUrl || mf?.apkUrl || 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk',
-        minSupportedBuild: String(x.minSupportedBuild || ''),
-        releaseNotesAr: x.releaseNotesAr || mfNotes
+        latestVersion: x.latestVersion ?? APP_VERSION,
+        latestBuild: String(x.latestBuild ?? APP_BUILD),
+        apkUrl: x.apkUrl ?? '',
+        minSupportedBuild: String(x.minSupportedBuild ?? ''),
+        releaseNotesAr: x.releaseNotesAr ?? ''
       })
     })
-  }, [])
+    return () => { active = false; controller.abort() }
+  }, [reloadRelease])
   const syncFromManifest = () => {
-    if (!manifest) return
+    if (!manifest || settingsState !== 'ready') return
     const mfNotes = Array.isArray(manifest.notes) ? manifest.notes.join('\n') : (manifest.notes || '')
     setR(p => ({
       ...p,
@@ -164,14 +182,13 @@ export function AdminReleases({ d, setMsg }) {
     setMsg?.('تمت قراءة الإصدار والجديد تلقائياً من version.json ✓')
   }
   const set = (k, v) => setR(p => ({ ...p, [k]: v }))
-  const versions = useMemo(() => {
-    const m = new Map()
-    for (const u of d.users || []) if (u.appBuild || u.appVersion) { const k = u.appVersion ? 'v' + u.appVersion : 'build ' + u.appBuild; m.set(k, (m.get(k) || 0) + 1) }
-    return [...m].map(([label, value]) => ({ label, value }))
-  }, [d.users])
-  const outdated = (d.users || []).filter(u => Number(u.appBuild || 0) && Number(r.minSupportedBuild || 0) && Number(u.appBuild) < Number(r.minSupportedBuild)).length
+  const sample = useMemo(() => releaseSample(d, r.minSupportedBuild), [d, r.minSupportedBuild])
+  const formError = releaseFormError(r)
+  const sourceLabel = sourceMessage(sample.state)
+  const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 1000. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const preview = decideUpdateUi({ currentBuild: Number(r.latestBuild || 0) - 1, remote: { build: Number(r.latestBuild || 0) }, cfg: { ...r, minSupportedBuild: 0 } })
   const save = async () => {
+    if (settingsState !== 'ready' || saving || formError) return
     setSaving(true)
     try {
       await setDoc(doc(db, 'settings', 'app'), { ...r, latestBuild: Number(r.latestBuild) || 0, minSupportedBuild: Number(r.minSupportedBuild) || 0, apkSha256: String(r.apkSha256 || '').trim().toLowerCase() }, { merge: true })
@@ -181,27 +198,31 @@ export function AdminReleases({ d, setMsg }) {
     setSaving(false)
   }
   const announce = async () => {
-    if (!confirm('هيتبعت إشعار لكل الأجهزة المفعّلة. متأكد؟')) return
+    if (settingsState !== 'ready' || sending || formError) return
+    if (!confirm('هيتبعت إشعار لكل الرموز المفعّلة. قبول خدمة الإرسال مش تأكيد الوصول. متأكد؟')) return
     setSending(true)
     const body = (r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 2).join(' · ') || 'نسخة جديدة فيها تحسينات وإصلاحات.'
     const res = await adminApi('/api/notify', { all: true, title: `تحديث رفيق ${r.latestVersion || ''}`.trim(), body })
     setSending(false)
-    setMsg?.(res.ok ? `اتبعت الإشعار لـ ${fmtNum(res.sent || 0)} جهاز` : 'تعذر الإرسال: ' + res.error)
+    setMsg?.(res.ok ? notificationAcceptance(res) : 'تعذر الإرسال: ' + res.error)
     if (res.ok) audit('announce_release', `${r.latestVersion} → ${res.sent || 0}`)
   }
   return (
     <div>
       <PageHeader title="الإصدارات والتحديثات" subtitle="تحكم في طريقة ظهور التحديث للمستخدمين: اختياري، إجباري، أو بدون إشعار، وفي شاشة «الجديد في رفيق»."
-        actions={<><Button onClick={syncFromManifest}>🔄 قراءة من version.json</Button><Button onClick={announce} disabled={sending}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={saving}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
+        actions={<><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving}>🔄 قراءة من version.json</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!formError}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!formError}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
+      {settingsState === 'loading' && <p role="status" className="mb-3 text-sm">جاري تحميل إعدادات الإصدار من الخادم. الحفظ متوقف لحد تأكيد القراءة.</p>}
+      {settingsState !== 'loading' && settingsState !== 'ready' && <div role="alert" className="mb-3 text-sm text-rose-700 dark:text-rose-300">إعدادات الإصدار ما اتحمّلتش: {sourceMessage(settingsState)}. الحفظ متوقف، مش هنكتب قيماً افتراضية.<Button onClick={() => setReloadRelease(value => value + 1)}>إعادة قراءة إعدادات الإصدار</Button></div>}
+      {settingsState === 'ready' && formError && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`Build ${APP_BUILD}`} icon={Rocket} />
-        <Stat label="version.json على الموقع" value={manifest ? `v${manifest.version}` : '—'} foot={manifest ? `Build ${manifest.build}` : 'تعذر القراءة'} />
-        <Stat label="مستخدمين على نسخة غير مدعومة" value={fmtNum(outdated)} tone={outdated ? 'warn' : 'brand'} foot={r.minSupportedBuild ? `أقل من Build ${r.minSupportedBuild}` : 'مفيش حد أدنى'} />
-        <Stat label="شكل التحديث للمستخدم" value={{ optional: 'اختياري', mandatory: 'إجباري', silent: 'بدون إشعار', none: '—' }[preview] || '—'} />
+        <Stat label="version.json على الموقع" value={manifest ? `v${manifest.version}` : '—'} foot={manifest ? `Build ${manifest.build} · ملف الموقع، مش إثبات نشر APK` : sourceMessage(manifestState)} />
+        <Stat label="سجلات ببناء غير مدعوم في العينة" value={fmtNum(settingsState === 'ready' ? sample.outdated : null)} tone={sample.outdated ? 'warn' : 'brand'} foot={(settingsState !== 'ready' ? 'إعدادات الحد الأدنى غير مؤكدة. ' : r.minSupportedBuild && Number(r.minSupportedBuild) > 0 ? `أقل من Build ${r.minSupportedBuild}. ` : 'مفيش حد أدنى صالح محدد، المؤشر مش منطبق. ') + sampleFoot} />
+        <Stat label="شكل التحديث للمستخدم" value={settingsState === 'ready' ? { optional: 'اختياري', mandatory: 'إجباري', silent: 'بدون إشعار', none: '—' }[preview] || '—' : '—'} />
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <fieldset disabled={settingsState !== 'ready' || saving} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
             <Field label="رقم الإصدار" hint="مثال: 2.1.0"><input className={inputCls} dir="ltr" value={r.latestVersion} onChange={e => set('latestVersion', e.target.value)} /></Field>
             <Field label="رقم البناء (Build)" hint="لازم يكون أكبر من الإصدار الحالي عشان التحديث يظهر"><input className={inputCls} dir="ltr" type="number" value={r.latestBuild} onChange={e => set('latestBuild', e.target.value)} /></Field>
             <Field label="رابط ملف APK"><input className={inputCls} dir="ltr" value={r.apkUrl} onChange={e => set('apkUrl', e.target.value)} placeholder="https://github.com/…/releases/latest/download/rafeeq.apk" /></Field>
@@ -211,10 +232,10 @@ export function AdminReleases({ d, setMsg }) {
             <div className="pt-6"><Toggle checked={r.showWhatsNew} onChange={v => set('showWhatsNew', v)} label="عرض «الجديد في رفيق» بعد التحديث" hint="بيظهر مرة واحدة بس لكل نسخة" /></div>
             <Field label="الجديد في النسخة (عربي)" hint="كل سطر نقطة"><textarea rows={5} className={textareaCls} value={r.releaseNotesAr} onChange={e => set('releaseNotesAr', e.target.value)} /></Field>
             <Field label="What's new (English)"><textarea rows={5} className={textareaCls} dir="ltr" value={r.releaseNotesEn} onChange={e => set('releaseNotesEn', e.target.value)} /></Field>
-          </div>
+          </fieldset>
         </Card>
         <div className="space-y-4">
-          <Card title="الإصدارات عند المستخدمين"><BarList items={versions} emptyText="مفيش بيانات إصدار لسه" /></Card>
+          <Card title="توزيع الإصدارات في العينة المحمّلة"><p className="mb-3 text-xs text-slate-500 dark:text-slate-400">{sampleFoot}{sample.state === 'ready' ? ` بدون إصدار أو بناء صالح: ${sample.unversioned}. النسب من كل السجلات المحمّلة.` : ''}</p>{sample.state === 'ready' ? <BarList items={sample.versions} total={sample.count} scaleToTotal emptyText="مفيش إصدار أو بناء صالح في السجلات المحمّلة" /> : <Empty title={sourceLabel} />}</Card>
           <Card title="معاينة «الجديد في رفيق»">
             <div className="rounded-2xl border border-line bg-paper p-4 dark:border-night-line dark:bg-night">
               <p className="text-xs font-semibold text-brand" dir="ltr" style={{ textAlign: 'start' }}>v{r.latestVersion || '—'}</p>
@@ -236,7 +257,7 @@ export function NotifyTools({ setMsg }) {
     const { auth } = await import('../firebase')
     const res = await adminApi('/api/notify', { uids: [auth.currentUser?.uid], title: 'إشعار تجريبي من لوحة التحكم', body: 'لو وصلك ده، الإشعارات من السيرفر شغالة على جهازك.' })
     setBusy(false)
-    setMsg?.(res.ok ? (res.sent ? 'اتبعت الإشعار لجهازك ✓' : 'السيرفر شغال، بس جهازك مش مسجّل للإشعارات. افتح التطبيق بحسابك وفعّل الإشعارات من «حسابي».') : 'تعذر الإرسال: ' + res.error)
+    setMsg?.(res.ok ? notificationAcceptance(res) : 'تعذر الإرسال: ' + res.error)
   }
   return (
     <Card title="اختبار الإشعارات" subtitle="ابعت إشعار لجهازك انت بس، عشان تتأكد إن الإرسال من السيرفر شغال قبل أي حملة.">

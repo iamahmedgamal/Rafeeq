@@ -6,7 +6,7 @@ import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebas
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
-import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion } from '../utils/catalogBrowse'
+import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion, schoolFieldEvidence } from '../utils/catalogBrowse'
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
 
@@ -259,7 +259,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
               <div>
                 <p className="font-extrabold text-nile dark:text-white">📍 ترتيب تقريبي للمدارس حسب موقعك (GPS)</p>
                 {nearestSchool ? (
-                  <p className="mt-0.5 text-[11px] font-bold text-brand">{nearestSchool.school.name}{nearestSchool.school.sourceUrl ? ` (${nearestSchool.km} كم)` : ` (تقريباً ${Math.round(nearestSchool.km)} كم، حسب إحداثيات من دليل قديم غير مؤكدة. مش ترتيب دقيق، دوّر على الخريطة وراجع المدرسة)`}</p>
+                  <p className="mt-0.5 text-[11px] font-bold text-brand">{nearestSchool.school.name}{nearestSchool.school.coordinatesVerified === true ? ` (${nearestSchool.km} كم)` : ` (تقريباً ${Math.round(nearestSchool.km)} كم، حسب إحداثيات من دليل قديم غير مؤكدة. مش ترتيب دقيق، دوّر على الخريطة وراجع المدرسة)`}</p>
                 ) : (
                   <p className="text-[11px] text-slate-500">الترتيب بالمسافة التقريبية. إحداثيات كتير من المدارس غير مؤكدة، فاتأكد من العنوان قبل ما تروح.</p>
                 )}
@@ -275,7 +275,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
                     return
                   }
                   let best = null, min = Infinity
-                  allSchools.filter(hasCatalogCoordinates).forEach(sc => {
+                  allSchools.filter(s => hasCatalogCoordinates(s) && !s.coordinateConflict).forEach(sc => {
                     const d = haversineKm(c.lat, c.lng, sc.lat, sc.lng)
                     if (d !== null && d < min) { min = d; best = sc }
                   })
@@ -321,15 +321,19 @@ export default function Schools({ onOpenService, lang='ar' }) {
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
               </div>
-              <CatalogEvidence record={s} lang={lang}/>
+              {!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
-              {!s.sourceUrl && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">العنوان والتليفون والموقع من دليل قديم وغير مؤكدين من مصدر رسمي. اتصل أو راجع بوابة الجهة قبل ما تروح.</p>}
-              {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات التقديرية: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
+              {!s.sourceUrl && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.</p>}
+              {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-[11px] leading-5 text-brand dark:text-emerald" data-testid="school-field-evidence">
+                {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:'العنوان',phone:'التليفون',name:'الاسم'})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">مصدر الجهة</a> · <bdi>{evidence.checkedAt}</bdi></p>)}
+                <p className="text-amber-700 dark:text-amber-300">المراجعة للحقول المذكورة فقط. باقي البيانات، ومنها الإحداثيات والمصروفات، لسه محتاجة تأكيد.</p>
+              </div>}
+              {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
               <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 dark:border-night-line">
-                {hasCatalogCoordinates(s) && (s.sourceUrl
+                {hasCatalogCoordinates(s) && (s.coordinatesVerified === true
                   ? <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
                   : <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([s.name, s.area].filter(Boolean).join(' '))}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/80 px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />دوّر عليها في الخريطة</a>)}
-                {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">(غير مؤكد)</span>}</a>}
+                {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && !schoolFieldEvidence(s).phone && <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">(غير مؤكد)</span>}</a>}
                 {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-emerald">شروط التقديم والأوراق</button>
                 <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand disabled:opacity-60 dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':'معاينة بطاقة المدرسة'}</button>

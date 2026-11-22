@@ -42,7 +42,7 @@ export const FAMILY_VACCINES=[
     ],
     optional:[
       {unverified:true,id:'v_pc3',name:'لقاح المكورات الرئوية - الجرعة الثالثة',place:'المصل واللقاح (VACSERA)'},
-      {unverified:true,id:'v_flu',name:'لقاح الإنفلونزا الموسمية الرباعي',place:'المصل واللقاح (VACSERA)'}
+      {unverified:true,id:'v_flu',name:'لقاح الإنفلونزا الموسمية',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {

@@ -1,6 +1,6 @@
 import { isValidIsoDate } from './dataValidation.js'
 
-// Pure logic for dashboard-editable app content (not wired to any write path yet).
+// Pure logic for dashboard content overrides and strict server publication validation.
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
@@ -104,4 +104,43 @@ export function embassyNoteFor(items, cityEn) {
 }
 export function visaNoteFor(items, countryId, typeId) {
   return (items || []).find(i => i.kind === 'visaNote' && i.countryId === countryId && i.typeId === typeId) || null
+}
+
+// Write-side validation is strict. Read-side compatibility must never silently
+// turn an invalid or truncated input into a successful publication.
+export function validateAppContentPublication(input) {
+  const plain = value => value && typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value))
+  if (!plain(input) || !Object.hasOwn(input, 'schemaVersion') || !Object.hasOwn(input, 'items') || input.schemaVersion !== 1 ||
+      !Array.isArray(input.items) || input.items.length > 500 ||
+      Object.keys(input).some(key => !['schemaVersion', 'items'].includes(key))) return null
+  const items = [], seen = new Set()
+  for (const raw of input.items) {
+    if (!plain(raw) || !Object.hasOwn(raw, 'kind') || !plain(raw.patch)) return null
+    const item = validateOverrideItem(raw)
+    if (!item) return null
+    const spec = CONTENT_KINDS[item.kind]
+    if (Object.keys(raw.patch).some(field => !Object.hasOwn(spec.fields, field))) return null
+    const allowed = new Set(['kind', ...spec.key, 'patch', 'sourceUrl', 'sourceDate'])
+    if ([...allowed].some(key => !Object.hasOwn(raw, key)) || Object.keys(raw).some(key => !allowed.has(key)) || spec.key.some(key => typeof raw[key] !== 'string')) return null
+    const source = new URL(item.sourceUrl)
+    if (source.username || source.password || item.sourceUrl.length > 2048) return null
+    const key = JSON.stringify([item.kind, ...spec.key.map(field => item[field])])
+    if (seen.has(key)) return null
+    seen.add(key)
+    items.push(item)
+  }
+  if (new TextEncoder().encode(JSON.stringify({ schemaVersion: 1, items })).length > 750 * 1024) return null
+  return { schemaVersion: 1, items }
+}
+
+// Only descriptive vaccine fields change. IDs, ages, dose counts, optional flags and saved ticks stay intact.
+export function mergeFamilyVaccineOverrides(stages, items = []) {
+  const hits = new Map(items.filter(row => row.kind === 'familyVaccines').map(row => [row.itemId, row]))
+  const merge = row => {
+    const hit = hits.get(row.id)
+    if (!hit) return row
+    const patch = Object.fromEntries(Object.entries(hit.patch).filter(([key]) => ['name', 'method', 'place'].includes(key)))
+    return { ...row, ...patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } }
+  }
+  return stages.map(stage => ({ ...stage, mandatory: stage.mandatory.map(merge), optional: stage.optional.map(merge) }))
 }

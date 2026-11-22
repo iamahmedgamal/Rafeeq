@@ -1,3 +1,5 @@
+import { handleSiteContentPublication } from './_siteContentPublication.js'
+import { handleAppContentPublication } from './_appContentPublication.js'
 import { profileAssets } from '../src/utils/profileAssets.js'
 import { productCriteria } from '../src/utils/products.js'
 import { cardsStudio } from '../src/utils/cardsStudio.js'
@@ -22,6 +24,8 @@ export function validatePublication(kind, input) {
 }
 
 export async function handlePublishedSettings(req,res) {
+  if(req.body?.kind==='appContent')return handleAppContentPublication(req,res)
+  if(req.body?.kind==='siteContent')return handleSiteContentPublication(req,res)
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}

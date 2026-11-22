@@ -1,3 +1,4 @@
+import { withRequestDeadline } from '../utils/requestDeadline'
 import { usernameMentions } from '../utils/usernames'
 import { createPortal } from 'react-dom'
 import { visibleProfileAsset } from '../utils/profileAssets'
@@ -8,7 +9,9 @@ import RewardsCenter from './RewardsCenter'
 import { normalizeCommunityTags } from '../utils/communityTags'
 import { useModal } from '../utils/useModal'
 import { apiUrl } from '../utils/apiBase'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import ConfirmModal from './ui/ConfirmModal'
+import { communityDeletePrompt } from '../utils/communityDelete'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import { Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, WifiOff, X } from 'lucide-react'
@@ -89,6 +92,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }, [tagIds])
   const [asOfficial, setAsOfficial] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+  const deleteFlight = useRef(false)
 
   const [editingPost, setEditingPost] = useState(null)
   const [openPostId, setOpenPostId] = useState(null)
@@ -110,9 +117,12 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     return()=>{clearInterval(timer);window.removeEventListener('focus',update)}
   },[])
   const [profileModal, setProfileModal] = useState(null)
+  const profileRevision = useRef(0)
+  const closeProfileModal = () => { profileRevision.current++; setProfileModal(null) }
+
   const [sortBy, setSortBy] = useState('latest')
-  const profilePanelRef = useModal(!!profileModal, () => setProfileModal(null))
-  const reportPanelRef = useModal(!!reportTarget, () => setReportTarget(null))
+  const profilePanelRef = useModal(!!user?.email && !!profileModal, closeProfileModal)
+  const reportPanelRef = useModal(!!user?.email && !!reportTarget, () => setReportTarget(null))
   const [blockedUids, setBlockedUids] = useState(() => { try { return JSON.parse(localStorage.getItem('rfq_blocked_uids') || '[]') } catch { return [] } })
   const blockUser = (uid) => {
     if (!uid) return
@@ -134,7 +144,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }, [])
 
   useEffect(() => { if (initialRoom) setRoom(initialRoom) }, [initialRoom])
-  useEffect(() => onAuthStateChanged(auth, u => setUser(u)), [])
+  useEffect(() => onAuthStateChanged(auth, u => { profileRevision.current++; setProfileModal(null); setReportTarget(null); setDeleteTarget(null); setUser(u) }), [])
   useEffect(() => {
     const onOpenPost = ev => {
       const pid = ev?.detail?.postId || ''
@@ -250,6 +260,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
   const openUserModal = async (uid, fallbackName = '', fallbackAvatar = 'av_1', fallbackIsPro = false, isOfficial = false) => {
     if ((!uid && !isOfficial) || !user?.email) return
+    const revision = ++profileRevision.current, viewerUid = auth.currentUser?.uid
     if (isOfficial || fallbackAvatar === 'rafeeq_official') {
       setProfileModal({
         loading: false,
@@ -276,8 +287,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       ])
       const prof = pSnap.exists() ? pSnap.data() : { uid, displayName: fallbackName, avatarId: fallbackAvatar, isPro: fallbackIsPro, points: 0, badges: [] }
       const userPosts = uPostsSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => x.status === 'active' && !x.isOfficialRafeeq).slice(0, 5)
+      if (revision !== profileRevision.current || auth.currentUser?.uid !== viewerUid) return
       setProfileModal({ loading: false, ...prof, posts: userPosts })
     } catch {
+      if (revision !== profileRevision.current || auth.currentUser?.uid !== viewerUid) return
       setProfileModal(m => m ? { ...m, loading: false } : null)
     }
   }
@@ -444,20 +457,34 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     }))
   }
 
-  const deleteItem = async (targetType, postId, commentId) => {
-    if (!auth.currentUser || !auth.currentUser.email) { setMsg('سجّل الدخول بجوجل أولاً.'); return }
-    const token = await auth.currentUser.getIdToken()
-    const r = await fetch(apiUrl('/api/community'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ action: 'delete_item', targetType, postId, commentId }) })
-    const j = await r.json().catch(() => ({}))
-    if (r.status === 404) {
+  const requestDelete = (targetType, postId, commentId, preview) => {
+    if (!auth.currentUser?.email) { setMsg('سجّل الدخول بجوجل أولاً.'); return }
+    if (deleteFlight.current) return
+    setDeleteError('')
+    setDeleteTarget({ targetType, postId, commentId, preview, actorUid: auth.currentUser.uid })
+  }
+  const cancelDelete = () => { if (!deleteFlight.current) { setDeleteTarget(null); setDeleteError('') } }
+  const confirmDelete = async () => {
+    if (!deleteTarget || deleteFlight.current) return
+    if (!auth.currentUser?.email || auth.currentUser.uid !== deleteTarget.actorUid) { setDeleteError('الحساب اتغيّر. اقفل التأكيد واختار المشاركة من جديد.'); return }
+    deleteFlight.current = true; setDeleting(true); setDeleteError('')
+    const { targetType, postId, commentId } = deleteTarget
+    try {
+      const { r, j } = await withRequestDeadline(async signal => {
+        const token = await auth.currentUser.getIdToken()
+        if (signal.aborted) throw new Error('Request cancelled')
+        if (auth.currentUser?.uid !== deleteTarget.actorUid) throw new Error('Account changed')
+        const r = await fetch(apiUrl('/api/community'), { method: 'POST', signal, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ action: 'delete_item', targetType, postId, commentId }) })
+        const j = await r.json().catch(() => ({}))
+        return { r, j }
+      })
+      if (r.status !== 404 && (!r.ok || !j.ok)) { setDeleteError(j.error || 'تعذر الحذف. جرّب تاني.'); return }
       if (targetType === 'post') setPosts(p => p.filter(x => x.id !== postId))
       else setCommentsByPost(p => ({ ...p, [postId]: (p[postId] || []).filter(c => c.id !== commentId) }))
-      setMsg('تمت إزالة المشاركة من القائمة.')
-      return
-    }
-    if (!r.ok || !j.ok) { setMsg(j.error || 'تعذر الحذف.'); return }
-    if (targetType === 'post') setPosts(p => p.filter(x => x.id !== postId))
-    else setCommentsByPost(p => ({ ...p, [postId]: (p[postId] || []).filter(c => c.id !== commentId) }))
+      setDeleteTarget(null)
+      setMsg(r.status === 404 ? 'المشاركة مش موجودة بالفعل، واتشالت من القائمة.' : targetType === 'post' ? 'تم حذف المنشور من العرض.' : 'تم حذف التعليق من العرض.')
+    } catch { setDeleteError('تعذر تأكيد الحذف. حدّث القائمة قبل إعادة المحاولة.') }
+    finally { deleteFlight.current = false; setDeleting(false) }
   }
 
   const sendReport = async () => {
@@ -702,7 +729,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
                       {isOwner && isPro && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
-                      {(isOwner || isAdminUser) && <button onClick={() => deleteItem('post', p.id)} aria-label="حذف" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
+                      {(isOwner || isAdminUser) && <button onClick={() => requestDelete('post', p.id, undefined, p.title || p.body)} aria-label="حذف المنشور" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
                       <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
                       </div>
                       <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold transition hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
@@ -772,7 +799,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 {isBest && <span className="rounded-full bg-brand px-2 py-0.5 text-[9px] font-bold text-white">أفضل إجابة ✓</span>}
                               </button>
                               <div className="flex items-center gap-1">
-                                {(user?.uid === c.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, c.id)} className="text-red-500"><Trash2 size={12} /></button>}
+                                {(user?.uid === c.uid || isAdminUser) && <button aria-label="حذف التعليق" onClick={() => requestDelete('comment', p.id, c.id, c.body)} className="text-red-500"><Trash2 size={12} /></button>}
                                 <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id, targetUid: c.uid })} className="text-slate-400"><Flag size={12} /></button>
                               </div>
                             </div>
@@ -816,7 +843,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                     {rc.authorUsername && <span className="max-w-full break-all text-[9px] text-slate-400" dir="ltr">@{rc.authorUsername}</span>}
                                   </button>
                                   <div className="flex items-center gap-1">
-                                    {(user?.uid === rc.uid || isAdminUser) && <button onClick={() => deleteItem('comment', p.id, rc.id)} className="text-red-500"><Trash2 size={11} /></button>}
+                                    {(user?.uid === rc.uid || isAdminUser) && <button aria-label="حذف الرد" onClick={() => requestDelete('comment', p.id, rc.id, rc.body)} className="text-red-500"><Trash2 size={11} /></button>}
                                     <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: rc.id, targetUid: rc.uid })} className="text-slate-400"><Flag size={11} /></button>
                                   </div>
                                 </div>
@@ -895,7 +922,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       )}
 
       {shownModal && createPortal(
-        <div ref={profilePanelRef} role="dialog" aria-modal="true" aria-label="الملف الشخصي" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4" onClick={() => setProfileModal(null)}>
+        <div ref={profilePanelRef} role="dialog" aria-modal="true" aria-label="الملف الشخصي" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4" onClick={closeProfileModal}>
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-3">
@@ -909,7 +936,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   {(() => { const tr = getTierForPoints(shownModal.points || 0); return <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={28}/>{tr.label} · {formatPoints(shownModal.points || 0)}</span> })()}
                 </div>
               </div>
-              <button onClick={() => setProfileModal(null)} aria-label="إغلاق"><X size={17} /></button>
+              <button onClick={closeProfileModal} aria-label="إغلاق"><X size={17} /></button>
             </div>
             <div className="grid grid-cols-3 gap-2 rounded-2xl bg-paper p-3 text-center text-xs dark:bg-night">
               <div><div className="font-extrabold text-brand">{shownModal.postsCount || 0}</div><div className="text-[10px] text-slate-500">مشاركات</div></div>
@@ -951,6 +978,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           </div>
         </div>
       , document.body)}
+      <ConfirmModal open={!!deleteTarget} {...(deleteTarget ? communityDeletePrompt(deleteTarget.targetType, deleteTarget.preview) : {})} danger confirmText={deleting ? 'جاري الحذف…' : deleteTarget ? communityDeletePrompt(deleteTarget.targetType).confirmText : 'حذف'} confirmDisabled={deleting} cancelDisabled={deleting} error={deleteError} onCancel={cancelDelete} onConfirm={confirmDelete}/>
     </div>
   )
 }

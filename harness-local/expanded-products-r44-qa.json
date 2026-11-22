@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Premium Dates",
+    "nameEn": "Premium Dates",
+    "source": "https://world.openfoodfacts.org/product/6287010990611",
+    "verifiedAt": "2026-11-22",
+    "gtin": "06287010990611",
+    "classification": "unknown",
+    "brand": "Safawi",
+    "parent": "",
+    "origin": "",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "",
+    "reason": "",
+    "campaignSource": "",
+    "alternatives": [],
+    "evidence": {
+      "egyptSelectionTag": "en:egypt",
+      "countriesTags": [
+        "en:egypt"
+      ],
+      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
+      "lastModifiedT": 1734282369
+    }
+  },
+  {
+    "name": "معمول",
+    "nameEn": "معمول",
+    "source": "https://world.openfoodfacts.org/product/6223007945332",
+    "verifiedAt": "2026-11-22",
+    "gtin": "06223007945332",
+    "classification": "unknown",
+    "brand": "",
+    "parent": "",
+    "origin": "",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "",
+    "reason": "",
+    "campaignSource": "",
+    "alternatives": [],
+    "evidence": {
+      "egyptSelectionTag": "en:egypt",
+      "countriesTags": [
+        "en:egypt"
+      ],
+      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
+      "lastModifiedT": 1732814740
+    }
+  },
+  {
+    "name": "MAYBELLNE",
+    "nameEn": "MAYBELLNE",
+    "source": "https://world.openfoodfacts.org/product/3600531324513",
+    "verifiedAt": "2026-11-22",
+    "gtin": "03600531324513",
+    "classification": "unknown",
+    "brand": "",
+    "parent": "",
+    "origin": "",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "",
+    "reason": "",
+    "campaignSource": "",
+    "alternatives": [],
+    "evidence": {
+      "egyptSelectionTag": "en:egypt",
+      "countriesTags": [
+        "en:egypt"
+      ],
+      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
+      "lastModifiedT": 1733515076
+    }
+  }
+]

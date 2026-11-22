@@ -83,7 +83,10 @@ export function validateSchoolsDataset(schools = [], portals = []) {
     else if (seenNames.has(s.name)) errors.push(`Duplicate school name: "${s.name}"`)
     else seenNames.add(s.name)
 
-    if (!isValidEgyptCoord(s?.lat, s?.lng)) {
+    const noCoordinates = (s?.lat == null || s.lat === '') && (s?.lng == null || s.lng === '')
+    if (noCoordinates && s?.coordinatesUnavailable === true) {
+      warnings.push(`School coordinates explicitly unavailable: "${s?.name}"`)
+    } else if (!isValidEgyptCoord(s?.lat, s?.lng)) {
       errors.push(`Invalid Egypt coordinates for school "${s?.name}": (${s?.lat}, ${s?.lng})`)
     }
     if (s?.url && !isValidHttpUrl(s.url)) {

@@ -41,19 +41,21 @@ test('upsert replaces by key and rejects items without source or date', () => {
   assert.equal(upsertContentItem([], { ...good, patch: {} }), null)
 })
 
-test('wiring: app reads settings/appContent, admin tab exists, rules need no change', () => {
+test('wiring: app reads settings/appContent, admin tab exists, app content writes are server-protected', () => {
   assert.match(readFileSync('src/App.jsx', 'utf8'), /usePublishedConfig\('appContent',normalizeAppContent\)/)
   assert.match(readFileSync('src/Admin.jsx', 'utf8'), /tab==='appContent'/)
   const rules = readFileSync('firestore.rules', 'utf8')
-  assert.match(rules, /match \/settings\/\{id\} \{[^}]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'\]\) && can\('settings'\)/s)
-  assert.ok(!/appContent/.test(rules))
+  assert.match(rules, /allow write: if !\(id in \[[^\n]*'appContent'[^\n]*\]\) && can\('settings'\)/)
+  assert.match(rules, /allow read: if id != 'cardTemplates'/)
+  assert.match(rules, /match \/settings\/\{id\}\/versions\/\{version\} \{[^\n]*'profileAssets'\] && can\('settings'\)/)
 })
 
 test('admin appContent editor publish is gated to emulator builds until the production path is approved', () => {
   const src = readFileSync('src/admin/AdminAppContent.jsx', 'utf8')
   assert.match(src, /PUBLISH_ENABLED = import\.meta\.env\.VITE_FIREBASE_EMULATORS === '1'/)
   assert.match(src, /disabled=\{busy \|\| !ready \|\| !PUBLISH_ENABLED\}/)
-  assert.match(src, /disabled=\{busy \|\| !PUBLISH_ENABLED\}/)
+  assert.doesNotMatch(src, /setDoc|addDoc|await audit\(/)
+  assert.match(src, /appContentApi/)
 })
 
 test('metro viewer uses the user-supplied high-resolution map (2676x4000 PNG, unmodified)', () => {

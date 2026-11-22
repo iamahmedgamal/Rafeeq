@@ -44,6 +44,17 @@ export async function readAdminSource(read, timeout = 12000) {
   }
 }
 
+export function pendingAdminSources(previous, readers) {
+  // Invalidate metric readiness, not cached records or independent realtime streams.
+  return {
+    ...previous,
+    usersLoaded: false, paymentsLoaded: false, profilesLoaded: false,
+    st: { ...previous.st, events: null, installs: null, usersTotal: null },
+    tokensCount: null,
+    sources: Object.fromEntries(Object.entries(readers).map(([key, read]) => [key, read ? 'loading' : 'forbidden']))
+  }
+}
+
 export function sourceHasData(state) {
   return state === 'ready' || state === 'empty'
 }
