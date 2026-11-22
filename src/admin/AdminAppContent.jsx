@@ -14,16 +14,17 @@ import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 // Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
 const PUBLISH_ENABLED = true
 const NOTE_KINDS = [
+  { kind: 'embassyDetails', title: 'بيانات البعثات: عنوان وتواصل ومواعيد', subtitle: 'نفس البعثات الموجودة، بمصدر وتاريخ لكل حزمة. لا تعديل إحداثيات أو هوية أو حالة تحقق. اكتب الحقول المطلوب استبدالها فقط.', label: 'بيانات البعثة', fields: [{ key: 'address', label: 'عنوان البعثة' }, { key: 'phone', label: 'هاتف البعثة' }, { key: 'hours', label: 'مواعيد البعثة حسب المصدر' }, { key: 'url', label: 'موقع البعثة (HTTPS)' }], options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
   { kind: 'familyVaccines', title: 'بيانات اللقاحات: اسم وطريقة ومكان', subtitle: 'تعديل نصوص بمصدر فقط. مفيش تغيير للأعمار أو عدد الجرعات أو حالة التحقق أو سجلات الأسرة.', label: 'بند اللقاح', fields: [{ key: 'name', label: 'الاسم' }, { key: 'method', label: 'طريقة الإعطاء' }, { key: 'place', label: 'المكان' }], options: FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional].map(row => ({ id: row.id, label: stage.label + ' / ' + row.name, base: row }))), keys: id => ({ itemId: id }) },
   { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
   { kind: 'visaNote', title: 'ملاحظة على نوع تأشيرة', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر الشروط ولا الرسوم.', label: 'نوع التأشيرة', options: VISA_GUIDES.flatMap(g => g.types.map(t => ({ id: `${g.id}/${t.id}`, label: `${g.country} / ${t.name || t.id}` }))), keys: id => { const [countryId, typeId] = id.split('/'); return { countryId, typeId } } }
 ]
 const keyText = item => JSON.stringify([item.kind, ...CONTENT_KINDS[item.kind].key.map(key => item[key])])
 const editable = Object.entries(VARIANTS).flatMap(([serviceId, list]) => list.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
-const fieldNames = { name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم' }
+const fieldNames = { name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم', address: 'العنوان', phone: 'الهاتف', hours: 'المواعيد', url: 'الموقع' }
 function itemTitle(item) {
   if (['variants','variantLogistics'].includes(item.kind)) return editable.find(row => row.serviceId === item.serviceId && row.variantId === item.variantId)?.base.name || `${item.serviceId}/${item.variantId}`
-  if (item.kind === 'embassyNote') return EMBASSIES.find(row => embassyCityId(row.cityEn) === item.cityId)?.name || item.cityId
+  if (['embassyNote','embassyDetails'].includes(item.kind)) return EMBASSIES.find(row => embassyCityId(row.cityEn) === item.cityId)?.name || item.cityId
   if (item.kind === 'familyVaccines') return FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).find(row => row.id === item.itemId)?.name || item.itemId
   const guide = VISA_GUIDES.find(row => row.id === item.countryId)
   return `${guide?.country || item.countryId} / ${guide?.types.find(row => row.id === item.typeId)?.name || item.typeId}`

@@ -136,3 +136,13 @@ test('variant logistics uses existing atomic publication, denies unauthorized/un
  const restored=await call('restore',{baseRevision:head.body.revision,version:baseline.id});assert.equal(restored.status,200);assert.notEqual(restored.body.version,saved.body.version)
  assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]});assert.equal(await count('auditLog'),2)
 })
+test('diplomatic details publication preserves scope and uses atomic audited revision/restore',async t=>{
+ boundary(t);await reset()
+ const row={kind:'embassyDetails',cityId:'riyadh',patch:{address:'Synthetic address',phone:'+96612345678',hours:'Confirm first',url:'https://example.test/mission'},sourceUrl:'https://example.test/source',sourceDate:'2026-11-22'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ for(const change of [{cityId:'unknown'},{patch:{...row.patch,lat:30}},{patch:{...row.patch,phone:'javascript:alert(1)'}}])assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,...change}]}})).status,400)
+ assert.equal(commits,0);const saved=await call('save',{baseRevision:null,value});assert.equal(saved.status,200);assert.deepEqual((await call('read')).body.value,value)
+ const h=await call('read');assert.equal((await call('save',{baseRevision:null,value})).status,409)
+ const baseline=(await call('history')).body.rows.find(x=>x.source==='baseline');assert.equal((await call('restore',{baseRevision:h.body.revision,version:baseline.id})).status,200)
+ assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]});assert.equal(await count('auditLog'),2)
+})

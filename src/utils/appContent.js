@@ -6,6 +6,7 @@ import { isValidIsoDate } from './dataValidation.js'
 export const CONTENT_KINDS = Object.freeze({
   variantLogistics: { fields: { online: 'string', duration: 'string', fees: 'fees' }, key: ['serviceId', 'variantId'] },
   variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
+  embassyDetails: { fields: { address: 'string', phone: 'string', hours: 'string', url: 'string' }, key: ['cityId'] },
   embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
   visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
   familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] }
@@ -50,6 +51,11 @@ export function validateOverrideItem(item) {
       if (list.some(x => x === null)) return null
       patch[field] = list
     }
+  }
+  if (item.kind === 'embassyDetails') {
+    if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
+    if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
+    if (patch.url) { try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password) return null } catch { return null } }
   }
   if (!Object.keys(patch).length) return null
   if (Object.keys(item.patch || {}).some(f => !(f in spec.fields))) return null

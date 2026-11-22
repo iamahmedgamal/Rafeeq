@@ -371,7 +371,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               />
             </div>
             {/* Quick-pick popular origin/destination chips */}
-            <div className="flex items-center gap-1 overflow-x-auto pb-1 text-[10px]">
+            <div className="flex flex-wrap items-center gap-1 text-[11px]">
               <span className="shrink-0 font-bold text-slate-400">{isEn ? 'Quick pick:' : 'اختيار سريع:'}</span>
               {placeSuggestions.slice(0, 8).map(pl => (
                 <button

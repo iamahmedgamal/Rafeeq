@@ -1,3 +1,4 @@
+import { embassyDetailsFor } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
 import { useEffect, useState } from 'react'
 import { ExternalLink, MapPin, Phone, Globe, Coins, BookOpen } from 'lucide-react'
@@ -13,6 +14,7 @@ import { normalizeAppContent, embassyNoteFor } from '../utils/appContent'
 export default function Abroad() {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
+  const [section, setSection] = useState('visas')
   const [prayer, setPrayer] = useState(null)
   const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
   const [egpInput, setEgpInput] = useState(100)
@@ -20,18 +22,32 @@ export default function Abroad() {
   const [egpToForeign, setEgpToForeign] = useState(false)
   const [showGuide, setShowGuide] = useState(false)
   const cur = EMBASSIES[sel]
+  const detailsOverride = embassyDetailsFor(appContent?.items, cur.cityEn)
+  const detail = detailsOverride?.patch || {}
 
   useEffect(() => {
     setPrayer(null)
-    fetch(`${ABROAD_META.prayerApi}?city=${encodeURIComponent(cur.cityEn)}&country=${encodeURIComponent(cur.countryEn)}&method=${cur.method}`)
+    if (section !== 'embassies') return
+    const controller = new AbortController()
+    fetch(`${ABROAD_META.prayerApi}?city=${encodeURIComponent(cur.cityEn)}&country=${encodeURIComponent(cur.countryEn)}&method=${cur.method}`, { signal: controller.signal })
       .then(r => r.json())
       .then(j => { if (j?.data?.timings) setPrayer(j.data.timings) })
       .catch(() => {})
-  }, [sel])
+    return () => controller.abort()
+  }, [sel, section])
 
 
   return (
     <div className="space-y-4">
+      <header className="space-y-3 rounded-3xl bg-white p-4 dark:bg-night-2">
+        <h2 className="text-lg font-extrabold text-nile dark:text-white">جهّز سفرك خطوة بخطوة</h2>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">اختار اللي محتاجه. التأشيرات والأوراق، البعثات المصرية، أو أسعار العملات، كل جزء لوحده.</p>
+        <div role="tablist" aria-label="أقسام السفر والعملات" onKeyDown={event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...event.currentTarget.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowLeft'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click()}} className="grid grid-cols-3 gap-2">
+          {[['visas','التأشيرات',BookOpen],['embassies','السفارات',Globe],['currency','العملات',Coins]].map(([id,label,Icon])=><button id={`travel-tab-${id}`} key={id} type="button" role="tab" aria-selected={section===id} tabIndex={section===id?0:-1} aria-controls={`travel-panel-${id}`} onClick={()=>setSection(id)} className={'flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 text-xs font-bold '+(section===id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><Icon size={18}/>{label}</button>)}
+        </div>
+      </header>
+      <div id="travel-panel-visas" role="tabpanel" aria-labelledby="travel-tab-visas" hidden={section!=='visas'}><VisaGuide /></div>
+      <div id="travel-panel-currency" role="tabpanel" aria-labelledby="travel-tab-currency" hidden={section!=='currency'} className="space-y-4">
       {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? 'جارٍ التحقق من مصدر أسعار العملات…' : 'أسعار العملات غير متاحة أو آخر سعر محفوظ أقدم من المسموح. مش هنعرض رقم قديم على إنه حالي.'}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">إعادة المحاولة</button></div>}
       {rates && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
@@ -75,6 +91,8 @@ export default function Abroad() {
         </div>
       )}
 
+      </div>
+      <div id="travel-panel-embassies" role="tabpanel" aria-labelledby="travel-tab-embassies" hidden={section!=='embassies'} className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex min-w-0 items-center gap-2 font-bold"><Globe size={18} className="shrink-0 text-emerald" />السفارات والقنصليات المصرية ({EMBASSIES.length})</h3>
@@ -98,11 +116,12 @@ export default function Abroad() {
 
         <EmbassySelector embassies={EMBASSIES} selected={sel} onSelect={setSel}/>
 
-        <div id="selected-embassy" role="tabpanel" aria-labelledby={`embassy-tab-${sel}`} className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
+        <div id="selected-embassy" role="region" aria-labelledby="embassy-selection" className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
           <h4 className="font-bold">{cur.name}</h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{cur.address}{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return ck&&!/العنوان|الحي/.test(ck.supported||'')?' (العنوان لم يتأكد)':''})()}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">مواعيد العمل: {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(ck?.hoursUnverified)return 'غير مؤكدة';return cur.hours+(ck&&/مواعيد|ساعات/.test(ck.supported||'')?'':' (لم تُراجع)')})()}</p>
-          {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(!ck)return null;const t={matched:'اتطابق مع المصدر',partial:'اتطابق جزئيًا',conflict:'مش محسوم',unconfirmed:'لم يتأكد من مصدر رسمي'}[ck.status];return <details className="text-xs leading-5 text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">مراجعة المصدر: {t}{ck.supported?' ('+ck.supported+')':''}</summary><p className="pt-1">اطّلعنا على المصدر يوم {EMBASSY_CHECKED_AT} (مش تاريخ نشره). {ck.note||''} <a href={ck.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>. الإحداثيات لم تُراجع. دي مقارنة مصادر مش توثيق رسمي، اتأكد قبل التوجه.</p></details>})()}
+          <p className="text-xs text-slate-500 dark:text-slate-400">{detail.address || cur.address}{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return !detail.address&&ck&&!/العنوان|الحي/.test(ck.supported||'')?' (العنوان لم يتأكد)':''})()}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">مواعيد العمل: {detail.hours || (()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(ck?.hoursUnverified)return 'غير مؤكدة';return cur.hours+(ck&&/مواعيد|ساعات/.test(ck.supported||'')?'':' (لم تُراجع)')})()}</p>
+          {detailsOverride&&<p data-testid="embassy-details-source" className="rounded-xl border border-brand/20 p-2 text-xs leading-5 text-slate-600 dark:text-slate-300">الحقول المعدّلة فقط: {Object.keys(detail).map(key=>({address:'العنوان',phone:'الهاتف',hours:'المواعيد',url:'الموقع'}[key])).join('، ')}. <a href={detailsOverride.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> · اتقرا {detailsOverride.sourceDate}. مش تأكيد لكل بيانات البعثة أو الإحداثيات، واتأكد قبل الزيارة.</p>}
+          {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(!ck)return null;const t={matched:'اتطابق مع المصدر',partial:'اتطابق جزئيًا',conflict:'مش محسوم',unconfirmed:'لم يتأكد من مصدر رسمي'}[ck.status];return <details className="text-xs leading-5 text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">{detailsOverride?'مراجعة بيانات الدليل الأصلي (قبل التعديل): ':'مراجعة المصدر: '}{t}{ck.supported?' ('+ck.supported+')':''}</summary><p className="pt-1">اطّلعنا على المصدر يوم {EMBASSY_CHECKED_AT} (مش تاريخ نشره). {ck.note||''} <a href={ck.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>. الإحداثيات لم تُراجع. دي مقارنة مصادر مش توثيق رسمي، اتأكد قبل التوجه.</p></details>})()}
           {(()=>{const n=embassyNoteFor(appContent?.items,cur.cityEn);return n?<p data-testid="embassy-note" className="rounded-xl bg-white p-2 text-xs leading-5 text-slate-700 dark:bg-night-2 dark:text-slate-300">{n.patch.note} <a href={n.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> (اتقرا {n.sourceDate}).</p>:null})()}
           {!!cur.services?.length && (
             <div className="flex flex-wrap gap-1 pt-1">
@@ -111,13 +130,11 @@ export default function Abroad() {
           )}
           <div className="flex flex-wrap gap-2 pt-2">
             {!EMBASSY_CHECKS[cur.cityEn]?.hideMap&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
-            {!EMBASSY_CHECKS[cur.cityEn]?.hideTel&&<a href={`tel:${cur.phone}`} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{cur.phone}</span></a>}
-            <a href={cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />الموقع الرسمي</a>
+            {(!EMBASSY_CHECKS[cur.cityEn]?.hideTel||detail.phone)&&<a href={`tel:${detail.phone || cur.phone}`} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{detail.phone || cur.phone}</span></a>}
+            <a href={detail.url || cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />الموقع الرسمي</a>
           </div>
         </div>
       </div>
-
-      <VisaGuide />
 
       {prayer && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
@@ -143,6 +160,7 @@ export default function Abroad() {
             </a>
           ))}
         </div>
+      </div>
       </div>
       <p className="text-center text-xs text-slate-500 dark:text-slate-400">
         {ABROAD_META.note}<br />المصدر: {ABROAD_META.source} · آخر مراجعة: {ABROAD_META.verifiedAt}

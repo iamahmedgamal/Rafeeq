@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { visaPreparation } from '../utils/visaPreparation'
+import { Check, ExternalLink, FileText } from 'lucide-react'
 import { VISA_GUIDES } from '../data/visaGuides'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, visaNoteFor } from '../utils/appContent'
@@ -19,22 +20,29 @@ export default function VisaGuide() {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [ci, setCi] = useState(0)
   const [ti, setTi] = useState(0)
+  const [prepared, setPrepared] = useState({})
   const g = VISA_GUIDES[ci]
   const t = g.types[ti] || g.types[0]
+  const prep = visaPreparation(g.id, t)
   const byId = Object.fromEntries(g.sources.map(s => [s.id, s]))
   return (
-    <div className="space-y-3 rounded-3xl bg-white p-4 ps-16 shadow-sm dark:bg-night-2" data-testid="visa-guide">
-      <h3 className="text-sm font-bold">التأشيرات حسب الدولة</h3>
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        {VISA_GUIDES.map((x, i) => <button key={x.id} type="button" onClick={() => { setCi(i); setTi(0) }} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold ' + (i === ci ? 'bg-navy text-white' : 'bg-slate-100 dark:bg-night')}>{x.country}</button>)}
+    <div className="space-y-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2" data-testid="visa-guide">
+      <div className="space-y-1"><h3 className="text-base font-extrabold">تأشيرتك والأوراق المطلوبة</h3><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">١. اختار الدولة والغرض. ٢. راجع القائمة. ٣. جهّز الأوراق واتأكد من جهة التقديم.</p></div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="space-y-1 text-xs font-bold"><span>١ · الدولة</span><select aria-label="دولة التأشيرة" value={ci} onChange={event=>{setCi(Number(event.target.value));setTi(0);setPrepared({})}} className="min-h-12 w-full min-w-0 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">{VISA_GUIDES.map((x,i)=><option key={x.id} value={i}>{x.country}</option>)}</select></label>
+        <label className="space-y-1 text-xs font-bold"><span>٢ · نوع التأشيرة</span><select aria-label="نوع التأشيرة" value={ti} onChange={event=>{setTi(Number(event.target.value));setPrepared({})}} className="min-h-12 w-full min-w-0 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">{g.types.map((x,i)=><option key={x.id} value={i}>{x.name}</option>)}</select></label>
       </div>
-      <details className="text-xs leading-5 text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن البيانات دي · اطلعنا يوم {g.readAt}</summary><p className="pt-1">{g.intro} تاريخ اطلاعنا على المصادر: {g.readAt} (مش تاريخ نشرها).</p></details>
-      <div className="flex flex-wrap gap-2">
-        {g.types.map((x, i) => <button key={x.id} type="button" onClick={() => setTi(i)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold ' + (i === ti ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>{x.name}</button>)}
-      </div>
+      <p data-testid="visa-selected-type" className="rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold leading-6 text-brand dark:text-mint">{g.country} · {t.name}</p>
+      <details className="text-xs leading-6 text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">حدود الدليل ومراجعة المصادر · <bdi dir="ltr" className="inline-block whitespace-nowrap">{g.readAt}</bdi></summary><p className="pt-1">{g.intro} تاريخ اطلاعنا على المصادر: {g.readAt} (مش تاريخ نشرها).</p></details>
       <div className="space-y-3 rounded-2xl bg-paper p-3 text-xs leading-6 dark:bg-night">
-        <Block title="مين يقدر يقدّم"><p>{t.eligibility.text}<Srcs ids={t.eligibility.src} byId={byId} /></p></Block>
-        <Block title="الأوراق"><ul className="list-disc ps-5">{t.documents.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ul></Block>
+        <details className="rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer text-xs font-bold">قبل تجهيز الأوراق · مين يقدر يقدّم؟</summary><p className="pt-2">{t.eligibility.text}<Srcs ids={t.eligibility.src} byId={byId} /></p></details>
+        {!!prep.guidance.length&&<section className="space-y-2 rounded-xl border border-amber-200 p-3 dark:border-amber-900"><h4 className="text-xs font-bold">شروط وتنبيهات، مش أوراق تتحط عليها علامة تجهيز</h4>{prep.guidance.map(d=><p key={d.id} className="text-xs leading-6">{d.text}<Srcs ids={d.src} byId={byId}/></p>)}</section>}
+        <section aria-label="قائمة تجهيز أوراق التأشيرة" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="flex items-center gap-2 text-sm font-extrabold"><FileText size={17}/>قائمة تجهيز الأوراق</h4><span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:text-mint">{Object.values(prepared).filter(Boolean).length} / {prep.documents.length} اتجهز</span></div>
+          <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">علامة التجهيز للمراجعة هنا بس، مش حفظ مستندات ولا تأكيد قبولها. الاختيارات بتتصفّر عند تغيير الدولة أو النوع أو مغادرة الصفحة.</p>
+          {!prep.documents.length&&<p className="rounded-xl bg-white p-3 text-xs dark:bg-night-2">مفيش قائمة أوراق موثّقة نقدر نعمل لها متابعة هنا. راجع التنبيهات وجهة التقديم، مش معناها إن التأشيرة من غير أوراق.</p>}
+          <ol className="space-y-2">{prep.documents.map((d,i)=><li key={`${g.id}-${t.id}-${i}`} className="space-y-2 rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2"><label className="flex min-h-11 cursor-pointer items-start gap-3"><input type="checkbox" checked={!!prepared[i]} onChange={event=>setPrepared(current=>({...current,[i]:event.target.checked}))} className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"/><span className="min-w-0 text-xs font-bold leading-6">{d.text}</span>{prepared[i]&&<Check size={16} className="mt-1 shrink-0 text-brand"/>}</label><p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">مصدر البند:<Srcs ids={d.src} byId={byId}/></p><p className="border-t border-line pt-2 text-[11px] leading-5 text-slate-600 dark:border-night-line dark:text-slate-300"><b>تجهّزه منين؟</b> {d.issuer?.text||'جهة الاستخراج وعنوانها: غير موثّقين هنا. راجع مصدر البند قبل التحرك.'}</p>{d.issuer&&<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"><a href={d.issuer.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 font-bold text-brand underline dark:text-mint">جهة استخراج الورقة<ExternalLink size={13}/></a>{d.issuer.directoryUrl&&<a href={d.issuer.directoryUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">دليل الفروع الرسمي</a>}<span className="text-slate-500">اتقرا <bdi dir="ltr">{d.issuer.readAt}</bdi></span></div>}</li>)}</ol>
+        </section>
         <Block title="الخطوات"><ol className="list-decimal ps-5">{t.steps.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ol></Block>
         <Block title="تقدّم فين"><ul className="list-disc ps-5">{t.where.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ul></Block>
         {t.contact && <Block title="بيانات البعثة في القاهرة">

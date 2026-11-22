@@ -1,0 +1,10 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { VISA_GUIDES } from '../src/data/visaGuides.js'
+import { visaPreparation } from '../src/utils/visaPreparation.js'
+import fs from 'node:fs'
+test('preparation explicitly separates known conditions and unknown requirements without changing source items',()=>{for(const g of VISA_GUIDES)for(const t of g.types){const before=JSON.stringify(t),p=visaPreparation(g.id,t);assert.equal(p.documents.length+p.guidance.length,t.documents.length);assert.equal(JSON.stringify(t),before)}const sa=VISA_GUIDES.find(x=>x.id==='sa');const tourist=visaPreparation('sa',sa.types.find(x=>x.id==='tourist'));assert.equal(tourist.documents.length,2);assert.equal(tourist.guidance.length,3);assert.equal(visaPreparation('sa',sa.types.find(x=>x.id==='work')).documents.length,0)})
+test('issuer facts attach only to exact reviewed single-document identities, never guessed from text',()=>{const sa=VISA_GUIDES[0];const p=visaPreparation('sa',sa.types[0]);assert.match(p.documents[0].issuer.url,/moi.gov.eg/);assert.equal(p.documents[1].issuer,null);const compound=visaPreparation('sa',sa.types.find(x=>x.id==='umrah'));assert.equal(compound.documents[0].issuer,null);assert.equal(visaPreparation('unknown',{id:'custom',documents:[{text:'جواز سفر'}]}).documents[0].issuer,null)})
+test('travel isolates panels and full selected type is repeated outside native dropdown',()=>{const s=fs.readFileSync('src/components/Abroad.jsx','utf8');for(const id of ['visas','embassies','currency'])assert.ok(s.includes(`travel-panel-${id}`));assert.match(s,/hidden=\{section!==/);const v=fs.readFileSync('src/components/VisaGuide.jsx','utf8');assert.match(v,/data-testid="visa-selected-type"/);assert.match(v,/prep.documents.map/);assert.match(v,/prep.guidance.map/);assert.doesNotMatch(v,/ps-16/)})
+
+test('assistant entry is in header to keep its button off text and selectors',()=>{const s=fs.readFileSync('src/App.jsx','utf8');assert.match(s,/data-testid="assistant-header-entry"/);assert.doesNotMatch(s,/askTucked/)})

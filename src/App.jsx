@@ -1055,8 +1055,6 @@ export default function SuperApp({theme,setTheme}){
   const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [tab,setTab]=useState('home')
-  const [askTucked,setAskTucked]=useState(false)
-  useEffect(()=>{let last=window.scrollY||0;const onScroll=()=>{const y=window.scrollY||0;if(y<120)setAskTucked(false);else if(y>last+6)setAskTucked(true);last=y};window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[])
   const section=liveSection(live,tab,lang)
   const visible=id=>liveSection(live,id).state!=='hidden'
   const activePane=section.state==='active'
@@ -1384,11 +1382,15 @@ export default function SuperApp({theme,setTheme}){
             {appIsPro&&<p className="text-[11px] font-semibold text-brass-deep dark:text-brass">{t('proBadge')}</p>}
           </div>
         </div>
-        :<div className="flex min-w-0 items-center gap-1.5">
+        :<div className="flex min-w-0 flex-1 items-center gap-1.5">
           <button onClick={goHome} className="rf-icon-btn" aria-label={t('backHome')}>{lang==='en'?<ArrowLeft size={19}/>:<ArrowRight size={19}/>}</button>
-          <h1 className="truncate text-[17px] font-bold text-nile dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
+          <h1 className="min-w-0 break-words text-[15px] font-bold leading-6 text-nile sm:text-[17px] dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
         </div>}
       <div className="flex shrink-0 items-center gap-1">
+      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-header-entry">
+        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
+        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} className="rounded-full bg-nile px-4 py-2 text-sm font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
+      </div>}
         {!isHome&&hasTutorial(tab)&&<button onClick={()=>setHelpSignal(x=>x+1)} className="rf-icon-btn" aria-label={lang==='en'?'How this section works':'شرح القسم'}><HelpCircle size={19}/></button>}
         {unread>0&&visible('suggest')&&<button onClick={()=>openPortal('suggest')} className="rf-icon-btn relative" aria-label={t('supportAria')}><MessageSquare size={18}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-paper dark:ring-night"/></button>}
         {visible('inbox')&&<button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>}
@@ -1522,10 +1524,6 @@ export default function SuperApp({theme,setTheme}){
       {tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </Suspense></div></ErrorBoundary>
-      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div onClickCapture={e=>{if(askTucked){e.stopPropagation();e.preventDefault();setAskTucked(false)}}} style={{transform:askTucked?`translateX(${lang==='en'?'-':''}50px)`:'none'}} className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] start-[max(0.75rem,env(safe-area-inset-left))] z-30 transition-transform duration-200">
-        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
-        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} className="rounded-full bg-nile px-4 py-2 text-sm font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
-      </div>}
     </main>
 
     {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}

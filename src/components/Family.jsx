@@ -330,19 +330,19 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-[160px] flex-1">
           <h2 className="font-bold text-base text-nile dark:text-white">{trEn('بيتك وأسرتك', lang)}</h2>
           <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">سجل صحة الأسرة، التطعيمات، الروشتات، والحرارة — محفوظ بخصوصية تامة على جهازك.</p>
         </div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
       </div>
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px] no-scrollbar">
+      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
         <span className="shrink-0 whitespace-nowrap font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة:</span>
-        {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
+        {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
       </div>
 
-      <div className="space-y-1"><div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>أفراد الأسرة</span><span>{members.length>3?'← اسحب للتبديل':''}</span></div><div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="space-y-1"><div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>أفراد الأسرة</span><span>{members.length} أفراد</span></div><div className="flex flex-wrap gap-2">
         {members.map(m=><button key={m.id} onClick={()=>{setIncludeVaccines(false);setSelId(m.id)}} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}
@@ -703,7 +703,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         {/* 5. Parenting Q&A */}
     {tab==='qa'&&<div className="space-y-3">
       <RefStatus names={['familyGuides']} onRefreshed={out=>{if(out[0]&&out[0].docs&&out[0].docs.length)setRemoteGuides(out[0].docs)}}/>
-      <div className="flex gap-2 overflow-x-auto pb-1">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
+      <div className="flex flex-wrap gap-2">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>

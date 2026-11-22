@@ -54,8 +54,8 @@ test('seed fallback pages locally 25 at a time and legacy posts without a room s
   assert.match(read('src/components/Community.jsx'), /filterPostsByRoom\(/)
 })
 
-test('assistant is a visible floating button inside the page margin and community areas use the three broad domains', () => {
-  assert.match(read('src/App.jsx'), /fixed bottom-\[calc\(84px\+env\(safe-area-inset-bottom\)\)\] start-\[max\(0\.75rem,env\(safe-area-inset-left\)\)\] z-30/)
+test('assistant is a visible header button without covering page content and community areas use the three broad domains', () => {
+  assert.match(read('src/App.jsx'), /data-testid="assistant-header-entry"/)
   assert.match(read('src/App.jsx'), /\['worship','vault','emergency'\]\.includes\(tab\)/)
   const post = read('src/components/Community.jsx')
   assert.match(post, /flex flex-col gap-1\.5 sm:flex-row sm:items-start sm:justify-between/)
