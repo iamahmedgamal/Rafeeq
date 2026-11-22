@@ -1264,7 +1264,9 @@ export default function SuperApp({theme,setTheme}){
     return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
   },[])
   useEffect(()=>{window.scrollTo(0,0)},[tab])
+  const [abroadSection,setAbroadSection]=useState('visas')
   const openPortal=(id,worshipIntent)=>{if(!VALID_TABS.includes(id))return;haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
+    if(id==='abroad')setAbroadSection(worshipIntent?.section||'visas')
     if(id==='worship'&&worshipIntent?.sub){
       setWorshipSub(worshipIntent.sub)
       queueWorshipIntent(worshipIntent)
@@ -1515,7 +1517,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title}/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang}/>}
       
-      {tab==='abroad'&&<Abroad lang={lang}/>}
+      {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection}/>}
       {tab==='goals'&&<Goals/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}

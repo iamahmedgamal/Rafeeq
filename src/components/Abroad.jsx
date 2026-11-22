@@ -11,10 +11,10 @@ import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDispla
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, embassyNoteFor } from '../utils/appContent'
 
-export default function Abroad() {
+export default function Abroad({ initialSection = 'visas' }) {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
-  const [section, setSection] = useState('visas')
+  const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'visas')
   const [prayer, setPrayer] = useState(null)
   const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
   const [egpInput, setEgpInput] = useState(100)

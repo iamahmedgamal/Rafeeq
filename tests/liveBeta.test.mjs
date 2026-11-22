@@ -123,3 +123,5 @@ test('product drafts accept bounded source leads and reject forged or duplicate 
   assert.equal(productReviewBatch([{name:'Unsafe',source:'javascript:alert(1)'}]),null)
   assert.equal(productReviewBatch([{name:'Wrong checksum',source:'https://example.test',gtin:'1234567890123'}]),null)
 })
+
+test('final release floor upgrades both public300 and the privately delivered301',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.ok(floor.build>=302);for(const baseline of [{version:'2.10.8',build:300},{version:'2.10.9',build:301}]){const p=planAndroidRelease(floor,baseline);assert.ok(p.build>baseline.build);assert.equal(p.version,'2.10.10')}})

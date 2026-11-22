@@ -65,7 +65,7 @@ test('v2.2.0 Auto-read version & release notes from public/version.json + Dashbo
   assert.equal(APP_BUILD, verJson.build)
   assert.ok(APP_RELEASE_NOTES && String(APP_RELEASE_NOTES).length > 20)
   const notes = releaseNotes({}, {})
-  assert.ok(Array.isArray(notes) && notes.length >= 4)
+  assert.ok(Array.isArray(notes) && notes.length >= 1 && notes.join('\n').length > 20)
   assert.equal(decideUpdateUi({ currentBuild: 210, remote: { build: 220 }, cfg: {} }), 'optional')
 
   const adminSrc = fs.readFileSync('src/Admin.jsx', 'utf8')

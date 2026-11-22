@@ -30,6 +30,7 @@ export default function VariantLogisticsEditor({ items, ready, busy, propose, se
   }
   return <Card title="رسوم وتقديم ومدة نوع الطلب" subtitle="نفس56هوية طلب، بدون إنشاء هوية جديدة أو تعديل شروط طبية. التغيير هنا مستقل عن الأوراق والخطوات. كتابة مبلغ لا تعني التحقق منه.">
     <select aria-label="نوع طلب الرسوم" className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }}><option value="">اختار...</option>{targets.map(row => <option key={`${row.serviceId}/${row.variantId}`} value={`${row.serviceId}/${row.variantId}`}>{row.serviceId} / {row.base.name}</option>)}</select>
+    {target&&<p data-testid="logistics-selected-identity" className="mt-2 break-words rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{target.base.name}</p>}
     {target && <div className="mt-3 grid gap-3">
       <Field label="طريقة التقديم"><textarea className={textareaCls} value={form.online} maxLength={600} onChange={event => set('online', event.target.value)}/></Field>
       <Field label="المدة حسب المصدر"><input className={inputCls} value={form.duration} maxLength={600} onChange={event => set('duration', event.target.value)}/></Field>

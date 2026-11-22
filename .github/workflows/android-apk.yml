@@ -48,6 +48,9 @@ permissions:
 jobs:
   apk:
     if: (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center' || (startsWith(github.ref, 'refs/heads/staging/') && inputs.publish == false)))) && inputs.smoke_only != true && !inputs.verified_run
+    permissions:
+      contents: read
+      actions: read
     outputs:
       signed_release: ${{ steps.upgrade.outputs.verified }}
       version: ${{ steps.plan.outputs.version }}
@@ -351,6 +354,23 @@ jobs:
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/rafeeq-baseline.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/android-plan.json"
           echo 'verified=true' >> "$GITHUB_OUTPUT"
           echo 'Signed upgrade passed and preserved private application data.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test upgrade from the privately delivered build301 without losing app data
+        if: steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '302'
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          mkdir -p "$RUNNER_TEMP/delivered-r74"
+          gh run download 45078583110 --repo "$GITHUB_REPOSITORY" --name Rafeeq-v2.10.9-Build-301-Signed-APK --dir "$RUNNER_TEMP/delivered-r74"
+          printf '%s  %s\n' '4d13663c1ca809633589a76cc829b5b927921746231a661c3a46fe5152ef88a9' "$RUNNER_TEMP/delivered-r74/app-release.apk" | sha256sum --check --strict
+          tools=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          bash scripts/verify-apk-signer.sh "$tools" android-src/release-signer.sha256 "$RUNNER_TEMP/delivered-r74/app-release.apk"
+          node scripts/plan-delivered-upgrade.mjs "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/delivered-upgrade-plan.json"
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb uninstall eg.rafeeq.app
+          bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered-r74/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/delivered-upgrade-plan.json"
+          echo 'Delivered private301 → final302 install-in-place passed; private application marker retained.' >> "$GITHUB_STEP_SUMMARY"
       - name: Test the exact signed candidate critical navigation offline
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 10

@@ -42,7 +42,7 @@ export function Button({ variant = 'secondary', size = 'md', className = '', ...
     ghost: 'text-nile hover:bg-nile/5 dark:text-slate-200 dark:hover:bg-white/5',
     danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300'
   }[variant]
-  const s = size === 'sm' ? 'h-8 px-3 text-xs' : 'h-9 px-3.5 text-[13px]'
+  const s = size === 'sm' ? 'min-h-11 px-3 py-2 text-xs sm:min-h-8 sm:py-1' : 'min-h-11 px-3.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5'
   return <button type="button" className={cx('inline-flex items-center justify-center gap-1.5 rounded-xl font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50', v, s, className)} {...p} />
 }
 
