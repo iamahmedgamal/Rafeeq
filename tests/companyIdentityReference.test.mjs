@@ -1,0 +1,94 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { IDENTITY_BRAND_REFERENCE } from '../src/data/companyIdentityReference.js'
+import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
+import { BRAND_LOGOS } from '../src/data/brandLogos.js'
+import { canonicalBrandKey } from '../src/data/brandAliases.js'
+import { brandPresentation, brandCardPresentation } from '../src/utils/brandPresentation.js'
+
+const fixture = { brand: 'Identity fixture', company: 'Identity fixture', tier: 'brand-identity', source: 'https://example.com/', checkedAt: '2026-11-22' }
+
+test('company identity evidence is unknown-status, not old press or a campaign verdict', () => {
+  const detail = brandPresentation(fixture)
+  assert.equal(detail.tone, 'unknown')
+  assert.equal(detail.checkedAt, fixture.checkedAt)
+  assert.match(detail.reason[1], /identifies the company or brand only/)
+  assert.doesNotMatch(detail.reason[1], /older press|BDS lists/)
+  assert.equal(brandCardPresentation(fixture).ar, 'غير مؤكد')
+  assert.equal(BOYCOTT_TIERS['brand-identity'].kind, 'identity')
+})
+
+test('missing and unrecognized source tiers never invent a press source or green verdict', () => {
+  for (const tier of [undefined, '', 'unrecognized-source']) {
+    const detail = brandPresentation({ ...fixture, tier })
+    assert.equal(detail.tone, 'unknown')
+    assert.equal(detail.checkedAt, fixture.checkedAt)
+    assert.doesNotMatch(detail.reason[1], /older press|BDS lists/)
+  }
+})
+
+test('identity additions have a source, date and accepted logo without duplicate company identities', () => {
+  const keys = BOYCOTT_BRAND_REFERENCE.map(row => canonicalBrandKey(row.brand))
+  assert.equal(new Set(keys).size, keys.length)
+  for (const row of IDENTITY_BRAND_REFERENCE) {
+    assert.equal(row.tier, 'brand-identity')
+    assert.match(row.source, /^https:\/\//)
+    assert.match(row.checkedAt, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(row.brand && row.company)
+    assert.ok(BRAND_LOGOS[canonicalBrandKey(row.brand)], row.brand)
+    assert.equal(brandPresentation(row).tone, 'unknown')
+  }
+})
+
+test('new card aliases do not assign bare Corona to the chocolate company or merge product lines', async () => {
+  const { findBrandReference } = await import('../src/utils/brandPresentation.js')
+  assert.equal(IDENTITY_BRAND_REFERENCE.length, 12)
+  assert.equal(findBrandReference('Corona'), null)
+  assert.equal(findBrandReference('كورونا'), null)
+  assert.equal(findBrandReference('كورونا للشوكولاتة').brand, 'Corona (chocolate)')
+  assert.equal(findBrandReference('بسكو مصر').brand, 'Bisco Misr')
+  assert.equal(findBrandReference('دومتي').brand, 'Domty')
+  assert.equal(findBrandReference('Molto'), null)
+})
+
+test('latest product identities retain source country evidence without category or status inference', async () => {
+  const fs = await import('node:fs')
+  const rows = JSON.parse(fs.readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url)))
+  const additions = rows.filter(row => row.evidence?.searchBackend === 'search.openfoodfacts.org (search-a-licious)')
+  assert.equal(additions.length, 347)
+  assert.equal(additions.filter(row => !row.category).length, 346)
+  for (const row of additions) {
+    assert.ok(row.evidence.countriesTags.includes('en:egypt'))
+    assert.equal(row.classification, 'unknown')
+    assert.equal(row.origin, '')
+    assert.equal(row.manufacture, '')
+  }
+})
+
+test('company artwork bytes match recorded display hashes and keep rights caveats', async () => {
+  const fs = await import('node:fs')
+  const crypto = await import('node:crypto')
+  const { COMPANY_BRAND_LOGOS } = await import('../src/data/brandLogosCompanies.js')
+  assert.equal(Object.keys(COMPANY_BRAND_LOGOS).length, 12)
+  for (const logo of Object.values(COMPANY_BRAND_LOGOS)) {
+    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(new URL('../public' + logo.src, import.meta.url))).digest('hex'), logo.displaySha256)
+    assert.match(logo.originalSha256, /^[a-f0-9]{64}$/)
+    assert.match(logo.license.type, /no separate reuse license/)
+    assert.equal(logo.provenance, 'first-party')
+  }
+})
+
+test('latest quality floor holds missing brands and unusable names without rewriting older data', async () => {
+  const fs = await import('node:fs')
+  const rows = JSON.parse(fs.readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url)))
+  const additions = rows.filter(row => row.evidence?.searchBackend === 'search.openfoodfacts.org (search-a-licious)')
+  for (const row of additions) assert.ok(row.brand.trim())
+  for (const gtin of ['06223007945332','03600531324513','08991389830581','06225000425637','06224008913146']) assert.ok(!additions.some(row => row.gtin === gtin))
+  assert.equal(rows.length, 2571)
+  assert.equal(rows.filter(row => !row.brand).length, 830)
+  const metadata = JSON.parse(fs.readFileSync(new URL('../public/open-data/EXTRACTION_SEARCHALICIOUS_2026_11_22.json', import.meta.url)))
+  assert.equal(metadata.acceptedRows, 347)
+  assert.equal(metadata.heldRows.length, 374)
+  assert.equal(metadata.incomingRows, metadata.acceptedRows + metadata.heldRows.length)
+  assert.equal(metadata.semanticReview.missingBrandHeld, 361)
+})

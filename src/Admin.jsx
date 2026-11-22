@@ -178,6 +178,16 @@ function AdminSession({s}){
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
+  const [desktopNavigation,setDesktopNavigation]=useState(()=>window.matchMedia('(min-width: 1024px)').matches)
+  const adminVisible=!loading&&!!user?.email&&!!role
+  const mobileNavVisible=adminVisible&&mobileNavOpen&&!desktopNavigation
+  useEffect(()=>{
+    const media=window.matchMedia('(min-width: 1024px)')
+    const sync=()=>{setDesktopNavigation(media.matches);if(media.matches)setMobileNavOpen(false)}
+    sync();media.addEventListener('change',sync)
+    return()=>media.removeEventListener('change',sync)
+  },[])
+
   const [patchJson,setPatchJson]=useState('')
   const [uniJson,setUniJson]=useState('')
   const [uniPreview,setUniPreview]=useState(null)
@@ -215,9 +225,9 @@ function AdminSession({s}){
   const [cmdOpen,setCmdOpen]=useState(false)
   const [cmdQuery,setCmdQuery]=useState('')
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
-  const mobileNavRef=useModal(mobileNavOpen,()=>setMobileNavOpen(false))
-  const userPanelRef=useModal(!!user360,()=>setUser360(null))
-  const commandRef=useModal(cmdOpen,()=>setCmdOpen(false))
+  const mobileNavRef=useModal(mobileNavVisible,()=>setMobileNavOpen(false))
+  const userPanelRef=useModal(adminVisible&&!!user360,()=>setUser360(null))
+  const commandRef=useModal(adminVisible&&cmdOpen,()=>setCmdOpen(false))
   const [previewKey,setPreviewKey]=useState(0)
   const [customFaqs,setCustomFaqs]=useState([])
   const [customAdhkar,setCustomAdhkar]=useState([])
@@ -439,10 +449,10 @@ function AdminSession({s}){
   })
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
   useEffect(()=>{
-    const onKey=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!mobileNavOpen&&!user360){e.preventDefault();setCmdOpen(v=>!v)}}
+    const onKey=e=>{if(!adminVisible)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!mobileNavOpen&&!user360){e.preventDefault();setCmdOpen(v=>!v)}}
     window.addEventListener('keydown',onKey)
     return()=>window.removeEventListener('keydown',onKey)
-  },[mobileNavOpen,user360])
+  },[adminVisible,mobileNavOpen,user360])
   const shell=c=><div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper p-4 text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-md">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
@@ -620,7 +630,7 @@ function AdminSession({s}){
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
     <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
-    {mobileNavOpen&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
+    {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
       <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur dark:border-night-line dark:bg-night-2/90 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>

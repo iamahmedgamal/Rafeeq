@@ -35,7 +35,7 @@ permissions:
   contents: read
 jobs:
   apk:
-    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center'))
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center' || (startsWith(github.ref, 'refs/heads/staging/') && inputs.publish == false)))
     outputs:
       signed_release: ${{ steps.upgrade.outputs.verified }}
       version: ${{ steps.plan.outputs.version }}

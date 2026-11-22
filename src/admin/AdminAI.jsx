@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { addDoc, collection, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { addDoc, collection, disableNetwork, enableNetwork, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { auth, db } from '../firebase'
+import { storedConversationMetrics, loadedConversationMetrics, mergeConversationPages } from '../utils/conversationMetrics'
 import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, ShieldCheck, User, X } from 'lucide-react'
 import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Segmented, Stat, Toggle, cx, fmtNum, inputCls } from './ui'
 import { dailySeries, pct, providerOf, toDate } from './analytics'
+import { summarizeAiWindow } from './aiUsageMetrics'
+import { readAdminSource, sourceMessage } from './sourceStatus'
+import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
 import { ASSISTANT_MODELS, ASSISTANT_MODEL_NOTES } from '../data/assistantInfo'
 import linksReport from '../data/sourceLinksReport.json'
@@ -12,9 +16,7 @@ const REASON_LABELS = { daily_limit: 'وصل للحد اليومي', no_key: 'م
 
 // Same shape as the server's conversationSummary(), for when the dashboard reads Firestore directly.
 export function summarizeConversation(c) {
-  const msgs = Array.isArray(c.messages) ? c.messages : []
-  const lastQ = [...msgs].reverse().find(m => m?.role === 'user')
-  return { ...c, lastQuestion: String(lastQ?.text || '').slice(0, 140), messageCount: msgs.length, questions: msgs.filter(m => m?.role === 'user').length, fallbacks: msgs.filter(m => String(m?.model || '').startsWith('fallback')).length, anonymous: !!c.anonymous }
+  return { ...c, ...storedConversationMetrics(c) }
 }
 export function matchesConversation(c, q) {
   const n = String(q || '').toLowerCase()
@@ -72,9 +74,13 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
 }
 
 export default function AdminAI({ users = [], profiles = [], openUser360 = () => {}, exportCsv, aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProLim, setAiProLim, onSave, runDiagnostic, aiDiag }) {
+  const metricNow = useMetricClock()
+  const statsRevision = useRef(0)
+  const [statsState, setStatsState] = useState('loading')
+  const [logsState, setLogsState] = useState('loading')
   const [view, setView] = useState('chats')
   const [stats, setStats] = useState(null)
-  const [logs, setLogs] = useState([])
+  const [logs, setLogs] = useState(null)
   const [convs, setConvs] = useState(null)
   const [convErr, setConvErr] = useState('')
   const [next, setNext] = useState('')
@@ -105,27 +111,47 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
     const qy = uid ? query(base, where('uid', '==', uid), limit(200))
       : more && next ? query(base, orderBy('updatedAt', 'desc'), startAfter(next), limit(search ? 500 : 150))
       : query(base, orderBy('updatedAt', 'desc'), limit(search ? 500 : 150))
-    const rows = (await getDocs(qy)).docs.map(x => summarizeConversation({ docId: x.id, ...x.data() }))
+    const rows = (await getDocsFromServer(qy)).docs.map(x => summarizeConversation({ docId: x.id, ...x.data() }))
       .filter(c => matchesConversation(c, search))
       .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
     return { rows, nextBefore: !uid && !search && rows.length >= 150 ? rows[rows.length - 1].updatedAt : '' }
   }
-  const loadConvs = async ({ more = false, uid = forUid, search = activeQ } = {}) => {
+  const loadConvs = async ({ more = false, uid = forUid, search = activeQ, retry = false } = {}) => {
     setBusy(true); setConvErr('')
     let rows, nextBefore
-    const r = direct ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: 150, uid, q: search, before: more ? next : '' }, 30000)
-    if (r.ok) { rows = r.conversations || []; nextBefore = r.nextBefore || '' }
+    const r = direct && !retry ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: 150, uid, q: search, before: more ? next : '' }, 30000)
+    if (r.ok && Array.isArray(r.conversations)) { rows = r.conversations; nextBefore = r.nextBefore || ''; setDirect(false) }
     else {
       try { ({ rows, nextBefore } = await loadDirect({ more, uid, search })); setDirect(true) }
-      catch (e) { setBusy(false); if (!more) setConvs([]); setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
+      catch (e) { setBusy(false); if (!more) setConvs(null); setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
     }
     setBusy(false)
-    setConvs(prev => (more ? [...(prev || []), ...rows] : rows))
+    setConvs(prev => mergeConversationPages(more ? prev : [], rows))
     setNext(nextBefore)
   }
+  const retryConversations = async () => {
+    setBusy(true)
+    try { await disableNetwork(db); await enableNetwork(db) } catch { /* Confirmed reads below decide whether recovery worked. */ }
+    loadConvs({ retry: true })
+  }
   const loadStats = () => {
-    adminApi('/api/ai', { action: 'admin_ai_stats' }).then(r => r.ok && setStats(r))
-    getDocs(query(collection(db, 'aiUsageLogs'), orderBy('ts', 'desc'), limit(1000))).then(s => setLogs(s.docs.map(x => x.data()))).catch(() => {})
+    const revision = ++statsRevision.current
+    setStats(null); setLogs(null); setStatsState('loading'); setLogsState('loading')
+    readAdminSource(async () => {
+      const result = await adminApi('/api/ai', { action: 'admin_ai_stats' })
+      if (!result.ok) throw result
+      if (result.metricVersion !== 2 || !Number.isSafeInteger(result.total) || result.total < 0) throw { code: 'invalid-response' }
+      return result
+    }).then(result => { if (revision === statsRevision.current) { setStats(result.value); setStatsState(result.state) } })
+    readAdminSource(async () => {
+      const snapshot = await getDocsFromServer(query(collection(db, 'aiUsageLogs'), orderBy('ts', 'desc'), limit(1000)))
+      return snapshot.docs.map(row => row.data())
+    }).then(result => { if (revision === statsRevision.current) { setLogs(result.value); setLogsState(result.state) } })
+  }
+  const retryStats = async () => {
+    setStatsState('loading'); setLogsState('loading')
+    try { await disableNetwork(db); await enableNetwork(db) } catch { /* Each confirmed read below reports its own failure. */ }
+    loadStats()
   }
   useEffect(() => { loadConvs(); loadStats() }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -144,35 +170,32 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   const filterUser = uid => { setForUid(uid); setOpened(null); loadConvs({ uid }) }
   const runSearch = e => { e?.preventDefault(); setActiveQ(q.trim()); loadConvs({ search: q.trim() }) }
 
-  const shown = (convs || []).filter(c => seg === 'all' || (seg === 'members' && !c.anonymous) || (seg === 'guests' && c.anonymous) || (seg === 'fallback' && c.fallbacks > 0))
-  const uniq = new Set((convs || []).map(c => c.uid)).size
-  const qCount = (convs || []).reduce((s, c) => s + (c.questions || Math.ceil((c.messageCount || 0) / 2)), 0)
+  const shown = (convs || []).filter(c => seg === 'all' || (seg === 'members' && c.anonymous === false) || (seg === 'guests' && c.anonymous === true) || (seg === 'fallback' && c.fallbacks > 0))
+  const conversationCounts = loadedConversationMetrics(convs)
 
-  const usage = useMemo(() => {
-    if (stats) return stats
-    const total = logs.length
-    const fallback = logs.filter(x => x.fallbackUsed).length
-    const reasons = {}
-    for (const l of logs) if (l.fallbackUsed) { const k = String(l.reason || 'unknown').split(':')[0]; reasons[k] = (reasons[k] || 0) + 1 }
-    return { total, fallback, ok: total - fallback, cache: logs.filter(x => x.cacheHit).length, avgMs: total ? Math.round(logs.reduce((s, x) => s + Number(x.latencyMs || 0), 0) / total) : 0, reasons }
-  }, [stats, logs])
-  const perDay = useMemo(() => dailySeries(logs, l => l.ts, 14), [logs])
+  const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: 1000, partial: logs.length >= 1000 } : null), [stats, logs, metricNow])
+  const perDay = useMemo(() => dailySeries(logs || [], row => row.ts, 14, metricNow), [logs, metricNow])
+  const usageRate = count => usage?.total > 0 ? `${pct(count, usage.total)}%` : '—'
+  const usageLoading = statsState === 'loading' || logsState === 'loading'
+  const usageSource = stats ? `سجلات الخادم بصيغة ISO، بحد أقصى ${stats.sampleLimit} سجل` : statsState === 'loading' ? 'عينة المتصفح حتى 1000 سجل؛ إحصائيات الخادم لسه بتتحمّل' : `عينة المتصفح حتى 1000 سجل؛ إحصائيات الخادم مش متاحة: ${sourceMessage(statsState) || 'غير مؤكدة'}`
 
   const exportList = () => exportCsv?.(`rafeeq-ai-usage-${new Date().toISOString().slice(0, 10)}.csv`, ['زائر', 'عدد الرسائل', 'عدد الردود الاحتياطية'],
     shown.map(c => [c.anonymous ? 'نعم' : 'لا', Number.isSafeInteger(c.messageCount) ? c.messageCount : '', Number.isSafeInteger(c.fallbacks) ? c.fallbacks : '']))
 
   return (
     <div>
-      <PageHeader title="المساعد الذكي" subtitle="كل محادثات الناس مع رفيق، واستخدام Gemini، والإعدادات."
+      <PageHeader title="المساعد الذكي" subtitle="المحادثات المحمّلة ورسائلها المحفوظة، واستخدام Gemini، والإعدادات."
         actions={<Segmented value={view} onChange={setView} options={[['chats', 'المحادثات'], ['usage', 'الاستخدام'], ['settings', 'الإعدادات']]} />} />
 
       {view === 'chats' && <>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="محادثات محمّلة" value={fmtNum((convs || []).length)} icon={MessageSquare} />
-          <Stat label="أشخاص" value={fmtNum(uniq)} icon={User} />
-          <Stat label="أسئلة" value={fmtNum(qCount)} icon={Bot} />
-          <Stat label="فيها رد احتياطي" value={fmtNum((convs || []).filter(c => c.fallbacks > 0).length)} tone="warn" foot="Gemini مكانش متاح وقتها" />
+          <Stat label="محادثات محمّلة" value={fmtNum(conversationCounts?.conversations)} icon={MessageSquare} foot="العينة المحمّلة فقط، مش إجمالي السجل" />
+          <Stat label="معرّفات في العينة" value={fmtNum(conversationCounts?.identifiers)} icon={User} foot="معرّفات مختلفة، مش أشخاص فريدين" />
+          <Stat label="رسائل مستخدم محفوظة" value={fmtNum(conversationCounts?.questions)} icon={Bot} foot={conversationCounts?.unknownQuestions ? `مجموع المتاح؛ ${conversationCounts.unknownQuestions} محادثة من غير عدّاد مؤكد` : 'من نافذة الرسائل المحفوظة، من غير تقدير'} />
+          <Stat label="محادثات باحتياطي مسجّل" value={fmtNum(conversationCounts?.fallbackConversations)} tone="warn" foot={conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده'} />
         </div>
+        <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status">{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} القائمة العادية بترجع حتى 150 محادثة في الصفحة. البحث بيفحص حتى 500 محادثة حديثة، أو 200 للمعرّف. كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها. {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
+        {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.</p>}
         <Card className="mt-4 overflow-hidden" pad={false}>
           <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
             <form onSubmit={runSearch} className="relative min-w-[220px] flex-1">
@@ -180,7 +203,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
               <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث في نص المحادثات (اضغط Enter)" className={inputCls + ' ps-9'} />
             </form>
             <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['members', 'مسجلين'], ['guests', 'زوار'], ['fallback', 'رد احتياطي']]} />
-            <Button onClick={() => loadConvs()} disabled={busy}><RefreshCw size={14} className={busy ? 'animate-spin' : ''} />تحديث</Button>
+            <Button onClick={retryConversations} disabled={busy}><RefreshCw size={14} className={busy ? 'animate-spin' : ''} />تحديث</Button>
             <Button onClick={exportList} disabled={!shown.length}><Download size={14} />CSV</Button>
           </div>
           {(forUid || activeQ) && <div className="flex flex-wrap items-center gap-2 border-b border-line bg-mint-wash/40 px-3 py-2 text-xs dark:border-night-line dark:bg-brand/10">
@@ -189,8 +212,8 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           </div>}
           <div className="grid h-[68vh] min-h-[480px] grid-cols-1 lg:grid-cols-[minmax(300px,380px)_1fr]">
             <div className={cx('min-h-0 overflow-y-auto border-line dark:border-night-line lg:border-e', opened && 'hidden lg:block')}>
-              {convs === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div>
-                : convErr && !shown.length ? <Empty title="تعذر تحميل المحادثات" body={convErr} />
+              {convErr && !shown.length ? <Empty title="تعذر تحميل المحادثات" body={convErr} />
+                : convs === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div>
                 : !shown.length ? <Empty title={activeQ ? 'مفيش نتايج' : 'لسه مفيش محادثات'} body={activeQ ? 'جرّب كلمة تانية.' : 'كل محادثة جديدة مع المساعد هتظهر هنا تلقائياً، للمسجلين والزوار.'} />
                 : <ul>
                   {shown.map(c => { const w = whoOf(c); const on = opened?.docId === c.docId; return (
@@ -200,7 +223,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-[11px] text-slate-400">{openingId === c.docId ? '…' : ago(c.updatedAt)}</span></span>
                           <span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">{c.match || c.lastQuestion || c.title}</span>
-                          <span className="mt-1 flex items-center gap-1.5 text-[10px] text-slate-400"><span className="rf-num">{c.questions || Math.ceil(c.messageCount / 2)} سؤال</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
+                          <span className="mt-1 flex items-center gap-1.5 text-[10px] text-slate-400"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? fmtNum(c.questions) : '—'} رسالة مستخدم محفوظة</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
                         </span>
                       </button>
                     </li>) })}
@@ -216,15 +239,19 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
       </>}
 
       {view === 'usage' && <>
+        <div className="mb-3 rounded-xl border border-line p-3 text-xs leading-6" role={usage || usageLoading ? 'status' : 'alert'}>
+          <p>{usage ? <>{usageSource}. {usage.partial?'عينة محدودة، مش إجمالي كل الطلبات. ':''}الفترة: 7 × 24 ساعة حتى {new Date(usage.asOf).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})} بتوقيت القاهرة. غير مصنف: {fmtNum(usage.unknownOutcome)} سجل.</> : <>{usageLoading?'جاري التحقق من المصادر، مش أرقام صفر.':'الأرقام غير متاحة، مش صفر.'} الخادم: {sourceMessage(statsState)}. سجل المتصفح: {sourceMessage(logsState)}.</>}</p>
+          <div className="mt-2"><Button disabled={usageLoading} onClick={retryStats}>تحديث إحصائيات المساعد</Button></div>
+        </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="أسئلة آخر 7 أيام" value={fmtNum(usage.total)} />
-          <Stat label="ردود من Gemini" value={`${pct(usage.ok, usage.total)}%`} foot={`${fmtNum(usage.ok)} سؤال`} />
-          <Stat label="ردود احتياطية" value={`${pct(usage.fallback, usage.total)}%`} tone={pct(usage.fallback, usage.total) > 30 ? 'bad' : 'brand'} foot="رد من بيانات التطبيق بدل Gemini" />
-          <Stat label="متوسط زمن الرد" value={`${fmtNum(usage.avgMs)}ms`} foot={`${fmtNum(usage.cache || 0)} من الكاش`} />
+          <Stat label="طلبات مسجلة خلال 7 أيام" value={fmtNum(usage?.total)} foot="في مصدر البيانات الموضح، مش كل تاريخ الأشخاص" />
+          <Stat label="ردود Gemini المؤكدة" value={usageRate(usage?.geminiCount)} foot={`${fmtNum(usage?.geminiCount)} سجل، ويشمل ردود الكاش`} />
+          <Stat label="ردود احتياطية مسجلة" value={usageRate(usage?.fallback)} tone={pct(usage?.fallback, usage?.total) > 30 ? 'bad' : 'brand'} foot="fallbackUsed = true في السجلات المحمّلة" />
+          <Stat label="متوسط زمن مسجّل صالح" value={usage?.avgMs==null?'—':`${fmtNum(usage.avgMs)}ms`} foot={`${fmtNum(usage?.latencySamples)} قياس صالح · ${fmtNum(usage?.cache)} من الكاش`} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-          <Card className="xl:col-span-2" title="الأسئلة يومياً" subtitle="آخر 14 يوم"><ColumnChart data={perDay} valueLabel="سؤال" /></Card>
-          <Card title="ليه الرد كان احتياطي؟"><BarList items={Object.entries(usage.reasons || {}).map(([k, v]) => ({ label: REASON_LABELS[k] || k, value: v }))} emptyText="كل الردود جت من Gemini" /></Card>
+          <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من أحدث 1000 سجل محمّل">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" />}</Card>
+          <Card title="أسباب الردود الاحتياطية المسجلة">{usage ? <BarList items={Object.entries(usage.reasons).map(([key, value]) => ({ label: REASON_LABELS[key] || key, value }))} emptyText="مفيش أسباب احتياطية مسجلة في العينة" /> : <Empty title="مصدر الإحصائيات غير متاح" />}</Card>
         </div>
       </>}
 

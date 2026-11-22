@@ -6,7 +6,7 @@ These additions are tracked separately from the accepted 21-row baseline and do 
 
 At 13:33 Cairo the owner approved a local, own-ticket read receipt fix in response to the narrow permission question at 13:30. The new branch permits an authenticated ticket owner to change only unreadUser from true to false, including answered and closed tickets. It does not reopen, add messages, alter other fields, expand staff roles or grant access to another owner. Publication was expressly excluded.
 
-Source message: wamid.HBgMMjAxMDI3MzQ1MDIwFQIAEhggQUMzNDc1NDg3MTgzMTQxQzRENjM2MDJGNzAxQzlCQkMA
+The receipt change was scoped to the owner's 13:33 Cairo instruction and does not grant broader ticket-edit permissions.
 
 All remaining work is local implementation and synthetic testing. No production moderation, live profile/reply changes, publication, deployment or new production reads are authorized by these feature requests.
 

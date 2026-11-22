@@ -1,3 +1,4 @@
+import { readAiUsageStats as aiUsageStats } from '../server/_aiStats.js'
 import { maskPrivateQuestion } from '../src/utils/assistantGuidance.js'
 import { liveSection } from '../src/utils/liveControl.js'
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
@@ -348,18 +349,15 @@ export default async function handler(req, res) {
   }
 }
 
-// ---------------- conversation storage ----------------
+import { storedConversationMetrics } from '../src/utils/conversationMetrics.js'
+import { readConversationQuery } from '../server/_conversationReads.js'
 // One document per conversation: aiConversations/{uid}_{conversationId}. Clients cannot read or
 // write this collection (rules deny it); only this endpoint does, for the owner or audited staff.
 export const MAX_ADMIN_LIST = 500
 const FALLBACK_NOTE = '[رد احتياطي من بيانات التطبيق — Gemini مكانش متاح]'
 
 export function conversationSummary(c) {
-  const msgs = Array.isArray(c.messages) ? c.messages : []
-  const lastQ = [...msgs].reverse().find(m => m?.role === 'user')
-  const userTurns = msgs.filter(m => m?.role === 'user').length
-  const fallbacks = msgs.filter(m => String(m?.model || '').startsWith('fallback')).length
-  return { docId: c.docId, id: c.id, uid: c.uid, title: c.title || '', lastQuestion: String(lastQ?.text || '').slice(0, 140), messageCount: msgs.length, questions: userTurns, fallbacks, anonymous: !!c.anonymous, createdAt: c.createdAt || '', updatedAt: c.updatedAt || '', lastModel: c.lastModel || '' }
+  return { docId: c.docId, id: c.id, uid: c.uid, title: c.title || '', ...storedConversationMetrics(c), createdAt: c.createdAt || '', updatedAt: c.updatedAt || '', lastModel: c.lastModel || '' }
 }
 
 export function conversationMatches(c, q) {
@@ -377,9 +375,7 @@ function matchSnippet(c, q) {
 }
 
 async function runQuery(base, headers, structuredQuery) {
-  const r = await fetch(`${base}:runQuery`, { method: 'POST', headers, body: JSON.stringify({ structuredQuery }) })
-  if (!r.ok) return []
-  return (await r.json()).filter(x => x.document).map(x => ({ docId: x.document.name.split('/').pop(), ...fromFsDoc(x.document) }))
+  return readConversationQuery(base, headers, structuredQuery)
 }
 
 async function queryConversations(base, headers, uid, limit) {
@@ -409,21 +405,3 @@ async function appendConversation(base, headers, uid, convId, question, answer, 
   } catch {}
 }
 
-async function aiUsageStats(base, headers) {
-  const since = new Date(Date.now() - 7 * 864e5).toISOString()
-  const rows = await runQuery(base, headers, { from: [{ collectionId: 'aiUsageLogs' }], where: { fieldFilter: { field: { fieldPath: 'ts' }, op: 'GREATER_THAN_OR_EQUAL', value: { stringValue: since } } }, limit: 2000 })
-  const byDay = {}
-  let ok = 0, fallback = 0, cache = 0, errors = 0, latency = 0
-  const reasons = {}
-  for (const r of rows) {
-    const d = String(r.ts || '').slice(0, 10)
-    byDay[d] = (byDay[d] || 0) + 1
-    if (r.cacheHit) cache++
-    if (r.fallbackUsed) fallback++; else ok++
-    if (r.ok === false) errors++
-    latency += Number(r.latencyMs || 0)
-    const why = r.fallbackUsed ? String(r.reason || 'unknown').split(':')[0].slice(0, 40) : ''
-    if (why) reasons[why] = (reasons[why] || 0) + 1
-  }
-  return { total: rows.length, ok, fallback, cache, errors, avgMs: rows.length ? Math.round(latency / rows.length) : 0, byDay, reasons, windowDays: 7 }
-}

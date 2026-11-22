@@ -1,133 +1,153 @@
-import { useEffect, useMemo, useState } from 'react'
-import { doc, getDocFromServer, setDoc } from 'firebase/firestore'
-import { db } from '../firebase'
-import { audit } from '../audit'
+import { createPortal } from 'react-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { VARIANTS } from '../data/variants'
 import { EMBASSIES } from '../data/abroad'
 import { VISA_GUIDES } from '../data/visaGuides'
-import { embassyCityId, normalizeAppContent, upsertContentItem } from '../utils/appContent'
+import { CONTENT_KINDS, embassyCityId, upsertContentItem, validateAppContentPublication } from '../utils/appContent'
+import { useModal } from '../utils/useModal'
+import { appContentApi } from './appContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 
-// Draft/emulator-only until the production write path (versioned vs plain settings doc) is decided and approved.
+// Kept closed in production until the matched server/rules/editor candidate is verified.
 const PUBLISH_ENABLED = import.meta.env.VITE_FIREBASE_EMULATORS === '1'
 const NOTE_KINDS = [
-  { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة مؤرخة ومصدرها إضافية فقط. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', saved: 'اتحفظت الملاحظة. بتظهر تحت بيانات البعثة مع المصدر والتاريخ، ومش بتغيّر العنوان ولا التليفون ولا المواعيد.',
-    options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }), same: (i, k) => i.cityId === k.cityId },
-  { kind: 'visaNote', title: 'ملاحظة على نوع تأشيرة', subtitle: 'ملاحظة مؤرخة ومصدرها إضافية فقط. مش بتغيّر الشروط ولا الرسوم اللي في الدليل.', label: 'نوع التأشيرة', saved: 'اتحفظت الملاحظة. بتظهر تحت نوع التأشيرة مع المصدر والتاريخ، ومش بتغيّر الشروط ولا الرسوم.',
-    options: VISA_GUIDES.flatMap(g => g.types.map(t => ({ id: `${g.id}/${t.id}`, label: `${g.country} / ${t.name || t.id}` }))), keys: id => { const [countryId, typeId] = id.split('/'); return { countryId, typeId } }, same: (i, k) => i.countryId === k.countryId && i.typeId === k.typeId }
+  { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
+  { kind: 'visaNote', title: 'ملاحظة على نوع تأشيرة', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر الشروط ولا الرسوم.', label: 'نوع التأشيرة', options: VISA_GUIDES.flatMap(g => g.types.map(t => ({ id: `${g.id}/${t.id}`, label: `${g.country} / ${t.name || t.id}` }))), keys: id => { const [countryId, typeId] = id.split('/'); return { countryId, typeId } } }
 ]
-const keyText = i => i.kind === 'embassyNote' ? `embassy/${i.cityId}` : i.kind === 'visaNote' ? `visa/${i.countryId}/${i.typeId}` : `${i.serviceId}/${i.variantId}`
-function NoteEditor({ spec, items, ready, busy, setBusy, setMessage, load }) {
-  const [pick, setPick] = useState('')
-  const [f, setF] = useState({ note: '', sourceUrl: '', sourceDate: '' })
-  const keys = pick ? spec.keys(pick) : null
+const keyText = item => JSON.stringify([item.kind, ...CONTENT_KINDS[item.kind].key.map(key => item[key])])
+const editable = Object.entries(VARIANTS).flatMap(([serviceId, list]) => list.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
+const fieldNames = { name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', note: 'الملاحظة' }
+function itemTitle(item) {
+  if (item.kind === 'variants') return editable.find(row => row.serviceId === item.serviceId && row.variantId === item.variantId)?.base.name || `${item.serviceId}/${item.variantId}`
+  if (item.kind === 'embassyNote') return EMBASSIES.find(row => embassyCityId(row.cityEn) === item.cityId)?.name || item.cityId
+  const guide = VISA_GUIDES.find(row => row.id === item.countryId)
+  return `${guide?.country || item.countryId} / ${guide?.types.find(row => row.id === item.typeId)?.name || item.typeId}`
+}
+function ItemValue({ item }) {
+  return item ? <div className="space-y-1 break-words text-xs leading-6">
+    {Object.entries(item.patch).map(([key, value]) => <div key={key}><b>{fieldNames[key] || key}: </b><span className="whitespace-pre-wrap">{Array.isArray(value) ? value.join('\n') : value}</span></div>)}
+    <p><a className="font-bold text-brand underline" href={item.sourceUrl} target="_blank" rel="noreferrer">المصدر</a> · <bdi dir="ltr">{item.sourceDate}</bdi></p>
+  </div> : <p className="text-xs">النص الأصلي بدون تعديل منشور.</p>
+}
+function changesBetween(before, after) {
+  const old = new Map(before.map(item => [keyText(item), item])), next = new Map(after.map(item => [keyText(item), item]))
+  return [...new Set([...old.keys(), ...next.keys()])].filter(key => JSON.stringify(old.get(key)) !== JSON.stringify(next.get(key))).map(key => ({ key, before: old.get(key), after: next.get(key) }))
+}
+function PublishReview({ proposal, items, busy, ready, message, onClose, onConfirm }) {
+  const ref = useModal(!!proposal, onClose)
+  if (!proposal) return null
+  const changes = changesBetween(items, proposal.value.items)
+  return createPortal(<div role="dialog" aria-modal="true" aria-labelledby="content-review-title" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4" onClick={event => { if (event.target === event.currentTarget) onClose() }}>
+    <div ref={ref} tabIndex={-1} className="flex max-h-[calc(100dvh-32px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl dark:bg-night-2">
+      <header className="flex shrink-0 items-start justify-between gap-3 border-b p-4"><div><h2 id="content-review-title" className="font-bold">مراجعة النشر</h2><p className="mt-1 text-xs">{proposal.label} · {changes.length} تغيير. النشر بيحفظ نسخة وسجل مراجعة مع بعض.</p></div><Button className="shrink-0 whitespace-nowrap" disabled={busy} aria-label="إغلاق مراجعة النشر" onClick={onClose}>إغلاق</Button></header>
+      <div className="min-h-0 space-y-3 overflow-y-auto p-4">
+        {message && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">{message}</p>}
+        {!changes.length && <p>مفيش تغيير عن النسخة الحالية.</p>}
+        {changes.map(change => <section key={change.key} className="rounded-xl border p-3"><h3 className="mb-2 text-sm font-bold">{itemTitle(change.after || change.before)} · {change.before ? change.after ? 'تعديل' : 'إزالة التعديل' : 'إضافة'}</h3><div className="grid gap-3 sm:grid-cols-2"><div className="rounded-lg bg-slate-50 p-2 dark:bg-night"><p className="mb-1 text-xs font-bold">قبل</p><ItemValue item={change.before}/></div><div className="rounded-lg bg-mint-wash p-2 dark:bg-night"><p className="mb-1 text-xs font-bold">بعد</p><ItemValue item={change.after}/></div></div></section>)}
+      </div>
+      <footer className="flex shrink-0 flex-wrap gap-2 border-t p-4"><Button disabled={busy} onClick={onClose}>إلغاء</Button><Button variant="primary" disabled={busy || !ready || !changes.length || !PUBLISH_ENABLED} onClick={onConfirm}>{busy ? 'جاري التحقق والحفظ...' : proposal.restoreVersion ? 'نشر نسخة مسترجعة' : 'تأكيد النشر'}</Button>{!PUBLISH_ENABLED && <p className="w-full text-xs">مسودة فقط، النشر على الإنتاج لسه مقفول.</p>}</footer>
+    </div>
+  </div>, document.body)
+}
+function NoteEditor({ spec, items, ready, busy, propose, setMessage, abandon, markDirty }) {
+  const [pick, setPick] = useState(''), [form, setForm] = useState({ note: '', sourceUrl: '', sourceDate: '' })
   useEffect(() => {
-    const hit = keys && items.find(i => i.kind === spec.kind && spec.same(i, keys))
-    setF({ note: hit?.patch.note || '', sourceUrl: hit?.sourceUrl || '', sourceDate: hit?.sourceDate || '' })
+    const keys = pick ? spec.keys(pick) : null
+    const hit = keys && items.find(item => item.kind === spec.kind && CONTENT_KINDS[spec.kind].key.every(key => item[key] === keys[key]))
+    setForm({ note: hit?.patch.note || '', sourceUrl: hit?.sourceUrl || '', sourceDate: hit?.sourceDate || '' })
   }, [pick, items])
-  const save = async () => {
-    if (!keys) return
-    const next = upsertContentItem(items, { kind: spec.kind, ...keys, patch: { note: f.note.trim() }, sourceUrl: f.sourceUrl.trim(), sourceDate: f.sourceDate.trim() })
-    if (!next) { setMessage('راجع الحقول: ملاحظة، رابط مصدر HTTPS، وتاريخ بصيغة 2026-11-22.'); return }
-    setBusy(true)
-    try {
-      await setDoc(doc(db, 'settings', 'appContent'), { schemaVersion: 1, items: next.items })
-      await audit('save_app_content', `${spec.kind}/${pick}`)
-      setMessage(spec.saved); await load({ preserveMessage: true })
-    } catch { setMessage('الحفظ فشل. مفيش تغيير اتنشر.') } finally { setBusy(false) }
+  const set = (key, value) => { markDirty(); setForm(old => ({ ...old, [key]: value })) }
+  const review = () => {
+    const next = pick && upsertContentItem(items, { kind: spec.kind, ...spec.keys(pick), patch: { note: form.note.trim() }, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
+    if (!next) { setMessage('راجع الملاحظة ورابط مصدر HTTPS وتاريخ صحيح.'); return }
+    propose({ schemaVersion: 1, items: next.items }, spec.title)
   }
-  return <Card className="mt-4" title={spec.title} subtitle={spec.subtitle}>
-    <select className={inputCls} value={pick} onChange={e => setPick(e.target.value)} aria-label={spec.label}>
-      <option value="">اختار...</option>
-      {spec.options.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
-    </select>
-    {pick && <div className="mt-3 grid gap-2">
-      <Field label="الملاحظة"><textarea className={textareaCls} rows={3} value={f.note} onChange={e => setF(x => ({ ...x, note: e.target.value }))} /></Field>
-      <Field label="رابط المصدر الرسمي (HTTPS)"><input dir="ltr" className={inputCls} value={f.sourceUrl} onChange={e => setF(x => ({ ...x, sourceUrl: e.target.value }))} /></Field>
-      <Field label="تاريخ قراءة المصدر"><input dir="ltr" className={inputCls} placeholder="2026-11-22" value={f.sourceDate} onChange={e => setF(x => ({ ...x, sourceDate: e.target.value }))} /></Field>
-      <div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={save}>نشر الملاحظة</Button>{!PUBLISH_ENABLED && <p role="status" data-testid="note-draft-only" className="mt-2 text-xs">مسودة فقط: النشر على البيانات الحقيقية مقفول لحد اعتماد مسار الكتابة.</p>}</div>
-    </div>}
+  return <Card title={spec.title} subtitle={spec.subtitle}>
+    <select className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }} aria-label={spec.label}><option value="">اختار...</option>{spec.options.map(row => <option key={row.id} value={row.id}>{row.label}</option>)}</select>
+    {pick && <div className="mt-3 grid gap-2"><Field label="الملاحظة"><textarea className={textareaCls} value={form.note} rows={3} maxLength={600} onChange={event => set('note', event.target.value)}/></Field><Field label="رابط المصدر (HTTPS)"><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field><Field label="تاريخ قراءة المصدر"><input type="date" className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field><div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={review}>مراجعة الملاحظة قبل النشر</Button>{!PUBLISH_ENABLED && <p data-testid="note-draft-only" role="status" className="mt-2 text-xs">مسودة فقط: النشر على البيانات الحقيقية مقفول لحد التحقق من المسار الآمن.</p>}</div></div>}
   </Card>
 }
-const lines = v => String(v || '').split('\n').map(x => x.trim()).filter(Boolean)
-const editable = Object.entries(VARIANTS).flatMap(([serviceId, list]) => list.filter(v => !v.goto).map(v => ({ serviceId, variantId: v.id, base: v })))
-
+const lines = value => String(value || '').split('\n').map(row => row.trim()).filter(Boolean)
+const emptyForm = { name: '', docs: '', steps: '', note: '', sourceUrl: '', sourceDate: '' }
 export default function AdminAppContent() {
-  const [items, setItems] = useState([])
-  const [ready, setReady] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState('')
-  const [pick, setPick] = useState('')
-  const [form, setForm] = useState({ name: '', docs: '', steps: '', note: '', sourceUrl: '', sourceDate: '' })
-  const target = useMemo(() => editable.find(e => `${e.serviceId}/${e.variantId}` === pick), [pick])
+  const [items, setItems] = useState([]), [ready, setReady] = useState(false), [busy, setBusy] = useState(false), [loading, setLoading] = useState(false)
+  const [message, setMessage] = useState(''), [dirty, setDirty] = useState(false), [revision, setRevision] = useState(undefined), [version, setVersion] = useState('')
+  const [mode, setMode] = useState('variants'), [pick, setPick] = useState(''), [form, setForm] = useState(emptyForm), [history, setHistory] = useState([]), [historyError, setHistoryError] = useState(false), [proposal, setProposal] = useState(null)
+  const lock = useRef(false), epoch = useRef(0), mounted = useRef(true)
+  const target = useMemo(() => editable.find(row => `${row.serviceId}/${row.variantId}` === pick), [pick])
   const load = async ({ preserveMessage = false } = {}) => {
-    setReady(false)
-    try {
-      const snap = await getDocFromServer(doc(db, 'settings', 'appContent'))
-      setItems(normalizeAppContent(snap.exists() ? snap.data() : null).items)
-      setReady(true); if (!preserveMessage) setMessage('')
-    } catch { setMessage('تعذر تحميل المحتوى من السيرفر. مفيش حاجة اتغيّرت.') }
+    const ticket = ++epoch.current
+    setLoading(true); setReady(false)
+    const [head, versions] = await Promise.all([appContentApi('read'), appContentApi('history')])
+    if (!mounted.current || ticket !== epoch.current) return
+    if (head.ok && head.protocolVersion === 1 && validateAppContentPublication(head.value) && Object.hasOwn(head, 'revision')) {
+      setItems(head.value.items); setRevision(head.revision); setVersion(head.version || ''); setReady(true); setDirty(false)
+      if (!preserveMessage) setMessage('')
+    } else setMessage(head.error || 'نسخة الخادم مش متوافقة مع محرر المحتوى الآمن. الحفظ موقوف.')
+    if (versions.ok && Array.isArray(versions.rows)) { setHistory(versions.rows); setHistoryError(false) } else setHistoryError(true)
+    setLoading(false)
   }
-  useEffect(() => { load() }, [])
+  useEffect(() => { mounted.current = true; load(); return () => { mounted.current = false; epoch.current++ } }, [])
   useEffect(() => {
-    if (!target) return
-    const hit = items.find(i => i.kind === 'variants' && i.serviceId === target.serviceId && i.variantId === target.variantId)
-    const cur = { ...target.base, ...(hit?.patch || {}) }
-    setForm({ name: cur.name || '', docs: (cur.docs || []).join('\n'), steps: (cur.steps || []).join('\n'), note: cur.note || '', sourceUrl: hit?.sourceUrl || '', sourceDate: hit?.sourceDate || '' })
+    if (!target) { setForm(emptyForm); return }
+    const hit = items.find(item => item.kind === 'variants' && item.serviceId === target.serviceId && item.variantId === target.variantId)
+    const current = { ...target.base, ...(hit?.patch || {}) }
+    setForm({ name: current.name || '', docs: (current.docs || []).join('\n'), steps: (current.steps || []).join('\n'), note: current.note || '', sourceUrl: hit?.sourceUrl || '', sourceDate: hit?.sourceDate || '' })
   }, [pick, items])
-  const set = (k, v) => setForm(f => ({ ...f, [k]: v }))
-  const save = async () => {
+  const abandon = () => { if (dirty && !window.confirm('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟')) return false; setDirty(false); return true }
+  const set = (key, value) => { setDirty(true); setForm(old => ({ ...old, [key]: value })) }
+  const propose = (value, label, restoreVersion = '') => {
+    const valid = validateAppContentPublication(value)
+    if (!valid) { setMessage('راجع كل الحقول. الإدخال غير الصالح مش بيتحذف تلقائيًا وقت الحفظ.'); return }
+    setMessage(''); setProposal({ value: valid, label, restoreVersion })
+  }
+  const save = () => {
     if (!target) return
-    const patch = {}
-    const base = target.base
+    const patch = {}, base = target.base
     if (form.name.trim() && form.name.trim() !== base.name) patch.name = form.name.trim()
     if (form.docs.trim() && lines(form.docs).join('\n') !== (base.docs || []).join('\n')) patch.docs = lines(form.docs)
     if (form.steps.trim() && lines(form.steps).join('\n') !== (base.steps || []).join('\n')) patch.steps = lines(form.steps)
     if (form.note.trim() && form.note.trim() !== (base.note || '')) patch.note = form.note.trim()
     const next = upsertContentItem(items, { kind: 'variants', serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
-    if (!next) { setMessage('راجع الحقول: لازم تغيير واحد على الأقل، رابط مصدر HTTPS، وتاريخ بصيغة 2026-11-22. النص حتى 600 حرف و20 سطر بدون روابط HTML.'); return }
-    setBusy(true)
-    try {
-      await setDoc(doc(db, 'settings', 'appContent'), { schemaVersion: 1, items: next.items })
-      await audit('save_app_content', `${target.serviceId}/${target.variantId}`)
-      setMessage('اتحفظ. التعديل بيظهر في التطبيق مع رابط المصدر وتاريخه. النسخة السابقة مش محفوظة. لو عايز ترجع للأصل، شيل التعديل من القائمة تحت.')
-      await load({ preserveMessage: true })
-    } catch { setMessage('الحفظ فشل. مفيش تغيير اتنشر.') } finally { setBusy(false) }
+    if (!next) { setMessage('راجع التغيير والمصدر والتاريخ. النص حتى600 حرف والقائمة حتى20 سطر.'); return }
+    propose({ schemaVersion: 1, items: next.items }, itemTitle({ kind: 'variants', ...target }))
   }
-  const revert = async item => {
-    setBusy(true)
-    try {
-      const rest = items.filter(i => i !== item)
-      await setDoc(doc(db, 'settings', 'appContent'), { schemaVersion: 1, items: rest })
-      await audit('revert_app_content', keyText(item))
-      setMessage('اتشال التعديل والتطبيق رجع للنص الأصلي.'); await load({ preserveMessage: true })
-    } catch { setMessage('الحفظ فشل. مفيش تغيير اتنشر.') } finally { setBusy(false) }
+  const publish = async () => {
+    if (lock.current || !ready || !proposal || !PUBLISH_ENABLED) return
+    lock.current = true; setBusy(true)
+    const result = await appContentApi(proposal.restoreVersion ? 'restore' : 'save', { baseRevision: revision, ...(proposal.restoreVersion ? { version: proposal.restoreVersion } : { value: proposal.value }) })
+    if (mounted.current) {
+      if (result.ok) { setProposal(null); setDirty(false); setMessage('اتنشرت نسخة جديدة مع سجل مراجعة محفوظ.'); await load({ preserveMessage: true }) }
+      else { setMessage(result.error); if (result.status === 409) setReady(false) }
+      setBusy(false)
+    }
+    lock.current = false
   }
-  return <div>
-    <PageHeader title="أنواع الطلب في المصالح (أوراق وخطوات)" subtitle="تعديل نص نوع طلب موجود فقط. كل تعديل لازم له مصدر رسمي HTTPS وتاريخ. الرسوم مش بتتعدّل من هنا." actions={<Button disabled={busy} onClick={() => load()}>إعادة تحميل المحتوى</Button>} />
-    {message && <p role="status" className="mb-3 rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
-    <Card title="اختار نوع الطلب" subtitle={`${editable.length} نوع طلب قابل للتعديل`}>
-      <select className={inputCls} value={pick} onChange={e => setPick(e.target.value)} aria-label="نوع الطلب">
-        <option value="">اختار...</option>
-        {editable.map(e => <option key={`${e.serviceId}/${e.variantId}`} value={`${e.serviceId}/${e.variantId}`}>{e.serviceId} / {e.base.name}</option>)}
-      </select>
-      {target && <div className="mt-3 grid gap-2">
-        <Field label="الاسم"><input className={inputCls} value={form.name} maxLength={600} onChange={e => set('name', e.target.value)} /></Field>
-        <Field label="الأوراق (سطر لكل ورقة)"><textarea className={textareaCls} rows={5} value={form.docs} onChange={e => set('docs', e.target.value)} /></Field>
-        <Field label="الخطوات (سطر لكل خطوة)"><textarea className={textareaCls} rows={5} value={form.steps} onChange={e => set('steps', e.target.value)} /></Field>
-        <Field label="ملاحظة"><textarea className={textareaCls} rows={2} value={form.note} onChange={e => set('note', e.target.value)} /></Field>
-        <Field label="رابط المصدر الرسمي (HTTPS)"><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={e => set('sourceUrl', e.target.value)} /></Field>
-        <Field label="تاريخ قراءة المصدر"><input dir="ltr" className={inputCls} placeholder="2026-11-22" value={form.sourceDate} onChange={e => set('sourceDate', e.target.value)} /></Field>
-        <div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={save}>نشر التعديل</Button>{!PUBLISH_ENABLED && <p role="status" data-testid="appcontent-draft-only" className="mt-2 text-xs text-amber-700 dark:text-amber-300">مسودة فقط: النشر على الإنتاج متوقف لحد اعتماد مسار الحفظ. التجربة بتتم على المحاكي بس.</p>}</div>
-      </div>}
+  const previewVersion = async row => {
+    if (lock.current || !ready || !abandon()) return
+    lock.current = true; setBusy(true)
+    const result = await appContentApi('preview', { version: row.id })
+    if (mounted.current) { if (result.ok) propose(result.value, `استرجاع نسخة ${row.publishedAt}`, row.id); else setMessage(result.error); setBusy(false) }
+    lock.current = false
+  }
+  return <div className="space-y-4">
+    <PageHeader title="محتوى الخدمات وملاحظات السفر" subtitle="نشر بمصدر وتاريخ ومراجعة قبل الحفظ. تعديل أنواع الطلبات الموجودة وملاحظات السفر فقط، مش كل بيانات التطبيق لسه." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
+    {message && <p role="status" className="break-words rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
+    {!ready && <p role="alert" className="text-sm text-amber-700">{loading ? 'جاري تحميل نسخة مؤكدة من السيرفر...' : 'الحفظ موقوف لحد تحميل نسخة مؤكدة ومتوافقة من السيرفر. المسودة مش اتنشرت تلقائيًا.'}</p>}
+    <label className="grid gap-1 text-xs font-bold">مجموعة المحتوى<select aria-label="مجموعة المحتوى" className={inputCls} value={mode} disabled={busy} onChange={event => { if (abandon()) { setMode(event.target.value); setPick('') } }}><option value="variants">أنواع الطلبات: أوراق وخطوات</option>{NOTE_KINDS.map(row => <option key={row.kind} value={row.kind}>{row.title}</option>)}</select></label>
+    {mode === 'variants' ? <Card title="اختار نوع الطلب" subtitle={`${editable.length} نوع طلب. الرسوم مش بتتعدّل من هنا.`}>
+      <select aria-label="نوع الطلب" className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }}><option value="">اختار...</option>{editable.map(row => <option key={`${row.serviceId}/${row.variantId}`} value={`${row.serviceId}/${row.variantId}`}>{row.serviceId} / {row.base.name}</option>)}</select>
+      {target && <div className="mt-3 grid gap-2"><Field label="الاسم"><input className={inputCls} value={form.name} maxLength={600} onChange={event => set('name', event.target.value)}/></Field><Field label="الأوراق (سطر لكل ورقة)"><textarea className={textareaCls} rows={4} value={form.docs} onChange={event => set('docs', event.target.value)}/></Field><Field label="الخطوات (سطر لكل خطوة)"><textarea className={textareaCls} rows={4} value={form.steps} onChange={event => set('steps', event.target.value)}/></Field><Field label="ملاحظة"><textarea className={textareaCls} rows={2} value={form.note} onChange={event => set('note', event.target.value)}/></Field><Field label="رابط المصدر (HTTPS)"><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field><Field label="تاريخ قراءة المصدر"><input type="date" className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field><div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={save}>مراجعة التعديل قبل النشر</Button>{!PUBLISH_ENABLED && <p data-testid="appcontent-draft-only" role="status" className="mt-2 text-xs">مسودة فقط: النشر على الإنتاج مقفول لحد التحقق من المسار الآمن.</p>}</div></div>}
+    </Card> : <NoteEditor key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/>}
+    <Card title="التعديلات المنشورة" subtitle={ready ? `${items.length} تعديل في النسخة المؤكدة` : 'آخر نسخة محمّلة، غير مؤكدة حاليًا'}>
+      {!items.length && ready && <p className="text-sm">مفيش تعديلات. التطبيق بيعرض النص الأصلي.</p>}
+      {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold">{itemTitle(item)}</p><ItemValue item={item}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (abandon()) propose({ schemaVersion: 1, items: items.filter(row => keyText(row) !== keyText(item)) }, `إزالة تعديل ${itemTitle(item)}`) }}>مراجعة إزالة التعديل</Button></div>)}
     </Card>
-    {NOTE_KINDS.map(k => <NoteEditor key={k.kind} spec={k} items={items} ready={ready} busy={busy} setBusy={setBusy} setMessage={setMessage} load={load} />)}
-    <Card className="mt-4" title="التعديلات المنشورة" subtitle={ready ? `${items.length} تعديل صالح` : 'جاري التحميل'}>
-      {items.length === 0 && ready && <p className="text-sm">مفيش تعديلات. التطبيق بيعرض النص الأصلي.</p>}
-      {items.map(i => <div key={`${i.kind}-${keyText(i)}`} className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-line p-2 text-xs dark:border-night-line">
-        <span dir="ltr">{keyText(i)} · {Object.keys(i.patch).join(', ')} · {i.sourceDate}</span>
-        <Button disabled={busy || !PUBLISH_ENABLED} onClick={() => revert(i)}>شيل التعديل</Button>
-      </div>)}
+    <Card title="النسخ المحفوظة" subtitle="آخر20 نسخة أو نقطة بداية. المعاينة لوحدها مش بتنشر حاجة.">
+      {historyError && <p role="alert" className="mb-2 text-xs">سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.</p>}
+      {!historyError && !history.length && <p className="text-sm">مفيش نسخ محفوظة في القراءة المؤكدة.</p>}
+      {history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{row.publishedAt}</bdi> · {row.itemCount} تعديل {row.source === 'baseline' ? '· نقطة البداية' : ''} {row.id === version ? '· الحالية' : ''}</span><Button data-version={row.id} disabled={busy || !ready || row.id === version || historyError} onClick={() => previewVersion(row)}>معاينة النسخة</Button></div>)}
     </Card>
+    <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
   </div>
 }

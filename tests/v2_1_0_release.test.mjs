@@ -34,7 +34,8 @@ test('assistant: every model call has a timeout and the whole request a deadline
   assert.ok(!/await fetch\(\s*`https:\/\/generativelanguage/.test(ai), 'Gemini calls go through fetchWithTimeout')
   const client = read('src/components/AiAssistant.jsx')
   assert.ok(client.includes('CLIENT_TIMEOUT_MS') && client.includes('AbortController') && client.includes("retryText"))
-  assert.ok(client.includes("body.style.overflow = 'hidden'") && client.includes('overscroll-contain'), 'background does not scroll behind the chat')
+  const modal = read('src/utils/useModal.js'), scroll = read('src/utils/pageScrollLock.js')
+  assert.ok(client.includes('useModal(visible,') && client.includes('overscroll-contain') && modal.includes('acquirePageScrollLock()') && scroll.includes("doc.documentElement.style.setProperty('overflow', 'hidden')") && scroll.includes("doc.body.style.setProperty('overflow', 'hidden')"), 'one shared lock stops background scroll behind the visible chat')
   assert.ok(client.includes('src="/icon.svg"'), 'Rafeeq logo is the assistant avatar')
 })
 
@@ -45,7 +46,8 @@ test('assistant: history is trimmed and sanitized, and enters the prompt only as
   assert.equal(sanitizeHistory(Array.from({ length: 40 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', text: 'm' + i }))).length, 12)
   const p = buildSafeGeminiPrompt('سؤال', '', [{ role: 'user', text: 'قبل كده' }])
   assert.ok(p.includes('<conversation>') && p.includes('للفهم فقط'))
-  assert.equal(conversationSummary({ docId: 'a', messages: [1, 2, 3] }).messageCount, 3)
+  assert.equal(conversationSummary({ docId: 'a', messages: [{ role: 'user', text: 'q' }, { role: 'assistant', text: 'a' }, { role: 'user', text: 'q2' }] }).messageCount, 3)
+  assert.equal(conversationSummary({ docId: 'a', messages: [1, 2, 3] }).messageCount, null)
 })
 
 test('dashboard analytics only summarise real records', () => {

@@ -1,0 +1,1523 @@
+{
+  "retrievedAt": "2026-11-22",
+  "source": "Open Food Facts search-a-licious index",
+  "selectionTag": "en:egypt",
+  "incomingRows": 721,
+  "acceptedRows": 347,
+  "heldRows": [
+    {
+      "gtin": "05000159558082",
+      "reason": "Numeric or initial-only product label; meaningful identity not established"
+    },
+    {
+      "gtin": "00062287067503",
+      "reason": "Source URL code has unsupported length; missing leading digits not inferred"
+    },
+    {
+      "gtin": "00654542222330",
+      "reason": "Numeric or initial-only product label; meaningful identity not established"
+    },
+    {
+      "gtin": "00062287170111",
+      "reason": "Source URL code has unsupported length; missing leading digits not inferred"
+    },
+    {
+      "gtin": "06223000419113",
+      "reason": "Numeric or initial-only product label; meaningful identity not established"
+    },
+    {
+      "gtin": "03600531324513",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007525299",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000437299",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000178277",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08888232013089",
+      "reason": "Source brand is the placeholder Generic"
+    },
+    {
+      "gtin": "00000062210171",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007945332",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224001639395",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223006363793",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008857556",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007946209",
+      "reason": "Source brand field is a flavor word; company/brand identity not established"
+    },
+    {
+      "gtin": "06224008857440",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000553534",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223010042608",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622493634175",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00001112394469",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221065008303",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622580000784",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223250315074",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221111882222",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008810575",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222014311284",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00299241312427",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05932233994328",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000718360",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08001090466761",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008377573",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00062288000080",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00062200002024",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622201010611",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221030009984",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003110413",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06220790402967",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003117054",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06220100874903",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06226745455170",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000420416",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06225008801204",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08710847935893",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221250041986",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000049020",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011060783",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622670139127",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622000060008",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011273398",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223006531130",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000274361",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011273404",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622149034496",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222014300035",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011536486",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011273381",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000372142",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007523943",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007523950",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007523912",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221155063366",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06220294950872",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08858741211061",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222020800512",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221046021710",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007944304",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00888793803158",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622810120701",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221333001203",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001877950",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008286301",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011536394",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222024103480",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010439177",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011721295",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010287143",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008328759",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223008270341",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224009207435",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000421383",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224007377147",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08904033601871",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001380764",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622504010189",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05999565620882",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008913146",
+      "reason": "Source name/brand contains an explicit uncertainty placeholder"
+    },
+    {
+      "gtin": "06224490974564",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221031003868",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222010672686",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622261129667",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000420508",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223002611652",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223004372995",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000788124",
+      "reason": "Source brand field is malformed, not an established product identity"
+    },
+    {
+      "gtin": "06223002384181",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08997010321824",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311558773",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428732585",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00128601084004",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06920036622554",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224330041395",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06922532888649",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06922532828300",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221031493003",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222024101462",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221420028731",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06220100870875",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622131914522",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06226755922860",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222024103459",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221052505235",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "03660407045980",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223004429842",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224009363483",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00745760017874",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06220890005709",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222014330650",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008267027",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000497210",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06225000332942",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06225000332966",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00223600410097",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08225072505242",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08991389830581",
+      "reason": "Corrupted name and brand strings"
+    },
+    {
+      "gtin": "00750258035315",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221007001942",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003991388",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221077020416",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221032220394",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221068905760",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222010610992",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224001925191",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222014352225",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224001952012",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221007002277",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221007001904",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00072563720961",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00151540505125",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00225452505235",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001030539",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001036609",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08012708020961",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224001663086",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221052505006",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003589615",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06281073110542",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000234201",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000420093",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "03389133000772",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221155108739",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00030000411063",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08003407161291",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00072473004311",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221052505143",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223004766800",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05410522231052",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000051818",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224007509784",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05205572999911",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000417478",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06521001715600",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00212452505228",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221052505303",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221052505198",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221052505266",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06973362920085",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08850297990018",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "03077314921700",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08003407141293",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08003407151292",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08003407131294",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223002612765",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08005510077636",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08005510007763",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05030520170018",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05201049228119",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00725765711731",
+      "reason": "Opaque name/brand pair without an identifiable product description"
+    },
+    {
+      "gtin": "06224001007224",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000529048",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08854579004165",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "03509227870689",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00622631000060",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221333000732",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00948394664128",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000228296",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221012030012",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000432140",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223009440279",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011241069",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221034831390",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221073000115",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000649715",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428781712",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428710149",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428721480",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428718152",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221078768973",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06926202201035",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08858870307840",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221007027904",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08007497004087",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05281018006047",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06225000425637",
+      "reason": "Corrupted name and brand strings"
+    },
+    {
+      "gtin": "06223004768989",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00074410490041",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06922532828140",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221024992599",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224007719046",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222000525756",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08850866116702",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06932794321211",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00927227875689",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06971332260018",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "04985869021006",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223006880283",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00170252100015",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08850344200213",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06772504565609",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "02010080000034",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "03700134405005",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001384076",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06772504535978",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010466272",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000602345",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001870043",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06281106251099",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06043252000002",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "02012808000562",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221032131522",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124431",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "05011061171061",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001870081",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "09023800431011",
+      "reason": "Ambiguous opaque name/brand spelling; product identity needs review"
+    },
+    {
+      "gtin": "06224009210541",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224009372225",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222014317019",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06589624300573",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07690109101284",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222020803490",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222020802714",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221007016007",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221007028925",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00000087355581",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06294001814177",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00745760017010",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00745760017003",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00745760017034",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00204100124165",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124288",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124028",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124103",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124066",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "08850632607939",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00401436416906",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010950139",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00690544550743",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630054494178",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311549894",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428710408",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630054475504",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311550135",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428720407",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010866096",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07622201721923",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224009337231",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06931925807037",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07622201695286",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00000080777410",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00000080914662",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124141",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124172",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010124110",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222020804466",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008756194",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007510066",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07011122000000",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07011436000000",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00815195017128",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001824497",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223002611577",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224009633357",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224009633104",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010090033",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222006202118",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224011318013",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224010293403",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008967545",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008967354",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008967330",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07300398000662",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07300382220250",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001200550",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001200086",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001200765",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223004276958",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853954",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853930",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853978",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853299",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853923",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853312",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853275",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853282",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000750070",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06772504710016",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06772504710009",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06772504710023",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060206",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060602",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06299999960875",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060237",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221000006036",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060596",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060244",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060572",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060558",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000060534",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07300398000709",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07305582220109",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07305582220734",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00787416423332",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003117160",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223007520652",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003116156",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003117009",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00787416423349",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003117153",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003117207",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07300398000006",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07300398000396",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07305582220307",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07300398000730",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223000080054",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00000076162978",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008853961",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223004276972",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06624000464170",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222006201838",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029170114",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224008070436",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224007314203",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001827603",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029210865",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029210261",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029210254",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223001823537",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06222006201807",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "00200406201807",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224009633180",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311542819",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311542208",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311542499",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630047677762",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311549658",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630477801850",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428721183",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428717810",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630428710361",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630054494666",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630311594313",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07630054476242",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029210162",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06772504357952",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000093655",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000093648",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06224000093877",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06223003695057",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029170756",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029020617",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029060514",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "06221029060415",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "07451106946014",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    },
+    {
+      "gtin": "04058172336270",
+      "reason": "Missing source brand field; held under this batch quality floor, not inferred from name or code"
+    }
+  ],
+  "rawResponsePages": 23,
+  "rawArchiveSha256": "93b92a290b91e9fc339704ed5343d3f3b15630500fd045f8e7a1fa089b5b124a",
+  "deltaSha256": "d511aa5e2b1b88e1f0e26b5b06090443321418a6dc6e13f6d1dffa41d2ee090e",
+  "countryEvidence": "Every accepted row matched a named raw record with en:egypt; country tags retained per row. Contributor-maintained sales-country tags do not establish manufacturing origin or current availability.",
+  "scope": "Partial cross-index addition, not a market completeness claim. Earlier 2224 rows retain their separately documented selection limitations.",
+  "classification": "unknown for all imported identities",
+  "category": "Coarse category set only when source tags support it; missing categories not guessed",
+  "license": "ODbL 1.0 / DbCL; https://world.openfoodfacts.org/terms-of-use",
+  "totalExtractRows": 2571,
+  "technicalMatchRowsBeforeSemanticReview": 716,
+  "semanticReview": {
+    "scope": "Latest candidate batch only; older 2224 rows unchanged and not newly semantically audited",
+    "floor": "Meaningful source product name and nonblank, non-placeholder source brand. Missing brand values are held, not inferred. Obvious corrupted and unusably ambiguous name/brand fields held.",
+    "missingBrandHeld": 361,
+    "otherSemanticHolds": 8,
+    "technicalHolds": 5,
+    "meaning": "Review holds are not a declaration that the source record is false. Some missing-brand rows may be useful after closer review. Source naming is not independent physical-label or SKU-completeness verification."
+  }
+}

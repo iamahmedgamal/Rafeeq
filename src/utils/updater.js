@@ -1,6 +1,6 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.7'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 299
-export const APP_RELEASE_NOTES = "زرار «اسأل رفيق» بقى جوه حدود الشاشة وفوق الشريط السفلي، وفضل ظاهر في المجتمع.\nكارت البوست على الموبايل: اسم الكاتب بيتقري كامل والشارات في سطر لوحدها.\nأزرار الحفظ والتعديل والحذف والإبلاغ في صف منفصل تحت الاسم.\nالأسرة: خيار اختياري لتنزيل أدوية الفرد المختار كملف Excel."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.8'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 300
+export const APP_RELEASE_NOTES = "تحسين دقة إحصائيات المساعد والمحادثات، مع توضيح البيانات غير المتاحة.\nإصلاح حالات محددة لتعليق التمرير، وتحسين تأكيد الحذف في المجتمع.\nتطوير عرض خطوط المترو وتوسيع هويات الشركات وصورها وبيانات الباركود.\nبيانات المنتجات مرجعية، والحالة غير المعروفة لا تعني حكماً بالمقاطعة."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)

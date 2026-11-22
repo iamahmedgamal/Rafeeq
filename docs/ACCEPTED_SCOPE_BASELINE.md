@@ -1,6 +1,8 @@
-# Rafeeq accepted-scope baseline (draft v1, 2026-11-22 08:45 Cairo)
+# Rafeeq accepted-scope baseline (historical draft, 2026-11-22 08:45 Cairo)
 
-Source of the list: Ahmed's WhatsApp messages 21-22 Nov (voice notes read from the transcripts in the observation DB; the first ~35 older items were read from message previews, so they may be incomplete). The list is NOT exhaustive. Ahmed's examples are not the full scope. Add items as found.
+This is the historical morning snapshot, not the current completion report. See [current local candidate](LOCAL_CONTENT_EDITOR_CANDIDATE.md) and the root [launch-readiness summary](../LAUNCH_READINESS.md).
+
+Source of the list: Ahmed's messages on 21-22 November. Some early messages were available only as short previews when this draft was recorded. The list is not exhaustive. Examples do not reduce the requested scope.
 
 Status values: DONE-LOCAL (in the 2.10.7 working tree, tested, not published), PARTIAL, NOT-DONE, UNVERIFIED (could not be re-checked this session), LIVE (shipped to users; only what the 2.10.6 live build is known to contain).
 Weights: none assigned. Equal weights would be an arbitrary choice, so NO percentage is computed. The denominator below is a count of items, and each item has its own sub-checks. A percentage needs an agreed weighting and evidence per sub-check.
@@ -14,7 +16,7 @@ Evidence key: T = lint, unit tests and build (422/422 at 08:35). P = real pixels
 | A3 | Boycott / product guide: more data, logos, sourced labels | PARTIAL | Reference and identity are separated. Egypt product search is not complete. No logos by rule. Barcode search: the user reported "not in our data" is the right wording; coverage is small. |
 | A4 | Egypt data: services and papers, sourced and dated | PARTIAL | Some agency rows source-checked. Many rows remain legacy-flagged (list in the stall-guard coverage list). |
 | A5 | Abroad/Travel: Saudi visas first, then other countries (steps, papers, places, tests, costs) | PARTIAL | Saudi work, UAE types and costs corrected with dates. Saudi VAT, insurance, totals, exam price and umrah fees unconfirmed. Turkey rules and fee unchecked. Other countries incomplete. |
-| A6 | Trains: extract all rail data, replace wrong with right, same for Super Jet and other transport | PARTIAL | ENR samples for 3 routes only (all cross-checked once). Super Jet is a dated sample only. The full official extraction is not done. A researcher is now on it. |
+| A6 | Trains: extract all rail data, replace wrong with right, same for Super Jet and other transport | PARTIAL | ENR samples for 3 routes only (all cross-checked once). Super Jet is a dated sample only. The full official extraction is not done. |
 | A7 | Metro map: fullscreen, good controls, high quality | PARTIAL | Fullscreen, pinch, pan, double-tap and buttons verified with synthetic touch only (P). Image is 685x1024 low-res. No newer high-res source found (the operator PDF is older). Real-device touch not tested. |
 | A8 | Vaccination by age with mandatory and optional together, no weekdays | PARTIAL | Layout done (P). Optional timings and doses are withheld as "awaiting verification"; the official VACSERA / ministry sources are not read. |
 | A9 | Schools data (Egypt Schools site and others) | PARTIAL | Reference-only. Phones, coordinates and addresses are not verified. |
@@ -42,13 +44,13 @@ Evidence key: T = lint, unit tests and build (422/422 at 08:35). P = real pixels
 ## D. Social / identity / email
 | # | Item | Status | Evidence / gap |
 |---|---|---|---|
-| D1 | Social accounts, posts, groups, avatars | outside my lane | Main owns this. |
-| D2 | Professional email name search | outside my lane | Main owns this. |
+| D1 | Social accounts, posts, groups, avatars | separate outcome | Not covered by this application-test snapshot. |
+| D2 | Professional email name search | separate outcome | Not covered by this application-test snapshot. |
 
 ## E. Release
 | # | Item | Status | Evidence / gap |
 |---|---|---|---|
-| E1 | One final version, one commit, one push, no repeated updates | NOT-DONE by design | Waiting for main's cue. Tree 2.10.7 unpushed. Live is 2.10.6. |
+| E1 | One final version, one commit, one push, no repeated updates | NOT-DONE by design | Publication held until the accumulated work is ready. Historical state at 08:45: local 2.10.7, live 2.10.6. |
 | E2 | Free-only, 12 API functions, config / signer / package / update channel intact | DONE-LOCAL | Enforced by tests (T). |
 
 ## Counts (items, not weights)

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Frozen Bamya",
+    "nameEn": "Frozen Bamya",
+    "source": "https://world.openfoodfacts.org/product/6222000400169",
+    "verifiedAt": "2026-11-22",
+    "gtin": "06222000400169",
+    "classification": "unknown",
+    "brand": "Montana",
+    "parent": "",
+    "origin": "",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "",
+    "reason": "",
+    "campaignSource": "",
+    "alternatives": [],
+    "evidence": {
+      "egyptSelectionTag": "en:egypt",
+      "countriesTags": [
+        "en:egypt"
+      ],
+      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
+      "lastModifiedT": 1734089836
+    },
+    "id": "06222000400169",
+    "listed": false
+  },
+  {
+    "name": "زعتر محوج ويلز 10جم",
+    "nameEn": "زعتر محوج ويلز 10جم",
+    "source": "https://world.openfoodfacts.org/product/6223009653235",
+    "verifiedAt": "2026-11-22",
+    "gtin": "06223009653235",
+    "classification": "unknown",
+    "brand": "weal's",
+    "parent": "",
+    "origin": "",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "",
+    "reason": "",
+    "campaignSource": "",
+    "alternatives": [],
+    "evidence": {
+      "egyptSelectionTag": "en:egypt",
+      "countriesTags": [
+        "en:egypt"
+      ],
+      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
+      "lastModifiedT": 1712346654
+    },
+    "id": "06223009653235",
+    "listed": false
+  },
+  {
+    "name": "OGX Renewing Argan Oil of Morocco Penetrating 100ml B08",
+    "nameEn": "OGX Renewing Argan Oil of Morocco Penetrating 100ml B08",
+    "source": "https://world.openfoodfacts.org/product/3574661563312",
+    "verifiedAt": "2026-11-22",
+    "gtin": "03574661563312",
+    "classification": "unknown",
+    "brand": "Ogx beauty pure and simple",
+    "parent": "",
+    "origin": "",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "",
+    "reason": "",
+    "campaignSource": "",
+    "alternatives": [],
+    "evidence": {
+      "egyptSelectionTag": "en:egypt",
+      "countriesTags": [
+        "en:egypt"
+      ],
+      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
+      "lastModifiedT": 1733516973
+    },
+    "id": "03574661563312",
+    "listed": false
+  }
+]

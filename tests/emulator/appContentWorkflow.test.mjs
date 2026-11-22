@@ -1,0 +1,115 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { generateKeyPairSync } from 'node:crypto'
+const emulator=process.env.FIRESTORE_EMULATOR_HOST
+if(!/^127\.0\.0\.1:\d{2,5}$/.test(emulator||''))throw Error('Loopback Firestore emulator required')
+const project='rafeeq-app-content-test',origin='http://'+emulator,root=`projects/${project}/databases/(default)/documents`,base=origin+'/v1/'+root
+const realFetch=globalThis.fetch,headers={Authorization:'Bearer owner','Content-Type':'application/json'}
+process.env.FIREBASE_PROJECT_ID=project;process.env.FIREBASE_WEB_API_KEY='fixture'
+process.env.FIREBASE_SERVICE_ACCOUNT=JSON.stringify({project_id:project,client_email:'fixture@example.test',private_key:generateKeyPairSync('rsa',{modulusLength:2048}).privateKey.export({type:'pkcs8',format:'pem'})})
+const [{default:account},{toFsDoc,fromFsDoc}]=await Promise.all([import('../../api/account.js'),import('../../server/_firebaseAdmin.js')])
+const value=(note='Synthetic local note')=>({schemaVersion:1,items:[{kind:'variants',serviceId:'id-card',variantId:'renew',patch:{note},sourceUrl:'https://example.test/source',sourceDate:'2026-11-22'}]})
+let fault='',commits=0
+const boundary=t=>t.mock.method(globalThis,'fetch',async(url,options={})=>{
+ const u=new URL(url)
+ if(u.hostname==='identitytoolkit.googleapis.com'){
+  const token=JSON.parse(options.body).idToken
+  return Response.json({users:token? [{localId:token,email:token,emailVerified:true}]:[]})
+ }
+ if(u.hostname==='oauth2.googleapis.com')return Response.json({access_token:'owner',expires_in:3600})
+ if(u.hostname!=='firestore.googleapis.com'||!u.pathname.includes('/projects/'+project+'/'))throw Error('External request refused')
+ if(decodeURIComponent(u.pathname).endsWith('/admins/settings@example.test'))return Response.json({fields:toFsDoc({role:'admin',perms:{settings:true}})})
+ if(u.pathname.includes('/admins/'))return Response.json({fields:toFsDoc({role:'admin',perms:{catalog:true}})})
+ const current=u.pathname.endsWith('/settings/appContent'),history=u.pathname.endsWith('/settings/appContent:runQuery')
+ if((current&&fault==='current-fail')||(history&&fault==='history-fail'))return new Response('',{status:503})
+ if(history&&fault==='history-malformed')return Response.json({rows:[]})
+ if(history&&fault==='history-null')return Response.json([{document:null,readTime:'2026-11-22T16:00:00Z'}])
+ if(history&&fault==='history-invalid-time')return Response.json([{readTime:'invalid'}])
+ if(history&&fault==='history-error-envelope')return Response.json([{readTime:'2026-11-22T16:00:00Z',error:{status:'UNAVAILABLE'}}])
+ if(current&&fault==='current-no-revision'){const r=await realFetch(origin+u.pathname+u.search,{...options,headers});const d=await r.json();delete d.updateTime;return Response.json(d)}
+ if(u.pathname.endsWith(':commit')){
+  commits++
+  if(fault==='commit-fail')return Response.json({error:{status:'UNAVAILABLE'}},{status:503})
+  const body=JSON.parse(options.body)
+  if(['audit-collision','version-collision'].includes(fault)){
+   const selected=body.writes.find(w=>w.update.name.includes(fault==='audit-collision'?'/auditLog/':'/versions/'))
+   const collision=origin+'/v1/'+selected.update.name
+   await realFetch(collision,{method:'PATCH',headers,body:JSON.stringify({fields:toFsDoc({syntheticCollision:true})})})
+   const result=await realFetch(origin+u.pathname+u.search,{...options,headers});await realFetch(collision,{method:'DELETE',headers});return result
+  }
+  if(fault==='lost-response'){const result=await realFetch(origin+u.pathname+u.search,{...options,headers});assert.equal(result.ok,true);throw Error('Synthetic response lost after successful commit')}
+  if(fault==='commit-malformed'){const result=await realFetch(origin+u.pathname+u.search,{...options,headers});assert.equal(result.ok,true);return Response.json({})}
+ }
+ return realFetch(origin+u.pathname+u.search,{...options,headers})
+})
+const call=async(operation,data={},email='settings@example.test')=>{
+ const result={};await account({method:'POST',headers:email?{authorization:'Bearer '+email}:{},body:{action:'publish_settings',kind:'appContent',operation,...data}},{setHeader(){},getHeader(){},status(code){result.status=code;return this},json(body){result.body=body;return this}});return result
+}
+const put=async(path,value)=>{const r=await realFetch(base+'/'+path,{method:'PATCH',headers,body:JSON.stringify({fields:toFsDoc(value)})});assert.equal(r.ok,true);return r.json()}
+const read=async path=>{const r=await realFetch(base+'/'+path,{headers});return r.ok?await r.json():null}
+const count=async path=>{const r=await realFetch(base+'/'+path+'?pageSize=100',{headers});if(r.status===404)return 0;return((await r.json()).documents||[]).length}
+async function reset(){fault='';commits=0;const r=await realFetch(origin+`/emulator/v1/projects/${project}/databases/(default)/documents`,{method:'DELETE'});assert.equal(r.ok,true)}
+async function initial(){const head=await call('read');assert.equal(head.status,200);const saved=await call('save',{baseRevision:head.body.revision,value:value()});assert.equal(saved.status,200);return saved.body.version}
+
+test('app-content actual handler enforces authentication/settings scope and strict targets',async t=>{
+ boundary(t);await reset()
+ assert.equal((await call('read',{},'')).status,401)
+ assert.equal((await call('read',{},'limited@example.test')).status,403)
+ assert.equal((await call('save',{value:value()})).status,400)
+ assert.equal((await call('save',{baseRevision:null,value:{...value(),items:[{...value().items[0],variantId:'missing'}]}})).status,400)
+ assert.equal((await call('save',{baseRevision:null,value:{schemaVersion:1,items:[{kind:'familyVaccines',itemId:'not-wired',patch:{name:'Synthetic'},sourceUrl:'https://example.test',sourceDate:'2026-11-22'}]}})).status,400)
+ assert.equal(commits,0)
+})
+test('first save atomically retains a restorable baseline, public value and private audit',async t=>{
+ boundary(t);await reset();const version=await initial(),published=await read('settings/appContent')
+ assert.deepEqual(fromFsDoc(published).items,value().items);assert.equal(fromFsDoc(published).version,version)
+ assert.ok(!JSON.stringify(fromFsDoc(published)).includes('settings@example.test'))
+ assert.equal(await count('settings/appContent/versions'),2);assert.equal(await count('auditLog'),1)
+ const event=await read('auditLog/'+version);assert.ok(event.fields.ts.timestampValue)
+ const history=await call('history');assert.equal(history.status,200);assert.equal(history.body.rows.length,2)
+ assert.ok(!JSON.stringify(history.body).includes('settings@example.test'));assert.ok(!JSON.stringify(history.body).includes('Synthetic local note'))
+ const preview=await call('preview',{version});assert.deepEqual(preview.body.value,value());assert.ok(!JSON.stringify(preview.body).includes('settings@example.test'))
+})
+test('concurrent editors publish exactly one version/audit and the loser sees conflict',async t=>{
+ boundary(t);await reset();await initial();const head=await call('read')
+ const replies=await Promise.all([call('save',{baseRevision:head.body.revision,value:value('Concurrent A')}),call('save',{baseRevision:head.body.revision,value:value('Concurrent B')})])
+ assert.deepEqual(replies.map(r=>r.status).sort(),[200,409]);assert.equal(await count('auditLog'),2);assert.equal(await count('settings/appContent/versions'),3)
+})
+test('legacy unversioned changes are protected by document revision, not an empty version string',async t=>{
+ boundary(t);await reset();await put('settings/appContent',value('Legacy A'));const head=await call('read');await put('settings/appContent',value('Legacy B'))
+ assert.equal((await call('save',{baseRevision:head.body.revision,value:value('Would overwrite')})).status,409)
+ assert.equal(fromFsDoc(await read('settings/appContent')).items[0].patch.note,'Legacy B');assert.equal(await count('auditLog'),0)
+})
+test('failed audit/history/current writes cannot leave partial publications',async t=>{
+ boundary(t);await reset();await initial();const head=await call('read'),before=await read('settings/appContent')
+ for(const mode of ['audit-collision','version-collision','commit-fail']){fault=mode;const result=await call('save',{baseRevision:head.body.revision,value:value('Must not land')});assert.ok([409,503].includes(result.status));assert.deepEqual(await read('settings/appContent'),before);assert.equal(await count('auditLog'),1);assert.equal(await count('settings/appContent/versions'),2)}
+})
+test('lost commit response is recoverable without a duplicate write or false success',async t=>{
+ boundary(t)
+ for(const mode of ['lost-response','commit-malformed']){
+  await reset();await initial();const head=await call('read');fault=mode
+  assert.equal((await call('save',{baseRevision:head.body.revision,value:value('Saved, response lost')})).status,503)
+  fault='';assert.equal((await call('read')).body.value.items[0].patch.note,'Saved, response lost')
+  assert.equal((await call('save',{baseRevision:head.body.revision,value:value('Saved, response lost')})).status,409)
+  assert.equal(await count('auditLog'),2);assert.equal(await count('settings/appContent/versions'),3)
+ }
+})
+test('restore creates a fresh atomic version without mutating its original and can restore empty baseline',async t=>{
+ boundary(t);await reset();const first=await initial(),original=await read('settings/appContent/versions/'+first),head=await call('read')
+ await call('save',{baseRevision:head.body.revision,value:value('Second version')});const current=await call('read')
+ const restored=await call('restore',{baseRevision:current.body.revision,version:first});assert.equal(restored.status,200);assert.notEqual(restored.body.version,first)
+ assert.deepEqual(await read('settings/appContent/versions/'+first),original)
+ assert.deepEqual((await call('read')).body.value,value())
+ const baseline=(await call('history')).body.rows.find(row=>row.source==='baseline'),latest=await call('read')
+ assert.equal((await call('restore',{baseRevision:latest.body.revision,version:baseline.id})).status,200)
+ assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]})
+})
+test('invalid existing content, unavailable reads and malformed history are not silently empty',async t=>{
+ boundary(t);await reset();await put('settings/appContent',{schemaVersion:1,items:[{bad:true}]})
+ assert.equal((await call('read')).status,422);assert.equal((await call('save',{baseRevision:(await read('settings/appContent')).updateTime,value:value()})).status,422)
+ await reset();await initial()
+ for(const mode of ['current-fail','current-no-revision']){fault=mode;assert.equal((await call('read')).status,503)}
+ for(const mode of ['history-fail','history-malformed','history-null','history-invalid-time','history-error-envelope']){fault=mode;assert.equal((await call('history')).status,503)}
+ fault='';assert.equal((await call('preview',{version:'missing'})).status,404)
+ const head=await call('read');assert.equal((await call('save',{baseRevision:head.body.revision,value:head.body.value})).status,400)
+})

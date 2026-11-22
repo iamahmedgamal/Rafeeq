@@ -1,6 +1,13 @@
+import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
+
 // Brand-level reference, kept apart from product identity rows. Each row: who names the brand, their link and the date we checked it.
 // A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
 export const BOYCOTT_TIERS = {
+  "brand-identity": {
+    "ar": "مصدر للتعريف بالشركة أو العلامة فقط؛ مش حكم مقاطعة",
+    "en": "Company or brand identity source only; not a campaign verdict",
+    "kind": "identity"
+  },
   "bds-priority": {
     "ar": "على قائمة BDS ذات الأولوية",
     "en": "On the BDS priority list",
@@ -421,5 +428,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "egypt-press-reported-list",
     "source": "https://www.cairo24.com/1896213",
     "checkedAt": "2026-11-21"
-  }
+  },
+  ...IDENTITY_BRAND_REFERENCE
 ]

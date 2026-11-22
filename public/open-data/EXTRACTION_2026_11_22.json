@@ -1,0 +1,60 @@
+{
+  "retrievedAt": "2026-11-22",
+  "source": "Open Food Facts API v2 search",
+  "selection": {
+    "filter": "countries_tags_en=egypt",
+    "method": "Query-filtered selection from the world API, partitioned by PNNS group and page windows",
+    "recordLevelCountryTags": "Not retained in this identity extract and not independently verified for each row",
+    "scope": "Not proof of manufacturing origin or present Egyptian shelf availability"
+  },
+  "incomingRows": 1322,
+  "acceptedRows": 1314,
+  "heldRows": [
+    {
+      "code": "00050078005025",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    },
+    {
+      "code": "00000052070174",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    },
+    {
+      "code": "05413149637924",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    },
+    {
+      "code": "06223000228685",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    },
+    {
+      "code": "06223000551646",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    },
+    {
+      "code": "06223000557815",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    },
+    {
+      "code": "07622202221675",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    },
+    {
+      "code": "08032680697814",
+      "reason": "Single-letter or digit-only label with no brand; meaningful product identity not established"
+    }
+  ],
+  "totalExtractRows": 2224,
+  "classification": "unknown for every imported identity",
+  "license": "ODbL 1.0 / DbCL; see OPEN_FOOD_FACTS_NOTICE.md",
+  "sourceFields": [
+    "code",
+    "product_name",
+    "product_name_en",
+    "product_name_ar",
+    "generic_name",
+    "brands",
+    "quantity",
+    "categories_tags"
+  ],
+  "validation": "All accepted codes are checksum-valid, source product codes match, no duplicate normalized GTIN across existing extract/curated seed or delta; no boycott, ownership, manufacture, origin or alternative-product inference added"
+}

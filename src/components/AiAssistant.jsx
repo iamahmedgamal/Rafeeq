@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
 import { Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
@@ -41,19 +42,14 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const abortRef = useRef(null)
 
   useEffect(() => { if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight }, [open, messages, busy, view])
-  useEffect(() => { if (autoOpen && remoteCfg.aiEnabled !== false) setOpen(true) }, [autoOpen, remoteCfg.aiEnabled])
-  const panelRef = useModal(open, () => setOpen(false))
-  // While the chat is open the page behind it must not scroll (the bug where swiping in the chat moved the app).
-  useEffect(() => {
-    if (!open) return
-    const html = document.documentElement, body = document.body
-    const prev = [html.style.overflow, body.style.overflow, body.style.overscrollBehavior]
-    html.style.overflow = 'hidden'; body.style.overflow = 'hidden'; body.style.overscrollBehavior = 'none'
-    return () => { [html.style.overflow, body.style.overflow, body.style.overscrollBehavior] = prev }
-  }, [open])
+  const available = remoteCfg.aiEnabled !== false && tab !== 'vault' && tab !== 'worship'
+  const visible = open && available
+  useEffect(() => { if (autoOpen && available) setOpen(true) }, [autoOpen, available])
+  useEffect(() => { if (!available) setOpen(false) }, [available])
+  const panelRef = useModal(visible, () => setOpen(false))
   useEffect(() => () => abortRef.current?.abort(), [])
 
-  if (remoteCfg?.aiEnabled === false || tab === 'vault' || tab === 'worship') return null
+  if (!available) return null
 
   const persist = (id, msgs) => {
     const real = msgs.filter(m => !m.welcome)
@@ -123,7 +119,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
         <Avatar size={26} />
       </button>
 
-      {open && (
+      {visible && createPortal(
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-2.5 sm:items-center sm:p-6" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={isEn ? 'Rafeeq assistant' : 'مساعد رفيق'}>
           <div ref={panelRef} tabIndex={-1} dir={isEn ? 'ltr' : 'rtl'} onClick={e => e.stopPropagation()}
             className="rf-sheet-up flex h-[76dvh] max-h-[600px] w-full max-w-[440px] flex-col overflow-hidden rounded-[28px] border border-line/80 bg-white shadow-2xl sm:h-[580px] dark:border-night-line dark:bg-night-2">
@@ -182,7 +178,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
             </div>
           </div>
         </div>
-      )}
+      , document.body)}
     </>
   )
 }

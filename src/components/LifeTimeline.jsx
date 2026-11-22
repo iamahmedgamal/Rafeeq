@@ -28,7 +28,14 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState(() => readJson('rfq_quick_bubble_pos', { x: 16, y: 144 }))
   const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, origX: 16, origY: 144 })
-  const panelRef = useModal(open, () => setOpen(false))
+  const hasActions = ['worship','bills','family','vault','transit'].some(id => !disabledSections.includes(id))
+  const visible = open && hasActions
+  const panelRef = useModal(visible, () => setOpen(false))
+  useEffect(() => {
+    if (hasActions) return
+    setOpen(false)
+    dragRef.current.active = false
+  }, [hasActions])
 
   const vaultEnabled=!disabledSections.includes('vault')
   useEffect(() => {
@@ -149,7 +156,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
 
   const go = target => { setOpen(false); onNavigate(target) }
 
-  if(!['worship','bills','family','vault','transit'].some(enabled))return null
+  if (!hasActions) return null
   return (
     <>
       <button
@@ -173,9 +180,9 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
         )}
       </button>
 
-      {open && typeof document !== 'undefined' && createPortal(
+      {visible && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[75] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-3 sm:items-center" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label="إجراءات سريعة">
-          <div ref={panelRef} tabIndex={-1} dir="rtl" onClick={e => e.stopPropagation()} className="rf-sheet-up w-full max-w-md space-y-3 rounded-[26px] border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
+          <div ref={panelRef} tabIndex={-1} dir="rtl" onClick={e => e.stopPropagation()} className="rf-sheet-up rf-dialog-panel w-full max-w-md space-y-3 rounded-[26px] border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
             <div className="mx-auto h-1 w-10 rounded-full bg-slate-200 dark:bg-night-line" />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

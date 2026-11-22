@@ -29,5 +29,5 @@ test('metro route steps animate in sequence and turn the animation off for reduc
   const css = read('src/index.css')
   assert.match(css, /\.rf-route-step\s*\{\s*animation: rf-route-in/)
   assert.match(css, /prefers-reduced-motion: reduce\) \{ \.rf-route-step \{ animation: none; opacity: 1; transform: none; \} \}/)
-  assert.ok(read('src/components/Transit.jsx').includes('className="rf-route-step flex items-stretch gap-3"'))
+  assert.ok(read('src/components/MetroRouteSummary.jsx').includes('className="rf-route-step"'))
 })
