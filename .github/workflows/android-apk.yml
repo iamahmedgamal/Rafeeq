@@ -385,7 +385,8 @@ jobs:
           [[ "$SMOKE_RUN" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN" > "$RUNNER_TEMP/smoke-source-run.json"
           jq -e '.conclusion == "success" and .event == "workflow_dispatch" and (.head_branch | startswith("staging/"))' "$RUNNER_TEMP/smoke-source-run.json"
-          gh run download "$SMOKE_RUN" --repo "$GITHUB_REPOSITORY" --pattern '*Signed-APK' --dir "$RUNNER_TEMP/smoke-candidate"
+          artifact_name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN/artifacts" --jq '.artifacts | map(select(.name | endswith("Signed-APK"))) | if length == 1 then .[0].name else error("Expected exactly one signed APK artifact") end')
+          gh run download "$SMOKE_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$RUNNER_TEMP/smoke-candidate"
           test -s "$RUNNER_TEMP/smoke-candidate/app-release.apk"
           apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 "$RUNNER_TEMP/smoke-candidate/app-release.apk"
