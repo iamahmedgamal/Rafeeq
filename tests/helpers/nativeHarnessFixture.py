@@ -1,0 +1,43 @@
+"""Pure simulated ADB fixture. No emulator, account or network access."""
+import json,os,runpy,subprocess,sys,time
+from pathlib import Path
+script,mode,target=sys.argv[1:]
+os.environ['RUNNER_TEMP']=target
+state={'page':'home','started':False,'checks':0,'dumps':0}
+markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟'}
+labels=['حسابي','بيتك','صلاتك','مواصلات','ورقك','الرئيسية']
+def tree():
+ nodes=[f'<node text="{markers[state["page"]]}" class="android.widget.TextView" bounds="[10,80][310,150]"/>','<node text="التنقل الرئيسي" bounds="[0,584][320,640]"/>']
+ for i,label in enumerate(labels):nodes.append(f'<node text="{label}" class="android.widget.Button" bounds="[{int(i*320/6)},585][{int((i+1)*320/6)},640]"/>')
+ if state['page']=='home':
+  nodes+=['<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
+ return '<hierarchy>'+''.join(nodes)+'</hierarchy>'
+def fake_run(cmd,**kw):
+ assert cmd[0]=='adb',cmd
+ a=cmd[1:];rc=0;s=''
+ if a[:3]==['shell','id','-u']:s='2000' if mode=='root-failure' else '0'
+ elif a[:3]==['shell','am','start']:
+  state['started']=True;state['page']='home';s='Status: ok'
+ elif a[:3]==['shell','wm','size']:s='Physical size: 320x640'
+ elif a[:3]==['exec-out','screencap','-p']:return subprocess.CompletedProcess(cmd,0,b'\x89PNG\r\n\x1a\nSIMULATED',b'')
+ elif a[:3]==['shell','uiautomator','dump']:
+  state['dumps']+=1;rc=1 if mode=='xml-failure' else 0;s='ERROR' if rc else 'UI hierarchy dumped to: '+a[3]
+ elif a[:2]==['exec-out','cat']:s=tree()
+ elif a[:3]==['shell','input','tap']:
+  x,y=map(int,a[3:5])
+  if y>=584:state['page']={1:'family',2:'worship',3:'transit',4:'services',5:'home'}.get(min(5,int(x*6/320)),'home')
+  elif state['page']=='home':state['page']='bills' if y<410 else 'services'
+ elif a[:2]==['shell','pidof']:s='1234' if state['started'] else ''
+ elif a[:2] in [['shell','iptables-save'],['shell','ip6tables-save']]:s='-A OUTPUT ! -o lo -j REJECT'
+ elif len(a)>2 and a[1] in ['iptables','ip6tables'] and a[2]=='-C':
+  state['checks']+=1
+  if mode=='post-isolation-failure' and state['checks']>2:rc=1
+ if rc and kw.get('check'):raise subprocess.CalledProcessError(rc,cmd,output=s.encode())
+ return subprocess.CompletedProcess(cmd,rc,s.encode(),b'')
+subprocess.run=fake_run
+time.sleep=lambda _:None
+code=0
+try:runpy.run_path(script,run_name='__main__')
+except SystemExit as e:code=e.code or 0
+Path(target,'fixture-state.json').write_text(json.dumps(state))
+sys.exit(code)

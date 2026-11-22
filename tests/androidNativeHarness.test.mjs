@@ -1,0 +1,12 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+const root=path.resolve(import.meta.dirname,'..')
+function run(mode){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'native-harness-fixture-'));try{const r=spawnSync('python3',[root+'/tests/helpers/nativeHarnessFixture.py',root+'/scripts/test-android-native-smoke.py',mode,dir],{encoding:'utf8',timeout:10000});assert.equal(r.error,undefined,r.error?.message);return {status:r.status,result:JSON.parse(fs.readFileSync(dir+'/rafeeq-native-smoke/result.json','utf8')),state:JSON.parse(fs.readFileSync(dir+'/fixture-state.json','utf8'))}}finally{fs.rmSync(dir,{recursive:true,force:true})}}
+test('native harness simulation verifies every requested identity, not merely process survival',()=>{const {status,result}=run('normal');assert.equal(status,0);assert.equal(result.requestedTabBehaviorVerified,true);assert.equal(result.screens.length,7);assert.equal(result.requiresPixelInspection,true);assert.equal(result.ipv4AndIpv6RulesVerifiedBeforeAndAfter,true)})
+test('native harness simulation degrades XML failures without falsely validating pages',()=>{const {status,result,state}=run('xml-failure');assert.equal(status,0);assert.equal(result.coldLaunch,true);assert.equal(result.requestedTabBehaviorVerified,false);assert.equal(state.dumps,4);assert.ok(result.diagnosticWarnings.length);assert.ok(result.screens.some(x=>x.tabRequested==='bills'&&x.navigation.startsWith('not navigated')));assert.ok(result.screens.every(x=>!x.pageIdentityVerified))})
+test('native harness simulation does not claim isolation or startup when preflight fails',()=>{const {status,result,state}=run('root-failure');assert.equal(status,1);assert.equal(state.started,false);assert.equal(result.coldLaunch,false);assert.equal(result.offlineEgressFilterIsolation,false);assert.equal(result.requestedTabBehaviorVerified,false);assert.ok(result.errors.length)})
+test('native harness simulation rejects failed final firewall verification despite correct page identities',()=>{const {status,result}=run('post-isolation-failure');assert.equal(status,1);assert.equal(result.coldLaunch,true);assert.equal(result.ipv4AndIpv6RulesVerifiedBeforeAndAfter,false);assert.equal(result.requestedTabBehaviorVerified,false);assert.ok(result.errors.some(x=>x.startsWith('Final isolation check failed')))})

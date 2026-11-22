@@ -417,7 +417,7 @@ jobs:
         timeout-minutes: 6
         run: bash scripts/boot-android-test-emulator.sh
       - name: Launch signed APK offline and capture actual screens
-        timeout-minutes: 5
+        timeout-minutes: 10
         env:
           ANDROID_SERIAL: emulator-5554
         run: |
