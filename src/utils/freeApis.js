@@ -115,7 +115,7 @@ async function loadExchangeRates({ getToken } = {}) {
       const user = await ensureAuth()
       return user.getIdToken()
     })()
-    const res = await fetch(apiUrl('/api/ip?action=exchange_rates'), { signal: ctrl.signal, headers: { Authorization: 'Bearer ' + token } })
+    const res = await fetch(apiUrl('/api/ip?action=exchange_rates_geneh_v1'), { signal: ctrl.signal, headers: { Authorization: 'Bearer ' + token } })
     if (!res.ok) throw new Error('fx_http')
     const payload = normalizeExchangeResponse(await res.json())
     if (!payload) throw new Error('fx_invalid_or_old_source')

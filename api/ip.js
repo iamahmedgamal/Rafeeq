@@ -1,4 +1,5 @@
 import { handleExchangeRates } from '../server/_exchangeRates.js'
+import { handleExchangeRates as handleLegacyExchangeRates } from '../server/_exchangeRatesLegacy.js'
 import { applyCors } from '../server/_cors.js'
 
 const COUNTRY_NAMES_AR = {
@@ -70,7 +71,9 @@ async function handleRadio(req, res) {
 export default async function handler(req, res) {
   if (applyCors(req, res)) return
   if (req.method === 'OPTIONS') return res.status(204).end()
-  if (req.query?.action === 'exchange_rates') return handleExchangeRates(req, res)
+  // Versioned fixed action preserves installed300's source contract and attribution.
+  if (req.query?.action === 'exchange_rates') return handleLegacyExchangeRates(req, res)
+  if (req.query?.action === 'exchange_rates_geneh_v1') return handleExchangeRates(req, res)
   if (req.query?.radio !== undefined || /[?&]radio(=|&|$)/.test(String(req.url || ''))) return handleRadio(req, res)
   const fwd = req.headers['x-forwarded-for']
   const ip = (typeof fwd === 'string' ? fwd.split(',')[0] : Array.isArray(fwd) ? fwd[0] : '') || req.headers['x-real-ip'] || req.socket?.remoteAddress || ''
