@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
-import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDisplay'
+import { exchangeRateLabel } from '../utils/exchangeDisplay'
 import { getDatedPrayerState, getFastingReminder } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
 import { getCoordsIfAllowed } from '../utils/location'
@@ -162,12 +162,9 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
             <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span>
           </span>
           :<span/>}
-        {sectionActive('abroad')&&fx?.rates?.USD&&<div className="inline-flex shrink-0 flex-col items-start gap-1 rounded-lg bg-mint-wash px-2 py-1 text-brand dark:bg-brand/20 dark:text-mint" title={exchangeUpdatedLabel(fx.updatedAt)}>
-          <button type="button" onClick={()=>openPortal('abroad')} className="inline-flex items-center gap-1" dir="ltr"><DollarSign size={11}/>1 USD ≈ {exchangeRateLabel(fx.rates.USD)} ج.م</button>
-          <span className="text-[9px]">{fx.stale ? 'محفوظ، تعذّر التحديث' : fx.marketSession !== 'open' ? 'استرشادي · السوق مقفول' : 'استرشادي · تأخير 15 دقيقة'}</span>
-          <a href={fx.sourceUrl} target="_blank" rel="noreferrer" onClick={event=>event.stopPropagation()} className="text-[8px] underline">Rates by Exchangerate.dev</a>
-          <span className="text-[8px]">{exchangeUpdatedLabel(fx.updatedAt)}</span>
-        </div>}
+        {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad')} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
+          <DollarSign size={11}/>1 USD = {exchangeRateLabel(fx.rates.USD)} ج.م
+        </button>}
       </div>}
     </div>
 

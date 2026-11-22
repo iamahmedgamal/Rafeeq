@@ -1,15 +1,15 @@
 import { validStoredFxSnapshot } from '../src/utils/fxSnapshot.js'
-import { normalizeDelayedFx } from '../src/utils/delayedFxCandidate.js'
+import { normalizeGenehFx, GENEH_CODES } from '../src/utils/genehFx.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
 
-export const FX_REFRESH_MS = 15 * 60 * 1000
-export const FX_MONTHLY_CAP = 4500 // Margin below the provider's Free 5,000-call hard cap.
+export const FX_REFRESH_MS = 60 * 60 * 1000
+export const FX_MONTHLY_CAP = 4500 // Each reserved bundle uses six calls; hourly demand stays below1000/day.
 const FUTURE = 5 * 60 * 1000
-const PROVIDER_URL = 'https://api.exchangerate.dev/v1/latest/USD?symbols=EGP,EUR,SAR,AED,GBP,KWD'
+const PROVIDER_URL = 'https://api.geneh.app/v1/rates/'
 let memory = null
 let pending = null
 
-export const validStoredFx = validStoredFxSnapshot
+export const validStoredFx = (value, now) => value?.source === 'geneh.app' && validStoredFxSnapshot(value, now)
 
 export function fxRefreshDecision(state, now) {
   if (!Number.isFinite(now) || now <= 0) return { allow: false, reason: 'clock' }
@@ -50,7 +50,7 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
       if (Number.isFinite(until)) retryAtMs = Math.max(retryAtMs, until)
     }
     if (!result.ok) throw Error('upstream')
-    const snapshot = normalizeDelayedFx(result.body, now)
+    const snapshot = normalizeGenehFx(result.body, now)
     if (!snapshot) throw Error('invalid')
     const saved = await finish(reserved, { snapshot, retryAtMs })
     // Do not claim durable success if the state write failed. The reserved slot still holds.
@@ -68,7 +68,7 @@ async function storageDependencies(key) {
   const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
   const root = `projects/${account.project_id}/databases/(default)/documents`
   const base = 'https://firestore.googleapis.com/v1/' + root
-  const name = root + '/internalFx/rates'
+  const name = root + '/internalFx/genehCbeSell'
   const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
   const commit = async (fields, precondition) => {
     const r = await fetch(base + ':commit', { method: 'POST', headers, signal: AbortSignal.timeout(6000), body: JSON.stringify({ writes: [partialUpdateWrite(name, fields, precondition)] }) })
@@ -79,7 +79,7 @@ async function storageDependencies(key) {
   }
   return {
     read: async () => {
-      const r = await fetch(base + '/internalFx/rates', { headers, signal: AbortSignal.timeout(6000) })
+      const r = await fetch(base + '/internalFx/genehCbeSell', { headers, signal: AbortSignal.timeout(6000) })
       if (r.status === 404) return null
       if (!r.ok) throw Error('storage')
       const doc = await r.json()
@@ -89,8 +89,15 @@ async function storageDependencies(key) {
     reserve: (row, fields) => commit(fields, row ? { updateTime: row.version } : { exists: false }),
     finish: async (version, fields) => Boolean(await commit(fields, { updateTime: version })),
     upstream: async () => {
-      const r = await fetch(PROVIDER_URL, { headers: { Authorization: 'Bearer ' + key, Accept: 'application/json' }, signal: AbortSignal.timeout(5000) })
-      return { ok: r.ok, status: r.status, retryAfter: r.headers.get('retry-after'), body: r.ok ? await r.json() : null }
+      const rows = []
+      const signal = AbortSignal.timeout(18000)
+      for (const code of GENEH_CODES) {
+        if (rows.length) await new Promise(resolve => setTimeout(resolve, 1500))
+        const r = await fetch(PROVIDER_URL + code.toLowerCase(), { headers: { Authorization: 'Bearer ' + key, Accept: 'application/json' }, signal })
+        if (!r.ok) return { ok: false, status: r.status, retryAfter: r.headers.get('retry-after'), body: null }
+        rows.push(await r.json())
+      }
+      return { ok: true, status: 200, body: rows }
     }
   }
 }
@@ -99,7 +106,7 @@ export async function handleExchangeRates(req, res) {
   res.setHeader('Cache-Control', 'private, no-store')
   if (req.method !== 'GET') return res.status(405).json({ error: 'method' })
   if (Object.keys(req.query || {}).some(key => key !== 'action')) return res.status(400).json({ error: 'request' })
-  const key = process.env.EXCHANGERATE_API_KEY
+  const key = process.env.GENEH_API_KEY
   if (!key) return res.status(503).json({ error: 'fx_unavailable' })
   try {
     // Existing anonymous Firebase users remain eligible. No membership or Pro gate.

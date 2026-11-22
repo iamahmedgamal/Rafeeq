@@ -1,7 +1,9 @@
+import { validGenehSnapshot } from './genehFx.js'
 import { DELAYED_FX_CODES } from './delayedFxCandidate.js'
 const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0
 const FUTURE = 5 * 60 * 1000
 export function validStoredFxSnapshot(value, now = Date.now()) {
+  if (value?.source === 'geneh.app') return validGenehSnapshot(value, now)
   if (!value || value.source !== 'exchangerate.dev' || value.sourceUrl !== 'https://exchangerate.dev' || value.base !== 'EGP' || value.precision !== 'full' || value.providerDelayMs !== 900000 || value.rateType !== 'delayed-indicative') return false
   if (!['open', 'weekend', 'interbank_closed'].includes(value.marketSession)) return false
   const updated = Date.parse(value.updatedAt), fetched = Date.parse(value.fetchedAt)

@@ -1,14 +1,14 @@
 import { validStoredFxSnapshot } from './fxSnapshot.js'
-export const FX_CACHE_KEY = 'rafeeq_fx_cache_v3'
-export const FX_CACHE_TTL = 15 * 60 * 1000
+export const FX_CACHE_KEY = 'rafeeq_fx_cache_v4_geneh'
+export const FX_CACHE_TTL = 60 * 60 * 1000
 export const FX_MAX_SOURCE_AGE = 48 * 60 * 60 * 1000
 export const FX_CODES = ['USD', 'EUR', 'SAR', 'AED', 'GBP', 'KWD']
-export const FX_SOURCE_URL = 'https://exchangerate.dev'
+export const FX_SOURCE_URL = 'https://geneh.app'
 const FUTURE_TOLERANCE = 5 * 60 * 1000
 const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0
 
 export function validExchangeSnapshot(value, now = Date.now()) {
-  return validStoredFxSnapshot(value, now)
+  return value?.source === 'geneh.app' && validStoredFxSnapshot(value, now)
 }
 
 export function normalizeExchangeResponse(json, now = Date.now()) {

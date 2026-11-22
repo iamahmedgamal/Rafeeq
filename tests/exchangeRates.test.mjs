@@ -2,18 +2,18 @@ import test from 'node:test'
 import fs from 'node:fs'
 import { exchangeUpdatedLabel, exchangeRateLabel } from '../src/utils/exchangeDisplay.js'
 import assert from 'node:assert/strict'
-import { FX_CACHE_KEY, FX_CACHE_TTL, FX_MAX_SOURCE_AGE, normalizeExchangeResponse, exchangeCacheState, convertExchangeAmount } from '../src/utils/exchangeRates.js'
+import { FX_CACHE_KEY, FX_CACHE_TTL, normalizeExchangeResponse, exchangeCacheState, convertExchangeAmount } from '../src/utils/exchangeRates.js'
 import { fetchExchangeRates } from '../src/utils/freeApis.js'
 
 const now = Date.UTC(2026, 10, 22, 20)
-const fixture = () => ({ snapshot: {rates:{USD:53.813894,EUR:59.05,SAR:14.35,AED:14.65,GBP:70.47,KWD:172.92},base:'EGP',precision:'full',source:'exchangerate.dev',sourceUrl:'https://exchangerate.dev',providerDelayMs:900000,marketSession:'open',rateType:'delayed-indicative',effectiveAt:Object.fromEntries(['USD','EUR','SAR','AED','GBP','KWD'].map(code=>[code,new Date(now-3600000).toISOString()])),updatedAt:new Date(now-3600000).toISOString(),fetchedAt:new Date(now).toISOString()},stale:false })
+const fixture = () => ({ snapshot: {rates:{USD:53.813894,EUR:59.05,SAR:14.35,AED:14.65,GBP:70.47,KWD:172.92},base:'EGP',precision:'full',source:'geneh.app',sourceUrl:'https://geneh.app',providerDelayMs:3600000,rateType:'cbe-sell',effectiveAt:Object.fromEntries(['USD','EUR','SAR','AED','GBP','KWD'].map(code=>[code,new Date(now-3600000).toISOString()])),updatedAt:new Date(now-3600000).toISOString(),fetchedAt:new Date(now).toISOString()},stale:false })
 
 test('FX preserves validated app snapshot source time and precision', () => {
   const source=fixture(),result=normalizeExchangeResponse(source,now)
   assert.equal(result.updatedAt,source.snapshot.updatedAt)
   assert.equal(result.rates.USD,53.813894)
-  assert.equal(result.rateType,'delayed-indicative')
-  assert.equal(result.sourceUrl,'https://exchangerate.dev')
+  assert.equal(result.rateType,'cbe-sell')
+  assert.equal(result.sourceUrl,'https://geneh.app')
 })
 
 test('FX calculator rounds only at display, with correct reciprocal direction', () => {
@@ -25,10 +25,10 @@ test('FX calculator rounds only at display, with correct reciprocal direction', 
 })
 
 test('FX rejects wrong source,base,precision and malformed/missing currency rates', () => {
- for(const edit of [j=>{j.source='other'},j=>{j.base='USD'},j=>{j.precision='rounded'},j=>{delete j.rates.KWD},j=>{j.rates.USD=0},j=>{j.marketSession='unknown'}]){const value=fixture();edit(value.snapshot);assert.equal(normalizeExchangeResponse(value,now),null)}
+ for(const edit of [j=>{j.source='other'},j=>{j.base='USD'},j=>{j.precision='rounded'},j=>{delete j.rates.KWD},j=>{j.rates.USD=0},j=>{j.rateType='unknown'}]){const value=fixture();edit(value.snapshot);assert.equal(normalizeExchangeResponse(value,now),null)}
 })
 test('FX never substitutes fetch time for missing,old or future source timestamps',()=>{
- for(const timestamp of ['', 'invalid',new Date(now-FX_MAX_SOURCE_AGE-1).toISOString(),new Date(now+360000).toISOString()]){const value=fixture();value.snapshot.updatedAt=timestamp;assert.equal(normalizeExchangeResponse(value,now),null)}
+ for(const timestamp of ['', 'invalid',new Date(now-96*3600000-1).toISOString(),new Date(now+360000).toISOString()]){const value=fixture();value.snapshot.updatedAt=timestamp;assert.equal(normalizeExchangeResponse(value,now),null)}
 })
 
 test('FX cache expires at TTL or provider next-update time', () => {
@@ -46,7 +46,7 @@ test('FX old rounded v1 cache is not silently trusted or migrated', () => {
 
 test('FX source-age limit applies even if cache retrieval timestamp is recent', () => {
   const snapshot = normalizeExchangeResponse(fixture(), now)
-  assert.equal(exchangeCacheState({ ...snapshot, ts: now + FX_MAX_SOURCE_AGE }, now + FX_MAX_SOURCE_AGE), null)
+  assert.equal(exchangeCacheState({ ...snapshot, ts: now + 96*3600000 }, now + 96*3600000), null)
 })
 
 test('FX actual fetch/cache path rejects indefinite fallback and coalesces in-flight requests', async () => {
@@ -75,7 +75,7 @@ test('FX actual fetch/cache path rejects indefinite fallback and coalesces in-fl
     storage.set(FX_CACHE_KEY, JSON.stringify(cached))
     globalThis.fetch = async () => { throw Error('offline') }
     assert.equal((await fetchExchangeRates({getToken:async()=> 'fixture-token'})).stale, true)
-    cached.updatedAt = new Date(stamp - FX_MAX_SOURCE_AGE - 3600000).toISOString()
+    cached.updatedAt = new Date(stamp - 97*3600000).toISOString()
     storage.set(FX_CACHE_KEY, JSON.stringify(cached))
     assert.equal(await fetchExchangeRates({getToken:async()=> 'fixture-token'}), null)
     storage.clear()
@@ -95,10 +95,10 @@ test('FX display keeps the source time explicit and only rounds at presentation'
   assert.equal(exchangeUpdatedLabel('invalid'), 'وقت المصدر غير متاح')
   assert.ok(exchangeUpdatedLabel('Sun, 22 Nov 2026 00:02:32 +0000').includes('02:02'))
   const ui = fs.readFileSync('src/components/Abroad.jsx', 'utf8')
-  assert.ok(ui.includes('وقت سعر المصدر:'))
+  assert.ok(ui.includes('تحديث السعر:'))
   assert.ok(ui.includes('rates.stale'))
   assert.ok(ui.includes('rates.sourceUrl'))
-  assert.ok(ui.includes('مش بالضرورة نفس جوجل'))
+  assert.ok(ui.includes('سعر بيع البنك المركزي'))
   assert.ok(ui.includes('convertExchangeAmount(egpInput'))
   assert.ok(!ui.includes('egpInput * rates.rates'))
 })

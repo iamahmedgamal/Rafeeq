@@ -50,12 +50,17 @@ test('wiring: app reads settings/appContent, admin tab exists, app content write
   assert.match(rules, /match \/settings\/\{id\}\/versions\/\{version\} \{[^\n]*'profileAssets'\] && can\('settings'\)/)
 })
 
-test('admin appContent editor publish is gated to emulator builds until the production path is approved', () => {
+test('admin content editors enable the verified server route while preserving readiness and direct-write denial', () => {
   const src = readFileSync('src/admin/AdminAppContent.jsx', 'utf8')
-  assert.match(src, /PUBLISH_ENABLED = import\.meta\.env\.VITE_FIREBASE_EMULATORS === '1'/)
+  assert.match(src, /PUBLISH_ENABLED = true/)
   assert.match(src, /disabled=\{busy \|\| !ready \|\| !PUBLISH_ENABLED\}/)
   assert.doesNotMatch(src, /setDoc|addDoc|await audit\(/)
   assert.match(src, /appContentApi/)
+  const site = readFileSync('src/admin/AdminSiteContent.jsx', 'utf8')
+  assert.match(site, /PUBLISH_ENABLED = true/)
+  assert.match(site, /disabled=\{busy \|\| !ready \|\| !PUBLISH_ENABLED\}/)
+  assert.doesNotMatch(site, /setDoc|addDoc|await audit\(/)
+  assert.match(site, /siteContentApi/)
 })
 
 test('metro viewer uses the user-supplied high-resolution map (2676x4000 PNG, unmodified)', () => {

@@ -10,8 +10,8 @@ import { useModal } from '../utils/useModal'
 import { appContentApi } from './appContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 
-// Kept closed in production until the matched server/rules/editor candidate is verified.
-const PUBLISH_ENABLED = import.meta.env.VITE_FIREBASE_EMULATORS === '1'
+// Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
+const PUBLISH_ENABLED = true
 const NOTE_KINDS = [
   { kind: 'familyVaccines', title: 'بيانات اللقاحات: اسم وطريقة ومكان', subtitle: 'تعديل نصوص بمصدر فقط. مفيش تغيير للأعمار أو عدد الجرعات أو حالة التحقق أو سجلات الأسرة.', label: 'بند اللقاح', fields: [{ key: 'name', label: 'الاسم' }, { key: 'method', label: 'طريقة الإعطاء' }, { key: 'place', label: 'المكان' }], options: FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional].map(row => ({ id: row.id, label: stage.label + ' / ' + row.name, base: row }))), keys: id => ({ itemId: id }) },
   { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },

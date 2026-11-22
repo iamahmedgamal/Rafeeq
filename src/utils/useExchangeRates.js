@@ -21,7 +21,7 @@ export function useExchangeRates(active = true) {
       }
     }
     load()
-    const interval = setInterval(load, 15 * 60 * 1000)
+    const interval = setInterval(load, 60 * 60 * 1000)
     const onVisible = () => { if (!document.hidden) load() }
     document.addEventListener('visibilitychange', onVisible)
     return () => { live = false; clearInterval(interval); document.removeEventListener('visibilitychange', onVisible) }

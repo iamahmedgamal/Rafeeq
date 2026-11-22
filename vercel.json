@@ -1,8 +1,16 @@
 {
-  "git": { "deploymentEnabled": { "staging/*": false } },
+  "git": {
+    "deploymentEnabled": {
+      "staging/*": false
+    }
+  },
   "buildCommand": "npm run lint && npm test && npm run build",
   "redirects": [
-    { "source": "/version.json", "destination": "/api/account?action=android_release", "permanent": false }
+    {
+      "source": "/version.json",
+      "destination": "/api/account?action=android_release",
+      "permanent": false
+    }
   ],
   "rewrites": [
     {
@@ -51,11 +59,21 @@
   "headers": [
     {
       "source": "/build-info.json",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
       "source": "/version.json",
-      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     },
     {
       "source": "/(.*)",
@@ -95,5 +113,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/ip.js": {
+      "maxDuration": 30
+    }
+  }
 }

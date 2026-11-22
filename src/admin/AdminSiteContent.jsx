@@ -6,7 +6,8 @@ import { useModal } from '../utils/useModal'
 import { siteContentApi } from './siteContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 
-const PUBLISH_ENABLED = import.meta.env.VITE_FIREBASE_EMULATORS === '1'
+// Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
+const PUBLISH_ENABLED = true
 const LABELS = { services: 'المصالح الحكومية', transit: 'المواصلات', worship: 'الصلاة والمصحف', family: 'بيتك وولادك', cards: 'بطاقات رفيق', products: 'دليل المنتجات', ai: 'مساعد رفيق' }
 const COPY_FIELDS = { title: 'العنوان بالعربي', titleEn: 'العنوان بالإنجليزي', body: 'الوصف بالعربي', bodyEn: 'الوصف بالإنجليزي' }
 const emptyFeature = { title: '', body: '', titleEn: '', bodyEn: '' }

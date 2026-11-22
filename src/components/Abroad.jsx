@@ -36,13 +36,11 @@ export default function Abroad() {
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />أسعار الصرف مقابل الجنيه المصري</h3>
-            <button type="button" onClick={refreshRates} disabled={ratesLoading} className="rounded-lg border border-softgray px-2 py-1 text-[11px] font-bold text-brand disabled:opacity-50">{ratesLoading ? 'جارٍ التحقق…' : 'تحقّق من التحديث'}</button>
+            <button type="button" onClick={refreshRates} disabled={ratesLoading} className="rounded-lg border border-softgray px-2 py-1 text-[11px] font-bold text-brand disabled:opacity-50">{ratesLoading ? 'جارٍ التحقق…' : 'تحديث'}</button>
           </div>
-          <p className="text-[11px] leading-5 text-slate-600 dark:text-slate-300">أسعار استرشادية متأخرة 15 دقيقة عن السوق. بنطلب أحدث المتاح كل ربع ساعة، مش سعر شراء أو بيع بنك، ومش بالضرورة نفس جوجل.</p>
-          <p className="text-[11px] leading-5 text-slate-500">وقت سعر المصدر: {exchangeUpdatedLabel(rates.updatedAt)}</p>
-          {rates.stale && <p role="status" className="rounded-xl bg-amber-50 p-2 text-[11px] leading-5 text-amber-900">تعذّر تحديث الأسعار. دي آخر نسخة محفوظة بوقت المصدر المكتوب، مش سعر لحظي. اتأكد قبل أي معاملة.</p>}
-          {rates.marketSession !== 'open'&&<p className="rounded-lg bg-amber-50 p-2 text-[11px] text-amber-800 dark:bg-amber-950 dark:text-amber-200">السوق مقفول، المعروض آخر سعر متاح بوقت المصدر، مش سعر لحظي. بنخفي السعر لو عدى 4 أيام.</p>}
-          <p className="text-[10px] text-slate-500">الأسعار من <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">Rates by Exchangerate.dev</a>. التحقق من الاتصال مش معناه إن المصدر نشر سعرًا جديدًا.</p>
+          <p className="text-[11px] leading-5 text-slate-600 dark:text-slate-300">سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.</p>
+          <p className="text-[10px] leading-5 text-slate-500">تحديث السعر: {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="text-brand underline">جنيه</a> · مراجعة كل ساعة</p>
+          {rates.stale && <p role="status" className="text-[11px] text-amber-800 dark:text-amber-200">تعذّر التحديث، المعروض آخر سعر محفوظ بالتاريخ المكتوب.</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {Object.entries(rates.rates).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">
@@ -51,6 +49,12 @@ export default function Abroad() {
               </div>
             ))}
           </div>
+          <details className="text-[11px] text-slate-600 dark:text-slate-300">
+            <summary className="cursor-pointer">مقارنة أسعار البنوك</summary>
+            <p className="py-1">شراء: البنك يشتري منك. بيع: تشتري من البنك. اتأكد منه قبل الصرف.</p>
+            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:'بنك مصر',nbe:'البنك الأهلي المصري',cib:'CIB'}[bank.bank]} · شراء {exchangeRateLabel(bank.buy)} · بيع {exchangeRateLabel(bank.sell)}<span className="block text-[10px] text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
+            <a href="https://geneh.app/en/rates" target="_blank" rel="noreferrer" className="underline">كل البنوك على جنيه</a>
+          </details>
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <span className="font-bold">حاسبة سريعة:</span>
             <input type="number" min="0" value={egpInput} onChange={e => setEgpInput(Math.max(0, Number(e.target.value) || 0))} className="w-20 rounded-xl border border-softgray bg-paper px-2.5 py-1 text-center font-bold dark:border-night-line dark:bg-night" />
