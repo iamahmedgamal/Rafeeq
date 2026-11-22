@@ -31,6 +31,10 @@ export function isValidHttpsUrl(value) {
   }
 }
 
+export function isValidIsoDate(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
+}
+
 export function validatePlacesDataset(placesByService = {}, publicStations = []) {
   const errors = []
   const warnings = []
@@ -111,7 +115,7 @@ export function validateServicesDataset(builtin = [], emergency = []) {
     if (!Array.isArray(svc?.steps) || svc.steps.length === 0) errors.push(`Service "${svc?.id}" missing steps`)
     if (!Array.isArray(svc?.docs) || svc.docs.length === 0) errors.push(`Service "${svc?.id}" missing docs`)
     if (!svc?.source) warnings.push(`Service "${svc?.id}" missing provenance source`)
-    if (!svc?.verifiedAt) warnings.push(`Service "${svc?.id}" missing verifiedAt`)
+    if (!svc?.verifiedAt && !svc?.checkedAt && !svc?.legacyVerifiedAt && svc?.unverified !== true) warnings.push(`Service "${svc?.id}" missing verifiedAt`)
     if (svc?.link && !isValidHttpUrl(svc.link)) errors.push(`Invalid link for service "${svc?.id}": ${svc.link}`)
   }
 

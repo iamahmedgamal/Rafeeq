@@ -1,0 +1,3 @@
+const {initializeTestEnvironment}=require('/downloads/rafeeq-successor/node_modules/@firebase/rules-unit-testing')
+const {doc,setDoc}=require('/downloads/rafeeq-successor/node_modules/firebase/firestore')
+;(async()=>{const env=await initializeTestEnvironment({projectId:'rafeeq-22196',firestore:{host:'127.0.0.1',port:8085}});await env.withSecurityRulesDisabled(async c=>{const db=c.firestore(),now=Date.now();for(const [id,delta]of[['qa-recent',-10000],['qa-old',-240000],['qa-future',3600000]])await setDoc(doc(db,'presence',id),{ts:new Date(now+delta)});await setDoc(doc(db,'users','legacy-unknown'),{name:'Legacy QA',email:'legacy@example.test',device:'Legacy fixture',lastSeen:new Date(),firstSeen:new Date(),platform:'desktop'})});await env.cleanup()})()

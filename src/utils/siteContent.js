@@ -1,4 +1,4 @@
-import { isValidHttpsUrl } from './dataValidation.js'
+import { isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
 
 // Public, content-only overrides for the website feature cards and short notes on train cards.
 // Anything missing or invalid falls back to the built-in text. Validation here runs in the browser,
@@ -11,7 +11,7 @@ const text = (value, max) => {
   const plain = value.replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
   return plain.length > max ? '' : plain
 }
-const isDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
+const isDate = isValidIsoDate
 
 export function normalizeSiteContent(raw) {
   const out = { features: {}, trainNotes: {} }
@@ -41,4 +41,20 @@ export function featureCopy(content, id, lang, base) {
   if (!row) return base
   const en = lang === 'en'
   return { title: (en ? row.titleEn : row.title) || base.title, body: (en ? row.bodyEn : row.body) || base.body }
+}
+
+// Draft-only issues that must not be silently discarded by object-key normalization.
+export function siteTrainDraftIssues(rows = []) {
+  const issues = [], seen = new Set()
+  for (const [index, row] of rows.entries()) {
+    const no = typeof row?.no === 'string' ? row.no.trim() : ''
+    if (!no) {
+      if ([row?.note, row?.reviewedAt, row?.source].some(value => typeof value === 'string' && value.trim())) issues.push({ index, code: 'missing-number' })
+      continue
+    }
+    if (seen.has(no)) issues.push({ index, code: 'duplicate-number' })
+    seen.add(no)
+    if (typeof row.source === 'string' && row.source.trim() && !isValidHttpsUrl(row.source.trim())) issues.push({ index, code: 'invalid-source' })
+  }
+  return issues
 }

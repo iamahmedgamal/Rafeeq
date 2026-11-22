@@ -1,3 +1,4 @@
+export const REVIEW_WORD_ADDITIONS = ['kosomak', 'kosomko', 'kosomkom', 'kossomak', 'kossomk', 'kosomek', 'sharmoota', 'sharmootah', 'sharmout', 'metnaak', 'mtnaka', 'm3aras', 'ya khawal', 'ebn el kalb', 'ibn el kalb', 'ابن الجزمة', 'يا جزمة', 'هقتلك', 'هفضحك', 'هأذيك', 'هاذيك', 'هكسر عضمك', 'fck', 'phuck', 'phuk', 'stfu']
 export const DEFAULT_BLOCKED_WORDS = [
   // Arabic profanity & abuse (normalized)
   'كس', 'كسم', 'احا', 'شرموط', 'شرموطه', 'عرص', 'خول', 'متناك', 'منيوك', 'قحب', 'لبوه', 'وسخ', 'زباله', 'ابن الكلب', 'ابن الحرام', 'يلعن', 'عاهر', 'كلب', 'حمار', 'غبي', 'حيوان', 'تافه', 'حقير', 'زبال', 'نجس', 'سافل', 'منحط', 'كسمك', 'كس امك', 'يا ابن',
@@ -8,6 +9,7 @@ export const DEFAULT_BLOCKED_WORDS = [
   'كسمكم', 'كسمها', 'كسمه', 'كس امه', 'كس امها', 'كس اختك', 'كس عرضك', 'شرموطتكم', 'تعريص', 'معرصين', 'خولات', 'شراميط', 'منايك', 'متناكين', 'قحاب', 'لباوي', 'نيك', 'انيكك', 'هنيكك', 'يتناك', 'تتناك',
   'زبر', 'زبري', 'كسك', 'طيزها', 'طيزه', 'مصمص', 'بعبص', 'بعبصة', 'تحرش', 'متحرش', 'قواد', 'ديوث', 'قرني', 'مأجور', 'كلاب', 'حمير', 'بهايم', 'بهيمة', 'خنزير', 'خنازير', 'ملعون', 'لعنة الله عليك',
   'يلعن سلسفيل', 'يلعن ميتين', 'ميتين امك', 'ميتين ابوك', 'كفر', 'زنديق', 'ملحد كلب', 'انتحر', 'موت نفسك', 'احرق نفسك',
+  ...REVIEW_WORD_ADDITIONS,
   // Spam / scam / phishing keywords
   'اربح مليون', 'كود شحن مجاني', 'هكر حسابات', 'تواصل واتساب فقط للربح', 'فوركس مضمون', 'استثمار مضمون 100%',
   // English profanity & abuse
@@ -17,6 +19,7 @@ export const DEFAULT_BLOCKED_WORDS = [
 export function normalizeModerationText(text = '') {
   return String(text || '')
     .toLowerCase()
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
     // Remove Arabic diacritics & tatweel
     .replace(/[\u064B-\u0652\u0640]/g, '')
     // Normalize Arabic letters
@@ -56,7 +59,7 @@ export function checkProfanity(text = '', { blockedWords = DEFAULT_BLOCKED_WORDS
     const w = normalizeModerationText(rawWord)
     if (!w || wlSet.has(w)) continue
     if (w.includes(' ')) {
-      if (scanText.includes(w)) return { ok: false, matchedWord: rawWord }
+      if ((' '+scanText+' ').includes(' '+w+' ')) return { ok: false, matchedWord: rawWord }
     } else {
       if (tokens.includes(w)) return { ok: false, matchedWord: rawWord }
       if (w.length >= 3 && spaced.some(sp => sp.includes(w))) return { ok: false, matchedWord: rawWord }

@@ -1,10 +1,11 @@
+import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
-import { useEffect, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc } from 'firebase/firestore'
+import { useEffect, useRef, useState } from 'react'
+import { collection, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
-import { DEFAULT_BLOCKED_WORDS } from './utils/profanityFilter'
+import { DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from './utils/profanityFilter'
 import AvatarSvg from './components/AvatarSvg'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
@@ -13,14 +14,23 @@ const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-x
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
   const [posts, setPosts] = useState([])
+  const [postCursor, setPostCursor] = useState(null)
+  const [postMore, setPostMore] = useState(false)
+  const [postBusy, setPostBusy] = useState(false)
+  const [commentHistory, setCommentHistory] = useState({})
+  const [legacyReports,setLegacyReports]=useState([])
   const [reports, setReports] = useState([])
   const [profiles, setProfiles] = useState([])
+  const [reviewCursor,setReviewCursor]=useState(null),[reviewMore,setReviewMore]=useState(false),[reviewLoading,setReviewLoading]=useState(false)
   const [modLogs, setModLogs] = useState([])
   const [blockedText, setBlockedText] = useState(DEFAULT_BLOCKED_WORDS.join(', '))
   const [whitelistText, setWhitelistText] = useState('')
-  const [reservedText, setReservedText] = useState('rafeeq, admin, support, owner, staff, mod, moderator, official')
+  const [reservedText, setReservedText] = useState(RESERVED_USERNAMES.join(', '))
   const [usersMap, setUsersMap] = useState({})
   const [q, setQ] = useState('')
+  const [editComment,setEditComment]=useState(null),[commentSaving,setCommentSaving]=useState(false)
+  const commentSaveLock=useRef(false)
+  const [editExpected,setEditExpected]=useState(null)
   const [editId, setEditId] = useState(null)
   const [editTitle, setEditTitle] = useState('')
   const [editBody, setEditBody] = useState('')
@@ -30,17 +40,31 @@ export default function AdminCommunity({ onInspectUser }) {
   const [dmTarget, setDmTarget] = useState(null) // { uid, email, name, body }
   const [msg, setMsg] = useState('')
 
+  const [dataLoading,setDataLoading]=useState(false),[dataLoaded,setDataLoaded]=useState(false),[dataError,setDataError]=useState('')
+  const dataRevision=useRef(0)
   const loadAll = async () => {
+    const revision=++dataRevision.current
+    setDataLoading(true);setDataError('')
+    let timeout
     try {
-      const [pSnap, rSnap, prSnap, uSnap, mSnap, mlSnap] = await Promise.all([
+      await auth.authStateReady?.()
+      if(!auth.currentUser)throw new Error('No authenticated session')
+      const [pSnap, rSnap, prSnap, uSnap, mSnap, mlSnap, pendingSnap, legacySnap] = await Promise.race([Promise.all([
         getDocs(query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'), limit(80))),
         getDocs(query(collection(db, 'communityReports'), orderBy('ts', 'desc'), limit(80))),
         getDocs(query(collection(db, 'communityProfiles'), orderBy('points', 'desc'), limit(150))),
         getDocs(query(collection(db, 'users'), limit(150))),
         getDoc(doc(db, 'settings', 'moderation')),
-        getDocs(query(collection(db, 'communityModerationLogs'), orderBy('ts', 'desc'), limit(40)))
-      ])
+        getDocs(query(collection(db, 'communityModerationLogs'), orderBy('ts', 'desc'), limit(40))),
+        getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),limit(50))),
+        getDocs(query(collection(db,'userReports'),limit(30)))
+      ]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Community read timeout')),15000)})])
+      if(revision!==dataRevision.current)return false
+      setDataLoaded(true)
       setPosts(pSnap.docs.map(d => ({ id: d.id, ...d.data() })))
+      setPostCursor(pSnap.docs.at(-1)||null)
+      setPostMore(pSnap.size===80)
+      setLegacyReports(legacySnap.docs.map(d=>({id:d.id,...d.data()})))
       setReports(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
       setProfiles(prSnap.docs.map(d => ({ id: d.id, ...d.data() })))
       const um = {}
@@ -48,19 +72,56 @@ export default function AdminCommunity({ onInspectUser }) {
       setUsersMap(um)
       if (mSnap.exists()) {
         const md = mSnap.data()
-        if (Array.isArray(md.blockedWords)) setBlockedText(md.blockedWords.join(', '))
+        if (Array.isArray(md.blockedWords)) setBlockedText([...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '))
         if (Array.isArray(md.whitelistWords)) setWhitelistText(md.whitelistWords.join(', '))
-        if (Array.isArray(md.reservedUsernames)) setReservedText(md.reservedUsernames.join(', '))
+        if (Array.isArray(md.reservedUsernames)) setReservedText([...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '))
       }
-      setModLogs(mlSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
+      setModLogs([...new Map([...pendingSnap.docs,...mlSnap.docs].map(d=>[d.id,{id:d.id,...d.data()}])).values()])
+      setReviewCursor(pendingSnap.docs.at(-1)||null);setReviewMore(pendingSnap.size===50)
+      return true
+    } catch (error) {console.warn('Community server refresh failed',error?.code||'timeout-or-offline');if(revision===dataRevision.current)setDataError('بيانات المجتمع ما اتأكدتش من الخادم. المعروض، لو موجود، آخر نسخة اتحمّلت. حدّث وجرب تاني.');return false}
+    finally {clearTimeout(timeout);if(revision===dataRevision.current)setDataLoading(false)}
+  }
+
+  const refreshLock=useRef(false)
+  const retryAll=async()=>{
+    if(refreshLock.current)return
+    refreshLock.current=true;setDataLoading(true)
+    try{await disableNetwork(db);await enableNetwork(db);return await loadAll()}
+    catch{setDataError('تعذر تجديد الاتصال. آخر بيانات اتحمّلت لسه محفوظة، جرّب تاني لما الاتصال يرجع.');setDataLoading(false);return false}
+    finally{refreshLock.current=false}
+  }
+  const loadMoreReviews=async()=>{
+    if(reviewLoading||!reviewCursor)return
+    setReviewLoading(true)
+    try{const snap=await getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),startAfter(reviewCursor),limit(50)));setModLogs(old=>[...new Map([...old,...snap.docs.map(d=>({id:d.id,...d.data()}))].map(row=>[row.id,row])).values()]);setReviewCursor(snap.docs.at(-1)||null);setReviewMore(snap.size===50)}
+    catch{setMsg('طلبات المراجعة الأقدم ما اتحمّلتش. جرّب تاني.')}
+    finally{setReviewLoading(false)}
+  }
+  const loadOlderPosts=async()=>{
+    if(postBusy||!postCursor)return
+    setPostBusy(true)
+    try{
+      const snapshot=await getDocs(query(collection(db,'communityPosts'),orderBy('createdAt','desc'),startAfter(postCursor),limit(80)))
+      setPosts(old=>[...old,...snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(row=>!old.some(p=>p.id===row.id))])
+      setPostCursor(snapshot.docs.at(-1)||null);setPostMore(snapshot.size===80)
+    }catch{setMsg('المنشورات الأقدم ما اتحمّلتش. جرّب تاني.')}
+    finally{setPostBusy(false)}
+  }
+  const loadCommentHistory=async(postId,more=false)=>{
+    const current=commentHistory[postId]
+    if(current?.busy)return
+    setCommentHistory(old=>({...old,[postId]:{...current,open:true,busy:true,error:''}}))
+    try{
+      const filters=[orderBy('createdAt','desc'),...(more&&current?.cursor?[startAfter(current.cursor)]:[]),limit(50)]
+      const snapshot=await getDocs(query(collection(db,'communityPosts',postId,'comments'),...filters))
+      setCommentHistory(old=>({...old,[postId]:{open:true,busy:false,error:'',rows:[...(more?current?.rows||[]:[]),...snapshot.docs.map(d=>({id:d.id,...d.data()}))],cursor:snapshot.docs.at(-1)||null,more:snapshot.size===50}}))
+    }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}
   }
 
   useModal(!!editUser,()=>setEditUser(null))
   useModal(!!dmTarget,()=>setDmTarget(null))
-  useEffect(() => {
-    getDocs(query(collection(db, 'userReports'), orderBy('createdAt', 'desc'), limit(30))).then(s => setReports(s.docs.map(d => ({ id: d.id, ...d.data() })))).catch(() => {});
-    loadAll() }, [])
+  useEffect(() => { loadAll() }, [])
 
   const callAdmin = async payload => {
     setMsg('')
@@ -81,6 +142,15 @@ export default function AdminCommunity({ onInspectUser }) {
     }
   }
 
+  const saveCommentEdit=async()=>{
+    if(!editComment||commentSaveLock.current)return
+    const current=editComment
+    commentSaveLock.current=true;setCommentSaving(true)
+    try{if(await callAdmin({action:'admin_edit',targetType:'comment',postId:current.postId,commentId:current.id,body:current.body,expectedBody:current.expectedBody})){await loadCommentHistory(current.postId);setEditComment(null);setMsg('اتحفظ التعليق. وسم التعديل بيظهر للناس.')}}
+    finally{commentSaveLock.current=false;setCommentSaving(false)}
+  }
+  const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
+  const saveFilterReview=async(reviewId,decision)=>{if(reviewSaveLock.current)return;reviewSaveLock.current=true;setReviewSaving(true);try{if(await callAdmin({action:'admin_review_filtered',reviewId,decision}))setMsg(decision==='approve'?'الموافقة اتحفظت والمحتوى اتحدّث. مفيش نقاط أو عقوبات تلقائية.':'طلب المراجعة اتقفل من غير نشر النص المقترح. النص محفوظ ومفيش حظر تلقائي.')}finally{reviewSaveLock.current=false;setReviewSaving(false)}}
   const saveModerationWords = async () => {
     const blockedWords = blockedText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
     const whitelistWords = whitelistText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
@@ -133,15 +203,16 @@ export default function AdminCommunity({ onInspectUser }) {
     <div className="space-y-4">
       <div className={card + ' flex flex-wrap items-center justify-between gap-2'}>
         <div>
+          <button type="button" disabled={dataLoading} onClick={retryAll} className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
           <h2 className="font-bold">إدارة المجتمع وقاعدة بيانات الأعضاء</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {[
-            ['posts', `البوستات (${posts.length})`],
-            ['reports', `البلاغات (${reports.filter(r => r.status === 'open').length})`],
-            ['users', `الأعضاء (${profiles.length})`],
-            ['moderation', `الفلاتر والمحجوز (${modLogs.length})`]
+            ['posts', `البوستات (${dataLoaded?posts.length:'...'})`],
+            ['reports', `البلاغات (${dataLoaded?reports.filter(r => r.status === 'open').length:'...'})`],
+            ['users', `الأعضاء (${dataLoaded?profiles.length:'...'})`],
+            ['moderation', `الفلاتر والمحجوز (${dataLoaded?modLogs.length:'...'})`]
           ].map(([k, l]) => (
             <button key={k} onClick={() => setSub(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>{l}</button>
           ))}
@@ -155,6 +226,8 @@ export default function AdminCommunity({ onInspectUser }) {
         </div>
       )}
 
+      {dataError&&<p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-bold text-amber-950">{dataError}</p>}
+      {!dataLoaded&&<p role="status" className="text-xs text-slate-500">{dataLoading?'البيانات لسه بتتحمل، الأعداد مش مؤكدة بعد.':'الأعداد والبيانات مش مؤكدة لحد ما التحميل ينجح.'}</p>}
       {msg && <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{msg}</p>}
 
       {sub === 'posts' && (
@@ -178,7 +251,7 @@ export default function AdminCommunity({ onInspectUser }) {
                   {p.status==='active'&&<button type="button" onClick={async()=>{
                     if(await callAdmin({action:'points_knowledge_stage',reference:p.id}))setMsg('المرجع وصل لرادار الأسرة للمراجعة، من غير نشر نص المشاركة.')
                   }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">ترشيح للرادار</button>}
-                  <button onClick={() => { setEditId(p.id); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
+                  <button disabled={['deleted','deleted_by_user'].includes(p.status)||p.deletedByUser} onClick={() => { setEditId(p.id); setEditExpected({body:p.body,title:p.title}); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
                   {p.status==='active'&&!p.qualifiedAt&&<button type="button" onClick={()=>{if(window.confirm('اعتماد المنشور كمساهمة مفيدة؟'))callAdmin({action:'points_post_award',reference:p.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد مساهمة</button>}
                   {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
                   {p.status === 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'hidden' })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}
@@ -187,10 +260,10 @@ export default function AdminCommunity({ onInspectUser }) {
               </div>
               {editId === p.id ? (
                 <div className="space-y-2 pt-1">
-                  <input className={inp} value={editTitle} onChange={e => setEditTitle(e.target.value)} />
-                  <textarea className={inp} rows={3} value={editBody} onChange={e => setEditBody(e.target.value)} />
+                  <input aria-label="عنوان المنشور المعدل" className={inp} value={editTitle} onChange={e => setEditTitle(e.target.value)} />
+                  <textarea aria-label="نص المنشور المعدل" className={inp} rows={3} value={editBody} onChange={e => setEditBody(e.target.value)} />
                   <div className="flex gap-2">
-                    <button onClick={async () => { if (await callAdmin({ action: 'admin_edit', targetType: 'post', postId: p.id, title: editTitle, body: editBody })) setEditId(null) }} className="rounded-xl bg-brand px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
+                    <button onClick={async () => { if (await callAdmin({ action: 'admin_edit', targetType: 'post', postId: p.id, title: editTitle, body: editBody, expectedBody:editExpected?.body, expectedTitle:editExpected?.title })) setEditId(null) }} className="rounded-xl bg-brand px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
                     <button onClick={() => setEditId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">إلغاء</button>
                   </div>
                 </div>
@@ -200,8 +273,25 @@ export default function AdminCommunity({ onInspectUser }) {
                   <p className="text-slate-600 dark:text-slate-300">{p.body}</p>
                 </>
               )}
+              <button type="button" aria-expanded={!!commentHistory[p.id]?.open} className="rounded-xl border border-line px-3 py-2 font-bold text-brand dark:text-mint" onClick={()=>commentHistory[p.id]?.open?setCommentHistory(old=>({...old,[p.id]:{...old[p.id],open:false}})):loadCommentHistory(p.id)}>سجل التعليقات، بما فيها المحذوفة</button>
+              {commentHistory[p.id]?.open&&<section aria-label="سجل تعليقات المنشور" className="space-y-2 rounded-xl border border-line p-3">
+                <p className="text-slate-500">سجل للإدارة فقط. العرض ده مش بيعيد نشر أي تعليق.</p>
+                {(commentHistory[p.id].rows||[]).map(c=><article key={c.id} className="rounded-lg bg-slate-50 p-3 dark:bg-night">
+                  <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span>{c.status||'غير محدد'}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
+                  {c.parentCommentId&&<p className="text-slate-500">رد على تعليق: <bdi>{c.parentCommentId}</bdi></p>}
+                  <p dir="auto" className="whitespace-pre-wrap break-words">{c.body}</p>
+                  {!['deleted','deleted_by_user'].includes(c.status)&&!c.deletedByUser&&<button type="button" className="mt-2 font-bold text-brand underline" disabled={commentSaving} onClick={()=>setEditComment({postId:p.id,id:c.id,body:c.body,expectedBody:c.body})}>تعديل التعليق</button>}
+                  {editComment?.postId===p.id&&editComment.id===c.id&&<div className="mt-2 space-y-2"><p>بعد الحفظ هيظهر للناس وسم التعديل.</p><textarea aria-label="تعديل تعليق المجتمع" rows={3} maxLength={1000} className={inp} disabled={commentSaving} value={editComment.body} onChange={e=>setEditComment(current=>({...current,body:e.target.value}))}/><div className="flex gap-2"><button type="button" disabled={commentSaving||!editComment.body.trim()} onClick={saveCommentEdit} className="rounded-xl bg-brand px-3 py-2 font-bold text-white">حفظ تعديل التعليق</button><button type="button" disabled={commentSaving} onClick={()=>setEditComment(null)}>إلغاء التعديل</button></div></div>}
+                </article>)}
+                {!commentHistory[p.id].busy&&!commentHistory[p.id].error&&!commentHistory[p.id].rows?.length&&<p>مفيش تعليقات مسجلة.</p>}
+                {commentHistory[p.id].error&&<p role="alert">{commentHistory[p.id].error}</p>}
+                {commentHistory[p.id].busy&&<p role="status">جاري تحميل السجل…</p>}
+                {(commentHistory[p.id].more||commentHistory[p.id].error)&&<button type="button" disabled={commentHistory[p.id].busy} className="font-bold underline" onClick={()=>loadCommentHistory(p.id,!!commentHistory[p.id].more)}>{commentHistory[p.id].error?'إعادة المحاولة':'تحميل تعليقات أقدم'}</button>}
+              </section>}
             </div>
           ))}
+          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {posts.length}. الأحدث أولًا، بما فيها المحذوفة.</p>
+          {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':'تحميل منشورات أقدم'}</button>}
         </div>
       )}
 
@@ -227,7 +317,8 @@ export default function AdminCommunity({ onInspectUser }) {
               </div>
             </div>
           ))}
-          {!reports.length && <p className={card + ' text-xs text-slate-500'}>لا توجد بلاغات حالياً.</p>}
+          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30 ({legacyReports.length})</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'} · منشور: {r.postId||'غير محدد'}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
+          {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>لا توجد بلاغات حالياً.</p>}
         </div>
       )}
 
@@ -272,31 +363,38 @@ export default function AdminCommunity({ onInspectUser }) {
               </div>
             )
           })}
-          {!filteredProfiles.length && <p className={card + ' text-xs text-slate-500'}>لا يوجد أعضاء مطابقون للبحث.</p>}
+          {dataLoaded&&!filteredProfiles.length && <p className={card + ' text-xs text-slate-500'}>لا يوجد أعضاء مطابقون للبحث.</p>}
         </div>
       )}
 
       {sub === 'moderation' && (
         <div className="space-y-3">
           <div className={card + ' space-y-2.5 text-xs'}>
-            <h3 className="font-bold text-sm">قائمة الكلمات المحظورة (افصل بفاصلة)</h3>
+            <h3 className="font-bold text-sm">ألفاظ التشابه المحتمل للمراجعة (افصل بفاصلة)</h3>
+            <p className="text-slate-500">الألفاظ الإضافية بتدخل فلتر المراجعة دائماً، مش بتعمل عقوبة. استخدم القائمة البيضاء لاستثناء الألفاظ المسموحة.</p>
             <textarea rows={3} className={inp} value={blockedText} onChange={e => setBlockedText(e.target.value)} />
             <h3 className="font-bold text-sm">القائمة البيضاء / الاستثناءات (White List)</h3>
             <textarea rows={2} className={inp} placeholder="كلمات مسموحة حتى لو تشابهت..." value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
             <h3 className="font-bold text-sm">اليوزرات المحجوزة للإدارة فقط (Reserved Usernames)</h3>
-            <textarea rows={2} className={inp} dir="ltr" placeholder="rafeeq, admin, support, jimmy..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
+            <textarea rows={4} className={inp} dir="ltr" placeholder="أسماء إضافية محجوزة..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
+            <p className="mt-1 text-[10px] text-slate-500">أسماء الإدارة والدعم ورفيق الأساسية محمية دائماً، ومعاها الأسماء المكررة والمتسلسلة جداً. الحجز يمنع المطالبة الجديدة، مش بيسحب أسماء حسابات موجودة. الإدارة تقدر تخصّص اسماً محجوزاً من ملف المستخدم.</p>
             <button onClick={saveModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
           </div>
           <div className={card + ' space-y-2 text-xs'}>
-            <h3 className="font-bold text-sm">محاولات النشر المرفوضة تلقائياً ({modLogs.length})</h3>
+            <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر، المعروض ({dataLoaded?modLogs.length:'...'})</h3>
+            <p className="text-slate-500">التشابه اللفظي مش مخالفة مؤكدة. النصوص المقترحة مش ظاهرة للناس، وتعديلات المنشورات ما بتبدلش النسخة المنشورة إلا بعد الموافقة. القرار يدوي، من غير حظر أو إنذار عقابي أو نقاط تلقائية.</p>
             {modLogs.map(ml => (
               <div key={ml.id} className="rounded-xl bg-slate-50 p-2.5 dark:bg-night">
-                <p className="font-bold text-red-600">كلمة مطابقة: {ml.matchedWord} · ({ml.type})</p>
-                <p className="text-slate-600 dark:text-slate-300">{ml.preview}</p>
+                <p className="font-bold text-amber-700">تشابه محتمل: {ml.matchedWord} · ({ml.type}) · {ml.status==='pending'?'معلق':ml.status==='approved'?'نُشر بعد المراجعة':ml.status==='rejected'?'لم يُنشر':ml.status==='superseded'?'استُبدل بطلب أحدث':'سجل قديم'}</p>
+                {ml.operation==='edit_post'&&<div className="my-2 space-y-1 rounded-xl border border-line bg-white p-2 dark:bg-night-2"><p className="font-bold">تعديل مقترح. النسخة وقت إرسال الطلب:</p><p dir="auto" className="break-words font-bold">{ml.originalTitle}</p><p dir="auto" className="whitespace-pre-wrap break-words">{ml.originalBody}</p><p className="pt-2 font-bold text-amber-700">النص المقترح للمراجعة:</p></div>}
+                {ml.title&&<p className="font-bold" dir="auto">{ml.title}</p>}
+                <p dir="auto" className="whitespace-pre-wrap break-words text-slate-600 dark:text-slate-300">{ml.fullText||ml.preview}</p>
+                {ml.status==='pending'&&ml.source==='automatic_filter'&&<div className="mt-2 flex flex-wrap gap-2"><button type="button" disabled={reviewSaving} onClick={()=>saveFilterReview(ml.id,'approve')} className="rounded-xl bg-brand px-3 py-2 font-bold text-white">{ml.operation==='edit_post'?'اعتماد التعديل مع وسم الشفافية':'السماح بالنشر بعد المراجعة'}</button><button type="button" disabled={reviewSaving} onClick={()=>saveFilterReview(ml.id,'reject')} className="rounded-xl bg-slate-200 px-3 py-2 font-bold text-slate-800">{ml.operation==='edit_post'?'قفل طلب التعديل من غير تغيير المنشور':'عدم النشر مع حفظ النص'}</button></div>}
                 <p className="text-[10px] text-slate-400" dir="ltr">{ml.email} · {ml.ts}</p>
               </div>
             ))}
-            {!modLogs.length && <p className="text-slate-500">لا توجد محاولات مرفوضة مسجلة.</p>}
+            {reviewMore&&<button type="button" disabled={reviewLoading} onClick={loadMoreReviews} className="rounded-xl border border-line px-3 py-2 font-bold text-brand">{reviewLoading?'تحميل المراجعات...':'تحميل طلبات مراجعة معلقة أقدم'}</button>}
+            {dataLoaded&&!modLogs.length && <p className="text-slate-500">لا يوجد سجل مراجعة متاح.</p>}
           </div>
         </div>
       )}

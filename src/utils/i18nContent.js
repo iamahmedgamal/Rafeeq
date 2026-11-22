@@ -94,8 +94,8 @@ export const EN_SERVICES = {
   },
   'work-stub': {
     name: 'Work Registration Certificate (Ka’b El-Amal)',
-    online: 'Register online via Ministry of Manpower, then stamp at local labor office',
-    note: 'Free of charge and valid for employment onboarding.'
+    online: 'Per the digital.gov.eg certificate page (read 22 Nov 2026): requires sign-in. Fees and duration are unconfirmed.',
+    note: 'The portal page lists upload-type conditions (qualification, military status, insurance number and others). Fees and time are not stated there.'
   },
   'ration-card': {
     name: 'Ration Card Services (Lost / Transfer / Add Members)',

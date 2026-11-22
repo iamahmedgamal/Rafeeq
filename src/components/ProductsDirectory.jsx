@@ -5,7 +5,12 @@ import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
+import { BRAND_ALIASES, brandAliasesFor } from '../data/brandAliases'
+import { productSearchText as normalizeBrandText } from '../utils/products'
+const ALIAS_TO_BRAND = new Map(Object.entries(BRAND_ALIASES).flatMap(([latin, list]) => list.map(item => [normalizeBrandText(item), latin])))
+const brandGroupKey = name => { const text = normalizeBrandText(name); return ALIAS_TO_BRAND.get(text) || text }
 
+import BrandReference from './BrandReference'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 
@@ -13,7 +18,7 @@ const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 d
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
 const label = {
   listed: ['مقاطعة', 'Boycott', 'bg-rose-100 text-rose-900'],
-  reviewed: ['بديل مصري', 'Egyptian alternative', 'bg-emerald-100 text-emerald-900'],
+  reviewed: ['مراجعة قديمة (مش حكم)', 'Earlier review (not a verdict)', 'bg-slate-100 text-slate-700'],
   unknown: ['معندناش معلومات كفاية لتحديد موقفه', 'Not enough information to determine its boycott status', 'bg-amber-100 text-amber-900']
 }
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
@@ -309,12 +314,13 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     finally{setSharing('')}
   }
 
-  return <div className="mx-auto max-w-4xl space-y-4 p-1">
-    <header className="space-y-2 rounded-3xl border border-line bg-white p-4 sm:p-5 dark:border-night-line dark:bg-night-2">
-      <h1 className="text-xl font-extrabold leading-snug text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
-      <p className="max-w-prose text-sm leading-6">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل.', 'Browse sourced products, review dates and the alternatives documented for each listing.')}</p>
-      <p className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('. مفيش حكم مقاطعة عليها، وعدم ظهور منتج كمقاطعة مش معناه إننا قررنا إنه مش مقاطعة.',". No boycott judgement is made on them, and not being listed does not mean a product is safe.")}</p>
+  return <div className="mx-auto max-w-4xl space-y-4 p-1 ps-12">
+    <header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
+      <h1 className="text-lg font-extrabold leading-snug text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
+      <p className="max-w-prose text-xs leading-5 text-slate-600 dark:text-slate-300">{tr('«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.','"Not enough information" means we have no judgement, not that a product is not boycotted.')}</p>
+      <details className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{tr('عن البيانات والمصادر والرخصة','About the data, sources and licence')}</summary><p className="mt-1">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ','Browse sourced products, review dates and documented alternatives. Not being listed as boycotted does not mean a product is not boycotted. ')}{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr(' (ومعاه مشروعيه الشقيقين: ',' (and its sister projects: ')}<bdi className="whitespace-nowrap">Open Beauty Facts</bdi>{tr(' و ',' and ')}<bdi className="whitespace-nowrap">Open Products Facts</bdi>{tr(')',')')}{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('.','.')}</p></details>
     </header>
+    <BrandReference tr={tr}/>
     <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
     <div className="flex flex-wrap gap-2">
       <button className={action} type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><Camera className="me-1 inline" size={16} aria-hidden="true"/>{camera?'اقفل الكاميرا':'امسح باركود المنتج'}</button>
@@ -330,7 +336,6 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <div className="flex flex-wrap gap-2">
         <button type="button" aria-pressed={!filters.classification&&!filters.alternatives} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-nile aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({})}>{tr('الكل','All')}</button>
         <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900 aria-pressed:bg-rose-600 aria-pressed:text-white dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200" onClick={()=>setFilters({classification:'listed'})}>{tr('مقاطعة','Boycott')}</button>
-        <button type="button" aria-pressed={filters.classification==='reviewed'} className="rf-tap rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-900 aria-pressed:bg-brand aria-pressed:text-white dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200" onClick={()=>setFilters({classification:'reviewed'})}>{tr('بدائل مصرية','Alternatives')}</button>
         <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','With alternatives')}</button>
       </div>
       <div className="flex gap-1.5 overflow-x-auto pb-1" aria-label={tr('التصنيفات','Categories')}>
@@ -346,7 +351,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         }}>
           {[['origin',tr('بلد المنشأ','Country of origin')],['company',tr('العلامة أو الشركة','Brand or company')],['campaign',tr('اسم الحملة','Campaign name')]].map(([key,name])=><label key={key} className="grid gap-1 text-sm">{name}<input name={key} maxLength={90} defaultValue={filters[key]||''} className={input}/></label>)}
           <label className="grid gap-1 text-sm">{tr('نتيجة المراجعة','Review result')}<select name="classification" defaultValue={filters.classification||''} className={input}>
-            <option value="">{tr('الكل','All')}</option><option value="listed">{tr('مدرج ضمن حملة','Listed by a campaign')}</option><option value="reviewed">{tr('اتراجع نطاق الحملة','Campaign scope reviewed')}</option>
+            <option value="">{tr('الكل','All')}</option><option value="listed">{tr('مدرج ضمن حملة','Listed by a campaign')}</option>
           </select></label>
           <div className="flex flex-wrap gap-2"><button className={action}>{tr('طبّق الفلاتر','Apply filters')}</button><button type="button" className={link} onClick={()=>setFilters({})}>{tr('امسح الفلاتر','Clear filters')}</button></div>
         </form>
@@ -382,11 +387,12 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     {status&&<p role="status" className="text-sm">{status}</p>}
     {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('السجلات المنشورة','Published records'):tr('أحدث المراجعات المطابقة','Latest matching reviews')}</h2>}
     <div className="grid gap-3 lg:grid-cols-2">
-    {visible.map(row => {
-      const classification=currentProductClassification(row,criteria)
+    {(()=>{const renderRow=row => {
+      const rawClass=currentProductClassification(row,criteria)
+      const classification=rawClass==='reviewed'?'unknown':rawClass
       const hasSource=isValidHttpsUrl(row.source)
       const [ar, english, tone] = label[classification]
-      const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم','Parent company'),row.parent],[tr('المنشأ','Origin'),row.origin],[tr('التصنيع','Manufacture'),row.manufacture],[tr('الملكية','Ownership'),row.ownership]].filter(([,value])=>value)
+      const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم (من السجل)','Parent company (from record)'),row.parent],[tr('المنشأ (من السجل)','Origin (from record)'),row.origin],[tr('التصنيع (من السجل، مش متحقق)','Manufacture (from record, unverified)'),row.manufacture],[tr('الملكية (من السجل)','Ownership (from record, unverified)'),row.ownership]].filter(([,value])=>value)
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
         <div className="flex items-center gap-3">
           {isValidProductImage(row.imageUrl)
@@ -401,16 +407,17 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
           {row.brand&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
-          {row.origin&&<span className="text-slate-500">· {row.origin}</span>}
         </div>
-        {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('البدائل المتاحة:','Alternatives:')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
         <details className="text-xs">
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>
           <div className="mt-2 space-y-2">
             {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
             <p>{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
             {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
+            {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{row.verifiedAt}</bdi></p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a></div>}
             {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
+            {classification==='listed'&&<p className="font-semibold">{tr('الذكر ده على مستوى العلامة أو الشركة في المصدر، مش حكم على المنتج ده بالذات.','The source names the brand or company, not this specific product.')}</p>}
             {classification!=='unknown'&&row.campaign&&<div><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة','Campaign source')}</a></div>}
             {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
               <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
@@ -422,7 +429,37 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         </details>
         {history?.id===row.id&&<div className="space-y-1 text-sm" role="status">{history.state==='loading'?tr('جاري التحميل…','Loading…'):history.state==='error'?tr('السجل ما اتحمّلش.','Could not load history.'):history.rows.map(item=><p key={item.at}><bdi>{item.at.slice(0,10)}</bdi> · {(label[item.classification]||label.unknown)[en?1:0]} {item.campaign&&<a className={link} href={item.campaignSource} target="_blank" rel="noreferrer">{item.campaign}</a>}</p>)}</div>}
       </article>
-    })}
+    }
+    const groups=new Map()
+    const loose=[]
+    for(const row of visible){
+      const name=String(row.brand||'').trim()
+      if(!name){loose.push(row);continue}
+      const key=brandGroupKey(name)
+      if(!groups.has(key))groups.set(key,{brand:name,rows:[]})
+      groups.get(key).rows.push(row)
+    }
+    return <>
+      {[...groups.values()].map(group=>{
+        const counts={listed:0,reviewed:0,unknown:0}
+        for(const row of group.rows)counts[currentProductClassification(row,criteria)==='listed'?'listed':'unknown']++
+        const alias=brandAliasesFor(brandGroupKey(group.brand)).find(item=>normalizeBrandText(item)!==normalizeBrandText(group.brand))
+        const parts=[counts.listed&&tr(counts.listed+' سجل مرتبط بالإدراج',counts.listed+' records tied to the listing'),counts.unknown&&tr(counts.unknown+' سجل هوية بدون حكم',counts.unknown+' identity records, no verdict')].filter(Boolean)
+        const tone=counts.listed?label.listed[2]:'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200'
+        const mention=group.rows.find(row=>currentProductClassification(row,criteria)==='listed'&&row.campaign&&isValidHttpsUrl(row.campaignSource))
+        return <details key={group.brand} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
+          <summary className="flex cursor-pointer flex-wrap items-center gap-2">
+            <span dir="auto" className="text-base font-extrabold text-nile dark:text-white">{group.brand}{alias&&!en?' · '+alias:''}</span>
+            <span className="text-xs font-semibold text-slate-500">{en?group.rows.length+' product records':group.rows.length+' سجل منتج'}</span>
+            <span className={'rounded-full px-2.5 py-0.5 text-[11px] font-bold '+tone}>{parts.join(' · ')}</span>
+            {mention&&<span className="basis-full text-xs leading-5 text-slate-700 dark:text-slate-200">{tr('العلامة أو شركتها مذكورة في '+mention.campaign+' (على مستوى العلامة، مش حكم على كل منتج). آخر مراجعة ','Brand or company named by '+mention.campaign+' (brand level, not a verdict on each product). Last reviewed ')}<bdi>{mention.verifiedAt}</bdi> · <a className={link} href={mention.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a></span>}
+          </summary>
+          <div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div>
+        </details>
+      })}
+      {browsing?(loose.length>0&&<p className="text-xs leading-5 text-slate-500 lg:col-span-2">{tr(loose.length+' سجل بدون علامة تجارية معروفة بيظهر بالبحث بالاسم أو الباركود بس.',loose.length+' records without a known brand appear only in name or barcode search.')}</p>):loose.map(renderRow)}
+    </>
+  })()}
     </div>
     {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج معندناش معلومات عن موقفه (من Open Food Facts)','Show '+hiddenCount+' items with no boycott status information (from Open Food Facts)')}</button>}
     {hasLocalMore&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}

@@ -1,3 +1,4 @@
+import { brandAliasesFor } from '../data/brandAliases.js'
 import { isValidHttpsUrl } from './dataValidation.js'
 
 const arabicDigits = '٠١٢٣٤٥٦٧٨٩'
@@ -91,7 +92,8 @@ export function productSearchText(value) {
 
 export function productSearchKeys(product) {
   const keys = new Set()
-  for (const value of [product.name, product.nameEn, product.brand, product.parent,...(Array.isArray(product.aliases)?product.aliases.slice(0,6):[])]) {
+  const brandAliases = brandAliasesFor(productSearchText(product.brand))
+  for (const value of [product.name, product.nameEn, product.brand, product.parent,...(Array.isArray(product.aliases)?product.aliases.slice(0,6):[]),...brandAliases]) {
     const words = productSearchText(value).slice(0,100).split(' ')
     for (let start = 0; start < words.length; start++) {
       const phrase = words.slice(start).join(' ').slice(0, PRODUCT_SEARCH_MAX)

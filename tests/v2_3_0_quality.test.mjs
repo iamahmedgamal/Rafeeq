@@ -70,7 +70,7 @@ test('community route form no longer suggests arbitrary fare chips', () => {
   const source = read('src/components/CommunityTransit.jsx')
   assert.ok(!source.includes('QUICK_FARES_BY_MODE'))
   assert.ok(source.includes('اكتب السعر لو متأكد منه فقط'))
-  assert.ok(source.includes('أجرة أبلغ عنها المجتمع (غير موثقة)'))
+  assert.ok(source.includes('مش معروضة لحد ما تتراجع وتتوثق'))
 })
 
 

@@ -41,9 +41,9 @@ test('V13.3 removes Qibla compass from Worship.jsx & adds Radio server switcher'
   assert.ok(w.includes('تبديل السيرفر'))
 })
 
-test('V13.3 Prayer voice styles, 6 App tones & 5s test notification helpers', () => {
+test('V13.3 Prayer voice styles, 7 App tones (default + 6 Rafeeq tones) & 5s test notification helpers', () => {
   assert.equal(Object.keys(PRAYER_VOICES).length, 5)
-  assert.equal(APP_TONES.length, 6)
+  assert.equal(APP_TONES.length, 7)
   assert.equal(ADHAN_STYLES.length, 2)
   assert.equal(typeof previewAdhanSound, 'function')
   assert.equal(typeof scheduleTestNotification, 'function')
@@ -96,7 +96,7 @@ test('V13.3 Final Overhaul: Local Adhan MP3s, Radio rotation, CSS Theme Override
   const css = fs.readFileSync('src/index.css', 'utf8')
   assert.ok(css.includes('[data-theme="royal_gold"]') && css.includes('--c-brand'))
   const commApi = fs.readFileSync('api/community.js', 'utf8')
-  assert.ok(commApi.includes('notifyMentions') && commApi.includes('rawUsername.length < 3'))
+  assert.ok(commApi.includes('notifyMentions') && commApi.includes('profileUsername(req.body?.username, curProf.username, minLen)'))
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
   assert.ok(ad.includes('resetTestAnalytics') && ad.includes('exportFullDashboardJson') && ad.includes('proUsersCount'))
   const aud = fs.readFileSync('src/AdminAudience.jsx', 'utf8')

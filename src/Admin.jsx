@@ -1,3 +1,6 @@
+import { summarizeAiUsage } from './admin/metricDefinitions'
+import { recentPresenceCount } from './admin/analytics'
+import { customTagText, customTagPatch } from './admin/userProfileEditor'
 import { validAvatarImage } from './utils/cosmetics'
 import { Button, Card, DataTable, PageHeader, Segmented } from './admin/ui'
 import { LANDING_COPY_KEYS } from './site/settings'
@@ -19,14 +22,17 @@ import {addDoc,collection,deleteDoc,doc,getCountFromServer,getDoc,getDocFromServ
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {BUILTIN} from './data/services'
+import {invalidateRefCache} from './utils/refCache'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
 const AdminCardsStudio=lazy(()=>import('./admin/AdminCardsStudio'))
 const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
 const AdminRewards=lazy(()=>import('./admin/AdminRewards'))
 const AdminCatalogImport=lazy(()=>import('./admin/AdminCatalogImport'))
+const AdminCoverage=lazy(()=>import('./admin/AdminCoverage'))
 const AdminLiveSettings=lazy(()=>import('./admin/AdminLiveSettings'))
 const AdminSiteContent=lazy(()=>import('./admin/AdminSiteContent'))
+const AdminAppContent=lazy(()=>import('./admin/AdminAppContent'))
 const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
 const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
@@ -91,6 +97,7 @@ const exportCsv=(filename,headers,rows)=>{
 }
 
 export default function Admin(){
+  useEffect(()=>{invalidateRefCache();return()=>invalidateRefCache()},[])
   const session=useAuthRole()
   const key=JSON.stringify([session.user?.uid,session.role,session.perms])
   return <AdminSession key={key} s={session}/>
@@ -99,7 +106,7 @@ export default function Admin(){
 function AdminSession({s}){
   const {user,role,loading}=s
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
-  const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false})
+  const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false,ticketsLoaded:false})
   const [staticLoading,setStaticLoading]=useState(true)
   const loadRevision=useRef(0)
   const [settingsReady,setSettingsReady]=useState(false)
@@ -109,6 +116,18 @@ function AdminSession({s}){
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('')
   const [tariffsSources,setTariffsSources]=useState({})
+  const [presenceRows,setPresenceRows]=useState(null)
+  useEffect(()=>{
+    if(presenceRows===null){setD(previous=>({...previous,onlineCount:null}));return}
+    const recompute=()=>{
+      const active=recentPresenceCount(presenceRows)
+      setD(previous=>({...previous,onlineCount:active}))
+      setPeakLive(previous=>{const next=Math.max(previous,active);if(next>previous){try{localStorage.setItem('rfq_peak_live',String(next))}catch{}}return next})
+    }
+    recompute()
+    const timer=setInterval(recompute,30000)
+    return()=>clearInterval(timer)
+  },[presenceRows])
   const [peakLive,setPeakLive]=useState(()=>{try{return Number(localStorage.getItem('rfq_peak_live')||0)}catch{return 0}})
   const lang='ar'
   const [radioOverride,setRadioOverride]=useState('')
@@ -362,8 +381,7 @@ function AdminSession({s}){
       if(guides.value)setFamGuides(guides.value)
       setFamilyState(guides.value?'ready':'error')
     }
-    const logs=ai.value
-    setAiStats(logs?{total:logs.length,ok:logs.filter(x=>x.ok&&!x.fallbackUsed).length,fallback:logs.filter(x=>x.fallbackUsed).length,avgMs:logs.length?Math.round(logs.reduce((sum,x)=>sum+(Number(x.latencyMs)||0),0)/logs.length):0}:{total:null,ok:null,fallback:null,avgMs:null})
+    setAiStats(summarizeAiUsage(ai.value))
     setD(prev=>({...prev,
       st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value},
       staff:staff.value||[],users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
@@ -384,22 +402,15 @@ function AdminSession({s}){
       setD(p=>({...p,services:snap.docs.map(x=>({...x.data(),id:x.id}))}));setServicesState('ready')
     },()=>setServicesState('error')))
     if(can(s,'tickets')){
-      unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),snap=>setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id}))})),()=>{}))
+      unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(snap.metadata.fromCache)return;setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
     }
     if(can(s,'outbound')){
       unsubs.push(onSnapshot(query(col('messages'),orderBy('ts','desc'),limit(60)),snap=>setD(p=>({...p,msgs:snap.docs.map(x=>({...x.data(),id:x.id}))})),()=>{}))
     }
     unsubs.push(onSnapshot(col('presence'),{includeMetadataChanges:true},snap=>{
-      if(snap.metadata.fromCache){setD(p=>({...p,onlineCount:null}));return}
-      const cutoff=Date.now()-180000
-      const active=snap.docs.filter(x=>{const ts=x.data().ts?.toMillis?.();return ts&&ts>cutoff}).length
-      setD(p=>({...p,onlineCount:active}))
-      setPeakLive(prev=>{
-        const next=Math.max(prev,active)
-        if(next>prev){try{localStorage.setItem('rfq_peak_live',String(next))}catch{}}
-        return next
-      })
-    },()=>setD(p=>({...p,onlineCount:null}))))
+      if(snap.metadata.fromCache){setPresenceRows(null);return}
+      setPresenceRows(snap.docs.map(row=>row.data()))
+    },()=>setPresenceRows(null)))
     return()=>{loadRevision.current++;unsubs.forEach(u=>u())}
   },[role])
 
@@ -414,7 +425,7 @@ function AdminSession({s}){
     pendingAction.current=true
     setSaving(true)
     setMsg('')
-    try{setMsg((await fn())||'تم الحفظ بنجاح')}
+    try{const out=await fn();invalidateRefCache();setMsg(out||'تم الحفظ بنجاح')}
     catch(e){setMsg('فشل: '+e.message)}
     finally{pendingAction.current=false;setSaving(false)}
   }
@@ -471,6 +482,7 @@ function AdminSession({s}){
     ['staff','المشرفون والصلاحيات','system',top],
     ['live','التحكم المباشر','product',can(s,'settings')],
     ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
+    ['appContent','أوراق وخطوات المصالح','product',can(s,'settings')],
     ['rewards','متجر المكافآت','revenue',role==='owner'],
     ['entitlements','حدود Free وPro','revenue',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')]
@@ -574,7 +586,7 @@ function AdminSession({s}){
     const cp=(d.cProfs||[]).find(c=>c.uid===uid)
     if(user360?.u.uid!==uid)setUserPosts(null)
     setUser360({u,cp})
-    setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:cp?.customTag||'',avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')})
+    setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:customTagText(cp?.customTag),avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')})
     setU360MsgTitle('')
     setU360MsgBody('')
   }
@@ -631,15 +643,15 @@ function AdminSession({s}){
 
         {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
       <div ref={userPanelRef} role="dialog" aria-modal="true" aria-label="ملف المستخدم" className="w-full max-w-4xl max-h-[88vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-softgray pb-2 dark:border-night-line">
-          <div><h3 className="font-extrabold text-base">ملف المستخدم — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {user360.cp?.referralCode||'—'} · مدعو من: {user360.cp?.referredBy||'مباشر'} · عدد دعواته: {(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length}</p>
+        <div className="flex items-start justify-between gap-3 border-b border-softgray pb-2 dark:border-night-line">
+          <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {user360.cp?.referralCode||'—'} · مدعو من: {user360.cp?.referredBy||'مباشر'} · عدد دعواته: {(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
             <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">النقاط: {user360.cp?.points??0}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات: {postsStatus==='ready'?u360Posts.length:'—'}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات: {(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر: {(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات في العينة: {postsStatus==='ready'?u360Posts.length:'—'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات في العينة: {d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:'—'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر في العينة: {d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:'—'}</span>
           </div></div>
-          <button onClick={()=>setUser360(null)} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold dark:bg-night">إغلاق</button>
+          <button onClick={()=>setUser360(null)} className="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night">إغلاق</button>
         </div>
         <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold text-brand">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
@@ -648,12 +660,13 @@ function AdminSession({s}){
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
+        <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. عينة المنشورات حدها 10 ومن غير ترتيب زمني مضمون.</p>
         {u360Edit&&<div className="space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">تخصيص الحساب (اختيار مرئي مباشر)</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">الاسم الظاهر</label><input className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder="الاسم الظاهر"/></div>
-            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">اسم المستخدم (@username)</label><input className={inp} dir="ltr" value={u360Edit.username} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="username"/></div>
-            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">لقب مخصص (Tag)</label><input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="مثال: مؤسس، خبير معتمد"/></div>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">اسم المستخدم (@username)</label><input className={inp} dir="ltr" value={u360Edit.username} maxLength={64} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="username"/><p className="mt-1 text-[10px] text-slate-500">للإدارة: من1 إلى64 حرف إنجليزي أو رقم أو شرطة سفلية. الحجز فريد ومش بيتقص تلقائياً.</p></div>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">لقب مخصص (Tag)</label><input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="مثال: مؤسس، خبير معتمد" maxLength={30}/></div>
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">نقاط المجتمع</label><input type="number" min="0" className={inp} value={u360Edit.points??0} onChange={e=>setU360Edit({...u360Edit,points:Number(e.target.value)||0})}/></div>
             <div className="sm:col-span-2"><label className="mb-1 block text-[10px] font-bold text-slate-500">إطار الصورة</label><select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>{AVATAR_FRAMES.map(fr=><option key={fr.id} value={fr.id}>{fr.label}</option>)}</select></div>
           </div>
@@ -720,11 +733,11 @@ function AdminSession({s}){
               })}>إرسال</Button>
             </div>
           </div>}
-          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:u360Edit.customTag||null,avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?.u.uid===selectedUserUid?{...x,cp:j.profile}:x);await loadStatic();return 'تم تحديث بيانات المستخدم.'})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
+          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?.u.uid===selectedUserUid?{...x,cp:j.profile}:x);await loadStatic();return 'تم تحديث بيانات المستخدم.'})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
         {postsStatus==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل منشورات المستخدم…</p>}
         {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">منشورات المستخدم ما اتحمّلتش.</p>}
-        {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم ({u360Posts.length}):</p>
+        {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم المحمّلة ({u360Posts.length}، بحد أقصى 10):</p>
           {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night">
             <span className="truncate flex-1">[{p.status||'active'}] {p.title||p.body?.slice(0,55)}</span>
             <button type="button" onClick={()=>run(async()=>{
@@ -1113,11 +1126,12 @@ function AdminSession({s}){
           </div>}
 
           {tab==='rewards'&&role==='owner'&&<AdminRewards/>}
-          {tab==='data'&&<AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/> }
+          {tab==='data'&&<><Suspense fallback={null}><AdminCoverage/></Suspense><AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/></> }
           {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')}/>}
           {tab==='cards'&&<AdminCardsStudio/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
           {tab==='siteContent'&&<AdminSiteContent/>}
+          {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">

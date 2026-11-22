@@ -16,8 +16,8 @@ export const FAMILY_VACCINES=[
       {id:'v_i1',name:'شلل الأطفال بالحقن (سولك IPV)',method:'حقن بالعضل - الفخذ الأيسر'}
     ],
     optional:[
-      {id:'v_r1',name:'لقاح فيروس الروتا - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
-      {id:'v_pc1',name:'لقاح المكورات الرئوية - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'}
+      {unverified:true,id:'v_r1',name:'لقاح فيروس الروتا - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
+      {unverified:true,id:'v_pc1',name:'لقاح المكورات الرئوية - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
@@ -28,8 +28,8 @@ export const FAMILY_VACCINES=[
       {id:'v_i2',name:'شلل الأطفال بالحقن (IPV - الجرعة الثانية)',method:'حقن بالعضل - الفخذ الأيسر'}
     ],
     optional:[
-      {id:'v_r2',name:'لقاح فيروس الروتا - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
-      {id:'v_pc2',name:'لقاح المكورات الرئوية - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
+      {unverified:true,id:'v_r2',name:'لقاح فيروس الروتا - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
+      {unverified:true,id:'v_pc2',name:'لقاح المكورات الرئوية - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
@@ -37,33 +37,34 @@ export const FAMILY_VACCINES=[
     mandatory:[
       {id:'v_p3',name:'التطعيم الخماسي (الجرعة الثالثة)',method:'حقن بالعضل - الفخذ الأيمن'},
       {id:'v_o3',name:'شلل الأطفال الفموي (الجرعة الثالثة)',method:'نقطتان بالفم'},
-      {id:'v_i3',name:'شلل الأطفال بالحقن (IPV - الجرعة الثالثة)',method:'حقن بالعضل - الفخذ الأيسر'}
+      {id:'v_i3',name:'شلل الأطفال بالحقن (IPV - الجرعة الثالثة)',method:'حقن بالعضل - الفخذ الأيسر'},
+      {id:'v_va6',supplement:true,name:'كبسولة فيتامين (أ) 100 ألف وحدة (مكمّل غذائي مش تطعيم)',method:'بالفم - الجدول الرسمي ولوحة مركز بيتفقوا على 100 ألف عند 6 شهور'}
     ],
     optional:[
-      {id:'v_pc3',name:'لقاح المكورات الرئوية - الجرعة الثالثة',place:'المصل واللقاح (VACSERA)'},
-      {id:'v_flu',name:'لقاح الإنفلونزا الموسمية الرباعي',place:'المصل واللقاح (VACSERA)'}
+      {unverified:true,id:'v_pc3',name:'لقاح المكورات الرئوية - الجرعة الثالثة',place:'المصل واللقاح (VACSERA)'},
+      {unverified:true,id:'v_flu',name:'لقاح الإنفلونزا الموسمية الرباعي',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
     stage:'9m',label:'عمر 9 شهور',months:9,
     mandatory:[
-      {id:'v_o4',name:'شلل الأطفال الفموي (الجرعة الرابعة)',method:'نقطتان بالفم'},
-      {id:'v_va1',name:'كبسولة فيتامين (أ) المركزة',method:'بالفم'}
+      {id:'v_o4',name:'شلل الأطفال الفموي (الجرعة الرابعة)',method:'نقطتان بالفم'}
     ],
     optional:[
-      {id:'v_men',name:'لقاح الحمى الشوكية المقترن الرباعي',place:'المصل واللقاح (VACSERA)'}
+      {unverified:true,id:'v_men',name:'لقاح الحمى الشوكية المقترن الرباعي',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
     stage:'12m',label:'عمر سنة (12 شهراً)',months:12,
     mandatory:[
       {id:'v_mmr1',name:'الثلاثي الفيروسي (MMR - الجرعة الأولى)',method:'تحت الجلد - الذراع الأيمن'},
-      {id:'v_o5',name:'شلل الأطفال الفموي (الجرعة الخامسة)',method:'نقطتان بالفم'}
+      {id:'v_o5',name:'شلل الأطفال الفموي (الجرعة الخامسة)',method:'نقطتان بالفم'},
+      {id:'v_va12',supplement:true,name:'فيتامين (أ) (مكمّل غذائي مش تطعيم)',method:'بالفم - الجرعة مختلفة بين المصادر: الدليل الرسمي 100 ألف، ولوحة مركز 200 ألف (كبسولتين 100 أو كبسولة 200). اسأل مركزك'}
     ],
     optional:[
-      {id:'v_var1',name:'لقاح الجديري المائي - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
-      {id:'v_ha1',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
-      {id:'v_pcb',name:'المنشطة للمكورات الرئوية',place:'المصل واللقاح (VACSERA)'}
+      {unverified:true,id:'v_var1',name:'لقاح الجديري المائي - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
+      {unverified:true,id:'v_ha1',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
+      {unverified:true,id:'v_pcb',name:'المنشطة للمكورات الرئوية',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
@@ -71,14 +72,22 @@ export const FAMILY_VACCINES=[
     mandatory:[
       {id:'v_dtp',name:'المنشطة للثلاثي البكتيري (DTP)',method:'حقن بالعضل - الفخذ الأيسر'},
       {id:'v_mmr2',name:'الثلاثي الفيروسي (MMR - الجرعة الثانية)',method:'تحت الجلد - الذراع الأيمن'},
-      {id:'v_ob',name:'شلل الأطفال المنشطة + كبسولتا فيتامين (أ)',method:'بالفم'}
+      {id:'v_opvb18',name:'شلل الأطفال الفموي (الجرعة المنشطة)',method:'نقطتان بالفم'},
+      {id:'v_va18',supplement:true,name:'فيتامين (أ) 200 ألف وحدة (مكمّل غذائي مش تطعيم)',method:'بالفم - كبسولة 200 ألف أو كبسولتين 100 ألف حسب مركزك'}
     ],
     optional:[
-      {id:'v_ha2',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
-      {id:'v_var2',name:'لقاح الجديري المائي - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
+      {unverified:true,id:'v_ha2',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
+      {unverified:true,id:'v_var2',name:'لقاح الجديري المائي - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
     ]
   }
 ]
+
+// Old item ids whose meaning changed in 2.10.7. A tick saved under one of these is shown
+// as a legacy record with its ORIGINAL text. It is never mapped onto the corrected items.
+export const LEGACY_VACCINE_RECORDS={
+  v_va1:{name:'كبسولة فيتامين (أ) المركزة',age:'عمر 9 شهور',note:'كان مسجلًا هنا عند 9 شهور. الجدول الرسمي وجدول المركز ما فيهوش فيتامين أ عند 9 شهور.'},
+  v_ob:{name:'شلل الأطفال المنشطة + كبسولتا فيتامين (أ)',age:'عمر سنة ونصف (18 شهراً)',note:'كان بند واحد مجمّع. اتقسم دلوقتي لبندين: الشلل المنشط، وفيتامين أ. التطبيق مش بيفترض إن مكوّن منهم اتاخد.'}
+}
 
 export const WHO_GROWTH=[
   {m:0,w:[2.5,4.4],h:[46.1,53.7]},

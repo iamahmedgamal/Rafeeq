@@ -1,4 +1,5 @@
 import {ENR_SAMPLE_FARES} from '../data/enrSampleFares.js'
+import {ENR_TIME_CONFLICTS_1124,ENR_CONFLICT_DATES} from '../data/enrTimeConflicts.js'
 
 const DIGITS=/[٠-٩]/g
 const toMinutes=value=>{
@@ -57,6 +58,14 @@ export function enrSampleNote(train){
   const no=trainNumber(train?.no)
   if(no==='2032')return 'محتاج تأكيد: مفيش قطار 2032 في عينة الموقع الرسمي؛ قطار القاهرة أسوان الساعة 19:00 فيها رقمه 2030.'
   if(no==='2026'&&/^القاهرة/.test(String(train?.line||'')))return 'محتاج تأكيد: في عينة الموقع الرسمي مفيش قطار 2026 من القاهرة للإسكندرية؛ بيظهر في الاتجاه العكسي 18:50 من الإسكندرية.'
+  const conflict=ENR_TIME_CONFLICTS_1124[`${no}|${String(train?.dep||'').trim()}`]
+  if(conflict){
+    const [dep,arr,,classes]=conflict
+    const fares=classes.length?`، والسعر ${classes.map(([label,fare])=>`\u2066${label}: ${fare}\u2069 ج`).join(' · ')}`:''
+    const sameDep=toMinutes(dep)===toMinutes(train?.dep)
+    const times=sameDep?`القيام ${dep} زي الدليل، والوصول ${arr} (الدليل ${String(train?.arr||'').trim()})`:`القيام ${dep} والوصول ${arr}`
+    return `موعد مختلف في موقع الحجز الرسمي لرحلة ${ENR_CONFLICT_DATES.tripDate} (اتراجع ${ENR_CONFLICT_DATES.readOn}): ${times}${fares}. ده يوم واحد بس ومش بيلغي موعد الدليل، فراجع الحجز لتاريخ رحلتك.`
+  }
   return SAMPLE_NOTES[no]||''
 }
 

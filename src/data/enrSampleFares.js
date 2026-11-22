@@ -9,6 +9,13 @@ export const ENR_SAMPLE={
   source:'https://obs.enr.gov.eg/',
   note:'بدون الخدمات الإضافية، وبيتغير حسب اليوم والدرجة',
 }
+// Cross-check, public booking form (no login, no booking), read 2026-11-22 on config-c, one route, one date.
+// Cairo to Alexandria, trip date 2026-11-24, 36 trains listed. 35 of the 35 Cairo to Alexandria rows below matched
+// on train number, departure time and class fares. One extra train (1089, 08:40, AC 2: 200) appeared only on that day.
+// A second cross-check, Cairo to Aswan on 2026-11-24, listed 22 trains. 21 of 21 sample rows matched on train number and the one class and fare the results page shows per row (other classes and departure times were not compared). Train 2008 (23:00, AC 2: 320) was only on that day.
+// A third cross-check, Cairo to Asyut on 2026-11-24, listed 37 trains: 29 of 35 sample rows matched; 5 showed a different class; 1 sample train was not listed; 3 extra trains. Only the one class shown per row was compared.
+// This confirms those rows only. It is not a full-coverage check and not a general tariff.
+export const ENR_CROSS_CHECKS=[{route:'القاهرة-الإسكندرية',tripDate:'2026-11-24',readOn:'2026-11-22',source:'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets',matched:35,compared:35,extraOnThatDay:['1089 08:40']},{route:'القاهرة-أسوان',tripDate:'2026-11-24',readOn:'2026-11-22',source:'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets',matched:21,compared:21,extraOnThatDay:['2008 23:00'],basis:'one class and fare shown per train row on the results page; other classes not compared; departure times not compared'},{route:'القاهرة-أسيوط',tripDate:'2026-11-24',readOn:'2026-11-22',source:'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets',matched:29,compared:35,extraOnThatDay:['982 12:00','2006 17:15','2008 23:00'],differentClassShown:['980','2010','992','990','2030'],missingOnThatDay:['1092 22:40'],basis:'one class and fare shown per train row on the results page. 29 of 35 sample rows matched on train number, departure time, class and fare. 5 rows (same train and time) showed a different class than the sample records, so they are not comparable. 1 sample train was not listed that day.'}]
 export const ENR_SAMPLE_FARES=[
   ['القاهرة','الإسكندرية','163','04:00','Third Good Air',[['GA 2',65]]],
   ['القاهرة','الإسكندرية','2007','04:35','Special',[['AC 2',200]]],

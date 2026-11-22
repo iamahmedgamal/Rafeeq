@@ -65,7 +65,7 @@ export default function AdminHealth(){
   const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
   const dataIssues=[...dataQuality.places.errors,...dataQuality.schools.errors,...dataQuality.services.errors,...dataQuality.transit.errors]
   const dataWarnings=[...dataQuality.places.warnings,...dataQuality.schools.warnings,...dataQuality.services.warnings,...dataQuality.transit.warnings]
-  const rows=BUILTIN.map(s=>{const g=getServiceGovernance?getServiceGovernance(s.id)||{}:{};const d=daysSince(g.lastVerified||s.verifiedAt);return {id:s.id,name:s.name,days:d,status:d>180?'منتهية':d>90?'محتاجة مراجعة':'سارية',date:g.lastVerified||s.verifiedAt||'—'}}).sort((a,b)=>b.days-a.days)
+  const rows=BUILTIN.map(s=>{const g=getServiceGovernance?getServiceGovernance(s.id)||{}:{};const d=(s.unresolvedFields?.length&&!g.lastVerified)?9999:daysSince(g.lastVerified||s.checkedAt);return {id:s.id,name:s.name,days:d,status:d>180?'منتهية':d>90?'محتاجة مراجعة':'سارية',date:g.lastVerified||s.verifiedAt||'—'}}).sort((a,b)=>b.days-a.days)
   return <div className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">صحة التكاملات</h2><button disabled={busy} onClick={run} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy?'بيفحص...':'افحص الآن'}</button></div>

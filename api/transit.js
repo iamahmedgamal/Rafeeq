@@ -1,5 +1,5 @@
 import { requireStaff } from '../server/_auth.js'
-import { moderateTransitRoute } from '../server/_transitModeration.js'
+import { moderateTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
 import { applyCors } from '../server/_cors.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
 
-  const { action, routeId, reason, note = '', status } = req.body || {}
+  const { action, routeId, reason, note = '', status, proposed = '', evidence = '', clear = false } = req.body || {}
   if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
   const path = `projects/${sa.project_id}/databases/(default)/documents`
   const base = `https://firestore.googleapis.com/v1/${path}`
@@ -41,6 +41,18 @@ export default async function handler(req, res) {
       const result = await moderateTransitRoute({ base, path, headers, routeId, status, staff })
       if (result.error) return res.status(result.status).json({ error: result.error })
       return res.status(200).json({ ok: true, rewardedPts: result.rewardedPts })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  if(action === 'fare_review') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const result = await reviewTransitFare({ base, path, headers, routeId, evidence, clear: clear === true, staff })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true })
     } catch (error) { return serverError(res, error) }
   }
 
@@ -129,6 +141,10 @@ export default async function handler(req, res) {
     if (!ALLOWED_REPORT_REASONS.has(reason)) {
       return res.status(400).json({ error: 'سبب البلاغ غير صالح' })
     }
+    const proposedText = String(proposed || '').trim().slice(0, 200)
+    if ((reason === 'fare_change' || reason === 'stops_changed') && !proposedText) {
+      return res.status(400).json({ error: 'اكتب الأجرة أو المسار الصحيح في رأيك' })
+    }
     const reportId = reportDocId(routeId, version, user.uid)
     if (await exists(`transitReports/${encodeURIComponent(reportId)}`)) {
       return res.status(409).json({ error: 'بلّغت عن الخط ده قبل كده، ومش هيتحسب بلاغ تاني.', code: 'already_reported' })
@@ -149,6 +165,7 @@ export default async function handler(req, res) {
               version: toFsValue(version),
               reason: toFsValue(reason),
               note: toFsValue(String(note || '').trim().slice(0, 500)),
+              proposed: toFsValue(proposedText),
               uid: toFsValue(user.uid),
               status: toFsValue('open'),
               ts: toFsValue(nowIso)

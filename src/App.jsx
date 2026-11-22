@@ -1,3 +1,4 @@
+import {dynamicDuration} from './utils/feeDuration'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
@@ -19,19 +20,23 @@ import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
-import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings} from './utils/nativeSystem'
-import {addRanges,formatFeeRange,parseFeeRange} from './utils/fees'
+import {feeEstimate,feeIsUnconfirmed,formatFeeRange,tripFeeTotals} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
 import {BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
+import {loadRefCollection} from './utils/refCache'
+import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
-import {VARIANTS,VARIANTS_NOTE} from './data/variants'
+import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
+import {normalizeAppContent,mergeVariantOverrides} from './utils/appContent'
+import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {SCHOOLS,SCHOOL_PORTALS} from './data/schools'
 import {EMBASSIES} from './data/abroad'
 import {SURAH_START_PAGES,SURAHS} from './data/worship'
@@ -39,7 +44,8 @@ import {METRO_STATIONS,MICROBUS_HUBS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import HomeHub from './components/HomeHub'
 import {getServiceGovernance} from './data/governance'
-import {canReplyToTicket,getTicketStatusMeta} from './utils/tickets'
+import { isStoredUsername } from './utils/usernames'
+import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
 import {LoadingState,OfflineBanner,StatusBadge} from './components/ui/StateViews'
 import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
@@ -202,6 +208,7 @@ const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد ع
 
 const lsJ=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}}
 const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+const feeTag=f=>{if(!feeIsUnconfirmed(f)||/غير مؤكد|بدون تاريخ|لم نحسم|تعارض/.test(`${f.label} ${f.price}`))return '';return f.state==='undated'?'بدون تاريخ':f.state==='conflict'?'تعارض':'غير مؤكد'}
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 
@@ -213,8 +220,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
   const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>{const v=lsJ('rfq_trips',[]);return Array.isArray(v)?v:[]})
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
-  useEffect(()=>{getDocs(collection(db,'services')).then(s=>{if(!s.empty){const fs=s.docs.map(d=>({...d.data(),id:d.id}));setItems([...BUILTIN.map(b=>({...b,...(fs.find(x=>x.id===b.id)||{})})),...fs.filter(x=>!BUILTIN.some(b=>b.id===x.id))])}}).catch(()=>{})},[])
+  useEffect(()=>{loadRefCollection('services').then(fs=>{if(fs&&fs.length){setItems([...BUILTIN.map(b=>({...b,...(fs.find(x=>x.id===b.id)||{})})),...fs.filter(x=>!BUILTIN.some(b=>b.id===x.id))])}}).catch(()=>{})},[])
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
+  const appContent=usePublishedConfig('appContent',normalizeAppContent)
+  const VARIANTS=useMemo(()=>mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),[appContent])
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
   const nq=searchKey(q)
@@ -239,8 +248,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const rows=trips.map(t=>({t,s:byId(t.svc)})).filter(r=>r.s).map(r=>({...r,v:varsOf(r.s).find(x=>x.id===r.t.v)}))
     const missing={}
     rows.forEach(({s,v})=>docsOf(s,v).forEach((d,i)=>{if(!docHave[dk(s,v,i)]){(missing[d]=missing[d]||[]).push(s)}}))
-    let total=0,unknown=0
-    rows.forEach(({t,s,v})=>{const f=feesOf(s,v)[t.fee]||feesOf(s,v)[0];const n=f?feeNum(f.price):null;if(n===null)unknown++;else total+=n})
+    const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
     return <div className="space-y-3">
       <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2></div>
       {!rows.length&&<p className={cardCls+' text-sm text-slate-500'}>مفيش مشاوير لسه. افتح أي مصلحة، اختار اللي عايز تعمله، واضغط "ضيف لمشاويري".</p>}
@@ -266,8 +274,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const ds=docsOf(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const doneDocs=ds.filter((_,i)=>docHave[dk(cur,v,i)]).length
     const activeStep=vs.length&&!v?1:(doneDocs===0?2:(doneDocs<ds.length?3:(inTrip(cur,v)?5:4)))
-    const estDuration=(v&&v.duration)||cur.duration||'اسأل المكتب'
-    const office=cur.office||cur.source||'راجع أقرب مكتب في الدليل'
+    const durChecked=!cur.checkedAt||(cur.checkedFields||[]).some(f=>/delivery-time|duration/.test(f))
+    const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'غير مؤكد':null)||'اسأل المكتب'
+    const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
     return <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <button onClick={back} aria-label="رجوع" className="grid h-10 w-10 place-items-center rounded-full border border-slate-200/80 bg-white text-nile shadow-sm dark:border-night-line dark:bg-night-2 dark:text-white"><ArrowRight size={18}/></button>
@@ -298,7 +307,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       </div>}
 
       <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
-        {cur.online&&<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{pickLang(cur,'online',lang)}</p>}
+        {(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{t}</p>:null})()}
         {(!vs.length||v)&&<>
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -319,33 +328,21 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             </div>
           </div>}
 
-          {!!fs.length&&<div><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex justify-between rounded-2xl border px-3 py-2 text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span>{x.label}</span><span>{x.price}</span></button>})}</div></div>}
-          {!!st.length&&<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
+          {!!fs.length&&<div className="ps-12"><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex items-start justify-between gap-3 rounded-2xl border px-3 py-2 text-start text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span className="min-w-0 flex-1 break-words">{x.label}{feeTag(x)&&<span className="ms-1.5 inline-block rounded-md bg-gold/20 px-1.5 text-[10px] font-bold text-amber-700 dark:text-gold">{feeTag(x)}</span>}</span><span className="max-w-[45%] shrink-0 break-words text-end">{x.price}</span></button>})}</div></div>}
+          {!!st.length&&<div className="ps-12"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
 
           {/* Smart Fees Total & Dynamic Duration */}
           {(()=>{
-            const baseRange=parseFeeRange(pf?.price)
-            const extraRange=ds.reduce((acc,d,i)=>{
-              if(docHave[dk(cur,v,i)])return acc
-              const dep=findDep(d,cur.id)
-              const r=parseFeeRange(dep?.fees?.[0]?.price)
-              return r?addRanges(acc,r):acc
-            },{min:0,max:0})
-            const extraDocsFee=extraRange.max
-            const dynDur=(()=>{
-              const lbl=String(pf?.label||'')
-              const m=lbl.match(/\(([^)]+)\)/)
-              if(m)return m[1]
-              return estDuration
-            })()
-            const totalRange=baseRange?addRanges(baseRange,extraRange):null
+            const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
+            const est=feeEstimate(pf,depFees),feeUnconfirmed=est.unconfirmed,extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
+            const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
             return <>
-              {ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
+              {!feeUnconfirmed&&ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
                 <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
               </div>}
               <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-                <div className="px-2"><p className="text-[10px] text-slate-500">{extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{formatFeeRange(totalRange)}</p></div>
+                <div className="px-2"><p className="text-[10px] text-slate-500">{feeUnconfirmed?'الرسوم (المبلغ الحالي)':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكد':formatFeeRange(totalRange)}</p></div>
                 <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
             <div className="px-2"><p className="text-[10px] text-slate-500">تروح فين؟</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-[11px] font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
               </div></>
@@ -354,8 +351,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
           {v&&v.note&&<p className="text-xs text-amber-700 dark:text-amber-300">{v.note}</p>}
+          {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من الداشبورد. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
+          {(()=>{const m=maskedVariantFields(cur,BUILTIN.find(b=>b.id===cur.id),v);return m.length>0&&<p data-testid="variant-masks-live-edit" className="rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">اتعدّلت بيانات الخدمة الأساسية، لكن ({m.map(f=>VARIANT_FIELD_LABELS[f]).join('، ')}) للحالة دي لسه من دليل التطبيق ومش متأثرة بالتعديل. راجع المصدر الرسمي.</p>})()}
           {vs.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{VARIANTS_NOTE}</p>}
-          {cur.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{cur.note}</p>}
+          {cur.note&&<div className="space-y-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{String(cur.note).split('\n').map((line,i)=><p key={i}>{line}</p>)}</div>}
           {(() => { const g = getServiceGovernance(cur.id); return (
             <div className="rounded-xl border border-softgray bg-cream p-3 text-xs dark:border-night-line dark:bg-night">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -381,6 +380,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث بالاسم، مثل: تجديد بطاقة" value={q} onChange={e=>setQ(e.target.value)}/>
+        <RefStatus names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;if(fs&&fs.length)setItems([...BUILTIN.map(b=>({...b,...(fs.find(x=>x.id===b.id)||{})})),...fs.filter(x=>!BUILTIN.some(b=>b.id===x.id))])}}/>
         <div className="flex items-center gap-2">
           <button onClick={()=>setView('trips')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}
@@ -389,9 +389,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
-      <span className="flex-1">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</span>
+      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</button>
       <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-1.5 '+(isFav?'text-gold':'text-slate-300 dark:text-slate-600')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
-      <span className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-brand dark:text-emerald">افتح</span>
+      <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-brand dark:text-emerald">افتح</span>
     </div>})}
   </div>
 }
@@ -636,7 +636,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <form onSubmit={saveCommunityProf} className="space-y-4">
         <div className="flex justify-center"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
-        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-[10px] text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
           <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
@@ -794,11 +794,18 @@ const secs=t=>t?.seconds||0
 const tAgo=t=>{const d=Date.now()/1000-secs(t);return !secs(t)?'':d<60?'دلوقتي':d<3600?Math.floor(d/60)+' د':d<86400?Math.floor(d/3600)+' س':new Date(secs(t)*1000).toLocaleDateString('ar-EG-u-nu-latn')}
 
 function useMyTickets(){
-  const [u,setU]=useState(auth.currentUser),[tk,setTk]=useState([])
+  const [u,setU]=useState(auth.currentUser),[source,setSource]=useState({uid:null,state:'loading',items:[]}),[revision,setRevision]=useState(0)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
-  useEffect(()=>{if(!u?.uid){setTk([]);return}
-    return onSnapshot(query(collection(db,'tickets'),where('uid','==',u.uid)),s=>setTk(s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))),()=>{})},[u?.uid])
-  return tk
+  useEffect(()=>{
+    const uid=u?.uid
+    if(!uid){setSource({uid:null,state:'signed-out',items:[]});return}
+    setSource({uid,state:'loading',items:[]})
+    return onSnapshot(query(collection(db,'tickets'),where('uid','==',uid)),{includeMetadataChanges:true},snapshot=>{
+      setSource({uid,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))})
+    },()=>setSource(previous=>({uid,state:'error',items:previous.uid===uid?previous.items:[]})))
+  },[u?.uid,revision])
+  const visible=source.uid===u?.uid?source:{uid:u?.uid,state:u?.uid?'loading':'signed-out',items:[]}
+  return {...visible,retry:()=>setRevision(value=>value+1)}
 }
 function useInbox(){
   const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
@@ -818,16 +825,33 @@ function useInbox(){
   return m
 }
 
-function Support({tickets}){
-  const [sel,setSel]=useState(null),[nw,setNw]=useState(false),[thread,setThread]=useState([]),[draft,setDraft]=useState('')
+function Support({tickets,listState='loading',retryTickets}){
+  const [sel,setSel]=useState(null),[nw,setNw]=useState(false),[threadSource,setThreadSource]=useState({ticketId:null,state:'loading',items:[]}),[threadRevision,setThreadRevision]=useState(0),[draft,setDraft]=useState('')
+  const pending=useRef(false)
+  const [busy,setBusy]=useState(false)
   const u=auth.currentUser
   const [f,setF]=useState({kind:'اقتراح خدمة',name:u?.displayName||'',email:u?.email||'',text:''}),[st,setSt]=useState('')
   const cur=tickets.find(x=>x.id===sel)
-  useEffect(()=>{if(!sel){setThread([]);return}
-    return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','asc')),s=>setThread(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{})},[sel])
-  useEffect(()=>{if(cur?.unreadUser)updateDoc(doc(db,'tickets',cur.id),{unreadUser:false}).catch(()=>{})},[cur?.unreadUser,sel])
+  const thread=threadSource.ticketId===sel?threadSource.items:[]
+  const threadState=threadSource.ticketId===sel?threadSource.state:'loading'
+  const receiptAttempts=useRef(new Set())
+  const [receiptErrors,setReceiptErrors]=useState(()=>new Set()),[receiptRevision,setReceiptRevision]=useState(0)
+  const receiptKey=getTicketReceiptKey(cur,u?.uid,receiptRevision),receiptTicketId=cur?.id
+  useEffect(()=>{
+    setThreadSource({ticketId:sel,state:'loading',items:[]})
+    if(!sel)return
+    return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','asc')),{includeMetadataChanges:true},snapshot=>setThreadSource({ticketId:sel,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id}))}),()=>setThreadSource(previous=>({ticketId:sel,state:'error',items:previous.ticketId===sel?previous.items:[]})))
+  },[sel,threadRevision])
+  // One attempt per owner/ticket/reply version. A failed optimistic write must not retry itself.
+  useEffect(()=>{
+    if(!receiptKey||receiptAttempts.current.has(receiptKey))return
+    receiptAttempts.current.add(receiptKey)
+    updateDoc(doc(db,'tickets',receiptTicketId),{unreadUser:false}).catch(()=>setReceiptErrors(previous=>new Set([...previous,receiptKey])))
+  },[receiptKey,receiptTicketId])
   const create=async()=>{
+    if(pending.current)return
     if(!f.name.trim()||!f.email.includes('@')||!f.text.trim()){setSt('اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
+    pending.current=true;setBusy(true);setSt('')
     try{const c=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}
       const ua=navigator.userAgent||''
       const isApk=isNative()
@@ -836,18 +860,26 @@ function Support({tickets}){
       const iosMatch=ua.match(/(iPhone|iPad|iPod).*OS\s+([0-9_]+)/i)
       const deviceModel=androidMatch?`Android ${androidMatch[1]}${androidMatch[2]?' · '+androidMatch[2].replace(/Build\/.*/i,'').trim():''}`:iosMatch?`${iosMatch[1]} (iOS ${iosMatch[2].replace(/_/g,'.')})`:/Windows/i.test(ua)?'كمبيوتر Windows':/Mac/i.test(ua)?'جهاز Mac':'متصفح ويب'
       const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''
-      if(!countryName&&/Cairo|Egypt/i.test(tz)){country='EG';countryName='🇪🇬 مصر'}
       const screenRes=typeof window!=='undefined'&&window.screen?`${window.screen.width}x${window.screen.height}`:''
       const r=await addDoc(collection(db,'tickets'),{text:f.text.trim(),kind:f.kind,serviceId:'suggestion',serviceName:f.kind,uid:c.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),ip,country,countryName,city,timezone:tz,appType,appVersion:`v${APP_VERSION} (Build ${APP_BUILD})`,deviceModel,screenRes,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()})
       setF({...f,text:''});setNw(false);setSt('');setSel(r.id)
-    }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}}
-  const reply=async()=>{const t=draft.trim();if(!t||!canReplyToTicket(cur))return;setDraft('')
-    try{await addDoc(collection(db,'tickets',cur.id,'thread'),{by:'user',text:t,ts:serverTimestamp()})
-      await updateDoc(doc(db,'tickets',cur.id),{status:'open',lastBy:'user',updatedAt:serverTimestamp()})}catch{setDraft(t)}}
+    }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}finally{pending.current=false;setBusy(false)}}
+  const reply=async()=>{const text=draft.trim();if(pending.current||!text||!canReplyToTicket(cur))return
+    pending.current=true;setBusy(true);setSt('')
+    try{
+      const batch=writeBatch(db)
+      batch.set(doc(collection(db,'tickets',cur.id,'thread')),{by:'user',text,ts:serverTimestamp()})
+      batch.update(doc(db,'tickets',cur.id),{status:'open',lastBy:'user',updatedAt:serverTimestamp()})
+      await batch.commit();setDraft('')
+    }catch{setSt('الرسالة ما اتحفظتش. النص لسه موجود، اتأكد من الاتصال وحاول تاني.')}finally{pending.current=false;setBusy(false)}}
   const box='rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700 w-full'
   if(cur)return <div className="space-y-3">
-    <div className={cardCls+' flex items-center gap-2'}><button onClick={()=>setSel(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?'بلاغ: '+cur.serviceName:(cur.kind||'رسالة')}</h2><StatusBadge {...getTicketStatusMeta(cur.status)}/></div>
+    <div className={cardCls+' flex items-center gap-2'}><button disabled={busy} onClick={()=>{setSel(null);setSt('')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?'بلاغ: '+cur.serviceName:(cur.kind||'رسالة')}</h2><StatusBadge {...getTicketStatusMeta(cur.status)}/></div>
     <div className={cardCls+' flex flex-col gap-2'}>
+      {receiptKey&&receiptErrors.has(receiptKey)&&<p role="status" className="text-xs text-red-600">علامة القراءة ما اتحفظتش، من غير تغيير حالة التذكرة.<button onClick={()=>setReceiptRevision(value=>value+1)} className="ms-2 font-bold underline">إعادة حفظ علامة القراءة</button></p>}
+      {threadState==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل الردود…</p>}
+      {threadState==='cached'&&<p role="status" className="text-xs text-slate-500">الردود من النسخة المحفوظة، ولسه ما اتأكدتش من السيرفر.</p>}
+      {threadState==='error'&&<p role="status" className="text-xs text-red-600">الردود ما اتحمّلتش بالكامل.<button onClick={()=>setThreadRevision(value=>value+1)} className="ms-2 font-bold underline">حاول تاني</button></p>}
       {[{by:'user',text:cur.text,ts:cur.ts},...(cur.reply?[{by:'staff',text:cur.reply}]:[]),...thread].map((x,i)=><div key={x.id||i} className={'flex max-w-[85%] flex-col gap-0.5 '+(x.by==='staff'?'self-start':'self-end')}>
         <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(x.by==='staff'?'bg-slate-100 dark:bg-slate-700':'bg-brand text-white')}>{x.text}</div>
         <span className="px-1 text-[10px] text-slate-500">{x.by==='staff'?'فريق رفيق':'أنت'} {tAgo(x.ts)}</span></div>)}
@@ -856,26 +888,31 @@ function Support({tickets}){
         <button onClick={()=>{setSel(null);setNw(true)}} className="mt-2 rounded-xl bg-brand px-4 py-1.5 text-xs font-bold text-white">فتح تذكرة جديدة</button>
       </div>}
     </div>
-    {canReplyToTicket(cur)&&<div className="flex gap-2"><input className={box} placeholder="اكتب رسالتك..." value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button onClick={reply} className="shrink-0 rounded-xl bg-brand px-5 text-sm font-bold text-white">إرسال</button></div>}
+    {st&&<p role="status" className="text-xs text-red-600">{st}</p>}
+    {canReplyToTicket(cur)&&<div className="flex gap-2"><input disabled={busy} maxLength={900} className={box} placeholder="اكتب رسالتك..." value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button disabled={busy||!draft.trim()} onClick={reply} className="shrink-0 rounded-xl bg-brand px-5 text-sm font-bold text-white">{busy?'جاري الإرسال…':'إرسال'}</button></div>}
   </div>
   return <div className="space-y-3">
     <div className={cardCls+' flex items-center justify-between gap-2'}>
       <div><h2 className="flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>تواصل معانا</h2><p className="text-xs text-slate-500 dark:text-slate-400">اقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.</p></div>
-      <button onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>
+      <button disabled={busy} onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>
     </div>
     {nw&&<div className={cardCls+' space-y-2.5'}>
-      <select className={box} value={f.kind} onChange={e=>setF({...f,kind:e.target.value})}>{['اقتراح خدمة','مشكلة في التطبيق','معلومة غلط','استفسار','أخرى'].map(k=><option key={k}>{k}</option>)}</select>
-      <input className={box} placeholder="اسمك" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>
-      <input className={box} dir="ltr" placeholder="البريد الإلكتروني" value={f.email} onChange={e=>setF({...f,email:e.target.value})}/>
-      <textarea className={box} rows={4} maxLength={900} placeholder="اكتب رسالتك..." value={f.text} onChange={e=>setF({...f,text:e.target.value})}/>
-      <button onClick={create} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">إرسال</button>
+      <select disabled={busy} className={box} value={f.kind} onChange={e=>setF({...f,kind:e.target.value})}>{['اقتراح خدمة','مشكلة في التطبيق','معلومة غلط','استفسار','أخرى'].map(k=><option key={k}>{k}</option>)}</select>
+      <input disabled={busy} className={box} placeholder="اسمك" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>
+      <input disabled={busy} className={box} dir="ltr" placeholder="البريد الإلكتروني" value={f.email} onChange={e=>setF({...f,email:e.target.value})}/>
+      <textarea disabled={busy} className={box} rows={4} maxLength={900} placeholder="اكتب رسالتك..." value={f.text} onChange={e=>setF({...f,text:e.target.value})}/>
+      <button disabled={busy} onClick={create} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{busy?'جاري الإرسال…':'إرسال'}</button>
       {st&&<p className="text-xs font-semibold text-red-600">{st}</p>}
     </div>}
-    {tickets.map(x=><button key={x.id} onClick={()=>setSel(x.id)} className={cardCls+' flex w-full items-start justify-between gap-2 text-right'}>
+    {tickets.map(x=><button key={x.id} disabled={busy} onClick={()=>{setSel(x.id);setSt('')}} className={cardCls+' flex w-full items-start justify-between gap-2 text-right'}>
       <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind||'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
       <div className="shrink-0 text-left text-[10px] text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
     </button>)}
-    {!tickets.length&&!nw&&<p className={cardCls+' text-sm text-slate-500'}>لسه مفيش محادثات. اضغط "رسالة جديدة" وابعتلنا أي حاجة على بالك.</p>}
+    {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}
+    {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
+    {listState==='error'&&<div role="status" className={cardCls+' text-sm'}>سجل المحادثات ما اتحمّلش من السيرفر. مفيش تأكيد إن القائمة كاملة.<button onClick={retryTickets} className="ms-2 font-bold text-brand underline">حاول تاني</button></div>}
+    {listState==='signed-out'&&<p role="status" className={cardCls+' text-sm'}>سجل المحادثات مش متاح قبل تسجيل الدخول.</p>}
+    {!tickets.length&&!nw&&listState==='ready'&&<p className={cardCls+' text-sm text-slate-500'}>لسه مفيش محادثات. اضغط "رسالة جديدة" وابعتلنا أي حاجة على بالك.</p>}
   </div>
 }
 
@@ -949,7 +986,7 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},li
   const input=useRef(null)
   const en=lang==='en'
   const index=useMemo(()=>[
-    ...BUILTIN.map(x=>({title:pickLang(x,'name',lang),label:en?'Government service':'خدمة حكومية',tab:'services',serviceId:x.id,keywords:[x.name,...(x.docs||[]),...(VARIANTS[x.id]||[]).map(v=>v.name),{id:'تجديد بطاقة بدل فاقد',criminal:'فيش جنائي',birth:'شهادة ميلاد'}[x.id]].filter(Boolean).join(' ')})),
+    ...BUILTIN.map(x=>({title:pickLang(x,'name',lang),label:en?'Government service':'خدمة حكومية',tab:'services',serviceId:x.id,keywords:[x.name,...(x.docs||[]),...(BUILTIN_VARIANTS[x.id]||[]).map(v=>v.name),{id:'تجديد بطاقة بدل فاقد',criminal:'فيش جنائي',birth:'شهادة ميلاد'}[x.id]].filter(Boolean).join(' ')})),
     ...SCHOOL_PORTALS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools'})),
     ...SCHOOLS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools',keywords:[x.area,x.type].filter(Boolean).join(' ')})),
     ...EMBASSIES.map(x=>({title:x.country,label:en?'Embassy':'سفارة',tab:'abroad'})),
@@ -1017,6 +1054,8 @@ export default function SuperApp({theme,setTheme}){
   const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [tab,setTab]=useState('home')
+  const [askTucked,setAskTucked]=useState(false)
+  useEffect(()=>{let last=window.scrollY||0;const onScroll=()=>{const y=window.scrollY||0;if(y<120)setAskTucked(false);else if(y>last+6)setAskTucked(true);last=y};window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[])
   const section=liveSection(live,tab,lang)
   const visible=id=>liveSection(live,id).state!=='hidden'
   const activePane=section.state==='active'
@@ -1054,7 +1093,7 @@ export default function SuperApp({theme,setTheme}){
   const [pushStatus,setPushStatus]=useState('')
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
   const [visited,setVisited]=useState(()=>{const v=ls.getJson('rafeeq_visited_tabs',[]);return Array.isArray(v)?v:[]})
-  const myTickets=useMyTickets(),inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
+  const ticketSource=useMyTickets(),myTickets=ticketSource.items,inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
   const [communityRoom,setCommunityRoom]=useState('services')
   const [seenInbox,setSeenInbox]=useState(()=>{const v=ls.getJson('rfq_seen_inbox',[]);return Array.isArray(v)?v:[]})
   const unreadInbox=inbox.filter(x=>!seenInbox.includes(x.id)).length
@@ -1072,7 +1111,7 @@ export default function SuperApp({theme,setTheme}){
       if(isNative())registerNativePushToken(false).catch(()=>{})
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
         const d=sn.exists()?sn.data():null
-        if(d?.username&&d.username.length>=3){
+        if(isStoredUsername(d?.username)){
           ls.set('rfq_has_uname_'+u.uid,'1')
           setNeedUname(null)
         }else if(ls.get('rfq_has_uname_'+u.uid)!=='1'&&ls.get('rfq_skip_uname_'+u.uid)!=='1'){
@@ -1477,12 +1516,12 @@ export default function SuperApp({theme,setTheme}){
       {tab==='goals'&&<Goals/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
-      {tab==='suggest'&&<Support tickets={myTickets}/>}
+      {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
       {tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </Suspense></div></ErrorBoundary>
-      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="fixed bottom-[84px] start-3 z-30">
+      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div onClickCapture={e=>{if(askTucked){e.stopPropagation();e.preventDefault();setAskTucked(false)}}} style={{transform:askTucked?`translateX(${lang==='en'?'-':''}50px)`:'none'}} className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] start-[max(0.75rem,env(safe-area-inset-left))] z-30 transition-transform duration-200">
         {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
         {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} className="rounded-full bg-nile px-4 py-2 text-sm font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}

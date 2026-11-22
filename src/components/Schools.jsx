@@ -51,14 +51,14 @@ const SCHOOL_FLOWS = [
     label: 'مدارس النيل / اليابانية / STEM',
     age: 'تقديم إلكتروني مركزي على المنصات الرسمية مع مقابلة شخصية أو اختبارات قبول.',
     steps: [
-      'مدارس النيل (nes.moe.gov.eg): مؤهل جامعي عالٍ لأحد الوالدين على الأقل + مقابلة شخصية.',
-      'المدارس اليابانية (ejs4students.moe.gov.eg): تقديم إلكتروني + مقابلة + التزام ولي الأمر بساعات تطوع.',
-      'مدارس STEM (بعد الإعدادية): مجموع مرتفع واجتياز اختبارات القبول الرسمية.'
+      'مدارس النيل (صفحة التقديم الرسمية لعام 2027/2028، اتقرت 22/11/2026): KG1 السن من 4 سنوات (النص العربي) ولا يزيد عن 4 سنوات و11 شهر و29 يوم في 1 أكتوبر 2027، وPre-KG لا يزيد عن 3 سنوات و11 شهر و29 يوم. أحد الوالدين على الأقل مؤهل جامعي، واختبارات للطفل ومقابلة شخصية لولي الأمر. ده مش كل شروط القبول: باقي الشروط في الصفحة الرسمية.',
+      'المدارس اليابانية (الصفحة الرسمية ejs4students.moe.gov.eg، اتقرت 22/11/2026): الصفحة بتقول إن الطفل لازم يكون مصري من أبوين مصريين الجنسية، والتقديم عن طريق المنصة الإلكترونية فقط ومفيش طلبات بأي وسيلة تانية أو خارج المواعيد، ولغة التدريس الإنجليزية والمنهج المصري 2.0 مع أنشطة التوكاتسو. ده لمدارس بتشتغل 2026/2027 وبتقول إن القواعد دي مش على مدارس تانية. الصفحة الرئيسية اللي اتقرت مفيهاش سن ولا مواعيد ولا أوراق ولا مصاريف، فدول غير مؤكدة، واسأل المنصة.',
+      'مدارس STEM (بعد الإعدادية): صفحة exls.emis.gov.eg (اتقرت 22/11/2026) بتعرض التقديم "غير متاحة" وإن اختبار 23/08/2026 كان لدورة 2026/2027 وفيها رابط ملف الشروط. ملف الشروط ما اتقراش كامل، وفي مقتطفات بحث منه بس (توقيت تسجيل واختبارات في أغسطس 2026، وفئات متقدمين بينها الناجحين في الإعدادية، وفيه فئات تانية) فمعتبرها مبدئية. الحد الأدنى للمجموع وشروط الدورة الجاية غير مؤكدة.'
     ],
     docs: [
       { label: 'شهادة ميلاد مميكنة حديثة', serviceId: 'birth-cert' },
       { label: 'بطاقة الرقم القومي لولي الأمر', serviceId: 'id-card' },
-      { label: 'أصل شهادة المؤهل العالي لولي الأمر (لمدارس النيل)', serviceId: null }
+      { label: 'مدارس النيل بعد القبول (حسب صفحتهم الرسمية): الاستمارة مطبوعة، 8 صور حديثة للطفل، أصل شهادة الميلاد الإلكترونية، أصل أو صورة معتمدة من مؤهل أحد الوالدين (إلا لو مكتوب في البطاقة)، وصورة بطاقة ولي الأمر مع الأصل للمراجعة', serviceId: null }
     ]
   },
   {
@@ -253,15 +253,15 @@ export default function Schools({ onOpenService, lang='ar' }) {
       )}
 
       {sub === 'dir' && (
-        <div className="space-y-3">
+        <div className="space-y-3 ps-12">
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mint-wash/50 p-3 text-xs dark:bg-night">
               <div>
-                <p className="font-extrabold text-nile dark:text-white">📍 الباحث الذكي عن أقرب مدرسة لموقعك (GPS)</p>
+                <p className="font-extrabold text-nile dark:text-white">📍 ترتيب تقريبي للمدارس حسب موقعك (GPS)</p>
                 {nearestSchool ? (
-                  <p className="mt-0.5 text-[11px] font-bold text-brand">{nearestSchool.school.name} ({nearestSchool.km} كم · ~{Math.max(3, Math.round((nearestSchool.km / 26) * 60))} د بالسيارة)</p>
+                  <p className="mt-0.5 text-[11px] font-bold text-brand">{nearestSchool.school.name}{nearestSchool.school.sourceUrl ? ` (${nearestSchool.km} كم)` : ` (تقريباً ${Math.round(nearestSchool.km)} كم، حسب إحداثيات من دليل قديم غير مؤكدة. مش ترتيب دقيق، دوّر على الخريطة وراجع المدرسة)`}</p>
                 ) : (
-                  <p className="text-[11px] text-slate-500">حدد أقرب مدرسة دولية أو يابانية أو STEM أو رسمية لإحداثياتك الحالية</p>
+                  <p className="text-[11px] text-slate-500">الترتيب بالمسافة التقريبية. إحداثيات كتير من المدارس غير مؤكدة، فاتأكد من العنوان قبل ما تروح.</p>
                 )}
               </div>
               <button type="button" disabled={locBusy} onClick={async () => {
@@ -323,10 +323,13 @@ export default function Schools({ onOpenService, lang='ar' }) {
               </div>
               <CatalogEvidence record={s} lang={lang}/>
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
+              {!s.sourceUrl && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">العنوان والتليفون والموقع من دليل قديم وغير مؤكدين من مصدر رسمي. اتصل أو راجع بوابة الجهة قبل ما تروح.</p>}
               {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات التقديرية: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
               <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 dark:border-night-line">
-                {hasCatalogCoordinates(s) && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
-                {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}</a>}
+                {hasCatalogCoordinates(s) && (s.sourceUrl
+                  ? <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
+                  : <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([s.name, s.area].filter(Boolean).join(' '))}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/80 px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />دوّر عليها في الخريطة</a>)}
+                {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">(غير مؤكد)</span>}</a>}
                 {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-emerald">شروط التقديم والأوراق</button>
                 <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand disabled:opacity-60 dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':'معاينة بطاقة المدرسة'}</button>
@@ -345,7 +348,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
       <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">
         {SCHOOLS_META.note}<br />
         المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
-        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · تاريخ مذكور في الدليل: ${SCHOOLS_META.verifiedAt}`}
+        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · تاريخ قديم في الدليل (${SCHOOLS_META.legacyVerifiedAt}) وده مش تحقق من الصفحات الرسمية، راجع بوابة الجهة قبل التقديم`}
       </p>
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">

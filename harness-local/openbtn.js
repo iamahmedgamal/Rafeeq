@@ -1,0 +1,1 @@
+(Q)=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim().startsWith(Q));if(!b)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}

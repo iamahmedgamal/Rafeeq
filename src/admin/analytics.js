@@ -12,17 +12,22 @@ export function toDate(v) {
   return date instanceof Date && Number.isFinite(date.getTime()) ? date : null
 }
 
-export const isoDay = d => d.toISOString().slice(0, 10)
+export const ANALYTICS_TIME_ZONE = 'Africa/Cairo'
+export const isoDay = (d, timeZone = ANALYTICS_TIME_ZONE) => {
+  const parts = new Intl.DateTimeFormat('en', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d)
+  const part = type => parts.find(p => p.type === type).value
+  return `${part('year')}-${part('month')}-${part('day')}`
+}
 
-// [{x:'YYYY-MM-DD', y:n}] for the last `days` days ending today (UTC days).
-export function dailySeries(items, getDate, days = 30, now = Date.now()) {
-  const end = new Date(now)
+// Calendar days in Cairo, not rolling 24-hour buckets. Noon UTC avoids local DST arithmetic.
+export function dailySeries(items, getDate, days = 30, now = Date.now(), timeZone = ANALYTICS_TIME_ZONE) {
+  const end = new Date(isoDay(new Date(now), timeZone) + 'T12:00:00Z')
   const buckets = new Map()
-  for (let i = days - 1; i >= 0; i--) buckets.set(isoDay(new Date(end.getTime() - i * DAY)), 0)
+  for (let i = days - 1; i >= 0; i--) buckets.set(new Date(end.getTime() - i * DAY).toISOString().slice(0, 10), 0)
   for (const it of items) {
     const d = toDate(getDate(it))
-    if (!d) continue
-    const k = isoDay(d)
+    if (!d || d.getTime() > now) continue
+    const k = isoDay(d, timeZone)
     if (buckets.has(k)) buckets.set(k, buckets.get(k) + 1)
   }
   return [...buckets].map(([x, y]) => ({ x, y }))
@@ -56,11 +61,19 @@ export function activeUsers(users, now = Date.now()) {
 
 export const PROVIDER_LABELS = { 'google.com': 'Google', password: 'بريد وكلمة سر', phone: 'رقم الموبايل', anonymous: 'زائر بدون حساب', 'apple.com': 'Apple', 'facebook.com': 'Facebook', unknown: 'غير معروف' }
 
-// Users written before Build 210 have no `provider` field: a stored email means a Google sign-in
-// (the only provider the app offers), otherwise a guest.
+export function recentPresenceCount(records, now = Date.now()) {
+  return countSince(records, row => row.ts, 3 * 60 * 1000, now)
+}
+
+export function userActivitySegment(user, now = Date.now()) {
+  const date = toDate(user?.lastSeen || user?.firstSeen)
+  if (!date || date.getTime() > now) return 'unknown'
+  return now - date.getTime() <= 30 * DAY ? 'active' : 'dormant'
+}
+
+// Missing legacy provider metadata is unknown. Email presence alone does not prove a sign-in method.
 export function providerOf(u) {
-  if (u.provider) return u.provider
-  return u.email ? 'google.com' : 'anonymous'
+  return typeof u?.provider === 'string' && u.provider ? u.provider : 'unknown'
 }
 
 export function breakdown(items, keyFn, labels = {}) {

@@ -15,3 +15,10 @@ test('client queries filter on status so they satisfy the rules', () => {
   assert.equal((community.match(/where\('status', '==', 'active'\)/g) || []).length >= 3, true)
 })
 test('delete_item records deletedAt', () => { assert.match(api, /deletedAt: nowIso/) })
+
+test('new comments require active post and active reply parent',()=>{
+ const block=api.slice(api.indexOf("if (action === 'create_comment')"),api.indexOf("if (action === 'vote')"))
+ assert.match(block,/post\.status !== 'active'/)
+ assert.match(block,/parentComment\.status !== 'active'/)
+ assert.match(block,/targetPathOf\('comment', postId, parentCommentId\)/)
+})

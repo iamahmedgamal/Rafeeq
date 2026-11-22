@@ -28,8 +28,8 @@ export function localSmartAnswer(value, lang='ar') {
   ].find(([,pattern])=>pattern.test(question))?.[0]
   const service=BUILTIN.find(row=>row.id===serviceId)
   if(service){
-    const date=service.verifiedAt||say('غير مسجل','Unavailable')
-    return [service.name,say('افتح قسم الخدمات الحكومية عشان تراجع الأوراق وطريقة التقديم.','Open Government services to check the paperwork and application steps.'),say('تاريخ المراجعة المسجل','Recorded review date')+' '+date,service.link||''].filter(Boolean).join('\n')
+    const date=service.checkedAt||say('غير مسجل','Unavailable')
+    return [service.name,say('افتح قسم الخدمات الحكومية عشان تراجع الأوراق وطريقة التقديم.','Open Government services to check the paperwork and application steps.'),say('تاريخ قراءة الصفحة الرسمية (مش تأكيد لكل بيانات الخدمة)','Official page read on (not a check of every field)')+' '+date+(service.unresolvedFields?.length?' · '+say('غير محسوم: ','Unresolved: ')+service.unresolvedFields.join(', '):''),service.link||''].filter(Boolean).join('\n')
   }
   if (/رمسيس|محطه مصر|الشهداء|ramses/.test(question)) {
     return say('محطة «الشهداء» بتخدم ميدان رمسيس. راجع تفاصيل المسار والتعريفة في قسم المواصلات.','Al-Shohadaa metro serves Ramses Square. Check the route and fare in Transit.')

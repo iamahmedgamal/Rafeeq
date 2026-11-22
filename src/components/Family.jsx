@@ -1,3 +1,4 @@
+import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
 import { buildFamilyItems } from '../utils/familyReminders'
 import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlements, selectionWithinLimit } from '../utils/entitlements'
 import { SectionSwitch } from './ui/StateViews'
@@ -9,7 +10,9 @@ import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,The
 import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
-import {FAMILY_VACCINES,WHO_GROWTH,PARENTING_QA,MED_PRESETS,FIRST_AID_GUIDES} from '../data/family'
+import { loadRefCollection } from '../utils/refCache'
+import RefStatus from './RefStatus'
+import {FAMILY_VACCINES,LEGACY_VACCINE_RECORDS,WHO_GROWTH,PARENTING_QA,MED_PRESETS,FIRST_AID_GUIDES} from '../data/family'
 import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
 import { generateFamilyHealthCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -94,7 +97,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   // Parenting Q&A
   const [qaAge,setQaAge]=useState('الكل'),[qaQ,setQaQ]=useState('')
   const [remoteGuides,setRemoteGuides]=useState([])
-  useEffect(()=>{getDocs(collection(db,'familyGuides')).then(s=>{if(!s.empty)setRemoteGuides(s.docs.map(d=>({id:d.id,...d.data()})))}).catch(()=>{})},[])
+  useEffect(()=>{loadRefCollection('familyGuides').then(r=>{if(r&&r.length)setRemoteGuides(r)})},[])
 
   useEffect(()=>{ls.set('rfq_fam_members',members)},[members])
   useEffect(()=>{ls.set('rfq_fam_meds',meds);syncAllWidgets().catch(()=>{})},[meds])
@@ -125,15 +128,29 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     ls.set('rfq_free_children',next);setFreeChildren(next)
   }
   const paidDeadline=expiresAt?Date.parse(expiresAt)+policy.medicationGraceDays*86400000:legacyGrace
+  // Android app: the WebView does not run blob downloads, so use the native saveFile (Downloads/Rafeeq). Web: normal download.
+  const saveFileOut=async(bytes,filename,mime)=>{
+    const sys=window.Capacitor?.isNativePlatform?.()?window.Capacitor?.Plugins?.RafeeqSystem:null
+    if(sys?.saveFile){
+      let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192))
+      const r=await sys.saveFile({filename,base64:btoa(bin),mimeType:mime})
+      setNotice(r?.location==='app'?'اتحفظ الملف في ملفات التطبيق.':'اتحفظ الملف في التنزيلات > Rafeeq.');setTimeout(()=>setNotice(''),5000)
+      return
+    }
+    const url=URL.createObjectURL(new Blob([bytes],{type:mime}))
+    const link=document.createElement('a');link.href=url;link.download=filename;link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),4000)
+  }
   const exportHealth=()=>{
-    const data={members,medications:meds,temperature:fevers,growth,labs}
-    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
-    const link=document.createElement('a');link.href=url;link.download='rafeeq-family-health.json';link.click()
-    setTimeout(()=>URL.revokeObjectURL(url),1000)
+    try{
+      const vaccineLabels=Object.fromEntries(FAMILY_VACCINES.flatMap(stage=>[...stage.mandatory,...stage.optional]).map(row=>[row.id,row.name]))
+      const bytes=familyHealthWorkbook({members,medications:meds,temperature:fevers,growth,labs},{vaccineLabels})
+      saveFileOut(bytes,'rafeeq-family-health.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').catch(()=>setNotice('ما قدرناش نحفظ ملف Excel. جرّب تاني.'))
+    }catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.')}
   }
 
   useEffect(()=>{if(isAdultMem(active)&&tab==='vaccines')setTab('meds')},[active?.id,active?.relation])
-  const dueVaccines=isAdultMem(active)?0:FAMILY_VACCINES.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.some(i=>!(active?.vaccines||[]).includes(i.id))).length
+  const dueVaccines=isAdultMem(active)?0:FAMILY_VACCINES.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.filter(i=>!i.supplement).some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
 
   // Autocomplete lists from user's own history (Jojo feature)
@@ -161,12 +178,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     }))
   }
 
+  const [confirmPast,setConfirmPast]=useState(false)
+  const pastItems=()=>{const out=[];FAMILY_VACCINES.forEach(st=>{if(st.months<=age.months)st.mandatory.forEach(v=>{if(!v.supplement&&!(active?.vaccines||[]).includes(v.id))out.push({...v,label:st.label})})});return out}
   const tickPastVaccines=()=>{
     if(locked)return
-    const ids=[]
-    FAMILY_VACCINES.forEach(st=>{if(st.months<=age.months)st.mandatory.forEach(v=>ids.push(v.id))})
+    setConfirmPast(false)
+    const ids=pastItems().map(v=>v.id)
     setMembers(members.map(m=>m.id===active.id?{...m,vaccines:Array.from(new Set([...(m.vaccines||[]),...ids]))}:m))
-    setNotice('تم تحديد التطعيمات الأساسية السابقة لعمر الطفل.')
+    setNotice('اتعلّمت التطعيمات المذكورة بعد تأكيدك إنها اتاخدت فعلًا.')
     setTimeout(()=>setNotice(''),3000)
   }
 
@@ -270,12 +289,18 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     setCardWorking(true)
     try{
       const include=includeVaccines&&!isAdultMem(active)
-      const dueList=include?FAMILY_VACCINES.flatMap(g=>g.mandatory.filter(v=>!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age}))):[]
+      const dueList=include?FAMILY_VACCINES.flatMap(g=>g.mandatory.filter(v=>!v.supplement&&!(active.vaccines||[]).includes(v.id)).map(v=>({name:v.name,ageLabel:g.age}))):[]
       const blob=await generateFamilyHealthCardPng({meds:mMeds,vaccines:dueList,includeVaccines:include})
       if(!blob)throw new Error('empty card')
       await shareOrDownloadPngBlob(blob,'rafeeq-medications.png','بطاقة متابعة الأدوية — رفيق',{preview:true})
     }catch{setNotice('ما قدرناش نجهّز معاينة البطاقة. جرّب تاني.')}
     finally{setCardWorking(false)}
+  }
+  const exportMedsXlsx=()=>{
+    if(!active)return
+    let bytes
+    try{bytes=medicationsWorkbook(active,mMeds)}catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.');return}
+    saveFileOut(bytes,'rafeeq-medications.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').catch(()=>setNotice('ما قدرناش نحفظ ملف Excel. جرّب تاني.'))
   }
   const mGrowth=growth.filter(x=>x.memberId===active?.id)
   const mLabs=labs.filter(x=>x.memberId===active?.id)
@@ -292,8 +317,10 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       {!famPro&&paidDeadline>0&&<p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
         {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{new Date(paidDeadline).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
       </p>}
-      <button type="button" onClick={exportHealth} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">تصدير بيانات كل الأسرة كملف خام (JSON)</button>
-      <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">الملف ده بيانات خام غير مشفّرة، فيها كل أفراد الأسرة والأدوية والتحاليل، ومش جدول سهل القراءة ولا نسخة احتياطية تتسترجع. احفظه في مكان آمن. لجدول أدوية مقروء استخدم «بطاقة متابعة الأدوية» ومعاينة الصورة.</p>
+      <details className="basis-full space-y-2"><summary className="cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">خيارات تصدير كل بيانات الأسرة (اختياري)</summary>
+      <button type="button" onClick={exportHealth} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">ملف Excel لكل الأسرة (اختياري)</button>
+      <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">ملف مقروء فيه سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك من غير مشاركة. احفظه في مكان آمن. للصورة استخدم «بطاقة متابعة الأدوية» ومعاينتها.</p>
+      </details>
     </section>
     {notice&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
     {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
@@ -322,6 +349,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         {cardOptions&&<div className="flex flex-wrap items-center gap-2">
           {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> تضمين التطعيمات</label>}
           <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?'جاري تجهيز الصورة…':'معاينة الصورة'}</button>
+          <button type="button" disabled={!mMeds.length} onClick={exportMedsXlsx} className="rounded-xl border border-line px-3 py-1.5 font-bold text-slate-600 disabled:opacity-60 dark:text-slate-300">ملف Excel (اختياري)</button>
+          <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">ملف Excel فيه أدوية <bdi className="font-bold">{active.name}</bdi> بس (مش كل الأسرة) زي ما اتسجلت، وبيتحفظ على جهازك من غير مشاركة. ده بيانات صحية حساسة، فاحفظه في مكان آمن.</p>
         </div>}
         <button disabled={locked} onClick={startEdit} className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
         {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
@@ -348,14 +377,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     {/* 1. Vaccines */}
     {tab==='vaccines'&&<div className="space-y-3">
       {(()=>{
-        const allMand=FAMILY_VACCINES.flatMap(st=>st.mandatory)
+        const allMand=FAMILY_VACCINES.flatMap(st=>st.mandatory).filter(v=>!v.supplement)
         const doneMand=allMand.filter(v=>(active?.vaccines||[]).includes(v.id)).length
         let nextStage=null,daysLeft=null
         if(active?.birthDate){
           const b=new Date(active.birthDate)
           if(!isNaN(b.getTime())){
             for(const st of FAMILY_VACCINES){
-              if(st.mandatory.some(v=>!(active?.vaccines||[]).includes(v.id))){
+              if(st.mandatory.filter(v=>!v.supplement).some(v=>!(active?.vaccines||[]).includes(v.id))){
                 const due=new Date(b);due.setMonth(due.getMonth()+(st.months||0))
                 const diff=Math.ceil((due.getTime()-Date.now())/86400000)
                 if(diff>=-30){nextStage=st;daysLeft=Math.max(0,diff);break}
@@ -373,8 +402,13 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           </div>}
           <div className="flex items-center justify-between rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
             <div><span className="font-extrabold text-sm tabular-nums">{doneMand} / {allMand.length}</span> <span className="text-slate-500">تطعيمات إجبارية · {age.label}</span></div>
-            <button onClick={tickPastVaccines} className="whitespace-nowrap font-bold text-emerald underline">تحديد السابقة لعمره</button>
+            <button onClick={()=>setConfirmPast(v=>!v)} className="whitespace-nowrap font-bold text-emerald underline">تحديد السابقة لعمره</button>
           </div>
+          {confirmPast&&<div className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-500/40 dark:bg-night-2">
+            <p className="font-bold">هتتعلّم الجرعات دي على إنها اتاخدت فعلًا. علّم عليها لو متأكد إنها اتاخدت بالفعل، مش لمجرد إن السن عدّى. فيتامين أ والإضافي مش داخلين.</p>
+            {pastItems().length===0?<p className="text-slate-500">مفيش جرعات إجبارية محتاجة تعليم.</p>:<ul className="list-disc space-y-0.5 pr-5">{pastItems().map(v=><li key={v.id}>{v.name} <span className="text-slate-500">({v.label})</span></li>)}</ul>}
+            <div className="flex gap-2"><button onClick={tickPastVaccines} disabled={!pastItems().length} className="rounded-full bg-brand px-3 py-1.5 font-bold text-white disabled:opacity-40">أيوه، اتاخدت فعلًا</button><button onClick={()=>setConfirmPast(false)} className="rounded-full border border-slate-300 px-3 py-1.5 font-bold">إلغاء</button></div>
+          </div>}
           <div className="flex gap-1.5">
             {[['all','الكل'],['mandatory','تطعيمات الصحة'],['optional','التطعيمات الإضافية']].map(([fk,fl])=>(
               <button type="button" key={fk} onClick={()=>setVacFilter(fk)} className={'flex-1 whitespace-nowrap rounded-full py-1.5 text-xs font-bold '+(vacFilter===fk?'bg-navy text-white dark:bg-brand':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{fl}</button>
@@ -382,20 +416,27 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           </div>
         </div>
       })()}
+      {Object.entries(LEGACY_VACCINE_RECORDS).filter(([id])=>(active?.vaccines||[]).includes(id)).length>0&&<div className="rounded-3xl border border-amber-300 bg-amber-50 p-4 space-y-2 dark:border-amber-500/40 dark:bg-night-2">
+        <h3 className="text-sm font-bold">سجلات قديمة اتعدّل تصنيفها</h3>
+        {Object.entries(LEGACY_VACCINE_RECORDS).filter(([id])=>(active?.vaccines||[]).includes(id)).map(([id,r])=><label key={id} className="flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night">
+          <input type="checkbox" checked onChange={()=>toggleVac(id)} className="mt-0.5 accent-brand"/>
+          <div><p className="font-bold">{r.name}</p><p className="text-slate-500">{r.age} · سجل قديم زي ما اتسجل</p><p className="text-amber-700 dark:text-amber-300">{r.note} راجع البنود المصحّحة تحت وعلّم عليها بنفسك.</p></div>
+        </label>)}
+      </div>}
       {FAMILY_VACCINES.map(st=><div key={st.stage} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-night-line">
           <h3 className="font-bold text-sm">{st.label}</h3>
         </div>
         <div className="space-y-2">
           <p className="rounded-xl border border-coral/30 bg-coral/10 p-2.5 text-[11px] leading-5 text-ink dark:text-softgray">تنبيه طبي: الجداول هنا استرشادية، ومواعيد الأدوية تتبع ما تسجله أنت أو يحدده الطبيب المختص. تطعيمات وزارة الصحة إجبارية ومجانية بمكاتب الصحة.</p>
-          {vacFilter!=='optional'&&<><p className="text-xs font-bold text-brand">تطعيمات وزارة الصحة (إجباري مجاني)</p>
+          {vacFilter!=='optional'&&<><p className="inline-block rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">إجباري · جدول وزارة الصحة</p>
           {st.mandatory.map(v=>{
             const ok=(active?.vaccines||[]).includes(v.id)
             const vMeta=active?.vacMeta?.[v.id]||{}
             return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
               <label className="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p></div>
+                <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
               </label>
               {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                 <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
@@ -404,14 +445,15 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             </div>
           })}</>}
           {vacFilter!=='mandatory'&&!!st.optional.length&&<>
-            <p className="text-xs font-bold text-slate-600 dark:text-slate-300 pt-1">تطعيمات إضافية (المصل واللقاح VACSERA)</p>
+            <p className="mt-1 inline-block rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">اختياري</p>
+            <p className="text-[11px] leading-5 text-slate-500">المواعيد والتوفر والسعر والسن المناسب للتطعيمات الاختيارية لسه ما اتأكدناش منها من مصدر رسمي. وجود البند تحت عمر معين هنا للترتيب بس، مش توصية بسن. اسأل الجهة أو الطبيب، والجدول الرسمي ممكن يتغير.</p>
             {st.optional.map(v=>{
               const ok=(active?.vaccines||[]).includes(v.id)
               const vMeta=active?.vacMeta?.[v.id]||{}
               return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                  <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.place}</p></div>
+                  <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.unverified&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}</div>
                 </label>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                   <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
@@ -656,6 +698,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
 
         {/* 5. Parenting Q&A */}
     {tab==='qa'&&<div className="space-y-3">
+      <RefStatus names={['familyGuides']} onRefreshed={out=>{if(out[0]&&out[0].docs&&out[0].docs.length)setRemoteGuides(out[0].docs)}}/>
       <div className="flex gap-2 overflow-x-auto pb-1">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>

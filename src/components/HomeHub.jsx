@@ -77,7 +77,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       if(!mm?.birthDate)continue
       const b=new Date(mm.birthDate);if(isNaN(b.getTime()))continue
       const months=Math.max(0,(new Date().getFullYear()-b.getFullYear())*12+(new Date().getMonth()-b.getMonth()))
-      const due=FAMILY_VACCINES.find(st=>st.months>=months&&st.mandatory.some(v=>!(mm.vaccines||[]).includes(v.id)))
+      const due=FAMILY_VACCINES.find(st=>st.months>=months&&st.mandatory.filter(v=>!v.supplement).some(v=>!(mm.vaccines||[]).includes(v.id)))
       if(due)return {member:mm.name,stage:due.label,monthsLeft:Math.max(0,due.months-months)}
     }
     return null

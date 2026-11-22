@@ -34,6 +34,6 @@ test('every catalog fee is either a sane amount or explicitly variable', () => {
 
 test('the services screen uses the range parser (no digit-stripping total)', () => {
   const app = fs.readFileSync('src/App.jsx', 'utf8')
-  assert.ok(app.includes('parseFeeRange(pf?.price)'))
+  assert.ok(app.includes('feeEstimate(pf,depFees)'))
   assert.ok(!app.includes("Number(String(pf?.price||'').replace(/[^\\d.]/g,''))"))
 })

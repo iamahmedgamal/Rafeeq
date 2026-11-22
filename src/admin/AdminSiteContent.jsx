@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { doc, getDocFromServer, setDoc } from 'firebase/firestore'
 import { db } from '../firebase'
 import { audit } from '../audit'
-import { normalizeSiteContent, SITE_FEATURE_IDS, SITE_LIMITS } from '../utils/siteContent'
+import { normalizeSiteContent, SITE_FEATURE_IDS, SITE_LIMITS, siteTrainDraftIssues } from '../utils/siteContent'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 
 const LABELS = { services: 'المصالح الحكومية', transit: 'المواصلات', worship: 'الصلاة والمصحف', family: 'بيتك وولادك', cards: 'بطاقات رفيق', products: 'دليل المنتجات', ai: 'مساعد رفيق' }
@@ -14,7 +14,7 @@ export default function AdminSiteContent() {
   const [busy, setBusy] = useState(false)
   const [ready, setReady] = useState(false)
   const [message, setMessage] = useState('')
-  const load = async () => {
+  const load = async ({ preserveMessage = false } = {}) => {
     setReady(false)
     try {
       const snap = await getDocFromServer(doc(db, 'settings', 'siteContent'))
@@ -22,7 +22,7 @@ export default function AdminSiteContent() {
       setFeatures(value.features)
       setNotes(Object.entries(value.trainNotes).map(([no, row]) => ({ no, ...row })))
       setReady(true)
-      setMessage('')
+      if (!preserveMessage) setMessage('')
     } catch { setMessage('تعذر تحميل المحتوى من السيرفر. مفيش حاجة اتغيّرت.') }
   }
   useEffect(() => { load() }, [])
@@ -34,7 +34,7 @@ export default function AdminSiteContent() {
       trainNotes: Object.fromEntries(notes.filter(row => row.no).map(row => [row.no.trim(), { note: row.note, reviewedAt: row.reviewedAt, source: row.source || '' }]))
     }
     const clean = normalizeSiteContent(draft)
-    const problems = []
+    const problems = siteTrainDraftIssues(notes).map(issue => ({ 'missing-number': 'اكتب رقم القطار للملاحظة قبل الحفظ.', 'duplicate-number': 'فيه رقم قطار مكرر. خليه مرة واحدة لكل قطار.', 'invalid-source': 'رابط مصدر القطارات لازم يكون HTTPS صالح، أو سيبه فاضي.' }[issue.code]))
     for (const id of SITE_FEATURE_IDS) for (const key of Object.keys(emptyFeature)) {
       const typed = (features[id]?.[key] || '').trim()
       if (typed && !clean.features[id]?.[key]) problems.push(`${LABELS[id]}: نص طويل أو غير صالح`)
@@ -48,7 +48,7 @@ export default function AdminSiteContent() {
       await setDoc(doc(db, 'settings', 'siteContent'), clean)
       await audit('save_site_content', `${Object.keys(clean.features).length} بطاقات، ${Object.keys(clean.trainNotes).length} ملاحظات قطارات`)
       setMessage('اتحفظ. المحتوى عام وبيظهر للكل. النسخة السابقة مش محفوظة، فاحتفظ بنسخة من النص قبل التعديل.')
-      await load()
+      await load({ preserveMessage: true })
     } catch { setMessage('الحفظ فشل. مفيش تغيير اتنشر.') } finally { setBusy(false) }
   }
   return <div>

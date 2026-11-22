@@ -1,3 +1,4 @@
+import { isStoredUsername } from '../src/utils/usernames.js'
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
 import { fromFsDoc, isSafeId } from './_firebaseAdmin.js'
 
@@ -62,7 +63,7 @@ export async function leaderboardPage({base,root,headers,uid,month,secret,cursor
   const shown=state?.shown||0
   for(const row of rows){
     const profile=profiles.get(row.id)
-    if(profile&&!profile.banned&&moderation.get(row.id)?.mode!=='ban'&&/^\w{3,20}$/.test(profile.username||'')){
+    if(profile&&!profile.banned&&moderation.get(row.id)?.mode!=='ban'&&isStoredUsername(profile.username)){
       placed.push({name:profile.username,xp:row.xp})
       if(shown+placed.length===10)break
     }

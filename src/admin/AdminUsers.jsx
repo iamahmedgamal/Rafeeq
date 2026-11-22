@@ -3,10 +3,12 @@ import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useState } from 'react'
 import { Download, Search } from 'lucide-react'
 import { Badge, Button, Card, DataTable, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
-import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate } from './analytics'
+import { useMetricClock } from './useMetricClock'
+import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
 
 const rel = v => {
   const d = toDate(v); if (!d) return '—'
+  if (d.getTime() > Date.now()) return 'تاريخ مستقبلي'
   const h = (Date.now() - d.getTime()) / 36e5
   if (h < 1) return 'من دقايق'
   if (h < 24) return `من ${Math.round(h)} ساعة`
@@ -15,6 +17,7 @@ const rel = v => {
 }
 
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv }) {
+  const metricNow = useMetricClock()
   const [q, setQ] = useState('')
   const [prov, setProv] = useState('all')
   const [seg, setSeg] = useState('all')
@@ -27,13 +30,12 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
   const needle = catalogSearchKey(q)
   const filtered = rows.filter(r => {
     if (prov !== 'all' && r.provider !== prov) return false
-    if (seg === 'active' && Date.now() - r.lastAt > 30 * DAY) return false
-    if (seg === 'dormant' && Date.now() - r.lastAt <= 30 * DAY) return false
+    if (['active','dormant'].includes(seg) && userActivitySegment(r, metricNow) !== seg) return false
     if (seg === 'pro' && !r.isPro) return false
     if (!needle) return true
     return [r.displayName, r.username, r.email, r.uid, r.device].some(x => catalogSearchKey(x).includes(needle))
   })
-  const act = activeUsers(d.users || [])
+  const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
 
   const columns = [
@@ -42,7 +44,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
         <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{r.displayName || (r.provider === 'anonymous' ? 'زائر' : 'بدون اسم')}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
         <p className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
       </div>) },
-    { key: 'provider', label: 'التسجيل', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
+    { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
     { key: 'platform', label: 'المنصة', render: r => <span className="text-xs">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
     { key: 'isPro', label: 'الباقة', sort: r => (r.isPro ? 1 : 0), render: r => (r.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-xs text-slate-400">{profiles.has(r.uid)?'مجاني':'—'}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
@@ -57,27 +59,38 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
 
   return (
     <div>
-      <PageHeader title="المستخدمون" subtitle="السجلات المتاحة من التطبيق بحد أقصى 1000. اضغط على أي صف لعرض ملفه."
+      <PageHeader title="المستخدمون" subtitle="أحدث 1000 سجل عنده lastSeen. الطريقة المحفوظة مش كل طرق Auth ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه."
         actions={<Button onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
-        <Stat label="سجّلوا بجوجل" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
-        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)}`} />
+        <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
+        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
         <Stat label="Pro" value={fmtNum(d.profilesLoaded ? rows.filter(r => r.isPro).length : null)} foot="من الملفات المطابقة" />
       </div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
-            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو الإيميل أو @username أو UID" className={inputCls + ' ps-9'} />
+            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو الإيميل أو UID" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
             <option value="all">كل طرق التسجيل</option>
-            {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'unknown').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            {Object.entries(PROVIDER_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
         </div>
-        <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} initialSort={{ key: 'lastAt', dir: 'desc' }} />
+        <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} cardRender={r => (
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-brand dark:text-mint">{r.displayName || (r.provider === 'anonymous' ? 'زائر' : r.username || r.uid)}</p>
+              <p className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion ? ` · v${r.appVersion}` : ''} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge>
+              {r.isPro && <Badge tone="pro">Pro</Badge>}
+            </div>
+          </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />
       </Card>
     </div>
   )

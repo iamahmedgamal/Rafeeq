@@ -1,0 +1,107 @@
+import { isValidIsoDate } from './dataValidation.js'
+
+// Pure logic for dashboard-editable app content (not wired to any write path yet).
+// Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
+// No network, no Firestore here.
+export const CONTENT_KINDS = Object.freeze({
+  variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
+  embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
+  visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
+  familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] }
+})
+const MAX_STR = 600
+const MAX_LIST = 20
+const SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/
+const BAD_TEXT = /<[^>]*>|javascript:|data:text/i
+
+const cleanString = v => (typeof v === 'string' && v.trim() && v.length <= MAX_STR && !BAD_TEXT.test(v) ? v.trim() : null)
+
+export function validateOverrideItem(item) {
+  if (!Object.hasOwn(CONTENT_KINDS, item?.kind)) return null
+  const spec = CONTENT_KINDS[item.kind]
+  const ids = {}
+  for (const k of spec.key) { if (!SAFE_ID.test(String(item[k] || ''))) return null; ids[k] = item[k] }
+  let url
+  try { url = new URL(item.sourceUrl) } catch { return null }
+  if (url.protocol !== 'https:') return null
+  if (!isValidIsoDate(item.sourceDate)) return null
+  const patch = {}
+  for (const [field, type] of Object.entries(spec.fields)) {
+    const v = item.patch?.[field]
+    if (v === undefined) continue
+    if (type === 'string') { const s = cleanString(v); if (s === null) return null; patch[field] = s }
+    else {
+      if (!Array.isArray(v) || !v.length || v.length > MAX_LIST) return null
+      const list = v.map(cleanString)
+      if (list.some(x => x === null)) return null
+      patch[field] = list
+    }
+  }
+  if (!Object.keys(patch).length) return null
+  if (Object.keys(item.patch || {}).some(f => !(f in spec.fields))) return null
+  return { kind: item.kind, ...ids, patch, sourceUrl: url.href, sourceDate: item.sourceDate }
+}
+
+export function validateContentDocument(doc) {
+  if (doc?.schemaVersion !== 1 || !Array.isArray(doc.items)) return { items: [], rejected: Array.isArray(doc?.items) ? doc.items.length : 0 }
+  const items = []
+  let rejected = 0
+  for (const raw of doc.items.slice(0, 500)) { const ok = validateOverrideItem(raw); if (ok) items.push(ok); else rejected++ }
+  return { items, rejected }
+}
+
+// Returns a new list of base rows with valid overrides applied. Never mutates `base`. Each patched row keeps
+// a `contentSource` so the UI can show where live text came from.
+export function applyItemOverrides(baseRows, items, kind, idOf) {
+  const byId = new Map(items.filter(i => i.kind === kind).map(i => [idOf(i), i]))
+  return baseRows.map(row => {
+    const hit = byId.get(row.__key)
+    return hit ? { ...row, ...hit.patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } } : row
+  })
+}
+
+// Read path: settings/appContent -> { schemaVersion:1, items }. Idempotent, because the config hook caches the normalized value and normalizes it again on the next start. Never throws. null or a bad document gives no overrides.
+export function normalizeAppContent(raw) {
+  const { items } = validateContentDocument(raw)
+  return { schemaVersion: 1, items }
+}
+
+// Applies valid `variants` overrides over the built-in VARIANTS map. Returns a new map. Never mutates `base`.
+// Unknown service or variant ids are ignored, so a stale override cannot create content.
+export function mergeVariantOverrides(base, items) {
+  const hits = (items || []).filter(i => i.kind === 'variants')
+  if (!hits.length) return base
+  const out = { ...base }
+  for (const hit of hits) {
+    const list = out[hit.serviceId]
+    if (!Array.isArray(list)) continue
+    let changed = false
+    const next = list.map(v => {
+      if (v.id !== hit.variantId) return v
+      changed = true
+      return { ...v, ...hit.patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } }
+    })
+    if (changed) out[hit.serviceId] = next
+  }
+  return out
+}
+
+// Upserts one validated item into a document's item list (one entry per key). Returns { items } or null when invalid.
+export function upsertContentItem(items, rawItem) {
+  const item = validateOverrideItem(rawItem)
+  if (!item) return null
+  const spec = CONTENT_KINDS[item.kind]
+  const same = i => i.kind === item.kind && spec.key.every(k => i[k] === item[k])
+  return { items: [...(items || []).filter(i => !same(i)), item] }
+}
+
+// Embassy/consulate id used by embassyNote overrides: the English city name lowercased, non-alphanumerics to '-'.
+export const embassyCityId = cityEn => String(cityEn || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+// Returns the valid embassyNote override for a city, or null. A note is extra dated text only: it never replaces address, phone or hours.
+export function embassyNoteFor(items, cityEn) {
+  const id = embassyCityId(cityEn)
+  return (items || []).find(i => i.kind === 'embassyNote' && i.cityId === id) || null
+}
+export function visaNoteFor(items, countryId, typeId) {
+  return (items || []).find(i => i.kind === 'visaNote' && i.countryId === countryId && i.typeId === typeId) || null
+}

@@ -1,9 +1,18 @@
 /** Deterministic, defensive totals shared by the household budget UI. */
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+// Accepts numbers and typed strings such as "1,200", "١٢٠٠" or "12٫5". Anything else is NaN, never a guess.
+export function parseAmount(value) {
+  if (typeof value === 'number') return value
+  if (typeof value !== 'string') return NaN
+  const text = value.trim().replace(/[٠-٩]/g, char => String(ARABIC_DIGITS.indexOf(char))).replace(/[٬,\s]/g, '').replace('٫', '.')
+  return /^\d+(\.\d+)?$/.test(text) ? Number(text) : NaN
+}
+const cents = value => Math.round(value * 100) / 100
 export function sumSmartExpenses(expenses = []) {
   if (!Array.isArray(expenses)) return 0
   return expenses.reduce((sum, item) => {
-    const amount = Number(item?.amount)
-    return Number.isFinite(amount) && amount > 0 ? sum + amount : sum
+    const amount = parseAmount(item?.amount)
+    return Number.isFinite(amount) && amount > 0 ? cents(sum + amount) : sum
   }, 0)
 }
 
@@ -11,8 +20,8 @@ export function sumSmartExpenses(expenses = []) {
 export function sumTransitExpenses(entries = []) {
   if (!Array.isArray(entries)) return 0
   return entries.reduce((sum, entry) => {
-    const amount = Number(entry?.cost ?? entry?.fare)
-    return Number.isFinite(amount) && amount > 0 ? sum + amount : sum
+    const amount = parseAmount(entry?.cost ?? entry?.fare)
+    return Number.isFinite(amount) && amount > 0 ? cents(sum + amount) : sum
   }, 0)
 }
 
@@ -29,5 +38,5 @@ export function monthBudget(entries, trips, month) {
   const expenses = rows.filter(item=>item.kind!=='income')
   const transit = (Array.isArray(trips)?trips:[]).filter(item=>item?.at&&budgetPeriod(item.at)===month)
   const transitTotal = sumTransitExpenses(transit)
-  return { rows, spending:sumSmartExpenses(expenses)+transitTotal, income:sumSmartExpenses(incomes), transit:transitTotal }
+  return { rows, spending:cents(sumSmartExpenses(expenses)+transitTotal), income:sumSmartExpenses(incomes), transit:transitTotal }
 }

@@ -49,3 +49,34 @@ export function formatFeeRange(range, lang = 'ar') {
   const body = (range.min === range.max ? fmt(range.min) : `${fmt(range.min)}–${fmt(range.max)}`) + (range.openEnded ? '+' : '')
   return lang === 'en' ? `EGP ${body}` : `${body} ج`
 }
+
+// Structured fee verification state. A fee entry carries `state`: 'current' means an official, dated
+// figure. Anything else, INCLUDING a missing state, is treated as unconfirmed (legacy unknown), so a bare
+// number is never promoted to a current price just because its text has no uncertainty words.
+export function feeIsUnconfirmed(fee) {
+  if (!fee) return true
+  return fee.state !== 'current'
+}
+
+// Wizard estimate. baseFee: the selected fee entry. depFees: first fee entry of each missing document's
+// source service (undefined when the document has none). Any unconfirmed input means no total at all.
+export function feeEstimate(baseFee, depFees = []) {
+  const unconfirmed = feeIsUnconfirmed(baseFee) || depFees.some(f => f && feeIsUnconfirmed(f))
+  const base = parseFeeRange(baseFee?.price)
+  const extra = depFees.reduce((acc, f) => {
+    const r = f ? parseFeeRange(f.price) : null
+    return r ? addRanges(acc, r) : acc
+  }, { min: 0, max: 0 })
+  return { unconfirmed, base, extra, total: !unconfirmed && base ? addRanges(base, extra) : null }
+}
+
+// "My trips" total: only current fees with a numeric price are added; the rest are counted as unspecified.
+export function tripFeeTotals(fees = [], toNumber) {
+  let total = 0, unknown = 0
+  for (const f of fees) {
+    const n = f && !feeIsUnconfirmed(f) ? toNumber(f.price) : null
+    if (n === null || n === undefined) unknown++
+    else total += n
+  }
+  return { total, unknown }
+}

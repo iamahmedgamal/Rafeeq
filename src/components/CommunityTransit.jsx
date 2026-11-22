@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore'
 import { Flag, Plus, ThumbsUp, Bus, Train, Navigation, MapPin } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
-import { canSubmitTransitAction, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
+import { canSubmitTransitAction, fareReviewed, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
 import { EmptyState, StatusBadge } from './ui/StateViews'
 import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL } from '../data/transit'
 
@@ -101,6 +101,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   const [reportId, setReportId] = useState(null)
   const [reportReason, setReportReason] = useState(REPORT_REASONS[0].id)
   const [reportNote, setReportNote] = useState('')
+  const [reportProposed, setReportProposed] = useState('')
   const [lastActionMs, setLastActionMs] = useState(0)
   const [msg, setMsg] = useState('')
   const [form, setForm] = useState({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
@@ -239,7 +240,8 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           action: 'report',
           routeId: r.id,
           reason: reportReason,
-          note: reportNote.trim()
+          note: reportNote.trim(),
+          proposed: reportProposed.trim()
         })
       })
       const data = await res.json().catch(() => ({}))
@@ -250,6 +252,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       setLastActionMs(Date.now())
       setReportId(null)
       setReportNote('')
+      setReportProposed('')
       setMsg('تم إرسال البلاغ للمراجعة دون حذف البيانات السابقة.')
     } catch {
       setMsg('تعذر الاتصال بالخادم لإرسال البلاغ.')
@@ -393,7 +396,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               {isEn ? '4. Fare & Schedule (enter only if confirmed):' : '4. الأجرة والمواعيد (اكتب السعر لو متأكد منه فقط):'}
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <input className={inp} placeholder={isEn ? 'Fare paid / confirmed (optional)' : '💰 السعر الفعلي لو متأكد (اختياري)'} value={form.fare} onChange={e => setForm({ ...form, fare: e.target.value })} />
+              <input className={inp} placeholder={isEn ? 'Fare paid / confirmed (optional)' : '💰 الأجرة لو متأكد (اختياري، بتتراجع قبل ما تظهر)'} value={form.fare} onChange={e => setForm({ ...form, fare: e.target.value })} />
               <input className={inp} placeholder={isEn ? 'Operating Hours / Schedule (Optional)' : '🕒 مواعيد العمل أو القيام (اختياري)'} value={form.schedule} onChange={e => setForm({ ...form, schedule: e.target.value })} />
             </div>
           </div>
@@ -434,7 +437,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
             {!!r.stops?.length && <p className="text-[11px] text-slate-600 dark:text-slate-300">المحطات: {r.stops.join(' · ')}</p>}
             {r.description && <p className="text-[11px] text-slate-500 dark:text-slate-400">{r.description}</p>}
             <div className="flex flex-wrap gap-3 text-[11px] text-slate-500">
-              {r.fare && <span>أجرة أبلغ عنها المجتمع (غير موثقة): <strong>{r.fare}</strong></span>}
+              {r.fare && (fareReviewed(r) ? <span>الأجرة: <strong>{r.fare}</strong> · اتراجعت {String(r.fareReview.verifiedAt).slice(0,10)} ({r.fareReview.evidence})</span> : <span>الأجرة: مش معروضة لحد ما تتراجع وتتوثق من مصدر</span>)}
               {r.schedule && <span>المواعيد: <strong>{r.schedule}</strong></span>}
               <span>تأكيدات: <strong>{r.confirmCount || 0}</strong></span>
               <span>إبلاغات: <strong>{r.reportCount || 0}</strong></span>
@@ -452,7 +455,9 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                 <select className={inp} value={reportReason} onChange={e => setReportReason(e.target.value)}>
                   {REPORT_REASONS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
                 </select>
-                <input className={inp} placeholder="تفاصيل التغيير (اختياري)" value={reportNote} onChange={e => setReportNote(e.target.value)} />
+                {(reportReason === 'fare_change' || reportReason === 'stops_changed') && <input className={inp} aria-label="الصحيح في رأيك" placeholder={reportReason === 'fare_change' ? 'الأجرة الصحيحة في رأيك' : 'المحطات أو المسار الصحيح'} value={reportProposed} onChange={e => setReportProposed(e.target.value)} />}
+                <input className={inp} placeholder="تفاصيل أو مصدر (اختياري)" value={reportNote} onChange={e => setReportNote(e.target.value)} />
+                <p className="text-[11px] text-slate-500">اقتراحك بيروح للمراجعة. المعروض دلوقتي مش بيتغير لحد ما يتراجع.</p>
                 <button onClick={() => sendReport(r)} className="rounded-xl bg-coral px-4 py-1.5 text-xs font-bold text-white">إرسال البلاغ</button>
               </div>
             )}

@@ -36,6 +36,7 @@ export const APP_TONES=[
   {id:'tone3',label:'نغمة تنبيه',url:'/audio/rafeeq_tone_3.mp3',raw:'rafeeq_tone_3.mp3',channelId:'rafeeq_family_tone_3_v7'},
   {id:'tone4',label:'نغمة ناعمة',url:'/audio/rafeeq_tone_4.mp3',raw:'rafeeq_tone_4.mp3',channelId:'rafeeq_family_tone_4_v7'},
   {id:'tone5',label:'نغمة ودّية',url:'/audio/rafeeq_tone_5.mp3',raw:'rafeeq_tone_5.mp3',channelId:'rafeeq_family_tone_5_v7'},
+  {id:'tone6',label:'نغمة دافئة (جديدة)',url:'/audio/rafeeq_tone_6.mp3',raw:'rafeeq_tone_6.mp3',channelId:'rafeeq_family_tone_6_v7'},
   {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_default_v2'}
 ]
 

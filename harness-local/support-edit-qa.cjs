@@ -1,0 +1,17 @@
+const fs=require('fs'),{spawn,spawnSync}=require('child_process')
+const original=JSON.parse(fs.readFileSync('/tmp/support-clean-steps.json')),cut=original.findIndex(x=>x.shot?.endsWith('support-clean-staff.png'))
+const steps=original.slice(0,cut+1),ev=(code,wait=300)=>steps.push({eval:code,wait}),text='رد الفريق بعد التعديل المحلي.'
+const click=t=>ev('(()=>{const b=[...document.querySelectorAll("button")].find(x=>x.textContent.trim()==='+JSON.stringify(t)+');if(!b)throw Error("Missing edit button");b.click();return true})()',700)
+click('تعديل الرد')
+ev('(()=>{const e=[...document.querySelectorAll("textarea")].find(x=>x.getAttribute("aria-label")==="تعديل الرد المرسل");Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,"value").set.call(e,'+JSON.stringify(text)+');e.dispatchEvent(new Event("input",{bubbles:true}));return true})()')
+steps.push({shot:'/downloads/support-edit-form.png'});click('حفظ تعديل الرد');ev('(()=>{if(!document.body.innerText.includes("اتحفظ تعديل ردك"))throw Error("Edit did not save");return true})()',100)
+steps.push({shot:'/downloads/support-edited-staff.png'})
+ev('window.__rfqDevSignIn("reporter@example.test","synthetic-emulator-1").then(()=>1)',900)
+ev('location.href="/?tab=suggest"',3500)
+ev('[...document.querySelectorAll("button")].find(x=>x.textContent.includes('+JSON.stringify(text)+')).click()',900)
+ev('(()=>{const b=document.body.innerText;if(!b.includes('+JSON.stringify(text)+')||b.includes("اتعدّل")||b.includes("edited")||b.includes("سجل التعديل"))throw Error("Customer edit presentation mismatch");return {replacementVisible:true,customerEditBadge:false}})()',100)
+steps.push({shot:'/downloads/support-edited-customer.png'})
+fs.writeFileSync('/tmp/support-edit-steps.json',JSON.stringify(steps))
+async function main(){const seed=spawnSync('node',['/tmp/seedrt.cjs'],{encoding:'utf8'});if(seed.status!==0)throw Error(seed.stderr)
+const server=spawn('node',['/tmp/rt-server.mjs'],{stdio:['ignore',fs.openSync('/tmp/support-edit-server.log','w'),'inherit']});try{await new Promise(r=>setTimeout(r,500));const r=spawnSync('node',['/tmp/cdp-hubs.cjs','http://127.0.0.1:8803/?tab=suggest','/downloads/support-edit-final.png',JSON.stringify(steps)],{encoding:'utf8',timeout:55000});fs.writeFileSync('/tmp/support-edit-ui.log',r.stdout+r.stderr);console.log(r.stdout.slice(-1200));if(r.status!==0)throw Error(r.stderr.slice(-1200))}finally{server.kill()}}
+main().catch(e=>{console.error(e);process.exitCode=1})

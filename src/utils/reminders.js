@@ -20,6 +20,7 @@ function getFamilyChannelId() {
     if (t === 'tone3') return 'rafeeq_family_tone_3_v7' + sfx
     if (t === 'tone4') return 'rafeeq_family_tone_4_v7' + sfx
     if (t === 'tone5') return 'rafeeq_family_tone_5_v7' + sfx
+    if (t === 'tone6') return 'rafeeq_family_tone_6_v7' + sfx
     return 'rafeeq_family_tone_1_v7' + sfx
   } catch { return 'rafeeq_family_tone_1_v7' }
 }
@@ -31,7 +32,7 @@ async function ensureFamilyChannels(p) {
       const lbl = vib ? '' : ' (بدون هزاز)'
       await p.createChannel({ id: 'rafeeq_family_v1' + sfx, name: 'تذكيرات الأسرة (نغمة الجهاز)' + lbl, description: 'تنبيهات عالية الأهمية بنغمة الجهاز', importance: 5, visibility: 1, vibration: vib })
       await p.createChannel({ id: 'rafeeq_family_default_v2' + sfx, name: 'إشعارات رفيق (افتراضي)' + lbl, description: 'يستخدم نغمة النظام الافتراضية', importance: 4, visibility: 1, vibration: vib })
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= 6; i++) {
         await p.createChannel({ id: `rafeeq_family_tone_${i}_v7${sfx}`, name: `تذكيرات الأسرة (نغمة ${i})${lbl}`, description: `تنبيهات بنغمة ${i}`, importance: 5, visibility: 1, sound: `rafeeq_tone_${i}`, vibration: vib })
       }
     }

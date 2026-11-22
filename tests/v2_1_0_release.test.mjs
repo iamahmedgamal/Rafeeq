@@ -60,7 +60,7 @@ test('dashboard analytics only summarise real records', () => {
   const s = dailySeries(users, u => u.firstSeen, 7, now)
   assert.equal(s.length, 7)
   assert.equal(s.reduce((a, b) => a + b.y, 0), 1)
-  assert.deepEqual(users.map(providerOf), ['google.com', 'anonymous', 'google.com'])
+  assert.deepEqual(users.map(providerOf), ['unknown', 'unknown', 'google.com'])
   assert.equal(breakdown(users, providerOf)[0].value, 2)
   assert.equal(toDate('nope'), null)
 })
@@ -72,7 +72,8 @@ test('sign-in breakdown from Firebase Auth records', () => {
     { providerUserInfo: [], createdAt: String(now - 40 * DAY) },
     { phoneNumber: '+20100', providerUserInfo: [] }
   ], now)
-  assert.deepEqual(r.byProvider, { 'google.com': 1, anonymous: 1, phone: 1 })
+  assert.deepEqual(r.byProvider, { 'google.com': 1, unknown: 2 })
+  assert.equal(r.anonymousCount, null) // No provider list does not establish anonymous sign-in.
   assert.equal(r.new7, 1); assert.equal(r.verified, 1)
 })
 

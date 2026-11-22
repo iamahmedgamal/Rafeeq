@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "staging/*": false } },
   "buildCommand": "npm run lint && npm test && npm run build",
   "redirects": [
     { "source": "/version.json", "destination": "/api/account?action=android_release", "permanent": false }

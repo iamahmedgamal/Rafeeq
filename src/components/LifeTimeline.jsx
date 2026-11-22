@@ -98,7 +98,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
       const child = children[0]
       const doneArr = Array.isArray(child.vaccines) ? child.vaccines : []
       for (const st of FAMILY_VACCINES) {
-        const pending = (st.mandatory || []).find(v => !doneArr.includes(v.id))
+        const pending = (st.mandatory || []).filter(v => !v.supplement).find(v => !doneArr.includes(v.id))
         if (pending) {
           list.push({
             id: 'vac-next-' + child.id,

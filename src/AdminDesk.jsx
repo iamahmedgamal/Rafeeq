@@ -15,8 +15,9 @@ const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceNa
 export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
-  const [busy,setBusy]=useState(false)
+  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null)
   const lock=useRef(false)
+  useEffect(()=>setEditing(null),[sel])
   useEffect(()=>onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),limit(300)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache)return
     setRows(snap.docs.map(d=>({...d.data(),id:d.id})));setListState('ready')
@@ -55,6 +56,16 @@ export default function AdminDesk({onOpenUser}){
       return notification.ok&&notification.sent>0?'تم حفظ الرد وإرسال إشعار.':'تم حفظ الرد. إشعار الموبايل ما اتأكدش.'
     })
   }
+  const saveEdit=()=>{
+    if(!editing||!cur)return
+    const current=editing
+    change(async()=>{
+      const result=await adminApi('/api/community',{action:'admin_edit_support_reply',ticketId:cur.id,messageId:current.id,text:current.text,expectedText:current.expectedText})
+      if(!result.ok)return result.error||'التعديل ما اتحفظش. النص لسه موجود.'
+      setEditing(null)
+      return 'اتحفظ تعديل ردك. سجل التعديل محفوظ للمراجعة الداخلية، ومش بيظهر للعميل وسم تعديل.'
+    })
+  }
   const setStatus=status=>change(async()=>{
     await updateDoc(doc(db,'tickets',cur.id),{status,updatedAt:serverTimestamp()})
     return status==='closed'?'تم إغلاق المحادثة.':'تم فتح المحادثة تاني.'
@@ -63,9 +74,10 @@ export default function AdminDesk({onOpenUser}){
     await updateDoc(doc(db,'tickets',cur.id),{escalated:!cur.escalated})
     return cur.escalated?'تم إلغاء التصعيد.':'تم تصعيد التذكرة.'
   })
-  const Bubble=({by,text,ts,staff})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
+  const Bubble=({by,text,ts,staff,message})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
     <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-brand text-white':'bg-slate-100 text-navy dark:bg-night-2 dark:text-line')}>{text}</div>
-    <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span></div>
+    <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
+    {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
 
   return <div><PageHeader title="الدعم الفني" subtitle="راجع التذاكر المفتوحة وردّ من نفس المحادثة."/>
     <div className="grid gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
@@ -105,11 +117,16 @@ export default function AdminDesk({onOpenUser}){
           {cur.reply&&<Bubble by="staff" text={cur.reply}/>}
           {threadState==='loading'&&<p role="status" className="text-sm">جاري تحميل الردود…</p>}
           {threadState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">الردود ما اتحمّلتش.</p>}
-          {thread.map(t=><Bubble key={t.id} by={t.by} text={t.text} ts={t.ts} staff={t.staff}/>)}
+          {thread.map(t=><Bubble key={t.id} by={t.by} text={t.text} ts={t.ts} staff={t.staff} message={t}/>)}
         </div>
+        {editing&&<div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
+          <p className="text-xs">تعديل ردك المرسل. حالة التذكرة وعلامة القراءة مش هيتغيروا. السجل الداخلي محفوظ.</p>
+          <textarea aria-label="تعديل الرد المرسل" className={inp} rows={3} maxLength={900} disabled={busy} value={editing.text} onChange={e=>setEditing(previous=>({...previous,text:e.target.value}))}/>
+          <div className="flex gap-2"><Button variant="primary" disabled={busy||!editing.text.trim()||editing.text.trim()===editing.expectedText} onClick={saveEdit}>حفظ تعديل الرد</Button><Button disabled={busy} onClick={()=>setEditing(null)}>إلغاء التعديل</Button></div>
+        </div>}
         <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} onClick={()=>setDraft(c)} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
-        <textarea aria-label="نص الرد" disabled={busy} className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
-        <Button variant="primary" disabled={busy||!draft.trim()} onClick={send}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
+        <textarea aria-label="نص الرد" disabled={busy||!!editing} maxLength={900} className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
+        <Button variant="primary" disabled={busy||!!editing||!draft.trim()} onClick={send}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
       </div>}
       {msg&&<p role="status" className="mt-2 text-sm">{msg}</p>}
     </div>

@@ -2,7 +2,7 @@ export const ROUTE_STATUSES = {
   unconfirmed: { label: 'غير مؤكد', tone: 'gold' },
   community_confirmed: { label: 'مؤكد مجتمعياً', tone: 'emerald' },
   needs_review: { label: 'يحتاج مراجعة', tone: 'coral' },
-  verified: { label: 'موثق رسمياً', tone: 'emerald' },
+  verified: { label: 'راجعه فريق رفيق', tone: 'emerald' },
   stale: { label: 'بيانات قديمة', tone: 'neutral' },
   rejected: { label: 'مرفوض', tone: 'coral' }
 }
@@ -30,3 +30,7 @@ export function canSubmitTransitAction(lastActionMs, cooldownMs = 30000, nowMs =
   if (!lastActionMs) return true
   return nowMs - lastActionMs >= cooldownMs
 }
+
+// Route status never verifies a fare: only a separate staff fare review for this exact fare text does.
+export const fareReviewed = r => !!(r?.fare && r.fareReview?.verifiedAt && r.fareReview?.evidence && r.fareReview?.fare === String(r.fare).trim())
+

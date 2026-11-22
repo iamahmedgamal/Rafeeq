@@ -25,7 +25,7 @@ export function buildFamilyItems(members,meds,fevers,showNames){
   })
   members.forEach(mm=>{
     FAMILY_VACCINES.forEach(st=>{
-      if(!st.months||!st.mandatory.some(v=>!(mm.vaccines||[]).includes(v.id)))return
+      if(!st.months||!st.mandatory.filter(v=>!v.supplement).some(v=>!(mm.vaccines||[]).includes(v.id)))return
       const due=new Date(mm.birthDate);if(isNaN(due.getTime()))return;due.setMonth(due.getMonth()+st.months)
       const eve=new Date(due);eve.setDate(eve.getDate()-1);eve.setHours(18,0,0,0)
       const day=new Date(due);day.setHours(9,0,0,0)

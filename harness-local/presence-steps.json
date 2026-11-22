@@ -1,0 +1,14 @@
+[
+ {"eval":"(()=>{const f=window.fetch;window.fetch=(url,init)=>f(typeof url==='string'&&url.startsWith('https://rafeeq-eg.vercel.app')?url.replace('https://rafeeq-eg.vercel.app',location.origin):url,init);return true})()","wait":20},
+ {"eval":"window.__rfqDevSignIn('staff2@example.test','synthetic-emulator-1').then(()=>1)","wait":2200},
+ {"viewport":[1280,1100]},
+ {"eval":"({phase:'before-clock-change',presence:document.body.innerText.match(/آخر ظهور خلال 3 دقايق:[^\\n]*/)?.[0],firstSeenLabel:document.body.innerText.includes('أول ظهور في السجلات يومياً')})","wait":100},
+ {"shot":"/downloads/analytics-presence-initial.png"},
+ {"eval":"window.__qaClock=Date.now();Date.now=()=>window.__qaClock+240000;true","wait":31000},
+ {"eval":"({phase:'after-clock-change-no-server-write',presence:document.body.innerText.match(/آخر ظهور خلال 3 دقايق:[^\\n]*/)?.[0]})","wait":100},
+ {"shot":"/downloads/analytics-presence-aged-out.png"},
+ {"eval":"[...document.querySelectorAll('nav button')].find(x=>x.textContent.trim().startsWith('المستخدمون')).click()","wait":500},
+ {"eval":"(()=>{const e=document.querySelector('[aria-label=\"طريقة التسجيل\"]');Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,'unknown');e.dispatchEvent(new Event('change',{bubbles:true}));return true})()","wait":200},
+ {"eval":"({unknownRows:document.querySelector('tbody')?.innerText})","wait":100},
+ {"shot":"/downloads/analytics-legacy-provider-unknown.png"}
+]

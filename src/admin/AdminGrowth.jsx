@@ -1,6 +1,6 @@
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
 import { useEffect, useMemo, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, setDoc } from 'firebase/firestore'
+import { collection, disableNetwork, enableNetwork, doc, getDoc, getDocsFromServer, limit, orderBy, query, setDoc } from 'firebase/firestore'
 import { db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
@@ -8,16 +8,31 @@ import { APP_BUILD, APP_VERSION } from '../utils/updater'
 import { decideUpdateUi } from '../utils/releases'
 import { Badge, BarList, Button, Card, ColumnChart, DataTable, Empty, Field, PageHeader, Segmented, Stat, Toggle, fmtNum, inputCls, textareaCls } from './ui'
 import { dailySeries, toDate } from './analytics'
+import { referralMetrics } from './referralMetrics'
+import { readAdminSource, sourceMessage } from './sourceStatus'
+import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
 
 export function AdminReferrals({ d, openUser360 }) {
+  const metricNow = useMetricClock()
   const [ledger, setLedger] = useState(null)
+  const [ledgerState, setLedgerState] = useState('loading')
+  const [refreshLedger, setRefreshLedger] = useState(0)
+  useEffect(() => {
+    let active = true
+    setLedger(null)
+    setLedgerState('loading')
+    readAdminSource(async () => {
+      const snapshot = await getDocsFromServer(query(collection(db, 'referrals'), orderBy('ts', 'desc'), limit(1000)))
+      return snapshot.docs.map(x => ({ id: x.id, ...x.data() }))
+    }).then(result => { if (active) { setLedger(result.value); setLedgerState(result.state) } })
+    return () => { active = false }
+  }, [refreshLedger])
   const [inviterPts, setInviterPts] = useState(15)
   const [inviteePts, setInviteePts] = useState(5)
   const [refSaveMsg, setRefSaveMsg] = useState('')
   const [codeSearch, setCodeSearch] = useState('')
   useEffect(() => {
-    getDocs(query(collection(db, 'referrals'), orderBy('ts', 'desc'), limit(1000))).then(s => setLedger(s.docs.map(x => ({ id: x.id, ...x.data() })))).catch(() => setLedger([]))
     getDoc(doc(db, 'settings', 'app')).then(s => {
       if (s.exists()) {
         const rules = s.data()?.communityPointsRules || {}
@@ -40,48 +55,28 @@ export function AdminReferrals({ d, openUser360 }) {
     }
   }
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
-  const allCodeHolders = useMemo(() => {
-    const ledgerByInviter = new Map()
-    for (const r of (ledger || [])) {
-      if (!r.inviterUid) continue
-      const cur = ledgerByInviter.get(r.inviterUid) || { count: 0, bonusPts: 0 }
-      cur.count += 1
-      cur.bonusPts += Number(r.inviterBonus || inviterPts || 15)
-      ledgerByInviter.set(r.inviterUid, cur)
-    }
-    return (d.cProfs || []).filter(p => p.referralCode || Number(p.referralsCount) > 0 || ledgerByInviter.has(p.uid)).map(p => {
-      const lStat = ledgerByInviter.get(p.uid)
-      const cnt = Math.max(Number(p.referralsCount || 0), lStat?.count || 0)
-      return {
-        id: p.uid,
-        uid: p.uid,
-        name: p.displayName || (p.username ? '@' + p.username : p.uid),
-        username: p.username ? '@' + p.username : '—',
-        code: p.referralCode || '—',
-        count: cnt,
-        referralPoints: lStat?.bonusPts || (cnt * Number(inviterPts || 15)),
-        totalPoints: Number(p.points || 0)
-      }
-    }).sort((a, b) => b.count - a.count || b.totalPoints - a.totalPoints)
-  }, [d.cProfs, ledger, inviterPts])
+  const metrics = useMemo(() => referralMetrics(d.cProfs || [], ledger), [d.cProfs, ledger])
+  const allCodeHolders = metrics.holders
   const inviters = useMemo(() => allCodeHolders.filter(x => x.count > 0), [allCodeHolders])
   const filteredCodeHolders = useMemo(() => {
     const q = codeSearch.trim().toLowerCase()
     if (!q) return allCodeHolders
     return allCodeHolders.filter(x => `${x.name} ${x.username} ${x.code} ${x.uid}`.toLowerCase().includes(q))
   }, [allCodeHolders, codeSearch])
-  const total = inviters.reduce((s, x) => s + x.count, 0)
+  const total = metrics.total
   const withCode = (d.cProfs || []).filter(p => p.referralCode).length
-  const series = dailySeries(ledger || [], r => r.ts, 30)
+  const series = dailySeries(metrics.rows, r => r.ts, 30, metricNow)
   const nameOf = uid => { const p = profiles.get(uid); return p?.displayName || (p?.username ? '@' + p.username : String(uid).slice(0, 8) + '…') }
   return (
     <div>
-      <PageHeader title="الدعوات" subtitle="كل مستخدم ليه كود دعوة ثابت ما بيتغيرش. الدعوة بتتحسب مرة واحدة لكل حساب جديد، ومفيش دعوة للنفس." />
+      <PageHeader title="الدعوات" subtitle="كل رقم موضح بمصدره: أحدث 1000 دعوة مسجلة وملفات المجتمع المحمّلة. العينة مش إجمالي كل التاريخ." actions={<Button disabled={ledgerState==='loading'} onClick={async () => { setLedgerState('loading'); try { await disableNetwork(db); await enableNetwork(db); setRefreshLedger(value => value + 1) } catch { setLedger(null); setLedgerState('offline') } }}>تحديث سجل الدعوات</Button>} />
+      {ledger === null && <p role={ledgerState==='loading'?'status':'alert'} className="mb-3 rounded-xl border border-line p-3 text-sm">{sourceMessage(ledgerState)}. الأرقام الناقصة مش صفر.</p>}
+      {metrics.excludedRows > 0 && <p className="mb-3 text-xs text-amber-700">مستبعد من عدد الدعوات الناجحة: {fmtNum(metrics.excludedRows)} سجل حالته أو بياناته غير مكتملة.</p>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="دعوات ناجحة" value={fmtNum(total)} foot="حسابات اتسجلت بكود" />
-        <Stat label="أعضاء بيدعوا" value={fmtNum(inviters.length)} />
-        <Stat label="أعضاء ليهم كود" value={fmtNum(withCode)} />
-        <Stat label="نقاط الدعوات الموزّعة" value={fmtNum((ledger || []).reduce((s, r) => s + Number(r.inviterBonus || 0) + Number(r.inviteeBonus || 0), 0))} foot={`${inviterPts} للداعي + ${inviteePts} للمدعو`} />
+        <Stat label="دعوات ناجحة في السجل المحمّل" value={fmtNum(total)} foot="registered، مش عداد الملف القديم" />
+        <Stat label="داعين في السجل المحمّل" value={fmtNum(ledger === null ? null : inviters.length)} foot="من ملفات المجتمع المحمّلة وسجل الدعوات" />
+        <Stat label="أعضاء ليهم كود في عينة الملفات" value={fmtNum(d.profilesLoaded ? withCode : null)} />
+        <Stat label="نقاط دعوات مثبتة بالسجل" value={fmtNum(metrics.points)} foot={ledger === null ? sourceMessage(ledgerState) : metrics.missingBonuses ? `المثبت جزئيًا ${fmtNum(metrics.knownPoints)} نقطة؛ ${fmtNum(metrics.missingBonuses)} قيمة مكافأة ناقصة` : 'مجموع المكافآت المسجلة، مش سعر النقاط الحالي'} />
       </div>
       <Card className="mt-4" title="⚙️ التحكم في مكافأة نقاط الدعوة" subtitle="حدد عدد النقاط التي يحصل عليها صاحب الكود (الداعي) والمستخدم الجديد (المدعو) فور التسجيل.">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 items-end">
@@ -94,10 +89,10 @@ export function AdminReferrals({ d, openUser360 }) {
         </div>
       </Card>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم (من سجل الدعوات)"><ColumnChart data={series} valueLabel="دعوة" emptyText="سجل الدعوات بيبدأ من النسخة دي" /></Card>
-        <Card title="أكتر ناس بتدعو"><BarList items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات لسه" /></Card>
+        <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم بتوقيت القاهرة من أحدث 1000 سجل بحالة registered">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <ColumnChart data={series} valueLabel="دعوة" emptyText="مفيش دعوات مثبتة في الفترة من العينة المحمّلة" />}</Card>
+        <Card title="أكتر ناس بتدعو في العينة">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <BarList total={metrics.total} items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات مثبتة في العينة" />}</Card>
       </div>
-      <Card className="mt-4" title="جدول أكواد الدعوة وإحصائيات كل عضو" subtitle="ابحث بكود الدعوة أو اسم المستخدم لمعرفة كم شخص دعا وكم سجّل عن طريقه">
+      <Card className="mt-4" title="جدول أكواد الدعوة وإحصائيات كل عضو" subtitle="عدد الدعوات والنقاط من أحدث 1000 سجل فقط. عداد الملف القديم ظاهر منفصل، ومش بنحسب مكافآت قديمة بسعر النهارده.">
         <div className="mb-3">
           <input className={inputCls} placeholder="ابحث بكود الدعوة (مثال: RFQ-...) أو الاسم أو @username..." value={codeSearch} onChange={e => setCodeSearch(e.target.value)} />
         </div>
@@ -108,20 +103,21 @@ export function AdminReferrals({ d, openUser360 }) {
           columns={[
             { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-400" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
             { key: 'code', label: 'كود الدعوة', render: r => <span className="rounded-lg bg-paper px-2.5 py-1 font-mono text-xs font-bold text-nile dark:bg-night dark:text-mint" dir="ltr">{r.code}</span> },
-            { key: 'count', label: 'عدد المسجلين بالكود', render: r => <Badge tone={r.count > 0 ? 'good' : 'neutral'}>{fmtNum(r.count)} عضو</Badge> },
-            { key: 'referralPoints', label: 'نقاط مكتسبة من الدعوات', render: r => <span className="font-bold text-brand rf-num">+{fmtNum(r.referralPoints)} نقطة</span> },
+            { key: 'count', label: 'دعوات في السجل المحمّل', render: r => <Badge tone={r.count > 0 ? 'good' : 'neutral'}>{fmtNum(r.count)}</Badge> },
+            { key: 'profileCount', label: 'عداد الملف المسجل', render: r => fmtNum(r.profileCount) },
+            { key: 'referralPoints', label: 'نقاط مثبتة في السجل', render: r => <span className="font-bold text-brand rf-num">{fmtNum(r.referralPoints)}{r.missingBonuses ? <small className="block text-slate-500">مثبت جزئيًا {fmtNum(r.knownPoints)}؛ ناقص {fmtNum(r.missingBonuses)}</small> : null}</span> },
             { key: 'totalPoints', label: 'إجمالي نقاط العضو', render: r => <span className="rf-num">{fmtNum(r.totalPoints)}</span> }
           ]}
         />
       </Card>
-      <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="مين دعا مين ومتى" pad={false}>
-        {ledger === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div> :
+      <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="أحدث 1000 سجل. كل حالة معروضة زي ما اتسجلت، ومش كل الحالات دعوات ناجحة" pad={false}>
+        {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
             columns={[
               { key: 'inviterUid', label: 'الداعي', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{nameOf(r.inviterUid)}</button> },
               { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{nameOf(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
-              { key: 'status', label: 'الحالة', render: r => <Badge tone="good">{r.status === 'registered' ? 'اتسجّل' : r.status}</Badge> },
+              { key: 'status', label: 'الحالة', render: r => <Badge tone={r.status === 'registered' ? 'good' : 'neutral'}>{r.status === 'registered' ? 'اتسجّل' : r.status || 'غير مسجلة'}</Badge> },
               { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{toDate(r.ts)?.toLocaleDateString('ar-EG-u-nu-latn') || '—'}</span> }
             ]} />}
       </Card>

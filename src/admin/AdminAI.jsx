@@ -3,7 +3,7 @@ import { addDoc, collection, getDocs, limit, orderBy, query, startAfter, where }
 import { auth, db } from '../firebase'
 import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, ShieldCheck, User, X } from 'lucide-react'
 import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Segmented, Stat, Toggle, cx, fmtNum, inputCls } from './ui'
-import { dailySeries, pct, toDate } from './analytics'
+import { dailySeries, pct, providerOf, toDate } from './analytics'
 import { adminApi } from './api'
 import { ASSISTANT_MODELS, ASSISTANT_MODEL_NOTES } from '../data/assistantInfo'
 import linksReport from '../data/sourceLinksReport.json'
@@ -88,7 +88,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
   const people = useMemo(() => {
     const m = new Map()
-    for (const u of users) m.set(u.uid, { name: u.name || '', email: u.email || '', provider: u.provider || (u.email ? 'google.com' : 'anonymous') })
+    for (const u of users) m.set(u.uid, { name: u.name || '', email: u.email || '', provider: providerOf(u) })
     for (const p of profiles) { const cur = m.get(p.uid) || {}; m.set(p.uid, { ...cur, name: p.displayName || cur.name || '', username: p.username || '' }) }
     return m
   }, [users, profiles])

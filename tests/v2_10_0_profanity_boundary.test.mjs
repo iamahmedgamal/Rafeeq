@@ -4,9 +4,9 @@ import fs from 'node:fs'
 import crypto from 'node:crypto'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS } from '../src/utils/profanityFilter.js'
 
-test('blocked word list is unchanged from the 2.9.1 baseline (this change is matching logic only)', () => {
+test('baseline list is retained exactly, with additive review-only variants', () => {
   const src = fs.readFileSync('src/utils/profanityFilter.js', 'utf8')
-  const list = src.slice(src.indexOf('export const DEFAULT_BLOCKED_WORDS'), src.indexOf('export function normalizeModerationText'))
+  const list = src.slice(src.indexOf('export const DEFAULT_BLOCKED_WORDS'), src.indexOf('export function normalizeModerationText')).replace(/^  \.\.\.REVIEW_WORD_ADDITIONS,\n/m,'')
   // sha256 of the 2.9.1 baseline list text
   assert.equal(crypto.createHash('sha256').update(list).digest('hex'), 'e487df383b37fe81e21481a7e0ea0459379ffde5a39b527a675d1b3ed824111e')
   assert.ok(DEFAULT_BLOCKED_WORDS.length > 100)

@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react'
 import { ExternalLink, MapPin, Phone, Globe, Coins, BookOpen } from 'lucide-react'
 import { ABROAD_META, ABROAD_SERVICES, CONSULAR_SERVICES_GUIDE, CURRENCY_NAMES_AR, EMBASSIES } from '../data/abroad'
+import VisaGuide from './VisaGuide'
+import { EMBASSY_CHECKS, EMBASSY_CHECKED_AT } from '../data/embassyChecks'
 import { fetchRatesToEgp } from '../utils/freeApis'
+import { usePublishedConfig } from '../utils/publishedConfig'
+import { normalizeAppContent, embassyNoteFor } from '../utils/appContent'
 
 export default function Abroad() {
+  const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
   const [prayer, setPrayer] = useState(null)
   const [rates, setRates] = useState(null)
@@ -91,20 +96,24 @@ export default function Abroad() {
 
         <div className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
           <h4 className="font-bold">{cur.name}</h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{cur.address}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">مواعيد العمل: {cur.hours}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{cur.address}{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return ck&&!/العنوان|الحي/.test(ck.supported||'')?' (العنوان لم يتأكد)':''})()}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">مواعيد العمل: {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(ck?.hoursUnverified)return 'غير مؤكدة';return cur.hours+(ck&&/مواعيد|ساعات/.test(ck.supported||'')?'':' (لم تُراجع)')})()}</p>
+          {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(!ck)return null;const t={matched:'اتطابق مع المصدر',partial:'اتطابق جزئيًا',conflict:'مش محسوم',unconfirmed:'لم يتأكد من مصدر رسمي'}[ck.status];return <details className="text-xs leading-5 text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">مراجعة المصدر: {t}{ck.supported?' ('+ck.supported+')':''}</summary><p className="pt-1">اطّلعنا على المصدر يوم {EMBASSY_CHECKED_AT} (مش تاريخ نشره). {ck.note||''} <a href={ck.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>. الإحداثيات لم تُراجع. دي مقارنة مصادر مش توثيق رسمي، اتأكد قبل التوجه.</p></details>})()}
+          {(()=>{const n=embassyNoteFor(appContent?.items,cur.cityEn);return n?<p data-testid="embassy-note" className="rounded-xl bg-white p-2 text-xs leading-5 text-slate-700 dark:bg-night-2 dark:text-slate-300">{n.patch.note} <a href={n.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> (اتقرا {n.sourceDate}).</p>:null})()}
           {!!cur.services?.length && (
             <div className="flex flex-wrap gap-1 pt-1">
               {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-[10px] font-bold text-brand dark:text-mint">{sv}</span>)}
             </div>
           )}
           <div className="flex flex-wrap gap-2 pt-2">
-            <a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
-            <a href={`tel:${cur.phone}`} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{cur.phone}</span></a>
+            {!EMBASSY_CHECKS[cur.cityEn]?.hideMap&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
+            {!EMBASSY_CHECKS[cur.cityEn]?.hideTel&&<a href={`tel:${cur.phone}`} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{cur.phone}</span></a>}
             <a href={cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />الموقع الرسمي</a>
           </div>
         </div>
       </div>
+
+      <VisaGuide />
 
       {prayer && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">

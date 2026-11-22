@@ -101,7 +101,7 @@ export function Skeleton({ className = '' }) {
 }
 
 // Sortable, searchable table. columns: [{key, label, render?, sort?, align?, width?}]
-export function DataTable({ label = 'جدول البيانات', columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false }) {
+export function DataTable({ label = 'جدول البيانات', columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false, cardRender }) {
   const [sort, setSort] = useState(initialSort || null)
   const [page, setPage] = useState(0)
   const sorted = useMemo(() => {
@@ -121,7 +121,10 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
   if (!rows.length) return empty || <Empty title="لا توجد بيانات بعد" />
   return (
     <div>
-      <div role="region" aria-label={label} tabIndex={0} className="max-w-full overflow-x-auto focus-visible:outline-offset-[-2px]">
+      {cardRender&&<ul className="divide-y divide-line/70 md:hidden dark:divide-night-line/70" aria-label={label} data-testid="data-cards">
+        {view.map(r=><li key={rowKey(r)}><div role={onRowClick?'button':undefined} tabIndex={onRowClick?0:undefined} onClick={onRowClick?()=>onRowClick(r):undefined} onKeyDown={onRowClick?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onRowClick(r)}}:undefined} className={cx('px-4 py-3',onRowClick&&'cursor-pointer active:bg-paper dark:active:bg-night')}>{cardRender(r)}</div></li>)}
+      </ul>}
+      <div role="region" aria-label={label} tabIndex={0} className={cx(cardRender&&'hidden md:block','max-w-full overflow-x-auto focus-visible:outline-offset-[-2px]')}>
         <table className="w-full min-w-[640px] border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-xs text-slate-500 dark:border-night-line dark:text-slate-400">

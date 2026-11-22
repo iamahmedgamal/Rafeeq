@@ -1,3 +1,4 @@
+import { invalidateRefCache } from './utils/refCache'
 import { adminApi } from './admin/api'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { Button, PageHeader } from './admin/ui'
@@ -253,6 +254,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
           publishedAt: serverTimestamp()
         })
       })
+      invalidateRefCache()
       await audit('radar_queue_publish', `${item.mode}: ${item.title} (by ${reviewer})`)
       setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة مع توثيق هوية المراجع!')
       loadAll()
@@ -321,6 +323,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
           approvalHistory: [...(record.approvalHistory || []), { status, by, at: new Date().toISOString() }]
         })
       })
+      invalidateRefCache('services')
       await audit('radar_decide', `${item.id} → ${status}`)
       setMsg(`تم تحديث حالة السجل إلى (${RADAR_REVIEW_STATUSES[status]?.label || status}).`)
       loadAll()
@@ -344,6 +347,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
           reviewStatus: 'rolled_back', workflowStage: 'rolled_back'
         })
       })
+      invalidateRefCache('services')
       await audit('radar_rollback', `${snap.serviceId} restored by ${by}`)
       setMsg(`تم استرجاع النسخة السابقة من «${snap.serviceName || snap.serviceId}».`)
       loadAll()

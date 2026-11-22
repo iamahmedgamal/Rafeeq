@@ -1,3 +1,4 @@
+import { invalidateRefCache } from './utils/refCache'
 import { Button, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
 import {collection,doc,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp} from 'firebase/firestore'
@@ -40,7 +41,7 @@ export default function AdminPrices(){
         changed.forEach((entry,i)=>tx.set(logs[i],{svc:id,svcName:svc.name,label:entry.label,old:String(entry.old),new:entry.price,source:src.trim(),by:auth.currentUser.email,ts:serverTimestamp()}))
         tx.set(auditRef,{action:'تحديث سعر',detail:svc.name,by:auth.currentUser.email,ts:serverTimestamp()})
       })
-      setVals({});setSrc('');setSt('تم تحديث السعر وتسجيله.');await load()
+      invalidateRefCache('services');setVals({});setSrc('');setSt('تم تحديث السعر وتسجيله.');await load()
     }catch(e){setSt('فشل: '+e.message)}
     finally{lock.current=false;setSaving(false)}
   }

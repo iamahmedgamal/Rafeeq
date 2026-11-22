@@ -1,0 +1,104 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { normalizeAppContent, mergeVariantOverrides, upsertContentItem } from '../src/utils/appContent.js'
+import { VARIANTS } from '../src/data/variants.js'
+
+const good = { kind: 'variants', serviceId: 'id-card', variantId: 'renew', patch: { note: 'ملاحظة جديدة' }, sourceUrl: 'https://digital.gov.eg/', sourceDate: '2026-11-22' }
+
+test('normalizeAppContent never throws and drops invalid items', () => {
+  assert.deepEqual(normalizeAppContent(null), { schemaVersion: 1, items: [] })
+  assert.deepEqual(normalizeAppContent({ schemaVersion: 1, items: [{ kind: 'variants' }] }), { schemaVersion: 1, items: [] })
+  assert.equal(normalizeAppContent({ schemaVersion: 1, items: [good] }).items.length, 1)
+})
+
+test('normalize is idempotent (the config hook re-normalizes its cached copy)', () => {
+  const once = normalizeAppContent({ schemaVersion: 1, items: [good] })
+  assert.deepEqual(normalizeAppContent(once), once)
+  assert.equal(once.items.length, 1)
+})
+
+test('merge applies a valid override, keeps base untouched, ignores unknown ids', () => {
+  const { items } = normalizeAppContent({ schemaVersion: 1, items: [good, { ...good, serviceId: 'nope' }, { ...good, variantId: 'nope' }] })
+  const before = JSON.stringify(VARIANTS)
+  const merged = mergeVariantOverrides(VARIANTS, items)
+  assert.equal(JSON.stringify(VARIANTS), before)
+  const hit = merged['id-card'].find(v => v.id === 'renew')
+  assert.equal(hit.note, 'ملاحظة جديدة')
+  assert.equal(hit.contentSource.url, 'https://digital.gov.eg/')
+  assert.equal(merged['id-card'].find(v => v.id === 'first').contentSource, undefined)
+  assert.equal(merged.nope, undefined)
+  assert.equal(mergeVariantOverrides(VARIANTS, []), VARIANTS)
+})
+
+test('upsert replaces by key and rejects items without source or date', () => {
+  const a = upsertContentItem([], good)
+  const b = upsertContentItem(a.items, { ...good, patch: { note: 'تاني' } })
+  assert.equal(b.items.length, 1)
+  assert.equal(b.items[0].patch.note, 'تاني')
+  assert.equal(upsertContentItem([], { ...good, sourceUrl: 'http://x.eg' }), null)
+  assert.equal(upsertContentItem([], { ...good, sourceDate: '' }), null)
+  assert.equal(upsertContentItem([], { ...good, patch: {} }), null)
+})
+
+test('wiring: app reads settings/appContent, admin tab exists, rules need no change', () => {
+  assert.match(readFileSync('src/App.jsx', 'utf8'), /usePublishedConfig\('appContent',normalizeAppContent\)/)
+  assert.match(readFileSync('src/Admin.jsx', 'utf8'), /tab==='appContent'/)
+  const rules = readFileSync('firestore.rules', 'utf8')
+  assert.match(rules, /match \/settings\/\{id\} \{[^}]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'\]\) && can\('settings'\)/s)
+  assert.ok(!/appContent/.test(rules))
+})
+
+test('admin appContent editor publish is gated to emulator builds until the production path is approved', () => {
+  const src = readFileSync('src/admin/AdminAppContent.jsx', 'utf8')
+  assert.match(src, /PUBLISH_ENABLED = import\.meta\.env\.VITE_FIREBASE_EMULATORS === '1'/)
+  assert.match(src, /disabled=\{busy \|\| !ready \|\| !PUBLISH_ENABLED\}/)
+  assert.match(src, /disabled=\{busy \|\| !PUBLISH_ENABLED\}/)
+})
+
+test('metro viewer uses the user-supplied high-resolution map (2676x4000 PNG, unmodified)', () => {
+  const buf = readFileSync('public/cairo-metro-map-hires.png')
+  assert.equal(buf.readUInt32BE(16), 2676)
+  assert.equal(buf.readUInt32BE(20), 4000)
+  assert.match(readFileSync('src/components/Transit.jsx', 'utf8'), /src="\/cairo-metro-map-hires\.png"/)
+})
+
+test('ENR 24 Nov time conflicts become dated notes and never change the recorded times', async () => {
+  const { enrSampleNote, enrSampleFor } = await import('../src/utils/enrSample.js')
+  const { ENR_TIME_CONFLICTS_1124 } = await import('../src/data/enrTimeConflicts.js')
+  assert.equal(Object.keys(ENR_TIME_CONFLICTS_1124).length, 17)
+  assert.match(enrSampleNote({ no: '986', dep: '02:00 م', arr: '07:15 م', line: 'x', stops: [] }), /زي الدليل/)
+  const train = { no: '915', dep: '03:35 م', line: 'القاهرة ← الإسكندرية', stops: ['القاهرة (رمسيس)', 'الإسكندرية'] }
+  const note = enrSampleNote(train)
+  assert.match(note, /2026-11-24/)
+  assert.match(note, /15:10/)
+  assert.match(note, /يوم واحد/)
+  assert.equal(train.dep, '03:35 م')
+  assert.equal(enrSampleNote({ no: '915', dep: '09:00 ص' }), '')
+  assert.equal(enrSampleFor(train, [train]), null)
+})
+
+test('embassyNote overrides are validated, keyed by city id, and never touch address, phone or hours', async () => {
+  const { normalizeAppContent, embassyNoteFor, embassyCityId, upsertContentItem } = await import('../src/utils/appContent.js')
+  const { EMBASSIES } = await import('../src/data/abroad.js')
+  assert.equal(embassyCityId('Abu Dhabi'), 'abu-dhabi')
+  assert.equal(new Set(EMBASSIES.map(e => embassyCityId(e.cityEn))).size, EMBASSIES.length)
+  const good = { kind: 'embassyNote', cityId: 'abu-dhabi', patch: { note: 'ملاحظة مؤرخة' }, sourceUrl: 'https://example.gov/x', sourceDate: '2026-11-22' }
+  const doc = normalizeAppContent({ schemaVersion: 1, items: [good, { ...good, cityId: 'dubai', patch: { phone: '123' } }, { ...good, cityId: 'cairo', sourceUrl: 'http://x.test' }] })
+  assert.equal(doc.items.length, 1)
+  assert.equal(embassyNoteFor(doc.items, 'Abu Dhabi').patch.note, 'ملاحظة مؤرخة')
+  assert.equal(embassyNoteFor(doc.items, 'Dubai'), null)
+  assert.equal(upsertContentItem([], { ...good, patch: { address: 'x' } }), null)
+})
+
+test('visaNote overrides need a country and type that exist, a source and a date, and only carry a note', async () => {
+  const { normalizeAppContent, visaNoteFor, upsertContentItem } = await import('../src/utils/appContent.js')
+  const { VISA_GUIDES } = await import('../src/data/visaGuides.js')
+  const g = VISA_GUIDES[0]
+  const item = { kind: 'visaNote', countryId: g.id, typeId: g.types[0].id, patch: { note: 'ملاحظة' }, sourceUrl: 'https://example.gov/v', sourceDate: '2026-11-22' }
+  const doc = normalizeAppContent({ schemaVersion: 1, items: [item, { ...item, typeId: g.types[1].id, patch: { costs: 'x' } }] })
+  assert.equal(doc.items.length, 1)
+  assert.equal(visaNoteFor(doc.items, g.id, g.types[0].id).patch.note, 'ملاحظة')
+  assert.equal(visaNoteFor(doc.items, g.id, g.types[1].id), null)
+  assert.equal(upsertContentItem([], { ...item, sourceDate: 'yesterday' }), null)
+})

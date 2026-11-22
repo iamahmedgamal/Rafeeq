@@ -4,6 +4,8 @@ import { db } from '../firebase'
 import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
 import { BarList, Button, Card, ColumnChart, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, providerOf } from './analytics'
+import { METRIC_DEFINITIONS } from './metricDefinitions'
+import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { REVIEW_STATES } from './paymentMetrics'
@@ -16,6 +18,7 @@ const QUEUES = [
 ]
 
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, lang = 'ar' }) {
+  const metricNow = useMetricClock()
   const [range, setRange] = useState('30')
   const [events, setEvents] = useState(undefined)
   const [authStats, setAuthStats] = useState(null)
@@ -53,7 +56,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if (canReadAuthStats) readAdminSource(async () => {
       const result = await adminApi('/api/account', { action: 'auth_stats' }, 10000)
       if (!result.ok) throw result
-      if (!result.byProvider || typeof result.byProvider !== 'object') throw { code: 'invalid-response' }
+      if (!result.byProvider || typeof result.byProvider !== 'object' || result.providerMode !== 'linked-memberships') throw { code: 'invalid-response' }
       return result
     }).then(result => {
       if (active) { setAuthStats(result.value); setAuthErr(sourceMessage(result.state)) }
@@ -69,9 +72,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     return () => { active=false;ctrl.abort() }
   }, [refresh, canReadAuthStats])
 
-  const act = useMemo(() => activeUsers(users), [users])
-  const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days), [users, days])
-  const activity = useMemo(() => dailySeries(events || [], e => e.ts, days), [events, days])
+  const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
+  const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
+  const activity = useMemo(() => dailySeries(events || [], e => e.ts, days, metricNow), [events, days, metricNow])
   const providers = useMemo(() => {
     if (authStats?.byProvider) return Object.entries(authStats.byProvider).map(([k, v]) => ({ label: PROVIDER_LABELS[k] || k, value: v }))
     return breakdown(users, providerOf, PROVIDER_LABELS)
@@ -82,13 +85,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const sampleCount = provider => d.usersLoaded ? users.filter(u => providerOf(u) === provider).length : null
   const providerCount = provider => authStats?.byProvider ? authStats.byProvider[provider] ?? 0 : sampleCount(provider)
   const googleAccountsCount = providerCount('google.com')
-  const guestsCount = providerCount('anonymous')
-  const pushPct = Number.isFinite(d.tokensCount) && total > 0 && d.tokensCount <= total ? pct(d.tokensCount, total) : null
+  const guestsCount = sampleCount('anonymous')
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   const openTickets = queueCounts.tickets?.value
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'loading')
-  const providerFoot = authStats ? (authStats.truncated ? 'من نتائج Firebase Auth المحدودة' : 'من Firebase Auth') : d.usersLoaded ? 'من سجلات التطبيق المحمّلة' : status('users')
+  const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من Firebase Auth' : 'من Firebase Auth'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const queueKey = allowedTabs.join(',')
 
@@ -128,18 +130,18 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={providerFoot} />
-        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`متصلين آخر 3 دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':status('users')}`} />
+        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?'حسب السجل المحفوظ في عينة التطبيق، حتى 1000 سجل':status('users')} />
+        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`آخر ظهور خلال 3 دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':status('users')}`} />
         <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من GitHub Releases'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={d.paymentsLoaded ? `مدفوعات مؤكدة في آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('profiles') || 'من ملفات المجتمع المحمّلة'} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
-        <Stat label="سجلات مرتبطة بالإشعارات" value={pushPct===null?'—':`${pushPct}%`} icon={BellRing} foot={status('tokens') || `${fmtNum(d.tokensCount)} جهاز`} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
+        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'سجلات fcmTokens، مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?'loading':'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
-        <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · ${fmtNum(aiStats?.avgMs)}ms`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
+        <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="حسابات جديدة يومياً" subtitle={`آخر ${days} يوم من سجلات التطبيق المحمّلة`}>
-          {d.usersLoaded?<ColumnChart data={signups} label="حسابات جديدة يومياً" valueLabel="حساب جديد" />:<Empty title={status('users')} />}
+        <Card className="xl:col-span-2" title="أول ظهور في السجلات يومياً" subtitle={`آخر ${days} يوم بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب`}>
+          {d.usersLoaded?<ColumnChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />}
         </Card>
         {queue.length > 0 && <Card title="مستني المراجعة" pad={false}>
           <ul className="divide-y divide-line dark:divide-night-line">
@@ -157,27 +159,28 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث الاستخدام المسجلة (فتح أقسام، زيارات، تثبيت) · آخر ${days} يوم من أحدث 5000 حدث`}>
+        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث استخدام مسجلة، مش أشخاص فريدين · آخر ${days} يوم بتوقيت القاهرة من أحدث 5000 حدث`}>
           {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
         </Card>
-        <Card title="طريقة التسجيل" subtitle={authStats ? 'من Firebase Authentication مباشرة' : 'من سجل المستخدمين داخل التطبيق'}>
-          <BarList items={providers} />
+        <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
+          <BarList items={providers} total={authStats?.total ?? users.length} />
+          {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من Firebase Auth غير متاحة: {authErr}</p>}
         </Card>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="المنصة"><BarList items={platforms} /></Card>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="آخر إصدار فتح به كل مستخدم"><BarList items={versions} emptyText="لا توجد بيانات إصدار" /></Card>
+        <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط"><BarList items={platforms} /></Card>
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين"><BarList items={versions} total={users.length} emptyText="لا توجد بيانات إصدار" /></Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
-          <BarList sort={false} format={fmtNum} items={[
-            { label: 'زيارات الموقع ضمن أحدث 5000 حدث', value: events?.filter(e => e.p === 'landing_visit').length },
+          <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
+            { label: 'زيارات الموقع ضمن أحدث 5000 حدث / 90 يوم', value: events?.filter(e => e.p === 'landing_visit').length },
             { label: 'أحداث تثبيت مسجلة داخل التطبيق', value: d.st?.installs },
             { label: 'سجلات مستخدمين في Firestore', value: total },
-            { label: 'سجّلوا بجوجل', value: googleAccountsCount },
-            { label: 'فعّلوا الإشعارات', value: d.tokensCount },
-            { label: 'Pro', value: d.profilesLoaded?proUsersCount:null }
-          ].filter(item=>item.value!=null)} />
+            { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
+            { label: 'سجلات ربط إشعارات، مش وصول مؤكد', value: d.tokensCount },
+            { label: 'علامة Pro ضمن عينة الملفات', value: d.profilesLoaded?proUsersCount:null }
+          ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{fmtNum(item.value)}</dd></div>)}</dl>
         </Card>
       </div>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
@@ -186,6 +189,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', guides:'دليل الأسرة', ai:'سجل المساعد' }).map(([key,label]) =>
             <div key={key}><dt className="font-semibold">{label}</dt><dd>{status(key) || 'اتحمّل من السيرفر'}</dd></div>
           )}
+        </dl>
+      </details>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="metric-definitions">
+        <summary className="cursor-pointer font-bold">تعريف الأرقام وحدودها</summary>
+        <dl className="mt-3 space-y-4">
+          {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{label}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{definition}</dd></div>)}
         </dl>
       </details>
       <p className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {fmtNum(d.usersLoaded?users.length:null)} · الإجمالي من Firestore: {fmtNum(total)}.</p>

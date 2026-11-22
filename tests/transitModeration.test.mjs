@@ -44,3 +44,29 @@ test('a rejected commit never reports a reward and surfaces a concurrent update'
   assert.equal(result.status, 409)
   assert.equal(result.rewardedPts, undefined)
 })
+
+import { reviewTransitFare } from '../server/_transitModeration.js'
+import { fareReviewed } from '../src/utils/transitModeration.js'
+
+test('fare review needs evidence, stores the reviewed fare text with a date, and is audited', async t => {
+  let writes
+  t.mock.method(globalThis, 'fetch', async (url, request) => {
+    if (url === base + '/transitRoutes/route') return doc({ status: 'unconfirmed', fare: '10 ج' })
+    writes = JSON.parse(request.body).writes
+    return Response.json({})
+  })
+  const o = { base, path: options.path, headers: {}, routeId: 'route', staff: options.staff }
+  assert.equal((await reviewTransitFare({ ...o, evidence: 'قصير' })).status, 400)
+  assert.deepEqual(await reviewTransitFare({ ...o, evidence: 'ركوب فعلي 2026-11-22 من الموقف' }), { status: 200 })
+  const fields = writes[0].update.fields.fareReview.mapValue.fields
+  assert.equal(fields.fare.stringValue, '10 ج')
+  assert.ok(fields.verifiedAt.stringValue && fields.evidence.stringValue)
+  assert.equal(writes[1].update.fields.action.stringValue, 'transit_fare_review')
+})
+
+test('route status alone never makes a fare displayable, and an edited fare drops its review', () => {
+  assert.equal(fareReviewed({ status: 'verified', fare: '10 ج' }), false)
+  const rv = { fare: '10 ج', evidence: 'مصدر', verifiedAt: '2026-11-22T10:00:00Z' }
+  assert.equal(fareReviewed({ fare: '10 ج', fareReview: rv }), true)
+  assert.equal(fareReviewed({ fare: '12 ج', fareReview: rv }), false)
+})

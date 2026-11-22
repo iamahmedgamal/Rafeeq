@@ -1,0 +1,24 @@
+export function summarizeAiUsage(logs) {
+  if (!Array.isArray(logs)) return { total: null, ok: null, fallback: null, avgMs: null, latencySamples: null }
+  const latencies = logs.map(log => log.latencyMs).filter(value => typeof value === 'number' && Number.isFinite(value) && value >= 0)
+  return {
+    total: logs.length,
+    ok: logs.filter(log => log.ok === true && log.fallbackUsed !== true).length,
+    fallback: logs.filter(log => log.fallbackUsed === true).length,
+    avgMs: latencies.length ? Math.round(latencies.reduce((sum, value) => sum + value, 0) / latencies.length) : null,
+    latencySamples: latencies.length
+  }
+}
+
+export const METRIC_DEFINITIONS = [
+  ['حسابات Google', 'كل حساب Auth مربوط بجوجل مرة واحدة، حتى لو ليه طرق دخول تانية. عند تعذر Auth: الطريقة المحفوظة في عينة التطبيق فقط. مش إجمالي تنزيلات ولا متصلين.'],
+  ['الزوار', 'سجلات الطريقة المحفوظة فيها anonymous في عينة التطبيق، بحد أقصى 1000 سجل. غياب الإيميل أو طرق Auth مش دليل إن الحساب زائر.'],
+  ['النشاط والظهور', 'نشط: آخر ظهور مسجل، أو أول ظهور عند غيابه، خلال 24 ساعة / 7 أيام / 30 يوم. ظهور حديث: خلال 3 دقايق. دي إشارات مسجلة، مش ضمان اتصال حي. التواريخ المستقبلية أو غير الصالحة مستبعدة.'],
+  ['الرسوم اليومية', 'أيام تقويمية بتوقيت القاهرة. أول ظهور مش تاريخ إنشاء حساب. أحداث الاستخدام مش عدد أشخاص فريدين. البيانات المستقبلية مستبعدة.'],
+  ['مصادر محدودة', 'المستخدمين: أحدث 1000 سجل عنده lastSeen. ملفات المجتمع: حتى 1000 ملف من غير ترتيب نشاط. الأحداث في الرسم: أحدث 5000 خلال 90 يوم. المنصة والإصدار من عينة المستخدمين فقط.'],
+  ['التنزيلات والتثبيت', 'GitHub: عداد تنزيل ملف rafeeq.apk في أحدث Release فقط، مش أشخاص فريدين. تثبيتات التطبيق: أحداث install المسجلة، مش عدد أجهزة مثبتة حاليًا.'],
+  ['Pro والمدفوعات', 'Pro: علامة isPro في ملفات المجتمع المحملة، مش تحقق صلاحية اشتراك. المدفوعات: غير الاختبارية بحالة activated أو code_sent، وبمبلغ موجب وعملة EGP أو USD، ضمن أحدث 200 طلب فقط.'],
+  ['الإشعارات', 'عدد مستندات fcmTokens. وجود سجل ربط مش إثبات إن الإذن أو التوكن صالح حاليًا، ولا ضمان وصول. مفيش نسبة تغطية محسوبة من مجموعات مختلفة.'],
+  ['المراجعات', 'عداد خادم مستقل لكل قائمة مسموحة. الدفع ينتظر المراجعة في pending أو processing أو approved أو needs_info. ممنوع/فشل المصدر مش صفر.'],
+  ['المساعد', 'أحدث 100 سجل فقط. الاحتياطي: fallbackUsed = true. متوسط الزمن من latencyMs الرقمي الصالح غير السالب فقط، مش من قيم ناقصة محسوبة بصفر.']
+]
