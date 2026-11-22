@@ -12,7 +12,7 @@ import { liveConfiguration, liveSection, LIVE_SECTION_IDS } from './utils/liveCo
 import { parseAppDeepLink } from './utils/appDeepLinks'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { useModal } from './utils/useModal'
-import { dismissActiveModal, hasPendingModalBack } from './utils/modalStack'
+import { dismissActiveModal, hasActiveModal, hasPendingModalBack } from './utils/modalStack'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import AiAssistant from './components/AiAssistant'
 import { autoScheduleStartupReminders, notifyAppUpdate, requestAllNotificationPermissions } from './utils/notificationPrefs'
@@ -1256,7 +1256,7 @@ export default function SuperApp({theme,setTheme}){
       }
       return false
     }
-    const onPop=event=>{if(!hasPendingModalBack())handleBack(false,event.state?.rfqTab)}
+    const onPop=event=>{if(!hasActiveModal()&&!hasPendingModalBack())handleBack(false,event.state?.rfqTab)}
     addEventListener('popstate',onPop)
     let capHandle=null
     if(isNative()){

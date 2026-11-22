@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { CATALOG_TYPES } from '../src/utils/catalogImport.js'
+import { PUBLIC_BUSES } from '../src/data/transit.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { normalizeProduct, productBrowseKeys, productSearchKeys } from '../src/utils/products.js'
 
@@ -56,6 +57,12 @@ export function normalizeCatalogRow(kind,row) {
   if(target.required.some(key=>!normalized[key]))return null
   if(kind==='schools'&&(normalized.lat===undefined)!==(normalized.lng===undefined))return null
   if(kind==='transit'&&(!['train','bus','hub','metro'].includes(normalized.type)||!(normalized.no||normalized.hub||normalized.line||normalized.route)))return null
+  if(kind==='transit'&&normalized.targetNo!==undefined){
+    const matches=PUBLIC_BUSES.filter(item=>item.no===normalized.targetNo)
+    if(normalized.type!=='bus'||!/^نقل جماعي (?:\d{1,4}|G[12])$/.test(normalized.targetNo)||normalized.no!==normalized.targetNo||matches.length!==1||!normalized.route||!/^\d{4}-\d{2}-\d{2}$/.test(normalized.sourceDocumentDate||''))return null
+    const sourceDate=new Date(normalized.sourceDocumentDate)
+    if(!Number.isFinite(+sourceDate)||sourceDate.toISOString().slice(0,10)!==normalized.sourceDocumentDate||+sourceDate>Date.now()||normalized.fare||normalized.price||normalized.dep||normalized.arr||normalized.stops||normalized.stopTimes)return null
+  }
   if(normalized.stopTimes&&(normalized.type!=='train'||!normalized.no||!normalized.stops||
     normalized.stopTimes.length!==normalized.stops.length||
     normalized.stopTimes.some((stop,index)=>stop.station!==normalized.stops[index])||
@@ -68,12 +75,17 @@ export function normalizeCatalogRow(kind,row) {
   if(kind==='guides')normalized.type='qa'
   const identity=[kind,normalized.name||normalized.q||normalized.hub||normalized.no||normalized.line||normalized.route,normalized.gov||normalized.type||''].join('|').normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
   if(row.id&&!isSafeId(row.id))return null
-  return { id:row.id||'cat_'+createHash('sha256').update(identity).digest('hex').slice(0,24), value:normalized }
+  const canonicalId='cat_'+createHash('sha256').update(identity).digest('hex').slice(0,24)
+  // A route correction has one storage identity. Custom IDs could publish two
+  // overrides for the same bus, which the customer reader correctly refuses.
+  if(normalized.targetNo&&row.id&&row.id!==canonicalId)return null
+  return { id:row.id||canonicalId, value:normalized }
 }
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value
 const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b))
 export function compareCatalogRow(row,before){
   if(!before)return 'new'
+  if(row.targetNo&&typeof before.sourceDocumentDate==='string'&&before.sourceDocumentDate>row.sourceDocumentDate)return 'older'
   if(typeof before.verifiedAt==='string'&&before.verifiedAt>row.verifiedAt)return 'older'
   return Object.entries(row).every(([key,value])=>equal(before[key],value))?'same':'changed'
 }
@@ -136,9 +148,10 @@ export async function handleCatalogImport(req,res){
         if(row.status)return row
         const before=await read(c+'/'+row.id)
         const fields=before?fromFsDoc(before):null
-        const status=compareCatalogRow(row.value,fields)
+        const bundledPrevious=kind==='transit'&&row.value.targetNo?PUBLIC_BUSES.find(item=>item.no===row.value.targetNo):undefined
+        const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields)
         const previous=Object.fromEntries([...Object.keys(row.value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
-        return {...row,status,previous,revision:before?.updateTime||''}
+        return {...row,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
       }))
       const entries=result.filter(row=>['new','changed'].includes(row.status))
       const id=randomUUID()

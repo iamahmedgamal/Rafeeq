@@ -75,6 +75,7 @@ export default function AdminCatalogImport({services,settings}){
         <label className="grid w-full min-w-0 max-w-full gap-1 text-sm font-bold">معاينة ملف<input className="w-full min-w-0 max-w-full text-xs" type="file" accept=".json,.csv" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';preview(file)}}/></label>
         {!!drafts.length&&<Button onClick={()=>download('rafeeq-import-errors.csv',[['row','id','status'],...drafts.flatMap(item=>item.records.filter(row=>['older','invalid','duplicate'].includes(row.status)).map(row=>[row.index+1,row.id||'',row.status]))].map(row=>row.map(csvCell).join(',')).join('\n'),'text/csv')}>تقرير الأخطاء</Button>}
       </div>
+      {kind==='transit'&&<p className="mt-3 text-xs leading-5 text-slate-500">تصحيح مسار نقل جماعي موجود: type=bus، وno وtargetNo بنفس الاسم الكامل زي «نقل جماعي 49»، مع route وsource وverifiedAt وsourceDocumentDate. التصحيح ده للمسار بس، مش اعتماد أجرة أو تشغيل حالي. متدمجش أرقام شركات مختلفة.</p>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
     {drafts.map((draft,index)=><Card key={draft.id||'empty'+index} title={'دفعة مراجعة '+(index+1)}>
@@ -82,7 +83,9 @@ export default function AdminCatalogImport({services,settings}){
         {draft.records.map(row=><details key={row.index} className="rounded-xl border border-line p-2 dark:border-night-line">
           <summary className="cursor-pointer text-sm">{row.index+1}. {row.value?.name||row.value?.no||row.value?.q||row.id||'صف'} · {states[row.status]}</summary>
           {['new','changed'].includes(row.status)&&<label className="mt-2 flex gap-2 text-xs"><input type="checkbox" checked={draft.selected.includes(row.id)} onChange={e=>setDrafts(items=>items.map((item,i)=>i===index?{...item,selected:e.target.checked?[...item.selected,row.id]:item.selected.filter(id=>id!==row.id)}:item))}/> اعتماد الصف ده</label>}
-          {row.value&&<pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-paper p-2 text-xs dark:bg-night" dir="auto">{JSON.stringify({قبل:row.previous,بعد:row.value},null,2)}</pre>}
+          {row.bundledPrevious&&<p className="mt-2 text-xs leading-5 text-slate-500">ده تصحيح لخط مدمج موجود، مش خط إضافي. «جديد» معناها مفيش تعديل بعيد محفوظ للهوية دي. الأجرة القديمة مش اعتماد سعر حالي.</p>}
+          {row.bundledPrevious?.sourceDocumentDate&&<p className="mt-1 text-xs text-slate-500">تاريخ وثيقة المسار المدمج: <bdi dir="ltr" className="whitespace-nowrap">{row.bundledPrevious.sourceDocumentDate}</bdi></p>}
+          {row.value&&<pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-paper p-2 text-xs dark:bg-night" dir="auto">{JSON.stringify({...row.bundledPrevious?{المسار_المدمج_قبل_التصحيح:row.bundledPrevious.route}:{},التعديل_البعيد_السابق:row.previous,بعد:row.value},null,2)}</pre>}
         </details>)}
       </div>
       {draft.id&&<div className="mt-3 flex gap-2"><Button variant="primary" disabled={busy||!draft.selected.length} onClick={()=>decide('catalog_publish',draft.id,draft.selected)}>نشر الصفوف المختارة</Button><Button disabled={busy} onClick={()=>decide('catalog_reject',draft.id)}>رفض الدفعة</Button></div>}
@@ -90,7 +93,7 @@ export default function AdminCatalogImport({services,settings}){
     <Card title="سجل الدفعات" actions={<Button disabled={busy} onClick={load}>تحديث</Button>}>
       {!historyRows.length&&<p className="text-sm">مفيش دفعات معروضة للنوع ده.</p>}
       {historyRows.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 p-2 text-sm">
-        <bdi>{row.at}</bdi><span>{({review:'مستنية المراجعة',published:'منشورة',rejected:'مرفوضة',rolled_back:'اتعمل تراجع'})[row.stage]}</span>
+        <bdi dir="ltr" className="whitespace-nowrap">{row.at}</bdi><span>{({review:'مستنية المراجعة',published:'منشورة',rejected:'مرفوضة',rolled_back:'اتعمل تراجع'})[row.stage]}</span>
         {row.stage==='review'&&<Button disabled={busy} onClick={()=>recover(row)}>فتح المسودة</Button>}
         {row.stage==='published'&&<Button variant="danger" disabled={busy} onClick={()=>decide('catalog_rollback',row.id)}>تراجع</Button>}
       </div>)}

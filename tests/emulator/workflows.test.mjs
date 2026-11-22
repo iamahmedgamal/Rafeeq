@@ -350,3 +350,39 @@ test('school import validates coordinates as a pair and stores the reviewed loca
   assert.equal(school.lng,31.23)
   assert.equal(school.address,row.address)
 })
+
+
+test('reviewed collective route correction publishes with exact revision then rolls back without touching other rows',async t=>{
+  installBoundary(t)
+  const row={type:'bus',no:'نقل جماعي 49',targetNo:'نقل جماعي 49',route:'زنين – الدقي – التحرير',source:'https://www.cairo.gov.eg/media/m4iicmrn/nakl_gama3y.pdf',verifiedAt:'2026-11-22',sourceDocumentDate:'2026-03-12'}
+  const request={action:'catalog_preview',kind:'transit',rows:[row]}
+  assert.equal((await call(account,'one@example.test',request)).code,403)
+  const older=await call(account,owner,{...request,rows:[{...row,sourceDocumentDate:'2026-03-11'}]})
+  assert.equal(older.data.rows[0].status,'older')
+  assert.equal(older.data.batchId,'')
+  const invalid=await call(account,owner,{...request,rows:[{...row,fare:'25'}]})
+  assert.equal(invalid.data.rows[0].status,'invalid')
+  const alias=await call(account,owner,{...request,rows:[{...row,id:'same_route_different_id'}]})
+  assert.equal(alias.data.rows[0].status,'invalid')
+  assert.equal(alias.data.batchId,'')
+  const preview=await call(account,owner,request),id=preview.data.rows[0].id,batchId=preview.data.batchId
+  assert.equal(preview.code,200)
+  assert.ok(preview.data.rows[0].bundledPrevious.route.includes('زنين'))
+  assert.equal(preview.data.rows[0].bundledPrevious.no,row.targetNo)
+  assert.deepEqual(preview.data.rows[0].previous,{})
+  assert.equal(await get('transitData/'+id),null)
+  assert.equal((await call(account,owner,{action:'catalog_publish',kind:'transit',batchId,selected:[id]})).code,200)
+  const value=await get('transitData/'+id)
+  assert.equal(value.targetNo,row.targetNo)
+  assert.equal(value.sourceDocumentDate,'2026-03-12')
+  assert.equal(value.fare,undefined)
+  assert.equal(value.fareVerifiedAt,undefined)
+  const {mergeBusCatalog}=await import('../../src/utils/busCatalog.js')
+  const original=[{no:row.no,route:'original',fare:'historic'},{no:'M7',route:'unrelated'}]
+  const rendered=mergeBusCatalog(original,[{id,...value}])
+  assert.equal(rendered.length,2);assert.equal(rendered[0].route,row.route);assert.equal(rendered[1].route,'unrelated')
+  assert.equal((await call(account,owner,{action:'catalog_publish',kind:'transit',batchId,selected:[id]})).code,409)
+  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId})).code,200)
+  assert.equal(await get('transitData/'+id),null)
+  assert.equal(mergeBusCatalog(original,[])[0].route,'original')
+})

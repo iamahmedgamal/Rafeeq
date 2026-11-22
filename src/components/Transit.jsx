@@ -1,4 +1,5 @@
 import EnrDatedSamples from './EnrDatedSamples'
+import { mergeBusCatalog } from '../utils/busCatalog'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch } from '../utils/transitHubs'
@@ -131,7 +132,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   }
 
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')].map(normalizeTransitHub)
-  const allBuses=[...PUBLIC_BUSES,...remoteTransit.filter(x=>x.type==='bus')]
+  const allBuses=mergeBusCatalog(PUBLIC_BUSES,remoteTransit)
   const trainNumber=no=>catalogSearchKey(no).split(' ')[0]
   const managedTrains=remoteTransit.filter(item=>item.type==='train'&&item.no)
   const managedNumbers=new Set(managedTrains.map(item=>trainNumber(item.no)))
@@ -193,7 +194,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const totalLoggedSpend=tripLogs.reduce((s,x)=>s+(Number(x.cost)||0),0)
 
   return <div className="space-y-4">
-    <RefStatus lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]&&out[0].docs&&out[0].docs.length)setRemoteTransit(out[0].docs);if(out[1]&&out[1].docs&&out[1].docs.length)setRemoteIntercity(out[1].docs)}}/>
+    <RefStatus lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub}
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة LRT',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
@@ -478,7 +479,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>أتوبيسات النقل العام ومواصلات مصر ({allBuses.length} خط)</h3>
-            <p className="text-[10px] text-slate-500">التعريفة المعروضة استرشادية وقد تختلف حسب التكييف أو المسافة</p>
+            <p className="text-[10px] text-slate-500">الخطوط مرجعية، والأجرة غير الموثقة مش هتظهر. اتأكد من تشغيل الخط قبل التحرك.</p>
           </div>
           <input value={busQ} onChange={e=>setBusQ(e.target.value)} placeholder="ابحث برقم الأتوبيس أو المنطقة..." className="w-full sm:w-56 rounded-xl border border-line bg-paper px-3 py-1.5 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
         </div>
@@ -490,6 +491,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 <span className="text-[10px] font-bold text-brand">{b.type||'نقل جماعي'} · {b.fareVerifiedAt ? b.fare : 'الأجرة غير موثقة حالياً'}</span>
               </div>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
+              {b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
+              {b.currentOperationConfirmed===false&&<p className="text-[10px] text-slate-500 dark:text-slate-400">مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.</p>}
             </div>
           ))}
         </div>
