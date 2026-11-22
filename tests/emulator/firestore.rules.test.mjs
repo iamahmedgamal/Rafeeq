@@ -34,6 +34,12 @@ await env.withSecurityRulesDisabled(async c => {
 const route = extra => ({ name: 'خط', description: '', origin: 'أ', destination: 'ب', stops: ['ج'], fare: '10', schedule: '', status: 'unconfirmed', version: 1, confirmCount: 0, reportCount: 0, history: [], createdBy: 'g1', createdAt: 1, updatedAt: 1, ...extra })
 const ticket = extra => ({ text: 'مشكلة', serviceId: 's1', serviceName: 'خدمة', uid: 'anon1', email: '', name: '', ip: '1.2.3.4', device: 'ua', status: 'open', lastBy: 'user', updatedAt: 1, ts: 1, ...extra })
 
+test('currency coordination remains server-only for guests,members and staff', async()=>{
+ const staff=googleCtx('fx-staff')
+ await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'internalFx','rates'),{attempts:1});await setDoc(doc(ctx.firestore(),'admins','fx-staff@gmail.com'),{role:'admin',perms:{settings:true}})})
+ for(const db of [unauth,anon,g1,staff]){await assertFails(getDoc(doc(db,'internalFx','rates')));await assertFails(setDoc(doc(db,'internalFx','rates'),{attempts:0}))}
+})
+
 test('users: the app sync payload (version, build, IP) is accepted', async () => {
   await assertSucceeds(setDoc(doc(anon, 'users', 'anon1'), { email: '', name: '', device: 'x', platform: 'android', appVersion: '1.2.0', appBuild: 120, lastIp: '1.2.3.4', firstSeen: 'x', lastSeen: 'x', push: false, standalone: false }, { merge: true }))
 })

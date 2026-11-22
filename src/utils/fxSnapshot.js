@@ -1,0 +1,12 @@
+import { DELAYED_FX_CODES } from './delayedFxCandidate.js'
+const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0
+const FUTURE = 5 * 60 * 1000
+export function validStoredFxSnapshot(value, now = Date.now()) {
+  if (!value || value.source !== 'exchangerate.dev' || value.sourceUrl !== 'https://exchangerate.dev' || value.base !== 'EGP' || value.precision !== 'full' || value.providerDelayMs !== 900000 || value.rateType !== 'delayed-indicative') return false
+  if (!['open', 'weekend', 'interbank_closed'].includes(value.marketSession)) return false
+  const updated = Date.parse(value.updatedAt), fetched = Date.parse(value.fetchedAt)
+  const maxAge = value.marketSession === 'open' ? 48 * 60 * 60 * 1000 : 96 * 60 * 60 * 1000
+  if (!Number.isFinite(now) || !Number.isFinite(updated) || updated > now + FUTURE || now - updated > maxAge || !Number.isFinite(fetched) || fetched > now + FUTURE || fetched < updated - FUTURE) return false
+  if (!DELAYED_FX_CODES.every(code => positive(value.rates?.[code]) && Number.isFinite(Date.parse(value.effectiveAt?.[code])) && Date.parse(value.effectiveAt[code]) >= updated && Date.parse(value.effectiveAt[code]) <= now + FUTURE)) return false
+  return Math.min(...DELAYED_FX_CODES.map(code => Date.parse(value.effectiveAt[code]))) === updated
+}

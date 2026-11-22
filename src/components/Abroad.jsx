@@ -3,7 +3,9 @@ import { ExternalLink, MapPin, Phone, Globe, Coins, BookOpen } from 'lucide-reac
 import { ABROAD_META, ABROAD_SERVICES, CONSULAR_SERVICES_GUIDE, CURRENCY_NAMES_AR, EMBASSIES } from '../data/abroad'
 import VisaGuide from './VisaGuide'
 import { EMBASSY_CHECKS, EMBASSY_CHECKED_AT } from '../data/embassyChecks'
-import { fetchRatesToEgp } from '../utils/freeApis'
+import { useExchangeRates } from '../utils/useExchangeRates'
+import { convertExchangeAmount } from '../utils/exchangeRates'
+import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDisplay'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, embassyNoteFor } from '../utils/appContent'
 
@@ -11,7 +13,7 @@ export default function Abroad() {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
   const [prayer, setPrayer] = useState(null)
-  const [rates, setRates] = useState(null)
+  const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
   const [egpInput, setEgpInput] = useState(100)
   const [convCur, setConvCur] = useState('USD')
   const [egpToForeign, setEgpToForeign] = useState(false)
@@ -26,29 +28,32 @@ export default function Abroad() {
       .catch(() => {})
   }, [sel])
 
-  useEffect(() => {
-    fetchRatesToEgp().then(r => r && setRates(r))
-  }, [])
 
   return (
     <div className="space-y-4">
+      {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? 'جارٍ التحقق من مصدر أسعار العملات…' : 'أسعار العملات غير متاحة أو آخر سعر محفوظ أقدم من المسموح. مش هنعرض رقم قديم على إنه حالي.'}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">إعادة المحاولة</button></div>}
       {rates && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />أسعار الصرف مقابل الجنيه المصري</h3>
-            <span className="text-[10px] text-slate-400">تحديث: {rates.updatedAt ? (Number.isFinite(Date.parse(rates.updatedAt)) ? new Date(rates.updatedAt).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric' }) : String(rates.updatedAt).slice(0, 16)) : ''}</span>
+            <button type="button" onClick={refreshRates} disabled={ratesLoading} className="rounded-lg border border-softgray px-2 py-1 text-[11px] font-bold text-brand disabled:opacity-50">{ratesLoading ? 'جارٍ التحقق…' : 'تحقّق من التحديث'}</button>
           </div>
+          <p className="text-[11px] leading-5 text-slate-600 dark:text-slate-300">أسعار استرشادية متأخرة 15 دقيقة عن السوق. بنطلب أحدث المتاح كل ربع ساعة، مش سعر شراء أو بيع بنك، ومش بالضرورة نفس جوجل.</p>
+          <p className="text-[11px] leading-5 text-slate-500">وقت سعر المصدر: {exchangeUpdatedLabel(rates.updatedAt)}</p>
+          {rates.stale && <p role="status" className="rounded-xl bg-amber-50 p-2 text-[11px] leading-5 text-amber-900">تعذّر تحديث الأسعار. دي آخر نسخة محفوظة بوقت المصدر المكتوب، مش سعر لحظي. اتأكد قبل أي معاملة.</p>}
+          {rates.marketSession !== 'open'&&<p className="rounded-lg bg-amber-50 p-2 text-[11px] text-amber-800 dark:bg-amber-950 dark:text-amber-200">السوق مقفول، المعروض آخر سعر متاح بوقت المصدر، مش سعر لحظي. بنخفي السعر لو عدى 4 أيام.</p>}
+          <p className="text-[10px] text-slate-500">الأسعار من <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">Rates by Exchangerate.dev</a>. التحقق من الاتصال مش معناه إن المصدر نشر سعرًا جديدًا.</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {Object.entries(rates.rates).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">
                 <span className="block text-[10px] text-slate-600 dark:text-slate-400">{CURRENCY_NAMES_AR[k] || k}</span>
-                <span className="font-extrabold text-brand" dir="ltr">1 {k} = {v} ج.م</span>
+                <span className="font-extrabold text-brand" dir="ltr">1 {k} ≈ {exchangeRateLabel(v)} EGP</span>
               </div>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <span className="font-bold">حاسبة سريعة:</span>
-            <input type="number" min="1" value={egpInput} onChange={e => setEgpInput(Math.max(1, Number(e.target.value) || 1))} className="w-20 rounded-xl border border-softgray bg-paper px-2.5 py-1 text-center font-bold dark:border-night-line dark:bg-night" />
+            <input type="number" min="0" value={egpInput} onChange={e => setEgpInput(Math.max(0, Number(e.target.value) || 0))} className="w-20 rounded-xl border border-softgray bg-paper px-2.5 py-1 text-center font-bold dark:border-night-line dark:bg-night" />
             {!egpToForeign ? (
               <select value={convCur} onChange={e => setConvCur(e.target.value)} className="max-w-full rounded-xl border border-softgray bg-paper px-2 py-1 font-bold dark:border-night-line dark:bg-night">
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
@@ -60,7 +65,7 @@ export default function Abroad() {
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
               </select>
             ) : null}
-            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (egpToForeign ? (egpInput / rates.rates[convCur]).toFixed(2) + ' ' + convCur : (egpInput * rates.rates[convCur]).toFixed(2) + ' ج.م') : '—'}</strong></span>
+            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (convertExchangeAmount(egpInput, rates.rates[convCur], egpToForeign)?.toFixed(2) + (egpToForeign ? ' ' + convCur : ' ج.م')) : '—'}</strong></span>
           </div>
         </div>
       )}

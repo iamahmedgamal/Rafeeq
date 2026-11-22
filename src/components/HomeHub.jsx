@@ -2,7 +2,9 @@ import { prayerCityLabel } from '../utils/prayerCities'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
-import { fetchLocalWeather, fetchExchangeRates } from '../utils/freeApis'
+import { fetchLocalWeather } from '../utils/freeApis'
+import { useExchangeRates } from '../utils/useExchangeRates'
+import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDisplay'
 import { getDatedPrayerState, getFastingReminder } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
 import { getCoordsIfAllowed } from '../utils/location'
@@ -21,7 +23,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
   const worshipActive=sectionActive('worship')
   const abroadActive=sectionActive('abroad')
   const [weather,setWeather]=useState(null)
-  const [fx,setFx]=useState(null)
+  const {snapshot:fx}=useExchangeRates(abroadActive)
   const [,setTick]=useState(0)
   const [resume,setResume]=useState(0)
   const [schedule,setSchedule]=useState({snapshot:null,calendar:[]})
@@ -37,7 +39,6 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
 
   useEffect(()=>{
     let live=true
-    if(abroadActive)fetchExchangeRates().then(f=>{if(live&&f)setFx(f)}).catch(()=>{})
     const syncLocationData=async()=>{
       // no permission dialog on launch: use GPS only if already allowed, otherwise the saved city
       const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
@@ -153,7 +154,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         </div>}
       </section>}
 
-      {/* Thin GPS Weather + USD/EGP Ticker Strip */}
+      {/* Weather and clearly sourced indicative exchange snapshot. */}
       {(weather||abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-[11px] font-bold shadow-sm dark:border-night-line dark:bg-night-2">
         {weather
           ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
@@ -161,9 +162,12 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
             <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span>
           </span>
           :<span/>}
-        {sectionActive('abroad')&&fx?.rates?.USD&&<button type="button" onClick={()=>openPortal('abroad')} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
-          <DollarSign size={11}/>1 USD = {fx.rates.USD} ج.م
-        </button>}
+        {sectionActive('abroad')&&fx?.rates?.USD&&<div className="inline-flex shrink-0 flex-col items-start gap-1 rounded-lg bg-mint-wash px-2 py-1 text-brand dark:bg-brand/20 dark:text-mint" title={exchangeUpdatedLabel(fx.updatedAt)}>
+          <button type="button" onClick={()=>openPortal('abroad')} className="inline-flex items-center gap-1" dir="ltr"><DollarSign size={11}/>1 USD ≈ {exchangeRateLabel(fx.rates.USD)} ج.م</button>
+          <span className="text-[9px]">{fx.stale ? 'محفوظ، تعذّر التحديث' : fx.marketSession !== 'open' ? 'استرشادي · السوق مقفول' : 'استرشادي · تأخير 15 دقيقة'}</span>
+          <a href={fx.sourceUrl} target="_blank" rel="noreferrer" onClick={event=>event.stopPropagation()} className="text-[8px] underline">Rates by Exchangerate.dev</a>
+          <span className="text-[8px]">{exchangeUpdatedLabel(fx.updatedAt)}</span>
+        </div>}
       </div>}
     </div>
 

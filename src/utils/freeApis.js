@@ -1,7 +1,8 @@
+import { apiUrl } from './apiBase.js'
+import { FX_CACHE_KEY, FX_CACHE_TTL, exchangeCacheState, normalizeExchangeResponse } from './exchangeRates.js'
+
 const WEATHER_KEY = 'rafeeq_weather_cache_v2'
-const FX_KEY = 'rafeeq_fx_cache_v1'
 const WEATHER_TTL = 2 * 60 * 60 * 1000 // 2 hours
-const FX_TTL = 6 * 60 * 60 * 1000 // 6 hours
 
 function readCache(key, ttl) {
   try {
@@ -96,37 +97,35 @@ export async function fetchLocalWeather(coords = null) {
 
 export const fetchCairoWeather = () => fetchLocalWeather(null)
 
-export async function fetchExchangeRates() {
-  const cached = readCache(FX_KEY, FX_TTL)
-  if (cached?.fresh) return { ...cached, fromCache: true }
+let exchangeRequest = null
+export function fetchExchangeRates(options = {}) {
+  if (exchangeRequest) return exchangeRequest
+  exchangeRequest = loadExchangeRates(options).finally(() => { exchangeRequest = null })
+  return exchangeRequest
+}
+
+async function loadExchangeRates({ getToken } = {}) {
+  const cached = exchangeCacheState(readCache(FX_CACHE_KEY, FX_CACHE_TTL))
+  if (cached?.fresh) return { ...cached, fromCache: true, stale: false }
   const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), 5000)
+  const timer = setTimeout(() => ctrl.abort(), 30000)
   try {
-    const res = await fetch('https://open.er-api.com/v6/latest/USD', { signal: ctrl.signal })
-    clearTimeout(timer)
+    const token = getToken ? await getToken() : await (async () => {
+      const { ensureAuth } = await import('../firebase.js')
+      const user = await ensureAuth()
+      return user.getIdToken()
+    })()
+    const res = await fetch(apiUrl('/api/ip?action=exchange_rates'), { signal: ctrl.signal, headers: { Authorization: 'Bearer ' + token } })
     if (!res.ok) throw new Error('fx_http')
-    const json = await res.json()
-    const r = json?.rates
-    if (!r?.EGP) throw new Error('fx_missing_egp')
-    const egpPerUsd = r.EGP
-    const toEgp = code => (r[code] ? +(egpPerUsd / r[code]).toFixed(2) : null)
-    const payload = {
-      rates: {
-        USD: +egpPerUsd.toFixed(2),
-        EUR: toEgp('EUR'),
-        SAR: toEgp('SAR'),
-        AED: toEgp('AED'),
-        GBP: toEgp('GBP'),
-        KWD: toEgp('KWD')
-      },
-      updatedAt: json.time_last_update_utc || new Date().toISOString(),
-      source: 'open.er-api.com'
-    }
-    writeCache(FX_KEY, payload)
-    return { ...payload, fromCache: false }
+    const payload = normalizeExchangeResponse(await res.json())
+    if (!payload) throw new Error('fx_invalid_or_old_source')
+    writeCache(FX_CACHE_KEY, payload)
+    return { ...payload, fromCache: false, stale: payload.stale === true }
   } catch {
+    const fallback = exchangeCacheState(cached)
+    return fallback ? { ...fallback, fromCache: true, stale: true } : null
+  } finally {
     clearTimeout(timer)
-    return cached ? { ...cached, fromCache: true, stale: true } : null
   }
 }
 
