@@ -1,0 +1,6 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { EMBASSIES } from '../src/data/abroad.js'
+test('embassy slider preserves all twenty stable city identities rather than conflating country duplicates',()=>{assert.equal(EMBASSIES.length,20);assert.equal(new Set(EMBASSIES.map(x=>x.cityEn)).size,20);const source=fs.readFileSync('src/components/EmbassySelector.jsx','utf8');assert.match(source,/key=\{row.cityEn\}/);assert.match(source,/role="tablist"/);assert.match(source,/role="tab"/);assert.match(source,/aria-selected=\{selected === index\}/);assert.match(source,/overflow-x-auto/);assert.match(source,/onKeyDown=/);assert.match(source,/ArrowLeft/);assert.match(source,/ArrowRight/);assert.match(source,/End/);assert.match(source,/Home/)})
+test('travel uses slider selection while source-qualified details remain visible and untouched',()=>{const source=fs.readFileSync('src/components/Abroad.jsx','utf8');assert.match(source,/<EmbassySelector embassies=\{EMBASSIES\} selected=\{sel\} onSelect=\{setSel\}/);assert.match(source,/role="tabpanel"/);assert.match(source,/EMBASSY_CHECKS\[cur.cityEn\]/);assert.match(source,/embassyNoteFor\(appContent\?\.items,cur.cityEn\)/)})

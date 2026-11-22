@@ -1,3 +1,4 @@
+import EmbassySelector from './EmbassySelector'
 import { useEffect, useState } from 'react'
 import { ExternalLink, MapPin, Phone, Globe, Coins, BookOpen } from 'lucide-react'
 import { ABROAD_META, ABROAD_SERVICES, CONSULAR_SERVICES_GUIDE, CURRENCY_NAMES_AR, EMBASSIES } from '../data/abroad'
@@ -95,15 +96,9 @@ export default function Abroad() {
           </div>
         )}
 
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          {EMBASSIES.map((e, i) => (
-            <button key={i} onClick={() => setSel(i)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (sel === i ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>
-              {e.country}
-            </button>
-          ))}
-        </div>
+        <EmbassySelector embassies={EMBASSIES} selected={sel} onSelect={setSel}/>
 
-        <div className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
+        <div id="selected-embassy" role="tabpanel" aria-labelledby={`embassy-tab-${sel}`} className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
           <h4 className="font-bold">{cur.name}</h4>
           <p className="text-xs text-slate-500 dark:text-slate-400">{cur.address}{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return ck&&!/العنوان|الحي/.test(ck.supported||'')?' (العنوان لم يتأكد)':''})()}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">مواعيد العمل: {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(ck?.hoursUnverified)return 'غير مؤكدة';return cur.hours+(ck&&/مواعيد|ساعات/.test(ck.supported||'')?'':' (لم تُراجع)')})()}</p>

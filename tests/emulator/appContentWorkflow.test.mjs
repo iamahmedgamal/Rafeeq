@@ -123,3 +123,16 @@ test('existing vaccine descriptive fields use the same atomic server route witho
  assert.equal((await call('save',{baseRevision:head.body.revision,value:{...next,items:[{...next.items[0],patch:{months:'9'}}]}})).status,400)
  assert.equal(await count('settings/appContent/versions'),2)
 })
+
+test('variant logistics uses existing atomic publication, denies unauthorized/unknown/unsafe fee state and restores empty baseline',async t=>{
+ boundary(t);await reset()
+ const row={kind:'variantLogistics',serviceId:'id-card',variantId:'renew',patch:{online:'Synthetic channel',duration:'Synthetic duration',fees:[{label:'Synthetic fee',price:'123',state:'unconfirmed'}]},sourceUrl:'https://example.test/logistics',sourceDate:'2026-11-22'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ for(const patch of [{variantId:'missing'},{variantId:'lost'},{patch:{...row.patch,fees:[{label:'Synthetic fee',price:'123',state:'current'}]}}])assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,...patch}]}})).status,400)
+ assert.equal(commits,0)
+ const saved=await call('save',{baseRevision:null,value});assert.equal(saved.status,200)
+ assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1)
+ const head=await call('read'),baseline=(await call('history')).body.rows.find(x=>x.source==='baseline')
+ const restored=await call('restore',{baseRevision:head.body.revision,version:baseline.id});assert.equal(restored.status,200);assert.notEqual(restored.body.version,saved.body.version)
+ assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]});assert.equal(await count('auditLog'),2)
+})

@@ -12,7 +12,7 @@ const visas = new Set(VISA_GUIDES.flatMap(guide => guide.types.map(type => JSON.
 const vaccines = new Set(FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).map(row => row.id))
 export function validateEditableAppContent(input) {
   const value = validateAppContentPublication(input)
-  if (!value || value.items.some(item => item.kind === 'variants' ? !variants.has(JSON.stringify([item.serviceId, item.variantId])) : item.kind === 'embassyNote' ? !embassies.has(item.cityId) : item.kind === 'visaNote' ? !visas.has(JSON.stringify([item.countryId, item.typeId])) : item.kind === 'familyVaccines' ? !vaccines.has(item.itemId) : true)) return null
+  if (!value || value.items.some(item => ['variants','variantLogistics'].includes(item.kind) ? !variants.has(JSON.stringify([item.serviceId, item.variantId])) : item.kind === 'embassyNote' ? !embassies.has(item.cityId) : item.kind === 'visaNote' ? !visas.has(JSON.stringify([item.countryId, item.typeId])) : item.kind === 'familyVaccines' ? !vaccines.has(item.itemId) : true)) return null
   return value
 }
 export const handleAppContentPublication = createContentPublicationHandler({ kind: 'appContent', auditName: 'app_content', validate: validateEditableAppContent, fields: ['schemaVersion', 'items'], empty: () => ({ schemaVersion: 1, items: [] }), count: value => value.items.length })

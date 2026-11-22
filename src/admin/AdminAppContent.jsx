@@ -1,3 +1,4 @@
+import VariantLogisticsEditor from './VariantLogisticsEditor'
 import { useAdminDraftProtection } from './useAdminDraftProtection'
 import { createPortal } from 'react-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -19,9 +20,9 @@ const NOTE_KINDS = [
 ]
 const keyText = item => JSON.stringify([item.kind, ...CONTENT_KINDS[item.kind].key.map(key => item[key])])
 const editable = Object.entries(VARIANTS).flatMap(([serviceId, list]) => list.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
-const fieldNames = { name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان' }
+const fieldNames = { name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم' }
 function itemTitle(item) {
-  if (item.kind === 'variants') return editable.find(row => row.serviceId === item.serviceId && row.variantId === item.variantId)?.base.name || `${item.serviceId}/${item.variantId}`
+  if (['variants','variantLogistics'].includes(item.kind)) return editable.find(row => row.serviceId === item.serviceId && row.variantId === item.variantId)?.base.name || `${item.serviceId}/${item.variantId}`
   if (item.kind === 'embassyNote') return EMBASSIES.find(row => embassyCityId(row.cityEn) === item.cityId)?.name || item.cityId
   if (item.kind === 'familyVaccines') return FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).find(row => row.id === item.itemId)?.name || item.itemId
   const guide = VISA_GUIDES.find(row => row.id === item.countryId)
@@ -29,7 +30,7 @@ function itemTitle(item) {
 }
 function ItemValue({ item }) {
   return item ? <div className="space-y-1 break-words text-xs leading-6">
-    {Object.entries(item.patch).map(([key, value]) => <div key={key}><b>{fieldNames[key] || key}: </b><span className="whitespace-pre-wrap">{Array.isArray(value) ? value.join('\n') : value}</span></div>)}
+    {Object.entries(item.patch).map(([key, value]) => <div key={key}><b>{fieldNames[key] || key}: </b><span className="whitespace-pre-wrap">{Array.isArray(value) ? value.map(row => typeof row === 'string' ? row : `${row.label}: ${row.price} (${ {current:'مؤرخة من مصدر رسمي',unconfirmed:'غير مؤكدة',undated:'غير مؤرخة',conflict:'تعارض'}[row.state] || row.state })`).join('\n') : value}</span></div>)}
     <p><a className="font-bold text-brand underline" href={item.sourceUrl} target="_blank" rel="noreferrer">المصدر</a> · <bdi dir="ltr">{item.sourceDate}</bdi></p>
   </div> : <p className="text-xs">النص الأصلي بدون تعديل منشور.</p>
 }
@@ -140,14 +141,14 @@ export default function AdminAppContent() {
     lock.current = false
   }
   return <fieldset disabled={busy || loading} className="min-w-0 space-y-4">
-    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر، وأسماء اللقاحات وطريقة إعطائها ومكانها فقط. مش كل بيانات التطبيق." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
+    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر، ورسوم أنواع الطلبات والتقديم والمدة، وأسماء اللقاحات وطريقة إعطائها ومكانها فقط. مش كل بيانات التطبيق." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
     {message && <p role="status" className="break-words rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
     {!ready && <p role="alert" className="text-sm text-amber-700">{loading ? 'جاري تحميل نسخة مؤكدة من السيرفر...' : 'الحفظ موقوف لحد تحميل نسخة مؤكدة ومتوافقة من السيرفر. المسودة مش اتنشرت تلقائيًا.'}</p>}
-    <label className="grid gap-1 text-xs font-bold">مجموعة المحتوى<select aria-label="مجموعة المحتوى" className={inputCls} value={mode} disabled={busy} onChange={event => { if (abandon()) { setMode(event.target.value); setPick('') } }}><option value="variants">أنواع الطلبات: أوراق وخطوات</option>{NOTE_KINDS.map(row => <option key={row.kind} value={row.kind}>{row.title}</option>)}</select></label>
+    <label className="grid gap-1 text-xs font-bold">مجموعة المحتوى<select aria-label="مجموعة المحتوى" className={inputCls} value={mode} disabled={busy} onChange={event => { if (abandon()) { setMode(event.target.value); setPick('') } }}><option value="variants">أنواع الطلبات: أوراق وخطوات</option><option value="variantLogistics">أنواع الطلبات: رسوم وتقديم ومدة</option>{NOTE_KINDS.map(row => <option key={row.kind} value={row.kind}>{row.title}</option>)}</select></label>
     {mode === 'variants' ? <Card title="اختار نوع الطلب" subtitle={`${editable.length} نوع طلب. الرسوم مش بتتعدّل من هنا.`}>
       <select aria-label="نوع الطلب" className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }}><option value="">اختار...</option>{editable.map(row => <option key={`${row.serviceId}/${row.variantId}`} value={`${row.serviceId}/${row.variantId}`}>{row.serviceId} / {row.base.name}</option>)}</select>
       {target && <div className="mt-3 grid gap-2"><Field label="الاسم"><input className={inputCls} value={form.name} maxLength={600} onChange={event => set('name', event.target.value)}/></Field><Field label="الأوراق (سطر لكل ورقة)"><textarea className={textareaCls} rows={4} value={form.docs} onChange={event => set('docs', event.target.value)}/></Field><Field label="الخطوات (سطر لكل خطوة)"><textarea className={textareaCls} rows={4} value={form.steps} onChange={event => set('steps', event.target.value)}/></Field><Field label="ملاحظة"><textarea className={textareaCls} rows={2} value={form.note} onChange={event => set('note', event.target.value)}/></Field><Field label="رابط المصدر (HTTPS)"><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field><Field label="تاريخ قراءة المصدر"><input type="date" className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field><div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={save}>مراجعة التعديل قبل النشر</Button>{!PUBLISH_ENABLED && <p data-testid="appcontent-draft-only" role="status" className="mt-2 text-xs">مسودة فقط: النشر على الإنتاج مقفول لحد التحقق من المسار الآمن.</p>}</div></div>}
-    </Card> : <NoteEditor key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/>}
+    </Card> : mode === 'variantLogistics' ? <VariantLogisticsEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : <NoteEditor key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/>}
     <Card title="التعديلات المنشورة" subtitle={ready ? `${items.length} تعديل في النسخة المؤكدة` : 'آخر نسخة محمّلة، غير مؤكدة حاليًا'}>
       {!items.length && ready && <p className="text-sm">مفيش تعديلات. التطبيق بيعرض النص الأصلي.</p>}
       {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold">{itemTitle(item)}</p><ItemValue item={item}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (abandon()) propose({ schemaVersion: 1, items: items.filter(row => keyText(row) !== keyText(item)) }, `إزالة تعديل ${itemTitle(item)}`) }}>مراجعة إزالة التعديل</Button></div>)}

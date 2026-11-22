@@ -4,6 +4,7 @@ import { isValidIsoDate } from './dataValidation.js'
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
+  variantLogistics: { fields: { online: 'string', duration: 'string', fees: 'fees' }, key: ['serviceId', 'variantId'] },
   variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
   embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
   visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
@@ -25,11 +26,24 @@ export function validateOverrideItem(item) {
   try { url = new URL(item.sourceUrl) } catch { return null }
   if (url.protocol !== 'https:') return null
   if (!isValidIsoDate(item.sourceDate)) return null
+  if (item.kind === 'variantLogistics' && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   const patch = {}
   for (const [field, type] of Object.entries(spec.fields)) {
     const v = item.patch?.[field]
     if (v === undefined) continue
-    if (type === 'string') { const s = cleanString(v); if (s === null) return null; patch[field] = s }
+    if (type === 'fees') {
+      if (!Array.isArray(v) || !v.length || v.length > 12) return null
+      const fees = v.map(row => {
+        if (!row || typeof row !== 'object' || Object.keys(row).some(key => !['label','price','state'].includes(key)) || !['current','unconfirmed','undated','conflict'].includes(row.state)) return null
+        const label = cleanString(row.label), price = cleanString(row.price)
+        if (row.state === 'current' && (!price || !/^(?:0|[1-9]\d{0,6})(?:\.\d{1,2})?$/.test(price))) return null
+        return label && price ? { label, price, state: row.state } : null
+      })
+      if (fees.some(row => !row)) return null
+      if (fees.some(row => row.state === 'current') && !(url.hostname === 'gov.eg' || url.hostname.endsWith('.gov.eg'))) return null
+      patch[field] = fees
+    }
+    else if (type === 'string') { const s = cleanString(v); if (s === null) return null; patch[field] = s }
     else {
       if (!Array.isArray(v) || !v.length || v.length > MAX_LIST) return null
       const list = v.map(cleanString)
@@ -69,7 +83,7 @@ export function normalizeAppContent(raw) {
 // Applies valid `variants` overrides over the built-in VARIANTS map. Returns a new map. Never mutates `base`.
 // Unknown service or variant ids are ignored, so a stale override cannot create content.
 export function mergeVariantOverrides(base, items) {
-  const hits = (items || []).filter(i => i.kind === 'variants')
+  const hits = (items || []).filter(i => ['variants', 'variantLogistics'].includes(i.kind)).map(validateOverrideItem).filter(Boolean)
   if (!hits.length) return base
   const out = { ...base }
   for (const hit of hits) {
@@ -77,9 +91,9 @@ export function mergeVariantOverrides(base, items) {
     if (!Array.isArray(list)) continue
     let changed = false
     const next = list.map(v => {
-      if (v.id !== hit.variantId) return v
+      if (v.id !== hit.variantId || v.goto) return v
       changed = true
-      return { ...v, ...hit.patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } }
+      return { ...v, ...hit.patch, [hit.kind === 'variantLogistics' ? 'logisticsSource' : 'contentSource']: { url: hit.sourceUrl, date: hit.sourceDate } }
     })
     if (changed) out[hit.serviceId] = next
   }
