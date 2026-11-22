@@ -24,11 +24,15 @@ def dismiss_known(root):
  return False
 adb('shell','am','force-stop',package)
 adb('shell','svc','wifi','disable');adb('shell','svc','data','disable');adb('shell','cmd','connectivity','airplane-mode','enable')
-# Fail closed unless both public address families have no usable route. No production account/data writes.
-for address in ['1.1.1.1','2606:4700:4700::1111']:
- result=subprocess.run(['adb','shell','ip','route','get',address],capture_output=True,text=True,timeout=15)
- (out/('route-v6.txt' if ':' in address else 'route-v4.txt')).write_text(result.stdout+result.stderr)
- if result.returncode==0 and 'unreachable' not in (result.stdout+result.stderr).lower():raise RuntimeError('Network isolation not verified')
+# Airplane/Wi-Fi transitions are asynchronous. Enforce both address families at the packet filter.
+# This affects only this disposable rooted emulator; loopback remains usable for bundled content.
+assert adb('shell','id','-u')=='0','Rooted disposable emulator required'
+for binary in ['iptables','ip6tables']:
+ adb('shell',binary,'-I','OUTPUT','1','!','-o','lo','-j','REJECT')
+ adb('shell',binary,'-C','OUTPUT','!','-o','lo','-j','REJECT')
+ rules=adb('shell',binary+'-save')
+ assert '-A OUTPUT ! -o lo -j REJECT' in rules,'Egress rejection rule not confirmed'
+ (out/(binary+'-rules.txt')).write_text(rules)
 adb('logcat','-c')
 started=adb('shell','am','start','-W','-n',package+'/.MainActivity');(out/'cold-start.txt').write_text(started)
 assert 'Status: ok' in started
@@ -50,5 +54,5 @@ again=adb('shell','am','start','-W','-n',package+'/.MainActivity');assert 'Statu
 time.sleep(3);capture('cold-relaunch');assert adb('shell','pidof',package)
 log=adb('logcat','-d','-v','threadtime');(out/'logcat.txt').write_text(log)
 assert not re.search(r'FATAL EXCEPTION[^\n]*\n(?:[^\n]*\n){0,6}[^\n]*Process: eg\.rafeeq\.app',log),'Native fatal exception'
-(out/'result.json').write_text(json.dumps({'package':package,'offlineRouteIsolation':True,'coldLaunch':True,'coldRelaunch':True,'screens':results,'requiresPixelInspection':True,'limits':['Offline emulator only','Requested deep-link targets require screenshot review','Not full database/Auth/Vault migration','No physical notifications/camera/audio/widget validation']},indent=2))
+(out/'result.json').write_text(json.dumps({'package':package,'offlineEgressFilterIsolation':True,'ipv4AndIpv6RulesVerified':True,'coldLaunch':True,'coldRelaunch':True,'screens':results,'requiresPixelInspection':True,'limits':['Offline emulator only','Requested deep-link targets require screenshot review','Not full database/Auth/Vault migration','No physical notifications/camera/audio/widget validation']},indent=2))
 print('Offline signed APK launched and relaunched; screenshots and hierarchies await pixel inspection.')
