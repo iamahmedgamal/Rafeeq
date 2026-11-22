@@ -15,9 +15,10 @@ def capture(name):
  except ET.ParseError:return None
 def dismiss_known(root):
  if root is None:return False
- labels={'موافق، يلا نبدأ','تخطي','مش دلوقتي','لاحقًا','يلا نبدأ','إغلاق','Skip','Not now','Don’t allow',"Don't allow"}
+ labels={'موافق، يلا نبدأ','تخطي','مش دلوقتي','لاحقًا','يلا نبدأ','إغلاق','فهمت','Skip','Not now','Don’t allow',"Don't allow"}
  for node in root.iter('node'):
-  if (node.get('text') or node.get('content-desc')) not in labels:continue
+  label=node.get('text') or node.get('content-desc') or ''
+  if label not in labels and not re.fullmatch(r'التالي \([12]/3\)',label):continue
   bounds=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.get('bounds',''))
   if bounds:
    x1,y1,x2,y2=map(int,bounds.groups());adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2));time.sleep(1);return True
@@ -39,6 +40,7 @@ assert 'Status: ok' in started
 for i in range(6):
  time.sleep(2);tree=capture('startup-'+str(i))
  if not dismiss_known(tree):break
+assert tree is not None and not any(re.fullmatch(r'التالي \([12]/3\)',n.get('text','')) for n in tree.iter('node')),'Onboarding not advanced'
 results=[]
 for tab in ['home','services','transit','family','worship','bills']:
  if tab!='home':
@@ -54,5 +56,5 @@ again=adb('shell','am','start','-W','-n',package+'/.MainActivity');assert 'Statu
 time.sleep(3);capture('cold-relaunch');assert adb('shell','pidof',package)
 log=adb('logcat','-d','-v','threadtime');(out/'logcat.txt').write_text(log)
 assert not re.search(r'FATAL EXCEPTION[^\n]*\n(?:[^\n]*\n){0,6}[^\n]*Process: eg\.rafeeq\.app',log),'Native fatal exception'
-(out/'result.json').write_text(json.dumps({'package':package,'offlineEgressFilterIsolation':True,'ipv4AndIpv6RulesVerified':True,'coldLaunch':True,'coldRelaunch':True,'screens':results,'requiresPixelInspection':True,'limits':['Offline emulator only','Requested deep-link targets require screenshot review','Not full database/Auth/Vault migration','No physical notifications/camera/audio/widget validation']},indent=2))
+(out/'result.json').write_text(json.dumps({'package':package,'offlineEgressFilterIsolation':True,'ipv4AndIpv6RulesVerified':True,'coldLaunch':True,'coldRelaunch':True,'screens':results,'requiresPixelInspection':True,'requestedTabBehaviorVerified':False,'limits':['Offline emulator only','Requested deep-link targets require screenshot review','Not full database/Auth/Vault migration','No physical notifications/camera/audio/widget validation']},indent=2))
 print('Offline signed APK launched and relaunched; screenshots and hierarchies await pixel inspection.')
