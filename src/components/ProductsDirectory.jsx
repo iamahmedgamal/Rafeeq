@@ -3,6 +3,7 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, CupSoda, ExternalLink, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
+import { mergeProductPages } from '../utils/productPages'
 import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
@@ -146,7 +147,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     setServerPage(true)
     setBrowseFallback(true)
     const finalRows = append ? result.rows : mergeWithSeed(result.rows, term, browseKey, exact)
-    setRecords(previous=>append?[...previous,...finalRows]:finalRows)
+    setRecords(previous=>append?mergeProductPages(previous,finalRows):finalRows)
     setPage(result.next)
     setState('ready')
   }
@@ -154,7 +155,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     const docs=result.docs.slice(0,size)
     const rows=docs.map(row=>({...row.data(),id:row.id}))
     const finalRows = append ? rows : mergeWithSeed(rows, term, browseKey, exact)
-    setRecords(previous=>append?[...previous,...finalRows]:finalRows)
+    setRecords(previous=>append?mergeProductPages(previous,finalRows):finalRows)
     setPage(result.docs.length>size ? docs.at(-1) : null)
     setState('ready')
   }
@@ -469,13 +470,13 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     }
     for(const reference of independentRefs){const key=brandGroupKey(reference.brand);if(!groups.has(key))groups.set(key,{brand:reference.brand,rows:[]})}
     return <>
-      {[...groups.values()].slice(0,term||exact?undefined:Math.max(seedLimit,catalogLimit)).map(group=>{
+      {[...groups.values()].slice(0,term||exact?undefined:Math.max(seedLimit,catalogLimit,records.length)).map(group=>{
         const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
         const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
         return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
           <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3">
             <BrandMark brand={group.brand}/>
-            <span className="min-w-0 flex-1"><span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{group.brand}</span>{alias&&!en&&<span className="text-xs text-slate-500">{alias}</span>}</span>
+            <span className="min-w-0 flex-1"><span dir="auto" className="block break-words text-base font-extrabold text-nile [overflow-wrap:anywhere] dark:text-white">{group.brand}</span>{alias&&!en&&<span className="text-xs text-slate-500">{alias}</span>}</span>
             <span className={'rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
           </summary>
           <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
