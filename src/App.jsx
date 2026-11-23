@@ -1,3 +1,4 @@
+import {displayNameValue,hasProfileIdentity} from './utils/profileIdentity'
 import {communityNoticeTarget} from './utils/communityNotifications'
 import {useCommunityNoticeVisibility} from './utils/useCommunityNoticeVisibility'
 import Places from './components/Places'
@@ -48,7 +49,7 @@ import {METRO_STATIONS,MICROBUS_HUBS} from './data/transit'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import HomeHub from './components/HomeHub'
 import {getServiceGovernance} from './data/governance'
-import { isStoredUsername } from './utils/usernames'
+import { isStoredUsername,profileUsername } from './utils/usernames'
 import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
 import {LoadingState,OfflineBanner,StatusBadge} from './components/ui/StateViews'
 import ProGate from './components/ProGate'
@@ -370,16 +371,19 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     setAu(u)
     if(u?.uid){
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
+        if(auth.currentUser?.uid!==u.uid)return
         if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setBackgroundId(d.backgroundId||'');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null,referralCode:d.referralCode||'',referredBy:d.referredBy||'',referralsCount:Number(d.referralsCount||0)})}
-        else{setCName(u.displayName||u.email?.split('@')[0]||'');setCUsername(suggestUsername(u.displayName,u.email,u.uid));setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
+        else{setCName(u.displayName||'');setCUsername(suggestUsername(u.displayName,u.email,u.uid));setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
       }).catch(()=>{})
     }
   }),[])
   const saveCommunityProf=async e=>{
     e.preventDefault();if(!au?.email||cBusy)return
+    if(!displayNameValue(cName)){setCMsg('اكتب اسم عرض لحد40حرف. اسم واحد يكفي.');return}
     setCBusy(true);setCMsg('')
     try{
       const tok=await au.getIdToken()
+      if(auth.currentUser?.uid!==au.uid)throw Error('الحساب اتغيّر. افتح الملف من جديد.')
       const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,backgroundId,gender:cGen,nameColor:cColor})})
       const j=await r.json().catch(()=>({}))
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
@@ -536,8 +540,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
         <div className="flex justify-center"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
-        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
-        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-[10px] text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input aria-label="اسم العرض في الملف الشخصي" maxLength={40} required value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input aria-label="اسم المستخدم في الملف الشخصي" required value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-[10px] text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
           <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} disabled={lk} onClick={()=>setCAv(a.id)} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
@@ -1002,6 +1006,7 @@ export default function SuperApp({theme,setTheme}){
   const [needUname,setNeedUname]=useState(null)
   const [unameAvatar,setUnameAvatar]=useState('av_1')
   const [unameVal,setUnameVal]=useState('')
+  const [unameName,setUnameName]=useState(''),[unameOriginal,setUnameOriginal]=useState('')
   const [unameRef,setUnameRef]=useState('')
   const [unameErr,setUnameErr]=useState('')
   const [unameBusy,setUnameBusy]=useState(false)
@@ -1010,12 +1015,14 @@ export default function SuperApp({theme,setTheme}){
     if(u?.email){
       if(isNative())registerNativePushToken(false).catch(()=>{})
       getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
+        if(auth.currentUser?.uid!==u.uid)return
         const d=sn.exists()?sn.data():null
-        if(isStoredUsername(d?.username)){
+        if(hasProfileIdentity(d)){
           ls.set('rfq_has_uname_'+u.uid,'1')
           setNeedUname(null)
-        }else if(ls.get('rfq_has_uname_'+u.uid)!=='1'&&ls.get('rfq_skip_uname_'+u.uid)!=='1'){
-          setUnameVal(suggestUsername(u.displayName,u.email,u.uid,Number(remoteCfg?.minUsernameLen)||5))
+        }else{
+          setUnameAvatar(d?.avatarId||'av_1');setUnameName(d?.displayName||u.displayName||'');setUnameOriginal(d?.username||'')
+          setUnameVal(isStoredUsername(d?.username)?d.username:suggestUsername(u.displayName,u.email,u.uid,Number(remoteCfg?.minUsernameLen)||5))
           setNeedUname(u)
         }
       }).catch(()=>{})
@@ -1359,12 +1366,13 @@ export default function SuperApp({theme,setTheme}){
     {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
-      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const name=displayNameValue(unameName);if(!name){setUnameErr(lang==='en'?'Enter a display name, up to 40 characters. One name is enough.':'اكتب اسم عرض لحد40حرف. اسم واحد يكفي، ومش لازم الاسم الرسمي.');return}const clean=unameVal===unameOriginal?unameOriginal:normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(!profileUsername(clean,unameOriginal,minL).ok){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();if(auth.currentUser?.uid!==needUname.uid)throw Error('الحساب اتغيّر. افتح الملف من جديد.');const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:name,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
+          <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Your display name and username':'اسم العرض واسم المستخدم'}</h3>
           <button type="button" onClick={dismissNeedUname} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-night"><X size={16}/></button>
         </div>
-        <p className="text-xs leading-5 text-slate-500 dark:text-slate-300">{lang==='en'?'Choose an avatar and confirm your unique @username (min. 3 characters) to finish signing in:':'اختار شكل شخصيتك وأكّد اسم المستخدم الفريد (@username — 3 حروف على الأقل) لإتمام تسجيل الدخول:'}</p>
+        <p className="text-xs leading-5 text-slate-500 dark:text-slate-300">{lang==='en'?'Both fields are required for your community profile. One display name is enough, not a legal name. You can finish later without losing access to the app.':'الاسم واليوزرنيم مطلوبين لملف المجتمع. اسم عرض واحد يكفي ومش لازم الاسم الرسمي. تقدر تكمل بعدين من غير ما يتقفل حسابك أو التطبيق.'}</p>
+        <label className="block text-xs font-bold">{lang==='en'?'Display name':'اسم العرض'}<input aria-label="اسم العرض عند إكمال الحساب" maxLength={40} value={unameName} onChange={e=>setUnameName(e.target.value)} className="mt-1 w-full rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
         <div className="grid grid-cols-4 gap-2 max-h-36 overflow-y-auto rounded-2xl bg-paper p-2 dark:bg-night">
           {AVATARS.filter(a=>!a.proOnly&&!a.vipOnly).map(av=>(
             <button type="button" key={av.id} onClick={()=>setUnameAvatar(av.id)} className={'flex flex-col items-center gap-1 rounded-xl p-1.5 border transition '+(unameAvatar===av.id?'border-brand bg-brand/10 ring-2 ring-brand/40':'border-transparent hover:bg-white dark:hover:bg-night-2')}>
@@ -1372,11 +1380,11 @@ export default function SuperApp({theme,setTheme}){
             </button>
           ))}
         </div>
-        <input value={unameVal} onChange={e=>setUnameVal(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-sm font-bold dark:border-night-line dark:bg-night"/>
+        <input value={unameVal} onChange={e=>setUnameVal(normalizeUsername(e.target.value))} dir="ltr" aria-label="اسم المستخدم عند إكمال الحساب" required placeholder="username" className="w-full rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-sm font-bold dark:border-night-line dark:bg-night"/>
         <input value={unameRef} onChange={e=>setUnameRef(e.target.value.toUpperCase())} placeholder={lang==='en'?'Referral code (optional, e.g. RFQ1A2B3C)':'كود دعوة صديق (اختياري — مثال: RFQ1A2B3C)'} className="w-full rounded-2xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" dir="ltr"/>
         {unameErr&&<p className="text-xs font-bold text-rose-600">{unameErr}</p>}
         <button type="submit" disabled={unameBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?(lang==='en'?'Saving...':'جاري الحفظ...'):(lang==='en'?'Confirm & Continue':'تأكيد وحفظ الحساب')}</button>
-        <button type="button" onClick={dismissNeedUname} className="w-full rounded-2xl py-1.5 text-[11px] font-bold text-slate-500 hover:text-rose-600">{lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر'}</button>
+        <button type="button" onClick={dismissNeedUname} className="w-full rounded-2xl py-1.5 text-[11px] font-bold text-slate-500 hover:text-rose-600">{lang==='en'?'Finish profile later':'إكمال الملف لاحقًا'}</button>
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}

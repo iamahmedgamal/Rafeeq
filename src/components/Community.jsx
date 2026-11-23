@@ -794,12 +794,12 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                       return (
                         <div id={'rfq-cmt-' + c.id} key={c.id} className="space-y-1.5 rounded-2xl transition-all">
                           <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-[11px] space-y-1 ' + (isBest ? 'border-brand bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
-                            <div className="flex items-center justify-between gap-2">
-                              <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
-                                <AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,c.authorAvatar,'avatar',c.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,c.authorFrame,'frame',c.authorIsPro)} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
-                                <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="relative block w-full min-w-0 text-right">
+                                <span className="absolute right-0 top-0"><AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,c.authorAvatar,'avatar',c.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,c.authorFrame,'frame',c.authorIsPro)} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" /></span>
+                                <span className="block min-w-0 space-y-0.5"><span className={'block min-h-9 break-words pr-11 font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {(c.isOfficialRafeeq || c.authorVerified) && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
-                                {c.authorUsername && <span className="max-w-full break-all text-[9px] text-slate-400" dir="ltr">@{c.authorUsername}</span>}
+                                {c.authorUsername && <span className="block max-w-full break-words [overflow-wrap:anywhere] text-[10px] leading-4 text-slate-500 dark:text-slate-400" dir="ltr">@{c.authorUsername}</span>}
                                 {!c.isOfficialRafeeq && c.authorIsPro && <span className={`rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
                                 {c.authorCustomTag?.label && (
                                   <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
@@ -807,7 +807,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   </span>
                                 )}
                                 {isBest && <span className="rounded-full bg-brand px-2 py-0.5 text-[9px] font-bold text-white">أفضل إجابة ✓</span>}
-                              </button>
+                              </span></button>
                               <div className="flex items-center gap-1">
                                 {(user?.uid === c.uid || isAdminUser) && <button aria-label="حذف التعليق" onClick={() => requestDelete('comment', p.id, c.id, c.body)} className="text-red-500"><Trash2 size={12} /></button>}
                                 <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id, targetUid: c.uid })} className="text-slate-400"><Flag size={12} /></button>
@@ -845,13 +845,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                             const rVote = myVotes[`comment_${rc.id}`] || 0
                             return (
                               <div id={'rfq-cmt-' + rc.id} key={rc.id} className="mr-7 rounded-2xl border-r-2 transition-all border-amber-400/60 bg-white/80 p-2 text-[10px] shadow-sm dark:bg-[#0D2A2F] space-y-1">
-                                <div className="flex items-center justify-between gap-2">
-                                  <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro, rc.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
-                                    <AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,rc.authorAvatar,'avatar',rc.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,rc.authorFrame,'frame',rc.authorIsPro)} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
-                                    <span className={'font-bold hover:underline ' + (rc.authorIsPro && rc.authorNameColor ? 'rf-glow-name' : '')} style={rc.authorIsPro && rc.authorNameColor ? { color: rc.authorNameColor } : undefined}>{rc.authorName}</span>
+                                <div className="flex flex-wrap items-start justify-between gap-2">
+                                  <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro, rc.isOfficialRafeeq)} className="relative block w-full min-w-0 text-right">
+                                    <span className="absolute right-0 top-0"><AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,rc.authorAvatar,'avatar',rc.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,rc.authorFrame,'frame',rc.authorIsPro)} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" /></span>
+                                    <span className="block min-w-0 space-y-0.5"><span className={'block min-h-9 break-words pr-11 font-bold hover:underline ' + (rc.authorIsPro && rc.authorNameColor ? 'rf-glow-name' : '')} style={rc.authorIsPro && rc.authorNameColor ? { color: rc.authorNameColor } : undefined}>{rc.authorName}</span>
                                     {(rc.isOfficialRafeeq || rc.authorVerified) && <BadgeCheck size={12} className="fill-sky-500 text-white" />}
-                                    {rc.authorUsername && <span className="max-w-full break-all text-[9px] text-slate-400" dir="ltr">@{rc.authorUsername}</span>}
-                                  </button>
+                                    {rc.authorUsername && <span className="block max-w-full break-words [overflow-wrap:anywhere] text-[10px] leading-4 text-slate-500 dark:text-slate-400" dir="ltr">@{rc.authorUsername}</span>}
+                                  </span></button>
                                   <div className="flex items-center gap-1">
                                     {(user?.uid === rc.uid || isAdminUser) && <button aria-label="حذف الرد" onClick={() => requestDelete('comment', p.id, rc.id, rc.body)} className="text-red-500"><Trash2 size={11} /></button>}
                                     <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: rc.id, targetUid: rc.uid })} className="text-slate-400"><Flag size={11} /></button>
