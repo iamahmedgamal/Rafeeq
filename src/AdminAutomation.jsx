@@ -116,13 +116,13 @@ export default function AdminAutomation({ setMsg }) {
           return (
             <div key={job.id} className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 flex flex-col justify-between gap-3">
               <div className="space-y-1.5">
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <h3 className="text-sm font-extrabold text-nile dark:text-white">{job.name}</h3>
                   <button
                     type="button"
                     disabled={!!busyJob||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                     onClick={() => toggleJob(job.id)}
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                       enabled ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
                     }`}
                   >
