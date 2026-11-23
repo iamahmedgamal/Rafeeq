@@ -1,0 +1,117 @@
+
+> rafeeq@2.10.13 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 2025 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/build-info.json                                         0.13 kB │ gzip:   0.13 kB
+dist/index.html                                              3.51 kB │ gzip:   1.28 kB
+dist/assets/alexandria-arabic-400-normal-DeffmtNo.woff2     12.50 kB
+dist/assets/alexandria-latin-400-normal-B5n5wvSf.woff2      12.82 kB
+dist/assets/alexandria-arabic-500-normal-Dphr8v-Z.woff2     13.04 kB
+dist/assets/alexandria-arabic-600-normal-CG1onHtq.woff2     13.16 kB
+dist/assets/alexandria-latin-700-normal-9QjHO7f_.woff2      13.22 kB
+dist/assets/alexandria-arabic-700-normal-D0In6rsA.woff2     13.22 kB
+dist/assets/alexandria-arabic-400-normal-D5pDyOgi.woff      15.94 kB
+dist/assets/alexandria-arabic-500-normal-BNWkkXRX.woff      16.47 kB
+dist/assets/alexandria-arabic-600-normal-Cuiz3iHe.woff      16.53 kB
+dist/assets/alexandria-arabic-700-normal-DzvlhbG_.woff      16.58 kB
+dist/assets/alexandria-latin-400-normal-MkoPfOyj.woff       16.99 kB
+dist/assets/alexandria-latin-700-normal-BBRdbUeB.woff       17.20 kB
+dist/assets/Community-DjpbDiGb.css                           0.65 kB │ gzip:   0.35 kB
+dist/assets/index-B6_i5ePS.css                             105.22 kB │ gzip:  20.63 kB
+dist/assets/esm-zI8TwBrH.js                                  0.17 kB │ gzip:   0.14 kB
+dist/assets/useMetricClock-9IlYyPqh.js                       0.20 kB │ gzip:   0.17 kB
+dist/assets/useAdminDraftProtection-BQyDCQxU.js              0.21 kB │ gzip:   0.18 kB
+dist/assets/requestDeadline-C_Xu59yK.js                      0.31 kB │ gzip:   0.23 kB
+dist/assets/web-ComW-Kqb.js                                  0.42 kB │ gzip:   0.28 kB
+dist/assets/catalogEvidence-C5M6Bjg2.js                      0.42 kB │ gzip:   0.33 kB
+dist/assets/communityTags-CA7n-ZQN.js                        0.43 kB │ gzip:   0.31 kB
+dist/assets/esm-IxzhiNCZ.js                                  0.45 kB │ gzip:   0.28 kB
+dist/assets/esm-PWF0kHM2.js                                  0.46 kB │ gzip:   0.28 kB
+dist/assets/esm-CmPs2YHk.js                                  0.47 kB │ gzip:   0.28 kB
+dist/assets/esm-RiE78tAl.js                                  0.73 kB │ gzip:   0.43 kB
+dist/assets/web-CilCxl4U.js                                  0.73 kB │ gzip:   0.37 kB
+dist/assets/base-OAxGP4TK.js                                 0.75 kB │ gzip:   0.47 kB
+dist/assets/web-CBVn_6jm.js                                  0.76 kB │ gzip:   0.38 kB
+dist/assets/releases-91UYmEbA.js                             0.77 kB │ gzip:   0.47 kB
+dist/assets/native-D7CwFgj9.js                               0.84 kB │ gzip:   0.40 kB
+dist/assets/api-DcWWcSfQ.js                                  0.85 kB │ gzip:   0.57 kB
+dist/assets/web-DWdWErVD.js                                  0.98 kB │ gzip:   0.51 kB
+dist/assets/transitModeration-zAv7lQgr.js                    0.99 kB │ gzip:   0.56 kB
+dist/assets/esm-0u1LmhW2.js                                  0.99 kB │ gzip:   0.57 kB
+dist/assets/web-HHjNHoHS.js                                  1.06 kB │ gzip:   0.52 kB
+dist/assets/usernames-CQOuqnbI.js                            1.41 kB │ gzip:   0.71 kB
+dist/assets/profileAssets-otyMIkdl.js                        1.66 kB │ gzip:   0.96 kB
+dist/assets/appContentClient-DDro3WeP.js                     2.06 kB │ gzip:   1.17 kB
+dist/assets/placesSchema-CFsbkHCL.js                         2.13 kB │ gzip:   1.02 kB
+dist/assets/web-DkH52LwN.js                                  2.27 kB │ gzip:   0.89 kB
+dist/assets/releaseMetrics-DMhG7JLT.js                       3.13 kB │ gzip:   1.50 kB
+dist/assets/AdminCoverage-C023ucmj.js                        3.18 kB │ gzip:   1.28 kB
+dist/assets/web-DW1sW8xQ.js                                  3.49 kB │ gzip:   1.13 kB
+dist/assets/serviceReviewStatus-cRpT4oF7.js                  4.49 kB │ gzip:   1.99 kB
+dist/assets/AdminCharts-JIHIXQYy.js                          4.78 kB │ gzip:   2.03 kB
+dist/assets/CardsGallery-Yx7NbQ-B.js                         5.26 kB │ gzip:   2.36 kB
+dist/assets/AdminRewards-DTcelaEk.js                         5.48 kB │ gzip:   2.02 kB
+dist/assets/RewardsCenter-DrQSP5lR.js                        5.85 kB │ gzip:   2.44 kB
+dist/assets/AdminProfileAssets-DrW1VLXM.js                   6.92 kB │ gzip:   3.04 kB
+dist/assets/AdminCardsStudio-Bof6V9UC.js                     7.06 kB │ gzip:   2.64 kB
+dist/assets/AdminUsers-fO3oI3vV.js                           7.23 kB │ gzip:   2.98 kB
+dist/assets/Goals-zn9pSTLF.js                                7.45 kB │ gzip:   2.60 kB
+dist/assets/AdminPrices-CuisVQgU.js                          7.86 kB │ gzip:   3.19 kB
+dist/assets/AdminLiveSettings-CsdjKDDY.js                    8.20 kB │ gzip:   3.17 kB
+dist/assets/appContent-IUH1VKeE.js                           8.42 kB │ gzip:   2.88 kB
+dist/assets/AdminCustomerExport-DBzmGcho.js                  9.54 kB │ gzip:   4.06 kB
+dist/assets/AdminCatalogImport-Dc3irHJM.js                   9.55 kB │ gzip:   4.31 kB
+dist/assets/DailyCardHome-GjmbS4Fd.js                       10.07 kB │ gzip:   4.03 kB
+dist/assets/AdminTransit-DR0WT2jQ.js                        10.38 kB │ gzip:   3.62 kB
+dist/assets/index-BAJcBPDq.js                               10.87 kB │ gzip:   4.24 kB
+dist/assets/AdminHealth-BAy0nWhB.js                         11.65 kB │ gzip:   4.46 kB
+dist/assets/AdminSiteContent-CxNd8KK6.js                    12.08 kB │ gzip:   4.69 kB
+dist/assets/web-HCj-B2su.js                                 12.13 kB │ gzip:   2.82 kB
+dist/assets/AdminDesk-BLnm7gVc.js                           12.92 kB │ gzip:   4.78 kB
+dist/assets/AdminAutomation-CzB4ltyT.js                     13.51 kB │ gzip:   4.99 kB
+dist/assets/AdminOverview-CR7jlO6L.js                       13.58 kB │ gzip:   5.28 kB
+dist/assets/AdminAudience-RaxpmXl1.js                       14.08 kB │ gzip:   5.45 kB
+dist/assets/AdminServices-BAOG58ct.js                       15.32 kB │ gzip:   5.88 kB
+dist/assets/AdminProducts-v_ap68LR.js                       16.32 kB │ gzip:   5.83 kB
+dist/assets/Schools-8aGkSglQ.js                             22.93 kB │ gzip:   7.46 kB
+dist/assets/AdminGrowth-rXh9-H1l.js                         24.45 kB │ gzip:   8.32 kB
+dist/assets/AdminAI-BDDI0XLc.js                             25.43 kB │ gzip:   9.50 kB
+dist/assets/AdminRadar-fJaRa7cY.js                          25.72 kB │ gzip:   8.22 kB
+dist/assets/familyCard-DRsOEYob.js                          27.33 kB │ gzip:  11.38 kB
+dist/assets/AdminPromos-DMpf5ZcW.js                         27.68 kB │ gzip:   8.22 kB
+dist/assets/notificationPrefs-BysaxdPH.js                   28.49 kB │ gzip:  10.22 kB
+dist/assets/BillCalculator-D22U0UNj.js                      30.01 kB │ gzip:   9.07 kB
+dist/assets/products-BUgv_Px7.js                            30.50 kB │ gzip:   9.47 kB
+dist/assets/AdminCommunity-Rk362KcL.js                      36.32 kB │ gzip:  10.45 kB
+dist/assets/Vault-1puV5M84.js                               37.08 kB │ gzip:  13.27 kB
+dist/assets/Abroad-CirTIhFK.js                              49.93 kB │ gzip:  13.45 kB
+dist/assets/Community-NrGQXKBE.js                           52.17 kB │ gzip:  15.23 kB
+dist/assets/AdminAppContent-z0zggw4V.js                     54.56 kB │ gzip:  14.14 kB
+dist/assets/places-DOXrWKeR.js                              62.24 kB │ gzip:  12.33 kB
+dist/assets/Worship-Bd2pFRgq.js                             62.44 kB │ gzip:  18.54 kB
+dist/assets/icons-DiNOsDKh.js                               62.52 kB │ gzip:  13.53 kB
+dist/assets/abroad-BoIBlTn9.js                              77.02 kB │ gzip:  19.21 kB
+dist/assets/visaGuides-DBU6841r.js                          77.14 kB │ gzip:  19.45 kB
+dist/assets/AvatarSvg-7mCM2nhA.js                           83.92 kB │ gzip:  22.82 kB
+dist/assets/Family-CpB-Oikg.js                              93.85 kB │ gzip:  26.38 kB
+dist/assets/services-BKAp-05E.js                            94.60 kB │ gzip:  21.00 kB
+dist/assets/ProductsDirectory-BNJ0l7k0.js                  100.08 kB │ gzip:  24.93 kB
+dist/assets/transit-BhSOLKuq.js                            123.05 kB │ gzip:  20.27 kB
+dist/assets/Admin-Bt8lWYLd.js                              139.77 kB │ gzip:  39.99 kB
+dist/assets/Transit-1iPaVUas.js                            172.98 kB │ gzip:  35.95 kB
+dist/assets/index-LrOPPwYw.js                              207.36 kB │ gzip:  68.16 kB
+dist/assets/App-D_fWRYLq.js                                257.36 kB │ gzip:  81.19 kB
+dist/assets/productScanner-BASFipZw.js                     457.02 kB │ gzip: 118.61 kB
+dist/assets/firebase-D3bo6KNH.js                           704.21 kB │ gzip: 161.08 kB
+dist/assets/productsOpenFoodFacts-C_RrztEm.js            1,055.34 kB │ gzip:  98.03 kB
+
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 7.53s

@@ -1,0 +1,12 @@
+# School contact batch r121, private23November2026
+
+A9PARTIAL/64.29%unchanged. Four existing campus records improved with field-scoped evidence; no newly merged school identities, coordinates or fees.
+
+- IsmailiaSTEMown https://www.ismailiastemhighschool.org/contact/ phone+20643119610andaddressnextSecurityForces/EducationalComplex/EgyptIsmailiaRoad, replacingunverifiedmobile/generaladdress.
+- CMISown https://cmsamerican.com/contact/ addressFirstSettlement/AlRehabMainRoadinsteadFifthSettlement, phone+201001781924clearmobilenumber. Ownlandlineformatambiguousnotnormalizedbyguess. Name/areafilterunchangedtoavoididentitychange;addressfieldcorrectedandscoped.
+- SaintMarcAEFEgovernment https://aefe.gouv.fr/fr/etablissements/college-saint-marc phone+2035974322,PortSaidStAzaritaShatbyAlexandria;links https://www.saint-marc.ws/ (alsofetchedandidentityread), replacingoldsaint-marc.org. Noallschoolfee/coordinateverification.
+- HorreyaMaadiowningassociation https://gani.edu.eg/schools/1774536469754 anditslinked https://lycee-maadi.skooture.ai/school/contact-us agree13Street87ThakanatMaadiinsteadStreet9. Phonesdiffer01208326298vs01213588799; oldphoneleftunverifiedratherthansilentlychoosingone. Address/urlonlyreviewed.
+
+ActualSchoolsUIallfourcardsverifiedwithcorrectfields,evidencelinks,warnings. CMIS/Horreya/Ismailiapixelsinspected, readable390.786regular/lint/buildpass. Oldcacheprotectionnewtests. ExistingCESproofrerun.
+
+Explicitlookalikeexclusions: SearchCISGizaowncis-giza.com describesBaragilcampus, existingrowHadayekAhramnotbound,sodonotreplace. NGISsearchshowsCairoIsmailiaRoadandSadatcampuses,existing6Octobernotbound,sodonotmerge. EaglessearchownsitesObour/KhosousnotGiza,sodonotattach. Gharbiyaalternatedomainstemgh.orggivesGalaaStbutoldstemgharbiya.appfailedfetch,noidentitybindingyet. October/Assiutcontactpagesdidnotexposeusablecampusphoneinfetch,notnewlyverified. Victoriaonlyaggregatorleads. Nooutreachorformsubmissions. Full68directorynotclosed.

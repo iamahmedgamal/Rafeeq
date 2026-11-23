@@ -315,11 +315,25 @@ const SCHOOLS_RAW = [
     "name": "كلية سان مارك بالإسكندرية",
     "type": "لغات / فرنسي",
     "area": "الإسكندرية · الشاطبي",
-    "address": "شارع بورسعيد، الشاطبي، الإسكندرية",
-    "phone": "",
+    "address": "شارع بورسعيد، الأزاريطة والشاطبي، باب شرق، الإسكندرية",
+    "phone": "+2035974322",
     "lat": 31.2098,
     "lng": 29.9147,
-    "url": "https://saint-marc.org/"
+    "url": "https://www.saint-marc.ws/",
+    "fieldSources": {
+      "phone": {
+        "url": "https://aefe.gouv.fr/fr/etablissements/college-saint-marc",
+        "checkedAt": "2026-11-23"
+      },
+      "address": {
+        "url": "https://aefe.gouv.fr/fr/etablissements/college-saint-marc",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://aefe.gouv.fr/fr/etablissements/college-saint-marc",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة النيل الدولية بالعبور",
@@ -365,11 +379,25 @@ const SCHOOLS_RAW = [
     "name": "مدرسة القاهرة الدولية الحديثة (CMIS)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "القاهرة · القاهرة الجديدة",
-    "address": "التجمع الخامس، القاهرة الجديدة",
-    "phone": "",
+    "address": "التجمع الأول، طريق مدينة الرحاب الرئيسي، القاهرة الجديدة",
+    "phone": "+201001781924",
     "lat": 30.0154,
     "lng": 31.4342,
-    "url": "https://egyptschools.info/"
+    "url": "https://cmsamerican.com/contact/",
+    "fieldSources": {
+      "address": {
+        "url": "https://cmsamerican.com/contact/",
+        "checkedAt": "2026-11-23"
+      },
+      "phone": {
+        "url": "https://cmsamerican.com/contact/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://cmsamerican.com/contact/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة القاهرة الإنجليزية (CES - Cairo English School)",
@@ -512,11 +540,21 @@ const SCHOOLS_RAW = [
     "name": "مدرسة ليسيه الحرية بالمعادي",
     "type": "لغات / فرنسي",
     "area": "القاهرة · المعادي",
-    "address": "شارع 9، المعادي، القاهرة",
+    "address": "13 شارع 87، ثكنات المعادي، القاهرة",
     "phone": "+20223581200",
     "lat": 29.9612,
     "lng": 31.2584,
-    "url": "https://egyptschools.info/"
+    "url": "https://lycee-maadi.skooture.ai/school/contact-us",
+    "fieldSources": {
+      "address": {
+        "url": "https://gani.edu.eg/schools/1774536469754",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://gani.edu.eg/schools/1774536469754",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة سانت فاتيما للغات — مدينة نصر",
@@ -955,11 +993,25 @@ const SCHOOLS_RAW = [
     "name": "مدرسة المتفوقين STEM الإسماعيلية",
     "type": "مدارس المتفوقين STEM",
     "area": "الإسماعيلية",
-    "address": "المجمع التعليمي، الإسماعيلية",
-    "phone": "+201206869017",
+    "address": "بجوار قوات الأمن، المجمع التعليمي، طريق مصر الإسماعيلية",
+    "phone": "+20643119610",
     "lat": 30.62016,
     "lng": 32.23155,
-    "url": "https://www.ismailiastemhighschool.org/"
+    "url": "https://www.ismailiastemhighschool.org/contact/",
+    "fieldSources": {
+      "phone": {
+        "url": "https://www.ismailiastemhighschool.org/contact/",
+        "checkedAt": "2026-11-23"
+      },
+      "address": {
+        "url": "https://www.ismailiastemhighschool.org/contact/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://www.ismailiastemhighschool.org/contact/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة النيل المصرية الدولية — فرع المنيا",
