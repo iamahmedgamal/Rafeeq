@@ -1,0 +1,11 @@
+# Family guide operations r130
+
+Private B1 continuation, 23 November 2026. Fixed21 stays64.29%; full B1 remains NOT-DONE, wider B2 remains PARTIAL. No publication, new endpoints, rules, roles, medical data, payments or entitlements changed.
+
+Replaced Family dashboard first100-only inline list with AdminFamilyGuides. Server-read stable name-order100+1 cursor paging, loaded-only search (title/body/id/age/type), expandable full text, explicit idle/loading/failure/empty/retry. Exact target title+ID confirmation, cloud-only and cached-device limits, cancel no write. Fresh transaction compares entire loaded record and rejects missing/concurrently changed target, atomically deletes exact guide and creates audit record. Busy/navigation lock. Built-in guides and audit are retained. Vault alert settings remain separate.
+
+Fixed customer stale last-guide removal: successful reference refresh with null docs means confirmed empty/no overrides in the existing cache contract, not failure. It now clears remote guides while failed/throttled/malformed responses retain current rows. Initial valid empty arrays are accepted. No cache protocol or other catalog behavior changed.
+
+806 regular tests,85 emulator rules/handler tests, lint and production build pass. Actual operation component with103 synthetic rows:100+3 paging, full body inspection, row102 search, cancel with row retained, concurrent modification blocks delete, refresh and exact confirmed removal, atomic audit check, denied server read and retry recovery. 390 confirmation and320 dark list pixels inspected, readable and no horizontal overflow. Separate built full dashboard Family route confirmed empty state and preserved vault control at320 dark. Actual built customer Family QA: last cloud guide visible, external emulator deletion, manual successful refresh removes it while built-ins remain. First customer test revealed the null-on-empty cache semantics, corrected explicit adapter and reran. No production deletion or medical claim review.
+
+Latest native306 predates r126-r130. Future release still needs compatible server for schoolFlow/schoolGuide/placeDetails, corrected inherited release notes and final source-matched binary under explicit publication authority.

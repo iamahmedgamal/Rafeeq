@@ -38,6 +38,7 @@ const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
 const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
 const AdminServices=lazy(()=>import('./admin/AdminServices'))
+const AdminFamilyGuides=lazy(()=>import('./admin/AdminFamilyGuides'))
 const AdminSchools=lazy(()=>import('./admin/AdminSchools'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
@@ -176,7 +177,6 @@ function AdminSession({s}){
   const [shareMsg,setShareMsg]=useState('')
   const [shareUrl,setShareUrl]=useState('')
   const [famJson,setFamJson]=useState('')
-  const [famGuides,setFamGuides]=useState([])
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
@@ -216,7 +216,6 @@ function AdminSession({s}){
   const [u360Days,setU360Days]=useState(30)
   const [u360MsgTitle,setU360MsgTitle]=useState('')
   const [u360MsgBody,setU360MsgBody]=useState('')
-  const [familyState,setFamilyState]=useState('loading')
   const [openSet,setOpenSet]=useState({dashTools:false,remote:true,schools:false,patcher:false})
   const [confirmDlg,setConfirmDlg]=useState(null)
   const pendingAction=useRef(false)
@@ -358,7 +357,6 @@ function AdminSession({s}){
     const canReadUsers=can(s,'outbound')||can(s,'tickets')
     const canReadPayments=can(s,'payments')||can(s,'settings')
     const canReadAi=can(s,'ai')||can(s,'settings')
-    const canReadGuides=can(s,'catalog')
     const sources={
       settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
       eventsTotal:()=>cnt(col('events')),
@@ -370,7 +368,6 @@ function AdminSession({s}){
       redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
       payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)),x=>({id:x.id,...x.data()})):null,
       profiles:()=>rows(query(col('communityProfiles'),limit(1000)),x=>({uid:x.id,...x.data()})),
-      guides:canReadGuides?()=>rows(query(col('familyGuides'),limit(100)),x=>({...x.data(),id:x.id})):null,
       ai:canReadAi?()=>rows(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)),x=>x.data()):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
@@ -379,7 +376,7 @@ function AdminSession({s}){
     if(reconnect===true){try{await disableNetwork(db);await enableNetwork(db)}catch{/* Source readers below report the current failure. */}}
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
     if(revision!==loadRevision.current)return
-    const {settings,eventsTotal,installs,usersTotal,staff,users,events,redemptions,payments,profiles,guides,ai,tokens}=result
+    const {settings,eventsTotal,installs,usersTotal,staff,users,events,redemptions,payments,profiles,ai,tokens}=result
     const apd=settings.value||{}
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
     if(sourceHasData(settings.state)){
@@ -387,10 +384,6 @@ function AdminSession({s}){
       setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'');setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||39));setProPriceYearly(String(apd.proPriceYearly||299));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
-    }
-    if(canReadGuides){
-      if(guides.value)setFamGuides(guides.value)
-      setFamilyState(guides.value?'ready':'error')
     }
     setAiStats(summarizeAiUsage(ai.value))
     setD(prev=>({...prev,
@@ -1107,13 +1100,7 @@ function AdminSession({s}){
             <div className={card+' space-y-3'}>
               <h2 className="font-bold text-sm">👶 إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
               {can(s,'settings')&&<label className="grid gap-1 text-xs font-bold">تنبيهات انتهاء مستندات الخزنة بالأيام<input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/></label>}
-              {familyState==='error'&&<p role="alert" className="text-xs text-rose-700 dark:text-rose-300">إرشادات الأسرة ما اتحمّلتش.</p>}
-              {familyState==='loading'&&<p role="status" className="text-xs">جاري تحميل إرشادات الأسرة…</p>}
-              {familyState==='ready'&&!famGuides.length&&<p className="text-sm text-slate-600 dark:text-slate-300">مفيش إرشادات أسرة مضافة من الداشبورد. الإرشادات الأساسية موجودة جوه التطبيق.</p>}
-              {famGuides.length>0&&<div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
-                <span className="text-xs font-extrabold text-nile dark:text-mint">👶 إرشادات الأسرة السحابية المفعّلة ({famGuides.length})</span>
-                <div className="max-h-48 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" disabled={saving} onClick={()=>confirmDelete('حذف إرشاد','هيتم حذف الإرشاد من قسم الأسرة.',async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));setFamGuides(items=>items.filter(item=>item.id!==fg.id));return 'تم حذف الإرشاد.'})} className="text-rose-600 font-bold">حذف</button></div>)}</div>
-              </div>}
+              <AdminFamilyGuides canEdit={can(s,'catalog')}/>
               {can(s,'settings')&&<Button variant="primary" disabled={saving||staticLoading} onClick={()=>run(async()=>{await setDoc(doc(db,'settings','app'),{vaultAlertDays:buildSettingsPayload().vaultAlertDays},{merge:true});await audit('save_settings','الأسرة والخزنة')})}>حفظ تنبيهات الخزنة</Button>}
             </div>
           </div>}

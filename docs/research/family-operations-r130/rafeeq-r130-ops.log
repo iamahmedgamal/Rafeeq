@@ -1,0 +1,109 @@
+i  emulators: Starting emulators: auth, firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/admin-family-r130-proof.cjs
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"beyondFirst100":true,"cancelNoWrite":true,"staleConflict":true,"confirmedRemoval":true}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+BODY 1203|اختبار محلي بسجلات تجريبية، مفيش إرسال خارجي.
+
+إرشادات الأسرة السحابية
+
+قراءة من الخادم، 100 سجل في الدفعة. البحث في السجلات المحمّلة فقط، مش كل الدليل.
+
+تحديث القائمة
+البحث في الإرشادات المحمّلة
+
+محمّل 100 سجل · مطابق 11 · فيه سجلات تانية، حمّل الدفعة التالية للبحث فيها.
+
+LOCAL 1
+
+local-guide-001
+
+قراءة الإرشاد كاملًا
+
+LOCAL age
+
+إزالة السجل: LOCAL 1
+
+LOCAL 10
+
+local-guide-010
+
+قراءة الإرشاد كاملًا
+
+LOCAL age
+
+إزالة السجل: LOCAL 10
+
+LOCAL 11
+
+local-guide-011
+
+قراءة الإرشاد كاملًا
+
+LOCAL age
+
+إزالة السجل: LOCAL 11
+
+LOCAL 12
+
+local-guide-012
+
+قراءة الإرشاد كاملًا
+
+LOCAL age
+
+إزالة السجل: LOCAL 12
+
+LOCAL 13
+
+local-guide-013
+
+قراءة الإرشاد كاملًا
+
+LOCAL age
+
+إزالة السجل: LOCAL 13
+
+LOCAL 14
+
+loc MAIN:2351:1 SY:0 H:2351
+
+atomic removal audit confirmed
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
