@@ -1,0 +1,71 @@
+i  emulators: Starting emulators: auth, firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/transit-pages-r134-proof.cjs
+[api] Error: accounts:query 501
+    at listAllAccounts (file:///downloads/rafeeq-substantive-r101/server/_adminStats.js:41:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async handleAuthStats (file:///downloads/rafeeq-substantive-r101/server/_adminStats.js:76:34)
+    at async Server.<anonymous> (file:///downloads/rafeeq-substantive-r101/harness-local/app-content-server.mjs:46:3)
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"beyond50RoutesAnd40Reports":true,"missingTimestampsIncluded":true}
+eval true
+eval true
+eval true
+eval {"sourceFailureDisablesDecisions":true}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"retryAndPagingRecovered":true}
+BODY 1675|انتقل إلى المحتوى
+
+المحتوى والبيانات
+
+المواصلات المجتمعية
+
+تنبيهات تحتاج مراجعتك الآن: تذاكر مفتوحة (1)
+فتح التذاكر
+إدارة المواصلات
+
+راجع الخطوط المقترحة والبلاغات واستورد بيانات المواصلات.
+
+تحديث البيانات
+استيراد ومراجعة الدليل
+
+JSON وCSV. البيانات بتوصل لمسودة مراجعة، وبعدها تقدر تعتمد أو ترفض الصفوف.
+
+ملف الاستيراد
+السفر وسوبر جيت
+المواصلات
+قالب CSV
+قالب JSON
+معاينة ملف
+
+تصحيح مسار نقل جماعي موجود: type=bus، وno وtargetNo بنفس الاسم الكامل زي «نقل جماعي 49»، مع route وsource وverifiedAt وsourceDocumentDate. التصحيح ده للمسار بس، مش اعتماد أجرة أو تشغيل حالي. متدمجش أرقام شركات مختلفة.
+
+سجل الدفعات
+تحديث
+
+سجل النوع المختار فقط، 20 دفعة في القراءة. تحميل المزيد يعرض الأقدم.
+
+مفيش دفعات معرو MAIN:2410.78125:1 SY:1335 H:2475
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
