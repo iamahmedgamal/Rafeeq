@@ -1,0 +1,121 @@
+
+> rafeeq@2.10.13 build
+> vite build --outDir /tmp/rafeeq-r115-dist
+
+vite v6.4.6 building for production...
+
+(!) outDir /tmp/rafeeq-r115-dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 2024 modules transformed.
+rendering chunks...
+computing gzip size...
+../../tmp/rafeeq-r115-dist/build-info.json                                         0.13 kB │ gzip:   0.13 kB
+../../tmp/rafeeq-r115-dist/index.html                                              3.51 kB │ gzip:   1.28 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-400-normal-DeffmtNo.woff2     12.50 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-latin-400-normal-B5n5wvSf.woff2      12.82 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-500-normal-Dphr8v-Z.woff2     13.04 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-600-normal-CG1onHtq.woff2     13.16 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-latin-700-normal-9QjHO7f_.woff2      13.22 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-700-normal-D0In6rsA.woff2     13.22 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-400-normal-D5pDyOgi.woff      15.94 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-500-normal-BNWkkXRX.woff      16.47 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-600-normal-Cuiz3iHe.woff      16.53 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-arabic-700-normal-DzvlhbG_.woff      16.58 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-latin-400-normal-MkoPfOyj.woff       16.99 kB
+../../tmp/rafeeq-r115-dist/assets/alexandria-latin-700-normal-BBRdbUeB.woff       17.20 kB
+../../tmp/rafeeq-r115-dist/assets/Community-DjpbDiGb.css                           0.65 kB │ gzip:   0.35 kB
+../../tmp/rafeeq-r115-dist/assets/index-B6_i5ePS.css                             105.22 kB │ gzip:  20.63 kB
+../../tmp/rafeeq-r115-dist/assets/esm-DSu1vL8d.js                                  0.17 kB │ gzip:   0.14 kB
+../../tmp/rafeeq-r115-dist/assets/useMetricClock-9IlYyPqh.js                       0.20 kB │ gzip:   0.17 kB
+../../tmp/rafeeq-r115-dist/assets/useAdminDraftProtection-BpSsqJ3W.js              0.21 kB │ gzip:   0.18 kB
+../../tmp/rafeeq-r115-dist/assets/requestDeadline-C_Xu59yK.js                      0.31 kB │ gzip:   0.23 kB
+../../tmp/rafeeq-r115-dist/assets/web-DRfmtYgz.js                                  0.42 kB │ gzip:   0.28 kB
+../../tmp/rafeeq-r115-dist/assets/catalogEvidence-BCWDo3bY.js                      0.42 kB │ gzip:   0.33 kB
+../../tmp/rafeeq-r115-dist/assets/communityTags-C2_jWS0T.js                        0.43 kB │ gzip:   0.31 kB
+../../tmp/rafeeq-r115-dist/assets/esm-BA1XTwWj.js                                  0.45 kB │ gzip:   0.28 kB
+../../tmp/rafeeq-r115-dist/assets/esm-BXSuIxDE.js                                  0.46 kB │ gzip:   0.28 kB
+../../tmp/rafeeq-r115-dist/assets/esm-DwrsfLIl.js                                  0.47 kB │ gzip:   0.28 kB
+../../tmp/rafeeq-r115-dist/assets/esm-Bkw1dox-.js                                  0.73 kB │ gzip:   0.44 kB
+../../tmp/rafeeq-r115-dist/assets/web-69YJxi52.js                                  0.73 kB │ gzip:   0.37 kB
+../../tmp/rafeeq-r115-dist/assets/base-CdEdshKz.js                                 0.75 kB │ gzip:   0.47 kB
+../../tmp/rafeeq-r115-dist/assets/web-ciLwWQ5p.js                                  0.76 kB │ gzip:   0.38 kB
+../../tmp/rafeeq-r115-dist/assets/releases-tVnmLl7v.js                             0.77 kB │ gzip:   0.47 kB
+../../tmp/rafeeq-r115-dist/assets/native-DAbKk_H3.js                               0.84 kB │ gzip:   0.40 kB
+../../tmp/rafeeq-r115-dist/assets/api-CtET8nHN.js                                  0.85 kB │ gzip:   0.57 kB
+../../tmp/rafeeq-r115-dist/assets/web-DKkoGWkz.js                                  0.98 kB │ gzip:   0.51 kB
+../../tmp/rafeeq-r115-dist/assets/transitModeration-zAv7lQgr.js                    0.99 kB │ gzip:   0.56 kB
+../../tmp/rafeeq-r115-dist/assets/esm-DpehNyC6.js                                  0.99 kB │ gzip:   0.57 kB
+../../tmp/rafeeq-r115-dist/assets/web-Bik6YWar.js                                  1.06 kB │ gzip:   0.52 kB
+../../tmp/rafeeq-r115-dist/assets/usernames-CQOuqnbI.js                            1.41 kB │ gzip:   0.71 kB
+../../tmp/rafeeq-r115-dist/assets/profileAssets-otyMIkdl.js                        1.66 kB │ gzip:   0.96 kB
+../../tmp/rafeeq-r115-dist/assets/appContentClient-Dmd7ga0f.js                     2.06 kB │ gzip:   1.17 kB
+../../tmp/rafeeq-r115-dist/assets/placesSchema-BUJY129z.js                         2.13 kB │ gzip:   1.02 kB
+../../tmp/rafeeq-r115-dist/assets/web-CDjdBTi9.js                                  2.27 kB │ gzip:   0.89 kB
+../../tmp/rafeeq-r115-dist/assets/releaseMetrics-CY0xwK89.js                       3.13 kB │ gzip:   1.50 kB
+../../tmp/rafeeq-r115-dist/assets/AdminCoverage-DZCIAvB-.js                        3.18 kB │ gzip:   1.28 kB
+../../tmp/rafeeq-r115-dist/assets/web-C1Kh_REZ.js                                  3.49 kB │ gzip:   1.13 kB
+../../tmp/rafeeq-r115-dist/assets/serviceReviewStatus-qpIvPdEf.js                  4.49 kB │ gzip:   1.99 kB
+../../tmp/rafeeq-r115-dist/assets/AdminCharts-BgN3CjLC.js                          4.78 kB │ gzip:   2.03 kB
+../../tmp/rafeeq-r115-dist/assets/CardsGallery-BCoviXiC.js                         5.26 kB │ gzip:   2.36 kB
+../../tmp/rafeeq-r115-dist/assets/AdminRewards-CgVvC4YA.js                         5.48 kB │ gzip:   2.02 kB
+../../tmp/rafeeq-r115-dist/assets/RewardsCenter-B5CH8cBD.js                        5.85 kB │ gzip:   2.44 kB
+../../tmp/rafeeq-r115-dist/assets/AdminProfileAssets-BtC7cNbr.js                   6.92 kB │ gzip:   3.04 kB
+../../tmp/rafeeq-r115-dist/assets/AdminCardsStudio-kMBGZO-f.js                     7.06 kB │ gzip:   2.65 kB
+../../tmp/rafeeq-r115-dist/assets/AdminUsers-qGxbMK6g.js                           7.23 kB │ gzip:   2.98 kB
+../../tmp/rafeeq-r115-dist/assets/Goals-MO-6GqQA.js                                7.45 kB │ gzip:   2.60 kB
+../../tmp/rafeeq-r115-dist/assets/AdminPrices-D3NK2y5A.js                          7.86 kB │ gzip:   3.19 kB
+../../tmp/rafeeq-r115-dist/assets/AdminLiveSettings-DD_hOG0W.js                    8.20 kB │ gzip:   3.17 kB
+../../tmp/rafeeq-r115-dist/assets/appContent-SAnt9rZt.js                           8.42 kB │ gzip:   2.88 kB
+../../tmp/rafeeq-r115-dist/assets/AdminCustomerExport-BtX_RtsW.js                  9.54 kB │ gzip:   4.06 kB
+../../tmp/rafeeq-r115-dist/assets/AdminCatalogImport-B-mDIcui.js                   9.55 kB │ gzip:   4.31 kB
+../../tmp/rafeeq-r115-dist/assets/DailyCardHome-yHRjg997.js                       10.07 kB │ gzip:   4.03 kB
+../../tmp/rafeeq-r115-dist/assets/AdminTransit-CJaic6V_.js                        10.38 kB │ gzip:   3.63 kB
+../../tmp/rafeeq-r115-dist/assets/index-CIizMD2G.js                               10.87 kB │ gzip:   4.23 kB
+../../tmp/rafeeq-r115-dist/assets/AdminHealth-Cmpck05M.js                         11.65 kB │ gzip:   4.46 kB
+../../tmp/rafeeq-r115-dist/assets/AdminSiteContent-9yjjvQsO.js                    12.08 kB │ gzip:   4.69 kB
+../../tmp/rafeeq-r115-dist/assets/web-C_Kv3np-.js                                 12.13 kB │ gzip:   2.82 kB
+../../tmp/rafeeq-r115-dist/assets/AdminDesk-BuQoZZDw.js                           12.92 kB │ gzip:   4.79 kB
+../../tmp/rafeeq-r115-dist/assets/AdminAutomation-Cus38laW.js                     13.51 kB │ gzip:   4.99 kB
+../../tmp/rafeeq-r115-dist/assets/AdminOverview-DKqBln3H.js                       13.58 kB │ gzip:   5.28 kB
+../../tmp/rafeeq-r115-dist/assets/AdminAudience-Dv4RoG8y.js                       14.08 kB │ gzip:   5.45 kB
+../../tmp/rafeeq-r115-dist/assets/AdminServices-DNlUvvEw.js                       15.32 kB │ gzip:   5.88 kB
+../../tmp/rafeeq-r115-dist/assets/AdminProducts-CViHh2on.js                       16.32 kB │ gzip:   5.83 kB
+../../tmp/rafeeq-r115-dist/assets/Schools-fjWOJEOr.js                             22.89 kB │ gzip:   7.54 kB
+../../tmp/rafeeq-r115-dist/assets/AdminGrowth-BSwtxFcB.js                         24.45 kB │ gzip:   8.31 kB
+../../tmp/rafeeq-r115-dist/assets/AdminAI-BOmhV031.js                             25.43 kB │ gzip:   9.50 kB
+../../tmp/rafeeq-r115-dist/assets/AdminRadar-CXfMKKVU.js                          25.72 kB │ gzip:   8.22 kB
+../../tmp/rafeeq-r115-dist/assets/familyCard-B3WMAuot.js                          27.33 kB │ gzip:  11.38 kB
+../../tmp/rafeeq-r115-dist/assets/AdminPromos-s4h4d1Zz.js                         27.68 kB │ gzip:   8.22 kB
+../../tmp/rafeeq-r115-dist/assets/notificationPrefs-dV1ROvMh.js                   28.49 kB │ gzip:  10.22 kB
+../../tmp/rafeeq-r115-dist/assets/BillCalculator-tGk3B9NC.js                      30.01 kB │ gzip:   9.07 kB
+../../tmp/rafeeq-r115-dist/assets/products-BKD-4Yuu.js                            30.50 kB │ gzip:   9.47 kB
+../../tmp/rafeeq-r115-dist/assets/AdminCommunity-BEtt9OYA.js                      36.32 kB │ gzip:  10.45 kB
+../../tmp/rafeeq-r115-dist/assets/Vault-BS45klTJ.js                               37.08 kB │ gzip:  13.26 kB
+../../tmp/rafeeq-r115-dist/assets/Abroad-1NbUKipQ.js                              49.93 kB │ gzip:  13.45 kB
+../../tmp/rafeeq-r115-dist/assets/Community-BEnL320K.js                           52.17 kB │ gzip:  15.22 kB
+../../tmp/rafeeq-r115-dist/assets/AdminAppContent-CTjiIqx5.js                     54.56 kB │ gzip:  14.14 kB
+../../tmp/rafeeq-r115-dist/assets/places-DOvNwoJD.js                              58.51 kB │ gzip:  11.17 kB
+../../tmp/rafeeq-r115-dist/assets/Worship-DDQM7BDQ.js                             62.44 kB │ gzip:  18.54 kB
+../../tmp/rafeeq-r115-dist/assets/icons-DiNOsDKh.js                               62.52 kB │ gzip:  13.53 kB
+../../tmp/rafeeq-r115-dist/assets/abroad-BoIBlTn9.js                              77.02 kB │ gzip:  19.21 kB
+../../tmp/rafeeq-r115-dist/assets/visaGuides-DBU6841r.js                          77.14 kB │ gzip:  19.45 kB
+../../tmp/rafeeq-r115-dist/assets/AvatarSvg-DJMrzana.js                           83.92 kB │ gzip:  22.82 kB
+../../tmp/rafeeq-r115-dist/assets/Family-CDw1G8ip.js                              93.85 kB │ gzip:  26.38 kB
+../../tmp/rafeeq-r115-dist/assets/services-BKAp-05E.js                            94.60 kB │ gzip:  21.00 kB
+../../tmp/rafeeq-r115-dist/assets/ProductsDirectory-BW-iBhYG.js                  100.08 kB │ gzip:  24.92 kB
+../../tmp/rafeeq-r115-dist/assets/transit-BhSOLKuq.js                            123.05 kB │ gzip:  20.27 kB
+../../tmp/rafeeq-r115-dist/assets/Admin-ZdrT0dzN.js                              140.12 kB │ gzip:  40.11 kB
+../../tmp/rafeeq-r115-dist/assets/Transit-C6O58IvH.js                            172.98 kB │ gzip:  35.95 kB
+../../tmp/rafeeq-r115-dist/assets/index-CoeNY0Gx.js                              207.48 kB │ gzip:  68.23 kB
+../../tmp/rafeeq-r115-dist/assets/App-Dhcbr3eG.js                                257.36 kB │ gzip:  81.20 kB
+../../tmp/rafeeq-r115-dist/assets/productScanner-BivPPo3A.js                     457.02 kB │ gzip: 118.61 kB
+../../tmp/rafeeq-r115-dist/assets/firebase-Cp7qYUZw.js                           704.24 kB │ gzip: 161.09 kB
+../../tmp/rafeeq-r115-dist/assets/productsOpenFoodFacts-C_RrztEm.js            1,055.34 kB │ gzip:  98.03 kB
+
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 7.76s

@@ -234,10 +234,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <span className="rounded-xl bg-brand/10 px-3 py-1 text-[11px] font-bold text-brand">{metroMapSlide?'إخفاء الخريطة ▲':'عرض الخريطة ▼'}</span>
         </button>
         {metroMapSlide&&<div className="space-y-2 pt-1">
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
             <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" className="w-full max-h-64 object-cover object-top"/>
           </button>
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة 🔍</button>
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة 🔍</button>
         </div>}
       </div>
       <div className="grid grid-cols-3 gap-1.5">
@@ -679,10 +679,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       <div onClick={e=>e.stopPropagation()} className="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-white">
         <span className="text-xs font-extrabold truncate">🗺️ خريطة مترو القاهرة (اسحب وكبّر بإصبعين)</span>
         <div className="flex shrink-0 items-center gap-1.5" dir="ltr">
-          <button type="button" onClick={()=>setMetroZoom(z=>{const nz=Math.max(1,Number((z-0.4).toFixed(2)));if(nz===1)setMetroPan({x:0,y:0});return nz})} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">−</button>
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0})}} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">{Math.round(metroZoom*100)}%</button>
-          <button type="button" onClick={()=>setMetroZoom(z=>Math.min(5,Number((z+0.5).toFixed(2))))} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">+</button>
-          <button type="button" onClick={()=>setMetroMapOpen(false)} className="shrink-0 whitespace-nowrap rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm active:bg-rose-700" dir="rtl">✕ إغلاق</button>
+          <button type="button" onClick={()=>setMetroZoom(z=>{const nz=Math.max(1,Number((z-0.4).toFixed(2)));if(nz===1)setMetroPan({x:0,y:0});return nz})} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">−</button>
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0})}} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">{Math.round(metroZoom*100)}%</button>
+          <button type="button" onClick={()=>setMetroZoom(z=>Math.min(5,Number((z+0.5).toFixed(2))))} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">+</button>
+          <button type="button" onClick={()=>setMetroMapOpen(false)} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm active:bg-rose-700" dir="rtl">✕ إغلاق</button>
         </div>
       </div>
       <div
