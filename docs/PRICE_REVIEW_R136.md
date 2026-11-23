@@ -1,0 +1,11 @@
+# Price editor review r136
+
+Private B1 continuation,23November2026. Fixed21score64.29%, B1 still NOT-DONE. No release, endpoint, price policy, role or production write.
+
+Replaced immediate price write with exact service name+ID, changed fee labels and explicit before/after values, source and unconfirmed-entry warning. Cancel writes nothing and retains draft. Inputs/service selection/refresh lock while review or save. Dirty service switch, refresh and shared dashboard navigation/unload now require discard confirmation. Accepted service switch clears prior source to avoid attaching an unrelated source to a new target.
+
+Confirmed transaction binds whole loaded cloud record, including absence, rather than fee array alone. Concurrent renamed identity, changed evidence or other metadata stops save even when amount is unchanged. Firestore transaction protects later races. Reviewed target/source/changes are captured independently of controls. Stale review disables confirm until cancel and successful refresh/new review. Existing fee evidence invalidation and unknown-field retention remain. PriceLog and target-specific audit commit atomically.
+
+815regular tests,85rules/workflow tests, lint and production build pass. Actual editor with local Auth/Firestore:10to11review/cancel no write; canceled service switch preserves source+amount; confirmed update preserves metadata and invalidates fee review; same-amount concurrent service rename blocks12write; stale confirm disabled; canceled refresh preserves draft; accepted refresh/new exact identity review saves13. Actual built full dashboard route: fee review, cancel, canceled navigation retains draft. Inspected390component review,320dark stale conflict and390built route pixels. Changed ambiguous RTL arrow to labeled before/after and reran pixels. First harness failed from a top-level return, corrected and reran. No production price mutation or complete every-price-editor-path claim. History remains explicitly latest30, not full export/search.
+
+All private. Native306predatesr126-r136. Release prerequisites retained: compatible AppContent schoolFlow/schoolGuide/placeDetails and catalog intercity server, coordinatedr133bound-transit server/admin, catalogImports(kindASC,atDESC)index deployment, corrected inherited notes and finalsource-matched signed binary under explicit release permission.
