@@ -1,0 +1,94 @@
+{
+  "productDirectoryRegression": [
+    {
+      "cycle": 0,
+      "recordsVisible": true,
+      "androidBackHomeVerified": true,
+      "entryWithEvidenceSeconds": 8.866568490999953,
+      "backWithEvidenceSeconds": 5.222907970000051
+    },
+    {
+      "cycle": 1,
+      "recordsVisible": true,
+      "androidBackHomeVerified": true,
+      "entryWithEvidenceSeconds": 8.491212904999998,
+      "backWithEvidenceSeconds": 5.325866995999945
+    }
+  ],
+  "package": "eg.rafeeq.app",
+  "offlineEgressFilterIsolation": true,
+  "ipv4AndIpv6RulesVerifiedBeforeAndAfter": true,
+  "coldLaunch": true,
+  "screens": [
+    {
+      "tabRequested": "home",
+      "navigation": "actual app UI",
+      "processAlive": true,
+      "hierarchyCaptured": true,
+      "pageIdentityVerified": true,
+      "requiresPixelInspection": true
+    },
+    {
+      "tabRequested": "services",
+      "navigation": "bottom navigation (home card bounds unavailable)",
+      "processAlive": true,
+      "hierarchyCaptured": true,
+      "pageIdentityVerified": true,
+      "requiresPixelInspection": true
+    },
+    {
+      "tabRequested": "transit",
+      "navigation": "bottom navigation tap",
+      "processAlive": true,
+      "hierarchyCaptured": true,
+      "pageIdentityVerified": true,
+      "requiresPixelInspection": true
+    },
+    {
+      "tabRequested": "family",
+      "navigation": "bottom navigation tap",
+      "processAlive": true,
+      "hierarchyCaptured": true,
+      "pageIdentityVerified": true,
+      "requiresPixelInspection": true
+    },
+    {
+      "tabRequested": "worship",
+      "navigation": "bottom navigation tap",
+      "processAlive": true,
+      "hierarchyCaptured": true,
+      "pageIdentityVerified": true,
+      "requiresPixelInspection": true
+    },
+    {
+      "tabRequested": "bills",
+      "navigation": "actual home card tap",
+      "processAlive": true,
+      "hierarchyCaptured": true,
+      "pageIdentityVerified": true,
+      "requiresPixelInspection": true
+    },
+    {
+      "tabRequested": "cold-relaunch",
+      "navigation": "force-stop and actual relaunch",
+      "processAlive": true,
+      "hierarchyCaptured": true,
+      "pageIdentityVerified": true,
+      "requiresPixelInspection": true
+    }
+  ],
+  "errors": [],
+  "diagnosticWarnings": [],
+  "fatalExceptionInLogcat": false,
+  "requestedTabBehaviorVerified": true,
+  "requiresPixelInspection": true,
+  "workflowOutcome": "identity-checked-evidence-awaiting-pixel-inspection",
+  "limits": [
+    "Offline emulator only",
+    "UI navigation, not deep-link verification",
+    "Not full database/Auth/Vault migration",
+    "No physical notifications/camera/audio/widget validation",
+    "Screenshots without matching hierarchy are unverified",
+    "Bills is not navigated in hierarchy-free fallback"
+  ]
+}
