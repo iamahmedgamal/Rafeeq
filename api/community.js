@@ -241,7 +241,7 @@ async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, bod
   } catch {}
 }
 
-async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId) {
+async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId, commentId = '') {
   const handles = usernameMentions(text).handles
   const notified = new Set()
   for (const h of handles) {
@@ -251,7 +251,7 @@ async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, post
       const uDoc = fromFsDoc(await uRes.json())
       if (!uDoc?.uid || uDoc.uid === fromUid || notified.has(uDoc.uid)) continue
       notified.add(uDoc.uid)
-      await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, `منشن جديد في المجتمع من ${fromName || 'عضو'}`, String(text || '').slice(0, 160), postId, 'community_mention')
+      await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, `منشن جديد في المجتمع من ${fromName || 'عضو'}`, String(text || '').slice(0, 160), postId, 'community_mention', commentId)
     } catch {}
   }
   return notified
@@ -671,7 +671,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر إضافة التعليق، حاول مرة أخرى' })
-      const mentionedUids = await notifyMentions(sa, base, fsHeaders, cleanBody, cFields.authorName, user.uid, postId)
+      const mentionedUids = await notifyMentions(sa, base, fsHeaders, cleanBody, cFields.authorName, user.uid, postId, commentId)
       if (parentCommentId) {
         try {
           const pcRes = await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(parentCommentId)}`, { headers: fsHeaders })

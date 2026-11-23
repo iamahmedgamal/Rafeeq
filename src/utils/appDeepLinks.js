@@ -1,3 +1,4 @@
+import {communityNoticeTarget} from './communityNotifications.js'
 import { LIVE_SECTION_IDS } from './liveControl.js'
 
 const WEB_HOSTS = new Set(['eg.rafeeq.app', 'rafeeq.app', 'www.rafeeq.app', 'rafeeq-eg.vercel.app'])
@@ -12,6 +13,7 @@ export function parseAppDeepLink(value) {
     if ((!native && !web) || url.username || url.password) return null
     const targetTab = url.searchParams.get('tab')
     if (!TABS.has(targetTab)) return null
+    if(targetTab==='community'){const target=communityNoticeTarget({postId:url.searchParams.get('post'),commentId:url.searchParams.get('comment')});if(target)return {targetTab,...target}}
     const cardId=url.searchParams.get('card')
     if(targetTab==='cards'&&/^[a-z0-9_-]{1,40}$/.test(cardId||''))return {targetTab,cardId}
     const sub = url.searchParams.get('sub')

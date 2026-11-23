@@ -1,3 +1,5 @@
+import {communityNoticeTarget} from './utils/communityNotifications'
+import {useCommunityNoticeVisibility} from './utils/useCommunityNoticeVisibility'
 import Places from './components/Places'
 import {mergeServiceCatalog} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
@@ -707,13 +709,13 @@ function useMyTickets(){
   return {...visible,retry:()=>setRevision(value=>value+1)}
 }
 function useInbox(){
-  const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
+  const [u,setU]=useState(auth.currentUser),[source,setSource]=useState({uid:null,m:[]})
   const [firstSeenMs]=useState(()=>getOrInitFirstSeenMs())
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   useEffect(()=>{
     const parts={a:[],b:[],c:[]};const sync=()=>{
       const merged=[...parts.a,...parts.b,...parts.c].sort((x,y)=>toMillis(y.ts)-toMillis(x.ts))
-      setM(filterMessagesForUser(merged.filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs))
+      setSource({uid:u?.uid||null,m:filterMessagesForUser([...new Map(merged.map(row=>[row.id,row])).values()].filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs)})
     }
     const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
     const subs=[sub('a',query(collection(db,'messages'),where('to','==','all'),limit(60)))]
@@ -721,7 +723,7 @@ function useInbox(){
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
     return()=>subs.forEach(f=>f())
   },[u?.uid,u?.email])
-  return m
+  return source.uid===(u?.uid||null)?source.m:[]
 }
 
 function Support({tickets,listState='loading',retryTickets}){
@@ -815,10 +817,10 @@ function Support({tickets,listState='loading',retryTickets}){
   </div>
 }
 
-function Inbox({msgs,onOpenMsg}){
+function Inbox({msgs,onOpenMsg,pending=false}){
   return <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
     <h2 className="mb-3 text-sm font-extrabold text-nile dark:text-white">رسائل وإشعارات من رفيق</h2>
-    {msgs.length?<div className="divide-y divide-slate-200/80 dark:divide-night-line">{msgs.map((x,i)=>{
+    {pending&&<p role="status" className="text-xs">جاري التحقق من المشاركات المرتبطة بالإشعارات. الإشعارات غير المتاحة مش هتظهر كرابط مكسور.</p>}{msgs.length?<div className="divide-y divide-slate-200/80 dark:divide-night-line">{msgs.map((x,i)=>{
       const isActionable=!!(x.postId||x.targetTab||String(x.from||'').startsWith('community'))
       return <button type="button" key={x.id||i} onClick={()=>onOpenMsg?.(x)} className={'flex w-full items-start justify-between gap-3 py-3 text-right transition '+(isActionable?'cursor-pointer hover:bg-paper/70 active:scale-[0.99] dark:hover:bg-night/60 rounded-xl px-2':'px-1')}>
         <div className="min-w-0 flex-1 space-y-0.5">
@@ -990,7 +992,8 @@ export default function SuperApp({theme,setTheme}){
   const [pushStatus,setPushStatus]=useState('')
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
   const [visited,setVisited]=useState(()=>{const v=ls.getJson('rafeeq_visited_tabs',[]);return Array.isArray(v)?v:[]})
-  const ticketSource=useMyTickets(),myTickets=ticketSource.items,inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
+  const ticketSource=useMyTickets(),myTickets=ticketSource.items,rawInbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
+  const inboxVisibility=useCommunityNoticeVisibility(rawInbox,auth.currentUser?.uid),inbox=inboxVisibility.messages
   const [communityRoom,setCommunityRoom]=useState('services')
   const [seenInbox,setSeenInbox]=useState(()=>{const v=ls.getJson('rfq_seen_inbox',[]);return Array.isArray(v)?v:[]})
   const unreadInbox=inbox.filter(x=>!seenInbox.includes(x.id)).length
@@ -1030,7 +1033,7 @@ export default function SuperApp({theme,setTheme}){
       if(extra?.postId){
         try{
           sessionStorage.setItem('rfq_focus_post',String(extra.postId))
-          if(extra.commentId)sessionStorage.setItem('rfq_focus_comment',String(extra.commentId))
+          if(extra.commentId)sessionStorage.setItem('rfq_focus_comment',String(extra.commentId));else sessionStorage.removeItem('rfq_focus_comment')
         }catch{}
         window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:String(extra.postId),commentId:String(extra.commentId||'')}}))
         setTab('community');ls.set('rfq_last_tab','community')
@@ -1051,7 +1054,7 @@ export default function SuperApp({theme,setTheme}){
     try{
       const params=new URLSearchParams(window.location.search)
       const urlTab=params.get('tab')
-      if(urlTab)routeFromNotif({targetTab:urlTab,cardId:params.get('card')})
+      if(urlTab)routeFromNotif({targetTab:urlTab,cardId:params.get('card'),...(urlTab==='community'?communityNoticeTarget({postId:params.get('post'),commentId:params.get('comment')}):{})})
     }catch{}
     let active=true
     const listeners=[]
@@ -1210,6 +1213,7 @@ export default function SuperApp({theme,setTheme}){
   const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]].filter(([id])=>visible(id))
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
+  useEffect(()=>{setTopToast(previous=>previous&& !inbox.some(row=>row.id===previous.id)?null:previous)},[inbox])
   const seenToastIdsRef=useRef(null)
   useEffect(()=>{
     if(!inbox.length)return
@@ -1261,7 +1265,7 @@ export default function SuperApp({theme,setTheme}){
   return <div className={"mx-auto max-w-xl pb-40 "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
     <a href="#app-content" onClick={e=>{e.preventDefault();document.getElementById('app-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{lang==='en'?'Skip to content':'انتقل إلى المحتوى'}</a>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto flex max-w-md items-center gap-1 rounded-2xl border border-brand/30 bg-nile text-white shadow-xl">
-      <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start">
+      <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid);else sessionStorage.removeItem('rfq_focus_comment')}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-white"><Bell size={15}/></span>
           <div className="min-w-0">
@@ -1418,7 +1422,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection}/>}
       {tab==='goals'&&<Goals/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
-      {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
+      {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} pending={inboxVisibility.pending} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid);else sessionStorage.removeItem('rfq_focus_comment')}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
       {tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}

@@ -10,7 +10,9 @@ firebase.initializeApp({
 });
 
 function inferTargetUrl(title, body, data) {
-  if (data && data.url) return data.url;
+  const safeId=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(value);
+  if(data&&safeId(data.postId))return '/?tab=community&post='+encodeURIComponent(data.postId)+(safeId(data.commentId)?'&comment='+encodeURIComponent(data.commentId):'');
+  if (data && data.url) {try{const url=new URL(data.url,self.location.origin);if(url.origin===self.location.origin)return url.href;}catch{}}
   if (data && data.targetTab) return '/?tab=' + encodeURIComponent(data.targetTab);
   const txt = ((title || '') + ' ' + (body || '')).toLowerCase();
   if (/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف/.test(txt)) return '/?tab=worship';

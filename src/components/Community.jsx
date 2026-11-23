@@ -100,6 +100,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [editingPost, setEditingPost] = useState(null)
   const [openPostId, setOpenPostId] = useState(null)
   const [focusPostId, setFocusPostId] = useState(() => { try { const v = sessionStorage.getItem('rfq_focus_post') || ''; if (v) sessionStorage.removeItem('rfq_focus_post'); return v } catch { return '' } })
+  const focusedTarget=useRef(null)
   const [focusCommentId, setFocusCommentId] = useState(() => { try { const v = sessionStorage.getItem('rfq_focus_comment') || ''; if (v) sessionStorage.removeItem('rfq_focus_comment'); return v } catch { return '' } })
   const [liveProfiles, setLiveProfiles] = useState({})
   const [commentsByPost, setCommentsByPost] = useState({})
@@ -149,8 +150,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     const onOpenPost = ev => {
       const pid = ev?.detail?.postId || ''
       const cid = ev?.detail?.commentId || ''
-      if (pid) setFocusPostId(pid)
-      if (cid) setFocusCommentId(cid)
+      if (pid) {setFocusPostId(pid);setFocusCommentId(cid);setViewMode('feed');setTagFilter('all');setRoomFilter('all');setCommSearch('');setCommGovFilter('all')}
     }
     const onProfUpd = ev => {
       const pr = ev?.detail
@@ -170,16 +170,25 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       try {
         const pSnap = await getDoc(doc(db, 'communityPosts', focusPostId))
         if (!live) return
-        if (pSnap.exists()) {
-          const pObj = { id: pSnap.id, ...pSnap.data() }
-          if (pObj.room && pObj.room !== room) setRoom(pObj.room)
-          setPosts(prev => prev.some(x => x.id === pObj.id) ? prev : [pObj, ...prev])
+        if(!pSnap.exists()||pSnap.data().status!=='active'){
+          setMsg(en?'This post is no longer available.':'المشاركة دي مش متاحة دلوقتي.');setFocusPostId('');setFocusCommentId('');return
         }
+        const pObj={...pSnap.data(),id:pSnap.id}
+        focusedTarget.current=pObj
+        setViewMode('feed');setTagFilter('all');setRoomFilter('all');setCommSearch('');setCommGovFilter('all')
+        if(pObj.room&&pObj.room!==room)setRoom(pObj.room)
+        setPosts(prev=>[pObj,...prev.filter(x=>x.id!==pObj.id)])
         setOpenPostId(focusPostId)
-        const cSnap = await getDocs(query(collection(db, 'communityPosts', focusPostId, 'comments'), where('status', '==', 'active'), limit(200)))
-        if (!live) return
-        const cList = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active').sort(byCreatedAt).slice(0, 80)
-        setCommentsByPost(p => ({ ...p, [focusPostId]: cList }))
+        const cSnap=await getDocs(query(collection(db,'communityPosts',focusPostId,'comments'),where('status', '==', 'active'),limit(200)))
+        if(!live)return
+        let cList=cSnap.docs.map(d=>({...d.data(),id:d.id})).filter(c=>c.status==='active').sort(byCreatedAt).slice(0,80)
+        if(focusCommentId){
+          try{const exact=await getDoc(doc(db,'communityPosts',focusPostId,'comments',focusCommentId));if(!live)return
+            if(exact.exists()&&exact.data().status==='active'){const comment={...exact.data(),id:exact.id};cList=[comment,...cList.filter(x=>x.id!==comment.id)];if(comment.parentCommentId&&!cList.some(x=>x.id===comment.parentCommentId)){const parent=await getDoc(doc(db,'communityPosts',focusPostId,'comments',comment.parentCommentId));if(!live)return;if(parent.exists()&&parent.data().status==='active')cList=[{...parent.data(),id:parent.id},...cList]}}
+            else setMsg(en?'The comment is no longer available.':'التعليق ده مش متاح دلوقتي.')
+          }catch{setMsg(en?'The comment could not be opened.':'التعليق مش متاح أو اتعذر تحميله دلوقتي.')}
+        }
+        setCommentsByPost(p=>({...p,[focusPostId]:cList}))
         setTimeout(() => {
           const el = (focusCommentId && document.getElementById('rfq-cmt-' + focusCommentId)) || document.getElementById('rfq-post-' + focusPostId)
           if (el) {
@@ -191,6 +200,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           setFocusCommentId('')
         }, 280)
       } catch {
+        if(live)setMsg(en?'This post is unavailable or could not be loaded.':'المشاركة مش متاحة أو اتعذر تحميلها دلوقتي.')
         setFocusPostId('')
         setFocusCommentId('')
       }
@@ -200,7 +210,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }, [focusPostId, focusCommentId, user])
 
   useEffect(() => {
-    if (!user || !user.email) { setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); setPosts([]); return }
+    if (!user || !user.email) { focusedTarget.current=null;setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); setPosts([]); return }
     const em = user.email.toLowerCase()
     if (em === OWNER_EMAIL || OWNER_EMAILS.includes(em)) setIsAdminUser(true)
     else getDoc(doc(db, 'admins', em)).then(s => setIsAdminUser(s.exists())).catch(() => setIsAdminUser(false))
@@ -230,7 +240,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       const q=query(collection(db,'communityPosts'),where('status','==','active'),orderBy('createdAt','desc'),...(!reset&&lastDoc?[startAfter(lastDoc)]:[]),limit(15))
       const snap=await getDocs(q)
       const list=snap.docs.map(d=>({...d.data(),id:d.id}))
-      setPosts(previous=>reset?list:[...new Map([...previous,...list].map(item=>[item.id,item])).values()])
+      setPosts(previous=>reset?(focusedTarget.current?[focusedTarget.current,...list.filter(x=>x.id!==focusedTarget.current.id)]:list):[...new Map([...previous,...list].map(item=>[item.id,item])).values()])
       hydrateProfiles(list)
       setLastDoc(snap.docs.at(-1)||null)
       setHasMore(snap.docs.length===15)
@@ -479,7 +489,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         return { r, j }
       })
       if (r.status !== 404 && (!r.ok || !j.ok)) { setDeleteError(j.error || 'تعذر الحذف. جرّب تاني.'); return }
-      if (targetType === 'post') setPosts(p => p.filter(x => x.id !== postId))
+      if (targetType === 'post') {if(focusedTarget.current?.id===postId)focusedTarget.current=null;setPosts(p => p.filter(x => x.id !== postId))}
       else setCommentsByPost(p => ({ ...p, [postId]: (p[postId] || []).filter(c => c.id !== commentId) }))
       setDeleteTarget(null)
       setMsg(r.status === 404 ? 'المشاركة مش موجودة بالفعل، واتشالت من القائمة.' : targetType === 'post' ? 'تم حذف المنشور من العرض.' : 'تم حذف التعليق من العرض.')
@@ -520,7 +530,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       : tagFilter === 'solved'
         ? posts.filter(p => !!p.acceptedCommentId)
         : posts.filter(p => (p.tag || 'question') === tagFilter), roomFilter)
-    .filter(p => !blockedUids.includes(p.uid) && !p.deletedByUser && p.status !== 'deleted_by_user')
+    .filter(p => !blockedUids.includes(p.uid) && !p.deletedByUser && p.status === 'active')
     .filter(p => {
       if (!commSearch.trim()) return true
       const q = commSearch.trim().toLowerCase()

@@ -1,0 +1,24 @@
+const fs=require('node:fs'),{spawn,spawnSync}=require('node:child_process'),root=require('node:path').resolve(__dirname,'..'),base='http://127.0.0.1:8803'
+const steps=[{viewport:[320,850]}],ev=(eval,wait=180)=>steps.push({eval,wait}),until=q=>ev(`(async()=>{for(let i=0;i<150;i++){if(${q})return true;await new Promise(r=>setTimeout(r,100))}throw Error('Not ready '+document.body.innerText.slice(-1400))})()`,50),click=t=>ev(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===${JSON.stringify(t)});if(!b||b.disabled)throw Error('Button absent '+${JSON.stringify(t)});b.click();return true})()`)
+ev(`window.__rfqDevSignIn('reporter@example.test','synthetic-emulator-1').then(()=>true)`,600)
+ev(`location.href='/?admin_preview=1&tab=inbox';true`,900)
+until(`document.body.textContent.includes('LOCAL live reaction')`)
+ev(`(()=>{if(document.body.textContent.includes('LOCAL deleted reaction'))throw Error('dead target visible');if(!document.body.textContent.includes('LOCAL unrelated notice'))throw Error('unrelated notification removed');return{initialDeadNoticeHidden:true,unrelatedPreserved:true}})()`)
+steps.push({shot:'/downloads/rafeeq-r161-inbox320.png'})
+ev(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('LOCAL live reaction')).click();true`)
+until(`!!document.querySelector('#rfq-post-older70')&&!!document.querySelector('#rfq-cmt-deep-target')`)
+ev(`document.querySelector('#rfq-cmt-deep-target').scrollIntoView({block:'center'});true`);steps.push({shot:'/downloads/rafeeq-r161-exact-comment320.png'})
+ev(`location.href='/?admin_preview=1&tab=inbox';true`,900);until(`document.body.textContent.includes('LOCAL live reaction')`)
+ev(`fetch('/qa/community-state?target=comment').then(()=>true)`);until(`!document.body.textContent.includes('LOCAL live reaction')`)
+ev(`if(!document.body.textContent.includes('LOCAL unrelated notice'))throw Error('unrelated gone');true`)
+steps.push({shot:'/downloads/rafeeq-r161-after-deletion320.png'})
+ev(`fetch('/qa/community-state?target=post').then(()=>true)`);until(`!document.body.textContent.includes('LOCAL post reaction')`)
+ev(`if(!document.body.textContent.includes('LOCAL unrelated notice'))throw Error('post deletion removed unrelated');true`)
+steps.push({resetTransport:true});ev(`location.href='/?admin_preview=1&tab=community&post=older70&comment=deep-target';true`,900)
+until(`document.body.textContent.includes('المشاركة مش متاحة')||document.body.textContent.includes('المشاركة دي مش متاحة')`)
+;(async()=>{const seed=spawnSync('node',[root+'/harness-local/synthetic-fixtures.cjs'],{encoding:'utf8'});if(seed.status)throw Error(seed.stderr);const{initializeTestEnvironment}=require(root+'/node_modules/@firebase/rules-unit-testing'),{doc,setDoc,getDoc}=require(root+'/node_modules/firebase/firestore'),env=await initializeTestEnvironment({projectId:'rafeeq-22196',firestore:{host:'127.0.0.1',port:8085}});await env.withSecurityRulesDisabled(async c=>{const f=c.firestore(),snap=await getDoc(doc(f,'communityPosts','older70')),uid=snap.data().uid;
+ await setDoc(doc(f,'communityPosts','older70'),{...snap.data(),room:'transit',title:'LOCAL target beyond first page'});
+ for(let i=0;i<90;i++)await setDoc(doc(f,'communityPosts','older70','comments','comment'+i),{status:'active',body:'LOCAL ordinary '+i,createdAt:new Date(Date.now()-100000+i),uid,authorName:'LOCAL member'});
+ await setDoc(doc(f,'communityPosts','older70','comments','deep-target'),{status:'active',body:'LOCAL exact notification comment',createdAt:new Date(),uid,authorName:'LOCAL member'});
+ for(const [id,value]of [['n-live',{title:'LOCAL live reaction',postId:'older70',commentId:'deep-target',from:'community_like'}],['n-post',{title:'LOCAL post reaction',postId:'older70',from:'community_like'}],['n-dead',{title:'LOCAL deleted reaction',postId:'p1',from:'community_reply'}],['n-other',{title:'LOCAL unrelated notice',from:'staff'}]])await setDoc(doc(f,'messages',id),{...value,body:'LOCAL independent notification',kind:'inbox',to:'group',toUids:[uid],ts:new Date().toISOString()});
+});await env.cleanup();const server=spawn('node',[root+'/harness-local/community-notification-r161-server.mjs'],{cwd:root,env:{...process.env,RAFEEQ_QA_DIST:'/tmp/rafeeq-r161-dist'},stdio:['ignore',fs.openSync('/tmp/rafeeq-r161-integrated-server.log','w'),'inherit']});try{await new Promise(r=>setTimeout(r,600));const r=spawnSync('node',[root+'/harness-local/cdp-r158-netlog.cjs',base+'/?tab=inbox','/downloads/rafeeq-r161-integrated-final.png',JSON.stringify(steps)],{encoding:'utf8',timeout:110000,env:{...process.env,SEED:"localStorage.setItem('tour_done','1');localStorage.setItem('rfq_push_asked','1');localStorage.setItem('rfq_tut_community','1');"}});fs.writeFileSync('/tmp/rafeeq-r161-integrated-ui.log',r.stdout+r.stderr);console.log(r.stdout.slice(-3500));if(r.status)throw Error(r.stderr)}finally{server.kill()}})().catch(e=>{console.error(e);process.exitCode=1})
