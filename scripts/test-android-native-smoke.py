@@ -226,6 +226,20 @@ try:
   assert root is not None and not any('جاري تحميل السجلات' in text(n) for n in root.iter('node')),'Products stuck loading'
   assert any('Coca-Cola' in text(n) for n in root.iter('node')),'Product records not shown'
   capture('products-ready-'+str(cycle));entry_seconds=time.monotonic()-began
+  if cycle==0:
+   suggest=next((n for n in root.iter('node') if n.get('class')=='android.widget.Button' and 'اقترح منتج أو تصحيح' in text(n)),None)
+   for attempt in range(5):
+    if suggest is not None:break
+    adb('shell','input','swipe',str(width//2),str(height*4//5),str(width//2),str(height//3),'300');time.sleep(.3)
+    root=dump_tree('find-suggestion-'+str(attempt))
+    suggest=next((n for n in root.iter('node') if n.get('class')=='android.widget.Button' and 'اقترح منتج أو تصحيح' in text(n)),None) if root is not None else None
+   assert suggest is not None,'Suggestion button unavailable'
+   tap_node(suggest)
+   adb('shell','input','swipe',str(width//2),str(height*4//5),str(width//2),str(height//3),'300');time.sleep(.4)
+   form=capture('products-suggestion-form')
+   fields=[n for n in form.iter('node') if n.get('class')=='android.widget.EditText'] if form is not None else []
+   assert fields,'Suggestion fields unavailable'
+   assert all(bounds(n) and 0<=bounds(n)[0]<bounds(n)[2]<=width for n in fields),'Suggestion field outside viewport'
   back_started=time.monotonic();adb('shell','input','keyevent','4');time.sleep(.4)
   root=settle('products-back-home-'+str(cycle),HOME,width,height)
   product_regression.append({'cycle':cycle,'recordsVisible':True,'androidBackHomeVerified':True,'entryWithEvidenceSeconds':entry_seconds,'backWithEvidenceSeconds':time.monotonic()-back_started})
