@@ -6,7 +6,7 @@ import { APP_THEMES, AVATARS, getAvatarById } from '../src/utils/communityProfil
 import { buildEveryAyahUrls, EVERYAYAH_FOLDERS, RECITERS, TAFSIR_EDITIONS } from '../src/data/worship.js'
 import { cropMushafSvg, isValidMushafSvg, mushafCacheKeyUrl, mushafPngUrl } from '../src/utils/mushafCache.js'
 import { LRT_AND_MONORAIL, METRO_SUBSCRIPTIONS, solveBrtRoute, solveLrtOrMonorailRoute, TRAIN_CLASSES, TRAIN_STATIONS, TRAINS } from '../src/data/transit.js'
-import { FAMILY_VACCINES, MED_PRESETS, PARENTING_QA } from '../src/data/family.js'
+import { FAMILY_VACCINES, PARENTING_QA } from '../src/data/family.js'
 import { CURATED_TRAIN_EXTRACTS, CURATED_TRANSIT_EXTRACTS, extractStructuredWebItems, VERIFIED_SOURCES } from '../api/radar.js'
 import { APP_TONES, LEGACY_NOTIFICATION_CHANNELS, PRAYER_VOICES } from '../src/utils/notificationPrefs.js'
 
@@ -65,8 +65,7 @@ test('V1.7.0 Transit enrichment from Eslek: 13 LRT stations, 24 East Monorail, 1
   assert.ok(TRAINS.length >= 35)
 })
 
-test('V1.7.0 Family & Child Health enrichment from Jojo: Fever & Medicine timeline, MED_PRESETS, Ongoing supplement mode, Lab photo & Vaccine meta', () => {
-  assert.ok(MED_PRESETS.length >= 5)
+test('V1.7.0 Family & Child Health enrichment from Jojo: Fever & Medicine timeline, manual medication, ongoing mode, Lab photo & Vaccine meta', () => {
   assert.ok(PARENTING_QA.length >= 30)
   assert.equal(FAMILY_VACCINES.length, 7)
 
