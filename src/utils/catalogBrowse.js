@@ -23,7 +23,7 @@ export function schoolRegion(school) {
 const schoolAliases = value => Array.isArray(value) ? value.filter(x => typeof x === 'string' && x.trim()) : []
 
 export function schoolFieldEvidence(record) {
-  return Object.fromEntries(['name', 'phone', 'address', 'url'].flatMap(field => {
+  return Object.fromEntries(['name', 'phone', 'address', 'url', 'area'].flatMap(field => {
     const value = record?.fieldSources?.[field]
     if (!value || typeof value !== 'object' || !/^https:\/\/[^\s]+$/.test(value.url || '') || !/^\d{4}-\d{2}-\d{2}$/.test(value.checkedAt || '')) return []
     const parsed = new Date(value.checkedAt)
@@ -41,7 +41,8 @@ export function mergeSchoolDirectory(...catalogs) {
       if (typeof school?.name !== 'string' || !school.name.trim()) continue
       const location = catalogSearchKey(school.area || school.address || school.gov)
       const identity = JSON.stringify([catalogSearchKey(school.name), location])
-      const key = ids.get(school.id) || aliases.get(identity) || identity
+      const legacyAreaKey = schoolAliases(school.areaAliases).map(area => JSON.stringify([catalogSearchKey(school.name), catalogSearchKey(area)])).find(alias => aliases.has(alias))
+      const key = ids.get(school.id) || aliases.get(identity) || (legacyAreaKey && aliases.get(legacyAreaKey)) || identity
       const fields = Object.fromEntries(Object.entries(school).filter(([, value]) => value != null && value !== ''))
       const previous = schools.get(key)
       const merged = { ...previous, ...fields }
@@ -55,8 +56,11 @@ export function mergeSchoolDirectory(...catalogs) {
         }
       }
       merged.aliases = [...new Set([...schoolAliases(previous?.aliases), ...schoolAliases(fields.aliases)])]
+      merged.areaAliases = [...new Set([...schoolAliases(previous?.areaAliases), ...schoolAliases(fields.areaAliases)])]
       schools.set(key, merged)
-      for (const alias of [merged.name, ...merged.aliases]) aliases.set(JSON.stringify([catalogSearchKey(alias), location]), key)
+      for (const alias of [merged.name, ...merged.aliases]) {
+        for (const area of [location, ...merged.areaAliases.map(catalogSearchKey)]) aliases.set(JSON.stringify([catalogSearchKey(alias), area]), key)
+      }
       if (school.id) ids.set(school.id, key)
     }
   }

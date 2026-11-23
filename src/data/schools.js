@@ -269,11 +269,13 @@ const SCHOOLS_RAW = [
     "name": "المدرسة المصرية اليابانية ببنها",
     "type": "المدارس اليابانية",
     "area": "القليوبية · بنها",
+    "areaAliases": ["القليوبية · بنها (الرملة)"],
     "address": "قسم أول، الجزء الجنوبي، بنها، القليوبية",
     "lat": 30.44151,
     "lng": 31.16758,
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "fieldSources": {
+      "area": {"url": "https://ejs4students.moe.gov.eg/programs/", "checkedAt": "2026-11-23"},
       "address": {
         "url": "https://ejs4students.moe.gov.eg/programs/",
         "checkedAt": "2026-11-23"

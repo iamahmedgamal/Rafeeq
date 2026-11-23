@@ -16,3 +16,9 @@ test('unresolved EJS branches are not forced into matching campus identities',()
 test('Victoria Alexandria school network contact does not borrow Maadi identity or verify pins',()=>{
  const r=SCHOOLS.find(s=>s.name==='مدرسة فيكتوريا كوليدج بالإسكندرية');assert.equal(r.phone,'+201220624563');assert.match(r.address,/8 شارع الميثاق/);assert.equal(r.fieldSources.phone.url,'https://gani.edu.eg/schools/1774532549019');assert(!r.coordinatesVerified)
 })
+test('Banha reviewed area and address survive the actual legacy area cache without a duplicate',()=>{
+ const r=SCHOOLS.find(s=>s.name==='المدرسة المصرية اليابانية ببنها');const old={name:r.name,area:'القليوبية · بنها (الرملة)',address:'قرية الرملة، بنها، القليوبية',url:'https://ejs4students.moe.gov.eg/'};
+ const reverse=mergeSchoolDirectory([old],[r]);assert.equal(reverse.length,1);assert.equal(reverse[0].area,r.area);
+ const rows=mergeSchoolDirectory([r],[old]);assert.equal(rows.length,1);assert.equal(rows[0].area,'القليوبية · بنها');assert.equal(rows[0].address,r.address);assert.equal(rows[0].fieldSources.area.url,'https://ejs4students.moe.gov.eg/programs/');
+ const other={...old,area:'القليوبية · الخانكة'};assert.equal(mergeSchoolDirectory([r],[other]).length,2)
+})
