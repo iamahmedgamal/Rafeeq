@@ -277,8 +277,8 @@ export default async function handler(req, res) {
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
 
     if (action === 'admin_update_code_status') {
-      const { code, field, value } = req.body || {}
-      const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value })
+      const { code, field, value, expectedFlags } = req.body || {}
+      const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value, expectedFlags })
       if (changed.error) return res.status(changed.status).json({ error: changed.error })
       return res.status(200).json({ ok: true })
     }

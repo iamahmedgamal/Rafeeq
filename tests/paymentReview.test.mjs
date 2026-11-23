@@ -101,3 +101,14 @@ test('payment metrics include the whole review queue and only real confirmed rev
   ]
   assert.deepEqual(summarizePayments(requests), { pendingCount: 3, EGP: 49, USD: 1.5 })
 })
+
+
+test('reviewed promo flags reject changes since displayed state and revoked pause, with no writes',async t=>{
+ let state={paused:true,revoked:false},commits=0
+ t.mock.method(globalThis,'fetch',async(url)=>{if(url===base+'/promoCodes/RFQ-TEST')return document(state,'v2');commits++;return Response.json({})})
+ const update={...options,code:'RFQ-TEST',field:'revoked',value:true,expectedFlags:{paused:false,revoked:false}}
+ assert.equal((await updatePromoStatus(update)).status,409);assert.equal(commits,0)
+ state={paused:false,revoked:true}
+ assert.equal((await updatePromoStatus({...update,field:'paused',expectedFlags:undefined})).status,409);assert.equal(commits,0)
+ assert.equal((await updatePromoStatus({...update,expectedFlags:{paused:'false',revoked:false}})).status,400);assert.equal(commits,0)
+})

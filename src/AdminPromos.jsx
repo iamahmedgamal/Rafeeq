@@ -96,7 +96,10 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const [promoReview,setPromoReview]=useState(null),[promoBusy,setPromoBusy]=useState(false),[promoError,setPromoError]=useState('')
   const promoLock=useRef(false)
   useAdminDraftProtection(false,promoBusy)
+  const [flagReview,setFlagReview]=useState(null),[flagError,setFlagError]=useState('')
+  const flagLock=useRef(false)
   const [updatingCode, setUpdatingCode] = useState(false)
+  useAdminDraftProtection(false,updatingCode)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
   const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
@@ -269,22 +272,20 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     finally{promoLock.current=false;setPromoBusy(false)}
   }
 
-  const toggleFlag = async (c, field) => {
-    if (updatingCode) return
-    const value = !c[field]
-    setUpdatingCode(true)
-    setMsg('')
-    try {
-      const result = await adminApi('/api/promo', { action: 'admin_update_code_status', code: c.id, field, value })
-      if (!result.ok) throw new Error(result.error)
-      setCodes(rows => rows.map(row => row.id === c.id ? { ...row, [field]: value } : row))
-      setMsg('تم تحديث حالة كود الخصم.')
-    } catch (e) {
-      setMsg('فشل التعديل: ' + e.message)
-      load(true)
-    } finally {
-      setUpdatingCode(false)
-    }
+  const toggleFlag = (c,field)=>{
+    if(flagLock.current||flagReview)return
+    setFlagError('');setFlagReview({code:c.id,field,value:!c[field],expectedFlags:{paused:!!c.paused,revoked:!!c.revoked},packageName:c.packageName||'Rafeeq Pro',durationDays:c.durationDays,maxUses:c.maxUses,usedCount:c.usedCount})
+  }
+  const confirmFlag=async()=>{
+    if(flagLock.current||!flagReview||flagError)return
+    const approved=flagReview
+    flagLock.current=true;setUpdatingCode(true);setMsg('')
+    try{
+      const result=await adminApi('/api/promo',{action:'admin_update_code_status',code:approved.code,field:approved.field,value:approved.value,expectedFlags:approved.expectedFlags})
+      if(!result.ok)throw Error(result.error||'تعذر تعديل الكود.')
+      setCodes(rows=>rows.map(row=>row.id===approved.code?{...row,[approved.field]:approved.value}:row));setFlagReview(null);setMsg('تم تحديث حالة كود الخصم.')
+    }catch(err){setFlagError((err.message||'تعذر تأكيد النتيجة.')+' راجع الحالة الحالية قبل إعادة العملية.')}
+    finally{flagLock.current=false;setUpdatingCode(false)}
   }
 
   const extendSub=e=>{
@@ -404,6 +405,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       </fieldset><Button disabled={pricingSaving||!!pricingReview||pricingLoad==='loading'} onClick={reloadPricing}>تحديث إعدادات الأسعار من الخادم</Button></form>
       <ConfirmModal open={!!pricingReview} title="مراجعة الأسعار وطرق الاستلام" confirmText="تأكيد حفظ إعدادات الأسعار" confirmDisabled={pricingSaving||!!pricingError} cancelDisabled={pricingSaving} error={pricingError} onCancel={()=>{if(!pricingSaving)setPricingReview(null)}} onConfirm={confirmPricing} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">تغيير الأسعار وحسابات الاستلام يؤثر على المستخدمين. راجع الوجهات والأرقام قبل التأكيد.</span>{pricingReview&&Object.entries(pricingReview.patch).map(([key,value])=><span key={key} className="block border-t pt-1"><b>{({showPlans:'إظهار الخطط',instapayEnabled:'InstaPay مفعّل',paypalEnabled:'PayPal مفعّل',monthlyEgp:'شهري ج.م',quarterlyEgp:'3 شهور ج.م',yearlyEgp:'سنوي ج.م',monthlyUsd:'شهري دولار',quarterlyUsd:'3 شهور دولار',yearlyUsd:'سنوي دولار',instapayHandle:'حساب InstaPay',paypalUrl:'رابط PayPal',paymentEmails:'إيميلات الإثبات',note:'تعليمات الدفع'})[key]||key}</b><span className="block">قبل: <bdi>{typeof pricingReview.expected?.[key]==='boolean'?(pricingReview.expected[key]?'نعم':'لا'):String(pricingReview.expected?.[key]??'غير مسجل')}</bdi></span><span className="block">بعد: <bdi>{typeof value==='boolean'?(value?'نعم':'لا'):String(value)}</bdi></span></span>)}<span className="block">أي تغيير متزامن يوقف الحفظ، والإلغاء يحافظ على المسودة.</span></span>}/>
 
+      <ConfirmModal open={!!flagReview} danger={flagReview?.value===true} title="مراجعة تغيير حالة الكود" confirmText="تأكيد تغيير الحالة" confirmDisabled={updatingCode||!!flagError} cancelDisabled={updatingCode} error={flagError} onCancel={()=>{if(!updatingCode)setFlagReview(null)}} onConfirm={confirmFlag} message={<span className="block space-y-2 break-words"><bdi className="block font-bold">{flagReview?.code}</bdi><span className="block">الباقة: {flagReview?.packageName}. المدة: {flagReview?.durationDays} يوم.</span><span className="block">الاستخدامات: {flagReview?.usedCount||0} من {flagReview?.maxUses||1}</span><span className="block">الحالة المعروضة: {flagReview?.expectedFlags.revoked?'ملغي':flagReview?.expectedFlags.paused?'موقوف مؤقتًا':'متاح'}</span><span className="block font-bold">الإجراء: {flagReview?.field==='revoked'?(flagReview?.value?'إلغاء الكود':'التراجع عن إلغاء الكود'):(flagReview?.value?'إيقاف مؤقت':'إعادة التشغيل')}</span><span className="block">لو الحالة اتغيّرت بعد عرضها، العملية هتتوقف. الإلغاء لا يغيّر الكود.</span></span>}/>
       <form onSubmit={generate} className={card + ' space-y-3'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-3">
         <h2 className="font-bold">توليد أكواد البرومو والاشتراكات</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
