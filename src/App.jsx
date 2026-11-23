@@ -1360,7 +1360,7 @@ export default function SuperApp({theme,setTheme}){
   }
 
 
-  return <div className="mx-auto max-w-xl px-4 pb-40" lang={lang} dir={lang==='en'?'ltr':'rtl'}>
+  return <div className={"mx-auto max-w-xl pb-40 "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
     <a href="#app-content" onClick={e=>{e.preventDefault();document.getElementById('app-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{lang==='en'?'Skip to content':'انتقل إلى المحتوى'}</a>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto flex max-w-md items-center gap-1 rounded-2xl border border-brand/30 bg-nile text-white shadow-xl">
       <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start">
@@ -1375,7 +1375,7 @@ export default function SuperApp({theme,setTheme}){
       <button type="button" onClick={()=>setTopToast(null)} aria-label={lang==='en'?'Dismiss notification':'اقفل الإشعار'} className="me-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/80 hover:bg-white/10"><X size={16}/></button>
     </div>}
 
-    <header className="rf-appbar sticky top-0 z-30 -mx-4 mb-2 flex items-center justify-between gap-2 px-4 pb-2 pt-[calc(env(safe-area-inset-top,0px)+8px)]">
+    <header className={"rf-appbar sticky top-0 z-30 mb-2 flex items-center justify-between gap-2 pb-2 pt-[calc(env(safe-area-inset-top,0px)+8px)] "+(tab==='products'?'-mx-2 px-2':'-mx-4 px-4')}>
       {isHome
         ?<div className="flex min-w-0 items-center gap-2.5">
           <Logo s={34}/>
@@ -1389,15 +1389,15 @@ export default function SuperApp({theme,setTheme}){
           <h1 className="min-w-0 break-words text-[15px] font-bold leading-6 text-nile sm:text-[17px] dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
         </div>}
       <div className="flex shrink-0 items-center gap-1">
-      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-header-entry">
-        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
-        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} className="rounded-full bg-nile px-4 py-2 text-sm font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
-      </div>}
         {!isHome&&hasTutorial(tab)&&<button onClick={()=>setHelpSignal(x=>x+1)} className="rf-icon-btn" aria-label={lang==='en'?'How this section works':'شرح القسم'}><HelpCircle size={19}/></button>}
         {unread>0&&visible('suggest')&&<button onClick={()=>openPortal('suggest')} className="rf-icon-btn relative" aria-label={t('supportAria')}><MessageSquare size={18}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-paper dark:ring-night"/></button>}
         {visible('inbox')&&<button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>}
       </div>
     </header>
+      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
+        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
+        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} style={{position:'fixed',right:12,bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40}} className="rounded-full bg-nile px-4 py-2 text-sm font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
+      </div>}
 
     {isOffline&&<div className="mb-3"><OfflineBanner message={lang==='en'?'You’re offline. Saved pages and built-in guides are still available.':'النت مش متاح. تقدر تفتح الصفحات المحفوظة والأدلة الموجودة في التطبيق.'}/></div>}
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">

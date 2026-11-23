@@ -10,7 +10,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms))
   const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))})
   const heldRequests=[]
   ws.on('message',m=>{const d=JSON.parse(m);if(d.method==='Fetch.requestPaused')heldRequests.push(d.params.requestId)})
-  const ev=async(e)=>{const r=await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+' '+JSON.stringify(r.exceptionDetails.exception));return r.result?.value}
+  const ev=async(e)=>{const r=await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});if(!r)throw new Error('CDP returned no result for '+e.slice(0,80));if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+' '+JSON.stringify(r.exceptionDetails.exception));return r.result?.value}
   await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:'/downloads/rafeeq-local-downloads'});await send('Page.enable');await send('Runtime.enable');ws.on('message',m=>{const d=JSON.parse(m);if(d.method==='Runtime.exceptionThrown')console.log('EXC',JSON.stringify(d.params.exceptionDetails).slice(0,500))});await send('Network.enable')
   await send('Network.setBlockedURLs',{urls:['https://*']})
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true})

@@ -9,9 +9,11 @@ import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { productSearchText as normalizeBrandText } from '../utils/products'
 const brandGroupKey = canonicalBrandKey
 
-import BrandReference, { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
+import { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
 import BrandMark from './BrandMark'
-import { brandCardPresentation, findBrandReference } from '../utils/brandPresentation'
+import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships'
+import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
+import { brandCardPresentation, findBrandReference, brandReferenceMatches } from '../utils/brandPresentation'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 
@@ -227,7 +229,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const pending = exact ? match === undefined : state === 'loading'
   const failed = exact ? match === false : ['error','index','denied'].includes(state)
   const shortSearch = !exact && term.length === 1
-  const empty = !pending && !failed && !shortSearch && !visible.length
+  const independentRefs = !exact && !Object.values(filters).some(Boolean) ? [...BOYCOTT_BRAND_REFERENCE.map(row=>findBrandReference(row.brand)),...BRAND_POLICY_RELATIONSHIPS.filter(row=>!BOYCOTT_BRAND_REFERENCE.some(ref=>canonicalBrandKey(ref.brand)===canonicalBrandKey(row.brand))).map(row=>findBrandReference(row.brand))].filter(row=>brandReferenceMatches(row,search)) : []
+  const empty = !pending && !failed && !shortSearch && !visible.length && !independentRefs.length
   const narrowed = Boolean(exact || term || browseKey !== '[]')
   const errorText = state === 'index' && !exact
     ? tr('فهرس البحث لسه مش جاهز. جرّب إدخال الباركود كامل.', 'The search index is not ready. Try the full barcode.')
@@ -305,7 +308,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     try{
       const {generateStudioCardPng,shareOrDownloadPngBlob}=await import('../utils/familyCard')
       const name=(en?row.nameEn:row.name)||row.name||row.nameEn
-      const facts=[label[classification][en?1:0],row.campaign&&classification!=='unknown'?row.campaign+' · '+row.reason:'',
+      const policy=findBrandReference(row.brand)
+      const inherited=policy?.tier==='rafeeq-verified-family-policy'
+      const policyNote=inherited?tr('مقاطعة حسب سياسة رفيق. استهداف: ','Rafeeq policy boycott. Campaign target: ')+policy.campaignTarget+' · '+policy.source+' · '+tr('الملكية: ','Ownership: ')+policy.relationship.source:''
+      const facts=[label[classification][en?1:0],policyNote,!inherited&&row.campaign&&classification!=='unknown'?row.campaign+' · '+row.reason:'',
         row.alternatives?.length?tr('بدائل لها مصادر: ','Sourced alternatives: ')+row.alternatives.map(item=>item.name).join(' · '):''].filter(Boolean)
       const image=await generateStudioCardPng({title:name,kind:'product',source:row.source,
         body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+row.verifiedAt+' · '+new URL(row.source).hostname},'portrait')
@@ -315,14 +321,13 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     finally{setSharing('')}
   }
 
-  return <div className="mx-auto max-w-4xl space-y-4 p-1 ps-12">
+  return <div className="w-full min-w-0 space-y-3">
     <header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
       <h1 className="text-lg font-extrabold leading-snug text-nile dark:text-white">{title || tr('دليل المنتجات والبدائل', 'Products & alternatives')}</h1>
       <p className="max-w-prose text-xs leading-5 text-slate-600 dark:text-slate-300">{tr('«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.','"Not enough information" means we have no judgement, not that a product is not boycotted.')}</p>
       <details className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{tr('عن البيانات والمصادر والرخصة','About the data, sources and licence')}</summary><p className="mt-1">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ','Browse sourced products, review dates and documented alternatives. Not being listed as boycotted does not mean a product is not boycotted. ')}{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr(' (ومعاه مشروعيه الشقيقين: ',' (and its sister projects: ')}<bdi className="whitespace-nowrap">Open Beauty Facts</bdi>{tr(' و ',' and ')}<bdi className="whitespace-nowrap">Open Products Facts</bdi>{tr(')',')')}{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('.','.')}</p><p className="mt-2">{tr('الإضافات اختيرت عبر مرشح مصر في المصدر، ومش تحقق مستقل من بلد التصنيع أو توافر المنتج حاليًا. التغطية جزئية، والتصنيف غير المؤكد مش حكم بالمقاطعة أو عدمها.', 'Additions were selected with the source Egypt filter, not independent verification of manufacturing origin or current availability. Coverage is partial; unknown status is not a boycott or no-boycott verdict.')}</p></details>
     </header>
-    <BrandReference tr={tr}/>
-    <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الباركود', 'Product name or barcode')} placeholder={tr('اسم المنتج أو الباركود','Product name or barcode')}/></div>
+    <div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الشركة أو الباركود', 'Product, company or barcode')} placeholder={tr('اسم المنتج أو الشركة أو الباركود','Product, company or barcode')}/></div>
     <div className="flex flex-wrap gap-2">
       <button className={action} type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><Camera className="me-1 inline" size={16} aria-hidden="true"/>{camera?'اقفل الكاميرا':'امسح باركود المنتج'}</button>
       <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
@@ -386,10 +391,11 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <button className={action} type="submit" disabled={busy}>{tr('ابعته لرادار','Send to Radar')}</button>
     </form>}
     {status&&<p role="status" className="text-sm">{status}</p>}
-    {browsing&&visible.length>0&&<h2 className="font-extrabold">{browseFallback?tr('منتجات للشركات','Products by company'):tr('الشركات المطابقة','Matching companies')}</h2>}
     <div className="grid gap-3 lg:grid-cols-2">
     {(()=>{const renderRow=row => {
-      const rawClass=currentProductClassification(row,criteria)
+      const policyReference=findBrandReference(row.brand)
+      const inherited=policyReference?.tier==='rafeeq-verified-family-policy'
+      const rawClass=inherited?'listed':currentProductClassification(row,criteria)
       const classification=rawClass==='reviewed'?'unknown':rawClass
       const hasSource=isValidHttpsUrl(row.source)
       const [ar, english, tone] = label[classification]
@@ -401,6 +407,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
             :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200')}><Icon size={22}/></span>})()}
           <div className="min-w-0 flex-1">
             <h2 dir="auto" className="text-lg font-bold leading-snug">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
+            {!row.brand&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل منتج: هوية العلامة غير متحققة','Product record: brand identity unverified')}</p>}
             {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
           </div>
         </div>
@@ -417,8 +424,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
             <p>{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
             {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
             {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{row.verifiedAt}</bdi></p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a></div>}
+            {!row.brand&&<p>{tr('هوية العلامة التجارية مش متحققة في السجل ده. تشابه اسم المنتج وحده مش دليل إنه تابع لشركة بنفس الاسم.','This record has no verified brand identity. A matching product name alone does not prove ownership.')}</p>}
             {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
-            {classification==='listed'&&<p className="font-semibold">{tr('الذكر ده على مستوى العلامة أو الشركة في المصدر، مش حكم على المنتج ده بالذات.','The source names the brand or company, not this specific product.')}</p>}
+            {inherited&&<BrandSourceDetails row={policyReference} tr={tr}/>}
+            {classification==='listed'&&!inherited&&<p className="font-semibold">{tr('الذكر ده على مستوى العلامة أو الشركة في المصدر، مش حكم على المنتج ده بالذات.','The source names the brand or company, not this specific product.')}</p>}
             {classification!=='unknown'&&row.campaign&&<div><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة','Campaign source')}</a></div>}
             {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
               <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
@@ -440,17 +449,18 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       if(!groups.has(key))groups.set(key,{brand:name,rows:[]})
       groups.get(key).rows.push(row)
     }
+    for(const reference of independentRefs){const key=brandGroupKey(reference.brand);if(!groups.has(key))groups.set(key,{brand:reference.brand,rows:[]})}
     return <>
-      {[...groups.values()].map(group=>{
+      {[...groups.values()].slice(0,term||exact?undefined:seedLimit).map(group=>{
         const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
         const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
-        return <details key={group.brand} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
+        return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
           <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3">
             <BrandMark brand={group.brand}/>
             <span className="min-w-0 flex-1"><span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{group.brand}</span>{alias&&!en&&<span className="text-xs text-slate-500">{alias}</span>}</span>
             <span className={'rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
           </summary>
-          <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/><details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details></div>
+          <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
         </details>
       })}
       {browsing?(loose.length>0&&<p className="text-xs leading-5 text-slate-500 lg:col-span-2">{tr(loose.length+' سجل بدون علامة تجارية معروفة بيظهر بالبحث بالاسم أو الباركود بس.',loose.length+' records without a known brand appear only in name or barcode search.')}</p>):loose.map(renderRow)}
@@ -458,7 +468,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   })()}
     </div>
     {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج معندناش معلومات عن موقفه (من Open Food Facts)','Show '+hiddenCount+' items with no boycott status information (from Open Food Facts)')}</button>}
-    {hasLocalMore&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
+    {(hasLocalMore||(!term&&!exact&&independentRefs.length>seedLimit))&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
     </button>}

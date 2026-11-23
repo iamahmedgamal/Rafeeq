@@ -1,3 +1,4 @@
+import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships.js'
 import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference.js'
 import { brandAliasesFor, canonicalBrandKey, normalizeBrandAlias } from '../data/brandAliases.js'
 
@@ -18,7 +19,12 @@ const reasons = {
 }
 export function findBrandReference(name) {
   const key = canonicalBrandKey(name)
-  return BOYCOTT_BRAND_REFERENCE.find(row => canonicalBrandKey(row.brand) === key) || null
+  const direct=BOYCOTT_BRAND_REFERENCE.find(row => canonicalBrandKey(row.brand) === key) || null
+  if(direct?.tier?.startsWith('bds-'))return direct
+  const relation=BRAND_POLICY_RELATIONSHIPS.find(row=>canonicalBrandKey(row.brand)===key)
+  const target=relation&&BOYCOTT_BRAND_REFERENCE.find(row=>canonicalBrandKey(row.brand)===canonicalBrandKey(relation.target)&&row.tier?.startsWith('bds-'))
+  if(target)return {brand:relation.brand,company:relation.parent,tier:'rafeeq-verified-family-policy',source:target.source,checkedAt:relation.checkedAt,relationship:relation,campaignTarget:target.brand}
+  return direct
 }
 export function brandReferenceMatches(row, term) {
   const query = canonicalBrandKey(term), rawQuery = normalizeBrandAlias(term)
@@ -30,6 +36,7 @@ export function brandPresentation(row) {
   const key = canonicalBrandKey(row.brand)
   const checkedAt = row.tier?.startsWith('bds-') ? '2026-11-22' : row.checkedAt
   if (key === 'microsoft' && row.tier === 'bds-priority') return { ar: 'ضغط ومقاطعة عند توفر بديل', en: 'Pressure; boycott where alternatives exist', tone: 'pressure', checkedAt, reason: reasons.microsoft }
+  if(row.tier==='rafeeq-verified-family-policy'&&row.relationship)return {ar:'مقاطعة حسب سياسة رفيق',en:'Boycott under Rafeeq policy',tone:'boycott',checkedAt:row.checkedAt,reason:['سياسة رفيق بتربط الشركة الأم وعلاماتها لما تبعية الشركة وثبوت استهداف أحد أطرافها متحققين. المصدر الحَملي يستهدف '+row.campaignTarget+'، مش ادعاء إنه سمّى كل منتج هنا.', 'Rafeeq applies the verified parent/brand policy. The campaign names '+row.campaignTarget+', not necessarily this product.']}
   if (row.tier === 'bds-priority') return { ar: 'مقاطعة وفق BDS', en: 'Boycott called for by BDS', tone: 'boycott', checkedAt, reason: reasons[key] || ['تدرج BDS العلامة ضمن أهداف المقاطعة ذات الأولوية. افتح المصدر لتفاصيل الحملة.', 'BDS lists this brand as a priority boycott target. Open the source for its explanation.'] }
   if (row.tier === 'bds-grassroots') return { ar: 'حملة مقاطعة تدعمها BDS', en: 'Boycott supported by BDS', tone: 'boycott', checkedAt, reason: ['تقول BDS إنها لم تبدأ هذه الحملة الشعبية لكنها تدعمها، وتذكر دعم الشركة أو فروعها أو أصحاب امتيازها في إسرائيل لإسرائيل أو تقديم تبرعات للجيش الإسرائيلي.', 'BDS says it did not initiate this grassroots campaign but supports it, citing support or military donations by the company, its Israeli branches or franchisees.'] }
   if (row.tier === 'bds-pressure') return { ar: 'هدف ضغط لدى BDS', en: 'BDS pressure target', tone: 'pressure', checkedAt, reason: key === 'google' || key === 'amazon' ? ['تذكر BDS عقد Nimbus وخدمات السحابة والذكاء الاصطناعي للحكومة والجيش الإسرائيليين. تدعو للضغط، ومنه المقاطعة عند توفر بدائل معقولة.', 'BDS cites Project Nimbus cloud and AI services for the Israeli government and military. It calls for pressure, including boycotts where reasonable alternatives exist.'] : ['تذكر BDS عرض إيجارات في مستوطنات إسرائيلية، وتدعو للضغط، بما فيه المقاطعة عندما تتوفر بدائل معقولة.', 'BDS cites rental listings in Israeli settlements and calls for pressure, including boycotts where reasonable alternatives exist.'] }
@@ -43,6 +50,6 @@ export function brandPresentation(row) {
 export function brandCardPresentation(row) {
   const detail = brandPresentation(row)
   if (detail.tone === 'boycott') return { ...detail, ar: 'مقاطعة', en: 'Boycott' }
-  if (detail.tone === 'pressure') return { ...detail, ar: 'مقاطعة بشروط', en: 'Conditional boycott' }
+  if (detail.tone === 'pressure') return { ...detail, tone: 'boycott', sourceTone: 'pressure', policyApplied: true, ar: 'مقاطعة', en: 'Boycott' }
   return { ...detail, ar: 'غير مؤكد', en: 'Unconfirmed' }
 }

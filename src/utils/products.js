@@ -1,4 +1,5 @@
 import { brandAliasesFor } from '../data/brandAliases.js'
+import { findBrandReference } from './brandPresentation.js'
 import { isValidHttpsUrl } from './dataValidation.js'
 
 const arabicDigits = '٠١٢٣٤٥٦٧٨٩'
@@ -150,6 +151,8 @@ export function productEvidence(raw, required, now=Date.now()) {
 }
 
 export function currentProductClassification(row, criteria) {
+  const reference=findBrandReference(row.brand||'')
+  if(reference?.tier==='rafeeq-verified-family-policy')return 'listed'
   return (criteria?.version||'')===(row.criteriaVersion||'') ?
     (PRODUCT_CLASSIFICATIONS.includes(row.classification)?row.classification:'unknown') : 'unknown'
 }

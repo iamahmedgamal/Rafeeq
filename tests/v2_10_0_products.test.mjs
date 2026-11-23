@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { normalizeProduct } from '../src/utils/products.js'
+import { findBrandReference } from '../src/utils/brandPresentation.js'
 import { EGYPT_PRODUCTS_SEED } from '../src/data/productsSeed.js'
 
 const rows = JSON.parse(fs.readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url), 'utf8'))
@@ -28,10 +29,10 @@ test('catalogue rows do not duplicate or override the existing seed rows', () =>
 
 import { currentProductClassification, productBrowseKeys, productBrowseKey } from '../src/utils/products.js'
 
-test('unconfirmed catalogue rows can never be presented as reviewed/safe or as boycott-listed', () => {
+test('catalogue data stays unconfirmed; derived policy requires an exact verified brand relationship', () => {
   for (const r of rows) {
     for (const criteria of [null, { version: '' }, { version: 'v1' }, { version: '_' }])
-      assert.equal(currentProductClassification(r, criteria), 'unknown', r.id)
+      assert.equal(currentProductClassification(r, criteria), findBrandReference(r.brand)?.tier==='rafeeq-verified-family-policy'?'listed':'unknown', r.id)
     const keys = new Set(productBrowseKeys(r))
     for (const other of ['reviewed', 'listed'])
       assert.ok(!keys.has(productBrowseKey({ classification: `_:${other}` })), r.id + ' ' + other)
