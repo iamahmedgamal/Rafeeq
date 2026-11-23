@@ -191,9 +191,17 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
+  const radioAttemptRef = useRef(0)
+  const radioConnectingRef = useRef(false)
   useEffect(() => {
     if (!radioLoading) return
     const radioLoadingTimeout = setTimeout(() => {
+      radioAttemptRef.current += 1
+      radioConnectingRef.current = false
+      const audio = radioRef.current
+      if (audio) { try { audio.pause(); audio.removeAttribute('src'); audio.load() } catch {} }
+      syncMediaPlaybackNotif(false)
+      setRadioOn(false)
       setRadioLoading(false)
       if (!radioOn) setRadioErr('البث أخد وقت طويل في الاتصال. جرّب تبديل السيرفر أو حاول تاني.')
     }, 25000)
@@ -201,6 +209,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }, [radioLoading, radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
+  useEffect(() => () => { radioAttemptRef.current += 1; radioConnectingRef.current = false }, [])
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
 
@@ -555,7 +564,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   const toggleRadio = async (forceIdx = null) => {
-    if (radioLoading) return
+    if (radioConnectingRef.current) return
+    const attempt = ++radioAttemptRef.current
+    const current = () => radioAttemptRef.current === attempt
+    const finishConnecting = () => { radioConnectingRef.current = false; setRadioLoading(false) }
     const a = radioRef.current
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
     const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
@@ -568,14 +580,17 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       return
     }
     if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+    radioConnectingRef.current = true
     setRadioLoading(true)
     const rawUrls = await loadRadioUrls()
+    if (!current()) return
     const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
     const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
     if (isAndroidNative && urls[0]) {
       try {
         await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
-        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); setRadioLoading(false); return }
+        if (!current()) return
+        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); finishConnecting(); return }
         const okNative = await new Promise(resolve => {
           let done = false
           const finish = val => { if (!done) { done = true; resolve(val) } }
@@ -588,21 +603,26 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           }, 500)
           setTimeout(() => clearInterval(poll), 6200)
         })
-        if (okNative) { setRadioOn(true); setRadioLoading(false); return }
+        if (!current()) return
+        if (okNative) { setRadioOn(true); finishConnecting(); return }
         syncMediaPlaybackNotif(false)
       } catch {}
     }
-    if (!a) { setRadioLoading(false); return }
+    if (!current()) return
+    if (!a) { finishConnecting(); return }
     // The station redirects to plain http, which a https page blocks; the app's own
     // endpoint hands back the same stream over https, so try it first.
     const webUrls = [apiUrl('/api/ip?radio=1'), ...urls]
     for (const u of webUrls) {
+      if (!current()) return
       let timeout
       try {
         a.src = u
         await Promise.race([a.play(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 4500) })])
+        if (!current()) return
+        setRadioErr('')
         setRadioOn(true)
-        setRadioLoading(false)
+        finishConnecting()
         syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
         if ('mediaSession' in navigator) {
           try {
@@ -618,6 +638,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         }
         return
       } catch {
+        if (!current()) return
         a.pause()
         a.removeAttribute('src')
         a.load()
@@ -625,7 +646,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         clearTimeout(timeout)
       }
     }
-    setRadioLoading(false)
+    if (!current()) return
+    finishConnecting()
     setRadioOn(false)
     syncMediaPlaybackNotif(false)
     setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت وجرّب بعد شوية.')
