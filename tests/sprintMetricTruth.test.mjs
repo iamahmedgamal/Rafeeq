@@ -8,7 +8,7 @@ test('B4 promo code and redemption failure are not confirmed zero, export needs 
  const s=text('AdminPromos.jsx')
  assert.ok(!s.includes('await getDocs('))
  for(const key of ['codesLoad','redemptionsLoad'])assert.ok(s.includes(key+"==='ready'"))
- assert.ok(s.includes("disabled={codesLoad!=='ready'}"))
+ assert.ok(s.includes("disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview}"))
  assert.ok(s.includes('revision!==loadRevision.current'))
  assert.ok(s.includes('أحدث 80 كود فقط'));assert.ok(s.includes('حتى 40 سجل'))
 })

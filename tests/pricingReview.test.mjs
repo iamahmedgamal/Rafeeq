@@ -15,6 +15,6 @@ test('billing form and navigation protect dirty draft, unrelated promo reloads s
  assert.match(source,/useAdminDraftProtection\(pricingDirty,pricingSaving\)/)
  assert.match(source,/<fieldset disabled=\{pricingSaving\|\|!!pricingReview\|\|pricingLoad!=='ready'\}/)
  assert.match(source,/if\(skipPricing\)return/)
- assert.equal((source.match(/load\(true\)/g)||[]).length,1)
+ assert.ok((source.match(/load\(true\)/g)||[]).length>=3)
  assert.match(source,/if\(!pricingSaving\)setPricingReview\(null\)/)
 })

@@ -433,10 +433,10 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
 
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold">الأكواد المطابقة في العينة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3>
+          <h3 className="text-sm font-bold">الأكواد المطابقة في العينة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3><Button disabled={updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
           <div className="flex flex-wrap gap-2">
             <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
-            <button type="button" disabled={codesLoad!=='ready'} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
+            <button type="button" disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
           </div>
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">القائمة أحدث 80 كود فقط، مش كل الأكواد. إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
@@ -453,7 +453,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           </div>
         ))}
         {codesLoad==='loading'&&<p role="status">جاري تحميل أحدث 80 كود…</p>}
-        {codesLoad==='error'&&<p role="alert">قائمة الأكواد ما اتحمّلتش، ده مش معناه مفيش أكواد. <button type="button" className="underline" onClick={load}>إعادة المحاولة</button></p>}
+        {codesLoad==='error'&&<p role="alert">قائمة الأكواد ما اتحمّلتش، ده مش معناه مفيش أكواد. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
         {codesLoad==='ready'&&!filteredCodes.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أكواد مطابقة.</p>}
       </div>
 
@@ -466,7 +466,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           </div>
         ))}
         {redemptionsLoad==='loading'&&<p role="status">جاري تحميل أحدث التفعيلات…</p>}
-        {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={load}>إعادة المحاولة</button></p>}
+        {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
         {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
 
