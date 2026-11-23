@@ -15,6 +15,7 @@ import {promoCreateReview,promoExtendReview} from './admin/promoReview'
 import {sameService} from './admin/serviceEditor'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { REVIEW_STATES } from './admin/paymentMetrics'
+import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -57,6 +58,9 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const [codesLoad,setCodesLoad]=useState('loading')
   const [redemptionsLoad,setRedemptionsLoad]=useState('loading')
   const loadRevision=useRef(0)
+  const inventoryLock=useRef(false)
+  const [codesCursor,setCodesCursor]=useState(null),[redemptionsCursor,setRedemptionsCursor]=useState(null)
+  const [codesMore,setCodesMore]=useState('ready'),[redemptionsMore,setRedemptionsMore]=useState('ready')
   const [redemptions, setRedemptions] = useState([])
   const [payReqs, setPayReqs] = useState([])
   const [reqFilter, setReqFilter] = useState('pending')
@@ -108,17 +112,17 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     if(!managePricing)return
     const revision=++loadRevision.current
     setCodesLoad('loading');setRedemptionsLoad('loading');if(!skipPricing)setPricingLoad('loading')
-    setCodes([]);setRedemptions([])
+    setCodes([]);setRedemptions([]);setCodesCursor(null);setRedemptionsCursor(null);setCodesMore('ready');setRedemptionsMore('ready')
     await Promise.all([
       (async()=>{try{
-        const cSnap=await getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(80)))
+        const cSnap=await getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(81)))
         if(revision!==loadRevision.current)return
-        setCodes(cSnap.docs.map(d=>({id:d.id,...d.data()})));setCodesLoad('ready')
+        const page=promoInventoryPage(cSnap,80);setCodes(page.rows);setCodesCursor(page.next);setCodesLoad('ready')
       }catch{if(revision===loadRevision.current)setCodesLoad('error')}})(),
       (async()=>{try{
-        const rSnap=await getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(40)))
+        const rSnap=await getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(41)))
         if(revision!==loadRevision.current)return
-        setRedemptions(rSnap.docs.map(d=>({id:d.id,...d.data()})));setRedemptionsLoad('ready')
+        const page=promoInventoryPage(rSnap,40);setRedemptions(page.rows);setRedemptionsCursor(page.next);setRedemptionsLoad('ready')
       }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
       (async()=>{try{
         if(skipPricing)return
@@ -129,6 +133,22 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         setPricingLoad('ready')
       }catch{if(revision===loadRevision.current)setPricingLoad('error')}})()
     ])
+  }
+
+  const moreInventory=async kind=>{
+    const isCodes=kind==='codes',cursor=isCodes?codesCursor:redemptionsCursor
+    if(!managePricing||promoBusy||updatingCode||flagReview||promoReview||inventoryLock.current||!cursor||codesLoad==='loading'||redemptionsLoad==='loading')return
+    inventoryLock.current=true
+    const revision=loadRevision.current,setMore=isCodes?setCodesMore:setRedemptionsMore
+    setMore('loading')
+    try{
+      const snapshot=await getDocsFromServer(query(collection(db,isCodes?'promoCodes':'promoRedemptions'),orderBy(isCodes?'createdAt':'redeemedAt','desc'),startAfter(cursor),limit(isCodes?81:41)))
+      if(revision!==loadRevision.current)return
+      const page=promoInventoryPage(snapshot,isCodes?80:40)
+      ;(isCodes?setCodes:setRedemptions)(rows=>appendPromoInventory(rows,page.rows))
+      ;(isCodes?setCodesCursor:setRedemptionsCursor)(page.next);setMore('ready')
+    }catch{if(revision===loadRevision.current)setMore('error')}
+    finally{inventoryLock.current=false}
   }
 
   useEffect(() => { load();return()=>{loadRevision.current++} }, [managePricing])
@@ -433,13 +453,13 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
 
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold">الأكواد المطابقة في العينة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3><Button disabled={updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
+          <h3 className="text-sm font-bold">الأكواد المطابقة في السجلات المحمّلة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3><Button disabled={updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
           <div className="flex flex-wrap gap-2">
             <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
             <button type="button" disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
           </div>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">القائمة أحدث 80 كود فقط، مش كل الأكواد. إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">المعروض أكواد محمّلة على صفحات، مش إحصاء لكل الأكواد. البحث والتصدير في المحمّل فقط. الأكواد بلا تاريخ إنشاء لا تظهر في الترتيب ده. إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
@@ -447,26 +467,31 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
             </div>
             <div className="flex gap-1.5">
-              <button type="button" disabled={updatingCode || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
-              <button type="button" disabled={updatingCode} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
+              <button type="button" disabled={updatingCode || codesMore==='loading' || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button type="button" disabled={updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
             </div>
           </div>
         ))}
         {codesLoad==='loading'&&<p role="status">جاري تحميل أحدث 80 كود…</p>}
         {codesLoad==='error'&&<p role="alert">قائمة الأكواد ما اتحمّلتش، ده مش معناه مفيش أكواد. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
+        {codesCursor&&<Button disabled={promoBusy||updatingCode||!!flagReview||!!promoReview||codesMore==='loading'||redemptionsMore==='loading'||codesLoad!=='ready'} onClick={()=>moreInventory('codes')}>{codesMore==='loading'?'جاري تحميل أكواد أقدم…':codesMore==='error'?'إعادة تحميل أكواد أقدم':'تحميل أكواد أقدم'}</Button>}
+        {codesMore==='error'&&<p role="alert">الصفحة التالية من الأكواد ما اتحمّلتش. السجلات المحمّلة محفوظة.</p>}
         {codesLoad==='ready'&&!filteredCodes.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أكواد مطابقة.</p>}
       </div>
 
       <div className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">أحدث التفعيلات ({redemptionsLoad==='ready'?redemptions.length:'—'}، حتى 40 سجل)</h3>
+        <h3 className="text-sm font-bold">التفعيلات المحمّلة ({redemptionsLoad==='ready'?redemptions.length:'—'} سجل)</h3>
         {redemptions.map(r => (
-          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
-            <span dir="ltr">{r.code} · {r.email || r.uid}</span>
+          <div key={r.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1 rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
+            <span className="min-w-0 break-all" dir="ltr">{r.code} · {r.email || r.uid}</span>
             <span className="text-slate-500 dark:text-slate-400">{String(r.redeemedAt?.toDate?.()?.toISOString()||r.redeemedAt||'').slice(0,10)}</span>
           </div>
         ))}
         {redemptionsLoad==='loading'&&<p role="status">جاري تحميل أحدث التفعيلات…</p>}
         {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
+        {redemptionsCursor&&<Button disabled={promoBusy||updatingCode||!!flagReview||!!promoReview||redemptionsMore==='loading'||codesMore==='loading'||redemptionsLoad!=='ready'} onClick={()=>moreInventory('redemptions')}>{redemptionsMore==='loading'?'جاري تحميل تفعيلات أقدم…':redemptionsMore==='error'?'إعادة تحميل تفعيلات أقدم':'تحميل تفعيلات أقدم'}</Button>}
+        {redemptionsMore==='error'&&<p role="alert">الصفحة التالية من التفعيلات ما اتحمّلتش. السجلات المحمّلة محفوظة.</p>}
+        <p className="text-xs text-slate-500">السجل المحمّل مش عدد كل التفعيلات. السجلات بلا تاريخ تفعيل لا تظهر في الترتيب ده.</p>
         {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
 

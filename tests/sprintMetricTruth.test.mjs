@@ -10,7 +10,7 @@ test('B4 promo code and redemption failure are not confirmed zero, export needs 
  for(const key of ['codesLoad','redemptionsLoad'])assert.ok(s.includes(key+"==='ready'"))
  assert.ok(s.includes("disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview}"))
  assert.ok(s.includes('revision!==loadRevision.current'))
- assert.ok(s.includes('أحدث 80 كود فقط'));assert.ok(s.includes('حتى 40 سجل'))
+ assert.ok(s.includes('البحث والتصدير في المحمّل فقط'));assert.ok(s.includes('السجل المحمّل مش عدد كل التفعيلات'))
 })
 test('B4 audience refresh invalidates retained samples and token acceptance is not delivery or unique devices',()=>{
  const s=text('AdminAudience.jsx')
