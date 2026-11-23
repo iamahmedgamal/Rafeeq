@@ -9,7 +9,7 @@ import { useExchangeRates } from '../utils/useExchangeRates'
 import { convertExchangeAmount } from '../utils/exchangeRates'
 import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDisplay'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { normalizeAppContent, embassyNoteFor } from '../utils/appContent'
+import { normalizeAppContent, embassyNoteFor, consularGuideFor } from '../utils/appContent'
 
 export default function Abroad({ initialSection = 'visas' }) {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
@@ -104,13 +104,14 @@ export default function Abroad({ initialSection = 'visas' }) {
         {showGuide && (
           <div id="consular-guide" className="mb-4 space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
             <p className="text-xs font-bold text-nile dark:text-white">أهم الخدمات التي تقدمها السفارات والقنصليات بالخارج:</p>
-            {CONSULAR_SERVICES_GUIDE.map(g => (
-              <div key={g.id} className="rounded-xl bg-white p-3 text-xs dark:bg-night-2 space-y-1">
-                <p className="font-bold text-brand">{g.title}</p>
-                <p className="leading-6 text-slate-600 dark:text-slate-300"><strong>الأوراق:</strong> {g.docs}</p>
-                <p className="text-[11px] text-amber-700 dark:text-amber-300">{g.note}</p>
-              </div>
-            ))}
+            <p className="text-xs leading-6 text-amber-800 dark:text-amber-200">ده دليل عام. النص الأصلي مش متحقق لكل بعثة أو بلد، ومش قائمة أوراق نهائية أو وعد بمدة إنجاز. راجع موقع البعثة المختصة قبل التجهيز أو الزيارة. أي مصدر تعديل يخص الحقول المعدّلة بس.</p>
+            {CONSULAR_SERVICES_GUIDE.map(g => { const override=consularGuideFor(appContent?.items,g.id),value={...g,...override?.patch};return <div key={g.id} data-testid={'consular-guide-'+g.id} className="space-y-2 rounded-xl bg-white p-3 text-xs dark:bg-night-2">
+              <p className="font-bold text-brand">{g.title}</p><p className="text-[11px] leading-6 text-slate-500 dark:text-slate-400">{override?'أي حقل من غير مصدر تعديل ظاهر هنا لسه من الدليل الأصلي، مش مراجعة جديدة.':'نص أصلي عام، مش متحقق لكل بعثة أو بلد. راجع جهة التقديم، خصوصًا الأوراق والمدد والغرامات.'}</p>
+              {value.docs&&<p className="leading-6 text-slate-600 dark:text-slate-300"><strong>الأوراق:</strong> {value.docs}</p>}
+              {!!value.steps?.length&&<div><b>الخطوات:</b><ol className="list-decimal space-y-1 ps-5 leading-6">{value.steps.map((text,i)=><li key={i}>{text}</li>)}</ol></div>}
+              {value.note&&<p className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">{value.note}</p>}
+              {override&&<p data-testid="consular-guide-source" className="border-t border-line pt-2 leading-6">الحقول المعدّلة فقط: {Object.keys(override.patch).map(k=>({docs:'الأوراق',steps:'الخطوات',note:'الملاحظة'}[k])).join('، ')}. <a href={override.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · اتقرا <bdi dir="ltr">{override.sourceDate}</bdi>. باقي النص أصلي مش متحقق هنا.</p>}
+            </div>})}
           </div>
         )}
 

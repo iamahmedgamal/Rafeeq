@@ -204,3 +204,14 @@ test('visa eligibility uses actual atomic publication, revision conflict and res
  const latest=await call('read');assert.equal((await call('save',{baseRevision:latest.body.revision,value:{schemaVersion:1,items:[{...item,patch:{medical:'Not permitted'}}]}})).status,400)
  assert.equal(await count('auditLog'),3)
 })
+test('consular guide uses existing strict atomic handler with retained independent content and restorable history',async t=>{
+ boundary(t);await reset()
+ const item={kind:'consularGuide',itemId:'passport_steps',patch:{docs:'Local synthetic paper',steps:['Local synthetic step'],note:'Local synthetic caution'},sourceUrl:'https://example.test/consular',sourceDate:'2026-11-23'}
+ const base=value(),head=await call('read'),next={schemaVersion:1,items:[...base.items,item]}
+ const first=await call('save',{baseRevision:head.body.revision,value:next});assert.equal(first.status,200);assert.deepEqual((await call('read')).body.value,next)
+ const current=await call('read');assert.equal((await call('save',{baseRevision:current.body.revision,value:{schemaVersion:1,items:[...base.items,{...item,itemId:'unknown'}]}})).status,400)
+ assert.equal((await call('save',{baseRevision:current.body.revision,value:base})).status,200)
+ assert.equal((await call('save',{baseRevision:current.body.revision,value:next})).status,409)
+ const latest=await call('read');assert.equal((await call('restore',{baseRevision:latest.body.revision,version:first.body.version})).status,200)
+ assert.deepEqual((await call('read')).body.value,next);assert.equal(await count('auditLog'),3)
+})

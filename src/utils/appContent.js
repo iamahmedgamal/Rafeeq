@@ -8,6 +8,7 @@ export const CONTENT_KINDS = Object.freeze({
   variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
   embassyDetails: { fields: { address: 'string', phone: 'string', hours: 'string', url: 'string' }, key: ['cityId'] },
   embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
+  consularGuide: { fields: { docs: 'string', steps: 'stringList', note: 'string' }, key: ['itemId'] },
   visaEligibility: { fields: { eligibility: 'string', caveats: 'stringList' }, key: ['countryId', 'typeId'] },
   visaDocument: { fields: { text: 'string', classification: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
   visaProcedure: { fields: { steps: 'stringList', where: 'stringList' }, key: ['countryId', 'typeId'] },
@@ -56,7 +57,7 @@ export function validateOverrideItem(item) {
     }
   }
   if (item.kind === 'visaDocument' && (!['document','guidance'].includes(patch.classification) || !patch.text || item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
-  if (['visaProcedure','visaEligibility'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
+  if (['visaProcedure','visaEligibility','consularGuide'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   if (item.kind === 'embassyDetails') {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
@@ -178,4 +179,8 @@ export function visaProcedureFor(items, countryId, typeId) {
 // Eligibility and caution text stays separate from checklist/procedure/medical/fee evidence.
 export function visaEligibilityFor(items, countryId, typeId) {
   return (items || []).map(validateOverrideItem).find(item => item?.kind === 'visaEligibility' && item.countryId === countryId && item.typeId === typeId) || null
+}
+
+export function consularGuideFor(items, itemId) {
+  return (items || []).map(validateOverrideItem).find(item => item?.kind === 'consularGuide' && item.itemId === itemId) || null
 }
