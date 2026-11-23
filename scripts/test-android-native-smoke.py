@@ -148,7 +148,7 @@ def find_card(root,label):
    nt=nav_top_of(root)
    # Accessibility exposes cards even when the fixed nav completely covers them.
    # Require at least16px of visible card area above navigation before tapping.
-   if b and b[1]>0 and (nt is None or min(b[3],nt-8)-b[1]>=16):return n
+   if b and b[1]>0 and (nt is None or (b[3]<=nt-72 and b[3]-b[1]>=16)):return n
  return None
 
 results=[];errors=[]
