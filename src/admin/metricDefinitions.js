@@ -22,3 +22,11 @@ export const METRIC_DEFINITIONS = [
   ['المراجعات', 'عداد خادم مستقل لكل قائمة مسموحة. الدفع ينتظر المراجعة في pending أو processing أو approved أو needs_info. ممنوع/فشل المصدر مش صفر.'],
   ['المساعد', 'أحدث 100 سجل فقط. الاحتياطي: fallbackUsed = true. متوسط الزمن من latencyMs الرقمي الصالح غير السالب فقط، مش من قيم ناقصة محسوبة بصفر.']
 ]
+
+const count = value => Number.isSafeInteger(value) && value >= 0
+export function validAuthMetricSummary(value) {
+  if(!value||value.providerMode!=='linked-memberships'||!count(value.total)||!value.byProvider||typeof value.byProvider!=='object'||Array.isArray(value.byProvider))return false
+  return Object.values(value.byProvider).every(n=>count(n)&&n<=value.total)&&
+    ['linkedMultiple','verified','disabled','new7','new30','active30'].every(key=>count(value[key])&&value[key]<=value.total)&&
+    typeof value.truncated==='boolean'
+}

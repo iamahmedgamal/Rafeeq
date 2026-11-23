@@ -26,3 +26,11 @@ export function summarizeAiWindow(logs, now = Date.now(), windowDays = 7) {
     reasons: Object.fromEntries(reasons), byDay: Object.fromEntries(byDay),
     windowDays, asOf: new Date(now).toISOString(), excludedRows: logs.length - rows.length, metricVersion: 2 }
 }
+
+export function validAiUsageSummary(value) {
+  const count=n=>Number.isSafeInteger(n)&&n>=0
+  if(!value||value.metricVersion!==2||!count(value.total)||value.windowDays!==7||!Number.isFinite(Date.parse(value.asOf))||typeof value.partial!=='boolean'||!count(value.sampleLimit)||value.sampleLimit<1)return false
+  if(!['successCount','geminiCount','unknownOutcome','fallback','cache','errors','latencySamples'].every(key=>count(value[key])&&value[key]<=value.total))return false
+  if(value.latencySamples===0?value.avgMs!==null:typeof value.avgMs!=='number'||!Number.isFinite(value.avgMs)||value.avgMs<0)return false
+  return value.reasons&&typeof value.reasons==='object'&&!Array.isArray(value.reasons)&&Object.values(value.reasons).every(n=>count(n)&&n<=value.fallback)
+}

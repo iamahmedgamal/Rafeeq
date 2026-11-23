@@ -1,0 +1,16 @@
+const fs=require('node:fs'),{spawn,spawnSync}=require('node:child_process'),root=require('node:path').resolve(__dirname,'..')
+const steps=[],ev=(eval,wait=130)=>steps.push({eval,wait})
+ev(`(async()=>{for(let i=0;i<50;i++){if(document.querySelector('[data-testid="vaccine-evidence-v_men"]'))return true;await new Promise(r=>setTimeout(r,100))}throw Error('Family evidence not mounted '+document.body.innerText.slice(0,500))})()`)
+ev(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent==='التطعيمات الإضافية');b.click();return true})()`)
+for(const [width,dark]of [[390,false],[768,true],[1440,false]]){
+ steps.push({viewport:[width,950]})
+ ev(`document.documentElement.classList.toggle('dark',${dark});true`)
+ ev(`(()=>{const all=[...document.querySelectorAll('[data-testid^="vaccine-evidence-"]')];if(all.length!==12)throw Error('Not twelve evidence rows');for(const e of all)e.open=true;const men=document.querySelector('[data-testid="vaccine-evidence-v_men"]');if(!men.textContent.includes('12 شهرًا')||!men.textContent.includes('9 شهور'))throw Error('Meningococcal warning absent');if(document.documentElement.scrollWidth>innerWidth)throw Error('Evidence overflow');const stored=JSON.parse(localStorage.getItem('rfq_fam_members'));if(stored[0].vaccines.join()!=='v_men,v_r1'||stored[0].vacMeta.v_men.note!=='سجل قديم محفوظ')throw Error('Existing records changed');men.scrollIntoView({block:'center'});return {width:innerWidth,twelveEvidenceRows:true,noRecordMutation:true}})()`)
+ steps.push({shot:`/downloads/rafeeq-r95-evidence-${width}.png`})
+}
+ev(`(()=>{const rot=document.querySelector('[data-testid="vaccine-evidence-v_r1"]');rot.scrollIntoView({block:'center'});return {productSpecificDoseConflictVisible:rot.textContent.includes('3 جرعات')}})()`)
+steps.push({viewport:[390,950]},{shot:'/downloads/rafeeq-r95-rotavirus-mobile.png'})
+ev(`(()=>{const e=document.querySelector('[data-testid="vaccine-evidence-v_ha2"]');e.scrollIntoView({block:'center'});if(!e.textContent.includes('Havrix Junior 720'))throw Error('HepA product missing');return true})()`)
+steps.push({shot:'/downloads/rafeeq-r95-hepa-mobile.png'})
+const seed=`localStorage.setItem('rfq_fam_members',JSON.stringify([{id:'child-evidence',name:'طفل تجريبي',relation:'طفل',birthDate:'2025-11-23',vaccines:['v_men','v_r1'],vacMeta:{v_men:{date:'2026-08-23',note:'سجل قديم محفوظ'}}},{id:'self',name:'أنا',relation:'شخصي',vaccines:[]}]));localStorage.setItem('rfq_free_children',JSON.stringify(['child-evidence']));`
+;(async()=>{const server=spawn('node',[root+'/node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','8819'],{cwd:root,stdio:'ignore'});try{for(let i=0;i<80;i++){try{if((await fetch('http://127.0.0.1:8819/harness-local/vaccine-evidence-preview.html')).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}const r=spawnSync('node',[root+'/harness-local/cdp-driver.cjs','http://127.0.0.1:8819/harness-local/vaccine-evidence-preview.html','/downloads/rafeeq-r95-final.png',JSON.stringify(steps)],{encoding:'utf8',timeout:60000,env:{...process.env,QA_BROWSER_ONLY:'1',SEED:seed}});fs.writeFileSync('/tmp/rafeeq-r95-ui.log',r.stdout+r.stderr);console.log(r.stdout.slice(-4000));if(r.status)throw Error(r.stderr)}finally{server.kill()}})().catch(e=>{console.error(e);process.exitCode=1})

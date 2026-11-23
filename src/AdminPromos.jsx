@@ -7,7 +7,7 @@ import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocs, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
@@ -51,6 +51,9 @@ export function exportPromoCodesCsv(codes = []) {
 
 export default function AdminPromos({ managePricing, canApprove = false }) {
   const [codes, setCodes] = useState([])
+  const [codesLoad,setCodesLoad]=useState('loading')
+  const [redemptionsLoad,setRedemptionsLoad]=useState('loading')
+  const loadRevision=useRef(0)
   const [redemptions, setRedemptions] = useState([])
   const [payReqs, setPayReqs] = useState([])
   const [reqFilter, setReqFilter] = useState('pending')
@@ -89,23 +92,31 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
 
   const load = async () => {
-    if (managePricing) try {
-      const cSnap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'), limit(80)))
-      setCodes(cSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
-    if (managePricing) try {
-      const rSnap = await getDocs(query(collection(db, 'promoRedemptions'), orderBy('redeemedAt', 'desc'), limit(40)))
-      setRedemptions(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-    } catch {}
-    if (managePricing) try {
-      setPricingLoad('loading')
-      const pSnap = await getDocFromServer(doc(db, 'settings', 'pricing'))
-      if (pSnap.exists()) setPricing(p => ({ ...p, ...pSnap.data() }))
-      setPricingLoad('ready')
-    } catch { setPricingLoad('error') }
+    if(!managePricing)return
+    const revision=++loadRevision.current
+    setCodesLoad('loading');setRedemptionsLoad('loading');setPricingLoad('loading')
+    setCodes([]);setRedemptions([])
+    await Promise.all([
+      (async()=>{try{
+        const cSnap=await getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(80)))
+        if(revision!==loadRevision.current)return
+        setCodes(cSnap.docs.map(d=>({id:d.id,...d.data()})));setCodesLoad('ready')
+      }catch{if(revision===loadRevision.current)setCodesLoad('error')}})(),
+      (async()=>{try{
+        const rSnap=await getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(40)))
+        if(revision!==loadRevision.current)return
+        setRedemptions(rSnap.docs.map(d=>({id:d.id,...d.data()})));setRedemptionsLoad('ready')
+      }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
+      (async()=>{try{
+        const pSnap=await getDocFromServer(doc(db,'settings','pricing'))
+        if(revision!==loadRevision.current)return
+        if(pSnap.exists())setPricing(p=>({...p,...pSnap.data()}))
+        setPricingLoad('ready')
+      }catch{if(revision===loadRevision.current)setPricingLoad('error')}})()
+    ])
   }
 
-  useEffect(() => { load() }, [managePricing])
+  useEffect(() => { load();return()=>{loadRevision.current++} }, [managePricing])
 
   useEffect(() => {
     let active = true
@@ -424,13 +435,13 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
 
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold">الأكواد الحالية ({filteredCodes.length})</h3>
+          <h3 className="text-sm font-bold">الأكواد المطابقة في العينة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3>
           <div className="flex flex-wrap gap-2">
             <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
-            <button type="button" onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
+            <button type="button" disabled={codesLoad!=='ready'} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
           </div>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">القائمة أحدث 80 كود فقط، مش كل الأكواد. إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
@@ -443,18 +454,22 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
             </div>
           </div>
         ))}
-        {!filteredCodes.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أكواد مطابقة.</p>}
+        {codesLoad==='loading'&&<p role="status">جاري تحميل أحدث 80 كود…</p>}
+        {codesLoad==='error'&&<p role="alert">قائمة الأكواد ما اتحمّلتش، ده مش معناه مفيش أكواد. <button type="button" className="underline" onClick={load}>إعادة المحاولة</button></p>}
+        {codesLoad==='ready'&&!filteredCodes.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أكواد مطابقة.</p>}
       </div>
 
       <div className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">سجل التفعيلات ({redemptions.length})</h3>
+        <h3 className="text-sm font-bold">أحدث التفعيلات ({redemptionsLoad==='ready'?redemptions.length:'—'}، حتى 40 سجل)</h3>
         {redemptions.map(r => (
           <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
             <span dir="ltr">{r.code} · {r.email || r.uid}</span>
-            <span className="text-slate-500 dark:text-slate-400">{(r.redeemedAt || '').slice(0, 10)}</span>
+            <span className="text-slate-500 dark:text-slate-400">{String(r.redeemedAt?.toDate?.()?.toISOString()||r.redeemedAt||'').slice(0,10)}</span>
           </div>
         ))}
-        {!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
+        {redemptionsLoad==='loading'&&<p role="status">جاري تحميل أحدث التفعيلات…</p>}
+        {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={load}>إعادة المحاولة</button></p>}
+        {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
 
       </>}

@@ -374,6 +374,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
       <ConfirmModal open={!!confirmRemove} danger title="حذف نتيجة من طابور المراجعة" message="النتيجة هتتشال من طابور المراجعة."
         onCancel={()=>setConfirmRemove(null)} onConfirm={()=>{const {id,knowledgeCandidate}=confirmRemove;setConfirmRemove(null);review(()=>removeQueueItem(id,knowledgeCandidate))}}/>
+      <p className="text-xs text-slate-500 dark:text-slate-400">عدادات القوائم من أحدث 80 نتيجة مراجعة وأحدث 20 نسخة سابقة فقط، مش إجمالي التاريخ.</p>
       {/* Workflow Pipeline Banner */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs dark:bg-night">
         <span className="font-extrabold text-nile dark:text-mint">مسار حوكمة البيانات الصارم:</span>

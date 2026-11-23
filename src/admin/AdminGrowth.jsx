@@ -55,8 +55,8 @@ export function AdminReferrals({ d, openUser360 }) {
       setRefSaveMsg('تعذر الحفظ: ' + e.message)
     }
   }
-  const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
-  const metrics = useMemo(() => referralMetrics(d.cProfs || [], ledger), [d.cProfs, ledger])
+  const profiles = useMemo(() => new Map((d.profilesLoaded?d.cProfs||[]:[]).map(p => [p.uid, p])), [d.cProfs,d.profilesLoaded])
+  const metrics = useMemo(() => referralMetrics(d.profilesLoaded?d.cProfs:[], ledger), [d.cProfs,d.profilesLoaded, ledger])
   const allCodeHolders = metrics.holders
   const inviters = useMemo(() => allCodeHolders.filter(x => x.count > 0), [allCodeHolders])
   const filteredCodeHolders = useMemo(() => {
@@ -70,8 +70,9 @@ export function AdminReferrals({ d, openUser360 }) {
   const nameOf = uid => { const p = profiles.get(uid); return p?.displayName || (p?.username ? '@' + p.username : String(uid).slice(0, 8) + '…') }
   return (
     <div>
-      <PageHeader title="الدعوات" subtitle="كل رقم موضح بمصدره: أحدث 1000 دعوة مسجلة وملفات المجتمع المحمّلة. العينة مش إجمالي كل التاريخ." actions={<Button disabled={ledgerState==='loading'} onClick={async () => { setLedgerState('loading'); try { await disableNetwork(db); await enableNetwork(db); setRefreshLedger(value => value + 1) } catch { setLedger(null); setLedgerState('offline') } }}>تحديث سجل الدعوات</Button>} />
+      <PageHeader title="الدعوات" subtitle="كل رقم موضح بمصدره: أحدث 1000 دعوة مسجلة وملفات المجتمع المحمّلة. العينة مش إجمالي كل التاريخ." actions={<Button disabled={ledgerState==='loading'} onClick={async () => { setLedger(null);setLedgerState('loading'); try { await disableNetwork(db); await enableNetwork(db); setRefreshLedger(value => value + 1) } catch { setLedger(null); setLedgerState('offline') } }}>تحديث سجل الدعوات</Button>} />
       {ledger === null && <p role={ledgerState==='loading'?'status':'alert'} className="mb-3 rounded-xl border border-line p-3 text-sm">{sourceMessage(ledgerState)}. الأرقام الناقصة مش صفر.</p>}
+      {!d.profilesLoaded&&<p role="alert" className="mb-3 text-sm text-amber-700">عينة ملفات المجتمع مش مؤكدة. أسماء وأكواد وعدادات الملفات القديمة مش معروضة؛ أرقام سجل الدعوات مستقلة لو اتحمّل بنجاح.</p>}
       {metrics.excludedRows > 0 && <p className="mb-3 text-xs text-amber-700">مستبعد من عدد الدعوات الناجحة: {fmtNum(metrics.excludedRows)} سجل حالته أو بياناته غير مكتملة.</p>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="دعوات ناجحة في السجل المحمّل" value={fmtNum(total)} foot="registered، مش عداد الملف القديم" />
@@ -91,7 +92,7 @@ export function AdminReferrals({ d, openUser360 }) {
       </Card>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم بتوقيت القاهرة من أحدث 1000 سجل بحالة registered">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <ColumnChart data={series} valueLabel="دعوة" emptyText="مفيش دعوات مثبتة في الفترة من العينة المحمّلة" />}</Card>
-        <Card title="أكتر ناس بتدعو في العينة">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <BarList total={metrics.total} items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات مثبتة في العينة" />}</Card>
+        <Card title="أكتر ناس بتدعو في العينة">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <BarList total={metrics.total} scaleToTotal items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات مثبتة في العينة" />}</Card>
       </div>
       <Card className="mt-4" title="جدول أكواد الدعوة وإحصائيات كل عضو" subtitle="عدد الدعوات والنقاط من أحدث 1000 سجل فقط. عداد الملف القديم ظاهر منفصل، ومش بنحسب مكافآت قديمة بسعر النهارده.">
         <div className="mb-3">

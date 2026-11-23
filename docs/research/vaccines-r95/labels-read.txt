@@ -1,0 +1,627 @@
+[1] Public assessment report for biological products — edaegypt.gov.eg
+https://www.edaegypt.gov.eg/media/0xrlhubd/par-rotarix_.pdf
+
+Unit: Technical Assessment Unit
+
+Public assessment report for biological products
+
+Rotarix Vaccine Administrative information:
+
+| Trade name of the medicinal product: | Rotarix Vaccine |
+| --- | --- |
+| INN (or common name) of the active substance(s): | Live attenuated human rotavirus |
+| Manufacturer of the finished product | GlaxoSmithKline Biologicals S.A |
+| Marketing Authorization holder | GlaxoSmithKline Biologicals S.A |
+| Applied Indication(s): | Active immunization of infants against gastro enteritis due to Rotavirus. |
+| Pharmaceutical form(s) and strength(s): | 6.0 1.5 ml containing not less than 10 of CCID50 live attenuated Rotavirus. |
+| Route of administration | Oral |
+| Type of registration (EMA/FDA – | Local) EMA |
+
+List of abbreviations
+
+| HRV | Live attenuated human rotavirus |
+| --- | --- |
+| GSK | GlaxoSmithKline Biologicals |
+| MA | Marketing authorization |
+| WHO | World Health Organization |
+| Ph. Eur | European Pharmacopoeia |
+| UNICEF | United Nations Children's Fund |
+| VP | viral proteins |
+| RNA | Ribonucleic acid |
+| MS | Master seed |
+| WS | Working seed |
+| INN | International Nonproprietary Name |
+| ICH | International Council for Harmonization of Technical Requirements for Pharmaceuticals for Human Use. |
+| PAHO | Pan American Health Organization |
+| CCID50 | cell culture infectious dose 50% |
+| DMEM | Dulbeccoís Modified Eagle Medium |
+| OPV | Oral Polio Vaccine |
+| GMP | Good Manufacturing Practices |
+| CI | Confidence Interval |
+
+| GMCs | Geometric Mean Concentrations |
+| --- | --- |
+| IS | intussusception |
+| RV GE | rotavirus gastroenteritis |
+
+Table of contents
+
+1. General introduction about the product including brief description of the AI, its mode of action 
+and indications………………………………………………...4 
+2. Quality aspects ………………………………………………………4 
+2.1Introduction…………………………………………………… ... 4 
+2.2 Drug Substance (Active ingredient) ……..4 
+2.3 Drug product ………………………………………………………………….5 
+3. Non-clinical aspects ………………………………………………… ... 6 
+4. Clinical aspect ……………………………………………………………. 8 
+5. General Conclusion and Recommendations if any ………………..10 
+QF:BioInn.005.03 Issue / Revision: 8/0 Issue-Date: 12/05/2025 Revision Date: --/--/---- Page 2 of 7 
+
+1. General introduction about the product including brief description of the AI, its mode of action and indications: - The active ingredient of GlaxoSmithKline (GSK) Biologicals Human Rotavirus (HRV) vaccine (Rotarix) is a live attenuated strain of human rotavirus (HRV), which belongs to the G1 serotype and the [P8] genotype. The liquid vaccine is presented in glass prefilled syringe (type I, Ph. Eur) with a plunger stopper (butyl rubber) or in polyethylene tubes provided with a nozzle finished by an opening, sealed by an extractable strip and protected by a cap in polypropylene. The HRV vaccine must be given by the oral route. The vaccination course consists of two doses with an interval of at least 4 weeks between doses. Quality aspects:
+
+1.2.1 Introduction As mentioned in the aforementioned section. Manufacture, process controls and characterization: Manufacturer: Manufacturing of the drug substance (active ingredient): GlaxoSmithKline Biologicals S.A Parc de la Noire Epine Rue de Flemming, 20 1300 Wavre Belgium Description of Manufacturing Process and Process Controls. The HRV live attenuated vaccine is produced on Vero cells, derived from Vero cell strain. Production is based on the seed lot principle. The seed lots are produced on the Vero cell substrate and the working seed (WS) is derived from the master seed (MS) lot by one additional passage. Control of Materials. The quality control tests performed at various stages of the preparation of the vaccine bulks are provided in MA file. - Controls of Critical Steps and Intermediates. The tests and acceptance criteria for the control of critical steps in the manufacturing process of HRV purified bulks are presented in MA file.
+
+- Specification
+
+• Specifications applied to the HRV bulks are based on ICH and Ph. Eur. Requirements relevant for live attenuated vaccines. 
+• Reference Standards or Materials. 
+• Company uses internal control for the potency test with an established titer. 
+
+• Container closure system The harvests and purified bulks are stored in polyethylene containers as used for the other bulk vaccines manufactured by the Company. 
+• Stability of drug substance Recommended storage condition: -45°C. The proposed shelf-life is 24 months for the harvest and 72 months for the purified bulk. 2.2.3 Drug product: Manufacture of the drug product: - Description of manufacturing process and process controls along with manufacturers and responsibilities Manufacturer: The manufacture and the final packaging of HRV liquid vaccine is performed by: GlaxoSmithKline Biologicals SA Rue de l'Institut 89 1330 Rixensart Belgium Or by: GlaxoSmithKline Biologicals SA Parc de la Noire Epine Rue Flemming, 20 1300 Wavre Belgium - Product specification: - All the other excipients are described in Ph. Eur. - Analytical procedures for excipients are described in Ph. Eur, and in-house SOPs and performed accordingly. 
+• Reference Standards or Materials. 
+• Reference material (internal control) for the potency test is Rotarix lot of HRV lyophilized vaccine with an established titer. 
+• Container closure system. 
+• 1.75 ml clean, sterile syringe, uncolored glass (Type I, Ph. Eur.) fitted with rubber tip caps. Plunger stoppers are of grey butyl rubber. 
+• 3 ml sterile polyethylene tubes provided with a nozzle finished by an opening, sealed by an extractable strip and protected by a cap in polypropylene. 
+The HRV liquid vaccine is filled in: 
+Stability of the drug product. 
+-Based on available stability data, 
+approved Shelf Life: 36 months 
+approved Storage Conditions: 2-8 °. 
+-Accelerated stability study for 7 days at 37°C and Arrhenius study 
+
+2. Non–clinical aspect: The data from the preclinical studies presented in the original dossier for the licensed lyophilised vaccine, Rotarix™ are applicable for the HRV liquid formulation. This is based on the following:
+
+• The low relevance of animal models for the evaluation of immunogenicity induced by human rotavirus vaccine, 
+• The same active ingredient is used for both formulations, 
+• No novel excipient of toxicological concern is involved in the liquid formulation, Therefore, no additional preclinical studies were required to support the formulation change of the HRV vaccine. 
+
+3. Clinical aspect: GlaxoSmithKline (GSK) developed a live attenuated rotavirus oral vaccine containing the (RIX4414 strain) of human rotavirus formulated as a liquid preparation. The clinical program comprised 4 studies:
+
+• Phase II: 2 studies 
+
+• Phase III: 2 studies
+
+These studies consistently evaluated the safety, efficacy, and immunogenicity of the vaccine “liquid formulation” in healthy infants “rotavirus-naïve infants aged approximately two months” previously uninfected with the already licensed lyophilized formulation (HRV).
+
+➢ Clinical Efficacy and Immunogenicity
+
+• Comparable Immunogenicity: Across all studies, the liquid formulation demonstrated immunogenicity equivalent to that of the lyophilized vaccine, based on IgA seroconversion rates, geometric mean concentrations (GMCs), and vaccine take. 
+• Dosing Schedule Findings (Study Rota-051): The 0,1-month schedule showed lower seroconversion rates and GMCs than the 0, 2-month schedule, likely due to immature immune response and maternal antibody interference in younger infants. Nevertheless, delaying vaccination must be balanced against the risk of early natural rotavirus infection, as evidenced by seroconversion among placebo recipients at 13-17 weeks of age. 
+• Equivalence Between Formulations: Studies Rota-057, Rota-048, and Rota-061 confirmed no significant differences in immunogenicity, reactogenicity, or safety between the lyophilized and liquid formulations. Similarly, no difference in rotavirus gastroenteritis (RV GE) incidence was observed between the two formulations. 
+• Lot-to-Lot Consistency: Three consecutive production lots of the liquid formulation met predefined criteria for GMC ratios within the 0.5–2.0 interval, confirming manufacturing consistency. 
+
+• Non-Inferiority Demonstrated: o Seroconversion rates: Upper limit of 95% CI <10% (predefined margin). o IgA antibody levels: GMC ratio upper limit <2 (predefined margin). These confirm non-inferiority of the liquid versus lyophilized vaccine. 
+
+➢ Clinical Safety
+
+• The safety profile of the liquid formulation was comparable to the licensed formulation, based on data from 1,933 vaccinated infants. 
+• Although this sample size is not large enough to exclude a small increase in intussusception (IS) risk, the CHMP agreed that, since both formulations contain the same strain, potency, and dosing schedule, the risk of IS is expected to be similar. post-marketing surveillance was deemed appropriate for continued IS monitoring. 
+• Unsolicited grade 3 symptoms were slightly more frequent with the liquid formulation (6.3% vs 3%), but without clinical significance; solicited adverse events were comparable between formulations. 
+
+➢ Benefit–Risk Evaluation GSK developed the liquid Rotarix to improve handling, storage, and supply logistics without altering the vaccine’s composition or immunological properties. The collective clinical data demonstrate that:
+
+• The immune response, reactogenicity, and safety profile of the liquid formulation are comparable to the licensed lyophilized product. 
+• Lot-to-lot consistency and non-inferiority were clearly established. 
+• No new safety signals or differences in clinical outcomes were identified. 
+
+From a regulatory perspective, the benefit–risk balance strongly favors the liquid formulation, which offers several practical and logistical advantages:
+
+1. Simplified preparation and administration. 
+2. Improved supply chain and cold-chain efficiency. 
+3. Reduced packaging size and environmental impact. 
+4. Increased manufacturing capacity to meet global demand. 
+
+➢ Overall Conclusion The totality of evidence supports that the liquid Rotarix formulation maintains equivalent efficacy, immunogenicity, and safety compared with the currently approved lyophilized formulation.
+
+General Conclusion and Recommendations if any: Based on the review of CTD modules and other supplementary documents, the product is approved.
+
+https://www.ema.europa.eu/en/documents/overview/rotarix-epar-summary-public_en.pdf
+
+
+
+[2] QF:BioInn.005.03 Issue / Revision: 8/0 Revision Date: --/--/---- Page 1 of 13 — edaegypt.gov.eg
+https://www.edaegypt.gov.eg/media/zj1ixkis/par-nimenrix.pdf
+
+Unit: Technical Assessment Unit
+
+Public assessment report for biological products
+
+(Nimenrix)
+
+Administrative information:
+
+| Trade name of the medicinal product: | Nimenrix | |
+| --- | --- | --- |
+| INN (or common name) of the active substance(s): | Neisseria meningitidis group A polysaccharid Neisseria meningitidis group C polysaccharide Neisseria meningitidis group W-135 polysaccharide Neisseria meningitidis group Y polysaccharide conjugated to tetanus toxoid carrier protein | |
+| Manufacturer of the finished product | GlaxoSmithKline Biologicals S.A., 89, rue de l'Institut, B-1330 Rixensart - GlaxoSmithKline Biologicals S.A., Parc de la Noire Epine, 20 rue Fleming, B-1300 Wavre - | Belgium Belgium |
+| Marketing Authorization holder | GlaxoSmithKline Biologicals S.A., 89, rue de l'Institut, B-1330 Rixensart - | Belgium |
+| Applied Indication(s): | The vaccine memory against Neisseria meningitides serogroup A, C. W and Y. | is expected to trigger the immune and induce the production of antibodies |
+| Pharmaceutical form(s) and strength(s): | Powder and solvent for solution for injection After reconstitution, each 0.5ml (1 dose) contains: | |
+
+| | Neisseria meningitidis group A polysaccharide 5 µg Neisseria meningitidis group C polysaccharide 5 µg Neisseria meningitidis group W-135 polysaccharide 5 µg Neisseria meningitidis group Y polysaccharide 5 µg conjugated to tetanus toxoid carrier protein 44 µg |
+| --- | --- |
+| Route of administration | Intramuscular injection only |
+| Type of registration (EMA/FDA – | Local) Imported |
+
+List of abbreviations
+
+PS-TT :Polysaccharide Tetanus Toxoid IPC: In-Process control
+
+Men PS-TT bulks: Meningococcal Polysaccharide- tetanus toxoid bulks
+
+TRS: Technical Report Series
+
+Ph. Eur: European Pharmacopeia
+
+AH: Adipic acid dihydrazide
+
+CI: Confidence Interval
+
+ELISA: Enzyme-Linked Immunosorbent Assay
+
+GMT: Geometric Mean Titre
+
+IM: Intramuscular(ly)
+
+IV: Intravenous(ly)
+
+MenC: Meningococcal Group C
+
+MenA: Meningococcal Group A
+
+MenW-135: Meningococcal Group W-135
+
+MenY: Meningococcal Group Y
+
+MenCC: Meningococcal Group C Conjugate Vaccine
+
+NZW rabbits: New Zealand White rabbits rSBA: Serum Bactericidal Assay using Rabbit Complement hSBA: Serum Bactericidal Assay using Human Complement
+
+PS: Polysaccharide
+
+SPC: Summary of Product Characteristics
+
+TT: Tetanus Toxoid
+
+Table of contents
+
+1. General introduction about the product including brief description of the API, its mode of action and 
+indications……………………………………………………………………………………...1 
+2. Quality aspects…………………………………………………………………………………3 
+2.1 Introduction……………………………………………………………………… ... 3 
+2.2 Drug Substance (Active ingredient) …………………………… ... 3 
+2.3 Drug product………………………………………………………………………………..6 
+3. Non-clinical aspects…………………………………………………………………… ... 10 
+
+4. Clinical aspect…………………………………………………………………………………...12
+
+5. Benefit/risk conclusion………………………………………………………………………...13 
+1. Quality aspects: 
+1.2.1 Introduction 
+
+Nimenrix (Meningococcal group A, C, W-135 and Y conjugate vaccine) is presented by GlaxoSmithKline Biologicals. It consists of four polysaccharides conjugated to a tetanus toxoid protein carrier.
+
+The PS-TT conjugates consist of the purified polysaccharides of Neisseria meningitides serogroups A, C, W135 and Y respectively, conjugated to tetanus toxoid as a carrier protein. The vaccine's code name is MenACWY-TT. The tradename is "Nimenrix".
+
+MenACWY-TT is a non adsorbed freeze-dried preparation presented as monodose vials to be
+
+Re-constituted with a diluent (saline solution). The diluent is presented in glass ampoules or in glass syringes. The final reconstituted vaccine is preservative free and is presented as a liquid monodose for intramuscular injection.
+
+It's found as powder (white in color) in a vial (type I glass) with a stopper (butyl rubber) and solvent (clear colourless- saline solution) in an ampoule (type I glass).
+
+3.2.S Drug Substance (Active ingredient) 
+General information 
+MenACWY-TT is tetravalent conjugated polysaccride vaccine that consists of polysaccharide of 
+Neisseria meningitidis serogroups A.C. W 135, Y conjugated to carrier protein tetanus toxoid (TT). 
+
+Manufacture, process controls and characterization:
+
+Description of Manufacturing Process and Process Controls.
+
+The detailed manufacturing process is mentioned in the MA file along with flow diagram 
+highlighting the process steps with their IPCs . 
+-The DS is manufactured through the following steps: 
+1-Manifacturing process of purified polysaccharide bulk 
+2-Mnufacturing of purified TT 
+3-Manufacturing of the polysaccharide tetanus toxoid conjugate(Men A -TT and Men C-TT) 
+
+4- Manufacturing of the polysaccharide tetanus toxoid conjugate(Men W -TT and Men Y-TT) The steps of each process are described in details in MA file Control of Materials. -List of strains used in the manufacturing process is provided along with quality control testing and specification . -- information regarding the used cell line & cell banking is mentioned in detail in the MA file. -- Biologically-sourced materials (their suitability for intended use including clearance or control of adventitious agents), Their specific use in the process and TSE/BSE risk evaluation are described in the dossier. Controls of Critical Steps and Intermediates. -Critical process steps and critical process parameters are mentioned in the manufacturing process . -The process controls selected for each critical manufacturing step and the acceptance criteria are provided in the MA file . Process Validation 2.2.5 Process Validation and/or Evaluation. The process validation activities were carried out at various stages of the bulk purified diphtheria toxoid manufacture and were submitted in the CTD -Manufacturing Process Development.
+
+-The developmental history of the manufacturing process is sufficiently describing the whole changes made to the DS manufacturing process with proper justification.
+
+- Detailed description for each step development is mentioned in the MA file.
+
+- Relevant information on DS batches manufactured during development, such as the batch number (and 
+sub sequential drug product batch numbers), manufacturing date, scale, and use (e.g., stability, 
+nonclinical, reference material) in relation to the change, are presented. 
+Characterization. 
+-Physicochemical, biological &immunological characterization has been well presented. 
+-Characterization tests are fully described in the MA file. 
+-The manufacturer presented clearance data for several identified impurities. 
+-The applied methods for detection of impurities have been described and full validations of these methods 
+have been presented in the dossier. 
+Specification 
+Specifications are in line with WHO , Ph. Eur and in-house Specifications. 
+Reference Standards or Materials. 
+-Certificate of analysis & instructions of use for reference standards are presented. 
+- Reference materials used in QC testing of MenACWY-TT conjugated bulk together with supportive 
+information on their stability is provided. 
+
+Container closure system 
+-The purified PS-TT conjugate bulks are stored in glycol-modified polyethylene terephtalate (PETG) 
+vials. The containers are closed with polypropylene screw caps. The containers are supplied clean and 
+sterile. The closure system is of pharmaceutical grade. The compatibility between PS-TT bulk and 
+primary container/closure materials is retrospectively demonstrated through real-time stability studies. 
+Stability of drug substance 
+-Based on the data, the manufacture proposes a shelf life claim of 6 months at +2/+8°C for MenAAH 
+TTconjugates, 12 months at +2/+8°C for MenCAH-TT conjugates, and 24 months at +2°C to +8°C for 
+MenY-TT & MenW-TTconjugates. 
+3.2.P Drug product: 
+Description and Composition of the Drug Product: 
+The GlaxoSmithKline Biologicals' MenACWY-TT is composed of the purified capsular 
+polysaccharides of Neisseria meningitidis types A, C. W and Y, each conjugated to tetanus toxoid at 
+ratios (toxoid to polysaccharide) of approximately 3, 3, 1.5 and 1.3, respectively. 
+MenACWY-TT is a non adsorbed freeze-dried preparation presented as monodose vials to be 
+reconstituted with a diluent (saline solution). The diluent is presented in glass in glass syringes 
+(monodoses). 
+The diluent drug product is a 0.9% sodium chloride solution. Sodium chloride and water for injections 
+(WFI) 
+The final reconstituted vaccine is preservative free and is present as a liquid monodose for 
+intramuscular injection. 
+
+- Pharmaceutical Development including brief description on Components of drug product
+
+The MenACWY-TT vaccine consists of four polysaccharides conjugated to a protein carrier, which are coded MenAAE-TT. MenCAH-TT, MenW-TT and MenY-TT
+
+The PS-TT conjugates consist of the purified polysaccharides of Neisseria meningitidis serogroup A. C. W and Y respectively, conjugated to tetanus toxoid as carrier protein
+
+The compatibility of the drug substances with each other was demonstrated in clinical trials. The compatibility between the drug substances and the excipients is supported by the satisfactory real-time stability data generated at the recommended storage temperature as well as by the satisfactory immune response induced agamst all vaccine antigens.
+
+Formulation Development
+
+The product development has been adequately described in the MA file and the rationale for the final formulation is justified .
+
+- Overages 
+A 25% overage is implemented during the manufacturing of the MenACWY-TT final bulk 
+- Physicochemical and Biological Properties 
+The candidate vaccine is expected to trigger the immune memory and induce the production of antibodies 
+against Neisseria meningitides serogroup A, C. W and Y. 
+
+- Manufacturing Process Development.
+
+The batch release data obtained on clinical consistency lots as well as the results of real-time stability studies 
+performed show that all batches meet the pre-defined specifications. 
+- Container closure system and their compatibility. 
+
+-Glass vials meet Ph. Eur Requirements for "Glass containers for pharmaceutical use" Vaccines, diluents and adjuvants are filled in 3 ml vials. Un coloured glass. (drawn glass. type I).
+
+-Satisfactory details of container closure system have been provided.
+
+-Tests and specifications are presented. Corresponding methods of analysis other than those described in Ph. 
+Eur. are detailed in GSK Bio Method of analysis and presented. 
+
+Manufacture of the drug product: - Description of manufacturing process and process controls along with manufacturers and responsibilities.
+
+A flow chart of the manufacturing process is presented, including all the steps in the process. The points at which the material enters the process, the critical steps and control points in the process are presented. Intermediate products, final product, the in-process controls, and the critical points are identified.
+
+-The Men ACWY-TT vaccine is manufactured using a validated process under aseptic conditions and in compliance with Good Manufacturing Practice (GMP).
+
+Each manufacturing step is subject to in-process controls and quality assurance measures to ensure product consistency, safety, and efficacy. Critical process parameters are monitored throughout production, and the final product is tested according to approved specifications before release.
+
+Control of critical steps and intermediates
+
+There is no intermediate product produced between the formulated final bulk vaccine and the end of the lyophilization process..
+
+In-process controls and monitoring are performed at critical steps of the manufacturing process to ensure process performance and product quality:
+
+All critical steps are carried out under validated conditions, and monitored according to Good Manufacturing Practice (GMP) standards. Process parameters and controls are established to ensure consistent product quality throughout the manufacturing cycle.
+
+Process validation and / or evaluation.
+
+Validation of the process:
+
+-The process validation for Men ACWY-TT lyophilized vaccine have been demonstrated -The demonstration of process consistency for at least 3 consecutive batches that show compliance with the pre-established quality specifications.
+
+-The identification and validation of the manufacturing process critical parameters for specific operations.
+
+Data on the process consistency demonstration and on the identification and validation of the manufacturing process critical parameters are presented.
+
+Product specification:
+
+The specifications for the routine release of Men ACWY at final bulk and final container levels are 
+described in the file 
+-Excipients are mentioned in the dossier along with their specifications ,detailed analytical procedures 
+and their references. 
+Characterization of impurities. 
+
+-No impurities are specifically generated by formulation and filling processes
+
+Reference Standards or Materials 
+-The reference standards used in the testing of Men ACWY-TT final containers are listed in the 
+submitted file. All reference lots complied with specifications in force at time of release. Batch analysis 
+data for these lots are provided 
+Container closure system. 
+
+QF:BioInn.005.03 Issue / Revision: 8/0 Issue-Date: 12/05/2025 Revision Date: --/--/---- Page 10 of 13 -Satisfactory details of container closure system have been provided.
+
+Stability of the drug product. 
+-Stability data are presented in the submitted file. 
+-All results meet the proposed acceptance criteria. 
+-An expiration date of 36 months at +2 to +8°C is proposed for the MenACWY-TT final container 
+vaccine. 
+- For commercial vaccine, the expiry date will be calculated based on the production date, which is 
+defined as the date of the first day of filling 
+2. Non –clinical aspect: 
+
+Nimenrix® (ACWY-TT) is a Meningococcal group conjugate vaccine that consists of four purified polysaccharides of Neisseria meningitidis serogroups A, C, W135 and Y respectively, conjugated to tetanus toxoid as a carrier protein. Serogroup A and C are conjugated to tetanus toxoid with an adipic dihydrazide (AH) spacer while MenVW-135 and MenY polysaccharides are conjugated directly (3rd generation MenAAHCAHWY TT). It is indicated for active immunization of individuals from the age of 12 months and above against invasive meningococcal diseases caused by Neisseria meningitides group A, C, W-135 and Y.
+
+Pharmacology: The impact of conjugation of purified PS to TT on the immunogenicity of the meningococcal PS was assessed in mice. The results showed that conjugated PS induces a significantly higher bactericidal response, as compared to plain polysaccharides which are poorly or non-immunogenic. The immunogenicity of the candidate vaccine was also evaluated in NZW
+
+rabbits in three independent studies (as a part of repeat-dose toxicity studies), using each of the three generation vaccines;
+
+· 1st generation MenACWY-TT (no AH spacer was used), · 2nd generation MenAAHCWY-TT (only Serogroup A is conjugated to TT with AH spacer),
+
+· 3rd generation MenAAHCAHWY-TT (both Serogroup A and C are conjugated to TT with AH spacer).
+
+QF:BioInn.005.03 Issue / Revision: 8/0 Issue-Date: 12/05/2025 Revision Date: --/--/---- Page 11 of 13 - Results confirmed that the addition of a spacer to the MenA-TT and MenC-TT conjugates increases their immunogenicity as compared to the same conjugates without spacer, and that this modification has no impact on the immunogenicity of MenW and MenY conjugates. A dose-related response was also observed. Regarding safety pharmacology, MenAAHCAHWY-TT vaccine was examined IM and IV at a dose 63-fold higher than the intended human dose relative to bodyweight. Both IM and IV administration of the candidate vaccine did not produce any treatment-related effects on any recorded CV or respiratory parameters.
+
+Ø Pharmacokinetics: As noted in the WHO Guidelines on Nonclinical Evaluation of Vaccines and EMEA/CPMP Note for Guidance on Preclinical Pharmacological and Toxicological testing of Vaccines (CPMP/SWP/465/95), pharmacokinetics testing is not required for final vaccine formulations.
+
+Ø Toxicology: Repeated dose toxicity studies performed with the third-generation vaccine in rabbits demonstrated no sign of toxicity (i.e. deaths, clinical signs, effects on bodyweight gain), absence of signs of systemic or target organ toxicity and no abnormalities noted at necropsy. Hematological and clinical biochemistry parameters were unaffected by repeated exposure to the vaccine. The results showed good local tolerance with no macroscopic lesions at injection sites. Regarding Reproductive and Developmental Toxicity, IM administration of the third-generation candidate vaccine to female rats twice prior to mating and four times during gestation produced no treatment-related effects on maternal toxicity, fertility, prenatal development (including external, visceral and skeletal abnormalities), or postnatal development of the pups up to 25 days after birth.
+
+Ø Overall conclusion: Pre-clinical studies provide good evidence that the candidate vaccine is safe, well tolerated and immunogenic
+
+3. Clinical aspect:
+
+Clinical Efficacy including Immunogenicity
+
+Clinical data demonstrate that Nimenrix (MenACWY-TT) elicits robust immune responses and is non-inferior to comparator vaccines such as Mencevax, Meningitec, and Menjugate across multiple age groups. From the age of 2 years, Nimenrix induces functional antibody titres at least comparable to those generated by the corresponding
+
+QF:BioInn.005.03 Issue / Revision: 8/0 Issue-Date: 12/05/2025 Revision Date: --/--/---- Page 12 of 13 polysaccharide vaccines, with most evidence indicating immunological advantages for the conjugate formulation—particularly among younger populations.
+
+In children aged 1–2 years, Nimenrix produced strong rSBA and hSBA responses, with the MenC component comparable to that of licensed MenC conjugate vaccines. When administered at 12–14 months, it successfully induced immune memory. Although anti MenA hSBA titres declined relatively quickly across all age groups, the clinical relevance of this finding remains uncertain.
+
+Differences observed between ELISA and functional antibody assays likely reflect variations in antibody quality between conjugated and unconjugated vaccines. Importantly, Nimenrix demonstrated booster capability in individuals previously vaccinated with meningococcal vaccines, though the magnitude of response was lower than in vaccine-naïve subjects. A negative correlation between baseline anti-TT antibody levels and post vaccination responses was noted but did not compromise the overall immunogenicity.
+
+In infants, two doses of Nimenrix generated higher antibody titres and longer persistence compared with a single dose, despite the current indication beginning at 12 months of age. In coadministration studies, non-inferiority was demonstrated with all evaluated vaccines except for minor variations observed with Fluarix (MenA, W-135, Y components) and Synflorix (pneumococcal serotype 18C), which were not considered clinically significant.
+
+Clinical Safety
+
+Across clinical trials, Nimenrix exhibited a favorable safety and tolerability profile. Overall, its safety outcomes were comparable to those of Mencevax, Meningitec, and Menjugate, with only minimal differences reported in two studies (MenACWY-TT-036 and -038).
+
+The most common local reactions included injection site pain (24.1%–39.9%), redness (14.3%– 33.0%), and swelling (11.2%–17.9%). These events were generally mild to moderate and transient, consistent with other conjugate vaccines. While Nimenrix showed slightly higher reactogenicity for some symptoms compared with polysaccharide and MenC conjugate vaccines, no safety concerns were identified.
+
+No serious adverse events were attributed to the vaccine. In co-administration studies, the safety profile remained consistent, and no new safety signals emerged. Minor
+
+QF:BioInn.005.03 Issue / Revision: 8/0 Issue-Date: 12/05/2025 Revision Date: --/--/---- Page 13 of 13 immunogenicity variations observed during co-administration did not correlate with any adverse safety outcomes.
+
+Overall Conclusion
+
+Nimenrix (MenACWY-TT) demonstrates high immunogenicity, efficacy, and a well established safety profile across various age groups. The conjugate nature of the vaccine provides enhanced and sustained immune responses, particularly in younger children, and supports its inclusion in routine immunization programs for the prevention of invasive meningococcal disease caused by serogroups A, C, W-135, and Y
+
+4. General Conclusion and Recommendations if any:
+
+Based on the review of CTD modules and other supplementary documents, the product is approved.
+
+
+
+[3] VACSERA خدمات — mohp.gov.eg
+https://www.mohp.gov.eg/vacsera/
+
+VACSERA خدمات 
+
+# عن الشركة
+
+ تاريخ الشركة يبدأ منذ عام 1881 بمعمل صغير يتبع مصلحة الصحة حيث تم إنتاج لقاح الجدري لأول مرة في مصر عام 1893، ثم لقاح الكوليرا عام 1947 
+
+ تاريخ الشركة يبدأ منذ عام 1881 بمعمل صغير يتبع مصلحة الصحة حيث تم إنتاج لقاح الجدري لأول مرة في مصر عام 1893، ثم لقاح الكوليرا عام 1947 
+
+ في عام 2002 صدر قرار جمهوري رقم 187 لسنة 2002 بتحويل الهيئة المصرية العامة للمستحضرات الحيوية واللقاحات إلى شركة قابضة يتبعها حالياً ثلاث شركات.
+
+# مقرات الشركة
+
+- المقر الرئيسي 51 ش وزارة الزراعة – العجوزة 
+- مجمع 6 أكتوبر المنطقة الصناعية الخامسة 
+- مزرعة الخيول وحيوانات التجارب بحلوان 
+
+# غرض الشركة
+
+تقوم الشركة بعدة أنشطة تشمل التصنيع المحلي والتصدير للدول الافريقية والعربية للمستحضرات الحيوية والصناعات البيوتكنولوجية والأمصال واللقاحات والأدوية بالاضافة الى توفير بعض الاحتياجات استيرادياً وكذلك التعامل في نشاط الدم ومشتقاته والخدمات المرتبطة به كما تساهم في تأسيس المعاهد العلمية ومراكز البحوث بما يساعد في تحقيق أغراضها بالداخل والخارج. 
+
+# الاهداف العامة
+
+- تطويرالانتاج المحلى بمصانع الشركة لتوفير مزيج متكامل من المستحضرات الحيوية والأمصال واللقاحات للوفاء المستمر بإحتياجات وزارة الصحة وباقى قطاعات الدولة عن طريق زيادة الطاقات الانتاجية من خلال الاستثمارات الحالية.
+- الحصول على الاعتماد الدولى من منظمة الصحة العالمية لمنتجات الشركة بضمان جودة المنتجات لفتح آفاق جديدة للتصدير والتعامل مع الجهات الدولية المنوطة بهذا النشاط.
+- الحصول على الاعتماد الدولى من منظمة الصحة العالمية لمنتجات الشركة بضمان جودة المنتجات لفتح آفاق جديدة للتصدير والتعامل مع الجهات الدولية المنوطة بهذا النشاط.
+- خلق فرص جديدة لنقل تكنولوجيا التصنيع تتماشى مع الاهداف والامكانات الانتاجية للشركة. 
+- تحقيق مركز متقدم في صناعة الأمصال واللقاحات والأدوية بين المنتجين العالميين. 
+- التوسع الافقى والرأسى في أسواق التصدير للمنتجات المحلية وبخاصة فى الأسواق الأفريقية والشرق الأوسط.
+
+# منتجات شركة الأمصال EGYVAC
+
+## 1. المستحضرات الحيوية 
+
+الأنسولين بتركيزاته المختلفة 
+
+BCG للأورام 
+
+سم النحل
+
+التيوبركلين 
+
+## 2. الأمصـال محلية الصنع 
+
+مصل ضد التيتانوس (وقائى / علاجى) 
+
+مصل ضد الدفتريا 
+
+مصل ضد عض الثعبان 
+
+مصل ضد لدغ العقارب 
+
+مصل ضد الحيات 
+
+## 3. اللقاحات محلية الصنع
+
+توكسيد التيتانوس 
+
+لقاح الثنائي 
+
+لقاح الثلاثى DTP 
+
+لقاح الكوليرا 
+
+لقاح التيفود 
+
+الخليط (كوليرا+ تيفود) 
+
+لقاح الالتهاب السحائي الثنائى AC .
+
+ كما توفر الشركة باقى المستحضرات الحيوية إستيراداً .
+
+# منتجات شركة خدمات نقل الدم EGYBLOOD
+
+## 1. الدم ومشتقاته 
+
+أكياس الدم للفصائل المختلفة . 
+
+مكونات الدم (البلازما، الصفائح الدموية،...). 
+
+توفير المستحضرات الحيوية المستوردة التالية: 
+
+الألبيومين (مستورد). 
+
+Anti-Rh (مستورد). 
+
+Factor VIII (مستورد). 
+
+## 2. الخدمات الطبية 
+
+مجمع العيادات الطبية المتخصصة 
+
+مركز خدمات مرضى السكر 
+
+مركز الباطنة والقلب 
+
+مركز الغسيل الكلوى 
+
+معمل التحاليل الطبية 
+
+ لقاح انفلونزا الطيور البيطرى”H5N1فى مرحلة التصنيع “ . 
+
+# مصانع الشركة
+
+## 1. المصانع الإنتاجية
+
+مصنع التيتانوس . 
+
+مصنع اللقاحات المعوية . 
+
+مصنع الامصال . 
+
+مصنع الدفتيريا والسعال الديكى . 
+
+## 2. مصانع الخلط والتعبئة
+
+مصنع اللقاحات الفيروسية . 
+
+مصنع اللقاحات المندمجة . 
+
+وحدة التعبئة المركزية . 
+
+## 4.مزرعة الخيول وحيوانات التجارب بحلوان 
+
+# مجمع عيادات فاكسيرا التخصصية
+
+- عيادات الباطنة و الجهاز الهضمى
+- عيادة امراض النساء.
+- عيادة القلب.
+- عيادة العظام.
+- عيادة الجلدية.
+
+# و مراكز متخصصة فى:
+
+- السكر.
+- الحساسية و المناعة.
+- الاسنان.
+- الوراثة
+- تحت اشراف نخبة متميزة من الاطباء و الاخصائيين و الاستشاريين. بالاضافة الى معامل التحاليل والصيدلية المركزية.
+
+# المعامل والصيدلية 
+
+# خدمة العلاج بالقرارات على نفقة الدولة 
+
+توفر الشركة المصرية لخدمات نقل الدم التابعة للشركة القابضة للمستحضرات الحيوية و اللقاحات خدمة العلاج بالقرارات على نفقة الدولة و ذلك للمواطنين الغير خاضعين لاى مظلة تأمينية و ذلك فى تخصصات:
+
+- امراض الباطنة السكر و الضغط و القلب و الصدر و الحساسية و المناعة و الكبد (القيروسات الكبدية).
+- أمراض العيون.
+- العظام و الروماتويد.
+- الامراض الجلدية.
+- حقن RH عند الولادة.
+- حقن BCG لمرضى اورام المثانة.
+- أمراض الدم.
+- و يمكن للمريض استصدار قرار العلاج على نفقة الدولة من خلال التوجه لمجمع عيادات فاكسيرا بالمقر الرئيسى للشركة 51 شارع وزارة الزراعة بالعجوزة و مواعيد العمل من 8.30 ص الى 3.30 عصرا من الاحد الى الخميس. التليفون:37611111 داخلي 1040 
+
+# مركز تدريب فاكسيرا
+
+يقدم مركز التدريب بفاكسيرا عدد من الدورات التدريبية التى تهدف الى تقديم كوادر متخصصة و فعالة فى المجالات الطبية و البحثية، و يتميز التدريب بمركز تدريب فاكسيرا بإكساب المتدربين الخبرة العلمية و العملية و القدرة على إدارة ملفات البحث العلمى على المستوى البحثى و التطبيقى بالإضافة الى توافر المعامل المجهزة بأحدث الأجهزة فى مجالات التدريب المختلفة وذلك لطلبة كلية الصيدلة والطب والعلوم والصيدلة .
+
+العنوان:51 وزارة الزراعة –العجوزة -جيزة التليفون : 37611111 داخلي 1602 &1513 
+
+# مركز صرف الدم
+
+و يقدم خدمات :
+
+- - أكياس الدم (كرات الدم المكدسة بفصائلها المختلفة) مع ملاحظة ضرورة احضار خطاب من المستشفى او الطبيب المعالج مرفق به عينة من دم المريض.
+- مشتقات الدم (البلازما و الكرايو بفصائلها المختلفة). 
+- يعمل المركز 24 ساعة طوال ايام الاسبوع بمقر الشركة 51 شارع وزارة الزراعة – العجوزة. التليفون : 37611111 داخلي : 1030 
+
+# مركز نقل الدم
+
+و يقدم خدمات :
+
+- يقوم المركز الرعاية الطبية لمرضى الهيموفيليا ومرضى الثلاثيميا والتي تشمل نقل الدم والمتابعة وصرف العلاج لحالات الثلاثيميا ، كذلك توفيرالعلاج لمرضى الهميوفيليا (البلازما- فاكتور 8 ) وتقديم الرعاية الصحية لهم .
+- التليفون : 37611111 داخلي 1321
+
+# مواعيد وأرقام وعناوين مراكـز التطعيمات الخاصة بالمصل واللقاح
+
+| مواعــــــــــيد العمـــــــل | العـــــــــــــــــــــــــــــــــــــــــــــــنوان | التليفـــــــــون | إســــــــــــــــــم الفـــــــــــرع | م |
+| --- | --- | --- | --- | --- |
+| طوال أيام الأسبوع ( 8 , 3.: 9 ) | 51 ش. وزارة الزراعة – العجوزة – المهندسين – الجيزة | 02/37611111 داخلى: 1010/ 7465 / 7295 | مركز التطعيمات الرئيسى | 1 |
+| طوال أيام الأسبوع ( 10 : 9) | 14 ش. أحمد فؤاد – سانت فاتيما – مصر الجديدة – القاهـــــــــرة | 01146668440 | نــــــــــــــــادى مصر الجديدة | 2 |
+| من السبت : الخميس ( 8 , 30 : 2 , 3. ) | مستشـفى كفـــــــر الشــــيخ العــــــــــام | 01117604406 01008821600 | كفـــر الشــــــــــــيخ | 3 |
+| من السبت : الخميس ( 8 , 3.: 9 ) | مستشفى الوادى بجـــوار الحصــرى | 01111102662 | 6 أكتــــــــــــــــــــوبر | 4 |
+| من السبت : الخميس ( 9 : 3 ) | لـــــــوران ش. شـــــعراوى مول الوطنية عمارة 3 الدور الأول | 01117604407 035848401 | الإســــــــكندرية | 5 |
+| طوال أيام الأسبوع ( 9 : 8 ) عدا الجمعة | نـــادى القطـــامية الرياضى التجمــع الخامـــس المستشفى الجـــوى التخصصـــى ش. التاســـعين | 01145556599 | القطـــــــــــــــــــــامية | 6 |
+| طوال أيام الأسبوع ( 10 : 4 ) | داخــــــــــــل نــــــــــــادى المعــــــــــــادى | 01154007720 | المعـــــــــــــــــادى | 7 |
+| من السبت : الخميس ( 10 : 4 ) | المعادى الجديدة – ش. النصر تقاطع شارع 270 أمــــــام المــــــــــــــالكـــى | 01020256600 | آرب فـــــــــــــاك ( مركــــــز معتمــــــد ) | 8 |
+| طوال أيام الأسبوع ( 9 : 7 ) عدا الجمعة | فيلا 102 ، 103 ش أحمد شوقى خلف المول التجارى 1 بجوار ســـينما الرحـــــاب – مجمـــــع العيـــــادات التخصصـــــية | 01155666282 | الرحـــــــــــــــــــــــاب | 9 |
+| من الأحد : الجمعة ( 10 : 4 ) ، الجمعة من ( 11 : 6 ) | المـــــول التجـــــارى دانـــــدى مـــــول فى الكـــــيلو 28 بطـــــريق مصر الإسكندرية الصحراوى بعيادات جوكلينك– دور الجراج | 01121234555 | دانـــــــدى مـــــــول | 10 |
+| من السبت : الخميس ( 10 : 8 ) | المـــــول التجـــــارى ســـــيتى ســـــتارز أول مكـــــرم عـــــبيد بوابـــــة 5 – الدور الأول | 01121235777 | ســـــــــــــيتى ســــــــــــــــتارز | 11 |
+| من السبت : الخميس ( 10 : 3 ) | ش. عبد العــــــزيز ال ســـــعود أمام إستقبال مستشفى القصـــــر العـــــينى | 01127770877 | نــادى قضـــاة مجلس الدولة (خـــــاص بالأعضـــــاء ) | 12 |
+
+# جدول مواعيد ادارات بنك الدم الخدمية
+
+| الاماكن الخدمية | التخصصات | أيام العمل | مواعيد العمل | العنوان | التليفون |
+| --- | --- | --- | --- | --- | --- |
+| بنك الدم | يقوم بصرف أكياس الدم ومشتقاتة | جميع أيام الاسبوع | 24 ساعة | 51 وزارة الزراعة – العجوزة – جيزة | 37611111 داخلى: 1030 |
+| مركز نقل الدم | يوفر الرعاية الطبية لمرضى الهيموفيليا والثلاثيميا وتشمل نقل الدم والمتابعة وصرف الدم | | من 8:30 صباحا حتى 7 مساءً | | 37611111 داخلى: 1321 |
+| الصيدلية | توفر الادوية والمستحضرات الحيوية | | من 8:30 صباحا وحتى 11 مساءً | | 376002891 |
+| القرارات بنك الدم | اصدار قرارات العلاج على نفقة الدولة فى التخصصات التالية: 1. امراض الباطنة السكر و الضغط و القلب و الصدر و الحساسية و المناعة و الكبد (القيروسات الكبدية). 2. أمراض العيون. 3. العظام و الروماتويد. 4. الامراض الجلدية. 5. حقن RH عند الولادة. 6. حقن BCG لمرضى اورام المثانة. 7. أمراض الدم. | من الأحد الى الخميس | من 8:30 صباحا وحتى 3:30 عصرا | | 37611111 داخلى: 1040 |
+
+# اتصل بنا
+
+- العنوان : 51 شارع وزارة الزراعة – العجوزة
+- الموقع الاليكترونى : www.vacsera.com

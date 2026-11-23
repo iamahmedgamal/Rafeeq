@@ -1,0 +1,1447 @@
+[1] Public assessment report for biological products — edaegypt.gov.eg
+https://www.edaegypt.gov.eg/media/iazjdnoo/par-varlirix.pdf
+
+Unit: Technical Assessment Unit
+
+Public assessment report for biological products
+
+Administrative information:
+
+| Trade name of the medicinal product: | Varilirix |
+| --- | --- |
+| INN (or common name) of the active substance(s): | Live attenuated varicella virus (OKA strain) ≥ 2000 PFU |
+| Manufacturer of the finished product | FIDIA Farmaceutici S.p.a Via Ponte della Fabbrica,3/A 35031 Abano Terme (Padova), Italy. Corixa Corporation dba GlaxoSmithKline Vaccines 325 North Bridge Street Marietta, Pennsylvania 17547 USA. |
+| Marketing Authorization holder | GlaxoSmithKline Biologicals SA, Rue de l'Institut, 89, 1330 Rixensart - Belgium |
+| Applied Indication(s): | For active immunization against varicella of healthy subjects from the age of 12 months onward |
+| Pharmaceutical form(s) and strength(s): | Powder and solvent in PFS |
+| Route of administration | Subcutaneous or IM injection |
+| Type of registration (EMA/FDA – | Local) Imported |
+
+List of abbreviations
+
+| GMT | Geometric Mean Titer |
+| --- | --- |
+| TT | Tetanus Toxoid |
+| Td | Tetanus and Reduced Diphtheria Toxoid |
+| DTP | Diphtheria, Tetanus, and Pertussis Vaccine |
+| U/ml | Units per Milliliter |
+| hr | Hour |
+| min | Minute |
+
+| p | Probability Value |
+| --- | --- |
+| ELISA | enzyme-linked immunosorbent assay |
+| EMA | European Medicines Agency |
+| IFA | immunofluorescence assay |
+| HSA | Human serum albumin |
+| PFS | Prefilled syringe |
+| PFU | Plaque-forming unit |
+| Ph. Eur. | European Pharmacopoeia |
+| WHO | World Health Organization |
+
+Table of contents
+
+1. General introduction about the product including brief description of the AI, its mode of 
+action and indications………………………………………………………………………………3 
+2. Quality aspect……………………………………………………………………………….3 
+2.1 Introduction……………………………………………………………………………………..3 
+2.2 Drug substance (Active ingredients) …………………………………………………………..3 
+2.3 Drug product…………………………………………………………………………………….5 
+3. non-clinical aspects………………………………………………………………………….6 
+4. Clinical aspects………………………………………………………………………………7 
+5. General Conclusion and Recommendations if any:…………………………………………….9 
+
+1. General introduction about the product including brief description of the AI, its mode of action and indications. Varilirx is a lyophilized preparation of the live attenuated Oka strain of varicella zoster virus, obtained by propagation of the virus in MRC-5 human diploid cell culture. Varilirx meets the WHO requirements for biological substances and for varicella vaccines. Each dose of the reconstituted vaccine contains not less than 10 3.3plauqe-forming units (PFU) of the attenuated varicella zoster virus.
+
+2. Quality aspects: 2.2.1 Introduction As mentioned in the general introduction 2.2.2 Drug Substance (Active ingredient)
+
+• General information Nomenclature: 
+- Compendial Name (Eu.Ph.): Varicella vaccine (live) Vaccinum varicella vivum 
+- World Health Organization Name: Live attenuated varicella vaccine, OKA strain 
+General Prosperities 
+The varicella monovalent bulk drug substance is a clarified viral suspension diluted in a 
+stabilizer solution containing sorbitol, lactose, mannitol, amino acids, and inorganic salts (free 
+from intact MRC-5 cells). The bulk is stored at -70°C until further use. 
+The drug substance, formulated as a monovalent varicella vaccine or combined with other drug 
+substances (e.g. combined measles, mumps, rubella, and varicella (MMRV) vaccine, shows to 
+elicit anti-varicella virus antibodies upon administration to subjects aged from 9 months 
+onwards. These antibodies provide protection against varicella virus. 
+Manufacture, process controls and characterization: 
+Manufacturer: 
+
+GlaxoSmithKline Biologicals SA, Parc de la Noire Epine, Rue Fleming, 20, 1300 Wavre -Belgium - Description of Manufacturing Process and Process Controls Varicella virus is obtained after multiplication on MRC-5 human diploid working cell bank The production of varicella bulk vaccine is based on the seed lot system and classical cell culture methods are used. Due to limited yield, it is not possible to produce adequate amounts of varicella virus bulk directly from the working seed. Therefore, an intermediate viral culture, derived from the working seed, is used as inoculum for the bulk vaccine production. All the critical operations are performed under class 100/A conditions.
+
+• Control of Materials List of raw materials is provided including function, process step and reference. All materials comply either Eu.Ph., USP or with in-house specification. List of starting materials and their manufacturing methods are summarized. TSE/BSE free certificates are provided. The working cell cultures are complying with in-house specifications. 
+
+Moreover, MCB and WCB flowcharts are attached. Batch numbering system of MCB and WCB is provided including naming of MCB and WCB of each strain. Specifications of WCB are provided including test method and acceptance criteria. Characteristics of MCB are described.
+
+• Controls of Critical Steps and Intermediates Critical steps that affect the product quality are culture, recovery, clarification and storage. Control parameters of each critical step are listed in a table include the process name, step, IPC and acceptance criteria. Analytical methods are provided. 
+• Process Validation -The DS manufacturing process has been validated adequately. All process parameters were maintained and all CQA were achieved. 
+• Control of Drug substance: 
+• Specification Table of specifications provided in a tabular form including tests, acceptance criteria and method reference. 
+• Analytical Procedures. 
+• Reference Standards or Materials. All reference standards used during manufacturing are well described in the MA file 
+• Container closure system 
+
+- Tests results of critical quality attribute and results for critical parameter attribute in each stage of DS manufacturing had been demonstrated, aligned with the pre-determined acceptance criteria and show production process consistency. All analytical procedures either pharmacopeia or in house developed were described. The analytical procedures that need validation are clearly mentioned and well described.
+
+Bulks can be stored in three different containers: 1000 mL HDPE bottle with PP cap, 1000 mL HPDE bottle with HDPE cap and PVC gasket and 5 L HDPE container with rubber stopper
+
+• Stability of drug substance - The results of stability studies for three production batches of each DS component support the claimed shelf-life when stored in its proper container. 2.2.3 Drug product: 
+• Description and Composition of the Drug Product: The varicella vaccine (live) is a freeze-dried preparation presented as a monodose in 3 ml glass vial to be reconstituted with Water for Injection (WFI) diluent. The diluent is presented as 0.5 ml monodose in glass syringe. The vaccine is reconstituted by adding the entire content of the supplied container of diluent to the vial containing powder. The reconstituted vaccine is a clear peach to pink colored liquid, free from visible particles. 
+- Container closure system and their compatibility. 
+The vaccine is presented as a freeze-dried preparation in 3 ml clear glass vial (Type 1, Ph. 
+Eur.). Vials are fitted with bromobutyl rubber stoppers suitable for lyophilisation, aluminium 
+over caps and flip-off caps. 
+The product is accompanied with diluent WFI in PFS syringe. 
+• Manufacture of the drug product: - Description of manufacturing process and process controls along with manufacturers and responsibilities. 
+• FIDIA Farmaceutici S.p.a Via Ponte della Fabbrica,3/A 35031 Abano Terme (Padova), Italy is responsible for Formulation, Filling and lyophilization. 
+• Corixa Corporation dba GlaxoSmithKline Vaccines 325 North Bridge Street Marietta, Pennsylvania 17547 USA is responsible Formulation of varicella vaccine, Filling, lyophilization and Testing of the final bulk. 
+• Description of Manufacturing Process and Process Controls A flow diagram for the manufacturing process is presented. Critical process parameters and critical quality attributes are indicated on the diagram. Detailed description of the manufacturing process is provided as following: final formulated bulk, filling and sealing then inspection and QC testing. Then finally labeling and packaging. 
+• Control of critical steps and intermediates There are no intermediate in the DP manufacturing process. The critical steps of the DP manufacturing process along with the associated in-process tests and acceptance criteria are listed in the dossier. 
+
+• Process validation and / or evaluation
+
+Process validation is conducted through the whole manufacturing stages. Three consecutive lots manufactured were used. Test results are within the acceptable criterion. The results are summarized. It is verified that the designed production process could produce the product with consistent quality.
+
+• Control of excipients - excipients and their use during the DP manufacturing are mentioned. - some excipients are compendial and other are non compendial. Analytical procedures are provided. In addition, validation of analytical procedures of non-compendial test are provided. - these is no excipient from human origin used. 
+• Control of drug product -The specifications include physical characters, general tests, tests for identity, tests for purity, activity, quantity, tests for contaminants. - Justification of the DP specifications at the release and during stability studies are provided. - the analytical procedures, principles and validity criteria used for control testing of the vaccine were provided. 
+• Container closure system. - The formulation is filled and lyophilized in 3 ml vial containers, sealed with 13 mm ready to sterilize (RTS) stoppers for lyophilized formulations and secured with flip-off caps. - Identity of materials of construction together with their specifications are described 
+• Stability of the drug product. -Approved shelf life for the Finished product: 2 years when stored at 2-8°C -Approved Storage Conditions: - Store at temperature 2-8ºC. Protect from light. - the reconstituted vaccine may be kept for up to 90 minutes at room temperature 25ºC. Or up to 8 hours in the refrigerator 2-8ºC 
+
+## 3. Non –clinical aspect:
+
+• Varilrix is a varicella vaccine that is prepared from the attenuated OKA strain. This strain was recommended by the European Pharmacopoeia and WHO for the preparation of varicella vaccines, and its safety and efficacy have been well established. Varilrix vaccine was first registered in Europe in 1994. 
+• In addition to the well-established efficacy of OKA strain, potency tests for Varilrix are part of the release specifications that are routinely performed on each lot of final container and are submitted as part of the batch analysis results. Varilrix vaccine is clinically immunogenic. 
+• Secondary pharmacodynamics & Pharmacokinetics studies were not conducted as they are not required for vaccines. 
+• Good laboratory practice toxicity studies have not been performed with Varilrix vaccine. However, tests for the varicella working seed have been conducted in animals, including: neurovirulence test in 
+
+QF:BioInn.005.03 Issue / Revision: 9/0 Issue-Date: 05/03/2026 Revision Date: --/--/---- Page 7 of 9 monkeys, extraneous agents test in suckling mice, adult mice and guinea pigs. In addition, general safety tests in mice and guinea pigs have been performed on production lots of the final container vaccine in accordance with the Ph. Eur. and WHO requirements. This was acceptable because the vaccine was first registered in Europe before the EMA’s “Note for Guidance on Preclinical Pharmacological and Toxicological Testing of Vaccines” came into force. Moreover, Varilrix has been administered to millions of patients in over 90 countries and it was well tolerated and induced appropriate immunological protection in human subjects.
+
+## 4. Clinical aspect: ➢ Clinical Overview
+
+Varilrix is a live attenuated varicella vaccine (Oka strain) indicated for active immunization against varicella in healthy individuals from 9 months of age. The clinical development program was designed to demonstrate comparability with the currently licensed formulation in terms of immunogenicity, efficacy, safety, and reactogenicity.
+
+The submitted clinical package comprised one pivotal study (OKA-H-186) and three supportive studies (MeMuRu-148, MeMuRu-150, and OKA-H-193) conducted in pediatric populations. The studies evaluated the immunogenicity and safety of the modified formulation (Varilrix mf) following one- or two dose vaccination schedules and compared the results with those obtained using the licensed Varilrix formulation.
+
+All submitted clinical studies were conducted in accordance with Good Clinical Practice (GCP), as stated by the applicant.
+
+Clinical Efficacy and Clinical Immunogenicity analysis
+
+As protection against varicella is primarily mediated through vaccine-induced immune responses, the clinical efficacy of Varilrix mf was evaluated through established immunogenicity endpoints across four clinical studies involving healthy children receiving one- or two-dose vaccination schedules.
+
+The pivotal study OKA-H-186 demonstrated non-inferiority of Varilrix mf compared with the licensed Varilrix formulation following the first vaccine dose. Comparable anti-varicella-zoster virus (VZV) antibody responses were observed between study groups, with similar geometric mean antibody concentrations/titres measured using both immunofluorescence assay (IFA) and enzyme-linked immunosorbent assay (ELISA). Following administration of the first dose of Varilrix mf, seroconversion rates reached 98.3% as measured by IFA, while ELISA-based seroresponse rates exceeded 90%. After completion of the second dose, all evaluated subjects achieved seroresponse regardless of the assay used.
+
+The supportive studies confirmed these findings. Study MeMuRu-150 demonstrated non-inferiority of Varilrix mf compared with the licensed formulation, with seroconversion rates exceeding 98%, while study MeMuRu-148 reported a seroconversion rate of 97.4% following vaccination with Varilrix mf. In addition, study OKA-H-193 demonstrated comparable anti-VZV antibody concentrations and seroresponse rates between the modified and licensed formulations 42 days after each vaccination dose.
+
+Overall, the clinical data consistently demonstrated robust anti-VZV immune responses, with comparable geometric mean antibody concentrations/titres, seroconversion rates, and seroresponse rates between Varilrix mf and the licensed Varilrix formulation. The submitted evidence supports the conclusion that removal of human serum albumin (HSA) from the vaccine formulation does not adversely affect the immunogenicity or expected clinical effectiveness of Varilrix in the prevention of varicella.
+
+Clinical Safety:
+
+The safety and reactogenicity profiles of Varilrix mf were assessed in the pivotal study and three supportive studies involving a total of 977 children vaccinated during the second year of life.
+
+Across all studies, the incidence, nature, and severity of adverse events were comparable between Varilrix mf and the licensed Varilrix formulation. No new safety concerns were identified following removal of HSA from the formulation.
+
+The most commonly reported adverse events were consistent with the known safety profile of live attenuated varicella vaccines and were generally mild to moderate in intensity and transient in nature.
+
+Importantly, no signals suggestive of an increased incidence of specific adverse events or clinically meaningful differences in adverse event frequencies were observed with Varilrix mf. Study OKA-H-193 further demonstrated non-inferiority of the modified formulation with respect to the occurrence of fever >39.0°C compared with the licensed formulation.
+
+Overall, the safety findings support a comparable safety and reactogenicity profile between Varilrix mf and the currently licensed Varilrix vaccine.
+
+Benefit/ Risk discussion:
+
+Human serum albumin (HSA) was historically included in the Varilrix formulation to support vaccine stability during manufacturing and storage. Subsequent pharmaceutical development demonstrated that removal of HSA did not adversely affect vaccine stability during lyophilization, storage, or reconstitution.
+
+Consistent with the objective of minimizing the use of human-derived materials in medicinal products 
+and reducing any theoretical risk of microbial contamination, the applicant developed a modified 
+formulation without HSA. 
+To ensure that removal of HSA did not affect clinical performance, four clinical studies were conducted 
+comparing the modified formulation (Varilrix mf) with the licensed vaccine. These studies 
+demonstrated comparable immunogenicity, including non-inferiority with respect to 
+seroconversion/seroresponse rates and antibody concentrations. The safety and reactogenicity profiles 
+were also comparable between formulations, with no new or unexpected safety findings identified. 
+The totality of evidence supports the conclusion that removal of HSA does not adversely impact the 
+efficacy, immunogenicity, or safety profile of Varilrix. Therefore, the overall benefit-risk balance of 
+the modified formulation is considered favorable. 
+Overall Conclusion: 
+The submitted clinical data demonstrate that the modified Varilrix formulation without human serum 
+albumin (Varilrix mf) is comparable to the licensed Varilrix formulation in terms of immunogenicity, 
+efficacy, safety, and reactogenicity. 
+The pivotal and supportive studies consistently demonstrated non-inferior immune responses, high 
+seroconversion and seroresponse rates, and a favorable safety profile without evidence of new safety 
+concerns. Furthermore, the removal of HSA did not adversely affect the clinical performance of the 
+vaccine. 
+Based on the available clinical evidence, the benefit-risk balance of Varilrix mf is considered positive, 
+supporting its use for active immunization against varicella in the approved pediatric population. 
+
+5. General Conclusion and Recommendations if any: Based on the review of CTD modules and other supplementary documents, the product is approved.
+
+
+
+[2] Public assessment report for biological products — edaegypt.gov.eg
+https://www.edaegypt.gov.eg/media/alafwazd/par-havrix.pdf
+
+Unit: Technical Assessment Unit
+
+Public assessment report for biological products
+
+(Havrix Junior 720)
+
+Administrative information:
+
+| Trade name of the medicinal product: | Havrix Junior 720 |
+| --- | --- |
+| INN (or common name) of the active substance(s): | HAV antigen 720 Elisa units (E.L.U) adsorbed on Aluminium hydroxide AL 0.25mg |
+| Manufacturer of the finished product | GlaxoSmithKline Biologicals S.A. Parc de la Noire Epine, Rue Fleming 20, 1300 Wavre, Belgium |
+| Marketing Authorization holder | GlaxoSmithKline Biologicals SA, 89, rue de I'Institut, B-1330 Rixensart – Belgium. |
+| Applied Indication(s): | Indicated for active immunization against disease caused by hepatitis A virus (HAV). |
+| Pharmaceutical form(s) and strength(s): | Suspension for injection |
+| Route of administration | Suspension for intramuscular injection |
+| Type of registration (EMA/FDA – | Local) Imported |
+
+List of abbreviations
+
+| GSK | GlaxoSmithKline |
+| --- | --- |
+| FDA | Food and Drug Administration, USA |
+| ELISA | Enzyme-linked immunosorbent assay |
+| HAV | Hepatitis A virus |
+| EL. U | ELISA Units |
+| QC | Quality Control |
+| HDPE | Hight Density Polyethylene |
+| IHA | Inactivated Hepatitis A |
+
+Table of contents 1. General introduction about the product including brief description of the AI, its mode of action and indications…………………………………………………………………….
+
+2. Quality aspect……………………………………………………………………………. 
+2.1 Introduction…………………………………………………………………………… 
+2.2 Drug substance (Active ingredients) ………………………………………………… 
+2.3 Drug product…………………………………………………………………………… 
+3. non-clinical aspects………………………………………………………………………… 
+4. Clinical aspects…………………………………………………………………………….. 
+
+1. General introduction about the product including brief description of the AI, its 
+mode of action and indications. 
+- Havrix vaccine is a sterile suspension for injection composed of inactivated Hepatitis A 
+virus (HAV) adsorbed onto aluminium hydroxide. The pharmaceutical form of the 
+vaccine is a turbid liquid suspension for injection. 
+- The vaccine is a monodose preparation presented in 1.25 ml pre-filled glass syringes for 
+injection with rubber closures. 
+- The composition and manufacturing process havrix 1440 and havrix 720 are identical for 
+both presentations except the volume of vaccine final bulk distributed in final containers. 
+Thus Havrix 720 Junior contains exactly one half of the adult vaccine for each component 
+2. Quality aspects: 
+
+| | 2.2.1 | Introduction |
+| --- | --- | --- |
+| | As mentioned above in the general introduction. | |
+| | 2.2.2 | Drug Substance (Active ingredient) |
+| | | • General information |
+| The mature infectious HAV virion is a 27 nm icosahedral particle consisting of 60 | | |
+| copies each of four structural proteins. Three polypeptides (VP1, VP2, VP3) have been | | |
+| unequivocally identified as part of the capsid. A fourth polypeptide of only 17 amino | | |
+| acid length (VP4) has been predicted from the nucleotide sequence of the virus but has | | |
+| never been identified in virions. | | |
+| Manufacture, process controls and characterization: | | |
+| Manufacturer: | | |
+
+GlaxoSmithKline Biologicals S.A. Parc de la Noire Epine, Rue Fleming 20, 1300 Wavre, Belgium.
+
+| GlaxoSmithKline Biologicals S.A. Parc de la Noire Epine, Rue Fleming 20, 1300 Wavre, Belgium. | Manufacturer of HAV drug substance |
+| --- | --- |
+| GlaxoSmithKline Biologicals S.A. Parc de la Noire Epine, Rue Fleming 20, 1300 Wavre, Belgium. | HAV drug substance testing |
+
+- Description of Manufacturing Process and Process Controls. - Hepatitis A vaccine is produced using classical cell culture methods and well-known purification techniques. Hepatitis A virus (HAV), strain HM175 was adapted to replicate on human diploid cells, strain MRC-5.
+
+- Control of Materials. All the raw materials (and their analytical references) used in the manufacture of HAVantigen bulks and Specific safety evaluation for biologically sourced materials are well described in MA file.
+
+- Controls of Critical Steps and Intermediates. Quality-control (QC) release tests: GSK Biologicals performs QC-release tests on the intermediates isolated during the manufacturing process, on the drug substances and on the drug product. The specifications are described in detail in respective GSK Biologicals Monographs. Specifications are registered via the product-registration file and changes are submitted to authorities. All the control tests on each step are convenient and well provided in MA file - Process Validation - The demonstration of process consistency for at least 3 consecutive batches that must show compliance with the pre-established quality standards - Critical parameters for each stage of HAV manufacturing process are listed. - The consistency of the cell culture and virus replication process and purification process has been demonstrated on six consecutive commercial batches. - The consistency of the inactivation process has been demonstrated on three consecutive commercial batches - Manufacturing Process Development. Since the vaccine registration, the production process of Inactivated Hepatitis A bulk evolved and changes were introduced. These changes consist of change in cell bank, change in working seed.
+
+• Characterization. Elucidation of Structure and other Characteristics Biological, physico-chemical, biochemical and immunological characterization of Hepatitis A antigen have been carried out during the development of HAV vaccine. Impurities Residual non-viral proteins in the HAV vaccine originate from MRC-5 cells and from FBS. Protein and DNA derived from these MRC-5 cells are not considered as impurities that require complete elimination. Specification 
+
+Inactivated Hepatitis A (MRC5) bulk : 
+Assays involved in control of drug substance are performed according to approved control 
+procedures that describe the main steps in a procedure. The specification for each test is stated in 
+MA File 
+• Analytical Procedures. Analytical procedures for all test methods employed for the testing of Single harvest, Purified bulk and inactivated bulk are described in the MA file Tests were performed according to the Ph. Eur 
+• Batch analysis. The compilation of relevant batch analysis data shows that wherever the production is done, the obtained process performance is very similar. This confirms that the production of inactivated HAV antigen bulk is consistent. -All the quality control results obtained from these batches comply with the release specifications. 
+• Reference Standards or Materials. The standard lot is stored at -70°C. QC release testing of the inactivated hepatitis A bulk reference is provided in MA file 
+• Container closure system - The harvests and purified and inactivated bulks are stored in High Density Polyethylene (HDPE) containers, as other bulk vaccines manufactured by the Company. - The compatibility between bulk vaccine and primary container/closure materials is demonstrated through stability studies. 
+• Stability of drug substance Based on available stability data Approved shelf life:6 months Approved storage conditions: (storage at +2°C to +8°C for 6 months) 2.2.3 Drug product: 
+• Description and Composition of the Drug Product: Description: The HAV vaccine is a sterile suspension containing inactivated Hepatitis A virus (HAV) adsorbed onto Aluminium hydroxide. The pharmaceutical form of the vaccine is a turbid liquid suspension for injection. - HAV 720 Pediatric (also called Junior) vaccine contains 720 EL.U. of HAV antigen per dose. The nominal volume of the vaccine in the final container is 0.5 ml 
+
+The vaccine is presented as monodose preparation in 1.25 ml pre-filled glass syringes for injection with rubber closures.
+
+- Pharmaceutical Development including brief description on
+
+-Components of drug product. -The final HAV vaccine formulation contains not less than 1440 EL.U. of inactivated Hepatitis A virus, strain HM175, per ml (which means that 1 dose (1 ml) of HAV 1440 Adult vaccine contains not less than 1440 EL.U. and 1 dose (0.5 ml) of HAV 720 Paediatric vaccine contains not less than 720 EL.U. of HAV antigen).
+
+- Overages In order to guarantee declared HAV antigen content and taking into account of the variation inherent in the ELISA test, a calculated overage of 10% is applied for HAV active ingredient.
+
+- Physicochemical and Biological Properties - The HAV vaccine is indicated for active immunisation against Hepatitis A virus infection. - The HAV vaccine is a turbid liquid suspension containing inactivated HAV bulk adsorbed on aluminium hydroxide adjuvant. - The HAV vaccine is formulated using phosphate buffer salt solution to maintain the isotonicity and the pH at 7.0 0.2. - Container closure system and their compatibility. The prefilled syringes used as container-closure system for the HAV vaccine includes plunger stoppers and tip caps manufactured from grey butyl rubber formulations FM457 (plunger stoppers) and FM27 (tip caps).
+
+- Microbiological Attributes. - The preservative-free Hepatitis A vaccine is manufactured according to the GMP rules. - This vaccine cannot be terminally sterilized because the active ingredient is a biological product that cannot be autoclaved and because the active ingredient is adsorbed and cannot undergo a sterile filtration. However, the manufacture of the active ingredients is carried out under conditions that ensure that the inactivated HAV bulk is sterile. - Compatibility. The compatibility between the vaccine components and the container closure system has been validated by stability studies
+
+• Manufacture of the drug product: - Description of manufacturing process and process controls along with manufacturers and responsibilities. 
+
+1- GlaxoSmithKline Biologicals S.A. Parc de la Noire Epine, Rue Fleming 20, 1300 Wavre, Belgium (Formulation and Filling activities).
+
+2- GlaxoSmithKline Biologicals Branch of SmithKline Beecham Pharma GmbH & Co. KG. 
+Zirkusstrasse 40, 01069 Dresden, Germany (Filling activities). 
+• Reference Standards or Materials. . The validation and batch analysis data concerning reference standard, as well as details of the validation of future reference standard lots are described. 
+• Container closure system. Pre-filled syringe (Type I glass) with a plunger stopper (butyl rubber) FM 457 with a rubber tip cap FM 30 A syringe barrel, 1.25 mL, with a Luer Lock closure system, a large cut flange and a styrene butadiene rubber tip cap (FM30 formulation). The syringe barrel is supplied by both Becton Dickinson (BD) and Schott. - A plunger stopper (FM457 formulation) and a plunger rod. For container closure system for HAV final container vaccine, the nature and size of containers, closures and caps are illustrated in the M.A file. 
+• Stability of the drug product. Stability Summary and Conclusion: illustrated in the M.A. file with conclusion. - the storage of the final container for up to 36 months at +2°C/+8°C; - the storage of the final bulk in high density polyethylene (HDPE) containers for up to 12 months at +2°C/+8°C; - temperature excursions outside of the recommended temperature range, during transport or during storage, due to equipment failures or power outages Adventitious agents 
+3. Non –clinical aspect: 
+➢ HAVRIX® junior 720 is an inactivated hepatitis A virus vaccine. None of the 
+components of the vaccine is infectious, presented as a suspension for injection. It is 
+indicated for active immunization against hepatitis A virus (HAV) infection in subjects at 
+risk of exposure to HAV aged 1 to 15 years included. It is acceptable to administer 
+Havrix Junior to adolescents up to and including 18 years of age. 
+➢ Pharmacology: Pharmacological testing of HAV vaccine consisted of: 1) an evaluation 
+of the effect of inactivation of the vaccine on immunogenicity in mice. It should be noted 
+that exposure to a formaldehyde concentration of 250 g/ml at 37°C for an extended 
+period of 15 days has no effect on the immunogenicity. This confirms the stable nature of 
+the HAV capsid antigens. 2) Two protection studies in chimpanzees. From both studies, 
+
+it can be concluded that anti-HAV antibodies originating from the vaccination of 
+chimpanzees with inactivated 
+HAV can induce passive immunoprophylaxis against IV challenge with virulent HAV. 
+Protection is demonstrated by virologic, biochemical, histologic and serologic criteria. 3) 
+Efficacy studies on chimpanzees and marmosets. The results obtained from the chimpanzee 
+study show that vaccination at 1 or 3 days following oral infection with a heterologous wild-type 
+strain can modify the course of infection. Passive transfer of antibodies to HAV effectively 
+prevents hepatitis A when given after exposure, but does not provide lasting protection from 
+infection. The suboptimal immune response elicited by the low vaccine dose in the pre-exposure 
+group was sufficient to induce complete protection against oral challenge with heterologous 
+HAV in all marmosets. In the post-exposure group, the 360 EL.U. was the dose of vaccine that 
+resulted in partial protection, whereas the 1440-EL.U. was the dose of vaccine elicited complete 
+protection against disease and virus excretion. 4) Safety pharmacology was assessed as a part of 
+the protection studies performed. The results show that the vaccinated animals remained in good 
+health throughout the entire observation period. 
+➢ Pharmacokinetics: PK studies are not required for vaccines according to the Note for 
+Guidance on preclinical pharmacological and toxicological testing of vaccines 
+(CHMP/SWP/465/95) and the WHO guideline on nonclinical testing of vaccines. 
+
+➢ Toxicology: All the HAV vaccines were registered in Europe before the EMEA Note for Guidance on Preclinical Pharmacological and Toxicological Testing of Vaccines (CPMP/SWP/465/95) came into force in June 1998. Furthermore, none of the active ingredients or excipients in the HAV vaccines are novel. Consequently, no GLP toxicity studies have been performed with the HAV vaccines. However, a GLP reproductive toxicity study in Sprague Dawley rats was conducted with GSK’s HAV and hepatitis B combination vaccine, Twinrix® (HAB). In conclusion, IM administration of HAB vaccine to naive and primed (30 days pre-mating) female rats on gestation days 6, 8, 11 and 15 was not associated with maternal toxicity. No adverse or treatment-related effects on pre- or post-natal development of the fetuses/pups up to weaning on postnatal day 25 were observed
+
+➢ Overall conclusion: The nonclinical evaluations performed in different animal species 
+have shown that the Havrix® vaccine is safe and induce the appropriate immunological 
+protection. 
+4. Clinical aspect: 
+The benefit of vaccination with Havrix has been extensively demonstrated in adults and 
+children through numerous clinical trials conducted in different regions of the world. It is 
+also supported by many years on the market and a large post-marketing exposure. 
+Clinical Efficacy (Immunogenicity): 
+
+The hepatitis A vaccine was highly immunogenic in all age groups, and virtually all 
+subjects developed protective concentrations of antibodies one month after a single dose 
+of vaccine. Kinetics studies have shown that the single-dose primary vaccination induces 
+a rapid response that confers protection against hepatitis A within two to four weeks. This 
+is well within the incubation period of the virus, which is of approximately 28 days, and 
+the vaccine can be expected to afford rapid protection when needed in particular for 
+travelers. 
+WHO specifically notes that inactivated hepatitis A vaccines can be co-administered with 
+other routine childhood vaccines including measles, mumps and rubella vaccines. The 
+results of study HAV-231 demonstrating that the responses to Havrix, MMRII and 
+Varivax were not impaired by their co-administration. In two other studies conducted in a 
+similar population, Havrix co-administered with MMR/V vaccines resulted in high anti 
+HAV seropositivity rates and GMCs that were comparable to those observed when 
+Havrix was administered alone in HAV-231. The results of the studies also indicate that 
+the MMR/V response is not expected to be impacted by co-administration with Havrix. 
+All three studies evaluated immunogenicity post-dose, and there was no evidence of 
+interference on the immune response at this time point. 
+The Havrix vaccine schedule requires administration of two doses. Post-dose 2 results 
+from study HAV-231 showed robust responses to the second dose in all study groups. 
+The results from study HAV-231 suggest that the immune response after completion of 
+the primary course of Havrix is similar when the first Havrix dose is given alone or co 
+administered with MMR +V vaccines. 
+Clinical Safety: 
+The tolerability and safety of Havrix was established in the numerous clinical trials 
+conducted since onset of its development. Soreness at the injection site and fever were 
+the most frequent local and general symptoms. Pain was the most frequently reported 
+solicited local symptom Irritability was the most frequently reported solicited general 
+symptom, the vaccine displayed a low reactogenicity and was safe in all age groups and 
+populations in which it was studied. These included certain risk groups such as patients 
+suffering from hemophilia, chronic liver disease, HIV positive subjects, liver or renal 
+transplant recipients, patients suffering from end stage renal disease and undergoing 
+dialysis. who may require additional doses of the vaccine. 
+
+SAEs were assessed as possibly related to vaccination with havrix 720 by the investigator: reported febrile convulsion, autism (the investigator’s assessment stated that the event was temporally related; however, a causal relationship of this event to study vaccination, could not be confirmed nor excluded), complex febrile convulsion, grade 2 idiopathic thrombocytopenic purpura and grade 3 lymphadenitis. All events were resolved.
+
+Reactogenicity and safety of Havrix when co-administered with MMR/V vaccines is consistent with the known safety profile of Havrix as reported in the PI. No new or unexpected safety concerns were identified in any of the studies, and no change to the PI is proposed on the basis of these results. Concomitant administration of Havrix with measles, mumps, rubella and/or varicella vaccines could help reduce the number of vaccination visits required to complete the recommended childhood vaccination series in countries where hepatitis A vaccination is recommended. Overall conclusion: Havrix 720 Junior vaccine clinical data revealed that the vaccine is well-tolerated, safe and immunogenic when injected intramuscularly to children and adolescents from 1 year up to and including 18 years of age: as a single dose of HAVRIX 720 Junior (0.5 mL suspension) is used for primary immunization and a booster dose is recommended at any time between 6 and 12 months after a single dose of HAVRIX 720 Junior in order to ensure long-term protection. Also, the data revealed a favorable benefit-risk ratio for coadministration of Havrix with measles, mumps, rubella and varicella vaccines. 5. General Conclusion and Recommendations if any: Based on the review of CTD modules and other supplementary documents, the product is approved.
+
+
+
+[3] EDA Assessment Report for Biological — edaegypt.gov.eg
+https://www.edaegypt.gov.eg/media/wrkj1zbw/influvac.pdf
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+## EDA Assessment Report for Biological
+
+##### Medicinal Product (Scientific Discussion)
+
+#### Influvac TIV
+
+### Date: August 2025
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+Unit: Technical Assessment Unit
+
+Public assessment report for biological products
+
+Influvac TIV Administrative information:
+
+| Trade name of the medicinal product: | Influvac |
+| --- | --- |
+| INN (or common name) of the active substance(s): | Haemagglutinin of: • A/Victoria/4897/2022 (H1N1) pdm09-like strain (A/Victoria/4897/2022, IVR-238) 15 μg • A/Thailand/8/2022 (H3N2)-like strain (A/California/122/2022, SAN-022) 15 μg • B/Austria/1359417/2021-like strain (B/Austria/1359417/2021, BVR-26) 15 μg |
+| Manufacturer of the finished product | Abbott Biologicals B.V.C.J van Houtenlaan 36, NL-1381 CP Weesp- The Netherlands |
+| Marketing Authorization holder | Abbott Biologicals B.V.C.J van Houtenlaan 36, NL-1381 CP Weesp- The Netherlands. |
+| Applied Indication(s): | Prophylaxis of influenza, especially those who run an increased risk of associated complications. Influvac is indicated in adults and children from 6 months of age. |
+| Pharmaceutical form(s) and strength(s): | surface antigens haemagglutinin and neuraminidase; 0.5 ml of the vaccine suspension for injection contains 15 microgram of the antigen haemagglutinin of each recommended virus strain. |
+| Route of administration | I.M. or S.C. injection. |
+| Registration track | Fast track |
+| Type of registration (EMA/FDA – | Local) Imported |
+
+List of abbreviations I.M. Intramuscular S.C. Subcutaneous TIV Trivalent Inactivated Influenza Vaccine CTD Common technical document SOPs Standard operating procedures
+
+| I.M. | Intramuscular |
+| --- | --- |
+| S.C. | Subcutaneous |
+| TIV | Trivalent Inactivated Influenza Vaccine |
+| CTD | Common technical document |
+| SOPs | Standard operating procedures |
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+| WHO | World Health Organization |
+| --- | --- |
+| CHMP | Committee for Medicinal Products for Human Use |
+| AIVC | Australian Influenza Vaccine Committee |
+| HA | Haemagglutinin |
+| NA | Neuraminidase |
+| NIBSC | National Institute for Biological Standards and Control |
+| UK | United Kingdom |
+| SPF | specific pathogen-free |
+| MSV | master seed virus |
+| WSV | working seed virus |
+| Ph. Eur | European pharmacopeia |
+| MA | Marketing Authorization |
+| MBV | Monovalent Bulk vaccine |
+| PVDF | polyvinylidene fluoride |
+| SDS-PAGE | Sodium Dodecyl-Sulfate Polyacrylamide Gel Electrophoresis |
+| TGA | Therapeutic Goods Administration |
+| ULDPE | Ultra Low-Density Polyethylene |
+| CBER | Center for Biologics Evaluation and Research |
+| PSV | primary seed virus |
+
+Dossier initial submission and evaluation process.
+
+• The product was submitted for registration via 343/2021 ministerial decree. 
+• The dossier evaluation by the registration administration units was started on 5.6.2024 then new strain was submitted on 19.2.2025 after providing all the required documents according to the Checklist for documents of new biological products registration file. 
+• Full CTD along with detailed SOPs were provided. 
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+QF:BioInn.005.03 Issue/Rev. no: 8/0 Issue date: 12/05/2025 Rev. date: --/--/---- Page 4 of 14 
+Table of contents 
+1. General introduction about the product including brief description of the AI, its mode of action and 
+indications……………………………………………………………………………………...5 
+2. Quality aspects…………………………………………………………………………………5 
+2.1 Introduction……………………………………………………………………… ... 5 
+2.2 Drug Substance (Active ingredient) …………………………… ... 5 
+2.3 Drug product…………………………………………………………………………….8 
+3. Non-clinical aspects…………………………………………………………………… ... 12 
+4. Clinical aspect………………………………………………………………………………….12 
+5. Benefit/risk conclusion………………………………………………………………………...14 
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+1. General introduction about the product including brief description of the Active 
+Pharmaceutical Ingredient, its mode of action and indications 
+-The Influenza Vaccine (Surface Antigen, Inactivated) is a sub-unit vaccine and contains the 
+surface antigens haemagglutinin and neuraminidase; 0.5 ml of the vaccine suspension for 
+injection contains 15 micrograms of the antigen haemagglutinin of each recommended virus 
+strain. 
+-The vaccine presentation is a pre-filled single-dose syringe and administered through an 
+intramuscular or deep subcutaneous injection. 
+-The antigens stimulate the production of antibodies against the specified influenza strains; the 
+vaccine is therefore used for the prophylaxis of influenza, especially in those who run an 
+increased risk of associated complications. 
+-The production of influenza vaccines was started in 1947. Egg derived influenza vaccines have 
+been developed and improved by the manufacturer during the intervening years. 
+-The finished product contains one or more active drug substances, from strains as specified 
+annually by WHO/CHMP (EU) (Northern Hemisphere) or WHO/AIVC (AU) (Southern 
+Hemisphere); in recent years three strains of influenza virus antigens have been specified. 
+-Each drug substance is a Monovalent Bulk Vaccine, containing haemagglutinin and 
+neuraminidase of one virus strain. 
+-All the drug substances involving viruses propagated on eggs are manufactured and controlled 
+in the same way and stored in the same types of containers. 
+
+##### 2. Quality aspects: 1.2.1 Introduction As mentioned in the aforementioned section.
+
+##### 1.2.2 Drug Substance (Active ingredient)
+
+• General information -The protein structure of influenza haemagglutinin (HA) is primarily defined by its amino acid sequence and this sequence is strain specific. Further, the structure of an HA protein is also determined by its strain specific glycosylation pattern. -The biological activity is mainly related to the antigenic or immunoreactive content of the haemagglutinin functional protein. -This parameter is quantified through a validated immunochemical method (SRD). Next to that, the presence of tertiary and quaternary structures of neuraminidase (NA) as a functional enzyme is also a factor to consider. It should be noted that this information is updated annually with the updates recommended by WHO. 
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+• Manufacture, process controls and characterization:  Manufacturer: 
+
+Abbott Biologicals B.V. C.J. van Houtenlaan 36 1381 CP Weesp The Netherlands
+
+ Description of Manufacturing Process and Process Controls 
+-The virus strain is supplied as a primary seed virus by the NIBSC (National Institute for 
+Biological Standards and Control, Potters Bar, UK), or by another designated WHO 
+laboratory. 
+-This is propagated in embryonated SPF (specific pathogen-free) hens’ eggs to generate a 
+master seed virus (MSV). The working seed virus (WSV) is generated by the propagation of 
+the MSV in embryonated SPF hens’ eggs. The maximum number of passages in eggs from the 
+primary seed virus to WSV is within the defined maximum of Ph. Eur. monograph 0869. 
+-The production process of each monovalent virus bulk, along with the in-process control 
+tests, is well represented in the MA file. 
+ Control of Materials 
+-A list and specifications of raw materials used in the production of seeds & Monovalent Bulk 
+Vaccine are provided in the MA file. 
+-The WHO collects samples of influenza viruses in the field, the viruses are reviewed and 
+selected. 
+-Viruses are passaged through eggs by the WHO specified laboratories. The primary seed 
+virus is supplied to the manufacturer by a WHO designated laboratory. 
+The primary seed virus is used to produce the master seed virus (MSV) and working seed 
+virus (WSV). The WSV is controlled in accordance with the requirements of Ph. Eur. 
+monograph 0869. 
+ Controls of Critical Steps and Intermediates 
+-A flow diagram includes the in-process control measures. The in-process controls generally 
+describe the two critical aspects of the Monovalent Bulk Vaccine. These are the microbial 
+contamination levels and the retention of the active principle, haemagglutinin, through the 
+purification process. Monitoring the haemagglutinin content permits the success of the various 
+steps in preserving the active principle in the retained portion to be assessed. 
+ Process Validation 
+ Validation of the active substance: 
+
+.
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+-Process validation and comparability were executed successfully with three consecutive full 
+size MBV batches as per the provided validation report. 
+ Validation of the inactivation step: 
+During the process validation study, three consecutive full size MBV batches were produced 
+from different strain (A/H3N2, A/H1N1, B strain) to cover strain dependent aspects on both 
+inactivation kinetics and product quality. 
+The process validation was completed successfully. 
+
+ Validation of the Filtration of Allantoic Fluid: -The provided validation report demonstrated that filtration does not result in substantial losses of the virus content.
+
+ Manufacturing Process Development -The manufacture of influenza vaccine (surface antigen, inactivated) has been performed for many years. During this period the manufacturing process has been developed, refined, and is continually reevaluated to optimize the process and incorporate the new strains of influenza virus. This has resulted in the improvements made to the production process described below: 1. The strain-dependent steps are validated annually for each new strain of influenza virus. The batch analysis results are presented annually. 2. The key steps are validated for each new strain of influenza virus.
+
+ Characterization -Influenza vaccine (surface antigen, inactivated) MBV is primarily composed of the two influenza viral surface antigens HA and NA. -The master and working seed viruses are produced from the primary seed virus and are analyzed to confirm the identity of the haemagglutinin and neuraminidase, and the infectivity, using specific antisera and antigen reactions. -For Monovalent Bulks, the haemagglutinin identity and assay are determined using the single radial diffusion assay. The identity of the neuraminidase in the first three batches of each Monovalent Bulk Vaccine produced from each batch of working seed virus is determined, as required by Ph. Eur. monograph 0869, using specific antisera and antigen reactions. --A validation showed that the level of residual gentamicin is below the limits of detection.
+
+ Specification
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+-The release specification for MBV comprises tests for identity, purity and impurities, 
+quantity, potency, microbiological attributes and general attributes. 
+-Some analytical procedures are in compliance with the European Pharmacopoeia and other 
+ones are in-house which are fully validated. 
+-SOPs were provided with the MA file. 
+ Batch analysis 
+-Batch analysis results of the first three MBVs are provided which comply with the 
+predetermined specifications. 
+ Reference Standards or Materials 
+-For the testing of the potency of the influenza vaccine virus strains in both Monovalent Bulk 
+Vaccine and the Final Lot specific reference standard antigens and antisera are used, which are 
+provided by WHO or one of the designated laboratories, such as NIBSC (UK) or TGA (AU). 
+-The reference standards (which are the reference standards for the (SRD) potency assay) are 
+closely related to (or: even dependent on) the annual virus strains. 
+-As the strain composition is changing each influenza season, the reference standard details are 
+included in the SRD assay validation report submitted each season as part of annual strain 
+updates 
+ Container closure system 
+-The sterile filtrated influenza vaccine (surface antigen, inactivated) Monovalent Bulks are stored 
+at 2 to 8℃ in glass, stainless steel, or flexible Ultra Low Density Polyethylene (ULDPE) 
+containers. 
+-The single use bags comply with USP <661>, <87> and <88> and meets all requirements of Ph. 
+Eur.3.1.5 
+ Stability of drug substance 
+Based on available stability data 
+ Approved Shelf Life: 
+15 months 
+ Approved Storage Conditions: 
+Store at (5±3°C) 
+2.2.3 Drug product: 
+ Description and Composition of the Drug Product: 
+-Influenza vaccine (surface antigen, inactivated) complies with Ph. Eur. monograph 0869. 
+-The vaccine is a sterile, clear, aqueous suspension that contains predominantly hemagglutinin 
+and neuraminidase antigens of three strains of influenza virus in phosphate buffered saline 
+packed in 0.5 mL pre-filled syringes. 
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+-Each year the particular strains recommended for the next influenza season for the northern 
+hemisphere are established by the World Health Organization and the CHMP (EU). 
+-The potency of the vaccine is expressed as the concentration of the hemagglutinin protein. 
+-The target concentration is 15 µg hemagglutinin per strain per 0.5 ml, according to Ph. Eur. 
+monograph 0869. 
+-It was provided for the strain composition and the theoretical formula per dose, for the 2024/2025 
+Northern Hemisphere influenza season. 
+ Pharmaceutical Development 
+• Components of drug product -The manufacture of the finished Product involves blending and diluting the drug substance with a buffer to produce the Final Bulk Vaccine (FBV). The Final Bulk Vaccine is filled into syringes. -The product contains the quantities of the surface antigens, predominantly haemagglutinin and neuraminidase, of the influenza viral strains, which are specified annually by WHO/ CHMP (EU). 
+
+ Formulation Development -A 0.25 mL dosage can be administered from the syringe filled with 0.5 mL by using the 0.25 mL marking on the syringe. -bBatches of MBV used for clinical batches were taken from MBVs manufactured according to the production process as described in the dossier, only the Final Bulk Vaccine mixing volume has been smaller. -Influenza vaccine (surface antigen, inactivated) is produced and released with an overage to ensure that the content will remain within Ph. Eur. specifications until the date of expiry.
+
+ Manufacturing Process Development -The manufacturing process for the marketed egg-derived products has been employed for many years. The required quantities of the Monovalent Bulk Vaccines are combined and diluted with the buffer to yield, the Final Bulk containing the specified quantities of the antigens. The Final Bulk Vaccine is filled into sterile syringes. -0.22 μm filtration of the Final Lot prior to filling into syringes is implemented -The use of disposable containers is supported by stability studies.  Microbiological Attributes -The suitability of the container closure system in the prevention of microbial contamination has been investigated during regular annual stability studies. Initial stability data demonstrate that the integrity of the seals is maintained during storage
+
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+ Compatibility -Influenza vaccines are not administered in the same administration apparatus as other pharmaceutical preparations, thus negating the risks of pharmaceutical interaction. Manufacture of the drug product: Description of manufacturing process and process controls along with manufacturers and responsibilities.  Manufacturer: The final bulk is manufactured at Abbott Biologicals B.V. C.J. van Houtenlaan 36 1381 CP Weesp The Netherlands While filling of final lot into syringes, secondary packaging,labeling and batch release is performed at Abbott Biologicals B.V. Veerweg 12 8121 AA Olst The Netherlands
+
+ Control of critical steps and intermediates The manufacturing process is controlled through critical process parameters, in process testing and release testing. A summary of the critical process parameters and tests for the finished product is provided in the dossier.
+
+ Process validation and / or evaluation
+
+The purpose of drug product process validation including final bulk formulation and filling process is to demonstrate the consistency and reproducibility of the manufacturing processes for drug product. The manufacturing process results of all test items were met with the predefined acceptance criteria. According to the results, this process validation provided consistency and reproducibility of manufacturing process.
+
+• Release testing -All release test results performed on the Final Lot batches comply with the specifications.  Product specification: 
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+-Specifications proposed for release and stability testing of the finished product comply with 
+European Pharmacopoeia 
+-Detailed SOPs validation protocols & reports are provided for the in-house methods 
+-The specifications include general characteristics, biological& general safety tests, potency 
+&identity tests 
+-Justification of the drug product specifications at the release and during stability studies are 
+provided. 
+-The excipients are purchased in compliance to the Ph. Eur. specifications. A test certificate 
+accompanies each batch supplied to guarantee compliance with the specifications. 
+ Reference Standards or Materials. 
+• Reference antigens and antisera -The reference standard antigens and antisera are provided by WHO- Collaborating Centers: NIBSC (UK) or TGA (Australia). 
+• Control authority batch release Each batch manufactured and released by the manufacturer is subject to Official Control Authority Batch Release as described in EC Directive 2001/83/EC as amended. This release is based on examination and approval of the manufacturer’s production and test protocols and on satisfactory test results.  Container closure system 
+• Container closure system of the final bulk -For storage of Final Bulk, disposable flexible bags are used; multiple-use stainless steel containers may be used as a back-up scenario. The bags are sterilized by γ-irradiation. 
+• Container closure system of the final lot The influenza vaccine (surface antigen, inactivated) is filled in syringes. The vaccine is kept in a type I glass syringe barrel with or without needle. The glass barrel is closed at one end with a rubber plunger and at the other end with a rubber tip cap. - 
+
+ Stability of the drug product -Based on available stability data,  approved Shelf Life: 12 months  approved Storage Conditions:
+
+• Store at (2 -8°C) 
+• Store in a refrigerator 
+• Do not freeze. 
+• Store in the original package in order to protect from light. 
+• Shake before use 
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+ Adventitious agents: -The influenza vaccine is a seasonal influenza vaccine. The current formulation (i.e., without a preservative) has been marketed since 2004. Influenza vaccine (surface antigen, inactivated) is manufactured according to Ph. Eur. monograph 0869 and has a well-established safety and efficacy profile in all human populations, including children older than 6 months of age. - Complementary measures have evolved to control the potential virus contamination to assure the viral safety of the product. -A periodic review of the risk assessment is performed including new information about on current and emerging viruses and mycoplasmas.The
+
+3.Non–clinical aspect: 
+-The Common Technical Document (CTD) Module 4 (Non-clinical) was not submitted by the 
+applicant for this product based on the fact that this product is considered as safe and well 
+established. 
+-At the time of renewing the authorization of Influvac (trivalent) in The Netherlands, in the 
+context of the EU Mutual Recognition Procedure (MRP) in 1997, it was decided by the 
+European Heads of Medicine Agencies that seasonal inactivated influenza vaccines could be 
+exempted from conducting non-clinical studies based on the fact that they were well 
+established, widely used products with a favorable benefit-risk profile. 
+Further, because seasonal influenza vaccines are low-dose products intended for once-yearly 
+administration, it was considered that repeated-dose toxicity studies would be not necessary. 
+4.Clinical aspect: 
+ Clinical Pharmacology conclusion: 
+Clinical pharmacokinetic studies are not requested as part of the evaluation of vaccines, as 
+indicated by the CHMP “Guideline on Clinical Evaluation of New Vaccines” 
+(EMEA/CHMP/VWP/164653/2005). The constituents of the influenza vaccine are 
+phagocytosed at the site of injection. Therefore, specific interaction or pharmacokinetic studies 
+have not been carried out in man. Regarding pharmacodynamic properties, seroprotection is 
+generally obtained within two to three weeks. The duration of post-vaccination immunity to 
+homologous strains or to strains closely related to the vaccine strains varies but is usually 6-12 
+months. 
+ Clinical efficacy conclusion: 
+ The Influenza Vaccine (Surface Antigen, Inactivated) is a sub-unit vaccine and contains the 
+surface antigens haemagglutinin (HA) and neuraminidase (NA). The antigens stimulate the 
+production of antibodies against the specified influenza strains; the vaccine is therefore used for 
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+the prophylaxis of influenza, especially in those who run an increased risk of associated 
+complications (elderly and subjects of any age at risk of serious complications and mortality after 
+influenza infection). Trivalent influenza vaccine (surface antigen, inactivated) is a mixture of two 
+influenza A strains and one influenza B strain from either Yamagata or Victoria lineage. 
+ From the scientific literature, clinical efficacy of trivalent inactivated influenza vaccine in 
+clinical trials has been reported to be 59% (95% CI 51-67%) in adults aged 18-65 years, with 
+significant seasonal variability. Overall, the influenza vaccine produced a consistent and adequate 
+response; the average seroprotection rates were over 80% for adults and over 70% for the elderly, 
+which are well above the minimum CHMP (EU) requirement. 
+ The strain composition of the vaccine is adapted yearly to the recommendation of the WHO and 
+CHMP (EU), in accordance with the changes in the prevalence of the circulating influenza virus 
+strains. For trivalent vaccines for use in the 2024-2025 northern hemisphere influenza season, 
+WHO recommends the following: 
+ Egg-based vaccines: an A/Victoria/4897/2022 (H1N1) pdm09-like virus, an A/Thailand/8/2022 
+(H3N2)-like virus and a B/Austria/1359417/2021 (B/Victoria lineage)-like virus. There have been 
+no confirmed naturally occurring B/Yamagata lineage virus detections after March 2020. 
+ According to the recommendation of WHO from September 2023, the opinion of the WHO 
+influenza vaccine composition advisory committee that the B/Yamagata lineage antigen should 
+be excluded from influenza vaccines as it is no longer warranted. National or regional authorities 
+should make decisions regarding the transition to trivalent influenza vaccines in their 
+jurisdictions. 
+ Over a period of more than 30 years including more than 10,000 subjects exposed to trivalent 
+influenza vaccine (surface antigen, inactivated) in clinical trials since 1982, trivalent influenza 
+vaccine (surface antigen, inactivated) consistently induced a reliable immune response in both the 
+adult and elderly age groups; the average seroprotection rates were over 80% for adults and over 
+70% for the elderly subpopulation. Overall, the influenza vaccine produced a consistent and 
+adequate response; the average seroprotection rates were over 80% for adults and over 70% for 
+the elderly, which are well above the minimum CHMP (EU) requirement. 
+ Clinical safety conclusion: 
+- Until 2014, it was a requirement in EU to conduct yearly annual update clinical studies to 
+demonstrate safety and tolerability of the vaccine with updated strain composition. Study results 
+demonstrated the product had favorable safety profile and complied with the recommendation of 
+the WHO and the CHMP (EU) (northern hemisphere) or the AIVC (AU) (southern hemisphere) 
+for the particular season. 
+-Section 4.8 of the SPC for influenza vaccine (surface antigen, inactivated) lists the 
+adverse events as reported in the (annual) Periodic Safety Update Reports. 
+Arab Republic of Egypt 
+Egyptian Drug Authority 
+CA of Biological and Innovative products 
+and Clinical Trials 
+GA of Biological Products 
+Administration of Registration 
+جمھوریة مصر العربیة 
+ھـیـئة الدواء المصریة 
+الإدارة المركزیة للمستحضرات الحیویة 
+والمبتكرة والدراسات الإكلینیكیة 
+الإدارة العامة للمستحضرات الحیویة 
+إدارة التسجیل 
+
+QF:BioInn.005.03 Issue/Rev. no: 8/0 Issue date: 12/05/2025 Rev. date: --/--/---- Page 14 of 14  Clinical Immunogenicity conclusion: - Immunogenicity of vaccine was measured as apart of efficacy results.
+
+ Benefit/ Risk discussion: In conclusion the overall benefit/risk of Influvac, suspension for 
+injection 0.5ml, is favorable in prophylaxis of influenza, especially those who run an increased 
+risk of associated complications. Influvac is indicated in adults and children from 6 months of 
+age, the use of Influvac should be based on official recommendations. 
+5.General Conclusion and Recommendations if any: 
+Based on the review of CTD modules and other supplementary documents, the product is approved. 
+
+
+
+[4] QF:BioInn.005.03 Issue/Rev. no: 9/0 Issue date: 05/03/2026 Rev. date: --/--/---- Page 1 of 12 — edaegypt.gov.eg
+https://www.edaegypt.gov.eg/media/nevhnjix/par-varicella.pdf
+
+Unit: Technical Assessment Unit
+
+Public assessment report for biological products
+
+Varicella Vaccine, Live
+
+Administrative information:
+
+| Trade name of the medicinal product: | Varicella Vaccine, Live |
+| --- | --- |
+| INN (or common name) of the active substance(s): | Live varicella-herpes zoster virus |
+| Manufacturer of the finished product | Sinovac (Dalian) Vaccine Technology Co., Ltd.No. 36, 2nd Life Road, DD Port, Economic and Technical Development Zone, Dalian, Liaoning Province, P.R - CHINA |
+| Marketing Authorization holder | Sinovac (Dalian) Vaccine Technology Co., Ltd.,No. 36, 2nd Life Road, DD Port, Economic and Technical Development Zone, Dalian, Liaoning Province, P.R - CHINA |
+| Applied Indication(s): | Active immunization for the prevention of varicella in individuals aged 1 year (12 months) and above |
+| Pharmaceutical form(s) and strength(s): | Lyophilized Powder for Injection (≥ 3.3 Ig PFU) |
+| Route of administration | S.C injection |
+| Type of registration (EMA/FDA – | Local) Imported |
+
+List of abbreviations
+
+| BDS | bulk drug substance |
+| --- | --- |
+| BW | Body weight |
+| CD | Cluster of differentiation |
+| CNS | Central nervous system |
+| CVS | Cardiovascular system |
+| GMT | Geometric Mean titer |
+| ICR | Institute of Cancer Research |
+| IgG | Immunoglobulin |
+| NOAEL | the no-observed-adverse-effect level |
+| PFU | plaque-forming units |
+
+| S.C. | Subcutaneous |
+| --- | --- |
+| SD | Sprague Dawley |
+| SV-1 | self-established human diploid cell |
+| TRS | Technical Report Series |
+| VZV | varicella-zoster virus |
+| WHO | World Health Organization |
+
+Table of contents
+
+1. General introduction about the product including brief description of the AI, its mode of action 
+and indications…………….…………………………………………………………..………3 
+2. Quality aspects………………………………………………………………………….….…3 
+2.1 Introduction………………………………………… ... ………………… ... 3 
+2.2 Drug Substance (Active ingredient)…………………………… ... 3 
+2.3 Drug product……………………………………………….…………………………….….5 
+3. Non-clinical aspects……………………………………………...………… ... 8 
+4. Clinical aspect……………………………………………………………….………… ... 9 
+5. Benefit/risk conclusion………………………………………………………...……..… ... 12 
+6. General Conclusion and Recommendations if any……………………………………...…..12 
+QF:BioInn.005.03 Issue/Rev. no: 9/0 Issue date: 05/03/2026 Rev. date: --/--/---- Page 2 of 12 
+
+1. General introduction about the product including brief description of the AI, its mode of action and indications. Varicella Vaccine, Live is a suspension for injection supplied as a single-dose vial of lyophilized vaccine to be reconstituted using the accompanying 0.5 mL sterile diluent (WFI). The presentation is 0.5 mL/vial after reconstitution (≥ 3.3 Ig PFU). This vaccine should be stored at 2°C - 8°C and cannot be frozen. 0.5 mL dose is indicated for active immunization for the prevention of varicella in individuals aged 1 year (12 months) and above. The vaccine shall be administrated by subcutaneous injection into the deltoid muscle.
+
+2. Quality aspects: 2.2.1 Introduction As mentioned in the aforementioned section.
+
+## 2.2.2 Drug Substance (Active ingredient)
+
+• General information - International non-proprietary Name (INN): Live attenuated Varicella-Herpes Zoster Virus (VZV), Oka Strain - The live attenuated VZV belongs to the subfamily of Alpha Herpesviridae in the Herpesviridae family. - VZV DNA is composed of about 124,884 base pairs, has a molecular mass of about 80 MDa, and an average GC content of 46%. - The live attenuated VZV exists as the drug substance in the Varicella Vaccine bulk. The Vaccine Bulk is an opalescent aqueous suspension that can be stratified due to precipitation and can be dispersed by shaking. No clumps shall be found upon shaking. 
+• Manufacture, process controls and characterization: 
+
+➢ Manufacturer Sinovac (Dalian) Vaccine Technology Co., Ltd. No. 36, 2nd Life Road, DD Port, Economic and Technical Development Zone, Dalian, China
+
+➢ Description of Manufacturing Process and Process Controls - The manufacturing process steps include cell culture and harvest, virus pool, ultrasonic filtration and clarification. - The bulk manufacturing process steps including the critical process parameters/control tests and specifications are provided in the MA file.
+
+➢ Control of Materials
+
+The starting materials for Varicella Vaccine, Live are human diploid cell SV-1 Strain and live attenuated VZV (Oka Strain). The control tests on the Master Cell Bank, Working Cell Bank and End-of-production Cell are performed by the National Institutes for Food and Drug Control and Sinovac (Dalian).
+
+➢ Controls of Critical Steps and Intermediates - The starting materials for Varicella Vaccine, Live are human diploid cell SV-1 Strain and live attenuated VZV (Oka Strain). The control tests on the Master Cell Bank, Working Cell Bank and End-of-production Cell are performed by the National Institutes for Food and Drug Control and Sinovac (Dalian). - All the materials of non-biological origin are commercial and supplied by qualified suppliers. The quality of these materials follows the current edition of Pharmacopoeia of the People’s Republic of China (Chinese Pharmacopoeia, ChP) or other international common standards. - The test methods and specifications for intermediates are provided in the MA file.
+
+➢ Process Validation - Facilities and equipment, production operators, related documents of Varicella Vaccine, Live are applicable for continuous production, stable product quality and yield, qualified to specification. - Cell culture, virus amplification, virus harvest, bulk preparation processes, final bulk preparation, filling, lyophilization, capping, visual inspection, labeling and packaging processes of the manufacturing process of Varicella Vaccine, Live are included.
+
+➢ Manufacturing Process Development - According to the biological characteristics of VZV as the critical control point throughout the whole production process development, the production process and corresponding critical process parameters were preliminarily determined based on the research results of cell culture, virus inoculation, virus amplification, virus release, virus harvest, bulk, and stabilizer and storage conditions. - The procedures of the manufacturing process development are provided in the MA file.
+
+• Characterization - The active substance is the live attenuated VZV, Oka strain. The description and evaluation of the characteristics, comprehensive analysis has been performed. The results demonstrate that the morphology, biological activity, and physicochemical properties of live attenuated VZV are indistinguishable from those in bibliographical 
+
+information, and the molecular biological characteristics and genetic characteristics 
+are stable, maintain attenuated. 
+- The impurities are verified to be removed in the process validation reports, and the 
+residuals shall be controlled in process. 
+• Specification The specifications of all intermediates including single virus harvest, virus pool and bulk are provided in the MA file. 
+• Batch analysis 3 consecutive batches of bulk were tested as per Chinese Pharmacopoeia and WHO Technical Report Series 848, and their certificates of analysis are provided in file. 
+
+• Reference Standards or Materials The reference standards and their uses are provided in the MA file.
+
+• Container closure system Stainless steel bottle formed by the stainless steel pipe and plate are used for bulk storage. 
+• Stability of drug substance Based on available stability data: Approved Shelf Life: 6 months Approved Storage Conditions: Below -60 oC 
+
+## 2.2.3 Drug product:
+
+• Description and Composition of the Drug Product - Varicella Vaccine, Live is a single-dose glass vial of lyophilized vaccine, accompanying the sterile diluent (sterile WFI). After reconstitution, the suspension for injection (approximately 0.5 mL/dose) is a transparent and slightly opalescent liquid free of foreign matter. 
+- The sterile water for injection is a clear, colorless and odorless liquid. It is used as the 
+solvent of the diluent for Varicella Vaccine, Live. 
+- Type of container and closure used for the dosage form: vial for the lyophilized vaccine, 
+ampoule for diluent. 
+• Pharmaceutical Development ➢ Components of drug product - Active Ingredient: Live attenuated VZV 
+
+- Excipients: Phosphate buffer salts (potassium dihydrogen phosphate and disodium 
+hydrogen phosphate dodecahydrate) in harvest solution A and the stabilizer 
+components, which include potassium chloride, sodium chloride, potassium 
+dihydrogen phosphate, disodium hydrogen phosphate dodecahydrate, sodium 
+glutamate, and sucrose 
+- Diluent: Sterile water for injection 
+
+➢ Physicochemical and Biological Properties The quality attributes and their compendia specification are provided in the MA file.
+
+➢ Container closure system and their compatibility - The container closure system for final bulk vaccine (ready to fill) is disposal system called AllegroTM Single Use System including Flexel® Bag for Magnetic Mixer (50L), all components of this system are sterile and single used and manufactured in a controlled environment under a Quality Management System certified to ISO 9001 Quality Systems Standard. - The materials used for final product inner package are injection vial made of neutral borosilicate glass tubing, brominated butyl rubber stopper for sterile lyophilized powder for injection and caps made of aluminium-plastics combinations for antibiotics vials. - The properties as moisture-proof, light-proof, compatibility between structural material and formulation (including the adsorption and leaching of container), the safety and performance comply with the National Standards for Pharmaceutical Packaging Containers of National Medical Products Administration (NMPA). - The container closure system for sterile water for injection is ampoules made of low borosilicate glass tubing.
+
+➢ Microbiological Attributes - The sterility and mycoplasma are tested for both final bulk and final product. - No preservative is used in the Vaccine. - Regarding to the container closure, it is sufficient in regards to prevention of microbial contamination. - The diluent is filled and sealed into the ampoule by Type AGF ampoule filling and sealing machine. Leaking test is performed before release to use, by applying dye tracer liquid into the sterilizing cabinet and run the leaking test procedure.
+
+➢ Compatibility - The compatibility study of Varicella Vaccine, Live after reconstitution with Sterile Water for Injection was conducted. The test results proved that the compatibility of Varicella Vaccine, Live and the primary package materials are good.
+
+QF:BioInn.005.03 Issue/Rev. no: 9/0 Issue date: 05/03/2026 Rev. date: --/--/---- Page 7 of 12 - The compatibility studies of the diluent are provided in the MA file.
+
+• Manufacture of the drug product: Description of manufacturing process and process controls along with manufacturers and responsibilities ➢ Manufacturer(s): Sinovac (Dalian) Vaccine Technology Co., Ltd.No. 36, 2nd Life Road, DD Port, Economic and Technical Development Zone, Dalian, China Manufacturer of Diluent: Jiangsu Desano Pharmaceutical Co., Ltd,No.3, Kanganroad, Economic and Technology Development District, LiyangCity, Jiangsu Province, China - The manufacturing process steps and the in process controls for the final bulk and the diluent are provided in the MA file. 
+
+➢ Control of critical steps and intermediates - The controls of the final bulk are mentioned in the MA file. - An intermediate of sterile water for injection is manufactured during the whole process. The in-house criteria is stated in the MA file.
+
+➢ Process validation and / or evaluation - The manufacturing process validation of Varicella Vaccine, Live final bulk and final product have been studied in 2017 and details are provided in the MA file. - Regarding the diluent, the validation successfully demonstrated that the WFI process is reproducible and compliant with quality standards.
+
+• Product specification: - Excipients comply with the Chinese Pharmacopoeia. - No excipients of human or animal origin are used in the production of drug product. - No excipient used for the first time in a drug product or by a new route of administration is used in the production of drug product. - The product and diluent specifications comply with the Chinese Pharmacopoeia. - The test items for the finished product and related SOPs are listed and the analytical procedures of the methods for the finished product and the diluent are described in the MA file. 
+
+• Reference Standards or Materials The reference standards and their uses are provided in the MA file.
+
+• Container closure system - 50 L disposable sterile stirring bags are applied for the storage of final bulk.
+
+QF:BioInn.005.03 Issue/Rev. no: 9/0 Issue date: 05/03/2026 Rev. date: --/--/---- Page 8 of 12 - Study reports on compatibility of packaging materials and compatibility of leachable from packaging materials were submitted. - The container closure system for sterile water for injection is ampoules.
+
+• Stability of the drug product Based on available stability data: Approved shelf life Finished product: 24 months Diluent: 48 months Approved Storage Conditions Diluent: Store at (2-30 oC) Vaccine and Diluent Package: Stored and transported between +2 oC to +8 oC, protect from light. Do not freeze. 
+
+## 3. Non –clinical aspect:
+
+- Varicella Vaccine Live is a lyophilized live virus vaccine containing as the active ingredient the 
+attenuated VZV Oka strain. 
+- Oka strain has been around for decades. The initial approvals (e.g., US in 1995) were initially 
+obtained from a child with wild-type varicella, then introduced into human embryonic lung cell 
+cultures, adapted to and propagated in embryonic guinea pig cell cultures and finally propagated in 
+human diploid cell cultures (WI-38). Further passage of the virus for varicella vaccine was conducted 
+in self-established human diploid cell (SV-1). 
+-This vaccine induces both humoral and cell-mediated immune responses. It produces an IgG humoral 
+immune response in individuals, and the cell-mediated immune response is by varicella-zoster 
+specific activation of both CD4 + T-helper and CD8 + T-lymphocyte cells. 
+
+➢ Pharmacodynamics -From immunogenicity study performed on macaca fascicularis, it was found that the GMT of Abs in the high-dose sample group was higher than that in the low-dose sample group, and not lower than that in the commercial vaccine control group.
+
+-In addition, the immunogenicity of Varicella Vaccine, Live was be evaluated on SD rats, in this experiment, antibodies were detected from all animals in the low-dose group, with a seroconversion rate of 100% and an antibody GMT of 1:73.5, and antibodies were also detected from all animals in the high-dose group, with a seroconversion rate of 100% and an antibody GMT of 1:111.4. Therefore, Low-dose and high-dose vaccination of Varicella Vaccine, Live could induce a good immune effect for SD rats and macaca fascicularis.
+
+QF:BioInn.005.03 Issue/Rev. no: 9/0 Issue date: 05/03/2026 Rev. date: --/--/---- Page 9 of 12 - Safety pharmacology endpoints regarding CVS were integrated in the repeated dose toxicity study performed on macaca fascicularis, statistically significant changes (P ≤ 0.05) were observed in Q-T and P-R intervals; however, these changes were not considered to be toxicological as it still within the reference range, and no dose-response relationship was observed. In addition, the impact of the candidate vaccine on the CNS was evaluated in a separate study conducted on rhesus monkeys. All the rhesus monkeys showed good general status, including neurobehavior, motor function, food intake, and body temperature.
+
+➢ Pharmacokinetics: Specific non-clinical studies on absorption, distribution, metabolism, excretion, or drug interactions were not applicable according to WHO guidelines on nonclinical evaluation of vaccines Annex 1 (TRS, No. 927, 2005).
+
+➢ Toxicology: - Acute toxicity: No significant toxicity was observed in ICR mice injected subcutaneously with 0.5 mL of reconstituted BDS of Varicella Vaccine, Live, and the NOAEL was greater than 25 mL/kg BW. When the body weight of clinical trials subjects was calculated as 10 kg of infants and young children, clinical dosage was 0.05 mL/kg BW, and the NOAEL was greater than 25 mL/kg BW, which was 500 times of the clinical dose. - Repeated dose toxicity: No significant toxicity was observed upon repeated administration of the candidate vaccine in SD rats. The safe dose was determined to be 5 doses/animal, which was 5 times the intended clinical dose (4.1 lgPFU/dose/time/person). In the repeated toxicity study on macaca fascicularis received repeated subcutaneous injections of Varicella Vaccine, Live, and no sample-related toxicity was observed in all groups and the safe dose was determined to be 5 doses/animal, equivalent to 75 times the proposed clinical dose based on mg/kg body weight. - No drug-induced irritative reactions were observed at the injection sites (i.e. quadriceps) in the rabbits intramuscularly injected once with 0.5 mL of reconstituted BDS of Varicella Vaccine, Live - Regarding Genotoxicity, Carcinogenicity, Reproductive and Developmental Toxicity: No studies were conducted. This is consistent with the guidelines for vaccines (WHO, 2005 (TRS No.927). - Toxicology conclusion: No potential toxicity risk was found from the long-term toxicity study on SD rats and macaca fascicularis.
+
+## 4. Clinical aspect:
+
+The clinical development program included 9 trials: 3 pre-licensure studies and 6 post marketing studies, evaluating safety, immunogenicity, booster immunization, and efficacy across different age groups. The pivotal Phase III study (PRO-VZV-3001) enrolled 5,997
+
+QF:BioInn.005.03 Issue/Rev. no: 9/0 Issue date: 05/03/2026 Rev. date: --/--/---- Page 10 of 12 healthy children aged 1–12 years, with additional studies assessing immune persistence, concomitant administration with Hepatitis A vaccine, and a two-dose schedule in individuals aged ≥13 years. All studies were conducted per Good Clinical Practice (GCP) and Chinese regulatory standards.
+
+➢ Clinical Efficacy and Immunogenicity 
+Pivotal Study: PRO-VZV-3001 (Phase III) 
+Design: Double-blind, randomized, placebo-controlled 
+Population: 5,997 children aged 1 - 12 years 
+Dose: Single subcutaneous dose, 0.5 mL 
+Follow-up: 6 months (monitoring period: Day 30 - 6 months post-vaccination) 
+
+## Efficacy Results:
+
+Laboratory-confirmed varicella cases: 6 in vaccine group vs 46 in placebo 
+Seroprotective rate: 
+Against all varicella: 87.1% (95% CI: 69.7 - 94.5%) 
+Against breakthrough varicella (≥42 days post-vaccination): 89.2% (95% CI: 72.9 - 95.7%) 
+Against moderate or more severe varicella: 100% (95% CI: 83.53 - 100%) 
+Severity reduction: Fewer fevers and skin lesions in vaccine group; no severe varicella cases 
+occurred. 
+Comparison with licensed vaccines: Comparable efficacy (VARIVAX 87%, VARILRIX 
+88%). 
+Immunogenicity Results (PRO-VZV-3001): 
+Seroconversion rates: 
+1:4 titer: 99.43% 
+1:8 titer: 96.28% 
+GMT: 46.48 
+Protective immune responses consistent across age subgroups (1–4, 5–8, 9–12 years). 
+Supportive Studies 
+PRO-VZV-1001 (Phase I) – Safety in adults, adolescents, children 
+Adverse reactions: 18.9% in vaccine group; mostly mild (fever, injection site redness) 
+No serious vaccine-related events 
+PRO-VZV-3002 (Phase III) – Lot-to-lot consistency in children 1–3 years 
+Seroconversion rates: 95.73–97.54% across commercial lots 
+GMTs: 24.47–25.88; equivalent across lots 
+
+Vaccine safety: Adverse reactions 15.48%, mostly Grade 1–2; 5 unrelated SAEs 
+PRO-VZV-3002-1 (Phase IV) – Booster immunization 
+Seropositive rates after initial dose: 97–99% (1:4) 
+Booster response 30 days post-booster: ≥99% seropositive (1:4, 1:8) 
+GMT increase after booster: 68–78 
+Safety: Adverse reactions 7.77%; mainly mild fever; no vaccine-related SAEs 
+PRO-VZV-4001 (Phase IV) – Concomitant administration with Hepatitis A vaccine 
+Immunogenicity: Non-inferior to separate administration; robust antibody responses 
+Safety: Well, tolerated; no serious vaccine-related events 
+PRO-VZV-4002 (Phase III) – Two-dose regimen in ≥13 years 
+Seroconversion rates: Comparable to licensed vaccine 
+GMTs increased markedly post-vaccination 
+Safety: Adverse reactions 13.45%; mostly mild to moderate; no vaccine-related deaths 
+PRO-VZV-4004 (Phase IV) – Long-term immune persistence (5–8 years) 
+Sustained antibody positivity in most participants 
+Booster responses restored high GMTs. 
+
+## ➢ Clinical Safety Overall Safety Across Studies (Phase I–IV, N>20,000):
+
+• Most common local reactions: Injection site redness, pain (<1%) 
+• Most common systemic reactions: Fever (10–14%), mild to moderate 
+• Overall, AE incidence: o Vaccine: 16.6% o Placebo: 17.6% 
+• Serious adverse events (SAEs): <1%; only one possibly vaccine-related (allergic purpura, resolved without sequelae) 
+• No deaths or life-threatening events related to vaccination 
+• Safety across populations: Consistent for infants, children, adolescents, and adults 
+• Post-marketing data: >7.9 million doses administered globally; AE incidence: 14.7 per 100,000; no new safety signals 
+
+## ➢ Overall Conclusion
+
+The live attenuated varicella vaccine demonstrates robust efficacy, strong immunogenicity, and an excellent safety profile across multiple studies and populations. Specifically:
+
+• Efficacy: Provides high protection (87–100%) against varicella infection, including moderate-to-severe cases. 
+• Immunogenicity: Consistently high seroconversion rates and GMTs after primary vaccination and boosters, with durable immune responses and confirmed lot-to-lot consistency. 
+• Safety: Generally mild to moderate adverse reactions; serious vaccine-related events are rare and resolve without sequelae. 
+
+➢ Benefit–Risk Assessment: The vaccine offers a favorable benefit-risk profile for the prevention of varicella in children, adolescents, and adults, supporting its widespread use in routine immunization programs.
+
+• High efficacy: Demonstrated 87–100% protection against varicella and severe disease in children, with robust responses in adolescents and adults. 
+• Strong immunogenicity: High seroconversion rates, durable immune responses, effective booster responses, and lot-to-lot consistency confirmed. 
+• Favorable safety profile: Predominantly mild to moderate AEs, predictable reactogenicity, no unexpected safety concerns. 
+• Overall benefit-risk assessment: The live attenuated varicella vaccine demonstrates a favorable benefit-risk profile for prevention of varicella in individuals aged 12 months and older. 
+
+5. General Conclusion and Recommendations if any: Based on the review of CTD modules and other supplementary documents, the product is approved.
+
+
+
+[5] Public assessment report for biological products — edaegypt.gov.eg
+https://www.edaegypt.gov.eg/media/kkgfp3de/par-v210_egyptvarivax_.pdf
+
+Unit: Technical Assessment Unit
+
+Public assessment report for biological products
+
+(VARIVAX)
+
+Administrative information:
+
+| Trade name of the medicinal product: | VARIVAX"is a vaccine indicated for active immunization for the prevention of varicella in individuals 12 months of age and older. |
+| --- | --- |
+| INN (or common name) of the active substance(s): | Oka/Merck Varicella Virus live attenuated 1350 PFU |
+| Manufacturer of the finished product | Merck, Sharp & Dohme LLC, 770 Sumneytown Pike, West Point, PA 19486 - USA. |
+| Marketing Authorization holder | Merck, Sharp & Dohme, LLC, P.O. Box 4, West Point, PA 19486 – USA. |
+| Applied Indication(s): | Active immunization for the prevention of Varicella in individuals 12 months of age & older |
+| Pharmaceutical form(s) and strength(s): | -Powder & solvent for suspension for subcutaneous injection -Each 0.5 ml dose when reconstituted contains: Oka/Merck Varicella Virus live attenuated 1350 PFU |
+| Route of administration | subcutaneous injection |
+| Type of registration (EMA/FDA – Local) | Imported |
+
+List of abbreviations
+
+| VZV | varicella-zoster virus |
+| --- | --- |
+| PFU | plaque-forming units |
+| PGS | phosphate, gelatin, and sucrose |
+| CFs | Cell factors |
+| HVF | Harvested Virus Fluids |
+| EIA | enzyme immunoassay |
+| EMEA | European Agency for the Evaluation of Medicinal Products |
+| BSA | bovine serum albumin |
+
+| FC | filled container |
+| --- | --- |
+| (USDA) | United States Department of Agriculture |
+| SPGA | sucrose-phosphate-glutamate-albumin |
+| PBS | phosphate buffered saline |
+| AE | Adverse Event |
+| CP | Commercial Product |
+| SAE | Serious Adverse Event |
+| GMT | Geometric Mean Titer |
+| gpELISA | Glycoprotein Enzyme-Linked Immunosorbent Assay |
+| PE34 | Passage Extension 34 |
+| Postdose | Post-vaccination Dose |
+| mL | Milliliter |
+| HHS | House standard |
+
+Table of contents
+
+| | Content | | Page |
+| --- | --- | --- | --- |
+| 1 | General introduction about the product including brief description of the AI, its mode of action and indications. | | 4 |
+| | Quality aspects. | | 4 to 7 |
+| | 2.1 | Introduction. | 4 |
+| 2 | | | |
+| | 2.2 | Drug Substance (Active ingredient). | 4-5 |
+| | 2.3 | Drug product. | 5 -7 |
+| 3 | Non-clinical aspects. | | 7 |
+| 4 | Clinical aspects. | | 9 |
+| 5 | General Conclusion and Recommendations | | 13 |
+
+1. General introduction about the product including brief description of the AI, its mode of action and indications. VARIVAX TM, the refrigerated formulation varicella vaccine, is a sterile lyophilized product prepared by formulating the attenuated Oka/Merck VZV (varicella-zoster virus) strain propagated in MRC-5 cell culture. Each dose, containing 1350 PFU of the live attenuated Varicella Virus, is approximately 0.5 mL after reconstitution and is administered by subcutaneous injection. PGS,and urea are used as stabilizers in VARIVAX.
+
+2. Quality aspects: 
+2.2.1 Introduction 
+VARIVAX"is a vaccine indicated for active immunization for the prevention of varicella in 
+individuals 12 months of age and older. 
+2.2.2 Drug Substance (Active ingredient) 
+• General information Nomenclature: The generic name for the varicella vaccine containing the live, attenuated Oka\Merck strain of varicella-zoster virus is varicella vaccine live (Oka\Merck). Structure Varicella-zoster virus (VZV) is an alpha herpesvirus and is a member of the Varicellovirus genus in the Herpesviridae family of viruses. The active component of the vaccine is the live, attenuated Oka/Merck strain of VZV. General Properties Varicella-zoster virus (VZV) is comprised of an icosahedral nucleocapsid housing the linear double stranded DNA genome, which is successively enveloped by a protein-containing tegument and a host derived lipid envelope. Evidence suggests that both humoral and cellular immune responses contribute to the virus clearance and immunity to reinfection. 
+• Manufacture, process controls and characterization: 
+• Manufacture Merck Sharpe &Dohme LLC (Merck) West Point, Pennsylvania, U.S. site. 
+• Control of Materials. All raw materials and culture media used in the production of varicella drug substance are controlled and tested to ensure that quality acceptance criteria are met. Purchased culture media are prepared only by approved vendors. Audits of vendors are conducted to show that all raw materials and container components used in the manufacture of the culture medium or supplements are satisfactorily sourced, stored, and tested prior to use. 
+• Controls of Critical Steps and Intermediates. Within each manufacturing process step, critical process parameters (CPPs) and critical quality attributes (CQAs) were determined, as well as appropriate limits and acceptance criteria. 
+• Process Validation 
+
+The vaccine bulk manufacturing process was revised in 1998 and was prospectively validated. Process validation was divided into three parts that are representative of the three batch processes used in the manufacture of the dispensed bulk.
+
+• Characterization. -Elucidation of Structure and Other Characteristics Varicella-zoster virus (VZV) is an alpha herpesvirus and is a member of the Varicellovirus genus in the Herpesviridae family of viruses. Virions are composed of an icosahedral nucleocapsid containing the linear, double-stranded DNA genome that is successively enveloped by a protein containing tegument and a host-derived lipid envelope. 
+• Specification Assays are performed at several stages of vaccine bulk processing to confirm absence of extraneous agents, to verify potency and identity, and to provide a measure of quality and process consistency. 
+• Analytical Procedures. Assays involved in control of drug substance are performed according to approved methods. Details for each analytical procedure are provided. 
+• Batch analysis. Release testing results are satisfactory 
+• Reference Standards or Materials. The reference standard used for control of varicella-zoster virus (VZV) potency and identity testing is a VARIVAX TM filled container (FC) lot for which routine release testing has been completed (house standards). It is stored at < -60 °C. 
+• Container closure system Varicella-zoster virus (VZV) process intermediates (harvested virus fluids and final bulks) are stored in 316L, 317L, or other appropriate stainless steel cans (10 L). Packaging Description and Specifications are detailed in the MA file. 
+• Stability of drug substance The results of these stability studies are detailed in the M.A file and support a maximum hold time of up to 6 years at -60 to -80 °C. 
+
+## 2.2.3 Drug product:
+
+• Manufacturing Process Development. Detailed description of Manufacturing Process Development was submitted 
+• Container closure system and their compatibility. The vaccine is supplied in glass vials closed by rubber stoppers and capped with aluminum seals and plastic caps. Their corresponding USP/Ph. Eur. Monographs are described. 
+• Microbiological Attributes. 
+
+The refrigerator-stable varicella virus vaccine is provided in single-dose vials with no preservative. The vaccine is manufactured using a validated aseptic process, and sterility testing is included as part of release testing for every lot. Validation of container closure integrity is carried out.
+
+• Compatibility. Refrigerated formulation varicella virus vaccine is reconstituted just prior to use with sterile diluent. A test for reconstitution time using sterile diluent is included as part of release testing for every lot. In addition, this test was included in the stability protocol for filled containers using consistency lots and clinical stability lots. Stability data to conclusion of the study show no significant change in reconstitution time. All stability data results are provided. 
+• Manufacture of the drug product: - Description of manufacturing process and process controls along with manufacturers and responsibilities. Merck Sharp &Dohme LLC 770 Sumneytown Pike P.O. Box 4 West Point, Pennsylvania, U.S. 19486-0004 
+
+Manufacturing and release activities for varicella virus vaccine refrigerator-stable are performed at the West Point, PA and Durham, NC sites.
+
+Merck Sharp &Dohme BV Waarderweg 39 -2031 BN Haarlem Netherlands
+
+Packaging operations and final market release activities
+
+A process flow diagram with the formulation, filling, lyophilization, and packaging processes are provided
+
+• Control of critical steps and intermediates All processes have been validated and critical process parameters are provided. 
+• Process validation and / or evaluation. All critical process parameters and critical quality attributes met the pre-defined specifications identified in the test protocol. All standard product release testing requirements were also satisfied. 
+• Product specification: -Specifications are provided -No novel excipients used in varicella virus vaccine. 
+• Reference Standards or Materials. Varicella vaccine reference material is used in testing of Filled Container samples in the varicella infectivity assay 
+• Container closure system. -Carton box containing ten single dose (0.5 ml) vials ( glass type I) of lyophilized vaccine with gray bromobutyl or gray chlorobutyl flurotec stopper & flip-off aluminum seal with magenta plastic button & aluminum foil shell (Package A) . -Carton box containing ten vials of clear glass (type I) of diluent with chlorobutyl rubber stopper & sealed with aluminum seal with gray, plastic flip-off cap (Package B). -The drawings and physical dimensions for the components are described. 
+• Stability of the drug product. 
+
+The stability profile of the PGS-urea stabilized vaccine at 2-8 °C is most properly described by the stability data for the consistency lots. Data through 36 months at 2-8 °C are available, as are data through 36 months at 2-8 °C following storage for 12 months at -20 °C.
+
+4.Non –clinical aspect: 
+The Varivax vaccine, a live attenuated varicella virus formulation, was developed without 
+conventional preclinical animal studies. Safety and efficiency of the product was evidenced in 
+clinical studies. 
+
+5.Clinical aspect:
+
+Clinical Efficacy:
+
+The protective efficacy of VARIVAX administered subcutaneously was established by: (1) a placebo-controlled, double-blind clinical trial, (2) comparing varicella rates in vaccinees versus historical controls, and (3) assessing protection from disease following household exposure.
+
+Clinical Data in Children 
+One-Dose Regimen in Children 
+Although no placebo-controlled trial was carried out with refrigerator-stable VARIVAX, a 
+placebo-controlled trial was conducted using a prior formulation containing 17,000 PFU per dose. 
+In this trial, a single dose of VARIVAX protected 96 to 100% of children against varicella over 
+a two-year period. The study enrolled healthy individuals 1 to 14 years of age (n=491 vaccine, 
+n=465 placebo). In the first year, 8.5% of placebo recipients contracted varicella, while no vaccine 
+recipient did, for a calculated protection rate of 100% during the first varicella season. In the 
+second year, when only a subset of individuals agreed to remain in the blinded study (n=163 
+vaccine, n=161 placebo), 96% protective efficacy was calculated for the vaccine group as 
+compared to placebo. 
+In early clinical trials, a total of 4240 children 1 to 12 years of age received 1000 to 1625 PFU of 
+attenuated virus per dose of VARIVAX and have been followed for up to nine years post single 
+dose vaccination. In this group there was considerable variation in varicella rates among studies 
+and study sites, and much of the reported data were acquired by passive follow-up. It was 
+observed that 0.3 to 3.8% of vaccinees per year reported varicella (called breakthrough cases). 
+This represents an approximate 83% (95% confidence interval [CI], 82%, 84%) decrease from 
+the age-adjusted expected incidence rates in susceptible subjects over this same period. In those 
+who developed breakthrough varicella postvaccination, the majority experienced mild disease 
+(median of the maximum number of lesions <50). In one study, a total of 47% (27/58) of 
+breakthrough cases had <50 lesions compared with 8% (7/92) in unvaccinated individuals, and 
+7% (4/58) of breakthrough cases had >300 lesions compared with 50% (46/92) in unvaccinated 
+individuals. 
+
+Among a subset of vaccinees who were actively followed in these early trials for up to nine years 
+postvaccination, 179 individuals had household exposure to varicella. There were no reports of 
+breakthrough varicella in 84% (150/179) of exposed children, while 16% (29/179) reported a mild 
+form of varicella (38% [11/29] of the cases with a maximum total number of <50 lesions; no 
+individuals with >300 lesions). This represents an 81% reduction in the expected number of 
+varicella cases utilizing the historical attack rate of 87% following household exposure to 
+varicella in unvaccinated individuals in the calculation of efficacy. 
+In later clinical trials, a total of 1114 children 1 to 12 years of age received 2900 to 9000 PFU of 
+attenuated virus per dose of VARIVAX and have been actively followed for up to 10 years post 
+single-dose vaccination. It was observed that 0.2% to 2.3% of vaccinees per year reported 
+breakthrough varicella for up to 10 years post single-dose vaccination. This represents an 
+estimated efficacy of 94% (95% CI, 93%, 96%), compared with the age-adjusted expected 
+incidence rates in susceptible subjects over the same period. In those who developed breakthrough 
+varicella postvaccination, the majority experienced mild disease, with the median of the 
+maximum total number of lesions <50. The severity of reported breakthrough varicella, as 
+measured by number of lesions and maximum temperature, appeared not to increase with time 
+since vaccination. 
+Among a subset of vaccinees who were actively followed in these later trials for up to 10 years 
+postvaccination, 95 individuals were exposed to an unvaccinated individual with wild-type 
+varicella in a household setting. There were no reports of breakthrough varicella in 92% (87/95) 
+of exposed children, while 8% (8/95) reported a mild form of varicella (maximum total number 
+of lesions <50; observed range, 10 to 34). This represents an estimated efficacy of 90% (95% CI, 
+82%, 96%) based on the historical attack rate of 87% following household exposure to varicella 
+in unvaccinated individuals in the calculation of efficacy. 
+Two-Dose Regimen in Children 
+In a clinical trial, a total of 2216 children 12 months to 12 years of age with a negative history of 
+varicella were randomized to receive either 1 dose of VARIVAX (n=1114) or 2 doses of 
+VARIVAX (n=1102) given 3 months apart. Subjects were actively followed for varicella, any 
+varicella-like illness, or herpes zoster and any exposures to varicella or herpes zoster on an annual 
+basis for 10 years after vaccination. Persistence of VZV antibody was measured annually for 9 
+years. Most cases of varicella reported in recipients of 1 dose or 2 doses of vaccine were mild. 
+The estimated vaccine efficacy for the 10-year observation period was 94% for 1 dose and 98% 
+for 2 doses (p<0.001). This translates to a 3.4-fold lower risk of developing varicella >42 days 
+postvaccination during the 10-year observation period in children who received 2 doses than in 
+those who received 1 dose (2.2% vs. 7.5%, respectively). 
+Clinical Data in Adolescents and Adults 
+Two-Dose Regimen in Adolescents and Adults 
+In early clinical trials, a total of 796 adolescents and adults received 905 to 1230 PFU of attenuated 
+virus per dose of VARIVAX and have been followed for up to six years following 2-dose 
+
+vaccination. A total of 50 clinical varicella cases were reported >42 days following 2-dose 
+vaccination. Based on passive follow-up, the annual varicella breakthrough event rate ranged 
+from <0.1 to 1.9%. The median of the maximum total number of lesions ranged from 15 to 42 per 
+year. 
+Although no placebo-controlled trial was carried out in adolescents and adults, the protective 
+efficacy of VARIVAX was determined by evaluation of protection when vaccinees received 2 
+doses of VARIVAX 4 or 8 weeks apart and were subsequently exposed to varicella in a household 
+setting. Among the subset of vaccinees who were actively followed in these early trials for up to 
+six years, 76 individuals had household exposure to varicella. There were no reports of 
+breakthrough varicella in 83% (63/76) of exposed vaccinees, while 17% (13/76) reported a mild 
+form of varicella. Among 13 vaccinated individuals who developed breakthrough varicella after 
+a household exposure, 62% (8/13) of the cases reported maximum total number of lesions <50, 
+while no individual reported >75 lesions. The attack rate of unvaccinated adults exposed to a 
+single contact in a household has not been previously studied. Utilizing the previously reported 
+historical attack rate of 87% for wild-type varicella following household exposure to varicella 
+among unvaccinated children in the calculation of efficacy, this represents an approximate 80% 
+reduction in the expected number of cases in the household setting. 
+In later clinical trials, a total of 220 adolescents and adults received 3315 to 9000 PFU of attenuated 
+virus per dose of VARIVAX and have been actively followed for up to six years following 2- 
+dose vaccination. A total of 3 clinical varicella cases were reported >42 days following 2-dose 
+vaccination. Two cases reported <50 lesions and none reported >75. The annual varicella 
+breakthrough event rate ranged from 0 to 1.2%. Among the subset of vaccinees who were actively 
+followed in these later trials for up to five years, 16 individuals were exposed to an unvaccinated 
+individual with wild-type varicella in a household setting. There were no reports of breakthrough 
+varicella among the exposed vaccinees. 
+There are insufficient data to assess the rate of protective efficacy of VARIVAX against the serious 
+complications of varicella in adults (e.g., encephalitis, hepatitis, pneumonitis) and during 
+pregnancy (congenital varicella syndrome). 
+
+Clinical Safety:
+
+Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a vaccine cannot be directly compared to rates in the clinical trials of another vaccine and may not reflect the rates observed in clinical practice. Vaccine-related adverse reactions reported during clinical trials were assessed by the study investigators to be possibly, probably, or definitely vaccine-related and are summarized below. In clinical trials, VARIVAX was administered subcutaneously to over 11,000 healthy children, adolescents, and adults. In a double-blind, placebo-controlled study among 914 healthy children and adolescents who were serologically confirmed to be susceptible to varicella, the only adverse reactions that occurred at a significantly (p<0.05) greater rate in vaccine recipients than in placebo recipients were pain and redness at the injection site.
+
+Children 1 to 12 Years of Age 
+One‑Dose Regimen in Children 
+In clinical trials involving healthy children monitored for up to 42 days after a single dose of VARIVAX, 
+the frequency of fever, injection‑site complaints, or rashes were reported as shown in Table 1: 
+
+Table 1: Fever, Local Reactions, and Rashes (%) in Children 1 to 12 Years of Age 0 to 42 Days After Receipt of a Single Dose of VARIVAX
+
+| Reaction | N | % Experiencing Reaction | Peak Occurrence During Postvaccination Days |
+| --- | --- | --- | --- |
+| Fever 102.0°F (38.9°C) Oral | 8824 | 14.7% | 0 to 42 |
+| Injection‑site complaints (pain/soreness, swelling and/or erythema, rash, pruritus, hematoma, induration, stiffness) | 8913 | 19.3% | 0 to 2 |
+| Varicella‑like rash (injection site) Median number of lesions | 8913 | 3.4% 2 | 8 to 19 |
+| Varicella‑like rash (generalized) Median number of lesions | 8913 | 3.8% 5 | 5 to 26 |
+
+In addition, adverse events occurring at a rate of ≥1% are listed in decreasing order of frequency: upper 
+respiratory illness, cough, irritability, fatigue, disturbed sleep, diarrhea, loss of appetite, vomiting, otitis, 
+headache, malaise, abdominal pain, other rash, nausea, chills, lymphadenopathy, myalgia, lower respiratory 
+illness, allergic reactions (including allergic rash, hives), stiff neck, arthralgia, itching. 
+Pneumonitis has been reported rarely (<1%) in children vaccinated with VARIVAX. 
+Febrile seizures have occurred at a rate of <0.1% in children vaccinated with VARIVAX. 
+Clinical safety of refrigerator-stable VARIVAX (n=635) was compared with that of the licensed frozen 
+formulation of VARIVAX (n=323) for 42 days postvaccination in U.S. children 12 to 23 months of age. The 
+safety profiles were comparable for the two different formulations. Pain/tenderness/soreness (24.8 to 28.9%) 
+and erythema (18.4 to 21.0%) were the most commonly reported local reactions. The most common systemic 
+adverse events (reported by ≥10% of subjects in one or more treatment groups, irrespective of causal 
+relationship to vaccination) were: fever ≥102.0°F, oral equivalent (27.0 to 29.2%), upper respiratory infection 
+(26.9 to 29.7%), otitis media (12.0 to 14.1%), cough (11.0 to 15.1%), rhinorrhea (8.7 to 10.6%), and irritability 
+(6.5 to 11.9%). Six subjects reported serious adverse events. 
+Two-Dose Regimen in Children 
+Nine hundred eighty-one (981) subjects in a clinical trial received 2 doses of VARIVAX 3 months apart 
+and were actively followed for 42 days after each dose. The 2-dose regimen of varicella vaccine had a safety 
+profile comparable to that of the 1-dose regimen. The overall incidence of injection-site clinical complaints 
+(primarily erythema and swelling) observed in the first 4 days following vaccination was 25.4% Postdose 2 
+
+QF:BioInn.005.03 Issue / Revision: 8/0 Issue-Date: 12/05/2025 Revision Date: --/--/---- Page 10 of 13 and 21.7% Postdose 1, whereas the overall incidence of systemic clinical complaints in the 42-day follow up period was lower Postdose 2 (66.3%) than Postdose 1 (85.8%). Adolescents (13 Years of Age and Older) and Adults
+
+In clinical trials involving healthy adolescents and adults, the majority of whom received two doses of VARIVAX and were monitored for up to 42 days after any dose, the frequencies of fever, injection‑site
+
+complaints, or rashes are shown in Table 2.
+
+Table 2: Fever, Local Reactions, and Rashes (%) in Adolescents and Adults 0 to 42 Days After Receipt of VARIVAX
+
+| Reaction | N | % Post Dose 1 | Peak Occurrence in Postvaccination Days | N | % Post Dose 2 | Peak Occurrence in Postvaccination Days |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fever 100.0°F (37.8°C) Oral | 1584 | 10.2% | 14 to 27 | 956 | 9.5% | 0 to 42 |
+| Injection‑site complaints (soreness, erythema, swelling, rash, pruritus, pyrexia, hematoma, induration, numbness) | 1606 | 24.4% | 0 to 2 | 955 | 32.5% | 0 to 2 |
+| Varicella‑like rash (injection site) Median number of lesions | 1606 | 3% 2 | 6 to 20 | 955 | 1% 2 | 0 to 6 |
+| Varicella‑like rash (generalized) Median number of lesions | 1606 | 5.5% 5 | 7 to 21 | 955 | 0.9% 5.5 | 0 to 23 |
+
+In addition, adverse events reported at a rate of ≥1% are listed in decreasing order of frequency: upper respiratory illness, headache, fatigue, cough, myalgia, disturbed sleep, nausea, malaise, diarrhea, stiff neck, irritability, lymphadenopathy, chills, abdominal pain, loss of appetite, arthralgia, otitis, itching, vomiting, other rashes, lower respiratory illness, allergic reactions (including allergic rash, hives). In a randomized open-label clinical trial (NCT00432523), conducted in France and Germany, 752 children 12 months through 18 months of age received M-M-R II concomitantly administered with VARIVAX at a separate site, by either the intramuscular (n=374) or subcutaneous (n=378) route. In the overall population, 55.3% were male and the median age was 13.2 months. Local and systemic solicited adverse reactions were recorded by parents or guardians using standardized diary cards. Local solicited reactions were recorded for 4 days after vaccination, and systemic solicited adverse reactions were recorded for 42 days after vaccination. In the event that a participant experienced a rash or a mumps-like illness, parents and/or guardians were instructed to contact the investigator for an examination as soon as possible and no later than 72 hours following onset of symptoms. The nature of any rash was characterized by principal investigator either as measles-like, rubella-like, varicella-like or “other”. Study investigators reviewed the diary card with the participant or participant’s legal guardian 42 days after vaccination to ensure consistency with protocol definitions. Table 3 below presents the frequency of solicited adverse reactions based on the
+
+final assessment by the study investigators.
+
+Table 3: Proportion of Participants Reporting Solicited Adverse Reactions Following Vaccination with VARIVAX Concomitantly Administered with M-M-R II, by the Intramuscular or Subcutaneous Route Intramuscular N=374 %
+
+Subcutaneous 
+N=376 
+% 
+
+| Solicited local reactions at Varivax injection site (Days 0 to 4)* | | |
+| --- | --- | --- |
+| † Erythema | 8.8 | 16.8 |
+| Mild | 8.0 | 12.8 |
+| Moderate | 0.5 | 3.7 |
+| Severe | 0 | 0 |
+| Missing | 0.3 | 0.3 |
+| ‡ Pain | 7.0 | 8.5 |
+| Mild | 4.8 | 7.2 |
+| Moderate | 2.1 | 1.3 |
+| Severe | 0 | 0 |
+| † Swelling | 3.2 | 4.8 |
+| Mild | 1.6 | 3.5 |
+| Moderate | 1.1 | 0.5 |
+| Severe | 0 | 0 |
+| Missing | 0.5 | 0.8 |
+| Solicited systemic adverse reactions (Days 0 to 42) | | |
+| Measles-like rash (Days 0 to 42) | § 2.9 | 2.7 |
+| § Rubella-like rash (Days 0 to 42) | 2.7 | 2.7 |
+| Varicella-like rash (Days 0 to 42) | § 0.5 | 3.2 |
+| Mumps-like illness (Days 0 to 42) | 0 | 0.3 |
+| Fever (temperature ≥38.0°C) (Days 0 to 42) | ¶,# 66.5 | 66.8 |
+| 38.0-38.5°C | 20.4 | 22.2 |
+| ˃38.5-39.0°C | 17.4 | 16.6 |
+| ˃39.0-39.5°C | 14.2 | 13.4 |
+| ˃39.5-40.0°C | 11.8 | 11.0 |
+| ˃40.0°C | 2.7 | 3.7 |
+
+N=total number of participants in the group 
+* During the post vaccination monitoring period (0-42 days), eight participants experienced a varicella-like injection-site rash at the 
+VARIVAX injection site. All were reported in the subcutaneous group. 
+† Intensity of injection site reaction: mild or ≤2.5 cm; moderate or >2.5 to ≤5.0 cm; severe or >5.0 cm. 
+‡ Intensity of pain: mild: awareness of symptom but easily tolerated; moderate: definitely acting like something is wrong; severe: 
+extremely distressed or unable to do usual activities. 
+§ Testing to distinguish between rash caused by wild-type or vaccine virus was not performed. Reports of measles-, rubella-, and 
+varicella-like rash included 3 reports of measles, 1 report of rubella, and 1 report of varicella, all with onset within 15 days 
+post‑vaccination. 
+¶ The percentage of fever is defined within the population who had valid temperature measurements. One participant in IM group and 
+two participants in SC group did not have temperature measurements and were excluded from the denominator; resulting in N=374 
+and N=376, respectively. 
+# In the IM Group 92.3% of fevers were documented using the rectal route of measurement and 7.7% of fevers were documented only 
+by the axillary route of measurement. In the SC Group 89.6% of fevers were documented using the rectal route of measurement and 
+10.4% of fevers were documented only by the axillary route of measurement. 
+
+Unsolicited adverse events that occurred within 42 days following vaccination were recorded using diary cards supplemented by medical review. Data on unsolicited adverse events were transcribed into the study database during an on-site visit at day 42. The rates and types of reported adverse events (AEs) across groups were similar and included common clinical events that are often reported in the evaluated populations. Serious adverse events occurred at rates of 0.3% and 1% in the intramuscular and subcutaneous groups, respectively. One moderate intensity case of otitis media occurred in a participant in the subcutaneous group was considered related to the vaccination. Herpes Zoster Overall, 9454 healthy children (12 months to 12 years of age) and 1648 adolescents and adults (13 years of age and older) have been vaccinated with VARIVAX in clinical trials. Eight cases of herpes zoster have been reported in children during 42,556 person‑years of follow‑up in clinical trials, resulting in a calculated incidence of at least 18.8 cases per 100,000 person‑years. The completeness of this reporting has not been determined. One case of herpes zoster has been reported in the adolescent and adult age group during 5410 person‑years of follow‑up in clinical trials, resulting in a calculated incidence of 18.5 cases per 100,000 person‑years. All 9 cases were mild and without sequelae. Two cultures (one child and one adult) obtained from vesicles were positive for wild‑type VZV as confirmed by restriction endonuclease analysis The long‑term effect of VARIVAX on the incidence of herpes zoster, particularly in those vaccinees exposed to wild‑type varicella, is unknown at present. The long‑term effect of VARIVAX on the incidence of herpes zoster, particularly in those vaccinees exposed to wild‑type varicella, is unknown at present. In children, the reported rate of herpes zoster in vaccine recipients appears not to exceed that previously determined in a population-based study of healthy children who had experienced wild‑type varicella. The incidence of herpes zoster in adults who have had wild‑type varicella infection is higher than that in children.. The incidence of herpes zoster in adults who have had wild‑type varicella infection is higher than that in children.
+
+## Overall Conclusion:
+
+Varicella virus vaccine live (Oka/Merck) is indicated for vaccination against varicella in 
+individuals 12 months of age and older. 
+Varicella virus vaccine live (Oka/Merck) is a live, attenuated virus vaccine (a lyophilized 
+preparation of the Oka/Merck strain of varicella, ≥1350PFU) administered subcutaneously or 
+intramuscularly, depending on the market. Following vaccination, live vaccine viruses 
+replicate to induce an immune response. 
+Overall, Varicella virus vaccine live (Oka/Merck) maintains a favorable benefit-risk ratio against 
+varicella in individuals 12 months of age as confirmed by the available efficacy and safety data. 
+5.General Conclusion and Recommendations if any: 
+Based on the review of CTD modules and other supplementary documents, the product is 
+approved. 
+

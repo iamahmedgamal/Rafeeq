@@ -1,3 +1,4 @@
+import VaccineEvidence from './VaccineEvidence'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appContent'
 import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
@@ -450,7 +451,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           })}</>}
           {vacFilter!=='mandatory'&&!!st.optional.length&&<>
             <p className="mt-1 inline-block rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">اختياري</p>
-            <p className="text-[11px] leading-5 text-slate-500">المواعيد والتوفر والسعر والسن المناسب للتطعيمات الاختيارية لسه ما اتأكدناش منها من مصدر رسمي. وجود البند تحت عمر معين هنا للترتيب بس، مش توصية بسن. اسأل الجهة أو الطبيب، والجدول الرسمي ممكن يتغير.</p>
+            <p className="text-[11px] leading-5 text-slate-500">راجع «المصدر الطبي والحدود» لكل بند: فيه معلومات رسمية تخص منتجات بعينها، لكن مش جدول اختياري موحّد لكل الأطفال. عنوان العمر للترتيب فقط، مش توصية. التوفر والسعر مش متحققين، والقرار حسب المنتج وسجل الطفل والطبيب.</p>
             {st.optional.map(v=>{
               const ok=(active?.vaccines||[]).includes(v.id)
               const vMeta=active?.vacMeta?.[v.id]||{}
@@ -459,6 +460,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
                   <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
                   <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.unverified&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}</div>
                 </label>
+                <VaccineEvidence itemId={v.id} hasOverride={!!v.contentSource}/>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                   <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
                   <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / فرع فاكسيرا" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>

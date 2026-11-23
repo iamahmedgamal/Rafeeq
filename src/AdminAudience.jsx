@@ -1,4 +1,5 @@
 import { toDate, providerOf, DAY } from './admin/analytics'
+import { useMetricClock } from './admin/useMetricClock'
 import { CAMPAIGN_GROUP_LIMIT, campaignPushBatches } from './admin/campaign'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { adminApi } from './admin/api'
@@ -11,7 +12,7 @@ import {audit} from './audit'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
-const days=t=>{const date=toDate(t);const age=date?(Date.now()-date.getTime())/DAY:Infinity;return age<0?Infinity:age}
+const days=(t,now=Date.now())=>{const date=toDate(t);const age=date?(now-date.getTime())/DAY:Infinity;return age<0?Infinity:age}
 const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'—'}
 const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
 
@@ -22,8 +23,11 @@ export default function AdminAudience({ canReadTickets }){
   const [m,setM]=useState({kind:'inbox',category:'general',targetTab:'home',scheduledFor:'',title:'',body:'',push:true}),[st,setSt]=useState('')
   const [sources,setSources]=useState({}),[sending,setSending]=useState(false),[confirmation,setConfirmation]=useState(null)
   const sendLock=useRef(false)
+  const loadRevision=useRef(0)
+  const metricNow=useMetricClock()
   const load=async()=>{
-    setSources({})
+    const revision=++loadRevision.current
+    setSources({});setUsers([]);setTickets([]);setTokens({});setHist([])
     await Promise.all([
       ['users',query(collection(db,'users'),orderBy('lastSeen','desc'),limit(1000)),setUsers],
       ['tokens',collection(db,'fcmTokens'),rows=>setTokens(Object.fromEntries(rows.filter(row=>row.token).map(row=>[row.id,true])))],
@@ -32,16 +36,17 @@ export default function AdminAudience({ canReadTickets }){
     ].map(async ([key,ref,update])=>{
       try{
         const snapshot=await getDocsFromServer(ref)
+        if(revision!==loadRevision.current)return
         update(snapshot.docs.map(row=>({...row.data(),id:row.id,uid:row.data().uid||row.id})))
         setSources(previous=>({...previous,[key]:'ready'}))
-      }catch{setSources(previous=>({...previous,[key]:'error'}))}
+      }catch{if(revision===loadRevision.current)setSources(previous=>({...previous,[key]:'error'}))}
     }))
   }
-  useEffect(()=>{load()},[canReadTickets])
+  useEffect(()=>{load();return()=>{loadRevision.current++}},[canReadTickets])
   const nq=catalogSearchKey(q)
   const isGoogle=user=>providerOf(user)==='google.com'
   const shown=users.filter(u=>(authFlt==='all'||(authFlt==='google'?isGoogle(u):providerOf(u)==='anonymous'))&&(!nq||[u.name,u.email,u.uid,u.device].some(value=>catalogSearchKey(value).includes(nq)))).slice(0,60)
-  const match=u=>(flt.auth==='any'||(flt.auth==='yes'?isGoogle(u):providerOf(u)==='anonymous'))&&(flt.push==='any'||!!tokens[u.id])&&(flt.platform==='any'||u.platform===flt.platform)&&(flt.active==='any'||days(u.lastSeen)<=+flt.active)&&(flt.installed==='any'||!!u.standalone)
+  const match=u=>(flt.auth==='any'||(flt.auth==='yes'?isGoogle(u):providerOf(u)==='anonymous'))&&(flt.push==='any'||!!tokens[u.id])&&(flt.platform==='any'||u.platform===flt.platform)&&(flt.active==='any'||days(u.lastSeen,metricNow)<=+flt.active)&&(flt.installed==='any'||!!u.standalone)
   const matches=mode==='all'?[]:mode==='filter'?users.filter(match):users.filter(u=>picked.includes(u.id))
   const targets=matches.slice(0,CAMPAIGN_GROUP_LIMIT)
   const pushCount=mode==='all'?Object.keys(tokens).length:targets.filter(u=>tokens[u.id]).length
@@ -71,7 +76,7 @@ export default function AdminAudience({ canReadTickets }){
           if(!response.ok||response.skipped){incomplete=true;continue}
           sent+=Number(response.sent)||0
         }
-        result+=sent?` خدمة الإشعارات قبلت الإرسال لـ ${sent} جهاز.`:' إشعار الموبايل ما اتأكدش.'
+        result+=sent?` خدمة الإشعارات قبلت ${sent} طلب إرسال، مش تأكيد وصول أو عدد أجهزة فريدة.`:' إشعار الموبايل ما اتأكدش.'
         if(sent&&incomplete)result+=' بعض دفعات الإشعارات ما اتأكدتش.'
       }
       await audit('إرسال رسالة',plan.all?'للجميع':`مجموعة (${plan.uids.length})`)
@@ -89,19 +94,19 @@ export default function AdminAudience({ canReadTickets }){
       onCancel={()=>setConfirmation(null)} onConfirm={()=>{const plan=confirmation;setConfirmation(null);send(plan)}}/>
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">عينة المستخدمين ({sources.users==='ready'?users.length:'—'})</h2><button className="text-xs underline" onClick={load}>تحديث</button></div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">أحدث 1000 سجل مستخدم عنده lastSeen؛ المعروض حتى 60 نتيجة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات أحدث 15 رسالة. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
       <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.id} onClick={()=>setOpen(u.id===open?null:u.id)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.id?'border-brand bg-emerald/10':'border-slate-200 dark:border-night-line')}>
         <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500 dark:text-slate-400" dir="ltr">{u.email}</span></span><span className="text-slate-500 dark:text-slate-400">{ago(u.lastSeen)}</span></div>
-        <p className="text-slate-500 dark:text-slate-400">{u.platform||'—'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · Push مفعّل':''}{sources.tickets==='ready'&&` · تذاكر: ${tickets.filter(t=>t.uid===u.uid).length}`}</p></button>)}
+        <p className="text-slate-500 dark:text-slate-400">{u.platform||'—'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · سجل ربط إشعارات موجود':''}{sources.tickets==='ready'&&` · تذاكر في العينة: ${tickets.filter(t=>t.uid===u.uid).length}`}</p></button>)}
         {sources.users==='error'&&<p role="alert" className="text-xs">قائمة المستخدمين ما اتحمّلتش.</p>}
         {!sources.users&&<p role="status" className="text-xs">جاري تحميل المستخدمين…</p>}
         {sources.users==='ready'&&!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش مستخدمين مطابقين للبحث.</p>}</div>
       {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-night p-3 text-xs">
         <p className="text-sm font-bold">{o.name||'زائر'}</p>
-        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {o.firstSeen?.slice(0,10)||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
-        {sources.tickets==='ready'&&<p className="font-bold">تاريخ الدعم ({oT.length})</p>}
+        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {toDate(o.firstSeen)?.toLocaleDateString('ar-EG-u-nu-latn')||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
+        {sources.tickets==='ready'&&<p className="font-bold">تاريخ الدعم في العينة ({oT.length})</p>}
         {oT.map(t=><p key={t.id} className="rounded-lg bg-white p-2">{(t.status||'open')==='open'?'[مفتوحة] ':(t.status==='answered'?'[تم الرد] ':'[مغلقة] ')}{(t.text||'').slice(0,120)}</p>)}
         <button className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand" onClick={()=>{setMode('selected');setPicked(p=>p.includes(o.id)?p:[...p,o.id])}}>ضيفه لمجموعة الإرسال</button></div>}
     </div>
@@ -110,12 +115,13 @@ export default function AdminAudience({ canReadTickets }){
       <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100 dark:bg-night dark:text-line')}>{l}</button>)}</div>
       {mode==='filter'&&<div className="grid grid-cols-2 gap-2">
         <Sel v={flt.auth} set={v=>setFlt({...flt,auth:v})} opts={[['any','الحساب: الكل'],['yes','مسجل بجوجل'],['no','زائر']]}/>
-        <Sel v={flt.push} set={v=>setFlt({...flt,push:v})} opts={[['any','Push: الكل'],['on','Push مفعّل فقط']]}/>
+        <Sel v={flt.push} set={v=>setFlt({...flt,push:v})} opts={[['any','Push: الكل'],['on','سجل ربط إشعارات موجود']]}/>
         <Sel v={flt.platform} set={v=>setFlt({...flt,platform:v})} opts={[['any','الجهاز: الكل'],['android','أندرويد'],['ios','آيفون'],['desktop','كمبيوتر']]}/>
         <Sel v={flt.active} set={v=>setFlt({...flt,active:v})} opts={[['any','النشاط: أي وقت'],['1','آخر يوم'],['7','آخر 7 أيام'],['30','آخر 30 يوم']]}/>
         <Sel v={flt.installed} set={v=>setFlt({...flt,installed:v})} opts={[['any','التثبيت: الكل'],['yes','مثبّت كتطبيق']]}/></div>}
       {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
-      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين':targets.length+' من العينة'} · أجهزة مسجّلة للإشعارات: {sources.tokens==='ready'?pushCount:'—'}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
+      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين':targets.length+' من العينة'} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {sources.tokens==='ready'?pushCount:'—'}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">علامة التثبيت جاية من standalone وقت تسجيل الزيارة، مش كشف حالي بكل التطبيقات المثبتة. عداد الربط من مستندات fcmTokens، مش عدد أجهزة فريدة أو توكنات صالحة.</p>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
         {[['push','Push عبر FCM للمتصفحات المدعومة','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
           const active=(m.kind===kd&&m.push===ps)

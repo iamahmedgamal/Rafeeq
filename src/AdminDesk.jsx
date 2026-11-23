@@ -79,7 +79,7 @@ export default function AdminDesk({onOpenUser}){
     <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
     {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
 
-  return <div><PageHeader title="الدعم الفني" subtitle="راجع التذاكر المفتوحة وردّ من نفس المحادثة."/>
+  return <div><PageHeader title="الدعم الفني" subtitle="الأحدث حتى 300 تذكرة. العدادات والبحث في العينة دي، مش كل تاريخ الدعم. راجع التذاكر وردّ من نفس المحادثة."/>
     <div className="grid gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
     <div className={'space-y-2 '+(sel?'hidden md:block':'')}>
       <div className="flex flex-wrap gap-1.5">{[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']].map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{l}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>

@@ -5,7 +5,7 @@ import { storedConversationMetrics, loadedConversationMetrics, mergeConversation
 import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, ShieldCheck, User, X } from 'lucide-react'
 import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Segmented, Stat, Toggle, cx, fmtNum, inputCls } from './ui'
 import { dailySeries, pct, providerOf, toDate } from './analytics'
-import { summarizeAiWindow } from './aiUsageMetrics'
+import { summarizeAiWindow, validAiUsageSummary } from './aiUsageMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
@@ -140,7 +140,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
     readAdminSource(async () => {
       const result = await adminApi('/api/ai', { action: 'admin_ai_stats' })
       if (!result.ok) throw result
-      if (result.metricVersion !== 2 || !Number.isSafeInteger(result.total) || result.total < 0) throw { code: 'invalid-response' }
+      if (!validAiUsageSummary(result)) throw { code: 'invalid-response' }
       return result
     }).then(result => { if (revision === statsRevision.current) { setStats(result.value); setStatsState(result.state) } })
     readAdminSource(async () => {
@@ -149,7 +149,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
     }).then(result => { if (revision === statsRevision.current) { setLogs(result.value); setLogsState(result.state) } })
   }
   const retryStats = async () => {
-    setStatsState('loading'); setLogsState('loading')
+    setStats(null);setLogs(null);setStatsState('loading'); setLogsState('loading')
     try { await disableNetwork(db); await enableNetwork(db) } catch { /* Each confirmed read below reports its own failure. */ }
     loadStats()
   }

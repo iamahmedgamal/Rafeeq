@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from 'react'
 import {collection,doc,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
-import {getServiceGovernance,isStaleRecord} from './data/governance'
+import {serviceReviewStatus} from './admin/serviceReviewStatus'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
@@ -46,25 +46,24 @@ export default function AdminPrices(){
     finally{lock.current=false;setSaving(false)}
   }
   const reviewList = BUILTIN.map(x => {
-    const merged = { ...x, ...(over[x.id] || {}) }
-    const g = getServiceGovernance(x.id)
-    const last = merged.verifiedAt || g.lastVerified
-    return { id: x.id, name: x.name, last, stale: isStaleRecord(last, 90), sourceUrl: g.sourceUrl }
+    const merged={...x,...(over[x.id]||{})}
+    const review=serviceReviewStatus(merged)
+    return {id:x.id,name:x.name,...review,feesReviewed:review.checkedFields.includes('fees')||review.checkedFields.includes('current-tariff')}
   })
-  const staleCount = reviewList.filter(r => r.stale).length
+  const unconfirmedFees=reviewList.filter(r=>!r.feesReviewed||r.state==='stale').length
 
   return <div className="space-y-3">
     <PageHeader title="أسعار الخدمات" actions={<Button disabled={saving||loadState==='loading'} onClick={load}>تحديث البيانات</Button>}/>
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between">
         <h2 className="font-bold">حوكمة المحتوى وحالة المراجعة</h2>
-        {loadState==='ready'&&<span className={'rounded-full px-2.5 py-0.5 text-xs font-bold '+(staleCount?'bg-coral/15 text-coral':'bg-mint/50 text-navy')}>{staleCount?`${staleCount} تحتاج مراجعة (>90 يوم)`:'مفيش خدمات متأخرة في المراجعة'}</span>}
+        {loadState==='ready'&&<span className="rounded-full bg-coral/15 px-2.5 py-0.5 text-xs font-bold text-coral">{unconfirmedFees} خدمة من {reviewList.length} رسومها محتاجة تحقق أو مراجعة حديثة</span>}
       </div>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
         {reviewList.slice(0, 6).map(r => (
-          <div key={r.id} className="flex items-center justify-between rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
+          <div key={r.id} className="flex flex-col items-start gap-1 rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
             <span className="truncate font-semibold">{r.name}</span>
-            <span className={r.stale ? 'font-bold text-coral' : 'text-slate-500 dark:text-slate-400'} dir="ltr">{r.last}</span>
+            <span className="text-slate-500 dark:text-slate-400">{r.feesReviewed&&r.state!=='stale'?'فحص حقول يشمل الرسوم، مش ضمان سعر حالي':'الرسوم غير مؤكدة'} · <bdi>{r.date||'بدون تاريخ فحص'}</bdi></span>
           </div>
         ))}
       </div>
@@ -80,7 +79,7 @@ export default function AdminPrices(){
       {loadState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">الأسعار الحالية ما اتحمّلتش. حدّث البيانات قبل التعديل.</p>}
       {st&&<p role="status" className="text-xs font-semibold">{st}</p>}
     </div>
-    <h3 className="text-sm font-bold">سجل تغييرات الأسعار</h3>
+    <h3 className="text-sm font-bold">سجل تغييرات الأسعار (أحدث 30 سجل)</h3>
     {log.map(x=><div key={x.id} className={card+' text-sm'}><p className="font-bold">{x.svcName} · {x.label}</p><p>{x.old} ج ← {x.new} ج</p><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{x.source||''} · {x.by}</p></div>)}
     {historyState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
     {historyState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل الأسعار ما اتحمّلش.</p>}

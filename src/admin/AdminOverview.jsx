@@ -3,8 +3,8 @@ import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, quer
 import { db } from '../firebase'
 import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
 import { BarList, Button, Card, ColumnChart, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
-import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, providerOf } from './analytics'
-import { METRIC_DEFINITIONS } from './metricDefinitions'
+import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
+import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
 import { readAdminSource, sourceMessage } from './sourceStatus'
@@ -58,7 +58,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if (canReadAuthStats) readAdminSource(async () => {
       const result = await adminApi('/api/account', { action: 'auth_stats' }, 10000)
       if (!result.ok) throw result
-      if (!result.byProvider || typeof result.byProvider !== 'object' || result.providerMode !== 'linked-memberships') throw { code: 'invalid-response' }
+      if (!validAuthMetricSummary(result)) throw { code: 'invalid-response' }
       return result
     }).then(result => {
       if (active) { setAuthStats(result.value); setAuthErr(sourceMessage(result.state)) }
@@ -165,18 +165,18 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
         </Card>
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
-          {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} /> : <Empty title={status('users')} />}
+          {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من Firebase Auth غير متاحة: {authErr}</p>}
         </Card>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط">{d.usersLoaded ? <BarList items={platforms} /> : <Empty title={status('users')} />}</Card>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين">{d.usersLoaded ? <BarList items={versions} total={users.length} emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('users')} />}</Card>
+        <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط">{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين">{d.usersLoaded ? <BarList items={versions} total={users.length} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('users')} />}</Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
-            { label: 'زيارات الموقع ضمن أحدث 5000 حدث / 90 يوم', value: events?.filter(e => e.p === 'landing_visit').length },
+            { label: 'زيارات الموقع ضمن أحدث 5000 حدث / 90 يوم', value: Array.isArray(events)?countSince(events.filter(e=>e.p==='landing_visit'),e=>e.ts,90*DAY,metricNow):null },
             { label: 'أحداث تثبيت مسجلة داخل التطبيق', value: d.st?.installs },
             { label: 'سجلات مستخدمين في Firestore', value: total },
             { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
