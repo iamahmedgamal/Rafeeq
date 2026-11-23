@@ -48,6 +48,7 @@ export function mergeSchoolDirectory(...catalogs) {
       const merged = { ...previous, ...fields }
       // A stale aggregator cache must not inherit a newer official field's evidence.
       for (const [field, evidence] of Object.entries(schoolFieldEvidence(previous))) {
+        if(fields.schoolEdit?.verification==='unconfirmed'&&Array.isArray(fields.schoolEdit.fields)&&fields.schoolEdit.fields.includes(field)){merged.fieldSources={...merged.fieldSources};delete merged.fieldSources[field];continue}
         const incoming = schoolFieldEvidence(fields)[field]
         const newer = incoming && incoming.checkedAt >= evidence.checkedAt
         if (!newer) {

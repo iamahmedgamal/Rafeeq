@@ -270,7 +270,8 @@ export default function Schools({ onOpenService, lang='ar' }) {
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
               </div>
-              {!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
+              {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
+              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi dir="ltr" className="whitespace-nowrap">{s.schoolEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الإدخال</a></p>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {!s.sourceUrl && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.</p>}
               {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-[11px] leading-5 text-brand dark:text-emerald" data-testid="school-field-evidence">
