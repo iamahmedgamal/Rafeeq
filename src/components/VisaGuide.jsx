@@ -1,9 +1,9 @@
-import { useState } from 'react'
-import { visaPreparation } from '../utils/visaPreparation'
+import { useEffect, useState } from 'react'
+import { mergeVisaDocumentOverrides } from '../utils/visaDocumentOverrides'
 import { Check, ExternalLink, FileText } from 'lucide-react'
 import { VISA_GUIDES } from '../data/visaGuides'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { normalizeAppContent, visaNoteFor } from '../utils/appContent'
+import { normalizeAppContent, visaNoteFor, visaProcedureFor } from '../utils/appContent'
 
 const KIND = { official: 'رسمي', 'official-listing': 'قائمة على منصة رسمية', 'authorized-agent': 'وكيل معتمد' }
 
@@ -23,7 +23,10 @@ export default function VisaGuide() {
   const [prepared, setPrepared] = useState({})
   const g = VISA_GUIDES[ci]
   const t = g.types[ti] || g.types[0]
-  const prep = visaPreparation(g.id, t)
+  const procedure = visaProcedureFor(appContent?.items, g.id, t.id)
+  const prep = mergeVisaDocumentOverrides(g.id, t, appContent?.items)
+  const documentRevision = JSON.stringify([...prep.documents, ...prep.guidance].map(row => [row.id, row.text, row.contentSource]))
+  useEffect(() => { setPrepared({}) }, [documentRevision])
   const byId = Object.fromEntries(g.sources.map(s => [s.id, s]))
   return (
     <div className="space-y-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2" data-testid="visa-guide">
@@ -36,15 +39,16 @@ export default function VisaGuide() {
       <details className="text-xs leading-6 text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">حدود الدليل ومراجعة المصادر · <bdi dir="ltr" className="inline-block whitespace-nowrap">{g.readAt}</bdi></summary><p className="pt-1">{g.intro} تاريخ اطلاعنا على المصادر: {g.readAt} (مش تاريخ نشرها).</p></details>
       <div className="space-y-3 rounded-2xl bg-paper p-3 text-xs leading-6 dark:bg-night">
         <details className="rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer text-xs font-bold">قبل تجهيز الأوراق · مين يقدر يقدّم؟</summary><p className="pt-2">{t.eligibility.text}<Srcs ids={t.eligibility.src} byId={byId} /></p></details>
-        {!!prep.guidance.length&&<section className="space-y-2 rounded-xl border border-amber-200 p-3 dark:border-amber-900"><h4 className="text-xs font-bold">شروط وتنبيهات، مش أوراق تتحط عليها علامة تجهيز</h4>{prep.guidance.map(d=><p key={d.id} className="text-xs leading-6">{d.text}<Srcs ids={d.src} byId={byId}/></p>)}</section>}
+        {!!prep.guidance.length&&<section className="space-y-2 rounded-xl border border-amber-200 p-3 dark:border-amber-900"><h4 className="text-xs font-bold">شروط وتنبيهات، مش أوراق تتحط عليها علامة تجهيز</h4>{prep.guidance.map(d=><p key={d.id} className="text-xs leading-6">{d.text}{d.contentSource ? <a href={d.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل البند · <bdi dir="ltr">{d.contentSource.date}</bdi></a> : <Srcs ids={d.src} byId={byId}/>}</p>)}</section>}
         <section aria-label="قائمة تجهيز أوراق التأشيرة" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="flex items-center gap-2 text-sm font-extrabold"><FileText size={17}/>قائمة تجهيز الأوراق</h4><span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:text-mint">{Object.values(prepared).filter(Boolean).length} / {prep.documents.length} اتجهز</span></div>
           <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">علامة التجهيز للمراجعة هنا بس، مش حفظ مستندات ولا تأكيد قبولها. الاختيارات بتتصفّر عند تغيير الدولة أو النوع أو مغادرة الصفحة.</p>
           {!prep.documents.length&&<p className="rounded-xl bg-white p-3 text-xs dark:bg-night-2">مفيش قائمة أوراق موثّقة نقدر نعمل لها متابعة هنا. راجع التنبيهات وجهة التقديم، مش معناها إن التأشيرة من غير أوراق.</p>}
-          <ol className="space-y-2">{prep.documents.map((d,i)=><li key={`${g.id}-${t.id}-${i}`} className="space-y-2 rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2"><label className="flex min-h-11 cursor-pointer items-start gap-3"><input type="checkbox" checked={!!prepared[i]} onChange={event=>setPrepared(current=>({...current,[i]:event.target.checked}))} className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"/><span className="min-w-0 text-xs font-bold leading-6">{d.text}</span>{prepared[i]&&<Check size={16} className="mt-1 shrink-0 text-brand"/>}</label><p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">مصدر البند:<Srcs ids={d.src} byId={byId}/></p><p className="border-t border-line pt-2 text-[11px] leading-5 text-slate-600 dark:border-night-line dark:text-slate-300"><b>تجهّزه منين؟</b> {d.issuer?.text||'جهة الاستخراج وعنوانها: غير موثّقين هنا. راجع مصدر البند قبل التحرك.'}</p>{d.issuer&&<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"><a href={d.issuer.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 font-bold text-brand underline dark:text-mint">جهة استخراج الورقة<ExternalLink size={13}/></a>{d.issuer.directoryUrl&&<a href={d.issuer.directoryUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">دليل الفروع الرسمي</a>}<span className="text-slate-500">اتقرا <bdi dir="ltr">{d.issuer.readAt}</bdi></span></div>}</li>)}</ol>
+          <ol className="space-y-2">{prep.documents.map(d=><li key={d.id} className="space-y-2 rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2"><label className="flex min-h-11 cursor-pointer items-start gap-3"><input type="checkbox" checked={!!prepared[d.id]} onChange={event=>setPrepared(current=>({...current,[d.id]:event.target.checked}))} className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"/><span className="min-w-0 text-xs font-bold leading-6">{d.text}</span>{prepared[d.id]&&<Check size={16} className="mt-1 shrink-0 text-brand"/>}</label><p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">مصدر البند:{d.contentSource ? <a data-testid="visa-document-source" href={d.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل البند · <bdi dir="ltr">{d.contentSource.date}</bdi></a> : <Srcs ids={d.src} byId={byId}/>}</p><p className="border-t border-line pt-2 text-[11px] leading-5 text-slate-600 dark:border-night-line dark:text-slate-300"><b>تجهّزه منين؟</b> {d.issuer?.text||'جهة الاستخراج وعنوانها: غير موثّقين هنا. راجع مصدر البند قبل التحرك.'}</p>{d.issuer&&<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"><a href={d.issuer.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 font-bold text-brand underline dark:text-mint">جهة استخراج الورقة<ExternalLink size={13}/></a>{d.issuer.directoryUrl&&<a href={d.issuer.directoryUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">دليل الفروع الرسمي</a>}<span className="text-slate-500">اتقرا <bdi dir="ltr">{d.issuer.readAt}</bdi></span></div>}</li>)}</ol>
         </section>
-        <Block title="الخطوات"><ol className="list-decimal ps-5">{t.steps.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ol></Block>
-        <Block title="تقدّم فين"><ul className="list-disc ps-5">{t.where.map((d, i) => <li key={i}>{d.text}<Srcs ids={d.src} byId={byId} /></li>)}</ul></Block>
+        {procedure&&<p data-testid="visa-procedure-source" className="rounded-xl border border-line bg-white p-3 text-xs leading-6 dark:border-night-line dark:bg-night-2">تعديل منشور على {Object.keys(procedure.patch).map(key=>key==='steps'?'الخطوات':'جهة التقديم').join(' و')} فقط. <a href={procedure.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · اتقرا <bdi dir="ltr">{procedure.sourceDate}</bdi>. باقي المصادر والتواريخ تخص النص الأصلي، ومش تأكيد جديد للشروط أو الأوراق أو الرسوم.</p>}
+        <Block title="الخطوات"><ol className="list-decimal ps-5">{(procedure?.patch.steps ? procedure.patch.steps.map(text=>({text,src:[]})) : t.steps).map((d, i) => <li key={i}>{d.text}{procedure?.patch.steps ? <a href={procedure.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر التعديل</a> : <Srcs ids={d.src} byId={byId} />}</li>)}</ol></Block>
+        <Block title="تقدّم فين"><ul className="list-disc ps-5">{(procedure?.patch.where ? procedure.patch.where.map(text=>({text,src:[]})) : t.where).map((d, i) => <li key={i}>{d.text}{procedure?.patch.where ? <a href={procedure.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر التعديل</a> : <Srcs ids={d.src} byId={byId} />}</li>)}</ul></Block>
         {t.contact && <Block title="بيانات البعثة في القاهرة">
           <p>{t.contact.address}</p>
           <p>التليفون: <a href={'tel:'+t.contact.phone} className="font-bold text-brand underline"><bdi dir="ltr">{t.contact.phone}</bdi></a></p>

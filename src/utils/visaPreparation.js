@@ -36,3 +36,11 @@ export function visaPreparation(countryId, type) {
   }
   return { documents, guidance }
 }
+
+// Based on the original source/part identity, never editable text or display order.
+export function visaRowId(row) {
+  // Pin to original content too. A later built-in revision must not silently reuse an old override.
+  let hash = 2166136261
+  for (const char of JSON.stringify([row.text, row.src || []])) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0
+  return row.id.replaceAll('/', '_') + '_v' + hash.toString(16)
+}

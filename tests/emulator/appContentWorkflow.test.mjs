@@ -1,3 +1,5 @@
+import { VISA_GUIDES } from '../../src/data/visaGuides.js'
+import { visaPreparation, visaRowId } from '../../src/utils/visaPreparation.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { generateKeyPairSync } from 'node:crypto'
@@ -145,4 +147,46 @@ test('diplomatic details publication preserves scope and uses atomic audited rev
  const h=await call('read');assert.equal((await call('save',{baseRevision:null,value})).status,409)
  const baseline=(await call('history')).body.rows.find(x=>x.source==='baseline');assert.equal((await call('restore',{baseRevision:h.body.revision,version:baseline.id})).status,200)
  assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]});assert.equal(await count('auditLog'),2)
+})
+
+test('visa procedure uses settings-only atomic revisions, retains history on removal and restores without widening scope',async t=>{
+ boundary(t);await reset()
+ const row={kind:'visaProcedure',countryId:'sa',typeId:'tourist',patch:{steps:['Synthetic step'],where:['Synthetic office, confirm first']},sourceUrl:'https://example.test/procedure',sourceDate:'2026-11-23'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'')).status,401)
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ for(const change of [{countryId:'unknown'},{typeId:'unknown'},{patch:{...row.patch,documents:['Not editable']}},{patch:{...row.patch,eligibility:['Not editable']}},{patch:{...row.patch,fees:['Not editable']}},{patch:{...row.patch,medical:['Not editable']}}])assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,...change}]}})).status,400)
+ assert.equal(commits,0)
+ const saved=await call('save',{baseRevision:null,value});assert.equal(saved.status,200)
+ assert.deepEqual((await call('read')).body.value,value)
+ const first=saved.body.version,original=await read('settings/appContent/versions/'+first),head=await call('read')
+ fault='commit-fail';assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})).status,503)
+ assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1);assert.equal(await count('settings/appContent/versions'),2)
+ fault='';const removed=await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}});assert.equal(removed.status,200)
+ assert.equal((await call('save',{baseRevision:head.body.revision,value})).status,409)
+ assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]});assert.equal(await count('auditLog'),2);assert.equal(await count('settings/appContent/versions'),3)
+ const latest=await call('read');assert.equal((await call('restore',{baseRevision:latest.body.revision,version:first},'limited@example.test')).status,403)
+ const restored=await call('restore',{baseRevision:latest.body.revision,version:first});assert.equal(restored.status,200);assert.notEqual(restored.body.version,first)
+ assert.deepEqual((await call('read')).body.value,value);assert.deepEqual(await read('settings/appContent/versions/'+first),original)
+ assert.equal(await count('auditLog'),3);assert.equal(await count('settings/appContent/versions'),4)
+})
+
+test('visa document rows use settings-only atomic revisions, removal/history/restore without inherited identities',async t=>{
+ boundary(t);await reset()
+ const row={kind:'visaDocument',countryId:'sa',typeId:'tourist',rowId:visaRowId(visaPreparation('sa',VISA_GUIDES[0].types[0]).documents[0]),patch:{text:'Synthetic replacement document',classification:'document'},sourceUrl:'https://example.test/procedure',sourceDate:'2026-11-23'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'')).status,401)
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ for(const change of [{countryId:'unknown'},{typeId:'unknown'},{patch:{...row.patch,documents:['Not editable']}},{patch:{...row.patch,eligibility:['Not editable']}},{patch:{...row.patch,fees:['Not editable']}},{patch:{...row.patch,medical:['Not editable']}}])assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,...change}]}})).status,400)
+ assert.equal(commits,0)
+ const saved=await call('save',{baseRevision:null,value});assert.equal(saved.status,200)
+ assert.deepEqual((await call('read')).body.value,value)
+ const first=saved.body.version,original=await read('settings/appContent/versions/'+first),head=await call('read')
+ fault='commit-fail';assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})).status,503)
+ assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1);assert.equal(await count('settings/appContent/versions'),2)
+ fault='';const removed=await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}});assert.equal(removed.status,200)
+ assert.equal((await call('save',{baseRevision:head.body.revision,value})).status,409)
+ assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]});assert.equal(await count('auditLog'),2);assert.equal(await count('settings/appContent/versions'),3)
+ const latest=await call('read');assert.equal((await call('restore',{baseRevision:latest.body.revision,version:first},'limited@example.test')).status,403)
+ const restored=await call('restore',{baseRevision:latest.body.revision,version:first});assert.equal(restored.status,200);assert.notEqual(restored.body.version,first)
+ assert.deepEqual((await call('read')).body.value,value);assert.deepEqual(await read('settings/appContent/versions/'+first),original)
+ assert.equal(await count('auditLog'),3);assert.equal(await count('settings/appContent/versions'),4)
 })

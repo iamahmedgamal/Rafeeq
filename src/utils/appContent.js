@@ -8,6 +8,8 @@ export const CONTENT_KINDS = Object.freeze({
   variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
   embassyDetails: { fields: { address: 'string', phone: 'string', hours: 'string', url: 'string' }, key: ['cityId'] },
   embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
+  visaDocument: { fields: { text: 'string', classification: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
+  visaProcedure: { fields: { steps: 'stringList', where: 'stringList' }, key: ['countryId', 'typeId'] },
   visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
   familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] }
 })
@@ -52,6 +54,8 @@ export function validateOverrideItem(item) {
       patch[field] = list
     }
   }
+  if (item.kind === 'visaDocument' && (!['document','guidance'].includes(patch.classification) || !patch.text || item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
+  if (item.kind === 'visaProcedure' && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   if (item.kind === 'embassyDetails') {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
@@ -163,4 +167,9 @@ export function mergeFamilyVaccineOverrides(stages, items = []) {
     return { ...row, ...patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } }
   }
   return stages.map(stage => ({ ...stage, mandatory: stage.mandatory.map(merge), optional: stage.optional.map(merge) }))
+}
+
+// Procedure-only override. Checklist identities, eligibility, fees and medical claims remain built-in.
+export function visaProcedureFor(items, countryId, typeId) {
+  return (items || []).map(validateOverrideItem).find(item => item?.kind === 'visaProcedure' && item.countryId === countryId && item.typeId === typeId) || null
 }

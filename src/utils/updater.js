@@ -1,6 +1,6 @@
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.10'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 302
-export const APP_RELEASE_NOTES = "ترتيب أقسام السفر وقوائم تجهيز أوراق التأشيرة مع المصادر وحدود المعلومات. تحسين اختيارات السفارات والأسرة ومكان المساعد. توسيع أدوات مراجعة وتحرير البيانات، وتحسين العرض على أحجام الشاشات المختلفة، وإصلاح حالات محددة للرجوع والتمرير."
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.11'
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 303
+export const APP_RELEASE_NOTES = "أدوات مراجعة وتعديل خطوات وجهة تقديم التأشيرات، وبنود الأوراق الموجودة وتصنيفها، بمصدر وتاريخ وسجل نسخ. فصل جهة استخراج الورقة القديمة عن النص المعدّل ومسح علامات التجهيز عند تغير البند. تحسين اختيار الدولة ونوع التأشيرة في أدوات الإدارة."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
