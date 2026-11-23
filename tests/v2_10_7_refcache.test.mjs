@@ -113,7 +113,7 @@ test('manual refresh error keeps stale copy, marks failed, applies backoff', asy
 
 test('SOURCE INSPECTION ONLY (not end-to-end proof): admin write paths call invalidateRefCache; clear behavior itself is unit-tested', async () => {
   const fs = await import('node:fs')
-  const need = { 'src/AdminPrices.jsx': 1, 'src/AdminTransit.jsx': 2, 'src/AdminRadar.jsx': 3, 'src/Admin.jsx': 1 }
+  const need = { 'src/AdminPrices.jsx': 1, 'src/admin/AdminTransitRecords.jsx': 1, 'src/AdminRadar.jsx': 3, 'src/Admin.jsx': 1 }
   for (const [f, n] of Object.entries(need)) assert.ok((fs.readFileSync(f, 'utf8').match(/invalidateRefCache\(/g) || []).length >= n, f)
   reset(); await C.loadRefCollection('services', { fetcher: async () => snapOf([{ id: 'a' }]) })
   C.invalidateRefCache('services'); assert.equal(C.getRefStatus('services').state, 'builtin')

@@ -1,0 +1,66 @@
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"importCancelNoPublication":true}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"actualReviewedImportToCustomer":true,"noFareOrScheduleVerification":true}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"reviewedIntercityRollback":true}
+BODY 1305|انتقل إلى المحتوى
+
+المحتوى والبيانات
+
+المواصلات المجتمعية
+
+تنبيهات تحتاج مراجعتك الآن: تذاكر مفتوحة (1)
+فتح التذاكر
+إدارة المواصلات
+
+راجع الخطوط المقترحة والبلاغات واستورد بيانات المواصلات.
+
+تحديث البيانات
+استيراد ومراجعة الدليل
+
+JSON وCSV. البيانات بتوصل لمسودة مراجعة، وبعدها تقدر تعتمد أو ترفض الصفوف.
+
+ملف الاستيراد
+السفر وسوبر جيت
+المواصلات
+قالب CSV
+قالب JSON
+معاينة ملف
+
+وصف الشركة والمسار والمدن والموعد المذكور والمدة والرابط فقط، بمصدر وتاريخ. مش اعتماد سعر أو توفر مقاعد أو جدول دائم. الحقول fareVerifiedAt وscheduleVerifiedAt والأجور مش مقبولة هنا.
+
+تم حفظ قرار المراجعة.
+
+سجل الدفعات
+تحديث
+2026-11-23T15:29:59.058Z
+اتعمل تراجع
+سجلات المواصلات الداخلية
+
+قراءة من الخادم، 100 سجل في الدفعة. MAIN:2048.78125:1 SY:0 H:2113

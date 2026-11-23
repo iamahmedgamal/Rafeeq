@@ -12,14 +12,14 @@ const download=(name,content,type)=>{
   setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 
-export default function AdminCatalogImport({services,settings}){
-  const [kind,setKind]=useState('schools')
+export default function AdminCatalogImport({services,settings,initialKind='schools',allowedKinds}){
+  const [kind,setKind]=useState(initialKind)
   const [drafts,setDrafts]=useState([])
   const [history,setHistory]=useState([])
   const [message,setMessage]=useState('')
   const [busy,setBusy]=useState(false)
   const lock=useRef(false)
-  const types=Object.entries(CATALOG_TYPES).filter(([key])=>(key!=='services'||services)&&(key!=='guides'||settings))
+  const types=Object.entries(CATALOG_TYPES).filter(([key])=>(!allowedKinds||allowedKinds.includes(key))&&(key!=='services'||services)&&(key!=='guides'||settings))
   const load=async()=>{
     try{
       const snapshot=await getDocsFromServer(query(collection(db,'catalogImports'),orderBy('at','desc'),limit(20)))
@@ -75,13 +75,14 @@ export default function AdminCatalogImport({services,settings}){
         <label className="grid w-full min-w-0 max-w-full gap-1 text-sm font-bold">معاينة ملف<input className="w-full min-w-0 max-w-full text-xs" type="file" accept=".json,.csv" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';preview(file)}}/></label>
         {!!drafts.length&&<Button onClick={()=>download('rafeeq-import-errors.csv',[['row','id','status'],...drafts.flatMap(item=>item.records.filter(row=>['older','invalid','duplicate'].includes(row.status)).map(row=>[row.index+1,row.id||'',row.status]))].map(row=>row.map(csvCell).join(',')).join('\n'),'text/csv')}>تقرير الأخطاء</Button>}
       </div>
+      {kind==='intercity'&&<p className="mt-3 text-xs leading-5 text-slate-500">وصف الشركة والمسار والمدن والموعد المذكور والمدة والرابط فقط، بمصدر وتاريخ. مش اعتماد سعر أو توفر مقاعد أو جدول دائم. الحقول fareVerifiedAt وscheduleVerifiedAt والأجور مش مقبولة هنا.</p>}
       {kind==='transit'&&<p className="mt-3 text-xs leading-5 text-slate-500">تصحيح مسار نقل جماعي موجود: type=bus، وno وtargetNo بنفس الاسم الكامل زي «نقل جماعي 49»، مع route وsource وverifiedAt وsourceDocumentDate. التصحيح ده للمسار بس، مش اعتماد أجرة أو تشغيل حالي. متدمجش أرقام شركات مختلفة.</p>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
     {drafts.map((draft,index)=><Card key={draft.id||'empty'+index} title={'دفعة مراجعة '+(index+1)}>
       <div className="space-y-2">
         {draft.records.map(row=><details key={row.index} className="rounded-xl border border-line p-2 dark:border-night-line">
-          <summary className="cursor-pointer text-sm">{row.index+1}. {row.value?.name||row.value?.no||row.value?.q||row.id||'صف'} · {states[row.status]}</summary>
+          <summary className="cursor-pointer text-sm">{row.index+1}. {row.value?.name||row.value?.no||row.value?.q||row.value?.route||row.id||'صف'} · {states[row.status]}</summary>
           {['new','changed'].includes(row.status)&&<label className="mt-2 flex gap-2 text-xs"><input type="checkbox" checked={draft.selected.includes(row.id)} onChange={e=>setDrafts(items=>items.map((item,i)=>i===index?{...item,selected:e.target.checked?[...item.selected,row.id]:item.selected.filter(id=>id!==row.id)}:item))}/> اعتماد الصف ده</label>}
           {row.bundledPrevious&&<p className="mt-2 text-xs leading-5 text-slate-500">ده تصحيح لخط مدمج موجود، مش خط إضافي. «جديد» معناها مفيش تعديل بعيد محفوظ للهوية دي. الأجرة القديمة مش اعتماد سعر حالي.</p>}
           {row.bundledPrevious?.sourceDocumentDate&&<p className="mt-1 text-xs text-slate-500">تاريخ وثيقة المسار المدمج: <bdi dir="ltr" className="whitespace-nowrap">{row.bundledPrevious.sourceDocumentDate}</bdi></p>}

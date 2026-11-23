@@ -1,3 +1,4 @@
+import {isValidHttpsUrl} from '../utils/dataValidation'
 import EnrDatedSamples from './EnrDatedSamples'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
@@ -656,7 +657,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p><CatalogEvidence record={item}/>{item.catalogBatch&&<p className="text-[11px] text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
             <span>💰 <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد غير مؤكد (اتأكد من الشركة)'}: {item.schedule||'راجع الشركة'}</span>
@@ -669,7 +670,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
               :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${m.observedOn})، فمفيش سعر مؤكد من هناك.`
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-[11px] leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            {item.url&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>الموقع الرسمي للحجز</a>}
+            {isValidHttpsUrl(item.url)&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>موقع الشركة المذكور</a>}
             <button type="button" onClick={()=>shareTripCard({title:item.company,from:item.from,to:item.to,price:item.fareVerifiedAt?item.fare:undefined,duration:item.duration,schedule:item.scheduleVerifiedAt?item.schedule:'راجع موقع الشركة',note:item.route,modeLabel:'رحلات الأتوبيس'},`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>)}
