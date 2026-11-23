@@ -1,3 +1,4 @@
+import { readTafsirPage } from '../utils/tafsirPage'
 import { PRAYER_CITIES } from '../utils/prayerCities'
 import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
@@ -153,7 +154,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [tafsirOpen, setTafsirOpen] = useState(false)
   const [tafsirEdition, setTafsirEdition] = useState(() => ls.get('rafeeq_tafsir_ed') || 'ar.muyassar')
   const [tafsirData, setTafsirData] = useState([])
+  const [tafsirDataKey, setTafsirDataKey] = useState('')
   const [loadingTafsir, setLoadingTafsir] = useState(false)
+  const [tafsirRetry, setTafsirRetry] = useState(0)
 
   const [cachedCount, setCachedCount] = useState(0)
   const [dlState, setDlState] = useState({ busy: false, done: 0, total: 0, failed: 0 })
@@ -301,36 +304,33 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   useEffect(() => {
     if (!tafsirOpen) return
     const pNum = Math.min(604, Math.max(1, Number(page) || 1))
-    const tKey = `rafeeq_tafsir_${tafsirEdition}_p_${pNum}`
+    const tKey = `rafeeq_tafsir_v2_${tafsirEdition}_p_${pNum}`
     const cachedTafsir = ls.get(tKey)
+    setTafsirData([])
+    setLoadingTafsir(false)
     if (Array.isArray(cachedTafsir) && cachedTafsir.length) {
       setTafsirData(cachedTafsir)
+      setTafsirDataKey(`${pNum}:${tafsirEdition}`)
       return
     }
     const ctrl = new AbortController()
+    let active = true
     setLoadingTafsir(true)
-    Promise.all([
-      ensurePageMeta(pNum, ctrl.signal),
-      fetch(`${WORSHIP_META.quranApi}/page/${pNum}/${tafsirEdition}`, { signal: ctrl.signal }).then(r => r.json())
-    ])
-      .then(([meta, tj]) => {
-        if (ctrl.signal.aborted) return
-        if (tj?.code === 200 && Array.isArray(tj?.data?.ayahs)) {
-          const merged = tj.data.ayahs.map((ta, idx) => ({
-            n: ta.numberInSurah,
-            sura: ta.surah?.number || meta?.ayahs?.[idx]?.sura || surahForPage(pNum),
-            surahName: ta.surah?.name || meta?.ayahs?.[idx]?.surah || '',
-            uthmani: meta?.ayahs?.[idx]?.t || '',
-            tafsir: ta.text || ''
-          }))
-          ls.set(tKey, merged)
-          setTafsirData(merged)
-        }
+    readTafsirPage({
+      signal: ctrl.signal,
+      fetchMeta: () => ensurePageMeta(pNum, ctrl.signal),
+      fetchTafsir: () => fetch(`${WORSHIP_META.quranApi}/page/${pNum}/${tafsirEdition}`, { signal: ctrl.signal }).then(r => { if (!r.ok) throw new Error('Tafsir unavailable'); return r.json() })
+    })
+      .then(merged => {
+        if (!active || ctrl.signal.aborted) return
+        ls.set(tKey, merged)
+        setTafsirData(merged)
+        setTafsirDataKey(`${pNum}:${tafsirEdition}`)
       })
-      .catch(() => {})
-      .finally(() => { if (!ctrl.signal.aborted) setLoadingTafsir(false) })
-    return () => ctrl.abort()
-  }, [tafsirOpen, page, tafsirEdition])
+      .catch(() => { if (active) ctrl.abort() })
+      .finally(() => { if (active) setLoadingTafsir(false) })
+    return () => { active = false; ctrl.abort() }
+  }, [tafsirOpen, page, tafsirEdition, tafsirRetry])
 
   const playSpecificAyah = async (ayahObj, idx = 0, mode = 'page') => {
     if (!quranAudioRef.current || !ayahObj) return
@@ -743,7 +743,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         <div className="flex-1 overflow-y-auto space-y-2.5 pr-1">
           {loadingTafsir ? (
             <p className="py-8 text-center text-xs text-slate-500">جاري تحميل تفسير الصفحة {page}...</p>
-          ) : tafsirData.length ? (
+          ) : tafsirDataKey === `${page}:${tafsirEdition}` && tafsirData.length ? (
             tafsirData.map((item, idx) => (
               <div key={`${item.sura}_${item.n}_${idx}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
                 <div className="flex items-center justify-between gap-2">
@@ -761,10 +761,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             ))
           ) : (
-            <p className="py-6 text-center text-xs text-slate-500">تعذر جلب التفسير حالياً — تأكد من الاتصال بالإنترنت لمرة واحدة ليتم حفظه تلقائياً.</p>
+            <div role="status" className="py-6 text-center text-xs text-slate-500 space-y-3">
+              <p>تعذر جلب تفسير الصفحة {page} حالياً. لم نعرض تفسير صفحة أو إصدار آخر.</p>
+              <button type="button" onClick={() => setTafsirRetry(n => n + 1)} className="rounded-xl bg-brand px-3 py-2 font-bold text-white">إعادة تحميل التفسير</button>
+            </div>
           )}
         </div>
-        <p className="text-[10px] text-slate-400">المصدر: مجمع الملك فهد لطباعة المصحف الشريف عبر AlQuran Cloud API</p>
+        <p className="text-[10px] text-slate-400">المصدر: {TAFSIR_EDITIONS.find(ed => ed.id === tafsirEdition)?.source || 'AlQuran Cloud'} · AlQuran Cloud API</p>
       </div>
     </div>
   )
