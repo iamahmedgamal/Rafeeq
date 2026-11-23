@@ -1,0 +1,2 @@
+import {createServer} from 'vite'
+const server=await createServer({root:new URL('..',import.meta.url).pathname,server:{host:'127.0.0.1',port:8825},optimizeDeps:{include:['react','react-dom/client']},plugins:[{name:'shared-config-fixture',enforce:'pre',transform(code,id){if(!id.endsWith('/src/utils/publishedConfig.js'))return;return code.replaceAll("'firebase/firestore'","'/harness-local/config-r169-mock.js'").replaceAll("'../firebase'","'/harness-local/config-r169-mock.js'")}}]});await server.listen()
