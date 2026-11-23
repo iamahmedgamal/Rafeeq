@@ -4,7 +4,7 @@ import { useState } from 'react'
 // Hand-maintained from the source tree: it is not a live check and not a guarantee for every field.
 export const EDITABLE_COVERAGE = [
   { area: 'الخدمات والأسعار والأوراق', where: 'الأسعار / الرادار / الاستيراد', live: true, note: 'التعديل بيتدمج فوق بيانات التطبيق. حالات الخدمة المتفرعة ليها نص خاص ممكن مايتأثرش.' },
-  { area: 'دليل المدارس (القائمة)', where: 'المدارس / الاستيراد', live: true, note: 'النشر والاستيراد متاحين. قائمة الحذف محدودة بـ 100.' },
+  { area: 'دليل المدارس (القائمة)', where: 'المدارس / الاستيراد', live: true, note: 'القراءة على دفعات 100 سجل. البحث في الدفعات المحمّلة. إزالة السجل السحابي بمراجعة تعارض، مش إخفاء المدرسة من كل المصادر.' },
   { area: 'المواصلات والقطارات والخطوط', where: 'المواصلات', live: true, note: '' },
   { area: 'أدلة العائلة', where: 'العائلة / الرادار', live: true, note: '' },
   { area: 'المنتجات', where: 'المنتجات', live: true, note: '' },

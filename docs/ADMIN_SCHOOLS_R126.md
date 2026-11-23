@@ -1,0 +1,13 @@
+# Dashboard school operations r126
+
+Private implementation,23November2026. B1 remains NOT-DONE, B2/A9 PARTIAL; fixed21 remains64.29%. No production mutation or release.
+
+Replaced the actual dashboard Schools list with AdminSchools. Server reads use stable document-name order,100 rows plus one lookahead, cursor paging, explicit loaded-row search scope and retry. This removes the old first100-only deletion ceiling without falsely claiming that locally loaded search covers all cloud schools. Empty/error/loading are distinct. Failed reads close deletion until a successful refresh.
+
+Removal names the exact school and cloud document ID, warns that bundled/external school data and audit remain, and explains that this is not universal hiding/deletion. Cancel writes nothing. Confirmation uses a transaction comparing the entire fresh document with its loaded baseline before removing it and atomically creating a target-specific audit. Concurrent changes or missing target stop the operation; confirmation stays disabled until cancel/refresh. Synchronous operation lock prevents double submission. Shared navigation guard blocks departure during mutation. No rules/roles/endpoints/entitlements changed.
+
+Isolated actual-component proof seeded103 synthetic schools: loads100+3, finds/removes row102, cancellation unchanged, competing update blocks deletion, refreshed confirmation removes exact target and audit is checked, denied reads show failure then recovery. Narrow320 dark cards keep identity and removal control visible;390 confirmation/conflict pixels inspected directly. First mobile table capture required horizontal scroll, so added actual mobile card rendering and reran. Actual full dashboard Schools route independently loaded in built app and screenshot inspected, proving integration. A harness top-level return error was fixed and rerun, not an app failure.
+
+795 regular tests, lint, production build pass. Emulator-backed component and integrated-route proofs pass in separate fresh isolated sessions. Evidence logs under docs/research/admin-schools-r126. No native rerun or native claim for this web dashboard change. B1 all-section/all-operation coverage and B2 universal data authoring remain incomplete. Existing sync/import actions unchanged and not exercised against production.
+
+Operational limits: paging is a sequence of fresh page reads, not a frozen whole-catalog snapshot. Concurrent inserts before an already-read cursor may require refresh to see, and every removal is independently rechecked. Search never claims full-server search. Full-record transaction comparison prevents stale removal of the chosen target.

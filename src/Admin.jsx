@@ -38,6 +38,7 @@ const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
 const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
 const AdminServices=lazy(()=>import('./admin/AdminServices'))
+const AdminSchools=lazy(()=>import('./admin/AdminSchools'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
 const AdminPromos=lazy(()=>import('./AdminPromos'))
@@ -215,9 +216,6 @@ function AdminSession({s}){
   const [u360Days,setU360Days]=useState(30)
   const [u360MsgTitle,setU360MsgTitle]=useState('')
   const [u360MsgBody,setU360MsgBody]=useState('')
-  const [schoolsList,setSchoolsList]=useState([])
-  const [schoolsState,setSchoolsState]=useState('idle')
-  const [schoolsQuery,setSchoolsQuery]=useState('')
   const [familyState,setFamilyState]=useState('loading')
   const [openSet,setOpenSet]=useState({dashTools:false,remote:true,schools:false,patcher:false})
   const [confirmDlg,setConfirmDlg]=useState(null)
@@ -867,24 +865,7 @@ function AdminSession({s}){
                 return `تمت مزامنة ${result.count} مدرسة من EgyptSchools.info.`
               })}>مزامنة دليل المدارس</Button>}
               {can(s,'settings')&&<Button onClick={()=>{setSetSub('app');setOpenSet(old=>({...old,patcher:true}));go('set')}}>فتح مستورد JSON</Button>}</>}/>
-            <Card title="المدارس المضافة يدويًا" subtitle="أول 100 سجل من الدليل السحابي."
-              actions={<Button size="sm" disabled={schoolsState==='loading'} onClick={async()=>{
-                setSchoolsState('loading')
-                try{const result=await getDocsFromServer(query(col('schoolsCatalog'),limit(100)));setSchoolsList(result.docs.map(row=>({...row.data(),id:row.id})));setSchoolsState('ready')}
-                catch{setSchoolsState('error')}
-              }}>{schoolsState==='idle'?'تحميل المدارس':'تحديث القائمة'}</Button>}>
-              {schoolsState==='idle'&&<p className="text-sm text-slate-600 dark:text-slate-300">اضغط «تحميل المدارس» لعرض السجلات اللي اتضافت من لوحة التحكم.</p>}
-              {schoolsState==='loading'&&<p role="status" className="text-sm">جاري تحميل المدارس…</p>}
-              {schoolsState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">المدارس ما اتحمّلتش. جرّب تحديث القائمة.</p>}
-              {schoolsState==='ready'&&<div className="space-y-3">
-                <input className={inp} type="search" dir="auto" aria-label="البحث في المدارس" placeholder="ابحث بالاسم أو المحافظة أو المنطقة" value={schoolsQuery} onChange={e=>setSchoolsQuery(e.target.value)}/>
-                <DataTable label="جدول المدارس" empty={schoolsList.length?'مفيش مدارس مطابقة للبحث.':'مفيش مدارس متضافة يدويًا.'}
-                  columns={[{key:'name',label:'المدرسة'},{key:'gov',label:'المحافظة'},{key:'area',label:'المنطقة'},{key:'type',label:'النوع'},{key:'action',label:'إجراءات',sortable:false,render:sc=><Button size="sm" variant="danger" disabled={saving} onClick={()=>confirmDelete('حذف مدرسة',`هيتم حذف «${sc.name||'المدرسة'}» من الدليل السحابي.`,async()=>{
-                    await deleteDoc(doc(db,'schoolsCatalog',sc.id));setSchoolsList(items=>items.filter(item=>item.id!==sc.id));return 'تم حذف المدرسة.'
-                  })}>حذف</Button>}]}
-                  rows={schoolsList.filter(row=>[row.name,row.gov,row.area,row.type].some(value=>catalogSearchKey(value).includes(catalogSearchKey(schoolsQuery))))} />
-              </div>}
-            </Card>
+            <AdminSchools canEdit={can(s,'catalog')||can(s,'services')}/>
           </div>}
           {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
             <PageHeader title="إعدادات الموقع" subtitle="عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار."
