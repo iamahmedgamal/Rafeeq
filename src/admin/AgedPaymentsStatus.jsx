@@ -4,7 +4,7 @@ import { fmtNum } from './ui'
 // Shows the open-payment-requests count. A count from the fallback read is exact only when the read
 // did not reach its limit; otherwise it is a lower bound and is written as "at least N", also for 0.
 export default function AgedPaymentsStatus({ state, value }) {
-  const fallback = value && typeof value === 'object' && value.scanned !== undefined
+  const fallback = Boolean(value && typeof value === 'object' && value.scanned !== undefined)
   const text = sourceMessage(state) || (fallback ? (value.partial ? 'على الأقل ' : '') + fmtNum(value.count) : fmtNum(value))
   return (
     <p className="text-sm">
