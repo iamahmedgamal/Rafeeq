@@ -6,9 +6,9 @@ import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import {useEffect,useRef,useState} from 'react'
-import {addDoc,collection,getDocsFromServer,limit,orderBy,query,serverTimestamp} from 'firebase/firestore'
+import {doc,writeBatch,collection,getDocsFromServer,limit,orderBy,query,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from './firebase'
-import {audit} from './audit'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
@@ -22,7 +22,9 @@ export default function AdminAudience({ canReadTickets }){
   const [flt,setFlt]=useState({auth:'any',push:'any',platform:'any',active:'any',installed:'any'})
   const [m,setM]=useState({kind:'inbox',category:'general',targetTab:'home',scheduledFor:'',title:'',body:'',push:true}),[st,setSt]=useState('')
   const [sources,setSources]=useState({}),[sending,setSending]=useState(false),[confirmation,setConfirmation]=useState(null)
-  const sendLock=useRef(false)
+  const sendLock=useRef(false),mounted=useRef(true)
+  const [sendError,setSendError]=useState('')
+  useAdminDraftProtection(!!m.title||!!m.body,sending)
   const loadRevision=useRef(0)
   const metricNow=useMetricClock()
   const load=async()=>{
@@ -42,7 +44,7 @@ export default function AdminAudience({ canReadTickets }){
       }catch{if(revision===loadRevision.current)setSources(previous=>({...previous,[key]:'error'}))}
     }))
   }
-  useEffect(()=>{load();return()=>{loadRevision.current++}},[canReadTickets])
+  useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;loadRevision.current++}},[canReadTickets])
   const nq=catalogSearchKey(q)
   const isGoogle=user=>providerOf(user)==='google.com'
   const shown=users.filter(u=>(authFlt==='all'||(authFlt==='google'?isGoogle(u):providerOf(u)==='anonymous'))&&(!nq||[u.name,u.email,u.uid,u.device].some(value=>catalogSearchKey(value).includes(nq)))).slice(0,60)
@@ -56,22 +58,27 @@ export default function AdminAudience({ canReadTickets }){
     if(mode!=='all'&&(sources.users!=='ready'||!targets.length||(mode==='filter'&&flt.push!=='any'&&sources.tokens!=='ready'))){setSt('حمّل البيانات واختار مستلمين قبل الإرسال.');return}
     const scheduledForMs=m.scheduledFor?Date.parse(m.scheduledFor):0
     if(m.scheduledFor&&(!Number.isFinite(scheduledForMs)||scheduledForMs<=Date.now()+30000)){setSt('اختار موعد في المستقبل.');return}
-    setConfirmation({ ...m, all:mode==='all', uids:targets.map(row=>row.id), scheduledForMs })
+    setSendError('');setConfirmation({ ...m, all:mode==='all', uids:targets.map(row=>row.id), scheduledForMs,id:doc(collection(db,'messages')).id,accountUid:auth.currentUser?.uid,by:auth.currentUser?.email })
   }
 
   const send=async plan=>{
-    if(sendLock.current)return
+    if(sendLock.current||sendError)return
     sendLock.current=true;setSending(true);setSt('')
+    let inboxSaved=false
     try{
-      const d={title:plan.title.trim()||'رفيق',body:plan.body.trim(),kind:plan.kind,category:plan.category,targetTab:plan.targetTab,scheduledFor:plan.scheduledFor,scheduledForMs:plan.scheduledForMs,from:auth.currentUser.email,ts:serverTimestamp()}
+      if(!plan?.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.')
+      if(plan.scheduledForMs&&plan.scheduledForMs<=Date.now())throw Error('موعد الجدولة عدى. راجع الموعد من جديد.')
+      const d={title:plan.title.trim()||'رفيق',body:plan.body.trim(),kind:plan.kind,category:plan.category,targetTab:plan.targetTab,scheduledFor:plan.scheduledFor,scheduledForMs:plan.scheduledForMs,from:plan.by,ts:serverTimestamp()}
       if(plan.all)d.to='all';else{d.to='group';d.toUids=plan.uids}
-      await addDoc(collection(db,'messages'),d)
+      const batch=writeBatch(db);batch.set(doc(db,'messages',plan.id),d);batch.set(doc(db,'auditLog',plan.id),{by:plan.by,action:'إرسال رسالة',detail:plan.all?'للجميع':`مجموعة (${plan.uids.length})`,messageId:plan.id,ts:serverTimestamp()});await batch.commit();inboxSaved=true
+      if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
       let result=plan.scheduledForMs?'تم حفظ الجدولة داخل التطبيق.':'تم حفظ الرسالة داخل التطبيق.'
       if(plan.push&&!plan.scheduledForMs){
         const batches=campaignPushBatches(plan.all,plan.uids)
         let sent=0
         let incomplete=false
         for(const batch of batches){
+          if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
           const response=await adminApi('/api/notify',{...batch,title:d.title,body:d.body,targetTab:plan.targetTab})
           if(!response.ok||response.skipped){incomplete=true;continue}
           sent+=Number(response.sent)||0
@@ -79,19 +86,20 @@ export default function AdminAudience({ canReadTickets }){
         result+=sent?` خدمة الإشعارات قبلت ${sent} طلب إرسال، مش تأكيد وصول أو عدد أجهزة فريدة.`:' إشعار الموبايل ما اتأكدش.'
         if(sent&&incomplete)result+=' بعض دفعات الإشعارات ما اتأكدتش.'
       }
-      await audit('إرسال رسالة',plan.all?'للجميع':`مجموعة (${plan.uids.length})`)
-      setSt(result)
+      if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
+      setConfirmation(null);setSt(result)
       setM(previous=>({...previous,title:'',body:'',scheduledFor:''}))
       await load()
-    }catch{setSt('الرسالة ما اتحفظتش. اتأكد من الاتصال والصلاحيات.')}
-    finally{sendLock.current=false;setSending(false)}
+    }catch{if(mounted.current){const text=inboxSaved?'الرسالة اتحفظت في صندوق الوارد، لكن نتيجة إشعار الموبايل غير مؤكدة. متعيدش إرسال الرسالة.':'تعذر تأكيد حفظ الرسالة. ممكن تكون اتحفظت قبل انقطاع الرد. راجع السجل بالهوية قبل أي إعادة: '+plan.id;setSt(text);setSendError(text)}}
+    finally{sendLock.current=false;if(mounted.current)setSending(false)}
   }
   const o=open?users.find(u=>u.id===open):null
   const oT=o?tickets.filter(t=>t.uid===o.uid):[]
   return <div className="space-y-3">
     <PageHeader title="الحملات والرسائل" subtitle="اختار الجمهور وراجع نطاق الإرسال قبل التأكيد."/>
-    <ConfirmModal open={!!confirmation} title="تأكيد الحملة" message={confirmation?`الحملة موجهة ${confirmation.all?'لكل مستخدمي التطبيق':`لمجموعة من ${confirmation.uids.length} مستخدم`}.${confirmation.scheduledForMs?' الجدولة لصندوق الوارد داخل التطبيق.':''}`:''}
-      onCancel={()=>setConfirmation(null)} onConfirm={()=>{const plan=confirmation;setConfirmation(null);send(plan)}}/>
+    <ConfirmModal open={!!confirmation} title="مراجعة الحملة" message={confirmation?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{confirmation.title.trim()||'رفيق'}</b><span className="block whitespace-pre-wrap">{confirmation.body.trim()}</span><span className="block">الجمهور: {confirmation.all?'كل مستخدمي التطبيق':`مجموعة من ${confirmation.uids.length} مستخدم`}</span>{!confirmation.all&&<details><summary>هويات المستلمين الملتقطة</summary><span dir="ltr" className="block break-all">{confirmation.uids.join(', ')}</span></details>}<span className="block">النوع: {confirmation.kind} · التصنيف: {confirmation.category} · الوجهة: {confirmation.targetTab}</span><span className="block">{confirmation.scheduledForMs?'موعد صندوق الوارد: '+new Date(confirmation.scheduledForMs).toLocaleString('ar-EG-u-nu-latn')+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone:'إرسال فوري'}</span><span className="block">{confirmation.push&&!confirmation.scheduledForMs?'طلب Push منفصل، مش ضمان وصول.':'بدون إرسال Push. الجدولة تخص صندوق الوارد داخل التطبيق فقط.'}</span><span className="block">هوية العملية: {confirmation.id}</span></span>:''}
+      cancelDisabled={sending} confirmDisabled={sending||!!sendError} error={sendError} cancelText="إلغاء المراجعة" confirmText="تأكيد الإرسال" onCancel={()=>{if(!sending){setConfirmation(null);setSendError('')}}} onConfirm={()=>send(confirmation)}/>
+    <fieldset disabled={sending||!!confirmation} className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">عينة المستخدمين ({sources.users==='ready'?users.length:'—'})</h2><button className="text-xs underline" onClick={load}>تحديث</button></div>
       <p className="text-xs text-slate-500 dark:text-slate-400">أحدث 1000 سجل مستخدم عنده lastSeen؛ المعروض حتى 60 نتيجة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات أحدث 15 رسالة. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
@@ -140,8 +148,9 @@ export default function AdminAudience({ canReadTickets }){
       <Button variant="primary" disabled={sending||!m.body.trim()} onClick={planSend}>{sending?'جاري الحفظ…':m.scheduledFor?'جدولة رسالة داخل التطبيق':'مراجعة الإرسال'}</Button>
       {st&&<p role="status" className="text-xs font-semibold">{st}</p>}
     </div>
+    </fieldset>
     {sources.history==='error'&&<p role="alert" className="text-sm">سجل الحملات ما اتحمّلش.</p>}
     {sources.history==='ready'&&!hist.length&&<p className="text-sm">مفيش رسائل محفوظة في السجل.</p>}
-    {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
+    {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="break-all text-[10px] text-slate-500" dir="ltr">{x.id}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
   </div>
 }
