@@ -18,7 +18,8 @@ def tree(bounds):
  return root
 assert ns['find_card'](tree('[166,590][304,640]'),'فواتيرك بكام؟') is None
 assert ns['find_card'](tree('[166,570][304,640]'),'فواتيرك بكام؟') is None
-assert ns['find_card'](tree('[166,540][304,620]'),'فواتيرك بكام؟') is not None
+assert ns['find_card'](tree('[166,540][304,620]'),'فواتيرك بكام؟') is None
+assert ns['find_card'](tree('[166,533][304,640]'),'فواتيرك بكام؟') is None
 assert ns['find_card'](tree('[166,350][304,470]'),'فواتيرك بكام؟') is not None
 `],{encoding:'utf8'})
  assert.equal(result.status,0,result.stdout+result.stderr)
