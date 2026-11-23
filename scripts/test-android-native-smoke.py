@@ -30,7 +30,7 @@ package='eg.rafeeq.app'
 NAV_SLOT={'حسابي':0,'بيتك':1,'صلاتك':2,'مواصلات':3,'ورقك':4,'الرئيسية':5}
 dump_fail_streak=0
 accessibility_disabled=False
-dump_budget_remaining=90.0
+dump_budget_remaining=180.0
 diagnostic_warnings=[]
 
 def adb(*args,check=True,timeout=35):
