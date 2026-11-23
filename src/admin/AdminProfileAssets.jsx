@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase'
 import { ASSET_SIZES, profileAssets } from '../utils/profileAssets'
 import { adminApi } from './api'
+import ConfirmModal from '../components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
 
 const empty={name:'',kind:'avatar',image:'',access:'free',enabled:false,motion:''}
@@ -19,7 +21,14 @@ export default function AdminProfileAssets() {
   const [draft,setDraft]=useState(empty)
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
+  const [loading,setLoading]=useState(true),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
+  const lock=useRef(false)
+  const dirty=JSON.stringify(draft)!==JSON.stringify(assets.find(row=>row.id===draft.id)||empty)
+  useAdminDraftProtection(dirty,busy||loading)
+  const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه أصل بمسودة غير محفوظة. تسيب التغييرات دي؟'))
+  const choose=row=>{if(abandon())setDraft(row||empty)}
   const refresh=async()=>{
+    setLoading(true);setVersion(null)
     try{
       const [head,versions]=await Promise.all([
         getDocFromServer(doc(db,'settings','profileAssets')),
@@ -29,14 +38,14 @@ export default function AdminProfileAssets() {
       const rows=versions.docs.map(row=>({id:row.id,...row.data()}))
       setAssets(profileAssets(rows.find(row=>row.id===id)?.value||head.data())?.assets||[])
       setHistory(rows);setVersion(id)
-    }catch{setVersion(null);setMessage('الأصول وإصداراتها ما اتحمّلوش.')}
+    }catch{setVersion(null);setMessage('الأصول وإصداراتها ما اتحمّلوش. الحفظ مقفول ومسودتك لسه موجودة.')}finally{setLoading(false)}
   }
   useEffect(()=>{refresh()},[])
   const addStarters=async()=>{
     const missing=starters.filter(item=>!assets.some(asset=>asset.id===item.id))
-    if(busy||version===null||!missing.length)return
+    if(lock.current||busy||loading||review||version===null||!missing.length)return
     if(assets.length+missing.length>12){setMessage('مفيش مساحة للمجموعة جوه حد الـ12 أصل.');return}
-    setBusy(true)
+    lock.current=true;setBusy(true)
     try{
       const templates=await Promise.all(missing.map(async({file,...item})=>{
         const response=await fetch('/profile-starter/'+file)
@@ -52,22 +61,20 @@ export default function AdminProfileAssets() {
       }))
       const value=profileAssets({schemaVersion:1,assets:[...assets,...templates]})
       if(!value)throw new Error('invalid asset')
-      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:version,value})
-      if(result.ok)await refresh()
-      setMessage(result.ok?'المجموعة اتحفظت كمسودات. افتح كل أصل لمعاينته وإتاحته.':result.error)
-    }catch{setMessage('المجموعة ما اتحفظتش. جرّب تاني.')}
-    finally{setBusy(false)}
+      setReviewError('');setReview({type:'starters',value,baseVersion:version,title:'إضافة مجموعة النيل كمسودات',items:templates})
+    }catch{setMessage('المجموعة ما اتحضّرتش. مفيش حفظ حصل. جرّب تاني.')}
+    finally{lock.current=false;setBusy(false)}
   }
   const upload=async event=>{
     const file=event.target.files?.[0]
     event.target.value=''
-    if(!file)return
+    if(!file||lock.current||busy||loading||review)return
     if(file.size>10*1048576||!['image/jpeg','image/png','image/webp'].includes(file.type)){
       setMessage('اختار صورة JPG أو PNG أو WebP أقل من 10 ميجابايت.')
       return
     }
     let image
-    setBusy(true)
+    lock.current=true;setBusy(true)
     try{
       image=await createImageBitmap(file)
       const {width,height}=ASSET_SIZES[draft.kind]
@@ -83,23 +90,31 @@ export default function AdminProfileAssets() {
       if(!profileAssets({schemaVersion:1,assets:[{...item,name:item.name||'معاينة'}]}))throw new Error('invalid image')
       setDraft(item);setMessage('الصورة جاهزة للمعاينة.')
     }catch{setMessage('اتأكد من صيغة الصورة وحجمها. الإطار محتاج خلفية شفافة.')}
-    finally{image?.close();setBusy(false)}
+    finally{image?.close();lock.current=false;setBusy(false)}
   }
-  const save=async restore=>{
-    if(busy||version===null)return
+  const propose=restore=>{
+    if(lock.current||busy||loading||version===null)return
     const value=profileAssets({schemaVersion:1,assets:[...assets.filter(row=>row.id!==draft.id),draft]})
     if(!restore&&!value){setMessage('اكتب اسم وارفع صورة مناسبة. الحد الأقصى 12 أصل.');return}
-    setBusy(true)
+    const selected=restore?history.find(row=>row.id===restore):null
+    if(restore&&!selected){setMessage('الإصدار مش موجود في السجل المحمّل.');return}
+    setReviewError('');setReview({type:restore?'restore':'asset',restore,value,baseVersion:version,title:restore?'استرجاع إصدار الأصول':'حفظ الأصل: '+draft.name,items:restore?(selected.value?.assets||[]):[draft],publishedAt:selected?.publishedAt})
+  }
+  const save=async()=>{
+    if(lock.current||!review||reviewError)return
+    lock.current=true;setBusy(true)
+    const approved=review
     try{
-      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:version,...(restore?{version:restore}:{value})})
-      if(result.ok){setDraft(empty);await refresh()}
-      setMessage(result.ok?'اتحفظ إصدار جديد.':result.error)
-    }finally{setBusy(false)}
+      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore}:{value:approved.value})})
+      if(result.ok){if(approved.type!=='starters')setDraft(empty);setReview(null);await refresh();setMessage('اتحفظ إصدار جديد.')}
+      else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
+    }finally{lock.current=false;setBusy(false)}
   }
   return <div className="space-y-4">
-    <PageHeader title="استوديو أصول البروفايل" subtitle="اختار صورة أو إطار أو خلفية. التطبيق بيقصّ الصورة من النص ويظبط مقاسها قبل المعاينة." actions={<Button onClick={refresh}>تحديث</Button>}/>
+    <PageHeader title="استوديو أصول البروفايل" subtitle="اختار صورة أو إطار أو خلفية. التطبيق بيقصّ الصورة من النص ويظبط مقاسها قبل المعاينة." actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){setDraft(empty);refresh()}}}>تحديث</Button>}/>
+    <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
     <Card title="الأصول">
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>setDraft(empty)}>أصل جديد</Button><Button disabled={busy||version===null||starters.every(item=>assets.some(row=>row.id===item.id))} onClick={addStarters}>أضف مجموعة النيل كمسودات</Button>{assets.map(row=><Button key={row.id} onClick={()=>setDraft(row)}>{row.name} · {row.enabled?'منشور':'مسودة'}</Button>)}</div>
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>أصل جديد</Button><Button disabled={busy||version===null||starters.every(item=>assets.some(row=>row.id===item.id))} onClick={addStarters}>أضف مجموعة النيل كمسودات</Button>{assets.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.name} · {row.enabled?'منشور':'مسودة'}</Button>)}</div>
     </Card>
     <Card title="تحرير ومعاينة">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -111,11 +126,14 @@ export default function AdminProfileAssets() {
       </div>
       {draft.image&&<img key={draft.motion||'static'} alt="معاينة الأصل" src={draft.image} className={`my-3 max-h-40 max-w-full rounded-xl bg-paper dark:bg-night ${draft.motion?'rf-pop':''}`}/>}
       <label className="my-3 flex gap-2 text-sm"><input type="checkbox" checked={draft.enabled} onChange={event=>setDraft(old=>({...old,enabled:event.target.checked}))}/> إتاحة الاختيار</label>
-      <Button variant="primary" disabled={busy||version===null||!draft.name||!draft.image} onClick={()=>save()}>حفظ الإصدار</Button>
+      <Button variant="primary" disabled={busy||version===null||!draft.name||!draft.image} onClick={()=>propose()}>حفظ الإصدار</Button>
       {message&&<p role="status" className="mt-2 text-sm">{message}</p>}
     </Card>
     <Card title="الإصدارات">
-      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 text-sm"><bdi>{row.publishedAt}</bdi><Button disabled={busy||version===row.id} onClick={()=>{if(window.confirm('ترجع للإصدار ده؟'))save(row.id)}}>استرجاع</Button></div>)}
+      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 text-sm"><bdi>{row.publishedAt}</bdi><Button disabled={busy||version===row.id} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
+    </fieldset>
+    {loading&&<p role="status">جاري تحميل الأصول من الخادم…</p>}
+    <ConfirmModal open={!!review} title={review?.title} confirmText="تأكيد حفظ الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={save} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words">{review?.type==='restore'&&<span className="block">الإصدار: {review.restore} · {review.publishedAt}. الاسترجاع يستبدل المجموعة كإصدار جديد ويلغي المسودة المفتوحة عند نجاحه. السجل مش بيتحذف.</span>}{review?.items?.map(item=><span key={item.id} className="block rounded-xl border p-2"><img src={item.image} alt={'مراجعة '+item.name} className="mx-auto max-h-24 max-w-full rounded-lg"/><b className="block">{item.name}</b><bdi className="block break-all">{item.id}</bdi><span className="block">{ASSET_SIZES[item.kind]?.label} · {item.access==='pro'?'Pro':'الكل'} · {item.enabled?'متاح للاختيار':'مسودة غير متاحة'} · {item.motion?'حركة خفيفة':'ثابت'}</span></span>)}{review?.type==='starters'&&<span className="block">الإضافة كمسودات غير متاحة للاختيار. مسودتك المفتوحة هتفضل موجودة.</span>}<span className="block">الإلغاء يحافظ على المسودة. أي إصدار متزامن يوقف الحفظ.</span></span>}/>
   </div>
 }

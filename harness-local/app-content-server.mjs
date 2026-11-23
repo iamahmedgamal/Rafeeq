@@ -17,7 +17,7 @@ globalThis.fetch=async(url,init={})=>{
  if(value.startsWith('https://firestore.googleapis.com/')){
   if(/\/settings\/(?:appContent|siteContent)$/.test(value)&&currentFailure)return new Response('',{status:503})
   if(/\/settings\/(?:appContent|siteContent):runQuery$/.test(value)&&historyFailure)return new Response('',{status:503})
-  if(value.endsWith(':commit')&&JSON.parse(init.body).writes?.some(write=>/\/settings\/(?:appContent|siteContent|cardTemplates)$/.test(write.update?.name||''))){
+  if(value.endsWith(':commit')&&JSON.parse(init.body).writes?.some(write=>/\/settings\/(?:appContent|siteContent|cardTemplates|profileAssets)$/.test(write.update?.name||''))){
    commits++
    if(commitFailure)return Response.json({error:{status:'UNAVAILABLE'}},{status:503})
    if(pauseCommit)await new Promise(resolve=>pending.push(resolve))
@@ -29,7 +29,7 @@ globalThis.fetch=async(url,init={})=>{
 }
 const {default:account}=await import('../api/account.js')
 const {default:transit}=await import('../api/transit.js')
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'}
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'}
 http.createServer(async(req,res)=>{
  const parsed=new URL(req.url,'http://localhost:8803')
  if(parsed.pathname==='/qa/mode'){
