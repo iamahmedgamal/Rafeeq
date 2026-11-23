@@ -7,10 +7,12 @@ import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
+import {sameService} from './admin/serviceEditor'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { REVIEW_STATES } from './admin/paymentMetrics'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
@@ -86,15 +88,19 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const pricingLock = useRef(false)
   const [pricingLoad, setPricingLoad] = useState('loading')
   const [pricingSaving, setPricingSaving] = useState(false)
+  const [pricingBaseline,setPricingBaseline]=useState(null),[pricingLoaded,setPricingLoaded]=useState(null),[pricingReview,setPricingReview]=useState(null),[pricingError,setPricingError]=useState('')
+  const pricingDirty=pricingLoad==='ready'&&JSON.stringify(pricing)!==JSON.stringify(pricingLoaded)
+  useAdminDraftProtection(pricingDirty,pricingSaving)
+  const reloadPricing=()=>{if(pricingSaving||pricingReview)return;if(!pricingDirty||window.confirm('فيه إعدادات أسعار غير محفوظة. تستبدل المسودة بالنسخة من الخادم؟'))load()}
   const [updatingCode, setUpdatingCode] = useState(false)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
   const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
 
-  const load = async () => {
+  const load = async (skipPricing=false) => {
     if(!managePricing)return
     const revision=++loadRevision.current
-    setCodesLoad('loading');setRedemptionsLoad('loading');setPricingLoad('loading')
+    setCodesLoad('loading');setRedemptionsLoad('loading');if(!skipPricing)setPricingLoad('loading')
     setCodes([]);setRedemptions([])
     await Promise.all([
       (async()=>{try{
@@ -108,9 +114,11 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         setRedemptions(rSnap.docs.map(d=>({id:d.id,...d.data()})));setRedemptionsLoad('ready')
       }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
       (async()=>{try{
+        if(skipPricing)return
         const pSnap=await getDocFromServer(doc(db,'settings','pricing'))
         if(revision!==loadRevision.current)return
-        if(pSnap.exists())setPricing(p=>({...p,...pSnap.data()}))
+        const next={showPlans:false,...PLAN_PRICES,instapayHandle:'instapay.me/rafeeq',paypalUrl:'',paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note:'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.',...(pSnap.data()||{})}
+        setPricingBaseline(pSnap.exists()?pSnap.data():null);setPricing(next);setPricingLoaded(next)
         setPricingLoad('ready')
       }catch{if(revision===loadRevision.current)setPricingLoad('error')}})()
     ])
@@ -147,26 +155,24 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     const amounts = Object.fromEntries(Object.keys(PLAN_PRICES).map(key => [key, Number(pricing[key])]))
     if (Object.values(amounts).some(value => !Number.isFinite(value) || value <= 0)) { setMsg('اكتب أسعار موجبة لكل الباقات.'); return }
     if (pricing.paypalUrl?.trim() && !isValidHttpsUrl(pricing.paypalUrl.trim())) { setMsg('رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.'); return }
-    pricingLock.current = true
-    setPricingSaving(true)
-    setMsg('')
-    try {
-      await setDoc(doc(db, 'settings', 'pricing'), {
-        showPlans: !!pricing.showPlans,
-        instapayEnabled: pricing.instapayEnabled !== false,
-        paypalEnabled: pricing.paypalEnabled !== false,
-        ...amounts,
-        instapayHandle: String(pricing.instapayHandle || '').trim(),
-        paypalUrl: String(pricing.paypalUrl || '').trim(),
-        paymentEmails: String(pricing.paymentEmails || '').trim(),
-        note: String(pricing.note || '').trim(),
-        updatedAt: new Date().toISOString()
-      }, { merge: true })
-      await audit('pricing_update', `show=${!!pricing.showPlans}, ${pricing.monthlyEgp}/${pricing.quarterlyEgp}/${pricing.yearlyEgp} EGP`)
-      setMsg('تم حفظ خطط الأسعار وإيميلات الاستلام بنجاح.')
-    } catch (err) {
-      setMsg('فشل حفظ الأسعار: ' + err.message)
-    } finally { pricingLock.current = false; setPricingSaving(false) }
+    const patch={showPlans:!!pricing.showPlans,instapayEnabled:pricing.instapayEnabled!==false,paypalEnabled:pricing.paypalEnabled!==false,...amounts,instapayHandle:String(pricing.instapayHandle||'').trim(),paypalUrl:String(pricing.paypalUrl||'').trim(),paymentEmails:String(pricing.paymentEmails||'').trim(),note:String(pricing.note||'').trim()}
+    setPricingError('');setPricingReview({patch,expected:pricingBaseline})
+  }
+  const confirmPricing=async()=>{
+    if(pricingLock.current||!pricingReview||pricingError)return
+    pricingLock.current=true;setPricingSaving(true);setMsg('')
+    const approved=pricingReview
+    try{
+      const ref=doc(db,'settings','pricing'),auditRef=doc(collection(db,'auditLog'))
+      await runTransaction(db,async tx=>{
+        const fresh=await tx.get(ref)
+        if(!sameService(fresh.exists()?fresh.data():null,approved.expected))throw Error('إعدادات الأسعار أو حسابات الاستلام اتغيّرت من نسخة تانية. ألغِ المراجعة وحدّث المصدر قبل المحاولة. مسودتك لسه موجودة.')
+        tx.set(ref,{...approved.patch,updatedAt:new Date().toISOString()},{merge:true})
+        tx.set(auditRef,{action:'pricing_update',target:'settings/pricing',detail:'Reviewed pricing and payment destination settings',by:auth.currentUser?.email||'',ts:serverTimestamp()})
+      })
+      setPricingReview(null);setMsg('تم حفظ إعدادات الأسعار وطرق الاستلام وسجل التدقيق معًا.');await load()
+    }catch(err){setPricingError(err.message||'تعذر حفظ إعدادات الأسعار.')}
+    finally{pricingLock.current=false;setPricingSaving(false)}
   }
 
   const handlePayRequest = async (reqItem, decision, verifiedReference) => {
@@ -255,7 +261,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       await audit('promo_create', `${j.created} codes (${pkg}, ${days}d)`)
       setCustomCode('')
       setMsg(`تم إنشاء ${j.created} كود بنجاح — يمكنك تصديرها الآن كملف CSV / Excel.`)
-      load()
+      load(true)
     } catch (err) {
       setMsg('خطأ: ' + err.message)
     }
@@ -273,7 +279,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       setMsg('تم تحديث حالة كود الخصم.')
     } catch (e) {
       setMsg('فشل التعديل: ' + e.message)
-      load()
+      load(true)
     } finally {
       setUpdatingCode(false)
     }
@@ -377,7 +383,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       </div>
 
       {managePricing && <>
-      <form onSubmit={savePricing} className={card + ' space-y-3'}>
+      <form onSubmit={savePricing} className={card + ' space-y-3'}><fieldset disabled={pricingSaving||!!pricingReview||pricingLoad!=='ready'} className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
           <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold dark:bg-night">
@@ -404,10 +410,11 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
-        <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'حفظ إعدادات الأسعار'}</Button>
+        <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'مراجعة إعدادات الأسعار'}</Button>
         {pricingLoad==='loading'&&<p role="status" className="text-sm">جاري تحميل إعدادات الأسعار…</p>}
-        {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={load}>حاول تاني</Button></p>}
-      </form>
+        {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={reloadPricing}>حاول تاني</Button></p>}
+      </fieldset><Button disabled={pricingSaving||!!pricingReview||pricingLoad==='loading'} onClick={reloadPricing}>تحديث إعدادات الأسعار من الخادم</Button></form>
+      <ConfirmModal open={!!pricingReview} title="مراجعة الأسعار وطرق الاستلام" confirmText="تأكيد حفظ إعدادات الأسعار" confirmDisabled={pricingSaving||!!pricingError} cancelDisabled={pricingSaving} error={pricingError} onCancel={()=>{if(!pricingSaving)setPricingReview(null)}} onConfirm={confirmPricing} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">تغيير الأسعار وحسابات الاستلام يؤثر على المستخدمين. راجع الوجهات والأرقام قبل التأكيد.</span>{pricingReview&&Object.entries(pricingReview.patch).map(([key,value])=><span key={key} className="block border-t pt-1"><b>{({showPlans:'إظهار الخطط',instapayEnabled:'InstaPay مفعّل',paypalEnabled:'PayPal مفعّل',monthlyEgp:'شهري ج.م',quarterlyEgp:'3 شهور ج.م',yearlyEgp:'سنوي ج.م',monthlyUsd:'شهري دولار',quarterlyUsd:'3 شهور دولار',yearlyUsd:'سنوي دولار',instapayHandle:'حساب InstaPay',paypalUrl:'رابط PayPal',paymentEmails:'إيميلات الإثبات',note:'تعليمات الدفع'})[key]||key}</b><span className="block">قبل: <bdi>{typeof pricingReview.expected?.[key]==='boolean'?(pricingReview.expected[key]?'نعم':'لا'):String(pricingReview.expected?.[key]??'غير مسجل')}</bdi></span><span className="block">بعد: <bdi>{typeof value==='boolean'?(value?'نعم':'لا'):String(value)}</bdi></span></span>)}<span className="block">أي تغيير متزامن يوقف الحفظ، والإلغاء يحافظ على المسودة.</span></span>}/>
 
       <form onSubmit={generate} className={card + ' space-y-3'}>
         <h2 className="font-bold">توليد أكواد البرومو والاشتراكات</h2>
