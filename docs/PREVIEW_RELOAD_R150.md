@@ -1,0 +1,7 @@
+# Bounded repeat-load follow-up r150
+
+Private diagnosis23November2026, postr149 source f121984. No app change, no row promotion,66.67unchanged. Auth singleflight does not establish a fix for original repeated reload source stall.
+
+Built latest app with isolated Auth/Firestore emulators and synthetic verified staff. First3actual fullpage loads home/products/home settle immediately; fourth reaches explicit fail-closed source unavailable after14623ms. This reproduces r137 despite r148authdedup. A second fresh run blocks runAggregationQuery requests at the browser, same3success/fourthunavailable14627ms. Therefore blocking aggregation requests alone did not remove this specific failure. It does not prove all aggregation work is irrelevant or establish a general causal model.
+
+Pendingnetwork snapshots record only origins/paths/type/age, not tokens or queryvalues. They include prior navigations; absence of loadingFinished does not prove the old request still occupies a connection. Original localHTTP transport accumulation vs SDK cleanup remains unproved. No role cache fallback, security relaxation, cachemanager switch or productionSDKconfiguration changed. Bounded sourceerror/retry remains, no permanent spinner claim. Tests shut down all emulators/servers/browser. Stop repeated nondeterministic comparison here rather than invent a cache fix. Physical308still independently useful; this is web/emulator staffpreview path, not owner or Android login proof.
