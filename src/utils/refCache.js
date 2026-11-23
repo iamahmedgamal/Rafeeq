@@ -10,6 +10,8 @@ export const REF_BACKOFF_MS = 15 * 60 * 1000          // after a failed read, do
 const MAX_DOCS = 600
 const MAX_BYTES = 900 * 1024
 const PREFIX = 'rfq_refcache_v1:'
+export const REF_READ_TIMEOUT_MS = 12000
+const generations = new Map()
 const inflight = new Map()
 const failedAt = new Map()
 const forcedAt = new Map()
@@ -56,7 +58,7 @@ function writeRefCache(name, docs, now) {
 
 export function invalidateRefCache(name) {
   const s = store()
-  for (const n of name ? [name] : REF_CACHE_COLLECTIONS) { failedAt.delete(n); lastError.delete(n); forcedAt.delete(n); if (s) try { s.removeItem(PREFIX + n) } catch {} }
+  for (const n of name ? [name] : REF_CACHE_COLLECTIONS) { generations.set(n,(generations.get(n)||0)+1);inflight.delete(n);failedAt.delete(n); lastError.delete(n); forcedAt.delete(n); if (s) try { s.removeItem(PREFIX + n) } catch {} }
 }
 
 async function defaultFetch(name) {
@@ -65,23 +67,28 @@ async function defaultFetch(name) {
 }
 
 // Returns docs [{id,...data}] or null (caller keeps its built-in data). Never throws.
-export async function loadRefCollection(name, { fetcher, now = () => Date.now(), force = false } = {}) {
+export async function loadRefCollection(name, { fetcher, now = () => Date.now(), force = false, timeoutMs = REF_READ_TIMEOUT_MS } = {}) {
   if (!REF_CACHE_COLLECTIONS.includes(name)) return null
   const cached = readRefCache(name, now())
   if (cached?.fresh && !force) return cached.docs
   const lastFail = failedAt.get(name)
   if (lastFail && now() - lastFail < REF_BACKOFF_MS) return cached ? cached.docs : null
   if (inflight.has(name)) return inflight.get(name)
+  const generation=generations.get(name)||0
+  const current=()=>generation===(generations.get(name)||0)
+  let timer
   const run = (async () => {
     try {
-      const snap = await (fetcher ? fetcher(name) : defaultFetch(name))
+      const snap = await Promise.race([Promise.resolve().then(()=>fetcher ? fetcher(name) : defaultFetch(name)),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Reference read timeout')),timeoutMs)})])
+      if(!current())return null
       const docs = plain(snap.docs.map(d => ({ ...d.data(), id: d.id })))
-      if (snap.empty) { failedAt.delete(name); invalidateRefCache(name); return null }   // empty = no overrides; built-ins apply
+      if (snap.empty) { failedAt.delete(name);lastError.delete(name);const s=store();if(s)s.removeItem(PREFIX+name);return null }   // empty = no overrides; built-ins apply
       if (!validateRefDocs(docs)) { failedAt.set(name, now()); return cached ? cached.docs : null }
       failedAt.delete(name); lastError.delete(name); writeRefCache(name, docs, now()); return docs
     } catch {
+      if(!current())return null
       failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null
-    } finally { inflight.delete(name); notify() }
+    } finally { clearTimeout(timer);if(current()){inflight.delete(name);notify()} }
   })()
   inflight.set(name, run)
   return run
@@ -97,4 +104,4 @@ export async function refreshRefCollection(name, opts = {}) {
   return { ok: !failedAt.has(name), docs }
 }
 
-export function __resetRefCacheForTests() { inflight.clear(); failedAt.clear(); forcedAt.clear(); lastError.clear(); listeners.clear() }
+export function __resetRefCacheForTests() { inflight.clear(); generations.clear(); failedAt.clear(); forcedAt.clear(); lastError.clear(); listeners.clear() }
