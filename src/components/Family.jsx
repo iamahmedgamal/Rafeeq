@@ -459,7 +459,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
               return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                  <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.unverified&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}</div>
+                  <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.unverified&&<p className="text-amber-700 dark:text-amber-300">السن والجرعة المناسبين لطفلك غير مؤكّدين هنا. راجع المنتج والمصادر أدناه مع الطبيب.</p>}</div>
                 </label>
                 <VaccineEvidence itemId={v.id} hasOverride={!!v.contentSource}/>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">

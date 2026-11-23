@@ -1,0 +1,11 @@
+# Optional vaccine product evidence r135
+
+Private A8 continuation,23November2026. Fixed21score stays64.29%, no whole-row promotion or publication. Original12optional IDs, unverified flags, saved checkbox/date/notes and medical decision boundaries unchanged. No new endpoint, price, stock, paid service or clinic contact.
+
+Expanded independent evidence panels for Rotarix/RotaTeq product-specific age/dose limits and Prevenar13 qualified alternative European infant schedules. Egyptian and European Nimenrix sources differ: EDA assessment current indication12months, EMA current label6weeks with age-specific primary/booster rules. Both are explicitly labeled by jurisdiction. Foreign labeling is not claimed as Egyptian approval. Old9month placement remains historical organization, not recommendation. Changed generic pending-source line to child-specific unconfirmed timing because official product sources now provide bounded information.
+
+Source ledger and research notes in docs/research/vaccine-ages-r135. Primary regulator texts only for clinical claims, MOHP VACSERA page insufficient for a universal optional child schedule. No press snippet used as clinical proof. Prices, current-season formulation, local stock and full Egyptian optional program remain unresolved. No personal dose calculator or automatic schedule mutation.
+
+813regular tests, lint, production build pass. Actual Family component browser proof at390light/320dark/1440light:12evidence rows, Egyptian/European distinction, product age bounds/alternative schedules visible, seeded checkbox/date/note records unchanged, no horizontal overflow. Inspected actual390/320Nimenrix,390Rotarix/Prevenar pixels. Proof is actual component on local Vite, not full app navigation/native or clinic approval. No rules rerun needed for text/component-only change, prior r13485rules remains last.
+
+No deployment. Native306 predatesr126-r135. Future consolidated release requires compatible AppContent schoolFlow/schoolGuide/placeDetails and catalog intercity server, coordinated r133 bound-transit server/admin, declared catalogImports(kindASC,atDESC) index deployment, corrected inherited release notes and final source-matched signed binary. No new release permission.
