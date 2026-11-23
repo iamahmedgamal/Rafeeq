@@ -17,13 +17,25 @@ const reasons = {
   sodastream: ['تذكر BDS التهجير والتمييز ضد العمال الفلسطينيين ضمن أسباب حملة SodaStream.', 'BDS cites displacement and discrimination against Palestinian workers.'],
   remax: ['تذكر BDS تسويق وبيع عقارات في المستوطنات الإسرائيلية المقامة على أراضٍ فلسطينية محتلة.', 'BDS cites property marketing and sales in Israeli settlements in occupied Palestinian territory.'],
 }
+// Preserve the first exact identity match and current campaign precedence, but
+// do not re-scan/normalize the entire reference catalog for each product render.
+const directByBrand = new Map(), relationshipByBrand = new Map(), campaignByBrand = new Map()
+for (const row of BOYCOTT_BRAND_REFERENCE) {
+  const key = canonicalBrandKey(row.brand)
+  if (!directByBrand.has(key)) directByBrand.set(key, row)
+  if (row.tier?.startsWith('bds-') && !campaignByBrand.has(key)) campaignByBrand.set(key, row)
+}
+for (const row of BRAND_POLICY_RELATIONSHIPS) {
+  const key = canonicalBrandKey(row.brand)
+  if (!relationshipByBrand.has(key)) relationshipByBrand.set(key, row)
+}
 export function findBrandReference(name) {
   const key = canonicalBrandKey(name)
-  const direct=BOYCOTT_BRAND_REFERENCE.find(row => canonicalBrandKey(row.brand) === key) || null
-  if(direct?.tier?.startsWith('bds-'))return direct
-  const relation=BRAND_POLICY_RELATIONSHIPS.find(row=>canonicalBrandKey(row.brand)===key)
-  const target=relation&&BOYCOTT_BRAND_REFERENCE.find(row=>canonicalBrandKey(row.brand)===canonicalBrandKey(relation.target)&&row.tier?.startsWith('bds-'))
-  if(target)return {brand:relation.brand,company:relation.parent,tier:'rafeeq-verified-family-policy',source:target.source,checkedAt:relation.checkedAt,relationship:relation,campaignTarget:target.brand}
+  const direct = directByBrand.get(key) || null
+  if (direct?.tier?.startsWith('bds-')) return direct
+  const relation = relationshipByBrand.get(key)
+  const target = relation && campaignByBrand.get(canonicalBrandKey(relation.target))
+  if (target) return {brand:relation.brand,company:relation.parent,tier:'rafeeq-verified-family-policy',source:target.source,checkedAt:relation.checkedAt,relationship:relation,campaignTarget:target.brand}
   return direct
 }
 export function brandReferenceMatches(row, term) {

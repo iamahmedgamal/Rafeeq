@@ -4,13 +4,14 @@ from pathlib import Path
 script,mode,target=sys.argv[1:]
 os.environ['RUNNER_TEMP']=target
 state={'page':'home','started':False,'checks':0,'dumps':0}
-markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟'}
+markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟','products':'دليل المنتجات والبدائل'}
 labels=['حسابي','بيتك','صلاتك','مواصلات','ورقك','الرئيسية']
 def tree():
  nodes=[f'<node text="{markers[state["page"]]}" class="android.widget.TextView" bounds="[10,80][310,150]"/>','<node text="التنقل الرئيسي" bounds="[0,584][320,640]"/>']
  for i,label in enumerate(labels):nodes.append(f'<node text="{label}" class="android.widget.Button" bounds="[{int(i*320/6)},585][{int((i+1)*320/6)},640]"/>')
  if state['page']=='home':
-  nodes+=['<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
+  nodes+=['<node text="دليل المنتجات والبدائل" class="android.widget.Button" bounds="[16,180][160,260]"/>','<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
+ if state['page']=='products':nodes+=['<node text="Coca-Cola" class="android.widget.TextView" bounds="[16,300][160,400]"/>']
  return '<hierarchy>'+''.join(nodes)+'</hierarchy>'
 def fake_run(cmd,**kw):
  assert cmd[0]=='adb',cmd
@@ -26,7 +27,8 @@ def fake_run(cmd,**kw):
  elif a[:3]==['shell','input','tap']:
   x,y=map(int,a[3:5])
   if y>=584:state['page']={1:'family',2:'worship',3:'transit',4:'services',5:'home'}.get(min(5,int(x*6/320)),'home')
-  elif state['page']=='home':state['page']='bills' if y<410 else 'services'
+  elif state['page']=='home':state['page']='products' if y<270 else 'bills' if y<410 else 'services'
+ elif a[:4]==['shell','input','keyevent','4']:state['page']='home'
  elif a[:2]==['shell','pidof']:s='1234' if state['started'] else ''
  elif a[:2] in [['shell','iptables-save'],['shell','ip6tables-save']]:s='-A OUTPUT ! -o lo -j REJECT'
  elif len(a)>2 and a[1] in ['iptables','ip6tables'] and a[2]=='-C':
