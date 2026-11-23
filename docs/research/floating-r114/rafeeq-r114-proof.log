@@ -1,0 +1,219 @@
+i  emulators: Starting emulators: auth, firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/floating-entry-whole-proof.cjs
+[api] Error: accounts:query 501
+    at listAllAccounts (file:///downloads/rafeeq-substantive-r101/server/_adminStats.js:41:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async handleAuthStats (file:///downloads/rafeeq-substantive-r101/server/_adminStats.js:76:34)
+    at async Server.<anonymous> (file:///downloads/rafeeq-substantive-r101/harness-local/app-content-server.mjs:45:3)
+val true
+eval true
+eval true
+eval true
+eval {"section":"schools","namedFloatKeyboardModalAndScroll":true,"controlsVisible":18,"heading":"مدارس ولادك","mainText":"خطوات التقديم\nبوابات التقديم\nدليل المدارس (68)\nاختار حالتك عشان تشوف الشروط والورق المطلوب:\nأول مرة — مدرسة حكومي / تجريبي لغات\nأول مرة — مدرسة خاصة / دولية\nمدارس النيل / اليابانية / STEM\nتحويل من حكو"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"abroad","namedFloatKeyboardModalAndScroll":true,"controlsVisible":57,"heading":"السفر والعملات","mainText":"جهّز سفرك خطوة بخطوة\n\nاختار اللي محتاجه. التأشيرات والأوراق، البعثات المصرية، أو أسعار العملات، كل جزء لوحده.\n\nالتأشيرات\nالسفارات\nالعملات\nتأشيرتك والأوراق المطلوبة\n\n١. اختار الدولة والغرض. ٢. راجع الق"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"transit","namedFloatKeyboardModalAndScroll":true,"controlsVisible":20,"heading":"أروح إزاي؟","mainText":"بنعرض بيانات التطبيق المدمجة. لسه مفيش تحديثات اتجلبت من السيرفر على الجهاز ده.\nتحديث\nده وقت تحميل البيانات على جهازك، مش تأكيد إن الأسعار أو المواعيد محدّثة أو متحقق منها رسميًا. راجع المصدر وتاريخه "}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"family","namedFloatKeyboardModalAndScroll":true,"controlsVisible":37,"heading":"بيتك وولادك","mainText":"خيارات تصدير كل بيانات الأسرة (اختياري)\nبيتك وأسرتك\n\nسجل صحة الأسرة، التطعيمات، الروشتات، والحرارة — محفوظ بخصوصية تامة على جهازك.\n\nإضافة فرد\nصفتك في الأسرة:\nشخصي\nالزوج\nالزوجة\nأب\nأم\nأفراد الأسرة\n1 أفر"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"bills","namedFloatKeyboardModalAndScroll":true,"controlsVisible":23,"heading":"فواتيرك بكام؟","mainText":"حاسبة الكهرباء والمياه والغاز\n\nالفاتورة تقديرية. راجع التعريفة الحالية عند شركة المرافق.\n\nالمصدر أو تاريخ المراجعة غير مؤكد\n\nكهرباء\nمياه\nغاز\nمنزلي عادي / كودي\nمسبق الدفع (كارت)\nعداد قديم\nالاستهلاك الش"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"profile","namedFloatKeyboardModalAndScroll":true,"controlsVisible":27,"heading":"حسابي","mainText":"موظف تجربة\n\n@staff_t\n\nstaff2@example.test\n\nتعديل\n\n0\n\nنقطة\n\nعضو جديد\n\nالمستوى\n\n0\n\nدعوة\n\nكود الدعوة بتاعك\n\nصاحبك ياخد 5 نقط وانت تاخد 15\n\nRFQEVW3FU\nشارك رفيق مع صحابك\n\nالباقة الأساسية· ترقية لرفيق برو\n\n"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"cards","namedFloatKeyboardModalAndScroll":true,"controlsVisible":20,"heading":"بطاقات رفيق","mainText":"بطاقات رفيق\n\nبطاقة رفيق اليوم\n\nخصوصية أسرتك في إيدك\nشوف بطاقة النهاردة\nاختار بطاقة\nرَبِّ زِدْنِي عِلْمًا\nطمأنينة الذكر\nراجع المصدر قبل المشوار\nخصوصية أسرتك في إيدك\nخلّي تجربتك تفيد غيرك\nرفيق معاك في م"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"goals","namedFloatKeyboardModalAndScroll":true,"controlsVisible":7,"heading":"أهدافك","mainText":"رحلتك خطوة بخطوة\nأهدافك وإنجازاتك\n\nحوّل اللي في بالك لخطوات صغيرة تقدر تتابعها وتحتفل بإنجازها.\n\n0 / 0\n\nهدف تم إنجازه\n\n0%\n\nنسبة التقدم\n\nابدأ بإضافة أول هدف ليك\n\nضيف هدف جديد\nشخصي\nالأسرة\nالمستندات\nالتع"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"community","namedFloatKeyboardModalAndScroll":true,"controlsVisible":184,"heading":"المجتمع","mainText":"🛡️ أنت مشرف في المجتمع — يظهر للناس شارة «مشرف المجتمع» بجانب اسمك\nاسأل مجرّب — مجتمع رفيق\n\nاسأل، ساعد الناس بتجربتك، واكسب نقاط ورتب\n\nالأكثر مساعدة\nكل الأقسام\nورقك ومصالحك\nمواصلاتك\nبيتك وأسرتك\nالكل\n"}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"inbox","namedFloatKeyboardModalAndScroll":true,"controlsVisible":0,"heading":"الإشعارات","mainText":"رسائل وإشعارات من رفيق\n\nمفيش رسائل أو إشعارات دلوقتي."}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"section":"suggest","namedFloatKeyboardModalAndScroll":true,"controlsVisible":1,"heading":"تواصل معانا","mainText":"تواصل معانا\n\nاقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.\n\nرسالة جديدة\n\nلسه مفيش محادثات. اضغط \"رسالة جديدة\" وابعتلنا أي حاجة على بالك."}
+eval true
+eval true
+eval true
+eval {"section":"vault","excludedEntryAbsent":true}
+eval true
+eval true
+eval true
+eval {"section":"worship","excludedEntryAbsent":true}
+eval true
+eval true
+eval true
+eval {"section":"emergency","excludedEntryAbsent":true}
+eval true
+eval true
+eval true
+eval {"width":320,"suggestUnobscuredAfterOrdinaryScroll":true}
+eval true
+eval true
+eval true
+eval {"width":390,"suggestUnobscuredAfterOrdinaryScroll":true}
+eval true
+eval true
+eval {"width":768,"suggestUnobscuredAfterOrdinaryScroll":true}
+eval true
+eval true
+eval {"width":1440,"suggestUnobscuredAfterOrdinaryScroll":true}
+eval true
+eval true
+eval true
+eval {"ordinarySwipeAcrossFloatScrolls":true}
+eval true
+tap اقترح منتج {"x":214.875,"y":379.75,"tag":"BUTTON"}
+ hit BUTTON:اقترح منتج أو تصحيح
+eval true
+eval {"normalTouchSuggestOpensForm":true}
+BODY 1136|انتقل إلى المحتوى
+دليل المنتجات والبدائل
+دليل المنتجات والبدائل
+
+«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.
+
+عن البيانات والمصادر والرخصة
+امسح باركود المنتج
+اختار صورة باركود
+الكل
+مقاطعة
+منتجات لها بدائل
+الكل
+مشروبات
+أغذية
+مطاعم
+عناية شخصية
+منظفات
+مستلزمات البيت
+أخرى
+فلترة السجلات
+اقترح منتج أو تصحيح
+اسم المنتج
+المصدر
+الباركود لو متاح
+صورة المنتج أو لوجو الشركة (اختياري)
+ابعته لرادار
+Coca-Cola
+كوكاكولا
+مقاطعة
+Sprite
+Sprite
+سبرايت
+مقاطعة
+Pepsi
+بيبسي
+مقاطعة
+Nescafe
+نسكافيه
+غير مؤكد
+Juhayna
+جهينة
+غير مؤكد
+V7
+في سفن
+غير مؤكد
+Carrefour
+كارفور
+مقاطعة
+McDonald's
+ماكدونالدز
+مقاطعة
+Pizza Hut
+Pizza Hut
+بيتزا هت
+مقاطعة
+Burger King
+برجر كنج
+مقاطعة
+Domino's
+دومينوز
+مقاطعة
+Papa MAIN:3745.921875:1 SY:281 H:3970
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

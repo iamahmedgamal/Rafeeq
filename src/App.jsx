@@ -15,7 +15,7 @@ import { catalogSearchKey } from './utils/catalogBrowse'
 import { useModal } from './utils/useModal'
 import { dismissActiveModal, hasActiveModal, hasPendingModalBack } from './utils/modalStack'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
-import AiAssistant from './components/AiAssistant'
+import AiAssistant,{MaintenanceAssistantEntry} from './components/AiAssistant'
 import { autoScheduleStartupReminders, notifyAppUpdate, requestAllNotificationPermissions } from './utils/notificationPrefs'
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
@@ -1398,7 +1398,7 @@ export default function SuperApp({theme,setTheme}){
     </header>
       {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
         {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
-        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} style={{position:'fixed',right:12,bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40}} className="rounded-full bg-nile px-4 py-2 text-sm font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
+        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<MaintenanceAssistantEntry lang={lang} onClick={()=>openPortal('ask')}/>}
       </div>}
 
     {isOffline&&<div className="mb-3"><OfflineBanner message={lang==='en'?'You’re offline. Saved pages and built-in guides are still available.':'النت مش متاح. تقدر تفتح الصفحات المحفوظة والأدلة الموجودة في التطبيق.'}/></div>}
@@ -1499,7 +1499,7 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </div>}
 
-    <main id="app-content" tabIndex={-1}>
+    <main id="app-content" data-section={tab} tabIndex={-1}>
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h1 className="text-xl font-extrabold">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):(section.title||(lang==='en'?'Under maintenance':'القسم تحت الصيانة'))}</h1>
