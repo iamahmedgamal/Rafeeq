@@ -28,6 +28,7 @@ globalThis.fetch=async(url,init={})=>{
  throw Error('External network refused for app-content QA')
 }
 const {default:account}=await import('../api/account.js')
+const {default:transit}=await import('../api/transit.js')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'}
 http.createServer(async(req,res)=>{
  const parsed=new URL(req.url,'http://localhost:8803')
@@ -37,12 +38,12 @@ http.createServer(async(req,res)=>{
   res.setHeader('Content-Type','application/json');res.end(JSON.stringify({currentFailure,historyFailure,commitFailure,pauseCommit,commits}));return
  }
  if(parsed.pathname.startsWith('/api/')){
-  if(req.method!=='POST'||parsed.pathname!=='/api/account'){res.statusCode=503;res.end(JSON.stringify({error:'Synthetic unavailable service'}));return}
+  if(req.method!=='POST'||!['/api/account','/api/transit'].includes(parsed.pathname)){res.statusCode=503;res.end(JSON.stringify({error:'Synthetic unavailable service'}));return}
   let body='';for await(const chunk of req)body+=chunk
   const response={setHeader:(key,value)=>res.setHeader(key,value),getHeader:key=>res.getHeader(key),status(code){res.statusCode=code;return this},json(value){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(value));return this},end(){res.end();return this}}
   const payload=JSON.parse(body)
   if(apiHistoryFailure&&payload.operation==='history'){response.status(200).json({ok:true,rows:[{id:'malformed',publishedAt:{invalid:true},itemCount:'bad',source:'save'}],limit:20});return}
-  await account({method:req.method,headers:req.headers,body:payload},response);return
+  await (parsed.pathname==='/api/transit'?transit:account)({method:req.method,headers:req.headers,body:payload},response);return
  }
  let file=path.join(root,decodeURIComponent(parsed.pathname));if(file.endsWith('/'))file+='index.html'
  if(!file.startsWith(root)||!fs.existsSync(file)||fs.statSync(file).isDirectory())file=path.join(root,'index.html')

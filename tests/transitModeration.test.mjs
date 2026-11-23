@@ -1,3 +1,4 @@
+import {transitReviewBinding} from '../src/utils/transitReviewBinding.js'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { moderateTransitRoute } from '../server/_transitModeration.js'
@@ -6,7 +7,7 @@ import { toFsDoc } from '../server/_firebaseAdmin.js'
 const base = 'https://firestore.invalid/documents'
 const options = {
   base, path: 'projects/test/databases/(default)/documents', headers: {},
-  routeId: 'route', status: 'verified', staff: { email: 'staff@example.test' }
+  routeId: 'route', status: 'verified', expected:transitReviewBinding({status:'unconfirmed'}), staff: { email: 'staff@example.test' }
 }
 const doc = fields => Response.json({ fields: toFsDoc(fields), updateTime: 'version-1' })
 
@@ -29,7 +30,7 @@ test('verifying a route commits the status, points, inbox and audit together', a
 
 test('retrying a previously rewarded moderation never increments points again', async t => {
   const read = t.mock.method(globalThis, 'fetch', async () => doc({ status: 'verified', createdBy: 'rider', pointsAwarded: true }))
-  assert.deepEqual(await moderateTransitRoute(options), { status: 200, rewardedPts: 0 })
+  assert.deepEqual(await moderateTransitRoute({...options,expected:transitReviewBinding({status:'verified'})}), { status: 200, rewardedPts: 0 })
   assert.equal(read.mock.callCount(), 1)
 })
 
@@ -55,7 +56,7 @@ test('fare review needs evidence, stores the reviewed fare text with a date, and
     writes = JSON.parse(request.body).writes
     return Response.json({})
   })
-  const o = { base, path: options.path, headers: {}, routeId: 'route', staff: options.staff }
+  const o = { base, path: options.path, headers: {}, routeId: 'route', staff: options.staff,expected:transitReviewBinding({status:'unconfirmed',fare:'10 ج'}) }
   assert.equal((await reviewTransitFare({ ...o, evidence: 'قصير' })).status, 400)
   assert.deepEqual(await reviewTransitFare({ ...o, evidence: 'ركوب فعلي 2026-11-22 من الموقف' }), { status: 200 })
   const fields = writes[0].update.fields.fareReview.mapValue.fields
@@ -69,4 +70,13 @@ test('route status alone never makes a fare displayable, and an edited fare drop
   const rv = { fare: '10 ج', evidence: 'مصدر', verifiedAt: '2026-11-22T10:00:00Z' }
   assert.equal(fareReviewed({ fare: '10 ج', fareReview: rv }), true)
   assert.equal(fareReviewed({ fare: '12 ج', fareReview: rv }), false)
+})
+
+test('stale displayed fare or missing binding cannot review a newer fare, no commit',async t=>{
+ const mock=t.mock.method(globalThis,'fetch',async()=>doc({status:'unconfirmed',fare:'12 ج'}))
+ for(const expected of [undefined,transitReviewBinding({status:'unconfirmed',fare:'10 ج'})]){
+  const result=await reviewTransitFare({...options,expected,evidence:'LOCAL source evidence'})
+  assert.equal(result.status,409)
+ }
+ assert.equal(mock.mock.callCount(),2)
 })
