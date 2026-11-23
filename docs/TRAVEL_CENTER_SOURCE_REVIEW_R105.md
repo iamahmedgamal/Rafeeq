@@ -1,0 +1,5 @@
+# Existing travel-center directory,private r105
+
+Read docs/research/travel-centers-r105/report.md, sources.md and comparison.json.48stableidentities checked against Wafid and Tasheer official sources on23November2026. No publication or production write. Corrects full Arabic addresses, restores exact operator branch streets, visible source/date on every base row, preserves additional/conflicting source address lines separately. Reviewed address override drops inherited base second-line/address-note so it cannot misrepresent an edited destination. Immutable ID ledger remains unchanged, reviewed migration evidence covers data-label/address changes.
+
+760regular tests,84rules/handler tests,lint,production and isolated QA builds. Actual issuer authoring proof rerun against integrated source; standalone directory customer proof passes with320dark/390/768/1440pixels. First combined execution encountered fixture reseeding collision only after successful issuer proof; fresh center run passed. Browser officialdirectory selection reached all6existingbranches, screenshot and source captures recorded. Still not fullB2orB4closure. Published305unchanged.

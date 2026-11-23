@@ -1,0 +1,3 @@
+# Existing Egypt travel-center directory source review
+
+23November2026. Inspect official Wafid Egypt medical-center listing and Tasheer Egypt branch pages for the existing42medical and6visa-center identities. Compare exact names/addresses without fuzzy identity replacement. Record moved, truncated, conflicting and unsupported data separately. No bookings, fees, outreach or current appointment claims. Preserve stable IDs, no deletion based merely on absence. Distinguish official listing from proof of available appointments or applicant-specific medical requirement. Complete one coherent private source-backed directory correction rather than publish small editor snapshots.
