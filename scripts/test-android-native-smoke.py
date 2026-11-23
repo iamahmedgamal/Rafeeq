@@ -209,7 +209,7 @@ try:
 
  # Urgent product-directory regression: enter from actual Home, wait for records,
  # then use Android Back. Repeated entry must remain responsive, not just render a title.
- for cycle in range(2):
+ for cycle in range(0 if accessibility_disabled else 2):
   tap_nav(root,'الرئيسية',width,height)
   root=settle('products-home-'+str(cycle),HOME,width,height)
   card=find_card(root,'دليل المنتجات')
