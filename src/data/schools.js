@@ -69,12 +69,26 @@ const SCHOOLS_RAW = [
     "name": "مدارس حورس للغات بمدينة نصر (Horus Language School)",
     "type": "مدارس خاصة لغات",
     "area": "القاهرة · مدينة نصر",
-    "address": "مكرم عبيد، خلف السراج مول، مدينة نصر",
-    "phone": "0222716974",
+    "address": "4 شارع عبد الحميد لطفي، امتداد مكرم عبيد، مدينة نصر، القاهرة",
+    "phone": "+20222725768",
     "fees": "التقدير التجميعي القديم غير مؤكد؛ اطلب مصروفات السنة والصف من المدرسة",
     "lat": 30.0561,
     "lng": 31.3452,
-    "url": "https://egyptschools.info/"
+    "url": "https://horusschools.com/",
+    "fieldSources": {
+      "address": {
+        "url": "https://horusschools.com/",
+        "checkedAt": "2026-11-23"
+      },
+      "phone": {
+        "url": "https://horusschools.com/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://horusschools.com/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة الألسن الحديثة بمدينة نصر (Alsun Modern School)",
@@ -91,12 +105,22 @@ const SCHOOLS_RAW = [
     "name": "مدرسة WE للتكنولوجيا التطبيقية بمدينة نصر",
     "type": "مدارس التكنولوجيا التطبيقية",
     "area": "القاهرة · مدينة نصر",
-    "address": "شارع أحمد فخري، المنطقة السادسة، مدينة نصر",
+    "address": "75 شارع ابن المهدي، أمام السجلات العسكرية، حي الزهور، مدينة نصر، القاهرة",
     "phone": "111",
     "fees": "مصروفات الصف والمسار والسنة غير مؤكدة؛ راجع المدرسة",
     "lat": 30.0685,
     "lng": 31.3389,
-    "url": "https://egyptschools.info/"
+    "url": "https://we-ats.com/school-locations/",
+    "fieldSources": {
+      "address": {
+        "url": "https://we-ats.com/school-locations/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://we-ats.com/school-locations/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة النيل المصرية الدولية — فرع 6 أكتوبر",

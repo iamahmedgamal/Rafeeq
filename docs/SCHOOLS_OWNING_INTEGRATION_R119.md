@@ -1,0 +1,13 @@
+# School owning-source corrections r119
+
+23November2026, private source only. A9stillPARTIAL;68directoryrowsnotfullyreverified. Fixed64.29%unchanged. No publication.
+
+Implementedconfidentfieldcorrectionsfromfetchedowningpages:
+- HorusNasrCity https://horusschools.com/ :4AbdulHamidLotfy/MakramEbeidextension;phone+20222725768insteadold0222716974;ownerwebsiteinsteadaggregatorroot. Address/phone/urlfieldSourcesdate2026-11-23. Nootherfieldsverified.
+- WENasrCity https://we-ats.com/school-locations/ :75IbnElMahdioppositemilitaryrecords/HayElZohourinsteadAhmedFakhri;ownbranchlistURL. Address/urlonly. Existing111retainedexplicitlyunverified,notsilentlypromotedasschoolcontact.
+
+Noidentitymerge,feechange,coordinatepromotionorrecord-wideverifiedflag. Olderuncorroboratedcachecannotundonewfields,unitverified. Bothschoolcardsretainremainingfields/fee/coordinatewarnings. ActualSchoolscomponentUI390and320testedandpixelsinspected:correctphone/address/evidencelinks,dateandwarningsreadable;WE111showsunverified. Nohorizontaloverflow. ExistingCESfieldsourcecheckedinactualUI,preserved.
+
+782regulartests,lint,productionbuildpass. Newtests/schoolOwningSourcesR119.test.mjs. Newharness-local/schools-owning-r119-proof.cjs. FirstharnesslaunchfailedmissingstatementseparatorbeforeIIFE,correctedharnessonlyandrerunpass;notappfailure. Existingchunkwarningremains.
+
+Additionalgovernmentleadsfetchedandsaved,notintegratedascurrentcontactproof: https://ejs4students.moe.gov.eg/ has2026/2027generalrulesbutnotbranchcontacts; https://moe.gov.eg/ar/stem/objectives listsold2020/21links; https://exls.emis.gov.eg/stem.pdf is2026/27officialadmissionsrulesand22branchtypes,notexactaddresses. These do notverifyexistingpins/phones. EarlierMLS/Concordia/Europaconflictsremaininr118notes. No claim allschooldataisdone. Noprovideroutreachornativeproof.
