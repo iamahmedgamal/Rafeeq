@@ -11,7 +11,7 @@ def tree():
  for i,label in enumerate(labels):nodes.append(f'<node text="{label}" class="android.widget.Button" bounds="[{int(i*320/6)},585][{int((i+1)*320/6)},640]"/>')
  if state['page']=='home':
   nodes+=['<node text="دليل المنتجات والبدائل" class="android.widget.Button" bounds="[16,180][160,260]"/>','<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
- if state['page']=='products':nodes+=['<node text="Coca-Cola" class="android.widget.TextView" bounds="[16,300][160,400]"/>']
+ if state['page']=='products':nodes+=['<node text="Coca-Cola" class="android.widget.TextView" bounds="[16,300][160,400]"/>','<node text="اقترح منتج أو تصحيح" class="android.widget.Button" bounds="[16,170][300,220]"/>','<node text="" class="android.widget.EditText" bounds="[16,240][300,280]"/>']
  return '<hierarchy>'+''.join(nodes)+'</hierarchy>'
 def fake_run(cmd,**kw):
  assert cmd[0]=='adb',cmd
