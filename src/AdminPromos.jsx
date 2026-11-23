@@ -11,6 +11,7 @@ import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, q
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
+import {promoCreateReview,promoExtendReview} from './admin/promoReview'
 import {sameService} from './admin/serviceEditor'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { REVIEW_STATES } from './admin/paymentMetrics'
@@ -92,6 +93,9 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const pricingDirty=pricingLoad==='ready'&&JSON.stringify(pricing)!==JSON.stringify(pricingLoaded)
   useAdminDraftProtection(pricingDirty,pricingSaving)
   const reloadPricing=()=>{if(pricingSaving||pricingReview)return;if(!pricingDirty||window.confirm('فيه إعدادات أسعار غير محفوظة. تستبدل المسودة بالنسخة من الخادم؟'))load()}
+  const [promoReview,setPromoReview]=useState(null),[promoBusy,setPromoBusy]=useState(false),[promoError,setPromoError]=useState('')
+  const promoLock=useRef(false)
+  useAdminDraftProtection(false,promoBusy)
   const [updatingCode, setUpdatingCode] = useState(false)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
@@ -243,28 +247,26 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     }
   }
 
-  const generate = async e => {
+  const generate = e => {
     e.preventDefault()
-    setMsg('')
-    const list = count === 1 && customCode.trim()
-      ? [customCode.trim().toUpperCase()]
-      : Array.from({ length: Math.min(50, Math.max(1, Number(count) || 1)) }, () => randCode('RFQ'))
-    try {
-      const tok = await auth.currentUser.getIdToken()
-      const res = await fetch(apiUrl('/api/promo'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_create', codes: list, packageName: pkg, durationDays: Number(days), maxUses: Number(maxUses), expiresAt })
-      })
-      const j = await res.json()
-      if (!res.ok) throw new Error(j.error || 'فشل الإنشاء')
-      await audit('promo_create', `${j.created} codes (${pkg}, ${days}d)`)
-      setCustomCode('')
-      setMsg(`تم إنشاء ${j.created} كود بنجاح — يمكنك تصديرها الآن كملف CSV / Excel.`)
-      load(true)
-    } catch (err) {
-      setMsg('خطأ: ' + err.message)
-    }
+    if(promoLock.current||promoReview)return
+    try{
+      const list=Number(count)===1&&customCode.trim()?[customCode.trim()]:Array.from({length:Math.min(50,Math.max(1,Number(count)||1))},()=>randCode('RFQ'))
+      setPromoError('');setPromoReview(promoCreateReview({codes:list,packageName:pkg,durationDays:days,maxUses,expiresAt}));setMsg('')
+    }catch(err){setMsg(err.message)}
+  }
+  const confirmPromo=async()=>{
+    if(promoLock.current||!promoReview||promoError)return
+    const approved=promoReview
+    promoLock.current=true;setPromoBusy(true)
+    try{
+      const result=await adminApi('/api/promo',approved)
+      if(!result.ok)throw Error(result.error||'تعذر تنفيذ العملية.')
+      setPromoReview(null)
+      if(approved.action==='admin_create'){setCustomCode('');setMsg(`تم إنشاء ${result.created} كود بنجاح.`);await load(true)}
+      else{setExtendUid('');setMsg(`تم تمديد الاشتراك حتى ${result.expiresAt.slice(0,10)}`)}
+    }catch(err){setPromoError((err.message||'تعذر تأكيد النتيجة.')+' لو الاتصال انقطع، راجع الأكواد أو اشتراك المستخدم قبل إعادة العملية لتجنب التكرار.')}
+    finally{promoLock.current=false;setPromoBusy(false)}
   }
 
   const toggleFlag = async (c, field) => {
@@ -285,24 +287,10 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     }
   }
 
-  const extendSub = async e => {
+  const extendSub=e=>{
     e.preventDefault()
-    if (!extendUid.trim()) return
-    try {
-      const tok = await auth.currentUser.getIdToken()
-      const res = await fetch(apiUrl('/api/promo'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_extend', uid: extendUid.trim(), addDays: Number(extendDays) || 30 })
-      })
-      const j = await res.json()
-      if (!res.ok) throw new Error(j.error || 'فشل التمديد')
-      await audit('sub_extend', `${extendUid.trim()} +${extendDays}d`)
-      setExtendUid('')
-      setMsg(`تم تمديد الاشتراك حتى ${j.expiresAt.slice(0, 10)}`)
-    } catch (err) {
-      setMsg('خطأ: ' + err.message)
-    }
+    if(promoLock.current||promoReview)return
+    try{setPromoError('');setPromoReview(promoExtendReview(extendUid,extendDays));setMsg('')}catch(err){setMsg(err.message)}
   }
 
   const nq = searchQ.trim().toLowerCase()
@@ -416,7 +404,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       </fieldset><Button disabled={pricingSaving||!!pricingReview||pricingLoad==='loading'} onClick={reloadPricing}>تحديث إعدادات الأسعار من الخادم</Button></form>
       <ConfirmModal open={!!pricingReview} title="مراجعة الأسعار وطرق الاستلام" confirmText="تأكيد حفظ إعدادات الأسعار" confirmDisabled={pricingSaving||!!pricingError} cancelDisabled={pricingSaving} error={pricingError} onCancel={()=>{if(!pricingSaving)setPricingReview(null)}} onConfirm={confirmPricing} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">تغيير الأسعار وحسابات الاستلام يؤثر على المستخدمين. راجع الوجهات والأرقام قبل التأكيد.</span>{pricingReview&&Object.entries(pricingReview.patch).map(([key,value])=><span key={key} className="block border-t pt-1"><b>{({showPlans:'إظهار الخطط',instapayEnabled:'InstaPay مفعّل',paypalEnabled:'PayPal مفعّل',monthlyEgp:'شهري ج.م',quarterlyEgp:'3 شهور ج.م',yearlyEgp:'سنوي ج.م',monthlyUsd:'شهري دولار',quarterlyUsd:'3 شهور دولار',yearlyUsd:'سنوي دولار',instapayHandle:'حساب InstaPay',paypalUrl:'رابط PayPal',paymentEmails:'إيميلات الإثبات',note:'تعليمات الدفع'})[key]||key}</b><span className="block">قبل: <bdi>{typeof pricingReview.expected?.[key]==='boolean'?(pricingReview.expected[key]?'نعم':'لا'):String(pricingReview.expected?.[key]??'غير مسجل')}</bdi></span><span className="block">بعد: <bdi>{typeof value==='boolean'?(value?'نعم':'لا'):String(value)}</bdi></span></span>)}<span className="block">أي تغيير متزامن يوقف الحفظ، والإلغاء يحافظ على المسودة.</span></span>}/>
 
-      <form onSubmit={generate} className={card + ' space-y-3'}>
+      <form onSubmit={generate} className={card + ' space-y-3'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-3">
         <h2 className="font-bold">توليد أكواد البرومو والاشتراكات</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div><label className={lbl}>اسم الباقة</label><input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" /></div>
@@ -428,17 +416,18 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           {count === 1 && <div><label className={lbl}>كود مخصص (اختياري — مثل WELCOME7)</label><input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" /></div>}
           <div><label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label><input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
         </div>
-        <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white">إنشاء الأكواد</button>
-      </form>
+        <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white">مراجعة إنشاء الأكواد</button>
+      </fieldset></form>
 
-      <form onSubmit={extendSub} className={card + ' space-y-2'}>
+      <form onSubmit={extendSub} className={card + ' space-y-2'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-2">
         <h3 className="text-sm font-bold">تفعيل / تمديد اشتراك مستخدم (UID)</h3>
         <div className="flex flex-wrap items-end gap-2">
           <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم (UID)</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" /></div>
           <div className="w-28"><label className={lbl}>أيام إضافية</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
-          <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">تمديد</button>
+          <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">مراجعة التمديد</button>
         </div>
-      </form>
+      </fieldset></form>
+      <ConfirmModal open={!!promoReview} title={promoReview?.action==='admin_create'?'مراجعة إنشاء أكواد Pro':'مراجعة تمديد اشتراك'} confirmText="تأكيد العملية" confirmDisabled={promoBusy||!!promoError} cancelDisabled={promoBusy} error={promoError} onCancel={()=>{if(!promoBusy)setPromoReview(null)}} onConfirm={confirmPromo} message={<span className="block max-h-[45dvh] overflow-auto break-words space-y-2">{promoReview?.action==='admin_create'?<><span className="block">الباقة: {promoReview.packageName}</span><span className="block">المدة: {promoReview.durationDays} يوم. الاستخدامات لكل كود: {promoReview.maxUses}. العدد: {promoReview.codes.length}</span><span className="block">تنتهي الصلاحية: {promoReview.expiresAt||'بدون تاريخ انتهاء'}</span><bdi className="block whitespace-pre-wrap">{promoReview.codes.join('\n')}</bdi></>:<><span className="block">UID المستهدف: <bdi>{promoReview?.uid}</bdi></span><span className="block">إضافة {promoReview?.addDays} يوم Pro. راجع UID من ملف المستخدم قبل التأكيد. التاريخ النهائي يحسبه الخادم من الاشتراك الحالي.</span></>}<span className="block">لا يتم خصم أو تحويل مال. التأكيد يغيّر صلاحيات Pro أو ينشئ أكواد تمنحها. الإلغاء لا ينفّذ العملية.</span></span>}/>
 
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">

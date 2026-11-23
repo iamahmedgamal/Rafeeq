@@ -312,9 +312,9 @@ export default async function handler(req, res) {
           }
         }
       }))
+      writes.push(partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/proAuditLogs/${randomUUID()}`,{action:'admin_create',uid:String(staff.email),createdCount:cleanList.length,at:nowIso},{exists:false}))
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(400).json({ error: 'فشل حفظ الأكواد (ربما يوجد كود مكرر)' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_create' }, uid: { stringValue: String(staff.email) }, createdCount: { integerValue: String(cleanList.length) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, created: cleanList.length })
     }
 
