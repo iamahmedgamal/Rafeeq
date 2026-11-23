@@ -1,0 +1,3 @@
+export const collection=(...x)=>x,doc=(...x)=>x,documentId=()=>'',where=(...x)=>x,orderBy=(...x)=>x,query=(...x)=>x,limit=x=>x,startAfter=x=>x;
+export function getDocsFromServer(){return localStorage.qaMode==='direct'?Promise.resolve({docs:[{id:'REMOTE_TEST',data:()=>({name:'REMOTE_TEST',brand:'REMOTE_TEST',classification:'unknown',listed:true})}],empty:false}):Promise.reject({code:'permission-denied'})}
+export const getDocFromServer=()=>Promise.reject({code:'permission-denied'}),onSnapshot=(r,ok)=>{ok({exists:()=>false,data:()=>null,metadata:{fromCache:false}});return()=>{}};

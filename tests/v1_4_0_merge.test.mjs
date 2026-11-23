@@ -138,7 +138,8 @@ test('v1.4.4: authStateReady persistence, Isalak transit calc/subs/timeline, Joj
   const aiApi = read('api/ai.js');
   const aiCmp = read('src/components/AiAssistant.jsx');
   const wf = read('.github/workflows/android-apk.yml');
-  assert.match(fb, /authStateReady/);
+  assert.match(fb, /createAuthSingleFlight/);
+  assert.match(read('src/utils/authSingleFlight.js'), /authStateReady/);
   assert.match(tr, /METRO_SUBSCRIPTIONS/);
   assert.match(tr, /احسب تكلفة مشوارك/);
   assert.match(tmap, /onTouchMove/);

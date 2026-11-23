@@ -1,0 +1,1 @@
+export const usePublishedConfig=(kind,normalize)=>normalize(null);

@@ -564,7 +564,17 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   const toggleRadio = async (forceIdx = null) => {
-    if (radioConnectingRef.current) return
+    if (radioConnectingRef.current && forceIdx === null) {
+      // A second tap on the main button while connecting cancels the attempt instead of being ignored for up to 25s.
+      radioAttemptRef.current += 1
+      radioConnectingRef.current = false
+      const pending = radioRef.current
+      if (pending) { try { pending.pause(); pending.removeAttribute('src'); pending.load() } catch {} }
+      syncMediaPlaybackNotif(false)
+      setRadioOn(false)
+      setRadioLoading(false)
+      return
+    }
     const attempt = ++radioAttemptRef.current
     const current = () => radioAttemptRef.current === attempt
     const finishConnecting = () => { radioConnectingRef.current = false; setRadioLoading(false) }
@@ -1300,10 +1310,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <h3 className="text-base font-extrabold">إذاعة القرآن الكريم من القاهرة</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
-          <button type="button" disabled={radioLoading} onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
-            {radioLoading ? (en?'Connecting…':'جاري الاتصال…') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
+          <button type="button" onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
+            {radioLoading ? (en?'Connecting… tap to cancel':'جاري الاتصال… اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
-          <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
+          <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}

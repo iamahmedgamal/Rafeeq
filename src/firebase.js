@@ -1,3 +1,4 @@
+import {createAuthSingleFlight} from './utils/authSingleFlight'
 import { apiUrl } from './utils/apiBase'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {initializeApp} from 'firebase/app'
@@ -16,7 +17,7 @@ if(USE_EMULATORS){
   connectFirestoreEmulator(db,'127.0.0.1',8085)
   window.__rfqDevSignIn=(email,password)=>signInWithEmailAndPassword(auth,email,password)
 }
-export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
+export const ensureAuth=createAuthSingleFlight(auth,()=>signInAnonymously(auth))
 export const log=async p=>{try{const u=await ensureAuth();await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
 
 let nativePushListeners

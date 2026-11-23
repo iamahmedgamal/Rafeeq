@@ -93,6 +93,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [browseFallback,setBrowseFallback]=useState(false)
   const [serverPage,setServerPage]=useState(false)
   const [seedLimit,setSeedLimit]=useState(25)
+  const [catalogLimit,setCatalogLimit]=useState(25)
+  const [seedReady,setSeedReady]=useState(false)
   const [reload, setReload] = useState(0)
   const [match, setMatch] = useState(undefined)
   const [state, setState] = useState('loading')
@@ -127,7 +129,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     const response=await fetch(apiUrl('/api/account?action=products_public&'+params),{signal:AbortSignal.timeout(9000)})
     const payload=await response.json()
     if(!response.ok){
-      const code={'section_inactive':'permission-denied','index_required':'failed-precondition'}[payload.error]
+      const code={'section_inactive':'section-inactive','index_required':'failed-precondition'}[payload.error]
       throw Object.assign(new Error('Public products unavailable'),{code})
     }
     return payload
@@ -158,13 +160,14 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   }
   useEffect(() => {
     let current = true
-    setRecords([]);setPage(null);setBrowseFallback(false);setServerPage(false)
+    setRecords([]);setPage(null);setBrowseFallback(false);setServerPage(false);setCatalogLimit(25)
     setState(exact||term.length===1?'ready':'loading')
     if (exact||term.length===1) return
     const timer = setTimeout(() => {
       const run=async()=>{
         try{
           await offReady
+          if(current)setSeedReady(true)
           const result=await fetchPage()
           if(!current)return
           if(browsing&&browseKey==='[]'&&result.empty){
@@ -187,7 +190,12 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
               return
             }catch(retryError){error=retryError}
           }
-          if(current){const seed=filterSeedProducts(term,browseKey,exact);if(seed.length){applySeedFallback()}else setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')}
+          if(current){
+            if(error.code==='section-inactive'){setRecords([]);setState('inactive');return}
+            const seed=filterSeedProducts(term,browseKey,exact)
+            if(seed.length){applySeedFallback()}
+            else setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')
+          }
         }
       }
       run()
@@ -200,7 +208,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     try{
       const result=serverPage?await readPublicPage(page):await fetchPage(page,browseFallback)
       if(termRef.current===requestKey)(serverPage?applyPublicPage:applyPage)(result,true)
-    }catch{if(termRef.current===requestKey)setState('errorMore')}
+    }catch(error){if(termRef.current===requestKey){if(error.code==='section-inactive'){setRecords([]);setState('inactive')}else setState('errorMore')}}
   }
   useEffect(() => {
     let current = true
@@ -212,26 +220,34 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         if(error.code!=='permission-denied')throw error
         const result=await readPublicPage('',exact)
         if(current)setMatch(result.rows[0]||filterSeedProducts('', '[]', exact)[0]||null)
-      }catch{if(current)setMatch(filterSeedProducts('', '[]', exact)[0]||false)}
+      }catch(error){if(current){if(error.code==='section-inactive')setState('inactive');setMatch(error.code==='section-inactive'?false:filterSeedProducts('', '[]', exact)[0]||false)}}
     }))
     return () => { current = false }
   }, [exact,reload])
   const [showUnconfirmed,setShowUnconfirmed]=useState(false)
   const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
-  const confirmedRows=useMemo(()=>records.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[records,criteria])
-  const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0
-  const allVisible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:records
+  // Browse the bundled sourced catalogue even if the cloud has only a small published page.
+  // Never imply that these local records were approved/published in Firestore.
+  const bundledMatches=useMemo(()=>seedReady&&browsing?filterSeedProducts('',browseKey,''):[],[seedReady,browsing,browseKey])
+  const mergedRows=useMemo(()=>{
+    if(!browsing||state==='inactive')return records
+    const seen=new Set(records.flatMap(row=>[row.id,row.gtin].filter(Boolean)))
+    return [...records,...bundledMatches.filter(row=>!seen.has(row.id)&&!(row.gtin&&seen.has(row.gtin))).slice(0,catalogLimit).map(row=>({...row,__bundled:true}))]
+  },[records,browsing,browseFallback,state,bundledMatches,catalogLimit])
+  const confirmedRows=useMemo(()=>mergedRows.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[mergedRows,criteria])
+  const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?mergedRows.length-confirmedRows.length:0
+  const allVisible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:mergedRows
   // Offline/seed fallback pages locally: 25 at a time, like the server path.
   const localPaged = !exact && browseFallback && !serverPage && !page
   const visible = localPaged ? allVisible.slice(0, seedLimit) : allVisible
   const hasLocalMore = localPaged && allVisible.length > visible.length
   const pending = exact ? match === undefined : state === 'loading'
-  const failed = exact ? match === false : ['error','index','denied'].includes(state)
+  const failed = exact ? match === false : ['error','index','denied','inactive'].includes(state)
   const shortSearch = !exact && term.length === 1
   const independentRefs = !exact && !Object.values(filters).some(Boolean) ? [...BOYCOTT_BRAND_REFERENCE.map(row=>findBrandReference(row.brand)),...BRAND_POLICY_RELATIONSHIPS.filter(row=>!BOYCOTT_BRAND_REFERENCE.some(ref=>canonicalBrandKey(ref.brand)===canonicalBrandKey(row.brand))).map(row=>findBrandReference(row.brand))].filter(row=>brandReferenceMatches(row,search)) : []
   const empty = !pending && !failed && !shortSearch && !visible.length && !independentRefs.length
   const narrowed = Boolean(exact || term || browseKey !== '[]')
-  const errorText = state === 'index' && !exact
+  const errorText = state === 'inactive' && !exact ? tr('الدليل متوقف مؤقتًا من لوحة التحكم.', 'The directory is temporarily disabled by the administrator.') : state === 'index' && !exact
     ? tr('فهرس البحث لسه مش جاهز. جرّب إدخال الباركود كامل.', 'The search index is not ready. Try the full barcode.')
     : state === 'denied' && !exact
       ? tr('الدليل العام مش متاح حاليًا.', 'The public directory is currently unavailable.')
@@ -319,6 +335,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     }catch{setStatus(tr('بطاقة المنتج ما اتجهّزتش.','The product card could not be generated.'))}
     finally{setSharing('')}
   }
+
+  if(state==='inactive')return <section role="status" className="rounded-2xl border border-line bg-white p-5 text-sm dark:border-night-line dark:bg-night">{tr('دليل المنتجات متوقف مؤقتًا من لوحة التحكم.','The products directory is temporarily disabled by the administrator.')}</section>
 
   return <div className="w-full min-w-0 space-y-3">
     <header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
@@ -412,6 +430,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         </div>
         
         <div className="flex flex-wrap items-center gap-2 text-xs">
+          {row.__bundled&&<span className="rounded-lg bg-slate-100 px-2 py-1 font-semibold text-slate-700">{tr('بيانات مضمّنة · غير منشورة من الداشبورد','Bundled data · not dashboard-published')}</span>}
           <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
           {row.brand&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
         </div>
@@ -450,7 +469,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     }
     for(const reference of independentRefs){const key=brandGroupKey(reference.brand);if(!groups.has(key))groups.set(key,{brand:reference.brand,rows:[]})}
     return <>
-      {[...groups.values()].slice(0,term||exact?undefined:seedLimit).map(group=>{
+      {[...groups.values()].slice(0,term||exact?undefined:Math.max(seedLimit,catalogLimit)).map(group=>{
         const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
         const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
         return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
@@ -466,7 +485,9 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     </>
   })()}
     </div>
+    {browsing&&state==='ready'&&bundledMatches.length>0&&<p className="text-xs text-slate-600 dark:text-slate-300" role="status">{tr('يتوفر كتالوج محلي بمصادر لعدد '+bundledMatches.length+' منتج للاستكشاف. السجلات المحلية ليست اعتمادًا من الداشبورد، وغياب حكم المقاطعة لا يعني عدم المقاطعة.','There are '+bundledMatches.length+' sourced bundled catalogue items to browse. Bundled records are not dashboard approvals, and unknown does not mean not boycotted.')}</p>}
     {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج معندناش معلومات عن موقفه (من Open Food Facts)','Show '+hiddenCount+' items with no boycott status information (from Open Food Facts)')}</button>}
+    {browsing&&state==='ready'&&bundledMatches.length>catalogLimit&&<button type="button" className={action} onClick={()=>{setCatalogLimit(n=>n+25);setShowUnconfirmed(true)}}>{tr('استكشف منتجات محلية أكتر','Browse more bundled products')}</button>}
     {(hasLocalMore||(!term&&!exact&&independentRefs.length>seedLimit))&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
