@@ -1,0 +1,690 @@
+
+> rafeeq@2.10.13 test:rules
+> firebase emulators:exec --only firestore --project rafeeq-rules-test "node --test tests/emulator/*.test.mjs"
+
+i  emulators: Starting emulators: firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node --test tests/emulator/*.test.mjs
+TAP version 13
+# Subtest: app-content actual handler enforces authentication/settings scope and strict targets
+ok 1 - app-content actual handler enforces authentication/settings scope and strict targets
+  ---
+  duration_ms: 1240.333024
+  type: 'test'
+  ...
+# Subtest: first save atomically retains a restorable baseline, public value and private audit
+ok 2 - first save atomically retains a restorable baseline, public value and private audit
+  ---
+  duration_ms: 309.300137
+  type: 'test'
+  ...
+# Subtest: concurrent editors publish exactly one version/audit and the loser sees conflict
+ok 3 - concurrent editors publish exactly one version/audit and the loser sees conflict
+  ---
+  duration_ms: 93.113867
+  type: 'test'
+  ...
+# Subtest: legacy unversioned changes are protected by document revision, not an empty version string
+ok 4 - legacy unversioned changes are protected by document revision, not an empty version string
+  ---
+  duration_ms: 45.565852
+  type: 'test'
+  ...
+# Subtest: failed audit/history/current writes cannot leave partial publications
+ok 5 - failed audit/history/current writes cannot leave partial publications
+  ---
+  duration_ms: 146.393356
+  type: 'test'
+  ...
+# Subtest: lost commit response is recoverable without a duplicate write or false success
+ok 6 - lost commit response is recoverable without a duplicate write or false success
+  ---
+  duration_ms: 125.042883
+  type: 'test'
+  ...
+# Subtest: restore creates a fresh atomic version without mutating its original and can restore empty baseline
+ok 7 - restore creates a fresh atomic version without mutating its original and can restore empty baseline
+  ---
+  duration_ms: 102.728885
+  type: 'test'
+  ...
+# Subtest: invalid existing content, unavailable reads and malformed history are not silently empty
+ok 8 - invalid existing content, unavailable reads and malformed history are not silently empty
+  ---
+  duration_ms: 60.578649
+  type: 'test'
+  ...
+# Subtest: existing vaccine descriptive fields use the same atomic server route without opening schedule fields
+ok 9 - existing vaccine descriptive fields use the same atomic server route without opening schedule fields
+  ---
+  duration_ms: 37.641441
+  type: 'test'
+  ...
+# Subtest: variant logistics uses existing atomic publication, denies unauthorized/unknown/unsafe fee state and restores empty baseline
+ok 10 - variant logistics uses existing atomic publication, denies unauthorized/unknown/unsafe fee state and restores empty baseline
+  ---
+  duration_ms: 65.542685
+  type: 'test'
+  ...
+# Subtest: diplomatic details publication preserves scope and uses atomic audited revision/restore
+ok 11 - diplomatic details publication preserves scope and uses atomic audited revision/restore
+  ---
+  duration_ms: 55.494973
+  type: 'test'
+  ...
+# Subtest: visa procedure uses settings-only atomic revisions, retains history on removal and restores without widening scope
+ok 12 - visa procedure uses settings-only atomic revisions, retains history on removal and restores without widening scope
+  ---
+  duration_ms: 122.541031
+  type: 'test'
+  ...
+# Subtest: visa document rows use settings-only atomic revisions, removal/history/restore without inherited identities
+ok 13 - visa document rows use settings-only atomic revisions, removal/history/restore without inherited identities
+  ---
+  duration_ms: 100.606842
+  type: 'test'
+  ...
+# Subtest: visa eligibility uses actual atomic publication, revision conflict and restorable history without altering other visa fields
+ok 14 - visa eligibility uses actual atomic publication, revision conflict and restorable history without altering other visa fields
+  ---
+  duration_ms: 76.097612
+  type: 'test'
+  ...
+# Subtest: consular guide uses existing strict atomic handler with retained independent content and restorable history
+ok 15 - consular guide uses existing strict atomic handler with retained independent content and restorable history
+  ---
+  duration_ms: 64.245623
+  type: 'test'
+  ...
+# Subtest: visa cost and medical scoped publication preserves other kinds with atomic failure revision conflict and fresh restore
+ok 16 - visa cost and medical scoped publication preserves other kinds with atomic failure revision conflict and fresh restore
+  ---
+  duration_ms: 87.649333
+  type: 'test'
+  ...
+# Subtest: travel references use same permissioned atomic handler and preserve independent summaries through failure and restore
+ok 17 - travel references use same permissioned atomic handler and preserve independent summaries through failure and restore
+  ---
+  duration_ms: 85.620975
+  type: 'test'
+  ...
+# Subtest: document issuer stays coupled to reviewed document in atomic save and restorable history
+ok 18 - document issuer stays coupled to reviewed document in atomic save and restorable history
+  ---
+  duration_ms: 84.182997
+  type: 'test'
+  ...
+# [2026-11-23T12:09:18.119Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a21 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.156Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a22 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.182Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a23 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.200Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a24 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# Subtest: appContent: public read remains, but staff and other clients cannot bypass server publication
+ok 19 - appContent: public read remains, but staff and other clients cannot bypass server publication
+  ---
+  duration_ms: 315.02294
+  type: 'test'
+  ...
+# [2026-11-23T12:09:18.275Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a27 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.324Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a2b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L106, false for 'update' @ L106
+# [2026-11-23T12:09:18.335Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a2c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L106, false for 'update' @ L106
+# Subtest: appContent: malformed direct writes are denied and version histories stay private
+ok 20 - appContent: malformed direct writes are denied and version histories stay private
+  ---
+  duration_ms: 70.144827
+  type: 'test'
+  ...
+# [2026-11-23T12:09:18.342Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a2d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.352Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a2e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.359Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a2f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.366Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a30 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:18.405Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a32 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L103
+# [2026-11-23T12:09:18.410Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a33 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L103
+# [2026-11-23T12:09:18.420Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a34 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L106, false for 'update' @ L106
+# [2026-11-23T12:09:18.432Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a35 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L103
+# [2026-11-23T12:09:18.436Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a36 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L103
+# [2026-11-23T12:09:18.448Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a37 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L106, false for 'update' @ L106
+# [2026-11-23T12:09:18.463Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a39 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L103
+# [2026-11-23T12:09:18.467Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a3a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L103
+# [2026-11-23T12:09:18.478Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a3b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L106, false for 'update' @ L106
+# [2026-11-23T12:09:18.489Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a3c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L103
+# [2026-11-23T12:09:18.496Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a3d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L103
+# [2026-11-23T12:09:18.508Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x708b8a3e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L106, false for 'update' @ L106
+# Subtest: siteContent is publicly readable but clients including owner cannot bypass atomic publication or private history
+ok 21 - siteContent is publicly readable but clients including owner cannot bypass atomic publication or private history
+  ---
+  duration_ms: 172.106186
+  type: 'test'
+  ...
+# Subtest: stock explicitly assigned community moderator can list retained posts and comments
+ok 22 - stock explicitly assigned community moderator can list retained posts and comments
+  ---
+  duration_ms: 264.294098
+  type: 'test'
+  ...
+# Subtest: support-only and unrelated roles do not inherit deleted-history access
+ok 23 - support-only and unrelated roles do not inherit deleted-history access
+  ---
+  duration_ms: 268.797437
+  type: 'test'
+  ...
+# [2026-11-23T12:09:19.750Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x773318a3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L300
+# Subtest: role compatibility adds no direct writes, payment access, ledger access or unverified-account access
+ok 24 - role compatibility adds no direct writes, payment access, ledger access or unverified-account access
+  ---
+  duration_ms: 73.575138
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.351Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5859 error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-11-23T12:09:20.395Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d585b error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-11-23T12:09:20.423Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d585d error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-11-23T12:09:20.457Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d585f error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# Subtest: currency coordination remains server-only for guests,members and staff
+ok 25 - currency coordination remains server-only for guests,members and staff
+  ---
+  duration_ms: 180.889262
+  type: 'test'
+  ...
+# Subtest: users: the app sync payload (version, build, IP) is accepted
+ok 26 - users: the app sync payload (version, build, IP) is accepted
+  ---
+  duration_ms: 13.01385
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.478Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5860 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L152, false for 'update' @ L152
+# Subtest: users: cannot store somebody else's email
+ok 27 - users: cannot store somebody else's email
+  ---
+  duration_ms: 6.828345
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.487Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5861 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L260, false for 'update' @ L279
+# Subtest: transitRoutes: anonymous session cannot create a route
+ok 28 - transitRoutes: anonymous session cannot create a route
+  ---
+  duration_ms: 9.048225
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.494Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5862 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L260, false for 'update' @ L279
+# [2026-11-23T12:09:20.500Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5863 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L260, false for 'update' @ L279
+# Subtest: transitRoutes: oversized / unknown fields rejected
+ok 29 - transitRoutes: oversized / unknown fields rejected
+  ---
+  duration_ms: 13.317235
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.555Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5866 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L279
+# Subtest: transitRoutes: a normal route from a Google account is accepted
+ok 30 - transitRoutes: a normal route from a Google account is accepted
+  ---
+  duration_ms: 54.763135
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.617Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5869 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L352, false for 'update' @ L352
+# Subtest: automationRuns: staff can read runs but cannot fabricate execution history
+ok 31 - automationRuns: staff can read runs but cannot fabricate execution history
+  ---
+  duration_ms: 61.558142
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.623Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d586a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L109
+# Subtest: tickets: injected staff fields rejected, normal ticket accepted
+ok 32 - tickets: injected staff fields rejected, normal ticket accepted
+  ---
+  duration_ms: 20.578745
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.641Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d586b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L187
+# [2026-11-23T12:09:20.646Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d586c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L187
+# Subtest: events: oversized payload and foreign uid rejected
+ok 33 - events: oversized payload and foreign uid rejected
+  ---
+  duration_ms: 13.578417
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.662Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5864 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L381, false for 'update' @ L381
+# [2026-11-23T12:09:20.666Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d586d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L381, false for 'update' @ L381
+# [2026-11-23T12:09:20.671Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d586e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L381, false for 'update' @ L381
+# Subtest: paymentRequests: direct submissions rejected for signed-in and anonymous users
+ok 34 - paymentRequests: direct submissions rejected for signed-in and anonymous users
+  ---
+  duration_ms: 19.918903
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.748Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5872 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L381
+# [2026-11-23T12:09:20.753Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5873 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L372, false for 'update' @ L372
+# Subtest: paymentRequests: payment reviewers can read but cannot write decisions directly
+ok 35 - paymentRequests: payment reviewers can read but cannot write decisions directly
+  ---
+  duration_ms: 82.511578
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.841Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5877 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L376, false for 'update' @ L376
+# Subtest: payment receipts are private documents and confirmation claims are server-only
+ok 36 - payment receipts are private documents and confirmation claims are server-only
+  ---
+  duration_ms: 90.42296
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.889Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d587a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L206
+# Subtest: promoCodes: settings staff can read but must use the server to modify codes
+ok 37 - promoCodes: settings staff can read but must use the server to modify codes
+  ---
+  duration_ms: 44.864617
+  type: 'test'
+  ...
+# Subtest: familyInvites: only signed-in (non-anonymous) users can look up a code
+ok 38 - familyInvites: only signed-in (non-anonymous) users can look up a code
+  ---
+  duration_ms: 7.29476
+  type: 'test'
+  ...
+# Subtest: communityModeration: ban reasons are not public
+ok 39 - communityModeration: ban reasons are not public
+  ---
+  duration_ms: 8.986002
+  type: 'test'
+  ...
+# [2026-11-23T12:09:20.935Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d587b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L234
+# [2026-11-23T12:09:20.953Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d587c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L234:26 for 'create' @ L234, false for 'create' @ L234
+# Subtest: medLogs: cannot log a dose as another caregiver
+ok 40 - medLogs: cannot log a dose as another caregiver
+  ---
+  duration_ms: 78.21012
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.003Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5880 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L242
+# [2026-11-23T12:09:21.008Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5881 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L242
+# Subtest: family audit: forged entries rejected
+ok 41 - family audit: forged entries rejected
+  ---
+  duration_ms: 24.366524
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.037Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5882 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L220:24 for 'update' @ L220, false for 'update' @ L220
+# Subtest: families: owner with expired Pro can still remove members but not add
+ok 42 - families: owner with expired Pro can still remove members but not add
+  ---
+  duration_ms: 28.602871
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.043Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5883 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L202, false for 'update' @ L202
+# Subtest: subscriptions are never client-writable
+ok 43 - subscriptions are never client-writable
+  ---
+  duration_ms: 6.527476
+  type: 'test'
+  ...
+# Subtest: non-members cannot read a family
+ok 44 - non-members cannot read a family
+  ---
+  duration_ms: 4.344976
+  type: 'test'
+  ...
+# Subtest: an unverified token with the owner email gets no staff access
+ok 45 - an unverified token with the owner email gets no staff access
+  ---
+  duration_ms: 10.130074
+  type: 'test'
+  ...
+# Subtest: rateLimits are locked to clients
+ok 46 - rateLimits are locked to clients
+  ---
+  duration_ms: 9.445374
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.105Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5885 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L152:32 for 'create' @ L152, evaluation error at L152:32 for 'update' @ L152, false for 'update' @ L152
+# Subtest: users: sign-in method must match the real token (an anonymous session cannot claim Google)
+ok 47 - users: sign-in method must match the real token (an anonymous session cannot claim Google)
+  ---
+  duration_ms: 53.991152
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.136Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5887 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L83, false for 'update' @ L83
+# [2026-11-23T12:09:21.143Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5888 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L88, false for 'update' @ L88
+# [2026-11-23T12:09:21.149Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5889 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L84, false for 'update' @ L84
+# [2026-11-23T12:09:21.204Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d588b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L83, false for 'update' @ L83
+# Subtest: assistant conversations and the referral ledger are never client-writable
+ok 48 - assistant conversations and the referral ledger are never client-writable
+  ---
+  duration_ms: 82.5866
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.334Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d588d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L62, false for 'update' @ L62
+# [2026-11-23T12:09:21.373Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d588f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L346:24 for 'update' @ L346, false for 'update' @ L346
+# [2026-11-23T12:09:21.378Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5890 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L348:24 for 'delete' @ L348, false for 'delete' @ L348
+# Subtest: product listing, pause, history and Radar are enforced by deployed-rule equivalents
+ok 49 - product listing, pause, history and Radar are enforced by deployed-rule equivalents
+  ---
+  duration_ms: 207.288234
+  type: 'test'
+  ...
+# Subtest: published products support prefix queries and continue past the previous page
+ok 50 - published products support prefix queries and continue past the previous page
+  ---
+  duration_ms: 59.205896
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.521Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d5894 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L234:26 for 'create' @ L234, false for 'create' @ L234
+# Subtest: family access follows the scoped renewal grace and closes after it ends
+ok 51 - family access follows the scoped renewal grace and closes after it ends
+  ---
+  duration_ms: 58.272451
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.586Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d589a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L169, false for 'update' @ L169
+# Subtest: customer export audit is owner-readable and cannot be written by any client
+ok 52 - customer export audit is owner-readable and cannot be written by any client
+  ---
+  duration_ms: 57.422935
+  type: 'test'
+  ...
+# [2026-11-23T12:09:21.602Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d589b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:21.612Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d589c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L103, false for 'update' @ L103
+# [2026-11-23T12:09:21.623Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d589d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L71, false for 'update' @ L71
+# [2026-11-23T12:09:21.628Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d589e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L75, false for 'update' @ L75
+# [2026-11-23T12:09:21.635Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x321d589f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L218, evaluation error at L220:24 for 'update' @ L220, false for 'create' @ L218
+# Subtest: clients cannot mint a family, reward grant, published policy, or catalog batch
+ok 53 - clients cannot mint a family, reward grant, published policy, or catalog batch
+  ---
+  duration_ms: 48.350452
+  type: 'test'
+  ...
+# Subtest: site handler protects settings permission and rejects partial invalid publication without writes
+ok 54 - site handler protects settings permission and rejects partial invalid publication without writes
+  ---
+  duration_ms: 258.883217
+  type: 'test'
+  ...
+# Subtest: site first publication atomically stores public canonical copy, private version, baseline and audit
+ok 55 - site first publication atomically stores public canonical copy, private version, baseline and audit
+  ---
+  duration_ms: 76.356923
+  type: 'test'
+  ...
+# Subtest: site concurrent editors cannot overwrite one another or duplicate private history
+ok 56 - site concurrent editors cannot overwrite one another or duplicate private history
+  ---
+  duration_ms: 53.760978
+  type: 'test'
+  ...
+# Subtest: site legacy data migrates only when valid and exact unversioned revisions still protect concurrent changes
+ok 57 - site legacy data migrates only when valid and exact unversioned revisions still protect concurrent changes
+  ---
+  duration_ms: 80.784978
+  type: 'test'
+  ...
+# Subtest: site failed commits or private write collisions leave public content and history unchanged
+ok 58 - site failed commits or private write collisions leave public content and history unchanged
+  ---
+  duration_ms: 88.398014
+  type: 'test'
+  ...
+# Subtest: site uncertain commits are not falsely confirmed and stale retries cannot duplicate them
+ok 59 - site uncertain commits are not falsely confirmed and stale retries cannot duplicate them
+  ---
+  duration_ms: 83.887667
+  type: 'test'
+  ...
+# Subtest: site restores preserve immutable source versions and can restore the empty baseline
+ok 60 - site restores preserve immutable source versions and can restore the empty baseline
+  ---
+  duration_ms: 66.269756
+  type: 'test'
+  ...
+# Subtest: site reads distinguish failure from empty and cannot read another content kind history
+ok 61 - site reads distinguish failure from empty and cannot read another content kind history
+  ---
+  duration_ms: 24.635689
+  type: 'test'
+  ...
+# Subtest: support owner receipts and atomic replies under the narrow approved local rule
+    # Subtest: active owner saves both reply pieces
+    ok 1 - active owner saves both reply pieces
+      ---
+      duration_ms: 70.263262
+      type: 'test'
+      ...
+# [2026-11-23T12:09:23.078Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d154 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# Property email_verified is undefined on object. for 'create' @ L141, evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+    # Subtest: closed ticket rejects the entire reply without a partial message or reopening
+    ok 2 - closed ticket rejects the entire reply without a partial message or reopening
+      ---
+      duration_ms: 24.387199
+      type: 'test'
+      ...
+# [2026-11-23T12:09:23.125Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d156 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# Property email_verified is undefined on object. for 'create' @ L141, evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.151Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d158 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.187Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d159 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L131
+    # Subtest: unrelated and unauthenticated actors cannot acknowledge a ticket
+    ok 3 - unrelated and unauthenticated actors cannot acknowledge a ticket
+      ---
+      duration_ms: 94.985253
+      type: 'test'
+      ...
+    # Subtest: receipt: owner acknowledges true to false and nothing else changes
+    ok 4 - receipt: owner acknowledges true to false and nothing else changes
+      ---
+      duration_ms: 18.691126
+      type: 'test'
+      ...
+    # Subtest: closed-receipt: owner acknowledges true to false and nothing else changes
+    ok 5 - closed-receipt: owner acknowledges true to false and nothing else changes
+      ---
+      duration_ms: 31.951153
+      type: 'test'
+      ...
+# [2026-11-23T12:09:23.246Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d15a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.253Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d15b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.260Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d15c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.268Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d15d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.276Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d15e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.285Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d15f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.291Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d160 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+    # Subtest: closed receipt branch rejects every unrelated mutation
+    ok 6 - closed receipt branch rejects every unrelated mutation
+      ---
+      duration_ms: 59.79795
+      type: 'test'
+      ...
+# [2026-11-23T12:09:23.316Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d161 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.322Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d162 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.329Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d163 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.338Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d164 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.347Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d165 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.353Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d166 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L131:24 for 'update' @ L131, Property email_verified is undefined on object. for 'update' @ L131
+# [2026-11-23T12:09:23.363Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1b26d167 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# Property email_verified is undefined on object. for 'create' @ L141, false for 'create' @ L141
+    # Subtest: receipt is a boolean acknowledgement, not deletion, reversal or an extra write grant
+    ok 7 - receipt is a boolean acknowledgement, not deletion, reversal or an extra write grant
+      ---
+      duration_ms: 64.71725
+      type: 'test'
+      ...
+    1..7
+ok 62 - support owner receipts and atomic replies under the narrow approved local rule
+  ---
+  duration_ms: 747.659867
+  type: 'test'
+  ...
+# Subtest: manual payment: protected receipt, owner-only approval, concurrent duplicate transfers and Pro renewal
+ok 63 - manual payment: protected receipt, owner-only approval, concurrent duplicate transfers and Pro renewal
+  ---
+  duration_ms: 198.892453
+  type: 'test'
+  ...
+# Subtest: the public product read handler lists sanitized published records and obeys both Live Control forms
+ok 64 - the public product read handler lists sanitized published records and obeys both Live Control forms
+  ---
+  duration_ms: 29.397682
+  type: 'test'
+  ...
+# Subtest: owner can review, publish and roll back sourced train stops without filling missing times
+ok 65 - owner can review, publish and roll back sourced train stops without filling missing times
+  ---
+  duration_ms: 40.975744
+  type: 'test'
+  ...
+# Subtest: product publications and suggestions respect the published pause in real Firestore commits
+ok 66 - product publications and suggestions respect the published pause in real Firestore commits
+  ---
+  duration_ms: 45.246935
+  type: 'test'
+  ...
+# Subtest: Owner Export needs recent owner auth and audits an export against isolated Firestore
+ok 67 - Owner Export needs recent owner auth and audits an export against isolated Firestore
+  ---
+  duration_ms: 24.484383
+  type: 'test'
+  ...
+# Subtest: product batch staging is atomic, staff only and leaves candidates unpublished
+ok 68 - product batch staging is atomic, staff only and leaves candidates unpublished
+  ---
+  duration_ms: 15.503295
+  type: 'test'
+  ...
+# Subtest: published card settings keep drafts private and community pause blocks direct mutations
+ok 69 - published card settings keep drafts private and community pause blocks direct mutations
+  ---
+  duration_ms: 27.55151
+  type: 'test'
+  ...
+# Subtest: exclusive cosmetic grants require the owner and record a private entitlement and audit
+ok 70 - exclusive cosmetic grants require the owner and record a private entitlement and audit
+  ---
+  duration_ms: 14.663504
+  type: 'test'
+  ...
+# Subtest: Avatar Studio publication keeps disabled assets private and restores an audited revision
+ok 71 - Avatar Studio publication keeps disabled assets private and restores an audited revision
+  ---
+  duration_ms: 35.322875
+  type: 'test'
+  ...
+# Subtest: payment replenishment is tied to owner and round, and parallel retries share the original attachment
+ok 72 - payment replenishment is tied to owner and round, and parallel retries share the original attachment
+  ---
+  duration_ms: 44.333879
+  type: 'test'
+  ...
+# Subtest: leaderboard considers eligible ranks beyond the first 100 and keeps continuation private
+ok 73 - leaderboard considers eligible ranks beyond the first 100 and keeps continuation private
+  ---
+  duration_ms: 76.918626
+  type: 'test'
+  ...
+# Subtest: legacy product is indexed, and new criteria require evidence and a current revision
+ok 74 - legacy product is indexed, and new criteria require evidence and a current revision
+  ---
+  duration_ms: 78.445459
+  type: 'test'
+  ...
+# Subtest: an owner can grant one verified renewal grace; paid expiry and customer data stay in place
+ok 75 - an owner can grant one verified renewal grace; paid expiry and customer data stay in place
+  ---
+  duration_ms: 67.11166
+  type: 'test'
+  ...
+# Subtest: school import validates coordinates as a pair and stores the reviewed location
+ok 76 - school import validates coordinates as a pair and stores the reviewed location
+  ---
+  duration_ms: 17.32643
+  type: 'test'
+  ...
+# Subtest: reviewed collective route correction publishes with exact revision then rolls back without touching other rows
+ok 77 - reviewed collective route correction publishes with exact revision then rolls back without touching other rows
+  ---
+  duration_ms: 43.13717
+  type: 'test'
+  ...
+1..77
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10207.727703
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

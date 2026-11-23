@@ -28,3 +28,15 @@ test('changed document order keeps historical checklist identity for unchanged t
  assert.equal(draft.patch.documentKeys[0],'old-b');assert.match(draft.patch.documentKeys[1],/^doc-/);assert.equal(draft.patch.documentKeys[2],'old-a');assert.equal(draft.patch.documentKeys[3],'old-a2')
  assert.throws(()=>serviceDraft({...serviceForm(row),name:'new'},{...row,fees:{bad:true}}))
 })
+
+test('editor catalog exposes bundled rows without fabricating a stored baseline',async()=>{
+ const {serviceEditorCatalog,filterServiceEditorRows}=await import('../src/admin/serviceEditor.js')
+ const builtin=[{id:'base',name:'شَهَادَة أصلية',docs:['A'],source:'original'},{id:'override',name:'Bundled',steps:['keep']}]
+ const raw={name:'Remote',unknown:{keep:true}}
+ const rows=serviceEditorCatalog(builtin,[{id:'override',data:raw},{id:'added',data:{name:'Added'}}])
+ assert.equal(rows.length,3);assert.equal(rows[0].data,null);assert.notEqual(rows[0].effective,builtin[0])
+ assert.deepEqual(rows[0].effective,builtin[0]);assert.equal(rows[1].data,raw);assert.deepEqual(rows[1].effective.steps,['keep'])
+ assert.deepEqual(filterServiceEditorRows(rows,'شهادة','builtin').map(x=>x.id),['base'])
+ assert.deepEqual(filterServiceEditorRows(rows,'override','remote').map(x=>x.id),['override'])
+ assert.equal(filterServiceEditorRows(rows,'missing').length,0)
+})

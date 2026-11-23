@@ -37,3 +37,15 @@ export function serviceDocumentKeys(baseline,nextDocs){
  return 'doc-'+globalThis.crypto.randomUUID()
  })
 }
+
+// Preserve absence separately from effective display. A bundled row is not a
+// remote document until its reviewed transaction creates that single override.
+export function serviceEditorCatalog(builtin,remote){
+ const byId=new Map(remote.map(row=>[row.id,row.data]))
+ return [...builtin.map(row=>({id:row.id,data:byId.get(row.id)??null,effective:{...row,...(byId.get(row.id)||{})}})),...remote.filter(row=>!builtin.some(base=>base.id===row.id)).map(row=>({...row,effective:{...row.data}}))]
+}
+export function filterServiceEditorRows(rows,search='',scope='all'){
+ const normalize=value=>String(value).normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim()
+ const needle=normalize(search)
+ return rows.filter(row=>(scope==='all'||(scope==='remote'?row.data!==null:row.data===null))&&normalize(row.id+' '+row.effective.name).includes(needle))
+}
