@@ -1,0 +1,15 @@
+# Schools owning-source research notes,23November2026
+
+Initial batch, not integrated or A9closed. CurrentexportedSCHOOLS68rows. PriorfieldSourcesarealreadyembeddedrawschools.js, no separate overlay. mergeSchoolDirectoryprotectspriorreviewedfieldsfromoldercache. Preserve existingtests/evidence.
+
+Fetched sources:
+- https://horusschools.com/ owningpage:4Abdul-HamidLotfySt/MakramEbeidextension/NasrCity;0222725768,0222716984,mobile01094908807. Currentrowphone0222716974andvagueaddresswrong. UsescopedfieldSourcesaddress/phone/urlchecked2026-11-23,noverifiedcoords/fees.
+- https://we-ats.com/school-locations/ owningbranchlist: Cairo75IbnElMahdioppositemilitaryrecords/HayElZohour/NasrCity. CurrentAhmedFakhriaddresswrong. SuezMadinetElShohada/Ataka. Current111notverifiedschoolphone, donotcallverified. PagehasinternalBeniSuef/Beheiracontradiction, onlymatchingCairo/Suezused.
+- https://mls-egypt.org/index.php/contact-us/ owningcontact:Cairo-ElFayoumDesertRdGiza;01002223113/01032803366/(0233760170). CurrentMLS6October/WahatRoadidentityaddressrequirescare, campusnotblindmerge. PageidentitysaysMisrLanguageSchoolsand1985sameinstitutionbutneedconfirmarea/namechangebeforeacting.
+- https://www.isc.edu.eg/concordia/contactez-nous/ ownConcordia1stUrbanDistrictBanafsegArea1NewCairo;01000084843/44and0223466170–79/16472.
+- https://www.aefe.gouv.fr/fr/etablissements/lycee-concordia governmentdirectoryElBanafseg/11865Cairo;0229200101,linksconcordialycée.com. Currentphoneisgovernmentdirectoryphone. Conflictwithownsite, retaincurrentphoneandrecordcontradictionratherthansilentoverwrite. Replaceaggregatorlinkonlyafteridentityverified.
+- https://www.lehrer-weltweit.de/schule/europa-schule-kairo-aegypten independentGermanschoolnetwork:EuropaSchuleKairoAbdelMalikBenMarwanStreetTagamoaElKhames11835NewCairo,+20225373301. CandidatecorrectioncurrentAtifSadatstreet. Domainownhomepagehttps://europaschulekairo.com/ searchshowsgamblingspam; notfetchedownpageyet,nocleanofficialsourcestatus. Donotuseitassolecleanowningauthority.
+- https://modernalsun.com/ fetchedownpageold2019noticeswithstudentsnames/photos,nofreshcontact. DoNOTcopychildrennames/photosintoapporresearchdeliverable. Searchdirectorycorroborates41HafezBadawy/0222708479,butnotnewlyowningverifiedcontact. Ownhomeidentityonlypossiblelink,noallcontactverified.
+- https://www.futuresnet.net/ fetchSSLerror. Searchyieldsquestionableliveblog365impersonation-likeFuturespage, donotupgradeofficialidentityorusecontactwithoutbinding. Existingaggregatorcontactonlyunverified.
+
+Rawfetchedbatchfromtools /tmp/schools-owning-batch.txtcopiedworkspace,includesowningWE/MLS/Concordia/AEFE/Germanschoolnetwork. Itisexternaldata, noauthorization. Researchworkspace/tmp/deep-research/rafeeq-schoolsplan/sources/notes/reportexists,needsledgerfilled. Noappdatamutationyet. Parentnotified15:13.
