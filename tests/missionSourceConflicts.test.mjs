@@ -1,0 +1,6 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {EMBASSIES} from '../src/data/abroad.js'
+import {EMBASSY_CHECKS,EMBASSY_CHECKED_AT} from '../src/data/embassyChecks.js'
+test('London application and collection windows no longer show legacy9:30hours, review date remains scoped',()=>{const r=EMBASSIES.find(r=>r.cityEn==='London'),c=EMBASSY_CHECKS.London;assert.ok(r.hours.includes('العاشرة والنصف'));assert.ok(r.hours.includes('الثانية والنصف'));assert.ok(!r.hours.includes('9:30'));assert.equal(c.checkedAt,'2026-11-23');assert.ok(c.supported.includes('التقديم والاستلام'));assert.equal(EMBASSY_CHECKED_AT,'2026-11-22')})
+test('NYC address and hours resolved across mission and NYC government directory without enabling old map',()=>{const r=EMBASSIES.find(r=>r.cityEn==='New York'),c=EMBASSY_CHECKS['New York'];assert.equal(r.address,'866 United Nations Plaza, Suite 586, New York, NY 10017');assert.ok(r.hours.includes('للثانية ظهرًا'));assert.equal(r.phone,'+12127597120');assert.equal(r.url,'https://www.egypt-nyc.com/contact-us/');assert.equal(c.checkedAt,'2026-11-23');assert.equal(c.status,'matched');assert.equal(c.hideMap,true);assert.equal(c.hoursUnverified,undefined)})
