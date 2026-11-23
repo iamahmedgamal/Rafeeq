@@ -17,7 +17,7 @@ globalThis.fetch=async(url,init={})=>{
  if(value.startsWith('https://firestore.googleapis.com/')){
   if(/\/settings\/(?:appContent|siteContent)$/.test(value)&&currentFailure)return new Response('',{status:503})
   if(/\/settings\/(?:appContent|siteContent):runQuery$/.test(value)&&historyFailure)return new Response('',{status:503})
-  if(value.endsWith(':commit')&&JSON.parse(init.body).writes?.some(write=>/\/settings\/(?:appContent|siteContent)$/.test(write.update?.name||''))){
+  if(value.endsWith(':commit')&&JSON.parse(init.body).writes?.some(write=>/\/settings\/(?:appContent|siteContent|cardTemplates)$/.test(write.update?.name||''))){
    commits++
    if(commitFailure)return Response.json({error:{status:'UNAVAILABLE'}},{status:503})
    if(pauseCommit)await new Promise(resolve=>pending.push(resolve))
