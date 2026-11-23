@@ -1,0 +1,8 @@
+const fs=require('node:fs'),{spawn,spawnSync}=require('node:child_process'),root=require('node:path').resolve(__dirname,'..')
+const steps=[{viewport:[390,844]}],ev=(eval,wait=100)=>steps.push({eval,wait})
+ev(`window.__rfqDevSignIn('staff2@example.test','synthetic-emulator-1').then(()=>true)`,500)
+for(let i=0;i<5;i++){
+ ev(`location.href='/?admin_preview=1&tab=${i%2?'products':'home'}&qa_reload=${i}';true`,500)
+ ev(`(async()=>{const start=Date.now();for(let i=0;i<800;i++){if(document.querySelector('#app-content'))return{reload:${i},settled:true,waitMs:Date.now()-start,section:document.querySelector('#app-content').dataset.section};await new Promise(r=>setTimeout(r,100))}throw Error('Reload initialization stalled ${i}: '+document.body.innerText.slice(0,300))})()`,50)
+}
+;(async()=>{const seed=spawnSync('node',[root+'/harness-local/synthetic-fixtures.cjs'],{encoding:'utf8'});if(seed.status)throw Error(seed.stderr);const server=spawn('node',[root+'/harness-local/app-content-server.mjs'],{cwd:root,env:{...process.env,RAFEEQ_QA_DIST:'/tmp/rafeeq-r115-dist'},stdio:'ignore'});try{await new Promise(r=>setTimeout(r,700));const r=spawnSync('node',[root+'/harness-local/cdp-reload-diagnostic.cjs','http://127.0.0.1:8803/#admin','/downloads/rafeeq-r116-reload-final.png',JSON.stringify(steps)],{encoding:'utf8',timeout:260000,env:{...process.env,QA_BROWSER_ONLY:'1',SEED:"localStorage.setItem('tour_done','1');localStorage.setItem('rfq_push_asked','1');localStorage.setItem('rfq_tut_products','1');"}});fs.writeFileSync('/tmp/rafeeq-r116-reload.log',r.stdout+r.stderr);console.log(r.stdout.slice(-4500));if(r.status)throw Error(r.stderr)}finally{server.kill()}})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,27 @@
+i  emulators: Starting emulators: auth, firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/preview-reload-diagnostic.cjs
+eval true
+eval true
+eval {"reload":0,"settled":true,"waitMs":0,"section":"home"}
+eval true
+eval {"reload":1,"settled":true,"waitMs":0,"section":"products"}
+eval true
+eval {"reload":2,"settled":true,"waitMs":0,"section":"home"}
+eval true
+PENDING [{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438920327,"age":20635},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438920385,"age":20577},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920385,"age":20577},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920385,"age":20577},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920385,"age":20577},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920385,"age":20577},{"path":"http://127.0.0.1:8803/api/account","type":"Fetch","at":1795438920409,"age":20553},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920415,"age":20547},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920415,"age":20547},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920416,"age":20546},{"path":"http://127.0.0.1:8085/v1/projects/rafeeq-22196/databases/(default)/documents:runAggregationQuery","type":"XHR","at":1795438920416,"age":20546},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438921001,"age":19961},{"path":"http://127.0.0.1:8803/api/ip","type":"Fetch","at":1795438921143,"age":19819},{"path":"http://127.0.0.1:8803/api/ip","type":"Fetch","at":1795438921170,"age":19792},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Write/channel","type":"Fetch","at":1795438921193,"age":19769},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438921203,"age":19759},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438921356,"age":19606},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Write/channel","type":"Fetch","at":1795438921590,"age":19372},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438921865,"age":19097},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438922053,"age":18909},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Write/channel","type":"Fetch","at":1795438922167,"age":18795},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438922223,"age":18739},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Write/channel","type":"Fetch","at":1795438922231,"age":18731},{"path":"http://127.0.0.1:8085/google.firestore.v1.Firestore/Listen/channel","type":"Fetch","at":1795438922553,"age":18409}]
+
+Error: Error: Uncaught (in promise) Error: Reload initialization stalled 3: جاري فتح رفيق… {"type":"object","subtype":"error","className":"Error","description":"Error: Reload initialization stalled 3: جاري فتح رفيق…\n    at <anonymous>:1:263","objectId":"-1574627909738071318.6.1"}
+    at ev (/downloads/rafeeq-substantive-r101/harness-local/cdp-reload-diagnostic.cjs:13:464)
+    at async /downloads/rafeeq-substantive-r101/harness-local/cdp-reload-diagnostic.cjs:28:55
+
+    at /downloads/rafeeq-substantive-r101/harness-local/preview-reload-diagnostic.cjs:8:849
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "node harness-local/preview-reload-diagnostic.cjs" exited with code 1
