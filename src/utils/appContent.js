@@ -14,7 +14,7 @@ export const CONTENT_KINDS = Object.freeze({
   visaContact: { fields: { address: 'string', phone: 'string', email: 'string', days: 'string', appointmentHours: 'stringList', note: 'string' }, key: ['countryId', 'typeId'] },
   visaPractical: { fields: { costs: 'visaCosts', medical: 'string' }, key: ['countryId', 'typeId'] },
   visaEligibility: { fields: { eligibility: 'string', caveats: 'stringList' }, key: ['countryId', 'typeId'] },
-  visaDocument: { fields: { text: 'string', classification: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
+  visaDocument: { fields: { text: 'string', classification: 'string', issuerText: 'string', issuerUrl: 'string', issuerDirectoryUrl: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
   visaProcedure: { fields: { steps: 'stringList', where: 'stringList' }, key: ['countryId', 'typeId'] },
   visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
   familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] }
@@ -78,6 +78,12 @@ export function validateOverrideItem(item) {
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
     if (patch.email && (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(patch.email) || patch.email.length>254)) return null
     if (patch.appointmentHours && patch.appointmentHours.some(value=>!/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/.test(value)||value.slice(0,5)>=value.slice(6))) return null
+  }
+  if (item.kind === 'visaDocument' && ['issuerText','issuerUrl','issuerDirectoryUrl'].some(key=>key in patch)) {
+    if (patch.classification !== 'document' || !patch.issuerText || !patch.issuerUrl) return null
+    for (const key of ['issuerUrl','issuerDirectoryUrl']) if (patch[key]) {
+      try { const source=new URL(patch[key]);if(source.protocol!=='https:'||source.username||source.password)return null }catch{return null}
+    }
   }
   if (item.kind === 'embassyDetails') {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null

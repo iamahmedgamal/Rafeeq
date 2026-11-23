@@ -8,7 +8,7 @@ export function mergeVisaDocumentOverrides(countryId, type, items = []) {
     for (const row of rows) {
       const hit = hits.get(visaRowId(row))
       // An edited text cannot inherit an issuer or claim the original source supports it.
-      const next = hit ? { ...row, text: hit.patch.text, issuer: null, src: [], contentSource: { url: hit.sourceUrl, date: hit.sourceDate } } : row
+      const next = hit ? { ...row, text: hit.patch.text, issuer: hit.patch.classification==='document'&&hit.patch.issuerText ? {text:hit.patch.issuerText,url:hit.patch.issuerUrl,...(hit.patch.issuerDirectoryUrl?{directoryUrl:hit.patch.issuerDirectoryUrl}:{}),readAt:hit.sourceDate,adminOverride:true} : null, src: [], contentSource: { url: hit.sourceUrl, date: hit.sourceDate } } : row
       ;((hit?.patch.classification || classification) === 'document' ? documents : guidance).push(next)
     }
   }

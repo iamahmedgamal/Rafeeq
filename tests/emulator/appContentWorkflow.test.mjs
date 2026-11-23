@@ -242,3 +242,15 @@ test('travel references use same permissioned atomic handler and preserve indepe
  fault='';assert.equal((await call('save',{baseRevision:current.body.revision,value:value()})).status,200);assert.equal((await call('save',{baseRevision:current.body.revision,value:next})).status,409)
  const latest=await call('read');const restored=await call('restore',{baseRevision:latest.body.revision,version:first.body.version});assert.equal(restored.status,200);assert.notEqual(restored.body.version,first.body.version);assert.deepEqual((await call('read')).body.value,next);assert.equal(await count('auditLog'),3)
 })
+
+test('document issuer stays coupled to reviewed document in atomic save and restorable history',async t=>{
+ boundary(t);await reset()
+ const g=VISA_GUIDES[0],type=g.types[0],row=visaPreparation(g.id,type).documents[0]
+ const item={kind:'visaDocument',countryId:g.id,typeId:type.id,rowId:visaRowId(row),patch:{text:'Synthetic document',classification:'document',issuerText:'Synthetic issuer',issuerUrl:'https://example.test/agency',issuerDirectoryUrl:'https://example.test/directory'},sourceUrl:'https://example.test/source',sourceDate:'2026-11-23'},value={schemaVersion:1,items:[item]},head=await call('read')
+ assert.equal((await call('save',{baseRevision:head.body.revision,value},'limited@example.test')).status,403)
+ const first=await call('save',{baseRevision:head.body.revision,value});assert.equal(first.status,200);assert.deepEqual((await call('read')).body.value,value)
+ const latest=await call('read');assert.equal((await call('save',{baseRevision:latest.body.revision,value:{schemaVersion:1,items:[{...item,patch:{...item.patch,classification:'guidance'}}]}})).status,400)
+ const textOnly={schemaVersion:1,items:[{...item,patch:{text:'New reviewed text',classification:'document'}}]};assert.equal((await call('save',{baseRevision:latest.body.revision,value:textOnly})).status,200)
+ assert.equal((await call('save',{baseRevision:latest.body.revision,value})).status,409)
+ const current=await call('read');const restore=await call('restore',{baseRevision:current.body.revision,version:first.body.version});assert.equal(restore.status,200);assert.notEqual(restore.body.version,first.body.version);assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),3)
+})
