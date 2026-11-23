@@ -22,6 +22,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [, , baselineVersion, baselineBuild, out, baselineApk]=process.argv
   const floor=JSON.parse(readFileSync('public/version.json','utf8'))
   const plan=planAndroidRelease(floor,{version:baselineVersion,build:Number(baselineBuild)})
+  if(process.env.RAFEEQ_PRIVATE_CANDIDATE==='true')plan.build=Math.max(plan.build,307)
+  if(process.env.RAFEEQ_PRIVATE_CANDIDATE==='true')plan.notes='نسخة اختبار خاصة: تحسينات الإذاعة ونغمات الإشعارات ومراجعة البيانات ولوحة التحكم. ليست منشورة.'
   plan.baselineSha256=createHash('sha256').update(readFileSync(baselineApk)).digest('hex')
   writeFileSync(out,JSON.stringify(plan))
   appendFileSync(process.env.GITHUB_OUTPUT,`version=${plan.version}\nbuild=${plan.build}\n`)

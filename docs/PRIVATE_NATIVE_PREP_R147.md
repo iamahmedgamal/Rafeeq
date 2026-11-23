@@ -1,0 +1,7 @@
+# Private audio candidate r147
+
+Handoff reference0234c46r146 remains immutable. This continuation touches reserved audio/release-plan/workflow paths and is not in the helper's handoff ZIP.
+
+Original21Nov19:56:23 user request recovered: current tones feel long, should be about one second. Existing tones1–5 shortened to one second of audio with final180msfade, MP3 container1.044898sec; tone6 retained0.696sec. Names/IDs/options/default/settings/channel IDs remain unchanged, no migration discards a user's Android channel settings. Audibility and existing channel resource behavior still need real Android testing. Verify script uses ffprobe to assert every tone0.6–1.1seconds and emits hashes. No new sound source/license or prayer audio edits.
+
+Private candidate plan overrides notes only for private flag and reserves build307, above prior private306, leaving published305metadata untouched. Version determined by normal published-source planner. Workflow publishfalse, private staging only. No public release/server/index deployment authorized. Source-matched compilation, signer/hash/package/version checks,305upgrade/offline navigation still required. Targeted audible radio/notification tests require owner after verified candidate. A2/A10 not promoted. Accepted66.67 remains. Current web-source includes compatible-server prerequisites and unresolved A1transport/SDK assertions; no release readiness inferred.

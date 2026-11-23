@@ -80,6 +80,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           PUBLISH: ${{ inputs.publish }}
+          RAFEEQ_PRIVATE_CANDIDATE: ${{ inputs.publish == false }}
         run: |
           if [[ "$PUBLISH" == "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
             echo "::error::Publishing a Release APK requires running from main."
@@ -227,6 +228,9 @@ jobs:
           PYEOF
           grep -q "class MainActivity" android/app/src/main/java/eg/rafeeq/app/MainActivity.java
           npx cap sync android
+      - name: Verify all bundled notification tones are short
+        if: github.event_name != 'pull_request'
+        run: node scripts/verify-tone-durations.mjs
       - name: Build Play Store AAB (clean manifest without REQUEST_INSTALL_PACKAGES)
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
         working-directory: android
