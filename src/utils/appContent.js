@@ -9,6 +9,7 @@ export const CONTENT_KINDS = Object.freeze({
   embassyDetails: { fields: { address: 'string', phone: 'string', hours: 'string', url: 'string' }, key: ['cityId'] },
   embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
   consularGuide: { fields: { docs: 'string', steps: 'stringList', note: 'string' }, key: ['itemId'] },
+  visaPractical: { fields: { costs: 'visaCosts', medical: 'string' }, key: ['countryId', 'typeId'] },
   visaEligibility: { fields: { eligibility: 'string', caveats: 'stringList' }, key: ['countryId', 'typeId'] },
   visaDocument: { fields: { text: 'string', classification: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
   visaProcedure: { fields: { steps: 'stringList', where: 'stringList' }, key: ['countryId', 'typeId'] },
@@ -36,7 +37,19 @@ export function validateOverrideItem(item) {
   for (const [field, type] of Object.entries(spec.fields)) {
     const v = item.patch?.[field]
     if (v === undefined) continue
-    if (type === 'fees') {
+    if(type==='visaCosts'){
+      if(!Array.isArray(v)||!v.length||v.length>20)return null
+      const rows=v.map(row=>{
+        if(!row||typeof row!=='object'||Object.keys(row).some(k=>!['label','amount','kind','state','note'].includes(k)))return null
+        const label=cleanString(row.label),amount=cleanString(row.amount),note=row.note===undefined?undefined:cleanString(row.note)
+        if(!label||!amount||(row.note!==undefined&&!note)||!['base','appointment','extra','total','other'].includes(row.kind)||!['source-stated','unknown','conflict','undated'].includes(row.state))return null
+        if(row.state==='unknown'&&amount!=='غير متاح')return null
+        return {label,amount,kind:row.kind,state:row.state,...(note?{note}:{})}
+      })
+      if(rows.some(row=>!row))return null
+      patch[field]=rows
+    }
+    else if (type === 'fees') {
       if (!Array.isArray(v) || !v.length || v.length > 12) return null
       const fees = v.map(row => {
         if (!row || typeof row !== 'object' || Object.keys(row).some(key => !['label','price','state'].includes(key)) || !['current','unconfirmed','undated','conflict'].includes(row.state)) return null
@@ -57,7 +70,7 @@ export function validateOverrideItem(item) {
     }
   }
   if (item.kind === 'visaDocument' && (!['document','guidance'].includes(patch.classification) || !patch.text || item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
-  if (['visaProcedure','visaEligibility','consularGuide'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
+  if (['visaProcedure','visaEligibility','visaPractical','consularGuide'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   if (item.kind === 'embassyDetails') {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
@@ -183,4 +196,8 @@ export function visaEligibilityFor(items, countryId, typeId) {
 
 export function consularGuideFor(items, itemId) {
   return (items || []).map(validateOverrideItem).find(item => item?.kind === 'consularGuide' && item.itemId === itemId) || null
+}
+
+export function visaPracticalFor(items,countryId,typeId){
+ return(items||[]).map(validateOverrideItem).find(item=>item?.kind==='visaPractical'&&item.countryId===countryId&&item.typeId===typeId)||null
 }

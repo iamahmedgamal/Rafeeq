@@ -215,3 +215,20 @@ test('consular guide uses existing strict atomic handler with retained independe
  const latest=await call('read');assert.equal((await call('restore',{baseRevision:latest.body.revision,version:first.body.version})).status,200)
  assert.deepEqual((await call('read')).body.value,next);assert.equal(await count('auditLog'),3)
 })
+
+test('visa cost and medical scoped publication preserves other kinds with atomic failure revision conflict and fresh restore',async t=>{
+ boundary(t);await reset()
+ const base=value(),item={kind:'visaPractical',countryId:'sa',typeId:'tourist',patch:{costs:[{label:'Synthetic appointment',amount:'10 USD',state:'source-stated',kind:'appointment',note:'Not a clinic fee or computed total'},{label:'Synthetic total',amount:'غير متاح',state:'unknown',kind:'total'}],medical:'Synthetic local text only'},sourceUrl:'https://example.test/visa',sourceDate:'2026-11-23'}
+ const next={schemaVersion:1,items:[...base.items,item]},head=await call('read')
+ assert.equal((await call('save',{baseRevision:head.body.revision,value:next},'limited@example.test')).status,403);assert.equal(commits,0)
+ for(const change of [{countryId:'missing'},{typeId:'missing'},{patch:{costs:[{...item.patch.costs[0],state:'verified'}]}},{patch:{medical:'',costs:item.patch.costs}}])assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[{...item,...change}]}})).status,400)
+ assert.equal(commits,0)
+ const first=await call('save',{baseRevision:head.body.revision,value:next});assert.equal(first.status,200)
+ assert.deepEqual((await call('read')).body.value,next)
+ const original=await read('settings/appContent/versions/'+first.body.version),current=await call('read')
+ fault='commit-fail';assert.equal((await call('save',{baseRevision:current.body.revision,value:base})).status,503);assert.deepEqual((await call('read')).body.value,next);assert.equal(await count('auditLog'),1)
+ fault='';assert.equal((await call('save',{baseRevision:current.body.revision,value:base})).status,200)
+ assert.equal((await call('save',{baseRevision:current.body.revision,value:next})).status,409)
+ const latest=await call('read');const restore=await call('restore',{baseRevision:latest.body.revision,version:first.body.version});assert.equal(restore.status,200);assert.notEqual(restore.body.version,first.body.version)
+ assert.deepEqual((await call('read')).body.value,next);assert.deepEqual(await read('settings/appContent/versions/'+first.body.version),original);assert.equal(await count('auditLog'),3)
+})

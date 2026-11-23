@@ -1,9 +1,10 @@
+import {VISA_COST_STATES}from '../utils/visaPractical'
 import { useEffect, useState } from 'react'
 import { mergeVisaDocumentOverrides } from '../utils/visaDocumentOverrides'
 import { Check, ExternalLink, FileText } from 'lucide-react'
 import { VISA_GUIDES } from '../data/visaGuides'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { normalizeAppContent, visaNoteFor, visaProcedureFor, visaEligibilityFor } from '../utils/appContent'
+import { normalizeAppContent, visaNoteFor, visaProcedureFor, visaEligibilityFor, visaPracticalFor } from '../utils/appContent'
 
 const KIND = { official: 'رسمي', 'official-listing': 'قائمة على منصة رسمية', 'authorized-agent': 'وكيل معتمد' }
 
@@ -24,6 +25,7 @@ export default function VisaGuide() {
   const g = VISA_GUIDES[ci]
   const t = g.types[ti] || g.types[0]
   const procedure = visaProcedureFor(appContent?.items, g.id, t.id)
+  const practical=visaPracticalFor(appContent?.items,g.id,t.id)
   const eligibility = visaEligibilityFor(appContent?.items, g.id, t.id)
   const prep = mergeVisaDocumentOverrides(g.id, t, appContent?.items)
   const documentRevision = JSON.stringify([...prep.documents, ...prep.guidance].map(row => [row.id, row.text, row.contentSource]))
@@ -57,8 +59,9 @@ export default function VisaGuide() {
           <p>{t.contact.days} · {t.contact.appointmentHours.map((hours,i)=><span key={hours}>{i>0&&' · '}<bdi dir="ltr" className="whitespace-nowrap">{hours}</bdi></span>)}</p>
           <p>{t.contact.note}<Srcs ids={t.contact.src} byId={byId}/></p>
         </Block>}
-        <Block title="التكلفة">{t.costs.map((c, i) => <p key={i}><b>{c.label}:</b> {c.unknown ? 'غير متاح' : c.amount}{c.kind ? ' (' + ({ base: 'رسم أساسي، مش الإجمالي', appointment: 'رسم موعد، مش تكلفة الفحص', extra: 'رسم إضافي', total: 'الإجمالي' }[c.kind] || c.kind) + ')' : ''}{c.note ? '.' : ''}{c.note ? String(c.note).split('\n').map((line, j) => <span key={j} className="mt-1 block">{line}</span>) : null}<Srcs ids={c.src} byId={byId} /></p>)}</Block>
-        <Block title="الفحص الطبي"><p>{t.medical.text}<Srcs ids={t.medical.src} byId={byId} /></p></Block>
+        <Block title="التكلفة">{(practical?.patch.costs||t.costs).map((c, i) => <p key={i}><b>{c.label}:</b> {c.unknown||c.state==='unknown'?'غير متاح':c.amount}{c.state&&<span className="ms-1 text-amber-800 dark:text-amber-200"> · {VISA_COST_STATES[c.state]}</span>}{c.kind ? ' (' + ({ base: 'رسم أساسي، مش الإجمالي', appointment: 'رسم موعد، مش تكلفة الفحص', extra: 'رسم إضافي', total: practical?.patch.costs?'إجمالي مذكور بالمصدر، مش محسوب':'الإجمالي', other:'أخرى' }[c.kind] || c.kind) + ')' : ''}{c.note ? '.' : ''}{c.note ? String(c.note).split('\n').map((line, j) => <span key={j} className="mt-1 block">{line}</span>) : null}{practical?.patch.costs?<a data-testid="visa-cost-source" href={practical.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر تعديل التكلفة · <bdi dir="ltr" className="whitespace-nowrap">{practical.sourceDate}</bdi></a>:<Srcs ids={c.src} byId={byId} />}</p>)}</Block>
+        <Block title="الفحص الطبي"><p>{practical?.patch.medical||t.medical.text}{practical?.patch.medical?<a data-testid="visa-medical-source" href={practical.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر تعديل الفحص · <bdi dir="ltr" className="whitespace-nowrap">{practical.sourceDate}</bdi></a>:<Srcs ids={t.medical.src} byId={byId}/>}</p></Block>
+        {practical&&<p data-testid="visa-practical-scope" className="rounded-xl border border-line p-3 text-xs">التعديل على {Object.keys(practical.patch).map(k=>k==='costs'?'التكلفة':'نص الفحص الطبي').join(' و')} فقط، مش مراجعة جديدة لباقي الدليل. المبالغ ملخص مصدر بتاريخ قراءته، مش عرض سعر لطلبك ولا حساب إجمالي، ونص الفحص مش تشخيص أو قرار لياقة.</p>}
         {(() => { const n = visaNoteFor(appContent?.items, g.id, t.id); return n ? <p data-testid="visa-note" className="rounded-xl bg-white p-2 dark:bg-night-2">{n.patch.note} <a href={n.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> (اتقرا {n.sourceDate}).</p> : null })()}
         {!!(eligibility?.patch.caveats || t.caveats)?.length && <Block title="لازم تعرف"><ul className="list-disc ps-5">{(eligibility?.patch.caveats || t.caveats).map((c, i) => <li key={i}>{c}</li>)}</ul>{eligibility?.patch.caveats&&<p className="mt-2"><a data-testid="visa-caveats-source" href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل التنبيهات · <bdi dir="ltr">{eligibility.sourceDate}</bdi></a></p>}</Block>}
         {eligibility&&<p data-testid="visa-eligibility-scope" className="rounded-xl border border-line p-3 text-xs leading-6">تعديل بمصدر على {Object.keys(eligibility.patch).map(key=>key==='eligibility'?'الأهلية':'التنبيهات').join(' و')} فقط. <a href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · اتقرا <bdi dir="ltr">{eligibility.sourceDate}</bdi>. مش تأكيد جديد للأوراق أو الرسوم أو الفحص الطبي، ومش ضمان قبول التأشيرة.</p>}
