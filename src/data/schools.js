@@ -1,3 +1,4 @@
+import { STEM_2026_GUIDE } from './stemAdmissions.js'
 export const SCHOOLS_META = {
   source: 'بوابة وزارة التربية والتعليم (emis.gov.eg) · وحدة مدارس النيل · المدارس المصرية اليابانية · إدارة مدارس STEM · خرائط جوجل',
   legacyVerifiedAt: '2026-11-14', // old guide date, not a check of the official pages
@@ -1194,10 +1195,11 @@ export const EDUCATION_GUIDE = [
     id: 'stem-tech',
     title: 'التقديم لمدارس المتفوقين (STEM) والتكنولوجيا التطبيقية بعد الإعدادية',
     points: [
-      '(غير مؤكد) الرقم 98% / 95% قديم ومش لاقيله مصدر رسمي. صفحة exls.emis.gov.eg بتعرض التقديم غير متاح حالياً، والحد الأدنى للمجموع وشروط الدورة الجاية ما اتأكدتش.',
+      STEM_2026_GUIDE.summary,
+      ...STEM_2026_GUIDE.points,
       '(قاعدة قديمة غير مؤكدة من مصدر رسمي حالياً) التكنولوجيا التطبيقية (WE، السويدي، العربي، الضبعة): قبول من مجموع يتراوح غالباً بين 220 و250 درجة مع مقابلة شخصية وكشف طبي.'
     ],
-    url: 'https://moe.gov.eg/'
+    url: STEM_2026_GUIDE.sourceUrl
   }
 ]
 

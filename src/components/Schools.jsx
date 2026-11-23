@@ -1,3 +1,4 @@
+import { STEM_2026_GUIDE } from '../data/stemAdmissions'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -53,7 +54,7 @@ const SCHOOL_FLOWS = [
     steps: [
       'مدارس النيل (صفحة التقديم الرسمية لعام 2027/2028، اتقرت 22/11/2026): KG1 السن من 4 سنوات (النص العربي) ولا يزيد عن 4 سنوات و11 شهر و29 يوم في 1 أكتوبر 2027، وPre-KG لا يزيد عن 3 سنوات و11 شهر و29 يوم. أحد الوالدين على الأقل مؤهل جامعي، واختبارات للطفل ومقابلة شخصية لولي الأمر. ده مش كل شروط القبول: باقي الشروط في الصفحة الرسمية.',
       'المدارس اليابانية (الصفحة الرسمية ejs4students.moe.gov.eg، اتقرت 22/11/2026): الصفحة بتقول إن الطفل لازم يكون مصري من أبوين مصريين الجنسية، والتقديم عن طريق المنصة الإلكترونية فقط ومفيش طلبات بأي وسيلة تانية أو خارج المواعيد، ولغة التدريس الإنجليزية والمنهج المصري 2.0 مع أنشطة التوكاتسو. ده لمدارس بتشتغل 2026/2027 وبتقول إن القواعد دي مش على مدارس تانية. الصفحة الرئيسية اللي اتقرت مفيهاش سن ولا مواعيد ولا أوراق ولا مصاريف، فدول غير مؤكدة، واسأل المنصة.',
-      'مدارس STEM (بعد الإعدادية): صفحة exls.emis.gov.eg (اتقرت 22/11/2026) بتعرض التقديم "غير متاحة" وإن اختبار 23/08/2026 كان لدورة 2026/2027 وفيها رابط ملف الشروط. ملف الشروط ما اتقراش كامل، وفي مقتطفات بحث منه بس (توقيت تسجيل واختبارات في أغسطس 2026، وفئات متقدمين بينها الناجحين في الإعدادية، وفيه فئات تانية) فمعتبرها مبدئية. الحد الأدنى للمجموع وشروط الدورة الجاية غير مؤكدة.'
+      STEM_2026_GUIDE.summary
     ],
     docs: [
       { label: 'شهادة ميلاد مميكنة حديثة', serviceId: 'birth-cert' },
@@ -213,6 +214,11 @@ export default function Schools({ onOpenService, lang='ar' }) {
                 {curFlow.steps.map((st, i) => <li key={i}>{st}</li>)}
               </ol>
             </div>
+            {curFlow.id==='nile_ejs_stem'&&<div data-testid="stem-cycle-evidence" className="space-y-2 rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+              <p className="font-bold">تفاصيل STEM لدورة سابقة 2026/2027، مش تقديم مفتوح</p>
+              <ul className="list-disc space-y-1 pr-4">{STEM_2026_GUIDE.points.map((point,i)=><li key={i}>{point}</li>)}</ul>
+              <a href={STEM_2026_GUIDE.sourceUrl} target="_blank" rel="noreferrer" className="font-bold underline">ملف الوزارة الكامل (10 صفحات) · مراجعة <bdi>{STEM_2026_GUIDE.checkedAt}</bdi></a>
+            </div>}
             <div>
               <h5 className="mb-1.5 text-xs font-bold">الأوراق المطلوبة (علّم على اللي معاك):</h5>
               <div className="space-y-1.5">

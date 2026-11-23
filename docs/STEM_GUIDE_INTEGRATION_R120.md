@@ -1,0 +1,9 @@
+# Official STEM past-cycle guide integration r120
+
+23November2026. A9remainsPARTIAL/64.29%. Private only. Replaced the actual wizard and shared guide's old unread-file/98–95unverified claim with one source-grounded dated2026/2027summary, not an upcoming-cycle promise.
+
+Source:https://exls.emis.gov.eg/stem.pdf. DirectdownloadfailedSSL; opened live officialportal https://exls.emis.gov.eg/ in browser, verified its actualPDFlink and currentunavailable/exceptional23Augustnotice, read-onlysame-originPDFfetch200application/pdf387104bytes. PDF10pages visuallyinspectedall, extractedlosslesstextsaved. SHA256279f2fe6a255df0f018626014c15e23a69700b64fbc821e7a230592c06be9bab. MetadataJuly21,2026creation, not assertedpublicationdate.
+
+Sourcepages:1cycle/scope,2branchtypes,3pastwindow/specialcategories,4age18on1October2026and260/280(text92.8%),5competitivepoints/tests,6–7examfee400/documents/paths,8–9annualfeeclasses/laptopinsurance20%/nonrefund,10mandatoryboarding/nointerSTEMtransfer. UI states400isnotfullstudyfee, linksfulltablepages8–9ratherthanfalseonesizefee. DoesnotgeneralizeAinShamsfreeeducationorSTEMrulesontoappliedtechnology. Specialcategories/conditionsarenotclaimedexhaustive. Noeligibilitycalculatororuseradvicecommitment.
+
+ActualSchoolswizardhascyclewarning/fullPDFlink/datebdi,5readablequalifiedpoints; sharedEDUCATION_GUIDEusessamedata. PastJuly/Augwindowsareexplicitlynotopenadmissions; nextcycleunconfirmed. All10sourcePDFpagesinspected,theactual320/390UIpixelsinspected, nodensehorizontaloverflow. ISOdateinitiallyRTLreordered,addedbdiandreranfinalpixels.784regular/lint/buildpassbeforebdi-onlychange; finalUIproofpassafter. Existingbuildwarning. NoAPI/role/record/entitlementchanges. NoA9whole-directoryclosure;68schoolcontact/coordinate/feeissuesremainfield-scoped. Browserexls.emis.gov.egsuccessrecordedandleaseclosed. LocalQAserverfinallyclosed.
