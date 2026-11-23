@@ -1,0 +1,65 @@
+i  emulators: Starting emulators: auth, firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/school-content-r127-proof.cjs
+[api] Error: accounts:query 501
+    at listAllAccounts (file:///downloads/rafeeq-substantive-r101/server/_adminStats.js:41:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async handleAuthStats (file:///downloads/rafeeq-substantive-r101/server/_adminStats.js:76:34)
+    at async Server.<anonymous> (file:///downloads/rafeeq-substantive-r101/harness-local/app-content-server.mjs:45:3)
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"actualHandlerSchoolFlowAndGuide":true,"sourceScopedToSteps":true}
+eval true
+eval {"originalDocumentChecklistStillInteractive":true}
+eval true
+BODY 3573|انتقل إلى المحتوى
+مدارس ولادك
+خطوات التقديم
+بوابات التقديم
+دليل المدارس (68)
+اختار حالتك عشان تشوف الشروط والورق المطلوب:
+أول مرة — مدرسة حكومي / تجريبي لغات
+أول مرة — مدرسة خاصة / دولية
+مدارس النيل / اليابانية / STEM
+تحويل من حكومي إلى خاص (أو العكس)
+أول مرة — مدرسة حكومي / تجريبي لغات
+
+تعديل إداري بمصدر وتاريخ، مش تأكيد فتح التقديم أو اكتمال الشروط. مصدر التعديل · 2026-11-23. المراجعة تخص: الخطوات. باقي النصوص والأوراق مش مراجَعة تلقائيًا.
+
+السن المعتمد: من 4 سنوات لـ KG1، ومن 6 سنوات للصف الأول الابتدائي (يُحسب في 1 أكتوبر).
+
+الخطوات:
+LOCAL school step
+الأوراق المطلوبة (علّم على اللي معاك):
+شهادة ميلاد كمبيوتر حديثة للطفل + 5 صور منها
+صورة بطاقة الرقم القومي لولي الأمر (سارية)
+أستخرجها من MAIN:2840.328125:1 SY:0 H:3064
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

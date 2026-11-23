@@ -10,6 +10,6 @@ test('official STEM circular summary is explicitly a past cycle, not admission g
 })
 test('wizard and shared education guide use the same dated STEM source, without old unread claim',()=>{
  const row=EDUCATION_GUIDE.find(g=>g.id==='stem-tech');assert.equal(row.points[0],guide.summary);assert.equal(row.url,guide.sourceUrl)
- const ui=readFileSync('src/components/Schools.jsx','utf8');assert.match(ui,/STEM_2026_GUIDE.summary/);assert.match(ui,/stem-cycle-evidence/);assert(!ui.includes('ملف الشروط ما اتقراش كامل'))
+ const ui=readFileSync('src/components/Schools.jsx','utf8');assert.match(readFileSync('src/data/schoolFlows.js','utf8'),/STEM_2026_GUIDE.summary/);assert.match(ui,/stem-cycle-evidence/);assert(!ui.includes('ملف الشروط ما اتقراش كامل'))
  assert(row.points.at(-1).includes('غير مؤكدة'))
 })

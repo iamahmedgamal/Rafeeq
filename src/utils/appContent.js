@@ -4,6 +4,8 @@ import { isValidIsoDate } from './dataValidation.js'
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
+  schoolFlow: { fields: { age: 'string', steps: 'stringList' }, key: ['itemId'] },
+  schoolGuide: { fields: { title: 'string', points: 'stringList' }, key: ['itemId'] },
   variantLogistics: { fields: { online: 'string', duration: 'string', fees: 'fees' }, key: ['serviceId', 'variantId'] },
   variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
   embassyDetails: { fields: { address: 'string', phone: 'string', hours: 'string', url: 'string' }, key: ['cityId'] },
@@ -73,7 +75,7 @@ export function validateOverrideItem(item) {
     }
   }
   if (item.kind === 'visaDocument' && (!['document','guidance'].includes(patch.classification) || !patch.text || item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
-  if (['visaProcedure','visaEligibility','visaPractical','consularGuide','travelOverview','travelCenter','visaContact'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
+  if (['schoolFlow','schoolGuide','visaProcedure','visaEligibility','visaPractical','consularGuide','travelOverview','travelCenter','visaContact'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   if (item.kind === 'visaContact') {
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
     if (patch.email && (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(patch.email) || patch.email.length>254)) return null

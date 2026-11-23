@@ -1,3 +1,7 @@
+import {usePublishedConfig} from '../utils/publishedConfig'
+import {normalizeAppContent} from '../utils/appContent'
+import { SCHOOL_FLOWS } from '../data/schoolFlows'
+import { mergeSchoolTextOverrides } from '../utils/schoolContent'
 import { STEM_2026_GUIDE } from '../data/stemAdmissions'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
@@ -14,73 +18,9 @@ import { haversineKm } from '../utils/placesSchema'
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
 
-const SCHOOL_FLOWS = [
-  {
-    id: 'gov_first',
-    label: 'أول مرة — مدرسة حكومي / تجريبي لغات',
-    age: 'السن المعتمد: من 4 سنوات لـ KG1، ومن 6 سنوات للصف الأول الابتدائي (يُحسب في 1 أكتوبر).',
-    steps: [
-      'التقديم الإلكتروني عبر منصة وزارة التربية والتعليم (emis.gov.eg) خلال شهر يونيو.',
-      'اختيار الرغبات حسب المربع السكني وإيصال المرافق.',
-      'متابعة نتيجة التنسيق وتسليم الملف الورقي بالمدرسة خلال 15 يوماً من القبول.'
-    ],
-    docs: [
-      { label: 'شهادة ميلاد كمبيوتر حديثة للطفل + 5 صور منها', serviceId: 'birth-cert' },
-      { label: 'صورة بطاقة الرقم القومي لولي الأمر (سارية)', serviceId: 'id-card' },
-      { label: 'استمارة التقديم الإلكتروني مطبوعة من الموقع', serviceId: null },
-      { label: 'إيصال مرافق حديث أو عقد إيجار موثق لإثبات السكن', serviceId: null },
-      { label: 'صور شخصية حديثة للطفل + البطاقة الصحية وطوابع التأمين الصحي', serviceId: null }
-    ]
-  },
-  {
-    id: 'priv_first',
-    label: 'أول مرة — مدرسة خاصة / دولية',
-    age: 'القبول يخضع لسن المدرسة المعلن (عادة من 3.5 إلى 4 سنوات لـ KG1) مع مقابلة شخصية للطفل وولي الأمر.',
-    steps: [
-      'التواصل مع المدرسة وسحب ملف التقديم وتحديد ميعاد المقابلة الشخصية (Interview).',
-      'اجتياز الطفل للمقابلة وسداد المصروفات المقررة لحجز المكان.',
-      'تسليم أصل المستندات والبطاقة الصحية قبل بدء العام الدراسي.'
-    ],
-    docs: [
-      { label: 'أصل شهادة ميلاد كمبيوتر للطفل', serviceId: 'birth-cert' },
-      { label: 'صورة بطاقة الرقم القومي للأب والأم', serviceId: 'id-card' },
-      { label: 'صور شخصية للطفل + البطاقة الصحية', serviceId: null }
-    ]
-  },
-  {
-    id: 'nile_ejs_stem',
-    label: 'مدارس النيل / اليابانية / STEM',
-    age: 'تقديم إلكتروني مركزي على المنصات الرسمية مع مقابلة شخصية أو اختبارات قبول.',
-    steps: [
-      'مدارس النيل (صفحة التقديم الرسمية لعام 2027/2028، اتقرت 22/11/2026): KG1 السن من 4 سنوات (النص العربي) ولا يزيد عن 4 سنوات و11 شهر و29 يوم في 1 أكتوبر 2027، وPre-KG لا يزيد عن 3 سنوات و11 شهر و29 يوم. أحد الوالدين على الأقل مؤهل جامعي، واختبارات للطفل ومقابلة شخصية لولي الأمر. ده مش كل شروط القبول: باقي الشروط في الصفحة الرسمية.',
-      'المدارس اليابانية (الصفحة الرسمية ejs4students.moe.gov.eg، اتقرت 22/11/2026): الصفحة بتقول إن الطفل لازم يكون مصري من أبوين مصريين الجنسية، والتقديم عن طريق المنصة الإلكترونية فقط ومفيش طلبات بأي وسيلة تانية أو خارج المواعيد، ولغة التدريس الإنجليزية والمنهج المصري 2.0 مع أنشطة التوكاتسو. ده لمدارس بتشتغل 2026/2027 وبتقول إن القواعد دي مش على مدارس تانية. الصفحة الرئيسية اللي اتقرت مفيهاش سن ولا مواعيد ولا أوراق ولا مصاريف، فدول غير مؤكدة، واسأل المنصة.',
-      STEM_2026_GUIDE.summary
-    ],
-    docs: [
-      { label: 'شهادة ميلاد مميكنة حديثة', serviceId: 'birth-cert' },
-      { label: 'بطاقة الرقم القومي لولي الأمر', serviceId: 'id-card' },
-      { label: 'مدارس النيل بعد القبول (حسب صفحتهم الرسمية): الاستمارة مطبوعة، 8 صور حديثة للطفل، أصل شهادة الميلاد الإلكترونية، أصل أو صورة معتمدة من مؤهل أحد الوالدين (إلا لو مكتوب في البطاقة)، وصورة بطاقة ولي الأمر مع الأصل للمراجعة', serviceId: null }
-    ]
-  },
-  {
-    id: 'transfer_gov_priv',
-    label: 'تحويل من حكومي إلى خاص (أو العكس)',
-    age: 'مواعيد التحويل السنوية غالباً من 1 يوليو حتى منتصف أغسطس عبر الإدارات التعليمية أو منصة المحافظة.',
-    steps: [
-      'سحب طلب التحويل (4 نسخ) من المدرسة الحالية أو التقديم الإلكتروني بالمحافظة.',
-      'الحصول على موافقة المدرسة المحوَّل إليها (حسب الكثافة) ثم موافقة المدرسة الحالية.',
-      'اعتماد الطلب من الإدارة التعليمية التابع لها، ونقل ملف الطالب وبيان النجاح.'
-    ],
-    docs: [
-      { label: 'طلب تحويل معتمد من المدرستين والإدارة التعليمية', serviceId: null },
-      { label: 'بيان نجاح / قيد معتمد من المدرسة المحوّل منها', serviceId: null },
-      { label: 'صورة بطاقة ولي الأمر', serviceId: 'id-card' },
-      { label: 'شهادة ميلاد الطالب المميكنة', serviceId: 'birth-cert' }
-    ]
-  }
-]
 
 export default function Schools({ onOpenService, lang='ar' }) {
+  const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const [sub, setSub] = useState('wizard')
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
@@ -172,7 +112,9 @@ export default function Schools({ onOpenService, lang='ar' }) {
     return ['الكل', ...[...set].sort((a, b) => a.localeCompare(b, 'ar'))]
   }, [allSchools, region])
 
-  const curFlow = SCHOOL_FLOWS.find(f => f.id === flowId) || SCHOOL_FLOWS[0]
+  const flows=useMemo(()=>mergeSchoolTextOverrides(SCHOOL_FLOWS,appContent.items,'schoolFlow'),[appContent])
+  const educationGuide=useMemo(()=>mergeSchoolTextOverrides(EDUCATION_GUIDE,appContent.items,'schoolGuide'),[appContent])
+  const curFlow = flows.find(f => f.id === flowId) || flows[0]
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
   const list = useMemo(() => {
@@ -197,7 +139,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />اختار حالتك عشان تشوف الشروط والورق المطلوب:</h3>
             <div className="flex flex-wrap gap-1.5">
-              {SCHOOL_FLOWS.map(f => (
+              {flows.map(f => (
                 <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-slate-700')}>
                   {f.label}
                 </button>
@@ -207,6 +149,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
 
           <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3">
             <h4 className="font-bold text-sm">{curFlow.label}</h4>
+            {curFlow.contentSource&&<SchoolTextEvidence row={curFlow}/>}
             <p className="rounded-xl bg-emerald/10 p-2.5 text-xs leading-6">{curFlow.age}</p>
             <div>
               <h5 className="mb-1 text-xs font-bold">الخطوات:</h5>
@@ -364,9 +307,10 @@ export default function Schools({ onOpenService, lang='ar' }) {
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <h3 className="font-bold text-sm text-nile dark:text-white">دليل التقديم والتربية والتعليم</h3>
         <div className="space-y-2.5">
-          {EDUCATION_GUIDE.map(g => (
+          {educationGuide.map(g => (
             <div key={g.id} className="rounded-2xl border border-line bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
               <p className="font-extrabold text-brand">{g.title}</p>
+              {g.contentSource&&<SchoolTextEvidence row={g}/>}
               <ul className="list-disc pr-4 space-y-1 text-slate-600 dark:text-slate-300">
                 {g.points.map((pt, i) => <li key={i}>{pt}</li>)}
               </ul>
@@ -379,3 +323,5 @@ export default function Schools({ onOpenService, lang='ar' }) {
     </div>
   )
 }
+
+function SchoolTextEvidence({row}){return <p data-testid="school-text-source" className="text-xs leading-6 text-brand">تعديل إداري بمصدر وتاريخ، مش تأكيد فتح التقديم أو اكتمال الشروط. <a href={row.contentSource.url} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a> · <bdi dir="ltr">{row.contentSource.date}</bdi>. المراجعة تخص: {row.contentSource.fields.map(key=>({age:"شروط السن",steps:"الخطوات",title:"العنوان",points:"النقاط"})[key]).join("، ")}. باقي النصوص والأوراق مش مراجَعة تلقائيًا.</p>}
