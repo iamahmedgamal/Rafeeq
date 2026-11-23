@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import RoleSourceError from './components/ui/RoleSourceError'
 import { useAuthRole } from './adminAuth'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import { usePublishedConfig } from './utils/publishedConfig'
@@ -41,8 +42,9 @@ function Landing(props) {
 }
 
 function AppPreview({ theme, setTheme }) {
-  const { role, loading } = useAuthRole()
+  const { role, loading, error, retry } = useAuthRole()
   if (loading) return <LoadingScreen/>
+  if (error) return <RoleSourceError retry={retry}/>
   if (role) return <AndroidApp theme={theme} setTheme={setTheme}/>
   return <Landing theme={theme} setTheme={setTheme}/>
 }
