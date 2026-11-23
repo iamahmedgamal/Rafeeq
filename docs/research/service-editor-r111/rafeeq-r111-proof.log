@@ -1,0 +1,80 @@
+i  emulators: Starting emulators: auth, firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/service-editor-proof.cjs
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"actualReviewedTransaction":true,"unknownMetadataRetained":true,"feeAndScopeInvalidated":true}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"targetSpecificRemovalAndCancel":true,"builtinFallbackExplained":true}
+eval true
+BODY 619|اختبار محلي بسجلات تجريبية، مفيش إرسال خارجي.
+
+الخدمات الحكومية
+تحديث قائمة الخدمات
+
+التعديل إدخال غير مؤكد، مش اعتماد رسمي. الحقول غير المعروضة بتفضل موجودة. إزالة السجل السحابي لخدمة أساسية بترجع بيانات الدليل المدمج، ومش بتخفي الخدمة من التطبيق.
+
+إضافة خدمة
+
+هوية جديدة عند المراجعة
+
+اسم الخدمة
+هل تتم أونلاين؟
+الأوراق (سطر لكل ورقة)
+الخطوات (سطر لكل خطوة)
+الرسوم (البند:السعر في كل سطر)
+الرابط الرسمي
+مصدر الإدخال
+ملاحظة
+مراجعة الخدمة قبل الحفظ
+مسودة جديدة / إلغاء التعديل
+إضافة الخدمات الأساسية الناقصة
+
+اتشال السجل السحابي. ده مش مسح الدليل الأساسي أو سجل التدقيق.
+
+مفيش سجلات سحابية. دليل رفيق الأساسي لسه موجود. MAIN:1262:1 SY:0 H:1262
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

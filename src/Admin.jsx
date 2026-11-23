@@ -23,7 +23,6 @@ import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'fir
 import {addDoc,collection,deleteDoc,disableNetwork,doc,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
-import {BUILTIN} from './data/services'
 import {invalidateRefCache} from './utils/refCache'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
@@ -38,6 +37,7 @@ const AdminAppContent=lazy(()=>import('./admin/AdminAppContent'))
 const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
 const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
+const AdminServices=lazy(()=>import('./admin/AdminServices'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
 const AdminPromos=lazy(()=>import('./AdminPromos'))
@@ -87,7 +87,6 @@ const rows=async (ref, map)=>(await getDocsFromServer(ref)).docs.map(map)
 const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
 const card='rf-admin-card rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
-const empty={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)
 const exportCsv=(filename,headers,rows)=>{
@@ -114,8 +113,6 @@ function AdminSession({s}){
   const [staticLoading,setStaticLoading]=useState(true)
   const loadRevision=useRef(0)
   const [settingsReady,setSettingsReady]=useState(false)
-  const [servicesState,setServicesState]=useState('loading')
-  const [f,setF]=useState(empty),[eid,setEid]=useState(null)
   const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('')
@@ -413,10 +410,6 @@ function AdminSession({s}){
     if(!role)return
     loadStatic()
     const unsubs=[]
-    unsubs.push(onSnapshot(col('services'),{includeMetadataChanges:true},snap=>{
-      if(snap.metadata.fromCache)return
-      setD(p=>({...p,services:snap.docs.map(x=>({...x.data(),id:x.id}))}));setServicesState('ready')
-    },()=>setServicesState('error')))
     if(can(s,'tickets')){
       unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(snap.metadata.fromCache)return;setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
     }
@@ -529,12 +522,6 @@ function AdminSession({s}){
     [lang==='ar'?'النظام والتخصيص':'System & Customization',['website','audio','msgs','health','staff','set']]
   ]
 
-  const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
-  const saveSvc=()=>run(async()=>{if(!f.name.trim())throw new Error('اكتب اسم الخدمة')
-    await setDoc(doc(db,'services',eid||'s'+Date.now()),{name:f.name,online:f.online,docs:lines(f.docs),steps:lines(f.steps),
-      fees:lines(f.fees).map(l=>{const [x,...y]=l.split(':');return{label:x.trim(),price:y.join(':').trim()}}),link:f.link,note:f.note,source:f.source,verifiedAt:today()})
-    setF(empty);setEid(null)})
-  const editSvc=x=>{setEid(x.id);setF({name:x.name||'',online:x.online||'',docs:(x.docs||[]).join('\n'),steps:(x.steps||[]).join('\n'),fees:(x.fees||[]).map(z=>z.label+':'+z.price).join('\n'),link:x.link||'',note:x.note||'',source:x.source||''});scrollTo(0,0)}
 
   const writeCatalogBatch=async entries=>{
     if(!entries.length||entries.length>200)throw new Error('اختر من عنصر واحد إلى 200 عنصر لكل عملية.')
@@ -845,18 +832,7 @@ function AdminSession({s}){
             </div>}</div>
           </div>}
 
-          {tab==='services'&&<div className="space-y-3">
-            {can(s,'services')&&<div className={card+' space-y-2'}><h2 className="font-bold">{eid?'تعديل خدمة':'إضافة خدمة'}</h2>
-              {fld('name','اسم الخدمة')}{fld('online','هل تتم أونلاين؟')}{fld('docs','الأوراق (سطر لكل ورقة)',3)}{fld('steps','الخطوات (سطر لكل خطوة)',3)}{fld('fees','الرسوم (البند:السعر في كل سطر)',3)}{fld('link','الرابط الرسمي')}{fld('source','المصدر')}{fld('note','ملاحظة')}
-              <div className="flex flex-wrap gap-2"><button className={btn+' bg-brand text-white'} onClick={saveSvc}>حفظ</button>
-                {eid&&<button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
-                <button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} disabled={saving} onClick={()=>setConfirmDlg({title:'إضافة الخدمات الأساسية',message:'هيتم إضافة السجلات الناقصة بس من دليل رفيق.',onConfirm:()=>run(async()=>{const count=await runTransaction(db,async tx=>{const refs=BUILTIN.map(item=>doc(db,'services',item.id));const existing=await Promise.all(refs.map(ref=>tx.get(ref)));let added=0;existing.forEach((row,i)=>{if(!row.exists()){tx.set(refs[i],BUILTIN[i]);added++}});return added});return count?`تمت إضافة ${count} خدمة.`:'كل الخدمات الأساسية موجودة بالفعل.'})})}>إضافة الخدمات الأساسية الناقصة</button></div></div>}
-            {d.services.map(x=><div key={x.id} className={card+' flex items-center justify-between'}><div><p className="font-semibold">{x.name}</p><p className="text-xs text-slate-500 dark:text-slate-400">آخر مراجعة: {x.verifiedAt||'—'}</p></div>
-              {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-brand font-bold" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-500 font-bold" onClick={()=>setConfirmDlg({title:'حذف الخدمة',message:'هل تريد حذف هذه الخدمة؟',danger:true,onConfirm:()=>run(()=>deleteDoc(doc(db,'services',x.id)))})}>حذف</button></div>}</div>)}
-            {servicesState==='loading'&&<p role="status" className="text-sm">جاري تحميل الخدمات…</p>}
-            {servicesState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">الخدمات ما اتحمّلتش. اتأكد من الاتصال.</p>}
-            {servicesState==='ready'&&!d.services.length&&<Card><p className="text-sm">مفيش خدمات مضافة في الدليل السحابي. دليل رفيق الأساسي موجود جوه التطبيق.</p></Card>}
-          </div>}
+          {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation setMsg={setMsg}/>}
