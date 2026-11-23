@@ -1,0 +1,22 @@
+i  emulators: Starting emulators: firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/service-history-rule-proposal.mjs
+[2026-11-23T12:12:52.412Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x4a6045cd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L99, false for 'update' @ L99
+[2026-11-23T12:12:52.530Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x4a6045cf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+Property email_verified is undefined on object. for 'create' @ L99, Property email_verified is undefined on object. for 'update' @ L99, Property email_verified is undefined on object. for 'create' @ L99
+[2026-11-23T12:12:52.598Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x4a6045d1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L99:57 for 'create' @ L99, evaluation error at L99:57 for 'update' @ L99, false for 'create' @ L99
+[2026-11-23T12:12:52.659Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x4a6045d3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L99:57 for 'create' @ L99, evaluation error at L99:57 for 'update' @ L99, Property services is undefined on object. for 'create' @ L99
+[2026-11-23T12:12:52.721Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x4a6045d5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L99:57 for 'create' @ L99, evaluation error at L99:57 for 'update' @ L99, Property services is undefined on object. for 'create' @ L99
+[2026-11-23T12:12:52.781Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x4a6045d7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L99:57 for 'create' @ L99, evaluation error at L99:57 for 'update' @ L99, Property services is undefined on object. for 'create' @ L99
+{"proposalOnly":true,"liveMutation":false,"worktreeRulesChanged":false,"deniedReaderClasses":6,"allowedReaderClasses":3,"checks":28,"source":"exact deployed rules plus one read-clause change","publicServiceReadsPreserved":true,"existingWriteAudiencePreserved":true}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

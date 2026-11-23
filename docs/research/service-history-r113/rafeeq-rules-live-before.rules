@@ -1,0 +1,384 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function authed() { return request.auth != null; }
+    // A real (Google-linked) account — anonymous sessions are free to mint, so they cannot write shared/community data.
+    function signedIn() { return authed() && request.auth.token.get('firebase', {}).get('sign_in_provider', 'anonymous') != 'anonymous'; }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function myEmail() { return request.auth.token.get('email', '').lower(); }
+    function verified() { return authed() && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function isOwner() { return verified() && (email() == 'iamahmedgamal.ag@gmail.com' || email() == 'rafeeqapp.eg@gmail.com'); }
+    function hasStaff() { return verified() && exists(/databases/$(database)/documents/admins/$(email())); }
+    function staffDoc() { return get(/databases/$(database)/documents/admins/$(email())).data; }
+    function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
+    function isStaff() { return isOwner() || hasStaff(); }
+    function can(p) { return isOwner() || isSuper() || (hasStaff() && staffDoc().perms[p] == true); }
+    // Compatibility for the existing explicitly assigned community moderator role only.
+    // A tickets-only support account is not a community-history reader.
+    function legacyCommunityModerator() {
+      return hasStaff() && staffDoc().get('role', '') == 'community_mod'
+        && staffDoc().get('perms', {}).get('tickets', false) == true
+        && staffDoc().get('perms', {}).get('community', true) == true;
+    }
+    function proTime(value) { return value is timestamp ? value : timestamp.value(value); }
+    function hasRenewalGrace(sub) {
+      return sub.get('graceUntil', '') is string && sub.get('graceUntil', '') != ''
+        && proTime(sub.graceForExpiry) == proTime(sub.expiresAt)
+        && proTime(sub.graceUntil) > request.time
+        && proTime(sub.graceUntil) <= proTime(sub.expiresAt) + duration.value(72, 'h');
+    }
+    function subIsLive(sub) {
+      return sub.tier == 'pro'
+        && sub.status == 'active'
+        && ((sub.expiresAt is timestamp && sub.expiresAt > request.time)
+          || (sub.expiresAt is string && timestamp.value(sub.expiresAt) > request.time) || hasRenewalGrace(sub));
+    }
+    function hasPro(uid) {
+      return exists(/databases/$(database)/documents/subscriptions/$(uid))
+        && subIsLive(get(/databases/$(database)/documents/subscriptions/$(uid)).data);
+    }
+    function familyHasPro(fid) {
+      return hasPro(get(/databases/$(database)/documents/families/$(fid)).data.ownerUid);
+    }
+    function isFamilyMember(fid) {
+      return authed()
+        && exists(/databases/$(database)/documents/families/$(fid))
+        && request.auth.uid in get(/databases/$(database)/documents/families/$(fid)).data.memberUids;
+    }
+
+    match /services/{id} { allow read: if true; allow write: if can('services'); }
+    match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+
+    match /intercityData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+    function sectionActive(id) {
+      return !exists(/databases/$(database)/documents/settings/liveControl)
+        || get(/databases/$(database)/documents/settings/liveControl).data.get('states', {}).get(id, 'active') == 'active';
+    }
+    function canReviewProducts() { return can('catalog') || can('services'); }
+
+    match /products/{id} {
+      allow read: if canReviewProducts() || (sectionActive('products') && resource.data.listed == true);
+      allow write: if false;
+      match /history/{revision} {
+        allow read: if canReviewProducts() || (sectionActive('products')
+          && get(/databases/$(database)/documents/products/$(id)).data.listed == true && resource.data.listed == true);
+        allow write: if false;
+      }
+    }
+    match /catalogImports/{id} {
+      allow read: if can('catalog');
+      allow write: if false;
+    }
+    match /rewardGrants/{uid}/items/{id} {
+      allow read: if authed() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /pointsLedger/{lid} {
+      allow read: if (authed() && resource.data.uid == request.auth.uid) || can('community') || can('settings');
+      allow write: if false;
+    }
+    // Assistant conversations and account-deletion counters: server only (owner and audited staff go through /api)
+    // assistant chats: written only by /api/ai; staff with the AI permission can read them in the dashboard
+    match /aiConversations/{cid} { allow read: if can('ai') || can('settings'); allow write: if false; }
+    match /accountDeletions/{id} { allow read: if can('analytics') || can('settings'); allow write: if false; }
+    // Referral ledger: who invited whom — written by /api/community only
+    match /referrals/{inviteeUid} {
+      allow read: if (authed() && (resource.data.inviterUid == request.auth.uid || inviteeUid == request.auth.uid)) || can('analytics') || can('settings');
+      allow write: if false;
+    }
+    match /aiUsageLogs/{lid} {
+      allow read: if can('ai') || can('settings');
+      allow write: if false;
+    }
+    match /aiNotificationBank/{nid} {
+      allow read, write: if can('ai') || can('settings');
+    }
+    match /transitData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+    match /familyGuides/{id} { allow read: if true; allow write: if can('catalog') || can('settings'); }
+    match /serviceVersions/{id} { allow read: if true; allow write: if can('services'); }
+    match /radarChanges/{id} { allow read, write: if can('services'); }
+    match /settings/{id} {
+      allow read: if id != 'cardTemplates' || sectionActive('cards') || can('settings');
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent']) && can('settings');
+    }
+
+    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'] && can('settings'); allow write: if false; }
+
+    match /tickets/{id} {
+      allow create: if authed() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['text','kind','serviceId','serviceName','uid','name','email','ip','device','status','lastBy','updatedAt','ts','country','countryName','city','timezone','appType','appVersion','deviceModel','screenRes'])
+        && request.resource.data.status == 'open'
+        && request.resource.data.lastBy == 'user'
+        && request.resource.data.text is string && request.resource.data.text.size() < 1000
+        && str(request.resource.data.get('name', ''), 80)
+        && str(request.resource.data.get('email', ''), 120)
+        && str(request.resource.data.get('kind', ''), 60)
+        && str(request.resource.data.get('serviceId', ''), 80)
+        && str(request.resource.data.get('serviceName', ''), 120)
+        && str(request.resource.data.get('ip', ''), 64)
+        && str(request.resource.data.get('device', ''), 160)
+        && str(request.resource.data.get('country', ''), 8)
+        && str(request.resource.data.get('countryName', ''), 80)
+        && str(request.resource.data.get('city', ''), 80)
+        && str(request.resource.data.get('timezone', ''), 60)
+        && str(request.resource.data.get('appType', ''), 60)
+        && str(request.resource.data.get('appVersion', ''), 40)
+        && str(request.resource.data.get('deviceModel', ''), 120)
+        && str(request.resource.data.get('screenRes', ''), 20);
+      allow read: if can('tickets') || (authed() && resource.data.uid == request.auth.uid);
+      // The ticket owner may acknowledge a staff reply without reopening or editing the ticket.
+      allow update: if (authed() && resource.data.uid == request.auth.uid
+        && resource.data.get('unreadUser', false) == true
+        && request.resource.data.get('unreadUser', true) == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unreadUser']))
+        || can('tickets') || (authed() && resource.data.uid == request.auth.uid
+        && resource.data.status != 'closed'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','lastBy','updatedAt','unreadUser'])
+        && request.resource.data.status == 'open');
+      match /thread/{mid} {
+        allow read: if can('tickets') || (authed() && get(/databases/$(database)/documents/tickets/$(id)).data.uid == request.auth.uid);
+        allow create: if (can('tickets') && request.resource.data.by == 'staff')
+          || (authed()
+              && get(/databases/$(database)/documents/tickets/$(id)).data.uid == request.auth.uid
+              && get(/databases/$(database)/documents/tickets/$(id)).data.status != 'closed'
+              && request.resource.data.keys().hasOnly(['by','text','ts'])
+              && request.resource.data.by == 'user'
+              && request.resource.data.text is string && request.resource.data.text.size() < 1000);
+      }
+    }
+
+    match /users/{uid} {
+      allow create, update: if authed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email','name','provider','device','platform','appVersion','appBuild','lastIp','firstSeen','lastSeen','push','standalone','native'])
+        && request.resource.data.get('provider', 'anonymous') in ['anonymous','google.com','password','phone','apple.com','facebook.com']
+        && (request.resource.data.get('provider', 'anonymous') == 'anonymous' || request.resource.data.get('provider', '') == request.auth.token.get('firebase', {}).get('sign_in_provider', ''))
+        // the stored email must be the caller's own verified sign-in email (or empty for anonymous sessions)
+        && request.resource.data.get('email', '') in ['', myEmail()]
+        && str(request.resource.data.get('name', ''), 80)
+        && str(request.resource.data.get('device', ''), 160)
+        && str(request.resource.data.get('lastIp', ''), 64);
+      allow read: if can('outbound') || can('tickets') || (authed() && request.auth.uid == uid);
+    }
+    match /auditLog/{id} {
+      allow create: if isStaff() && request.resource.data.by == email();
+      allow read: if isOwner() || isSuper();
+    }
+    match /customerExportAudit/{id} {
+      allow read: if isOwner();
+      allow write: if false;
+    }
+    match /priceLog/{id} { allow read, write: if can('services'); }
+    match /messages/{id} {
+      allow create: if can('outbound');
+      allow read: if can('outbound') || resource.data.to == 'all' || (verified() && resource.data.to == email()) || (authed() && request.auth.uid in resource.data.toUids);
+    }
+    match /fcmTokens/{uid} {
+      allow read, write: if authed() && request.auth.uid == uid;
+      allow read: if can('outbound');
+    }
+    match /presence/{uid} {
+      allow write: if authed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['tab','ts'])
+        && request.resource.data.tab is string && request.resource.data.tab.size() < 40;
+      allow read: if isStaff();
+    }
+    match /events/{id} {
+      allow create: if authed() && request.resource.data.keys().hasOnly(['p','ts','u'])
+        && request.resource.data.u == request.auth.uid
+        && str(request.resource.data.p, 200);
+      allow read: if isStaff();
+    }
+    match /admins/{id} {
+      allow read: if isStaff() || (verified() && id == email());
+      allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com' && id != 'rafeeqapp.eg@gmail.com');
+      allow update: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator'] && request.resource.data.role in ['admin','moderator']);
+      allow delete: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator']);
+    }
+
+    // Pro Subscriptions, Promo Codes & Backend Rate Limits (server-authoritative)
+    match /subscriptions/{uid} {
+      allow read: if (authed() && request.auth.uid == uid) || can('settings');
+      allow write: if false;
+    }
+    match /promoCodes/{code} {
+      allow read: if can('settings');
+      allow write: if false;
+    }
+    match /promoRedemptions/{id} {
+      allow read: if can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    match /rateLimits/{id} {
+      allow read, write: if false;
+    }
+
+    // Family Pro (strict household isolation, field-level protection & server-side invite acceptance)
+    match /families/{fid} {
+      allow create: if false;
+      allow read: if isFamilyMember(fid);
+      allow update: if isFamilyMember(fid) && resource.data.ownerUid == request.auth.uid && (
+        (familyHasPro(fid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','updatedAt']))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids','members','updatedAt'])
+          && request.resource.data.memberUids is list
+          && request.auth.uid in request.resource.data.memberUids
+          && resource.data.memberUids.hasAll(request.resource.data.memberUids)
+          && request.resource.data.memberUids.size() < resource.data.memberUids.size()
+          && request.resource.data.get('members', {}).diff(resource.data.get('members', {})).changedKeys().size() == 0
+          && request.resource.data.get('members', {}).diff(resource.data.get('members', {})).addedKeys().size() == 0)
+      );
+      allow delete: if false;
+      match /medLogs/{lid} {
+        allow read: if isFamilyMember(fid);
+        // a dose is always logged under the caller's own uid (no impersonating another caregiver)
+        allow create: if isFamilyMember(fid) && familyHasPro(fid)
+          && request.resource.data.administeredByUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['childId','childName','medId','medName','prescribedDose','actualDose','administeredAt','administeredByUid','administeredByRole','notes','overrideDuplicate'])
+          && str(request.resource.data.get('notes', ''), 500);
+        allow update, delete: if false;
+      }
+      match /audit/{aid} {
+        allow read: if isFamilyMember(fid);
+        allow create: if isFamilyMember(fid)
+          && request.resource.data.by == request.auth.uid
+          && get(/databases/$(database)/documents/families/$(fid)).data.ownerUid == request.auth.uid
+          && request.resource.data.action == 'member_revoked'
+          && request.resource.data.keys().hasOnly(['action','role','targetUid','by','ts']);
+        allow update, delete: if false;
+      }
+    }
+    match /familyInvites/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if false;
+      allow update, delete: if false;
+    }
+
+    // Community Transit & Moderation (votes/reports/counters enforced via /api/transit)
+    match /transitRoutes/{rid} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name','description','origin','destination','stops','fare','schedule','status','version','confirmCount','reportCount','history','createdBy','createdAt','updatedAt','mode','provider','serviceClass','lineNo'])
+        && str(request.resource.data.name, 120)
+        && str(request.resource.data.get('mode', ''), 40)
+        && str(request.resource.data.get('provider', ''), 80)
+        && str(request.resource.data.get('serviceClass', ''), 60)
+        && str(request.resource.data.get('lineNo', ''), 40)
+        && str(request.resource.data.get('description', ''), 1000)
+        && str(request.resource.data.get('origin', ''), 120)
+        && str(request.resource.data.get('destination', ''), 120)
+        && str(request.resource.data.get('fare', ''), 60)
+        && str(request.resource.data.get('schedule', ''), 200)
+        && request.resource.data.get('stops', []) is list && request.resource.data.get('stops', []).size() <= 60
+        && request.resource.data.get('history', []) is list && request.resource.data.get('history', []).size() == 0
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'unconfirmed'
+        && request.resource.data.version == 1
+        && request.resource.data.confirmCount == 0
+        && request.resource.data.reportCount == 0;
+      allow update: if false;
+      allow delete: if can('catalog');
+    }
+    match /transitVotes/{vid} {
+      allow read: if authed();
+      allow write: if false;
+    }
+    match /transitReports/{repId} {
+      allow read: if can('catalog') || (authed() && resource.data.uid == request.auth.uid);
+      allow create, delete: if false;
+      allow update: if can('catalog');
+    }
+
+    // Community Rooms, Profiles, Usernames, Votes, Bookmarks & Reports (login required to read posts/comments)
+    match /communityPosts/{pid} {
+      // Deleted and held content is readable only by community moderators. An author may still see their own held post.
+      // List queries must filter on status == 'active' (the feed does). Writes happen only through the server.
+      allow read: if authed() && request.auth.token.email != null
+        && (can('community') || legacyCommunityModerator()
+            || resource.data.status == 'active'
+            || (resource.data.status == 'hold' && resource.data.uid == request.auth.uid));
+      allow write: if false;
+      match /comments/{cid} {
+        // A comment is readable only while it is active and its parent post is active.
+        allow read: if authed() && request.auth.token.email != null
+          && (can('community') || legacyCommunityModerator()
+              || (resource.data.status == 'active'
+                  && get(/databases/$(database)/documents/communityPosts/$(pid)).data.status == 'active'));
+        allow write: if false;
+      }
+    }
+    match /referralCodes/{code} {
+      allow read: if authed();
+      allow write: if false;
+    }
+    match /usernames/{uname} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /communityProfiles/{uid} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /communityVotes/{vid} {
+      allow read: if authed();
+      allow write: if false;
+    }
+    match /communityBookmarks/{bid} {
+      allow read: if authed() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+    // Ban reasons and the moderating staff member are staff-only (the public profile keeps only flags).
+    match /communityModeration/{uid} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+    match /communityReports/{rid} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+    match /communityModerationLogs/{lid} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+    match /radarQueue/{qid} {
+      allow read: if can('services') || (can('catalog') && resource.data.productCandidate == true);
+      allow create: if can('services') && !request.resource.data.get('knowledgeCandidate', false) && !request.resource.data.get('productCandidate', false);
+      allow update: if can('services') && !resource.data.get('knowledgeCandidate', false) && !request.resource.data.get('knowledgeCandidate', false)
+        && !resource.data.get('productCandidate', false) && !request.resource.data.get('productCandidate', false);
+      allow delete: if can('services') && !resource.data.get('knowledgeCandidate', false) && !resource.data.get('productCandidate', false);
+    }
+    match /automationRuns/{id} {
+      allow read: if can('services') || can('settings');
+      allow write: if false;
+    }
+    match /familyTips/{tid} {
+      allow read: if true;
+      allow write: if can('services');
+    }
+    match /schools/{sid} {
+      allow read: if true;
+      allow write: if can('services');
+    }
+
+    match /userReports/{rid} {
+      allow create: if signedIn() && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['reporterUid','postId','commentId','reason','status','createdAt'])
+        && request.resource.data.status == 'open'
+        && str(request.resource.data.get('reason', ''), 100);
+      allow read, update, delete: if isStaff();
+    }
+    match /proAuditLogs/{lid} {
+      allow read: if can('payments') || can('settings');
+      allow write: if false;
+    }
+    match /paymentReceipts/{rid} {
+      allow get: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow list, write: if false;
+    }
+    match /confirmedPaymentReferences/{id} { allow read, write: if false; }
+    match /paymentRequests/{rid} {
+      allow read: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+  }
+}

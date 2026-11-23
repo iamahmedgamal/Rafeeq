@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-23T12:21:18.632429+00:00",
+  "credentials": "none, no authorization/API key",
+  "source": "https://firestore.googleapis.com/v1/projects/rafeeq-22196/databases/(default)/documents:runQuery",
+  "results": [
+    {
+      "collection": "serviceVersions",
+      "httpStatus": 403,
+      "sampleLimit": 1,
+      "documentsReturned": null,
+      "valuesRetained": false
+    },
+    {
+      "collection": "services",
+      "httpStatus": 200,
+      "sampleLimit": 1,
+      "documentsReturned": 1,
+      "valuesRetained": false
+    }
+  ]
+}
