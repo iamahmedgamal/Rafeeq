@@ -103,7 +103,7 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(Array.isArray(FIRST_AID_GUIDES) && FIRST_AID_GUIDES.length >= 4)
 
   const appSrc = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
-  assert.ok(!appSrc.includes('<GlobalLandingSections') && appSrc.includes('toggleFavPlace'))
+  assert.ok(!appSrc.includes('<GlobalLandingSections') && appSrc.includes("import Places from './components/Places'") && fs.readFileSync(new URL('../src/components/Places.jsx', import.meta.url), 'utf8').includes('toggleFavPlace'))
   assert.ok(appSrc.includes('https://rafeeq-eg.vercel.app/') && !appSrc.includes('https://eg.rafeeq.app'))
   assert.ok(appSrc.includes('requestAllNotificationPermissions'))
 

@@ -1,0 +1,7 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import{nearestPlace,placeMapUrl,placePinVerified}from'../src/utils/placeDiscovery.js'
+const raw={name:'LOCAL office',address:'LOCAL address',lat:30,lng:31}
+test('legacy office coordinates or text evidence never imply verified routing pin',()=>{for(const r of [raw,{...raw,verifiedAt:'2026-11-23',sourceUrl:'https://example.test'},{...raw,coordinatesVerified:true}]){assert.equal(placePinVerified(r),false);assert(placeMapUrl(r).includes('/maps/search/'));assert(!placeMapUrl(r).includes('destination='))}})
+test('verified directions require independently sourced valid nonfuture fresh coordinate evidence',()=>{const r={...raw,coordinatesVerified:true,coordinateSourceUrl:'https://example.test/pin',coordinateVerifiedAt:'2026-11-23'};assert(placePinVerified(r,Date.parse('2026-11-23T16:00:00+02:00')));for(const patch of [{lat:null},{lat:91},{coordinateVerifiedAt:'2026-02-31'},{coordinateVerifiedAt:'2099-01-01'},{coordinateVerifiedAt:'2025-01-01'},{coordinateSourceUrl:'javascript:alert(1)'}])assert(!placePinVerified({...r,...patch},Date.parse('2026-11-23T16:00:00+02:00')))})
+test('nearest office ignores invalid pins and reports straight-line kilometers only',()=>{const r=nearestPlace([{...raw,lat:null},{...raw,lat:31},{...raw,name:'closer'}],30,31);assert.equal(r.p.name,'closer');assert.equal(r.km,0);assert.equal(nearestPlace([{...raw,lat:null}],30,31),null)})

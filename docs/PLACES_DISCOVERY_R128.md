@@ -1,0 +1,11 @@
+# Places discovery r128
+
+Private source continuation, 23 November 2026. No publication, server deployment, API entrypoint, rule, role, cost, native identity or content-data change. Fixed21 remains 64.29%; no original whole-row closure claimed.
+
+Extracted existing Places from App.jsx into components/Places.jsx. Removed unconditional verified claim, driving minutes invented from straight-line distance, and exact-coordinate directions for legacy unverified pins. Nearest is explicitly approximate straight-line kilometers from directory coordinates, not route distance or driving time. Unknown/malformed pins are omitted. Legacy pins link to map search by name/address/area/governorate, including detail sheets. Exact routing requires a separate valid HTTPS coordinate source, valid nonfuture coordinate review date within 180 days, explicit coordinatesVerified flag and valid coordinates. General text evidence cannot enable exact routing. Current bundled places were not independently pin-verified by this work.
+
+Hours are directory information, not live opening state. Removed computed open/closed status badges for unconfirmed hours. Evening filter remains based on directory hours. Favorites, governorate filters and detail sheet retained. Website buttons only accept HTTPS.
+
+Verification: 801 regular tests, lint and production build pass. Actual extracted customer Places component mounted with bundled id-card data and synthetic browser location: approximate distance, no driving-time or verified claim, map search on nearest and detail, favorite persists and favorite-only filter works. 390 light nearest/detail and 320 dark detail screenshots inspected. Initial nearest card squeezed its text at 320; changed to stacked mobile layout, reran and visually inspected corrected result with readable title/actions and no horizontal overflow. App import and existing suite cover extraction wiring; this run did not exercise the full built service navigation route. Synthetic location is not real GPS proof. No external map click or route correctness claim.
+
+Release prerequisites retained: r127 school kinds require compatible server before client release; generated inherited release notes need correction before eventual authorized publication; private native306 predates r126/r127/r128. No release permission created here.
