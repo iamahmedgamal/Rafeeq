@@ -1,0 +1,13 @@
+# Places authoring r129
+
+Private original B2 continuation. Fixed21 remains 64.29%; broader B1/B2/A4 work remains. No production deployment/publication or new endpoint, rule, role, spend or native identity change.
+
+Explicit stable office IDs added to existing data literals. 118 unique service-directory offices can now receive address, phone, hours and website text edits. Shared offices retain one identity across service lists. Three other public hospital/station literals also receive IDs but are outside this editor's service directory set. Existing favorites remain name-based and retained. No names, coordinates, source-verification flags, clinical claims, new office creation or deletion exposed.
+
+Added placeDetails kind to existing revision-safe AppContent review/history/publication path. Server checks known office identity and strict fields, phone syntax, HTTPS source and website without credentials, valid nonfuture dates. No new per-office write path. Untouched base fields omitted in new text patches. Customer reads through actual published-config hook; field-specific administrative source/date never promotes pin or hours to official/live verified status. Address is visible in sheet and included in name/address map search. Active nearest/sheet resolve latest row by ID, not stale pre-update object.
+
+Actual built dashboard and full customer Services route proof: select known office, change address/phone, review, cancel with zero writes, review/save through actual server handler and emulator; navigate service then first-card variant; open Places and office detail; exact address/phone and field-specific source/date appear. Unchanged hours not falsely attributed to new source; exact-coordinate directions remain disabled. 804 regular tests,85 emulator rules/workflow tests, lint and production build pass. Pure tests cover IDs/shared-office propagation, malformed records, unknown identity and forbidden coordinate/name/status edits.
+
+Actual390 review and customer light,320 dark pixels inspected. First integrated sheet was trapped offscreen by transformed ancestor despite component-only checks passing. Moved sheet portal to document.body, added viewport max-height/scroll, rebuilt and reran integrated proof; final sheet/source/actions visible and readable at320 with no horizontal overflow. No physical device, real GPS, live phone/map click or independently completed catalog source audit claimed.
+
+Release prerequisites: production server must support r127 school kinds and new placeDetails before a compatible client. Correct stale generated inherited release notes before eventual authorized publication. Private native306 predates r126-r129 and is not this source's binary. No publication permission inferred.

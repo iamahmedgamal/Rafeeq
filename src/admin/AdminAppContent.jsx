@@ -1,3 +1,4 @@
+import {EDITABLE_PLACES} from '../data/places'
 import SchoolTextEditor from './SchoolTextEditor'
 import {SCHOOL_FLOWS} from '../data/schoolFlows'
 import {EDUCATION_GUIDE} from '../data/schools'
@@ -24,6 +25,7 @@ import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 // Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
 const PUBLISH_ENABLED = true
 const NOTE_KINDS = [
+ {kind:'placeDetails',title:'المكاتب: عنوان وتواصل ومواعيد',subtitle:'المكاتب الموجودة فقط. تعديل الحقول المكتوبة بمصدر وتاريخ. مفيش تغيير للاسم أو الإحداثيات أو حالة التحقق أو إنشاء مكتب جديد. النص المعدل مش حالة تشغيل حية.',label:'المكتب المستهدف',fields:[{key:'address',label:'عنوان المكتب'},{key:'hours',label:'مواعيد المكتب حسب المصدر'},{key:'phone',label:'هاتف المكتب'},{key:'url',label:'موقع المكتب (HTTPS)'}],options:EDITABLE_PLACES.map(row=>({id:row.id,label:row.name+' · '+row.id,base:row})),keys:id=>({itemId:id})},
   { kind: 'embassyDetails', title: 'بيانات البعثات: عنوان وتواصل ومواعيد', subtitle: 'نفس البعثات الموجودة، بمصدر وتاريخ لكل حزمة. لا تعديل إحداثيات أو هوية أو حالة تحقق. اكتب الحقول المطلوب استبدالها فقط.', label: 'بيانات البعثة', fields: [{ key: 'address', label: 'عنوان البعثة' }, { key: 'phone', label: 'هاتف البعثة' }, { key: 'hours', label: 'مواعيد البعثة حسب المصدر' }, { key: 'url', label: 'موقع البعثة (HTTPS)' }], options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
   { kind: 'familyVaccines', title: 'بيانات اللقاحات: اسم وطريقة ومكان', subtitle: 'تعديل نصوص بمصدر فقط. مفيش تغيير للأعمار أو عدد الجرعات أو حالة التحقق أو سجلات الأسرة.', label: 'بند اللقاح', fields: [{ key: 'name', label: 'الاسم' }, { key: 'method', label: 'طريقة الإعطاء' }, { key: 'place', label: 'المكان' }], options: FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional].map(row => ({ id: row.id, label: stage.label + ' / ' + row.name, base: row }))), keys: id => ({ itemId: id }) },
   { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
@@ -33,6 +35,7 @@ const keyText = item => JSON.stringify([item.kind, ...CONTENT_KINDS[item.kind].k
 const editable = Object.entries(VARIANTS).flatMap(([serviceId, list]) => list.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
 const fieldNames = {age:'شروط السن',title:'عنوان الدليل',points:'نقاط الدليل', issuerText:'وصف جهة استخراج الورقة',issuerUrl:'رابط جهة استخراج الورقة',issuerDirectoryUrl:'دليل فروع جهة الورقة', intro:'مقدمة الدولة',visaCentersNote:'ملاحظة الفروع',city:'المدينة',addressNote:'تنبيه العنوان',email:'البريد',days:'أيام استقبال الطلبات',appointmentHours:'فترات المواعيد', name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', where: 'جهة التقديم', text: 'نص البند', classification: 'تصنيف البند', costs: 'بنود التكلفة', medical: 'الفحص الطبي', eligibility: 'مين يقدر يقدّم', caveats: 'تنبيهات التأشيرة', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم', address: 'العنوان', phone: 'الهاتف', hours: 'المواعيد', url: 'الموقع' }
 function itemTitle(item) {
+  if(item.kind==='placeDetails')return EDITABLE_PLACES.find(row=>row.id===item.itemId)?.name||item.itemId
   if (['variants','variantLogistics'].includes(item.kind)) return editable.find(row => row.serviceId === item.serviceId && row.variantId === item.variantId)?.base.name || `${item.serviceId}/${item.variantId}`
   if (['embassyNote','embassyDetails'].includes(item.kind)) return EMBASSIES.find(row => embassyCityId(row.cityEn) === item.cityId)?.name || item.cityId
   if(item.kind==='schoolFlow')return SCHOOL_FLOWS.find(row=>row.id===item.itemId)?.label||item.itemId
@@ -87,7 +90,9 @@ function NoteEditor({ spec, items, ready, busy, propose, setMessage, abandon, ma
   }, [pick, items, spec])
   const set = (key, value) => { markDirty(); setForm(old => ({ ...old, [key]: value })) }
   const review = () => {
-    const patch = Object.fromEntries(fields.filter(({ key }) => form[key]?.trim()).map(({ key }) => [key, form[key].trim()]))
+    const existing=items.find(item=>item.kind===spec.kind&&CONTENT_KINDS[spec.kind].key.every(key=>item[key]===spec.keys(pick)[key]))
+    const base=spec.options.find(row=>row.id===pick)?.base||{}
+    const patch = Object.fromEntries(fields.filter(({ key }) => form[key]?.trim()&&(spec.kind!=='placeDetails'||form[key].trim()!==(base[key]||'')||Object.hasOwn(existing?.patch||{},key))).map(({ key }) => [key, form[key].trim()]))
     const next = pick && upsertContentItem(items, { kind: spec.kind, ...spec.keys(pick), patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
     if (!next) { setMessage('راجع النصوص ورابط مصدر HTTPS وتاريخ صحيح.'); return }
     propose({ schemaVersion: 1, items: next.items }, spec.title)
@@ -164,7 +169,7 @@ export default function AdminAppContent() {
     lock.current = false
   }
   return <fieldset disabled={busy || loading} className="min-w-0 space-y-4">
-    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر وبنود أوراق التأشيرات وتصنيفها وخطوات وجهة التقديم، ورسوم أنواع الطلبات والتقديم والمدة، وأسماء اللقاحات وطريقة إعطائها ومكانها، ونصوص مسارات تقديم المدارس ودليل التعليم فقط. مش كل بيانات التطبيق." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
+    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر وبنود أوراق التأشيرات وتصنيفها وخطوات وجهة التقديم، ورسوم أنواع الطلبات والتقديم والمدة، وأسماء اللقاحات وطريقة إعطائها ومكانها، ونصوص مسارات تقديم المدارس ودليل التعليم وبيانات عناوين وتواصل ومواعيد المكاتب الموجودة فقط. مش كل بيانات التطبيق." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
     {message && <p role="status" className="break-words rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
     {!ready && <p role="alert" className="text-sm text-amber-700">{loading ? 'جاري تحميل نسخة مؤكدة من السيرفر...' : 'الحفظ موقوف لحد تحميل نسخة مؤكدة ومتوافقة من السيرفر. المسودة مش اتنشرت تلقائيًا.'}</p>}
     <label className="grid gap-1 text-xs font-bold">مجموعة المحتوى<select aria-label="مجموعة المحتوى" className={inputCls} value={mode} disabled={busy} onChange={event => { if (abandon()) { setMode(event.target.value); setPick('') } }}><option value="schoolFlow">المدارس: مسارات التقديم</option><option value="schoolGuide">المدارس: دليل التعليم</option><option value="variants">أنواع الطلبات: أوراق وخطوات</option><option value="variantLogistics">أنواع الطلبات: رسوم وتقديم ومدة</option><option value="visaDocument">التأشيرات: بند أوراق أو تنبيه</option><option value="consularGuide">دليل الخدمات القنصلية</option><option value="travelOverview">السفر: مقدمة الدولة وملاحظة الفروع</option><option value="travelCenter">السفر: بيانات المراكز الموجودة</option><option value="visaContact">السفر: تواصل البعثة للتأشيرة</option><option value="visaPractical">التأشيرات: التكلفة والفحص الطبي</option><option value="visaEligibility">التأشيرات: أهلية وتنبيهات</option><option value="visaProcedure">التأشيرات: خطوات وجهة التقديم</option>{NOTE_KINDS.map(row => <option key={row.kind} value={row.kind}>{row.title}</option>)}</select></label>

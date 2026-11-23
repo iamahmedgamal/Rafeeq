@@ -4,6 +4,7 @@ import { isValidIsoDate } from './dataValidation.js'
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
+  placeDetails: { fields: {address:'string',hours:'string',phone:'string',url:'string'}, key:['itemId'] },
   schoolFlow: { fields: { age: 'string', steps: 'stringList' }, key: ['itemId'] },
   schoolGuide: { fields: { title: 'string', points: 'stringList' }, key: ['itemId'] },
   variantLogistics: { fields: { online: 'string', duration: 'string', fees: 'fees' }, key: ['serviceId', 'variantId'] },
@@ -75,7 +76,7 @@ export function validateOverrideItem(item) {
     }
   }
   if (item.kind === 'visaDocument' && (!['document','guidance'].includes(patch.classification) || !patch.text || item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
-  if (['schoolFlow','schoolGuide','visaProcedure','visaEligibility','visaPractical','consularGuide','travelOverview','travelCenter','visaContact'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
+  if (['placeDetails','schoolFlow','schoolGuide','visaProcedure','visaEligibility','visaPractical','consularGuide','travelOverview','travelCenter','visaContact'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   if (item.kind === 'visaContact') {
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
     if (patch.email && (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(patch.email) || patch.email.length>254)) return null
@@ -87,7 +88,7 @@ export function validateOverrideItem(item) {
       try { const source=new URL(patch[key]);if(source.protocol!=='https:'||source.username||source.password)return null }catch{return null}
     }
   }
-  if (item.kind === 'embassyDetails') {
+  if (['embassyDetails','placeDetails'].includes(item.kind)) {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
     if (patch.url) { try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password) return null } catch { return null } }
