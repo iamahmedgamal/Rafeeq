@@ -1,7 +1,7 @@
 {
-  "version": "2.10.12",
-  "build": 304,
+  "version": "2.10.13",
+  "build": 305,
   "apkUrl": "https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk",
   "bundleUrl": "",
-  "notes": "إضافة بعض التحسينات"
+  "notes": "إصلاح تعليق دليل المنتجات وتحسين استجابة التنقل"
 }

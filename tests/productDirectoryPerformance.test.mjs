@@ -1,0 +1,13 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {BRAND_ALIASES,canonicalBrandKey,brandAliasesFor}from '../src/data/brandAliases.js'
+import {BOYCOTT_BRAND_REFERENCE}from '../src/data/boycottBrandReference.js'
+import {BRAND_POLICY_RELATIONSHIPS}from '../src/data/brandPolicyRelationships.js'
+import {findBrandReference}from '../src/utils/brandPresentation.js'
+import {currentProductClassification}from '../src/utils/products.js'
+const normalize=value=>String(value||'').normalize('NFKD').replace(/\+/g,'plus').replace(/\p{M}/gu,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+const oldCanonical=value=>{const key=normalize(value);for(const[name,aliases]of Object.entries(BRAND_ALIASES))if([name,...aliases].some(alias=>normalize(alias)===key))return normalize(name);return key}
+const oldReference=name=>{const key=oldCanonical(name),direct=BOYCOTT_BRAND_REFERENCE.find(row=>oldCanonical(row.brand)===key)||null;if(direct?.tier?.startsWith('bds-'))return direct;const relation=BRAND_POLICY_RELATIONSHIPS.find(row=>oldCanonical(row.brand)===key),target=relation&&BOYCOTT_BRAND_REFERENCE.find(row=>oldCanonical(row.brand)===oldCanonical(relation.target)&&row.tier?.startsWith('bds-'));return target?{brand:relation.brand,company:relation.parent,tier:'rafeeq-verified-family-policy',source:target.source,checkedAt:relation.checkedAt,relationship:relation,campaignTarget:target.brand}:direct}
+test('indexed brand lookups retain all aliases exact identity campaign precedence and unknown boundaries',()=>{for(const v of [...Object.entries(BRAND_ALIASES).flatMap(([k,a])=>[k,...a]),...BOYCOTT_BRAND_REFERENCE.map(r=>r.brand),...BRAND_POLICY_RELATIONSHIPS.map(r=>r.brand),'',null,'Sprite fake distinct brand','unknown example']){assert.equal(canonicalBrandKey(v),oldCanonical(v));assert.deepEqual(findBrandReference(v),oldReference(v));const name=Object.entries(BRAND_ALIASES).find(([name])=>normalize(name)===oldCanonical(v));assert.deepEqual(brandAliasesFor(v),name?[name[0],...name[1]]:[])}})
+test('full bundled catalog classification has bounded synchronous work, not seconds per render',()=>{const rows=JSON.parse(fs.readFileSync(new URL('../src/data/productsOpenFoodFacts.json',import.meta.url)));const started=performance.now();for(let pass=0;pass<3;pass++)for(const row of rows)currentProductClassification(row,null);assert.ok(performance.now()-started<1500,'Three full catalog renders exceeded1.5seconds');const a=brandAliasesFor('sprite');a.push('must not mutate lookup');assert.ok(!brandAliasesFor('sprite').includes('must not mutate lookup'))})

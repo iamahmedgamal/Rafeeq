@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { Camera, CupSoda, ExternalLink, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
@@ -217,9 +217,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     return () => { current = false }
   }, [exact,reload])
   const [showUnconfirmed,setShowUnconfirmed]=useState(false)
-  const isUnconfirmed=row=>currentProductClassification(row,criteria)==='unknown'
   const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
-  const confirmedRows=records.filter(row=>!isUnconfirmed(row))
+  const confirmedRows=useMemo(()=>records.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[records,criteria])
   const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0
   const allVisible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:records
   // Offline/seed fallback pages locally: 25 at a time, like the server path.

@@ -31,13 +31,22 @@ export const BRAND_ALIASES = {
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey
+// Build once. Classification runs for whole catalog pages; rescanning and normalizing
+// every alias inside every reference comparison blocks the UI thread on entry.
+const canonicalByAlias = new Map()
+const aliasesByCanonical = new Map()
+for (const [name, aliases] of Object.entries(BRAND_ALIASES)) {
+  const canonical = aliasKey(name)
+  if (!aliasesByCanonical.has(canonical)) aliasesByCanonical.set(canonical, [name, ...aliases])
+  for (const value of [name, ...aliases]) {
+    const key = aliasKey(value)
+    if (!canonicalByAlias.has(key)) canonicalByAlias.set(key, canonical)
+  }
+}
 export function canonicalBrandKey(value) {
   const key = aliasKey(value)
-  for (const [name, aliases] of Object.entries(BRAND_ALIASES)) if ([name, ...aliases].some(alias => aliasKey(alias) === key)) return aliasKey(name)
-  return key
+  return canonicalByAlias.get(key) || key
 }
 export function brandAliasesFor(searchText) {
-  const key = canonicalBrandKey(searchText)
-  for (const [name, aliases] of Object.entries(BRAND_ALIASES)) if (aliasKey(name) === key) return [name, ...aliases]
-  return []
+  return [...(aliasesByCanonical.get(canonicalBrandKey(searchText)) || [])]
 }

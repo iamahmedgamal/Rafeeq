@@ -151,7 +151,7 @@ def find_card(root,label):
    if b and b[1]>0 and (nt is None or (b[3]<=nt-72 and b[3]-b[1]>=16)):return n
  return None
 
-results=[];errors=[]
+results=[];errors=[];product_regression=[]
 isolation_before=False;isolation_after=False;cold_launched=False
 try:
  adb('shell','am','force-stop',package)
@@ -207,6 +207,29 @@ try:
   tap_node(card,clamp_top=nav_top_of(root))
   root=settle('bills','فواتيرك بكام؟',width,height);record('bills','actual home card tap',root,'فواتيرك بكام؟')
 
+ # Urgent product-directory regression: enter from actual Home, wait for records,
+ # then use Android Back. Repeated entry must remain responsive, not just render a title.
+ for cycle in range(2):
+  tap_nav(root,'الرئيسية',width,height)
+  root=settle('products-home-'+str(cycle),HOME,width,height)
+  card=find_card(root,'دليل المنتجات')
+  for attempt in range(9):
+   if card is not None:break
+   adb('shell','input','swipe',str(width//2),str(height*4//5),str(width//2),str(height//3),'300');time.sleep(.3)
+   root=dump_tree('find-products-'+str(cycle)+'-'+str(attempt));card=find_card(root,'دليل المنتجات')
+  assert card is not None,'Product home card not reachable'
+  began=time.monotonic();tap_node(card,clamp_top=nav_top_of(root))
+  root=settle('products-'+str(cycle),'دليل المنتجات والبدائل',width,height)
+  for attempt in range(12):
+   if root is not None and not any('جاري تحميل السجلات' in text(n) for n in root.iter('node')):break
+   time.sleep(.3);root=dump_tree('products-ready-'+str(cycle)+'-'+str(attempt))
+  assert root is not None and not any('جاري تحميل السجلات' in text(n) for n in root.iter('node')),'Products stuck loading'
+  assert any('Coca-Cola' in text(n) for n in root.iter('node')),'Product records not shown'
+  capture('products-ready-'+str(cycle));entry_seconds=time.monotonic()-began
+  back_started=time.monotonic();adb('shell','input','keyevent','4');time.sleep(.4)
+  root=settle('products-back-home-'+str(cycle),HOME,width,height)
+  product_regression.append({'cycle':cycle,'recordsVisible':True,'androidBackHomeVerified':True,'entryWithEvidenceSeconds':entry_seconds,'backWithEvidenceSeconds':time.monotonic()-back_started})
+
  adb('shell','am','force-stop',package)
  again=adb('shell','am','start','-W','-n',package+'/.MainActivity');assert 'Status: ok' in again
  relaunch=settle('cold-relaunch',HOME,width,height);assert adb('shell','pidof',package)
@@ -228,6 +251,6 @@ finally:
   fatal=None
  expected={'home','services','transit','family','worship','bills','cold-relaunch'}
  verified={r['tabRequested'] for r in results}==expected and all(r.get('pageIdentityVerified') and r.get('processAlive') for r in results) and not errors and fatal is False and isolation_before and isolation_after and cold_launched
- (out/'result.json').write_text(json.dumps({'package':package,'offlineEgressFilterIsolation':isolation_before,'ipv4AndIpv6RulesVerifiedBeforeAndAfter':isolation_before and isolation_after,'coldLaunch':cold_launched,'screens':results,'errors':errors,'diagnosticWarnings':diagnostic_warnings,'fatalExceptionInLogcat':fatal,'requestedTabBehaviorVerified':verified,'requiresPixelInspection':True,'workflowOutcome':'identity-checked-evidence-awaiting-pixel-inspection' if verified else 'incomplete-or-unverified-evidence','limits':['Offline emulator only','UI navigation, not deep-link verification','Not full database/Auth/Vault migration','No physical notifications/camera/audio/widget validation','Screenshots without matching hierarchy are unverified','Bills is not navigated in hierarchy-free fallback']},ensure_ascii=False,indent=2))
+ (out/'result.json').write_text(json.dumps({'productDirectoryRegression':product_regression,'package':package,'offlineEgressFilterIsolation':isolation_before,'ipv4AndIpv6RulesVerifiedBeforeAndAfter':isolation_before and isolation_after,'coldLaunch':cold_launched,'screens':results,'errors':errors,'diagnosticWarnings':diagnostic_warnings,'fatalExceptionInLogcat':fatal,'requestedTabBehaviorVerified':verified,'requiresPixelInspection':True,'workflowOutcome':'identity-checked-evidence-awaiting-pixel-inspection' if verified else 'incomplete-or-unverified-evidence','limits':['Offline emulator only','UI navigation, not deep-link verification','Not full database/Auth/Vault migration','No physical notifications/camera/audio/widget validation','Screenshots without matching hierarchy are unverified','Bills is not navigated in hierarchy-free fallback']},ensure_ascii=False,indent=2))
 print('Native smoke evidence collected. Read result flags and inspect actual pixels before any feature claim.')
 if errors or fatal is not False or not isolation_before or not isolation_after or not cold_launched:raise SystemExit(1)
