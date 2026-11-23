@@ -145,7 +145,10 @@ def find_card(root,label):
  for n in root.iter('node'):
   if n.get('class')=='android.widget.Button' and label in text(n):
    b=bounds(n)
-   if b and b[1]>0:return n
+   nt=nav_top_of(root)
+   # Accessibility exposes cards even when the fixed nav completely covers them.
+   # Require at least16px of visible card area above navigation before tapping.
+   if b and b[1]>0 and (nt is None or min(b[3],nt-8)-b[1]>=16):return n
  return None
 
 results=[];errors=[]
@@ -195,7 +198,7 @@ try:
   if card is not None:break
   adb('shell','input','swipe',str(width//2),str(height*4//5),str(width//2),str(height//3),'400');time.sleep(.8)
   probe=dump_tree('find-bills-'+str(attempt))
-  card=find_card(probe,'فواتيرك بكام؟');root=probe or root
+  card=find_card(probe,'فواتيرك بكام؟');root=probe if probe is not None else root
  if card is None and accessibility_disabled:
   capture('bills-navigation-unavailable',with_tree=False)
   record('bills','not navigated: home-card hierarchy unavailable',None,'فواتيرك بكام؟')
