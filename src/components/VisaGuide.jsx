@@ -1,3 +1,4 @@
+import {travelOverviewFor,mergeTravelCenters,visaContactFor}from '../utils/travelContent'
 import {VISA_COST_STATES}from '../utils/visaPractical'
 import { useEffect, useState } from 'react'
 import { mergeVisaDocumentOverrides } from '../utils/visaDocumentOverrides'
@@ -17,6 +18,10 @@ function Block({ title, children }) {
   return <section className="space-y-1"><h5 className="text-xs font-bold text-slate-700 dark:text-slate-200">{title}</h5>{children}</section>
 }
 
+const travelFields={name:'الاسم',city:'المدينة',address:'العنوان',addressNote:'تنبيه العنوان',phone:'الهاتف',email:'البريد',days:'الأيام',appointmentHours:'فترات المواعيد',note:'ملاحظة التواصل'}
+function ReferenceSource({item,fields,testId}){
+ return <span data-testid={testId} className="mt-1 block text-[11px] leading-5 text-slate-600 dark:text-slate-300">مصدر تعديل {fields}: <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> · اتقرا <bdi dir="ltr" className="whitespace-nowrap">{item.sourceDate}</bdi>. باقي الحقول مش مراجعة جديدة، ومش تأكيد اعتماد أو توفر موعد.</span>
+}
 export default function VisaGuide() {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [ci, setCi] = useState(0)
@@ -25,6 +30,11 @@ export default function VisaGuide() {
   const g = VISA_GUIDES[ci]
   const t = g.types[ti] || g.types[0]
   const procedure = visaProcedureFor(appContent?.items, g.id, t.id)
+  const overview=travelOverviewFor(appContent?.items,g.id)
+  const contactOverride=visaContactFor(appContent?.items,g.id,t.id)
+  const contact=t.contact?{...t.contact,...contactOverride?.patch}:null
+  const medicalCenters=mergeTravelCenters(g.medicalCenters,appContent?.items,g.id)
+  const visaCenters=mergeTravelCenters(g.visaCenters,appContent?.items,g.id)
   const practical=visaPracticalFor(appContent?.items,g.id,t.id)
   const eligibility = visaEligibilityFor(appContent?.items, g.id, t.id)
   const prep = mergeVisaDocumentOverrides(g.id, t, appContent?.items)
@@ -39,7 +49,7 @@ export default function VisaGuide() {
         <label className="space-y-1 text-xs font-bold"><span>٢ · نوع التأشيرة</span><select aria-label="نوع التأشيرة" value={ti} onChange={event=>{setTi(Number(event.target.value));setPrepared({})}} className="min-h-12 w-full min-w-0 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">{g.types.map((x,i)=><option key={x.id} value={i}>{x.name}</option>)}</select></label>
       </div>
       <p data-testid="visa-selected-type" className="rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold leading-6 text-brand dark:text-mint">{g.country} · {t.name}</p>
-      <details className="text-xs leading-6 text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">حدود الدليل ومراجعة المصادر · <bdi dir="ltr" className="inline-block whitespace-nowrap">{g.readAt}</bdi></summary><p className="pt-1">{g.intro} تاريخ اطلاعنا على المصادر: {g.readAt} (مش تاريخ نشرها).</p></details>
+      <details className="text-xs leading-6 text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">حدود الدليل ومراجعة المصادر · <bdi dir="ltr" className="inline-block whitespace-nowrap">{g.readAt}</bdi></summary><p className="pt-1">{overview?.patch.intro||g.intro}{overview?.patch.intro&&<ReferenceSource testId="travel-intro-source" item={overview} fields="المقدمة فقط"/>} تاريخ اطلاعنا على المصادر: {g.readAt} (مش تاريخ نشرها).</p></details>
       <div className="space-y-3 rounded-2xl bg-paper p-3 text-xs leading-6 dark:bg-night">
         <details className="rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer text-xs font-bold">قبل تجهيز الأوراق · مين يقدر يقدّم؟</summary><p className="pt-2">{eligibility?.patch.eligibility || t.eligibility.text}{eligibility?.patch.eligibility ? <a data-testid="visa-eligibility-source" href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر تعديل الأهلية · <bdi dir="ltr">{eligibility.sourceDate}</bdi></a> : <Srcs ids={t.eligibility.src} byId={byId} />}</p></details>
         {!!prep.guidance.length&&<section className="space-y-2 rounded-xl border border-amber-200 p-3 dark:border-amber-900"><h4 className="text-xs font-bold">شروط وتنبيهات، مش أوراق تتحط عليها علامة تجهيز</h4>{prep.guidance.map(d=><p key={d.id} className="text-xs leading-6">{d.text}{d.contentSource ? <a href={d.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل البند · <bdi dir="ltr">{d.contentSource.date}</bdi></a> : <Srcs ids={d.src} byId={byId}/>}</p>)}</section>}
@@ -52,12 +62,12 @@ export default function VisaGuide() {
         {procedure&&<p data-testid="visa-procedure-source" className="rounded-xl border border-line bg-white p-3 text-xs leading-6 dark:border-night-line dark:bg-night-2">تعديل منشور على {Object.keys(procedure.patch).map(key=>key==='steps'?'الخطوات':'جهة التقديم').join(' و')} فقط. <a href={procedure.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · اتقرا <bdi dir="ltr">{procedure.sourceDate}</bdi>. باقي المصادر والتواريخ تخص النص الأصلي، ومش تأكيد جديد للشروط أو الأوراق أو الرسوم.</p>}
         <Block title="الخطوات"><ol className="list-decimal ps-5">{(procedure?.patch.steps ? procedure.patch.steps.map(text=>({text,src:[]})) : t.steps).map((d, i) => <li key={i}>{d.text}{procedure?.patch.steps ? <a href={procedure.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر التعديل</a> : <Srcs ids={d.src} byId={byId} />}</li>)}</ol></Block>
         <Block title="تقدّم فين"><ul className="list-disc ps-5">{(procedure?.patch.where ? procedure.patch.where.map(text=>({text,src:[]})) : t.where).map((d, i) => <li key={i}>{d.text}{procedure?.patch.where ? <a href={procedure.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر التعديل</a> : <Srcs ids={d.src} byId={byId} />}</li>)}</ul></Block>
-        {t.contact && <Block title="بيانات البعثة في القاهرة">
-          <p>{t.contact.address}</p>
-          <p>التليفون: <a href={'tel:'+t.contact.phone} className="font-bold text-brand underline"><bdi dir="ltr">{t.contact.phone}</bdi></a></p>
-          <p>البريد: <a href={'mailto:'+t.contact.email} className="break-all font-bold text-brand underline"><bdi dir="ltr">{t.contact.email}</bdi></a></p>
-          <p>{t.contact.days} · {t.contact.appointmentHours.map((hours,i)=><span key={hours}>{i>0&&' · '}<bdi dir="ltr" className="whitespace-nowrap">{hours}</bdi></span>)}</p>
-          <p>{t.contact.note}<Srcs ids={t.contact.src} byId={byId}/></p>
+        {contact && <Block title="بيانات البعثة في القاهرة">
+          <p>{contact.address}</p>
+          <p>التليفون: <a href={'tel:'+contact.phone} className="font-bold text-brand underline"><bdi dir="ltr">{contact.phone}</bdi></a></p>
+          <p>البريد: <a href={'mailto:'+contact.email} className="break-all font-bold text-brand underline"><bdi dir="ltr">{contact.email}</bdi></a></p>
+          <p>{contact.days} · {contact.appointmentHours.map((hours,i)=><span key={hours}>{i>0&&' · '}<bdi dir="ltr" className="whitespace-nowrap">{hours}</bdi></span>)}</p>
+          <p>{contact.note}{!contactOverride?.patch.note&&<Srcs ids={contact.src} byId={byId}/>}</p>{contactOverride&&<ReferenceSource testId="visa-contact-source" item={contactOverride} fields={Object.keys(contactOverride.patch).map(k=>travelFields[k]||k).join('، ')}/>}
         </Block>}
         <Block title="التكلفة">{(practical?.patch.costs||t.costs).map((c, i) => <p key={i}><b>{c.label}:</b> {c.unknown||c.state==='unknown'?'غير متاح':c.amount}{c.state&&<span className="ms-1 text-amber-800 dark:text-amber-200"> · {VISA_COST_STATES[c.state]}</span>}{c.kind ? ' (' + ({ base: 'رسم أساسي، مش الإجمالي', appointment: 'رسم موعد، مش تكلفة الفحص', extra: 'رسم إضافي', total: practical?.patch.costs?'إجمالي مذكور بالمصدر، مش محسوب':'الإجمالي', other:'أخرى' }[c.kind] || c.kind) + ')' : ''}{c.note ? '.' : ''}{c.note ? String(c.note).split('\n').map((line, j) => <span key={j} className="mt-1 block">{line}</span>) : null}{practical?.patch.costs?<a data-testid="visa-cost-source" href={practical.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر تعديل التكلفة · <bdi dir="ltr" className="whitespace-nowrap">{practical.sourceDate}</bdi></a>:<Srcs ids={c.src} byId={byId} />}</p>)}</Block>
         <Block title="الفحص الطبي"><p>{practical?.patch.medical||t.medical.text}{practical?.patch.medical?<a data-testid="visa-medical-source" href={practical.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر تعديل الفحص · <bdi dir="ltr" className="whitespace-nowrap">{practical.sourceDate}</bdi></a>:<Srcs ids={t.medical.src} byId={byId}/>}</p></Block>
@@ -68,16 +78,16 @@ export default function VisaGuide() {
       </div>
       {t.id === 'work' && !!g.medicalCenters && (
         <details className="rounded-2xl bg-paper p-3 text-xs dark:bg-night">
-          <summary className="cursor-pointer font-bold">مراكز الفحص المعتمدة في مصر ({g.medicalCenters.length})</summary>
+          <summary className="cursor-pointer font-bold">مراكز الفحص المعتمدة في مصر ({medicalCenters.length})</summary>
           <p className="py-1 text-slate-600 dark:text-slate-400">اختيار المركز والموعد بيتوقف على نوع حجز وافد؛ الخيار المميز بيعرض اختيار المركز والتاريخ. القائمة للمراجعة، ومش عرض مواعيد متاحة أو أسعار كشف. العناوين القديمة اللي ما اتصححتش هنا محتاجة تأكيد قبل الزيارة. أرقام التليفون الناقصة ما اتعملتش روابط.<Srcs ids={['wafid-list', 'wafid-booking']} byId={byId}/></p>
-          <ul className="space-y-1">{g.medicalCenters.map((m, i) => <li key={i}><b>{m.name}</b> · {m.city} · <bdi>{m.address}</bdi>{m.addressNote&&<p className="text-amber-700 dark:text-amber-300">{m.addressNote}</p>}</li>)}</ul>
+          <ul className="space-y-3">{medicalCenters.map((m, i) => <li key={m.id||i} data-testid={"travel-center-"+m.id}><b>{m.name}</b> · {m.city} · <bdi>{m.address}</bdi>{m.addressNote&&<p className="text-amber-700 dark:text-amber-300">{m.addressNote}</p>}{m.contentSource&&<ReferenceSource testId="travel-center-source" item={{sourceUrl:m.contentSource.url,sourceDate:m.contentSource.date}} fields={m.contentSource.fields.map(k=>travelFields[k]||k).join('، ')}/>}</li>)}</ul>
         </details>
       )}
       {(t.id === 'work' || t.id === 'family') && !!g.visaCenters?.length && (
         <details className="rounded-2xl bg-paper p-3 text-xs dark:bg-night">
-          <summary className="cursor-pointer font-bold">فروع تساهيل المقروءة ({g.visaCenters.length})</summary>
-          <p className="py-1 text-slate-600 dark:text-slate-400">{g.visaCentersNote}</p>
-          <ul className="space-y-1">{g.visaCenters.map((m, i) => <li key={i}><b>{m.name}</b> · {m.address}</li>)}</ul>
+          <summary className="cursor-pointer font-bold">فروع تساهيل المقروءة ({visaCenters.length})</summary>
+          <p className="py-1 text-slate-600 dark:text-slate-400">{overview?.patch.visaCentersNote||g.visaCentersNote}{overview?.patch.visaCentersNote&&<ReferenceSource testId="travel-branches-note-source" item={overview} fields="ملاحظة الفروع فقط"/>}</p>
+          <ul className="space-y-3">{visaCenters.map((m, i) => <li key={m.id||i} data-testid={"travel-center-"+m.id}><b>{m.name}</b>{m.city&&<> · {m.city}</>} · {m.address}{m.addressNote&&<p className="text-amber-700 dark:text-amber-300">{m.addressNote}</p>}{m.contentSource&&<ReferenceSource testId="travel-center-source" item={{sourceUrl:m.contentSource.url,sourceDate:m.contentSource.date}} fields={m.contentSource.fields.map(k=>travelFields[k]||k).join('، ')}/>}</li>)}</ul>
         </details>
       )}
       <details className="text-xs">

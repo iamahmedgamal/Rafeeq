@@ -12,10 +12,13 @@ const embassies = new Set(EMBASSIES.map(row => embassyCityId(row.cityEn)))
 const visas = new Set(VISA_GUIDES.flatMap(guide => guide.types.map(type => JSON.stringify([guide.id, type.id]))))
 const visaRows = new Set(VISA_GUIDES.flatMap(g => g.types.flatMap(t => { const p = visaPreparation(g.id, t); return [...p.documents, ...p.guidance].map(row => JSON.stringify([g.id, t.id, visaRowId(row)])) })))
 const consular = new Set(CONSULAR_SERVICES_GUIDE.map(row => row.id))
+const countries = new Map(VISA_GUIDES.map(g=>[g.id,g]))
+const centers = new Map(VISA_GUIDES.flatMap(g=>[...(g.medicalCenters||[]),...(g.visaCenters||[])].map(row=>[JSON.stringify([g.id,row.id]),row])))
+const contacts = new Set(VISA_GUIDES.flatMap(g=>g.types.filter(t=>t.contact).map(t=>JSON.stringify([g.id,t.id]))))
 const vaccines = new Set(FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).map(row => row.id))
 export function validateEditableAppContent(input) {
   const value = validateAppContentPublication(input)
-  if (!value || value.items.some(item => ['variants','variantLogistics'].includes(item.kind) ? !variants.has(JSON.stringify([item.serviceId, item.variantId])) : ['embassyNote','embassyDetails'].includes(item.kind) ? !embassies.has(item.cityId) : ['visaNote','visaProcedure','visaEligibility','visaPractical'].includes(item.kind) ? !visas.has(JSON.stringify([item.countryId, item.typeId])) : item.kind === 'visaDocument' ? !visaRows.has(JSON.stringify([item.countryId, item.typeId, item.rowId])) : item.kind === 'consularGuide' ? !consular.has(item.itemId) : item.kind === 'familyVaccines' ? !vaccines.has(item.itemId) : true)) return null
+  if (!value || value.items.some(item => ['variants','variantLogistics'].includes(item.kind) ? !variants.has(JSON.stringify([item.serviceId, item.variantId])) : ['embassyNote','embassyDetails'].includes(item.kind) ? !embassies.has(item.cityId) : ['visaNote','visaProcedure','visaEligibility','visaPractical'].includes(item.kind) ? !visas.has(JSON.stringify([item.countryId, item.typeId])) : item.kind === 'travelOverview' ? (!countries.has(item.countryId) || ('visaCentersNote' in item.patch && !countries.get(item.countryId).visaCentersNote)) : item.kind === 'travelCenter' ? !centers.has(JSON.stringify([item.countryId,item.centerId])) : item.kind === 'visaContact' ? !contacts.has(JSON.stringify([item.countryId,item.typeId])) : item.kind === 'visaDocument' ? !visaRows.has(JSON.stringify([item.countryId, item.typeId, item.rowId])) : item.kind === 'consularGuide' ? !consular.has(item.itemId) : item.kind === 'familyVaccines' ? !vaccines.has(item.itemId) : true)) return null
   return value
 }
 export const handleAppContentPublication = createContentPublicationHandler({ kind: 'appContent', auditName: 'app_content', validate: validateEditableAppContent, fields: ['schemaVersion', 'items'], empty: () => ({ schemaVersion: 1, items: [] }), count: value => value.items.length })

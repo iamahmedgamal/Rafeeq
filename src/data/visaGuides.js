@@ -596,204 +596,244 @@ export const VISA_GUIDES = [
    {
     "name": "AL IKBAL CLINICS",
     "city": "Alexandria",
-    "address": "266 ABDELSALAM AREF ST. SIDI BISHR BAHARY.ALEXANDRIA"
+    "address": "266 ABDELSALAM AREF ST. SIDI BISHR BAHARY.ALEXANDRIA",
+    "id": "sa-medical-001"
    },
    {
     "name": "AlEyada check up center",
     "city": "Alexandria",
-    "address": "111 ElHorreya Street, Abo Keer Infront of Sporting Club"
+    "address": "111 ElHorreya Street, Abo Keer Infront of Sporting Club",
+    "id": "sa-medical-002"
    },
    {
     "name": "El Shefa Specialized Clinics",
     "city": "Alexandria",
-    "address": "25 Victor Amanweel Smouha"
+    "address": "25 Victor Amanweel Smouha",
+    "id": "sa-medical-003"
    },
    {
     "name": "Ibn Rushed Specialized Clinics",
     "city": "Alexandria",
-    "address": "16 Street, 30 Cairo, Sidi Beshar Qebll, Alexandria, Egypt"
+    "address": "16 Street, 30 Cairo, Sidi Beshar Qebll, Alexandria, Egypt",
+    "id": "sa-medical-004"
    },
    {
     "name": "AL EKHWA CLINICS",
     "city": "Cairo",
-    "address": "7 KORNICHE EL NILE ST. MAADI"
+    "address": "7 KORNICHE EL NILE ST. MAADI",
+    "id": "sa-medical-005"
    },
    {
     "name": "AL FATMIA CLINICS",
     "city": "Cairo",
-    "address": "8 MOHAMED EL GHAZALY ST. FROM MOSADDAK ST. DOKKI"
+    "address": "8 MOHAMED EL GHAZALY ST. FROM MOSADDAK ST. DOKKI",
+    "id": "sa-medical-006"
    },
    {
     "name": "ALHORREYA CLINICS",
     "city": "Cairo",
-    "address": "9 Ahmed Khallaf street.Dokki off Alahrar st."
+    "address": "9 Ahmed Khallaf street.Dokki off Alahrar st.",
+    "id": "sa-medical-007"
    },
    {
     "name": "ALbaraa Clinic",
     "city": "Cairo",
-    "address": "25, Oman Street, CallZ Telecom, Dokki, Giza, 12615, Egypt 25, Oman street , Mohy el din abu el ezz , dokki , giza"
+    "address": "25, Oman Street, CallZ Telecom, Dokki, Giza, 12615, Egypt 25, Oman street , Mohy el din abu el ezz , dokki , giza",
+    "id": "sa-medical-008"
    },
    {
     "name": "Ahl El Teb Center",
     "city": "Cairo",
-    "address": "25 Bayoumy Nassar Srreet. Heliopolis"
+    "address": "25 Bayoumy Nassar Srreet. Heliopolis",
+    "id": "sa-medical-009"
    },
    {
     "name": "Al Ensan Check Up Center",
     "city": "Cairo",
-    "address": "74 Elnozha Street Heliopolis"
+    "address": "74 Elnozha Street Heliopolis",
+    "id": "sa-medical-010"
    },
    {
     "name": "Al Hussin Check Up Clinics",
     "city": "Cairo",
-    "address": "7 Ibn Hany Al Andalosi st."
+    "address": "7 Ibn Hany Al Andalosi st.",
+    "id": "sa-medical-011"
    },
    {
     "name": "Al Maamoun Checkup Center",
     "city": "Cairo",
-    "address": "68 EL KHALIFA EL MAAMOUN STREET , HELIOPOLIS , CAIRO ,EGYPT"
+    "address": "68 EL KHALIFA EL MAAMOUN STREET , HELIOPOLIS , CAIRO ,EGYPT",
+    "id": "sa-medical-012"
    },
    {
     "name": "Al Mubasher Specialized Clinics",
     "city": "Cairo",
-    "address": "12 mostafa ElNahaas, St. Sixth region, Nasr City, Cairo. Egypt"
+    "address": "12 mostafa ElNahaas, St. Sixth region, Nasr City, Cairo. Egypt",
+    "id": "sa-medical-013"
    },
    {
     "name": "AlAmal Hospital",
     "city": "Cairo",
-    "address": "Building # 98, Gameit Eldewal Alarabeia Street, Giza AlMohanddesin, Cairo."
+    "address": "Building # 98, Gameit Eldewal Alarabeia Street, Giza AlMohanddesin, Cairo.",
+    "id": "sa-medical-014"
    },
    {
     "name": "AlGazera Clinic",
     "city": "Cairo",
-    "address": "5 Qasim Street, Dokki, Cairo Egypt."
+    "address": "5 Qasim Street, Dokki, Cairo Egypt.",
+    "id": "sa-medical-015"
    },
    {
     "name": "AlNasr Hospital (Medical Center for Employment Screening)",
     "city": "Cairo",
-    "address": "6 IBN HANY EL ANDALUSY STREET , FROM TAYARAN STREET BEHIND RABAA EL ADAWEYA MOSQUE ,NASR CITY ,CAIRO ,EGYPT"
+    "address": "6 IBN HANY EL ANDALUSY STREET , FROM TAYARAN STREET BEHIND RABAA EL ADAWEYA MOSQUE ,NASR CITY ,CAIRO ,EGYPT",
+    "id": "sa-medical-016"
    },
    {
     "name": "AlSafa Hospital",
     "city": "Cairo",
     "address": "5 Al-Koroum Street, Mohandessine,Cairo,Egypt",
     "addressSource": "wafid-list",
-    "addressCheckedAt": "2026-11-22"
+    "addressCheckedAt": "2026-11-22",
+    "id": "sa-medical-017"
    },
    {
     "name": "AlSalam International Hospital",
     "city": "Cairo",
-    "address": "43"
+    "address": "43",
+    "id": "sa-medical-018"
    },
    {
     "name": "Alfa Scan",
     "city": "Cairo",
-    "address": "Heliopolis, 73 Merghany Street, Cairo Egypt"
+    "address": "Heliopolis, 73 Merghany Street, Cairo Egypt",
+    "id": "sa-medical-019"
    },
    {
     "name": "Almadina Algadida Center",
     "city": "Cairo",
-    "address": "11 Alsaad Elali St, DokiGiza, Cairo Egypt"
+    "address": "11 Alsaad Elali St, DokiGiza, Cairo Egypt",
+    "id": "sa-medical-020"
    },
    {
     "name": "Almasar Specialized Clinics",
     "city": "Cairo",
-    "address": "108 Makram Obeid, st. Nasr City, Cairo, Egypt"
+    "address": "108 Makram Obeid, st. Nasr City, Cairo, Egypt",
+    "id": "sa-medical-021"
    },
    {
     "name": "Almokhtabar Diagnostic Center & Poly Clinics",
     "city": "Cairo",
-    "address": "64,Gameat ElDowal Al Arabia St. Mohandessin, Aljizah."
+    "address": "64,Gameat ElDowal Al Arabia St. Mohandessin, Aljizah.",
+    "id": "sa-medical-022"
    },
    {
     "name": "Almokhtabar Diagnostic Center & Poly Clinics",
     "city": "Cairo",
-    "address": "64, Hassan El Maamoun Street, Nasr City, Cairo, , Egypt"
+    "address": "64, Hassan El Maamoun Street, Nasr City, Cairo, , Egypt",
+    "id": "sa-medical-023"
    },
    {
     "name": "Almokhtabar Diagnostic Center & Poly Clinics",
     "city": "Cairo",
-    "address": "5 king Fisal Street Giza"
+    "address": "5 king Fisal Street Giza",
+    "id": "sa-medical-024"
    },
    {
     "name": "Alula Specialized Clinics",
     "city": "Cairo",
-    "address": "47 FARID STREET OFF ELOROUBA ST HELIOPOLIS BEHIND MERIDIAN HOTEL HELIOPOLIS"
+    "address": "47 FARID STREET OFF ELOROUBA ST HELIOPOLIS BEHIND MERIDIAN HOTEL HELIOPOLIS",
+    "id": "sa-medical-025"
    },
    {
     "name": "Diagnostic Star Centre",
     "city": "Cairo",
-    "address": "11 Abdullah Alkateb st. Dokki , AlGeza , Cairo . Egypt"
+    "address": "11 Abdullah Alkateb st. Dokki , AlGeza , Cairo . Egypt",
+    "id": "sa-medical-026"
    },
    {
     "name": "El Galala Specialized Clinics",
     "city": "Cairo",
-    "address": "54"
+    "address": "54",
+    "id": "sa-medical-027"
    },
    {
     "name": "Elaj Hospital",
     "city": "Cairo",
-    "address": "6/8 Elgesh Street from Altaqa Street Nasr city opposite to Nissan Auto Egypt"
+    "address": "6/8 Elgesh Street from Altaqa Street Nasr city opposite to Nissan Auto Egypt",
+    "id": "sa-medical-028"
    },
    {
     "name": "Enaya Diagnostic Clinics",
     "city": "Cairo",
-    "address": "13 26th of July st. Lebanon Sq. Mohandessien, Cairo Egypt"
+    "address": "13 26th of July st. Lebanon Sq. Mohandessien, Cairo Egypt",
+    "id": "sa-medical-029"
    },
    {
     "name": "Gold Specialized Center",
     "city": "Cairo",
-    "address": "59 sairy St. Mohandesin"
+    "address": "59 sairy St. Mohandesin",
+    "id": "sa-medical-030"
    },
    {
     "name": "Hayatt clinic",
     "city": "Cairo",
-    "address": "6 nabil el waked, Dokki , giza"
+    "address": "6 nabil el waked, Dokki , giza",
+    "id": "sa-medical-031"
    },
    {
     "name": "Icon Clinic",
     "city": "Cairo",
-    "address": "52, Al Thawra Street, Dokki, Giza, 12615, Egypt"
+    "address": "52, Al Thawra Street, Dokki, Giza, 12615, Egypt",
+    "id": "sa-medical-032"
    },
    {
     "name": "MISR ELOROUBA SPECIALIZED CLINICS",
     "city": "Cairo",
-    "address": "13 BOULES HANNA STREET_DOKKI"
+    "address": "13 BOULES HANNA STREET_DOKKI",
+    "id": "sa-medical-033"
    },
    {
     "name": "Makkah Medical Center",
     "city": "Cairo",
-    "address": "8 Abdelqawi Shams El Din St. OFF EL SADD EL AALY STREET Dokki, Cairo Egypt."
+    "address": "8 Abdelqawi Shams El Din St. OFF EL SADD EL AALY STREET Dokki, Cairo Egypt.",
+    "id": "sa-medical-034"
    },
    {
     "name": "Middle East Clinic",
     "city": "Cairo",
-    "address": "34, Ali Al Hademi Street, Awlad Alam, Dokki, Giza, 12615, Egypt 52A Al Thawraa Street, Dokki , Giza , Egypt"
+    "address": "34, Ali Al Hademi Street, Awlad Alam, Dokki, Giza, 12615, Egypt 52A Al Thawraa Street, Dokki , Giza , Egypt",
+    "id": "sa-medical-035"
    },
    {
     "name": "Nour Al Sadeek Check Up Center",
     "city": "Cairo",
-    "address": "94, Al Nozha Street, Heliopolis, Cairo, 11736, Egypt ALNOZHA"
+    "address": "94, Al Nozha Street, Heliopolis, Cairo, 11736, Egypt ALNOZHA",
+    "id": "sa-medical-036"
    },
    {
     "name": "SEHA SPECIALIZED CLINICS",
     "city": "Cairo",
-    "address": "6 EL NOZHA ST. ARD EL GULF. HELIOPLIS"
+    "address": "6 EL NOZHA ST. ARD EL GULF. HELIOPLIS",
+    "id": "sa-medical-037"
    },
    {
     "name": "SUN SPECIALIZED CLINICS",
     "city": "Cairo",
-    "address": "SUN MALL ALTAWFIK, IN FRONT OF THE ARMED FORCES CLUBS AND HOTELS, NASR CITY, CAIRO, EGYPT"
+    "address": "SUN MALL ALTAWFIK, IN FRONT OF THE ARMED FORCES CLUBS AND HOTELS, NASR CITY, CAIRO, EGYPT",
+    "id": "sa-medical-038"
    },
    {
     "name": "The Clinic Checkup Center",
     "city": "Cairo",
-    "address": "7 IBNHANI EL ANDALUSY STREET , OFF TAYRAN STREET ,NASR CITY ,CAIRO ,EGYPT"
+    "address": "7 IBNHANI EL ANDALUSY STREET , OFF TAYRAN STREET ,NASR CITY ,CAIRO ,EGYPT",
+    "id": "sa-medical-039"
    },
    {
     "name": "platinum specialized clinics",
     "city": "Cairo",
-    "address": "8, Medhat Abd Al Hamid Street, Meet Oqba, Giza, 12657, Egypt"
+    "address": "8, Medhat Abd Al Hamid Street, Meet Oqba, Giza, 12657, Egypt",
+    "id": "sa-medical-040"
    },
    {
     "name": "ALTHEKA ALHADISA CLINICS",
@@ -802,7 +842,8 @@ export const VISA_GUIDES = [
     "addressSource": "wafid-list",
     "addressCheckedAt": "2026-11-22",
     "sourceAddressLine2": "1 FAHMY BEK FROM AL KHALIFA AL MAAMOUN STREET, MASR ELGDEDA, CAIRO, EGYPT",
-    "addressNote": "الدليل بيعرض سطر عنوان إضافي. أكد عنوان الزيارة من المركز قبل الذهاب."
+    "addressNote": "الدليل بيعرض سطر عنوان إضافي. أكد عنوان الزيارة من المركز قبل الذهاب.",
+    "id": "sa-medical-041"
    },
    {
     "name": "Medic center",
@@ -811,33 +852,40 @@ export const VISA_GUIDES = [
     "addressSource": "wafid-list",
     "addressCheckedAt": "2026-11-22",
     "sourceAddressLine2": "gulf area",
-    "addressNote": "الدليل بيعرض سطر عنوان إضافي. أكد عنوان الزيارة من المركز قبل الذهاب."
+    "addressNote": "الدليل بيعرض سطر عنوان إضافي. أكد عنوان الزيارة من المركز قبل الذهاب.",
+    "id": "sa-medical-042"
    }
   ],
   "visaCenters": [
    {
     "name": "تساهيل الشيخ زايد",
-    "address": "الشيخ زايد هايبر وان - شارع الغول - رقم المبني 624 - امام بوابه 3 كمبوند رويال ستي"
+    "address": "الشيخ زايد هايبر وان - شارع الغول - رقم المبني 624 - امام بوابه 3 كمبوند رويال ستي",
+    "id": "sa-visa-001"
    },
    {
     "name": "تساهيل القطاميه",
-    "address": "الطابق الأرضي، مول كريستال بلازا، الطريق الدائري، القطامية - القاهرة بعد كارفور المعادي"
+    "address": "الطابق الأرضي، مول كريستال بلازا، الطريق الدائري، القطامية - القاهرة بعد كارفور المعادي",
+    "id": "sa-visa-002"
    },
    {
     "name": "تساهيل المهندسين",
-    "address": "347 شارع السودان نهايه شارع احمد عرابي - قريبه من مكتب توثيقات الخارجيه المصريه"
+    "address": "347 شارع السودان نهايه شارع احمد عرابي - قريبه من مكتب توثيقات الخارجيه المصريه",
+    "id": "sa-visa-003"
    },
    {
     "name": "تساهيل الاسكندريه",
-    "address": "سموحة، كوبري 14 مايو، بجواز نادي النصر، برج سموحة جراند، الإسكندرية"
+    "address": "سموحة، كوبري 14 مايو، بجواز نادي النصر، برج سموحة جراند، الإسكندرية",
+    "id": "sa-visa-004"
    },
    {
     "name": "تساهيل طنطا",
-    "address": "شارع أبو بكر الصديق وشارع المأمون البحري، على التقاطع مع شارع النحاس والفتح، طنطا"
+    "address": "شارع أبو بكر الصديق وشارع المأمون البحري، على التقاطع مع شارع النحاس والفتح، طنطا",
+    "id": "sa-visa-005"
    },
    {
     "name": "تساهيل سوهاج",
-    "address": "33 شارع الجمهورية، سوهاج"
+    "address": "33 شارع الجمهورية، سوهاج",
+    "id": "sa-visa-006"
    }
   ],
   "visaCentersNote": "الصفحة بتسمّي فروعًا تانية (مثل المنيا) ما قرأناش عناوينها. مواعيد التقديم المنشورة: من الأحد للخميس، 9 ص إلى 5 م."
