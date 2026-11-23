@@ -1,0 +1,1 @@
+import{defineConfig}from'vite';import react from'@vitejs/plugin-react';import path from'node:path';export default defineConfig({plugins:[react()],optimizeDeps:{include:['react','react-dom/client','react/jsx-runtime']},resolve:{alias:[{find:'../utils/mushafCache',replacement:path.resolve('harness-local/selective-r148/reader-cache.js')}]}});

@@ -1,0 +1,7 @@
+# Reader page identity r156
+
+23November2026, private source follow-up. Old page blob and metadata could remain under a new page header during pending reads. Render metadata only for its exact page, pair blob/top-surah with page, clear old state and candidate index on page change, key the image by page/source, revoke obsolete URLs including late completion after abort. A manual page-audio metadata read cannot initiate playback after user navigated away. Page read has12second UI deadline and explicit existing retry. Loading view replaces old image while fetching, instead of a broken image/old-content surface; late completion does not revive it.
+
+Actual320pixels initially showed pre-existing reader header clipped offscreen, including surah/page label and mode control. Wrapped header into bounded two rows and allowed content space above/below fixed controls. Updated before/switch/timeout pixels inspected, readable surah/page label and all actions contained. Fictional independent synthetic page art/text only, no user data.
+
+853regular/lint/buildPASS. Actual Worship React: page1syntheticblob+metadata→page2heldread removes page1image/metadata/audioversechips→12sec recoverable failure→lateblob ignored. No provider change, religious text/artwork edit, API entrypoint/rules/native/signing changes. Transport cancellation depends on fetch honoring AbortSignal. No phone-background proof, APK, publication or score promotion.309remains owner candidate.

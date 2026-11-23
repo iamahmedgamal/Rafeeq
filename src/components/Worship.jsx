@@ -122,9 +122,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [readerMode, setReaderMode] = useState(() => ls.get('rafeeq_mushaf_mode') || (ls.get('rafeeq_mushaf_night') === '1' ? 'night' : 'day'))
   const readerNight = readerMode === 'night'
   const [page, setPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
-  const [pageMeta, setPageMeta] = useState(null)
-  const [topSurah, setTopSurah] = useState(0)
+  const pageRef = useRef(page)
+  pageRef.current = page
+  const [rawPageMeta, setPageMeta] = useState(null)
+  const pageMeta = rawPageMeta?.page === page ? rawPageMeta : null
+  const [rawTopSurah, setTopSurah] = useState(0)
   const [blobUrl, setBlobUrl] = useState(null)
+  const [blobPage, setBlobPage] = useState(null)
+  const topSurah = blobPage === page ? rawTopSurah : 0
   const [svgFailed, setSvgFailed] = useState(false)
   const [imgCandidateIdx, setImgCandidateIdx] = useState(0)
   const [showAyahOverlay, setShowAyahOverlay] = useState(false)
@@ -253,9 +258,18 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     ls.set('rafeeq_last_mushaf_page', pNum)
     setLastPage(pNum)
     setActiveAyahIdx(0)
+    setBlobUrl(null)
+    setBlobPage(null)
+    setPageMeta(null)
+    setImgCandidateIdx(0)
 
     const ctrl = new AbortController()
     let activeUrl = null
+    const timeout = setTimeout(() => {
+      ctrl.abort()
+      setLoadingPage(false)
+      if (readingOpen) setSvgFailed(true)
+    }, 12000)
 
     if (readingOpen) {
       setSvgFailed(false)
@@ -264,9 +278,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
       fetchAndCacheMushafPage(pNum, ctrl.signal)
         .then(res => {
-          if (ctrl.signal.aborted) return
+          if (ctrl.signal.aborted) { if (res?.blobUrl) URL.revokeObjectURL(res.blobUrl); return }
           activeUrl = res.blobUrl
           setBlobUrl(res.blobUrl)
+          setBlobPage(pNum)
           setSvgFailed(false)
           if (res.topSurah) setTopSurah(res.topSurah)
           else fetch(res.blobUrl).then(r => r.text()).then(t => { const n = firstSurahInSvg(t); if (n && !ctrl.signal.aborted) setTopSurah(n) }).catch(() => {})
@@ -279,7 +294,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             setSvgFailed(true)
           }
         })
-        .finally(() => { if (!ctrl.signal.aborted) setLoadingPage(false) })
+        .finally(() => { clearTimeout(timeout); if (!ctrl.signal.aborted) setLoadingPage(false) })
     }
 
     ensurePageMeta(pNum, ctrl.signal)
@@ -295,6 +310,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       .catch(() => {})
 
     return () => {
+      clearTimeout(timeout)
       ctrl.abort()
       if (activeUrl) URL.revokeObjectURL(activeUrl)
     }
@@ -454,7 +470,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (playMode === 'page') {
       let meta = pageMeta?.page === page ? pageMeta : null
       if (!meta?.ayahs?.length) {
+        const requestedPage = page
         meta = await ensurePageMeta(page).catch(() => null)
+        if (pageRef.current !== requestedPage) return
         if (meta) setPageMeta(meta)
       }
       if (meta?.ayahs?.length) {
@@ -777,7 +795,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const sepia = readerMode === 'sepia'
     const bgClass = night ? 'bg-[#091A1D] text-[#E8F0EE]' : sepia ? 'bg-[#F5E9D3] text-[#2B1E12]' : 'bg-[#FFFDF7] text-[#1A1A1A]'
     const directCandidates = mushafDirectImageCandidates(page)
-    const activeImgSrc = blobUrl || directCandidates[imgCandidateIdx] || directCandidates[0]
+    const currentBlobUrl = blobPage === page ? blobUrl : null
+    const activeImgSrc = currentBlobUrl || directCandidates[imgCandidateIdx] || directCandidates[0]
 
     const startLongPressAyah = (a, idx) => {
       if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current)
@@ -797,7 +816,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const readerEl = (
       <div ref={readerDialog} role="dialog" aria-modal="true" aria-label={en?'Mushaf reader':'قارئ المصحف'} tabIndex={-1} className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
         {readerControls && (
-          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-[11px] font-bold backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
+          <div className={'fixed inset-x-0 top-0 z-20 flex flex-wrap items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-[11px] font-bold backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
             <button onClick={() => setReadingOpen(false)} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
               <ArrowRight size={14} />رجوع
             </button>
@@ -805,7 +824,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <span className={'text-xs font-extrabold ' + (night ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
               <span className={'mx-1 text-[10px] ' + (night ? 'text-white/60' : 'text-slate-500')}>· ص {page} · ج {curJuz}</span>
             </div>
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex w-full flex-wrap items-center justify-center gap-1">
               <button
                 type="button"
                 onClick={() => setShowAyahOverlay(v => !v)}
@@ -841,9 +860,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             else if (dx < -45) setPage(p => Math.max(1, p - 1))
           }}
           onClick={() => setReaderControls(v => !v)}
-          className={'flex h-full w-full max-w-full flex-1 items-center justify-center overflow-hidden select-none touch-pan-y transition-all ' + (readerControls ? 'px-2 py-11' : 'px-1 py-1') + ' ' + bgClass}
+          className={'flex h-full w-full max-w-full flex-1 items-center justify-center overflow-hidden select-none touch-pan-y transition-all ' + (readerControls ? 'px-2 pt-24 pb-28' : 'px-1 py-1') + ' ' + bgClass}
         >
-          {loadingPage && !activeImgSrc ? (
+          {loadingPage && !currentBlobUrl ? (
             <div className="text-center space-y-2">
               <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
               <p className="text-xs font-bold text-slate-500">جاري تحميل صفحة {page} من مصحف المدينة...</p>
@@ -852,6 +871,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <div className={'mx-auto flex h-full w-full max-w-[540px] flex-col items-center justify-between rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
               <div className="relative flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
                 <img
+                  key={`${page}:${activeImgSrc}`}
                   src={activeImgSrc}
                   onTouchStart={() => { if (pageMeta?.ayahs?.[activeAyahIdx]) startLongPressAyah(pageMeta.ayahs[activeAyahIdx], activeAyahIdx) }}
                   onTouchEnd={cancelLongPressAyah}
@@ -860,7 +880,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   onMouseUp={cancelLongPressAyah}
                   onMouseLeave={cancelLongPressAyah}
                   onError={() => {
-                    if (blobUrl) {
+                    if (currentBlobUrl) {
                       setBlobUrl(null)
                       setImgCandidateIdx(0)
                     } else if (imgCandidateIdx < directCandidates.length - 1) {
@@ -903,7 +923,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           ) : (
             <div className={'max-w-sm rounded-2xl border p-5 text-center ' + (night ? 'border-white/15 bg-white/5' : 'border-amber-200 bg-white/80')}>
               <BookOpen size={25} className={'mx-auto ' + (night ? 'text-mint' : 'text-brass-deep')} />
-              <p className={'mt-2 text-sm font-bold ' + (night ? 'text-mint' : 'text-nile')}>تعذر تحميل الصفحة بدون إنترنت</p>
+              <p className={'mt-2 text-sm font-bold ' + (night ? 'text-mint' : 'text-nile')}>تعذر تحميل الصفحة حالياً</p>
               <p className={'mt-1 text-xs leading-6 ' + (night ? 'text-white/60' : 'text-slate-500')}>تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
               <button onClick={e => { e.stopPropagation(); setSvgFailed(false); setImgCandidateIdx(0); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
             </div>

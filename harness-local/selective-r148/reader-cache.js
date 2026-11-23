@@ -1,0 +1,2 @@
+export * from '../../src/utils/mushafCache.js';
+export async function fetchAndCacheMushafPage(page){if(page===2)return new Promise(resolve=>{window.readerQA.held=resolve});return{blobUrl:URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="300" height="500"><rect width="300" height="500" fill="#fcf5d8"/><text x="30" y="200">Synthetic page 1</text></svg>'],{type:'image/svg+xml'})),topSurah:1};}
