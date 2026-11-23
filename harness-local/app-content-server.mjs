@@ -16,8 +16,8 @@ globalThis.fetch=async(url,init={})=>{
  if(value.startsWith('https://identitytoolkit.googleapis.com/'))return realFetch(value.replace('https://identitytoolkit.googleapis.com','http://127.0.0.1:9099/identitytoolkit.googleapis.com'),init)
  if(value.startsWith('https://firestore.googleapis.com/')){
   if(/\/settings\/(?:appContent|siteContent)$/.test(value)&&currentFailure)return new Response('',{status:503})
-  if(/\/settings\/(?:appContent|siteContent):runQuery$/.test(value)&&historyFailure)return new Response('',{status:503})
-  if(value.endsWith(':commit')&&JSON.parse(init.body).writes?.some(write=>/\/settings\/(?:appContent|siteContent|cardTemplates|profileAssets)$/.test(write.update?.name||''))){
+  if(/\/settings\/(?:appContent|siteContent|liveControl|entitlements):runQuery$/.test(value)&&historyFailure)return new Response('',{status:503})
+  if(value.endsWith(':commit')&&JSON.parse(init.body).writes?.some(write=>/\/settings\/(?:appContent|siteContent|cardTemplates|profileAssets|liveControl|entitlements)$/.test(write.update?.name||''))){
    commits++
    if(commitFailure)return Response.json({error:{status:'UNAVAILABLE'}},{status:503})
    if(pauseCommit)await new Promise(resolve=>pending.push(resolve))
@@ -32,6 +32,11 @@ const {default:transit}=await import('../api/transit.js')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'}
 http.createServer(async(req,res)=>{
  const parsed=new URL(req.url,'http://localhost:8803')
+ if(parsed.pathname==='/qa/rules'){
+  const denied=parsed.searchParams.get('deny')==='yes',content=denied?`rules_version = '2'; service cloud.firestore { match /databases/{database}/documents {match /{document=**} {allow read, write: if false;}}}`:fs.readFileSync(new URL('../firestore.rules',import.meta.url),'utf8')
+  const result=await realFetch('http://127.0.0.1:8085/emulator/v1/projects/rafeeq-22196:securityRules',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rules:{files:[{name:'firestore.rules',content}]}})})
+  res.statusCode=result.ok?200:500;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({ok:result.ok,denied}));return
+ }
  if(parsed.pathname==='/qa/mode'){
   for(const [key,set] of [['current',value=>currentFailure=value],['history',value=>historyFailure=value],['commit',value=>commitFailure=value],['apiHistory',value=>apiHistoryFailure=value],['pause',value=>pauseCommit=value]])if(parsed.searchParams.has(key))set(parsed.searchParams.get(key)==='error')
   if(!pauseCommit)pending.splice(0).forEach(resolve=>resolve())
