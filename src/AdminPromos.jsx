@@ -16,6 +16,7 @@ import {sameService} from './admin/serviceEditor'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { REVIEW_STATES } from './admin/paymentMetrics'
 import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
+import {readPromoSource} from './admin/promoSourceRead'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -115,18 +116,18 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     setCodes([]);setRedemptions([]);setCodesCursor(null);setRedemptionsCursor(null);setCodesMore('ready');setRedemptionsMore('ready')
     await Promise.all([
       (async()=>{try{
-        const cSnap=await getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(81)))
+        const cSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(81))))
         if(revision!==loadRevision.current)return
         const page=promoInventoryPage(cSnap,80);setCodes(page.rows);setCodesCursor(page.next);setCodesLoad('ready')
       }catch{if(revision===loadRevision.current)setCodesLoad('error')}})(),
       (async()=>{try{
-        const rSnap=await getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(41)))
+        const rSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(41))))
         if(revision!==loadRevision.current)return
         const page=promoInventoryPage(rSnap,40);setRedemptions(page.rows);setRedemptionsCursor(page.next);setRedemptionsLoad('ready')
       }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
       (async()=>{try{
         if(skipPricing)return
-        const pSnap=await getDocFromServer(doc(db,'settings','pricing'))
+        const pSnap=await readPromoSource(()=>getDocFromServer(doc(db,'settings','pricing')))
         if(revision!==loadRevision.current)return
         const next={showPlans:false,...PLAN_PRICES,instapayHandle:'instapay.me/rafeeq',paypalUrl:'',paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note:'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.',...(pSnap.data()||{})}
         setPricingBaseline(pSnap.exists()?pSnap.data():null);setPricing(next);setPricingLoaded(next)
@@ -142,7 +143,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     const revision=loadRevision.current,setMore=isCodes?setCodesMore:setRedemptionsMore
     setMore('loading')
     try{
-      const snapshot=await getDocsFromServer(query(collection(db,isCodes?'promoCodes':'promoRedemptions'),orderBy(isCodes?'createdAt':'redeemedAt','desc'),startAfter(cursor),limit(isCodes?81:41)))
+      const snapshot=await readPromoSource(()=>getDocsFromServer(query(collection(db,isCodes?'promoCodes':'promoRedemptions'),orderBy(isCodes?'createdAt':'redeemedAt','desc'),startAfter(cursor),limit(isCodes?81:41))))
       if(revision!==loadRevision.current)return
       const page=promoInventoryPage(snapshot,isCodes?80:40)
       ;(isCodes?setCodes:setRedemptions)(rows=>appendPromoInventory(rows,page.rows))
@@ -162,7 +163,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     ]
     const requests = query(collection(db, 'paymentRequests'), ...filters, orderBy('createdAt', 'desc'),
       ...(cursor ? [startAfter(cursor)] : []), limit(PAGE_SIZE + 1))
-    getDocsFromServer(requests).then(snapshot => {
+    readPromoSource(()=>getDocsFromServer(requests)).then(snapshot => {
       if (!active) return
       const page = snapshot.docs.slice(0, PAGE_SIZE)
       setPayReqs(page.map(item => ({ ...item.data(), id: item.id })))

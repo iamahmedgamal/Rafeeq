@@ -1,0 +1,5 @@
+# Promo source wait r152
+
+Private readonly reliability,23November2026.845regular/lint/productionbuildPASS.85ruleslastpassedr151, unchangedrules/serverhere. Accepted66.67unchanged,308immutableexactfff7b53. No productionpayments/grants/pricingwrites/deploy.
+
+Promo code/redemption firstpagesandcontinuation, pricingread and paymentrequestpages now use existing shared12second adminsourcewait, mapped to sourcefailure notempty/zero. UI stopswaiting and permitsretry; underlyingSDKtransport is not cancelled andno rootcausefixisclaimed. LateSDKresolutioncannotchangecompletedreadresult. Existingrequestgeneration guards retainidentity/refreshfencing. Puretestscoverheld→timeout→latevalueignored→freshretry;deniednotempty. Actualbuiltfulldashboardisolatedemulators83codes/43redemptions: holdFirestoreatnextcodepage,12secondreadfailureleaves80codes,release/retryreaches83,43redemptions,pricingdraft987retained,oldercodesearchworks. Updated320darkpixelsdirectlyinspected. Additional paymentrequestreadwrapper uses same testedpath but not separatelyheldinbrowser. No wholeB1completion. Allservers/emulatorsstopped.
