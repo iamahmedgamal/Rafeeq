@@ -409,6 +409,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     })
     const reflectRadioState = ({ state } = {}) => {
       if (!active) return
+      // The bridge can report its initial idle/paused state before a new start arrives.
+      if (radioConnectingRef.current && (state === 'idle' || state === 'paused')) return
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
       if (state === 'failed') {
@@ -604,14 +606,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         const okNative = await new Promise(resolve => {
           let done = false
           const finish = val => { if (!done) { done = true; resolve(val) } }
-          const t = setTimeout(() => finish(false), 6000)
+          const t = setTimeout(() => finish(false), 20000)
           const poll = setInterval(() => {
             cap.Plugins.MediaNotif.getRadioState().then(r => {
               if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
               else if (r?.state === 'failed') { clearTimeout(t); clearInterval(poll); finish(false) }
             }).catch(() => {})
           }, 500)
-          setTimeout(() => clearInterval(poll), 6200)
+          setTimeout(() => clearInterval(poll), 20200)
         })
         if (!current()) return
         if (okNative) { setRadioOn(true); finishConnecting(); return }

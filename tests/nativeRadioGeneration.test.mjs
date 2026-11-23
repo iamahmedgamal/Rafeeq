@@ -13,3 +13,8 @@ test('native stop, pause, switch and destroy invalidate pending redirect work th
  assert.match(src,/private void shutdownService\(\) \{\s*stopPlayer\(\);/)
  assert.match(src,/public void onDestroy\(\) \{\s*stopPlayer\(\);/)
 })
+
+test('redirect resolution remains preparing before async work and caller session update',()=>{
+ const start=src.slice(src.indexOf('private void startUrl('),src.indexOf('private void startResolvedUrl('))
+ assert.match(start,/preparing = true;\s*updateSessionState\(\);\s*showNotification\(\);\s*try \{\s*final String targetUrl/)
+})

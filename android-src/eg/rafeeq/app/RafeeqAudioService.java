@@ -166,6 +166,10 @@ public class RafeeqAudioService extends Service {
       shutdownService();
       return;
     }
+    // Redirect resolution is part of preparation, not a paused player.
+    preparing = true;
+    updateSessionState();
+    showNotification();
     try {
       final String targetUrl = url;
       new Thread(() -> {
