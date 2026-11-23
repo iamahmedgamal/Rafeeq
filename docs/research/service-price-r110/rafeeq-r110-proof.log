@@ -1,0 +1,45 @@
+i  emulators: Starting emulators: auth, firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node harness-local/service-price-evidence-proof.cjs
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"actualSaveInvalidatesFeeEvidence":true,"unchangedMetadataRetained":true}
+eval true
+eval true
+eval true
+eval true
+eval {"sameAmountChangedEvidenceRejectsSave":true}
+eval true
+BODY 2654|اختبار محلي بسجلات تجريبية، مفيش إرسال خارجي.
+
+أسعار الخدمات
+تحديث البيانات
+حوكمة المحتوى وحالة المراجعة
+46 خدمة من 47 رسومها محتاجة تحقق أو مراجعة حديثة
+استخراج شهادة تحركات (الجوازات)
+الرسوم غير مؤكدة · 2026-11-23
+بدل فاقد أو تالف رخصة القيادة
+الرسوم غير مؤكدة · 2026-11-22
+توكيل رسمي عام في القضايا
+الرسوم غير مؤكدة · 2026-11-22
+خدمات البريد المصري والأحوال المدنية بالبريد
+الرسوم غير مؤكدة · 2026-11-15
+مراكز السموم والطوارئ الحرجة (24 ساعة)
+الرسوم غير مؤكدة · 2026-11-15
+توثيق الشهر العقاري والتوكيلات
+الرسوم غير مؤكدة · 2026-11-22
+تحديث سعر
+
+لما تلاقي تغيير سعر حقيقي (من مصدر رسمي أو خبر موثوق)، اختار الخدمة وعدّل الرقم واكتب المصدر. التغيير بيتسجل بالسعر القديم والجديد كإدخال غير مؤكد. الحف MAIN:1000:1 SY:0 H:1000
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

@@ -15,6 +15,7 @@ import '@fontsource/alexandria/arabic-700.css'
 import '../src/index.css'
 import {db} from '../src/firebase'
 import {doc,setDoc,getDocFromServer} from 'firebase/firestore'
+window.__qaService=async(id,value)=>{if(value)await setDoc(doc(db,'services',id),value);return (await getDocFromServer(doc(db,'services',id))).data()}
 window.__qaAwardSettings=async value=>{if(value)await setDoc(doc(db,'settings','app'),value);return (await getDocFromServer(doc(db,'settings','app'))).data()}
 function Lab(){const[view,setView]=useState('idle'),[key,setKey]=useState(0),[data,setData]=useState({users:[],usersLoaded:false,profilesLoaded:false,paymentsLoaded:false,sources:{users:'loading'},st:{}})
 window.__qa={show:v=>{setView(v);setKey(k=>k+1)},sample:setData}

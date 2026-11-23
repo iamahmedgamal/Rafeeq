@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from 'react'
 import {collection,doc,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
+import {servicePricePatch} from './admin/servicePricePatch'
 import {serviceReviewStatus} from './admin/serviceReviewStatus'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -22,7 +23,7 @@ export default function AdminPrices(){
   const base=BUILTIN.find(x=>x.id===id),svc={...base,...(over[id]||{})},fees=svc.fees||[]
   const save=async()=>{
     if(lock.current||loadState!=='ready')return
-    const next=fees.map((f,i)=>({label:f.label,price:String(vals[i]??f.price).trim()}))
+    const next=fees.map((f,i)=>({...f,price:String(vals[i]??f.price).trim()}))
     const changed=next.map((entry,i)=>({...entry,old:fees[i].price})).filter(entry=>entry.price!==String(entry.old))
     if(!changed.length){setSt('مفيش تغيير في الأسعار.');return}
     if(!src.trim()||changed.some(entry=>!entry.price)){setSt('اكتب السعر الجديد ومصدره قبل الحفظ.');return}
@@ -34,14 +35,17 @@ export default function AdminPrices(){
       await runTransaction(db,async tx=>{
         const current=await tx.get(ref)
         const currentFees=current.data()?.fees||base.fees||[]
-        if(currentFees.length!==fees.length||currentFees.some((fee,i)=>fee.label!==fees[i].label||String(fee.price)!==String(fees[i].price))){
+        if(JSON.stringify(currentFees)!==JSON.stringify(fees)){
           throw new Error('الأسعار اتغيّرت أثناء التعديل. حدّث البيانات وراجع الأسعار من جديد.')
         }
-        tx.set(ref,{...(!current.exists()?base:{}),fees:next,verifiedAt:new Date().toISOString().slice(0,10),source:src.trim()},{merge:true})
+        const effective={...base,...(current.data()||{}),fees:currentFees}
+        const patch=servicePricePatch(effective,next,src,new Date().toISOString())
+        if(!patch)throw new Error('مفيش تغيير في الأسعار.')
+        tx.set(ref,{...(!current.exists()?base:{}),...patch},{merge:true})
         changed.forEach((entry,i)=>tx.set(logs[i],{svc:id,svcName:svc.name,label:entry.label,old:String(entry.old),new:entry.price,source:src.trim(),by:auth.currentUser.email,ts:serverTimestamp()}))
         tx.set(auditRef,{action:'تحديث سعر',detail:svc.name,by:auth.currentUser.email,ts:serverTimestamp()})
       })
-      invalidateRefCache('services');setVals({});setSrc('');setSt('تم تحديث السعر وتسجيله.');await load()
+      invalidateRefCache('services');setVals({});setSrc('');setSt('تم تحديث السعر وتسجيله كغير مؤكد. دليل مراجعة الرسوم القديم ما انتقلش للمبلغ الجديد.');await load()
     }catch(e){setSt('فشل: '+e.message)}
     finally{lock.current=false;setSaving(false)}
   }
@@ -55,14 +59,14 @@ export default function AdminPrices(){
   return <div className="space-y-3">
     <PageHeader title="أسعار الخدمات" actions={<Button disabled={saving||loadState==='loading'} onClick={load}>تحديث البيانات</Button>}/>
     <div className={card+' space-y-2'}>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">حوكمة المحتوى وحالة المراجعة</h2>
         {loadState==='ready'&&<span className="rounded-full bg-coral/15 px-2.5 py-0.5 text-xs font-bold text-coral">{unconfirmedFees} خدمة من {reviewList.length} رسومها محتاجة تحقق أو مراجعة حديثة</span>}
       </div>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
         {reviewList.slice(0, 6).map(r => (
-          <div key={r.id} className="flex flex-col items-start gap-1 rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
-            <span className="truncate font-semibold">{r.name}</span>
+          <div key={r.id} className="flex min-w-0 flex-col items-start gap-1 rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
+            <span className="w-full min-w-0 break-words font-semibold">{r.name}</span>
             <span className="text-slate-500 dark:text-slate-400">{r.feesReviewed&&r.state!=='stale'?'فحص حقول يشمل الرسوم، مش ضمان سعر حالي':'الرسوم غير مؤكدة'} · <bdi>{r.date||'بدون تاريخ فحص'}</bdi></span>
           </div>
         ))}
@@ -70,7 +74,7 @@ export default function AdminPrices(){
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">تحديث سعر</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400">لما تلاقي تغيير سعر حقيقي (من مصدر رسمي أو خبر موثوق)، اختار الخدمة وعدّل الرقم واكتب المصدر. التغيير بيتسجل بالسعر القديم والجديد.</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">لما تلاقي تغيير سعر حقيقي (من مصدر رسمي أو خبر موثوق)، اختار الخدمة وعدّل الرقم واكتب المصدر. التغيير بيتسجل بالسعر القديم والجديد كإدخال غير مؤكد. الحفظ مش مراجعة رسمية للرسوم، ومش بيغيّر مصدر أو تاريخ فحص باقي الحقول.</p>
       <select aria-label="الخدمة" disabled={saving} className={inp} value={id} onChange={e=>{setId(e.target.value);setVals({})}}>{BUILTIN.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select>
       {fees.map((f,i)=><div key={i} className="flex items-center gap-2 text-sm"><span className="flex-1">{f.label}</span><span className="text-slate-500 dark:text-slate-400">{f.price}</span><span>←</span><input className="w-24 rounded-lg border border-slate-300 px-2 py-1" dir="ltr" aria-label={`سعر ${f.label}`} disabled={saving} placeholder={String(f.price)} value={vals[i]??''} onChange={e=>setVals({...vals,[i]:e.target.value})}/></div>)}
       {!fees.length&&<p className="text-xs text-slate-500 dark:text-slate-400">الخدمة دي مفيهاش رسوم.</p>}
