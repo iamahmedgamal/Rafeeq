@@ -45,6 +45,7 @@ public class RafeeqAudioService extends Service {
   private boolean pausedByFocusLoss = false;
   private ArrayList<String> alternatives = new ArrayList<>();
   private int retryCount = 0;
+  private long playbackGeneration = 0;
   private final Runnable prepareTimeout = this::handleStreamFailure;
 
   private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
@@ -159,6 +160,7 @@ public class RafeeqAudioService extends Service {
 
   private void startUrl(String url) {
     stopPlayer();
+    final long generation = playbackGeneration;
     if (!requestFocus()) {
       publishRadio(liveStream ? "failed" : "idle");
       shutdownService();
@@ -188,7 +190,10 @@ public class RafeeqAudioService extends Service {
           resolved = current;
         } catch (Exception ignored) {}
         final String finalUrl = resolved;
-        handler.post(() -> startResolvedUrl(finalUrl));
+        handler.post(() -> {
+          if (generation != playbackGeneration) return;
+          startResolvedUrl(finalUrl);
+        });
       }).start();
       return;
     } catch (Exception ignored) {
@@ -251,6 +256,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void pausePlayback() {
+    playbackGeneration++;
     handler.removeCallbacksAndMessages(null);
     if (preparing) {
       releasePlayer();
@@ -282,6 +288,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void releasePlayer() {
+    playbackGeneration++;
     preparing = false;
     isPlaying = false;
     handler.removeCallbacksAndMessages(null);
