@@ -126,4 +126,4 @@ test('product drafts accept bounded source leads and reject forged or duplicate 
 
 test('final release floor upgrades both public300 and the privately delivered301',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.ok(floor.build>=302);for(const baseline of [{version:'2.10.8',build:300},{version:'2.10.9',build:301}]){const p=planAndroidRelease(floor,baseline);assert.ok(p.build>baseline.build);assert.equal(p.version,floor.version)}})
 
-test('visa editor candidate303 is an independent upgrade over immutable302',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.equal(floor.version,'2.10.11');assert.equal(floor.build,303);const p=planAndroidRelease(floor,{version:'2.10.10',build:302});assert.equal(p.version,'2.10.11');assert.equal(p.build,303)})
+test('launch candidate304 is an independent upgrade over immutable302 and frozen303',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.equal(floor.version,'2.10.12');assert.equal(floor.build,304);const p=planAndroidRelease(floor,{version:'2.10.10',build:302});assert.equal(p.version,'2.10.12');assert.equal(p.build,304)})
