@@ -1,0 +1,9 @@
+# Automation action identity r141
+
+Private B1 functional repair,23November2026. Fixed21score64.29%, no row promotion. No new automation/schedule/provider action/publication or endpoint.
+
+Dashboard's seven job identities differed from API's seven, making all displayed jobs return unimplemented. API/UI now share the exact existing server job catalog. Existing data watchdog, configuration-only system health and limited AI sample actions are runnable; four unimplemented tasks are visibly disabled. UI no longer presents historical job cron/retry strings as an active scheduler or local toggles as server schedule controls. Existing server cron/default unchanged.
+
+Source registry used nonexistent sourceName/officialUrl fields against label/url data. Real names/links restored; mixed agency/aggregator list accurately labeled references, not uniformly official/live-verified. Local fallback now has proper report identity/count/time and no invented94/100health score. Same-job report validation, synchronous run lock, busy navigation guard, qualified latest25history/loading/error/retry. System-health settings-only limit visible.
+
+828regular/85rules-workflow/lint/build pass. Actual built full dashboard+actual isolated automation handler: exact data_watchdog returns success/log, configuration-only system_health limit visible, four unsupported tasks disabled,11actual source links named, denied history→error→retry recovery.390light/320dark actual pixels inspected. First harness used wrong navigation label, corrected. AI sample branch/local fallback not separately browser-forced. Shared catalog/public surface tests cover exact identities and fallback shape. No production job run or new scheduler. Native306predatesr126-r141; release prerequisites unchanged, including coordinatedr133server/admin/index/kinds/notes/finalsignedsource-matched binary and explicit permission.

@@ -111,7 +111,7 @@ test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, 
   assert.ok(adminSrc.includes('AdminAutomation') && adminSrc.includes('Command Palette') && adminSrc.includes('livePreviewOpen') && adminSrc.includes('customFaqs') && fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8').includes('مؤشرات الاستخدام') && adminSrc.includes('رسالة الدعوة'))
 
   const autoSrc = fs.readFileSync(new URL('../src/AdminAutomation.jsx', import.meta.url), 'utf8')
-  assert.ok(autoSrc.includes('VERIFIED_SOURCES') && autoSrc.includes('فاحص البوابات الحكومية'))
+  assert.ok(autoSrc.includes('VERIFIED_SOURCES') && autoSrc.includes('قائمة روابط مراجع الدليل'))
 
   const commAdminSrc = fs.readFileSync(new URL('../src/AdminCommunity.jsx', import.meta.url), 'utf8')
   assert.ok(commAdminSrc.includes('points_knowledge_stage') && !commAdminSrc.includes("collection(db, 'familyTips')") && !commAdminSrc.includes('customFaqs'))

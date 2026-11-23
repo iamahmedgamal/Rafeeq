@@ -1,8 +1,8 @@
-import { BUILTIN } from '../data/services'
-import { PLACES_BY_SERVICE } from '../data/places'
-import { SCHOOLS } from '../data/schools'
-import { normalizePlace, validatePlaceRecord } from './placesSchema'
-import { catalogEvidence } from './catalogEvidence'
+import { BUILTIN } from '../data/services.js'
+import { PLACES_BY_SERVICE } from '../data/places.js'
+import { SCHOOLS } from '../data/schools.js'
+import { normalizePlace, validatePlaceRecord } from './placesSchema.js'
+import { catalogEvidence } from './catalogEvidence.js'
 
 export const VERIFIED_PORTAL_SOURCES = [
   { domain: 'digital.gov.eg', label: 'بوابة مصر الرقمية', category: 'gov_services', url: 'https://digital.gov.eg' },
@@ -18,64 +18,8 @@ export const VERIFIED_PORTAL_SOURCES = [
   { domain: 'cbe.org.eg', label: 'البنك المركزي المصري', category: 'currency_banking', url: 'https://www.cbe.org.eg' }
 ]
 
-export const AUTOMATION_JOBS = [
-  {
-    id: 'official_source_watchdog',
-    name: 'مراقب البوابات الحكومية الرسمية (Official Source Watchdog)',
-    schedule: 'يومياً 06:00 ص',
-    mode: 'deterministic',
-    cost: '$0 (HTTP HEAD/GET)',
-    description: 'يفحص حالة عمل روابط بوابة مصر الرقمية، الهيئة القومية للأنفاق، سكك حديد مصر، وسوبر جيت.'
-  },
-  {
-    id: 'broken_link_checker',
-    name: 'فاحص الروابط المعطلة في الخدمات والمكاتب (Broken Link Checker)',
-    schedule: 'كل 48 ساعة',
-    mode: 'deterministic',
-    cost: '$0 (Local + HEAD)',
-    description: 'يتحقق من صحة جميع الروابط الرسمية في 29 خدمة حكومية وجميع المدارس والمكاتب.'
-  },
-  {
-    id: 'stale_data_detector',
-    name: 'كاشف تقادم البيانات (Stale Data Detector)',
-    schedule: 'يومياً 07:00 ص',
-    mode: 'deterministic',
-    cost: '$0 (Local Rules)',
-    description: 'يرصد أي سجل مكتب أو خدمة أو مدرسة مرّ على آخر مراجعة له أكثر من 90 يوماً.'
-  },
-  {
-    id: 'duplicate_detector',
-    name: 'كاشف التكرارات المكانية (Spatial Duplicate Detector)',
-    schedule: 'عند كل استيراد',
-    mode: 'deterministic',
-    cost: '$0 (Haversine + Name)',
-    description: 'يكتشف المكاتب أو المدارس المكررة في نفس المحافظة ضمن نطاق 180 متراً.'
-  },
-  {
-    id: 'schema_validator',
-    name: 'مدقق المخطط الموحد والإحداثيات (Schema & Bounds Validator)',
-    schedule: 'مستمر',
-    mode: 'deterministic',
-    cost: '$0 (Deterministic)',
-    description: 'يتحقق من التزام جميع السجلات بـ 18 حقلاً قياسياً ووقوع الإحداثيات داخل حدود مصر الجغرافية.'
-  },
-  {
-    id: 'transit_tariff_auditor',
-    name: 'مراقب تعريفات المترو والقطارات والمرافق (Tariff & Transit Auditor)',
-    schedule: 'أسبوعياً',
-    mode: 'deterministic',
-    cost: '$0 (RSS + Deterministic)',
-    description: 'يرصد أي أخبار رسمية عن تعديل أسعار شرائح المترو أو الترددي BRT أو الكهرباء والمياه.'
-  },
-  {
-    id: 'schools_sync_auditor',
-    name: 'مدقق بيانات ومصروفات المدارس (EgyptSchools Sync Auditor)',
-    schedule: 'أسبوعياً',
-    mode: 'deterministic',
-    cost: '$0 (Deterministic)',
-    description: 'يفحص اكتمال بيانات المدارس ومصروفاتها وإحداثياتها ومصادرها.'
-  }
-]
+export {AUTOMATION_JOBS} from './automationJobs.js'
+import {AUTOMATION_JOBS} from './automationJobs.js'
 
 export function runDeterministicWatchdog() {
   const servicesCount = Array.isArray(BUILTIN) ? BUILTIN.length : 0
@@ -96,7 +40,7 @@ export function runDeterministicWatchdog() {
 
   const schoolsCount = Array.isArray(SCHOOLS) ? SCHOOLS.length : 0
   return {
-    timestamp: new Date().toISOString(),
+    jobId:'data_watchdog',status:'local_fallback',executedAt:new Date().toISOString(),durationMs:0,processedCount:servicesCount+totalPlaces+schoolsCount,
     jobsCount: AUTOMATION_JOBS.length,
     portalsMonitored: VERIFIED_PORTAL_SOURCES.length,
     summary: {
@@ -106,7 +50,7 @@ export function runDeterministicWatchdog() {
       invalidPlaces,
       stalePlaces,
       schoolsCount,
-      healthScore: invalidPlaces === 0 && servicesMissingLinks.length === 0 ? 100 : 94
+      note:'فحص بنية محلي فقط، مش تحقق من الأسعار أو التوفر أو صلاحية الروابط على الشبكة.'
     }
   }
 }

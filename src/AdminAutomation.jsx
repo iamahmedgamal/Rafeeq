@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
 import { collection, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { db } from './firebase'
 import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
+import {IMPLEMENTED_AUTOMATION_JOBS} from './utils/automationJobs'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
 
 export default function AdminAutomation({ setMsg }) {
@@ -19,13 +21,17 @@ export default function AdminAutomation({ setMsg }) {
   const [busyJob, setBusyJob] = useState('')
   const [lastReport, setLastReport] = useState(null)
 
+  const operationLock=useRef(false),historyLock=useRef(false)
+  useAdminDraftProtection(false,!!busyJob)
   const loadRuns = async () => {
+    if(historyLock.current)return
+    historyLock.current=true
     setHistoryState('loading')
     try {
       const snap = await getDocsFromServer(query(collection(db, 'automationRuns'), orderBy('executedAt', 'desc'), limit(25)))
       setRuns(snap.docs.map(d => ({ ...d.data(), id: d.id })))
       setHistoryState('ready')
-    } catch { setRuns([]);setHistoryState('error') }
+    } catch { setHistoryState('error') }finally{historyLock.current=false}
   }
 
   useEffect(() => {
@@ -33,6 +39,7 @@ export default function AdminAutomation({ setMsg }) {
   }, [])
 
   const toggleJob = id => {
+    if(operationLock.current)return
     const cur = jobsState[id]?.enabled !== false
     const next = {
       ...jobsState,
@@ -43,16 +50,18 @@ export default function AdminAutomation({ setMsg }) {
   }
 
   const executeJobNow = async job => {
-    setBusyJob(job.id)
+    if(operationLock.current||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)||jobsState[job.id]?.enabled===false)return
+    operationLock.current=true;setBusyJob(job.id)
     try {
       const response = await adminApi('/api/automation', { action: 'run_job', jobId: job.id })
       if (!response.ok && (response.status === 401 || response.status === 403)) {
         setMsg?.('حسابك معندوش صلاحية لتشغيل المهمة.')
         return
       }
-      const report = response.ok && response.report ? response.report : job.id === 'data_watchdog'
+      const validReport=response.report&&response.report.jobId===job.id&&['success','warning','unavailable','not_implemented','local_fallback'].includes(response.report.status)&&Number.isFinite(response.report.processedCount)&&response.report.processedCount>=0
+      const report = response.ok && validReport ? response.report : job.id === 'data_watchdog'
         ? { ...runDeterministicWatchdog(), jobId: job.id, status: 'local_fallback' }
-        : { jobId: job.id, status: 'unavailable', summary: { note: 'المهمة ما اتنفذتش.' } }
+        : { jobId: job.id, status: 'unavailable', executedAt:new Date().toISOString(),summary: { note: 'المهمة ما اتنفذتش.' } }
 
       setLastReport(report)
       const next = {
@@ -80,19 +89,21 @@ export default function AdminAutomation({ setMsg }) {
     } catch (e) {
       if (setMsg) setMsg('فشل تشغيل المهمة: ' + e.message)
     } finally {
-      setBusyJob('')
+      operationLock.current=false;setBusyJob('')
     }
   }
 
   return (
     <div className="space-y-4">
-      <PageHeader title="الأتمتة" subtitle="شغّل مهام الفحص يدويًا وراجع سجل التنفيذ. إيقاف الزر بيتحفظ على المتصفح ده."
+      <PageHeader title="الأتمتة" subtitle="المدعوم: فحص البيانات المحلية، فحص إعدادات المنظومة وعينة استخدام المساعد. الباقي غير منفّذ. مفاتيح التشغيل تخص المتصفح ده، مش تعطيل جدول الخادم."
         actions={<Button onClick={() => executeJobNow(AUTOMATION_JOBS[0])} disabled={!!busyJob || jobsState.data_watchdog?.enabled===false}>تشغيل فحص جودة البيانات</Button>} />
       {lastReport && <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h2 className="text-sm font-bold">{AUTOMATION_JOBS.find(job=>job.id===lastReport.jobId)?.name}</h2>
         <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
           {lastReport.status==='local_fallback'?'فحص محلي لبيانات التطبيق':lastReport.status==='success'?'اكتمل الفحص':lastReport.summary?.note||lastReport.summary?.statusLabel||'راجع حالة التنفيذ في السجل'}
           {Number.isFinite(lastReport.processedCount)&&` · ${lastReport.processedCount} سجل`}
+          {lastReport.summary?.note&&<span className="block">{lastReport.summary.note}</span>}
+          {lastReport.summary?.statusLabel&&<span className="block">{lastReport.summary.statusLabel}</span>}
         </p>
       </section>}
 
@@ -109,19 +120,20 @@ export default function AdminAutomation({ setMsg }) {
                   <h3 className="text-sm font-extrabold text-nile dark:text-white">{job.name}</h3>
                   <button
                     type="button"
+                    disabled={!!busyJob||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                     onClick={() => toggleJob(job.id)}
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                       enabled ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
                     }`}
                   >
                     {enabled ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
-                    <span>{enabled ? 'الزر متاح' : 'الزر متوقف'}</span>
+                    <span>{!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?'غير منفّذ':enabled ? 'الزر متاح' : 'الزر متوقف'}</span>
                   </button>
                 </div>
                 <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{job.description}</p>
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                  <span className="rounded-lg bg-paper px-2 py-0.5 font-mono dark:bg-night">Cron: {job.schedule}</span>
-                  <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">سياسة الإعادة: {job.retryPolicy}</span>
+                  <span className="rounded-lg bg-paper px-2 py-0.5 font-mono dark:bg-night">تشغيل يدوي من هنا</span>
+                  <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">مفيش إعادة تلقائية من الشاشة</span>
                   {st.lastRunAt && (
                     <span className="rounded-lg bg-mint-wash/60 px-2 py-0.5 font-bold text-brand dark:bg-brand/15 dark:text-mint">
                       آخر تشغيل: {new Date(st.lastRunAt).toLocaleTimeString('ar-EG-u-nu-latn')} ({st.lastDurationMs ?? '—'}ms · {st.lastProcessed ?? '—'} سجل)
@@ -136,12 +148,12 @@ export default function AdminAutomation({ setMsg }) {
                 </span>
                 <button
                   type="button"
-                  disabled={!enabled || !!busyJob}
+                  disabled={!enabled || !!busyJob||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                   onClick={() => executeJobNow(job)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
                 >
                   <Play size={12} />
-                  <span>{isRunning ? 'جاري التنفيذ...' : 'تشغيل يدوي الآن'}</span>
+                  <span>{isRunning ? 'جاري التنفيذ...' : !IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?'غير منفّذ':'تشغيل يدوي الآن'}</span>
                 </button>
               </div>
             </div>
@@ -154,8 +166,8 @@ export default function AdminAutomation({ setMsg }) {
       <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-extrabold text-nile dark:text-white">🌐 فاحص البوابات الحكومية والمصادر الرسمية المعتمدة ({VERIFIED_SOURCES.length} بوابة)</h3>
-            <p className="text-xs text-slate-500">قائمة النطاقات السيادية الموثقة التي يعتمد عليها الرادار وكتالوج الخدمات</p>
+            <h3 className="text-sm font-extrabold text-nile dark:text-white">🌐 قائمة روابط مراجع الدليل ({VERIFIED_SOURCES.length} بوابة)</h3>
+            <p className="text-xs text-slate-500">قائمة مراجع، فيها مواقع جهات ومصادر تجميعية. فتح الرابط مش إثبات مراجعة أو توفر حالي.</p>
           </div>
           <span className="rounded-full bg-mint-wash px-3 py-1 text-[11px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">قائمة مراجع للبوابات المسجّلة</span>
         </div>
@@ -163,10 +175,10 @@ export default function AdminAutomation({ setMsg }) {
           {VERIFIED_SOURCES.map((src, i) => (
             <div key={src.sourceId || src.id || i} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
               <div className="min-w-0">
-                <p className="truncate font-bold text-nile dark:text-white">{src.sourceName}</p>
-                <p className="truncate text-[10px] text-slate-500" dir="ltr">{src.domain} · {src.lastVerifiedAt}</p>
+                <p className="truncate font-bold text-nile dark:text-white">{src.label}</p>
+                <p className="truncate text-[10px] text-slate-500" dir="ltr">{src.domain} · بدون فحص حي هنا</p>
               </div>
-              <a href={src.officialUrl} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-brand/15 px-2.5 py-1 text-[10px] font-bold text-brand dark:text-mint">فحص ↗</a>
+              <a href={src.url} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-brand/15 px-2.5 py-1 text-[10px] font-bold text-brand dark:text-mint">فتح المصدر ↗</a>
             </div>
           ))}
         </div>
@@ -175,11 +187,11 @@ export default function AdminAutomation({ setMsg }) {
       {/* Execution History Log */}
       <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-extrabold text-nile dark:text-white">📜 سجل تشغيل مهام الأتمتة (Execution History & Audit Logs)</h3>
-          <button type="button" onClick={loadRuns} className="text-xs font-bold text-brand underline">تحديث السجل</button>
+          <h3 className="text-sm font-extrabold text-nile dark:text-white">📜 سجل تشغيل المهام · أحدث 25 سجل مؤرّخ</h3>
+          <button type="button" onClick={loadRuns} disabled={historyState==='loading'||!!busyJob} className="text-xs font-bold text-brand underline">تحديث السجل</button>
         </div>
         <div className="max-h-56 overflow-y-auto space-y-1.5 text-xs">
-          {runs.map(r => (
+          {historyState==='ready'&&runs.map(r => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
               <div className="flex items-center gap-2">
                 <span className="font-semibold">{({success:'اكتمل',warning:'تحذير',unavailable:'غير متاح',not_implemented:'غير منفّذ',local_fallback:'فحص محلي'})[r.status]||'حالة غير معروفة'}</span>
