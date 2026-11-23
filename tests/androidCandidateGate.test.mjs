@@ -38,10 +38,12 @@ test('native smoke-only path is confined to private staging and cannot publish',
 
 test('build302 requires exact delivered301 hash/signer and actual in-place upgrade',()=>{assert.match(workflow,/steps.plan.outputs.build == '302'/);assert.match(workflow,/gh run download 45078583110/);assert.match(workflow,/4d13663c1ca809633589a76cc829b5b927921746231a661c3a46fe5152ef88a9/);const gate=workflow.slice(workflow.indexOf('- name: Test upgrade from the privately delivered'),workflow.indexOf('- name: Test the exact signed candidate'));assert.match(gate,/verify-apk-signer.sh/);assert.match(gate,/bash scripts\/test-android-upgrade.sh/);assert.ok(gate.indexOf('sha256sum --check --strict')<gate.indexOf('adb uninstall'));assert.match(gate,/ANDROID_SERIAL: emulator-5554/);assert.match(workflow,/actions: read/)})
 
-test('integrated310 preserves public305 metadata and checks exact private309 upgrade',()=>{
+test('next integrated candidate preserves public305 metadata and reserves a build above immutable310',()=>{
  const planner=fs.readFileSync(new URL('../scripts/plan-android-release.mjs',import.meta.url),'utf8')
- assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,310\)/)
+ assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,311\)/)
  assert.equal(JSON.parse(fs.readFileSync(new URL('../public/version.json',import.meta.url),'utf8')).build,305)
+ assert.doesNotMatch(planner,/ليست منشورة/)
+ assert.match(planner,/التحقق على الأجهزة الفعلية/)
  const gate=workflow.slice(workflow.indexOf('- name: Test private309'),workflow.indexOf('- name: Test the exact signed candidate'))
  assert.match(gate,/steps.plan.outputs.build == '310'/)
  assert.match(gate,/gh run download 45248794814/)
@@ -49,4 +51,17 @@ test('integrated310 preserves public305 metadata and checks exact private309 upg
  assert.ok(gate.indexOf('sha256sum --check --strict')<gate.indexOf('adb uninstall'))
  assert.match(gate,/verify-apk-signer.sh/)
  assert.match(gate,/test-android-upgrade.sh/)
+})
+
+test('next candidate pins exact inspected310 upgrade without weakening prior guards',()=>{
+ const gate=workflow.slice(workflow.indexOf('- name: Test private310'),workflow.indexOf('- name: Test the exact signed candidate'))
+ assert.match(gate,/steps.plan.outputs.build == '311'/)
+ assert.match(gate,/gh run download 45281843427/)
+ assert.match(gate,/11b67ecc9e7d436e30d41539778901880f509180a6218a5e8594368cf000fa6d/)
+ assert.ok(gate.indexOf('sha256sum --check --strict')<gate.indexOf('adb uninstall'))
+ assert.match(gate,/verify-apk-signer.sh/)
+ assert.match(gate,/test-android-upgrade.sh/)
+ const planner=fs.readFileSync(new URL('../scripts/plan-private310-upgrade.mjs',import.meta.url),'utf8')
+ assert.match(planner,/plan.build!==311/)
+ assert.match(planner,/baselineBuild:310/)
 })

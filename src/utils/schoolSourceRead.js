@@ -1,0 +1,32 @@
+export const SCHOOL_SOURCE_TIMEOUT_MS = 12000
+export const SCHOOL_MANAGED_LIMIT = 400
+
+export async function readSchoolSource(read, timeout = SCHOOL_SOURCE_TIMEOUT_MS) {
+  let timer
+  try {
+    const value = await Promise.race([
+      Promise.resolve().then(read),
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('school-source-timeout')), timeout) })
+    ])
+    return { state: 'ready', value }
+  } catch {
+    return { state: 'failed', value: null }
+  } finally { clearTimeout(timer) }
+}
+
+export function schoolBulkPayload(snapshot) {
+  if (!snapshot.exists()) return { items: [], syncedAt: '' }
+  const value = snapshot.data()
+  if (!Array.isArray(value.items) || value.items.some(item => !item || typeof item !== 'object' || Array.isArray(item))) {
+    throw new Error('invalid-school-source')
+  }
+  return { items: value.items, syncedAt: typeof value.syncedAt === 'string' ? value.syncedAt : '' }
+}
+
+export function cachedSchoolPayload(raw) {
+  try {
+    const value = JSON.parse(raw)
+    if (!Array.isArray(value?.items) || value.items.some(item => !item || typeof item !== 'object' || Array.isArray(item))) return { items: [], syncedAt: '' }
+    return { items: value.items, syncedAt: typeof value.syncedAt === 'string' ? value.syncedAt : '' }
+  } catch { return { items: [], syncedAt: '' } }
+}

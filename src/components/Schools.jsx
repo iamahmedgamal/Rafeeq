@@ -7,13 +7,14 @@ import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useEffect, useMemo, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
 import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion, schoolFieldEvidence } from '../utils/catalogBrowse'
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
+import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
@@ -61,40 +62,45 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [checkedDocs, setCheckedDocs] = useState({})
   const [syncedSchools, setSyncedSchools] = useState(() => {
-    try {
-      const raw = localStorage.getItem(SCHOOLS_CACHE_KEY)
-      return raw ? JSON.parse(raw) : { items: [], syncedAt: '' }
-    } catch {
-      return { items: [], syncedAt: '' }
-    }
+    try { return cachedSchoolPayload(localStorage.getItem(SCHOOLS_CACHE_KEY)) }
+    catch { return { items: [], syncedAt: '' } }
   })
-
   const [managedSchools, setManagedSchools] = useState([])
+  const [managedState, setManagedState] = useState('idle')
+  const [bulkState, setBulkState] = useState('loading')
+  const [sourceRetry, setSourceRetry] = useState(0)
+  const [managedCapped, setManagedCapped] = useState(false)
   useEffect(() => {
     if (sub !== 'dir') return
     let active = true
-    getDocs(query(collection(db, 'schoolsCatalog'), orderBy('name'), limit(400)))
-      .then(snapshot => {
-        if (active) setManagedSchools(snapshot.docs.map(item => ({ ...item.data(), id: item.id })))
-      })
-      .catch(() => {})
+    setManagedState('loading')
+    readSchoolSource(async () => {
+      const snapshot = await getDocsFromServer(query(collection(db, 'schoolsCatalog'), orderBy('name'), limit(SCHOOL_MANAGED_LIMIT + 1)))
+      return snapshot.docs.map(item => ({ ...item.data(), id: item.id }))
+    }).then(result => {
+      if (!active) return
+      setManagedState(result.state)
+      if (result.state === 'ready') {
+        setManagedCapped(result.value.length > SCHOOL_MANAGED_LIMIT)
+        setManagedSchools(result.value.slice(0, SCHOOL_MANAGED_LIMIT))
+      }
+    })
     return () => { active = false }
-  }, [sub])
+  }, [sub, sourceRetry])
 
   useEffect(() => {
-    getDoc(doc(db, 'schoolsCatalog', 'egyptschools_info'))
-      .then(snap => {
-        if (snap.exists()) {
-          const d = snap.data()
-          if (Array.isArray(d.items) && d.items.length) {
-            const payload = { items: d.items, syncedAt: d.syncedAt || '' }
-            setSyncedSchools(payload)
-            try { localStorage.setItem(SCHOOLS_CACHE_KEY, JSON.stringify(payload)) } catch {}
-          }
-        }
+    let active = true
+    setBulkState('loading')
+    readSchoolSource(async () => schoolBulkPayload(await getDocFromServer(doc(db, 'schoolsCatalog', 'egyptschools_info'))))
+      .then(result => {
+        if (!active) return
+        setBulkState(result.state)
+        if (result.state !== 'ready') return
+        setSyncedSchools(result.value)
+        try { localStorage.setItem(SCHOOLS_CACHE_KEY, JSON.stringify(result.value)) } catch { /* in-memory result remains usable */ }
       })
-      .catch(() => {})
-  }, [])
+    return () => { active = false }
+  }, [sourceRetry])
 
   const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, syncedSchools?.items, managedSchools), [syncedSchools, managedSchools])
 
@@ -203,6 +209,13 @@ export default function Schools({ onOpenService, lang='ar' }) {
 
       {sub === 'dir' && (
         <div className="space-y-3 ps-12">
+          <div data-testid="school-source-status" role="status" className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+            {(bulkState === 'loading' || managedState === 'loading') && <p>جاري مراجعة اتصال دليل المدارس. البيانات الظاهرة قد تكون محفوظة من قبل.</p>}
+            {(bulkState === 'failed' || managedState === 'failed') && <p>تحديث دليل المدارس ما اكتملش. المعروض من الدليل الأساسي وآخر بيانات اتحملت، وممكن ما يشملش أحدث التعديلات. ده مش تأكيد إن مفيش مدارس أو تعديلات.</p>}
+            {bulkState === 'ready' && managedState === 'ready' && <p>اتحمّلت بيانات الدليل المتاحة. ده مش تحقق رسمي جديد من كل مدرسة أو مصروفاتها.</p>}
+            <p>البحث والترتيب هنا في البيانات المحمّلة بس. {managedCapped ? 'في إضافات تانية مش ظاهرة: المعروض أول 400 سجل إداري بالاسم.' : 'تحميل الإضافات الإدارية محدود بأول 400 سجل بالاسم.'}</p>
+            <button type="button" disabled={bulkState === 'loading' || managedState === 'loading'} onClick={() => setSourceRetry(value => value + 1)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">إعادة تحميل دليل المدارس</button>
+          </div>
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mint-wash/50 p-3 text-xs dark:bg-night">
               <div>
