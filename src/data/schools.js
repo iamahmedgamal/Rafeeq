@@ -48,12 +48,22 @@ const SCHOOLS_RAW = [
     "name": "المدرسة المصرية اليابانية بالشيخ زايد (EJS Sheikh Zayed)",
     "type": "المدارس اليابانية",
     "area": "الجيزة · الشيخ زايد",
-    "address": "الحي الحادي عشر، الشيخ زايد، الجيزة",
+    "address": "الحي 11، مدينة الشيخ زايد، الجيزة",
     "fees": "مصروفات الصف والمسار والسنة غير مؤكدة؛ راجع المدرسة",
     "lat": 30.0382,
     "lng": 30.9615,
-    "url": "https://egyptschools.info/",
-    "generalMinistryHotline": "19126"
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "generalMinistryHotline": "19126",
+    "fieldSources": {
+      "address": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة فيوتشرز للغات بمدينة نصر (Futures Language Schools)",
@@ -179,11 +189,21 @@ const SCHOOLS_RAW = [
     "name": "المدرسة المصرية اليابانية — حدائق أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · حدائق أكتوبر",
-    "address": "شارع بابا عز، حدائق أكتوبر، الجيزة",
+    "address": "مساكن دهشور، أمام المركز الطبي، حدائق أكتوبر، الجيزة",
     "phone": "+201155233731",
     "lat": 29.88581,
     "lng": 31.06744,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "fieldSources": {
+      "address": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "المدرسة المصرية اليابانية — الشيخ زايد",
@@ -209,11 +229,21 @@ const SCHOOLS_RAW = [
     "name": "المدرسة المصرية اليابانية — المنطقة الصناعية 6 أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · 6 أكتوبر",
-    "address": "المنطقة الصناعية، قسم ثان 6 أكتوبر، الجيزة",
+    "address": "الحي 11 الشماليات، المنطقة الصناعية، 6 أكتوبر، الجيزة",
     "phone": "+201145623295",
     "lat": 29.93194,
     "lng": 30.88256,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "fieldSources": {
+      "address": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة المتفوقات في العلوم والتكنولوجيا (STEM) — المعادي",
@@ -238,11 +268,21 @@ const SCHOOLS_RAW = [
   {
     "name": "المدرسة المصرية اليابانية ببنها",
     "type": "المدارس اليابانية",
-    "area": "القليوبية · بنها (الرملة)",
-    "address": "قرية الرملة، بنها، القليوبية",
+    "area": "القليوبية · بنها",
+    "address": "قسم أول، الجزء الجنوبي، بنها، القليوبية",
     "lat": 30.44151,
     "lng": 31.16758,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "fieldSources": {
+      "address": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة المتفوقين STEM الغربية (طنطا)",
@@ -604,11 +644,21 @@ const SCHOOLS_RAW = [
     "name": "المدرسة المصرية اليابانية بالحي الثالث — 6 أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · 6 أكتوبر",
-    "address": "الحي الثالث، مدينة 6 أكتوبر، الجيزة",
+    "address": "قسم أول أكتوبر، شياخة الحي الثالث، 6 أكتوبر، الجيزة",
     "phone": "",
     "lat": 29.9675,
     "lng": 30.9412,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "fieldSources": {
+      "address": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالإسكندرية",
@@ -673,11 +723,25 @@ const SCHOOLS_RAW = [
     "name": "مدرسة فيكتوريا كوليدج بالإسكندرية",
     "type": "لغات / خاص",
     "area": "الإسكندرية · فيكتوريا",
-    "address": "فيكتوريا، الرمل، الإسكندرية",
-    "phone": "",
+    "address": "8 شارع الميثاق، السيوف بحري، قسم أول المنتزه، الإسكندرية",
+    "phone": "+201220624563",
     "lat": 31.2465,
     "lng": 29.9788,
-    "url": "https://egyptschools.info/"
+    "url": "https://gani.edu.eg/schools/1774532549019",
+    "fieldSources": {
+      "phone": {
+        "url": "https://gani.edu.eg/schools/1774532549019",
+        "checkedAt": "2026-11-23"
+      },
+      "address": {
+        "url": "https://gani.edu.eg/schools/1774532549019",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://gani.edu.eg/schools/1774532549019",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "id": "ejs-sheikh-zayed",
@@ -911,8 +975,18 @@ const SCHOOLS_RAW = [
     "fees": "تحددها الوزارة سنوياً",
     "lat": 30.0154,
     "lng": 31.4512,
-    "address": "حي النرجس، التجمع الخامس، القاهرة الجديدة",
-    "url": "https://ejs4students.moe.gov.eg/"
+    "address": "جاردينيا هايتس (أبو الهول سابقًا)، جنينة المستثمرين الجنوبية، التجمع الخامس، خلف سور الغابة المتحجرة، القاهرة الجديدة",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "fieldSources": {
+      "address": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة المتفوقين STEM — القاهرة الجديدة (التجمع الثالث)",
@@ -973,11 +1047,21 @@ const SCHOOLS_RAW = [
     "name": "المدرسة المصرية اليابانية بأسيوط الجديدة",
     "type": "المدارس اليابانية",
     "area": "أسيوط · أسيوط الجديدة",
-    "address": "مدينة أسيوط الجديدة",
+    "address": "أسيوط الجديدة، ابني بيتك، المرحلة الثانية، بجوار عمارات محلب",
     "phone": "+201006984061",
     "lat": 27.28819,
     "lng": 31.27295,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "fieldSources": {
+      "address": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      },
+      "url": {
+        "url": "https://ejs4students.moe.gov.eg/programs/",
+        "checkedAt": "2026-11-23"
+      }
+    }
   },
   {
     "name": "مدرسة المتفوقين STEM أسيوط",
