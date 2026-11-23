@@ -1,0 +1,7 @@
+# Private307 native receipt
+
+23November2026,19:33Cairo. Run https://github.com/iamahmedgamal/Rafeeq/actions/runs/45226094051 completedSUCCESS,exact6226075070ed137bc8b6334c0bed70ae6c088ef4,private staging/rafeeq-native-audio-r147,publishfalse,publicationjobSKIPPED.2.10.14/build307 packageeg.rafeeq.app. APKsha25653a1bba261c330213476deccff27b480e3e200d0d691a0612dbd1eb107ec1563. Signer8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73matchesapproved.
+
+CIdependency/unit/lint/build/rules/signedAndroidcompile and305→307marker-retaining upgrade passed. ExactAPKbuild-info matchesrun/source. Sourceaudio6files byte-match both APKweb assets and compiled raw resources, filenames obfuscated so matchedbySHA256. Actualnative9screen contact inspected:7identitycheckedHome/services/transit/family/worship/bills/coldrelaunch plus2Productsentries/backhome. Readableintendedofflinestates, noblank/crash;resultnoerrors/nofatal/no diagnosticwarnings. Timingsinclude evidencecapture overhead, not responsivenessbenchmark.
+
+No audible radio, physicalnotification/channelcache, background/lockscreen/camera/widget proof. Delayedredirectstop timing not executedinthis offline run. A2/A10remainPARTIAL,A13NOTDONE;accepted66.67unchanged. No100%or70%claim. Notpublished. Privateownerchecklistprepared separatelywithoutprivateexecutionrecords. Currentservercompatibility/index/oldtabreleasegatesremain;shippingthiscandidatepubliclynotauthorized. Frozenhelperbaseline0234c46neveroverwritten.
