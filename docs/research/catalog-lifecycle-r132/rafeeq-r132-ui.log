@@ -1,0 +1,54 @@
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"perKindFirst20":true}
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval true
+eval {"cancelKindAndSidebarPreserveSelection":true}
+eval true
+eval true
+eval true
+eval {"malformedPreviewRejected":true}
+eval true
+eval true
+BODY 2617|انتقل إلى المحتوى
+
+المحتوى والبيانات
+
+المواصلات المجتمعية
+
+تنبيهات تحتاج مراجعتك الآن: تذاكر مفتوحة (1)
+فتح التذاكر
+إدارة المواصلات
+
+راجع الخطوط المقترحة والبلاغات واستورد بيانات المواصلات.
+
+تحديث البيانات
+استيراد ومراجعة الدليل
+
+JSON وCSV. البيانات بتوصل لمسودة مراجعة، وبعدها تقدر تعتمد أو ترفض الصفوف.
+
+ملف الاستيراد
+السفر وسوبر جيت
+المواصلات
+قالب CSV
+قالب JSON
+معاينة ملف
+
+وصف الشركة والمسار والمدن والموعد المذكور والمدة والرابط فقط، بمصدر وتاريخ. مش اعتماد سعر أو توفر مقاعد أو جدول دائم. الحقول fareVerifiedAt وscheduleVerifiedAt والأجور مش مقبولة هنا.
+
+رد المعاينة غير متوافق. مفيش صف اتنشر. راجع سجل الدفعات قبل إعادة رفع نفس الملف.
+
+سجل الدفعات
+تحديث
+
+سجل النوع المختار فقط، 20 دفعة في القر MAIN:4724.78125:1 SY:430 H:4789
