@@ -14,7 +14,7 @@ const visaRows = new Set(VISA_GUIDES.flatMap(g => g.types.flatMap(t => { const p
 const vaccines = new Set(FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).map(row => row.id))
 export function validateEditableAppContent(input) {
   const value = validateAppContentPublication(input)
-  if (!value || value.items.some(item => ['variants','variantLogistics'].includes(item.kind) ? !variants.has(JSON.stringify([item.serviceId, item.variantId])) : ['embassyNote','embassyDetails'].includes(item.kind) ? !embassies.has(item.cityId) : ['visaNote','visaProcedure'].includes(item.kind) ? !visas.has(JSON.stringify([item.countryId, item.typeId])) : item.kind === 'visaDocument' ? !visaRows.has(JSON.stringify([item.countryId, item.typeId, item.rowId])) : item.kind === 'familyVaccines' ? !vaccines.has(item.itemId) : true)) return null
+  if (!value || value.items.some(item => ['variants','variantLogistics'].includes(item.kind) ? !variants.has(JSON.stringify([item.serviceId, item.variantId])) : ['embassyNote','embassyDetails'].includes(item.kind) ? !embassies.has(item.cityId) : ['visaNote','visaProcedure','visaEligibility'].includes(item.kind) ? !visas.has(JSON.stringify([item.countryId, item.typeId])) : item.kind === 'visaDocument' ? !visaRows.has(JSON.stringify([item.countryId, item.typeId, item.rowId])) : item.kind === 'familyVaccines' ? !vaccines.has(item.itemId) : true)) return null
   return value
 }
 export const handleAppContentPublication = createContentPublicationHandler({ kind: 'appContent', auditName: 'app_content', validate: validateEditableAppContent, fields: ['schemaVersion', 'items'], empty: () => ({ schemaVersion: 1, items: [] }), count: value => value.items.length })

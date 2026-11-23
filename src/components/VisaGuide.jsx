@@ -3,7 +3,7 @@ import { mergeVisaDocumentOverrides } from '../utils/visaDocumentOverrides'
 import { Check, ExternalLink, FileText } from 'lucide-react'
 import { VISA_GUIDES } from '../data/visaGuides'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { normalizeAppContent, visaNoteFor, visaProcedureFor } from '../utils/appContent'
+import { normalizeAppContent, visaNoteFor, visaProcedureFor, visaEligibilityFor } from '../utils/appContent'
 
 const KIND = { official: 'رسمي', 'official-listing': 'قائمة على منصة رسمية', 'authorized-agent': 'وكيل معتمد' }
 
@@ -24,6 +24,7 @@ export default function VisaGuide() {
   const g = VISA_GUIDES[ci]
   const t = g.types[ti] || g.types[0]
   const procedure = visaProcedureFor(appContent?.items, g.id, t.id)
+  const eligibility = visaEligibilityFor(appContent?.items, g.id, t.id)
   const prep = mergeVisaDocumentOverrides(g.id, t, appContent?.items)
   const documentRevision = JSON.stringify([...prep.documents, ...prep.guidance].map(row => [row.id, row.text, row.contentSource]))
   useEffect(() => { setPrepared({}) }, [documentRevision])
@@ -38,7 +39,7 @@ export default function VisaGuide() {
       <p data-testid="visa-selected-type" className="rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold leading-6 text-brand dark:text-mint">{g.country} · {t.name}</p>
       <details className="text-xs leading-6 text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">حدود الدليل ومراجعة المصادر · <bdi dir="ltr" className="inline-block whitespace-nowrap">{g.readAt}</bdi></summary><p className="pt-1">{g.intro} تاريخ اطلاعنا على المصادر: {g.readAt} (مش تاريخ نشرها).</p></details>
       <div className="space-y-3 rounded-2xl bg-paper p-3 text-xs leading-6 dark:bg-night">
-        <details className="rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer text-xs font-bold">قبل تجهيز الأوراق · مين يقدر يقدّم؟</summary><p className="pt-2">{t.eligibility.text}<Srcs ids={t.eligibility.src} byId={byId} /></p></details>
+        <details className="rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer text-xs font-bold">قبل تجهيز الأوراق · مين يقدر يقدّم؟</summary><p className="pt-2">{eligibility?.patch.eligibility || t.eligibility.text}{eligibility?.patch.eligibility ? <a data-testid="visa-eligibility-source" href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر تعديل الأهلية · <bdi dir="ltr">{eligibility.sourceDate}</bdi></a> : <Srcs ids={t.eligibility.src} byId={byId} />}</p></details>
         {!!prep.guidance.length&&<section className="space-y-2 rounded-xl border border-amber-200 p-3 dark:border-amber-900"><h4 className="text-xs font-bold">شروط وتنبيهات، مش أوراق تتحط عليها علامة تجهيز</h4>{prep.guidance.map(d=><p key={d.id} className="text-xs leading-6">{d.text}{d.contentSource ? <a href={d.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل البند · <bdi dir="ltr">{d.contentSource.date}</bdi></a> : <Srcs ids={d.src} byId={byId}/>}</p>)}</section>}
         <section aria-label="قائمة تجهيز أوراق التأشيرة" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="flex items-center gap-2 text-sm font-extrabold"><FileText size={17}/>قائمة تجهيز الأوراق</h4><span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:text-mint">{Object.values(prepared).filter(Boolean).length} / {prep.documents.length} اتجهز</span></div>
@@ -59,7 +60,8 @@ export default function VisaGuide() {
         <Block title="التكلفة">{t.costs.map((c, i) => <p key={i}><b>{c.label}:</b> {c.unknown ? 'غير متاح' : c.amount}{c.kind ? ' (' + ({ base: 'رسم أساسي، مش الإجمالي', appointment: 'رسم موعد، مش تكلفة الفحص', extra: 'رسم إضافي', total: 'الإجمالي' }[c.kind] || c.kind) + ')' : ''}{c.note ? '.' : ''}{c.note ? String(c.note).split('\n').map((line, j) => <span key={j} className="mt-1 block">{line}</span>) : null}<Srcs ids={c.src} byId={byId} /></p>)}</Block>
         <Block title="الفحص الطبي"><p>{t.medical.text}<Srcs ids={t.medical.src} byId={byId} /></p></Block>
         {(() => { const n = visaNoteFor(appContent?.items, g.id, t.id); return n ? <p data-testid="visa-note" className="rounded-xl bg-white p-2 dark:bg-night-2">{n.patch.note} <a href={n.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> (اتقرا {n.sourceDate}).</p> : null })()}
-        {!!t.caveats?.length && <Block title="لازم تعرف"><ul className="list-disc ps-5">{t.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul></Block>}
+        {!!(eligibility?.patch.caveats || t.caveats)?.length && <Block title="لازم تعرف"><ul className="list-disc ps-5">{(eligibility?.patch.caveats || t.caveats).map((c, i) => <li key={i}>{c}</li>)}</ul>{eligibility?.patch.caveats&&<p className="mt-2"><a data-testid="visa-caveats-source" href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل التنبيهات · <bdi dir="ltr">{eligibility.sourceDate}</bdi></a></p>}</Block>}
+        {eligibility&&<p data-testid="visa-eligibility-scope" className="rounded-xl border border-line p-3 text-xs leading-6">تعديل بمصدر على {Object.keys(eligibility.patch).map(key=>key==='eligibility'?'الأهلية':'التنبيهات').join(' و')} فقط. <a href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · اتقرا <bdi dir="ltr">{eligibility.sourceDate}</bdi>. مش تأكيد جديد للأوراق أو الرسوم أو الفحص الطبي، ومش ضمان قبول التأشيرة.</p>}
       </div>
       {t.id === 'work' && !!g.medicalCenters && (
         <details className="rounded-2xl bg-paper p-3 text-xs dark:bg-night">

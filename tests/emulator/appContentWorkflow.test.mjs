@@ -190,3 +190,17 @@ test('visa document rows use settings-only atomic revisions, removal/history/res
  assert.deepEqual((await call('read')).body.value,value);assert.deepEqual(await read('settings/appContent/versions/'+first),original)
  assert.equal(await count('auditLog'),3);assert.equal(await count('settings/appContent/versions'),4)
 })
+test('visa eligibility uses actual atomic publication, revision conflict and restorable history without altering other visa fields',async t=>{
+ boundary(t);await reset()
+ const item={kind:'visaEligibility',countryId:'sa',typeId:'tourist',patch:{eligibility:'Synthetic local eligibility',caveats:['Synthetic local caution']},sourceUrl:'https://example.test/visa',sourceDate:'2026-11-23'}
+ const value={schemaVersion:1,items:[item]},head=await call('read')
+ const saved=await call('save',{baseRevision:head.body.revision,value});assert.equal(saved.status,200)
+ assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1)
+ const next=await call('read'),later={schemaVersion:1,items:[{...item,patch:{eligibility:'Revised local eligibility'}}]}
+ assert.equal((await call('save',{baseRevision:next.body.revision,value:later})).status,200)
+ assert.equal((await call('save',{baseRevision:next.body.revision,value})).status,409)
+ const current=await call('read');assert.equal((await call('restore',{baseRevision:current.body.revision,version:saved.body.version})).status,200)
+ assert.deepEqual((await call('read')).body.value,value)
+ const latest=await call('read');assert.equal((await call('save',{baseRevision:latest.body.revision,value:{schemaVersion:1,items:[{...item,patch:{medical:'Not permitted'}}]}})).status,400)
+ assert.equal(await count('auditLog'),3)
+})
