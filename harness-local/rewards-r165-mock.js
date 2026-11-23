@@ -1,0 +1,3 @@
+window.__rfqDevSignIn=()=>Promise.resolve();window.__calls=[];window.__mode='error'
+const row={id:'synthetic-one',revision:'revision-one',title:'مكافأة مستقلة',titleEn:'Independent reward',kind:'theme',target:'royal_gold',cost:20,days:7,stock:0,perUser:1,minXp:0,enabled:false}
+export async function adminApi(path,payload){if(payload.action==='points_catalog_list')return window.__mode==='error'?{ok:false,error:'Synthetic unavailable'}:{ok:true,rows:[row],redemptions:[]};window.__calls.push(structuredClone(payload));if(window.__mode==='conflict')return{ok:false,error:'المكافأة اتغيّرت'};if(window.__mode==='held')return new Promise(r=>window.__release=()=>r({ok:true,expiresAt:'2026-12-01T00:00:00Z'}));return{ok:true,expiresAt:'2026-12-01T00:00:00Z'}}
