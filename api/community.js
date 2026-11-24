@@ -1046,7 +1046,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       const d = Math.max(1, Math.min(365, Math.floor(Number(days) || 30)))
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
-      const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
+      if(!subRes.ok&&subRes.status!==404)return res.status(503).json({error:'تعذر تأكيد الاشتراك الحالي'})
+      const subRaw=subRes.ok?await subRes.json():null,cur=subRaw?fromFsDoc(subRaw):{}
+      if(Object.hasOwn(req.body,'expectedSubscription')&&JSON.stringify(Object.keys({...cur,...(req.body.expectedSubscription||{})}).sort().map(key=>[key,cur[key]??null]))!==JSON.stringify(Object.keys({...cur,...(req.body.expectedSubscription||{})}).sort().map(key=>[key,req.body.expectedSubscription?.[key]??null])))return res.status(409).json({error:'الاشتراك اتغيّر بعد المراجعة'})
+      const profileRaw=await readRewardDoc('communityProfiles/'+targetUid)
+      if(!profileRaw)return res.status(404).json({error:'ملف العضو غير موجود'})
       const curExp = Date.parse(cur.expiresAt || '')
       const baseTime = Number.isFinite(curExp) && curExp > now ? curExp : now
       const expIso = new Date(baseTime + d * 86400000).toISOString()
@@ -1064,20 +1068,21 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
               expiresAt: expIso,
               grantedBy: staff.email,
               updatedAt: nowIso
-            }),
+            },subRaw?{updateTime:subRaw.updateTime}:{exists:false}),
             // Only touch isPro on the profile (other profile fields are preserved).
-            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, proAppearanceUntil:expIso, updatedAt: nowIso })
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, proAppearanceUntil:expIso, updatedAt: nowIso },{updateTime:profileRaw.updateTime}),
+            {currentDocument:{exists:false},update:{name:docName(`proAuditLogs/${crypto.randomUUID()}`),fields:toFsDoc({action:'admin_grant_pro',uid:targetUid,by:staff.email,days:d,at:nowIso,previousExpiresAt:cur.expiresAt||'',expiresAt:expIso})}}
           ]
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر منح الاشتراك' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: toFsDoc({ action: 'admin_grant_pro', uid: targetUid, by: staff.email, days: d, at: nowIso }) }) }).catch(() => {})
       return res.status(200).json({ ok: true, expiresAt: expIso })
     }
 
     if (action === 'admin_dm_user') {
       const { targetUid, targetEmail = '', targetName = '', body } = req.body || {}
-      const cleanBody = String(body || '').trim().slice(0, 1000)
+      const cleanBody = String(body || '').trim()
+      if(cleanBody.length>1000)return res.status(400).json({error:'الرسالة حدها1000 حرف، من غير قص تلقائي'})
       if (!isSafeId(targetUid) || !cleanBody) return res.status(400).json({ error: 'targetUid والرسالة مطلوبان' })
       const ticketId = `dm_${now}_${targetUid.slice(0, 6)}`
       const r = await fetch(`${base}:commit`, {
@@ -1106,7 +1111,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
                 sentBy: staff.email
               })
             }
-          }]
+          },{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:toFsDoc({action:'community_member_direct_message',targetUid,ticketId,by:staff.email,at:nowIso})}}]
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر إرسال الرسالة' })

@@ -1,4 +1,4 @@
-const keys=['displayName','username','customTag','avatarId','frameId','points','manualBadges']
+const keys=['displayName','username','customTag','avatarId','frameId','points','manualBadges','nameColor','emoteId']
 const canonical=value=>JSON.stringify(value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.keys(value).sort().map(key=>[key,JSON.parse(canonical(value[key])||'null')])):value)
 export function profilePatch(beforeForm,afterForm,profile={}){
  const after={},expected={}

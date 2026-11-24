@@ -1,3 +1,4 @@
+import {profilePatch} from './admin/userProfilePatch'
 import {moderationSettingsSnapshot,moderationSettingsDraft} from './admin/moderationSettings'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import ConfirmModal from './components/ui/ConfirmModal'
@@ -56,10 +57,20 @@ export default function AdminCommunity({ onInspectUser }) {
   const [selectedUid, setSelectedUid] = useState('')
   const [postFilter, setPostFilter] = useState('all')
   const [editUser, setEditUser] = useState(null) // { uid, displayName, username, avatarId, points, manualBadges, customTag, nameColor }
+  const [profileReview,setProfileReview]=useState(null),[profileSaving,setProfileSaving]=useState(false),[profileError,setProfileError]=useState('')
+  const profileLock=useRef(false),profileOpenLock=useRef(false)
+  const profileForm=profile=>({displayName:profile.displayName||'',username:profile.username||'',avatarId:profile.avatarId||'av_1',points:profile.points??0,manualBadges:profile.manualBadges||[],customTag:profile.customTag||null,nameColor:profile.nameColor||''})
+  const openMemberEditor=async uid=>{if(profileOpenLock.current)return;profileOpenLock.current=true;try{const accountUid=auth.currentUser?.uid,snapshot=await getDoc(doc(db,'communityProfiles',uid));if(!snapshot.exists()||accountUid!==auth.currentUser?.uid)throw Error();const profile=snapshot.data(),form=profileForm(profile);setEditUser({...form,uid,profile,baseline:form,accountUid});setProfileError('')}catch{setMsg('ملف العضو ما اتأكدش من الخادم. مفيش مسودة قديمة اتفتحت.')}finally{profileOpenLock.current=false}}
+  const [dmReview,setDmReview]=useState(null),[dmSaving,setDmSaving]=useState(false),[dmError,setDmError]=useState('')
+  const dmLock=useRef(false)
+  const [grantReview,setGrantReview]=useState(null),[grantSaving,setGrantSaving]=useState(false),[grantError,setGrantError]=useState('')
+  const grantLock=useRef(false)
+  const planGrant=async uid=>{if(grantLock.current)return;grantLock.current=true;setGrantSaving(true);setGrantError('');try{const accountUid=auth.currentUser?.uid,[p,s]=await Promise.all([getDoc(doc(db,'communityProfiles',uid)),getDoc(doc(db,'subscriptions',uid))]);if(!p.exists()||accountUid!==auth.currentUser?.uid)throw Error();setGrantReview({uid,name:p.data().displayName||'',accountUid,subscription:s.exists()?s.data():null})}catch{setMsg('العضو والاشتراك ما اتأكدوش من الخادم. مفيش منحة اتبعتت.')}finally{grantLock.current=false;setGrantSaving(false)}}
+  const commitGrant=async()=>{if(grantLock.current||!grantReview||grantError)return;grantLock.current=true;setGrantSaving(true);try{const review=grantReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_grant_pro',targetUid:review.uid,days:30,expectedSubscription:review.subscription}))throw Error('المنحة ما اتأكدتش. اقفل المراجعة وأعد القراءة.');setGrantReview(null);setMsg('منحة30 يوم وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setGrantError(error.message)}finally{grantLock.current=false;setGrantSaving(false)}}
   const [dmTarget, setDmTarget] = useState(null) // { uid, email, name, body }
   const [msg, setMsg] = useState('')
   listsDirtyRef.current=!!listsLoadedText&&(blockedText!==listsLoadedText.blocked||whitelistText!==listsLoadedText.white||reservedText!==listsLoadedText.reserved)
-  useAdminDraftProtection(!!(listsReview||contentReview||reportReview||memberReview||controlReview)||listsDirtyRef.current,listsSaving||contentSaving||reportSaving||memberSaving||controlSaving)
+  useAdminDraftProtection(!!(editUser||profileReview||dmTarget?.body?.trim()||dmReview||grantReview||listsReview||contentReview||reportReview||memberReview||controlReview)||listsDirtyRef.current,dmSaving||grantSaving||profileSaving||listsSaving||contentSaving||reportSaving||memberSaving||controlSaving)
 
   const [dataLoading,setDataLoading]=useState(false),[dataLoaded,setDataLoaded]=useState(false),[dataError,setDataError]=useState('')
   const dataRevision=useRef(0)
@@ -146,8 +157,8 @@ export default function AdminCommunity({ onInspectUser }) {
     }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}
   }
 
-  useModal(!!editUser,()=>setEditUser(null))
-  useModal(!!dmTarget,()=>setDmTarget(null))
+  const editUserRef=useModal(!!editUser,()=>{if(!profileSaving&&!profileReview&&window.confirm('تجاهل مسودة العضو؟'))setEditUser(null)})
+  const dmRef=useModal(!!dmTarget,()=>{if(!dmSaving&&!dmReview&&(!dmTarget?.body?.trim()||window.confirm('تجاهل مسودة الرسالة؟')))setDmTarget(null)})
   useEffect(() => { loadAll();return()=>{dataRevision.current++} }, [])
 
   const callAdmin = async payload => {
@@ -211,33 +222,28 @@ export default function AdminCommunity({ onInspectUser }) {
     catch(error){setListsError(error.message)}finally{listsLock.current=false;setListsSaving(false)}
   }
 
-  const saveUserEdit = async () => {
-    if (!editUser) return
-    const ok = await callAdmin({
-      action: 'admin_update_user',
-      targetUid: editUser.uid,
-      displayName: editUser.displayName,
-      username: editUser.username,
-      avatarId: editUser.avatarId,
-      points: Number(editUser.points) || 0,
-      manualBadges: editUser.manualBadges || [],
-      customTag: editUser.customTag?.label ? editUser.customTag : null,
-      nameColor: editUser.nameColor || ''
-    })
-    if (ok) { setEditUser(null); setMsg('تم تحديث بيانات العضو ومنشوراته بنجاح.') }
+  const saveUserEdit = () => {
+    if(!editUser||profileSaving)return
+    const points=Number(editUser.points)
+    if(String(editUser.points).trim()===''||!Number.isFinite(points)||points<0||points>1e7){setMsg('النقاط لازم تكون رقم من0 إلى10000000، من غير تحويل قيمة غير صحيحة لصفر.');return}
+    const after={...profileForm(editUser),points,customTag:editUser.customTag?.label?editUser.customTag:null}
+    const patch=profilePatch(editUser.baseline,after,editUser.profile)
+    if(!Object.keys(patch.after).length){setMsg('مفيش تغيير في الملف للحفظ.');return}
+    setProfileError('');setProfileReview({uid:editUser.uid,name:editUser.profile.displayName||'',accountUid:editUser.accountUid,patch})
+  }
+  const commitUserEdit=async()=>{
+    if(profileLock.current||!profileReview||profileError)return
+    profileLock.current=true;setProfileSaving(true)
+    try{const review=profileReview;if(!review.accountUid||auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_update_user',targetUid:review.uid,...review.patch.after,expectedProfile:review.patch.expected,pointsReason:'تعديل إداري من مراجعة ملف عضو المجتمع'});if(!ok)throw Error('الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وأعد قراءة الملف قبل محاولة جديدة.');setProfileReview(null);setEditUser(null);setMsg('اتحفظت الحقول المعدلة وسجل المراجعة مع بعض.')}
+    catch(error){setProfileError(error.message)}finally{profileLock.current=false;setProfileSaving(false)}
   }
 
-  const sendDirectDm = async () => {
-    if (!dmTarget || !dmTarget.body?.trim()) return
-    const ok = await callAdmin({
-      action: 'admin_dm_user',
-      targetUid: dmTarget.uid,
-      targetEmail: dmTarget.email,
-      targetName: dmTarget.name,
-      body: dmTarget.body
-    })
-    if (ok) { setDmTarget(null); setMsg('تم إرسال الرسالة المباشرة للمستخدم بنجاح.') }
+  const sendDirectDm = () => {
+    if(!dmTarget?.body?.trim()||dmSaving)return
+    if(dmTarget.body.trim().length>1000){setMsg('الرسالة حدها1000 حرف، من غير قص تلقائي.');return}
+    setDmError('');setDmReview({...dmTarget,body:dmTarget.body.trim(),accountUid:auth.currentUser?.uid})
   }
+  const commitDirectDm=async()=>{if(dmLock.current||!dmReview||dmError)return;dmLock.current=true;setDmSaving(true);try{const review=dmReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_dm_user',targetUid:review.uid,targetEmail:review.email,targetName:review.name,body:review.body}))throw Error('الإرسال ما اتأكدش. المسودة محفوظة، راجع التذاكر قبل إعادة المحاولة عشان ما تتكررش.');setDmReview(null);setDmTarget(null);setMsg('الرسالة وتذكرة الرد وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setDmError(error.message)}finally{dmLock.current=false;setDmSaving(false)}}
 
   const nq = q.trim().toLowerCase()
   const filteredPosts = posts.filter(p =>
@@ -252,6 +258,10 @@ export default function AdminCommunity({ onInspectUser }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmModal open={!!dmReview} title="مراجعة رسالة العضو" confirmText="تأكيد إرسال الرسالة" cancelText="رجوع للرسالة" confirmDisabled={dmSaving||!!dmError} cancelDisabled={dmSaving} error={dmError} onCancel={()=>{if(!dmSaving){setDmReview(null);setDmError('')}}} onConfirm={commitDirectDm} message={dmReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{dmReview.name||'بدون اسم'}</b><span className="block" dir="ltr">{dmReview.uid} · {dmReview.email||'بدون بريد'}</span><span className="block whitespace-pre-wrap">{dmReview.body}</span><span className="block">هتوصله كتذكرة دعم يقدر يرد عليها، مش بريد إلكتروني أو حملة عامة. الرسالة وسجل المراجعة يتحفظوا مع بعض. الإلغاء يحتفظ بالمسودة.</span></span>:''}/>
+      <ConfirmModal open={!!grantReview} title="مراجعة منحة Pro للعضو" confirmText="تأكيد منحة30 يوم" cancelText="إلغاء المنحة" confirmDisabled={grantSaving||!!grantError} cancelDisabled={grantSaving} error={grantError} onCancel={()=>{if(!grantSaving){setGrantReview(null);setGrantError('')}}} onConfirm={commitGrant} message={grantReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{grantReview.name||'بدون اسم'}</b><span className="block" dir="ltr">{grantReview.uid}</span><span className="block">منحة إدارية30 يوم. بتضاف لنهاية الاشتراك المستقبلية لو موجودة، وإلا بتبدأ من وقت الحفظ. مش تحصيل فلوس أو دفع أو استرداد.</span><span className="block">النهاية المقروءة: {grantReview.subscription?.expiresAt||'غير مسجلة'}</span><span className="block">الاشتراك وعلامة Pro وسجل المراجعة يتحفظوا مع بعض. أي تغيير متزامن يوقف الحفظ. الإلغاء من غير تغيير.</span></span>:''}/>
+      <ConfirmModal open={!!profileReview} title="مراجعة تعديل عضو المجتمع" confirmText="تأكيد تعديل العضو" cancelText="رجوع للمسودة" confirmDisabled={profileSaving||!!profileError} cancelDisabled={profileSaving} error={profileError} onCancel={()=>{if(!profileSaving){setProfileReview(null);setProfileError('')}}} onConfirm={commitUserEdit} message={profileReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{profileReview.name}</b><span className="block" dir="ltr">{profileReview.uid}</span><span className="block">الحقول المتغيرة فقط. غيرها، زي الإطار والنقاط غير المعدلة، يفضل زي ما هو. لو قيمة اتغيرت بعد القراءة الحفظ يترفض. الإلغاء يحتفظ بالمسودة.</span>{Object.keys(profileReview.patch.after).map(key=><span key={key} className="block"><b>{({displayName:'الاسم',username:'اسم المستخدم',points:'النقاط',avatarId:'الأفاتار',manualBadges:'البادجات',customTag:'التاج وألوانه',nameColor:'لون الاسم'})[key]||key}</b><span className="block whitespace-pre-wrap" dir="auto">{JSON.stringify(profileReview.patch.expected[key].value??'غير مسجل')} ← {JSON.stringify(profileReview.patch.after[key])}</span></span>)}</span>:''}/>
+
       <ConfirmModal open={!!listsReview} title="مراجعة قوائم المجتمع" confirmText="تأكيد حفظ القوائم" cancelText="إلغاء المراجعة" confirmDisabled={listsSaving||!!listsError} cancelDisabled={listsSaving} error={listsError} onCancel={()=>{if(!listsSaving){setListsReview(null);setListsError('')}}} onConfirm={saveModerationWords} message={listsReview?<span className="block space-y-3 break-words [overflow-wrap:anywhere]">{[['blockedWords','ألفاظ المراجعة'],['whitelistWords','الاستثناءات'],['reservedUsernames','الأسماء المحجوزة']].map(([key,label])=><span key={key} className="block"><b className="block">{label}: {listsReview.baseline[key]?.length??'غير مسجلة'} ← {listsReview.draft[key].length}</b><span className="block">المضاف، أول 8 فقط: {listsReview.draft[key].filter(value=>!(listsReview.baseline[key]||[]).includes(value)).slice(0,8).join('، ')||'مفيش'}</span><span className="block">المحذوف، أول 8 فقط: {(listsReview.baseline[key]||[]).filter(value=>!listsReview.draft[key].includes(value)).slice(0,8).join('، ')||'مفيش'}</span><details><summary>القائمة السابقة كاملة</summary><span className="block">{listsReview.baseline[key]?.join('، ')||'غير مسجلة'}</span></details><details><summary>القائمة النهائية كاملة</summary><span className="block">{listsReview.draft[key].join('، ')||'قائمة فاضية'}</span></details></span>)}<span className="block">القوائم وسجل المراجعة يتحفظوا مع بعض. مفيش إعادة تقييم أو عقوبة أو سحب أسماء لحسابات قديمة. الإلغاء يحتفظ بالمسودة.</span></span>:''}/>
       <ConfirmModal open={!!controlReview} title="مراجعة إعداد المنشور" confirmText="تأكيد إعداد المنشور" cancelText="إلغاء المراجعة" confirmDisabled={controlSaving||!!controlError} cancelDisabled={controlSaving} error={controlError} onCancel={()=>{if(!controlSaving){setControlReview(null);setControlError('')}}} onConfirm={saveControlReview} message={controlReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{controlReview.key==='pinned'?(controlReview.value?'تثبيت المنشور':'إلغاء التثبيت'):(controlReview.value?'قفل التعليقات':'فتح التعليقات')}</b><span className="block" dir="ltr">{controlReview.post.id}</span><span className="block">{controlReview.post.title||'بدون عنوان'}</span><span className="block">الحالة المقروءة: {controlReview.post.status} · التثبيت: {controlReview.post.pinned?'نعم':'لا'} · التعليقات: {controlReview.post.locked?'مقفولة':'مفتوحة'}</span><span className="block">بيتغيّر الإعداد ده بس، مش حالة النشر أو النص أو النقاط. القرار وسجل المراجعة يتحفظوا مع بعض.</span></span>:''}/>
       <ConfirmModal open={!!memberReview} danger={memberReview?.mode!=='unban'} title="مراجعة إجراء العضو" confirmText="تأكيد إجراء العضو" cancelText="إلغاء المراجعة" confirmDisabled={memberSaving||!!memberError} cancelDisabled={memberSaving} error={memberError} onCancel={()=>{if(!memberSaving){setMemberReview(null);setMemberError('')}}} onConfirm={saveMemberReview} message={memberReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم 24 ساعة',mute_7d:'كتم 7 أيام'})[memberReview.mode]}</b><span className="block">{memberReview.profile.displayName||memberReview.profile.username||'بدون اسم'}</span><span className="block" dir="ltr">{memberReview.uid}</span><span className="block">الحالة المقروءة: {memberReview.profile.banned?'محظور':'مش محظور'} · نهاية الكتم المسجلة: {memberReview.profile.mutedUntil||'غير مسجلة'}</span><span className="block">السبب: {memberReview.reason||'فك إجراء سابق'}</span><span className="block">{memberReview.mode.startsWith('mute')?'الكتم يبدأ من وقت الحفظ. الإجراء يستبدل حالة الحظر والكتم الحالية.':memberReview.mode==='ban'?'الحظر يستبدل الكتم الحالي.':'بيتشال الحظر والكتم الحاليين.'} مفيش حذف للمحتوى أو تغيير للنقاط. الحالة وسجل المراجعة يتحفظوا مع بعض، والسبب للمشرفين فقط.</span></span>:''}/>
@@ -403,8 +413,8 @@ export default function AdminCommunity({ onInspectUser }) {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1">
-                    <button onClick={() => setEditUser({ uid, displayName: pr.displayName || '', username: pr.username || '', avatarId: pr.avatarId || 'av_1', points: pr.points || 0, manualBadges: pr.manualBadges || [], customTag: pr.customTag || { label: '', bg: '#123F46', text: '#F4B942' }, nameColor: pr.nameColor || '' })} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
-                    <button onClick={() => callAdmin({ action: 'admin_grant_pro', targetUid: uid, days: 30 })} className="rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30ي</button>
+                    <button onClick={() => openMemberEditor(uid)} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
+                    <button disabled={grantSaving} onClick={() => planGrant(uid)} className="rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30ي</button>
                     <button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">رسالة للعضو</button>
                     <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">مشاركاته ({pr.postsCount || 0})</button>
                     {pr.banned || pr.mutedUntil ? (
@@ -460,8 +470,8 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {editUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-navy/60 p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
-            <h3 className="text-sm font-bold">تحكم كامل في العضو ({editUser.displayName || editUser.uid})</h3>
+          <div ref={editUserRef} role="dialog" aria-modal="true" aria-label="تعديل عضو المجتمع" className="rf-dialog-panel w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
+            <h3 className="text-sm font-bold">تحكم كامل في العضو ({editUser.displayName || editUser.uid})</h3><button disabled={profileSaving} onClick={()=>{if(window.confirm("إعادة القراءة تستبدل المسودة الحالية. تكمل؟"))openMemberEditor(editUser.uid)}} className="rounded-xl border p-2">إعادة قراءة ملف العضو</button>
             <div className="grid grid-cols-2 gap-2">
               <div><label className="mb-1 block font-bold">الاسم الظاهر</label><input className={inp} value={editUser.displayName} onChange={e => setEditUser(x => ({ ...x, displayName: e.target.value }))} /></div>
               <div><label className="mb-1 block font-bold">اليوزرنيم (@username)</label><input className={inp} dir="ltr" value={editUser.username} onChange={e => setEditUser(x => ({ ...x, username: e.target.value }))} /></div>
@@ -516,8 +526,8 @@ export default function AdminCommunity({ onInspectUser }) {
             </div>
 
             <div className="flex gap-2 pt-2">
-              <button onClick={saveUserEdit} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">حفظ التعديلات</button>
-              <button onClick={() => setEditUser(null)} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
+              <button disabled={profileSaving} onClick={saveUserEdit} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">حفظ التعديلات</button>
+              <button disabled={profileSaving} onClick={() => {if(window.confirm('تجاهل مسودة العضو؟'))setEditUser(null)}} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>
@@ -525,12 +535,12 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {dmTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
+          <div ref={dmRef} role="dialog" aria-modal="true" aria-label="رسالة لعضو المجتمع" className="rf-dialog-panel w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
             <h3 className="text-sm font-bold">إرسال رسالة مباشرة إلى {dmTarget.name || dmTarget.email}</h3>
             <textarea rows={4} className={inp} placeholder="اكتب رسالتك (هتوصله في تذاكر الدعم ويقدر يرد عليك)..." value={dmTarget.body} onChange={e => setDmTarget(d => ({ ...d, body: e.target.value }))} />
             <div className="flex gap-2">
-              <button onClick={sendDirectDm} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">إرسال</button>
-              <button onClick={() => setDmTarget(null)} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
+              <button disabled={dmSaving} onClick={sendDirectDm} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">إرسال</button>
+              <button disabled={dmSaving} onClick={() => {if(!dmTarget.body?.trim()||window.confirm('تجاهل مسودة الرسالة؟'))setDmTarget(null)}} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>
