@@ -1,0 +1,7 @@
+# Train text import source safety r311
+
+Post317 follow-up, not deployed. Text-only train import could change departure/class/route while retaining old scheduleVerifiedAt/priceVerifiedAt/fareVerifiedAt. Now derived manual metadata clears those checks and current operation confirmation, without deleting existing stops/underlying prices/owner extras. Exact rollback restores original field presence. Complete explicit source-bound stop-time imports preserve their established reviewed schedule contract; this is not a policy change to all imported schedules.
+
+1056regular/111rules-workflows/lint/emulatorbuild pass. Actual API publish/rollback confirms changed departure, preserved stops/extra and removed checks, then exact original restoration. The actual review/cancel/publish/customer DOM/rollback browser path passes, but customer screenshot navigation did not produce decisive pixels of the train card. Do not call customer visual acceptance complete. Review bottom pixels were inspected after Arabic source-safety label update, both actions accessible and old checks removed. Current customer screenshots show the route page, not the target train card, so they are not evidence of that card's visual quality. This remains the next validation step before rollout.
+
+An earlier test expected the complete stop-time import contract. Guard narrowed to text-only imports instead of changing that contract. No live reads/writes, CI or publication. Private317 remains exact d79a7f1 and does not contain r310/r311.
