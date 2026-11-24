@@ -1,3 +1,4 @@
+import {catalogServiceValue} from './_catalogServiceSafety.js'
 import { matchesCatalogReview } from '../src/admin/catalogReview.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
@@ -151,8 +152,9 @@ export async function handleCatalogImport(req,res){
         const fields=before?fromFsDoc(before):null
         const bundledPrevious=kind==='transit'&&row.value.targetNo?PUBLIC_BUSES.find(item=>item.no===row.value.targetNo):undefined
         const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields)
-        const previous=Object.fromEntries([...Object.keys(row.value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
-        return {...row,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
+        const value=kind==='services'&&['new','changed'].includes(status)?catalogServiceValue(row.id,row.value,fields,now):row.value
+        const previous=Object.fromEntries([...Object.keys(value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
+        return {...row,value,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
       }))
       const entries=result.filter(row=>['new','changed'].includes(row.status))
       const id=randomUUID()

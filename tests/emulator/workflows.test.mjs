@@ -470,3 +470,18 @@ test('catalog service publication rejects stale target and commit failure leaves
  assert.equal(attemptedWrites.length,3);assert(attemptedWrites.some(w=>w.update.name.includes('/auditLog/')))
  assert.equal(await get('services/'+secondId),null);assert.equal((await get('catalogImports/'+secondBatch)).stage,'review')
 })
+
+test('catalog service source safety previews exact keys and invalidation then restores original evidence',async t=>{
+ installBoundary(t)
+ const id='r303_service',old={name:'Fictional R303 service',docs:['Keep','Old'],documentKeys:['keep-key','old-key'],fees:[{label:'Fee',price:'10',state:'current',privateHint:'keep'}],checkedFields:['docs','fees','current-tariff'],unresolvedFields:['existing'],checkedAt:'2026-02-01',sourceUrl:'https://example.gov.eg/original',source:'Old source',extra:'retained'}
+ await write('services/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'services',rows:[{id,name:old.name,docs:['Keep','New'],fees:[{label:'Fee',price:'20'}],source:'https://example.test/manual',verifiedAt:'2026-02-01'}]})
+ assert.equal(p.code,200)
+ const v=p.data.rows[0].value
+ assert.deepEqual(v.checkedFields,[]);assert(v.unresolvedFields.includes('current-tariff'));assert.equal(v.documentKeys[0],'keep-key');assert.notEqual(v.documentKeys[1],'old-key');assert.equal(v.fees[0].state,'unconfirmed');assert.equal(v.contentEdit.verification,'unconfirmed')
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'services',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const saved=await get('services/'+id)
+ assert.equal(saved.extra,'retained');assert.equal(saved.checkedAt,old.checkedAt);assert.equal(saved.fees[0].privateHint,'keep');assert.deepEqual(saved.checkedFields,[]);assert.deepEqual(saved.documentKeys,v.documentKeys)
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'services',batchId:p.data.batchId})).code,200)
+ assert.deepEqual(await get('services/'+id),old)
+})
