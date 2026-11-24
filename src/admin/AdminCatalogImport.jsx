@@ -1,3 +1,5 @@
+import ConfirmModal from '../components/ui/ConfirmModal'
+import {catalogReviewSnapshot} from './catalogReview'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import {validCatalogPreview,validCatalogHistory} from './catalogImportState'
 import { useEffect, useRef, useState } from 'react'
@@ -7,6 +9,8 @@ import { CATALOG_TYPES,parseImport } from '../utils/catalogImport'
 import { csvCell } from '../utils/csvCell'
 import { adminApi } from './api'
 import { Button,Card,inputCls,PageHeader } from './ui'
+const catalogFieldLabel=key=>({name:'الاسم',source:'المصدر',verifiedAt:'تاريخ الدليل المدخل',no:'الرقم الكامل',route:'المسار',brand:'العلامة',parent:'الشركة الأم',classification:'التصنيف',alternatives:'البدائل',campaignSource:'مصدر التصنيف',reason:'السبب',gov:'المحافظة',address:'العنوان',fees:'الرسوم',steps:'الخطوات',docs:'المستندات',stops:'المحطات',stopTimes:'أوقات المحطات',sourceDocumentDate:'تاريخ الوثيقة',targetNo:'الخط المستهدف',phone:'الهاتف',type:'النوع',q:'السؤال',a:'الإجابة',lat:'خط العرض',lng:'خط الطول'})[key]||key
+const displayValue=value=>value===undefined?'غير مسجل':typeof value==='object'?JSON.stringify(value):String(value)
 const states={new:'جديد',changed:'معدّل',same:'مطابق',duplicate:'مكرر',invalid:'غير صالح',older:'مصدر أقدم'}
 const download=(name,content,type)=>{
   const url=URL.createObjectURL(new Blob([content],{type}))
@@ -20,10 +24,10 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
   const [pasted,setPasted]=useState('')
   const [history,setHistory]=useState([])
   const [message,setMessage]=useState('')
-  const [busy,setBusy]=useState(false)
+  const [busy,setBusy]=useState(false),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
   const lock=useRef(false),readEpoch=useRef(0),mounted=useRef(true)
   const [historyState,setHistoryState]=useState('idle'),[more,setMore]=useState(false),[cursor,setCursor]=useState(null)
-  useAdminDraftProtection(drafts.length>0||!!pasted.trim(),busy)
+  useAdminDraftProtection(drafts.length>0||!!pasted.trim()||!!review,busy)
   const abandon=()=>!drafts.length&&!pasted.trim()||window.confirm('عندك معاينة أو اختيار صفوف لسه ما اتنشرش. تسيبه وتكمل؟')
   const types=Object.entries(CATALOG_TYPES).filter(([key])=>(!allowedKinds||allowedKinds.includes(key))&&(key!=='services'||services)&&(key!=='guides'||settings))
   const load=async(append=false)=>{
@@ -55,7 +59,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
           if(row.id)seen.add(row.id)
           return {...row,index:offset+row.index,status:duplicate?'duplicate':row.status}
         })
-        groups.push({id:result.batchId,records,selected:records.filter(row=>['new','changed'].includes(row.status)).map(row=>row.id)})
+        groups.push({id:result.batchId,expectedReview:result.review,records,selected:records.filter(row=>['new','changed'].includes(row.status)).map(row=>row.id)})
         setDrafts([...groups])
       }
       setMessage('المعاينة جاهزة. راجع الفروق والمصدر قبل اعتماد أي صف.')
@@ -63,19 +67,33 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
     }catch(e){setMessage(e.message)}
     finally{lock.current=false;setBusy(false)}
   }
-  const decide=async(action,id,selected)=>{
-    if(lock.current||!window.confirm(action==='catalog_rollback'?'ترجّع بيانات الدفعة السابقة؟':'تأكيد قرار مراجعة الدفعة؟'))return
+  const propose=(action,row,selected)=>{
+    if(lock.current||busy)return
+    const expectedReview=row.expectedReview||catalogReviewSnapshot(row)
+    if(!expectedReview?.entries)return
+    setReviewError('');setReview(structuredClone({action,id:row.id,kind,selected,expectedReview}))
+  }
+  const decide=async()=>{
+    if(lock.current||!review||reviewError)return
+    const approved=review
     lock.current=true;setBusy(true)
     try{
-      const response=await adminApi('/api/account',{action,kind,batchId:id,selected})
+      const response=await adminApi('/api/account',{action:approved.action,kind:approved.kind,batchId:approved.id,selected:approved.selected,expectedReview:approved.expectedReview})
       const confirmed=response.ok===true&&Number.isSafeInteger(response.count)&&response.count>=0
-      setMessage(confirmed?'تم حفظ قرار المراجعة.':response.error||'نتيجة الحفظ مش مؤكدة. حدّث سجل الدفعات قبل إعادة المحاولة.')
-      if(confirmed){setDrafts(items=>items.filter(item=>item.id!==id));await load()}
-    }finally{lock.current=false;setBusy(false)}
+      if(!confirmed){setReviewError(response.error||'نتيجة الحفظ مش مؤكدة. ألغِ القرار وحدّث الدفعات قبل إعادة المحاولة.');return}
+      setReview(null);setMessage('تم حفظ قرار المراجعة.')
+      setDrafts(items=>items.filter(item=>item.id!==approved.id));await load()
+    }catch{setReviewError('نتيجة الحفظ مش مؤكدة. ألغِ القرار وحدّث الدفعات قبل إعادة المحاولة.')}
+    finally{lock.current=false;setBusy(false)}
   }
   const historyRows=history.filter(row=>row.kind===kind)
-  const recover=row=>{if(historyState!=='ready'||!validCatalogHistory(row,kind))return;setDrafts(items=>items.some(item=>item.id===row.id)?items:[...items,{id:row.id,records:row.entries,selected:row.entries.filter(entry=>['new','changed'].includes(entry.status)).map(entry=>entry.id)}])}
+  const recover=row=>{if(historyState!=='ready'||!validCatalogHistory(row,kind))return;setDrafts(items=>items.some(item=>item.id===row.id)?items:[...items,{id:row.id,expectedReview:catalogReviewSnapshot(row),records:row.entries,selected:row.entries.filter(entry=>['new','changed'].includes(entry.status)).map(entry=>entry.id)}])}
   return <div className="space-y-4">
+    <ConfirmModal open={!!review} danger={review?.action!=='catalog_publish'} title="مراجعة قرار دفعة الدليل" confirmText="تأكيد قرار الدفعة" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy){setReview(null);setReviewError('')}}} onConfirm={decide} message={<span className="block max-h-[52dvh] space-y-3 overflow-y-auto break-words [overflow-wrap:anywhere]">
+      <span className="block">النوع: {CATALOG_TYPES[review?.kind]?.label}. القرار: {({catalog_publish:'نشر الصفوف المختارة',catalog_reject:'رفض الدفعة',catalog_rollback:'التراجع عن الدفعة المنشورة'})[review?.action]}</span><bdi className="block">{review?.id}</bdi>
+      <span className="block">{review?.action==='catalog_publish'?'النشر يغيّر بيانات ظاهرة للمستخدمين للصفوف المختارة فقط، ويغلق مراجعة باقي الدفعة.':review?.action==='catalog_rollback'?'التراجع يعيد الحقول السابقة أو يزيل السجل اللي اتعمل بالدفعة، بشرط عدم وجود تعديل أحدث.':'الرفض يغلق الدفعة بدون نشر بيانات.'} مش توثيق حي للمصدر أو الأسعار. أي تغيير في الدفعة بعد عرضها يوقف القرار. الإلغاء يحتفظ بالمسودة.</span>
+      {review?.expectedReview.entries.filter(row=>review.action!=='catalog_publish'||review.selected.includes(row.id)).map(row=><span key={row.id} className="block space-y-2 rounded-xl border p-2"><b className="block">{row.value?.name||row.value?.no||row.value?.q||row.id}</b><bdi className="block">{row.id}</bdi><span className="block">المصدر: {row.value?.source||row.value?.campaignSource||'غير مسجل'}</span><span className="block">تاريخ الدليل المدخل: {row.value?.verifiedAt||'غير مسجل'}</span>{Object.keys(row.value||{}).map(key=><span className="block border-t pt-1" key={key}><b>{catalogFieldLabel(key)}</b><span className="block">قبل: {displayValue(review.action==='catalog_rollback'?row.value[key]:row.previous?.[key])}</span><span className="block">بعد: {displayValue(review.action==='catalog_rollback'?row.previous?.[key]:row.value[key])}</span></span>)}</span>)}
+    </span>}/>
     <PageHeader title="استيراد ومراجعة الدليل" subtitle="JSON وCSV. البيانات بتوصل لمسودة مراجعة، وبعدها تقدر تعتمد أو ترفض الصفوف."/>
     <Card title="ملف الاستيراد">
       <div className="flex flex-wrap gap-2">
@@ -104,7 +122,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
           {row.value&&<pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-paper p-2 text-xs dark:bg-night" dir="auto">{JSON.stringify({...row.bundledPrevious?{المسار_المدمج_قبل_التصحيح:row.bundledPrevious.route}:{},التعديل_البعيد_السابق:row.previous,بعد:row.value},null,2)}</pre>}
         </details>)}
       </div>
-      {draft.id&&<div className="mt-3 flex gap-2"><Button variant="primary" disabled={busy||!draft.selected.length} onClick={()=>decide('catalog_publish',draft.id,draft.selected)}>نشر الصفوف المختارة</Button><Button disabled={busy} onClick={()=>decide('catalog_reject',draft.id)}>رفض الدفعة</Button></div>}
+      {draft.id&&<div className="mt-3 flex flex-wrap gap-2"><Button variant="primary" disabled={busy||!draft.selected.length} onClick={()=>propose('catalog_publish',draft,draft.selected)}>نشر الصفوف المختارة</Button><Button disabled={busy} onClick={()=>propose('catalog_reject',draft)}>رفض الدفعة</Button></div>}
     </Card>)}
     <Card title="سجل الدفعات" actions={<Button disabled={busy||historyState==='loading'} onClick={()=>load(false)}>تحديث</Button>}>
       <p className="text-xs">سجل النوع المختار فقط، 20 دفعة في القراءة. تحميل المزيد يعرض الأقدم.</p>
@@ -114,7 +132,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
       {historyRows.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 p-2 text-sm">
         <bdi dir="ltr" className="whitespace-nowrap">{row.at}</bdi><span>{({review:'مستنية المراجعة',published:'منشورة',rejected:'مرفوضة',rolled_back:'اتعمل تراجع'})[row.stage]}</span>
         {row.stage==='review'&&<Button disabled={busy||historyState!=='ready'} onClick={()=>recover(row)}>فتح المسودة</Button>}
-        {row.stage==='published'&&<Button variant="danger" disabled={busy||historyState!=='ready'} onClick={()=>decide('catalog_rollback',row.id)}>تراجع</Button>}
+        {row.stage==='published'&&<Button variant="danger" disabled={busy||historyState!=='ready'} onClick={()=>propose('catalog_rollback',row)}>تراجع</Button>}
       </div>)}
       {more&&<Button disabled={busy||historyState!=='ready'} onClick={()=>load(true)}>تحميل 20 دفعة أقدم</Button>}
     </Card>

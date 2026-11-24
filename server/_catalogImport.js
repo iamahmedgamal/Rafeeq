@@ -1,3 +1,4 @@
+import { matchesCatalogReview } from '../src/admin/catalogReview.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
@@ -156,17 +157,19 @@ export async function handleCatalogImport(req,res){
       const entries=result.filter(row=>['new','changed'].includes(row.status))
       const id=randomUUID()
       if(entries.length&&!await commit([partialUpdateWrite(`${root}/catalogImports/${id}`,{kind,stage:'review',entries,actor:staff.email,at:now},{exists:false})]))return fail(409,'تعذر حفظ مسودة المراجعة.')
-      return res.status(200).json({ok:true,batchId:entries.length?id:'',rows:result})
+      return res.status(200).json({ok:true,batchId:entries.length?id:'',rows:result,...(entries.length?{review:{kind,stage:'review',entries,at:now}}:{})})
     }
     if(!isSafeId(batchId))return fail(400,'معرّف الدفعة غلط.')
     const raw=await read('catalogImports/'+batchId)
     const batch=fromFsDoc(raw||{})
     if(!raw||batch.kind!==kind)return fail(404,'دفعة الاستيراد مش موجودة.')
+    if(!matchesCatalogReview(batch,req.body.expectedReview))return fail(409,'دفعة المراجعة اتغيّرت أو نسخة المراجعة ناقصة. ألغِ القرار وحدّث الدفعات وراجعها من جديد.')
     const state={updateTime:raw.updateTime}
     const audit=outcome=>partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'catalog_'+outcome,detail:kind+' '+batchId,by:staff.email,ts:now},{exists:false})
     if(action==='catalog_publish'||action==='catalog_reject'){
       if(batch.stage!=='review')return fail(409,'الدفعة دي اتراجعت قبل كده.')
       const selected=new Set(Array.isArray(req.body.selected)?req.body.selected:[])
+      if(action==='catalog_publish'&&(!Array.isArray(req.body.selected)||selected.size!==req.body.selected.length||[...selected].some(id=>!batch.entries.some(row=>row.id===id))))return fail(400,'اختيار الصفوف غير متوافق مع الدفعة اللي اتراجعت.')
       const entries=batch.entries.filter(row=>selected.has(row.id))
       const publish=action==='catalog_publish'
       if(publish&&!entries.length)return fail(400,'اختار الصفوف المقبولة الأول.')

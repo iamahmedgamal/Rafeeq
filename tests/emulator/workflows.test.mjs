@@ -41,6 +41,7 @@ const installBoundary = t => t.mock.method(globalThis,'fetch',async (url,opts={}
 })
 const call = async (handler, email, body, age = 0) => {
   const result = {}
+  if(['catalog_publish','catalog_reject','catalog_rollback'].includes(body.action)&&body.expectedReview===undefined){const b=await get('catalogImports/'+body.batchId);if(b)body={...body,expectedReview:{kind:b.kind,stage:b.stage,at:b.at,entries:b.entries}}}
   await handler({method:'POST',headers:{authorization:'Bearer '+token(email,age)},body}, {
     setHeader(){},
     status(code){result.code=code;return this},
@@ -385,4 +386,44 @@ test('reviewed collective route correction publishes with exact revision then ro
   assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId})).code,200)
   assert.equal(await get('transitData/'+id),null)
   assert.equal(mergeBusCatalog(original,[])[0].route,'original')
+})
+
+
+test('catalog decisions fence the exact reviewed batch, reject foreign selection and keep atomic outcome',async t=>{
+ installBoundary(t)
+ const preview=await call(account,owner,{action:'catalog_preview',kind:'schools',rows:[{name:'R300 Fictional school',gov:'القاهرة',source:'https://example.test/r300',verifiedAt:'2026-02-01'}]})
+ assert.equal(preview.code,200)
+ const batchId=preview.data.batchId,id=preview.data.rows[0].id,expectedReview=preview.data.review
+ const request={action:'catalog_publish',kind:'schools',batchId,selected:[id],expectedReview}
+ assert.equal((await call(account,owner,{...request,expectedReview:null})).code,409)
+ assert.equal((await call(account,owner,{...request,selected:['foreign']})).code,400)
+ assert.equal((await call(account,owner,{...request,selected:[id,id]})).code,400)
+ const batch=await get('catalogImports/'+batchId)
+ const changed={...batch,entries:batch.entries.map(row=>({...row,value:{...row.value,name:'Changed unseen'}}))}
+ await write('catalogImports/'+batchId,changed)
+ assert.equal((await call(account,owner,request)).code,409)
+ assert.equal(await get('schoolsCatalog/'+id),null)
+ await write('catalogImports/'+batchId,batch)
+ const results=await Promise.all([call(account,owner,request),call(account,owner,request)])
+ assert.deepEqual(results.map(r=>r.code).sort(),[200,409])
+ const published=await get('catalogImports/'+batchId)
+ const rollback={action:'catalog_rollback',kind:'schools',batchId,expectedReview:{kind:published.kind,stage:published.stage,at:published.at,entries:published.entries}}
+ await write('catalogImports/'+batchId,{...published,at:'2026-11-24T23:00:00Z'})
+ assert.equal((await call(account,owner,rollback)).code,409)
+ assert.equal((await get('schoolsCatalog/'+id)).name,'R300 Fictional school')
+ await write('catalogImports/'+batchId,published)
+ assert.equal((await call(account,owner,rollback)).code,200)
+ assert.equal(await get('schoolsCatalog/'+id),null)
+})
+
+test('catalog rejection fences reviewed entries and leaves targets absent',async t=>{
+ installBoundary(t)
+ const preview=await call(account,owner,{action:'catalog_preview',kind:'schools',rows:[{name:'R300 Rejected',gov:'القاهرة',source:'https://example.test/reject',verifiedAt:'2026-02-01'}]})
+ const batchId=preview.data.batchId,id=preview.data.rows[0].id,expectedReview=preview.data.review
+ const request={action:'catalog_reject',kind:'schools',batchId,expectedReview}
+ assert.equal((await call(account,owner,{...request,expectedReview:{...expectedReview,at:'2026-01-01T00:00:00Z'}})).code,409)
+ assert.equal((await get('catalogImports/'+batchId)).stage,'review')
+ assert.equal((await call(account,owner,request)).code,200)
+ assert.equal((await get('catalogImports/'+batchId)).stage,'rejected')
+ assert.equal(await get('schoolsCatalog/'+id),null)
 })
