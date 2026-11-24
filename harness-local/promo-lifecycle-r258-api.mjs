@@ -21,6 +21,7 @@ try{
  assert.equal((await invoke('staff',{action:'admin_update_code_status',code:'TEST-ATOMIC',field:'revoked',value:true,expectedFlags:flags})).status,409)
  await seed('paymentRequests/FICTIONAL-REFUND',{uid:users.third.uid,status:'activated',delivered:true,amount:39,currency:'EGP',txRef:'FICT123'})
  const beforeSub=(await read('subscriptions/'+users.third.uid)).data
+ const {paymentStatusSnapshot}=await import('../src/admin/paymentStatusReview.js');const expectedPayment=paymentStatusSnapshot({uid:users.third.uid,status:'activated',delivered:true,amount:38,currency:'EGP',txRef:'FICT123'});assert.equal((await invoke('staff',{action:'admin_update_payment',requestId:'FICTIONAL-REFUND',status:'refunded',reason:'Stale reviewed amount',expectedPayment})).status,409);assert.equal((await fields('paymentRequests/FICTIONAL-REFUND')).status.stringValue,'activated')
  assert.equal((await invoke('staff',{action:'admin_update_payment',requestId:'FICTIONAL-REFUND',status:'refunded',reason:'Fictional refund already sent'})).status,200)
  assert.equal((await fields('paymentRequests/FICTIONAL-REFUND')).status.stringValue,'refunded');assert.deepEqual((await read('subscriptions/'+users.third.uid)).data,beforeSub)
  assert.equal((await invoke('staff',{action:'admin_update_payment',requestId:'FICTIONAL-REFUND',status:'processing',reason:'Try reopen'})).status,409)

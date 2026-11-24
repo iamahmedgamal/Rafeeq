@@ -1,3 +1,4 @@
+import {paymentStatusSnapshot,paymentStatusReview} from './admin/paymentStatusReview'
 import {promoAvailability} from './admin/promoAvailability'
 import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from './utils/receiptImage'
 import { Button, PageHeader } from './admin/ui'
@@ -254,6 +255,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     if (reviewLock.current) return
     const reason = window.prompt('سبب تعديل حالة الطلب:', patch.isTest !== undefined ? 'تصنيف طلب تجريبي/حقيقي' : 'تحديث حالة الدفع')
     if (!reason || reason.trim().length < 3) return
+    const expectedPayment=paymentStatusSnapshot(reqItem)
+    if(!window.confirm(paymentStatusReview(reqItem,patch,reason.trim())))return
     reviewLock.current = true
     setReviewing(reqItem.id)
     setMsg('')
@@ -262,7 +265,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       const res = await fetch(apiUrl('/api/promo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_update_payment', requestId: reqItem.id, ...patch, reason: reason.trim() })
+        body: JSON.stringify({ action: 'admin_update_payment', requestId: reqItem.id, ...patch, reason: reason.trim(), expectedPayment })
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(j.error || 'فشل التحديث')

@@ -1,3 +1,4 @@
+import {paymentStatusMatches} from '../src/admin/paymentStatusReview.js'
 import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
 import { randomUUID } from 'node:crypto'
@@ -368,6 +369,7 @@ export default async function handler(req, res) {
       if (!curRes.ok) return res.status(404).json({ error: 'الطلب غير موجود' })
       const raw = await curRes.json()
       const cur = fromFsDoc(raw)
+      if(req.body.expectedPayment!==undefined&&!paymentStatusMatches(cur,req.body.expectedPayment))return res.status(409).json({error:'بيانات طلب الدفع اتغيرت بعد المراجعة. حدّث القائمة وراجع الطلب تاني.'})
       if ((cur.delivered || ['activated', 'code_sent', 'refunded'].includes(cur.status)) && newStatus !== undefined && newStatus !== 'refunded') {
         return res.status(409).json({ error: 'لا يمكن إعادة فتح طلب دفع تمت تسويته' })
       }
