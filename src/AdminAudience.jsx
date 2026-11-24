@@ -1,3 +1,4 @@
+import {CAMPAIGN_HISTORY_PAGE,campaignHistoryPage,mergeCampaignHistory} from './admin/campaignHistory'
 import { toDate, providerOf, DAY } from './admin/analytics'
 import { useMetricClock } from './admin/useMetricClock'
 import { CAMPAIGN_GROUP_LIMIT, campaignPushBatches } from './admin/campaign'
@@ -6,7 +7,7 @@ import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import {useEffect,useRef,useState} from 'react'
-import {doc,writeBatch,collection,getDocsFromServer,limit,orderBy,query,serverTimestamp} from 'firebase/firestore'
+import {doc,writeBatch,collection,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 
@@ -18,6 +19,8 @@ const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.t
 
 export default function AdminAudience({ canReadTickets }){
   const [users,setUsers]=useState([]),[tickets,setTickets]=useState([]),[tokens,setTokens]=useState({}),[hist,setHist]=useState([])
+  const [historyState,setHistoryState]=useState('idle'),[historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false),[historyError,setHistoryError]=useState('')
+  const historyLock=useRef(false),historyEpoch=useRef(0)
   const [q,setQ]=useState(''),[authFlt,setAuthFlt]=useState('all'),[open,setOpen]=useState(null),[mode,setMode]=useState('all'),[picked,setPicked]=useState([])
   const [flt,setFlt]=useState({auth:'any',push:'any',platform:'any',active:'any',installed:'any'})
   const [m,setM]=useState({kind:'inbox',category:'general',targetTab:'home',scheduledFor:'',title:'',body:'',push:true}),[st,setSt]=useState('')
@@ -29,11 +32,10 @@ export default function AdminAudience({ canReadTickets }){
   const metricNow=useMetricClock()
   const load=async()=>{
     const revision=++loadRevision.current
-    setSources({});setUsers([]);setTickets([]);setTokens({});setHist([])
+    setSources({});setUsers([]);setTickets([]);setTokens({});loadHistory(false)
     await Promise.all([
       ['users',query(collection(db,'users'),orderBy('lastSeen','desc'),limit(1000)),setUsers],
       ['tokens',collection(db,'fcmTokens'),rows=>setTokens(Object.fromEntries(rows.filter(row=>row.token).map(row=>[row.id,true])))],
-      ['history',query(collection(db,'messages'),orderBy('ts','desc'),limit(15)),setHist],
       ...(canReadTickets?[['tickets',query(collection(db,'tickets'),orderBy('ts','desc'),limit(500)),setTickets]]:[])
     ].map(async ([key,ref,update])=>{
       try{
@@ -43,6 +45,13 @@ export default function AdminAudience({ canReadTickets }){
         setSources(previous=>({...previous,[key]:'ready'}))
       }catch{if(revision===loadRevision.current)setSources(previous=>({...previous,[key]:'error'}))}
     }))
+  }
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current||append&&!historyMore)return
+    historyLock.current=true;const epoch=++historyEpoch.current;setHistoryState('loading');setHistoryError('')
+    try{const snapshot=await getDocsFromServer(query(collection(db,'messages'),orderBy(documentId()),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(CAMPAIGN_HISTORY_PAGE+1))),page=campaignHistoryPage(snapshot.docs);if(!mounted.current||epoch!==historyEpoch.current)return;setHist(previous=>append?mergeCampaignHistory(previous,page.rows):page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
+    catch{if(mounted.current&&epoch===historyEpoch.current){setHistoryState('error');setHistoryError('دفعة سجل الحملات ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.')}}
+    finally{historyLock.current=false}
   }
   useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;loadRevision.current++}},[canReadTickets])
   const nq=catalogSearchKey(q)
@@ -102,7 +111,7 @@ export default function AdminAudience({ canReadTickets }){
     <fieldset disabled={sending||!!confirmation} className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">عينة المستخدمين ({sources.users==='ready'?users.length:'—'})</h2><button className="text-xs underline" onClick={load}>تحديث</button></div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">أحدث 1000 سجل مستخدم عنده lastSeen؛ المعروض حتى 60 نتيجة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات أحدث 15 رسالة. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">أحدث 1000 سجل مستخدم عنده lastSeen؛ المعروض حتى 60 نتيجة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
       <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.id} onClick={()=>setOpen(u.id===open?null:u.id)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.id?'border-brand bg-emerald/10':'border-slate-200 dark:border-night-line')}>
@@ -149,8 +158,7 @@ export default function AdminAudience({ canReadTickets }){
       {st&&<p role="status" className="text-xs font-semibold">{st}</p>}
     </div>
     </fieldset>
-    {sources.history==='error'&&<p role="alert" className="text-sm">سجل الحملات ما اتحمّلش.</p>}
-    {sources.history==='ready'&&!hist.length&&<p className="text-sm">مفيش رسائل محفوظة في السجل.</p>}
+    <div className={card+' space-y-2'}><h2 className="font-bold">سجل الرسائل والحملات</h2><p className="text-xs">محمّل {hist.length} رسالة، 25 في الدفعة بترتيب الهوية، مش الأحدث. يشمل الرسائل بلا تاريخ، والقراءة مش لقطة ثابتة. الجدولة وقت عرض داخل التطبيق، مش إثبات وصول.</p><div className="flex flex-wrap gap-2"><Button disabled={sending||historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الحملات</Button>{historyMore&&<Button disabled={sending||historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 25 رسالة تالية</Button>}</div>{historyState==='loading'&&<p role="status">جاري تحميل سجل الحملات…</p>}{historyError&&<p role="alert">{historyError}</p>}{historyState==='ready'&&!hist.length&&<p>مفيش رسائل في القراءة المؤكدة.</p>}</div>
     {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة (${x.toUids?.length||0})`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="break-all text-[10px] text-slate-500" dir="ltr">{x.id}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
   </div>
 }

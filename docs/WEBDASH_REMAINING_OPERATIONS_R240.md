@@ -1,6 +1,6 @@
 # Website/dashboard remaining operations
 
-24 November 2026,19:21 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 cosmetic proof, r251 reviewed atomic direct-message lifecycle and r252 reviewed subscription actions/mobile layout and r253 bounded staff directory and r254–255 readable full product review/lifecycle and r256 promo availability reporting are local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
+24 November 2026,19:33 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production2045ac5 verified Ready/Latest19:31, dashboard matching SHA,Android305unchanged. r237–259 are live. The per-operation rows distinguish bounded acceptance from remaining broad outcomes.
 
 | Tab | Gap already closed since r142 | Still not fully proved or implemented |
 |---|---|---|
@@ -8,7 +8,7 @@
 | users | r237 server post paging/retry; r238–239 changed-field review/audit/conflict/recovery/dirty close | r250 actual avatar/frame/tag/manual-badge review/cancel/save/clear, unchanged points and tag colors, API points ledger/reason/atomic failure proved. r251 direct-message review/cancel/atomic audit/saved-vs-notification failure and320px layout proved. r252 recipient/day grant/revoke review/cancel/API-save and320px full-width actions proved. Remaining: every entitlement/cosmetic branch, r257 explicit users/profile100-row directory, undated1047-row continuation/retry and exact UID/email/username lookup with freshly read User360 proved. Remaining: Auth-only enumeration/global substring search and full-population export, moderation variants |
 | tickets | r188 thread paging, r190reply/r191state/r195edit reviewed conflict-safe | r247 reviewed recipient/state fence plus atomic reply/audit; r248 bounded50-live/older paging proved138 with retry/reset/realtime139. Attachment paths and every compound race remain |
 | community | Existing moderation/history/source fixes retained | Every campaign/moderation policy and retrospective scale branch |
-| msgs | r166 captured campaign review | All targeting/retry/privacy combinations |
+| msgs | r166 captured campaign review; local r261 ID-ordered25-row history to68including undated, failed-page preservation/retry/reset proved | All targeting/retry/privacy combinations; r261 not live |
 | ai | Existing window/source metric repairs retained | All conversation administration; no daily budget/alert guarantee |
 | referrals | r173 atomic audited settings review | r246 explicit 100-row continuation proved to1047 with failure/retry/reset; undated records and every reward enforcement branch remain |
 | services | Typed individual edits/create/history/restore and customer consumers | Every structural schema/source coverage |
