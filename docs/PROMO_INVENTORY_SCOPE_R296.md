@@ -1,0 +1,5 @@
+# r296 promo inventory all-record scope
+
+Local afterbd5324a. Preserves existing dated inventory. Optional shared code/redemption IDscope includes missingcreatedAt/redeemedAt. Atomic UI scope switch reads both before replacing either source, synchronous lock and refresh revision, failed switch retains scope/both rows/cursors. Existing80code/40redemption lookahead pagination, failure retention, review/atomic flag actions unchanged. Refresh uses chosen scope. No entitlements/policy/subscription/payment changes.
+
+Actual189codes/97redemptions: denied scope retains dated; all80/160/deniedretain160/retry189end, redemption40/80/97end, both undatedtails, refresh80all passed.977regular/lint/currentemulatorbuild pass.320scope/count/explanation/rowstatus pixels inspected, no spill; long native option truncates but full paragraph readable. Last tiny scopebusy flag-button guard added after build, final exact build/compatibility and redemption-specific failed-page check remain before deployment. No owner writes/name/Android/releasenotes. Production3513d8b,69.05unchanged.

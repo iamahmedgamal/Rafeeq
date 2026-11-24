@@ -9,7 +9,7 @@ import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, where } from 'firebase/firestore'
+import { collection, documentId, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
@@ -65,7 +65,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const [codesLoad,setCodesLoad]=useState('loading')
   const [redemptionsLoad,setRedemptionsLoad]=useState('loading')
   const loadRevision=useRef(0)
-  const inventoryLock=useRef(false)
+  const inventoryLock=useRef(false),inventoryScopeRef=useRef('dated')
+  const [inventoryScope,setInventoryScope]=useState('dated'),[inventoryScopeBusy,setInventoryScopeBusy]=useState(false),[inventoryScopeError,setInventoryScopeError]=useState('')
   const [codesCursor,setCodesCursor]=useState(null),[redemptionsCursor,setRedemptionsCursor]=useState(null)
   const [codesMore,setCodesMore]=useState('ready'),[redemptionsMore,setRedemptionsMore]=useState('ready')
   const [redemptions, setRedemptions] = useState([])
@@ -116,18 +117,18 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
 
   const load = async (skipPricing=false) => {
-    if(!managePricing)return
+    if(!managePricing||inventoryLock.current)return
     const revision=++loadRevision.current
     setCodesLoad('loading');setRedemptionsLoad('loading');if(!skipPricing)setPricingLoad('loading')
     setCodes([]);setRedemptions([]);setCodesCursor(null);setRedemptionsCursor(null);setCodesMore('ready');setRedemptionsMore('ready')
     await Promise.all([
       (async()=>{try{
-        const cSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(81))))
+        const cSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoCodes'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy('createdAt','desc')]),limit(81))))
         if(revision!==loadRevision.current)return
         const page=promoInventoryPage(cSnap,80);setCodes(page.rows);setCodesCursor(page.next);setCodesLoad('ready')
       }catch{if(revision===loadRevision.current)setCodesLoad('error')}})(),
       (async()=>{try{
-        const rSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(41))))
+        const rSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoRedemptions'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy('redeemedAt','desc')]),limit(41))))
         if(revision!==loadRevision.current)return
         const page=promoInventoryPage(rSnap,40);setRedemptions(page.rows);setRedemptionsCursor(page.next);setRedemptionsLoad('ready')
       }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
@@ -142,6 +143,13 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     ])
   }
 
+  const resetInventoryScope=async scope=>{
+    if(inventoryLock.current||inventoryScopeBusy||promoBusy||updatingCode||flagReview||promoReview||codesLoad==='loading'||redemptionsLoad==='loading')return
+    inventoryLock.current=true;setInventoryScopeBusy(true);setInventoryScopeError('');const revision=loadRevision.current
+    try{const [c,r]=await Promise.all([getDocsFromServer(query(collection(db,'promoCodes'),...(scope==='all'?[orderBy(documentId())]:[orderBy('createdAt','desc')]),limit(81))),getDocsFromServer(query(collection(db,'promoRedemptions'),...(scope==='all'?[orderBy(documentId())]:[orderBy('redeemedAt','desc')]),limit(41)))]);if(revision!==loadRevision.current)return;const cp=promoInventoryPage(c,80),rp=promoInventoryPage(r,40);inventoryScopeRef.current=scope;setInventoryScope(scope);setCodes(cp.rows);setCodesCursor(cp.next);setRedemptions(rp.rows);setRedemptionsCursor(rp.next);setCodesLoad('ready');setRedemptionsLoad('ready');setCodesMore('ready');setRedemptionsMore('ready')}
+    catch{if(revision===loadRevision.current)setInventoryScopeError('تغيير نطاق المخزون ما اتأكدش. النطاق والنتائج والمؤشرات السابقة محفوظين.')}
+    finally{inventoryLock.current=false;setInventoryScopeBusy(false)}
+  }
   const moreInventory=async kind=>{
     const isCodes=kind==='codes',cursor=isCodes?codesCursor:redemptionsCursor
     if(!managePricing||promoBusy||updatingCode||flagReview||promoReview||inventoryLock.current||!cursor||codesLoad==='loading'||redemptionsLoad==='loading')return
@@ -149,7 +157,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     const revision=loadRevision.current,setMore=isCodes?setCodesMore:setRedemptionsMore
     setMore('loading')
     try{
-      const snapshot=await readPromoSource(()=>getDocsFromServer(query(collection(db,isCodes?'promoCodes':'promoRedemptions'),orderBy(isCodes?'createdAt':'redeemedAt','desc'),startAfter(cursor),limit(isCodes?81:41))))
+      const snapshot=await readPromoSource(()=>getDocsFromServer(query(collection(db,isCodes?'promoCodes':'promoRedemptions'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy(isCodes?'createdAt':'redeemedAt','desc')]),startAfter(cursor),limit(isCodes?81:41))))
       if(revision!==loadRevision.current)return
       const page=promoInventoryPage(snapshot,isCodes?80:40)
       ;(isCodes?setCodes:setRedemptions)(rows=>appendPromoInventory(rows,page.rows))
@@ -462,13 +470,16 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
 
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold">الأكواد المطابقة في السجلات المحمّلة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3><Button disabled={updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
+          <h3 className="text-sm font-bold">الأكواد المطابقة في السجلات المحمّلة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3><Button disabled={inventoryScopeBusy||updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
           <div className="flex flex-wrap gap-2">
             <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
             <button type="button" disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
           </div>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">المعروض أكواد محمّلة على صفحات، مش إحصاء لكل الأكواد. البحث والتصدير في المحمّل فقط. الأكواد بلا تاريخ إنشاء لا تظهر في الترتيب ده. إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
+        <label className="block text-xs font-bold">نطاق مخزون الأكواد والتفعيلات<select aria-label="نطاق مخزون الأكواد والتفعيلات" className={inp} value={inventoryScope} disabled={inventoryScopeBusy||promoBusy||updatingCode||!!flagReview||!!promoReview||codesLoad==='loading'||redemptionsLoad==='loading'||codesMore==='loading'||redemptionsMore==='loading'} onChange={e=>resetInventoryScope(e.target.value)}><option value="dated">المؤرخ بالأحدث</option><option value="all">كل السجلات بالهوية، يشمل بدون تاريخ</option></select></label>
+        {inventoryScopeError&&<p role="alert" className="text-xs text-rose-600">{inventoryScopeError}</p>}
+        <p className="text-xs text-slate-500">{inventoryScope==='all'?'ترتيب الهوية، مش ترتيب زمني. يشمل الأكواد والتفعيلات بدون تاريخ.80 كود و40 تفعيل في الدفعة.':'نطاق السجلات المؤرخة فقط.'}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">المعروض أكواد محمّلة على صفحات، مش إحصاء لكل الأكواد. البحث والتصدير في المحمّل فقط. {inventoryScope==='dated'?'الأكواد بلا تاريخ إنشاء لا تظهر في الترتيب ده.':''} إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
@@ -478,8 +489,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
               <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{c.startsAt||'من غير موعد بداية'}</bdi> · آخر صلاحية: <bdi>{c.expiresAt||'من غير تاريخ انتهاء'}</bdi></p>
             </div>
             <div className="flex gap-1.5">
-              <button type="button" disabled={updatingCode || codesMore==='loading' || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
-              <button type="button" disabled={updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
+              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
             </div>
           </div>
         ))}
@@ -502,7 +513,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
         {redemptionsCursor&&<Button disabled={promoBusy||updatingCode||!!flagReview||!!promoReview||redemptionsMore==='loading'||codesMore==='loading'||redemptionsLoad!=='ready'} onClick={()=>moreInventory('redemptions')}>{redemptionsMore==='loading'?'جاري تحميل تفعيلات أقدم…':redemptionsMore==='error'?'إعادة تحميل تفعيلات أقدم':'تحميل تفعيلات أقدم'}</Button>}
         {redemptionsMore==='error'&&<p role="alert">الصفحة التالية من التفعيلات ما اتحمّلتش. السجلات المحمّلة محفوظة.</p>}
-        <p className="text-xs text-slate-500">السجل المحمّل مش عدد كل التفعيلات. السجلات بلا تاريخ تفعيل لا تظهر في الترتيب ده.</p>
+        <p className="text-xs text-slate-500">السجل المحمّل مش عدد كل التفعيلات. {inventoryScope==='dated'?'السجلات بلا تاريخ تفعيل لا تظهر في الترتيب ده.':'الترتيب بالهوية يشمل اللي بدون تاريخ تفعيل.'}</p>
         {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
 
