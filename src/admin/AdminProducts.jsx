@@ -1,9 +1,10 @@
+import ProductReview from './ProductReview'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import ProductHistory from './ProductHistory'
 import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getCountFromServer, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
-import { currentProductClassification, normalizeProduct, productCriteria, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
+import { currentProductClassification, normalizeProduct, productEvidence, productCriteria, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { readAdminSource, sourceMessage } from './sourceStatus'
@@ -119,6 +120,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
     } finally { setBusy(false) }
   }
   const normalized = normalizeProduct(draft)
+  const reviewEvidence=normalized&&criteria&&normalized.classification!=='unknown'?productEvidence({...draft.evidence,campaign:{reason:normalized.reason,source:normalized.campaignSource,date:normalized.verifiedAt}},criteria.required):{}
   const inspectBatch=()=>{
     try{
       const rows=productReviewBatch(JSON.parse(batchText))
@@ -205,8 +207,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
         <p className="break-words font-bold">{normalized.name||normalized.nameEn}</p>
         <p className="break-words text-sm"><bdi>{normalized.verifiedAt}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">مصدر بيانات المنتج</a></p>
         {normalized.campaign&&<p className="break-words text-sm"><a className="underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
-        <p className="text-xs leading-6">دي الحقول المطبّعة اللي هتتحفظ بعد التأكيد. التصنيف والمصادر والبدائل ضمن المراجعة، مش الاسم بس.</p>
-        <pre aria-label="تفاصيل المنتج قبل النشر" dir="ltr" className="max-h-96 overflow-y-auto whitespace-pre-wrap break-all rounded-lg border border-line p-2 text-left text-xs dark:border-night-line">{JSON.stringify({...normalized,evidence:draft.evidence||{}},null,2)}</pre>
+        <ProductReview product={normalized} evidence={reviewEvidence||{}}/>
         <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.</label>
         <Button variant="primary" disabled={busy||!reviewed||criteria===undefined} onClick={()=>send('product_publish')}>اعتماد ونشر</Button>
       </div>:<p className="mt-2 text-sm" role="alert">راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.</p>)}
