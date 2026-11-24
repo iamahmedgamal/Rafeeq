@@ -1,11 +1,11 @@
 # Website/dashboard remaining operations
 
-24 November 2026,18:20 Cairo local continuation update. Original B1 row retained, no reduced denominator or full completion claim. Last production verification remains f9a64a3. Local continuation through r248 (98d476b plus restore-fixture correction), not deployed. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
+24 November 2026,18:32 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 isolated profile-cosmetics proof is local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
 
 | Tab | Gap already closed since r142 | Still not fully proved or implemented |
 |---|---|---|
 | home | Bounded definitions/live read/source failure retained | Every quick action and device combination |
-| users | r237 server post paging/retry; r238–239 changed-field review/audit/conflict/recovery/dirty close | All profile cosmetic branches, full auth/user population search/export, moderation variants |
+| users | r237 server post paging/retry; r238–239 changed-field review/audit/conflict/recovery/dirty close | r250 actual avatar/frame/tag/manual-badge review/cancel/save/clear, unchanged points and tag colors, API points ledger/reason/atomic failure proved. Remaining: every entitlement/cosmetic branch, full auth/user population search/export, moderation variants |
 | tickets | r188 thread paging, r190reply/r191state/r195edit reviewed conflict-safe | r247 reviewed recipient/state fence plus atomic reply/audit; r248 bounded50-live/older paging proved138 with retry/reset/realtime139. Attachment paths and every compound race remain |
 | community | Existing moderation/history/source fixes retained | Every campaign/moderation policy and retrospective scale branch |
 | msgs | r166 captured campaign review | All targeting/retry/privacy combinations |
