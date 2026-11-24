@@ -11,6 +11,10 @@ on:
         description: 'Publish the exact inspected successful main-run artifact, without rebuilding'
         type: string
         default: ''
+      non_radio_candidate:
+        description: 'Private testing only. Skips radio and is ineligible for public promotion.'
+        type: boolean
+        default: false
       smoke_only:
         description: 'Only launch an existing private signed candidate offline'
         type: boolean
@@ -61,6 +65,17 @@ jobs:
       build: ${{ steps.plan.outputs.build }}
     runs-on: ubuntu-latest
     steps:
+      - name: Validate private non-radio scope
+        env:
+          NON_RADIO: ${{ inputs.non_radio_candidate }}
+          PUBLISH: ${{ inputs.publish }}
+          SMOKE: ${{ inputs.smoke_only }}
+          VERIFIED: ${{ inputs.verified_run }}
+        run: |
+          if [[ "$NON_RADIO" == "true" ]]; then
+            [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$GITHUB_REF" == refs/heads/staging/* && "$PUBLISH" == "false" && "$SMOKE" != "true" && -z "$VERIFIED" ]] || exit 1
+            echo 'PRIVATE NON-RADIO CANDIDATE. Not eligible for public promotion. Radio and physical-device acceptance remain incomplete.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
@@ -85,6 +100,7 @@ jobs:
         env:
           PUBLISH: ${{ inputs.publish }}
           RAFEEQ_PRIVATE_CANDIDATE: ${{ inputs.publish == false }}
+          RAFEEQ_NON_RADIO_CANDIDATE: ${{ inputs.non_radio_candidate }}
         run: |
           if [[ "$PUBLISH" == "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
             echo "::error::Publishing a Release APK requires running from main."
@@ -291,7 +307,7 @@ jobs:
           test -s app/build/outputs/apk/release/app-release.apk
           echo "built=true" >> "$GITHUB_OUTPUT"
       - name: Prepare actual Android radio runtime test
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.non_radio_candidate != true
         run: |
           mkdir -p android/app/src/androidTest/java/eg/rafeeq/app
           cp tests/android-radio-runtime/RadioRuntimeTest.java android/app/src/androidTest/java/eg/rafeeq/app/
@@ -332,7 +348,7 @@ jobs:
         if: steps.verify.outputs.approved == 'true'
         uses: actions/upload-artifact@v5
         with:
-          name: Rafeeq-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Signed-APK
+          name: ${{ inputs.non_radio_candidate == true && 'Rafeeq-PRIVATE-NONRADIO' || 'Rafeeq' }}-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Signed-APK
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/apk/release/android-plan.json
@@ -502,8 +518,8 @@ jobs:
           adb uninstall eg.rafeeq.app
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered314/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private314-upgrade-plan.json"
           echo 'Private314 to first-five315 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
-      - name: Test private315 to diagnostic316 in-place upgrade
-        if: steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '316'
+      - name: Test private315 to candidate316 or317 in-place upgrade
+        if: steps.verify.outputs.approved == 'true' && (steps.plan.outputs.build == '316' || steps.plan.outputs.build == '317')
         timeout-minutes: 4
         env:
           GH_TOKEN: ${{ github.token }}
@@ -542,7 +558,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Verify signed candidate direct radio UI
-        if: steps.verify.outputs.approved == 'true'
+        if: steps.verify.outputs.approved == 'true' && inputs.non_radio_candidate != true
         timeout-minutes: 12
         env:
           ANDROID_SERIAL: emulator-5554
@@ -551,7 +567,7 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           python3 scripts/test-android-release-radio-network.py
       - name: Keep signed candidate direct radio evidence
-        if: always() && steps.verify.outputs.approved == 'true'
+        if: always() && steps.verify.outputs.approved == 'true' && inputs.non_radio_candidate != true
         uses: actions/upload-artifact@v5
         with:
           name: Rafeeq-release-radio-${{ github.run_number }}
@@ -559,7 +575,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Execute actual platform radio over isolated network relay
-        if: steps.verify.outputs.approved == 'true'
+        if: steps.verify.outputs.approved == 'true' && inputs.non_radio_candidate != true
         timeout-minutes: 4
         env:
           ANDROID_SERIAL: emulator-5554
@@ -567,7 +583,7 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           python3 scripts/test-android-radio-runtime.py
       - name: Keep actual radio runtime evidence
-        if: always() && steps.verify.outputs.approved == 'true'
+        if: always() && steps.verify.outputs.approved == 'true' && inputs.non_radio_candidate != true
         uses: actions/upload-artifact@v5
         with:
           name: Rafeeq-radio-runtime-${{ github.run_number }}
@@ -578,7 +594,7 @@ jobs:
         if: always() && steps.verify.outputs.approved == 'true'
         uses: actions/upload-artifact@v5
         with:
-          name: Rafeeq-final-native-evidence-${{ github.run_number }}
+          name: ${{ inputs.non_radio_candidate == true && 'Rafeeq-PRIVATE-NONRADIO-native' || 'Rafeeq-final-native-evidence' }}-${{ github.run_number }}
           path: ${{ runner.temp }}/rafeeq-native-smoke
           if-no-files-found: error
           retention-days: 14
@@ -599,7 +615,7 @@ jobs:
             kill "$(cat "$RUNNER_TEMP/rafeeq-emulator-diagnostics/pid")" 2>/dev/null || true
           fi
   native_smoke:
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/staging/') && inputs.smoke_only == true && inputs.publish == false
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/staging/') && inputs.smoke_only == true && inputs.publish == false && inputs.non_radio_candidate != true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -734,7 +750,7 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           timeout 5s adb -s emulator-5554 emu kill || true
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.verified_run != ''
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.verified_run != '' && inputs.non_radio_candidate != true
     name: Publish the inspected exact-source Android artifact
     permissions:
       contents: write

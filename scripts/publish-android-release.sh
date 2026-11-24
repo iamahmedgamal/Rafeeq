@@ -5,6 +5,11 @@ candidate=${1:?Expected the signed Release APK}
 plan=${2:?Expected the verified Android release plan}
 repo=iamahmedgamal/Rafeeq-eg
 test -s "$candidate"
+node --input-type=module - "$plan" <<'NODE'
+import fs from 'node:fs'
+const plan=JSON.parse(fs.readFileSync(process.argv[2],'utf8'))
+if(plan.publicPromotionEligible===false || plan.validationScope==='private-non-radio')throw new Error('Private non-radio candidates cannot be publicly promoted')
+NODE
 if [[ -z "${GH_TOKEN:-}" ]]; then
   echo "::error::PUBLIC_RELEASE_TOKEN or GH_PAT needs write access to Rafeeq-eg releases."
   exit 1

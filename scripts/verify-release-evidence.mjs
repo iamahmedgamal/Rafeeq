@@ -6,6 +6,7 @@ export function verifyReleaseRun(run, sha) {
   return true
 }
 export function releaseArtifacts(payload) {
+  if (payload?.artifacts?.some(row=>/PRIVATE-NONRADIO/.test(row.name))) throw new Error('Private non-radio candidates cannot be publicly promoted')
   if (!Array.isArray(payload?.artifacts)) throw new Error('Artifact list unavailable')
   const pick = pattern => {
     const matches = payload.artifacts.filter(row => !row.expired && pattern.test(row.name))
