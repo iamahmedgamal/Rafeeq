@@ -1,0 +1,7 @@
+# Dedicated vault alert-day editor, r186
+
+Local implementation only. The family dashboard previously saved days directly, silently filtered malformed values, and wrote audit separately. Replaced that family-panel control with a dedicated server-loaded editor: explicit validation, retained draft, captured before/after review and cancel, same-field conflict refusal, atomic field-only settings plus audit. No alert defaults, permissions or live values changed. Empty list is accurately explained as the existing consumer fallback30,15,1,0, not disabling alerts. Reads reject unsupported legacy values rather than drop them. Unrelated settings survive.
+
+Actual full built dashboard/local Firestore: load30,15,1,0; invalid token refused; review7,2,0; cancel retained draft; save and retained unrelated flag verified; concurrent change99 blocks stale save5; error dialog cancel retains5.390light and320dark pixels inspected, number order corrected with explicit LTR. Rules emulator denied audit rolls settings back, authorized transaction retains custom siblings.918 regular tests,94 rules tests, lint and production web build pass.
+
+Native notification scheduling/delivery is not proved by settings save. The separate legacy general-settings screen still has its existing broader save behavior; this change is specifically the family control, not a claim that every settings path is now isolated. No live reads/writes, new rules, CI, deployment or publication.

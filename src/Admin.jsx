@@ -39,6 +39,7 @@ const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
 const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
 const AdminServices=lazy(()=>import('./admin/AdminServices'))
+const VaultAlertSettings=lazy(()=>import('./admin/VaultAlertSettings'))
 const AdminFamilyGuides=lazy(()=>import('./admin/AdminFamilyGuides'))
 const AdminSchools=lazy(()=>import('./admin/AdminSchools'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
@@ -1101,9 +1102,9 @@ function AdminSession({s}){
           {tab==='family'&&can(s,'catalog')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <h2 className="font-bold text-sm">👶 إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
-              {can(s,'settings')&&<label className="grid gap-1 text-xs font-bold">تنبيهات انتهاء مستندات الخزنة بالأيام<input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/></label>}
+              {can(s,'settings')&&<VaultAlertSettings/>}
               <AdminFamilyGuides canEdit={can(s,'catalog')}/>
-              {can(s,'settings')&&<Button variant="primary" disabled={saving||staticLoading} onClick={()=>run(async()=>{await setDoc(doc(db,'settings','app'),{vaultAlertDays:buildSettingsPayload().vaultAlertDays},{merge:true});await audit('save_settings','الأسرة والخزنة')})}>حفظ تنبيهات الخزنة</Button>}
+
             </div>
           </div>}
 
