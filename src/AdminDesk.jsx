@@ -1,10 +1,11 @@
+import {commitTicketState} from './admin/ticketState'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { Button, Card, Empty, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
-import {collection,doc,getDocFromServer,getDocsFromServer,limit,onSnapshot,orderBy,query,serverTimestamp,startAfter,updateDoc,writeBatch} from 'firebase/firestore'
+import {collection,doc,getDocFromServer,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,startAfter,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 
 const slaBadge=t=>{const hrs=t?.ts?.seconds?(Date.now()/1000-t.ts.seconds)/3600:0;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
@@ -17,12 +18,12 @@ const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceNa
 export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
-  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null)
+  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null),[stateReview,setStateReview]=useState(null),[stateError,setStateError]=useState('')
   const lock=useRef(false),pageLock=useRef(false),pageStarted=useRef(false),pageEpoch=useRef(0)
   const [pageCursor,setPageCursor]=useState(null),[pageMore,setPageMore]=useState(false),[pageBusy,setPageBusy]=useState(false),[pageError,setPageError]=useState('')
   const replyDirty=!!draft.trim()||!!editing&&editing.text!==editing.expectedText
-  useAdminDraftProtection(replyDirty||!!replyReview,busy)
-  const abandonReply=()=>!busy&&!replyReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
+  useAdminDraftProtection(replyDirty||!!replyReview||!!stateReview,busy)
+  const abandonReply=()=>!busy&&!replyReview&&!stateReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
   useEffect(()=>setEditing(null),[sel])
   useEffect(()=>{const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache)return
@@ -92,14 +93,16 @@ export default function AdminDesk({onOpenUser}){
       return 'اتحفظ تعديل ردك. سجل التعديل محفوظ للمراجعة الداخلية، ومش بيظهر للعميل وسم تعديل.'
     })
   }
-  const setStatus=status=>change(async()=>{
-    await updateDoc(doc(db,'tickets',cur.id),{status,updatedAt:serverTimestamp()})
-    return status==='closed'?'تم إغلاق المحادثة.':'تم فتح المحادثة تاني.'
-  })
-  const toggleEscalate=()=>change(async()=>{
-    await updateDoc(doc(db,'tickets',cur.id),{escalated:!cur.escalated})
-    return cur.escalated?'تم إلغاء التصعيد.':'تم تصعيد التذكرة.'
-  })
+  const proposeState=(field,after)=>{if(!cur||busy||replyReview||stateReview)return;setStateError('');setStateReview({id:cur.id,name:cur.name||cur.email||'زائر',field,expected:field==='status'?cur.status||'open':!!cur.escalated,after})}
+  const confirmState=async()=>{
+    if(lock.current||!stateReview||stateError||stateReview.id!==cur?.id)return
+    lock.current=true;setBusy(true)
+    try{const approved=stateReview;await runTransaction(db,transaction=>commitTicketState({transaction,ref:doc(db,'tickets',approved.id),auditRef:doc(collection(db,'auditLog')),field:approved.field,expected:approved.expected,after:approved.after,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));setRows(previous=>previous.map(row=>row.id===approved.id?{...row,[approved.field]:approved.after}:row));setStateReview(null);setMsg('اتحفظت حالة التذكرة مع التدقيق. الرد غير المرسل لسه موجود.')}
+    catch(e){setStateError(e.message||'تعذر تغيير الحالة. مفيش تغيير مؤكد.')}
+    finally{lock.current=false;setBusy(false)}
+  }
+  const setStatus=status=>proposeState('status',status)
+  const toggleEscalate=()=>proposeState('escalated',!cur.escalated)
   const Bubble=({by,text,ts,staff,message})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
     <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-brand text-white':'bg-slate-100 text-navy dark:bg-night-2 dark:text-line')}>{text}</div>
     <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
@@ -158,5 +161,5 @@ export default function AdminDesk({onOpenUser}){
       </div>}
       {msg&&<p role="status" className="mt-2 text-sm">{msg}</p>}
     </div>
-  </div><ConfirmModal open={!!replyReview} title="مراجعة إرسال الرد" confirmText="تأكيد إرسال الرد" confirmDisabled={busy||replyReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setReplyReview(null)}} onConfirm={send} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {replyReview?.name}</span><bdi className="block break-all">{replyReview?.ticketId}</bdi><span className="block whitespace-pre-wrap rounded-xl border p-3">{replyReview?.text}</span><span className="block">الرد هيتحفظ في المحادثة مع محاولة إشعار العميل. الإلغاء يحتفظ بالمسودة، ومفيش ضمان لوصول إشعار الموبايل.</span></span>}/></div>
+  </div><ConfirmModal open={!!stateReview} title="مراجعة حالة التذكرة" confirmText="تأكيد تغيير الحالة" confirmDisabled={busy||!!stateError||stateReview?.id!==cur?.id} cancelDisabled={busy} error={stateError} onCancel={()=>{if(!busy){setStateReview(null);setStateError('')}}} onConfirm={confirmState} message={<span className="block space-y-2 break-words"><span className="block">التذكرة: {stateReview?.name}</span><bdi className="block">{stateReview?.id}</bdi><span className="block">التغيير: {stateReview?.field==='status'?'حالة المحادثة':'التصعيد'}</span><bdi className="block">{String(stateReview?.expected)} → {String(stateReview?.after)}</bdi><span className="block">أي تغيير متزامن في نفس الحالة يوقف الحفظ. الحالة والتدقيق يتحفظوا مع بعض. المسودة غير المرسلة مش هتتحذف.</span></span>}/><ConfirmModal open={!!replyReview} title="مراجعة إرسال الرد" confirmText="تأكيد إرسال الرد" confirmDisabled={busy||replyReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setReplyReview(null)}} onConfirm={send} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {replyReview?.name}</span><bdi className="block break-all">{replyReview?.ticketId}</bdi><span className="block whitespace-pre-wrap rounded-xl border p-3">{replyReview?.text}</span><span className="block">الرد هيتحفظ في المحادثة مع محاولة إشعار العميل. الإلغاء يحتفظ بالمسودة، ومفيش ضمان لوصول إشعار الموبايل.</span></span>}/></div>
 }
