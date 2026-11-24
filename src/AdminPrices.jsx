@@ -1,7 +1,7 @@
 import { invalidateRefCache } from './utils/refCache'
 import { Button, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
-import {collection,doc,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp} from 'firebase/firestore'
+import {collection,doc,documentId,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
 import {servicePricePatch} from './admin/servicePricePatch'
@@ -16,14 +16,21 @@ const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:borde
 export default function AdminPrices(){
   const [over,setOver]=useState({}),[id,setId]=useState(BUILTIN[0].id),[vals,setVals]=useState({}),[src,setSrc]=useState(''),[log,setLog]=useState([]),[st,setSt]=useState('')
   const [loadState,setLoadState]=useState('loading'),[historyState,setHistoryState]=useState('loading'),[saving,setSaving]=useState(false),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
-  const lock=useRef(false)
+  const lock=useRef(false),historyLock=useRef(false)
+  const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
   const dirty=Object.keys(vals).length>0||!!src
   useAdminDraftProtection(dirty,saving)
   const abandon=()=>!saving&&(!dirty||window.confirm('عندك أسعار أو مصدر في مسودة غير محفوظة. تسيب المسودة؟'))
   const load=async()=>{
-    setLoadState('loading');setHistoryState('loading')
+    setLoadState('loading')
     try{const o={};(await getDocsFromServer(collection(db,'services'))).docs.forEach(d=>{o[d.id]=d.data()});setOver(o);setLoadState('ready')}catch{setLoadState('error')}
-    try{setLog((await getDocsFromServer(query(collection(db,'priceLog'),orderBy('ts','desc'),limit(30)))).docs.map(d=>({...d.data(),id:d.id})));setHistoryState('ready')}catch{setHistoryState('error')}
+    await loadHistory(false)
+  }
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current)return
+    historyLock.current=true;setHistoryState('loading')
+    try{const snap=await getDocsFromServer(query(collection(db,'priceLog'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(31))),page=snap.docs.slice(0,30),rows=page.map(d=>({...d.data(),id:d.id}));setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setHistoryCursor(page.at(-1)||null);setHistoryMore(snap.docs.length>30);setHistoryState('ready')}
+    catch{setHistoryState('error')}finally{historyLock.current=false}
   }
   useEffect(()=>{load()},[])
   const base=BUILTIN.find(x=>x.id===id),svc={...base,...(over[id]||{})},fees=svc.fees||[]
@@ -91,10 +98,12 @@ export default function AdminPrices(){
       {st&&<p role="status" className="text-xs font-semibold">{st}</p>}
     </div>
     <ConfirmModal open={!!review} title={'مراجعة أسعار: '+(review?.name||'')} confirmText={saving?'جاري الحفظ…':'تأكيد حفظ الأسعار'} confirmDisabled={saving||!!reviewError} cancelDisabled={saving} error={reviewError} onCancel={()=>{if(!saving)setReview(null)}} onConfirm={save} message={<span className="block max-h-[55dvh] overflow-y-auto"><span className="block break-all" dir="ltr">{review?.id}</span>{review?.changed.map((entry,i)=><span key={i} className="my-2 block rounded-lg border p-2 break-words">{entry.label}<span className="block">قبل: <bdi>{String(entry.old)}</bdi></span><span className="block">بعد: <bdi>{entry.price}</bdi></span></span>)}<span className="block break-words">مصدر الإدخال: {review?.source}</span><span className="mt-2 block">الحفظ إدخال غير مؤكد، مش اعتماد رسمي. السجل اتغيّر بعد تحميله؟ الحفظ هيتوقف، والمسودة هتفضل موجودة عند الإلغاء.</span></span>}/>
-    <h3 className="text-sm font-bold">سجل تغييرات الأسعار (أحدث 30 سجل)</h3>
+    <h3 className="text-sm font-bold">سجل تغييرات الأسعار</h3>
+    <p className="text-xs">محمّل {log.length} تغيير،30في الدفعة. ترتيب حقل التاريخ ثم الهوية، والسجلات بدون تاريخ مش ضمن القراءة. الدفعات مش لقطة ثابتة لكل التاريخ.</p>
+    <div className="flex flex-wrap gap-2"><Button disabled={historyState==='loading'||saving} onClick={()=>loadHistory(false)}>تحديث سجل الأسعار</Button>{historyMore&&<Button disabled={historyState==='loading'||saving} onClick={()=>loadHistory(true)}>تحميل 30 تغيير إضافي</Button>}</div>
     {log.map(x=><div key={x.id} className={card+' text-sm'}><p className="font-bold">{x.svcName} · {x.label}</p><p>{x.old} ج ← {x.new} ج</p><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{x.source||''} · {x.by}</p></div>)}
     {historyState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
-    {historyState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل الأسعار ما اتحمّلش.</p>}
+    {historyState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل الأسعار ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
     {historyState==='ready'&&!log.length&&<p className="text-sm text-slate-500 dark:text-slate-400">لسه مفيش تغييرات متسجلة.</p>}
   </div>
 }
