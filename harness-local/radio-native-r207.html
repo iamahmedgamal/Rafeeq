@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Local radio lifecycle QA</title></head><body><main id="root" class="mx-auto max-w-xl p-4"></main><script type="module">
+import React from 'react';import{createRoot}from'react-dom/client';import Worship from '../src/components/Worship.jsx';import '../src/index.css';
+window.__rfqDevSignIn=()=>{throw Error('No auth in isolated radio QA')};
+window.radioQA={calls:[],webPlays:0,listeners:{},state:'idle'};
+window.Capacitor={isNativePlatform:()=>true,Plugins:{MediaNotif:{playUrl:async value=>{radioQA.calls.push({type:'play',value});radioQA.state='loading';radioQA.emit('loading')},pauseNative:async()=>{radioQA.calls.push({type:'pause'});radioQA.emit('paused')},stopNative:async()=>{radioQA.calls.push({type:'stop'});radioQA.emit('idle')},hide:async()=>radioQA.calls.push({type:'hide'}),getRadioState:async()=>({state:radioQA.state}),addListener:async(name,fn)=>{radioQA.listeners[name]=fn;return{remove(){delete radioQA.listeners[name]}}}}}};
+radioQA.emit=state=>{radioQA.state=state;radioQA.listeners.radioState?.({state})};
+const realFetch=window.fetch.bind(window);window.fetch=(url,opt)=>String(url).includes('mp3quran.net/api')?new Promise(()=>{}):realFetch(url,opt);
+HTMLMediaElement.prototype.play=function(){radioQA.webPlays++;return Promise.resolve()};HTMLMediaElement.prototype.pause=function(){};HTMLMediaElement.prototype.load=function(){};
+createRoot(document.getElementById('root')).render(React.createElement(Worship,{initialSub:'radio'}));
+</script></body></html>

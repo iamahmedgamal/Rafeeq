@@ -16,5 +16,21 @@ test('native stop, pause, switch and destroy invalidate pending redirect work th
 
 test('redirect resolution remains preparing before async work and caller session update',()=>{
  const start=src.slice(src.indexOf('private void startUrl('),src.indexOf('private void startResolvedUrl('))
- assert.match(start,/preparing = true;\s*updateSessionState\(\);\s*showNotification\(\);\s*try \{\s*final String targetUrl/)
+ assert.match(start,/preparing = true;\s*updateSessionState\(\);\s*showNotification\(\);\s*handler.postDelayed\(prepareTimeout, 12000\);\s*try \{\s*final String targetUrl/)
+})
+
+test('native preparation timeout includes redirect resolution and focus loss pauses without destroying the session',()=>{
+ const start=src.slice(src.indexOf('private void startUrl('),src.indexOf('private void startResolvedUrl('))
+ assert.ok(start.includes('handler.postDelayed(prepareTimeout, 12000)'))
+ const focus=src.slice(src.indexOf('AUDIOFOCUS_LOSS)'),src.indexOf('AUDIOFOCUS_LOSS_TRANSIENT)'))
+ assert.match(focus,/pausePlayback\(\)/);assert.doesNotMatch(focus,/shutdownService/)
+})
+test('Android path never silently falls back to a browser engine and user pause preserves native session',()=>{
+ const worship=readFileSync('src/components/Worship.jsx','utf8'),plugin=readFileSync('android-src/eg/rafeeq/app/MediaNotifPlugin.java','utf8')
+ const native=worship.slice(worship.indexOf('if (isAndroidNative && urls[0])'),worship.indexOf('const webUrls'))
+ assert.doesNotMatch(native,/okNative|setInterval|syncMediaPlaybackNotif\(false\)/)
+ assert.match(worship,/pauseNative\(\)/);assert.match(plugin,/public void pauseNative/);assert.match(plugin,/setAction\(RafeeqAudioService.ACT_PAUSE_ONLY\)/)
+ const explicit=src.slice(src.indexOf('if (ACT_PAUSE_ONLY.equals(action))'),src.indexOf('if (ACT_PAUSE.equals(action))'))
+ assert.match(explicit,/pausePlayback\(\)/);assert.doesNotMatch(explicit,/resumePlayback/)
+ assert.match(worship,/radio-engine/)
 })

@@ -198,11 +198,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // Radio state
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
+  const [radioEngine, setRadioEngine] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
   const radioAttemptRef = useRef(0)
   const radioConnectingRef = useRef(false)
   useEffect(() => {
-    if (!radioLoading) return
+    if (!radioLoading || window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.MediaNotif?.getRadioState) return
     const radioLoadingTimeout = setTimeout(() => {
       radioAttemptRef.current += 1
       radioConnectingRef.current = false
@@ -427,18 +428,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (!active) return
       // The bridge can report its initial idle/paused state before a new start arrives.
       if (radioConnectingRef.current && (state === 'idle' || state === 'paused')) return
+      if (state !== 'loading') radioConnectingRef.current = false
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
-      if (state === 'failed') {
-        const a = radioRef.current
-        if (a && radioUrlsRef.current?.urls?.length) {
-          a.src = radioUrlsRef.current.urls[0]
-          a.play().then(() => { if (active) { setRadioOn(true); setRadioLoading(false); setRadioErr('') } })
-            .catch(() => { if (active) setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.') })
-        } else {
-          setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.')
-        }
-      }
+      if (state === 'playing') { setRadioEngine('android-service'); setRadioErr('') }
+      if (state === 'failed') setRadioErr('مشغّل أندرويد تعذر عليه الاتصال بالبث. جرّب السيرفر التاني أو إعادة التشغيل. مفيش تحويل تلقائي لمشغّل الصفحة.')
     }
     listen('mediaAction', ev => {
       if (ev?.action === 'stop' || ev?.action === 'toggle') {
@@ -564,22 +558,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (radioUrlsRef.current && radioUrlsRef.current.override === radioOverride) return radioUrlsRef.current.urls
     const list = [radioOverride, WORSHIP_META.radioStream, ...WORSHIP_META.radioFallbacks]
       .filter(url => /^https:\/\//i.test(url || ''))
-    const ctrl = new AbortController()
-    const timeout = setTimeout(() => ctrl.abort(), 4000)
-    try {
-      const response = await fetch(WORSHIP_META.radioApi, { signal: ctrl.signal })
-      if (response.ok) {
-        const data = await response.json()
-        const station = (data?.radios || []).find(radio =>
-          /إذاعة القرآن الكريم.*القاهرة/.test(radio?.name || '') && /^https:\/\//i.test(radio?.url || '')
-        )
-        if (station) list.push(station.url)
-      }
-    } catch {} finally {
-      clearTimeout(timeout)
-    }
     const urls = [...new Set(list)]
     radioUrlsRef.current = { override: radioOverride, urls }
+    // The optional directory must not delay the first existing station attempt.
+    const ctrl = new AbortController()
+    const timeout = setTimeout(() => ctrl.abort(), 4000)
+    fetch(WORSHIP_META.radioApi, { signal: ctrl.signal }).then(response => response.ok ? response.json() : null).then(data => {
+      const station = (data?.radios || []).find(radio => /إذاعة القرآن الكريم.*القاهرة/.test(radio?.name || '') && /^https:\/\//i.test(radio?.url || ''))
+      if (station && radioUrlsRef.current?.override === radioOverride) radioUrlsRef.current = { override: radioOverride, urls: [...new Set([...urls, station.url])] }
+    }).catch(() => {}).finally(() => clearTimeout(timeout))
     return urls
   }
 
@@ -602,11 +589,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
     const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
     setRadioErr('')
+    setRadioEngine(isAndroidNative ? 'android-service' : 'web')
     haptic(10)
     if (radioOn && forceIdx === null) {
       if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
       setRadioOn(false)
-      syncMediaPlaybackNotif(false)
+      if (isAndroidNative && cap.Plugins.MediaNotif.pauseNative) await cap.Plugins.MediaNotif.pauseNative()
+      else syncMediaPlaybackNotif(false)
       return
     }
     if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
@@ -621,23 +610,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
         if (!current()) return
         if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); finishConnecting(); return }
-        const okNative = await new Promise(resolve => {
-          let done = false
-          const finish = val => { if (!done) { done = true; resolve(val) } }
-          const t = setTimeout(() => finish(false), 20000)
-          const poll = setInterval(() => {
-            cap.Plugins.MediaNotif.getRadioState().then(r => {
-              if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
-              else if (r?.state === 'failed') { clearTimeout(t); clearInterval(poll); finish(false) }
-            }).catch(() => {})
-          }, 500)
-          setTimeout(() => clearInterval(poll), 20200)
-        })
-        if (!current()) return
-        if (okNative) { setRadioOn(true); finishConnecting(); return }
-        syncMediaPlaybackNotif(false)
-      } catch {}
+        // Native service owns retries and background playback. Its events are authoritative.
+        // Never downgrade Android silently to a WebView stream that can die on screen lock.
+        return
+      } catch {
+        if (current()) { finishConnecting(); setRadioOn(false); setRadioErr('تعذر بدء مشغّل أندرويد. حاول تاني أو بدّل السيرفر.'); }
+        return
+      }
     }
+
     if (!current()) return
     if (!a) { finishConnecting(); return }
     // The station redirects to plain http, which a https page blocks; the app's own
@@ -1339,6 +1320,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {radioLoading ? (en?'Connecting… tap to cancel':'جاري الاتصال… اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
+          {radioEngine && <p data-testid="radio-engine" className="text-[11px] text-slate-500">{radioEngine === 'android-service' ? (en ? 'Android audio service' : 'مشغّل أندرويد للصوت') : (en ? 'Browser audio, background playback depends on the browser' : 'مشغّل المتصفح، استمرار الصوت في الخلفية حسب المتصفح')}</p>}
           {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}

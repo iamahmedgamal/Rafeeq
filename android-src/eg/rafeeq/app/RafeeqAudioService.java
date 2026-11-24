@@ -26,6 +26,7 @@ public class RafeeqAudioService extends Service {
   public static final int NOTIF_ID = 9901;
   public static final String ACT_PLAY = "eg.rafeeq.app.AUDIO_PLAY";
   public static final String ACT_PAUSE = "eg.rafeeq.app.AUDIO_PAUSE";
+  public static final String ACT_PAUSE_ONLY = "eg.rafeeq.app.AUDIO_PAUSE_ONLY";
   static final String ACT_RADIO_STATE = "eg.rafeeq.app.RADIO_STATE";
   static volatile String radioStatus = "idle";
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
@@ -51,7 +52,7 @@ public class RafeeqAudioService extends Service {
   private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
     if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
       pausedByFocusLoss = false;
-      shutdownService();
+      pausePlayback();
     } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
       pausedByFocusLoss = isPlaying || preparing;
       pausePlayback();
@@ -100,6 +101,11 @@ public class RafeeqAudioService extends Service {
     if (ACT_STOP.equals(action)) {
       shutdownService();
       return START_NOT_STICKY;
+    }
+    if (ACT_PAUSE_ONLY.equals(action)) {
+      pausedByFocusLoss = false;
+      pausePlayback();
+      return START_STICKY;
     }
     if (ACT_PAUSE.equals(action)) {
       pausedByFocusLoss = false;
@@ -170,6 +176,7 @@ public class RafeeqAudioService extends Service {
     preparing = true;
     updateSessionState();
     showNotification();
+    handler.postDelayed(prepareTimeout, 12000);
     try {
       final String targetUrl = url;
       new Thread(() -> {
@@ -238,7 +245,6 @@ public class RafeeqAudioService extends Service {
         else shutdownService();
       });
       player.prepareAsync();
-      handler.postDelayed(prepareTimeout, 12000);
     } catch (Exception ignored) {
       handleStreamFailure();
     }

@@ -72,6 +72,7 @@ public class MediaNotifPlugin extends Plugin {
   public void getRadioState(PluginCall call) {
     JSObject state = new JSObject();
     state.put("state", RafeeqAudioService.radioStatus);
+    state.put("engine", "android-service");
     call.resolve(state);
   }
 
@@ -111,6 +112,14 @@ public class MediaNotifPlugin extends Plugin {
     } catch (Exception e) {
       call.reject(e.getMessage());
     }
+  }
+
+  @PluginMethod
+  public void pauseNative(PluginCall call) {
+    try {
+      getContext().startService(new Intent(getContext(), RafeeqAudioService.class).setAction(RafeeqAudioService.ACT_PAUSE_ONLY));
+      call.resolve();
+    } catch (Exception e) { call.reject(e.getMessage()); }
   }
 
   @PluginMethod
