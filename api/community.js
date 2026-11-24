@@ -953,8 +953,14 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const fields = { updatedAt: nowIso }
       if (typeof pinned === 'boolean') fields.pinned = pinned
       if (typeof locked === 'boolean') fields.locked = locked
-      const r = await patchFields(base, targetPathOf('post', postId), fields, fsHeaders)
-      if (!r.ok) return res.status(404).json({ error: 'المشاركة غير موجودة' })
+      if(typeof pinned!=='boolean'&&typeof locked!=='boolean')return res.status(400).json({error:'حدد تغيير التثبيت أو التعليقات'})
+      const path=targetPathOf('post',postId),beforeRaw=await readRewardDoc(path)
+      if(!beforeRaw)return res.status(404).json({error:'المشاركة غير موجودة'})
+      const before=fromFsDoc(beforeRaw)
+      if(req.body.expectedPostControl&&['pinned','locked','status','title'].some(key=>JSON.stringify(before[key]??null)!==JSON.stringify(req.body.expectedPostControl[key]??null)))return res.status(409).json({error:'بيانات المنشور اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
+      const writes=[partialUpdateWrite(beforeRaw.name,fields,{updateTime:beforeRaw.updateTime}),{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'control_community_post',postId,previous:{pinned:before.pinned??null,locked:before.locked??null},changes:fields}),ts:{timestampValue:nowIso}}}}]
+      const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if(!r.ok)return res.status(409).json({error:'المنشور اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.'})
       return res.status(200).json({ ok: true })
     }
 
