@@ -1,5 +1,6 @@
 import {isValidHttpsUrl,isValidIsoDate} from '../utils/dataValidation.js'
 import {sameService} from './serviceEditor.js'
+export const BUS_EDIT_FIELDS={route:'نص مسار الأتوبيس',note:'ملاحظة الخط'}
 export const HUB_EDIT_FIELDS={routes:'الوجهات والخطوط، سطر لكل وجهة',note:'ملاحظة الموقف'}
 export function hubForm(row){return{routes:(Array.isArray(row?.routes)?row.routes:Array.isArray(row?.lines)?row.lines:[]).join('\n'),note:row?.note||'',sourceUrl:row?.contentEdit?.sourceUrl||'',sourceDate:row?.contentEdit?.sourceDate||''}}
 export function hubDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
@@ -20,5 +21,17 @@ export async function commitHubEdit({transaction,ref,auditRef,expected,after,act
  const fresh=await transaction.get(ref)
  if(!fresh.exists()||!sameService(fresh.data(),expected))throw Error('السجل اتغيّر أو اتشال. ألغِ المراجعة وحدّث القائمة. المسودة لسه موجودة.')
  transaction.set(ref,after)
- transaction.set(auditRef,{action:'transit_hub_edit',target:ref.id,by:actor,ts:timestamp,before:expected,after})
+ transaction.set(auditRef,{action:expected.type==='bus'?'transit_bus_edit':'transit_hub_edit',target:ref.id,by:actor,ts:timestamp,before:expected,after})
+}
+
+export function busForm(row){return{route:row?.route||'',note:row?.note||'',sourceUrl:row?.contentEdit?.sourceUrl||'',sourceDate:row?.contentEdit?.sourceDate||''}}
+export function busDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
+ if(before?.type!=='bus'||before.targetNo!==undefined||typeof before.no!=='string'||!before.no||typeof before.route!=='string'||before.note!=null&&typeof before.note!=='string')throw Error('التحرير متاح لخط أتوبيس سحابي مستقل فقط. تصحيحات الهوية المرتبطة بالدليل الأساسي لها مسار مراجعة منفصل.')
+ const route=String(form.route??'').trim(),note=String(form.note??'').trim()
+ if(!route||route.length>450||note.length>1600||before.note&&!note)throw Error('اكتب مسارًا حتى450حرف وملاحظة حتى1600، من غير مسح ملاحظة منشورة ضمنيًا.')
+ if(!isValidHttpsUrl(form.sourceUrl)||!isValidIsoDate(form.sourceDate)||form.sourceDate>today)throw Error('اكتب مصدر HTTPS وتاريخ قراءة صحيح غير مستقبلي.')
+ const fields=[];if(route!==before.route)fields.push('route');if(note!==String(before.note??''))fields.push('note');if(!fields.length)throw Error('مفيش تغيير في مسار أو ملاحظة الخط.')
+ const after={...before,route,note,currentOperationConfirmed:false,contentEdit:{sourceUrl:form.sourceUrl,sourceDate:form.sourceDate,fields,verification:'unconfirmed'}}
+ delete after.fareVerifiedAt;delete after.scheduleVerifiedAt
+ return after
 }

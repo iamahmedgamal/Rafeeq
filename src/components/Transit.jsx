@@ -493,8 +493,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 <span className="text-[10px] font-bold text-brand">{b.type||'نقل جماعي'} · {b.fareVerifiedAt ? b.fare : 'الأجرة غير موثقة حالياً'}</span>
               </div>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
-              {b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
-              {b.currentOperationConfirmed===false&&<p className="text-[10px] text-slate-500 dark:text-slate-400">مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.</p>}
+              {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
+              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-[10px] text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {b.contentEdit.sourceDate} · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
+              {b.currentOperationConfirmed===false&&<p className="text-[10px] text-slate-500 dark:text-slate-400">{b.contentEdit?'التشغيل الحالي غير مؤكد، راجع الجهة قبل التحرك.':'مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.'}</p>}
             </div>
           ))}
         </div>
