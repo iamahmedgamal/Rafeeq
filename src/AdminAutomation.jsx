@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
-import { collection, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
+import { collection, getDocsFromServer, limit, orderBy, query, startAfter, documentId } from 'firebase/firestore'
 import { db } from './firebase'
 import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
 import {IMPLEMENTED_AUTOMATION_JOBS} from './utils/automationJobs'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+const formatRunDate=value=>{try{const d=typeof value?.toDate==='function'?value.toDate():typeof value==='object'&&Number.isFinite(value?.seconds)?new Date(value.seconds*1000):new Date(value);return value&&Number.isFinite(d.getTime())?d.toLocaleString('ar-EG'):''}catch{return ''}}
 import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
 
 export default function AdminAutomation({ setMsg,canReviewCommunity=false,canReviewSchools=false }) {
@@ -19,26 +20,33 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
   const [runs, setRuns] = useState([])
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
   const [historyState, setHistoryState] = useState('loading')
+  const [historyScope,setHistoryScope]=useState('dated')
+  const historyScopeRef=useRef('dated'),historyRevision=useRef(0),historyRetry=useRef({append:false,scope:'dated'})
   const [busyJob, setBusyJob] = useState('')
   const [lastReport, setLastReport] = useState(null)
 
   const operationLock=useRef(false),historyLock=useRef(false)
   useAdminDraftProtection(false,!!busyJob)
-  const loadRuns = async (append=false) => {
+  const loadRuns = async (append=false,scope=historyScopeRef.current) => {
     if(historyLock.current)return
     historyLock.current=true
+    const ticket=++historyRevision.current
+    historyRetry.current={append,scope}
     setHistoryState('loading')
     try {
-      const snap = await getDocsFromServer(query(collection(db, 'automationRuns'), orderBy('executedAt', 'desc'),orderBy('__name__','desc'),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(26)))
+      const snap = await getDocsFromServer(query(collection(db, 'automationRuns'), ...(scope==='all'?[orderBy(documentId(),'asc')]:[orderBy('executedAt', 'desc'),orderBy(documentId(),'desc')]),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(26)))
+      if(ticket!==historyRevision.current)return
       const page=snap.docs.slice(0,25)
+      historyScopeRef.current=scope;setHistoryScope(scope)
       setRuns(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})))
       setHistoryCursor(page.at(-1)||null);setHistoryMore(snap.docs.length>25)
       setHistoryState('ready')
-    } catch { setHistoryState('error') }finally{historyLock.current=false}
+    } catch { if(ticket===historyRevision.current)setHistoryState('error') }finally{historyLock.current=false}
   }
 
   useEffect(() => {
     loadRuns()
+    return()=>{historyRevision.current++}
   }, [])
 
   const toggleJob = id => {
@@ -193,10 +201,11 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
       {/* Execution History Log */}
       <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-extrabold text-nile dark:text-white">📜 سجل تشغيل المهام · سجلات مؤرّخة، 25 في الدفعة</h3>
+          <h3 className="text-sm font-extrabold text-nile dark:text-white">📜 سجل تشغيل المهام</h3>
           <button type="button" onClick={()=>loadRuns(false)} disabled={historyState==='loading'||!!busyJob} className="text-xs font-bold text-brand underline">تحديث السجل</button>
         </div>
-        <p className="text-xs text-slate-500">محمّل {runs.length} سجل مؤرّخ. السجلات القديمة من غير تاريخ تنفيذ مش ضمن الترتيب ده. القراءة مش لقطة ثابتة لكل التاريخ.</p>
+        <label className="block text-xs font-bold">نطاق سجل التشغيل<select aria-label="نطاق سجل التشغيل" className="mt-2 block w-full rounded-xl border border-line bg-white px-2 py-3 dark:bg-night" value={historyScope} disabled={historyState==='loading'||!!busyJob} onChange={e=>loadRuns(false,e.target.value)}><option value="dated">المؤرخ بالأحدث</option><option value="all">كل التشغيلات بالهوية، يشمل بدون تاريخ</option></select></label>
+        <p className="text-xs text-slate-500 dark:text-slate-300">محمّل {runs.length} تشغيل، 25 في الدفعة. {historyScope==='all'?'ترتيب الهوية، يشمل اللي بدون تاريخ، مش ترتيب زمني.':'ترتيب تاريخ التنفيذ ثم الهوية، السجلات بدون تاريخ تنفيذ مش ضمن القراءة.'} القراءة مش لقطة ثابتة لكل التاريخ.</p>
         <div className="max-h-56 overflow-y-auto space-y-1.5 text-xs">
           {runs.map(r => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
@@ -205,11 +214,11 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                 <span className="font-bold text-nile dark:text-mint">{r.jobId}</span>
                 <span className="text-slate-500">عولج {r.processedCount ?? '—'} سجل في {r.durationMs ?? '—'}ms</span>
               </div>
-              <span className="text-[10px] text-slate-400" dir="ltr">{r.executedAt || ''}</span>
+              <span className="text-[10px] text-slate-400" dir="ltr">{formatRunDate(r.executedAt)}</span>
             </div>
           ))}
           {historyState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
-          {historyState==='error'&&<Empty title="تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ، مش إثبات لحالة الخادم دلوقتي." />}
+          {historyState==='error'&&<div role="alert"><Empty title="تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ، مش إثبات لحالة الخادم دلوقتي." /><button type="button" className="underline" onClick={()=>loadRuns(historyRetry.current.append,historyRetry.current.scope)}>إعادة محاولة سجل التشغيل</button></div>}
           {historyState==='ready'&&!runs.length&&<Empty title="مفيش مهام مسجلة لحد دلوقتي" />}
         </div>
         {historyMore&&<Button disabled={historyState==='loading'||!!busyJob} onClick={()=>loadRuns(true)}>تحميل 25 تشغيل أقدم</Button>}
