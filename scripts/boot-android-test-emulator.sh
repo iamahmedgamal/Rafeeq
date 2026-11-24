@@ -39,10 +39,17 @@ for attempt in 1 2; do
   while ((SECONDS < deadline)) && kill -0 "$pid" 2>/dev/null; do
     booted=$(timeout 4s adb shell getprop sys.boot_completed 2>/dev/null || true)
     if [[ "${booted//$'\r'/}" == 1 ]] && timeout 5s adb shell pm path android >/dev/null 2>&1; then
-      timeout 10s adb root >"$out/root.log" 2>&1 || fail 'ADB root request failed.'
-      timeout 15s adb wait-for-device || fail 'ADB did not reconnect after restarting adbd.'
-      uid=$(timeout 5s adb shell id -u | tr -d '\r') || fail 'ADB identity check failed.'
-      [[ "$uid" == 0 ]] || fail 'The test image does not support adb root; private-data survival cannot be checked.'
+      uid=''
+      for root_attempt in 1 2 3; do
+        # A freshly booted adbd can close the root-request transport during restart.
+        # Trust the eventual UID, never weaken the rooted isolation/data marker gate.
+        timeout 10s adb root >>"$out/root.log" 2>&1 || true
+        timeout 15s adb wait-for-device || true
+        uid=$(timeout 5s adb shell id -u 2>/dev/null | tr -d '\r' || true)
+        [[ "$uid" == 0 ]] && break
+        sleep 2
+      done
+      [[ "$uid" == 0 ]] || fail 'ADB root did not confirm UID0 after bounded reconnect attempts.'
       printf '%s\n' "$pid" >"$out/pid"
       printf 'Android emulator ready after attempt %s.\n' "$attempt"
       trap - EXIT
