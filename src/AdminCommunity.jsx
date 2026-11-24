@@ -49,6 +49,8 @@ export default function AdminCommunity({ onInspectUser }) {
   const [profileScope,setProfileScope]=useState('points'),[profileCursor,setProfileCursor]=useState(null),[profileMore,setProfileMore]=useState(false),[profileBusy,setProfileBusy]=useState(false),[profilePageError,setProfilePageError]=useState('')
   const profileReadLock=useRef(false),profileScopeRef=useRef('points')
   const readProfiles=async(scope=profileScopeRef.current,append=false)=>{if(profileReadLock.current||dataLoading)return;profileReadLock.current=true;setProfileBusy(true);setProfilePageError('');const revision=dataRevision.current;try{const snapshot=await getDocs(query(collection(db,'communityProfiles'),scope==='all'?orderBy(documentId()):orderBy('points','desc'),...(append&&profileCursor?[startAfter(profileCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==dataRevision.current)return;profileScopeRef.current=scope;setProfileScope(scope);setProfiles(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setProfileCursor(page.at(-1)||null);setProfileMore(snapshot.size>150)}catch{if(revision===dataRevision.current)setProfilePageError('دفعة الأعضاء ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.')}finally{profileReadLock.current=false;setProfileBusy(false)}}
+  const [reviewScope,setReviewScope]=useState('pending'),[reviewError,setReviewError]=useState('')
+  const reviewReadLock=useRef(false),reviewScopeRef=useRef('pending'),reviewRetryRef=useRef({scope:'pending',append:false})
   const [reviewCursor,setReviewCursor]=useState(null),[reviewMore,setReviewMore]=useState(false),[reviewLoading,setReviewLoading]=useState(false)
   const [modLogs, setModLogs] = useState([])
   const [blockedText, setBlockedText] = useState(DEFAULT_BLOCKED_WORDS.join(', '))
@@ -100,7 +102,7 @@ export default function AdminCommunity({ onInspectUser }) {
         getDocs(query(collection(db, 'users'), limit(150))),
         getDoc(doc(db, 'settings', 'moderation')),
         getDocs(query(collection(db, 'communityModerationLogs'), orderBy('ts', 'desc'), limit(40))),
-        getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),limit(50))),
+        getDocs(query(collection(db,'communityModerationLogs'),...(reviewScopeRef.current==='pending'?[where('status','==','pending')]:[]),orderBy(documentId()),limit(51))),
         getDocs(query(collection(db,'userReports'),limit(30)))
       ]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Community read timeout')),15000)})])
       if(revision!==dataRevision.current)return false
@@ -118,8 +120,8 @@ export default function AdminCommunity({ onInspectUser }) {
         const md=mSnap.exists()?mSnap.data():{},text={blocked:Array.isArray(md.blockedWords)?[...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '):DEFAULT_BLOCKED_WORDS.join(', '),white:Array.isArray(md.whitelistWords)?md.whitelistWords.join(', '):'',reserved:Array.isArray(md.reservedUsernames)?[...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '):RESERVED_USERNAMES.join(', ')}
         setListsBaseline(moderationSettingsSnapshot(md));setListsLoadedText(text);setBlockedText(text.blocked);setWhitelistText(text.white);setReservedText(text.reserved)
       }
-      setModLogs([...new Map([...pendingSnap.docs,...mlSnap.docs].map(d=>[d.id,{id:d.id,...d.data()}])).values()])
-      setReviewCursor(pendingSnap.docs.at(-1)||null);setReviewMore(pendingSnap.size===50)
+      setModLogs([...new Map([...pendingSnap.docs.slice(0,50),...(reviewScopeRef.current==='pending'?mlSnap.docs:[])].map(d=>[d.id,{...d.data(),id:d.id}])).values()])
+      setReviewCursor(pendingSnap.docs.slice(0,50).at(-1)||null);setReviewMore(pendingSnap.size>50);setReviewError('')
       return true
     } catch (error) {console.warn('Community server refresh failed',error?.code||'timeout-or-offline');if(revision===dataRevision.current)setDataError('بيانات المجتمع ما اتأكدتش من الخادم. المعروض، لو موجود، آخر نسخة اتحمّلت. حدّث وجرب تاني.');return false}
     finally {clearTimeout(timeout);if(revision===dataRevision.current)setDataLoading(false)}
@@ -127,7 +129,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   const refreshLock=useRef(false)
   const retryAll=async()=>{
-    if(refreshLock.current||postReadLock.current||profileReadLock.current)return
+    if(refreshLock.current||postReadLock.current||profileReadLock.current||reviewReadLock.current)return
     if(editId||editComment){setMsg('اقفل مسودة النص أو احفظها قبل تحديث المجتمع.');return}
     if(listsDirtyRef.current&&!window.confirm('تحديث المجتمع هيستبدل مسودة قوائم المراجعة غير المحفوظة. تكمل؟'))return
     refreshLock.current=true;setDataLoading(true)
@@ -135,12 +137,12 @@ export default function AdminCommunity({ onInspectUser }) {
     catch{setDataError('تعذر تجديد الاتصال. آخر بيانات اتحمّلت لسه محفوظة، جرّب تاني لما الاتصال يرجع.');setDataLoading(false);return false}
     finally{refreshLock.current=false}
   }
-  const loadMoreReviews=async()=>{
-    if(reviewLoading||!reviewCursor)return
-    setReviewLoading(true)
-    try{const snap=await getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),startAfter(reviewCursor),limit(50)));setModLogs(old=>[...new Map([...old,...snap.docs.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]);setReviewCursor(snap.docs.at(-1)||null);setReviewMore(snap.size===50)}
-    catch{setMsg('طلبات المراجعة الأقدم ما اتحمّلتش. جرّب تاني.')}
-    finally{setReviewLoading(false)}
+  const readReviews=async(scope=reviewScopeRef.current,append=false)=>{
+    if(reviewReadLock.current||dataLoading||(append&&(!reviewCursor||!reviewMore)))return
+    reviewReadLock.current=true;reviewRetryRef.current={scope,append};setReviewLoading(true);setReviewError('');const revision=dataRevision.current
+    try{const snapshot=await getDocs(query(collection(db,'communityModerationLogs'),...(scope==='pending'?[where('status','==','pending')]:[]),orderBy(documentId()),...(append?[startAfter(reviewCursor)]:[]),limit(51))),page=snapshot.docs.slice(0,50);if(revision!==dataRevision.current)return;reviewScopeRef.current=scope;setReviewScope(scope);setModLogs(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setReviewCursor(page.at(-1)||null);setReviewMore(snapshot.size>50)}
+    catch{if(revision===dataRevision.current)setReviewError('دفعة سجل الفلتر ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.')}
+    finally{reviewReadLock.current=false;setReviewLoading(false)}
   }
   const loadMoreReports=async()=>{
     if(reportLock.current||dataLoading||!reportMore||!reportCursor)return
@@ -281,7 +283,7 @@ export default function AdminCommunity({ onInspectUser }) {
         <div>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
           <h2 className="font-bold">إدارة المجتمع وقاعدة بيانات الأعضاء</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره.80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره.80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر يبدأ بأحدث40 ومعاه50 معلّق، أو كل الحالات بترتيب الهوية عند اختيارها،50 في الدفعة.</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -465,6 +467,9 @@ export default function AdminCommunity({ onInspectUser }) {
           <div className={card + ' space-y-2 text-xs'}>
             <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر، المعروض ({dataLoaded?modLogs.length:'...'})</h3>
             <p className="text-slate-500">التشابه اللفظي مش مخالفة مؤكدة. النصوص المقترحة مش ظاهرة للناس، وتعديلات المنشورات ما بتبدلش النسخة المنشورة إلا بعد الموافقة. القرار يدوي، من غير حظر أو إنذار عقابي أو نقاط تلقائية.</p>
+            <label className="block font-bold">نطاق سجل الفلتر<select aria-label="نطاق سجل الفلتر" className={inp} value={reviewScope} disabled={reviewLoading||dataLoading} onChange={e=>readReviews(e.target.value)}><option value="pending">المعلق، مع أحدث سجل عند التحديث</option><option value="all">كل الحالات بالهوية، يشمل بدون تاريخ</option></select></label>
+            <p className="text-slate-500">{reviewScope==='all'?'كل الحالات بترتيب الهوية، مش الأحدث. يشمل السجلات بدون تاريخ.':'دفعات المعلق بترتيب الهوية، والتحديث يضيف أحدث40 سجل مؤرخ من باقي الحالات.'}50 في الدفعة. العدد للمعروض بس، مش إجمالي السجل.</p>
+            {reviewError&&<p role="alert" className="text-rose-600">{reviewError}<button type="button" disabled={reviewLoading||dataLoading} onClick={()=>readReviews(reviewRetryRef.current.scope,reviewRetryRef.current.append)} className="ms-2 underline">إعادة المحاولة</button></p>}
             {modLogs.map(ml => (
               <div key={ml.id} className="rounded-xl bg-slate-50 p-2.5 dark:bg-night">
                 <p className="font-bold text-amber-700">تشابه محتمل: {ml.matchedWord} · ({ml.type}) · {ml.status==='pending'?'معلق':ml.status==='approved'?'نُشر بعد المراجعة':ml.status==='rejected'?'لم يُنشر':ml.status==='superseded'?'استُبدل بطلب أحدث':'سجل قديم'}</p>
@@ -472,10 +477,10 @@ export default function AdminCommunity({ onInspectUser }) {
                 {ml.title&&<p className="font-bold" dir="auto">{ml.title}</p>}
                 <p dir="auto" className="whitespace-pre-wrap break-words text-slate-600 dark:text-slate-300">{ml.fullText||ml.preview}</p>
                 {ml.status==='pending'&&ml.source==='automatic_filter'&&<div className="mt-2 flex flex-wrap gap-2"><button type="button" disabled={reviewSaving} onClick={()=>saveFilterReview(ml.id,'approve')} className="rounded-xl bg-brand px-3 py-2 font-bold text-white">{ml.operation==='edit_post'?'اعتماد التعديل مع وسم الشفافية':'السماح بالنشر بعد المراجعة'}</button><button type="button" disabled={reviewSaving} onClick={()=>saveFilterReview(ml.id,'reject')} className="rounded-xl bg-slate-200 px-3 py-2 font-bold text-slate-800">{ml.operation==='edit_post'?'قفل طلب التعديل من غير تغيير المنشور':'عدم النشر مع حفظ النص'}</button></div>}
-                <p className="text-[10px] text-slate-400" dir="ltr">{ml.email} · {ml.ts}</p>
+                <p className="text-[10px] text-slate-400" dir="ltr">{ml.email} · {memberRecordedDate({firstSeen:ml.ts})}</p>
               </div>
             ))}
-            {reviewMore&&<button type="button" disabled={reviewLoading} onClick={loadMoreReviews} className="rounded-xl border border-line px-3 py-2 font-bold text-brand">{reviewLoading?'تحميل المراجعات...':'تحميل طلبات مراجعة معلقة أقدم'}</button>}
+            {reviewMore&&<button type="button" disabled={reviewLoading||dataLoading} onClick={()=>readReviews(reviewScope,true)} className="rounded-xl border border-line px-3 py-2 font-bold text-brand">{reviewLoading?'تحميل المراجعات...':'تحميل50 سجل فلتر إضافي'}</button>}
             {dataLoaded&&!modLogs.length && <p className="text-slate-500">لا يوجد سجل مراجعة متاح.</p>}
           </div>
         </div>
