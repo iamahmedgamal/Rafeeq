@@ -26,7 +26,7 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
             {title && <h2 className="text-sm font-bold text-nile dark:text-white">{title}</h2>}
             {subtitle && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
           </div>
-          {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
+          {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">{actions}</div>}
         </header>
       )}
       <div className={pad ? 'p-5' : ''}>{children}</div>
