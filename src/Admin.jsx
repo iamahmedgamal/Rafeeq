@@ -1,3 +1,4 @@
+import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
 import {profilePatch} from './admin/userProfilePatch'
 import {USER_POST_PAGE,userPostPage,mergeUserPosts} from './admin/userPostPages'
 const AdminStaff=lazy(()=>import('./admin/AdminStaff'))
@@ -710,15 +711,16 @@ function AdminSession({s}){
           {can(s,'outbound')&&<div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
             <label className="block text-[10px] font-bold text-slate-500">إرسال رسالة / إشعار مباشر لهذا المستخدم:</label>
             <input className={inp} value={u360MsgTitle} onChange={e=>setU360MsgTitle(e.target.value)} placeholder="عنوان الرسالة (مثال: تفعيل حسابك)"/>
-            <div className="flex gap-1.5">
+            <div className="flex flex-col gap-1.5 sm:flex-row">
               <input className={inp} value={u360MsgBody} onChange={e=>setU360MsgBody(e.target.value)} placeholder="نص الرسالة..."/>
-              <Button variant="primary" disabled={saving||!u360MsgBody.trim()} onClick={()=>run(async()=>{
-                const uid=user360.u.uid
-                const title=u360MsgTitle.trim()||'رسالة من إدارة رفيق'
-                await addDoc(col('messages'),{title,body:u360MsgBody.trim(),kind:'inbox',to:'group',toUids:[uid],from:user.email,ts:serverTimestamp()})
-                const response=await adminApi('/api/notify',{uids:[uid],title:'رسالة من رفيق',body:'افتح رفيق لقراءة الرسالة.'})
-                setU360MsgTitle('');setU360MsgBody('')
-                return response.ok&&response.sent>0?'تم حفظ الرسالة وإرسال إشعار.':'تم حفظ الرسالة. إشعار الموبايل ما اتأكدش.'
+              <Button className="shrink-0 whitespace-nowrap" variant="primary" disabled={saving||!u360MsgBody.trim()} onClick={()=>run(async()=>{
+                const message=captureDirectMessage({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',title:u360MsgTitle,body:u360MsgBody})
+                if(!window.confirm(directMessageReview(message)))return 'اتلغى إرسال الرسالة، المسودة لسه موجودة.'
+                const messageRef=doc(col('messages')),auditRef=doc(col('auditLog'))
+                return deliverDirectMessage({commit:async()=>{
+                  await runTransaction(db,async transaction=>writeDirectMessage({transaction,messageRef,auditRef,message,actor:user.email,timestamp:serverTimestamp()}))
+                  if(u360Target.current===message.uid){setU360MsgTitle('');setU360MsgBody('')}
+                },notify:()=>adminApi('/api/notify',{uids:[message.uid],title:'رسالة من رفيق',body:'افتح رفيق لقراءة الرسالة.'})})
               })}>إرسال</Button>
             </div>
           </div>}
