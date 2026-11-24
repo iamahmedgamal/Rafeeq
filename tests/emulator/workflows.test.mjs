@@ -520,3 +520,14 @@ test('train import clears inherited schedule and price checks, exact rollback re
  const current=await get('transitData/'+id);assert.equal(current.dep,'12:00');assert.equal(current.scheduleVerifiedAt,null);assert.equal(current.priceVerifiedAt,null);assert.deepEqual(current.stops,old.stops);assert.equal(current.extra,'keep')
  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('transitData/'+id),old)
 })
+
+test('guide import replaces stale editor source and rollback restores exact old attribution',async t=>{
+ installBoundary(t)
+ const id='r312_guide',old={type:'qa',q:'Fictional question',a:'Old nonclinical text',age:'Family',extra:'keep',contentEdit:{sourceUrl:'https://example.test/old',sourceDate:'2026-01-01',fields:['a'],verification:'unconfirmed'}}
+ await write('familyGuides/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'guides',rows:[{id,type:'qa',q:old.q,a:'New nonclinical text',source:'https://example.test/new',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ assert.equal(p.data.rows[0].value.contentEdit.sourceUrl,'https://example.test/new')
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'guides',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('familyGuides/'+id);assert.equal(current.a,'New nonclinical text');assert.equal(current.age,'Family');assert.equal(current.extra,'keep');assert.equal(current.contentEdit.sourceUrl,'https://example.test/new')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'guides',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('familyGuides/'+id),old)
+})
