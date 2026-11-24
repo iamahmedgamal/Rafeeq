@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getCountFromServer, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
 import { currentProductClassification, normalizeProduct, productCriteria, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
@@ -23,6 +23,8 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const [batchPreview,setBatchPreview]=useState(null)
   const [criteria,setCriteria]=useState(undefined)
   const [candidateCriteria,setCandidateCriteria]=useState(['campaign'])
+  const [pendingCursor,setPendingCursor]=useState(null),[pendingMore,setPendingMore]=useState(false),[pendingBusy,setPendingBusy]=useState(false)
+  const pendingLock=useRef(false),pendingEpoch=useRef(0)
   const [cursor,setCursor]=useState(null)
   const [indexCursor,setIndexCursor]=useState('')
   const [indexDone,setIndexDone]=useState(false)
@@ -57,18 +59,28 @@ export default function AdminProducts({ canSetCriteria=false }) {
       setMessage(result.ok?'المعايير الجديدة اتنشرت.':result.error)
     }finally{setBusy(false)}
   }
+  const pageSuggestions=async(append=false)=>{
+    if(pendingLock.current)return
+    pendingLock.current=true;setPendingBusy(true);setMessage('')
+    const epoch=pendingEpoch.current
+    try{const snapshot=await getDocsFromServer(query(collection(db,'radarQueue'),where('productCandidate','==',true),where('status','==','pending'),orderBy(documentId()),...(append&&pendingCursor?[startAfter(pendingCursor)]:[]),limit(51))),page=snapshot.docs.slice(0,50),value=page.map(row=>({...row.data(),id:row.id}))
+      if(epoch!==pendingEpoch.current)return
+      setPendingCursor(page.at(-1)||null);setPendingMore(snapshot.docs.length>50)
+      setResult(current=>({...current,pending:{state:value.length?'ready':'empty',value:append?[...new Map([...(current.pending?.value||[]),...value].map(row=>[row.id,row])).values()]:value}}))
+    }catch{if(epoch===pendingEpoch.current){setMessage('دفعة اقتراحات Radar ما اتحمّلتش. السجلات السابقة والمؤشر محفوظين، جرّب تاني.');setResult(current=>({...current,pending:current.pending||{state:'error',value:[]}}))}}
+    finally{pendingLock.current=false;setPendingBusy(false)}
+  }
+  useEffect(()=>()=>{pendingEpoch.current++},[])
   const refresh = async () => {
-    setResult({})
-    const load = (ref,cap) => async () => (await getDocsFromServer(query(ref,limit(cap)))).docs.map(row=>({...row.data(),id:row.id}))
+    setPendingBusy(true)
     const pendingQuery=query(collection(db,'radarQueue'),where('productCandidate','==',true),where('status','==','pending'))
     const count=ref=>readAdminSource(async()=>(await getCountFromServer(ref)).data().count)
-    const [products,pending,publishedCount,pendingCount] = await Promise.all([
+    const [products,publishedCount,pendingCount] = await Promise.all([
       readAdminSource(()=>pageProducts()),
-      readAdminSource(load(pendingQuery,100)),
       count(query(collection(db,'products'),where('listed','==',true))),
       count(pendingQuery)
     ])
-    setResult({products,pending,publishedCount,pendingCount})
+    setResult(current=>({...current,products,publishedCount,pendingCount}));await pageSuggestions(false)
   }
   useEffect(()=>{refresh();loadCriteria()},[])
   const change = patch => {
@@ -119,7 +131,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const products = result.products?.value || []
   const suggestions = (result.pending?.value || []).filter(row=>row.status==='pending')
   return <div className="space-y-4">
-    <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button onClick={()=>{refresh();loadCriteria()}}>تحديث</Button>}/>
+    <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button disabled={busy||pendingBusy} onClick={()=>{refresh();loadCriteria()}}>تحديث</Button>}/>
     <p role="status" className="text-sm">منشور: {result.publishedCount?.value??sourceMessage(result.publishedCount?.state||'loading')} · قيد المراجعة: {result.pendingCount?.value??sourceMessage(result.pendingCount?.state||'loading')}</p>
     {result.publishedCount?.value===0&&<p className="rounded-xl border border-line p-3 text-sm dark:border-night-line">الدليل مفيهوش سجلات منشورة. افتح سجل جديد أو راجع اقتراح من Radar، سجّل المصدر وتاريخ المراجعة، وانشر السجل من هنا.</p>}
     <Card title="استيراد دفعة للمراجعة">
@@ -136,13 +148,14 @@ export default function AdminProducts({ canSetCriteria=false }) {
       </label>)}</div>
       <Button disabled={busy||criteria===undefined} onClick={publishCriteria}>نشر المعايير وإعادة السجلات للمراجعة</Button>
     </Card>}
-    <Card title="اقتراحات Radar">
+    <Card title="اقتراحات Radar"><p className="text-xs">ترتيب ثابت بالهوية، 50 في الدفعة، مش الأحدث. محمّل {suggestions.length} اقتراح. الدفعات قراءة متغيرة مش لقطة ثابتة، تحديث القائمة بيرجع لأول دفعة. العدد فوق من الخادم مستقل عن الدفعات المحمّلة.</p>
       <p role="status" className="text-sm">{result.pending ? sourceMessage(result.pending.state) || (!suggestions.length?'مفيش اقتراحات مستنية المراجعة ضمن النتائج.':''):'جاري التحميل…'}</p>
       <ul className="space-y-2">{suggestions.map(row=><li key={row.id} className="flex flex-wrap items-center gap-2 text-sm">
         <span className="min-w-0 break-words font-bold">{row.title}</span>
         {row.sourceUrl&&<a className="text-brand underline dark:text-mint" href={row.sourceUrl} target="_blank" rel="noreferrer">مصدر الاقتراح</a>}
         <Button disabled={busy} onClick={()=>openSuggestion(row)}>مراجعة الاقتراح</Button>
       </li>)}</ul>
+      {pendingBusy&&<p role="status">جاري تحميل دفعة الاقتراحات…</p>}{pendingMore&&<Button disabled={busy||pendingBusy} onClick={()=>pageSuggestions(true)}>تحميل 50 اقتراح منتج آخر</Button>}
     </Card>
     <Card title="السجلات">
       <p role="status" className="text-sm">{result.products ? sourceMessage(result.products.state):'جاري التحميل…'}</p>

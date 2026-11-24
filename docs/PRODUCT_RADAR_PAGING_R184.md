@@ -1,0 +1,5 @@
+# Product Radar suggestion pagination, r184
+
+Local implementation only. The product-specific Radar panel previously stopped at100 pending suggestions. It now reads50 per explicit page with51-record lookahead and document-identity cursor, de-duplicates identities, prevents concurrent appends, preserves rows and cursor on denied append, and resets on refresh. Counts remain independent server aggregates. UI explicitly says identity order is not newest-first and paged reads are not a stable snapshot. No new source ingestion, publication, classification criteria, product data, policy or permissions changed.
+
+Actual built dashboard with real local Firestore used107 independently fictional candidates.50→100→denied append retained100→retry107→no false next button→refresh50 all passed. Inspected390light and320dark pixels after moving headings out from under the sticky header.911 regular tests, lint and production build pass. No rules, indexes, live quota reads, CI or deployment changed. Harness: /downloads/rafeeq-r184-radar-paging-proof.cjs.
