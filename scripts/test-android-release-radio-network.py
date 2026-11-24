@@ -16,10 +16,13 @@ def tap(label,partial=False):
    b=list(map(int,re.findall(r'\d+',node.get('bounds',''))))
    if len(b)==4 and b[3]>b[1]:adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2));time.sleep(1);return True
  return False
-hosts=['n0'+c+'.radiojar.com' for c in '0123456789abcdefghijklmnopqrstuvwxyz']+['stream.radiojar.com']
+hosts=[f'n{number:02x}.radiojar.com' for number in range(1,20)]+['stream.radiojar.com']
 ips=set()
 for host in hosts:
- try:ips.update(socket.gethostbyname_ex(host)[2])
+ try:
+  canonical,aliases,addresses=socket.gethostbyname_ex(host)
+  assert canonical.endswith('.radiojar.com'),host+' resolves outside stream domain'
+  ips.update(addresses)
  except socket.gaierror:pass
 assert ips
 report={'allowedRadioIps':sorted(ips),'releaseUnmodified':True,'directNetwork':True}
@@ -41,8 +44,9 @@ try:
  for index in range(12):
   time.sleep(8)
   session=adb('shell','dumpsys','media_session');(out/('session-'+str(index)+'.txt')).write_text(session)
-  if 'state=3' in session and 'RafeeqMediaSession' in session:report['playingObserved']=True;break
+  if 'state=PLAYING(3)' in session and 'RafeeqMediaSession' in session:report['playingObserved']=True;break
  screen('final');(out/'final.xml').write_text(adb('exec-out','cat','/sdcard/radio.xml',check=False))
+ report.setdefault('playingObserved',False)
  report['mediaSessionFinal']=adb('shell','dumpsys','media_session')
  (out/'audio-flinger.txt').write_text(adb('shell','dumpsys','media.audio_flinger'))
 finally:
