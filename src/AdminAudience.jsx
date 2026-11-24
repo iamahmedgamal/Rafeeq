@@ -28,13 +28,14 @@ export default function AdminAudience({ canReadTickets }){
   const sendLock=useRef(false),mounted=useRef(true)
   const [sendError,setSendError]=useState('')
   useAdminDraftProtection(!!m.title||!!m.body,sending)
-  const loadRevision=useRef(0)
+  const loadRevision=useRef(0),audienceLock=useRef(false),audienceScopeRef=useRef('recent'),audienceRetry=useRef({scope:'recent',append:false})
+  const [audienceScope,setAudienceScope]=useState('recent'),[audienceCursor,setAudienceCursor]=useState(null),[audienceMore,setAudienceMore]=useState(false),[audienceBusy,setAudienceBusy]=useState(false),[audienceError,setAudienceError]=useState('')
   const metricNow=useMetricClock()
   const load=async()=>{
+    if(audienceLock.current)return
     const revision=++loadRevision.current
-    setSources({});setUsers([]);setTickets([]);setTokens({});loadHistory(false)
+    setSources(previous=>({...previous,tickets:undefined,tokens:undefined}));setTickets([]);setTokens({});loadHistory(false);loadAudience(audienceScopeRef.current,false)
     await Promise.all([
-      ['users',query(collection(db,'users'),orderBy('lastSeen','desc'),limit(1000)),setUsers],
       ['tokens',collection(db,'fcmTokens'),rows=>setTokens(Object.fromEntries(rows.filter(row=>row.token).map(row=>[row.id,true])))],
       ...(canReadTickets?[['tickets',query(collection(db,'tickets'),orderBy('ts','desc'),limit(500)),setTickets]]:[])
     ].map(async ([key,ref,update])=>{
@@ -45,6 +46,13 @@ export default function AdminAudience({ canReadTickets }){
         setSources(previous=>({...previous,[key]:'ready'}))
       }catch{if(revision===loadRevision.current)setSources(previous=>({...previous,[key]:'error'}))}
     }))
+  }
+  const loadAudience=async(scope=audienceScopeRef.current,append=false)=>{
+    if(audienceLock.current||append&&!audienceMore)return
+    audienceLock.current=true;audienceRetry.current={scope,append};setAudienceBusy(true);setAudienceError('');const revision=loadRevision.current
+    try{const snapshot=await getDocsFromServer(query(collection(db,'users'),...(scope==='all'?[orderBy(documentId())]:[orderBy('lastSeen','desc')]),...(append&&audienceCursor?[startAfter(audienceCursor)]:[]),limit(scope==='all'?101:1001))),page=snapshot.docs.slice(0,scope==='all'?100:1000),rows=page.map(row=>({...row.data(),id:row.id,uid:row.id}));if(!mounted.current||revision!==loadRevision.current)return;setUsers(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setAudienceCursor(page.at(-1)||null);setAudienceMore(snapshot.size>(scope==='all'?100:1000));audienceScopeRef.current=scope;setAudienceScope(scope);setSources(previous=>({...previous,users:'ready'}))}
+    catch{if(mounted.current&&revision===loadRevision.current){setAudienceError('دفعة الجمهور ما اتحمّلتش. النطاق والنتائج والمؤشر السابق محفوظين.');setSources(previous=>({...previous,users:previous.users||'error'}))}}
+    finally{audienceLock.current=false;if(mounted.current)setAudienceBusy(false)}
   }
   const loadHistory=async(append=false)=>{
     if(historyLock.current||append&&!historyMore)return
@@ -64,6 +72,8 @@ export default function AdminAudience({ canReadTickets }){
 
   const planSend=()=>{
     if(!m.body.trim()){setSt('اكتب نص الرسالة.');return}
+    if(mode!=='all'&&audienceError){setSt('جمهور قديم محفوظ للمراجعة فقط. أعد قراءة ناجحة قبل الإرسال.');return}
+    if(audienceBusy){setSt('استنى اكتمال قراءة الجمهور قبل المراجعة.');return}
     if(mode!=='all'&&(sources.users!=='ready'||!targets.length||(mode==='filter'&&flt.push!=='any'&&sources.tokens!=='ready'))){setSt('حمّل البيانات واختار مستلمين قبل الإرسال.');return}
     const scheduledForMs=m.scheduledFor?Date.parse(m.scheduledFor):0
     if(m.scheduledFor&&(!Number.isFinite(scheduledForMs)||scheduledForMs<=Date.now()+30000)){setSt('اختار موعد في المستقبل.');return}
@@ -110,8 +120,12 @@ export default function AdminAudience({ canReadTickets }){
       cancelDisabled={sending} confirmDisabled={sending||!!sendError} error={sendError} cancelText="إلغاء المراجعة" confirmText="تأكيد الإرسال" onCancel={()=>{if(!sending){setConfirmation(null);setSendError('')}}} onConfirm={()=>send(confirmation)}/>
     <fieldset disabled={sending||!!confirmation} className="space-y-3">
     <div className={card+' space-y-2'}>
-      <div className="flex items-center justify-between"><h2 className="font-bold">عينة المستخدمين ({sources.users==='ready'?users.length:'—'})</h2><button className="text-xs underline" onClick={load}>تحديث</button></div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">أحدث 1000 سجل مستخدم عنده lastSeen؛ المعروض حتى 60 نتيجة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="min-w-0 font-bold">سجلات المستخدمين المحمّلة ({sources.users==='ready'?users.length:'—'})</h2><button className="shrink-0 whitespace-nowrap text-xs underline" disabled={audienceBusy} onClick={load}>تحديث</button></div>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{audienceScope==='all'?'كل سجلات التطبيق بترتيب الهوية، يشمل اللي بدون lastSeen، مش كل حسابات Auth.':'الأحدث بس من السجلات اللي عندها lastSeen.'}{audienceScope==='all'?100:1000} في الدفعة، والمعروض حتى60 نتيجة من المحمّل، مش بحث شامل. تغيير النطاق يبدّل السجلات المحمّلة، وإضافة دفعات ممكن تغيّر جمهور الفلتر اللي بيتثبت عند المراجعة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <label className="block text-xs font-bold">نطاق جمهور التطبيق<select aria-label="نطاق جمهور التطبيق" className={inp} disabled={audienceBusy} value={audienceScope} onChange={e=>loadAudience(e.target.value)}><option value="recent">الأحدث بآخر ظهور</option><option value="all">كل السجلات بالهوية</option></select></label>
+      <p className="text-xs">محمّل {users.length} سجل جمهور. المجموعة القصوى{CAMPAIGN_GROUP_LIMIT}، وهوياتها بتتراجع قبل الإرسال.</p>
+      {audienceError&&<p role="alert" className="text-xs text-rose-600">{audienceError}<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceRetry.current.scope,audienceRetry.current.append)} className="ms-2 underline">إعادة محاولة الجمهور</button></p>}
+      {audienceMore&&<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceScope,true)} className="rounded-xl border border-line p-2 text-xs">تحميل{audienceScope==='all'?100:1000} سجل جمهور إضافي</button>}
       <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.id} onClick={()=>setOpen(u.id===open?null:u.id)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.id?'border-brand bg-emerald/10':'border-slate-200 dark:border-night-line')}>
