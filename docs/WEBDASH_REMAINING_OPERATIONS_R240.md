@@ -1,6 +1,6 @@
 # Website/dashboard remaining operations
 
-24 November 2026,18:32 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 cosmetic proof, r251 reviewed atomic direct-message lifecycle and r252 reviewed subscription actions/mobile layout are local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
+24 November 2026,18:32 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 cosmetic proof, r251 reviewed atomic direct-message lifecycle and r252 reviewed subscription actions/mobile layout and r253 bounded staff directory are local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
 
 | Tab | Gap already closed since r142 | Still not fully proved or implemented |
 |---|---|---|
@@ -28,7 +28,7 @@
 | audio | Baseline tones and bounded display retained | Native tone effects paused with Android; all admin control branches |
 | export | r164session guard/r236–237audit pages+dates; r241 multipart, all-source projection/date/privacy proofs with isolated boundaries | Real Google reauth/native picker/provider limits and resumable interrupted exports |
 | health | r196auditpaging closes old50cap | Live integration probes and all audit filters |
-| staff | r215 reviewed CRUD/presets/conflict/self-protection | All permission combinations/large staff population |
+| staff | r215 reviewed CRUD/presets/conflict/self-protection | r253 50-row server pages to139 with denied-query/retry/reset and real-ID ordering proved. Remaining: all permission combinations and every scale/concurrent-session branch |
 | live | r199history; r242 actual restore/cancel/failure/retry/audit | Every card/state/banner consumer combination |
 | siteContent | r232history20→43paging and cancellation | All legacy field/custom identity combinations |
 | appContent | r232history20→43paging; typed customer consumers | Universal structural/clinical authoring not promised by text editors |
