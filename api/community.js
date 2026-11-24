@@ -1,3 +1,5 @@
+import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
+import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
 import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
 import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
 import { prepareOwnPostEdit } from '../server/_postEdits.js'
@@ -279,6 +281,7 @@ export default async function handler(req, res) {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
     const root=`projects/${sa.project_id}/databases/(default)/documents`
+    const readRewardDoc=async path=>{const r=await fetch(base+'/'+path,{headers:fsHeaders});if(r.status===404)return null;if(!r.ok)throw Error('تعذر تأكيد بيانات المكافآت.');return r.json()}
     if (['create_post','edit_own_post','create_comment','vote','best_answer'].includes(action)) {
       const published=await fetch(`${base}/settings/liveControl`,{headers:fsHeaders})
       if(!published.ok&&published.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المجتمع.'})
@@ -787,6 +790,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         partialUpdateWrite(docName(postPath), { acceptedCommentId: commentId, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
         partialUpdateWrite(docName(commentPath), { isAccepted: true }, { updateTime: cDoc.updateTime })
       ]
+      const authoritativePolicy=await readRewardDoc('rewardPolicies/bestAnswer')
+      if(authoritativePolicy&&!validBestAnswerPolicy(fromFsDoc(authoritativePolicy)))return res.status(503).json({error:'سياسة المكافآت غير صالحة. مفيش تغيير اتحفظ.'})
+      const rewardSettings={bestAnswerPolicy:authoritativePolicy?fromFsDoc(authoritativePolicy):{enabled:false,bonus:15}}
+      const existingReward=await readRewardDoc('qualifiedAwards/'+awardKey('bestAnswer',postId))
+      const rewardPlan=authoritativePolicy||fromFsDoc(existingReward||{}).policyVersion===1?await planBestAnswerReward({root,read:readRewardDoc,postId,postRaw:postDoc,nextCommentId:commentId,nextCommentRaw:cDoc,actor:user.uid,eligible:post.uid===user.uid&&isTrustedReporter(curProf,now),settings:rewardSettings,at:nowIso}):{handled:false,writes:[]}
       // Points are tracked per author: switching the accepted answer moves the bonus instead of
       // granting it again (prevents farming by toggling between two comments).
       const pointDeltas = new Map()
@@ -807,7 +815,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       }
       addDelta(comment.uid, POINTS.bestAnswer, 1)
 
-      for (const [uid, d] of pointDeltas) {
+      for (const [uid, d] of rewardPlan.handled?[]:pointDeltas) {
         if (!d.pts && !d.cnt) continue
         const aRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(uid)}`, { headers: fsHeaders })
         if (!aRes.ok) continue
@@ -819,7 +827,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         writes.push(partialUpdateWrite(docName(`communityProfiles/${uid}`), { points: nextPts, bestAnswersCount: nextBest, badges: nextBadges }, { updateTime: aRaw.updateTime }))
       }
 
-      if(!post.acceptedCommentId&&post.uid===user.uid&&isTrustedReporter(curProf,now)){
+      writes.push(...rewardPlan.writes)
+      if(!rewardPlan.handled&&!post.acceptedCommentId&&post.uid===user.uid&&isTrustedReporter(curProf,now)){
         writes.push(...qualifiedAwardWrites({root,kind:'bestAnswer',reference:postId,uid:comment.uid,actor:user.uid,points:ptsRules.bestAnswer,at:nowIso}))
       }
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
@@ -832,13 +841,18 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const targetPath = targetPathOf(targetType, postId, commentId)
       const tRes = await fetch(`${base}/${targetPath}`, { headers: fsHeaders })
       if (!tRes.ok) return res.status(404).json({ error: 'غير موجود' })
-      const target = fromFsDoc(await tRes.json())
+      const deletionRaw=await tRes.json()
+      const target = fromFsDoc(deletionRaw)
       const staffOk = await isStaffOrOwner(base, fsHeaders, user)
       if (target.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'غير مسموح بالحذف' })
 
       const isUserSelfDelete = target.uid === user.uid
       const delStatus = isUserSelfDelete ? 'deleted_by_user' : 'deleted'
-      const r = await patchFields(base, targetPath, { status: delStatus, deletedByUser: isUserSelfDelete, deletedAt: nowIso, updatedAt: nowIso }, fsHeaders)
+      const deletionPost=targetType==='post'?deletionRaw:await readRewardDoc('communityPosts/'+postId)
+      if(!deletionPost)return res.status(404).json({error:'المشاركة غير موجودة'})
+      const rewardWrites=await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:deletionPost,actor:user.uid,at:nowIso})
+      const deletionChanges={status:delStatus,deletedByUser:isUserSelfDelete,deletedAt: nowIso,updatedAt:nowIso,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
+      const r = await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(deletionRaw.name,deletionChanges,{updateTime:deletionRaw.updateTime}),...rewardWrites]})})
       if (!r.ok) return res.status(409).json({ error: 'تعذر الحذف' })
       return res.status(200).json({ ok: true })
     }
@@ -1102,7 +1116,12 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if(reviewCheck.ok){const review=fromFsDoc(await reviewCheck.json());if(review.source==='automatic_filter'&&review.status==='pending')return res.status(409).json({error:'النص معلق في قائمة المراجعة. افتح المراجعة واحفظ قرار النشر من هناك.'})}
       else if(reviewCheck.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المراجعة. مفيش تغيير اتحفظ.'})
       // Only the status changes; title/body/author stay intact.
-      const r = await patchFields(base, targetPath, { status: nextStatus, updatedAt: nowIso, moderatedBy: staff.email }, fsHeaders)
+      const moderationRaw=await readRewardDoc(targetPath)
+      if(!moderationRaw)return res.status(404).json({error:'العنصر غير موجود'})
+      const moderationPost=targetType==='post'?moderationRaw:await readRewardDoc('communityPosts/'+postId)
+      const rewardWrites=nextStatus==='deleted'&&moderationPost?await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:moderationPost,actor:user.uid,at:nowIso}):[]
+      const changes={status:nextStatus,updatedAt:nowIso,moderatedBy:staff.email,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
+      const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]})})
       if (!r.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
       if (reportId && isSafeId(reportId)) {
         await patchFields(base, `communityReports/${reportId}`, { status: 'resolved', resolvedBy: staff.email, resolvedAt: nowIso }, fsHeaders).catch(() => {})

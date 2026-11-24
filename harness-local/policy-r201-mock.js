@@ -1,0 +1,2 @@
+window.__rfqDevSignIn=()=>Promise.resolve();window.__calls=[];window.__mode='ready'
+export async function adminApi(path,payload){if(payload.action==='points_catalog_policy_read')return window.__mode==='error'?{ok:false,error:'فشل القراءة التجريبي'}:{ok:true,policy:{schemaVersion:1,policyId:'current-answer-v1',enabled:true,bonus:15},revision:'fixture-revision'};window.__calls.push(structuredClone(payload));if(window.__mode==='conflict')return{ok:false,error:'الإعدادات اتغيرت. حدّث السياسة وافتح المراجعة تاني.'};return{ok:true}}

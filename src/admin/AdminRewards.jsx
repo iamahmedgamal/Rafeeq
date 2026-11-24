@@ -1,3 +1,4 @@
+import BestAnswerPolicySettings from './BestAnswerPolicySettings'
 import { useEffect, useRef, useState } from 'react'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
@@ -50,6 +51,7 @@ export default function AdminRewards(){
   const message=review&&(review.kind==='save'?<span className="block space-y-2 break-words"><b className="block">{review.payload.value.title}</b><span className="block">{review.payload.value.titleEn}</span><span className="block">{COSMETIC_KINDS[review.payload.value.kind]} · {review.payload.value.target}</span>{Object.entries(fields).map(([key,label])=><span className="block" key={key}>{label}: {review.payload.value[key]}</span>)}<span className="block">الحالة: {review.payload.value.enabled?'متاحة للاستبدال':'مخفية'}</span><span className="block">الموسم: {review.payload.value.seasonStart||'بدون بداية'} إلى {review.payload.value.seasonEnd||'بدون نهاية'}</span><span className="block">الحفظ بنفس الهوية، من غير تغيير عمليات الاستبدال السابقة.</span></span>:<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">معرّف الحساب: {review.payload.uid}</b><span className="block">{review.payload.kind} · {review.payload.target}</span><span className="block">المدة: {review.payload.days} يوم من وقت الحفظ. نفس المنحة السابقة لنفس الحساب/التخصيص هيتحدد انتهاؤها بالمدة دي، مش إضافة تلقائية.</span><span className="block">طابق المعرّف من ملف المستخدم قبل التأكيد. مفيش تحقق بصري من اسم صاحب الحساب هنا.</span></span>)
   return <div className="space-y-4">
     <PageHeader title="متجر المكافآت" subtitle="مكافآت رقمية بالنقاط. التفعيل داخل التطبيق بيحترم مدة الاستبدال."/>
+    <BestAnswerPolicySettings/>
     <Card title={id?'تعديل المكافأة':'مكافأة جديدة'}>
       <form onSubmit={save}><fieldset disabled={locked} className="grid gap-2 sm:grid-cols-2">
         {['title','titleEn'].map((key,index)=><label key={key} className="grid gap-1 text-sm">{index?'الاسم بالإنجليزي':'الاسم بالعربي'}<input maxLength={80} className={inputCls} required={!index} value={draft[key]} onChange={e=>setDraft(d=>({...d,[key]:e.target.value}))}/></label>)}
