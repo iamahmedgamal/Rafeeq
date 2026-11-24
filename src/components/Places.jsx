@@ -1,0 +1,120 @@
+import {createPortal} from 'react-dom'
+import {usePublishedConfig} from '../utils/publishedConfig'
+import {normalizeAppContent} from '../utils/appContent'
+import {mergePlaceOverrides} from '../utils/placeContent'
+import {useEffect,useState,useMemo} from 'react'
+import {PLACES_BY_SERVICE} from '../data/places'
+import {getCurrentCoords} from '../utils/location'
+import {getGovernorate,getPlaceStatus} from '../utils/placeStatus'
+import {haptic} from '../utils/haptics'
+import {placeMapUrl,placePinVerified,nearestPlace} from '../utils/placeDiscovery'
+import {isValidHttpsUrl} from '../utils/dataValidation'
+import CatalogEvidence from './ui/CatalogEvidence'
+import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
+export default function Places({id}){
+  const content=usePublishedConfig('appContent',normalizeAppContent)
+  const list=useMemo(()=>mergePlaceOverrides(PLACES_BY_SERVICE[id]||[],content.items),[id,content.items])
+  const [nearestValue,setNearest]=useState(null)
+  const nearest=nearestValue?{...nearestValue,p:list.find(row=>row.id===nearestValue.p.id)||nearestValue.p}:null
+  const [locBusy,setLocBusy]=useState(false)
+  const [locErr,setLocErr]=useState('')
+  const [showAll,setShowAll]=useState(false)
+  const [gov,setGov]=useState('الكل')
+  const [eveOnly,setEveOnly]=useState(false)
+  const [favOnly,setFavOnly]=useState(false)
+  const [favPlaces,setFavPlaces]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_fav_places')||'[]')}catch{return []}})
+  const [sheetValue,setSheet]=useState(null)
+  const sheet=sheetValue?(list.find(row=>row.id===sheetValue.id)||sheetValue):null
+  const toggleFavPlace=(e,name)=>{e?.stopPropagation?.();const next=favPlaces.includes(name)?favPlaces.filter(x=>x!==name):[...favPlaces,name];setFavPlaces(next);try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}}
+
+  useEffect(()=>{
+    if(!sheet)return
+    try{window.history.pushState({rfqSheet:true},'')}catch{}
+    const onPop=()=>setSheet(null)
+    window.addEventListener('popstate',onPop)
+    return()=>window.removeEventListener('popstate',onPop)
+  },[sheetValue])
+
+  if(!list?.length)return null
+  const locate=async()=>{
+    haptic(10);setLocBusy(true);setLocErr('')
+    const res=await getCurrentCoords()
+    if(!res.ok){setLocErr(res.error);setLocBusy(false);return}
+    const best=nearestPlace(list,res.lat,res.lng)
+    if(!best){setLocErr('مفيش إحداثيات صالحة للمقارنة في الدليل ده. ابحث بالاسم والعنوان.');setLocBusy(false);return}
+    setNearest(best);setLocBusy(false)
+  }
+
+  const textEvidence=record=>record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">تعديل إداري بمصدر للحقول: {record.placeTextSource.fields.map(key=>({address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key])).join('، ')} · <bdi>{record.placeTextSource.date}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">مصدر النص</a>. مش تأكيد رسمي أو توثيق للإحداثيات.</p>
+  const govs=['الكل',...Array.from(new Set(list.map(p=>getGovernorate(p.name))))]
+  const filteredList=list.filter(p=>{
+    if(gov!=='الكل'&&getGovernorate(p.name)!==gov)return false
+    if(eveOnly&&!getPlaceStatus(p.hours).isEvening)return false
+    if(favOnly&&!favPlaces.includes(p.name))return false
+    return true
+  })
+
+  return <div className="space-y-2.5 rounded-2xl bg-slate-50 p-3 dark:bg-night/50">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="font-bold">مكاتب قريبة بشكل تقريبي</h3>
+      <button onClick={locate} disabled={locBusy} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform">
+        <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'قارن المسافة من موقعي الآن'}
+      </button>
+    </div>
+    {locErr&&<p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{locErr}</p>}
+    {nearest&&<div className="flex flex-col items-stretch gap-2 rounded-xl border border-emerald/40 sm:flex-row sm:items-center sm:justify-between bg-emerald/10 p-2.5 text-xs">
+      <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-amber-700 dark:text-amber-200">دبوس المكتب ومواعيده محتاجين تأكيد، مش تقدير لوقت القيادة</span></p>{textEvidence(nearest.p)}</div>
+      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{placePinVerified(nearest.p)?'ابدأ المسار':'ابحث في الخريطة'}</a>
+    </div>}
+    <button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-emerald">{showAll?'إخفاء باقي الفروع':`عرض كل المكاتب المسجلة (${list.length})`}</button>
+    {showAll&&<div className="space-y-2">
+      <div className="flex flex-wrap gap-1.5">
+        {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
+        <button onClick={()=>{haptic(6);setEveOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>فترة مسائية</button>
+        <button onClick={()=>{haptic(6);setFavOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>⭐ المفضلة ({favPlaces.length})</button>
+      </div>
+      <div className="space-y-1.5">
+        {filteredList.map((p,i)=>{
+          const st=getPlaceStatus(p.hours)
+          return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <p className="text-xs font-bold">{p.name}</p>
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">المواعيد غير مؤكدة، اتصل قبل الزيارة</span>
+                {st.isEvening&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">مسائي</span>}
+              </div>
+              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 truncate">{p.hours}</p>
+            </div>
+            <span className="shrink-0 rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-mint">التفاصيل</span>
+          </div>
+        })}
+        {!filteredList.length&&<p className="text-xs text-slate-500 py-2">لا توجد فروع مطابقة للفلتر الحالي.</p>}
+      </div>
+    </div>}
+    <p className="text-[11px] text-slate-500 dark:text-slate-400">الترتيب من إحداثيات الدليل التقريبية، والمسافة خط مستقيم مش وقت أو مسافة قيادة. وجود رابط أو مراجعة نصية مش توثيق للدبوس. اتأكد من المكتب قبل ما تتحرك.</p>
+
+    {sheet&&createPortal(<div onClick={()=>setSheet(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+      <div onClick={e=>e.stopPropagation()} className="rf-sheet-panel max-h-[90dvh] overflow-y-auto w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
+        <div className="mx-auto h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600 sm:hidden"/>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-nile dark:bg-brand/20 dark:text-mint">{getGovernorate(sheet.name)}</span>
+            <h4 className="mt-1.5 text-sm font-extrabold text-nile dark:text-white">{sheet.name}</h4>
+          </div>
+          <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label="إغلاق"><X size={16}/></button>
+        </div>
+        {sheet.address&&<p className="text-xs">العنوان: {sheet.address}</p>}
+        <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد الواردة في الدليل، مش حالة تشغيل حية: {sheet.hours}</p><p className="text-xs text-amber-800 dark:text-amber-200">{placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات تقريبية وغير مؤكدة. البحث بالاسم والعنوان، مش توجيه مباشر للدبوس.'}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
+          <div><CatalogEvidence record={sheet}/>{textEvidence(sheet)}</div>
+          <button type="button" onClick={e=>toggleFavPlace(e,sheet.name)} className="font-extrabold text-amber-600 dark:text-brass">{favPlaces.includes(sheet.name)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
+        </div>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?'ابدأ المسار':'ابحث بالاسم والعنوان'}</a>
+          {sheet.phone&&<a href={'tel:'+sheet.phone} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
+          {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>الموقع</a>}
+        </div>
+      </div>
+    </div>,document.body)}
+  </div>
+}

@@ -1,3 +1,9 @@
+import {EDITABLE_PLACES} from '../data/places'
+import SchoolTextEditor from './SchoolTextEditor'
+import {SCHOOL_FLOWS} from '../data/schoolFlows'
+import {EDUCATION_GUIDE} from '../data/schools'
+import TravelReferenceEditor from './TravelReferenceEditor'
+import VisaPracticalEditor from './VisaPracticalEditor'
 import { visaPreparation, visaRowId } from '../utils/visaPreparation'
 import VisaDocumentEditor from './VisaDocumentEditor'
 import ConsularGuideEditor from './ConsularGuideEditor'
@@ -19,6 +25,7 @@ import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 // Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
 const PUBLISH_ENABLED = true
 const NOTE_KINDS = [
+ {kind:'placeDetails',title:'المكاتب: عنوان وتواصل ومواعيد',subtitle:'المكاتب الموجودة فقط. تعديل الحقول المكتوبة بمصدر وتاريخ. مفيش تغيير للاسم أو الإحداثيات أو حالة التحقق أو إنشاء مكتب جديد. النص المعدل مش حالة تشغيل حية.',label:'المكتب المستهدف',fields:[{key:'address',label:'عنوان المكتب'},{key:'hours',label:'مواعيد المكتب حسب المصدر'},{key:'phone',label:'هاتف المكتب'},{key:'url',label:'موقع المكتب (HTTPS)'}],options:EDITABLE_PLACES.map(row=>({id:row.id,label:row.name+' · '+row.id,base:row})),keys:id=>({itemId:id})},
   { kind: 'embassyDetails', title: 'بيانات البعثات: عنوان وتواصل ومواعيد', subtitle: 'نفس البعثات الموجودة، بمصدر وتاريخ لكل حزمة. لا تعديل إحداثيات أو هوية أو حالة تحقق. اكتب الحقول المطلوب استبدالها فقط.', label: 'بيانات البعثة', fields: [{ key: 'address', label: 'عنوان البعثة' }, { key: 'phone', label: 'هاتف البعثة' }, { key: 'hours', label: 'مواعيد البعثة حسب المصدر' }, { key: 'url', label: 'موقع البعثة (HTTPS)' }], options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
   { kind: 'familyVaccines', title: 'بيانات اللقاحات: اسم وطريقة ومكان', subtitle: 'تعديل نصوص بمصدر فقط. مفيش تغيير للأعمار أو عدد الجرعات أو حالة التحقق أو سجلات الأسرة.', label: 'بند اللقاح', fields: [{ key: 'name', label: 'الاسم' }, { key: 'method', label: 'طريقة الإعطاء' }, { key: 'place', label: 'المكان' }], options: FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional].map(row => ({ id: row.id, label: stage.label + ' / ' + row.name, base: row }))), keys: id => ({ itemId: id }) },
   { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
@@ -26,21 +33,29 @@ const NOTE_KINDS = [
 ]
 const keyText = item => JSON.stringify([item.kind, ...CONTENT_KINDS[item.kind].key.map(key => item[key])])
 const editable = Object.entries(VARIANTS).flatMap(([serviceId, list]) => list.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
-const fieldNames = { name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', where: 'جهة التقديم', text: 'نص البند', classification: 'تصنيف البند', eligibility: 'مين يقدر يقدّم', caveats: 'تنبيهات التأشيرة', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم', address: 'العنوان', phone: 'الهاتف', hours: 'المواعيد', url: 'الموقع' }
+const fieldNames = {age:'شروط السن',title:'عنوان الدليل',points:'نقاط الدليل', issuerText:'وصف جهة استخراج الورقة',issuerUrl:'رابط جهة استخراج الورقة',issuerDirectoryUrl:'دليل فروع جهة الورقة', intro:'مقدمة الدولة',visaCentersNote:'ملاحظة الفروع',city:'المدينة',addressNote:'تنبيه العنوان',email:'البريد',days:'أيام استقبال الطلبات',appointmentHours:'فترات المواعيد', name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', where: 'جهة التقديم', text: 'نص البند', classification: 'تصنيف البند', costs: 'بنود التكلفة', medical: 'الفحص الطبي', eligibility: 'مين يقدر يقدّم', caveats: 'تنبيهات التأشيرة', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم', address: 'العنوان', phone: 'الهاتف', hours: 'المواعيد', url: 'الموقع' }
 function itemTitle(item) {
+  if(item.kind==='placeDetails')return EDITABLE_PLACES.find(row=>row.id===item.itemId)?.name||item.itemId
   if (['variants','variantLogistics'].includes(item.kind)) return editable.find(row => row.serviceId === item.serviceId && row.variantId === item.variantId)?.base.name || `${item.serviceId}/${item.variantId}`
   if (['embassyNote','embassyDetails'].includes(item.kind)) return EMBASSIES.find(row => embassyCityId(row.cityEn) === item.cityId)?.name || item.cityId
+  if(item.kind==='schoolFlow')return SCHOOL_FLOWS.find(row=>row.id===item.itemId)?.label||item.itemId
+  if(item.kind==='schoolGuide')return EDUCATION_GUIDE.find(row=>row.id===item.itemId)?.title||item.itemId
   if (item.kind === 'consularGuide') return CONSULAR_SERVICES_GUIDE.find(row=>row.id===item.itemId)?.title || item.itemId
   if (item.kind === 'familyVaccines') return FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).find(row => row.id === item.itemId)?.name || item.itemId
   const guide = VISA_GUIDES.find(row => row.id === item.countryId)
+  if(item.kind==='travelOverview')return guide?.country||item.countryId
+  if(item.kind==='travelCenter'){const row=[...(guide?.medicalCenters||[]),...(guide?.visaCenters||[])].find(r=>r.id===item.centerId);return `${guide?.country||item.countryId} / ${row?.name||item.centerId} / ${item.centerId}`}
   const type = guide?.types.find(row => row.id === item.typeId)
   const title = `${guide?.country || item.countryId} / ${type?.name || item.typeId}`
   if (item.kind === 'visaDocument' && type) { const prep = visaPreparation(guide.id, type); const row = [...prep.documents, ...prep.guidance].find(row => visaRowId(row) === item.rowId); return title + ' / ' + (row?.text || item.rowId) }
   return title
 }
 function ItemValue({ item }) {
-  return item ? <div className="space-y-1 break-words text-xs leading-6">
-    {Object.entries(item.patch).map(([key, value]) => <div key={key}><b>{fieldNames[key] || key}: </b><span className="whitespace-pre-wrap">{Array.isArray(value) ? value.map(row => typeof row === 'string' ? row : `${row.label}: ${row.price} (${ {current:'مؤرخة من مصدر رسمي',unconfirmed:'غير مؤكدة',undated:'غير مؤرخة',conflict:'تعارض'}[row.state] || row.state })`).join('\n') : key === 'classification' ? ({document:'ورقة للتجهيز',guidance:'شرط أو تنبيه، مش ورقة'}[value] || value) : value}</span></div>)}
+ const states={current:'مؤرخة من مصدر رسمي',unconfirmed:'غير مؤكدة',undated:'غير مؤرخة',conflict:'تعارض',unknown:'غير متاح','source-stated':'مبلغ مذكور بالمصدر، مش عرض سعر'}
+ const costKinds={base:'رسم أساسي',appointment:'رسم موعد، مش فحص',extra:'رسم إضافي',total:'إجمالي مذكور بالمصدر، مش محسوب',other:'أخرى'}
+ const rowText=row=>typeof row==='string'?row:`${row.label}: ${row.amount||row.price} (${states[row.state]||row.state})${row.kind?' · '+costKinds[row.kind]:''}${row.note?' · '+row.note:''}`
+ return item ? <div className="space-y-1 break-words text-xs leading-6">
+    {Object.entries(item.patch).map(([key, value]) => <div key={key}><b>{fieldNames[key] || key}: </b><span className="whitespace-pre-wrap">{Array.isArray(value) ? value.map(rowText).join('\n') : key === 'classification' ? ({document:'ورقة للتجهيز',guidance:'شرط أو تنبيه، مش ورقة'}[value] || value) : value}</span></div>)}
     <p><a className="font-bold text-brand underline" href={item.sourceUrl} target="_blank" rel="noreferrer">المصدر</a> · <bdi dir="ltr">{item.sourceDate}</bdi></p>
   </div> : <p className="text-xs">النص الأصلي بدون تعديل منشور.</p>
 }
@@ -75,7 +90,9 @@ function NoteEditor({ spec, items, ready, busy, propose, setMessage, abandon, ma
   }, [pick, items, spec])
   const set = (key, value) => { markDirty(); setForm(old => ({ ...old, [key]: value })) }
   const review = () => {
-    const patch = Object.fromEntries(fields.filter(({ key }) => form[key]?.trim()).map(({ key }) => [key, form[key].trim()]))
+    const existing=items.find(item=>item.kind===spec.kind&&CONTENT_KINDS[spec.kind].key.every(key=>item[key]===spec.keys(pick)[key]))
+    const base=spec.options.find(row=>row.id===pick)?.base||{}
+    const patch = Object.fromEntries(fields.filter(({ key }) => form[key]?.trim()&&(spec.kind!=='placeDetails'||form[key].trim()!==(base[key]||'')||Object.hasOwn(existing?.patch||{},key))).map(({ key }) => [key, form[key].trim()]))
     const next = pick && upsertContentItem(items, { kind: spec.kind, ...spec.keys(pick), patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
     if (!next) { setMessage('راجع النصوص ورابط مصدر HTTPS وتاريخ صحيح.'); return }
     propose({ schemaVersion: 1, items: next.items }, spec.title)
@@ -96,6 +113,18 @@ export default function AdminAppContent() {
   useAdminDraftProtection(dirty, busy)
   const lock = useRef(false), epoch = useRef(0), mounted = useRef(true)
   const target = useMemo(() => editable.find(row => `${row.serviceId}/${row.variantId}` === pick), [pick])
+  const [historyMore,setHistoryMore]=useState(false),[historyCursor,setHistoryCursor]=useState(null),[historyBusy,setHistoryBusy]=useState(false)
+  const historyLock=useRef(false)
+  const appendHistory=async()=>{
+    if(historyLock.current||(!historyError&&(!historyMore||!historyCursor)))return
+    historyLock.current=true;setHistoryBusy(true)
+    const ticket=epoch.current,result=await appContentApi('history',historyCursor?{after:historyCursor}:{})
+    if(mounted.current&&ticket===epoch.current){
+      if(result.ok){setHistory(old=>[...new Map([...old,...result.rows].map(row=>[row.id,row])).values()]);setHistoryCursor(result.cursor);setHistoryMore(result.more===true);setHistoryError(false)}else setHistoryError(true)
+    }
+    if(mounted.current)setHistoryBusy(false)
+    historyLock.current=false
+  }
   const load = async ({ preserveMessage = false } = {}) => {
     const ticket = ++epoch.current
     setLoading(true); setReady(false)
@@ -105,7 +134,7 @@ export default function AdminAppContent() {
       setItems(head.value.items); setRevision(head.revision); setVersion(head.version || ''); setReady(true); setDirty(false)
       if (!preserveMessage) setMessage('')
     } else setMessage(head.error || 'نسخة الخادم مش متوافقة مع محرر المحتوى الآمن. الحفظ موقوف.')
-    if (versions.ok && Array.isArray(versions.rows)) { setHistory(versions.rows); setHistoryError(false) } else setHistoryError(true)
+    if (versions.ok && Array.isArray(versions.rows)) { setHistory(versions.rows); setHistoryCursor(versions.cursor||null);setHistoryMore(versions.more===true);setHistoryError(false) } else setHistoryError(true)
     setLoading(false)
   }
   useEffect(() => { mounted.current = true; load(); return () => { mounted.current = false; epoch.current++ } }, [])
@@ -152,24 +181,24 @@ export default function AdminAppContent() {
     lock.current = false
   }
   return <fieldset disabled={busy || loading} className="min-w-0 space-y-4">
-    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر وبنود أوراق التأشيرات وتصنيفها وخطوات وجهة التقديم، ورسوم أنواع الطلبات والتقديم والمدة، وأسماء اللقاحات وطريقة إعطائها ومكانها فقط. مش كل بيانات التطبيق." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
+    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر وبنود أوراق التأشيرات وتصنيفها وخطوات وجهة التقديم، ورسوم أنواع الطلبات والتقديم والمدة، وأسماء اللقاحات وطريقة إعطائها ومكانها، ونصوص مسارات تقديم المدارس ودليل التعليم وبيانات عناوين وتواصل ومواعيد المكاتب الموجودة فقط. مش كل بيانات التطبيق." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
     {message && <p role="status" className="break-words rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
     {!ready && <p role="alert" className="text-sm text-amber-700">{loading ? 'جاري تحميل نسخة مؤكدة من السيرفر...' : 'الحفظ موقوف لحد تحميل نسخة مؤكدة ومتوافقة من السيرفر. المسودة مش اتنشرت تلقائيًا.'}</p>}
-    <label className="grid gap-1 text-xs font-bold">مجموعة المحتوى<select aria-label="مجموعة المحتوى" className={inputCls} value={mode} disabled={busy} onChange={event => { if (abandon()) { setMode(event.target.value); setPick('') } }}><option value="variants">أنواع الطلبات: أوراق وخطوات</option><option value="variantLogistics">أنواع الطلبات: رسوم وتقديم ومدة</option><option value="visaDocument">التأشيرات: بند أوراق أو تنبيه</option><option value="consularGuide">دليل الخدمات القنصلية</option><option value="visaEligibility">التأشيرات: أهلية وتنبيهات</option><option value="visaProcedure">التأشيرات: خطوات وجهة التقديم</option>{NOTE_KINDS.map(row => <option key={row.kind} value={row.kind}>{row.title}</option>)}</select></label>
-    {mode === 'variants' ? <Card title="اختار نوع الطلب" subtitle={`${editable.length} نوع طلب. الرسوم مش بتتعدّل من هنا.`}>
+    <label className="grid gap-1 text-xs font-bold">مجموعة المحتوى<select aria-label="مجموعة المحتوى" className={inputCls} value={mode} disabled={busy} onChange={event => { if (abandon()) { setMode(event.target.value); setPick('') } }}><option value="schoolFlow">المدارس: مسارات التقديم</option><option value="schoolGuide">المدارس: دليل التعليم</option><option value="variants">أنواع الطلبات: أوراق وخطوات</option><option value="variantLogistics">أنواع الطلبات: رسوم وتقديم ومدة</option><option value="visaDocument">التأشيرات: بند أوراق أو تنبيه</option><option value="consularGuide">دليل الخدمات القنصلية</option><option value="travelOverview">السفر: مقدمة الدولة وملاحظة الفروع</option><option value="travelCenter">السفر: بيانات المراكز الموجودة</option><option value="visaContact">السفر: تواصل البعثة للتأشيرة</option><option value="visaPractical">التأشيرات: التكلفة والفحص الطبي</option><option value="visaEligibility">التأشيرات: أهلية وتنبيهات</option><option value="visaProcedure">التأشيرات: خطوات وجهة التقديم</option>{NOTE_KINDS.map(row => <option key={row.kind} value={row.kind}>{row.title}</option>)}</select></label>
+    {['schoolFlow','schoolGuide'].includes(mode)?<SchoolTextEditor key={mode} kind={mode} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:mode === 'variants' ? <Card title="اختار نوع الطلب" subtitle={`${editable.length} نوع طلب. الرسوم مش بتتعدّل من هنا.`}>
       {target&&<p data-testid="content-selected-identity" className="mb-2 break-words rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{target.base.name}</p>}
       <select aria-label="نوع الطلب" className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }}><option value="">اختار...</option>{editable.map(row => <option key={`${row.serviceId}/${row.variantId}`} value={`${row.serviceId}/${row.variantId}`}>{row.serviceId} / {row.base.name}</option>)}</select>
       {target && <div className="mt-3 grid gap-2"><Field label="الاسم"><input className={inputCls} value={form.name} maxLength={600} onChange={event => set('name', event.target.value)}/></Field><Field label="الأوراق (سطر لكل ورقة)"><textarea className={textareaCls} rows={4} value={form.docs} onChange={event => set('docs', event.target.value)}/></Field><Field label="الخطوات (سطر لكل خطوة)"><textarea className={textareaCls} rows={4} value={form.steps} onChange={event => set('steps', event.target.value)}/></Field><Field label="ملاحظة"><textarea className={textareaCls} rows={2} value={form.note} onChange={event => set('note', event.target.value)}/></Field><Field label="رابط المصدر (HTTPS)"><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field><Field label="تاريخ قراءة المصدر"><input type="date" className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field><div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={save}>مراجعة التعديل قبل النشر</Button>{!PUBLISH_ENABLED && <p data-testid="appcontent-draft-only" role="status" className="mt-2 text-xs">مسودة فقط: النشر على الإنتاج مقفول لحد التحقق من المسار الآمن.</p>}</div></div>}
-    </Card> : mode === 'variantLogistics' ? <VariantLogisticsEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaDocument' ? <VisaDocumentEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'consularGuide' ? <ConsularGuideEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaEligibility' ? <VisaEligibilityEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaProcedure' ? <VisaProcedureEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : <NoteEditor key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/>}
+    </Card> : mode === 'variantLogistics' ? <VariantLogisticsEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaDocument' ? <VisaDocumentEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'consularGuide' ? <ConsularGuideEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : ['travelOverview','travelCenter','visaContact'].includes(mode) ? <TravelReferenceEditor key={mode} kind={mode} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaPractical' ? <VisaPracticalEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaEligibility' ? <VisaEligibilityEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaProcedure' ? <VisaProcedureEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : <NoteEditor key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/>}
     <Card title="التعديلات المنشورة" subtitle={ready ? `${items.length} تعديل في النسخة المؤكدة` : 'آخر نسخة محمّلة، غير مؤكدة حاليًا'}>
       {!items.length && ready && <p className="text-sm">مفيش تعديلات. التطبيق بيعرض النص الأصلي.</p>}
       {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold">{itemTitle(item)}</p><ItemValue item={item}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (abandon()) propose({ schemaVersion: 1, items: items.filter(row => keyText(row) !== keyText(item)) }, `إزالة تعديل ${itemTitle(item)}`) }}>مراجعة إزالة التعديل</Button></div>)}
     </Card>
-    <Card title="النسخ المحفوظة" subtitle="آخر20 نسخة أو نقطة بداية. المعاينة لوحدها مش بتنشر حاجة.">
+    <Card title="النسخ المحفوظة" subtitle="20 نسخة في الدفعة، حمّل الأقدم للتاريخ. المعاينة لوحدها مش بتنشر حاجة.">
       {historyError && <p role="alert" className="mb-2 text-xs">سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.</p>}
       {!historyError && !history.length && <p className="text-sm">مفيش نسخ محفوظة في القراءة المؤكدة.</p>}
       {history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{row.publishedAt}</bdi> · {row.itemCount} تعديل {row.source === 'baseline' ? '· نقطة البداية' : ''} {row.id === version ? '· الحالية' : ''}</span><Button data-version={row.id} disabled={busy || !ready || row.id === version || historyError} onClick={() => previewVersion(row)}>معاينة النسخة</Button></div>)}
-    </Card>
+    {(historyMore||historyError)&&<Button disabled={busy||historyBusy} onClick={appendHistory}>{historyBusy?'جاري تحميل النسخ…':historyError?'إعادة محاولة سجل النسخ':'تحميل 20 نسخة أقدم'}</Button>}</Card>
     <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
   </fieldset>
 }

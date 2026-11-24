@@ -41,6 +41,18 @@ export default function AdminSiteContent() {
   const [message, setMessage] = useState(''), [revision, setRevision] = useState(undefined), [version, setVersion] = useState('')
   const [history, setHistory] = useState([]), [historyError, setHistoryError] = useState(false), [proposal, setProposal] = useState(null)
   const mounted = useRef(true), epoch = useRef(0), lock = useRef(false)
+  const [historyMore,setHistoryMore]=useState(false),[historyCursor,setHistoryCursor]=useState(null),[historyBusy,setHistoryBusy]=useState(false)
+  const historyLock=useRef(false)
+  const appendHistory=async()=>{
+    if(historyLock.current||(!historyError&&(!historyMore||!historyCursor)))return
+    historyLock.current=true;setHistoryBusy(true)
+    const ticket=epoch.current,result=await siteContentApi('history',historyCursor?{after:historyCursor}:{})
+    if(mounted.current&&ticket===epoch.current){
+      if(result.ok){setHistory(old=>[...new Map([...old,...result.rows].map(row=>[row.id,row])).values()]);setHistoryCursor(result.cursor);setHistoryMore(result.more===true);setHistoryError(false)}else setHistoryError(true)
+    }
+    if(mounted.current)setHistoryBusy(false)
+    historyLock.current=false
+  }
   const load = async ({ preserveMessage = false } = {}) => {
     const ticket = ++epoch.current
     setLoading(true); setReady(false)
@@ -51,7 +63,7 @@ export default function AdminSiteContent() {
       setRevision(head.revision); setVersion(head.version); setReady(true); setDirty(false)
       if (!preserveMessage) setMessage('')
     } else setMessage(head.error || 'قراءة المحتوى ما اتأكدتش. الحفظ موقوف والمسودة لسه موجودة.')
-    if (versions.ok) { setHistory(versions.rows); setHistoryError(false) } else setHistoryError(true)
+    if (versions.ok) { setHistory(versions.rows); setHistoryCursor(versions.cursor||null);setHistoryMore(versions.more===true);setHistoryError(false) } else setHistoryError(true)
     setLoading(false)
   }
   useEffect(() => { mounted.current = true; load(); return () => { mounted.current = false; epoch.current++ } }, [])
@@ -94,7 +106,7 @@ export default function AdminSiteContent() {
     <Card title="بطاقات المميزات في الموقع" subtitle={`العنوان حتى${SITE_LIMITS.title} حرف والوصف حتى${SITE_LIMITS.body}. الحقل الفاضي بيرجع للنص الأصلي.`}><div className="grid gap-4">{SITE_FEATURE_IDS.map(id => <details key={id} data-feature={id} className="rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer text-sm font-bold">{LABELS[id]}</summary><div className="mt-2 grid gap-2 sm:grid-cols-2">{Object.entries(COPY_FIELDS).map(([key, label]) => <Field key={key} label={label}>{key.startsWith('title') ? <input dir={key.endsWith('En') ? 'ltr' : undefined} className={inputCls} maxLength={SITE_LIMITS.title} value={features[id]?.[key] || ''} disabled={busy} onChange={event => setField(id, key, event.target.value)}/> : <textarea dir={key.endsWith('En') ? 'ltr' : undefined} className={textareaCls} rows={3} maxLength={SITE_LIMITS.body} value={features[id]?.[key] || ''} disabled={busy} onChange={event => setField(id, key, event.target.value)}/>}</Field>)}</div></details>)}</div></Card>
     <Card title="ملاحظات على بطاقات القطارات" subtitle="ملاحظة وتاريخ مراجعة ومصدر اختياري. مسح الملاحظة من المسودة محتاج مراجعة ونشر قبل ما يأثر على التطبيق."><div className="grid gap-3">{notes.map((row, index) => <div key={index} data-note-index={index} className="grid gap-2 rounded-xl border p-3 sm:grid-cols-3"><Field label="رقم القطار"><input dir="ltr" className={inputCls} maxLength={8} value={row.no} disabled={busy} onChange={event => setNote(index, { no: event.target.value })}/></Field><Field label="الملاحظة"><textarea className={textareaCls} rows={2} maxLength={SITE_LIMITS.note} value={row.note || ''} disabled={busy} onChange={event => setNote(index, { note: event.target.value })}/></Field><Field label="تاريخ المراجعة"><input type="date" className={inputCls} value={row.reviewedAt || ''} disabled={busy} onChange={event => setNote(index, { reviewedAt: event.target.value })}/></Field><div className="grid gap-2 sm:col-span-3 sm:grid-cols-[1fr_auto]"><Field label="رابط المصدر (HTTPS)"><input dir="ltr" className={inputCls} value={row.source || ''} disabled={busy} onChange={event => setNote(index, { source: event.target.value })}/></Field><Button disabled={busy} onClick={() => { setDirty(true); setNotes(old => old.filter((_, i) => i !== index)) }}>مسح من المسودة</Button></div></div>)}<div><Button disabled={busy || notes.length >= SITE_LIMITS.trains} onClick={() => { setDirty(true); setNotes(old => [...old, { no: '', note: '', reviewedAt: '', source: '' }]) }}>إضافة ملاحظة قطار</Button></div></div></Card>
     <div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={reviewDraft}>مراجعة المحتوى قبل النشر</Button>{!PUBLISH_ENABLED && <p role="status" className="mt-2 text-xs">النشر على الإنتاج مقفول لحد التحقق من مسار الخادم والقواعد والواجهة مع بعض.</p>}</div>
-    <Card title="نسخ محتوى الموقع المحفوظة" subtitle="آخر20 نسخة أو نقطة بداية. المعاينة لوحدها مش بتنشر حاجة.">{historyError && <p role="alert" className="mb-2 text-xs">سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.</p>}{!historyError && !history.length && <p className="text-xs">مفيش نسخ محفوظة في القراءة المؤكدة.</p>}{history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{row.publishedAt}</bdi> · {row.itemCount} تعديل {row.source === 'baseline' ? '· نقطة البداية' : ''} {row.id === version ? '· الحالية' : ''}</span><Button data-site-version={row.id} disabled={busy || !ready || historyError || row.id === version} onClick={() => preview(row)}>معاينة النسخة</Button></div>)}</Card>
+    <Card title="نسخ محتوى الموقع المحفوظة" subtitle="20 نسخة في الدفعة، حمّل الأقدم للتاريخ. المعاينة لوحدها مش بتنشر حاجة.">{historyError && <p role="alert" className="mb-2 text-xs">سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.</p>}{!historyError && !history.length && <p className="text-xs">مفيش نسخ محفوظة في القراءة المؤكدة.</p>}{history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{row.publishedAt}</bdi> · {row.itemCount} تعديل {row.source === 'baseline' ? '· نقطة البداية' : ''} {row.id === version ? '· الحالية' : ''}</span><Button data-site-version={row.id} disabled={busy || !ready || historyError || row.id === version} onClick={() => preview(row)}>معاينة النسخة</Button></div>)}{(historyMore||historyError)&&<Button disabled={busy||historyBusy} onClick={appendHistory}>{historyBusy?'جاري تحميل النسخ…':historyError?'إعادة محاولة سجل النسخ':'تحميل 20 نسخة أقدم'}</Button>}</Card>
     <Review proposal={proposal} current={current} busy={busy} ready={ready} message={message} close={() => { if (!busy) setProposal(null) }} confirm={publish}/>
   </fieldset>
 }

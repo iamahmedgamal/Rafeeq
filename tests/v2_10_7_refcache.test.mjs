@@ -113,7 +113,7 @@ test('manual refresh error keeps stale copy, marks failed, applies backoff', asy
 
 test('SOURCE INSPECTION ONLY (not end-to-end proof): admin write paths call invalidateRefCache; clear behavior itself is unit-tested', async () => {
   const fs = await import('node:fs')
-  const need = { 'src/AdminPrices.jsx': 1, 'src/AdminTransit.jsx': 2, 'src/AdminRadar.jsx': 3, 'src/Admin.jsx': 1 }
+  const need = { 'src/AdminPrices.jsx': 1, 'src/admin/AdminTransitRecords.jsx': 1, 'src/AdminRadar.jsx': 3, 'src/Admin.jsx': 1 }
   for (const [f, n] of Object.entries(need)) assert.ok((fs.readFileSync(f, 'utf8').match(/invalidateRefCache\(/g) || []).length >= n, f)
   reset(); await C.loadRefCollection('services', { fetcher: async () => snapOf([{ id: 'a' }]) })
   C.invalidateRefCache('services'); assert.equal(C.getRefStatus('services').state, 'builtin')
@@ -324,4 +324,25 @@ test('supplements are excluded from vaccine due logic (2.10.7)', async () => {
   for (const f of ['src/utils/familyReminders.js', 'src/components/HomeHub.jsx', 'src/components/LifeTimeline.jsx']) {
     assert.match(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), /supplement/, f)
   }
+})
+
+test('held public read times out without discarding saved copy, late resolution cannot overwrite',async()=>{
+ reset();let t=1000;const now=()=>t
+ await C.loadRefCollection('services',{now,fetcher:async()=>snapOf([{id:'saved',v:1}])})
+ t+=C.REF_TTL_MS.services+1
+ let finish;const held=new Promise(resolve=>{finish=resolve})
+ const out=await C.loadRefCollection('services',{now,timeoutMs:5,fetcher:()=>held})
+ assert.equal(out[0].id,'saved');assert.equal(C.getRefStatus('services',t).failed,true)
+ finish(snapOf([{id:'late'}]));await new Promise(resolve=>setTimeout(resolve,0))
+ assert.equal(C.readRefCache('services',t).docs[0].id,'saved')
+ t+=C.REF_BACKOFF_MS+1
+ assert.equal((await C.loadRefCollection('services',{now,fetcher:async()=>snapOf([{id:'fresh'}])}))[0].id,'fresh')
+})
+test('invalidation fences an old pending read while a newer read owns the cache',async()=>{
+ reset();let finish;const held=new Promise(resolve=>{finish=resolve})
+ const old=C.loadRefCollection('services',{fetcher:()=>held})
+ C.invalidateRefCache('services')
+ assert.equal((await C.loadRefCollection('services',{fetcher:async()=>snapOf([{id:'new'}])}))[0].id,'new')
+ finish(snapOf([{id:'old'}]));assert.equal(await old,null)
+ assert.equal(C.readRefCache('services').docs[0].id,'new')
 })

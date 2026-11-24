@@ -1,3 +1,4 @@
+import {refreshedOverrides} from '../utils/referenceRefresh'
 import VaccineEvidence from './VaccineEvidence'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appContent'
@@ -102,7 +103,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   // Parenting Q&A
   const [qaAge,setQaAge]=useState('الكل'),[qaQ,setQaQ]=useState('')
   const [remoteGuides,setRemoteGuides]=useState([])
-  useEffect(()=>{loadRefCollection('familyGuides').then(r=>{if(r&&r.length)setRemoteGuides(r)})},[])
+  useEffect(()=>{loadRefCollection('familyGuides').then(r=>{if(Array.isArray(r))setRemoteGuides(r)})},[])
 
   useEffect(()=>{ls.set('rfq_fam_members',members)},[members])
   useEffect(()=>{ls.set('rfq_fam_meds',meds);syncAllWidgets().catch(()=>{})},[meds])
@@ -704,13 +705,13 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
 
         {/* 5. Parenting Q&A */}
     {tab==='qa'&&<div className="space-y-3">
-      <RefStatus names={['familyGuides']} onRefreshed={out=>{if(out[0]&&out[0].docs&&out[0].docs.length)setRemoteGuides(out[0].docs)}}/>
+      <RefStatus names={['familyGuides']} onRefreshed={out=>{setRemoteGuides(previous=>refreshedOverrides(previous,out[0]))}}/>
       <div className="flex flex-wrap gap-2">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
-        <p className="text-[11px] text-slate-400">المصدر: {item.source}</p>
+        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi>{item.contentEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-[11px] text-slate-400">المصدر: {item.source}</p>}
       </div>)}
     </div>}
 

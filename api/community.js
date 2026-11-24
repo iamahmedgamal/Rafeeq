@@ -1,6 +1,7 @@
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
 import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
+import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
 import { prepareOwnPostEdit } from '../server/_postEdits.js'
 import { filterReviewWrite, FILTER_REVIEW_WARNING, resolveFilterReview } from '../server/_filterReview.js'
 import { usernameClaimWrites } from '../server/_usernameClaims.js'
@@ -244,7 +245,7 @@ async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, bod
   } catch {}
 }
 
-async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId) {
+async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId, commentId = '') {
   const handles = usernameMentions(text).handles
   const notified = new Set()
   for (const h of handles) {
@@ -254,7 +255,7 @@ async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, post
       const uDoc = fromFsDoc(await uRes.json())
       if (!uDoc?.uid || uDoc.uid === fromUid || notified.has(uDoc.uid)) continue
       notified.add(uDoc.uid)
-      await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, `منشن جديد في المجتمع من ${fromName || 'عضو'}`, String(text || '').slice(0, 160), postId, 'community_mention')
+      await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, `منشن جديد في المجتمع من ${fromName || 'عضو'}`, String(text || '').slice(0, 160), postId, 'community_mention', commentId)
     } catch {}
   }
   return notified
@@ -328,7 +329,7 @@ export default async function handler(req, res) {
     }
 
     if (action === 'update_profile') {
-      const displayName = String(req.body?.displayName || '').trim().slice(0, 40)
+      const displayName = displayNameValue(req.body?.displayName)
       if (!profRes.ok && profRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد البروفايل الحالي. مفيش تغيير اتحفظ.' })
       let minLen = 5
       try {
@@ -344,11 +345,11 @@ export default async function handler(req, res) {
       const avatarId = String(req.body?.avatarId || curProf.avatarId || 'av_1').trim()
       const frameId = String(req.body?.frameId || curProf.frameId || 'default').trim()
       const emoteId = String(req.body?.emoteId || curProf.emoteId || 'none').trim()
-      const gender = ALLOWED_GENDERS.has(req.body?.gender) ? req.body.gender : 'unspecified'
+      const gender = req.body?.gender === undefined ? (curProf.gender || 'unspecified') : ALLOWED_GENDERS.has(req.body.gender) ? req.body.gender : 'unspecified'
       const reqColor = String(req.body?.nameColor || '').trim().slice(0, 20)
-      const nameColor = (isPro && /^#[0-9a-fA-F]{6}$/.test(reqColor)) ? reqColor : (reqColor === '' ? '' : curProf.nameColor || '')
+      const nameColor = req.body?.nameColor === undefined ? (curProf.nameColor || '') : (isPro && /^#[0-9a-fA-F]{6}$/.test(reqColor)) ? reqColor : (reqColor === '' ? '' : curProf.nameColor || '')
 
-      if (displayName.length < 2) return res.status(400).json({ error: 'اكتب اسماً لا يقل عن حرفين' })
+      if (!displayName) return res.status(400).json({ error: 'اكتب اسم عرض من1إلى40حرف. اسم واحد يكفي، ومش لازم الاسم الرسمي.' })
       const requestedAvatar=AVATARS.find(item=>item.id===avatarId)
       const requestedFrame=AVATAR_FRAMES.find(item=>item.id===frameId)
       const backgroundId=typeof req.body?.backgroundId==='string'?req.body.backgroundId:(curProf.backgroundId||'')
@@ -481,7 +482,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 }
 
     if (action === 'create_post') {
-      if (!(await isStaffOrOwner(base, fsHeaders, user)) && !isStoredUsername(curProf.username)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل النشر في المجتمع.' })
+      if (!(await isStaffOrOwner(base, fsHeaders, user)) && !hasProfileIdentity(curProf)) return res.status(400).json({ error: 'أكمل اسم العرض واسم المستخدم (@username) في حسابك قبل النشر في المجتمع.' })
       const { room, title, body, tag = 'question', asOfficialRafeeq = false } = req.body || {}
       if (!ALLOWED_ROOMS.has(room)) return res.status(400).json({ error: 'الغرفة غير صالحة' })
       const postRlId = `post_${user.uid}`
@@ -591,7 +592,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     }
 
     if (action === 'create_comment') {
-      if (!(await isStaffOrOwner(base, fsHeaders, user)) && !isStoredUsername(curProf.username)) return res.status(400).json({ error: 'اختر اسم مستخدم (@username) لحسابك الأول قبل التعليق في المجتمع.' })
+      if (!(await isStaffOrOwner(base, fsHeaders, user)) && !hasProfileIdentity(curProf)) return res.status(400).json({ error: 'أكمل اسم العرض واسم المستخدم (@username) في حسابك قبل التعليق في المجتمع.' })
       const { postId, body, parentCommentId = '', replyToUsername = '', asOfficialRafeeq = false } = req.body || {}
       const cleanBody = String(body || '').trim().slice(0, 1000)
       if (!isSafeId(postId) || cleanBody.length < 2) return res.status(400).json({ error: 'اكتب تعليقاً واضحاً' })
@@ -675,7 +676,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر إضافة التعليق، حاول مرة أخرى' })
-      const mentionedUids = await notifyMentions(sa, base, fsHeaders, cleanBody, cFields.authorName, user.uid, postId)
+      const mentionedUids = await notifyMentions(sa, base, fsHeaders, cleanBody, cFields.authorName, user.uid, postId, commentId)
       if (parentCommentId) {
         try {
           const pcRes = await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(parentCommentId)}`, { headers: fsHeaders })
@@ -985,7 +986,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
       const nextUsername = username === undefined ? (cur.username || '') : (username === '' && !cur.username ? '' : adminUsername(username))
       if (nextUsername === null) return res.status(400).json({ error: 'للإدارة: اليوزرنيم من1 إلى64 حرف إنجليزي أو رقم أو شرطة سفلية، من غير قص تلقائي أو مسح الاسم الحالي.' })
-      const nextName = displayName !== undefined ? String(displayName).trim().slice(0, 40) : (cur.displayName || 'مستخدم')
+      const nextName = displayName !== undefined ? displayNameValue(displayName) : (cur.displayName || '')
+      if(displayName!==undefined&&!nextName)return res.status(400).json({error:'اسم العرض مطلوب، اسم واحد من1إلى40حرف يكفي.'})
+      if(username!==undefined&&!nextUsername)return res.status(400).json({error:'اسم المستخدم مطلوب، لا يمكن حفظه فارغًا.'})
       const nextAv = avatarId !== undefined ? String(avatarId).trim().slice(0, 40000) : (cur.avatarId || 'av_1')
       const nextFrame = frameId !== undefined ? String(frameId).trim().slice(0, 40) : (cur.frameId || 'default')
       const nextEmote = emoteId !== undefined ? String(emoteId).trim().slice(0, 40) : (cur.emoteId || 'none')

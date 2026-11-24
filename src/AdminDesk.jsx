@@ -1,11 +1,14 @@
+import {commitTicketState} from './admin/ticketState'
+import ConfirmModal from './components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { Button, Card, Empty, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
-import {collection,doc,limit,onSnapshot,orderBy,query,serverTimestamp,updateDoc,writeBatch} from 'firebase/firestore'
+import {collection,doc,getDocFromServer,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,startAfter,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 
-const slaBadge=t=>{const hrs=t?.ts?.seconds?(Date.now()/1000-t.ts.seconds)/3600:0;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
+const slaBadge=t=>{if(!t?.ts?.seconds)return 'تاريخ الإنشاء مش متاح، مفيش تقييم SLA';const hrs=(Date.now()/1000-t.ts.seconds)/3600;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
 const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return new Date(s*1000).toLocaleDateString('ar-EG-u-nu-latn')}
 const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'],answered:['تم الرد','bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200'],closed:['مغلقة','bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']}
 const CANNED=['شكراً لتواصلك معانا! هنراجع المعلومة ونحدّثها في أقرب وقت.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك وصلنا وضفناه لقائمة التطوير، شكراً لمشاركتك.']
@@ -14,14 +17,31 @@ const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceNa
 
 export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
+  const [lookupId,setLookupId]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
-  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null)
-  const lock=useRef(false)
+  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null),[stateReview,setStateReview]=useState(null),[stateError,setStateError]=useState(''),[editReview,setEditReview]=useState(null)
+  const lock=useRef(false),pageLock=useRef(false),pageStarted=useRef(false),pageEpoch=useRef(0)
+  const [pageCursor,setPageCursor]=useState(null),[pageMore,setPageMore]=useState(false),[pageBusy,setPageBusy]=useState(false),[pageError,setPageError]=useState('')
+  const replyDirty=!!draft.trim()||!!editing&&editing.text!==editing.expectedText
+  useAdminDraftProtection(replyDirty||!!replyReview||!!stateReview||!!editReview,busy)
+  const abandonReply=()=>!busy&&!replyReview&&!stateReview&&!editReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
   useEffect(()=>setEditing(null),[sel])
-  useEffect(()=>onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),limit(300)),{includeMetadataChanges:true},snap=>{
+  useEffect(()=>{const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache)return
-    setRows(snap.docs.map(d=>({...d.data(),id:d.id})));setListState('ready')
-  },()=>setListState('error')),[])
+    const page=snap.docs.slice(0,300),incoming=page.map(d=>({...d.data(),id:d.id}))
+    setRows(previous=>[...new Map([...previous,...incoming].map(row=>[row.id,row])).values()]);setListState('ready')
+    const epoch=pageEpoch.current
+    for(const change of snap.docChanges().filter(change=>change.type==='removed'))getDocFromServer(change.doc.ref).then(current=>{if(epoch!==pageEpoch.current)return;setRows(previous=>current.exists()?previous.map(row=>row.id===current.id?{...current.data(),id:current.id}:row):previous.filter(row=>row.id!==change.doc.id))}).catch(()=>setPageError('تعذر تأكيد تغيير تذكرة خرجت من الجزء المباشر. راجع المصدر قبل إجراء عليها.'))
+    if(!pageStarted.current){setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>300);pageStarted.current=true}
+  },()=>setListState('error'));return()=>{pageEpoch.current++;unsubscribe()}},[])
+  const older=async()=>{
+    if(pageLock.current||!pageCursor||!pageMore)return
+    pageLock.current=true;setPageBusy(true);setPageError('');const epoch=pageEpoch.current
+    try{const snap=await getDocsFromServer(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),startAfter(pageCursor),limit(101))),page=snap.docs.slice(0,100)
+      if(epoch!==pageEpoch.current)return
+      setRows(previous=>[...new Map([...page.map(d=>({...d.data(),id:d.id})),...previous].map(row=>[row.id,row])).values()]);setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>100)
+    }catch{setPageError('دفعة التذاكر القديمة ما اتحمّلتش. القائمة والمؤشر محفوظين، جرّب تاني.')}finally{pageLock.current=false;setPageBusy(false)}
+  }
   useEffect(()=>{
     setThread([]);setThreadState('loading')
     if(!sel)return
@@ -30,6 +50,7 @@ export default function AdminDesk({onOpenUser}){
       setThread(snap.docs.map(d=>({...d.data(),id:d.id})));setThreadState('ready')
     },()=>setThreadState('error'))
   },[sel])
+  const datedCount=rows.filter(row=>row.ts).length,undatedCount=rows.length-datedCount
   const cnt=k=>rows.filter(x=>(x.status||'open')===k).length
   const nq=catalogSearchKey(q)
   const list=rows.filter(x=>(f==='all'||(x.status||'open')===f)&&(!nq||[x.text,x.email,x.name,x.serviceName].some(v=>catalogSearchKey(v).includes(nq)))).sort((a,b)=>((b.updatedAt||b.ts)?.seconds||0)-((a.updatedAt||a.ts)?.seconds||0))
@@ -42,50 +63,64 @@ export default function AdminDesk({onOpenUser}){
     catch{setMsg('التغيير ما اتحفظش. اتأكد من الاتصال والصلاحيات وحاول تاني.')}
     finally{lock.current=false;setBusy(false)}
   }
+  const selectTicket=async id=>{
+    if(lock.current||!abandonReply())return
+    if(!id||id.includes('/')){setMsg('اكتب هوية تذكرة واحدة بدون شرطة مائلة.');return}
+    lock.current=true;setBusy(true);setMsg('')
+    try{const current=await getDocFromServer(doc(db,'tickets',id));if(!current.exists()){setRows(previous=>previous.filter(row=>row.id!==id));setMsg('التذكرة مش موجودة على الخادم.');return}setRows(previous=>previous.some(row=>row.id===id)?previous.map(row=>row.id===id?{...current.data(),id}:row):[...previous,{...current.data(),id}]);setSel(id);setDraft('');setMsg('')}
+    catch{setMsg('التذكرة ما اتفتحتش من الخادم. جرّب تاني.')}finally{lock.current=false;setBusy(false)}
+  }
+  const proposeReply=()=>{if(!cur||busy||!draft.trim())return;setReplyReview({ticketId:cur.id,uid:cur.uid||'',name:cur.name||cur.email||'زائر',text:draft.trim()})}
   const send=()=>{
-    const text=draft.trim()
-    if(!text)return
+    const approved=replyReview
+    if(!approved||approved.ticketId!==cur?.id)return
+    const text=approved.text
     change(async()=>{
       const batch=writeBatch(db)
       batch.set(doc(collection(db,'tickets',cur.id,'thread')),{by:'staff',text,staff:auth.currentUser?.email||'',ts:serverTimestamp()})
       batch.update(doc(db,'tickets',cur.id),{status:'answered',lastBy:'staff',lastReply:text,updatedAt:serverTimestamp(),unreadUser:true})
       await batch.commit()
-      setDraft('')
-      if(!cur.uid)return 'تم حفظ الرد في المحادثة.'
-      const notification=await adminApi('/api/notify',{uids:[cur.uid],title:'رد جديد من فريق رفيق',body:'افتح الدعم الفني لقراءة الرد.',targetTab:'support'})
+      setDraft('');setReplyReview(null)
+      if(!approved.uid)return 'تم حفظ الرد في المحادثة.'
+      const notification=await adminApi('/api/notify',{uids:[approved.uid],title:'رد جديد من فريق رفيق',body:'افتح الدعم الفني لقراءة الرد.',targetTab:'support'})
       return notification.ok&&notification.sent>0?'تم حفظ الرد وإرسال إشعار.':'تم حفظ الرد. إشعار الموبايل ما اتأكدش.'
     })
   }
   const saveEdit=()=>{
-    if(!editing||!cur)return
-    const current=editing
+    if(!editReview||editReview.ticketId!==cur?.id)return
+    const current=editReview
     change(async()=>{
-      const result=await adminApi('/api/community',{action:'admin_edit_support_reply',ticketId:cur.id,messageId:current.id,text:current.text,expectedText:current.expectedText})
+      const result=await adminApi('/api/community',{action:'admin_edit_support_reply',ticketId:current.ticketId,messageId:current.id,text:current.text,expectedText:current.expectedText})
       if(!result.ok)return result.error||'التعديل ما اتحفظش. النص لسه موجود.'
-      setEditing(null)
+      setEditing(null);setEditReview(null)
       return 'اتحفظ تعديل ردك. سجل التعديل محفوظ للمراجعة الداخلية، ومش بيظهر للعميل وسم تعديل.'
     })
   }
-  const setStatus=status=>change(async()=>{
-    await updateDoc(doc(db,'tickets',cur.id),{status,updatedAt:serverTimestamp()})
-    return status==='closed'?'تم إغلاق المحادثة.':'تم فتح المحادثة تاني.'
-  })
-  const toggleEscalate=()=>change(async()=>{
-    await updateDoc(doc(db,'tickets',cur.id),{escalated:!cur.escalated})
-    return cur.escalated?'تم إلغاء التصعيد.':'تم تصعيد التذكرة.'
-  })
+  const proposeState=(field,after)=>{if(!cur||busy||replyReview||stateReview)return;setStateError('');setStateReview({id:cur.id,name:cur.name||cur.email||'زائر',field,expected:field==='status'?cur.status||'open':!!cur.escalated,after})}
+  const confirmState=async()=>{
+    if(lock.current||!stateReview||stateError||stateReview.id!==cur?.id)return
+    lock.current=true;setBusy(true)
+    try{const approved=stateReview;await runTransaction(db,transaction=>commitTicketState({transaction,ref:doc(db,'tickets',approved.id),auditRef:doc(collection(db,'auditLog')),field:approved.field,expected:approved.expected,after:approved.after,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));setRows(previous=>previous.map(row=>row.id===approved.id?{...row,[approved.field]:approved.after}:row));setStateReview(null);setMsg('اتحفظت حالة التذكرة مع التدقيق. الرد غير المرسل لسه موجود.')}
+    catch(e){setStateError(e.message||'تعذر تغيير الحالة. مفيش تغيير مؤكد.')}
+    finally{lock.current=false;setBusy(false)}
+  }
+  const setStatus=status=>proposeState('status',status)
+  const toggleEscalate=()=>proposeState('escalated',!cur.escalated)
   const Bubble=({by,text,ts,staff,message})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
     <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-brand text-white':'bg-slate-100 text-navy dark:bg-night-2 dark:text-line')}>{text}</div>
     <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
-    {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
+    {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{if(editing&&editing.text!==editing.expectedText&&!window.confirm('فيه تعديل رد غير محفوظ. تتجاهله وتعدل رد تاني؟'))return;setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
 
-  return <div><PageHeader title="الدعم الفني" subtitle="الأحدث حتى 300 تذكرة. العدادات والبحث في العينة دي، مش كل تاريخ الدعم. راجع التذاكر وردّ من نفس المحادثة."/>
+  return <div><PageHeader title="الدعم الفني" subtitle="الأحدث300 بتحديث مباشر، والتاريخ الأقدم في دفعات100. العدادات والبحث في المحمّل فقط، مش كل تاريخ الدعم. الدفعات مش لقطة ثابتة، والتذاكر بدون تاريخ تقدر تفتحها بالهوية، مش ضمن ترتيب التاريخ."/>
     <div className="grid gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
     <div className={'space-y-2 '+(sel?'hidden md:block':'')}>
       <div className="flex flex-wrap gap-1.5">{[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']].map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{l}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>
+      <Card title="فتح تذكرة بالهوية"><p className="text-xs">افتح تذكرة معروفة خارج الصفحات أو بدون تاريخ. بنقرأها من الخادم قبل فتح المحادثة، من غير تغيير الهوية.</p><label className="grid gap-1 text-xs">هوية التذكرة<input aria-label="هوية التذكرة للفتح" dir="ltr" className={inp} disabled={busy} value={lookupId} onChange={e=>setLookupId(e.target.value)}/></label><Button disabled={busy||!lookupId.trim()} onClick={()=>selectTicket(lookupId.trim())}>فتح التذكرة من الخادم</Button></Card>
       <input type="search" aria-label="البحث في التذاكر" className={inp} placeholder="بحث بالاسم أو البريد أو النص..." value={q} onChange={e=>setQ(e.target.value)}/>
+      <p role="status" className="text-xs">محمّل {datedCount} تذكرة مؤرّخة{undatedCount?` و${undatedCount} بدون تاريخ من فتح الهوية`:""}. المطابق {list.length}. التذاكر القديمة المحمّلة مش باشتراك مباشر.</p>
+      {pageMore&&<Button disabled={busy||pageBusy} onClick={older}>تحميل 100 تذكرة أقدم</Button>}{pageBusy&&<p role="status">جاري تحميل دفعة أقدم…</p>}{pageError&&<p role="alert">{pageError}</p>}
       <div className="max-h-[70vh] space-y-1.5 overflow-y-auto">
-        {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>{setSel(x.id);setDraft('');setMsg('')}} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
+        {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
           <div className="flex items-center justify-between gap-2"><span className="truncate text-sm font-bold">{x.name||x.email||'زائر'}</span><span className="shrink-0 text-[10px] text-slate-500 dark:text-slate-400">{when(x.updatedAt||x.ts)}</span></div>
           <p className="truncate text-xs text-slate-500 dark:text-slate-400">{subj(x)}</p>
           <p className="truncate text-xs">{x.lastBy==='staff'?'أنت: ':''}{x.lastReply&&x.lastBy==='staff'?x.lastReply:x.text}</p>
@@ -99,8 +134,8 @@ export default function AdminDesk({onOpenUser}){
       {!cur?<p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">اختار محادثة من القائمة.</p>:
       <div className="space-y-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div><button className="mb-1 text-xs underline md:hidden" disabled={busy} onClick={()=>setSel(null)}>رجوع للقائمة</button>
-            <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>onOpenUser(cur.uid)} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
+          <div><button className="mb-1 text-xs underline md:hidden" disabled={busy||!!replyReview} onClick={()=>{if(abandonReply()){setDraft('');setEditing(null);setSel(null)}}}>رجوع للقائمة</button>
+            <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>{if(abandonReply())onOpenUser(cur.uid)}} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
             <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
               <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{cur.appType || (/Capacitor|wv/i.test(cur.device||'') ? '📱 تطبيق أندرويد (APK)' : '🌐 نسخة الويب')}</span>
               {cur.appVersion && <span className="rounded-lg bg-brand/10 px-2 py-0.5 text-brand" dir="ltr">{cur.appVersion}</span>}
@@ -121,14 +156,13 @@ export default function AdminDesk({onOpenUser}){
         </div>
         {editing&&<div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
           <p className="text-xs">تعديل ردك المرسل. حالة التذكرة وعلامة القراءة مش هيتغيروا. السجل الداخلي محفوظ.</p>
-          <textarea aria-label="تعديل الرد المرسل" className={inp} rows={3} maxLength={900} disabled={busy} value={editing.text} onChange={e=>setEditing(previous=>({...previous,text:e.target.value}))}/>
-          <div className="flex gap-2"><Button variant="primary" disabled={busy||!editing.text.trim()||editing.text.trim()===editing.expectedText} onClick={saveEdit}>حفظ تعديل الرد</Button><Button disabled={busy} onClick={()=>setEditing(null)}>إلغاء التعديل</Button></div>
+          <textarea aria-label="تعديل الرد المرسل" className={inp} rows={3} maxLength={900} disabled={busy||!!editReview} value={editing.text} onChange={e=>setEditing(previous=>({...previous,text:e.target.value}))}/>
+          <div className="flex gap-2"><Button variant="primary" disabled={busy||!editing.text.trim()||editing.text.trim()===editing.expectedText} onClick={()=>setEditReview({...editing,text:editing.text.trim(),ticketId:cur.id,name:cur.name||cur.email||'زائر'})}>حفظ تعديل الرد</Button><Button disabled={busy} onClick={()=>{if(editing.text===editing.expectedText||window.confirm('تتجاهل تعديل الرد غير المحفوظ؟'))setEditing(null)}}>إلغاء التعديل</Button></div>
         </div>}
-        <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} onClick={()=>setDraft(c)} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
+        <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} disabled={busy||!!editing||!!replyReview} onClick={()=>{if(!draft.trim()||window.confirm('تستبدل مسودة الرد بالنص الجاهز؟'))setDraft(c)}} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
         <textarea aria-label="نص الرد" disabled={busy||!!editing} maxLength={900} className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
-        <Button variant="primary" disabled={busy||!!editing||!draft.trim()} onClick={send}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
+        <Button variant="primary" disabled={busy||!!editing||!draft.trim()} onClick={proposeReply}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
       </div>}
-      {msg&&<p role="status" className="mt-2 text-sm">{msg}</p>}
     </div>
-  </div></div>
+  </div>{msg&&<p role="status" className="mt-2 text-sm">{msg}</p>}<ConfirmModal open={!!editReview} title="مراجعة تعديل الرد المرسل" confirmText="تأكيد تعديل الرد" confirmDisabled={busy||editReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setEditReview(null)}} onConfirm={saveEdit} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {editReview?.name}</span><bdi className="block break-all">{editReview?.ticketId} / {editReview?.id}</bdi><span className="block">قبل:</span><span className="block whitespace-pre-wrap rounded-xl border p-3">{editReview?.expectedText}</span><span className="block">بعد:</span><span className="block whitespace-pre-wrap rounded-xl border p-3">{editReview?.text}</span><span className="block">التعديل يخص ردك ده فقط. النص السابق محفوظ في السجل الداخلي. حالة التذكرة والقراءة مش هيتغيروا. الإلغاء يحتفظ بالمسودة.</span></span>}/><ConfirmModal open={!!stateReview} title="مراجعة حالة التذكرة" confirmText="تأكيد تغيير الحالة" confirmDisabled={busy||!!stateError||stateReview?.id!==cur?.id} cancelDisabled={busy} error={stateError} onCancel={()=>{if(!busy){setStateReview(null);setStateError('')}}} onConfirm={confirmState} message={<span className="block space-y-2 break-words"><span className="block">التذكرة: {stateReview?.name}</span><bdi className="block">{stateReview?.id}</bdi><span className="block">التغيير: {stateReview?.field==='status'?'حالة المحادثة':'التصعيد'}</span><bdi className="block">{String(stateReview?.expected)} → {String(stateReview?.after)}</bdi><span className="block">أي تغيير متزامن في نفس الحالة يوقف الحفظ. الحالة والتدقيق يتحفظوا مع بعض. المسودة غير المرسلة مش هتتحذف.</span></span>}/><ConfirmModal open={!!replyReview} title="مراجعة إرسال الرد" confirmText="تأكيد إرسال الرد" confirmDisabled={busy||replyReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setReplyReview(null)}} onConfirm={send} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {replyReview?.name}</span><bdi className="block break-all">{replyReview?.ticketId}</bdi><span className="block whitespace-pre-wrap rounded-xl border p-3">{replyReview?.text}</span><span className="block">الرد هيتحفظ في المحادثة مع محاولة إشعار العميل. الإلغاء يحتفظ بالمسودة، ومفيش ضمان لوصول إشعار الموبايل.</span></span>}/></div>
 }

@@ -48,6 +48,7 @@ service cloud.firestore {
     }
 
     match /services/{id} { allow read: if true; allow write: if can('services'); }
+    match /schoolVersions/{id} { allow read, write: if can('catalog') || can('services'); }
     match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
 
     match /intercityData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
@@ -94,9 +95,11 @@ service cloud.firestore {
     match /aiNotificationBank/{nid} {
       allow read, write: if can('ai') || can('settings');
     }
+    match /transportVersions/{id} { allow read, write: if can('catalog') || can('services'); }
     match /transitData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
+    match /familyGuideVersions/{id} { allow read, write: if can('catalog') || can('settings'); }
     match /familyGuides/{id} { allow read: if true; allow write: if can('catalog') || can('settings'); }
-    match /serviceVersions/{id} { allow read: if true; allow write: if can('services'); }
+    match /serviceVersions/{id} { allow read: if can('services'); allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} {
       allow read: if id != 'cardTemplates' || sectionActive('cards') || can('settings');

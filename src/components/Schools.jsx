@@ -1,85 +1,26 @@
+import {usePublishedConfig} from '../utils/publishedConfig'
+import {normalizeAppContent} from '../utils/appContent'
+import { SCHOOL_FLOWS } from '../data/schoolFlows'
+import { mergeSchoolTextOverrides } from '../utils/schoolContent'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { useEffect, useMemo, useState } from 'react'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
 import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion, schoolFieldEvidence } from '../utils/catalogBrowse'
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
+import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
 
-const SCHOOL_FLOWS = [
-  {
-    id: 'gov_first',
-    label: 'أول مرة — مدرسة حكومي / تجريبي لغات',
-    age: 'السن المعتمد: من 4 سنوات لـ KG1، ومن 6 سنوات للصف الأول الابتدائي (يُحسب في 1 أكتوبر).',
-    steps: [
-      'التقديم الإلكتروني عبر منصة وزارة التربية والتعليم (emis.gov.eg) خلال شهر يونيو.',
-      'اختيار الرغبات حسب المربع السكني وإيصال المرافق.',
-      'متابعة نتيجة التنسيق وتسليم الملف الورقي بالمدرسة خلال 15 يوماً من القبول.'
-    ],
-    docs: [
-      { label: 'شهادة ميلاد كمبيوتر حديثة للطفل + 5 صور منها', serviceId: 'birth-cert' },
-      { label: 'صورة بطاقة الرقم القومي لولي الأمر (سارية)', serviceId: 'id-card' },
-      { label: 'استمارة التقديم الإلكتروني مطبوعة من الموقع', serviceId: null },
-      { label: 'إيصال مرافق حديث أو عقد إيجار موثق لإثبات السكن', serviceId: null },
-      { label: 'صور شخصية حديثة للطفل + البطاقة الصحية وطوابع التأمين الصحي', serviceId: null }
-    ]
-  },
-  {
-    id: 'priv_first',
-    label: 'أول مرة — مدرسة خاصة / دولية',
-    age: 'القبول يخضع لسن المدرسة المعلن (عادة من 3.5 إلى 4 سنوات لـ KG1) مع مقابلة شخصية للطفل وولي الأمر.',
-    steps: [
-      'التواصل مع المدرسة وسحب ملف التقديم وتحديد ميعاد المقابلة الشخصية (Interview).',
-      'اجتياز الطفل للمقابلة وسداد المصروفات المقررة لحجز المكان.',
-      'تسليم أصل المستندات والبطاقة الصحية قبل بدء العام الدراسي.'
-    ],
-    docs: [
-      { label: 'أصل شهادة ميلاد كمبيوتر للطفل', serviceId: 'birth-cert' },
-      { label: 'صورة بطاقة الرقم القومي للأب والأم', serviceId: 'id-card' },
-      { label: 'صور شخصية للطفل + البطاقة الصحية', serviceId: null }
-    ]
-  },
-  {
-    id: 'nile_ejs_stem',
-    label: 'مدارس النيل / اليابانية / STEM',
-    age: 'تقديم إلكتروني مركزي على المنصات الرسمية مع مقابلة شخصية أو اختبارات قبول.',
-    steps: [
-      'مدارس النيل (صفحة التقديم الرسمية لعام 2027/2028، اتقرت 22/11/2026): KG1 السن من 4 سنوات (النص العربي) ولا يزيد عن 4 سنوات و11 شهر و29 يوم في 1 أكتوبر 2027، وPre-KG لا يزيد عن 3 سنوات و11 شهر و29 يوم. أحد الوالدين على الأقل مؤهل جامعي، واختبارات للطفل ومقابلة شخصية لولي الأمر. ده مش كل شروط القبول: باقي الشروط في الصفحة الرسمية.',
-      'المدارس اليابانية (الصفحة الرسمية ejs4students.moe.gov.eg، اتقرت 22/11/2026): الصفحة بتقول إن الطفل لازم يكون مصري من أبوين مصريين الجنسية، والتقديم عن طريق المنصة الإلكترونية فقط ومفيش طلبات بأي وسيلة تانية أو خارج المواعيد، ولغة التدريس الإنجليزية والمنهج المصري 2.0 مع أنشطة التوكاتسو. ده لمدارس بتشتغل 2026/2027 وبتقول إن القواعد دي مش على مدارس تانية. الصفحة الرئيسية اللي اتقرت مفيهاش سن ولا مواعيد ولا أوراق ولا مصاريف، فدول غير مؤكدة، واسأل المنصة.',
-      'مدارس STEM (بعد الإعدادية): صفحة exls.emis.gov.eg (اتقرت 22/11/2026) بتعرض التقديم "غير متاحة" وإن اختبار 23/08/2026 كان لدورة 2026/2027 وفيها رابط ملف الشروط. ملف الشروط ما اتقراش كامل، وفي مقتطفات بحث منه بس (توقيت تسجيل واختبارات في أغسطس 2026، وفئات متقدمين بينها الناجحين في الإعدادية، وفيه فئات تانية) فمعتبرها مبدئية. الحد الأدنى للمجموع وشروط الدورة الجاية غير مؤكدة.'
-    ],
-    docs: [
-      { label: 'شهادة ميلاد مميكنة حديثة', serviceId: 'birth-cert' },
-      { label: 'بطاقة الرقم القومي لولي الأمر', serviceId: 'id-card' },
-      { label: 'مدارس النيل بعد القبول (حسب صفحتهم الرسمية): الاستمارة مطبوعة، 8 صور حديثة للطفل، أصل شهادة الميلاد الإلكترونية، أصل أو صورة معتمدة من مؤهل أحد الوالدين (إلا لو مكتوب في البطاقة)، وصورة بطاقة ولي الأمر مع الأصل للمراجعة', serviceId: null }
-    ]
-  },
-  {
-    id: 'transfer_gov_priv',
-    label: 'تحويل من حكومي إلى خاص (أو العكس)',
-    age: 'مواعيد التحويل السنوية غالباً من 1 يوليو حتى منتصف أغسطس عبر الإدارات التعليمية أو منصة المحافظة.',
-    steps: [
-      'سحب طلب التحويل (4 نسخ) من المدرسة الحالية أو التقديم الإلكتروني بالمحافظة.',
-      'الحصول على موافقة المدرسة المحوَّل إليها (حسب الكثافة) ثم موافقة المدرسة الحالية.',
-      'اعتماد الطلب من الإدارة التعليمية التابع لها، ونقل ملف الطالب وبيان النجاح.'
-    ],
-    docs: [
-      { label: 'طلب تحويل معتمد من المدرستين والإدارة التعليمية', serviceId: null },
-      { label: 'بيان نجاح / قيد معتمد من المدرسة المحوّل منها', serviceId: null },
-      { label: 'صورة بطاقة ولي الأمر', serviceId: 'id-card' },
-      { label: 'شهادة ميلاد الطالب المميكنة', serviceId: 'birth-cert' }
-    ]
-  }
-]
 
 export default function Schools({ onOpenService, lang='ar' }) {
+  const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const [sub, setSub] = useState('wizard')
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
@@ -120,40 +61,55 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [checkedDocs, setCheckedDocs] = useState({})
   const [syncedSchools, setSyncedSchools] = useState(() => {
-    try {
-      const raw = localStorage.getItem(SCHOOLS_CACHE_KEY)
-      return raw ? JSON.parse(raw) : { items: [], syncedAt: '' }
-    } catch {
-      return { items: [], syncedAt: '' }
-    }
+    try { return cachedSchoolPayload(localStorage.getItem(SCHOOLS_CACHE_KEY)) }
+    catch { return { items: [], syncedAt: '' } }
   })
-
   const [managedSchools, setManagedSchools] = useState([])
+  const [managedState, setManagedState] = useState('idle')
+  const [bulkState, setBulkState] = useState('loading')
+  const [sourceRetry, setSourceRetry] = useState(0)
+  const [managedMore, setManagedMore] = useState(false)
+  const [managedAppendFailed, setManagedAppendFailed] = useState(false)
+  const managedCursor = useRef(null), managedEpoch = useRef(0), managedLock = useRef(false)
+  const loadManaged = useCallback(async (append = false) => {
+    if (managedLock.current || (append && !managedCursor.current)) return
+    managedLock.current = true
+    const request = ++managedEpoch.current
+    const after = append ? managedCursor.current : null
+    setManagedState('loading')
+    setManagedAppendFailed(false)
+    const result = await readSchoolSource(async () => {
+      const snapshot = await getDocsFromServer(query(collection(db, 'schoolsCatalog'), orderBy('name'), orderBy(documentId()), ...(after ? [startAfter(after)] : []), limit(SCHOOL_MANAGED_LIMIT + 1)))
+      const page = snapshot.docs.slice(0, SCHOOL_MANAGED_LIMIT)
+      return { rows: page.map(item => ({ ...item.data(), id: item.id })), cursor: page.at(-1) || null, more: snapshot.docs.length > SCHOOL_MANAGED_LIMIT }
+    })
+    if (request !== managedEpoch.current) return
+    managedLock.current = false
+    setManagedState(result.state)
+    if (result.state === 'ready') {
+      managedCursor.current = result.value.cursor
+      setManagedMore(result.value.more)
+      setManagedSchools(old => mergeManagedSchoolPage(append ? old : [], result.value.rows))
+    } else setManagedAppendFailed(append)
+  }, [])
   useEffect(() => {
-    if (sub !== 'dir') return
-    let active = true
-    getDocs(query(collection(db, 'schoolsCatalog'), orderBy('name'), limit(400)))
-      .then(snapshot => {
-        if (active) setManagedSchools(snapshot.docs.map(item => ({ ...item.data(), id: item.id })))
-      })
-      .catch(() => {})
-    return () => { active = false }
-  }, [sub])
+    if (sub === 'dir') loadManaged()
+    return () => { managedEpoch.current++; managedLock.current = false }
+  }, [sub, sourceRetry, loadManaged])
 
   useEffect(() => {
-    getDoc(doc(db, 'schoolsCatalog', 'egyptschools_info'))
-      .then(snap => {
-        if (snap.exists()) {
-          const d = snap.data()
-          if (Array.isArray(d.items) && d.items.length) {
-            const payload = { items: d.items, syncedAt: d.syncedAt || '' }
-            setSyncedSchools(payload)
-            try { localStorage.setItem(SCHOOLS_CACHE_KEY, JSON.stringify(payload)) } catch {}
-          }
-        }
+    let active = true
+    setBulkState('loading')
+    readSchoolSource(async () => schoolBulkPayload(await getDocFromServer(doc(db, 'schoolsCatalog', 'egyptschools_info'))))
+      .then(result => {
+        if (!active) return
+        setBulkState(result.state)
+        if (result.state !== 'ready') return
+        setSyncedSchools(result.value)
+        try { localStorage.setItem(SCHOOLS_CACHE_KEY, JSON.stringify(result.value)) } catch { /* in-memory result remains usable */ }
       })
-      .catch(() => {})
-  }, [])
+    return () => { active = false }
+  }, [sourceRetry])
 
   const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, syncedSchools?.items, managedSchools), [syncedSchools, managedSchools])
 
@@ -171,7 +127,9 @@ export default function Schools({ onOpenService, lang='ar' }) {
     return ['الكل', ...[...set].sort((a, b) => a.localeCompare(b, 'ar'))]
   }, [allSchools, region])
 
-  const curFlow = SCHOOL_FLOWS.find(f => f.id === flowId) || SCHOOL_FLOWS[0]
+  const flows=useMemo(()=>mergeSchoolTextOverrides(SCHOOL_FLOWS,appContent.items,'schoolFlow'),[appContent])
+  const educationGuide=useMemo(()=>mergeSchoolTextOverrides(EDUCATION_GUIDE,appContent.items,'schoolGuide'),[appContent])
+  const curFlow = flows.find(f => f.id === flowId) || flows[0]
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
   const list = useMemo(() => {
@@ -196,7 +154,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />اختار حالتك عشان تشوف الشروط والورق المطلوب:</h3>
             <div className="flex flex-wrap gap-1.5">
-              {SCHOOL_FLOWS.map(f => (
+              {flows.map(f => (
                 <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-slate-700')}>
                   {f.label}
                 </button>
@@ -206,6 +164,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
 
           <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3">
             <h4 className="font-bold text-sm">{curFlow.label}</h4>
+            {curFlow.contentSource&&<SchoolTextEvidence row={curFlow}/>}
             <p className="rounded-xl bg-emerald/10 p-2.5 text-xs leading-6">{curFlow.age}</p>
             <div>
               <h5 className="mb-1 text-xs font-bold">الخطوات:</h5>
@@ -213,6 +172,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
                 {curFlow.steps.map((st, i) => <li key={i}>{st}</li>)}
               </ol>
             </div>
+
             <div>
               <h5 className="mb-1.5 text-xs font-bold">الأوراق المطلوبة (علّم على اللي معاك):</h5>
               <div className="space-y-1.5">
@@ -254,6 +214,15 @@ export default function Schools({ onOpenService, lang='ar' }) {
 
       {sub === 'dir' && (
         <div className="space-y-3 ps-12">
+          <div data-testid="school-source-status" role="status" className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+            {(bulkState === 'loading' || managedState === 'loading') && <p>جاري مراجعة اتصال دليل المدارس. البيانات الظاهرة قد تكون محفوظة من قبل.</p>}
+            {(bulkState === 'failed' || managedState === 'failed') && <p>تحديث دليل المدارس ما اكتملش. المعروض من الدليل الأساسي وآخر بيانات اتحملت، وممكن ما يشملش أحدث التعديلات. ده مش تأكيد إن مفيش مدارس أو تعديلات.</p>}
+            {bulkState === 'ready' && managedState === 'ready' && <p>اتحمّلت بيانات الدليل المتاحة. ده مش تحقق رسمي جديد من كل مدرسة أو مصروفاتها.</p>}
+            <p>البحث والترتيب هنا في البيانات المحمّلة بس. الإضافات الإدارية: {managedSchools.length} سجل محمّل بالاسم. {managedMore ? 'فيه سجلات تانية، حمّل الدفعة التالية عشان تدخل في البحث.' : managedState === 'ready' ? 'وصلنا لنهاية القراءة دي، والتحديث يبدأ من الأول.' : ''}</p>
+            {managedAppendFailed && <p>الدفعة التالية ما اتحمّلتش. السجلات السابقة ومكان الاستكمال محفوظين، جرّب نفس الدفعة تاني.</p>}
+            {managedMore && <button type="button" disabled={managedState === 'loading'} onClick={() => loadManaged(true)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{managedState === 'loading' ? 'جاري تحميل الإضافات…' : managedAppendFailed ? 'إعادة محاولة الدفعة التالية' : 'تحميل 100 مدرسة أخرى'}</button>}
+            <button type="button" disabled={bulkState === 'loading' || managedState === 'loading'} onClick={() => setSourceRetry(value => value + 1)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">إعادة تحميل دليل المدارس</button>
+          </div>
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mint-wash/50 p-3 text-xs dark:bg-night">
               <div>
@@ -321,11 +290,12 @@ export default function Schools({ onOpenService, lang='ar' }) {
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
               </div>
-              {!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
+              {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
+              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi dir="ltr" className="whitespace-nowrap">{s.schoolEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الإدخال</a></p>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {!s.sourceUrl && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.</p>}
               {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-[11px] leading-5 text-brand dark:text-emerald" data-testid="school-field-evidence">
-                {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:'العنوان',phone:'التليفون',name:'الاسم'})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">مصدر الجهة</a> · <bdi>{evidence.checkedAt}</bdi></p>)}
+                {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name', 'area'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:'العنوان',phone:'التليفون',name:'الاسم',area:'المنطقة'})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">مصدر الجهة</a> · <bdi>{evidence.checkedAt}</bdi></p>)}
                 <p className="text-amber-700 dark:text-amber-300">المراجعة للحقول المذكورة فقط. باقي البيانات، ومنها الإحداثيات والمصروفات، لسه محتاجة تأكيد.</p>
               </div>}
               {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
@@ -358,9 +328,10 @@ export default function Schools({ onOpenService, lang='ar' }) {
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <h3 className="font-bold text-sm text-nile dark:text-white">دليل التقديم والتربية والتعليم</h3>
         <div className="space-y-2.5">
-          {EDUCATION_GUIDE.map(g => (
+          {educationGuide.map(g => (
             <div key={g.id} className="rounded-2xl border border-line bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
               <p className="font-extrabold text-brand">{g.title}</p>
+              {g.contentSource&&<SchoolTextEvidence row={g}/>}
               <ul className="list-disc pr-4 space-y-1 text-slate-600 dark:text-slate-300">
                 {g.points.map((pt, i) => <li key={i}>{pt}</li>)}
               </ul>
@@ -373,3 +344,5 @@ export default function Schools({ onOpenService, lang='ar' }) {
     </div>
   )
 }
+
+function SchoolTextEvidence({row}){return <p data-testid="school-text-source" className="text-xs leading-6 text-brand">تعديل إداري بمصدر وتاريخ، مش تأكيد فتح التقديم أو اكتمال الشروط. <a href={row.contentSource.url} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a> · <bdi dir="ltr">{row.contentSource.date}</bdi>. المراجعة تخص: {row.contentSource.fields.map(key=>({age:"شروط السن",steps:"الخطوات",title:"العنوان",points:"النقاط"})[key]).join("، ")}. باقي النصوص والأوراق مش مراجَعة تلقائيًا.</p>}

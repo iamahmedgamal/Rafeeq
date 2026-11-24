@@ -19,6 +19,7 @@ const MAX_DEP_GAP_MIN=15
 // train's recorded stops, and a departure within 15 minutes of the recorded one (or no departure recorded in the sample). Anything else stays
 // unmatched so the app keeps saying the price is not confirmed.
 export function enrSampleFor(train,allTrains=[]){
+  if(train?.contentEdit?.verification==='unconfirmed')return null
   const stops=Array.isArray(train?.stops)?train.stops:[]
   const no=trainNumber(train?.no)
   if(!no||stops.length<2)return null

@@ -1,3 +1,7 @@
+const AdminStaff=lazy(()=>import('./admin/AdminStaff'))
+import {changedSettings,settingsFieldSnapshot,commitSettingsPatch} from './admin/settingsPatch'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+import RoleSourceError from './components/ui/RoleSourceError'
 import { allowAdminNavigation, adminHistoryIndex, adminHistoryRollback } from './admin/draftNavigation'
 import { summarizeAiUsage } from './admin/metricDefinitions'
 import { recentPresenceCount } from './admin/analytics'
@@ -20,10 +24,9 @@ import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/famil
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,disableNetwork,doc,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,disableNetwork,doc,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
-import {BUILTIN} from './data/services'
 import {invalidateRefCache} from './utils/refCache'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
@@ -38,6 +41,10 @@ const AdminAppContent=lazy(()=>import('./admin/AdminAppContent'))
 const AdminDesk=lazy(()=>import('./AdminDesk'))
 const AdminAudience=lazy(()=>import('./AdminAudience'))
 const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
+const AdminServices=lazy(()=>import('./admin/AdminServices'))
+const VaultAlertSettings=lazy(()=>import('./admin/VaultAlertSettings'))
+const AdminFamilyGuides=lazy(()=>import('./admin/AdminFamilyGuides'))
+const AdminSchools=lazy(()=>import('./admin/AdminSchools'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
 const AdminPromos=lazy(()=>import('./AdminPromos'))
@@ -72,12 +79,6 @@ export const PERMS={
   analytics:'الاطلاع على الإحصائيات',
   settings:'إعدادات التطبيق'
 }
-const ROLE_PRESETS={
-  support:{tickets:true,outbound:true,analytics:true},
-  community_mod:{tickets:true,analytics:true},
-  editor:{services:true,catalog:true,analytics:true},
-  full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,payments:true,settings:true}
-}
 export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
 
@@ -87,7 +88,6 @@ const rows=async (ref, map)=>(await getDocsFromServer(ref)).docs.map(map)
 const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
 const card='rf-admin-card rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
-const empty={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)
 const exportCsv=(filename,headers,rows)=>{
@@ -114,9 +114,9 @@ function AdminSession({s}){
   const [staticLoading,setStaticLoading]=useState(true)
   const loadRevision=useRef(0)
   const [settingsReady,setSettingsReady]=useState(false)
-  const [servicesState,setServicesState]=useState('loading')
-  const [f,setF]=useState(empty),[eid,setEid]=useState(null)
-  const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
+  const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
+  const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
+  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('')
   const [tariffsSources,setTariffsSources]=useState({})
@@ -178,7 +178,6 @@ function AdminSession({s}){
   const [shareMsg,setShareMsg]=useState('')
   const [shareUrl,setShareUrl]=useState('')
   const [famJson,setFamJson]=useState('')
-  const [famGuides,setFamGuides]=useState([])
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
@@ -192,10 +191,7 @@ function AdminSession({s}){
     return()=>media.removeEventListener('change',sync)
   },[])
 
-  const [patchJson,setPatchJson]=useState('')
-  const [uniJson,setUniJson]=useState('')
-  const [uniPreview,setUniPreview]=useState(null)
-  const [importing,setImporting]=useState(false)
+
   const [aiDiag,setAiDiag]=useState('')
   const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
@@ -218,10 +214,6 @@ function AdminSession({s}){
   const [u360Days,setU360Days]=useState(30)
   const [u360MsgTitle,setU360MsgTitle]=useState('')
   const [u360MsgBody,setU360MsgBody]=useState('')
-  const [schoolsList,setSchoolsList]=useState([])
-  const [schoolsState,setSchoolsState]=useState('idle')
-  const [schoolsQuery,setSchoolsQuery]=useState('')
-  const [familyState,setFamilyState]=useState('loading')
   const [openSet,setOpenSet]=useState({dashTools:false,remote:true,schools:false,patcher:false})
   const [confirmDlg,setConfirmDlg]=useState(null)
   const pendingAction=useRef(false)
@@ -336,34 +328,38 @@ function AdminSession({s}){
     finally{image?.close()}
   }
 
-  const saveAllSettings=(sectionLabel='الإعدادات')=>run(async()=>{
-    if(!settingsReady)throw new Error('إعدادات التطبيق ما اتحمّلتش من السيرفر.')
-    if(Object.values(tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&
-      (!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now()))){
-      throw new Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
-    }
-    await setDoc(doc(db,'settings','app'),buildSettingsPayload(),{merge:true})
-    await audit('save_settings',sectionLabel)
-  })
-
-  const saveWebsiteSettings=()=>run(async()=>{
-    if(!settingsReady)throw new Error('إعدادات الموقع ما اتحمّلتش من السيرفر.')
-    const all={...buildSettingsPayload(),...Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key+'En',(landingEnglish[key]||'').trim()]))}
-    if([all.fbUrl,all.igUrl,all.ttUrl,all.ytUrl,all.shareUrl].some(url=>url&&!isValidHttpsUrl(url)))throw new Error('استخدم روابط HTTPS صالحة في إعدادات الموقع.')
-    const keys=[...LANDING_COPY_KEYS,...LANDING_COPY_KEYS.map(key=>key+'En'),'landingShowMockups','landingShowPlans','landingShowFaq','landingShowSupport','fbUrl','igUrl','ttUrl','ytUrl','customFaqs','shareMessage','shareUrl','proPriceMonthly','proPriceYearly']
-    await setDoc(doc(db,'settings','app'),Object.fromEntries(keys.map(key=>[key,all[key]])),{merge:true})
-    await audit('save_settings','الموقع')
-    return 'تم حفظ إعدادات الموقع.'
-  })
+  const currentSettingsForm=()=>({...buildSettingsPayload(),...Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key+'En',(landingEnglish[key]||'').trim()]))})
+  useEffect(()=>{if(settingsCapture.current){settingsForm.current=currentSettingsForm();settingsCapture.current=false}})
+  const settingsDirty=settingsReady&&settingsForm.current&&Object.keys(changedSettings(settingsForm.current,currentSettingsForm())).length>0
+  useAdminDraftProtection(!!settingsReview||!!settingsDirty,saving&&!!settingsReview)
+  const proposeSettings=(section,keys)=>{
+    if(!settingsReady||!settingsForm.current||pendingAction.current)return
+    try{
+      const all=currentSettingsForm(),after=changedSettings(settingsForm.current,all,keys)
+      if(!Object.keys(after).length){setMsg('مفيش تغيير في الحقول المختارة.');return}
+      if(after.tariffsSources&&Object.values(after.tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&(!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now())))throw Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
+      if(['fbUrl','igUrl','ttUrl','ytUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
+      setSettingsError('');setSettingsReview({section,after,expected:settingsFieldSnapshot(settingsRaw.current,Object.keys(after))})
+    }catch(e){setMsg(e.message)}
+  }
+  const saveAllSettings=(section='الإعدادات')=>proposeSettings(section,Object.keys(buildSettingsPayload()))
+  const saveWebsiteSettings=()=>proposeSettings('الموقع',[...LANDING_COPY_KEYS,...LANDING_COPY_KEYS.map(key=>key+'En'),'landingShowMockups','landingShowPlans','landingShowFaq','landingShowSupport','fbUrl','igUrl','ttUrl','ytUrl','customFaqs','shareMessage','shareUrl','proPriceMonthly','proPriceYearly'])
+  const confirmSettings=async()=>{
+    if(pendingAction.current||!settingsReview||settingsError)return
+    pendingAction.current=true;setSaving(true)
+    try{const approved=settingsReview;await runTransaction(db,transaction=>commitSettingsPatch({transaction,ref:doc(db,'settings','app'),auditRef:doc(collection(db,'auditLog')),expected:approved.expected,after:approved.after,section:approved.section,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));settingsRaw.current={...settingsRaw.current,...approved.after};settingsForm.current={...settingsForm.current,...approved.after};setSettingsReview(null);setMsg('اتحفظت الحقول المعدّلة بس مع التدقيق. بقية إعدادات الخادم محفوظة.');invalidateRefCache()}
+    catch(e){setSettingsError(e.message||'تعذر الحفظ. المسودة موجودة.')}
+    finally{pendingAction.current=false;setSaving(false)}
+  }
 
   const loadStatic=async(reconnect=false)=>{
+    if(settingsReview||settingsDirty&&!window.confirm('فيه إعدادات غير محفوظة. تتجاهلها وتعيد القراءة؟'))return
     const revision=++loadRevision.current
     setStaticLoading(true)
     setSettingsReady(false)
     const canReadUsers=can(s,'outbound')||can(s,'tickets')
     const canReadPayments=can(s,'payments')||can(s,'settings')
     const canReadAi=can(s,'ai')||can(s,'settings')
-    const canReadGuides=can(s,'catalog')
     const sources={
       settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
       eventsTotal:()=>cnt(col('events')),
@@ -375,7 +371,6 @@ function AdminSession({s}){
       redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
       payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)),x=>({id:x.id,...x.data()})):null,
       profiles:()=>rows(query(col('communityProfiles'),limit(1000)),x=>({uid:x.id,...x.data()})),
-      guides:canReadGuides?()=>rows(query(col('familyGuides'),limit(100)),x=>({...x.data(),id:x.id})):null,
       ai:canReadAi?()=>rows(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)),x=>x.data()):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
@@ -384,18 +379,15 @@ function AdminSession({s}){
     if(reconnect===true){try{await disableNetwork(db);await enableNetwork(db)}catch{/* Source readers below report the current failure. */}}
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
     if(revision!==loadRevision.current)return
-    const {settings,eventsTotal,installs,usersTotal,staff,users,events,redemptions,payments,profiles,guides,ai,tokens}=result
+    const {settings,eventsTotal,installs,usersTotal,staff,users,events,redemptions,payments,profiles,ai,tokens}=result
     const apd=settings.value||{}
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
     if(sourceHasData(settings.state)){
+      settingsRaw.current=apd;settingsCapture.current=true
       setSettingsReady(true)
       setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'');setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||39));setProPriceYearly(String(apd.proPriceYearly||299));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
-    }
-    if(canReadGuides){
-      if(guides.value)setFamGuides(guides.value)
-      setFamilyState(guides.value?'ready':'error')
     }
     setAiStats(summarizeAiUsage(ai.value))
     setD(prev=>({...prev,
@@ -413,10 +405,6 @@ function AdminSession({s}){
     if(!role)return
     loadStatic()
     const unsubs=[]
-    unsubs.push(onSnapshot(col('services'),{includeMetadataChanges:true},snap=>{
-      if(snap.metadata.fromCache)return
-      setD(p=>({...p,services:snap.docs.map(x=>({...x.data(),id:x.id}))}));setServicesState('ready')
-    },()=>setServicesState('error')))
     if(can(s,'tickets')){
       unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(snap.metadata.fromCache)return;setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
     }
@@ -477,6 +465,7 @@ function AdminSession({s}){
   const shell=c=><div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper p-4 text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-md">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
   if(loading)return shell(<p>جاري التحميل...</p>)
+  if(s.error)return shell(<RoleSourceError retry={s.retry}/>)
   if(!user||!user.email)return shell(<div className="mt-[18vh] rounded-3xl border border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2"><img src="/icon.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl"/><h1 className="mt-4 text-xl font-bold">لوحة تحكم رفيق</h1><p className="mt-1 text-sm text-slate-500">للفريق المصرّح له فقط</p>
     <button className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-nile text-sm font-semibold text-white dark:bg-brand" onClick={login}>الدخول بحساب Google</button>{import.meta.env.VITE_FIREBASE_EMULATORS==='1'&&<button className="mt-2 h-10 w-full rounded-xl border border-dashed border-line text-xs font-semibold text-slate-500" onClick={()=>window.__rfqDevSignIn?.('iamahmedgamal.ag@gmail.com','local-dev-only-123').catch(e=>setMsg(e.message))}>دخول تجريبي على المحاكي المحلي</button>}{msg&&<p className="mt-3 text-sm text-rose-600">{msg}</p>}</div>)
   if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
@@ -529,76 +518,10 @@ function AdminSession({s}){
     [lang==='ar'?'النظام والتخصيص':'System & Customization',['website','audio','msgs','health','staff','set']]
   ]
 
-  const fld=(k,p,rows)=>rows?<textarea className={inp} rows={rows} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>:<input className={inp} placeholder={p} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})}/>
-  const saveSvc=()=>run(async()=>{if(!f.name.trim())throw new Error('اكتب اسم الخدمة')
-    await setDoc(doc(db,'services',eid||'s'+Date.now()),{name:f.name,online:f.online,docs:lines(f.docs),steps:lines(f.steps),
-      fees:lines(f.fees).map(l=>{const [x,...y]=l.split(':');return{label:x.trim(),price:y.join(':').trim()}}),link:f.link,note:f.note,source:f.source,verifiedAt:today()})
-    setF(empty);setEid(null)})
-  const editSvc=x=>{setEid(x.id);setF({name:x.name||'',online:x.online||'',docs:(x.docs||[]).join('\n'),steps:(x.steps||[]).join('\n'),fees:(x.fees||[]).map(z=>z.label+':'+z.price).join('\n'),link:x.link||'',note:x.note||'',source:x.source||''});scrollTo(0,0)}
-
-  const writeCatalogBatch=async entries=>{
-    if(!entries.length||entries.length>200)throw new Error('اختر من عنصر واحد إلى 200 عنصر لكل عملية.')
-    const batch=writeBatch(db)
-    const paths=new Set()
-    for(const [name,item] of entries){
-      if(!item||typeof item!=='object'||Array.isArray(item))throw new Error('كل عنصر يجب أن يكون كائن JSON.')
-      if(item.id!=null&&(typeof item.id!=='string'||!item.id.trim()||item.id.includes('/')||['.','..'].includes(item.id)||item.id.length>200))throw new Error('معرّف عنصر غير صالح.')
-      const ref=item.id?doc(db,name,item.id):doc(col(name))
-      if(paths.has(ref.path))throw new Error('يوجد معرّف مكرر في الملف.')
-      paths.add(ref.path)
-      batch.set(ref,{...item,id:ref.id},{merge:true})
-    }
-    await batch.commit()
-  }
-
-  const applyJsonPatch=()=>run(async()=>{
-    const parsed=JSON.parse(patchJson.trim())
-    const name=parsed.collection||'services'
-    if(!['services','schoolsCatalog','transitData','familyGuides'].includes(name))throw new Error('اختر مجموعة بيانات من دليل الخدمات أو المدارس أو المواصلات أو الأسرة.')
-    const items=Array.isArray(parsed)?parsed:(parsed.items||[parsed])
-    if(!Array.isArray(items))throw new Error('أرسل العناصر في قائمة JSON.')
-    await writeCatalogBatch(items.map(item=>[name,item&&typeof item==='object'&&!Array.isArray(item)?{...item,updatedAt:today()}:item]))
-    setPatchJson('')
-  })
-
-  const previewCatalog=()=>run(async()=>{
-    setUniPreview(null)
-    const p=JSON.parse(uniJson)
-    const sch=p.schools||p.schools_delta||[]
-    const trB=p.transport_delta?.group_transport_routes||[]
-    const trD=p.transit||p.transitData||[]
-    const fam=p.family||p.familyGuides||p.family_parenting_delta?.content||[]
-    const svc=p.services||(p.collection==='services'?p.items:[])||[]
-    const groups=[sch,trB,trD,fam,svc]
-    if(groups.some(list=>!Array.isArray(list)||list.some(item=>!item||typeof item!=='object'||Array.isArray(item))))throw new Error('أرسل كل مجموعة في قائمة من كائنات JSON.')
-    const total=groups.reduce((sum,list)=>sum+list.length,0)
-    if(!total||total>200)throw new Error('اختر من عنصر واحد إلى 200 عنصر لكل عملية.')
-    setUniPreview({sch,trB,trD,fam,svc})
-  })
-
-  const importCatalog=async()=>{
-    if(importing||!uniPreview)return
-    setImporting(true)
-    try{
-      const {sch,trB,trD,fam,svc}=uniPreview
-      await writeCatalogBatch([
-        ...sch.map(item=>['schoolsCatalog',{id:item.id,name:item.name||item.name_ar||'',gov:item.gov||item.city||'',area:item.area||'',type:item.type||(Array.isArray(item.curricula)?item.curricula.join(' / '):''),fees:typeof item.fees==='string'?item.fees:'وفق الدليل',updatedAt:today()}]),
-        ...trB.map(item=>['transitData',{id:item.id,type:'bus',no:`نقل جماعي ${item.route_number||''}`,route:item.stops_sequence_text||'',updatedAt:today()}]),
-        ...trD.map(item=>['transitData',{...item,updatedAt:serverTimestamp()}]),
-        ...fam.map(item=>['familyGuides',{id:item.id,type:'qa',age:item.age||'0–3 سنوات',q:item.q||item.title_ar||'',a:item.a||item.content_ar||'',updatedAt:serverTimestamp()}]),
-        ...svc.map(item=>['services',{...item,verifiedAt:today()}])
-      ])
-      setUniJson('')
-      setUniPreview(null)
-      setMsg('تم استيراد جميع العناصر.')
-    }catch(e){setMsg('تعذر استيراد الملف: '+e.message)}
-    finally{setImporting(false)}
-  }
 
   const resetTestAnalytics=async()=>{
     setConfirmDlg({title:'تصفير ذروة المتصلين',message:'هنبدأ حساب أعلى عدد للمتصلين من جديد.',onConfirm:()=>run(async()=>{
-      await setDoc(doc(db,'settings','app'),{peakLive:0},{merge:true})
-      await audit('reset_peak_live','تصفير ذروة المتصلين')
+      await runTransaction(db,async transaction=>{transaction.set(doc(db,'settings','app'),{peakLive:0},{merge:true});transaction.set(doc(collection(db,'auditLog')),{action:'reset_peak_live',by:user.email,ts:serverTimestamp()})})
       setPeakLive(0)
       try{localStorage.removeItem('rfq_peak_live')}catch{}
       await loadStatic()
@@ -826,6 +749,7 @@ function AdminSession({s}){
           </div>
         </div>}
 
+        <ConfirmModal open={!!settingsReview} title={'مراجعة '+(settingsReview?.section||'الإعدادات')} confirmText="تأكيد حفظ الحقول" confirmDisabled={saving||!!settingsError} cancelDisabled={saving} error={settingsError} onCancel={()=>{if(!saving){setSettingsReview(null);setSettingsError('')}}} onConfirm={confirmSettings} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-all"><span className="block">الحقول المعدّلة فقط. أي تغيير متزامن في واحد منها يوقف الحفظ. الإلغاء يحتفظ بالمسودة. الإعدادات والتدقيق يتحفظوا مع بعض.</span><span dir="ltr" className="block whitespace-pre-wrap text-left">{JSON.stringify({before:settingsReview?.expected,after:settingsReview?.after},null,2)}</span></span>}/>
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
@@ -845,21 +769,10 @@ function AdminSession({s}){
             </div>}</div>
           </div>}
 
-          {tab==='services'&&<div className="space-y-3">
-            {can(s,'services')&&<div className={card+' space-y-2'}><h2 className="font-bold">{eid?'تعديل خدمة':'إضافة خدمة'}</h2>
-              {fld('name','اسم الخدمة')}{fld('online','هل تتم أونلاين؟')}{fld('docs','الأوراق (سطر لكل ورقة)',3)}{fld('steps','الخطوات (سطر لكل خطوة)',3)}{fld('fees','الرسوم (البند:السعر في كل سطر)',3)}{fld('link','الرابط الرسمي')}{fld('source','المصدر')}{fld('note','ملاحظة')}
-              <div className="flex flex-wrap gap-2"><button className={btn+' bg-brand text-white'} onClick={saveSvc}>حفظ</button>
-                {eid&&<button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>{setEid(null);setF(empty)}}>إلغاء التعديل</button>}
-                <button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} disabled={saving} onClick={()=>setConfirmDlg({title:'إضافة الخدمات الأساسية',message:'هيتم إضافة السجلات الناقصة بس من دليل رفيق.',onConfirm:()=>run(async()=>{const count=await runTransaction(db,async tx=>{const refs=BUILTIN.map(item=>doc(db,'services',item.id));const existing=await Promise.all(refs.map(ref=>tx.get(ref)));let added=0;existing.forEach((row,i)=>{if(!row.exists()){tx.set(refs[i],BUILTIN[i]);added++}});return added});return count?`تمت إضافة ${count} خدمة.`:'كل الخدمات الأساسية موجودة بالفعل.'})})}>إضافة الخدمات الأساسية الناقصة</button></div></div>}
-            {d.services.map(x=><div key={x.id} className={card+' flex items-center justify-between'}><div><p className="font-semibold">{x.name}</p><p className="text-xs text-slate-500 dark:text-slate-400">آخر مراجعة: {x.verifiedAt||'—'}</p></div>
-              {can(s,'services')&&<div className="flex gap-3 text-sm"><button className="text-brand font-bold" onClick={()=>editSvc(x)}>تعديل</button><button className="text-red-500 font-bold" onClick={()=>setConfirmDlg({title:'حذف الخدمة',message:'هل تريد حذف هذه الخدمة؟',danger:true,onConfirm:()=>run(()=>deleteDoc(doc(db,'services',x.id)))})}>حذف</button></div>}</div>)}
-            {servicesState==='loading'&&<p role="status" className="text-sm">جاري تحميل الخدمات…</p>}
-            {servicesState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">الخدمات ما اتحمّلتش. اتأكد من الاتصال.</p>}
-            {servicesState==='ready'&&!d.services.length&&<Card><p className="text-sm">مفيش خدمات مضافة في الدليل السحابي. دليل رفيق الأساسي موجود جوه التطبيق.</p></Card>}
-          </div>}
+          {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
-          {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation setMsg={setMsg}/>}
+          {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
@@ -873,15 +786,7 @@ function AdminSession({s}){
           {tab==='export'&&role==='owner'&&<AdminCustomerExport/>}
           {tab==='health'&&top&&<AdminHealth/>}
 
-          {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
-            <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="community_mod">أدمن مجتمع (Community Admin)</option><option value="moderator">Moderator</option></select>
-            {a.role==='community_mod'&&<p className="text-xs text-slate-500 dark:text-slate-400">دور أدمن المجتمع مع صلاحية التذاكر يتيح مراجعة المجتمع وسجل المنشورات والتعليقات المحذوفة. لا يمنح إعدادات أو مدفوعات تلقائيًا.</p>}
-            {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">قوالب جاهزة:</span>
-              {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
-              <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}
-            <button className={btn+' bg-brand text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});await audit('إضافة أو تعديل مشرف',a.role);await loadStatic()})}>حفظ المشرف</button></div>
-            {d.staff.map(x=><div key={x.email} className={card+' flex items-center justify-between'}><span dir="ltr" className="text-sm">{x.email} · {x.role}</span>
-              <button className="text-sm text-red-500 font-bold" disabled={saving} onClick={()=>confirmDelete('حذف مشرف','هيتم إلغاء صلاحيات الحساب في لوحة التحكم.',async()=>{await deleteDoc(doc(db,'admins',x.email));await audit('حذف مشرف');await loadStatic()})}>حذف</button></div>)}</div>}
+          {tab==='staff'&&top&&<AdminStaff actorRole={role}/>}
 
           {tab==='schools'&&<div className="space-y-4">
             <PageHeader title="دليل المدارس" subtitle="راجع المدارس المضافة يدويًا أو حدّث دليل المصدر الخارجي."
@@ -891,24 +796,7 @@ function AdminSession({s}){
                 return `تمت مزامنة ${result.count} مدرسة من EgyptSchools.info.`
               })}>مزامنة دليل المدارس</Button>}
               {can(s,'settings')&&<Button onClick={()=>{setSetSub('app');setOpenSet(old=>({...old,patcher:true}));go('set')}}>فتح مستورد JSON</Button>}</>}/>
-            <Card title="المدارس المضافة يدويًا" subtitle="أول 100 سجل من الدليل السحابي."
-              actions={<Button size="sm" disabled={schoolsState==='loading'} onClick={async()=>{
-                setSchoolsState('loading')
-                try{const result=await getDocsFromServer(query(col('schoolsCatalog'),limit(100)));setSchoolsList(result.docs.map(row=>({...row.data(),id:row.id})));setSchoolsState('ready')}
-                catch{setSchoolsState('error')}
-              }}>{schoolsState==='idle'?'تحميل المدارس':'تحديث القائمة'}</Button>}>
-              {schoolsState==='idle'&&<p className="text-sm text-slate-600 dark:text-slate-300">اضغط «تحميل المدارس» لعرض السجلات اللي اتضافت من لوحة التحكم.</p>}
-              {schoolsState==='loading'&&<p role="status" className="text-sm">جاري تحميل المدارس…</p>}
-              {schoolsState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">المدارس ما اتحمّلتش. جرّب تحديث القائمة.</p>}
-              {schoolsState==='ready'&&<div className="space-y-3">
-                <input className={inp} type="search" dir="auto" aria-label="البحث في المدارس" placeholder="ابحث بالاسم أو المحافظة أو المنطقة" value={schoolsQuery} onChange={e=>setSchoolsQuery(e.target.value)}/>
-                <DataTable label="جدول المدارس" empty={schoolsList.length?'مفيش مدارس مطابقة للبحث.':'مفيش مدارس متضافة يدويًا.'}
-                  columns={[{key:'name',label:'المدرسة'},{key:'gov',label:'المحافظة'},{key:'area',label:'المنطقة'},{key:'type',label:'النوع'},{key:'action',label:'إجراءات',sortable:false,render:sc=><Button size="sm" variant="danger" disabled={saving} onClick={()=>confirmDelete('حذف مدرسة',`هيتم حذف «${sc.name||'المدرسة'}» من الدليل السحابي.`,async()=>{
-                    await deleteDoc(doc(db,'schoolsCatalog',sc.id));setSchoolsList(items=>items.filter(item=>item.id!==sc.id));return 'تم حذف المدرسة.'
-                  })}>حذف</Button>}]}
-                  rows={schoolsList.filter(row=>[row.name,row.gov,row.area,row.type].some(value=>catalogSearchKey(value).includes(catalogSearchKey(schoolsQuery))))} />
-              </div>}
-            </Card>
+            <AdminSchools canEdit={can(s,'catalog')||can(s,'services')}/>
           </div>}
           {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
             <PageHeader title="إعدادات الموقع" subtitle="عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار."
@@ -1149,15 +1037,9 @@ function AdminSession({s}){
           {tab==='family'&&can(s,'catalog')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <h2 className="font-bold text-sm">👶 إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
-              {can(s,'settings')&&<label className="grid gap-1 text-xs font-bold">تنبيهات انتهاء مستندات الخزنة بالأيام<input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/></label>}
-              {familyState==='error'&&<p role="alert" className="text-xs text-rose-700 dark:text-rose-300">إرشادات الأسرة ما اتحمّلتش.</p>}
-              {familyState==='loading'&&<p role="status" className="text-xs">جاري تحميل إرشادات الأسرة…</p>}
-              {familyState==='ready'&&!famGuides.length&&<p className="text-sm text-slate-600 dark:text-slate-300">مفيش إرشادات أسرة مضافة من الداشبورد. الإرشادات الأساسية موجودة جوه التطبيق.</p>}
-              {famGuides.length>0&&<div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
-                <span className="text-xs font-extrabold text-nile dark:text-mint">👶 إرشادات الأسرة السحابية المفعّلة ({famGuides.length})</span>
-                <div className="max-h-48 space-y-1 overflow-y-auto pt-1">{famGuides.map(fg=><div key={fg.id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2"><span className="truncate font-bold">{fg.q||fg.title}</span><button type="button" disabled={saving} onClick={()=>confirmDelete('حذف إرشاد','هيتم حذف الإرشاد من قسم الأسرة.',async()=>{await deleteDoc(doc(db,'familyGuides',fg.id));setFamGuides(items=>items.filter(item=>item.id!==fg.id));return 'تم حذف الإرشاد.'})} className="text-rose-600 font-bold">حذف</button></div>)}</div>
-              </div>}
-              {can(s,'settings')&&<Button variant="primary" disabled={saving||staticLoading} onClick={()=>run(async()=>{await setDoc(doc(db,'settings','app'),{vaultAlertDays:buildSettingsPayload().vaultAlertDays},{merge:true});await audit('save_settings','الأسرة والخزنة')})}>حفظ تنبيهات الخزنة</Button>}
+              {can(s,'settings')&&<VaultAlertSettings/>}
+              <AdminFamilyGuides canEdit={can(s,'catalog')}/>
+
             </div>
           </div>}
 
@@ -1345,32 +1227,15 @@ function AdminSession({s}){
               </div>
 
               </div>}
-              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic()}>إعادة قراءة الإعدادات من الخادم</Button>
+              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>
-              <p className="font-bold text-sm">📦 مستورد JSON الموحد الذكي (يرفع ويوزع كل الأقسام تلقائياً)</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">ارفع أو الصق ملف JSON واحد (مدارس، خطوط مواصلات/باصات، إرشادات أسرة، أو خدمات)، وسيتم فرزهم وتوزيعهم تلقائياً بعد المعاينة.</p>
-              <div className="flex flex-wrap items-center gap-2">
-                <label className="cursor-pointer rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand">📁 اختيار ملف JSON<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(f){setUniPreview(null);setUniJson(await f.text())}}}/></label>
-                <button type="button" onClick={previewCatalog} disabled={importing} className={btn+' bg-nile text-white text-xs'}>معاينة وتصنيف الملف</button>
-              </div>
-              <textarea rows={4} className={inp} dir="ltr" value={uniJson} disabled={importing} onChange={e=>{setUniJson(e.target.value);setUniPreview(null)}} placeholder='{"schools":[...],"transit":[...],"familyGuides":[...],"services":[...]}'/>
-              {uniPreview&&<div className="rounded-xl bg-paper p-3 text-xs space-y-2 dark:bg-night">
-                <p className="font-bold text-nile dark:text-mint">المعاينة: مدارس ({uniPreview.sch.length}) · باصات/مواصلات ({uniPreview.trB.length+uniPreview.trD.length}) · إرشادات أسرة ({uniPreview.fam.length}) · خدمات ({uniPreview.svc.length})</p>
-                <button type="button" disabled={importing} onClick={importCatalog} className={btn+' bg-brand text-white'}>{importing?'جاري الاستيراد…':'اعتماد واستيراد جميع العناصر'}</button>
-              </div>}
-            </div>
-
-            <div className={card+' space-y-2.5'}>
-              <button type="button" onClick={()=>setOpenSet(o=>({...o,patcher:!o.patcher}))} className="flex w-full items-center justify-between font-bold text-sm">
-                <span>تحديث البيانات المباشر (JSON Patcher — بدون APK جديد)</span>
-                <span className="text-xs text-brand">{openSet.patcher?'إخفاء ▲':'فتح ▼'}</span>
-              </button>
-              {openSet.patcher&&<div className="space-y-2.5 pt-2">
-              <p className="text-xs text-slate-500 dark:text-slate-400">الصق كود JSON لتحديث الخدمات أو الأسعار أو المدارس فوراً على موبايلات كل المستخدمين.</p>
-              <textarea rows={4} className={inp} dir="ltr" value={patchJson} onChange={e=>setPatchJson(e.target.value)} placeholder='{"collection":"services","items":[{"id":"id-card","note":"تحديث فوري"}]}'/>
-              <button className={btn+' bg-nile text-white dark:bg-brand'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button></div>}
+              <p className="font-bold text-sm">استيراد JSON وCSV وتحديث البيانات</p>
+              <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">المستورد الموحد وتحديث JSON موجودين في مسار مراجعة الدليل: ملف أو لصق JSON، اختيار النوع، مراجعة الحقول والمصدر والفرق، ثم نشر الصفوف المختارة بس مع سجل وتعارض آمن. مفيش نشر فوري من غير مراجعة أو إضافة تواريخ تحقق تلقائية.</p>
+              <Button disabled={!can(s,'catalog')} onClick={()=>go('data')}>فتح استيراد ومراجعة الدليل</Button>
+              {!can(s,'catalog')&&<p className="text-xs">يحتاج صلاحية الدليل. تعديل الخدمات متاح حسب صلاحية الخدمات في قسمها.</p>}
             </div>
           </div>}
           </Suspense>

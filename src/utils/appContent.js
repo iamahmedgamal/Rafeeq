@@ -4,13 +4,20 @@ import { isValidIsoDate } from './dataValidation.js'
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
+  placeDetails: { fields: {address:'string',hours:'string',phone:'string',url:'string'}, key:['itemId'] },
+  schoolFlow: { fields: { age: 'string', steps: 'stringList' }, key: ['itemId'] },
+  schoolGuide: { fields: { title: 'string', points: 'stringList' }, key: ['itemId'] },
   variantLogistics: { fields: { online: 'string', duration: 'string', fees: 'fees' }, key: ['serviceId', 'variantId'] },
   variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
   embassyDetails: { fields: { address: 'string', phone: 'string', hours: 'string', url: 'string' }, key: ['cityId'] },
   embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
   consularGuide: { fields: { docs: 'string', steps: 'stringList', note: 'string' }, key: ['itemId'] },
+  travelOverview: { fields: { intro: 'string', visaCentersNote: 'string' }, key: ['countryId'] },
+  travelCenter: { fields: { name: 'string', city: 'string', address: 'string', addressNote: 'string' }, key: ['countryId', 'centerId'] },
+  visaContact: { fields: { address: 'string', phone: 'string', email: 'string', days: 'string', appointmentHours: 'stringList', note: 'string' }, key: ['countryId', 'typeId'] },
+  visaPractical: { fields: { costs: 'visaCosts', medical: 'string' }, key: ['countryId', 'typeId'] },
   visaEligibility: { fields: { eligibility: 'string', caveats: 'stringList' }, key: ['countryId', 'typeId'] },
-  visaDocument: { fields: { text: 'string', classification: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
+  visaDocument: { fields: { text: 'string', classification: 'string', issuerText: 'string', issuerUrl: 'string', issuerDirectoryUrl: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
   visaProcedure: { fields: { steps: 'stringList', where: 'stringList' }, key: ['countryId', 'typeId'] },
   visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
   familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] }
@@ -36,7 +43,19 @@ export function validateOverrideItem(item) {
   for (const [field, type] of Object.entries(spec.fields)) {
     const v = item.patch?.[field]
     if (v === undefined) continue
-    if (type === 'fees') {
+    if(type==='visaCosts'){
+      if(!Array.isArray(v)||!v.length||v.length>20)return null
+      const rows=v.map(row=>{
+        if(!row||typeof row!=='object'||Object.keys(row).some(k=>!['label','amount','kind','state','note'].includes(k)))return null
+        const label=cleanString(row.label),amount=cleanString(row.amount),note=row.note===undefined?undefined:cleanString(row.note)
+        if(!label||!amount||(row.note!==undefined&&!note)||!['base','appointment','extra','total','other'].includes(row.kind)||!['source-stated','unknown','conflict','undated'].includes(row.state))return null
+        if(row.state==='unknown'&&amount!=='غير متاح')return null
+        return {label,amount,kind:row.kind,state:row.state,...(note?{note}:{})}
+      })
+      if(rows.some(row=>!row))return null
+      patch[field]=rows
+    }
+    else if (type === 'fees') {
       if (!Array.isArray(v) || !v.length || v.length > 12) return null
       const fees = v.map(row => {
         if (!row || typeof row !== 'object' || Object.keys(row).some(key => !['label','price','state'].includes(key)) || !['current','unconfirmed','undated','conflict'].includes(row.state)) return null
@@ -57,8 +76,19 @@ export function validateOverrideItem(item) {
     }
   }
   if (item.kind === 'visaDocument' && (!['document','guidance'].includes(patch.classification) || !patch.text || item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
-  if (['visaProcedure','visaEligibility','consularGuide'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
-  if (item.kind === 'embassyDetails') {
+  if (['placeDetails','schoolFlow','schoolGuide','visaProcedure','visaEligibility','visaPractical','consularGuide','travelOverview','travelCenter','visaContact'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
+  if (item.kind === 'visaContact') {
+    if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
+    if (patch.email && (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(patch.email) || patch.email.length>254)) return null
+    if (patch.appointmentHours && patch.appointmentHours.some(value=>!/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/.test(value)||value.slice(0,5)>=value.slice(6))) return null
+  }
+  if (item.kind === 'visaDocument' && ['issuerText','issuerUrl','issuerDirectoryUrl'].some(key=>key in patch)) {
+    if (patch.classification !== 'document' || !patch.issuerText || !patch.issuerUrl) return null
+    for (const key of ['issuerUrl','issuerDirectoryUrl']) if (patch[key]) {
+      try { const source=new URL(patch[key]);if(source.protocol!=='https:'||source.username||source.password)return null }catch{return null}
+    }
+  }
+  if (['embassyDetails','placeDetails'].includes(item.kind)) {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
     if (patch.url) { try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password) return null } catch { return null } }
@@ -183,4 +213,8 @@ export function visaEligibilityFor(items, countryId, typeId) {
 
 export function consularGuideFor(items, itemId) {
   return (items || []).map(validateOverrideItem).find(item => item?.kind === 'consularGuide' && item.itemId === itemId) || null
+}
+
+export function visaPracticalFor(items,countryId,typeId){
+ return(items||[]).map(validateOverrideItem).find(item=>item?.kind==='visaPractical'&&item.countryId===countryId&&item.typeId===typeId)||null
 }

@@ -8,6 +8,11 @@ function validResponse(operation, result, data, validateValue) {
   if (operation === 'read') return result.protocolVersion === 1 && !!validateValue(result.value) && (result.revision === null || timestamp(result.revision)) && (result.version === '' || safeId(result.version))
   if (operation === 'history') {
     if (!Array.isArray(result.rows) || result.rows.length > 20 || result.limit !== 20) return false
+    if(result.more!==undefined&&typeof result.more!=='boolean')return false
+    if(result.cursor!==undefined&&result.cursor!==null&&(!safeId(result.cursor.id)||!timestamp(result.cursor.publishedAt)))return false
+    const last=result.rows.at(-1)
+    if(result.more===true&&(!last||!result.cursor))return false
+    if(result.cursor&&(result.cursor.id!==last?.id||result.cursor.publishedAt!==last?.publishedAt))return false
     const seen = new Set()
     return result.rows.every(row => {
       if (!safeId(row?.id) || seen.has(row.id) || !timestamp(row.publishedAt) || !Number.isInteger(row.itemCount) || row.itemCount < 0 || row.itemCount > 500 || !['baseline', 'save', 'restore'].includes(row.source)) return false

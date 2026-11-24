@@ -1,3 +1,5 @@
+import Places from './components/Places'
+import {mergeServiceCatalog} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
@@ -91,112 +93,6 @@ function queueWorshipIntent(intent){
 
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
 
-function distKm(a,b,c,d){const r=x=>(x*Math.PI)/180,dl=r(c-a),dn=r(d-b),k=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(k),Math.sqrt(1-k))}
-
-function Places({id}){
-  const list=PLACES_BY_SERVICE[id]
-  const [nearest,setNearest]=useState(null)
-  const [locBusy,setLocBusy]=useState(false)
-  const [locErr,setLocErr]=useState('')
-  const [showAll,setShowAll]=useState(false)
-  const [gov,setGov]=useState('الكل')
-  const [eveOnly,setEveOnly]=useState(false)
-  const [favOnly,setFavOnly]=useState(false)
-  const [favPlaces,setFavPlaces]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_fav_places')||'[]')}catch{return []}})
-  const [sheet,setSheet]=useState(null)
-  const toggleFavPlace=(e,name)=>{e?.stopPropagation?.();const next=favPlaces.includes(name)?favPlaces.filter(x=>x!==name):[...favPlaces,name];setFavPlaces(next);try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}}
-
-  useEffect(()=>{
-    if(!sheet)return
-    try{window.history.pushState({rfqSheet:true},'')}catch{}
-    const onPop=()=>setSheet(null)
-    window.addEventListener('popstate',onPop)
-    return()=>window.removeEventListener('popstate',onPop)
-  },[sheet])
-
-  if(!list?.length)return null
-  const locate=async()=>{
-    haptic(10);setLocBusy(true);setLocErr('')
-    const res=await getCurrentCoords()
-    if(!res.ok){setLocErr(res.error);setLocBusy(false);return}
-    let best=list[0],min=Infinity
-    list.forEach(p=>{const d=distKm(res.lat,res.lng,p.lat,p.lng);if(d<min){min=d;best=p}})
-    setNearest({p:best,km:min.toFixed(1),fb:false});setLocBusy(false)
-  }
-
-  const govs=['الكل',...Array.from(new Set(list.map(p=>getGovernorate(p.name))))]
-  const filteredList=list.filter(p=>{
-    if(gov!=='الكل'&&getGovernorate(p.name)!==gov)return false
-    if(eveOnly&&!getPlaceStatus(p.hours).isEvening)return false
-    if(favOnly&&!favPlaces.includes(p.name))return false
-    return true
-  })
-
-  return <div className="space-y-2.5 rounded-2xl bg-slate-50 p-3 dark:bg-night/50">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h3 className="font-bold">أقرب مكتب ليك</h3>
-      <button onClick={locate} disabled={locBusy} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform">
-        <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'وجّهني لأقرب مكتب لموقعي الآن'}
-      </button>
-    </div>
-    {locErr&&<p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{locErr}</p>}
-    {nearest&&<div className="flex items-center justify-between gap-2 rounded-xl border border-emerald/40 bg-emerald/10 p-2.5 text-xs">
-      <div><p className="font-bold">{nearest.p.name} ({nearest.km} كم · ~{Math.max(2,Math.round((Number(nearest.km)/28)*60))} د بالسيارة)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-brand font-bold">محدّث وموثق</span></p></div>
-      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={`https://www.google.com/maps/dir/?api=1&destination=${nearest.p.lat},${nearest.p.lng}`} target="_blank" rel="noreferrer"><MapPin size={13}/>ابدأ المسار</a>
-    </div>}
-    <button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-emerald">{showAll?'إخفاء باقي الفروع':`عرض كل المكاتب المسجلة (${list.length})`}</button>
-    {showAll&&<div className="space-y-2">
-      <div className="flex flex-wrap gap-1.5">
-        {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
-        <button onClick={()=>{haptic(6);setEveOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>فترة مسائية</button>
-        <button onClick={()=>{haptic(6);setFavOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>⭐ المفضلة ({favPlaces.length})</button>
-      </div>
-      <div className="space-y-1.5">
-        {filteredList.map((p,i)=>{
-          const st=getPlaceStatus(p.hours)
-          return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <p className="text-xs font-bold">{p.name}</p>
-                {st.isOpen===true&&<span className="rounded-full bg-emerald/15 px-2 py-0.5 text-[10px] font-bold text-brand dark:text-mint">{st.label}</span>}
-                {st.isOpen===false&&<span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800 dark:bg-rose-950/50 dark:text-rose-300">{st.label}</span>}
-                {st.isEvening&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">مسائي</span>}
-              </div>
-              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 truncate">{p.hours}</p>
-            </div>
-            <span className="shrink-0 rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-mint">التفاصيل</span>
-          </div>
-        })}
-        {!filteredList.length&&<p className="text-xs text-slate-500 py-2">لا توجد فروع مطابقة للفلتر الحالي.</p>}
-      </div>
-    </div>}
-    <p className="text-[11px] text-slate-500 dark:text-slate-400">الدبابيس والمواعيد من خرائط جوجل وممكن تتغير، اتأكد قبل ما تتحرك.</p>
-
-    {sheet&&<div onClick={()=>setSheet(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
-      <div onClick={e=>e.stopPropagation()} className="rf-sheet-panel w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
-        <div className="mx-auto h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600 sm:hidden"/>
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-nile dark:bg-brand/20 dark:text-mint">{getGovernorate(sheet.name)}</span>
-            <h4 className="mt-1.5 text-sm font-extrabold text-nile dark:text-white">{sheet.name}</h4>
-          </div>
-          <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label="إغلاق"><X size={16}/></button>
-        </div>
-        <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد: {sheet.hours}</p>
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
-          <CatalogEvidence record={sheet}/>
-          <button type="button" onClick={e=>toggleFavPlace(e,sheet.name)} className="font-extrabold text-amber-600 dark:text-brass">{favPlaces.includes(sheet.name)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
-        </div>
-        <div className="flex flex-wrap gap-2 pt-1">
-          <a href={`https://www.google.com/maps/dir/?api=1&destination=${sheet.lat},${sheet.lng}`} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>افتح في الخرائط</a>
-          {sheet.phone&&<a href={'tel:'+sheet.phone} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
-          {sheet.url&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>الموقع</a>}
-        </div>
-      </div>
-    </div>}
-  </div>
-}
-
 const SVC_PRIORITY=['id-card','birth-cert','criminal-record','passport','driving','driving-renew','family-record','marriage-doc','military-cert','passport-renew','id-lost','address-change','death-cert','insurance','travel-permit','work-stub','ration-card','integrated-card','post-services','poison-centers']
 const SVC_CATS={
   'أحوال مدنية':['id-card','birth-cert','family-record','marriage-doc','death-cert','id-lost','address-change','criminal-record'],
@@ -220,7 +116,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
   const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>{const v=lsJ('rfq_trips',[]);return Array.isArray(v)?v:[]})
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
-  useEffect(()=>{loadRefCollection('services').then(fs=>{if(fs&&fs.length){setItems([...BUILTIN.map(b=>({...b,...(fs.find(x=>x.id===b.id)||{})})),...fs.filter(x=>!BUILTIN.some(b=>b.id===x.id))])}}).catch(()=>{})},[])
+  useEffect(()=>{loadRefCollection('services').then(fs=>{const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}).catch(()=>{})},[])
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const VARIANTS=useMemo(()=>mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),[appContent])
@@ -234,7 +130,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const varsOf=s=>VARIANTS[s.id]||[]
   const curVarOf=s=>varsOf(s).find(v=>v.id===varPick[s.id])
   const docsOf=(s,v)=>(v&&v.docs)||s.docs||[],stepsOf=(s,v)=>(v&&v.steps)||s.steps||[],feesOf=(s,v)=>(v&&v.fees)||s.fees||[]
-  const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${i}`
+  const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${!v&&Array.isArray(s.documentKeys)?s.documentKeys[i]??i:i}`
   const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
   const toggleTrip=(s,v)=>{haptic(10);setTrips(t=>inTrip(s,v)?t.filter(x=>x.k!==tripKey(s,v)):[...t,{k:tripKey(s,v),svc:s.id,v:v?v.id:null,fee:feePick[s.id]||0}])}
@@ -351,6 +247,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
           {v&&v.note&&<p className="text-xs text-amber-700 dark:text-amber-300">{v.note}</p>}
+          {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة مصدرية غير مؤكدة: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الملاحظة</a>. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.</p>}
+          {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه إدخال يدوي غير مؤكد للحقول: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:'اسم الخدمة',online:'طريقة التقديم',docs:'الأوراق',steps:'الخطوات',fees:'الرسوم',link:'الرابط',note:'الملاحظة',source:'المصدر'}[k]||k)).join('، ')}. مصدر الإدخال: {cur.contentEdit.source}. تاريخ التسجيل: <bdi dir="ltr">{String(cur.contentEdit.recordedAt||'').slice(0,10)}</bdi>. ده مش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم تحت يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
           {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من الداشبورد. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
           {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من الداشبورد. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
           {(()=>{const m=maskedVariantFields(cur,BUILTIN.find(b=>b.id===cur.id),v);return m.length>0&&<p data-testid="variant-masks-live-edit" className="rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">اتعدّلت بيانات الخدمة الأساسية، لكن ({m.map(f=>VARIANT_FIELD_LABELS[f]).join('، ')}) للحالة دي لسه من دليل التطبيق ومش متأثرة بالتعديل. راجع المصدر الرسمي.</p>})()}
@@ -381,7 +279,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث بالاسم، مثل: تجديد بطاقة" value={q} onChange={e=>setQ(e.target.value)}/>
-        <RefStatus names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;if(fs&&fs.length)setItems([...BUILTIN.map(b=>({...b,...(fs.find(x=>x.id===b.id)||{})})),...fs.filter(x=>!BUILTIN.some(b=>b.id===x.id))])}}/>
+        <RefStatus names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}}/>
         <div className="flex items-center gap-2">
           <button onClick={()=>setView('trips')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}

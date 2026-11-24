@@ -73,7 +73,7 @@ export function normalizeCatalogRow(kind,row) {
   }
   if(kind==='guides'&&normalized.type&&normalized.type!=='qa')return null
   if(kind==='guides')normalized.type='qa'
-  const identity=[kind,normalized.name||normalized.q||normalized.hub||normalized.no||normalized.line||normalized.route,normalized.gov||normalized.type||''].join('|').normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
+  const identity=[kind,(kind==='intercity'?[normalized.company,normalized.from,normalized.to,normalized.route].join('|'):normalized.name)||normalized.q||normalized.hub||normalized.no||normalized.line||normalized.route,normalized.gov||normalized.type||''].join('|').normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
   if(row.id&&!isSafeId(row.id))return null
   const canonicalId='cat_'+createHash('sha256').update(identity).digest('hex').slice(0,24)
   // A route correction has one storage identity. Custom IDs could publish two

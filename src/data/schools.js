@@ -33,6 +33,7 @@ export const SCHOOL_PORTALS = [
 
 const SCHOOLS_RAW = [
   {
+    "id": "rfq-school-76e2c91d18e685bd",
     "name": "المدرسة المصرية اليابانية بزهراء مدينة نصر (EJS Nasr City)",
     "type": "المدارس اليابانية",
     "area": "القاهرة · مدينة نصر",
@@ -44,6 +45,7 @@ const SCHOOLS_RAW = [
     "generalMinistryHotline": "19126"
   },
   {
+    "id": "rfq-school-48ea93f69796d1a4",
     "name": "المدرسة المصرية اليابانية بالشيخ زايد (EJS Sheikh Zayed)",
     "type": "المدارس اليابانية",
     "area": "الجيزة · الشيخ زايد",
@@ -55,6 +57,7 @@ const SCHOOLS_RAW = [
     "generalMinistryHotline": "19126"
   },
   {
+    "id": "rfq-school-c982c296dcc419e3",
     "name": "مدرسة فيوتشرز للغات بمدينة نصر (Futures Language Schools)",
     "type": "مدارس خاصة لغات",
     "area": "القاهرة · مدينة نصر",
@@ -66,6 +69,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-2a4ee1da250d32ae",
     "name": "مدارس حورس للغات بمدينة نصر (Horus Language School)",
     "type": "مدارس خاصة لغات",
     "area": "القاهرة · مدينة نصر",
@@ -77,6 +81,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-f5b9dfb96983759a",
     "name": "مدرسة الألسن الحديثة بمدينة نصر (Alsun Modern School)",
     "type": "مدارس خاصة لغات",
     "area": "القاهرة · مدينة نصر",
@@ -88,6 +93,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-d01a62bf4b5519ac",
     "name": "مدرسة WE للتكنولوجيا التطبيقية بمدينة نصر",
     "type": "مدارس التكنولوجيا التطبيقية",
     "area": "القاهرة · مدينة نصر",
@@ -99,6 +105,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-b9fa1eb14ab68731",
     "name": "مدرسة النيل المصرية الدولية — فرع 6 أكتوبر",
     "type": "مدارس النيل",
     "area": "الجيزة · 6 أكتوبر",
@@ -119,6 +126,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-7d692217c9183f40",
     "name": "مدارس النيل المصرية الدولية — فرع الشيخ زايد",
     "type": "مدارس النيل",
     "area": "الجيزة · الشيخ زايد",
@@ -135,6 +143,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-c1418700919203c3",
     "name": "مدرسة النيل المصرية الدولية — فرع الشروق",
     "type": "مدارس النيل",
     "area": "القاهرة · الشروق",
@@ -151,6 +160,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-00e22efdb8908517",
     "name": "المدرسة المصرية اليابانية — حدائق أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · حدائق أكتوبر",
@@ -181,6 +191,7 @@ const SCHOOLS_RAW = [
     "url": "https://ejs4students.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-bb184151aee93b91",
     "name": "المدرسة المصرية اليابانية — المنطقة الصناعية 6 أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · 6 أكتوبر",
@@ -191,6 +202,7 @@ const SCHOOLS_RAW = [
     "url": "https://ejs4students.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-148d449a2317216f",
     "name": "مدرسة المتفوقات في العلوم والتكنولوجيا (STEM) — المعادي",
     "type": "مدارس المتفوقين STEM",
     "area": "القاهرة · المعادي",
@@ -201,6 +213,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/stem/"
   },
   {
+    "id": "rfq-school-6871223336088ce0",
     "name": "مدرسة المتفوقين في العلوم والتكنولوجيا (STEM) — 6 أكتوبر",
     "type": "مدارس المتفوقين STEM",
     "area": "الجيزة · 6 أكتوبر",
@@ -211,6 +224,7 @@ const SCHOOLS_RAW = [
     "url": "https://www.stemegypt.net/"
   },
   {
+    "id": "rfq-school-3e38844810a42bc0",
     "name": "المدرسة المصرية اليابانية ببنها",
     "type": "المدارس اليابانية",
     "area": "القليوبية · بنها (الرملة)",
@@ -220,6 +234,7 @@ const SCHOOLS_RAW = [
     "url": "https://ejs4students.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-690d644fd92a6420",
     "name": "مدرسة المتفوقين STEM الغربية (طنطا)",
     "type": "مدارس المتفوقين STEM",
     "area": "الغربية · طنطا",
@@ -229,6 +244,7 @@ const SCHOOLS_RAW = [
     "url": "https://stemgharbiya.app/"
   },
   {
+    "id": "rfq-school-f98c3a65258d98ab",
     "name": "مدرسة المتفوقين STEM قنا الجديدة",
     "type": "مدارس المتفوقين STEM",
     "area": "قنا · قنا الجديدة",
@@ -247,6 +263,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/"
   },
   {
+    "id": "rfq-school-e9dbb7ff4b44f065",
     "name": "مدرسة السويدي الدولية للتكنولوجيا التطبيقية والبرمجيات",
     "type": "مدارس التكنولوجيا التطبيقية",
     "area": "الجيزة · حدائق أكتوبر",
@@ -287,6 +304,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/"
   },
   {
+    "id": "rfq-school-4fda7573090f2d70",
     "name": "كلية سان مارك بالإسكندرية",
     "type": "لغات / فرنسي",
     "area": "الإسكندرية · الشاطبي",
@@ -297,6 +315,7 @@ const SCHOOLS_RAW = [
     "url": "https://saint-marc.org/"
   },
   {
+    "id": "rfq-school-d325a922d9255d28",
     "name": "مدرسة النيل الدولية بالعبور",
     "type": "مدارس النيل",
     "area": "القليوبية · العبور",
@@ -317,6 +336,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-fe039f3189aef4f0",
     "name": "مدرسة الضبعة النووية للتكنولوجيا التطبيقية",
     "type": "مدارس التكنولوجيا التطبيقية",
     "area": "مطروح · الضبعة",
@@ -327,6 +347,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/"
   },
   {
+    "id": "rfq-school-220ac69d9c897a15",
     "name": "مدرسة القاهرة الدولية بالجيزة (Cairo International School)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · الهرم",
@@ -337,6 +358,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-1cef4b0579a91d4c",
     "name": "مدرسة القاهرة الدولية الحديثة (CMIS)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "القاهرة · القاهرة الجديدة",
@@ -347,6 +369,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-35cd6b47d0401a2b",
     "name": "مدرسة القاهرة الإنجليزية (CES - Cairo English School)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "القاهرة · القاهرة الجديدة",
@@ -367,6 +390,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-559edae460d60382",
     "name": "مدرسة إيجلز للغات بالجيزة (Eagles Language School)",
     "type": "لغات / خاص",
     "area": "الجيزة · فيصل والهرم",
@@ -377,6 +401,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-e8d395dee962dd0e",
     "name": "مدرسة بيفرلي هيلز الأمريكية (Beverly Hills)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · الشيخ زايد",
@@ -393,6 +418,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-9cf0e58eedcdebf9",
     "name": "مدرسة منارة هليوبليس الدولية",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "القاهرة · مدينة نصر",
@@ -417,6 +443,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-0056a10bb6e8197b",
     "name": "مدرسة منارة الفاروق الإسلامية للغات",
     "type": "لغات / خاص",
     "area": "القاهرة · القاهرة الجديدة",
@@ -427,6 +454,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-161ea46f0ae12d52",
     "name": "مدرسة القاهرة الرسمية للغات",
     "type": "رسمية لغات (تجريبي)",
     "area": "القاهرة · وسط القاهرة",
@@ -437,6 +465,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-d1ec4bc069e98ee3",
     "name": "مدرسة الشويفات الدولية (ISC) — القاهرة الجديدة",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "القاهرة · التجمع الخامس",
@@ -457,6 +486,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-2edf7bbaf9ec3935",
     "name": "المدرسة البريطانية الدولية بالقاهرة (BISC) — الشيخ زايد",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · الشيخ زايد",
@@ -484,6 +514,7 @@ const SCHOOLS_RAW = [
     ]
   },
   {
+    "id": "rfq-school-1b599ff8a10d68e2",
     "name": "مدرسة ليسيه الحرية بالمعادي",
     "type": "لغات / فرنسي",
     "area": "القاهرة · المعادي",
@@ -494,6 +525,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-a02a3cc32e21ca67",
     "name": "مدرسة سانت فاتيما للغات — مدينة نصر",
     "type": "لغات / خاص",
     "area": "القاهرة · مدينة نصر",
@@ -518,6 +550,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-4449211eab9d966b",
     "name": "مدرسة مصر الجديدة النموذجية الرسمية للغات",
     "type": "رسمية لغات (تجريبي)",
     "area": "القاهرة · مصر الجديدة",
@@ -528,6 +561,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-0fb40c132cace0c0",
     "name": "مدرسة نيو جينيريشن الدولية (NGIS) — 6 أكتوبر",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · 6 أكتوبر",
@@ -538,6 +572,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-fe405e90d7bcd8d9",
     "name": "المدرسة المصرية اليابانية بالحي الثالث — 6 أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · 6 أكتوبر",
@@ -548,6 +583,7 @@ const SCHOOLS_RAW = [
     "url": "https://ejs4students.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-43a3241f643fb1ee",
     "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالإسكندرية",
     "type": "مدارس المتفوقين STEM",
     "area": "الإسكندرية · برج العرب",
@@ -581,6 +617,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/"
   },
   {
+    "id": "rfq-school-49beda2777ff47be",
     "name": "مدرسة طيبة الدولية بالمعادي",
     "type": "لغات / خاص",
     "area": "القاهرة · المعادي",
@@ -597,6 +634,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-0c22312d0d5ec2e7",
     "name": "مدرسة الأورمان الرسمية للغات — الدقي",
     "type": "رسمية لغات (تجريبي)",
     "area": "الجيزة · الدقي",
@@ -607,6 +645,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-8c97d229312c280e",
     "name": "مدرسة فيكتوريا كوليدج بالإسكندرية",
     "type": "لغات / خاص",
     "area": "الإسكندرية · فيكتوريا",
@@ -618,6 +657,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "ejs-sheikh-zayed",
+    
     "name": "المدرسة المصرية اليابانية (الشيخ زايد)",
     "area": "الشيخ زايد - الجيزة",
     "gov": "الجيزة",
@@ -630,6 +670,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "stem-october",
+    
     "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)",
     "area": "6 أكتوبر - الجيزة",
     "gov": "الجيزة",
@@ -642,6 +683,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "stem-maadi",
+    
     "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM المعادي للبنات)",
     "area": "زهراء المعادي - القاهرة",
     "gov": "القاهرة",
@@ -654,6 +696,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "nile-shorouk",
+    
     "name": "مدرسة النيل المصرية الدولية (الشروق)",
     "area": "مدينة الشروق - القاهرة",
     "gov": "القاهرة",
@@ -666,6 +709,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "we-suez",
+    
     "name": "مدرسة WE للتكنولوجيا التطبيقية (السويس)",
     "area": "حي فيصل - السويس",
     "gov": "السويس",
@@ -677,6 +721,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/"
   },
   {
+    "id": "rfq-school-4b44e22d09c81b9a",
     "name": "المدرسة الأمريكية الدولية (AIS) — التجمع الخامس",
     "gov": "القاهرة",
     "area": "القاهرة الجديدة / التجمع الخامس",
@@ -689,6 +734,7 @@ const SCHOOLS_RAW = [
     "url": "https://www.aisegypt.com/"
   },
   {
+    "id": "rfq-school-378383ea7b6b310b",
     "name": "كلية القاهرة الأمريكية (CAC) — المعادي",
     "gov": "القاهرة",
     "area": "المعادي / دجلة",
@@ -707,6 +753,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-1e0ed1ebc97eed27",
     "name": "مدرسة القاهرة الجديدة البريطانية الدولية (NCBIS)",
     "gov": "القاهرة",
     "area": "التجمع الخامس",
@@ -725,6 +772,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-6bd68ae3401b1a2d",
     "name": "المدرسة الأوروبية بالقاهرة (Europäische Schule)",
     "gov": "القاهرة",
     "area": "التجمع الخامس",
@@ -737,6 +785,7 @@ const SCHOOLS_RAW = [
     "url": "https://www.nawy.com/blog/ar/22251-%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3"
   },
   {
+    "id": "rfq-school-8a24c99933187a86",
     "name": "مدرسة كونكورديا الفرنسية الدولية (LIFE)",
     "gov": "القاهرة",
     "area": "التجمع الأول / البنفسج",
@@ -749,6 +798,7 @@ const SCHOOLS_RAW = [
     "url": "https://www.nawy.com/blog/ar/22251-%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3"
   },
   {
+    "id": "rfq-school-128f34b334392b95",
     "name": "مدرسة أورمان سمارت للغات (Orman Smart School)",
     "gov": "القاهرة",
     "area": "المعادي",
@@ -761,6 +811,7 @@ const SCHOOLS_RAW = [
     "url": "https://www.kindaria.com/ar/schools"
   },
   {
+    "id": "rfq-school-e565f13a3df410bd",
     "name": "مدرسة ويست كليف الدولية (Westcliff International)",
     "gov": "الجيزة",
     "area": "المريوطية / الهرم",
@@ -783,6 +834,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-3cfd27315ab3f39a",
     "name": "مدرسة الأهرامات للغات — المريوطية الهرم",
     "gov": "الجيزة",
     "area": "المريوطية / الهرم",
@@ -830,6 +882,7 @@ const SCHOOLS_RAW = [
     "url": "https://www.kindaria.com/ar/schools"
   },
   {
+    "id": "rfq-school-8d5645efa8ade13b",
     "name": "مدرسة مصر للغات (MLS) — 6 أكتوبر",
     "gov": "الجيزة",
     "area": "6 أكتوبر / طريق الواحات",
@@ -841,6 +894,7 @@ const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/"
   },
   {
+    "id": "rfq-school-6a4b1eb379d33627",
     "name": "المدرسة المصرية اليابانية — التجمع الخامس (القاهرة الجديدة)",
     "gov": "القاهرة",
     "area": "القاهرة الجديدة / التجمع الخامس",
@@ -852,6 +906,7 @@ const SCHOOLS_RAW = [
     "url": "https://ejs4students.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-413325b9199fd290",
     "name": "مدرسة المتفوقين STEM — القاهرة الجديدة (التجمع الثالث)",
     "gov": "القاهرة",
     "area": "القاهرة الجديدة / التجمع الثالث",
@@ -863,6 +918,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/stem/"
   },
   {
+    "id": "rfq-school-6853e04332f2bd88",
     "name": "المدرسة الرسمية الدولية (IPS) — المعادي الجديدة",
     "gov": "القاهرة",
     "area": "المعادي الجديدة / زهراء المعادي",
@@ -885,6 +941,7 @@ const SCHOOLS_RAW = [
     "url": "https://nes.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-b3c819da476acfbb",
     "name": "مدرسة المتفوقين STEM — 6 أكتوبر (القرية الكونية)",
     "gov": "الجيزة",
     "area": "حدائق أكتوبر / 6 أكتوبر",
@@ -896,6 +953,7 @@ const SCHOOLS_RAW = [
     "url": "https://moe.gov.eg/stem/"
   },
   {
+    "id": "rfq-school-56d0efd8d0bb7f29",
     "name": "المدرسة الرسمية الدولية (IPS) — حدائق أكتوبر",
     "gov": "الجيزة",
     "area": "حدائق أكتوبر / 6 أكتوبر",
@@ -907,6 +965,7 @@ const SCHOOLS_RAW = [
     "url": "https://ips-edu.com/"
   },
   {
+    "id": "rfq-school-61a2ef02917a8900",
     "name": "المدرسة المصرية اليابانية بأسيوط الجديدة",
     "type": "المدارس اليابانية",
     "area": "أسيوط · أسيوط الجديدة",
@@ -917,6 +976,7 @@ const SCHOOLS_RAW = [
     "url": "https://ejs4students.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-eb9f53b588fa8cad",
     "name": "مدرسة المتفوقين STEM أسيوط",
     "type": "مدارس المتفوقين STEM",
     "area": "أسيوط · منقباد",
@@ -927,6 +987,7 @@ const SCHOOLS_RAW = [
     "url": "https://stemassiut.tech/"
   },
   {
+    "id": "rfq-school-09435fd248e29fc3",
     "name": "مدرسة المتفوقين STEM الإسماعيلية",
     "type": "مدارس المتفوقين STEM",
     "area": "الإسماعيلية",
@@ -937,6 +998,7 @@ const SCHOOLS_RAW = [
     "url": "https://www.ismailiastemhighschool.org/"
   },
   {
+    "id": "rfq-school-12e6e0af1c89532b",
     "name": "مدرسة النيل المصرية الدولية — فرع المنيا",
     "type": "مدارس النيل",
     "area": "المنيا",
@@ -953,6 +1015,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-c33fc8188e5415a2",
     "name": "المدرسة المصرية اليابانية بالسويس (عتاقة)",
     "type": "المدارس اليابانية",
     "area": "السويس · عتاقة",
@@ -963,6 +1026,7 @@ const SCHOOLS_RAW = [
     "url": "https://ejs4students.moe.gov.eg/"
   },
   {
+    "id": "rfq-school-72376ead691cdb37",
     "name": "مدرسة النيل المصرية الدولية — فرع السادات",
     "type": "مدارس النيل",
     "area": "المنوفية · السادات",
@@ -983,6 +1047,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-6e70e4c7b8f32aa0",
     "name": "مدرسة النيل المصرية الدولية — فرع أسيوط الجديدة",
     "type": "مدارس النيل",
     "area": "أسيوط · أسيوط الجديدة",
@@ -999,6 +1064,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-860baebe4f1c2bfb",
     "name": "مدرسة النيل المصرية الدولية — فرع بورسعيد",
     "type": "مدارس النيل",
     "area": "بورسعيد · العرب",
@@ -1019,6 +1085,7 @@ const SCHOOLS_RAW = [
     }
   },
   {
+    "id": "rfq-school-26c549d3000f2dfa",
     "name": "مدرسة النيل المصرية الدولية — فرع قنا",
     "type": "مدارس النيل",
     "area": "قنا",
@@ -1040,6 +1107,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "nes-official-20261122-1",
+    
     "name": "مدرسة النيل المصرية الدولية — فرع الياسمين (القاهرة الجديدة)",
     "type": "مدارس النيل",
     "area": "الياسمين (القاهرة الجديدة)",
@@ -1061,6 +1129,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "nes-official-20261122-2",
+    
     "name": "مدرسة النيل المصرية الدولية — فرع الأندلس (القاهرة الجديدة)",
     "type": "مدارس النيل",
     "area": "الأندلس (القاهرة الجديدة)",
@@ -1082,6 +1151,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "nes-official-20261122-3",
+    
     "name": "مدرسة النيل المصرية الدولية — فرع الأقصر (طيبة الجديدة)",
     "type": "مدارس النيل",
     "area": "الأقصر (طيبة الجديدة)",
@@ -1103,6 +1173,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "nes-official-20261122-4",
+    
     "name": "مدرسة النيل المصرية الدولية — فرع أسوان الجديدة",
     "type": "مدارس النيل",
     "area": "أسوان الجديدة",
@@ -1124,6 +1195,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "nes-official-20261122-5",
+    
     "name": "مدرسة النيل المصرية الدولية — فرع دمياط الجديدة",
     "type": "مدارس النيل",
     "area": "دمياط الجديدة",

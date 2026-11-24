@@ -63,7 +63,7 @@ test('CI: missing release credentials fail the signing job and publishing verifi
 
 test('support replies reach the phone and open the support chat', () => {
   const desk = read('src/AdminDesk.jsx')
-  assert.ok(desk.includes("uids:[cur.uid]") && desk.includes("targetTab:'support'") && !desk.includes('tokens:[token]'), 'notify API takes uids, not raw tokens')
+  assert.ok(desk.includes("uids:[approved.uid]") && desk.includes("targetTab:'support'") && !desk.includes('tokens:[token]'), 'notify API takes uids, not raw tokens')
   const notify = read('api/notify.js')
   assert.ok(notify.includes('NOTIFY_TABS') && notify.includes('{ targetTab }'))
   const app = read('src/App.jsx')

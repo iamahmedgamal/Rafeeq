@@ -69,6 +69,8 @@ export function normalizeReward(value) {
   return { seasonStart,seasonEnd,title,titleEn:typeof value.titleEn==='string'?value.titleEn.trim().slice(0,80):'',kind:value.kind,target:value.target,enabled:value.enabled===true,...Object.fromEntries(Object.keys(bounds).map(key=>[key,value[key]])) }
 }
 
+export const rewardRevisionMatches=(body,current)=>!Object.hasOwn(body,'expectedRevision')||body.expectedRevision===(current?.updateTime||null)
+
 export async function handleRewards({req,res,action,user,base,root,headers,now,secret}) {
   const error=(code,message)=>res.status(code).json({error:message})
   const read=async path=>{
@@ -83,7 +85,7 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
       from:[{collectionId:collection}],orderBy:[{field:{fieldPath:order},direction:'DESCENDING'}],limit
     }})})
     if(!response.ok)throw new Error('Firestore query unavailable')
-    return (await response.json()).filter(row=>row.document).map(row=>({id:row.document.name.split('/').at(-1),...fromFsDoc(row.document)}))
+    return (await response.json()).filter(row=>row.document).map(row=>({id:row.document.name.split('/').at(-1),...fromFsDoc(row.document),revision:row.document.updateTime}))
   }
   if(action==='points_board'){
     const month=req.body?.period==='all'?'':cairoPeriod(new Date(now)).slice(0,7)
@@ -211,6 +213,7 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
     const id=req.body?.id||randomUUID()
     if(!isSafeId(id)||!value)return error(400,'راجع التكلفة والمدة والهدف والحدود.')
     const existing=await read('rewardsCatalog/'+id)
+    if(!rewardRevisionMatches(req.body,existing))return error(409,'المكافأة اتغيّرت. حدّث القائمة وافتحها تاني قبل الحفظ.')
     const at=new Date(now).toISOString()
     const saved=await commit([
       partialUpdateWrite(`${root}/rewardsCatalog/${id}`,{...value,updatedAt:at},existing?{updateTime:existing.updateTime}:{exists:false}),

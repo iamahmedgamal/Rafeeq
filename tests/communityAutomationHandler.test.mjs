@@ -1,0 +1,34 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {generateKeyPairSync} from 'node:crypto'
+import handler from '../api/automation.js'
+const originalFetch=globalThis.fetch
+const sa=generateKeyPairSync('rsa',{modulusLength:2048}).privateKey.export({type:'pkcs8',format:'pem'})
+const fsValue=v=>typeof v==='string'?{stringValue:v}:{booleanValue:v}
+const document=(id,fields)=>({name:'projects/fictional/databases/(default)/documents/'+id,fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,fsValue(v)]))})
+const call=async(headers={authorization:'Bearer sample'})=>{const res={code:200,status(n){this.code=n;return this},json(value){this.value=value;return this},setHeader(){},end(){}};await handler({method:'POST',headers,body:{action:'run_job',jobId:'community_moderation'}},res);return res}
+test('actual handler enforces community permission, manual-only scope, bounded reads and review-only output',async()=>{
+ const old=process.env.FIREBASE_SERVICE_ACCOUNT,oldCron=process.env.CRON_SECRET
+ process.env.FIREBASE_SERVICE_ACCOUNT=JSON.stringify({project_id:'fictional',client_email:'local@test.invalid',private_key:sa});process.env.CRON_SECRET='synthetic-cron'
+ let permission=false,unavailable=false;const calls=[]
+ globalThis.fetch=async(url,init={})=>{
+  calls.push({url:String(url),...init})
+  if(String(url).includes('accounts:lookup'))return Response.json({users:[{email:'staff@example.test',emailVerified:true}]})
+  if(String(url).includes('/admins/'))return Response.json({fields:{role:{stringValue:'editor'},perms:{mapValue:{fields:{services:{booleanValue:true},community:{booleanValue:permission}}}}}})
+  if(String(url).includes('oauth2.googleapis.com'))return Response.json({access_token:'synthetic',expires_in:3600})
+  if(String(url).endsWith(':runQuery')){
+   const q=JSON.parse(init.body).structuredQuery;assert.equal(q.limit,80);assert.equal(q.orderBy.length,2)
+   if(unavailable)return new Response('',{status:503})
+   return Response.json([{document:document(q.from[0].collectionId+'/fixture',{postId:'target-only',targetType:'post',reason:'abuse',status:'open',body:'Fictional text'})}])
+  }
+  if(String(url).endsWith('/automationRuns')){assert.ok(!init.body.includes('target-only'));assert.ok(!init.body.includes('candidates'));return Response.json({name:'fictional-run'})}
+  throw Error('Unexpected request')
+ }
+ try{
+  assert.equal((await call()).code,403);assert.equal(calls.some(c=>c.url.endsWith(':runQuery')),false)
+  permission=true;const response=await call();assert.equal(response.code,200);assert.equal(response.value.report.status,'success');assert.equal(response.value.report.candidates[0].postId,'target-only');assert.equal(response.value.logged,true)
+  assert.equal(calls.filter(c=>c.method==='POST'&&!c.url.includes('accounts:lookup')&&!c.url.includes('oauth2.googleapis.com')&&!c.url.endsWith(':runQuery')&&!c.url.endsWith('/automationRuns')).length,0)
+  const before=calls.length;assert.equal((await call({authorization:'Bearer synthetic-cron'})).code,403);assert.equal(calls.length,before)
+  unavailable=true;assert.equal((await call()).value.report.status,'unavailable')
+ }finally{globalThis.fetch=originalFetch;if(old===undefined)delete process.env.FIREBASE_SERVICE_ACCOUNT;else process.env.FIREBASE_SERVICE_ACCOUNT=old;if(oldCron===undefined)delete process.env.CRON_SECRET;else process.env.CRON_SECRET=oldCron}
+})

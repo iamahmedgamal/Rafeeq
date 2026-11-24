@@ -277,8 +277,8 @@ export default async function handler(req, res) {
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
 
     if (action === 'admin_update_code_status') {
-      const { code, field, value } = req.body || {}
-      const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value })
+      const { code, field, value, expectedFlags } = req.body || {}
+      const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value, expectedFlags })
       if (changed.error) return res.status(changed.status).json({ error: changed.error })
       return res.status(200).json({ ok: true })
     }
@@ -312,9 +312,9 @@ export default async function handler(req, res) {
           }
         }
       }))
+      writes.push(partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/proAuditLogs/${randomUUID()}`,{action:'admin_create',uid:String(staff.email),createdCount:cleanList.length,at:nowIso},{exists:false}))
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(400).json({ error: 'فشل حفظ الأكواد (ربما يوجد كود مكرر)' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'admin_create' }, uid: { stringValue: String(staff.email) }, createdCount: { integerValue: String(cleanList.length) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
     return res.status(200).json({ ok: true, created: cleanList.length })
     }
 

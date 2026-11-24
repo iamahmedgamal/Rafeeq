@@ -1,6 +1,6 @@
 import { apiUrl } from './utils/apiBase'
-import {useEffect,useMemo,useState} from 'react'
-import {collection,getCountFromServer,getDocsFromServer,limit,orderBy,query,where} from 'firebase/firestore'
+import {useEffect,useMemo,useRef,useState} from 'react'
+import {collection,documentId,getCountFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
 import {reviewFieldLabel,serviceReviewStatus} from './admin/serviceReviewStatus'
@@ -20,7 +20,8 @@ const auditDate=value=>value?.toDate?.()||(typeof value==='string'?new Date(valu
 
 export default function AdminHealth(){
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
-  const [logState,setLogState]=useState('loading')
+  const [logState,setLogState]=useState('loading'),[logCursor,setLogCursor]=useState(null),[logMore,setLogMore]=useState(false),[logError,setLogError]=useState('')
+  const logLock=useRef(false)
   const [agedPayments,setAgedPayments]=useState({state:'loading',value:null})
   const checkAgedPayments=async()=>{
     setAgedPayments({state:'loading',value:null})
@@ -39,14 +40,15 @@ export default function AdminHealth(){
     setAgedPayments(result)
   }
   const [showSvcDates,setShowSvcDates]=useState(false)
-  const loadLog=async()=>{
-    setLogState('loading')
+  const loadLog=async(append=false)=>{
+    if(logLock.current)return
+    logLock.current=true;setLogState('loading');setLogError('')
     try{
-      const snap=await getDocsFromServer(query(collection(db,'auditLog'),orderBy('ts','desc'),limit(50)))
-      const rows=snap.docs.map(d=>({...d.data(),id:d.id,date:auditDate(d.data().ts)}))
-      setLog(rows.sort((a,b)=>(b.date?.getTime()||0)-(a.date?.getTime()||0)))
+      const snap=await getDocsFromServer(query(collection(db,'auditLog'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&logCursor?[startAfter(logCursor)]:[]),limit(51)))
+      const page=snap.docs.slice(0,50),rows=page.map(d=>({...d.data(),id:d.id,date:auditDate(d.data().ts)}))
+      setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setLogCursor(page.at(-1)||null);setLogMore(snap.docs.length>50)
       setLogState('ready')
-    }catch{setLogState('error')}
+    }catch{setLogError('سجل العمليات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.');setLogState('error')}finally{logLock.current=false}
   }
   useEffect(()=>{loadLog();checkAgedPayments()},[])
   const run=async()=>{
@@ -98,10 +100,12 @@ export default function AdminHealth(){
       {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">تاريخ فحص بعض الحقول مش تأكيد إن كل الأوراق والرسوم سارية. تواريخ المراجع القديمة مش فحص جديد.</p>
       {rows.map(r=><div key={r.id} data-service-review={r.id} className="rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-4"><span className="min-w-0">{r.name}</span><div className={'text-start sm:max-w-[65%] sm:text-end '+(r.state==='stale'?'font-bold text-red-600':'font-bold text-amber-700 dark:text-amber-300')}><p>{r.label}</p><p className="mt-1 text-xs font-normal">{r.dateLabel}</p>{r.date&&<p className="text-xs font-normal"><bdi className="whitespace-nowrap">{r.date}</bdi></p>}<p className="text-xs font-normal">حقول مفحوصة: {r.checkedFields.length} · حقول غير محسومة: {r.unresolvedFields.length}</p></div></div><details className="mt-2 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer py-2">نطاق المراجعة والحقول غير المحسومة</summary>{r.unverified&&<p>السجل ما زال مصنفاً بحاجة للتحقق.</p>}<p className="break-words py-1">مفحوص: {r.checkedFields.length?r.checkedFields.map(reviewFieldLabel).join('، '):'لا يوجد فحص حقول مؤهل'}</p><p className="break-words py-1">غير محسوم: {r.unresolvedFields.length?r.unresolvedFields.map(reviewFieldLabel).join('، '):'لا توجد قائمة مسجلة؛ ده مش إثبات إن كل الحقول مفحوصة.'}</p>{r.sourceUrl&&<a href={r.sourceUrl} target="_blank" rel="noreferrer" className="inline-block py-2 text-brand underline">مصدر فحص الحقول</a>}</details></div>)}</div>}
     </div>
-    <Card title="سجل العمليات الإدارية" actions={<Button onClick={loadLog} disabled={logState==='loading'}>تحديث السجل</Button>}>
+    <Card title="سجل العمليات الإدارية" actions={<Button onClick={()=>loadLog(false)} disabled={logState==='loading'}>تحديث السجل</Button>}>
       {logState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
-      {logState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل العمليات ما اتحمّلش. اتأكد من الاتصال وحاول تاني.</p>}
-      {logState==='ready'&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>:<ul className="space-y-2">
+      {logError&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{logError}</p>}
+      <p className="text-xs">محمّل {log.length} عملية،50في الدفعة. ترتيب حقل التاريخ في Firestore ثم الهوية. التواريخ النصية والطوابع الزمنية القديمة نوعين مختلفين، فده مش ترتيب زمني موحد بينهم. السجلات بدون حقل تاريخ مش ضمن القراءة، والدفعات مش لقطة ثابتة.</p>
+      {logMore&&<Button disabled={logState==='loading'} onClick={()=>loadLog(true)}>تحميل 50 عملية إضافية</Button>}
+      {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>:<ul className="space-y-2">
         {log.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
           <p className="font-bold" dir="auto">{row.action}</p>
           <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>

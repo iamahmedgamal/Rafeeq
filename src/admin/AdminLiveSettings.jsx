@@ -1,9 +1,12 @@
+import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { entitlementPolicy, ENTITLEMENT_BOUNDS } from '../utils/entitlements'
 import { liveConfiguration, LIVE_CARD_IDS, LIVE_SECTION_IDS, LIVE_STATES } from '../utils/liveControl'
 import { adminApi } from './api'
+import ConfirmModal from '../components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
 
 const labels={services:'الخدمات',transit:'المواصلات',family:'الأسرة',worship:'العبادات',community:'المجتمع',vault:'الخزنة',schools:'المدارس',bills:'الفواتير',abroad:'السفر',emergency:'الطوارئ',goals:'الأهداف',products:'دليل المنتجات والبدائل',cards:'بطاقات رفيق',inbox:'الإشعارات',profile:'الحساب',suggest:'الدعم الفني',ask:'اسأل رفيق'}
@@ -23,32 +26,53 @@ export default function AdminLiveSettings({ kind }) {
   const [message,setMessage]=useState('')
   const [preview,setPreview]=useState(false)
   const [busy,setBusy]=useState(false)
-  const lock=useRef(false)
+  const lock=useRef(false),epoch=useRef(0),historyLock=useRef(false)
+  const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
+  const [loading,setLoading]=useState(true),[historyState,setHistoryState]=useState('loading'),[baseline,setBaseline]=useState(()=>draftOf(kind,null)),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
+  const signature=JSON.stringify(draft),dirty=signature!==JSON.stringify(baseline),previewCurrent=preview===signature
+  useAdminDraftProtection(dirty,busy||loading)
+  const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه مسودة إعدادات غير منشورة. تستبدلها بالنسخة من الخادم؟'))
   const refresh=async()=>{
-    setVersion(null)
+    const request=++epoch.current
+    setLoading(true);setVersion(null);setPreview(false);setHistoryState('loading')
     try {
       const result=await getDocFromServer(doc(db,'settings',kind))
       const head=result.data()?.version||''
       let saved
       try{saved=JSON.parse(localStorage.getItem(draftKey))}catch{}
-      setDraft(saved?.version===head?draftOf(kind,saved.value):draftOf(kind,result.data()));setVersion(head)
-    }catch{setMessage('تعذر تحميل الإعدادات المنشورة.')}
+      if(request!==epoch.current)return
+      const published=draftOf(kind,result.data())
+      setBaseline(published);setDraft(saved?.version===head?draftOf(kind,saved.value):published);setVersion(head)
+    }catch{if(request===epoch.current)setMessage('تعذر تحميل الإعدادات المنشورة. الحفظ مقفول والمسودة لسه موجودة.')}finally{if(request===epoch.current)setLoading(false)}
     try {
-      const list=await getDocsFromServer(query(collection(db,'settings',kind,'versions'),orderBy('publishedAt','desc'),limit(15)))
-      setHistory(list.docs.map(row=>({...row.data(),id:row.id})))
-    }catch{setHistory([])}
+      const page=await readSettingsVersionPage(kind)
+      if(request===epoch.current){setHistory(page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
+    }catch{if(request===epoch.current)setHistoryState('error')}
   }
-  useEffect(()=>{refresh()},[kind])
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current||busy||loading||review)return
+    historyLock.current=true;setHistoryState('loading');const request=epoch.current
+    try{const page=await readSettingsVersionPage(kind,append?historyCursor:null);if(request!==epoch.current)return;setHistory(previous=>append?[...new Map([...previous,...page.rows].map(row=>[row.id,row])).values()]:page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
+    catch{if(request===epoch.current)setHistoryState('error')}finally{historyLock.current=false}
+  }
+  useEffect(()=>{refresh();return()=>{epoch.current++}},[kind])
   useEffect(()=>{
     if(version!==null)try{localStorage.setItem(draftKey,JSON.stringify({version,value:draft}))}catch{}
   },[draftKey,version,draft])
-  const publish=async restore=>{
-    if(lock.current||version===null)return
+  const propose=restore=>{
+    if(lock.current||busy||loading||version===null||(!restore&&!previewCurrent))return
+    const previous=restore?history.find(row=>row.id===restore):null
+    if(restore&&!previous)return
+    setReviewError('');setReview({restore,kind,baseVersion:version,value:structuredClone(restore?previous.value:draft),publishedAt:previous?.publishedAt})
+  }
+  const publish=async()=>{
+    if(lock.current||!review||reviewError)return
     lock.current=true;setBusy(true)
+    const approved=review
     try{
-      const result=await adminApi('/api/account',{action:'publish_settings',kind,baseVersion:version,...(restore?{version:restore}:{value:draft})})
-      setMessage(result.ok?'تم نشر نسخة جديدة.':result.error)
-      if(result.ok){try{localStorage.removeItem(draftKey)}catch{};setPreview(false);await refresh()}
+      const result=await adminApi('/api/account',{action:'publish_settings',kind:approved.kind,baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore}:{value:approved.value})})
+      if(result.ok){try{localStorage.removeItem(draftKey)}catch{};setReview(null);setPreview(false);await refresh();setMessage('تم نشر نسخة جديدة.')}
+      else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
   }
   const move=(index,delta)=>setDraft(old=>{
@@ -58,7 +82,8 @@ export default function AdminLiveSettings({ kind }) {
   })
   const edit=(index,patch)=>setDraft(old=>({...old,cards:old.cards.map((row,i)=>i===index?{...row,...patch}:row)}))
   return <div className="space-y-4">
-    <PageHeader title={kind==='entitlements'?'حدود Free وPro':'Live Control'} actions={<Button disabled={busy} onClick={refresh}>تحديث من السيرفر</Button>}/>
+    <PageHeader title={kind==='entitlements'?'حدود Free وPro':'Live Control'} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};refresh()}}}>تحديث من السيرفر</Button>}/>
+    <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
     <Card title="مسودة على الجهاز">
       {kind==='entitlements'?<div className="grid gap-3 sm:grid-cols-2">
         {Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=><label key={key} className="grid gap-1 text-sm">{fields[key]}<input className={inputCls} type="number" min={min} max={max} value={draft[key]} onChange={e=>setDraft(old=>({...old,[key]:Number(e.target.value)}))}/></label>)}
@@ -79,15 +104,18 @@ export default function AdminLiveSettings({ kind }) {
           <div className="mt-2 grid gap-2 sm:grid-cols-2">{(row.state==='maintenance'?[['maintenance','رسالة الصيانة بالعربي',180],['maintenanceEn','رسالة الصيانة بالإنجليزي',180]]:[]).map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}{[['title','عنوان عربي',65],['titleEn','عنوان إنجليزي',65],['description','وصف عربي',140],['descriptionEn','وصف إنجليزي',140]].map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}</div>
         </details>)}
       </div>}
-      <div className="mt-4 flex gap-2"><Button onClick={()=>setPreview(!preview)}>معاينة</Button><Button variant="primary" disabled={busy||version===null||!preview} onClick={()=>publish()}>نشر المسودة</Button></div>
-      {preview&&<div className="mt-3 rounded-xl bg-paper p-3 text-sm dark:bg-night" aria-label="معاينة المسودة">
+      <div className="mt-4 flex gap-2"><Button onClick={()=>setPreview(previewCurrent?false:signature)}>معاينة</Button><Button variant="primary" disabled={busy||version===null||!previewCurrent} onClick={()=>propose()}>نشر المسودة</Button></div>
+      {previewCurrent&&<div className="mt-3 rounded-xl bg-paper p-3 text-sm dark:bg-night" aria-label="معاينة المسودة">
         {kind==='entitlements'?<ul>{Object.keys(fields).map(key=><li key={key}>{fields[key]} · {draft[key]}</li>)}</ul>:<><p>{draft.banner.text||draft.banner.textEn}</p><ol className="mt-2 grid gap-2 sm:grid-cols-2">{draft.cards.filter(row=>row.state ? row.state!=='hidden' : !row.hidden).map(row=><li key={row.id} className="rounded-lg border border-line p-2"><b>{row.title||labels[row.id]}</b><p>{row.state==='maintenance' ? row.maintenance||'القسم تحت الصيانة' : row.description}</p></li>)}</ol></>}
       </div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
-    <Card title="النسخ المنشورة">
-      {!history.length&&<p className="text-sm">مفيش نسخ معروضة.</p>}
-      {history.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><bdi>{row.publishedAt}</bdi><Button disabled={busy||row.id===version||version===null} onClick={()=>{if(window.confirm('تنشر نسخة جديدة من الإعدادات السابقة؟'))publish(row.id)}}>استرجاع</Button></div>)}
+    <Card title="النسخ المنشورة"><p className="text-xs">محمّل {history.length} إصدار،15في الدفعة. ترتيب تاريخ النشر والهوية، والسجلات بدون تاريخ نشر مش ضمن القراءة. الدفعات مش لقطة ثابتة، وتحميل السجل مش بيستبدل المسودة.</p><div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإعدادات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>
+      {historyState==='loading'&&<p role="status">جاري تحميل سجل الإصدارات…</p>}{historyState==='error'&&<p role="alert">سجل الإصدارات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}{historyState==='ready'&&!history.length&&<p className="text-sm">مفيش نسخ معروضة.</p>}
+      {history.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><span className="min-w-0"><bdi className="block">{row.publishedAt}</bdi><bdi className="block break-all text-xs">{row.id}</bdi></span><Button disabled={busy||historyState!=='ready'||row.id===version||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
+    </fieldset>
+    {loading&&<p role="status">جاري تحميل الإعدادات من الخادم…</p>}
+    <ConfirmModal open={!!review} title={review?.restore?'استرجاع إصدار إعدادات':'مراجعة نشر الإعدادات'} confirmText="تأكيد نشر الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={publish} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">{review?.kind==='entitlements'?'حدود Free وPro':'Live Control'}</span>{review?.restore&&<span className="block">الإصدار {review.restore} · {review.publishedAt}. هيستبدل المسودة المفتوحة بإصدار جديد، والسجل يفضل محفوظ.</span>}{review?.kind==='entitlements'?<span className="block">{Object.entries(fields).map(([key,label])=><span className="block" key={key}>{label}: {review?.value?.[key]}</span>)}</span>:<><span className="block">البنر: {review?.value?.banner?.text||'بدون نص عربي'}<span className="block" dir="ltr">{review?.value?.banner?.textEn||'No English banner'}</span></span><span className="block">الظهور في الموقع: {review?.value?.banner?.showOnSite?'نعم':'لا'} · الهدف: {review?.value?.banner?.target||'بدون إجراء'}</span>{review?.value?.cards?.map((row,i)=><span className="block border-t pt-1" key={row.id}>{i+1}. {row.title||labels[row.id]} · {stateLabels[row.state]||(row.hidden?'البطاقة مخفية':'السلوك الحالي')}{row.state==='maintenance'?' · '+(row.maintenance||'القسم تحت الصيانة'):row.description?' · '+row.description:''}<span className="block" dir="ltr">{[row.titleEn,row.descriptionEn,row.maintenanceEn].filter(Boolean).join(' · ')}</span></span>)}</>}<span className="block">النشر يغيّر إعدادات التطبيق. تغيير متزامن في الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
   </div>
 }

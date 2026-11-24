@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import {readSettingsVersionPage} from './settingsVersionPages'
+import { useEffect, useRef, useState } from 'react'
+import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { CARD_KINDS, CARD_PALETTES, cardsStudio, STARTER_CARDS } from '../utils/cardsStudio'
 import { CardPreview } from '../components/CardsGallery'
 import { adminApi } from './api'
 import { normalizeDailyCards } from '../utils/dailyCards'
+import ConfirmModal from '../components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
 
 const empty = {id:'',title:'',body:'',source:'',kind:'information',palette:'nile',published:false}
@@ -19,20 +22,37 @@ export default function AdminCardsStudio(){
   const [preview,setPreview]=useState(null)
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
+  const [loading,setLoading]=useState(true),[review,setReview]=useState(null),[reviewError,setReviewError]=useState(''),[dailyBase,setDailyBase]=useState(()=>normalizeDailyCards(null,[]))
+  const lock=useRef(false),historyLock=useRef(false),historyEpoch=useRef(0)
+  const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false),[historyState,setHistoryState]=useState('idle')
+  const cardDirty=JSON.stringify(draft)!==JSON.stringify(templates.find(row=>row.id===editing)||empty)
+  const dirty=cardDirty||JSON.stringify(daily)!==JSON.stringify(dailyBase)
+  useAdminDraftProtection(dirty,busy||loading)
+  const abandon=(all=false)=>!busy&&!loading&&(!(all?dirty:cardDirty)||window.confirm('فيه مسودة غير محفوظة. تسيب التغييرات دي؟'))
+  const choose=row=>{if(abandon()){setDraft(row||empty);setEditing(row?.id||'');setPreview(null)}}
   const refresh=async()=>{
+    historyEpoch.current++
+    setLoading(true)
     setVersion(null)
     try{
       const [head,versions]=await Promise.all([
         getDocFromServer(doc(db,'settings','cardTemplates')),
-        getDocsFromServer(query(collection(db,'settings','cardTemplates','versions'),orderBy('publishedAt','desc'),limit(10)))
+        readSettingsVersionPage('cardTemplates')
       ])
       const id=head.data()?.version||''
-      const saved=versions.docs.map(row=>({id:row.id,...row.data()}))
+      const saved=versions.rows
       const config=cardsStudio(saved.find(row=>row.id===id)?.value||head.data())
       setTemplates(head.exists()?(config?.templates||[]):STARTER_CARDS)
-      setDaily(config?.daily||normalizeDailyCards(null,[]))
-      setHistory(saved);setVersion(id)
-    }catch{setMessage('إعدادات البطاقات وسجلها ما اتحمّلوش.')}
+      const nextDaily=config?.daily||normalizeDailyCards(null,[])
+      setDaily(nextDaily);setDailyBase(nextDaily)
+      setHistory(saved);setHistoryCursor(versions.cursor);setHistoryMore(versions.more);setHistoryState('ready');setVersion(id)
+    }catch{setMessage('إعدادات البطاقات وسجلها ما اتحمّلوش. الحفظ مقفول، ومسودتك لسه موجودة.')}finally{setLoading(false)}
+  }
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current||busy||loading||review)return
+    historyLock.current=true;const epoch=historyEpoch.current;setHistoryState('loading')
+    try{const page=await readSettingsVersionPage('cardTemplates',append?historyCursor:null);if(epoch!==historyEpoch.current)return;setHistory(previous=>append?[...new Map([...previous,...page.rows].map(row=>[row.id,row])).values()]:page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
+    catch{if(epoch===historyEpoch.current)setHistoryState('error')}finally{historyLock.current=false}
   }
   useEffect(()=>{refresh()},[])
   const change=event=>{
@@ -40,18 +60,27 @@ export default function AdminCardsStudio(){
     setDraft(current=>({...current,[name]:type==='checkbox'?checked:value}))
     setPreview(null)
   }
-  const save=async (restore, onlyDaily=false)=>{
-    if(busy||version===null)return
-    setBusy(true)
+  const propose=(restore,onlyDaily=false)=>{
+    if(lock.current||busy||loading||version===null)return
+    const rows=onlyDaily?templates:[...templates.filter(row=>row.id!==editing),draft]
+    const policy=!onlyDaily&&daily.pin===draft.id&&!draft.published?{...daily,pin:''}:daily
+    const value=cardsStudio({schemaVersion:1,templates:rows,daily:policy})
+    if(!restore&&!value){setMessage('راجع الحقول ومعرّف البطاقة وعدد البطاقات.');return}
+    const old=restore?history.find(row=>row.id===restore):null
+    if(restore&&!old){setMessage('الإصدار مش موجود في السجل المحمّل.');return}
+    setReviewError('');setReview({restore,restoreValue:old?.value,onlyDaily,value,baseVersion:version,title:restore?'استرجاع إصدار الاستوديو':onlyDaily?'حفظ إعدادات بطاقة اليوم':'حفظ بطاقة: '+draft.title,id:restore||draft.id,published:!!draft.published})
+  }
+  const save=async()=>{
+    if(lock.current||!review||reviewError)return
+    lock.current=true;setBusy(true)
+    const approved=review
     try{
-      const rows=onlyDaily?templates:[...templates.filter(row=>row.id!==editing),draft]
-      const policy=!onlyDaily&&daily.pin===draft.id&&!draft.published?{...daily,pin:''}:daily
-      const value=cardsStudio({schemaVersion:1,templates:rows,daily:policy})
-      if(!restore&&!value){setMessage('راجع الحقول ومعرّف البطاقة وعدد البطاقات.');return}
-      const result=await adminApi('/api/account',{action:'publish_settings',kind:'cardTemplates',baseVersion:version,...(restore?{version:restore}:{value})})
-      if(result.ok){setDraft(empty);setEditing('');setPreview(null);await refresh()}
-      setMessage(result.ok?'تم حفظ نسخة جديدة.':result.error)
-    }finally{setBusy(false)}
+      const result=await adminApi('/api/account',{action:'publish_settings',kind:'cardTemplates',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore}:{value:approved.value})})
+      if(result.ok){
+        if(!approved.onlyDaily){setDraft(empty);setEditing('');setPreview(null)}
+        setReview(null);await refresh();setMessage('تم حفظ نسخة جديدة.')
+      }else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
+    }finally{lock.current=false;setBusy(false)}
   }
   const inspect=()=>{
     const value=cardsStudio({schemaVersion:1,templates:[draft]})
@@ -59,9 +88,10 @@ export default function AdminCardsStudio(){
     setMessage(value?'':'راجع معرّف البطاقة والعنوان والنص ورابط المصدر.')
   }
   return <div className="space-y-4">
-    <PageHeader title="استوديو بطاقات رفيق" subtitle="البطاقات المنشورة علنية. استخدم نصوص عامة من مصدر موثوق ومن غير بيانات شخصية." actions={<Button onClick={refresh} disabled={busy}>تحديث</Button>}/>
+    <PageHeader title="استوديو بطاقات رفيق" subtitle="البطاقات المنشورة علنية. استخدم نصوص عامة من مصدر موثوق ومن غير بيانات شخصية." actions={<Button onClick={()=>{if(abandon(true)){setDraft(empty);setEditing('');setPreview(null);refresh()}}} disabled={busy||loading||!!review}>تحديث</Button>}/>
+    <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
     <Card title="البطاقات">
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>{setDraft(empty);setEditing('');setPreview(null)}}>بطاقة جديدة</Button>{templates.map(row=><Button key={row.id} onClick={()=>{setDraft(row);setEditing(row.id);setPreview(null)}}>{row.title} · {row.published?'منشورة':'مسودة'}</Button>)}</div>
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>بطاقة جديدة</Button>{templates.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.title} · {row.published?'منشورة':'مسودة'}</Button>)}</div>
     </Card>
     <Card title="بطاقة رفيق اليوم">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -72,7 +102,7 @@ export default function AdminCardsStudio(){
         <label className="text-sm">تكرار التذكير<select className={inputCls} value={daily.interval} onChange={event=>setDaily(old=>({...old,interval:Number(event.target.value)}))}>{[1,2,3,7].map(day=><option value={day} key={day}>كل {day} يوم</option>)}</select></label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={daily.notices} onChange={event=>setDaily(old=>({...old,notices:event.target.checked}))}/> السماح بالتذكير الاختياري على Android</label>
       </div>
-      <Button disabled={busy||version===null} onClick={()=>save(null,true)}>احفظ إعدادات بطاقة اليوم</Button>
+      <Button disabled={busy||version===null} onClick={()=>propose(null,true)}>احفظ إعدادات بطاقة اليوم</Button>
     </Card>
     <Card title={editing?'تعديل البطاقة':'بطاقة جديدة'}>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -85,12 +115,15 @@ export default function AdminCardsStudio(){
       </div>
       <label className="mt-3 grid gap-1 text-sm">النص العام<textarea name="body" className={inputCls} maxLength={700} rows={5} value={draft.body} onChange={change}/></label>
       <label className="my-3 flex items-start gap-2 text-sm"><input name="published" type="checkbox" checked={draft.published} onChange={change}/> انشر البطاقة للعامة بعد مراجعة المصدر والنص</label>
-      <div className="flex flex-wrap gap-2"><Button onClick={inspect}>معاينة</Button><Button variant="primary" disabled={!preview||busy||version===null} onClick={()=>save()}>حفظ النسخة</Button></div>
+      <div className="flex flex-wrap gap-2"><Button onClick={inspect}>معاينة</Button><Button variant="primary" disabled={!preview||busy||version===null} onClick={()=>propose()}>حفظ النسخة</Button></div>
       {preview&&<div className="mt-3"><CardPreview template={preview}/></div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
-    <Card title="إصدارات الاستوديو">
-      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 py-1 text-sm"><bdi>{row.publishedAt}</bdi><Button disabled={busy||version===row.id||version===null} onClick={()=>{if(window.confirm('استرجاع النسخة دي؟'))save(row.id)}}>استرجاع</Button></div>)}
+    <Card title="إصدارات الاستوديو"><p className="text-xs">محمّل {history.length} إصدار،15في الدفعة. ترتيب تاريخ النشر والهوية. السجل بدون تاريخ نشر مش ضمن القراءة، والدفعات مش لقطة ثابتة. تحميل التاريخ مش بيستبدل المسودة.</p><div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإصدارات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>{historyState==='loading'&&<p role="status">جاري قراءة تاريخ الإصدارات…</p>}{historyState==='error'&&<p role="alert">التاريخ ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
+      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 py-1 text-sm"><span className="min-w-0"><bdi className="block">{row.publishedAt}</bdi><bdi className="block break-all text-xs">{row.id}</bdi></span><Button disabled={busy||version===row.id||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
+    </fieldset>
+    {loading&&<p role="status">جاري تحميل الاستوديو من الخادم…</p>}
+    <ConfirmModal open={!!review} title={review?.title} confirmText="تأكيد حفظ الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={save} message={<span className="block max-h-[50dvh] overflow-y-auto break-words"><bdi className="block break-all">{review?.id}</bdi><span className="block">{review?.restore?'الاسترجاع يستبدل إعدادات الاستوديو والبطاقات كإصدار جديد، ويلغي المسودة المفتوحة عند نجاحه. سجل الإصدارات مش بيتحذف.':review?.onlyDaily?'يتحفظ إعداد بطاقة اليوم فقط. مسودة البطاقة المفتوحة مش هتتحفظ ولا تتشال.':review?.published?'البطاقة متاحة للعامة بعد الحفظ.':'البطاقة تفضل مسودة غير منشورة.'}</span>{review?.restore&&<span className="mt-2 block">الإصدار المختار فيه {review?.restoreValue?.templates?.length??'عدد غير مسجل'} بطاقة. تاريخ الإصدار: {history.find(row=>row.id===review.restore)?.publishedAt||'غير مسجل'}.</span>}{!review?.restore&&<><span className="mt-2 block">بطاقة اليوم: {review?.value?.daily?.pin||'تدوير'} · الساعة {review?.value?.daily?.hour} · كل {review?.value?.daily?.interval} يوم · التذكير {review?.value?.daily?.notices?'مسموح':'مقفول'}{review?.value?.daily?.pin&&<span className="block">من {review.value.daily.from||'بدون حد'} إلى {review.value.daily.through||'بدون حد'}</span>}</span>{!review?.onlyDaily&&<span className="mt-2 block whitespace-pre-wrap">{preview?.body||draft.body}<span className="block">المصدر: {draft.source||'بدون رابط'}</span><span className="block">التصنيف: {draft.kind} · الألوان: {draft.palette}</span></span>}</>}<span className="mt-2 block">أي تغيير متزامن في الإصدار بيوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
   </div>
 }

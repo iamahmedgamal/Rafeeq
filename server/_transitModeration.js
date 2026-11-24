@@ -1,14 +1,16 @@
+import {sameTransitReviewBinding} from '../src/utils/transitReviewBinding.js'
 import { randomUUID } from 'node:crypto'
 import { ROUTE_STATUSES } from '../src/utils/transitModeration.js'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 
-export async function moderateTransitRoute({ base, path, headers, routeId, status, staff }) {
+export async function moderateTransitRoute({ base, path, headers, routeId, status, staff, expected }) {
   if (!Object.hasOwn(ROUTE_STATUSES, status)) return { status: 400, error: 'حالة الخط غير صالحة' }
   const routeResponse = await fetch(`${base}/transitRoutes/${encodeURIComponent(routeId)}`, { headers })
   if (!routeResponse.ok) return { status: routeResponse.status === 404 ? 404 : 503, error: 'تعذر تحميل الخط' }
   const raw = await routeResponse.json()
   if (!raw.updateTime) return { status: 503, error: 'تعذر التحقق من نسخة الخط الحالية' }
   const route = fromFsDoc(raw)
+  if(!sameTransitReviewBinding(route,expected))return {status:409,error:'الخط أو الأجرة اتغيروا من آخر عرض. حدّث القائمة وراجع البيانات الجديدة قبل التأكيد.'}
   const author = route.createdBy || route.uid
   const award = !route.pointsAwarded && isSafeId(author) && (status === 'verified' || status === 'community_confirmed')
   if (status === route.status && !award) return { status: 200, rewardedPts: 0 }
@@ -56,7 +58,7 @@ export async function moderateTransitRoute({ base, path, headers, routeId, statu
 // A fare is shown to riders only when staff recorded a SEPARATE fare review (date + evidence),
 // whatever the route status is. The reviewed fare text is stored with it, so a later edit of
 // the fare text cannot inherit an old review.
-export async function reviewTransitFare({ base, path, headers, routeId, evidence, clear, staff }) {
+export async function reviewTransitFare({ base, path, headers, routeId, evidence, clear, staff, expected }) {
   const text = String(evidence || '').trim()
   if (!clear && (text.length < 10 || text.length > 300)) return { status: 400, error: 'اكتب مصدر مراجعة الأجرة (10 إلى 300 حرف)' }
   const routeResponse = await fetch(`${base}/transitRoutes/${encodeURIComponent(routeId)}`, { headers })
@@ -64,6 +66,7 @@ export async function reviewTransitFare({ base, path, headers, routeId, evidence
   const raw = await routeResponse.json()
   if (!raw.updateTime) return { status: 503, error: 'تعذر التحقق من نسخة الخط الحالية' }
   const route = fromFsDoc(raw)
+  if(!sameTransitReviewBinding(route,expected))return {status:409,error:'الخط أو الأجرة اتغيروا من آخر عرض. حدّث القائمة وراجع البيانات الجديدة قبل التأكيد.'}
   if (!clear && !String(route.fare || '').trim()) return { status: 409, error: 'مفيش أجرة مكتوبة على الخط ده' }
   const now = new Date().toISOString()
   const fareReview = clear ? null : { fare: String(route.fare).trim(), evidence: text, verifiedAt: now, by: staff.email }

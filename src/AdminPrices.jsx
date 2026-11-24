@@ -1,9 +1,13 @@
 import { invalidateRefCache } from './utils/refCache'
 import { Button, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
-import {collection,doc,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp} from 'firebase/firestore'
+import {collection,doc,documentId,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
+import {servicePricePatch} from './admin/servicePricePatch'
+import ConfirmModal from './components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+import {sameService} from './admin/serviceEditor'
 import {serviceReviewStatus} from './admin/serviceReviewStatus'
 
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -11,40 +15,54 @@ const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:borde
 
 export default function AdminPrices(){
   const [over,setOver]=useState({}),[id,setId]=useState(BUILTIN[0].id),[vals,setVals]=useState({}),[src,setSrc]=useState(''),[log,setLog]=useState([]),[st,setSt]=useState('')
-  const [loadState,setLoadState]=useState('loading'),[historyState,setHistoryState]=useState('loading'),[saving,setSaving]=useState(false)
-  const lock=useRef(false)
+  const [loadState,setLoadState]=useState('loading'),[historyState,setHistoryState]=useState('loading'),[saving,setSaving]=useState(false),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
+  const lock=useRef(false),historyLock=useRef(false)
+  const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
+  const dirty=Object.keys(vals).length>0||!!src
+  useAdminDraftProtection(dirty,saving)
+  const abandon=()=>!saving&&(!dirty||window.confirm('عندك أسعار أو مصدر في مسودة غير محفوظة. تسيب المسودة؟'))
   const load=async()=>{
-    setLoadState('loading');setHistoryState('loading')
+    setLoadState('loading')
     try{const o={};(await getDocsFromServer(collection(db,'services'))).docs.forEach(d=>{o[d.id]=d.data()});setOver(o);setLoadState('ready')}catch{setLoadState('error')}
-    try{setLog((await getDocsFromServer(query(collection(db,'priceLog'),orderBy('ts','desc'),limit(30)))).docs.map(d=>({...d.data(),id:d.id})));setHistoryState('ready')}catch{setHistoryState('error')}
+    await loadHistory(false)
+  }
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current)return
+    historyLock.current=true;setHistoryState('loading')
+    try{const snap=await getDocsFromServer(query(collection(db,'priceLog'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(31))),page=snap.docs.slice(0,30),rows=page.map(d=>({...d.data(),id:d.id}));setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setHistoryCursor(page.at(-1)||null);setHistoryMore(snap.docs.length>30);setHistoryState('ready')}
+    catch{setHistoryState('error')}finally{historyLock.current=false}
   }
   useEffect(()=>{load()},[])
   const base=BUILTIN.find(x=>x.id===id),svc={...base,...(over[id]||{})},fees=svc.fees||[]
-  const save=async()=>{
+  const propose=()=>{
     if(lock.current||loadState!=='ready')return
-    const next=fees.map((f,i)=>({label:f.label,price:String(vals[i]??f.price).trim()}))
+    const next=fees.map((f,i)=>({...f,price:String(vals[i]??f.price).trim()}))
     const changed=next.map((entry,i)=>({...entry,old:fees[i].price})).filter(entry=>entry.price!==String(entry.old))
     if(!changed.length){setSt('مفيش تغيير في الأسعار.');return}
     if(!src.trim()||changed.some(entry=>!entry.price)){setSt('اكتب السعر الجديد ومصدره قبل الحفظ.');return}
-    lock.current=true;setSaving(true);setSt('')
+    setReviewError('');setSt('');setReview({id,name:svc.name,expected:over[id]||null,base,fees:structuredClone(fees),next,changed,source:src.trim()})
+  }
+  const save=async()=>{
+    if(lock.current||!review||loadState!=='ready'||reviewError)return
+    lock.current=true;setSaving(true);setReviewError('')
+    const approved=review
     try{
-      const ref=doc(db,'services',id)
-      const auditRef=doc(collection(db,'auditLog'))
-      const logs=changed.map(()=>doc(collection(db,'priceLog')))
+      const ref=doc(db,'services',approved.id),auditRef=doc(collection(db,'auditLog')),logs=approved.changed.map(()=>doc(collection(db,'priceLog')))
       await runTransaction(db,async tx=>{
-        const current=await tx.get(ref)
-        const currentFees=current.data()?.fees||base.fees||[]
-        if(currentFees.length!==fees.length||currentFees.some((fee,i)=>fee.label!==fees[i].label||String(fee.price)!==String(fees[i].price))){
-          throw new Error('الأسعار اتغيّرت أثناء التعديل. حدّث البيانات وراجع الأسعار من جديد.')
-        }
-        tx.set(ref,{...(!current.exists()?base:{}),fees:next,verifiedAt:new Date().toISOString().slice(0,10),source:src.trim()},{merge:true})
-        changed.forEach((entry,i)=>tx.set(logs[i],{svc:id,svcName:svc.name,label:entry.label,old:String(entry.old),new:entry.price,source:src.trim(),by:auth.currentUser.email,ts:serverTimestamp()}))
-        tx.set(auditRef,{action:'تحديث سعر',detail:svc.name,by:auth.currentUser.email,ts:serverTimestamp()})
+        const current=await tx.get(ref),fresh=current.exists()?current.data():null
+        if(!sameService(fresh,approved.expected))throw new Error('السجل اتغيّر أثناء المراجعة، حتى لو السعر نفسه. ألغِ المراجعة وحدّث البيانات وراجع الهدف من جديد. مسودتك لسه موجودة.')
+        const effective={...approved.base,...(fresh||{}),fees:approved.fees}
+        const patch=servicePricePatch(effective,approved.next,approved.source,new Date().toISOString())
+        if(!patch)throw new Error('مفيش تغيير في الأسعار.')
+        tx.set(ref,{...(!current.exists()?approved.base:{}),...patch},{merge:true})
+        approved.changed.forEach((entry,i)=>tx.set(logs[i],{svc:approved.id,svcName:approved.name,label:entry.label,old:String(entry.old),new:entry.price,source:approved.source,by:auth.currentUser.email,ts:serverTimestamp()}))
+        tx.set(auditRef,{action:'تحديث سعر',target:approved.id,detail:approved.name,by:auth.currentUser.email,ts:serverTimestamp()})
       })
-      invalidateRefCache('services');setVals({});setSrc('');setSt('تم تحديث السعر وتسجيله.');await load()
-    }catch(e){setSt('فشل: '+e.message)}
+      invalidateRefCache('services');setReview(null);setVals({});setSrc('');setSt('تم تحديث السعر وتسجيله كغير مؤكد. دليل مراجعة الرسوم القديم ما انتقلش للمبلغ الجديد.');await load()
+    }catch(e){setReviewError(e.message||'تعذر حفظ الأسعار. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')}
     finally{lock.current=false;setSaving(false)}
   }
+
   const reviewList = BUILTIN.map(x => {
     const merged={...x,...(over[x.id]||{})}
     const review=serviceReviewStatus(merged)
@@ -53,16 +71,16 @@ export default function AdminPrices(){
   const unconfirmedFees=reviewList.filter(r=>!r.feesReviewed||r.state==='stale').length
 
   return <div className="space-y-3">
-    <PageHeader title="أسعار الخدمات" actions={<Button disabled={saving||loadState==='loading'} onClick={load}>تحديث البيانات</Button>}/>
+    <PageHeader title="أسعار الخدمات" actions={<Button disabled={saving||loadState==='loading'||!!review} onClick={()=>{if(abandon()){setVals({});setSrc('');load()}}}>تحديث البيانات</Button>}/>
     <div className={card+' space-y-2'}>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">حوكمة المحتوى وحالة المراجعة</h2>
         {loadState==='ready'&&<span className="rounded-full bg-coral/15 px-2.5 py-0.5 text-xs font-bold text-coral">{unconfirmedFees} خدمة من {reviewList.length} رسومها محتاجة تحقق أو مراجعة حديثة</span>}
       </div>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
         {reviewList.slice(0, 6).map(r => (
-          <div key={r.id} className="flex flex-col items-start gap-1 rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
-            <span className="truncate font-semibold">{r.name}</span>
+          <div key={r.id} className="flex min-w-0 flex-col items-start gap-1 rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
+            <span className="w-full min-w-0 break-words font-semibold">{r.name}</span>
             <span className="text-slate-500 dark:text-slate-400">{r.feesReviewed&&r.state!=='stale'?'فحص حقول يشمل الرسوم، مش ضمان سعر حالي':'الرسوم غير مؤكدة'} · <bdi>{r.date||'بدون تاريخ فحص'}</bdi></span>
           </div>
         ))}
@@ -70,19 +88,22 @@ export default function AdminPrices(){
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">تحديث سعر</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400">لما تلاقي تغيير سعر حقيقي (من مصدر رسمي أو خبر موثوق)، اختار الخدمة وعدّل الرقم واكتب المصدر. التغيير بيتسجل بالسعر القديم والجديد.</p>
-      <select aria-label="الخدمة" disabled={saving} className={inp} value={id} onChange={e=>{setId(e.target.value);setVals({})}}>{BUILTIN.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select>
-      {fees.map((f,i)=><div key={i} className="flex items-center gap-2 text-sm"><span className="flex-1">{f.label}</span><span className="text-slate-500 dark:text-slate-400">{f.price}</span><span>←</span><input className="w-24 rounded-lg border border-slate-300 px-2 py-1" dir="ltr" aria-label={`سعر ${f.label}`} disabled={saving} placeholder={String(f.price)} value={vals[i]??''} onChange={e=>setVals({...vals,[i]:e.target.value})}/></div>)}
+      <p className="text-xs text-slate-500 dark:text-slate-400">لما تلاقي تغيير سعر حقيقي (من مصدر رسمي أو خبر موثوق)، اختار الخدمة وعدّل الرقم واكتب المصدر. التغيير بيتسجل بالسعر القديم والجديد كإدخال غير مؤكد. الحفظ مش مراجعة رسمية للرسوم، ومش بيغيّر مصدر أو تاريخ فحص باقي الحقول.</p>
+      <select aria-label="الخدمة" disabled={saving||!!review||loadState!=='ready'} className={inp} value={id} onChange={e=>{if(abandon()){setId(e.target.value);setVals({});setSrc('');setSt('')}}}>{BUILTIN.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select>
+      {fees.map((f,i)=><div key={i} className="flex items-center gap-2 text-sm"><span className="flex-1">{f.label}</span><span className="text-slate-500 dark:text-slate-400">{f.price}</span><span>←</span><input className="w-24 rounded-lg border border-slate-300 px-2 py-1" dir="ltr" aria-label={`سعر ${f.label}`} disabled={saving||!!review||loadState!=='ready'} placeholder={String(f.price)} value={vals[i]??''} onChange={e=>setVals({...vals,[i]:e.target.value})}/></div>)}
       {!fees.length&&<p className="text-xs text-slate-500 dark:text-slate-400">الخدمة دي مفيهاش رسوم.</p>}
-      <input aria-label="مصدر السعر" disabled={saving} className={inp} dir="ltr" placeholder="رابط أو اسم المصدر" value={src} onChange={e=>setSrc(e.target.value)}/>
-      <Button variant="primary" disabled={saving||loadState!=='ready'} onClick={save}>{saving?'جاري الحفظ…':'حفظ التغيير'}</Button>
+      <input aria-label="مصدر السعر" disabled={saving||!!review||loadState!=='ready'} className={inp} dir="ltr" placeholder="رابط أو اسم المصدر" value={src} onChange={e=>setSrc(e.target.value)}/>
+      <Button variant="primary" disabled={saving||!!review||loadState!=='ready'} onClick={propose}>{saving?'جاري الحفظ…':'مراجعة تغيير الأسعار'}</Button>
       {loadState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">الأسعار الحالية ما اتحمّلتش. حدّث البيانات قبل التعديل.</p>}
       {st&&<p role="status" className="text-xs font-semibold">{st}</p>}
     </div>
-    <h3 className="text-sm font-bold">سجل تغييرات الأسعار (أحدث 30 سجل)</h3>
+    <ConfirmModal open={!!review} title={'مراجعة أسعار: '+(review?.name||'')} confirmText={saving?'جاري الحفظ…':'تأكيد حفظ الأسعار'} confirmDisabled={saving||!!reviewError} cancelDisabled={saving} error={reviewError} onCancel={()=>{if(!saving)setReview(null)}} onConfirm={save} message={<span className="block max-h-[55dvh] overflow-y-auto"><span className="block break-all" dir="ltr">{review?.id}</span>{review?.changed.map((entry,i)=><span key={i} className="my-2 block rounded-lg border p-2 break-words">{entry.label}<span className="block">قبل: <bdi>{String(entry.old)}</bdi></span><span className="block">بعد: <bdi>{entry.price}</bdi></span></span>)}<span className="block break-words">مصدر الإدخال: {review?.source}</span><span className="mt-2 block">الحفظ إدخال غير مؤكد، مش اعتماد رسمي. السجل اتغيّر بعد تحميله؟ الحفظ هيتوقف، والمسودة هتفضل موجودة عند الإلغاء.</span></span>}/>
+    <h3 className="text-sm font-bold">سجل تغييرات الأسعار</h3>
+    <p className="text-xs">محمّل {log.length} تغيير،30في الدفعة. ترتيب حقل التاريخ ثم الهوية، والسجلات بدون تاريخ مش ضمن القراءة. الدفعات مش لقطة ثابتة لكل التاريخ.</p>
+    <div className="flex flex-wrap gap-2"><Button disabled={historyState==='loading'||saving} onClick={()=>loadHistory(false)}>تحديث سجل الأسعار</Button>{historyMore&&<Button disabled={historyState==='loading'||saving} onClick={()=>loadHistory(true)}>تحميل 30 تغيير إضافي</Button>}</div>
     {log.map(x=><div key={x.id} className={card+' text-sm'}><p className="font-bold">{x.svcName} · {x.label}</p><p>{x.old} ج ← {x.new} ج</p><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{x.source||''} · {x.by}</p></div>)}
     {historyState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
-    {historyState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل الأسعار ما اتحمّلش.</p>}
+    {historyState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل الأسعار ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
     {historyState==='ready'&&!log.length&&<p className="text-sm text-slate-500 dark:text-slate-400">لسه مفيش تغييرات متسجلة.</p>}
   </div>
 }

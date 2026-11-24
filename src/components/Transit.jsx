@@ -1,3 +1,4 @@
+import {isValidHttpsUrl} from '../utils/dataValidation'
 import EnrDatedSamples from './EnrDatedSamples'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
@@ -234,10 +235,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <span className="rounded-xl bg-brand/10 px-3 py-1 text-[11px] font-bold text-brand">{metroMapSlide?'إخفاء الخريطة ▲':'عرض الخريطة ▼'}</span>
         </button>
         {metroMapSlide&&<div className="space-y-2 pt-1">
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
             <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" className="w-full max-h-64 object-cover object-top"/>
           </button>
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة 🔍</button>
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة 🔍</button>
         </div>}
       </div>
       <div className="grid grid-cols-3 gap-1.5">
@@ -468,6 +469,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 <span className="min-w-0">{h.fareVerifiedAt?<>الأجرة: <strong className="text-brand">{h.fare}</strong></>:'الأجرة غير موثقة حالياً'}</span>
                 {h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">الاتجاهات ↗</a>}
               </div>
+              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-[10px] text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {h.contentEdit.sourceDate} · <a href={h.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد تشغيل الخطوط.</p>}
               {h.note&&<p className="text-[10px] text-slate-400">{h.note}</p>}
             </div>)}
           </div>
@@ -491,8 +493,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 <span className="text-[10px] font-bold text-brand">{b.type||'نقل جماعي'} · {b.fareVerifiedAt ? b.fare : 'الأجرة غير موثقة حالياً'}</span>
               </div>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
-              {b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
-              {b.currentOperationConfirmed===false&&<p className="text-[10px] text-slate-500 dark:text-slate-400">مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.</p>}
+              {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
+              {b.note&&<p className="text-[10px] text-slate-500 dark:text-slate-400">{b.note}</p>}
+              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-[10px] text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{b.contentEdit.sourceDate}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
+              {b.currentOperationConfirmed===false&&<p className="text-[10px] text-slate-500 dark:text-slate-400">{b.contentEdit?'التشغيل الحالي غير مؤكد، راجع الجهة قبل التحرك.':'مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.'}</p>}
             </div>
           ))}
         </div>
@@ -543,6 +547,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <button type="button" onClick={()=>shareTripCard({title:`قطار ${t.no} · ${t.type}`,from:t.leg.from,to:t.leg.to,price:t.priceVerifiedAt?t.price:undefined,stationsCount:t.stops.length,schedule:t.leg.scheduled?`${t.leg.dep||'—'} · ${t.leg.arr||'—'}`:'راجع جدول الحجز',note:`المحطات المسجّلة: ${t.stops.join(' ← ')} · enr.gov.eg`,modeLabel:'سكك حديد مصر'},`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)} className="rounded-lg bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>
+        {t.contentEdit?.verification==='unconfirmed'&&<p data-testid="train-manual-entry" className="text-[11px] leading-6 text-amber-800 dark:text-amber-200">إدخال يدوي غير مؤكد · <bdi>{t.contentEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(t.contentEdit.sourceUrl||'')?t.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. رقم القطار ومحطاته محفوظة؛ المصدر القديم مش اعتماد للمواعيد أو الدرجة المعدلة. راجع الجهة لتاريخ رحلتك.</p>}
         <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد استرشادية من الدليل'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
         {siteContent.trainNotes[t.no]&&<p className="rounded-xl bg-amber-50 px-3 py-2 leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة من فريق رفيق (آخر مراجعة <bdi dir="ltr" className="whitespace-nowrap">{siteContent.trainNotes[t.no].reviewedAt}</bdi>): {siteContent.trainNotes[t.no].note}{siteContent.trainNotes[t.no].source&&<> <a className="font-bold underline" href={siteContent.trainNotes[t.no].source} target="_blank" rel="noopener noreferrer">المصدر</a></>}</p>}
         <details className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
@@ -656,7 +661,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-[11px] leading-6 text-amber-800 dark:text-amber-200">إدخال يدوي غير مؤكد · <bdi>{item.contentEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:<CatalogEvidence record={item}/>}{item.catalogBatch&&<p className="text-[11px] text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
             <span>💰 <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد غير مؤكد (اتأكد من الشركة)'}: {item.schedule||'راجع الشركة'}</span>
@@ -669,7 +674,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
               :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${m.observedOn})، فمفيش سعر مؤكد من هناك.`
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-[11px] leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            {item.url&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>الموقع الرسمي للحجز</a>}
+            {isValidHttpsUrl(item.url)&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-[11px] font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>موقع الشركة المذكور</a>}
             <button type="button" onClick={()=>shareTripCard({title:item.company,from:item.from,to:item.to,price:item.fareVerifiedAt?item.fare:undefined,duration:item.duration,schedule:item.scheduleVerifiedAt?item.schedule:'راجع موقع الشركة',note:item.route,modeLabel:'رحلات الأتوبيس'},`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>)}
@@ -679,10 +684,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       <div onClick={e=>e.stopPropagation()} className="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-white">
         <span className="text-xs font-extrabold truncate">🗺️ خريطة مترو القاهرة (اسحب وكبّر بإصبعين)</span>
         <div className="flex shrink-0 items-center gap-1.5" dir="ltr">
-          <button type="button" onClick={()=>setMetroZoom(z=>{const nz=Math.max(1,Number((z-0.4).toFixed(2)));if(nz===1)setMetroPan({x:0,y:0});return nz})} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">−</button>
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0})}} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">{Math.round(metroZoom*100)}%</button>
-          <button type="button" onClick={()=>setMetroZoom(z=>Math.min(5,Number((z+0.5).toFixed(2))))} className="shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">+</button>
-          <button type="button" onClick={()=>setMetroMapOpen(false)} className="shrink-0 whitespace-nowrap rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm active:bg-rose-700" dir="rtl">✕ إغلاق</button>
+          <button type="button" onClick={()=>setMetroZoom(z=>{const nz=Math.max(1,Number((z-0.4).toFixed(2)));if(nz===1)setMetroPan({x:0,y:0});return nz})} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">−</button>
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0})}} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">{Math.round(metroZoom*100)}%</button>
+          <button type="button" onClick={()=>setMetroZoom(z=>Math.min(5,Number((z+0.5).toFixed(2))))} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">+</button>
+          <button type="button" onClick={()=>setMetroMapOpen(false)} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm active:bg-rose-700" dir="rtl">✕ إغلاق</button>
         </div>
       </div>
       <div

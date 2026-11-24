@@ -7,11 +7,16 @@ import { PLAN_PRICES } from './utils/planPricing'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
+import {promoCreateReview,promoExtendReview} from './admin/promoReview'
+import {sameService} from './admin/serviceEditor'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { REVIEW_STATES } from './admin/paymentMetrics'
+import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
+import {readPromoSource} from './admin/promoSourceRead'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -54,6 +59,9 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const [codesLoad,setCodesLoad]=useState('loading')
   const [redemptionsLoad,setRedemptionsLoad]=useState('loading')
   const loadRevision=useRef(0)
+  const inventoryLock=useRef(false)
+  const [codesCursor,setCodesCursor]=useState(null),[redemptionsCursor,setRedemptionsCursor]=useState(null)
+  const [codesMore,setCodesMore]=useState('ready'),[redemptionsMore,setRedemptionsMore]=useState('ready')
   const [redemptions, setRedemptions] = useState([])
   const [payReqs, setPayReqs] = useState([])
   const [reqFilter, setReqFilter] = useState('pending')
@@ -86,34 +94,62 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const pricingLock = useRef(false)
   const [pricingLoad, setPricingLoad] = useState('loading')
   const [pricingSaving, setPricingSaving] = useState(false)
+  const [pricingBaseline,setPricingBaseline]=useState(null),[pricingLoaded,setPricingLoaded]=useState(null),[pricingReview,setPricingReview]=useState(null),[pricingError,setPricingError]=useState('')
+  const pricingDirty=pricingLoad==='ready'&&JSON.stringify(pricing)!==JSON.stringify(pricingLoaded)
+  useAdminDraftProtection(pricingDirty,pricingSaving)
+  const reloadPricing=()=>{if(pricingSaving||pricingReview)return;if(!pricingDirty||window.confirm('فيه إعدادات أسعار غير محفوظة. تستبدل المسودة بالنسخة من الخادم؟'))load()}
+  const [promoReview,setPromoReview]=useState(null),[promoBusy,setPromoBusy]=useState(false),[promoError,setPromoError]=useState('')
+  const promoLock=useRef(false)
+  useAdminDraftProtection(false,promoBusy)
+  const [flagReview,setFlagReview]=useState(null),[flagError,setFlagError]=useState('')
+  const flagLock=useRef(false)
   const [updatingCode, setUpdatingCode] = useState(false)
+  useAdminDraftProtection(false,updatingCode)
   const [receiptModal, setReceiptModal] = useState(null)
   const [rcZoom, setRcZoom] = useState(1)
   const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
 
-  const load = async () => {
+  const load = async (skipPricing=false) => {
     if(!managePricing)return
     const revision=++loadRevision.current
-    setCodesLoad('loading');setRedemptionsLoad('loading');setPricingLoad('loading')
-    setCodes([]);setRedemptions([])
+    setCodesLoad('loading');setRedemptionsLoad('loading');if(!skipPricing)setPricingLoad('loading')
+    setCodes([]);setRedemptions([]);setCodesCursor(null);setRedemptionsCursor(null);setCodesMore('ready');setRedemptionsMore('ready')
     await Promise.all([
       (async()=>{try{
-        const cSnap=await getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(80)))
+        const cSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoCodes'),orderBy('createdAt','desc'),limit(81))))
         if(revision!==loadRevision.current)return
-        setCodes(cSnap.docs.map(d=>({id:d.id,...d.data()})));setCodesLoad('ready')
+        const page=promoInventoryPage(cSnap,80);setCodes(page.rows);setCodesCursor(page.next);setCodesLoad('ready')
       }catch{if(revision===loadRevision.current)setCodesLoad('error')}})(),
       (async()=>{try{
-        const rSnap=await getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(40)))
+        const rSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoRedemptions'),orderBy('redeemedAt','desc'),limit(41))))
         if(revision!==loadRevision.current)return
-        setRedemptions(rSnap.docs.map(d=>({id:d.id,...d.data()})));setRedemptionsLoad('ready')
+        const page=promoInventoryPage(rSnap,40);setRedemptions(page.rows);setRedemptionsCursor(page.next);setRedemptionsLoad('ready')
       }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
       (async()=>{try{
-        const pSnap=await getDocFromServer(doc(db,'settings','pricing'))
+        if(skipPricing)return
+        const pSnap=await readPromoSource(()=>getDocFromServer(doc(db,'settings','pricing')))
         if(revision!==loadRevision.current)return
-        if(pSnap.exists())setPricing(p=>({...p,...pSnap.data()}))
+        const next={showPlans:false,...PLAN_PRICES,instapayHandle:'instapay.me/rafeeq',paypalUrl:'',paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note:'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.',...(pSnap.data()||{})}
+        setPricingBaseline(pSnap.exists()?pSnap.data():null);setPricing(next);setPricingLoaded(next)
         setPricingLoad('ready')
       }catch{if(revision===loadRevision.current)setPricingLoad('error')}})()
     ])
+  }
+
+  const moreInventory=async kind=>{
+    const isCodes=kind==='codes',cursor=isCodes?codesCursor:redemptionsCursor
+    if(!managePricing||promoBusy||updatingCode||flagReview||promoReview||inventoryLock.current||!cursor||codesLoad==='loading'||redemptionsLoad==='loading')return
+    inventoryLock.current=true
+    const revision=loadRevision.current,setMore=isCodes?setCodesMore:setRedemptionsMore
+    setMore('loading')
+    try{
+      const snapshot=await readPromoSource(()=>getDocsFromServer(query(collection(db,isCodes?'promoCodes':'promoRedemptions'),orderBy(isCodes?'createdAt':'redeemedAt','desc'),startAfter(cursor),limit(isCodes?81:41))))
+      if(revision!==loadRevision.current)return
+      const page=promoInventoryPage(snapshot,isCodes?80:40)
+      ;(isCodes?setCodes:setRedemptions)(rows=>appendPromoInventory(rows,page.rows))
+      ;(isCodes?setCodesCursor:setRedemptionsCursor)(page.next);setMore('ready')
+    }catch{if(revision===loadRevision.current)setMore('error')}
+    finally{inventoryLock.current=false}
   }
 
   useEffect(() => { load();return()=>{loadRevision.current++} }, [managePricing])
@@ -127,7 +163,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     ]
     const requests = query(collection(db, 'paymentRequests'), ...filters, orderBy('createdAt', 'desc'),
       ...(cursor ? [startAfter(cursor)] : []), limit(PAGE_SIZE + 1))
-    getDocsFromServer(requests).then(snapshot => {
+    readPromoSource(()=>getDocsFromServer(requests)).then(snapshot => {
       if (!active) return
       const page = snapshot.docs.slice(0, PAGE_SIZE)
       setPayReqs(page.map(item => ({ ...item.data(), id: item.id })))
@@ -147,26 +183,24 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     const amounts = Object.fromEntries(Object.keys(PLAN_PRICES).map(key => [key, Number(pricing[key])]))
     if (Object.values(amounts).some(value => !Number.isFinite(value) || value <= 0)) { setMsg('اكتب أسعار موجبة لكل الباقات.'); return }
     if (pricing.paypalUrl?.trim() && !isValidHttpsUrl(pricing.paypalUrl.trim())) { setMsg('رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.'); return }
-    pricingLock.current = true
-    setPricingSaving(true)
-    setMsg('')
-    try {
-      await setDoc(doc(db, 'settings', 'pricing'), {
-        showPlans: !!pricing.showPlans,
-        instapayEnabled: pricing.instapayEnabled !== false,
-        paypalEnabled: pricing.paypalEnabled !== false,
-        ...amounts,
-        instapayHandle: String(pricing.instapayHandle || '').trim(),
-        paypalUrl: String(pricing.paypalUrl || '').trim(),
-        paymentEmails: String(pricing.paymentEmails || '').trim(),
-        note: String(pricing.note || '').trim(),
-        updatedAt: new Date().toISOString()
-      }, { merge: true })
-      await audit('pricing_update', `show=${!!pricing.showPlans}, ${pricing.monthlyEgp}/${pricing.quarterlyEgp}/${pricing.yearlyEgp} EGP`)
-      setMsg('تم حفظ خطط الأسعار وإيميلات الاستلام بنجاح.')
-    } catch (err) {
-      setMsg('فشل حفظ الأسعار: ' + err.message)
-    } finally { pricingLock.current = false; setPricingSaving(false) }
+    const patch={showPlans:!!pricing.showPlans,instapayEnabled:pricing.instapayEnabled!==false,paypalEnabled:pricing.paypalEnabled!==false,...amounts,instapayHandle:String(pricing.instapayHandle||'').trim(),paypalUrl:String(pricing.paypalUrl||'').trim(),paymentEmails:String(pricing.paymentEmails||'').trim(),note:String(pricing.note||'').trim()}
+    setPricingError('');setPricingReview({patch,expected:pricingBaseline})
+  }
+  const confirmPricing=async()=>{
+    if(pricingLock.current||!pricingReview||pricingError)return
+    pricingLock.current=true;setPricingSaving(true);setMsg('')
+    const approved=pricingReview
+    try{
+      const ref=doc(db,'settings','pricing'),auditRef=doc(collection(db,'auditLog'))
+      await runTransaction(db,async tx=>{
+        const fresh=await tx.get(ref)
+        if(!sameService(fresh.exists()?fresh.data():null,approved.expected))throw Error('إعدادات الأسعار أو حسابات الاستلام اتغيّرت من نسخة تانية. ألغِ المراجعة وحدّث المصدر قبل المحاولة. مسودتك لسه موجودة.')
+        tx.set(ref,{...approved.patch,updatedAt:new Date().toISOString()},{merge:true})
+        tx.set(auditRef,{action:'pricing_update',target:'settings/pricing',detail:'Reviewed pricing and payment destination settings',by:auth.currentUser?.email||'',ts:serverTimestamp()})
+      })
+      setPricingReview(null);setMsg('تم حفظ إعدادات الأسعار وطرق الاستلام وسجل التدقيق معًا.');await load()
+    }catch(err){setPricingError(err.message||'تعذر حفظ إعدادات الأسعار.')}
+    finally{pricingLock.current=false;setPricingSaving(false)}
   }
 
   const handlePayRequest = async (reqItem, decision, verifiedReference) => {
@@ -237,66 +271,48 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     }
   }
 
-  const generate = async e => {
+  const generate = e => {
     e.preventDefault()
-    setMsg('')
-    const list = count === 1 && customCode.trim()
-      ? [customCode.trim().toUpperCase()]
-      : Array.from({ length: Math.min(50, Math.max(1, Number(count) || 1)) }, () => randCode('RFQ'))
-    try {
-      const tok = await auth.currentUser.getIdToken()
-      const res = await fetch(apiUrl('/api/promo'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_create', codes: list, packageName: pkg, durationDays: Number(days), maxUses: Number(maxUses), expiresAt })
-      })
-      const j = await res.json()
-      if (!res.ok) throw new Error(j.error || 'فشل الإنشاء')
-      await audit('promo_create', `${j.created} codes (${pkg}, ${days}d)`)
-      setCustomCode('')
-      setMsg(`تم إنشاء ${j.created} كود بنجاح — يمكنك تصديرها الآن كملف CSV / Excel.`)
-      load()
-    } catch (err) {
-      setMsg('خطأ: ' + err.message)
-    }
+    if(promoLock.current||promoReview)return
+    try{
+      const list=Number(count)===1&&customCode.trim()?[customCode.trim()]:Array.from({length:Math.min(50,Math.max(1,Number(count)||1))},()=>randCode('RFQ'))
+      setPromoError('');setPromoReview(promoCreateReview({codes:list,packageName:pkg,durationDays:days,maxUses,expiresAt}));setMsg('')
+    }catch(err){setMsg(err.message)}
+  }
+  const confirmPromo=async()=>{
+    if(promoLock.current||!promoReview||promoError)return
+    const approved=promoReview
+    promoLock.current=true;setPromoBusy(true)
+    try{
+      const result=await adminApi('/api/promo',approved)
+      if(!result.ok)throw Error(result.error||'تعذر تنفيذ العملية.')
+      setPromoReview(null)
+      if(approved.action==='admin_create'){setCustomCode('');setMsg(`تم إنشاء ${result.created} كود بنجاح.`);await load(true)}
+      else{setExtendUid('');setMsg(`تم تمديد الاشتراك حتى ${result.expiresAt.slice(0,10)}`)}
+    }catch(err){setPromoError((err.message||'تعذر تأكيد النتيجة.')+' لو الاتصال انقطع، راجع الأكواد أو اشتراك المستخدم قبل إعادة العملية لتجنب التكرار.')}
+    finally{promoLock.current=false;setPromoBusy(false)}
   }
 
-  const toggleFlag = async (c, field) => {
-    if (updatingCode) return
-    const value = !c[field]
-    setUpdatingCode(true)
-    setMsg('')
-    try {
-      const result = await adminApi('/api/promo', { action: 'admin_update_code_status', code: c.id, field, value })
-      if (!result.ok) throw new Error(result.error)
-      setCodes(rows => rows.map(row => row.id === c.id ? { ...row, [field]: value } : row))
-      setMsg('تم تحديث حالة كود الخصم.')
-    } catch (e) {
-      setMsg('فشل التعديل: ' + e.message)
-      load()
-    } finally {
-      setUpdatingCode(false)
-    }
+  const toggleFlag = (c,field)=>{
+    if(flagLock.current||flagReview)return
+    setFlagError('');setFlagReview({code:c.id,field,value:!c[field],expectedFlags:{paused:!!c.paused,revoked:!!c.revoked},packageName:c.packageName||'Rafeeq Pro',durationDays:c.durationDays,maxUses:c.maxUses,usedCount:c.usedCount})
+  }
+  const confirmFlag=async()=>{
+    if(flagLock.current||!flagReview||flagError)return
+    const approved=flagReview
+    flagLock.current=true;setUpdatingCode(true);setMsg('')
+    try{
+      const result=await adminApi('/api/promo',{action:'admin_update_code_status',code:approved.code,field:approved.field,value:approved.value,expectedFlags:approved.expectedFlags})
+      if(!result.ok)throw Error(result.error||'تعذر تعديل الكود.')
+      setCodes(rows=>rows.map(row=>row.id===approved.code?{...row,[approved.field]:approved.value}:row));setFlagReview(null);setMsg('تم تحديث حالة كود الخصم.')
+    }catch(err){setFlagError((err.message||'تعذر تأكيد النتيجة.')+' راجع الحالة الحالية قبل إعادة العملية.')}
+    finally{flagLock.current=false;setUpdatingCode(false)}
   }
 
-  const extendSub = async e => {
+  const extendSub=e=>{
     e.preventDefault()
-    if (!extendUid.trim()) return
-    try {
-      const tok = await auth.currentUser.getIdToken()
-      const res = await fetch(apiUrl('/api/promo'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
-        body: JSON.stringify({ action: 'admin_extend', uid: extendUid.trim(), addDays: Number(extendDays) || 30 })
-      })
-      const j = await res.json()
-      if (!res.ok) throw new Error(j.error || 'فشل التمديد')
-      await audit('sub_extend', `${extendUid.trim()} +${extendDays}d`)
-      setExtendUid('')
-      setMsg(`تم تمديد الاشتراك حتى ${j.expiresAt.slice(0, 10)}`)
-    } catch (err) {
-      setMsg('خطأ: ' + err.message)
-    }
+    if(promoLock.current||promoReview)return
+    try{setPromoError('');setPromoReview(promoExtendReview(extendUid,extendDays));setMsg('')}catch(err){setMsg(err.message)}
   }
 
   const nq = searchQ.trim().toLowerCase()
@@ -377,7 +393,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       </div>
 
       {managePricing && <>
-      <form onSubmit={savePricing} className={card + ' space-y-3'}>
+      <form onSubmit={savePricing} className={card + ' space-y-3'}><fieldset disabled={pricingSaving||!!pricingReview||pricingLoad!=='ready'} className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
           <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold dark:bg-night">
@@ -404,12 +420,14 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
-        <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'حفظ إعدادات الأسعار'}</Button>
+        <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'مراجعة إعدادات الأسعار'}</Button>
         {pricingLoad==='loading'&&<p role="status" className="text-sm">جاري تحميل إعدادات الأسعار…</p>}
-        {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={load}>حاول تاني</Button></p>}
-      </form>
+        {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={reloadPricing}>حاول تاني</Button></p>}
+      </fieldset><Button disabled={pricingSaving||!!pricingReview||pricingLoad==='loading'} onClick={reloadPricing}>تحديث إعدادات الأسعار من الخادم</Button></form>
+      <ConfirmModal open={!!pricingReview} title="مراجعة الأسعار وطرق الاستلام" confirmText="تأكيد حفظ إعدادات الأسعار" confirmDisabled={pricingSaving||!!pricingError} cancelDisabled={pricingSaving} error={pricingError} onCancel={()=>{if(!pricingSaving)setPricingReview(null)}} onConfirm={confirmPricing} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">تغيير الأسعار وحسابات الاستلام يؤثر على المستخدمين. راجع الوجهات والأرقام قبل التأكيد.</span>{pricingReview&&Object.entries(pricingReview.patch).map(([key,value])=><span key={key} className="block border-t pt-1"><b>{({showPlans:'إظهار الخطط',instapayEnabled:'InstaPay مفعّل',paypalEnabled:'PayPal مفعّل',monthlyEgp:'شهري ج.م',quarterlyEgp:'3 شهور ج.م',yearlyEgp:'سنوي ج.م',monthlyUsd:'شهري دولار',quarterlyUsd:'3 شهور دولار',yearlyUsd:'سنوي دولار',instapayHandle:'حساب InstaPay',paypalUrl:'رابط PayPal',paymentEmails:'إيميلات الإثبات',note:'تعليمات الدفع'})[key]||key}</b><span className="block">قبل: <bdi>{typeof pricingReview.expected?.[key]==='boolean'?(pricingReview.expected[key]?'نعم':'لا'):String(pricingReview.expected?.[key]??'غير مسجل')}</bdi></span><span className="block">بعد: <bdi>{typeof value==='boolean'?(value?'نعم':'لا'):String(value)}</bdi></span></span>)}<span className="block">أي تغيير متزامن يوقف الحفظ، والإلغاء يحافظ على المسودة.</span></span>}/>
 
-      <form onSubmit={generate} className={card + ' space-y-3'}>
+      <ConfirmModal open={!!flagReview} danger={flagReview?.value===true} title="مراجعة تغيير حالة الكود" confirmText="تأكيد تغيير الحالة" confirmDisabled={updatingCode||!!flagError} cancelDisabled={updatingCode} error={flagError} onCancel={()=>{if(!updatingCode)setFlagReview(null)}} onConfirm={confirmFlag} message={<span className="block space-y-2 break-words"><bdi className="block font-bold">{flagReview?.code}</bdi><span className="block">الباقة: {flagReview?.packageName}. المدة: {flagReview?.durationDays} يوم.</span><span className="block">الاستخدامات: {flagReview?.usedCount||0} من {flagReview?.maxUses||1}</span><span className="block">الحالة المعروضة: {flagReview?.expectedFlags.revoked?'ملغي':flagReview?.expectedFlags.paused?'موقوف مؤقتًا':'متاح'}</span><span className="block font-bold">الإجراء: {flagReview?.field==='revoked'?(flagReview?.value?'إلغاء الكود':'التراجع عن إلغاء الكود'):(flagReview?.value?'إيقاف مؤقت':'إعادة التشغيل')}</span><span className="block">لو الحالة اتغيّرت بعد عرضها، العملية هتتوقف. الإلغاء لا يغيّر الكود.</span></span>}/>
+      <form onSubmit={generate} className={card + ' space-y-3'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-3">
         <h2 className="font-bold">توليد أكواد البرومو والاشتراكات</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div><label className={lbl}>اسم الباقة</label><input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" /></div>
@@ -421,27 +439,28 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           {count === 1 && <div><label className={lbl}>كود مخصص (اختياري — مثل WELCOME7)</label><input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" /></div>}
           <div><label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label><input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
         </div>
-        <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white">إنشاء الأكواد</button>
-      </form>
+        <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white">مراجعة إنشاء الأكواد</button>
+      </fieldset></form>
 
-      <form onSubmit={extendSub} className={card + ' space-y-2'}>
+      <form onSubmit={extendSub} className={card + ' space-y-2'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-2">
         <h3 className="text-sm font-bold">تفعيل / تمديد اشتراك مستخدم (UID)</h3>
         <div className="flex flex-wrap items-end gap-2">
           <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم (UID)</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" /></div>
           <div className="w-28"><label className={lbl}>أيام إضافية</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
-          <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">تمديد</button>
+          <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">مراجعة التمديد</button>
         </div>
-      </form>
+      </fieldset></form>
+      <ConfirmModal open={!!promoReview} title={promoReview?.action==='admin_create'?'مراجعة إنشاء أكواد Pro':'مراجعة تمديد اشتراك'} confirmText="تأكيد العملية" confirmDisabled={promoBusy||!!promoError} cancelDisabled={promoBusy} error={promoError} onCancel={()=>{if(!promoBusy)setPromoReview(null)}} onConfirm={confirmPromo} message={<span className="block max-h-[45dvh] overflow-auto break-words space-y-2">{promoReview?.action==='admin_create'?<><span className="block">الباقة: {promoReview.packageName}</span><span className="block">المدة: {promoReview.durationDays} يوم. الاستخدامات لكل كود: {promoReview.maxUses}. العدد: {promoReview.codes.length}</span><span className="block">تنتهي الصلاحية: {promoReview.expiresAt||'بدون تاريخ انتهاء'}</span><bdi className="block whitespace-pre-wrap">{promoReview.codes.join('\n')}</bdi></>:<><span className="block">UID المستهدف: <bdi>{promoReview?.uid}</bdi></span><span className="block">إضافة {promoReview?.addDays} يوم Pro. راجع UID من ملف المستخدم قبل التأكيد. التاريخ النهائي يحسبه الخادم من الاشتراك الحالي.</span></>}<span className="block">لا يتم خصم أو تحويل مال. التأكيد يغيّر صلاحيات Pro أو ينشئ أكواد تمنحها. الإلغاء لا ينفّذ العملية.</span></span>}/>
 
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold">الأكواد المطابقة في العينة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3>
+          <h3 className="text-sm font-bold">الأكواد المطابقة في السجلات المحمّلة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3><Button disabled={updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
           <div className="flex flex-wrap gap-2">
             <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
-            <button type="button" disabled={codesLoad!=='ready'} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
+            <button type="button" disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
           </div>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">القائمة أحدث 80 كود فقط، مش كل الأكواد. إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">المعروض أكواد محمّلة على صفحات، مش إحصاء لكل الأكواد. البحث والتصدير في المحمّل فقط. الأكواد بلا تاريخ إنشاء لا تظهر في الترتيب ده. إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
@@ -449,26 +468,31 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
             </div>
             <div className="flex gap-1.5">
-              <button type="button" disabled={updatingCode || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
-              <button type="button" disabled={updatingCode} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
+              <button type="button" disabled={updatingCode || codesMore==='loading' || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              <button type="button" disabled={updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
             </div>
           </div>
         ))}
         {codesLoad==='loading'&&<p role="status">جاري تحميل أحدث 80 كود…</p>}
-        {codesLoad==='error'&&<p role="alert">قائمة الأكواد ما اتحمّلتش، ده مش معناه مفيش أكواد. <button type="button" className="underline" onClick={load}>إعادة المحاولة</button></p>}
+        {codesLoad==='error'&&<p role="alert">قائمة الأكواد ما اتحمّلتش، ده مش معناه مفيش أكواد. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
+        {codesCursor&&<Button disabled={promoBusy||updatingCode||!!flagReview||!!promoReview||codesMore==='loading'||redemptionsMore==='loading'||codesLoad!=='ready'} onClick={()=>moreInventory('codes')}>{codesMore==='loading'?'جاري تحميل أكواد أقدم…':codesMore==='error'?'إعادة تحميل أكواد أقدم':'تحميل أكواد أقدم'}</Button>}
+        {codesMore==='error'&&<p role="alert">الصفحة التالية من الأكواد ما اتحمّلتش. السجلات المحمّلة محفوظة.</p>}
         {codesLoad==='ready'&&!filteredCodes.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أكواد مطابقة.</p>}
       </div>
 
       <div className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">أحدث التفعيلات ({redemptionsLoad==='ready'?redemptions.length:'—'}، حتى 40 سجل)</h3>
+        <h3 className="text-sm font-bold">التفعيلات المحمّلة ({redemptionsLoad==='ready'?redemptions.length:'—'} سجل)</h3>
         {redemptions.map(r => (
-          <div key={r.id} className="flex justify-between rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
-            <span dir="ltr">{r.code} · {r.email || r.uid}</span>
+          <div key={r.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1 rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
+            <span className="min-w-0 break-all" dir="ltr">{r.code} · {r.email || r.uid}</span>
             <span className="text-slate-500 dark:text-slate-400">{String(r.redeemedAt?.toDate?.()?.toISOString()||r.redeemedAt||'').slice(0,10)}</span>
           </div>
         ))}
         {redemptionsLoad==='loading'&&<p role="status">جاري تحميل أحدث التفعيلات…</p>}
-        {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={load}>إعادة المحاولة</button></p>}
+        {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
+        {redemptionsCursor&&<Button disabled={promoBusy||updatingCode||!!flagReview||!!promoReview||redemptionsMore==='loading'||codesMore==='loading'||redemptionsLoad!=='ready'} onClick={()=>moreInventory('redemptions')}>{redemptionsMore==='loading'?'جاري تحميل تفعيلات أقدم…':redemptionsMore==='error'?'إعادة تحميل تفعيلات أقدم':'تحميل تفعيلات أقدم'}</Button>}
+        {redemptionsMore==='error'&&<p role="alert">الصفحة التالية من التفعيلات ما اتحمّلتش. السجلات المحمّلة محفوظة.</p>}
+        <p className="text-xs text-slate-500">السجل المحمّل مش عدد كل التفعيلات. السجلات بلا تاريخ تفعيل لا تظهر في الترتيب ده.</p>
         {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
 

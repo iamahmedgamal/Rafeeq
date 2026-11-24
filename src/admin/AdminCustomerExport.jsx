@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { GoogleAuthProvider, reauthenticateWithPopup } from 'firebase/auth'
+import { GoogleAuthProvider, onAuthStateChanged, reauthenticateWithPopup } from 'firebase/auth'
 import { collection, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { adminApi } from './api'
+import {createExportSession} from './exportSession'
+import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { createExportWriter } from './customerExportFormat'
 
 const SECTIONS = [['all','كل الأقسام'],['accounts','الحسابات والملفات الشخصية'],['payments','الاشتراكات والمدفوعات'],['support','تذاكر الدعم ورسائلها'],['community','المجتمع والبلاغات'],['rewards','الإحالات والنقاط'],['activity','النشاط والمواصلات'],['notifications','الإشعارات والأتمتة']]
@@ -32,10 +34,22 @@ export default function AdminCustomerExport() {
   const fallbackUrl = useRef('')
   const lock = useRef(false)
   const disposed = useRef(false)
+  const session=useRef(createExportSession())
+  useAdminDraftProtection(resume,busy)
   useEffect(() => {
     disposed.current = false
+    session.current=createExportSession()
+    session.current.account(auth.currentUser?.uid||null)
+    const stop=onAuthStateChanged(auth,user=>{
+      const next=user?.uid||null,previous=session.current.capture().uid
+      session.current.account(next)
+      if(previous===next)return
+      retained.current=null;setResume(false);setAuthAt(0);setAudit([]);setAuditState('idle');setStatus('');setError('')
+      URL.revokeObjectURL(fallbackUrl.current);fallbackUrl.current='';setDownload(null)
+    })
     return () => {
       disposed.current = true
+      session.current.dispose();stop()
       URL.revokeObjectURL(fallbackUrl.current)
     }
   }, [])
@@ -52,24 +66,27 @@ export default function AdminCustomerExport() {
     setBusy(true)
     setError('')
     setAuthAt(0)
+    const stamp=session.current.capture()
     try {
       const user = auth.currentUser
       await reauthenticateWithPopup(user, new GoogleAuthProvider())
       const result = await user.getIdTokenResult(true)
-      if (auth.currentUser?.uid !== user.uid) throw new Error()
+      if (!session.current.valid(stamp,auth.currentUser?.uid)) return
       setAuthAt(Date.parse(result.authTime))
       setStatus('الدخول اتأكد. تقدر تبدأ التصدير.')
-    } catch { setStatus('');setError('تأكيد الدخول بجوجل ما اكتملش.') }
+    } catch { if(session.current.valid(stamp,auth.currentUser?.uid)){setStatus('');setError('تأكيد الدخول بجوجل ما اكتملش.')} }
     finally { lock.current = false;setBusy(false) }
   }
 
   const loadAudit = async () => {
+    const stamp=session.current.capture()
     setAuditState('loading')
     try {
       const records=await getDocsFromServer(query(collection(db,'customerExportAudit'),orderBy('ts','desc'),limit(20)))
+      if(!session.current.valid(stamp,auth.currentUser?.uid))return
       setAudit(records.docs.map(row=>({...row.data(),id:row.id})))
       setAuditState('ready')
-    } catch { setAuditState('error') }
+    } catch { if(session.current.valid(stamp,auth.currentUser?.uid))setAuditState('error') }
   }
 
   const exportData = async (continueFromPrevious = false) => {
@@ -89,9 +106,12 @@ export default function AdminCustomerExport() {
     let pieces = []
     let bytes = 0
     let next
+    const stamp=session.current.capture()
+    const check=()=>{if(!session.current.valid(stamp,auth.currentUser?.uid))throw new Error('جلسة الإدارة اتغيرت. مفيش ملف جاهز من الجلسة القديمة.')}
     try {
-      progress = continueFromPrevious ? {...retained.current} : { scope: { ...scope, uid: scope.uid.trim() }, format, part: 0, total: 0 }
-      if (!progress) return
+      check()
+      progress = continueFromPrevious ? (retained.current?{...retained.current}:null) : { scope: { ...scope, uid: scope.uid.trim() }, format, part: 0, total: 0 }
+      if (!progress) throw new Error('مفيش تصدير محفوظ للاستكمال.')
       partNumber = progress.part + 1
       const fileFormat = progress.format
       const name = `rafeeq-customer-data-part-${partNumber}.${fileFormat}`
@@ -101,9 +121,10 @@ export default function AdminCustomerExport() {
         : null
       const account = auth.currentUser
       if (!account) throw new Error('سجّل دخولك الأول.')
-      if (disposed.current) throw new Error('جلسة الإدارة اتغيرت.')
-      if (file) output = await file.createWritable()
+      check()
+      if (file){output = await file.createWritable();check()}
       const write = async value => {
+        check()
         if (output) await output.write(value)
         else { pieces.push(value); bytes += new TextEncoder().encode(value).length }
       }
@@ -111,6 +132,7 @@ export default function AdminCustomerExport() {
       do {
         if (disposed.current || auth.currentUser?.uid !== account.uid) throw new Error('جلسة الإدارة اتغيرت.')
         const result = await adminApi('/api/account', { action: 'customer_export', ...(next ? { cursor: next } : progress.scope) }, 55000)
+        check()
         if (!result.ok) throw new Error(result.error || 'دفعة التصدير ما اتحمّلتش.')
         progress.metadata ||= { id: result.id, readTime: result.readTime, scope: result.scope, exclusions: result.exclusions }
         if (!writer) {
@@ -118,6 +140,7 @@ export default function AdminCustomerExport() {
           await write(writer.start)
         }
         await write(writer.page(result))
+        check()
         progress.total += result.records.length
         next = result.cursor
         setStatus(`اتجهز ${progress.total.toLocaleString('ar-EG-u-nu-latn')} سجل…`)
@@ -125,13 +148,16 @@ export default function AdminCustomerExport() {
       } while (next && Date.now()-authAt < 8 * 60000 && (output || bytes < MAX_BUFFER))
 
       await write(writer.finish(Boolean(next)))
+      check()
       if (output) await output.close()
       else savePart(pieces, fileFormat, name)
+      check()
       retained.current = next ? { ...progress, cursor: next, part: partNumber } : null
       setResume(Boolean(next))
       setStatus(next ? `الجزء ${partNumber} جاهز. استكمل باقي التصدير بعد حفظ الملف.` : `التصدير اكتمل: ${progress.total.toLocaleString('ar-EG-u-nu-latn')} سجل.`)
     } catch (reason) {
       try { await output?.abort() } catch { /* ignore an already closed destination */ }
+      if(!session.current.valid(stamp,auth.currentUser?.uid))return
       if (reason?.name === 'AbortError') setStatus('تم إلغاء اختيار الملف.')
       else { setStatus('');setError(reason?.message || 'التصدير ما اكتملش.') }
     } finally {
@@ -155,6 +181,7 @@ export default function AdminCustomerExport() {
         <div className="flex flex-wrap gap-2">
           <Button onClick={recheck} disabled={busy}>تأكيد الدخول بجوجل</Button>
           <Button type="submit" variant="primary" disabled={busy||!authAt}>{busy?'جاري التحضير…':'بدء التصدير'}</Button>
+          {resume&&<p className="text-xs leading-6">الاستكمال لنفس القسم والفترة والصيغة اللي بدأت بيهم، حتى لو غيّرت الاختيارات فوق. بداية جديدة تنشئ تصدير منفصل.</p>}
           {resume&&<Button onClick={()=>exportData(true)} disabled={busy||!authAt}>استكمال التصدير</Button>}
           {download&&<a href={download.url} download={download.name} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">تحميل الجزء الجاهز</a>}
         </div>

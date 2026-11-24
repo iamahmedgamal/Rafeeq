@@ -1,13 +1,17 @@
+import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
+import ConfirmModal from '../components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './useAdminDraftProtection'
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
-import { useEffect, useMemo, useState } from 'react'
-import { collection, disableNetwork, enableNetwork, doc, getDoc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc } from 'firebase/firestore'
-import { db } from '../firebase'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { collection, disableNetwork, enableNetwork, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { auth, db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
 import { APP_BUILD, APP_VERSION } from '../utils/updater'
 import { decideUpdateUi } from '../utils/releases'
 import { Badge, BarList, Button, Card, ColumnChart, DataTable, Empty, Field, PageHeader, Segmented, Stat, Toggle, fmtNum, inputCls, textareaCls } from './ui'
 import { dailySeries, toDate } from './analytics'
+import {referralAwardSettings,referralAwardInput,commitReferralAwards} from './referralSettings'
 import { referralMetrics } from './referralMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { useMetricClock } from './useMetricClock'
@@ -29,31 +33,32 @@ export function AdminReferrals({ d, openUser360 }) {
     }).then(result => { if (active) { setLedger(result.value); setLedgerState(result.state) } })
     return () => { active = false }
   }, [refreshLedger])
-  const [inviterPts, setInviterPts] = useState(15)
-  const [inviteePts, setInviteePts] = useState(5)
-  const [refSaveMsg, setRefSaveMsg] = useState('')
-  const [codeSearch, setCodeSearch] = useState('')
-  useEffect(() => {
-    getDoc(doc(db, 'settings', 'app')).then(s => {
-      if (s.exists()) {
-        const rules = s.data()?.communityPointsRules || {}
-        if (rules.referralInviter !== undefined) setInviterPts(Number(rules.referralInviter))
-        if (rules.referralInvitee !== undefined) setInviteePts(Number(rules.referralInvitee))
-      }
-    }).catch(() => {})
-  }, [])
-  const saveRefSettings = async () => {
-    try {
-      const snap = await getDoc(doc(db, 'settings', 'app'))
-      const curRules = (snap.exists() && snap.data()?.communityPointsRules) || { post: 1, comment: 1, like: 5, bestAnswer: 20, dailyActionCap: 10, dailyLikeCap: 25 }
-      const nextRules = { ...curRules, referralInviter: Math.max(0, Number(inviterPts) || 0), referralInvitee: Math.max(0, Number(inviteePts) || 0) }
-      await setDoc(doc(db, 'settings', 'app'), { communityPointsRules: nextRules }, { merge: true })
-      await audit('save_referral_points', `inviter=${nextRules.referralInviter}, invitee=${nextRules.referralInvitee}`)
-      setRefSaveMsg('تم حفظ نقاط الدعوة بنجاح ✓')
-      setTimeout(() => setRefSaveMsg(''), 3000)
-    } catch (e) {
-      setRefSaveMsg('تعذر الحفظ: ' + e.message)
-    }
+  const [awardForm,setAwardForm]=useState({referralInviter:'',referralInvitee:''})
+  const [awardBaseline,setAwardBaseline]=useState(null)
+  const [awardState,setAwardState]=useState('loading')
+  const [awardReload,setAwardReload]=useState(0)
+  const [awardSaving,setAwardSaving]=useState(false)
+  const [refSaveMsg,setRefSaveMsg]=useState('')
+  const [awardReview,setAwardReview]=useState(null),[awardError,setAwardError]=useState('')
+  const awardLock=useRef(false)
+  const [codeSearch,setCodeSearch]=useState('')
+  useEffect(()=>{let active=true;setAwardState('loading');setAwardBaseline(null);setAwardForm({referralInviter:'',referralInvitee:''});setRefSaveMsg('')
+    readAdminSource(async()=>{const snap=await getDocFromServer(doc(db,'settings','app'));const value=referralAwardSettings(snap.exists()?snap.data():{});if(!value)throw{code:'invalid-response'};return value}).then(result=>{if(!active)return;setAwardState(result.state);if(result.state==='ready'){setAwardForm(result.value);setAwardBaseline(result.value)}})
+    return()=>{active=false}
+  },[awardReload])
+  const awardsDirty=!!awardBaseline&&Object.keys(awardForm).some(k=>awardForm[k]!==awardBaseline[k])
+  const validAwards=referralAwardInput(awardForm.referralInviter)!==null&&referralAwardInput(awardForm.referralInvitee)!==null
+  useAdminDraftProtection(awardsDirty,awardSaving)
+  const proposeAwards=()=>{if(awardState==='ready'&&!awardSaving&&validAwards){setAwardError('');setAwardReview({form:{...awardForm},baseline:{...awardBaseline}})}}
+  const saveRefSettings=async()=>{
+    if(awardState!=='ready'||awardLock.current||awardSaving||!awardReview||awardError)return
+    awardLock.current=true
+    setAwardSaving(true);setRefSaveMsg('')
+    try{
+      const approved=awardReview
+      await runTransaction(db,transaction=>commitReferralAwards({transaction,ref:doc(db,'settings','app'),auditRef:doc(collection(db,'auditLog')),form:approved.form,baseline:approved.baseline,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))
+      setAwardBaseline(Object.fromEntries(Object.entries(approved.form).map(([k,v])=>[k,String(Number(v))])));setAwardReview(null);setRefSaveMsg('اتحفظت نقاط الدعوة وسجل المراجعة مع بعض. السجلات والمكافآت القديمة ما اتغيرتش.')
+    }catch(e){setAwardError('تعذر الحفظ: '+e.message)}finally{awardLock.current=false;setAwardSaving(false)}
   }
   const profiles = useMemo(() => new Map((d.profilesLoaded?d.cProfs||[]:[]).map(p => [p.uid, p])), [d.cProfs,d.profilesLoaded])
   const metrics = useMemo(() => referralMetrics(d.profilesLoaded?d.cProfs:[], ledger), [d.cProfs,d.profilesLoaded, ledger])
@@ -70,23 +75,27 @@ export function AdminReferrals({ d, openUser360 }) {
   const nameOf = uid => { const p = profiles.get(uid); return p?.displayName || (p?.username ? '@' + p.username : String(uid).slice(0, 8) + '…') }
   return (
     <div>
+      <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
       <PageHeader title="الدعوات" subtitle="كل رقم موضح بمصدره: أحدث 1000 دعوة مسجلة وملفات المجتمع المحمّلة. العينة مش إجمالي كل التاريخ." actions={<Button disabled={ledgerState==='loading'} onClick={async () => { setLedger(null);setLedgerState('loading'); try { await disableNetwork(db); await enableNetwork(db); setRefreshLedger(value => value + 1) } catch { setLedger(null); setLedgerState('offline') } }}>تحديث سجل الدعوات</Button>} />
       {ledger === null && <p role={ledgerState==='loading'?'status':'alert'} className="mb-3 rounded-xl border border-line p-3 text-sm">{sourceMessage(ledgerState)}. الأرقام الناقصة مش صفر.</p>}
       {!d.profilesLoaded&&<p role="alert" className="mb-3 text-sm text-amber-700">عينة ملفات المجتمع مش مؤكدة. أسماء وأكواد وعدادات الملفات القديمة مش معروضة؛ أرقام سجل الدعوات مستقلة لو اتحمّل بنجاح.</p>}
       {metrics.excludedRows > 0 && <p className="mb-3 text-xs text-amber-700">مستبعد من عدد الدعوات الناجحة: {fmtNum(metrics.excludedRows)} سجل حالته أو بياناته غير مكتملة.</p>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="دعوات ناجحة في السجل المحمّل" value={fmtNum(total)} foot="registered، مش عداد الملف القديم" />
-        <Stat label="داعين في السجل المحمّل" value={fmtNum(ledger === null ? null : inviters.length)} foot="من ملفات المجتمع المحمّلة وسجل الدعوات" />
+        <Stat label="داعين في السجل المحمّل" value={fmtNum(ledger === null ? null : inviters.length)} foot="عدد هويات الداعين في سجل الدعوات؛ الأسماء من ملفات المجتمع لو متاحة" />
         <Stat label="أعضاء ليهم كود في عينة الملفات" value={fmtNum(d.profilesLoaded ? withCode : null)} />
         <Stat label="نقاط دعوات مثبتة بالسجل" value={fmtNum(metrics.points)} foot={ledger === null ? sourceMessage(ledgerState) : metrics.missingBonuses ? `المثبت جزئيًا ${fmtNum(metrics.knownPoints)} نقطة؛ ${fmtNum(metrics.missingBonuses)} قيمة مكافأة ناقصة` : 'مجموع المكافآت المسجلة، مش سعر النقاط الحالي'} />
       </div>
-      <Card className="mt-4" title="⚙️ التحكم في مكافأة نقاط الدعوة" subtitle="حدد عدد النقاط التي يحصل عليها صاحب الكود (الداعي) والمستخدم الجديد (المدعو) فور التسجيل.">
+      <Card className="mt-4" title="التحكم في مكافأة نقاط الدعوة" subtitle="قيم إعدادات المصدر للتسجيلات الجديدة فقط، مش إعادة حساب المكافآت القديمة أو إثبات صرفها.">
+        {awardState!=='ready'&&<p role={awardState==='loading'?'status':'alert'} className="mb-3 text-sm">{sourceMessage(awardState)}. الحفظ مقفول لحد قراءة الإعدادات من الخادم.</p>}
+        {awardState==='ready'&&!validAwards&&<p role="status" className="mb-3 text-xs">قيمة غير مسجلة أو غير صالحة. اكتب عددًا صحيحًا غير سالب لكل طرف قبل الحفظ، مش قيمة افتراضية محسوبة.</p>}
+        <Button disabled={awardSaving||!!awardReview||awardState==='loading'} onClick={()=>{if(!awardsDirty||window.confirm('إعادة التحميل هتستبدل مسودة نقاط الدعوة غير المحفوظة. تكمل؟'))setAwardReload(x=>x+1)}}>إعادة تحميل إعدادات الدعوة</Button>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 items-end">
-          <Field label="نقاط صاحب الكود (الداعي)"><input type="number" className={inputCls} value={inviterPts} onChange={e => setInviterPts(Number(e.target.value) || 0)} /></Field>
-          <Field label="نقاط الصديق الجديد (المدعو)"><input type="number" className={inputCls} value={inviteePts} onChange={e => setInviteePts(Number(e.target.value) || 0)} /></Field>
-          <div className="flex items-center gap-2">
-            <Button variant="primary" onClick={saveRefSettings}><Save size={14} />حفظ نقاط الدعوة</Button>
-            {refSaveMsg && <span className="text-xs font-bold text-brand">{refSaveMsg}</span>}
+          <Field label="نقاط صاحب الكود (الداعي)"><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||!!awardReview||awardState!=='ready'} value={awardForm.referralInviter} onChange={e=>setAwardForm(f=>({...f,referralInviter:e.target.value}))} /></Field>
+          <Field label="نقاط الصديق الجديد (المدعو)"><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||!!awardReview||awardState!=='ready'} value={awardForm.referralInvitee} onChange={e=>setAwardForm(f=>({...f,referralInvitee:e.target.value}))} /></Field>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button className="shrink-0 whitespace-nowrap" variant="primary" disabled={awardSaving||!!awardReview||awardState!=='ready'||!validAwards} onClick={proposeAwards}><Save size={14} />حفظ نقاط الدعوة</Button>
+            {refSaveMsg && <span role="status" className="min-w-0 text-xs font-bold text-brand">{refSaveMsg}</span>}
           </div>
         </div>
       </Card>
@@ -100,7 +109,7 @@ export function AdminReferrals({ d, openUser360 }) {
         </div>
         <DataTable
           rows={filteredCodeHolders}
-          empty={<Empty title="لا توجد أكواد دعوة مطابقة" body="كل عضو يفتح حسابه بيتولد ليه كود دعوة خاص بيه." />}
+          empty={<Empty title={!d.profilesLoaded?"ملفات أصحاب الأكواد غير متاحة، مش نتيجة فاضية":ledger===null?"سجل الدعوات غير متاح، عدادات الملفات منفصلة":"مفيش أكواد مطابقة في العينة المحمّلة"} body="النتيجة تخص المصادر والعينة الموضحة، مش كل الأعضاء أو تاريخ الدعوات." />}
           initialSort={{ key: 'count', dir: 'desc' }}
           columns={[
             { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-400" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
@@ -131,6 +140,9 @@ const EMPTY_RELEASE = { latestVersion: '', latestBuild: '', apkUrl: '', apkSha25
 
 export function AdminReleases({ d, setMsg }) {
   const [r, setR] = useState(EMPTY_RELEASE)
+  const [releaseInitial,setReleaseInitial]=useState(null)
+  const [releaseBaseline,setReleaseBaseline]=useState(null),[releaseReview,setReleaseReview]=useState(null),[releaseError,setReleaseError]=useState('')
+  const releaseLock=useRef(false)
   const [manifest, setManifest] = useState(null)
   const [saving, setSaving] = useState(false)
   const [sending, setSending] = useState(false)
@@ -158,7 +170,8 @@ export function AdminReleases({ d, setMsg }) {
       setSettingsState(result.state)
       if (result.state !== 'ready') return
       const x = result.value
-      setR({
+      setReleaseBaseline(releaseSnapshot(x))
+      const loadedForm={
         ...EMPTY_RELEASE,
         ...Object.fromEntries(Object.keys(EMPTY_RELEASE).filter(k => x[k] !== undefined).map(k => [k, x[k]])),
         latestVersion: x.latestVersion ?? APP_VERSION,
@@ -166,7 +179,8 @@ export function AdminReleases({ d, setMsg }) {
         apkUrl: x.apkUrl ?? '',
         minSupportedBuild: String(x.minSupportedBuild ?? ''),
         releaseNotesAr: x.releaseNotesAr ?? ''
-      })
+      }
+      setR(loadedForm);setReleaseInitial(loadedForm)
     })
     return () => { active = false; controller.abort() }
   }, [reloadRelease])
@@ -188,18 +202,22 @@ export function AdminReleases({ d, setMsg }) {
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 1000. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const preview = decideUpdateUi({ currentBuild: Number(r.latestBuild || 0) - 1, remote: { build: Number(r.latestBuild || 0) }, cfg: { ...r, minSupportedBuild: 0 } })
+  const releaseDirty=!!releaseInitial&&JSON.stringify(r)!==JSON.stringify(releaseInitial)
+  useAdminDraftProtection(releaseDirty,saving)
   const save = async () => {
     if (settingsState !== 'ready' || saving || formError) return
-    setSaving(true)
-    try {
-      await setDoc(doc(db, 'settings', 'app'), { ...r, latestBuild: Number(r.latestBuild) || 0, minSupportedBuild: Number(r.minSupportedBuild) || 0, apkSha256: String(r.apkSha256 || '').trim().toLowerCase() }, { merge: true })
-      await audit('save_release', `${r.latestVersion} (${r.latestBuild}) · ${r.updateMode}`)
-      setMsg?.('تم حفظ إعدادات الإصدار')
-    } catch (e) { setMsg?.('تعذر الحفظ: ' + e.message) }
-    setSaving(false)
+    setReleaseError('');setReleaseReview({expected:{...releaseBaseline},after:releaseDraft(r)})
+  }
+  const confirmRelease=async()=>{
+    if(releaseLock.current||!releaseReview||releaseError)return
+    releaseLock.current=true;setSaving(true)
+    try{const approved=releaseReview;await runTransaction(db,transaction=>commitReleaseSettings({transaction,ref:doc(db,'settings','app'),auditRef:doc(collection(db,'auditLog')),expected:approved.expected,after:approved.after,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));setReleaseBaseline(approved.after);setReleaseInitial({...r});setReleaseReview(null);setMsg?.('اتحفظت إعدادات الإصدار وسجل المراجعة مع بعض. ده مش نشر APK أو إرسال إشعار.')}
+    catch(e){setReleaseError(e.message||'تعذر الحفظ. المسودة موجودة.')}
+    finally{releaseLock.current=false;setSaving(false)}
   }
   const announce = async () => {
     if (settingsState !== 'ready' || sending || formError) return
+    if(releaseReview||saving)return
     if (!confirm('هيتبعت إشعار لكل الرموز المفعّلة. قبول خدمة الإرسال مش تأكيد الوصول. متأكد؟')) return
     setSending(true)
     const body = (r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 2).join(' · ') || 'نسخة جديدة فيها تحسينات وإصلاحات.'
@@ -210,8 +228,9 @@ export function AdminReleases({ d, setMsg }) {
   }
   return (
     <div>
+      <ConfirmModal open={!!releaseReview} title="مراجعة إعدادات الإصدار" confirmText="تأكيد حفظ إعدادات الإصدار" confirmDisabled={saving||!!releaseError} cancelDisabled={saving} error={releaseError} onCancel={()=>{if(!saving){setReleaseReview(null);setReleaseError('')}}} onConfirm={confirmRelease} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{releaseReview?.after.latestVersion} · Build {releaseReview?.after.latestBuild}</bdi><bdi className="block">{releaseReview?.after.apkUrl}</bdi><span className="block">طريقة التحديث: {releaseReview?.after.updateMode} · أقل بناء: {releaseReview?.after.minSupportedBuild}</span><span className="block">عرض الجديد: {releaseReview?.after.showWhatsNew?'نعم':'لا'}</span><bdi className="block">SHA256: {releaseReview?.after.apkSha256||'غير مسجلة'}</bdi><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesAr}</span><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesEn}</span><span className="block">الحفظ يغير إعدادات التحديث فقط، مش نشر ملف APK أو إرسال إشعار. أي تغيير متزامن في حقول الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
       <PageHeader title="الإصدارات والتحديثات" subtitle="تحكم في طريقة ظهور التحديث للمستخدمين: اختياري، إجباري، أو بدون إشعار، وفي شاشة «الجديد في رفيق»."
-        actions={<><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving}>🔄 قراءة من version.json</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!formError}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!formError}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
+        actions={<><Button disabled={saving||sending||!!releaseReview||settingsState==='loading'} onClick={()=>{if(!releaseDirty||window.confirm('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟'))setReloadRelease(x=>x+1)}}>إعادة قراءة إعدادات الإصدار</Button><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving||!!releaseReview}>🔄 قراءة من version.json</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!releaseReview||!!formError}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!releaseReview||!!formError}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
       {settingsState === 'loading' && <p role="status" className="mb-3 text-sm">جاري تحميل إعدادات الإصدار من الخادم. الحفظ متوقف لحد تأكيد القراءة.</p>}
       {settingsState !== 'loading' && settingsState !== 'ready' && <div role="alert" className="mb-3 text-sm text-rose-700 dark:text-rose-300">إعدادات الإصدار ما اتحمّلتش: {sourceMessage(settingsState)}. الحفظ متوقف، مش هنكتب قيماً افتراضية.<Button onClick={() => setReloadRelease(value => value + 1)}>إعادة قراءة إعدادات الإصدار</Button></div>}
       {settingsState === 'ready' && formError && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
@@ -223,7 +242,7 @@ export function AdminReleases({ d, setMsg }) {
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار">
-          <fieldset disabled={settingsState !== 'ready' || saving} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
+          <fieldset disabled={settingsState !== 'ready' || saving||!!releaseReview} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
             <Field label="رقم الإصدار" hint="مثال: 2.1.0"><input className={inputCls} dir="ltr" value={r.latestVersion} onChange={e => set('latestVersion', e.target.value)} /></Field>
             <Field label="رقم البناء (Build)" hint="لازم يكون أكبر من الإصدار الحالي عشان التحديث يظهر"><input className={inputCls} dir="ltr" type="number" value={r.latestBuild} onChange={e => set('latestBuild', e.target.value)} /></Field>
             <Field label="رابط ملف APK"><input className={inputCls} dir="ltr" value={r.apkUrl} onChange={e => set('apkUrl', e.target.value)} placeholder="https://github.com/…/releases/latest/download/rafeeq.apk" /></Field>
