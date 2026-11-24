@@ -57,3 +57,5 @@ finally:
  for ip in sorted(ips):
   for port in ['80','443']:adb('shell','iptables','-D','OUTPUT','-d',ip,'-p','tcp','--dport',port,'-j','ACCEPT',check=False)
  for protocol in ['udp','tcp']:adb('shell','iptables','-D','OUTPUT','-d','10.0.2.3','-p',protocol,'--dport','53','-j','ACCEPT',check=False)
+if os.environ.get('RAFEEQ_REQUIRE_RADIO_PLAYING')=='true':
+ assert report.get('playingObserved') is True,'Signed candidate radio never reached native PLAYING; inspect evidence'

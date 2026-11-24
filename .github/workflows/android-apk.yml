@@ -485,6 +485,23 @@ jobs:
           adb uninstall eg.rafeeq.app
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered313/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private313-upgrade-plan.json"
           echo 'Private313 to first-five314 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test private314 to first-five315 in-place upgrade
+        if: steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '315'
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          mkdir -p "$RUNNER_TEMP/delivered314"
+          gh run download 45387624796 --repo "$GITHUB_REPOSITORY" --name Rafeeq-v2.10.14-Build-314-Signed-APK --dir "$RUNNER_TEMP/delivered314"
+          printf '%s  %s\n' '7e3fbee87d2206bc0dcb4b552c05c2b852d301d95c2cb0477a639139a21dcbd8' "$RUNNER_TEMP/delivered314/app-release.apk" | sha256sum --check --strict
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          bash scripts/verify-apk-signer.sh "$signer" android-src/release-signer.sha256 "$RUNNER_TEMP/delivered314/app-release.apk"
+          node scripts/plan-private314-upgrade.mjs "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/private314-upgrade-plan.json"
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb uninstall eg.rafeeq.app
+          bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered314/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private314-upgrade-plan.json"
+          echo 'Private314 to first-five315 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
       - name: Test the exact signed candidate critical navigation offline
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 10
@@ -494,6 +511,23 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           python3 scripts/test-android-native-smoke.py
           node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
+      - name: Verify signed candidate direct radio UI
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 5
+        env:
+          ANDROID_SERIAL: emulator-5554
+          RAFEEQ_REQUIRE_RADIO_PLAYING: true
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/test-android-release-radio-network.py
+      - name: Keep signed candidate direct radio evidence
+        if: always() && steps.verify.outputs.approved == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-release-radio-${{ github.run_number }}
+          path: ${{ runner.temp }}/rafeeq-release-radio
+          if-no-files-found: warn
+          retention-days: 7
       - name: Execute actual platform radio over isolated network relay
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 4

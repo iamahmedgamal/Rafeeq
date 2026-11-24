@@ -12,6 +12,10 @@ import static org.junit.Assert.*;
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest=Config.NONE,sdk=28)
 public class RadioLifecycleTest {
+ @Test public void radiojarRedirectUsesTLSWithoutLosingToken()throws Exception{
+  assertEquals("https://n13.radiojar.com/stream?rj-tok=fixture&rj-ttl=5",RafeeqAudioService.secureRadioRedirect("http://n13.radiojar.com/stream?rj-tok=fixture&rj-ttl=5"));
+  for(String url:new String[]{"https://n13.radiojar.com/stream?x=1","http://other.example/stream","http://n13.radiojar.com.evil.invalid/stream","http://n13.radiojar.com:8080/stream","http://user@n13.radiojar.com/stream"})assertEquals(url,RafeeqAudioService.secureRadioRedirect(url));
+ }
  private void set(Object o,String n,Object v)throws Exception{Field f=o.getClass().getDeclaredField(n);f.setAccessible(true);f.set(o,v);}
  private Object get(Object o,String n)throws Exception{Field f=o.getClass().getDeclaredField(n);f.setAccessible(true);return f.get(o);}
  @Test public void explicitPauseDuringPrepareIsIdempotentAndKeepsSession()throws Exception{

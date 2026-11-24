@@ -22,7 +22,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [, , baselineVersion, baselineBuild, out, baselineApk]=process.argv
   const floor=JSON.parse(readFileSync('public/version.json','utf8'))
   const plan=planAndroidRelease(floor,{version:baselineVersion,build:Number(baselineBuild)})
-  if(process.env.RAFEEQ_PRIVATE_CANDIDATE==='true')plan.build=Math.max(plan.build,314)
+  if(process.env.RAFEEQ_PRIVATE_CANDIDATE==='true')plan.build=Math.max(plan.build,315)
   if(process.env.RAFEEQ_PRIVATE_CANDIDATE==='true')plan.notes='إصلاح فتح مصدر الراديو خارج واجهة أندرويد، مرشح خاص مقتصر على إغلاق النقاط الخمس الأولى. التحقق على الأجهزة الفعلية للصوت والثبات والإشعار لم يكتمل. لا تفعيل لسياسة المكافآت ولا نشر عام.'
   plan.baselineSha256=createHash('sha256').update(readFileSync(baselineApk)).digest('hex')
   writeFileSync(out,JSON.stringify(plan))

@@ -193,13 +193,13 @@ public class RafeeqAudioService extends Service {
             String loc = conn.getHeaderField("Location");
             conn.disconnect();
             if (code >= 300 && code < 400 && loc != null && !loc.isEmpty()) {
-              current = loc.startsWith("http") ? loc : new URL(new URL(current), loc).toString();
+              current = secureRadioRedirect(loc.startsWith("http") ? loc : new URL(new URL(current), loc).toString());
             } else {
               break;
             }
           }
           resolved = current;
-        } catch (Exception ignored) {}
+        } catch (Exception error) { android.util.Log.w("RafeeqRadio", "redirect-open: " + error.getClass().getSimpleName()); }
         final String finalUrl = resolved;
         handler.post(() -> {
           if (generation != playbackGeneration) return;
@@ -237,9 +237,22 @@ public class RafeeqAudioService extends Service {
     }, "RafeeqAudioOpen").start();
   }
 
+  // Radiojar returns tokenized HTTP redirects even though its stream nodes support
+  // HTTPS for the exact token/path. Keep transport secure without a cleartext opt-in.
+  static String secureRadioRedirect(String target) throws Exception {
+    URL parsed = new URL(target);
+    String host = parsed.getHost().toLowerCase(java.util.Locale.ROOT);
+    if ("http".equals(parsed.getProtocol()) && host.matches("n[0-9a-f]{2}\\.radiojar\\.com")
+        && (parsed.getPort() == -1 || parsed.getPort() == 80) && parsed.getUserInfo() == null) {
+      return new URL("https", host, parsed.getFile()).toString();
+    }
+    return target;
+  }
+
   protected void configurePlayerDataSource(MediaPlayer candidate, String url) throws Exception {
     Map<String, String> headers = new HashMap<>();
     headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
+    android.util.Log.i("RafeeqRadio", "open-host=" + Uri.parse(url).getHost() + " scheme=" + Uri.parse(url).getScheme());
     candidate.setDataSource(getApplicationContext(), Uri.parse(url), headers);
   }
 
@@ -263,6 +276,7 @@ public class RafeeqAudioService extends Service {
         showNotification();
       });
       player.setOnErrorListener((mp, what, extra) -> {
+        android.util.Log.w("RafeeqRadio", "platform-error=" + what + "/" + extra);
         if (mp == player) handleStreamFailure();
         return true;
       });
