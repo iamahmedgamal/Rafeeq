@@ -1,0 +1,25 @@
+# Two government source corrections, staged only
+
+25 November2026. Separate branch staging/rafeeq-government-sources, based on integrated post317 source62ed54b. Not part of the frozen hosting-only landing branch, not in APK317, not deployed. No full service/source certification or whole-score promotion.
+
+## Address change
+
+Fetched https://cso.moi.gov.eg/questions . Its first answer says changes to a birth-certificate/card record are not provided through that website, and directs people with supporting documents to the administration/civil registry. This does not establish every other government's channel. The FAQ contains older material elsewhere and has no clear per-answer update date, so fetch date is not a freshness guarantee.
+
+Fetched https://www.khadamatmisr.gov.eg/node/65 . The card-data-change service lists the old card and evidence supporting changed information. It does not define the full address-proof policy for every applicant.
+
+Fetched http://www.dakahliya.gov.eg/SitePages/servPoliceDetails.aspx?ID=4 . Specific address-change official directory lists multiple proof scenarios,30fee and15days without visible update date. Do not adopt those amounts/timing as current. Removed the old50penalty claim rather than silently retaining a news-derived number. Fees/penalty/duration and case-specific proof remain unresolved.
+
+## Military certificate
+
+Fetched https://seglat.mod.gov.eg/ and https://seglat.mod.gov.eg/Application.aspx plus https://seglat.mod.gov.eg/servicesSearch.aspx . Current application page says select a service, submit, follow its study status, upload required documents and obtain it from the specified location. Did not submit a request or supply any person's data. No per-service document list/price/delivery guarantee established.
+
+Ministry corroboration: https://www.mod.gov.eg/modwebsite/ConferenceDetails.aspx?id=25466 (29November2020) binds the Military Records Department to seglat.mod.gov.eg. https://www.mod.gov.eg/ModWebSite/NewsDetailsAr.aspx?id=42860 (16November2023) identifies the separate Recruitment and Mobilization site and names military forms. https://www.mod.gov.eg/modwebsite/NewsDetailsAr.aspx?id=39122 (4January2020) discusses military-status extracts at that separate site. These old announcements prove channel identity, not current exemption requirements.
+
+Fetched https://tagned.mod.gov.eg/ returned an explicit request-rejected page, not a service form. No exemption procedure certified. News articles that mix military-records services with exemption steps were not treated as authorities.
+
+## Product changes and acceptance
+
+Added clickable official references to the two formerly unlinked records. Replaced mixed generic military checklist and three-day home-delivery claim with scoped source facts/uncertainty. Updated six existing variants so their older instructions do not silently override the corrected core rows; kept IDs stable. No new record-wide verifiedAt. checkedAt means page-read and checkedFields remain limited; fees remain unconfirmed.
+
+Focused source-contract/refcache/review tests passed before final prose-space cleanup. Exact customer emulator navigation to both records and source anchors passed; inspected390pxdark source panels and links. Final full tests/lint/build recorded separately in terminal logs. This is staged app data and website-rebuild work, not a production remote write. No contacts, paid service, policy answers or store text published.
