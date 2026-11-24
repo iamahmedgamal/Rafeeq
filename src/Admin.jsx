@@ -1,3 +1,4 @@
+import {profilePatch} from './admin/userProfilePatch'
 import {USER_POST_PAGE,userPostPage,mergeUserPosts} from './admin/userPostPages'
 const AdminStaff=lazy(()=>import('./admin/AdminStaff'))
 import {changedSettings,settingsFieldSnapshot,commitSettingsPatch} from './admin/settingsPatch'
@@ -197,6 +198,8 @@ function AdminSession({s}){
   const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
   const [u360Edit,setU360Edit]=useState(null)
+  const [u360SaveStatus,setU360SaveStatus]=useState('')
+  const u360FormBaseline=useRef(null),u360Target=useRef(null)
   const [userPosts,setUserPosts]=useState(null)
   const selectedUserUid=user360?.u.uid
   const u360Posts=userPosts?.uid===selectedUserUid?userPosts?.items||[]:[]
@@ -550,8 +553,11 @@ function AdminSession({s}){
     const u=(d.users||[]).find(x=>x.uid===uid)||{uid}
     const cp=(d.cProfs||[]).find(c=>c.uid===uid)
     if(user360?.u.uid!==uid)setUserPosts(null)
+    setU360SaveStatus('')
+    u360Target.current=uid
     setUser360({u,cp})
     setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:customTagText(cp?.customTag),avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')})
+    u360FormBaseline.current={displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:customTagPatch(customTagText(cp?.customTag),cp?.customTag),avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,manualBadges:cp?.manualBadges||[]}
     setU360MsgTitle('')
     setU360MsgBody('')
   }
@@ -627,6 +633,14 @@ function AdminSession({s}){
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
+        <Button disabled={saving} onClick={()=>run(async()=>{
+          if(!window.confirm('إعادة قراءة الملف من الخادم هتستبدل مسودة الملف الحالية. تكمل؟'))return 'المسودة محفوظة.'
+          const uid=user360.u.uid,snapshot=await getDocFromServer(doc(db,'communityProfiles',uid)),cp=snapshot.exists()?snapshot.data():{},u=user360.u
+          if(u360Target.current!==uid)return 'اتغير الملف المفتوح، مفيش مسودة اتبدلت.'
+          setUser360(x=>x?.u.uid===uid?{...x,cp}:x);setU360Edit({displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagText(cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,badges:(cp.manualBadges||[]).join(', ')})
+          u360FormBaseline.current={displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagPatch(customTagText(cp.customTag),cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,manualBadges:cp.manualBadges||[]};setU360SaveStatus('اتقرت بيانات الملف من الخادم، وبدأت مسودة جديدة.');return 'اتحدث ملف المستخدم من الخادم.'
+        })}>إعادة قراءة ملف المستخدم</Button>
+        {u360SaveStatus&&<p role="status" className="rounded-xl border border-brand/30 p-3 text-xs leading-6">{u360SaveStatus}</p>}
         <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. المنشورات20 في الدفعة مع تحميل التالي بترتيب الهوية، مش ترتيب زمني.</p>
         {u360Edit&&<div className="space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">تخصيص الحساب (اختيار مرئي مباشر)</p>
@@ -700,7 +714,16 @@ function AdminSession({s}){
               })}>إرسال</Button>
             </div>
           </div>}
-          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?.u.uid===selectedUserUid?{...x,cp:j.profile}:x);await loadStatic();return 'تم تحديث بيانات المستخدم.'})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
+          <button type="button" disabled={saving} onClick={()=>run(async()=>{
+            setU360SaveStatus('')
+            const targetUid=user360.u.uid,afterForm={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)},patch=profilePatch(u360FormBaseline.current||{},afterForm,user360.cp||{})
+            if(!Object.keys(patch.after).length)return 'مفيش تعديل في الملف للحفظ.'
+            if(!window.confirm('مراجعة تعديل ملف المستخدم: '+targetUid+'\nالحقول المتغيرة فقط. أي تغيير متزامن يوقف الحفظ.\n'+JSON.stringify({before:patch.expected,after:patch.after},null,2)))return 'اتلغى حفظ الملف، المسودة محفوظة.'
+            const result=await adminApi('/api/community',{action:'admin_update_user',targetUid,...patch.after,expectedProfile:patch.expected,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم'})
+            if(!result.ok){setU360SaveStatus(result.error||'فشل التحديث');throw Error(result.error||'فشل التحديث')}
+            setUser360(x=>x?.u.uid===targetUid?{...x,cp:result.profile}:x);if(u360Target.current===targetUid)u360FormBaseline.current=afterForm
+            setU360SaveStatus('اتحفظت الحقول المعدّلة والتدقيق مع بعض.');await loadStatic();return 'اتحفظت الحقول المعدّلة والتدقيق مع بعض.'
+          })} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
         {postsStatus==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل منشورات المستخدم…</p>}
         {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">دفعة منشورات المستخدم ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.</p>}

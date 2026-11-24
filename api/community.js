@@ -1,3 +1,4 @@
+import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
 import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
@@ -983,6 +984,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!pRes.ok && pRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.' })
       const currentRaw = pRes.ok ? await pRes.json() : null
       const cur = currentRaw ? fromFsDoc(currentRaw) : { uid: targetUid, points: 0, badges: [] }
+      if(req.body.expectedProfile!==undefined&&!profilePatchMatches(currentRaw?cur:{},req.body.expectedProfile))return res.status(409).json({error:'بيانات العضو اتغيرت من نسخة تانية. المسودة محفوظة، أعد قراءة الملف قبل الحفظ.'})
 
       const nextUsername = username === undefined ? (cur.username || '') : (username === '' && !cur.username ? '' : adminUsername(username))
       if (nextUsername === null) return res.status(400).json({ error: 'للإدارة: اليوزرنيم من1 إلى64 حرف إنجليزي أو رقم أو شرطة سفلية، من غير قص تلقائي أو مسح الاسم الحالي.' })
@@ -1025,6 +1027,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       writes.push(partialUpdateWrite(docName(`communityProfiles/${targetUid}`), changes, currentRaw ? { updateTime: currentRaw.updateTime } : { exists: false }))
       const pointsEntry = adminPointsLedgerWrite({ root, id: crypto.randomUUID(), uid: targetUid, delta: ptsDelta, reason: pointsReason, actor: staff.email || 'admin', at: nowIso })
       if (pointsEntry) writes.push(pointsEntry)
+      writes.push({currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'admin_profile_patch',targetUid,fields:Object.keys(req.body.expectedProfile||changes),before:Object.fromEntries(Object.keys(req.body.expectedProfile||changes).map(key=>[key,cur[key]??null])),after:Object.fromEntries(Object.keys(req.body.expectedProfile||changes).map(key=>[key,changes[key]??null]))}),ts:{timestampValue:nowIso}}}})
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر حفظ بيانات العضو' })
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, {
