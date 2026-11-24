@@ -1,0 +1,9 @@
+# Existing family cloud-guide editing
+
+24November2026. Local post311 continuation, no production effects. Adds the previously missing edit operation to existing cloud Q&A guides, under existing catalog role and rules. No new data extraction, clinical defaults, new guide identity, policy or role expansion.
+
+Editor supports question, answer and existing age-label text, requiring HTTPS source and valid nonfuture reading date. Unsupported schemas are refused rather than coerced. Unknown fields and original provenance remain intact; changed text receives a separate manual/unconfirmed provenance marker, shown in the actual customer Q&A instead of presenting the old source as verification of the new text. This is not medical verification.
+
+Exact draft review names record/text/age/source/date. Cancel and dirty refresh cancellation retain draft. Busy/review controls lock. Transaction re-reads the full original snapshot and atomically writes edited record and before/after audit; concurrent modification denies stale save and retains draft. Cache invalidation permits successful customer refresh to see the edit. Existing delete now invalidates the reference cache too.
+
+Actual built dashboard/current Firestore emulator: edit/review/cancel, dirty-refresh cancel, confirmed save and independent readback preserve custom fields; concurrent edit rejects stale save, confirm becomes disabled, draft remains; actual built family Q&A shows changed text and unconfirmed source/date marker. Before/after audit independently read back.390light review,320dark conflict and320customer pixels inspected. Customer fixture intentionally uses fictional text; no real clinical content edited.893regular tests/lint/emulator build pass; release web build and unchanged88rules verification consolidated after batch. No native build/push/deploy. B1/B2 remain partial.
