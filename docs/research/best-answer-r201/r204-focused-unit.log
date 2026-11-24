@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: new marked bonus captures configured amount and Cairo month, no historical inference
+ok 1 - new marked bonus captures configured amount and Cairo month, no historical inference
+  ---
+  duration_ms: 13.183917
+  type: 'test'
+  ...
+# Subtest: replacement transfers recorded value and original month with exact event version fence
+ok 2 - replacement transfers recorded value and original month with exact event version fence
+  ---
+  duration_ms: 0.64878
+  type: 'test'
+  ...
+# Subtest: unmarked old awards and existing unmarked accepted answer remain legacy
+ok 3 - unmarked old awards and existing unmarked accepted answer remain legacy
+  ---
+  duration_ms: 0.196111
+  type: 'test'
+  ...
+# Subtest: pause blocks only new marked awards, captured awards still unwind
+ok 4 - pause blocks only new marked awards, captured awards still unwind
+  ---
+  duration_ms: 0.54827
+  type: 'test'
+  ...
+# Subtest: deletion withdraws once; retry is no-op and old deletion is not migrated
+ok 5 - deletion withdraws once; retry is no-op and old deletion is not migrated
+  ---
+  duration_ms: 0.501048
+  type: 'test'
+  ...
+# Subtest: same currently accepted marked answer produces no double award
+ok 6 - same currently accepted marked answer produces no double award
+  ---
+  duration_ms: 0.202482
+  type: 'test'
+  ...
+# Subtest: no configured new bonus preserves valid existing best-answer amount, not guessed replacement
+ok 7 - no configured new bonus preserves valid existing best-answer amount, not guessed replacement
+  ---
+  duration_ms: 0.363378
+  type: 'test'
+  ...
+# Subtest: only approved configurable fields accepted, zero and pause retained
+ok 8 - only approved configurable fields accepted, zero and pause retained
+  ---
+  duration_ms: 1.007468
+  type: 'test'
+  ...
+# Subtest: absent authoritative policy preserves existing legacy first-award behavior until reviewed activation
+ok 9 - absent authoritative policy preserves existing legacy first-award behavior until reviewed activation
+  ---
+  duration_ms: 0.778091
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.027103

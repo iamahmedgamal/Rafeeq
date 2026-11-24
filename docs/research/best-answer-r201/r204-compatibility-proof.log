@@ -1,0 +1,18 @@
+i  emulators: Starting emulators: firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node docs/research/best-answer-r201/rafeeq-r204-compatibility-proof.mjs
+[api] Error: Firestore read unavailable
+    at read (file:///downloads/rafeeq-post311/server/_rewards.js:79:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async handleRewards (file:///downloads/rafeeq-post311/server/_rewards.js:175:19)
+    at async handler (file:///downloads/rafeeq-post311/api/community.js:292:70)
+    at async call (file:///downloads/rafeeq-post311/docs/research/best-answer-r201/rafeeq-r204-compatibility-proof.mjs:11:137)
+    at async file:///downloads/rafeeq-post311/docs/research/best-answer-r201/rafeeq-r204-compatibility-proof.mjs:19:325
+{"actualHandler":true,"syntheticAuthBoundary":true,"realFirestore":true,"awardTransferDelete":true,"failedCommitNoPartial":true,"negativeOffset":true,"visibleFloor":true,"grantRetained":true,"repeatDeleteSafe":true,"policyOwnerOnly":true,"policyReadFailure":true,"policyCommitFailure":true,"policyConflict":true,"policyPairedSave":true,"commits":13}
+{"r204":true,"oldClientWireCompatible":true,"pausedTransferCapturedValue":true,"zeroBonusRetained":true,"absentPolicyMarkedDelete":true,"futureEarningOffsetsNegative":true,"visibleFloorRetained":true,"oldCosmeticRetained":true,"productionRequests":0}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
