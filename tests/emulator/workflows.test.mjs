@@ -497,3 +497,15 @@ test('school catalog import invalidates changed field evidence and exact rollbac
  const current=await get('schoolsCatalog/'+id);assert.deepEqual(current.fieldSources.phone,old.fieldSources.phone);assert.equal(current.address,'New address');assert.equal(current.extra,'keep')
  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'schools',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('schoolsCatalog/'+id),old)
 })
+
+test('intercity import invalidates inherited schedule and fare checks, rollback restores exact prior fields',async t=>{
+ installBoundary(t)
+ const id='r310_intercity',old={company:'Fictional carrier',route:'Old route',from:'A',to:'B',schedule:'Old timetable',fare:'100',fareVerifiedAt:'2026-02-01',scheduleVerifiedAt:'2026-02-01',extra:'keep'}
+ await write('intercityData/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'intercity',rows:[{id,company:old.company,route:'New route',from:'A',to:'B',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ const value=p.data.rows[0].value;assert.equal(value.fareVerifiedAt,null);assert.equal(value.scheduleVerifiedAt,null);assert.deepEqual(value.contentEdit.fields,['route'])
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'intercity',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('intercityData/'+id);assert.equal(current.scheduleVerifiedAt,null);assert.equal(current.fareVerifiedAt,null);assert.equal(current.fare,'100');assert.equal(current.schedule,'Old timetable');assert.equal(current.extra,'keep');assert.equal(current.contentEdit.verification,'unconfirmed')
+ const repeated=await call(account,owner,{action:'catalog_preview',kind:'intercity',rows:[{id,company:old.company,route:'New route',from:'A',to:'B',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(repeated.data.batchId,'')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'intercity',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('intercityData/'+id),old)
+})
