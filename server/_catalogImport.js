@@ -1,3 +1,4 @@
+import {catalogIntercityValue} from './_catalogIntercitySafety.js'
 import {catalogSchoolValue} from './_catalogSchoolSafety.js'
 import {catalogServiceValue} from './_catalogServiceSafety.js'
 import { matchesCatalogReview } from '../src/admin/catalogReview.js'
@@ -153,7 +154,7 @@ export async function handleCatalogImport(req,res){
         const fields=before?fromFsDoc(before):null
         const bundledPrevious=kind==='transit'&&row.value.targetNo?PUBLIC_BUSES.find(item=>item.no===row.value.targetNo):undefined
         const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields,kind)
-        const value=['new','changed'].includes(status)?kind==='services'?catalogServiceValue(row.id,row.value,fields,now):kind==='schools'?catalogSchoolValue(row.id,row.value,fields):row.value:row.value
+        const value=['new','changed'].includes(status)?kind==='services'?catalogServiceValue(row.id,row.value,fields,now):kind==='schools'?catalogSchoolValue(row.id,row.value,fields):kind==='intercity'?catalogIntercityValue(row.value,fields):row.value:row.value
         const previous=Object.fromEntries([...Object.keys(value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
         return {...row,value,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
       }))
