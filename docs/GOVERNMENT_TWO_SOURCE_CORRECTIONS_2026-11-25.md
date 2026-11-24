@@ -69,3 +69,7 @@ Fetched https://dsp.hcww.com.eg/ . Actual current text supports selecting a serv
 ## EgyptPost civil documents
 
 Fetched https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/ and https://egyptpost.gov.eg/ar-eg/home/information-services/ . Actual owner page lists birth/death/family/marriage/divorce and lost/damagedIDdocuments, collection at post offices or home delivery. Does not establish all first-issue cases, every branch, current fees/requirements/timing or online request. Corrected broad mixed remittances/civil-documents entry, removed unverified Ataba/Faggala extended hours and generic identity checklist. No delivery guarantee or branch booking.
+
+## Tax card duplicate route
+
+Re-downloaded actual authority PDF https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf , read physicalPDFpages11–13(service1/1) and adjacent simplified-registration heading. It distinguishes activity tax card/VAT registration and simplified registration. Corrected tax-card-extract duplicate's unsupported utility receipt/notarized-lease/stamp-fee assertions using the actual service checklist and field-visit step. Not inferred replacement/duplicate-certificate workflow. No-fee/five-business-day text is edition reference only; latest-edition/current-regime applicability remains unresolved. No tax advice or filing. Other previously reviewed tax-card record preserved, not silently recertified.
