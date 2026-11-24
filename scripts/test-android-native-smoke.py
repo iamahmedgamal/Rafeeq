@@ -239,10 +239,14 @@ try:
    tap_node(suggest)
    form=dump_tree('suggestion-opened')
    assert form is not None and any('اسم المنتج'==text(n) for n in form.iter('node')),'Suggestion form did not open'
-   adb('shell','input','swipe',str(width//2),str(height*3//4),str(width//2),str(height//3),'300');time.sleep(.4)
+   # The opened form can already be fully visible. Unconditional upward swipe
+   # scrolls it away and tests the product cards instead of the form.
+   fields=[n for n in form.iter('node') if n.get('class')=='android.widget.EditText' and bounds(n)]
+   if not fields:
+    adb('shell','input','swipe',str(width//2),str(height*3//4),str(width//2),str(height//3),'300');time.sleep(.4)
    form=capture('products-suggestion-form')
    fields=[n for n in form.iter('node') if n.get('class')=='android.widget.EditText' and bounds(n)] if form is not None else []
-   assert fields,'Visible suggestion fields unavailable'
+   assert len(fields)>=3,'Visible suggestion fields unavailable'
    assert all(0<=bounds(n)[0]<bounds(n)[2]<=width for n in fields),'Suggestion field outside viewport'
   back_started=time.monotonic();adb('shell','input','keyevent','4');time.sleep(.4)
   root=settle('products-back-home-'+str(cycle),HOME,width,height)

@@ -480,10 +480,18 @@ jobs:
         run: |
           [[ "$SMOKE_RUN" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN" > "$RUNNER_TEMP/smoke-source-run.json"
-          jq -e '.conclusion == "success" and .event == "workflow_dispatch" and (.head_branch | startswith("staging/"))' "$RUNNER_TEMP/smoke-source-run.json"
+          if [[ "$SMOKE_RUN" == "45360474985" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN/jobs" > "$RUNNER_TEMP/smoke-source-jobs.json"
+            node scripts/verify-private312-smoke-source.mjs "$RUNNER_TEMP/smoke-source-run.json" "$RUNNER_TEMP/smoke-source-jobs.json"
+          else
+            jq -e '.conclusion == "success" and .event == "workflow_dispatch" and (.head_branch | startswith("staging/"))' "$RUNNER_TEMP/smoke-source-run.json"
+          fi
           artifact_name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN/artifacts" --jq '.artifacts | map(select(.name | endswith("Signed-APK"))) | if length == 1 then .[0].name else error("Expected exactly one signed APK artifact") end')
           gh run download "$SMOKE_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$RUNNER_TEMP/smoke-candidate"
           test -s "$RUNNER_TEMP/smoke-candidate/app-release.apk"
+          if [[ "$SMOKE_RUN" == "45360474985" ]]; then
+            printf '%s  %s\n' 'bc83c32b5582ffcfcb965bb593adcdd64c849f36b9db4c69b6535049e27d4a08' "$RUNNER_TEMP/smoke-candidate/app-release.apk" | sha256sum --check --strict
+          fi
           apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 "$RUNNER_TEMP/smoke-candidate/app-release.apk"
           "$(dirname "$apksigner")/aapt" dump badging "$RUNNER_TEMP/smoke-candidate/app-release.apk" > "$RUNNER_TEMP/smoke-apk-metadata.txt"
@@ -520,6 +528,7 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           adb install "$RUNNER_TEMP/smoke-candidate/app-release.apk"
           python3 scripts/test-android-native-smoke.py
+          node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
       - name: Keep native launch evidence
         if: always()
         uses: actions/upload-artifact@v5
@@ -528,6 +537,7 @@ jobs:
           path: |
             ${{ runner.temp }}/rafeeq-native-smoke
             ${{ runner.temp }}/smoke-source-run.json
+            ${{ runner.temp }}/smoke-source-jobs.json
             ${{ runner.temp }}/smoke-apk-metadata.txt
             ${{ runner.temp }}/rafeeq-emulator-diagnostics
           if-no-files-found: error
