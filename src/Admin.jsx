@@ -1,3 +1,4 @@
+import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
 import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
 import {profilePatch} from './admin/userProfilePatch'
 import {USER_POST_PAGE,userPostPage,mergeUserPosts} from './admin/userPostPages'
@@ -570,6 +571,16 @@ function AdminSession({s}){
     setU360MsgTitle('')
     setU360MsgBody('')
   }
+  const changeUserSubscription=action=>run(async()=>{
+    const review=captureSubscriptionAction({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',action,days:u360Days})
+    if(!window.confirm(subscriptionActionReview(review)))return 'اتلغى تغيير الاشتراك، مفيش تغيير.'
+    const result=await adminApi('/api/promo',{action:review.action,uid:review.uid,...(review.action==='admin_extend'?{addDays:review.addDays}:{})})
+    if(!result.ok)throw Error(result.error||'تعذر تغيير الاشتراك')
+    const isPro=review.action==='admin_extend'
+    setUser360(previous=>previous?.u.uid===review.uid?{...previous,cp:{...(previous.cp||{}),isPro,...(isPro?{proAppearanceUntil:result.expiresAt}:{proAppearanceUntil:''})}}:previous)
+    await loadStatic()
+    return isPro?`تم منح/تمديد Pro (${review.addDays} يوم) للمستخدم المحدد.`:'تم سحب اشتراك Pro من المستخدم المحدد.'
+  })
   const dbNeedle=dbQ.trim().toLowerCase()
   const mergedUsersMap={}
   ;(d.users||[]).forEach(u=>{if(u?.uid)mergedUsersMap[u.uid]=u})
@@ -692,9 +703,9 @@ function AdminSession({s}){
               {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'rounded-lg px-2 py-1 text-[10px] font-bold '+(Number(u360Days)===dn?'bg-brand text-white':'bg-white dark:bg-night-2')}>{dn} يوم</button>)}
               <input type="number" min="1" max="365" value={u360Days} onChange={e=>setU360Days(Math.max(1,Math.min(365,Number(e.target.value)||1)))} className="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-night-line dark:bg-night-2"/>
             </div>
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_extend',uid:user360.u.uid,addDays:Number(u360Days)||30})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التفعيل');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:true}}:null);await loadStatic();return `تم منح اشتراك Pro (${u360Days} يوم) للمستخدم.`})} className={btn+' bg-brand-deep text-brand-gold'}>منح Pro ({u360Days} يوم) ★</button>
-              <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_revoke_sub',uid:user360.u.uid})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر الإلغاء');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:false}}:null);await loadStatic();return 'تم سحب اشتراك Pro من المستخدم.'})} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
+            <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
+              <button type="button" disabled={saving} onClick={()=>changeUserSubscription('admin_extend')} className={btn+' bg-brand-deep text-brand-gold'}>منح Pro ({u360Days} يوم) ★</button>
+              <button type="button" disabled={saving} onClick={()=>changeUserSubscription('admin_revoke_sub')} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
             </div>
           </div>}
           {(can(s,'tickets')||can(s,'settings'))&&<div className="grid grid-cols-2 gap-2">
