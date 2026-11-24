@@ -472,10 +472,16 @@ function AdminSession({s}){
   }
   const confirmDelete=(title,message,remove)=>setConfirmDlg({title,message,danger:true,onConfirm:()=>run(remove)})
   const moderateUser=(action,patch,success)=>run(async()=>{
-    const targetUid=user360.u.uid
-    const result=await adminApi('/api/community',{action,targetUid,...patch})
+    const targetUid=user360.u.uid,accountUid=auth.currentUser?.uid
+    const snapshot=await getDocFromServer(doc(db,'communityProfiles',targetUid))
+    if(!snapshot.exists())throw Error('ملف العضو مش موجود في القراءة الحالية.')
+    const profile=snapshot.data(),mode=patch.mode,verify=action==='admin_verify',label=verify?(patch.verified?'توثيق الحساب':'إلغاء توثيق الحساب'):({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم24 ساعة'})[mode]
+    if(!window.confirm(label+'\n'+(profile.displayName||profile.username||'بدون اسم')+'\n'+targetUid+'\nالحالة الحالية: '+(profile.banned?'محظور':'غير محظور')+' · الكتم: '+(profile.mutedUntil||'غير مسجل')+' · التوثيق: '+(profile.isVerified?'نعم':'لا')+'\n'+(verify?'تغيير علامة التوثيق فقط.':mode==='unban'?'بيتشال الحظر والكتم الحاليين.':mode==='ban'?'الحظر يستبدل الكتم الحالي.':'الكتم يستبدل الحظر الحالي ويبدأ من وقت الحفظ.')+'\nمفيش تغيير للنقاط أو حذف محتوى. القرار وسجل المراجعة يتحفظوا مع بعض. إلغاء من غير تغيير.'))return 'اتلغى إجراء العضو، مفيش تغيير.'
+    if(auth.currentUser?.uid!==accountUid)throw Error('جلسة الإدارة اتغيّرت.')
+    const expected=verify?{expectedVerified:{exists:Object.hasOwn(profile,'isVerified'),value:profile.isVerified??null}}:{expectedModeration:{banned:profile.banned??null,mutedUntil:profile.mutedUntil??null}}
+    const result=await adminApi('/api/community',{action,targetUid,...patch,...expected})
     if(!result.ok)throw new Error(result.error||'تعذر تعديل المستخدم.')
-    setUser360(row=>row?.u.uid===targetUid?{...row,cp:result.profile||{...row.cp,...(action==='admin_ban'?{banned:patch.mode==='ban'}:{isVerified:result.isVerified})}}:row)
+    setUser360(row=>row?.u.uid===targetUid?{...row,cp:result.profile||{...row.cp,...(action==='admin_ban'?{banned:patch.mode==='ban',mutedUntil:result.mutedUntil}:{isVerified:result.isVerified})}}:row)
     return success
   })
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
@@ -712,7 +718,7 @@ function AdminSession({s}){
             <Button disabled={saving||user360.cp?.banned} onClick={()=>moderateUser('admin_ban',{mode:'mute_24h'},'تم كتم المستخدم 24 ساعة في المجتمع.')}>كتم 24 ساعة</Button>
             <Button variant="danger" disabled={saving} onClick={()=>{
               const banned=!user360.cp?.banned
-              setConfirmDlg({title:banned?'حظر من المجتمع':'فك الحظر',message:banned?'المستخدم مش هيقدر يشارك في المجتمع بعد الحظر.':'المستخدم هيقدر يشارك في المجتمع تاني.',danger:banned,onConfirm:()=>moderateUser('admin_ban',{mode:banned?'ban':'unban'},banned?'تم حظر المستخدم.':'تم فك الحظر.')})
+              moderateUser('admin_ban',{mode:banned?'ban':'unban'},banned?'تم حظر المستخدم.':'تم فك الحظر.')
             }}>{user360.cp?.banned?'فك الحظر':'حظر من المجتمع'}</Button>
             {can(s,'users')&&<Button className="col-span-2" disabled={saving} onClick={()=>{
               const verified=!user360.cp?.isVerified
@@ -754,8 +760,13 @@ function AdminSession({s}){
           {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night">
             <span className="truncate flex-1">[{p.status||'active'}] {p.title||p.body?.slice(0,55)}</span>
             <button type="button" onClick={()=>run(async()=>{
-              if(!window.confirm('تأكيد حذف منشور المستخدم: '+(p.title||p.body?.slice(0,55)||'بدون عنوان')+'\nالهوية: '+p.id+'\nهيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.'))return 'اتلغى حذف المنشور، مفيش تغيير.'
-              const result=await adminApi('/api/community',{action:'delete_item',targetType:'post',postId:p.id})
+              const accountUid=auth.currentUser?.uid,snapshot=await getDocFromServer(doc(db,'communityPosts',p.id))
+              if(!snapshot.exists())throw Error('المنشور مش موجود في القراءة الحالية.')
+              const post=snapshot.data()
+              if(post.uid!==selectedUserUid)throw Error('كاتب المنشور مش الحساب المفتوح. مفيش قرار اتبعت.')
+              if(!window.confirm('تأكيد حذف منشور المستخدم: '+(post.title||'بدون عنوان')+'\nالهوية: '+p.id+'\nالكاتب: '+post.uid+'\nالحالة: '+(post.status||'غير مسجلة')+'\n'+(post.body||'')+'\nهيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.'))return 'اتلغى حذف المنشور، مفيش تغيير.'
+              if(auth.currentUser?.uid!==accountUid)throw Error('جلسة الإدارة اتغيّرت.')
+              const result=await adminApi('/api/community',{action:'admin_moderate',targetType:'post',postId:p.id,status:'deleted',expectedContent:Object.fromEntries(['status','title','body','uid'].map(key=>[key,post[key]??null]))})
               if(!result.ok)throw new Error(result.error||'تعذر حذف المنشور')
               setUserPosts(previous=>previous?.uid===selectedUserUid?{...previous,items:previous.items.filter(post=>post.id!==p.id)}:previous)
             })} className="text-rose-600 font-bold shrink-0">حذف</button>

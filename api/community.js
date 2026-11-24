@@ -1184,7 +1184,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تنفيذ الإجراء' })
-      return res.status(200).json({ ok: true })
+      return res.status(200).json({ ok: true,mutedUntil,banned:mode==='ban' })
     }
 
     if (action === 'admin_verify') {
@@ -1192,9 +1192,13 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       const { targetUid, verified = true } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
-      const nowIso = new Date().toISOString()
-      const updated = await patchFields(base, `communityProfiles/${encodeURIComponent(targetUid)}`, { isVerified: !!verified, updatedAt: nowIso }, fsHeaders)
-      if (!updated.ok) return res.status(updated.status === 404 ? 404 : 503).json({ error: 'تعذر تحديث توثيق الحساب' })
+      const nowIso = new Date().toISOString(),profileRaw=await readRewardDoc('communityProfiles/'+targetUid)
+      if(!profileRaw)return res.status(404).json({error:'ملف العضو غير موجود'})
+      const profile=fromFsDoc(profileRaw),expected=req.body.expectedVerified
+      if(expected&&(Object.hasOwn(profile,'isVerified')!==expected.exists||JSON.stringify(profile.isVerified??null)!==JSON.stringify(expected.value??null)))return res.status(409).json({error:'علامة التوثيق اتغيّرت بعد المراجعة'})
+      const writes=[partialUpdateWrite(docName('communityProfiles/'+targetUid),{isVerified:!!verified,updatedAt:nowIso},{updateTime:profileRaw.updateTime}),{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:toFsDoc({action:'verify_community_member',targetUid,by:staff.email,at:nowIso,previous:profile.isVerified??null,verified:!!verified})}}]
+      const updated=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if(!updated.ok)return res.status(409).json({error:'التوثيق اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.'})
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, { authorVerified: !!verified })
       return res.status(200).json({ ok: true, targetUid, isVerified: !!verified })
     }
