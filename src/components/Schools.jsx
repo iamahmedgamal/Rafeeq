@@ -6,15 +6,15 @@ import { STEM_2026_GUIDE } from '../data/stemAdmissions'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { useEffect, useMemo, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
 import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
 import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion, schoolFieldEvidence } from '../utils/catalogBrowse'
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
-import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
+import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
@@ -69,24 +69,34 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const [managedState, setManagedState] = useState('idle')
   const [bulkState, setBulkState] = useState('loading')
   const [sourceRetry, setSourceRetry] = useState(0)
-  const [managedCapped, setManagedCapped] = useState(false)
-  useEffect(() => {
-    if (sub !== 'dir') return
-    let active = true
+  const [managedMore, setManagedMore] = useState(false)
+  const [managedAppendFailed, setManagedAppendFailed] = useState(false)
+  const managedCursor = useRef(null), managedEpoch = useRef(0), managedLock = useRef(false)
+  const loadManaged = useCallback(async (append = false) => {
+    if (managedLock.current || (append && !managedCursor.current)) return
+    managedLock.current = true
+    const request = ++managedEpoch.current
+    const after = append ? managedCursor.current : null
     setManagedState('loading')
-    readSchoolSource(async () => {
-      const snapshot = await getDocsFromServer(query(collection(db, 'schoolsCatalog'), orderBy('name'), limit(SCHOOL_MANAGED_LIMIT + 1)))
-      return snapshot.docs.map(item => ({ ...item.data(), id: item.id }))
-    }).then(result => {
-      if (!active) return
-      setManagedState(result.state)
-      if (result.state === 'ready') {
-        setManagedCapped(result.value.length > SCHOOL_MANAGED_LIMIT)
-        setManagedSchools(result.value.slice(0, SCHOOL_MANAGED_LIMIT))
-      }
+    setManagedAppendFailed(false)
+    const result = await readSchoolSource(async () => {
+      const snapshot = await getDocsFromServer(query(collection(db, 'schoolsCatalog'), orderBy('name'), orderBy(documentId()), ...(after ? [startAfter(after)] : []), limit(SCHOOL_MANAGED_LIMIT + 1)))
+      const page = snapshot.docs.slice(0, SCHOOL_MANAGED_LIMIT)
+      return { rows: page.map(item => ({ ...item.data(), id: item.id })), cursor: page.at(-1) || null, more: snapshot.docs.length > SCHOOL_MANAGED_LIMIT }
     })
-    return () => { active = false }
-  }, [sub, sourceRetry])
+    if (request !== managedEpoch.current) return
+    managedLock.current = false
+    setManagedState(result.state)
+    if (result.state === 'ready') {
+      managedCursor.current = result.value.cursor
+      setManagedMore(result.value.more)
+      setManagedSchools(old => mergeManagedSchoolPage(append ? old : [], result.value.rows))
+    } else setManagedAppendFailed(append)
+  }, [])
+  useEffect(() => {
+    if (sub === 'dir') loadManaged()
+    return () => { managedEpoch.current++; managedLock.current = false }
+  }, [sub, sourceRetry, loadManaged])
 
   useEffect(() => {
     let active = true
@@ -213,7 +223,9 @@ export default function Schools({ onOpenService, lang='ar' }) {
             {(bulkState === 'loading' || managedState === 'loading') && <p>جاري مراجعة اتصال دليل المدارس. البيانات الظاهرة قد تكون محفوظة من قبل.</p>}
             {(bulkState === 'failed' || managedState === 'failed') && <p>تحديث دليل المدارس ما اكتملش. المعروض من الدليل الأساسي وآخر بيانات اتحملت، وممكن ما يشملش أحدث التعديلات. ده مش تأكيد إن مفيش مدارس أو تعديلات.</p>}
             {bulkState === 'ready' && managedState === 'ready' && <p>اتحمّلت بيانات الدليل المتاحة. ده مش تحقق رسمي جديد من كل مدرسة أو مصروفاتها.</p>}
-            <p>البحث والترتيب هنا في البيانات المحمّلة بس. {managedCapped ? 'في إضافات تانية مش ظاهرة: المعروض أول 400 سجل إداري بالاسم.' : 'تحميل الإضافات الإدارية محدود بأول 400 سجل بالاسم.'}</p>
+            <p>البحث والترتيب هنا في البيانات المحمّلة بس. الإضافات الإدارية: {managedSchools.length} سجل محمّل بالاسم. {managedMore ? 'فيه سجلات تانية، حمّل الدفعة التالية عشان تدخل في البحث.' : managedState === 'ready' ? 'وصلنا لنهاية القراءة دي، والتحديث يبدأ من الأول.' : ''}</p>
+            {managedAppendFailed && <p>الدفعة التالية ما اتحمّلتش. السجلات السابقة ومكان الاستكمال محفوظين، جرّب نفس الدفعة تاني.</p>}
+            {managedMore && <button type="button" disabled={managedState === 'loading'} onClick={() => loadManaged(true)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{managedState === 'loading' ? 'جاري تحميل الإضافات…' : managedAppendFailed ? 'إعادة محاولة الدفعة التالية' : 'تحميل 100 مدرسة أخرى'}</button>}
             <button type="button" disabled={bulkState === 'loading' || managedState === 'loading'} onClick={() => setSourceRetry(value => value + 1)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">إعادة تحميل دليل المدارس</button>
           </div>
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">

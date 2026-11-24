@@ -7,7 +7,7 @@ test('school source read distinguishes successful empty data from failure and bo
  assert.deepEqual(await readSchoolSource(async()=>{throw Object.assign(new Error('quota'),{code:'resource-exhausted'})}),{state:'failed',value:null})
  let resolve;const pending=new Promise(r=>{resolve=r});const result=await readSchoolSource(()=>pending,5);assert.equal(result.state,'failed');resolve(['late']);assert.equal(result.value,null)
  assert.deepEqual(await readSchoolSource(()=>['fresh']),{state:'ready',value:['fresh']})
- assert.equal(SCHOOL_MANAGED_LIMIT,400)
+ assert.equal(SCHOOL_MANAGED_LIMIT,100)
 })
 test('school bulk successful absence and explicit empty replace old cache; malformed data does not',()=>{
  assert.deepEqual(schoolBulkPayload({exists:()=>false}),{items:[],syncedAt:''})
