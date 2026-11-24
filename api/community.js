@@ -985,6 +985,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const currentRaw = pRes.ok ? await pRes.json() : null
       const cur = currentRaw ? fromFsDoc(currentRaw) : { uid: targetUid, points: 0, badges: [] }
       if(req.body.expectedProfile!==undefined&&!profilePatchMatches(currentRaw?cur:{},req.body.expectedProfile))return res.status(409).json({error:'بيانات العضو اتغيرت من نسخة تانية. المسودة محفوظة، أعد قراءة الملف قبل الحفظ.'})
+      if(req.body.expectedProfile!==undefined&&['displayName','username','avatarId','frameId','emoteId','points','manualBadges','customTag','nameColor'].some(key=>req.body[key]!==undefined&&!Object.hasOwn(req.body.expectedProfile,key)))return res.status(400).json({error:'كل حقل متغيّر محتاج قيمة مرجعية للمراجعة.'})
 
       const nextUsername = username === undefined ? (cur.username || '') : (username === '' && !cur.username ? '' : adminUsername(username))
       if (nextUsername === null) return res.status(400).json({ error: 'للإدارة: اليوزرنيم من1 إلى64 حرف إنجليزي أو رقم أو شرطة سفلية، من غير قص تلقائي أو مسح الاسم الحالي.' })
