@@ -482,6 +482,7 @@ test('catalog service source safety previews exact keys and invalidation then re
  assert.equal((await call(account,owner,{action:'catalog_publish',kind:'services',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
  const saved=await get('services/'+id)
  assert.equal(saved.extra,'retained');assert.equal(saved.checkedAt,old.checkedAt);assert.equal(saved.fees[0].privateHint,'keep');assert.deepEqual(saved.checkedFields,[]);assert.deepEqual(saved.documentKeys,v.documentKeys)
+ const repeated=await call(account,owner,{action:'catalog_preview',kind:'services',rows:[{id,name:old.name,docs:['Keep','New'],fees:[{label:'Fee',price:'20'}],source:'https://example.test/manual',verifiedAt:'2026-02-01'}]});assert.equal(repeated.code,200);assert.equal(repeated.data.rows[0].status,'same');assert.equal(repeated.data.batchId,'')
  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'services',batchId:p.data.batchId})).code,200)
  assert.deepEqual(await get('services/'+id),old)
 })
