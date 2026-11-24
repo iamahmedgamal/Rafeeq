@@ -57,3 +57,7 @@ Read ministry FAQ question10 against https://rdis.moss.gov.eg/EDR/OnlineRegistra
 ## Movements certificate
 
 Fetched https://moi.gov.eg/passports/certificate and https://moi.gov.eg/passports/certificate/judicial . Primary page names application, passport/identity copy, requesting-party letter, personal or explicit authorized-representative route, geographic jurisdiction exception and judicial/public-prosecution handling. Judicial page requires standing/interest/court authorization and date/person details. Removed unsupported full-online request and3–5daypromise. Undated47–58.50periodtariff and100optionalurgentservice are reference only, active amount unknown. A truncated ministry exception was not reconstructed. No legal advice, application or document request made.
+
+## State-funded treatment decision
+
+Fetched https://www.smcegy.com/site/Services/Details.aspx?id=860 and https://www.smcegy.com/Files/Data/Training.pdf . Owner page specifies government/university hospital, tripartite report, diagnostic evidence,IDcopy and insurance status; hospital submits. Training explains review/recommendation/final decision, not automatic approval. Undated48hwording remains reference only, not guarantee. Removed unverified105query and free-all-process/coverage implication; active fees unknown, eligibility/coverage remain authority decisions. https://banhahp.gov.eg/?page_id=1224 demonstrates a hospital-specific insurance-print requirement, not universal policy. No medical assessment, treatment selection or personal filing.
