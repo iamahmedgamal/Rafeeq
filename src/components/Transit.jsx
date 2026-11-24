@@ -469,6 +469,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                 <span className="min-w-0">{h.fareVerifiedAt?<>الأجرة: <strong className="text-brand">{h.fare}</strong></>:'الأجرة غير موثقة حالياً'}</span>
                 {h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">الاتجاهات ↗</a>}
               </div>
+              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-[10px] text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {h.contentEdit.sourceDate} · <a href={h.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد تشغيل الخطوط.</p>}
               {h.note&&<p className="text-[10px] text-slate-400">{h.note}</p>}
             </div>)}
           </div>
