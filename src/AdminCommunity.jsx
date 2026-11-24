@@ -2,7 +2,7 @@ import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
+import { collection, documentId, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from './utils/profanityFilter'
@@ -20,6 +20,8 @@ export default function AdminCommunity({ onInspectUser }) {
   const [commentHistory, setCommentHistory] = useState({})
   const [legacyReports,setLegacyReports]=useState([])
   const [reports, setReports] = useState([])
+  const [reportCursor,setReportCursor]=useState(null),[reportMore,setReportMore]=useState(false),[reportBusy,setReportBusy]=useState(false),[reportError,setReportError]=useState('')
+  const reportLock=useRef(false)
   const [profiles, setProfiles] = useState([])
   const [reviewCursor,setReviewCursor]=useState(null),[reviewMore,setReviewMore]=useState(false),[reviewLoading,setReviewLoading]=useState(false)
   const [modLogs, setModLogs] = useState([])
@@ -51,7 +53,7 @@ export default function AdminCommunity({ onInspectUser }) {
       if(!auth.currentUser)throw new Error('No authenticated session')
       const [pSnap, rSnap, prSnap, uSnap, mSnap, mlSnap, pendingSnap, legacySnap] = await Promise.race([Promise.all([
         getDocs(query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'), limit(80))),
-        getDocs(query(collection(db, 'communityReports'), orderBy('ts', 'desc'), limit(80))),
+        getDocs(query(collection(db, 'communityReports'), orderBy(documentId()), limit(81))),
         getDocs(query(collection(db, 'communityProfiles'), orderBy('points', 'desc'), limit(150))),
         getDocs(query(collection(db, 'users'), limit(150))),
         getDoc(doc(db, 'settings', 'moderation')),
@@ -65,7 +67,7 @@ export default function AdminCommunity({ onInspectUser }) {
       setPostCursor(pSnap.docs.at(-1)||null)
       setPostMore(pSnap.size===80)
       setLegacyReports(legacySnap.docs.map(d=>({id:d.id,...d.data()})))
-      setReports(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
+      setReports(rSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })));setReportCursor(rSnap.docs.slice(0,80).at(-1)||null);setReportMore(rSnap.size>80);setReportError('')
       setProfiles(prSnap.docs.map(d => ({ id: d.id, ...d.data() })))
       const um = {}
       uSnap.docs.forEach(d => { um[d.id] = d.data() })
@@ -98,6 +100,13 @@ export default function AdminCommunity({ onInspectUser }) {
     catch{setMsg('طلبات المراجعة الأقدم ما اتحمّلتش. جرّب تاني.')}
     finally{setReviewLoading(false)}
   }
+  const loadMoreReports=async()=>{
+    if(reportLock.current||dataLoading||!reportMore||!reportCursor)return
+    reportLock.current=true;setReportBusy(true);setReportError('');const revision=dataRevision.current
+    try{const snapshot=await getDocs(query(collection(db,'communityReports'),orderBy(documentId()),startAfter(reportCursor),limit(81)));if(revision!==dataRevision.current)return;const page=snapshot.docs.slice(0,80);setReports(previous=>[...new Map([...previous,...page.map(row=>({...row.data(),id:row.id}))].map(row=>[row.id,row])).values()]);setReportCursor(page.at(-1)||null);setReportMore(snapshot.size>80)}
+    catch{if(revision===dataRevision.current)setReportError('دفعة البلاغات ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.')}
+    finally{reportLock.current=false;setReportBusy(false)}
+  }
   const loadOlderPosts=async()=>{
     if(postBusy||!postCursor)return
     setPostBusy(true)
@@ -121,7 +130,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   useModal(!!editUser,()=>setEditUser(null))
   useModal(!!dmTarget,()=>setDmTarget(null))
-  useEffect(() => { loadAll() }, [])
+  useEffect(() => { loadAll();return()=>{dataRevision.current++} }, [])
 
   const callAdmin = async payload => {
     setMsg('')
@@ -205,7 +214,7 @@ export default function AdminCommunity({ onInspectUser }) {
         <div>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
           <h2 className="font-bold">إدارة المجتمع وقاعدة بيانات الأعضاء</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور و80 بلاغ، وأعلى 150 ملف بالنقاط. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور و80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -298,12 +307,14 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {sub === 'reports' && (
         <div className="space-y-2.5">
+          <div className={card+' space-y-2 text-xs'}><p>محمّل {reports.length} بلاغ محتوى، 80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.</p>{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
           {reports.map(r => (
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
                 <span className="font-bold text-red-600">{r.reason} · ({r.targetType})</span>
                 <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-night">{r.status}</span>
               </div>
+              <p className="break-all text-[10px] text-slate-500 dark:text-slate-400" dir="ltr">{r.id}</p>
               <p className="rounded-xl bg-slate-50 p-2 dark:bg-night">{r.preview}</p>
               <div className="flex flex-wrap gap-1.5">
                 {r.reason==='misleading'&&r.status==='open'&&<button type="button" onClick={()=>{if(window.confirm('تأكيد إن البلاغ كشف معلومة غلط؟'))callAdmin({action:'points_report_award',reference:r.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد البلاغ</button>}
@@ -319,7 +330,7 @@ export default function AdminCommunity({ onInspectUser }) {
             </div>
           ))}
           <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30 ({legacyReports.length})</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'} · منشور: {r.postId||'غير محدد'}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
-          {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>لا توجد بلاغات حالياً.</p>}
+          {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>مفيش بلاغات محتوى في القراءة المؤكدة دي.</p>}
         </div>
       )}
 
