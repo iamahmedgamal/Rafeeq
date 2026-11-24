@@ -1,3 +1,4 @@
+import {memberRecordedDate} from './admin/communityMemberDate'
 import {profilePatch} from './admin/userProfilePatch'
 import {moderationSettingsSnapshot,moderationSettingsDraft} from './admin/moderationSettings'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
@@ -409,7 +410,7 @@ export default function AdminCommunity({ onInspectUser }) {
                         {' · '}
                         <span className={`rounded-full px-2 py-0.5 text-[10px] ${tr.bg} ${tr.text}`}>{tr.label} ({pr.points || 0} ن)</span>
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">{u.email || uid} · انضم: {u.firstSeen ? u.firstSeen.slice(0, 10) : (pr.createdAt ? pr.createdAt.slice(0, 10) : '—')}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">{u.email || uid} · انضم: {memberRecordedDate(u,pr)}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1">
