@@ -15,6 +15,10 @@ on:
         description: 'Only launch an existing private signed candidate offline'
         type: boolean
         default: false
+      radio_network:
+        description: 'Probe exact signed candidate radio UI with only Radiojar egress'
+        type: boolean
+        default: false
       smoke_run:
         description: 'Existing successful private candidate run ID'
         type: string
@@ -600,6 +604,22 @@ jobs:
           adb install "$RUNNER_TEMP/smoke-candidate/app-release.apk"
           python3 scripts/test-android-native-smoke.py
           node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
+      - name: Probe unmodified signed release radio over direct restricted network
+        if: inputs.radio_network == true
+        timeout-minutes: 5
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/test-android-release-radio-network.py
+      - name: Keep direct release radio evidence
+        if: always() && inputs.radio_network == true
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-release-radio-${{ github.run_number }}
+          path: ${{ runner.temp }}/rafeeq-release-radio
+          if-no-files-found: warn
+          retention-days: 7
       - name: Keep native launch evidence
         if: always()
         uses: actions/upload-artifact@v5
