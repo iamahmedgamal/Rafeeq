@@ -198,13 +198,15 @@ export default function AdminProducts({ canSetCriteria=false }) {
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button disabled={busy} onClick={()=>{setPreview(true);setReviewed(false)}}>معاينة</Button>
-        {draft.listed&&<Button disabled={busy} onClick={()=>{if(window.confirm('إخفاء المنتج مع الاحتفاظ بتاريخه؟'))send('product_unpublish')}}>إيقاف عرض المنتج</Button>}
+        {draft.listed&&<Button disabled={busy} onClick={()=>{if(window.confirm('إخفاء المنتج مع الاحتفاظ بتاريخه؟\nالاسم: '+(draft.name||draft.nameEn||'بدون اسم')+'\nالهوية: '+draft.id+'\nالتصنيف المسجل: '+draft.classification+'\nإلغاء بدون أي تغيير.'))send('product_unpublish')}}>إيقاف عرض المنتج</Button>}
         {suggestion&&<Button disabled={busy} onClick={()=>{if(window.confirm('ترفض الاقتراح ده؟'))send('product_reject')}}>رفض الاقتراح</Button>}
       </div>
       {preview&&(normalized?<div className="mt-3 space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
         <p className="break-words font-bold">{normalized.name||normalized.nameEn}</p>
         <p className="break-words text-sm"><bdi>{normalized.verifiedAt}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">مصدر بيانات المنتج</a></p>
         {normalized.campaign&&<p className="break-words text-sm"><a className="underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
+        <p className="text-xs leading-6">دي الحقول المطبّعة اللي هتتحفظ بعد التأكيد. التصنيف والمصادر والبدائل ضمن المراجعة، مش الاسم بس.</p>
+        <pre aria-label="تفاصيل المنتج قبل النشر" dir="ltr" className="max-h-96 overflow-y-auto whitespace-pre-wrap break-all rounded-lg border border-line p-2 text-left text-xs dark:border-night-line">{JSON.stringify({...normalized,evidence:draft.evidence||{}},null,2)}</pre>
         <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.</label>
         <Button variant="primary" disabled={busy||!reviewed||criteria===undefined} onClick={()=>send('product_publish')}>اعتماد ونشر</Button>
       </div>:<p className="mt-2 text-sm" role="alert">راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.</p>)}

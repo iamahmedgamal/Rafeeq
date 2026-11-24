@@ -1,6 +1,6 @@
 # Website/dashboard remaining operations
 
-24 November 2026,18:32 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 cosmetic proof, r251 reviewed atomic direct-message lifecycle and r252 reviewed subscription actions/mobile layout and r253 bounded staff directory are local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
+24 November 2026,18:32 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 cosmetic proof, r251 reviewed atomic direct-message lifecycle and r252 reviewed subscription actions/mobile layout and r253 bounded staff directory and r254 full product review/lifecycle are local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
 
 | Tab | Gap already closed since r142 | Still not fully proved or implemented |
 |---|---|---|
@@ -17,7 +17,7 @@
 | automation | r183history pages/r212manual community/r218stored-school comparison | Government changes/place sync unsupported; healthconfig-only,AIbounded; no new scheduler/monitor |
 | data | Typed legacy import/review/cancel/conflict lifecycle | All source kinds/universal field compatibility |
 | transit | r172/174/176edit/r181/182create/r180history and customer binding | Full external transport extraction, every operator/schema/race |
-| products | r149merge/r184radarpages/r189decisionhistory/r192draft guards retained | Full authoring/delete/import/source coverage and scale |
+| products | r149merge/r184radarpages/r189decisionhistory/r192draft guards retained | r254 full normalized review/create/publish/concurrent-revision draft retention/targeted hide-cancel-save/history proved. Remaining: every authoring/import/source/scale and schema combination |
 | schools | r159/163authoring/r170pagination/r178history/r220stableIDs | External catalogue verification/sync; all source schemas |
 | family | r171/177guide authoring/r179history/r186vaultalerts | Clinical restrictions intentional; all health/editor controls |
 | promos | r143pricing/r144–146review/state/r151inventory/r152source waits | All payment/refund/expiry combinations and large undated legacy rows |
