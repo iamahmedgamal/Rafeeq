@@ -425,7 +425,7 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           adb uninstall eg.rafeeq.app
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered311/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private311-upgrade-plan.json"
-          echo 'Private310 to integrated312 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Private311 to integrated312 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
       - name: Test the exact signed candidate critical navigation offline
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 10

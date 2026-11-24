@@ -38,9 +38,9 @@ test('native smoke-only path is confined to private staging and cannot publish',
 
 test('build302 requires exact delivered301 hash/signer and actual in-place upgrade',()=>{assert.match(workflow,/steps.plan.outputs.build == '302'/);assert.match(workflow,/gh run download 45078583110/);assert.match(workflow,/4d13663c1ca809633589a76cc829b5b927921746231a661c3a46fe5152ef88a9/);const gate=workflow.slice(workflow.indexOf('- name: Test upgrade from the privately delivered'),workflow.indexOf('- name: Test the exact signed candidate'));assert.match(gate,/verify-apk-signer.sh/);assert.match(gate,/bash scripts\/test-android-upgrade.sh/);assert.ok(gate.indexOf('sha256sum --check --strict')<gate.indexOf('adb uninstall'));assert.match(gate,/ANDROID_SERIAL: emulator-5554/);assert.match(workflow,/actions: read/)})
 
-test('next integrated candidate preserves public305 metadata and reserves a build above immutable310',()=>{
+test('next integrated candidate preserves public305 metadata and reserves a build above immutable311',()=>{
  const planner=fs.readFileSync(new URL('../scripts/plan-android-release.mjs',import.meta.url),'utf8')
- assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,311\)/)
+ assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,312\)/)
  assert.equal(JSON.parse(fs.readFileSync(new URL('../public/version.json',import.meta.url),'utf8')).build,305)
  assert.doesNotMatch(planner,/ليست منشورة/)
  assert.match(planner,/التحقق على الأجهزة الفعلية/)
@@ -65,3 +65,5 @@ test('next candidate pins exact inspected310 upgrade without weakening prior gua
  assert.match(planner,/plan.build!==311/)
  assert.match(planner,/baselineBuild:310/)
 })
+
+test('private312 upgrade pins immutable311 hash and plan',()=>{const gate=workflow.slice(workflow.indexOf('- name: Test private311'),workflow.indexOf('- name: Test the exact signed candidate'));assert.match(gate,/steps.plan.outputs.build == '312'/);assert.match(gate,/45292795667/);assert.match(gate,/c4c83de21bf2889597ee7b7ec849c1afa021cc218124b44504886784920fa023/);assert.match(gate,/plan-private311-upgrade/);const p=fs.readFileSync(new URL('../scripts/plan-private311-upgrade.mjs',import.meta.url),'utf8');assert.match(p,/plan.build!==312/);assert.match(p,/baselineBuild:311/)})
