@@ -486,3 +486,14 @@ test('catalog service source safety previews exact keys and invalidation then re
  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'services',batchId:p.data.batchId})).code,200)
  assert.deepEqual(await get('services/'+id),old)
 })
+
+test('school catalog import invalidates changed field evidence and exact rollback restores prior verification',async t=>{
+ installBoundary(t)
+ const id='r308_school',old={name:'Fictional school308',gov:'القاهرة',address:'Old address',phone:'123',coordinatesVerified:true,fieldSources:{address:{url:'https://example.gov.eg/old',checkedAt:'2026-02-01'},phone:{url:'https://example.gov.eg/phone',checkedAt:'2026-02-01'}},extra:'keep'}
+ await write('schoolsCatalog/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'schools',rows:[{id,name:old.name,gov:old.gov,address:'New address',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ const value=p.data.rows[0].value;assert.equal(value.fieldSources.address,undefined);assert.equal(value.coordinatesVerified,false);assert.equal(value.schoolEdit.verification,'unconfirmed')
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'schools',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('schoolsCatalog/'+id);assert.deepEqual(current.fieldSources.phone,old.fieldSources.phone);assert.equal(current.address,'New address');assert.equal(current.extra,'keep')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'schools',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('schoolsCatalog/'+id),old)
+})
