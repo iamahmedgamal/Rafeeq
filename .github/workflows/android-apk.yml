@@ -500,6 +500,9 @@ jobs:
           if [[ "$SMOKE_RUN" == "45360474985" ]]; then
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN/jobs" > "$RUNNER_TEMP/smoke-source-jobs.json"
             node scripts/verify-private312-smoke-source.mjs "$RUNNER_TEMP/smoke-source-run.json" "$RUNNER_TEMP/smoke-source-jobs.json"
+          elif [[ "$SMOKE_RUN" == "45369283175" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE_RUN/jobs" > "$RUNNER_TEMP/smoke-source-jobs.json"
+            node scripts/verify-private313-smoke-source.mjs "$RUNNER_TEMP/smoke-source-run.json" "$RUNNER_TEMP/smoke-source-jobs.json"
           else
             jq -e '.conclusion == "success" and .event == "workflow_dispatch" and (.head_branch | startswith("staging/"))' "$RUNNER_TEMP/smoke-source-run.json"
           fi
@@ -508,6 +511,9 @@ jobs:
           test -s "$RUNNER_TEMP/smoke-candidate/app-release.apk"
           if [[ "$SMOKE_RUN" == "45360474985" ]]; then
             printf '%s  %s\n' 'bc83c32b5582ffcfcb965bb593adcdd64c849f36b9db4c69b6535049e27d4a08' "$RUNNER_TEMP/smoke-candidate/app-release.apk" | sha256sum --check --strict
+          fi
+          if [[ "$SMOKE_RUN" == "45369283175" ]]; then
+            printf '%s  %s\n' '21f2058937d890ed53c380e4088ef146096241f12ec30d49a95a92f2deab123e' "$RUNNER_TEMP/smoke-candidate/app-release.apk" | sha256sum --check --strict
           fi
           apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 "$RUNNER_TEMP/smoke-candidate/app-release.apk"
