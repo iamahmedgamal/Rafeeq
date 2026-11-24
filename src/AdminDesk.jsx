@@ -8,7 +8,7 @@ import {useEffect,useRef,useState} from 'react'
 import {collection,doc,getDocFromServer,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,startAfter,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 
-const slaBadge=t=>{const hrs=t?.ts?.seconds?(Date.now()/1000-t.ts.seconds)/3600:0;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
+const slaBadge=t=>{if(!t?.ts?.seconds)return 'تاريخ الإنشاء مش متاح، مفيش تقييم SLA';const hrs=(Date.now()/1000-t.ts.seconds)/3600;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
 const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return new Date(s*1000).toLocaleDateString('ar-EG-u-nu-latn')}
 const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'],answered:['تم الرد','bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200'],closed:['مغلقة','bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']}
 const CANNED=['شكراً لتواصلك معانا! هنراجع المعلومة ونحدّثها في أقرب وقت.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك وصلنا وضفناه لقائمة التطوير، شكراً لمشاركتك.']
@@ -17,6 +17,7 @@ const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceNa
 
 export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
+  const [lookupId,setLookupId]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
   const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null),[stateReview,setStateReview]=useState(null),[stateError,setStateError]=useState('')
   const lock=useRef(false),pageLock=useRef(false),pageStarted=useRef(false),pageEpoch=useRef(0)
@@ -49,6 +50,7 @@ export default function AdminDesk({onOpenUser}){
       setThread(snap.docs.map(d=>({...d.data(),id:d.id})));setThreadState('ready')
     },()=>setThreadState('error'))
   },[sel])
+  const datedCount=rows.filter(row=>row.ts).length,undatedCount=rows.length-datedCount
   const cnt=k=>rows.filter(x=>(x.status||'open')===k).length
   const nq=catalogSearchKey(q)
   const list=rows.filter(x=>(f==='all'||(x.status||'open')===f)&&(!nq||[x.text,x.email,x.name,x.serviceName].some(v=>catalogSearchKey(v).includes(nq)))).sort((a,b)=>((b.updatedAt||b.ts)?.seconds||0)-((a.updatedAt||a.ts)?.seconds||0))
@@ -63,8 +65,9 @@ export default function AdminDesk({onOpenUser}){
   }
   const selectTicket=async id=>{
     if(lock.current||!abandonReply())return
+    if(!id||id.includes('/')){setMsg('اكتب هوية تذكرة واحدة بدون شرطة مائلة.');return}
     lock.current=true;setBusy(true);setMsg('')
-    try{const current=await getDocFromServer(doc(db,'tickets',id));if(!current.exists()){setRows(previous=>previous.filter(row=>row.id!==id));setMsg('التذكرة مش موجودة على الخادم.');return}setRows(previous=>previous.map(row=>row.id===id?{...current.data(),id}:row));setSel(id);setDraft('');setMsg('')}
+    try{const current=await getDocFromServer(doc(db,'tickets',id));if(!current.exists()){setRows(previous=>previous.filter(row=>row.id!==id));setMsg('التذكرة مش موجودة على الخادم.');return}setRows(previous=>previous.some(row=>row.id===id)?previous.map(row=>row.id===id?{...current.data(),id}:row):[...previous,{...current.data(),id}]);setSel(id);setDraft('');setMsg('')}
     catch{setMsg('التذكرة ما اتفتحتش من الخادم. جرّب تاني.')}finally{lock.current=false;setBusy(false)}
   }
   const proposeReply=()=>{if(!cur||busy||!draft.trim())return;setReplyReview({ticketId:cur.id,uid:cur.uid||'',name:cur.name||cur.email||'زائر',text:draft.trim()})}
@@ -108,12 +111,13 @@ export default function AdminDesk({onOpenUser}){
     <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
     {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
 
-  return <div><PageHeader title="الدعم الفني" subtitle="الأحدث300 بتحديث مباشر، والتاريخ الأقدم في دفعات100. العدادات والبحث في المحمّل فقط، مش كل تاريخ الدعم. الدفعات مش لقطة ثابتة، والتذاكر بدون تاريخ مش ضمن ترتيب التاريخ."/>
+  return <div><PageHeader title="الدعم الفني" subtitle="الأحدث300 بتحديث مباشر، والتاريخ الأقدم في دفعات100. العدادات والبحث في المحمّل فقط، مش كل تاريخ الدعم. الدفعات مش لقطة ثابتة، والتذاكر بدون تاريخ تقدر تفتحها بالهوية، مش ضمن ترتيب التاريخ."/>
     <div className="grid gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
     <div className={'space-y-2 '+(sel?'hidden md:block':'')}>
       <div className="flex flex-wrap gap-1.5">{[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']].map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{l}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>
+      <Card title="فتح تذكرة بالهوية"><p className="text-xs">افتح تذكرة معروفة خارج الصفحات أو بدون تاريخ. بنقرأها من الخادم قبل فتح المحادثة، من غير تغيير الهوية.</p><label className="grid gap-1 text-xs">هوية التذكرة<input aria-label="هوية التذكرة للفتح" dir="ltr" className={inp} disabled={busy} value={lookupId} onChange={e=>setLookupId(e.target.value)}/></label><Button disabled={busy||!lookupId.trim()} onClick={()=>selectTicket(lookupId.trim())}>فتح التذكرة من الخادم</Button></Card>
       <input type="search" aria-label="البحث في التذاكر" className={inp} placeholder="بحث بالاسم أو البريد أو النص..." value={q} onChange={e=>setQ(e.target.value)}/>
-      <p role="status" className="text-xs">محمّل {rows.length} تذكرة مؤرّخة. المطابق {list.length}. التذاكر القديمة المحمّلة مش باشتراك مباشر.</p>
+      <p role="status" className="text-xs">محمّل {datedCount} تذكرة مؤرّخة{undatedCount?` و${undatedCount} بدون تاريخ من فتح الهوية`:""}. المطابق {list.length}. التذاكر القديمة المحمّلة مش باشتراك مباشر.</p>
       {pageMore&&<Button disabled={busy||pageBusy} onClick={older}>تحميل 100 تذكرة أقدم</Button>}{pageBusy&&<p role="status">جاري تحميل دفعة أقدم…</p>}{pageError&&<p role="alert">{pageError}</p>}
       <div className="max-h-[70vh] space-y-1.5 overflow-y-auto">
         {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>

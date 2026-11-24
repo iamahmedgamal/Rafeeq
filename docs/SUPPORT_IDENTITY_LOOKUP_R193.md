@@ -1,0 +1,5 @@
+# Known support identity opening, r193
+
+Added exact-identity server lookup for tickets that have no creation timestamp or sit outside loaded pages. Existing tickets-only permission and direct server refresh apply. Invalid path, missing record and failed read leave the current conversation/draft intact. Successfully opened records are merged once, without a collection scan, and open the existing thread. Loaded dated and undated counts are separate. An undated ticket no longer claims an excellent SLA when its age is unknown.
+
+Full production build, lint and926 regular tests pass. Actual built dashboard with local Firestore: two dated fixtures plus one undated; invalid slash identity rejected, missing identity reported, undated identity opens, known dated identity opens and its thread is shown; one reply editor only.390light lookup and320dark undated conversation pixels inspected, readable with no horizontal overflow.96 rules result retained from r191, no rule changes. No live data, external communication, CI, APK or publication. This does not list all undated tickets or search the whole support database.
