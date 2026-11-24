@@ -426,6 +426,23 @@ jobs:
           adb uninstall eg.rafeeq.app
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered311/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private311-upgrade-plan.json"
           echo 'Private311 to integrated312 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test private312 to integrated313 in-place upgrade
+        if: steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '313'
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          mkdir -p "$RUNNER_TEMP/delivered312"
+          gh run download 45360474985 --repo "$GITHUB_REPOSITORY" --name Rafeeq-v2.10.14-Build-312-Signed-APK --dir "$RUNNER_TEMP/delivered312"
+          printf '%s  %s\n' 'bc83c32b5582ffcfcb965bb593adcdd64c849f36b9db4c69b6535049e27d4a08' "$RUNNER_TEMP/delivered312/app-release.apk" | sha256sum --check --strict
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          bash scripts/verify-apk-signer.sh "$signer" android-src/release-signer.sha256 "$RUNNER_TEMP/delivered312/app-release.apk"
+          node scripts/plan-private312-upgrade.mjs "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/private312-upgrade-plan.json"
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb uninstall eg.rafeeq.app
+          bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered312/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private312-upgrade-plan.json"
+          echo 'Private311 to integrated313 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
       - name: Test the exact signed candidate critical navigation offline
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 10
