@@ -1,0 +1,5 @@
+# Live and entitlement version continuation, r199
+
+LiveControl and entitlement editor histories now reach older versions through15-record pages plus lookahead with publishedAt/identity cursor. Failed append retains history/cursor, retry and independent history refresh do not replace draft. Epoch guard preserves kind identity. Version identity is shown beside the timestamp so equal-time entries can be distinguished. Missing-date and non-snapshot limits explicit. Existing selected-version captured restore review remains, and no limit, policy or activation was chosen.
+
+Actual built dashboard/local Firestore with37fictional versions for EACH kind:15→30→denied retains30→retry37/no false more; last version restore review/cancel and reset15. Live typed banner survives history refresh.390light/320dark final identity/date pixels inspected, readable/no overflow.932regular tests, lint, production build and actual UI pass on final source.96rules result retained, unchanged. No production probe/write, CI, APK, deployment or publication.

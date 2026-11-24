@@ -1,5 +1,6 @@
+import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { entitlementPolicy, ENTITLEMENT_BOUNDS } from '../utils/entitlements'
 import { liveConfiguration, LIVE_CARD_IDS, LIVE_SECTION_IDS, LIVE_STATES } from '../utils/liveControl'
@@ -25,7 +26,8 @@ export default function AdminLiveSettings({ kind }) {
   const [message,setMessage]=useState('')
   const [preview,setPreview]=useState(false)
   const [busy,setBusy]=useState(false)
-  const lock=useRef(false),epoch=useRef(0)
+  const lock=useRef(false),epoch=useRef(0),historyLock=useRef(false)
+  const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
   const [loading,setLoading]=useState(true),[historyState,setHistoryState]=useState('loading'),[baseline,setBaseline]=useState(()=>draftOf(kind,null)),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
   const signature=JSON.stringify(draft),dirty=signature!==JSON.stringify(baseline),previewCurrent=preview===signature
   useAdminDraftProtection(dirty,busy||loading)
@@ -43,9 +45,15 @@ export default function AdminLiveSettings({ kind }) {
       setBaseline(published);setDraft(saved?.version===head?draftOf(kind,saved.value):published);setVersion(head)
     }catch{if(request===epoch.current)setMessage('تعذر تحميل الإعدادات المنشورة. الحفظ مقفول والمسودة لسه موجودة.')}finally{if(request===epoch.current)setLoading(false)}
     try {
-      const list=await getDocsFromServer(query(collection(db,'settings',kind,'versions'),orderBy('publishedAt','desc'),limit(15)))
-      if(request===epoch.current){setHistory(list.docs.map(row=>({...row.data(),id:row.id})));setHistoryState('ready')}
+      const page=await readSettingsVersionPage(kind)
+      if(request===epoch.current){setHistory(page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
     }catch{if(request===epoch.current)setHistoryState('error')}
+  }
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current||busy||loading||review)return
+    historyLock.current=true;setHistoryState('loading');const request=epoch.current
+    try{const page=await readSettingsVersionPage(kind,append?historyCursor:null);if(request!==epoch.current)return;setHistory(previous=>append?[...new Map([...previous,...page.rows].map(row=>[row.id,row])).values()]:page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
+    catch{if(request===epoch.current)setHistoryState('error')}finally{historyLock.current=false}
   }
   useEffect(()=>{refresh();return()=>{epoch.current++}},[kind])
   useEffect(()=>{
@@ -102,9 +110,9 @@ export default function AdminLiveSettings({ kind }) {
       </div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
-    <Card title="النسخ المنشورة">
-      {historyState==='loading'&&<p role="status">جاري تحميل سجل الإصدارات…</p>}{historyState==='error'&&<p role="alert">سجل الإصدارات ما اتحمّلش، مش معناه إنه فاضي. جرّب التحديث.</p>}{historyState==='ready'&&!history.length&&<p className="text-sm">مفيش نسخ معروضة.</p>}
-      {history.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><bdi>{row.publishedAt}</bdi><Button disabled={busy||historyState!=='ready'||row.id===version||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
+    <Card title="النسخ المنشورة"><p className="text-xs">محمّل {history.length} إصدار،15في الدفعة. ترتيب تاريخ النشر والهوية، والسجلات بدون تاريخ نشر مش ضمن القراءة. الدفعات مش لقطة ثابتة، وتحميل السجل مش بيستبدل المسودة.</p><div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإعدادات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>
+      {historyState==='loading'&&<p role="status">جاري تحميل سجل الإصدارات…</p>}{historyState==='error'&&<p role="alert">سجل الإصدارات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}{historyState==='ready'&&!history.length&&<p className="text-sm">مفيش نسخ معروضة.</p>}
+      {history.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><span className="min-w-0"><bdi className="block">{row.publishedAt}</bdi><bdi className="block break-all text-xs">{row.id}</bdi></span><Button disabled={busy||historyState!=='ready'||row.id===version||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
     </fieldset>
     {loading&&<p role="status">جاري تحميل الإعدادات من الخادم…</p>}
