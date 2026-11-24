@@ -66,7 +66,7 @@ test('community: anonymous sessions cannot use the community API', async () => {
 test('community: admin ban only touches ban fields (update mask present)', async () => {
   const h = (await import('../api/community.js')).default
   lookupUser = { ...google, email: 'iamahmedgamal.ag@gmail.com' }
-  docs = { '/documents/communityProfiles/attacker': { uid: 'attacker' } }
+  docs = { '/documents/communityProfiles/attacker': { uid: 'attacker' }, '/documents/communityProfiles/victim1': { uid: 'victim1', banned: false, mutedUntil: '', points: 731 } }
   calls.length = 0
   const r = res(); await h(req({ action: 'admin_ban', targetUid: 'victim1', mode: 'mute_24h', reason: 'x' }), r)
   assert.equal(r.code, 200)
@@ -74,6 +74,9 @@ test('community: admin ban only touches ban fields (update mask present)', async
   const profileWrite = commit.writes.find(w => w.update?.name.endsWith('communityProfiles/victim1'))
   assert.deepEqual(profileWrite.updateMask.fieldPaths.sort(), ['banned', 'mutedUntil', 'updatedAt'])
   assert.ok(!('banReason' in profileWrite.update.fields), 'ban reason is not written to the public profile')
+  assert.deepEqual(profileWrite.currentDocument,{updateTime:'t'})
+  assert.equal(commit.writes.length,3)
+  assert.ok(commit.writes.some(w=>w.update?.fields?.action?.stringValue==='moderate_community_member'))
 })
 
 test('community: an unverified owner email gets no staff power', async () => {

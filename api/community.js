@@ -1151,6 +1151,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const { targetUid, mode = 'ban', reason = '' } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       if (!['ban', 'unban', 'mute_24h', 'mute_7d'].includes(mode)) return res.status(400).json({ error: 'نوع الإجراء غير صالح' })
+      const moderationProfileRaw=await readRewardDoc('communityProfiles/'+targetUid)
+      if(!moderationProfileRaw)return res.status(404).json({error:'ملف العضو غير موجود'})
+      const moderationProfile=fromFsDoc(moderationProfileRaw)
+      if(req.body.expectedModeration&&['banned','mutedUntil'].some(key=>JSON.stringify(moderationProfile[key]??null)!==JSON.stringify(req.body.expectedModeration[key]??null)))return res.status(409).json({error:'حالة العضو اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
+      const privateModerationRaw=await readRewardDoc('communityModeration/'+targetUid)
       const mutedUntil = mode === 'mute_24h' ? new Date(now + 86400000).toISOString()
         : mode === 'mute_7d' ? new Date(now + 7 * 86400000).toISOString()
           : ''
@@ -1160,13 +1165,14 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         body: JSON.stringify({
           writes: [
             // Public profile keeps only the flags the app needs; the reason and moderator stay staff-only.
-            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { banned: mode === 'ban', mutedUntil, updatedAt: nowIso }),
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { banned: mode === 'ban', mutedUntil, updatedAt: nowIso },{updateTime:moderationProfileRaw.updateTime}),
             {
               update: {
                 name: docName(`communityModeration/${targetUid}`),
                 fields: toFsDoc({ uid: targetUid, mode, banReason: mode === 'unban' ? '' : String(reason || '').slice(0, 200), moderatedBy: staff.email, updatedAt: nowIso })
-              }
-            }
+              },currentDocument:privateModerationRaw?{updateTime:privateModerationRaw.updateTime}:{exists:false}
+            },
+            {currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'moderate_community_member',targetUid,mode,reason:mode==='unban'?'':String(reason||'').slice(0,200),previousBanned:moderationProfile.banned??null,previousMutedUntil:moderationProfile.mutedUntil??null,nextBanned:mode==='ban',nextMutedUntil:mutedUntil}),ts:{timestampValue:nowIso}}}}
           ]
         })
       })

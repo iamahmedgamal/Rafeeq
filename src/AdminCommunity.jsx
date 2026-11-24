@@ -14,6 +14,9 @@ const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-x
 
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
+  const [memberReview,setMemberReview]=useState(null),[memberSaving,setMemberSaving]=useState(false),[memberError,setMemberError]=useState('')
+  const memberLock=useRef(false)
+  const planMember=async(uid,mode,reason)=>{if(memberLock.current)return;memberLock.current=true;setMemberSaving(true);setMemberError('');try{const snapshot=await getDoc(doc(db,'communityProfiles',uid));if(!snapshot.exists())throw Error('ملف العضو غير موجود في القراءة الحالية.');const profile=snapshot.data();setMemberReview({uid,mode,reason,profile,accountUid:auth.currentUser?.uid})}catch{setMsg('حالة العضو ما اتأكدتش من الخادم. مفيش إجراء اتبعت.')}finally{memberLock.current=false;setMemberSaving(false)}}
   const [contentReview,setContentReview]=useState(null),[contentSaving,setContentSaving]=useState(false),[contentSaveError,setContentSaveError]=useState('')
   const contentSaveLock=useRef(false)
   const planContent=(post,status)=>{setContentSaveError('');setContentReview({post:{...post},status,accountUid:auth.currentUser?.uid})}
@@ -158,6 +161,12 @@ export default function AdminCommunity({ onInspectUser }) {
     }
   }
 
+  const saveMemberReview=async()=>{
+    if(memberLock.current||!memberReview||memberError)return
+    memberLock.current=true;setMemberSaving(true)
+    try{const plan=memberReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_ban',targetUid:plan.uid,mode:plan.mode,reason:plan.reason,expectedModeration:{banned:plan.profile.banned??null,mutedUntil:plan.profile.mutedUntil??null}});if(!ok)throw Error('تعذر تأكيد إجراء العضو. حدّث وراجع قبل محاولة جديدة.');setMemberReview(null);setMsg('حالة العضو وسجل المراجعة اتحفظوا مع بعض. السبب وتفاصيل المشرف للإدارة فقط.')}
+    catch(error){setMemberError(error.message)}finally{memberLock.current=false;setMemberSaving(false)}
+  }
   const saveContentReview=async()=>{
     if(contentSaveLock.current||!contentReview||contentSaveError)return
     contentSaveLock.current=true;setContentSaving(true)
@@ -229,6 +238,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmModal open={!!memberReview} danger={memberReview?.mode!=='unban'} title="مراجعة إجراء العضو" confirmText="تأكيد إجراء العضو" cancelText="إلغاء المراجعة" confirmDisabled={memberSaving||!!memberError} cancelDisabled={memberSaving} error={memberError} onCancel={()=>{if(!memberSaving){setMemberReview(null);setMemberError('')}}} onConfirm={saveMemberReview} message={memberReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم 24 ساعة',mute_7d:'كتم 7 أيام'})[memberReview.mode]}</b><span className="block">{memberReview.profile.displayName||memberReview.profile.username||'بدون اسم'}</span><span className="block" dir="ltr">{memberReview.uid}</span><span className="block">الحالة المقروءة: {memberReview.profile.banned?'محظور':'مش محظور'} · نهاية الكتم المسجلة: {memberReview.profile.mutedUntil||'غير مسجلة'}</span><span className="block">السبب: {memberReview.reason||'فك إجراء سابق'}</span><span className="block">{memberReview.mode.startsWith('mute')?'الكتم يبدأ من وقت الحفظ. الإجراء يستبدل حالة الحظر والكتم الحالية.':memberReview.mode==='ban'?'الحظر يستبدل الكتم الحالي.':'بيتشال الحظر والكتم الحاليين.'} مفيش حذف للمحتوى أو تغيير للنقاط. الحالة وسجل المراجعة يتحفظوا مع بعض، والسبب للمشرفين فقط.</span></span>:''}/>
       <ConfirmModal open={!!contentReview} danger={contentReview?.status==='deleted'} title="مراجعة قرار المنشور" confirmText="تأكيد قرار المنشور" cancelText="إلغاء المراجعة" confirmDisabled={contentSaving||!!contentSaveError} cancelDisabled={contentSaving} error={contentSaveError} onCancel={()=>{if(!contentSaving){setContentReview(null);setContentSaveError('')}}} onConfirm={saveContentReview} message={contentReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({active:'إظهار المنشور',hidden:'إخفاء المنشور',deleted:'حذف المنشور من العرض'})[contentReview.status]}</b><span className="block" dir="ltr">{contentReview.post.id}</span><span className="block">الحالة المقروءة: {contentReview.post.status} · الكاتب: {contentReview.post.authorName||contentReview.post.uid||'غير مسجل'}</span><span className="block font-bold">{contentReview.post.title||'بدون عنوان'}</span><span className="block whitespace-pre-wrap">{contentReview.post.body}</span><span className="block">القرار وسجل المراجعة يتحفظوا مع بعض. لو بيانات المنشور اتغيّرت بعد المراجعة، الحفظ يترفض. حذف العرض مش مسح دائم للتاريخ ولا حظر للعضو.</span></span>:''}/>
       <ConfirmModal open={!!reportReview} title="مراجعة قرار بلاغ المحتوى" confirmText="تأكيد قرار البلاغ" cancelText="إلغاء المراجعة" confirmDisabled={reportSaving||!!reportSaveError} cancelDisabled={reportSaving} error={reportSaveError} onCancel={()=>{if(!reportSaving){setReportReview(null);setReportSaveError('')}}} onConfirm={saveReportReview} message={reportReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{reportReview.status==='deleted'?'حذف المحتوى من العرض':'تجاهل البلاغ وإظهار المحتوى'}</b><span className="block" dir="ltr">{reportReview.report.id}</span><span className="block">الهدف: {reportReview.report.targetType} · {reportReview.report.postId}{reportReview.report.commentId?' / '+reportReview.report.commentId:''}</span><span className="block">الحالة المقروءة: {reportReview.report.status} · السبب: {reportReview.report.reason}</span><span className="block whitespace-pre-wrap">{reportReview.report.preview}</span><span className="block">قرار المحتوى وإغلاق البلاغ وسجل المراجعة يتحفظوا مع بعض. حذف العرض مش مسح دائم للتاريخ، ومش حظر للعضو أو مكافأة تلقائية.</span></span>:''}/>
       <div className={card + ' flex flex-wrap items-center justify-between gap-2'}>
@@ -343,8 +353,8 @@ export default function AdminCommunity({ onInspectUser }) {
                 <button disabled={reportSaving||r.status!=='open'} onClick={() => planReport(r,'active')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">تجاهل البلاغ وإظهار</button>
                 {r.targetAuthorUid && (
                   <>
-                    <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: r.targetAuthorUid, mode: 'mute_24h', reason: r.reason })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">كتم 24 ساعة</button>
-                    <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: r.targetAuthorUid, mode: 'ban', reason: r.reason })} className="rounded-lg bg-navy px-2.5 py-1 font-bold text-white">حظر نهائي</button>
+                    <button disabled={memberSaving} onClick={() => planMember(r.targetAuthorUid,'mute_24h',r.reason)} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">كتم 24 ساعة</button>
+                    <button disabled={memberSaving} onClick={() => planMember(r.targetAuthorUid,'ban',r.reason)} className="rounded-lg bg-navy px-2.5 py-1 font-bold text-white">حظر نهائي</button>
                   </>
                 )}
               </div>
@@ -382,9 +392,9 @@ export default function AdminCommunity({ onInspectUser }) {
                     <button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">رسالة للعضو</button>
                     <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">مشاركاته ({pr.postsCount || 0})</button>
                     {pr.banned || pr.mutedUntil ? (
-                      <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: uid, mode: 'unban' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">فك الحظر</button>
+                      <button disabled={memberSaving} onClick={() => planMember(uid,'unban','')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">فك الحظر</button>
                     ) : (
-                      <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: uid, mode: 'ban', reason: 'مخالفة قواعد المجتمع' })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حظر</button>
+                      <button disabled={memberSaving} onClick={() => planMember(uid,'ban','مخالفة قواعد المجتمع')} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حظر</button>
                     )}
                   </div>
                 </div>
