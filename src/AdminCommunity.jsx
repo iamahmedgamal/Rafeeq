@@ -1,3 +1,5 @@
+import {moderationSettingsSnapshot,moderationSettingsDraft} from './admin/moderationSettings'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
@@ -14,6 +16,8 @@ const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-x
 
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
+  const [listsBaseline,setListsBaseline]=useState(null),[listsReview,setListsReview]=useState(null),[listsSaving,setListsSaving]=useState(false),[listsError,setListsError]=useState(''),[listsLoadedText,setListsLoadedText]=useState(null)
+  const listsLock=useRef(false),listsDirtyRef=useRef(false)
   const [controlReview,setControlReview]=useState(null),[controlSaving,setControlSaving]=useState(false),[controlError,setControlError]=useState('')
   const controlLock=useRef(false)
   const planControl=(post,key)=>{setControlError('');setControlReview({post:{...post},key,value:!post[key],accountUid:auth.currentUser?.uid})}
@@ -54,10 +58,12 @@ export default function AdminCommunity({ onInspectUser }) {
   const [editUser, setEditUser] = useState(null) // { uid, displayName, username, avatarId, points, manualBadges, customTag, nameColor }
   const [dmTarget, setDmTarget] = useState(null) // { uid, email, name, body }
   const [msg, setMsg] = useState('')
+  listsDirtyRef.current=!!listsLoadedText&&(blockedText!==listsLoadedText.blocked||whitelistText!==listsLoadedText.white||reservedText!==listsLoadedText.reserved)
+  useAdminDraftProtection(!!(listsReview||contentReview||reportReview||memberReview||controlReview)||listsDirtyRef.current,listsSaving||contentSaving||reportSaving||memberSaving||controlSaving)
 
   const [dataLoading,setDataLoading]=useState(false),[dataLoaded,setDataLoaded]=useState(false),[dataError,setDataError]=useState('')
   const dataRevision=useRef(0)
-  const loadAll = async () => {
+  const loadAll = async (replaceLists=false) => {
     const revision=++dataRevision.current
     setDataLoading(true);setDataError('')
     let timeout
@@ -85,11 +91,9 @@ export default function AdminCommunity({ onInspectUser }) {
       const um = {}
       uSnap.docs.forEach(d => { um[d.id] = d.data() })
       setUsersMap(um)
-      if (mSnap.exists()) {
-        const md = mSnap.data()
-        if (Array.isArray(md.blockedWords)) setBlockedText([...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '))
-        if (Array.isArray(md.whitelistWords)) setWhitelistText(md.whitelistWords.join(', '))
-        if (Array.isArray(md.reservedUsernames)) setReservedText([...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '))
+      if(!listsDirtyRef.current||replaceLists){
+        const md=mSnap.exists()?mSnap.data():{},text={blocked:Array.isArray(md.blockedWords)?[...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '):DEFAULT_BLOCKED_WORDS.join(', '),white:Array.isArray(md.whitelistWords)?md.whitelistWords.join(', '):'',reserved:Array.isArray(md.reservedUsernames)?[...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '):RESERVED_USERNAMES.join(', ')}
+        setListsBaseline(moderationSettingsSnapshot(md));setListsLoadedText(text);setBlockedText(text.blocked);setWhitelistText(text.white);setReservedText(text.reserved)
       }
       setModLogs([...new Map([...pendingSnap.docs,...mlSnap.docs].map(d=>[d.id,{id:d.id,...d.data()}])).values()])
       setReviewCursor(pendingSnap.docs.at(-1)||null);setReviewMore(pendingSnap.size===50)
@@ -101,8 +105,9 @@ export default function AdminCommunity({ onInspectUser }) {
   const refreshLock=useRef(false)
   const retryAll=async()=>{
     if(refreshLock.current)return
+    if(listsDirtyRef.current&&!window.confirm('تحديث المجتمع هيستبدل مسودة قوائم المراجعة غير المحفوظة. تكمل؟'))return
     refreshLock.current=true;setDataLoading(true)
-    try{await disableNetwork(db);await enableNetwork(db);return await loadAll()}
+    try{await disableNetwork(db);await enableNetwork(db);return await loadAll(true)}
     catch{setDataError('تعذر تجديد الاتصال. آخر بيانات اتحمّلت لسه محفوظة، جرّب تاني لما الاتصال يرجع.');setDataLoading(false);return false}
     finally{refreshLock.current=false}
   }
@@ -197,13 +202,13 @@ export default function AdminCommunity({ onInspectUser }) {
   }
   const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
   const saveFilterReview=async(reviewId,decision)=>{if(reviewSaveLock.current)return;reviewSaveLock.current=true;setReviewSaving(true);try{if(await callAdmin({action:'admin_review_filtered',reviewId,decision}))setMsg(decision==='approve'?'الموافقة اتحفظت والمحتوى اتحدّث. مفيش نقاط أو عقوبات تلقائية.':'طلب المراجعة اتقفل من غير نشر النص المقترح. النص محفوظ ومفيش حظر تلقائي.')}finally{reviewSaveLock.current=false;setReviewSaving(false)}}
-  const saveModerationWords = async () => {
-    const blockedWords = blockedText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
-    const whitelistWords = whitelistText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
-    const reservedUsernames = reservedText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
-    if (await callAdmin({ action: 'admin_update_moderation', blockedWords, whitelistWords, reservedUsernames })) {
-      setMsg('تم حفظ الكلمات المحظورة، القائمة البيضاء، واليوزرات المحجوزة.')
-    }
+  const splitList=text=>text.split(/[,\n،]+/).map(x=>x.trim()).filter(Boolean)
+  const planModerationWords=()=>{if(!listsBaseline||listsSaving)return;try{const draft=moderationSettingsDraft({blockedWords:splitList(blockedText),whitelistWords:splitList(whitelistText),reservedUsernames:splitList(reservedText)});setListsError('');setListsReview({draft,baseline:listsBaseline,accountUid:auth.currentUser?.uid})}catch(error){setMsg(error.message)}}
+  const saveModerationWords=async()=>{
+    if(listsLock.current||!listsReview||listsError)return
+    listsLock.current=true;setListsSaving(true)
+    try{const plan=listsReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_update_moderation',...plan.draft,expectedSettings:plan.baseline});if(!ok)throw Error('تعذر تأكيد حفظ القوائم. المسودة محفوظة، حدّث وراجع قبل محاولة جديدة.');setListsBaseline(moderationSettingsSnapshot(plan.draft));setListsLoadedText({blocked:plan.draft.blockedWords.join(', '),white:plan.draft.whitelistWords.join(', '),reserved:plan.draft.reservedUsernames.join(', ')});setBlockedText(plan.draft.blockedWords.join(', '));setWhitelistText(plan.draft.whitelistWords.join(', '));setReservedText(plan.draft.reservedUsernames.join(', '));setListsReview(null);setMsg('القوائم وسجل المراجعة اتحفظوا مع بعض.')}
+    catch(error){setListsError(error.message)}finally{listsLock.current=false;setListsSaving(false)}
   }
 
   const saveUserEdit = async () => {
@@ -247,6 +252,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmModal open={!!listsReview} title="مراجعة قوائم المجتمع" confirmText="تأكيد حفظ القوائم" cancelText="إلغاء المراجعة" confirmDisabled={listsSaving||!!listsError} cancelDisabled={listsSaving} error={listsError} onCancel={()=>{if(!listsSaving){setListsReview(null);setListsError('')}}} onConfirm={saveModerationWords} message={listsReview?<span className="block space-y-3 break-words [overflow-wrap:anywhere]">{[['blockedWords','ألفاظ المراجعة'],['whitelistWords','الاستثناءات'],['reservedUsernames','الأسماء المحجوزة']].map(([key,label])=><span key={key} className="block"><b className="block">{label}: {listsReview.baseline[key]?.length??'غير مسجلة'} ← {listsReview.draft[key].length}</b><span className="block">المضاف، أول 8 فقط: {listsReview.draft[key].filter(value=>!(listsReview.baseline[key]||[]).includes(value)).slice(0,8).join('، ')||'مفيش'}</span><span className="block">المحذوف، أول 8 فقط: {(listsReview.baseline[key]||[]).filter(value=>!listsReview.draft[key].includes(value)).slice(0,8).join('، ')||'مفيش'}</span><details><summary>القائمة السابقة كاملة</summary><span className="block">{listsReview.baseline[key]?.join('، ')||'غير مسجلة'}</span></details><details><summary>القائمة النهائية كاملة</summary><span className="block">{listsReview.draft[key].join('، ')||'قائمة فاضية'}</span></details></span>)}<span className="block">القوائم وسجل المراجعة يتحفظوا مع بعض. مفيش إعادة تقييم أو عقوبة أو سحب أسماء لحسابات قديمة. الإلغاء يحتفظ بالمسودة.</span></span>:''}/>
       <ConfirmModal open={!!controlReview} title="مراجعة إعداد المنشور" confirmText="تأكيد إعداد المنشور" cancelText="إلغاء المراجعة" confirmDisabled={controlSaving||!!controlError} cancelDisabled={controlSaving} error={controlError} onCancel={()=>{if(!controlSaving){setControlReview(null);setControlError('')}}} onConfirm={saveControlReview} message={controlReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{controlReview.key==='pinned'?(controlReview.value?'تثبيت المنشور':'إلغاء التثبيت'):(controlReview.value?'قفل التعليقات':'فتح التعليقات')}</b><span className="block" dir="ltr">{controlReview.post.id}</span><span className="block">{controlReview.post.title||'بدون عنوان'}</span><span className="block">الحالة المقروءة: {controlReview.post.status} · التثبيت: {controlReview.post.pinned?'نعم':'لا'} · التعليقات: {controlReview.post.locked?'مقفولة':'مفتوحة'}</span><span className="block">بيتغيّر الإعداد ده بس، مش حالة النشر أو النص أو النقاط. القرار وسجل المراجعة يتحفظوا مع بعض.</span></span>:''}/>
       <ConfirmModal open={!!memberReview} danger={memberReview?.mode!=='unban'} title="مراجعة إجراء العضو" confirmText="تأكيد إجراء العضو" cancelText="إلغاء المراجعة" confirmDisabled={memberSaving||!!memberError} cancelDisabled={memberSaving} error={memberError} onCancel={()=>{if(!memberSaving){setMemberReview(null);setMemberError('')}}} onConfirm={saveMemberReview} message={memberReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم 24 ساعة',mute_7d:'كتم 7 أيام'})[memberReview.mode]}</b><span className="block">{memberReview.profile.displayName||memberReview.profile.username||'بدون اسم'}</span><span className="block" dir="ltr">{memberReview.uid}</span><span className="block">الحالة المقروءة: {memberReview.profile.banned?'محظور':'مش محظور'} · نهاية الكتم المسجلة: {memberReview.profile.mutedUntil||'غير مسجلة'}</span><span className="block">السبب: {memberReview.reason||'فك إجراء سابق'}</span><span className="block">{memberReview.mode.startsWith('mute')?'الكتم يبدأ من وقت الحفظ. الإجراء يستبدل حالة الحظر والكتم الحالية.':memberReview.mode==='ban'?'الحظر يستبدل الكتم الحالي.':'بيتشال الحظر والكتم الحاليين.'} مفيش حذف للمحتوى أو تغيير للنقاط. الحالة وسجل المراجعة يتحفظوا مع بعض، والسبب للمشرفين فقط.</span></span>:''}/>
       <ConfirmModal open={!!contentReview} danger={contentReview?.status==='deleted'} title="مراجعة قرار المنشور" confirmText="تأكيد قرار المنشور" cancelText="إلغاء المراجعة" confirmDisabled={contentSaving||!!contentSaveError} cancelDisabled={contentSaving} error={contentSaveError} onCancel={()=>{if(!contentSaving){setContentReview(null);setContentSaveError('')}}} onConfirm={saveContentReview} message={contentReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({active:'إظهار المنشور',hidden:'إخفاء المنشور',deleted:'حذف المنشور من العرض'})[contentReview.status]}</b><span className="block" dir="ltr">{contentReview.post.id}</span><span className="block">الحالة المقروءة: {contentReview.post.status} · الكاتب: {contentReview.post.authorName||contentReview.post.uid||'غير مسجل'}</span><span className="block font-bold">{contentReview.post.title||'بدون عنوان'}</span><span className="block whitespace-pre-wrap">{contentReview.post.body}</span><span className="block">القرار وسجل المراجعة يتحفظوا مع بعض. لو بيانات المنشور اتغيّرت بعد المراجعة، الحفظ يترفض. حذف العرض مش مسح دائم للتاريخ ولا حظر للعضو.</span></span>:''}/>
@@ -425,13 +431,13 @@ export default function AdminCommunity({ onInspectUser }) {
           <div className={card + ' space-y-2.5 text-xs'}>
             <h3 className="font-bold text-sm">ألفاظ التشابه المحتمل للمراجعة (افصل بفاصلة)</h3>
             <p className="text-slate-500">الألفاظ الإضافية بتدخل فلتر المراجعة دائماً، مش بتعمل عقوبة. استخدم القائمة البيضاء لاستثناء الألفاظ المسموحة.</p>
-            <textarea rows={3} className={inp} value={blockedText} onChange={e => setBlockedText(e.target.value)} />
+            <textarea aria-label="ألفاظ مراجعة المجتمع" disabled={listsSaving||!!listsReview||!listsBaseline} rows={3} className={inp} value={blockedText} onChange={e => setBlockedText(e.target.value)} />
             <h3 className="font-bold text-sm">القائمة البيضاء / الاستثناءات (White List)</h3>
-            <textarea rows={2} className={inp} placeholder="كلمات مسموحة حتى لو تشابهت..." value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
+            <textarea aria-label="استثناءات مراجعة المجتمع" disabled={listsSaving||!!listsReview||!listsBaseline} rows={2} className={inp} placeholder="كلمات مسموحة حتى لو تشابهت..." value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
             <h3 className="font-bold text-sm">اليوزرات المحجوزة للإدارة فقط (Reserved Usernames)</h3>
-            <textarea rows={4} className={inp} dir="ltr" placeholder="أسماء إضافية محجوزة..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
+            <textarea aria-label="أسماء المجتمع المحجوزة" disabled={listsSaving||!!listsReview||!listsBaseline} rows={4} className={inp} dir="ltr" placeholder="أسماء إضافية محجوزة..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
             <p className="mt-1 text-[10px] text-slate-500">أسماء الإدارة والدعم ورفيق الأساسية محمية دائماً، ومعاها الأسماء المكررة والمتسلسلة جداً. الحجز يمنع المطالبة الجديدة، مش بيسحب أسماء حسابات موجودة. الإدارة تقدر تخصّص اسماً محجوزاً من ملف المستخدم.</p>
-            <button onClick={saveModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
+            <button disabled={listsSaving||!!listsReview||!listsBaseline} onClick={planModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
           </div>
           <div className={card + ' space-y-2 text-xs'}>
             <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر، المعروض ({dataLoaded?modLogs.length:'...'})</h3>

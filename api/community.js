@@ -1,3 +1,4 @@
+import {moderationSettingsSnapshot,moderationSettingsDraft} from '../src/admin/moderationSettings.js'
 import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
@@ -966,21 +967,14 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
     if (action === 'admin_update_moderation') {
       const { blockedWords = [], whitelistWords = [], reservedUsernames = DEFAULT_RESERVED_USERNAMES } = req.body || {}
-      const list = v => (Array.isArray(v) ? v : [])
-      const cleanBlocked = [...new Set(list(blockedWords).map(w => String(w).trim()).filter(Boolean))].slice(0, 500)
-      const cleanWhitelist = [...new Set(list(whitelistWords).map(w => String(w).trim()).filter(Boolean))].slice(0, 300)
-      const suppliedReserved = list(reservedUsernames).map(adminUsername)
-      if (suppliedReserved.some(value => value === null)) return res.status(400).json({ error: 'كل اسم محجوز لازم يكون من حرف إلى64 حرف إنجليزي أو رقم أو شرطة سفلية.' })
-      const cleanReserved = [...new Set([...DEFAULT_RESERVED_USERNAMES, ...suppliedReserved])].slice(0, 500)
-      // Partial update: other moderation settings (e.g. customTags) are preserved.
-      await patchFields(base, 'settings/moderation', {
-        blockedWords: cleanBlocked,
-        whitelistWords: cleanWhitelist,
-        reservedUsernames: cleanReserved,
-        updatedBy: staff.email,
-        updatedAt: nowIso
-      }, fsHeaders, { mustExist: false })
-      return res.status(200).json({ ok: true, blockedWords: cleanBlocked, whitelistWords: cleanWhitelist, reservedUsernames: cleanReserved })
+      let changes
+      try{changes=moderationSettingsDraft({blockedWords,whitelistWords,reservedUsernames})}catch(error){return res.status(400).json({error:error.message})}
+      const previousRaw=await readRewardDoc('settings/moderation'),previous=previousRaw?fromFsDoc(previousRaw):{}
+      if(req.body.expectedSettings&&JSON.stringify(moderationSettingsSnapshot(previous))!==JSON.stringify(moderationSettingsSnapshot(req.body.expectedSettings)))return res.status(409).json({error:'قوائم المراجعة اتغيّرت. حدّث وراجع المسودة من جديد.'})
+      const writes=[partialUpdateWrite(docName('settings/moderation'),{...changes,updatedBy:staff.email,updatedAt:nowIso},previousRaw?{updateTime:previousRaw.updateTime}:{exists:false}),{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'update_community_moderation_lists',before:moderationSettingsSnapshot(previous),after:changes}),ts:{timestampValue:nowIso}}}}]
+      const result=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if(!result.ok)return res.status(409).json({error:'القوائم اتغيّرت أو الحفظ ما اكتملش. مفيش تغيير جزئي.'})
+      return res.status(200).json({ok:true,...changes})
     }
 
     if (action === 'admin_update_user') {
