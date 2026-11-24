@@ -1,0 +1,9 @@
+# Existing administrative point adjustment integrity, r200
+
+24 November 2026. Scoped to checklist item5/B7. No policy activation, migration, balance conversion, award amount, entitlement, role, rule, Firebase identity, API count or deployment change.
+
+The existing admin_update_user operation previously committed profile points first, then tried a separate pointsLedger write whose failure was swallowed. A successful profile correction could therefore lack its ledger evidence. The existing legacy-unit adjustment entry now shares the profile/username commit. It has a create-only random identity; profile updateTime still guards concurrent changes. Zero delta creates no entry. The qualified store balance is not touched or inferred from legacy profile points.
+
+Verification:934 regular tests, lint and production web build pass. Existing bundle warning remains. Actual current community handler with synthetic authentication boundary and real isolated Firestore verifies a deliberate ledger identity collision rolls back the profile, a concurrent profile change conflicts, successful -7 change creates the exact paired delta/reason/actor and retains unknown profile data, and a subsequent no-op creates no ledger. No production requests or real user changes. First fixture lacked the existing staff permission; corrected the fixture, not application permissions, then reran successfully.
+
+No visual interface changed. The test exercises the handler/storage mutation boundary rather than claiming a new UI review. Other historical best-effort ledger paths and the separate accepted-answer/qualified-point divergence are not fixed by this adjustment. Original B7 remains partial pending defined behavior and its tests. No score promotion. Two unrelated Cards/ProfileAssets edits remain parked and excluded from this commit.

@@ -1,0 +1,10 @@
+i  emulators: Starting emulators: firestore
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node /downloads/rafeeq-r200-points-proof.mjs
+{"actualHandler":true,"syntheticAuthBoundary":true,"realFirestoreEmulator":true,"ledgerCollisionRollsBackProfile":true,"concurrentChangeRejected":true,"pairedSuccess":true,"noOpNoLedger":true,"legacyStoreUnitsNotConverted":true}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

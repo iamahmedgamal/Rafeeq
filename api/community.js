@@ -1,3 +1,4 @@
+import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
 import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
 import { prepareOwnPostEdit } from '../server/_postEdits.js'
 import { filterReviewWrite, FILTER_REVIEW_WARNING, resolveFilterReview } from '../server/_filterReview.js'
@@ -1006,6 +1007,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         updatedAt: nowIso
       }
       writes.push(partialUpdateWrite(docName(`communityProfiles/${targetUid}`), changes, currentRaw ? { updateTime: currentRaw.updateTime } : { exists: false }))
+      const pointsEntry = adminPointsLedgerWrite({ root, id: crypto.randomUUID(), uid: targetUid, delta: ptsDelta, reason: pointsReason, actor: staff.email || 'admin', at: nowIso })
+      if (pointsEntry) writes.push(pointsEntry)
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر حفظ بيانات العضو' })
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, {
@@ -1015,7 +1018,6 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         authorNameColor: nextColor,
         authorCustomTag: nextTag
       })
-      if (ptsDelta !== 0) await writePointsLedger(base, fsHeaders, { uid: targetUid, delta: ptsDelta, category: 'admin_adjustment', reason: String(pointsReason || '').trim(), refId: targetUid, actor: staff.email || 'admin' })
       return res.status(200).json({ ok: true, profile: { ...cur, ...changes } })
     }
 
