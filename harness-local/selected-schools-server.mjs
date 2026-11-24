@@ -1,0 +1,9 @@
+import fs from 'node:fs'
+import {createServer} from '/downloads/rafeeq-webdash-batch/node_modules/vite/dist/node/index.js'
+import {createRequire} from 'node:module'
+const require=createRequire(import.meta.url),root='/downloads/rafeeq-webdash-batch'
+const {initializeTestEnvironment}=require(root+'/node_modules/@firebase/rules-unit-testing'),{doc,setDoc,writeBatch}=require(root+'/node_modules/firebase/firestore')
+const env=await initializeTestEnvironment({projectId:'rafeeq-22196',firestore:{host:'127.0.0.1',port:8085,rules:fs.readFileSync(root+'/firestore.rules','utf8')}})
+await env.withSecurityRulesDisabled(async c=>{const db=c.firestore();for(let start=0;start<505;start+=200){const b=writeBatch(db);for(let i=start;i<Math.min(start+200,505);i++)b.set(doc(db,'schoolsCatalog','fictional-'+String(i).padStart(4,'0')),{name:'Fictional '+String(Math.floor(i/2)).padStart(4,'0'),type:'Fixture',area:'Fictional area',address:i===504?'TAIL school beyond 400':'Independent fixture '+i});await b.commit()}})
+const rules=fs.readFileSync(root+'/firestore.rules','utf8')
+const server=await createServer({root,define:{'import.meta.env.VITE_FIREBASE_EMULATORS':JSON.stringify('1')},server:{host:'127.0.0.1',port:8826},plugins:[{name:'local-rules-fixture',configureServer(s){s.middlewares.use(async(req,res,next)=>{if(!req.url.startsWith('/qa/rules'))return next();const deny=req.url.includes('deny=yes'),content=deny?"rules_version = '2'; service cloud.firestore {match /databases/{database}/documents {match /{document=**} {allow read,write: if false;}}}":rules;const r=await fetch('http://127.0.0.1:8085/emulator/v1/projects/rafeeq-22196:securityRules',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rules:{files:[{name:'firestore.rules',content}]}})});res.end(JSON.stringify({ok:r.ok}))})}}]});await server.listen();console.log('School505 fixture ready');process.on('SIGTERM',async()=>{await server.close();await env.cleanup();process.exit(0)})
