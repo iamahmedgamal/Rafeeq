@@ -927,7 +927,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     }
 
     if (action === 'admin_review_filtered') {
-      const result=await resolveFilterReview({base,headers:fsHeaders,root:filterRoot,actor:staff,reviewId:req.body?.reviewId,decision:req.body?.decision,nowIso})
+      const result=await resolveFilterReview({base,headers:fsHeaders,root:filterRoot,actor:staff,reviewId:req.body?.reviewId,decision:req.body?.decision,expectedReview:req.body?.expectedReview,nowIso})
       return res.status(result.status).json(result.body)
     }
 
