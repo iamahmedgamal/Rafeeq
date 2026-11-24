@@ -1,6 +1,6 @@
 # Website/dashboard remaining operations
 
-24 November 2026,18:32 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 cosmetic proof, r251 reviewed atomic direct-message lifecycle and r252 reviewed subscription actions/mobile layout and r253 bounded staff directory and r254 full product review/lifecycle are local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
+24 November 2026,18:32 Cairo continuation update. Original B1 row retained, no reduced denominator or full completion claim. Production fc1ea50 was verified Ready/Current at18:28, with matching dashboard SHA and Android305 unchanged. r237–248 are live. r250 cosmetic proof, r251 reviewed atomic direct-message lifecycle and r252 reviewed subscription actions/mobile layout and r253 bounded staff directory and r254–255 readable full product review/lifecycle and r256 promo availability reporting are local only. This reconciles the historical31-tab r142 inventory with the later selective repairs and their stated operational limits.
 
 | Tab | Gap already closed since r142 | Still not fully proved or implemented |
 |---|---|---|
@@ -20,7 +20,7 @@
 | products | r149merge/r184radarpages/r189decisionhistory/r192draft guards retained | r254 full normalized review/create/publish/concurrent-revision draft retention/targeted hide-cancel-save/history proved. Remaining: every authoring/import/source/scale and schema combination |
 | schools | r159/163authoring/r170pagination/r178history/r220stableIDs | External catalogue verification/sync; all source schemas |
 | family | r171/177guide authoring/r179history/r186vaultalerts | Clinical restrictions intentional; all health/editor controls |
-| promos | r143pricing/r144–146review/state/r151inventory/r152source waits | All payment/refund/expiry combinations and large undated legacy rows |
+| promos | r143pricing/r144–146review/state/r151inventory/r152source waits | r256 six-state availability/start/end display and CSV correction proved, reporting only. Remaining: all payment/refund/redemption/expiry races and large undated legacy rows |
 | releases | r175reviewed settings | Actual release/forced-update/migration paths require own scope and evidence |
 | profileAssets | r211history; r242 actual restore/cancel/failure/retry/audit with enabled Free/Pro and disabled image assets | r245 JPEG crop/PNG transparency/rejection/cancel/save proved; WebP, corrupt/oversize/browser and customer/device combinations remain |
 | cards | r211history; r242 actual restore/cancel/failure/retry/audit and full restored-content review | r244 create/cancel/save/daily-only draft isolation/unpublish-auto-unpin proved; every format/custom content combination remains |

@@ -1,3 +1,4 @@
+import {promoAvailability} from './admin/promoAvailability'
 import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from './utils/receiptImage'
 import { Button, PageHeader } from './admin/ui'
 import ConfirmModal from './components/ui/ConfirmModal'
@@ -37,15 +38,19 @@ function randCode(prefix = 'RFQ') {
 }
 
 export function exportPromoCodesCsv(codes = []) {
-  const headers = ['Code', 'Package', 'DurationDays', 'MaxUses', 'UsedCount', 'ExpiresAt', 'Status']
+  const headers = ['Code', 'Package', 'DurationDays', 'MaxUses', 'UsedCount', 'StartsAt', 'ExpiresAt', 'Status', 'Active', 'Paused', 'Revoked']
   const rows = codes.map(c => [
     c.code,
     c.packageName || 'Rafeeq Pro',
     c.durationDays || 30,
     c.maxUses || 1,
     c.usedCount || 0,
+    c.startsAt || '',
     c.expiresAt || '',
-    c.revoked ? 'revoked' : c.paused ? 'paused' : 'active'
+    promoAvailability(c).key,
+    c.active===true,
+    c.paused===true,
+    c.revoked===true
   ])
   const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\n')
   const a = document.createElement('a')
@@ -466,6 +471,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
             <div>
               <span className="font-bold" dir="ltr">{c.code}</span>
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
+              <p className="mt-1 font-bold">الحالة وقت العرض: {promoAvailability(c).label}</p>
+              <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{c.startsAt||'من غير موعد بداية'}</bdi> · آخر صلاحية: <bdi>{c.expiresAt||'من غير تاريخ انتهاء'}</bdi></p>
             </div>
             <div className="flex gap-1.5">
               <button type="button" disabled={updatingCode || codesMore==='loading' || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
