@@ -1,8 +1,8 @@
 # Website/dashboard remaining operations
 
-24 November2026,22:08Cairo checkpoint. Production3513d8b7ee7ed978c930097b5ebfe1a3c50c9049 last verified21:26, owner SHA matched, Android305unchanged. r286–291 live; r293–301 local only. Original denominator unchanged; overall69.05 and broad website/dashboard outcome open.
+24 November2026,22:25Cairo checkpoint. Production b70dfa2bbdaf5aced9a6793b528f2e4ce65c25c2 verified22:10, owner SHA matched, Android305unchanged. r293–301live. r302–304locally accepted for coherent deployment. Original denominator unchanged; overall69.05 and broad website/dashboard outcome open.
 
-Local coherent batch r293–301: AI310record all-ID/exactUID lifecycle; promo189codes/97redemptions all-ID failure/retry coverage; price87record all-ID coverage; automation73record all-ID/Timestamp lifecycle; catalog captured publish/reject/rollback snapshot fence, same-kind response validation, stale draft replacement and Arabic grouped review. Last exact gate979regular/100rules/lint/productionbuild/zeroProdVulns/31desktopmobile passed, affected UI proofs passed. Coverage is not external source certification, price approval, new automation or payment policy. No live data writes from acceptance. Release notes require separate review before publication, none authored.
+Local batch r302–304: six catalog kinds selected-subset publication, exact metadata/absence rollback, stale target and atomic failure rejection; actual uncertain-success response recovery blocks duplicate commit and reloads published state; service imports invalidate affected source certification and retain stable checklist keys only for unchanged documents. Identical reimport ignores retained protected fee metadata but changed labels/prices remain detected. Exact gate982regular/108rules/lint/productionbuild/audit0/currentemulatorbuild/31desktopmobile passed. No live data writes from acceptance. This proves supported lifecycle branches, not universal source certification or all field compatibility. No authored release notes; text review remains required before publication.
 
 | Tab | Gap already closed since r142 | Still not fully proved or implemented |
 |---|---|---|
@@ -17,7 +17,7 @@ Local coherent batch r293–301: AI310record all-ID/exactUID lifecycle; promo189
 | prices | r197 paging; local r298 all-ID30pages87inclundated, exactretry/refreshscope | Malformed legacy formats/full fee taxonomy; history coverage is not verification of fees |
 | radar | r222pages/r223safe public extraction/r225–229review/decision/exact rollback/queue deletion | All source extraction/real provider paths and scale |
 | automation | r183history/r212manual community/r218stored-school comparison; local r299 all-ID25pages73inclundated, Timestamp display/failure retry/refresh | Government changes/place sync unsupported; healthconfig-only,AIbounded; no new scheduler/monitor |
-| data | Typed legacy import; local r300–301 captured selected-entry publish/reject/rollback review, exact batch snapshot server fence, stale draft replacement, actual school/product and customer route acceptance | All source kinds/universal field compatibility |
+| data | Typed legacy import; local r300–301 captured selected-entry publish/reject/rollback review, exact batch snapshot server fence, stale draft replacement, actual school/product and customer route acceptance | All six catalog kinds selected-subset and exact rollback proved r302; service evidence/checklist safety and identical reimport proved r303–304. Universal field compatibility remains |
 | transit | r172/174/176edit/r181/182create/r180history and customer binding | Full external transport extraction, every operator/schema/race |
 | products | r149merge/r184radarpages/r189decisionhistory/r192draft guards retained | r254 full normalized review/create/publish/concurrent-revision draft retention/targeted hide-cancel-save/history proved. Remaining: every authoring/import/source/scale and schema combination |
 | schools | r159/163authoring/r170pagination/r178history/r220stableIDs | External catalogue verification/sync; all source schemas |
@@ -38,6 +38,6 @@ Local coherent batch r293–301: AI310record all-ID/exactUID lifecycle; promo189
 | entitlements | r199shared history; r242 kind-specific restore/cancel/failure/retry/audit | All policy combinations and enforcement consumers; existing policy unchanged |
 | set | r187only changed fields/captured review/atomic audit/conflict | All general caller branches/migration/history semantics |
 
-These remaining entries are operational boundaries, not a request for Ahmed to audit the code. Continue concrete lifecycle/scale gaps without rewriting policies, fabricating sources or promoting broad completed status. No next tiny publication. Android remains paused until website/dashboard outcome is settled separately.
+These remaining entries are operational boundaries, not a request for Ahmed to audit the code. Continue concrete lifecycle/scale gaps without rewriting policies, fabricating sources or promoting broad completed status. No next tiny publication. Latest22:24voice prioritizes substantial website/dashboard and quick accepted outcomes, with extended radio diagnosis parked temporarily. App completion remains in the08:00November25target; no scope waiver.
 
 Local r242 addendum: restored source is fenced both against the reviewed snapshot and against replacement before atomic commit. These rows are selective closure, not a complete website/dashboard acceptance claim.
