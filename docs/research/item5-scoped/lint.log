@@ -1,0 +1,4 @@
+
+> rafeeq@2.10.13 lint
+> eslint "src/**/*.{js,jsx}" "api/**/*.js" "server/**/*.js"
+

@@ -1,3 +1,4 @@
+import {bestAnswerPolicy,validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import { leaderboardPage } from './_leaderboard.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { createHash, randomUUID } from 'node:crypto'
@@ -96,7 +97,7 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
   if(action==='points_store'){
     const [catalog,balance,prefs]=await Promise.all([query('','rewardsCatalog','updatedAt',100),read('pointsBalances/'+user.uid),read('leaderboardPreferences/'+user.uid)])
     const data=fromFsDoc(balance||{})
-    return res.status(200).json({ok:true,rewards:catalog.filter(row=>row.enabled&&rewardInSeason(row,now)&&normalizeReward(row)).map(({id,...row})=>({id,...normalizeReward(row)})),balance:data.balance||0,xp:data.reputationXp||0,visible:fromFsDoc(prefs||{}).visible===true})
+    return res.status(200).json({ok:true,rewards:catalog.filter(row=>row.enabled&&rewardInSeason(row,now)&&normalizeReward(row)).map(({id,...row})=>({id,...normalizeReward(row)})),balance:Math.max(0,data.balance||0),xp:Math.max(0,data.reputationXp||0),visible:fromFsDoc(prefs||{}).visible===true})
   }
   if(action==='points_redeem'){
     const {rewardId,requestId}=req.body||{}
@@ -168,6 +169,23 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
   const staff=await requireStaff(req,action.startsWith('points_catalog')?null:'tickets')
   if(!staff.ok)return error(staff.status,staff.error)
   if(action.startsWith('points_catalog')&&staff.role!=='owner')return error(403,'إدارة المكافآت متاحة للمالك.')
+  if(action==='points_catalog_policy_read'){
+    const current=await read('rewardPolicies/bestAnswer')
+    if(current&&!validBestAnswerPolicy(fromFsDoc(current)))return error(503,'سياسة المكافآت المسجلة غير صالحة. المنح الجديد متوقف.')
+    return res.status(200).json({ok:true,policy:bestAnswerPolicy(current?fromFsDoc(current):{enabled:false,bonus:15}),revision:current?.updateTime||null,configured:!!current})
+  }
+  if(action==='points_catalog_policy_save'){
+    const value=req.body?.value
+    if(!validBestAnswerPolicy(value))return error(400,'راجع بونص الإجابة وسياسة المكافآت الجديدة.')
+    const current=await read('rewardPolicies/bestAnswer')
+    if(!Object.hasOwn(req.body,'expectedRevision')||req.body.expectedRevision!==(current?.updateTime||null))return error(409,'الإعدادات اتغيرت. حدّث السياسة وافتح المراجعة تاني.')
+    const at=new Date(now).toISOString(),previous=bestAnswerPolicy(current?fromFsDoc(current):{enabled:false,bonus:15})
+    const saved=await commit([
+      partialUpdateWrite(`${root}/rewardPolicies/bestAnswer`,value,current?{updateTime:current.updateTime}:{exists:false}),
+      partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'best_answer_policy_save',by:staff.email,ts:at,before:previous,after:value,futureOnly:true},{exists:false})
+    ])
+    return saved?res.status(200).json({ok:true}):error(409,'تعذر حفظ السياسة وسجلها. حدّث واقرأ النتيجة قبل إعادة المحاولة.')
+  }
   if(action==='points_catalog_list') {
     const [rows,redemptions]=await Promise.all([query('','rewardsCatalog','updatedAt',100),query('','rewardRedemptions','at',25)])
     return res.status(200).json({ok:true,rows,redemptions})

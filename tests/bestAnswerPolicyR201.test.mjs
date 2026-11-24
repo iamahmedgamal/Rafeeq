@@ -1,0 +1,5 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {bestAnswerPolicy,validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
+test('only approved configurable fields accepted, zero and pause retained',()=>{const value={schemaVersion:1,policyId:'current-answer-v1',enabled:false,bonus:0};assert.ok(validBestAnswerPolicy(value));assert.deepEqual(bestAnswerPolicy(value,28),value);for(const extra of [{bonus:''},{bonus:101},{bonus:-1},{bonus:0.5},{policyId:'cash'},{migrateOld:true},{temporaryPro:true},{enabled:'yes'}])assert.equal(validBestAnswerPolicy({...value,...extra}),false)})
+test('absent authoritative policy preserves existing legacy first-award behavior until reviewed activation',async()=>{const fs=await import('node:fs');const code=fs.readFileSync('api/community.js','utf8');assert.ok(code.includes('authoritativePolicy||fromFsDoc(existingReward||{}).policyVersion===1?'));assert.ok(code.includes(':{handled:false,writes:[]}'));assert.ok(code.includes("if(unselect!==true&&!rewardPlan.handled&&!post.acceptedCommentId&&post.uid===user.uid&&isTrustedReporter(curProf,now))"))})

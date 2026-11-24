@@ -446,14 +446,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     }
   }
 
-  const markBest = async (postId, commentId) => {
-    const res = await callApi({ action: 'best_answer', postId, commentId })
+  const markBest = async (postId, commentId, unselect = false) => {
+    const res = await callApi({ action: 'best_answer', postId, commentId, ...(unselect ? { unselect: true } : {}) })
     if (!res) return
     haptic(12); playPostSound()
-    setPosts(p => p.map(x => x.id === postId ? { ...x, acceptedCommentId: commentId } : x))
+    setPosts(p => p.map(x => x.id === postId ? { ...x, acceptedCommentId: res.acceptedCommentId } : x))
     setCommentsByPost(p => ({
       ...p,
-      [postId]: (p[postId] || []).map(c => ({ ...c, isAccepted: c.id === commentId }))
+      [postId]: (p[postId] || []).map(c => ({ ...c, isAccepted: c.id === res.acceptedCommentId }))
     }))
   }
 
@@ -824,8 +824,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   <CornerDownLeft size={10} />رد
                                 </button>
                               )}
-                              {(isOwner || isAdminUser) && !isBest && (
-                                <button onClick={() => markBest(p.id, c.id)} className="rounded-lg bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">أفضل إجابة (+20 ن)</button>
+                              {(isOwner || isAdminUser) && (
+                                <button onClick={() => markBest(p.id, c.id, isBest)} aria-pressed={isBest} className="rounded-lg bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">{isBest ? 'إزالة اختيار أفضل إجابة' : 'اختيار أفضل إجابة'}</button>
                               )}
                             </div>
                           </div>

@@ -1,3 +1,4 @@
+import BestAnswerPolicySettings from './BestAnswerPolicySettings'
 import { useEffect, useState } from 'react'
 import { cosmeticTargets, COSMETIC_KINDS } from '../utils/cosmetics'
 import { adminApi } from './api'
@@ -41,6 +42,7 @@ export default function AdminRewards(){
   }
   return <div className="space-y-4">
     <PageHeader title="متجر المكافآت" subtitle="مكافآت رقمية بالنقاط. التفعيل داخل التطبيق بيحترم مدة الاستبدال."/>
+    <BestAnswerPolicySettings/>
     <Card title={id?'تعديل المكافأة':'مكافأة جديدة'}>
       <form onSubmit={save} className="grid gap-2 sm:grid-cols-2">
         {['title','titleEn'].map((key,index)=><label key={key} className="grid gap-1 text-sm">{index?'الاسم بالإنجليزي':'الاسم بالعربي'}<input maxLength={80} className={inputCls} required={!index} value={draft[key]} onChange={e=>setDraft(d=>({...d,[key]:e.target.value}))}/></label>)}
