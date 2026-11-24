@@ -10,3 +10,6 @@ test('known support identity lookup reaches undated or unloaded records without 
   assert.ok(source.includes('undatedCount=rows.length-datedCount'))
   assert.ok(source.includes('مفيش تقييم SLA'))
 })
+test('support lookup result stays outside the mobile-hidden conversation column',()=>{
+  assert.ok(source.includes('</div>{msg&&<p role="status"'))
+})
