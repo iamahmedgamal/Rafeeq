@@ -106,7 +106,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
   const [direct, setDirect] = useState(false)
   const [convScope,setConvScope]=useState('recent'),[allCursor,setAllCursor]=useState(null),[allMore,setAllMore]=useState(false)
-  const convScopeRef=useRef('recent'),convReadLock=useRef(false),convReadRevision=useRef(0)
+  const convScopeRef=useRef('recent'),convReadLock=useRef(false),convReadRevision=useRef(0),convRetry=useRef(null)
   // Direct Firestore read (rules allow staff with the AI permission). Used when /api/ai is unreachable.
   const loadDirect = async ({ more, uid, search }) => {
     const base = collection(db, 'aiConversations')
@@ -120,18 +120,21 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   }
   const loadConvs = async ({ more = false, uid = forUid, search = activeQ, retry = false, scope=convScopeRef.current } = {}) => {
     if(convReadLock.current)return
-    if(scope==='all'){convReadLock.current=true;setBusy(true);setConvErr('');const revision=++convReadRevision.current;try{const snapshot=await getDocsFromServer(query(collection(db,'aiConversations'),...(uid?[where('uid','==',uid)]:[]),orderBy(documentId()),...(more&&allCursor?[startAfter(allCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==convReadRevision.current)return;setConvs(previous=>[...new Map([...(more?previous||[]:[]),...page.map(row=>summarizeConversation({...row.data(),docId:row.id}))].map(row=>[row.docId,row])).values()]);setAllCursor(page.at(-1)||null);setAllMore(snapshot.size>150);setNext('');setDirect(true);convScopeRef.current=scope;setConvScope(scope)}catch(error){setConvErr('دفعة المحادثات ما اتأكدتش. النطاق والنتائج والمؤشر السابق محفوظين. '+(error?.code||''))}finally{convReadLock.current=false;setBusy(false)}return}
-    setBusy(true); setConvErr('')
+    convRetry.current={more,uid,search,retry,scope}
+    if(scope==='all'){convReadLock.current=true;setBusy(true);setConvErr('');const revision=++convReadRevision.current;try{const snapshot=await getDocsFromServer(query(collection(db,'aiConversations'),...(uid?[where('uid','==',uid)]:[]),orderBy(documentId()),...(more&&allCursor?[startAfter(allCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==convReadRevision.current)return;setConvs(previous=>[...new Map([...(more?previous||[]:[]),...page.map(row=>summarizeConversation({...row.data(),docId:row.id}))].map(row=>[row.docId,row])).values()]);setAllCursor(page.at(-1)||null);setAllMore(snapshot.size>150);setNext('');setDirect(true);setForUid(uid);setOpened(null);convScopeRef.current=scope;setConvScope(scope)}catch(error){setConvErr('دفعة المحادثات ما اتأكدتش. النطاق والنتائج والمؤشر السابق محفوظين. '+(error?.code||''))}finally{convReadLock.current=false;setBusy(false)}return}
+    convReadLock.current=true;const revision=++convReadRevision.current;setBusy(true); setConvErr('')
+    try{
     let rows, nextBefore
     const r = direct && !retry && convScopeRef.current==='recent' ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: 150, uid, q: search, before: more ? next : '' }, 30000)
     if (r.ok && Array.isArray(r.conversations)) { rows = r.conversations; nextBefore = r.nextBefore || ''; setDirect(false) }
     else {
       try { ({ rows, nextBefore } = await loadDirect({ more, uid, search })); setDirect(true) }
-      catch (e) { setBusy(false); if (!more) setConvs(null); setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
+      catch (e) { if(revision!==convReadRevision.current)return;setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
     }
-    setBusy(false)
-    setConvs(prev => mergeConversationPages(more ? prev : [], rows))
+    if(revision!==convReadRevision.current)return
+    setForUid(uid);setOpened(null);setConvs(prev => mergeConversationPages(more ? prev : [], rows))
     setNext(nextBefore);convScopeRef.current=scope;setConvScope(scope)
+    }finally{convReadLock.current=false;if(revision===convReadRevision.current)setBusy(false)}
   }
   const retryConversations = async () => {
     setBusy(true)
@@ -160,18 +163,21 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   useEffect(() => { loadConvs(); loadStats();return()=>{convReadRevision.current++} }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = async c => {
+    if(busy)return
     if (direct && Array.isArray(c.messages)) {
       setOpened(c)
       const by = auth.currentUser?.email || ''
       addDoc(collection(db, 'auditLog'), { action: 'ai_conversation_read', detail: `${c.docId} — عرض من لوحة التحكم`, targetUid: c.uid || '', by, ts: new Date().toISOString() }).catch(() => {})
       return
     }
+    const revision=convReadRevision.current
     setOpeningId(c.docId)
     const r = await adminApi('/api/ai', { action: 'admin_read_conversation', docId: c.docId })
+    if(revision!==convReadRevision.current)return
     setOpeningId('')
     if (r.ok) setOpened(r.conversation); else setConvErr(r.error)
   }
-  const filterUser = uid => { if(busy)return;setForUid(uid); setOpened(null); loadConvs({ uid }) }
+  const filterUser = uid => { if(busy)return;loadConvs({ uid }) }
   const runSearch = e => { e?.preventDefault();if(busy)return; setActiveQ(q.trim()); if(convScope!=='all')loadConvs({ search: q.trim() }) }
 
   const shown = (convs || []).filter(c => (convScope!=='all'||matchesConversation(c,activeQ))&&(seg === 'all' || (seg === 'members' && c.anonymous === false) || (seg === 'guests' && c.anonymous === true) || (seg === 'fallback' && c.fallbacks > 0)))
@@ -199,7 +205,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat label="محادثات باحتياطي مسجّل" value={fmtNum(conversationCounts?.fallbackConversations)} tone="warn" foot={conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده'} />
         </div>
         <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status">{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : convScope==='all'?'المصدر: قراءة مؤكدة مباشرة من قاعدة البيانات.':direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} {convScope==='all'?'نطاق كل السجلات بالهوية، يشمل اللي بدون تاريخ تحديث.150 في الدفعة. البحث في المحمّل فقط، مش بحث شامل. تصفية المعرّف ليها دفعات مستقلة.':'القائمة العادية بترجع حتى 150 محادثة في الصفحة. البحث بيفحص حتى 500 محادثة حديثة، أو 200 للمعرّف.'} كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها. {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
-        {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.</p>}
+        {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.<button type="button" disabled={busy} onClick={()=>convRetry.current&&loadConvs(convRetry.current)} className="ms-2 underline">إعادة محاولة المحادثات</button></p>}
         <Card className="mt-4 overflow-hidden" pad={false}>
           <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
             <label className="w-full text-xs font-bold">نطاق سجل المحادثات<select aria-label="نطاق سجل المحادثات" disabled={busy} value={convScope} onChange={e=>loadConvs({scope:e.target.value})} className={inputCls}><option value="recent">الأحدث بالتاريخ</option><option value="all">كل السجلات بالهوية</option></select></label>
