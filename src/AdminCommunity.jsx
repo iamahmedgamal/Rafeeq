@@ -1,3 +1,4 @@
+import ConfirmModal from './components/ui/ConfirmModal'
 import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
@@ -13,6 +14,9 @@ const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-x
 
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
+  const [reportReview,setReportReview]=useState(null),[reportSaving,setReportSaving]=useState(false),[reportSaveError,setReportSaveError]=useState('')
+  const reportSaveLock=useRef(false)
+  const planReport=(report,status)=>{setReportSaveError('');setReportReview({report:{...report},status,accountUid:auth.currentUser?.uid})}
   const [posts, setPosts] = useState([])
   const [postCursor, setPostCursor] = useState(null)
   const [postMore, setPostMore] = useState(false)
@@ -151,6 +155,12 @@ export default function AdminCommunity({ onInspectUser }) {
     }
   }
 
+  const saveReportReview=async()=>{
+    if(reportSaveLock.current||!reportReview||reportSaveError)return
+    reportSaveLock.current=true;setReportSaving(true)
+    try{const plan=reportReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_moderate',targetType:plan.report.targetType,postId:plan.report.postId,commentId:plan.report.commentId,status:plan.status,reportId:plan.report.id,expectedReport:plan.report});if(!ok)throw Error('تعذر تأكيد القرار. حدّث السجل وراجع قبل محاولة جديدة.');setReportReview(null);setMsg('قرار المحتوى وإغلاق البلاغ وسجل المراجعة اتحفظوا مع بعض.')}
+    catch(error){setReportSaveError(error.message)}finally{reportSaveLock.current=false;setReportSaving(false)}
+  }
   const saveCommentEdit=async()=>{
     if(!editComment||commentSaveLock.current)return
     const current=editComment
@@ -210,6 +220,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmModal open={!!reportReview} title="مراجعة قرار بلاغ المحتوى" confirmText="تأكيد قرار البلاغ" cancelText="إلغاء المراجعة" confirmDisabled={reportSaving||!!reportSaveError} cancelDisabled={reportSaving} error={reportSaveError} onCancel={()=>{if(!reportSaving){setReportReview(null);setReportSaveError('')}}} onConfirm={saveReportReview} message={reportReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{reportReview.status==='deleted'?'حذف المحتوى من العرض':'تجاهل البلاغ وإظهار المحتوى'}</b><span className="block" dir="ltr">{reportReview.report.id}</span><span className="block">الهدف: {reportReview.report.targetType} · {reportReview.report.postId}{reportReview.report.commentId?' / '+reportReview.report.commentId:''}</span><span className="block">الحالة المقروءة: {reportReview.report.status} · السبب: {reportReview.report.reason}</span><span className="block whitespace-pre-wrap">{reportReview.report.preview}</span><span className="block">قرار المحتوى وإغلاق البلاغ وسجل المراجعة يتحفظوا مع بعض. حذف العرض مش مسح دائم للتاريخ، ومش حظر للعضو أو مكافأة تلقائية.</span></span>:''}/>
       <div className={card + ' flex flex-wrap items-center justify-between gap-2'}>
         <div>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
@@ -318,8 +329,8 @@ export default function AdminCommunity({ onInspectUser }) {
               <p className="rounded-xl bg-slate-50 p-2 dark:bg-night">{r.preview}</p>
               <div className="flex flex-wrap gap-1.5">
                 {r.reason==='misleading'&&r.status==='open'&&<button type="button" onClick={()=>{if(window.confirm('تأكيد إن البلاغ كشف معلومة غلط؟'))callAdmin({action:'points_report_award',reference:r.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد البلاغ</button>}
-                <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'deleted', reportId: r.id })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف المحتوى</button>
-                <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'active', reportId: r.id })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">تجاهل البلاغ وإظهار</button>
+                <button disabled={reportSaving||r.status!=='open'} onClick={() => planReport(r,'deleted')} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف المحتوى</button>
+                <button disabled={reportSaving||r.status!=='open'} onClick={() => planReport(r,'active')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">تجاهل البلاغ وإظهار</button>
                 {r.targetAuthorUid && (
                   <>
                     <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: r.targetAuthorUid, mode: 'mute_24h', reason: r.reason })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">كتم 24 ساعة</button>

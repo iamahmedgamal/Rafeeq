@@ -1115,7 +1115,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
     if (action === 'admin_moderate') {
       const { targetType, postId, commentId, status = 'active', reportId } = req.body || {}
-      const nextStatus = ALLOWED_MOD_STATUSES.has(status) ? status : 'active'
+      if(!ALLOWED_MOD_STATUSES.has(status))return res.status(400).json({error:'حالة المراجعة غير صالحة'})
+      const nextStatus = status
       const targetPath = targetPathOf(targetType, postId, commentId)
       // Filter candidates must use the atomic review decision, not the older status-only action.
       const reviewCheck=await fetch(`${base}/communityModerationLogs/review_${encodeURIComponent(targetType==='comment'?commentId:postId)}`,{headers:fsHeaders})
@@ -1124,14 +1125,23 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // Only the status changes; title/body/author stay intact.
       const moderationRaw=await readRewardDoc(targetPath)
       if(!moderationRaw)return res.status(404).json({error:'العنصر غير موجود'})
+      let reportRaw=null
+      if(reportId){
+        if(!isSafeId(reportId))return res.status(400).json({error:'هوية البلاغ غير صالحة'})
+        reportRaw=await readRewardDoc('communityReports/'+reportId)
+        if(!reportRaw)return res.status(404).json({error:'البلاغ غير موجود'})
+        const report=fromFsDoc(reportRaw)
+        if(req.body.expectedReport&&['status','targetType','postId','commentId','reason','preview'].some(key=>JSON.stringify(report[key]??null)!==JSON.stringify(req.body.expectedReport[key]??null)))return res.status(409).json({error:'بيانات البلاغ اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
+        if(report.status!=='open'||report.targetType!==targetType||report.postId!==postId||(targetType==='comment'&&report.commentId!==commentId))return res.status(409).json({error:'البلاغ اتغيّر أو مش لنفس المحتوى. حدّث وراجع تاني.'})
+      }
       const moderationPost=targetType==='post'?moderationRaw:await readRewardDoc('communityPosts/'+postId)
       const rewardWrites=nextStatus==='deleted'&&moderationPost?await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:moderationPost,actor:user.uid,at:nowIso}):[]
       const changes={status:nextStatus,updatedAt:nowIso,moderatedBy:staff.email,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
-      const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]})})
-      if (!r.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
-      if (reportId && isSafeId(reportId)) {
-        await patchFields(base, `communityReports/${reportId}`, { status: 'resolved', resolvedBy: staff.email, resolvedAt: nowIso }, fsHeaders).catch(() => {})
-      }
+      const writes=[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]
+      if(reportRaw)writes.push(partialUpdateWrite(reportRaw.name,{status:'resolved',resolvedBy:staff.email,resolvedAt:nowIso},{updateTime:reportRaw.updateTime}))
+      writes.push({currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'moderate_community_content',targetPath,reportId:reportId||'',previousStatus:fromFsDoc(moderationRaw).status||'',nextStatus}),ts:{timestampValue:nowIso}}}})
+      const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if (!r.ok) return res.status(409).json({ error: 'المحتوى أو البلاغ اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي. حدّث وراجع تاني.' })
       return res.status(200).json({ ok: true })
     }
 
