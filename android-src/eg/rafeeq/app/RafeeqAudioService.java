@@ -212,17 +212,44 @@ public class RafeeqAudioService extends Service {
     }
   }
 
+  // MediaPlayer.setDataSource can block while opening a network connection. Never run
+  // it on the service/main looper, which owns pause, notification actions and timeout.
   private void startResolvedUrl(String url) {
+    final long generation = playbackGeneration;
+    new Thread(() -> {
+      MediaPlayer candidate = null;
+      try {
+        candidate = new MediaPlayer();
+        candidate.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
+        candidate.setAudioAttributes(new AudioAttributes.Builder()
+          .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+          .setUsage(AudioAttributes.USAGE_MEDIA).build());
+        configurePlayerDataSource(candidate, url);
+        final MediaPlayer ready = candidate;
+        handler.post(() -> {
+          if (generation != playbackGeneration) { releaseCandidate(ready); return; }
+          attachPreparedPlayer(ready);
+        });
+      } catch (Exception ignored) {
+        releaseCandidate(candidate);
+        handler.post(() -> { if (generation == playbackGeneration) handleStreamFailure(); });
+      }
+    }, "RafeeqAudioOpen").start();
+  }
+
+  protected void configurePlayerDataSource(MediaPlayer candidate, String url) throws Exception {
+    Map<String, String> headers = new HashMap<>();
+    headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
+    candidate.setDataSource(getApplicationContext(), Uri.parse(url), headers);
+  }
+
+  private static void releaseCandidate(MediaPlayer candidate) {
+    if (candidate != null) try { candidate.release(); } catch (Exception ignored) {}
+  }
+
+  private void attachPreparedPlayer(MediaPlayer ready) {
     try {
-      player = new MediaPlayer();
-      player.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
-      player.setAudioAttributes(new AudioAttributes.Builder()
-        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-        .setUsage(AudioAttributes.USAGE_MEDIA)
-        .build());
-      Map<String, String> headers = new HashMap<>();
-      headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
-      player.setDataSource(getApplicationContext(), Uri.parse(url), headers);
+      player = ready;
       preparing = true;
       updateSessionState();
       showNotification();

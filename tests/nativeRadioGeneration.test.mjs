@@ -36,3 +36,9 @@ test('Android path never silently falls back to a browser engine and user pause 
  assert.match(worship,/if \(initialRead && radioConnectingRef.current/)
  assert.match(worship,/reflectRadioState\(state, true\)/)
 })
+test('network data-source opening stays off service looper and late candidates cannot replace canceled generation',()=>{
+ const source=readFileSync(new URL('../android-src/eg/rafeeq/app/RafeeqAudioService.java',import.meta.url),'utf8')
+ assert.ok(source.includes('"RafeeqAudioOpen").start()'))
+ assert.ok(source.includes('configurePlayerDataSource(candidate, url)'))
+ assert.ok(source.includes('if (generation != playbackGeneration) { releaseCandidate(ready); return; }'))
+})

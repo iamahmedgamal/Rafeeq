@@ -40,4 +40,25 @@ public class RadioLifecycleTest {
   android.app.Notification n=((org.robolectric.shadows.ShadowService)org.robolectric.shadow.api.Shadow.extract(s)).getLastForegroundNotification();assertNotNull(n);assertEquals(2,n.actions.length);assertEquals("تشغيل",n.actions[0].title.toString());
   s.onStartCommand(toggle,0,3);assertTrue(player.isPlaying());assertSame(player,get(s,"player"));assertEquals("playing",RafeeqAudioService.radioStatus);c.destroy();
  }
+ public static class BlockingOpenService extends RafeeqAudioService {
+  static java.util.concurrent.CountDownLatch entered,release,completed;
+  static volatile boolean onMain;
+  @Override protected void configurePlayerDataSource(android.media.MediaPlayer candidate,String url)throws Exception{
+   onMain=android.os.Looper.myLooper()==android.os.Looper.getMainLooper();entered.countDown();
+   if(!release.await(5,java.util.concurrent.TimeUnit.SECONDS))throw new Exception("fixture timeout");
+   completed.countDown();
+  }
+ }
+ @Test public void blockedDataSourceDoesNotBlockPauseAndLatePlayerIsDiscarded()throws Exception{
+  BlockingOpenService.entered=new java.util.concurrent.CountDownLatch(1);BlockingOpenService.release=new java.util.concurrent.CountDownLatch(1);BlockingOpenService.completed=new java.util.concurrent.CountDownLatch(1);
+  ServiceController<BlockingOpenService> c=Robolectric.buildService(BlockingOpenService.class).create();BlockingOpenService service=c.get();
+  Field live=RafeeqAudioService.class.getDeclaredField("liveStream");live.setAccessible(true);live.set(service,true);
+  Field preparing=RafeeqAudioService.class.getDeclaredField("preparing");preparing.setAccessible(true);preparing.set(service,true);
+  java.lang.reflect.Method open=RafeeqAudioService.class.getDeclaredMethod("startResolvedUrl",String.class);open.setAccessible(true);open.invoke(service,"https://example.invalid/blocked");
+  assertTrue(BlockingOpenService.entered.await(3,java.util.concurrent.TimeUnit.SECONDS));assertFalse(BlockingOpenService.onMain);
+  service.onStartCommand(new Intent(service,RafeeqAudioService.class).setAction(RafeeqAudioService.ACT_PAUSE_ONLY),0,1);
+  assertEquals("paused",RafeeqAudioService.radioStatus);assertFalse((boolean)preparing.get(service));
+  BlockingOpenService.release.countDown();assertTrue(BlockingOpenService.completed.await(3,java.util.concurrent.TimeUnit.SECONDS));Thread.sleep(100);((org.robolectric.shadows.ShadowLooper)org.robolectric.shadow.api.Shadow.extract(android.os.Looper.getMainLooper())).idle();
+  Field player=RafeeqAudioService.class.getDeclaredField("player");player.setAccessible(true);assertNull(player.get(service));assertEquals("paused",RafeeqAudioService.radioStatus);c.destroy();
+ }
 }
