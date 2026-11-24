@@ -1,0 +1,5 @@
+# Service version history beyond101, r198
+
+Service history now uses the shared50-record identity cursor/lookahead reader, instead of truncating an arbitrary101-record query. Explicit append, refresh and failure retry retain loaded versions/cursor; prior entries remain available on failed append. Service identity and epoch checks prevent old responses changing a different selected history. Exact-identity deleted-record history and captured restore review remain.
+
+Actual built dashboard/local Firestore:107fictional versions for one absent service,50→100→denied retains100→retry107→no false continuation; last version opens restore review and cancel; refresh resets50.390light/320dark107-count/list pixels inspected, readable/no overflow.931regular/lint/production build pass;96rules result retained, no rule changes. Existing transactional restore implementation unchanged; no new claim all old restore mutations were rerun. Ordering is stable identity, not chronology; pages not a snapshot. No production request, CI, APK, deployment or publication.
