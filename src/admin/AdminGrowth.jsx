@@ -23,12 +23,13 @@ export function AdminReferrals({ d, openUser360 }) {
   const metricNow = useMetricClock()
   const [ledger, setLedger] = useState(null)
   const [ledgerState, setLedgerState] = useState('loading')
+  const [ledgerScope,setLedgerScope]=useState('dated')
   const [ledgerMore,setLedgerMore]=useState(false)
   const ledgerCursor=useRef(null),ledgerLock=useRef(false),ledgerEpoch=useRef(0)
-  const loadLedger=async(append=false)=>{
+  const loadLedger=async(append=false,scope=ledgerScope)=>{
     if(ledgerLock.current)return
     ledgerLock.current=true;const epoch=ledgerEpoch.current;if(!append){setLedger(null);ledgerCursor.current=null;setLedgerMore(false)}setLedgerState('loading')
-    const result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'referrals'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&ledgerCursor.current?[startAfter(ledgerCursor.current)]:[]),limit(REFERRAL_PAGE+1)));return referralPage(snapshot.docs)})
+    const result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'referrals'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&ledgerCursor.current?[startAfter(ledgerCursor.current)]:[]),limit(REFERRAL_PAGE+1)));return referralPage(snapshot.docs)})
     if(epoch===ledgerEpoch.current){if(result.state==='ready'){setLedger(previous=>append?mergeReferrals(previous||[],result.value.rows):result.value.rows);ledgerCursor.current=result.value.cursor;setLedgerMore(result.value.more)}setLedgerState(result.state)}
     if(epoch===ledgerEpoch.current)ledgerLock.current=false
   }
@@ -77,8 +78,9 @@ export function AdminReferrals({ d, openUser360 }) {
     <div>
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
       <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. اقرأ دفعات أقدم لاستكمال السجل؛ الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
-      <p className="mb-2 text-xs">محمّل {ledger?.length||0} سجل دعوة، {REFERRAL_PAGE} في الدفعة. الترتيب بتاريخ التسجيل والهوية. السجلات بدون تاريخ مش ضمن القراءة، والدفعات مش لقطة ثابتة.</p>
-      {ledgerMore&&<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(true)}>تحميل 100 دعوة أقدم</Button>}
+      <label className="mb-3 block text-xs">نطاق سجل الدعوات<select aria-label="نطاق سجل الدعوات" className={inputCls} value={ledgerScope} disabled={ledgerState==='loading'} onChange={e=>{if(ledgerLock.current)return;const scope=e.target.value;setLedgerScope(scope);loadLedger(false,scope)}}><option value="dated">سجلات مؤرخة، الأحدث أولاً</option><option value="all">كل السجلات، بترتيب الهوية</option></select></label>
+      <p className="mb-2 text-xs">محمّل {ledger?.length||0} سجل دعوة، {REFERRAL_PAGE} في الدفعة. {ledgerScope==='dated'?'الترتيب بتاريخ التسجيل والهوية. السجلات بدون تاريخ مش ضمن القراءة.':'ترتيب الهوية مش زمني، ويشمل السجلات بدون تاريخ. السجل بدون تاريخ مش داخل الرسم اليومي.'} الدفعات مش لقطة ثابتة.</p>
+      {ledgerMore&&<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(true)}>{ledgerScope==='dated'?'تحميل 100 دعوة أقدم':'تحميل 100 دعوة تالية'}</Button>}
       {ledger!==null&&ledgerState==='loading'&&<p role="status">جاري قراءة دفعة الدعوات…</p>}
       {ledger!==null&&!['ready','empty','loading'].includes(ledgerState)&&<p role="alert">{sourceMessage(ledgerState)}. النتائج السابقة والمؤشر محفوظين. جرّب تاني أو حدّث السجل من البداية.</p>}
 

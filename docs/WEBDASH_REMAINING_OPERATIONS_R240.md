@@ -10,7 +10,7 @@
 | community | Existing moderation/history/source fixes retained | Every campaign/moderation policy and retrospective scale branch |
 | msgs | r166 captured campaign review; local r261 ID-ordered25-row history to68including undated, failed-page preservation/retry/reset proved | All targeting/retry/privacy combinations; r261 not live |
 | ai | Existing window/source metric repairs retained | All conversation administration; no daily budget/alert guarantee |
-| referrals | r173 atomic audited settings review | r246 explicit 100-row continuation proved to1047 with failure/retry/reset; undated records and every reward enforcement branch remain |
+| referrals | r173 atomic audited settings review | r246 explicit 100-row continuation proved to1047 with failure/retry/reset; local r262 all-records scope reaches1047including523undated, switches to524dated and resets/retries, not live; every reward enforcement branch remains |
 | services | Typed individual edits/create/history/restore and customer consumers | Every structural schema/source coverage |
 | prices | r197 history paging closes old30cap | Malformed legacy formats and full fee taxonomy |
 | radar | r222pages/r223safe public extraction/r225–229review/decision/exact rollback/queue deletion | All source extraction/real provider paths and scale |
