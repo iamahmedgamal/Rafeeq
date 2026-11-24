@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { GoogleAuthProvider, onAuthStateChanged, reauthenticateWithPopup } from 'firebase/auth'
-import { collection, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { collection, documentId, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { adminApi } from './api'
 import {createExportSession} from './exportSession'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { createExportWriter } from './customerExportFormat'
+import {EXPORT_AUDIT_PAGE,exportAuditPage,mergeExportAudit,exportAuditDate} from './exportAuditPages'
 
 const SECTIONS = [['all','كل الأقسام'],['accounts','الحسابات والملفات الشخصية'],['payments','الاشتراكات والمدفوعات'],['support','تذاكر الدعم ورسائلها'],['community','المجتمع والبلاغات'],['rewards','الإحالات والنقاط'],['activity','النشاط والمواصلات'],['notifications','الإشعارات والأتمتة']]
 const exclusions = [
@@ -25,6 +26,8 @@ export default function AdminCustomerExport() {
   const [authAt,setAuthAt]=useState(0)
   const [audit,setAudit]=useState([])
   const [auditState,setAuditState]=useState('idle')
+  const [auditCursor,setAuditCursor]=useState(null),[auditMore,setAuditMore]=useState(false)
+  const auditEpoch=useRef(0),auditLock=useRef(false)
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
@@ -44,11 +47,12 @@ export default function AdminCustomerExport() {
       const next=user?.uid||null,previous=session.current.capture().uid
       session.current.account(next)
       if(previous===next)return
-      retained.current=null;setResume(false);setAuthAt(0);setAudit([]);setAuditState('idle');setStatus('');setError('')
+      auditEpoch.current++;auditLock.current=false;retained.current=null;setResume(false);setAuthAt(0);setAudit([]);setAuditCursor(null);setAuditMore(false);setAuditState('idle');setStatus('');setError('')
       URL.revokeObjectURL(fallbackUrl.current);fallbackUrl.current='';setDownload(null)
     })
     return () => {
       disposed.current = true
+      auditEpoch.current++
       session.current.dispose();stop()
       URL.revokeObjectURL(fallbackUrl.current)
     }
@@ -78,15 +82,19 @@ export default function AdminCustomerExport() {
     finally { lock.current = false;setBusy(false) }
   }
 
-  const loadAudit = async () => {
-    const stamp=session.current.capture()
+  const loadAudit = async (append=false) => {
+    if(auditLock.current)return
+    auditLock.current=true
+    const stamp=session.current.capture(),epoch=++auditEpoch.current
     setAuditState('loading')
     try {
-      const records=await getDocsFromServer(query(collection(db,'customerExportAudit'),orderBy('ts','desc'),limit(20)))
-      if(!session.current.valid(stamp,auth.currentUser?.uid))return
-      setAudit(records.docs.map(row=>({...row.data(),id:row.id})))
-      setAuditState('ready')
-    } catch { if(session.current.valid(stamp,auth.currentUser?.uid))setAuditState('error') }
+      const records=await getDocsFromServer(query(collection(db,'customerExportAudit'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&auditCursor?[startAfter(auditCursor)]:[]),limit(EXPORT_AUDIT_PAGE+1)))
+      if(epoch!==auditEpoch.current||!session.current.valid(stamp,auth.currentUser?.uid))return
+      const page=exportAuditPage(records.docs)
+      setAudit(previous=>append?mergeExportAudit(previous,page.rows):page.rows)
+      setAuditCursor(page.cursor);setAuditMore(page.more);setAuditState('ready')
+    } catch { if(epoch===auditEpoch.current&&session.current.valid(stamp,auth.currentUser?.uid))setAuditState('error') }
+    finally{if(epoch===auditEpoch.current)auditLock.current=false}
   }
 
   const exportData = async (continueFromPrevious = false) => {
@@ -189,15 +197,17 @@ export default function AdminCustomerExport() {
         {error&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}
       </form>
     </Card>
-    <Card title="سجل التصدير" actions={<Button disabled={auditState==='loading'} onClick={loadAudit}>تحميل السجل</Button>}>
+    <Card title="سجل التصدير" actions={<Button disabled={auditState==='loading'} onClick={()=>loadAudit(false)}>تحديث سجل التصدير</Button>}>
       {auditState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
-      {auditState==='error'&&<p role="alert">سجل التصدير ما اتحمّلش.</p>}
-      {auditState==='ready'&&(!audit.length?<p>مفيش عمليات تصدير مسجلة.</p>:<ul className="space-y-2 text-sm">
+      {auditState==='error'&&<p role="alert">دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، أعد المحاولة.</p>}
+      {auditState==='ready'&&!audit.length?<p>مفيش عمليات تصدير مسجلة.</p>:null}
+      {!!audit.length&&<><p className="text-xs">محمّل {audit.length} عملية.20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
-          <bdi>{row.ts}</bdi><bdi>{row.by}</bdi><bdi>{row.section}</bdi><bdi>{row.collection}</bdi>
+          <bdi>{exportAuditDate(row.ts)}</bdi><bdi className="break-all">{row.id}</bdi><bdi>{row.by}</bdi><bdi>{row.section}</bdi><bdi>{row.collection}</bdi>
           <span>{({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status} · {row.count} سجل</span>
         </li>)}
-      </ul>)}
+      </ul></>}
+      {auditMore&&<Button disabled={auditState==='loading'} onClick={()=>loadAudit(true)}>تحميل20 عملية أقدم</Button>}
     </Card>
     <Card title="البيانات المستثناة"><ul className="list-inside list-disc space-y-2 text-sm">{exclusions.map(item=><li key={item}>{item}</li>)}</ul></Card>
   </div>
