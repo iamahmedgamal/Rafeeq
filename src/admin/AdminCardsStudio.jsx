@@ -1,3 +1,4 @@
+import {resolveStudioSnapshot} from './studioSnapshot'
 import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
@@ -41,7 +42,7 @@ export default function AdminCardsStudio(){
       ])
       const id=head.data()?.version||''
       const saved=versions.rows
-      const config=cardsStudio(saved.find(row=>row.id===id)?.value||head.data())
+      const config=await resolveStudioSnapshot(head.exists()?head.data():null,saved,async version=>(await getDocFromServer(doc(db,'settings','cardTemplates','versions',version))).data()?.value,cardsStudio)
       setTemplates(head.exists()?(config?.templates||[]):STARTER_CARDS)
       const nextDaily=config?.daily||normalizeDailyCards(null,[])
       setDaily(nextDaily);setDailyBase(nextDaily)

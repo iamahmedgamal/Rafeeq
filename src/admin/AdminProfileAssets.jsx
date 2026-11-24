@@ -1,3 +1,4 @@
+import {resolveStudioSnapshot} from './studioSnapshot'
 import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
@@ -39,7 +40,8 @@ export default function AdminProfileAssets() {
       ])
       const id=head.data()?.version||''
       const rows=versions.rows
-      setAssets(profileAssets(rows.find(row=>row.id===id)?.value||head.data())?.assets||[])
+      const config=await resolveStudioSnapshot(head.exists()?head.data():null,rows,async version=>(await getDocFromServer(doc(db,'settings','profileAssets','versions',version))).data()?.value,profileAssets)
+      setAssets(config?.assets||[])
       setHistory(rows);setHistoryCursor(versions.cursor);setHistoryMore(versions.more);setHistoryState('ready');setVersion(id)
     }catch{setVersion(null);setMessage('الأصول وإصداراتها ما اتحمّلوش. الحفظ مقفول ومسودتك لسه موجودة.')}finally{setLoading(false)}
   }
