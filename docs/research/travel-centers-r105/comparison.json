@@ -1,0 +1,614 @@
+[
+  {
+    "id": "sa-medical-001",
+    "previous": {
+      "name": "AL IKBAL CLINICS",
+      "address": "266 ABDELSALAM AREF ST. SIDI BISHR BAHARY.ALEXANDRIA"
+    },
+    "source": {
+      "name": "AL IKBAL CLINICS",
+      "city": "Alexandria",
+      "line1": "266 ABDELSALAM AREF ST. SIDI BISHR BAHARY.ALEXANDRIA",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-002",
+    "previous": {
+      "name": "AlEyada check up center",
+      "address": "111 ElHorreya Street, Abo Keer Infront of Sporting Club"
+    },
+    "source": {
+      "name": "Al-Eyada check up center",
+      "city": "Alexandria",
+      "line1": "111 El-Horreya Street, Abo Keer",
+      "line2": "Infront of Sporting Club"
+    }
+  },
+  {
+    "id": "sa-medical-003",
+    "previous": {
+      "name": "El Shefa Specialized Clinics",
+      "address": "25 Victor Amanweel Smouha"
+    },
+    "source": {
+      "name": "El Shefa Specialized Clinics",
+      "city": "Alexandria",
+      "line1": "25 Victor Amanweel - Smouha",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-004",
+    "previous": {
+      "name": "Ibn Rushed Specialized Clinics",
+      "address": "16 Street, 30 Cairo, Sidi Beshar Qebll, Alexandria, Egypt"
+    },
+    "source": {
+      "name": "Ibn Rushed Specialized Clinics",
+      "city": "Alexandria",
+      "line1": "16 Street, 30 Cairo, Sidi Beshar Qebll, Alexandria, Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-005",
+    "previous": {
+      "name": "AL EKHWA CLINICS",
+      "address": "7 KORNICHE EL NILE ST. MAADI"
+    },
+    "source": {
+      "name": "AL EKHWA CLINICS",
+      "city": "Cairo",
+      "line1": "7 KORNICHE EL NILE ST. MAADI",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-006",
+    "previous": {
+      "name": "AL FATMIA CLINICS",
+      "address": "8 MOHAMED EL GHAZALY ST. FROM MOSADDAK ST. DOKKI"
+    },
+    "source": {
+      "name": "AL FATMIA CLINICS",
+      "city": "Cairo",
+      "line1": "8 MOHAMED EL GHAZALY ST. FROM MOSADDAK ST. DOKKI",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-007",
+    "previous": {
+      "name": "ALHORREYA CLINICS",
+      "address": "9 Ahmed Khallaf street.Dokki off Alahrar st."
+    },
+    "source": {
+      "name": "ALHORREYA CLINICS",
+      "city": "Cairo",
+      "line1": "9 Ahmed Khallaf street.Dokki",
+      "line2": "off Alahrar st."
+    }
+  },
+  {
+    "id": "sa-medical-008",
+    "previous": {
+      "name": "ALbaraa Clinic",
+      "address": "25, Oman Street, CallZ Telecom, Dokki, Giza, 12615, Egypt 25, Oman street , Mohy el din abu el ezz , dokki , giza"
+    },
+    "source": {
+      "name": "ALbaraa Clinic",
+      "city": "Cairo",
+      "line1": "25, Oman Street, CallZ Telecom, Dokki, Giza, 12615, Egypt",
+      "line2": "25, Oman street , Mohy el din abu el ezz , dokki , giza"
+    }
+  },
+  {
+    "id": "sa-medical-009",
+    "previous": {
+      "name": "Ahl El Teb Center",
+      "address": "25 Bayoumy Nassar Srreet. Heliopolis"
+    },
+    "source": {
+      "name": "Ahl El Teb Center",
+      "city": "Cairo",
+      "line1": "25 Bayoumy Nassar Srreet.",
+      "line2": "Heliopolis"
+    }
+  },
+  {
+    "id": "sa-medical-010",
+    "previous": {
+      "name": "Al Ensan Check Up Center",
+      "address": "74 Elnozha Street Heliopolis"
+    },
+    "source": {
+      "name": "Al Ensan Check Up Center",
+      "city": "Cairo",
+      "line1": "74 Elnozha Street",
+      "line2": "Heliopolis"
+    }
+  },
+  {
+    "id": "sa-medical-011",
+    "previous": {
+      "name": "Al Hussin Check Up Clinics",
+      "address": "7 Ibn Hany Al Andalosi st."
+    },
+    "source": {
+      "name": "Al Hussin Check Up Clinics",
+      "city": "Cairo",
+      "line1": "7 Ibn Hany Al Andalosi st.",
+      "line2": "7 Ibn Hany Al Andalosi st."
+    }
+  },
+  {
+    "id": "sa-medical-012",
+    "previous": {
+      "name": "Al Maamoun Checkup Center",
+      "address": "68 EL KHALIFA EL MAAMOUN STREET , HELIOPOLIS , CAIRO ,EGYPT"
+    },
+    "source": {
+      "name": "Al Maamoun Check-up Center",
+      "city": "Cairo",
+      "line1": "68 EL KHALIFA EL MAAMOUN STREET , HELIOPOLIS , CAIRO ,EGYPT",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-013",
+    "previous": {
+      "name": "Al Mubasher Specialized Clinics",
+      "address": "12 mostafa ElNahaas, St. Sixth region, Nasr City, Cairo. Egypt"
+    },
+    "source": {
+      "name": "Al Mubasher Specialized Clinics",
+      "city": "Cairo",
+      "line1": "12 mostafa El-Nahaas, St. Sixth region, Nasr City, Cairo. Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-014",
+    "previous": {
+      "name": "AlAmal Hospital",
+      "address": "Building # 98, Gameit Eldewal Alarabeia Street, Giza AlMohanddesin, Cairo."
+    },
+    "source": {
+      "name": "Al-Amal Hospital",
+      "city": "Cairo",
+      "line1": "Building # 98, Gameit Eldewal Alarabeia Street, Giza - Al-Mohanddesin, Cairo.",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-015",
+    "previous": {
+      "name": "AlGazera Clinic",
+      "address": "5 Qasim Street, Dokki, Cairo Egypt."
+    },
+    "source": {
+      "name": "Al-Gazera Clinic",
+      "city": "Cairo",
+      "line1": "5 Qasim Street, Dokki, Cairo – Egypt.",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-016",
+    "previous": {
+      "name": "AlNasr Hospital (Medical Center for Employment Screening)",
+      "address": "6 IBN HANY EL ANDALUSY STREET , FROM TAYARAN STREET BEHIND RABAA EL ADAWEYA MOSQUE ,NASR CITY ,CAIRO ,EGYPT"
+    },
+    "source": {
+      "name": "Al-Nasr Hospital (Medical Center for Employment Screening)",
+      "city": "Cairo",
+      "line1": "6 IBN HANY EL ANDALUSY STREET , FROM TAYARAN STREET BEHIND RABAA EL ADAWEYA MOSQUE ,NASR CITY ,CAIRO ,EGYPT",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-017",
+    "previous": {
+      "name": "AlSafa Hospital",
+      "address": "5 Al-Koroum Street, Mohandessine,Cairo,Egypt"
+    },
+    "source": {
+      "name": "Al-Safa Hospital",
+      "city": "Cairo",
+      "line1": "5 Al-Koroum Street, Mohandessine,Cairo,Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-018",
+    "previous": {
+      "name": "AlSalam International Hospital",
+      "address": "43"
+    },
+    "source": {
+      "name": "Al-Salam International Hospital",
+      "city": "Cairo",
+      "line1": "43 ش كورنيش النيل - المعادي - القاهره المبني الرئيسي الدور الارضي",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-019",
+    "previous": {
+      "name": "Alfa Scan",
+      "address": "Heliopolis, 73 Merghany Street, Cairo Egypt"
+    },
+    "source": {
+      "name": "Alfa Scan",
+      "city": "Cairo",
+      "line1": "Heliopolis, 73 Merghany Street, Cairo - Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-020",
+    "previous": {
+      "name": "Almadina Algadida Center",
+      "address": "11 Alsaad Elali St, DokiGiza, Cairo Egypt"
+    },
+    "source": {
+      "name": "Almadina Algadida Center",
+      "city": "Cairo",
+      "line1": "11 Alsaad Elali St, Doki-Giza, Cairo – Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-021",
+    "previous": {
+      "name": "Almasar Specialized Clinics",
+      "address": "108 Makram Obeid, st. Nasr City, Cairo, Egypt"
+    },
+    "source": {
+      "name": "Almasar Specialized Clinics",
+      "city": "Cairo",
+      "line1": "108 Makram Obeid, st. Nasr City, Cairo, Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-022",
+    "previous": {
+      "name": "Almokhtabar Diagnostic Center & Poly Clinics",
+      "address": "64,Gameat ElDowal Al Arabia St. Mohandessin, Aljizah."
+    },
+    "source": {
+      "name": "Almokhtabar Diagnostic Center & Poly Clinics",
+      "city": "Cairo",
+      "line1": "64,Gameat El-Dowal Al Arabia St.",
+      "line2": "Mohandessin, Aljizah."
+    }
+  },
+  {
+    "id": "sa-medical-023",
+    "previous": {
+      "name": "Almokhtabar Diagnostic Center & Poly Clinics",
+      "address": "64, Hassan El Maamoun Street, Nasr City, Cairo, , Egypt"
+    },
+    "source": {
+      "name": "Almokhtabar Diagnostic Center & Poly Clinics",
+      "city": "Cairo",
+      "line1": "64, Hassan El Maamoun Street, Nasr City, Cairo, , Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-024",
+    "previous": {
+      "name": "Almokhtabar Diagnostic Center & Poly Clinics",
+      "address": "5 king Fisal Street Giza"
+    },
+    "source": {
+      "name": "Almokhtabar Diagnostic Center & Poly Clinics",
+      "city": "Cairo",
+      "line1": "5 king Fisal Street",
+      "line2": "Giza"
+    }
+  },
+  {
+    "id": "sa-medical-025",
+    "previous": {
+      "name": "Alula Specialized Clinics",
+      "address": "47 FARID STREET OFF ELOROUBA ST HELIOPOLIS BEHIND MERIDIAN HOTEL HELIOPOLIS"
+    },
+    "source": {
+      "name": "Al-ula Specialized Clinics",
+      "city": "Cairo",
+      "line1": "47 FARID STREET OFF ELOROUBA ST HELIOPOLIS",
+      "line2": "BEHIND MERIDIAN HOTEL HELIOPOLIS"
+    }
+  },
+  {
+    "id": "sa-medical-026",
+    "previous": {
+      "name": "Diagnostic Star Centre",
+      "address": "11 Abdullah Alkateb st. Dokki , AlGeza , Cairo . Egypt"
+    },
+    "source": {
+      "name": "Diagnostic Star Centre",
+      "city": "Cairo",
+      "line1": "11 Abdullah Alkateb st. Dokki , Al-Geza , Cairo . Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-027",
+    "previous": {
+      "name": "El Galala Specialized Clinics",
+      "address": "54"
+    },
+    "source": {
+      "name": "El Galala Specialized Clinics",
+      "city": "Cairo",
+      "line1": "54 ب شارع الجيزه -الدقي-امام متحف محمد محمود-الجيزه",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-028",
+    "previous": {
+      "name": "Elaj Hospital",
+      "address": "6/8 Elgesh Street from Altaqa Street Nasr city opposite to Nissan Auto Egypt"
+    },
+    "source": {
+      "name": "Elaj Hospital",
+      "city": "Cairo",
+      "line1": "6/8 Elgesh Street from Altaqa Street - Nasr city",
+      "line2": "opposite to Nissan Auto Egypt"
+    }
+  },
+  {
+    "id": "sa-medical-029",
+    "previous": {
+      "name": "Enaya Diagnostic Clinics",
+      "address": "13 26th of July st. Lebanon Sq. Mohandessien, Cairo Egypt"
+    },
+    "source": {
+      "name": "Enaya Diagnostic Clinics",
+      "city": "Cairo",
+      "line1": "13 26th of July st. Lebanon Sq. Mohandessien, Cairo – Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-030",
+    "previous": {
+      "name": "Gold Specialized Center",
+      "address": "59 sairy St. Mohandesin"
+    },
+    "source": {
+      "name": "Gold Specialized Center",
+      "city": "Cairo",
+      "line1": "59 sairy St. Mohandesin",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-031",
+    "previous": {
+      "name": "Hayatt clinic",
+      "address": "6 nabil el waked, Dokki , giza"
+    },
+    "source": {
+      "name": "Hayatt clinic",
+      "city": "Cairo",
+      "line1": "6 nabil el waked, Dokki , giza",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-032",
+    "previous": {
+      "name": "Icon Clinic",
+      "address": "52, Al Thawra Street, Dokki, Giza, 12615, Egypt"
+    },
+    "source": {
+      "name": "Icon Clinic",
+      "city": "Cairo",
+      "line1": "52, Al Thawra Street, Dokki, Giza, 12615, Egypt",
+      "line2": "52, Al Thawra Street, Dokki, Giza, 12615, Egypt"
+    }
+  },
+  {
+    "id": "sa-medical-033",
+    "previous": {
+      "name": "MISR ELOROUBA SPECIALIZED CLINICS",
+      "address": "13 BOULES HANNA STREET_DOKKI"
+    },
+    "source": {
+      "name": "MISR ELOROUBA SPECIALIZED CLINICS",
+      "city": "Cairo",
+      "line1": "13 BOULES HANNA STREET_DOKKI",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-034",
+    "previous": {
+      "name": "Makkah Medical Center",
+      "address": "8 Abdelqawi Shams El Din St. OFF EL SADD EL AALY STREET Dokki, Cairo Egypt."
+    },
+    "source": {
+      "name": "Makkah Medical Center",
+      "city": "Cairo",
+      "line1": "8 Abdelqawi Shams El Din St. OFF EL SADD EL AALY STREET Dokki, Cairo – Egypt.",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-035",
+    "previous": {
+      "name": "Middle East Clinic",
+      "address": "34, Ali Al Hademi Street, Awlad Alam, Dokki, Giza, 12615, Egypt 52A Al Thawraa Street, Dokki , Giza , Egypt"
+    },
+    "source": {
+      "name": "Middle East Clinic",
+      "city": "Cairo",
+      "line1": "34, Ali Al Hademi Street, Awlad Alam, Dokki, Giza, 12615, Egypt",
+      "line2": "52A Al Thawraa Street, Dokki , Giza , Egypt"
+    }
+  },
+  {
+    "id": "sa-medical-036",
+    "previous": {
+      "name": "Nour Al Sadeek Check Up Center",
+      "address": "94, Al Nozha Street, Heliopolis, Cairo, 11736, Egypt ALNOZHA"
+    },
+    "source": {
+      "name": "Nour Al Sadeek Check Up Center",
+      "city": "Cairo",
+      "line1": "94, Al Nozha Street, Heliopolis, Cairo, 11736, Egypt",
+      "line2": "ALNOZHA"
+    }
+  },
+  {
+    "id": "sa-medical-037",
+    "previous": {
+      "name": "SEHA SPECIALIZED CLINICS",
+      "address": "6 EL NOZHA ST. ARD EL GULF. HELIOPLIS"
+    },
+    "source": {
+      "name": "SEHA SPECIALIZED CLINICS",
+      "city": "Cairo",
+      "line1": "6 EL NOZHA ST. ARD EL GULF. HELIOPLIS",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-038",
+    "previous": {
+      "name": "SUN SPECIALIZED CLINICS",
+      "address": "SUN MALL ALTAWFIK, IN FRONT OF THE ARMED FORCES CLUBS AND HOTELS, NASR CITY, CAIRO, EGYPT"
+    },
+    "source": {
+      "name": "SUN SPECIALIZED CLINICS",
+      "city": "Cairo",
+      "line1": "SUN MALL ALTAWFIK, IN FRONT OF THE ARMED FORCES CLUBS AND HOTELS, NASR CITY, CAIRO, EGYPT",
+      "line2": "SUN MALL ALTAWFIK, IN FRONT OF THE ARMED FORCES CLUBS AND HOTELS, NASR CITY, CAIRO, EGYPT"
+    }
+  },
+  {
+    "id": "sa-medical-039",
+    "previous": {
+      "name": "The Clinic Checkup Center",
+      "address": "7 IBNHANI EL ANDALUSY STREET , OFF TAYRAN STREET ,NASR CITY ,CAIRO ,EGYPT"
+    },
+    "source": {
+      "name": "The Clinic Check-up Center",
+      "city": "Cairo",
+      "line1": "7 IBNHANI EL ANDALUSY STREET , OFF TAYRAN STREET ,NASR CITY ,CAIRO ,EGYPT",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-040",
+    "previous": {
+      "name": "platinum specialized clinics",
+      "address": "8, Medhat Abd Al Hamid Street, Meet Oqba, Giza, 12657, Egypt"
+    },
+    "source": {
+      "name": "platinum specialized clinics",
+      "city": "Cairo",
+      "line1": "8, Medhat Abd Al Hamid Street, Meet Oqba, Giza, 12657, Egypt",
+      "line2": "—"
+    }
+  },
+  {
+    "id": "sa-medical-041",
+    "previous": {
+      "name": "ALTHEKA ALHADISA CLINICS",
+      "address": "10, Ibn Yaacoub Street, Heliopolis, Al-Zaitoun, Cairo, 11774, Egypt"
+    },
+    "source": {
+      "name": "ALTHEKA ALHADISA CLINICS",
+      "city": "Cairo",
+      "line1": "10, Ibn Yaacoub Street, Heliopolis, Al-Zaitoun, Cairo, 11774, Egypt",
+      "line2": "1 FAHMY BEK FROM AL KHALIFA AL MAAMOUN STREET, MASR ELGDEDA, CAIRO, EGYPT"
+    }
+  },
+  {
+    "id": "sa-medical-042",
+    "previous": {
+      "name": "Medic center",
+      "address": "9, Ahmed Al Dardiri Street, El Golf, Nasr City, Cairo, 11765, Egypt"
+    },
+    "source": {
+      "name": "Medic center",
+      "city": "Cairo",
+      "line1": "9, Ahmed Al Dardiri Street, El Golf, Nasr City, Cairo, 11765, Egypt",
+      "line2": "gulf area"
+    }
+  },
+  {
+    "id": "sa-visa-001",
+    "previous": {
+      "name": "تساهيل الشيخ زايد",
+      "address": "الشيخ زايد هايبر وان - شارع الغول - رقم المبني 624 - امام بوابه 3 كمبوند رويال ستي"
+    },
+    "source": {
+      "address": "Building No.624, Green Revolution,El Sheikh Zayed City, Giza, In front of Royall City Gate 3, Egypt.",
+      "url": "https://vc.tasheer.com/static/visacenters"
+    }
+  },
+  {
+    "id": "sa-visa-002",
+    "previous": {
+      "name": "تساهيل القطاميه",
+      "address": "الطابق الأرضي، مول كريستال بلازا، الطريق الدائري، القطامية - القاهرة بعد كارفور المعادي"
+    },
+    "source": {
+      "address": "B1-0 , Ground floor , Crystal Plaza Complex, Ring road, Kattamya - Cairo",
+      "url": "https://vc.tasheer.com/static/visacenters"
+    }
+  },
+  {
+    "id": "sa-visa-003",
+    "previous": {
+      "name": "تساهيل المهندسين",
+      "address": "347 شارع السودان نهايه شارع احمد عرابي - قريبه من مكتب توثيقات الخارجيه المصريه"
+    },
+    "source": {
+      "address": "347 Atbra ST. from Sudan St. Mohandessen,Giza",
+      "url": "https://vc.tasheer.com/static/visacenters"
+    }
+  },
+  {
+    "id": "sa-visa-004",
+    "previous": {
+      "name": "تساهيل الاسكندريه",
+      "address": "سموحة، كوبري 14 مايو، بجواز نادي النصر، برج سموحة جراند، الإسكندرية"
+    },
+    "source": {
+      "address": "Smouha Grand Tower 14 May Bridge Beside the Nasr club , Alexanderia",
+      "url": "https://vc.tasheer.com/static/visacenters"
+    }
+  },
+  {
+    "id": "sa-visa-005",
+    "previous": {
+      "name": "تساهيل طنطا",
+      "address": "شارع أبو بكر الصديق وشارع المأمون البحري، على التقاطع مع شارع النحاس والفتح، طنطا"
+    },
+    "source": {
+      "address": "Abu Bakr Al Sediq Street and Al Mamoun Al Bahri street, on the intersection with elnahas and fateh - Tanta.",
+      "url": "https://vc.tasheer.com/static/visacenters"
+    }
+  },
+  {
+    "id": "sa-visa-006",
+    "previous": {
+      "name": "تساهيل سوهاج",
+      "address": "33 شارع الجمهورية، سوهاج"
+    },
+    "source": {
+      "address": "33 El-Gomhourya ST.El-Medny TowerBehind Abdein Pharmacy",
+      "url": "https://vc.tasheer.com/static/visacenters"
+    }
+  }
+]
