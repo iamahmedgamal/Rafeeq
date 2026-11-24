@@ -8,7 +8,7 @@ test('native redirect completion checks the captured playback generation on the 
 })
 test('native stop, pause, switch and destroy invalidate pending redirect work through release or explicit pause',()=>{
  assert.match(src,/private void releasePlayer\(\) \{\s*playbackGeneration\+\+;/)
- assert.match(src,/private void pausePlayback\(\) \{\s*playbackGeneration\+\+;/)
+ assert.match(src,/private void pausePlayback\(\) \{\s*diagnoseRadio\("paused", ""\);\s*playbackGeneration\+\+;/)
  assert.match(src,/private void stopPlayer\(\) \{\s*releasePlayer\(\);/)
  assert.match(src,/private void shutdownService\(\) \{\s*stopPlayer\(\);/)
  assert.match(src,/public void onDestroy\(\) \{\s*stopPlayer\(\);/)

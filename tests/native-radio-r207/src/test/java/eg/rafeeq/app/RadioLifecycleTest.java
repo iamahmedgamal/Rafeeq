@@ -12,6 +12,11 @@ import static org.junit.Assert.*;
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest=Config.NONE,sdk=28)
 public class RadioLifecycleTest {
+ @Test public void diagnosticSnapshotIsBoundedAndReflectsRealLifecycle()throws Exception{
+  RafeeqAudioService.diagnoseRadio("prepare","media_1_-1004");assertEquals("prepare",RafeeqAudioService.radioPhase);assertEquals("media_1_-1004",RafeeqAudioService.radioError);
+  ServiceController<RafeeqAudioService> c=Robolectric.buildService(RafeeqAudioService.class).create();RafeeqAudioService s=c.get();assertEquals("service_created",RafeeqAudioService.radioPhase);assertEquals("",RafeeqAudioService.radioError);
+  s.onStartCommand(new Intent(s,RafeeqAudioService.class).setAction(RafeeqAudioService.ACT_PAUSE_ONLY),0,1);assertEquals("paused",RafeeqAudioService.radioPhase);c.destroy();
+ }
  @Test public void radiojarRedirectUsesTLSWithoutLosingToken()throws Exception{
   assertEquals("https://n13.radiojar.com/stream?rj-tok=fixture&rj-ttl=5",RafeeqAudioService.secureRadioRedirect("http://n13.radiojar.com/stream?rj-tok=fixture&rj-ttl=5"));
   for(String url:new String[]{"https://n13.radiojar.com/stream?x=1","http://other.example/stream","http://n13.radiojar.com.evil.invalid/stream","http://n13.radiojar.com:8080/stream","http://user@n13.radiojar.com/stream"})assertEquals(url,RafeeqAudioService.secureRadioRedirect(url));

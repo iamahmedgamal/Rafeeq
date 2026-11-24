@@ -26,6 +26,7 @@ import {
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
+import { reconcileNativeRadio } from '../utils/nativeRadioState'
 import { apiUrl } from '../utils/apiBase'
 
 
@@ -200,6 +201,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [radioErr, setRadioErr] = useState('')
   const [radioEngine, setRadioEngine] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
+  const [radioUnknown, setRadioUnknown] = useState(false)
+  const [radioDiagnostic, setRadioDiagnostic] = useState('')
   const radioAttemptRef = useRef(0)
   const radioConnectingRef = useRef(false)
   useEffect(() => {
@@ -428,7 +431,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (!active) return
       // Ignore only the initial snapshot racing a start, not a live pause/focus-loss event.
       if (initialRead && radioConnectingRef.current && (state === 'idle' || state === 'paused')) return
-      if (state !== 'loading') radioConnectingRef.current = false
+      if (state !== 'loading') { radioConnectingRef.current = false; setRadioUnknown(false) }
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
       if (state === 'playing') { setRadioEngine('android-service'); setRadioErr('') }
@@ -571,15 +574,37 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   const toggleRadio = async (forceIdx = null) => {
-    if (radioConnectingRef.current && forceIdx === null) {
+    if ((radioConnectingRef.current || radioUnknown) && forceIdx === null) {
       // A second tap on the main button while connecting cancels the attempt instead of being ignored for up to 25s.
       radioAttemptRef.current += 1
+      const cancelAttempt = radioAttemptRef.current
       radioConnectingRef.current = false
       const pending = radioRef.current
       if (pending) { try { pending.pause(); pending.removeAttribute('src'); pending.load() } catch {} }
-      syncMediaPlaybackNotif(false)
+      if (radioUnknown) {
+        try {
+          const mn = window.Capacitor?.Plugins?.MediaNotif
+          if (!mn?.stopNative) throw new Error('stop_unavailable')
+          await Promise.race([mn.stopNative(), new Promise((_, reject) => setTimeout(() => reject(new Error('stop_timeout')), 3000))])
+          await mn.hide?.()
+          let stopped = false
+          for (let check = 0; check < 8; check++) {
+            const snapshot = await Promise.race([mn.getRadioState(), new Promise(resolve => setTimeout(() => resolve(null), 200))])
+            if (radioAttemptRef.current !== cancelAttempt) return
+            if (snapshot?.state === 'idle') { stopped = true; break }
+            await new Promise(resolve => setTimeout(resolve, 100))
+          }
+          if (!stopped) throw new Error('stop_unconfirmed')
+        } catch {
+          setRadioErr('لم نقدر نأكد إلغاء المحاولة. استخدم إغلاق من إشعار الصوت قبل تشغيل جديد.')
+          return
+        }
+      } else syncMediaPlaybackNotif(false)
       setRadioOn(false)
       setRadioLoading(false)
+      setRadioUnknown(false)
+      setRadioErr('')
+      setRadioDiagnostic('')
       return
     }
     const attempt = ++radioAttemptRef.current
@@ -589,6 +614,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
     const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
     setRadioErr('')
+    setRadioDiagnostic('')
+    setRadioUnknown(false)
     setRadioEngine(isAndroidNative ? 'android-service' : 'web')
     haptic(10)
     if (radioOn && forceIdx === null) {
@@ -607,11 +634,33 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
     if (isAndroidNative && urls[0]) {
       try {
-        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
+        // A bridge command can be accepted while its state event is lost. Keep reads
+        // bounded and never turn command acceptance into a claim that sound is playing.
+        const command = syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
+        let commandTimer
+        try { await Promise.race([command, new Promise(resolve => { commandTimer = setTimeout(resolve, 3000) })]) }
+        finally { clearTimeout(commandTimer) }
         if (!current()) return
-        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); finishConnecting(); return }
-        // Native service owns retries and background playback. Its events are authoritative.
-        // Never downgrade Android silently to a WebView stream that can die on screen lock.
+        if (!cap.Plugins.MediaNotif.getRadioState) { finishConnecting(); setRadioOn(false); setRadioErr('تعذر تأكيد حالة مشغّل أندرويد. أوقف المحاولة أو جرّب السيرفر التاني.'); return }
+        const outcome = await reconcileNativeRadio({
+          readState: () => cap.Plugins.MediaNotif.getRadioState(),
+          isCurrent: () => current() && radioConnectingRef.current,
+          onSample: snapshot => {
+            const phase = /^(idle|service_request|service_created|service_command|focus|redirect|data_source|prepare|playing|paused|timeout)$/.test(snapshot?.phase) ? snapshot.phase : 'unknown'
+            const code = /^(focus_denied|redirect_open_failed|data_source_failed|prepare_timeout|prepare_start_failed|play_start_failed|service_start_rejected|media_-?\d{1,6}_-?\d{1,6})$/.test(snapshot?.code) ? snapshot.code : ''
+            setRadioDiagnostic(phase + (code ? ' · ' + code : ''))
+          },
+          onState: ({state}) => {
+            finishConnecting(); setRadioOn(state === 'playing')
+            if (state === 'playing') setRadioErr('')
+            else if (state === 'failed') setRadioErr('مشغّل أندرويد تعذر عليه الاتصال بالبث. جرّب السيرفر التاني. مفيش تحويل تلقائي لمشغّل الصفحة.')
+            else setRadioErr('مشغّل أندرويد متوقف مؤقتًا. اضغط تشغيل للمحاولة من جديد.')
+          }
+        })
+        if (outcome === 'unconfirmed' && current()) {
+          finishConnecting(); setRadioOn(false); setRadioUnknown(true)
+          setRadioErr('حالة مشغّل أندرويد غير مؤكدة. ده مش دليل إن الصوت توقف. ألغِ المحاولة من الزر قبل تشغيل جديد.')
+        }
         return
       } catch {
         if (current()) { finishConnecting(); setRadioOn(false); setRadioErr('تعذر بدء مشغّل أندرويد. حاول تاني أو بدّل السيرفر.'); }
@@ -1317,11 +1366,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
           <button type="button" onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
-            {radioLoading ? (en?'Connecting… tap to cancel':'جاري الاتصال… اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Pause radio':'إيقاف مؤقت'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
+            {radioUnknown ? (en?'Cancel unconfirmed attempt':'إلغاء المحاولة غير المؤكدة') : radioLoading ? (en?'Connecting… tap to cancel':'جاري الاتصال… اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Pause radio':'إيقاف مؤقت'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
-          <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
+          <button type="button" disabled={radioUnknown} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioEngine && <p data-testid="radio-engine" className="text-[11px] text-slate-500">{radioEngine === 'android-service' ? (en ? 'Android audio service' : 'مشغّل أندرويد للصوت') : (en ? 'Browser audio, background playback depends on the browser' : 'مشغّل المتصفح، استمرار الصوت في الخلفية حسب المتصفح')}</p>}
           {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
+          {radioErr && radioDiagnostic && <p dir="ltr" className="text-[11px] text-slate-500" data-testid="radio-diagnostic">{radioDiagnostic}</p>}
         </div>
       )}
     </div>}

@@ -73,6 +73,8 @@ public class MediaNotifPlugin extends Plugin {
     JSObject state = new JSObject();
     state.put("state", RafeeqAudioService.radioStatus);
     state.put("engine", "android-service");
+    state.put("phase", RafeeqAudioService.radioPhase);
+    state.put("code", RafeeqAudioService.radioError);
     call.resolve(state);
   }
 
@@ -106,11 +108,13 @@ public class MediaNotifPlugin extends Plugin {
     svc.putExtra("title", title);
     svc.putExtra("artist", artist);
     try {
+      RafeeqAudioService.diagnoseRadio("service_request", "");
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(svc);
       else ctx.startService(svc);
       call.resolve();
     } catch (Exception e) {
-      call.reject(e.getMessage());
+      RafeeqAudioService.diagnoseRadio("service_request", "service_start_rejected");
+      call.reject("service_start_rejected");
     }
   }
 

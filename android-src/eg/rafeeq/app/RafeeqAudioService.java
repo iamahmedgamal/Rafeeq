@@ -29,6 +29,9 @@ public class RafeeqAudioService extends Service {
   public static final String ACT_PAUSE_ONLY = "eg.rafeeq.app.AUDIO_PAUSE_ONLY";
   static final String ACT_RADIO_STATE = "eg.rafeeq.app.RADIO_STATE";
   static volatile String radioStatus = "idle";
+  static volatile String radioPhase = "idle";
+  static volatile String radioError = "";
+  static void diagnoseRadio(String phase, String code) { radioPhase = phase; radioError = code; }
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
 
   private MediaPlayer player;
@@ -47,7 +50,7 @@ public class RafeeqAudioService extends Service {
   private ArrayList<String> alternatives = new ArrayList<>();
   private int retryCount = 0;
   private long playbackGeneration = 0;
-  private final Runnable prepareTimeout = this::handleStreamFailure;
+  private final Runnable prepareTimeout = () -> { diagnoseRadio("timeout", "prepare_timeout"); handleStreamFailure(); };
 
   private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
     if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
@@ -67,6 +70,7 @@ public class RafeeqAudioService extends Service {
   @Override
   public void onCreate() {
     super.onCreate();
+    diagnoseRadio("service_created", "");
     audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       NotificationChannel ch = new NotificationChannel(CH_ID, "تشغيل الصوت والراديو", NotificationManager.IMPORTANCE_LOW);
@@ -114,6 +118,7 @@ public class RafeeqAudioService extends Service {
       return START_STICKY;
     }
     if (ACT_PLAY.equals(action)) {
+      diagnoseRadio("service_command", "");
       String t = intent.getStringExtra("title");
       String a = intent.getStringExtra("artist");
       String u = intent.getStringExtra("url");
@@ -168,10 +173,12 @@ public class RafeeqAudioService extends Service {
     stopPlayer();
     final long generation = playbackGeneration;
     if (!requestFocus()) {
+      diagnoseRadio("focus", "focus_denied");
       publishRadio(liveStream ? "failed" : "idle");
       shutdownService();
       return;
     }
+    diagnoseRadio("redirect", "");
     // Redirect resolution is part of preparation, not a paused player.
     preparing = true;
     updateSessionState();
@@ -199,7 +206,8 @@ public class RafeeqAudioService extends Service {
             }
           }
           resolved = current;
-        } catch (Exception error) { android.util.Log.w("RafeeqRadio", "redirect-open: " + error.getClass().getSimpleName()); }
+        } catch (Exception error) { android.util.Log.w("RafeeqRadio", "redirect-open: " + error.getClass().getSimpleName());
+          handler.post(() -> { if (generation == playbackGeneration) diagnoseRadio("redirect", "redirect_open_failed"); }); }
         final String finalUrl = resolved;
         handler.post(() -> {
           if (generation != playbackGeneration) return;
@@ -215,6 +223,7 @@ public class RafeeqAudioService extends Service {
   // MediaPlayer.setDataSource can block while opening a network connection. Never run
   // it on the service/main looper, which owns pause, notification actions and timeout.
   private void startResolvedUrl(String url) {
+    diagnoseRadio("data_source", "");
     final long generation = playbackGeneration;
     new Thread(() -> {
       MediaPlayer candidate = null;
@@ -232,7 +241,7 @@ public class RafeeqAudioService extends Service {
         });
       } catch (Exception ignored) {
         releaseCandidate(candidate);
-        handler.post(() -> { if (generation == playbackGeneration) handleStreamFailure(); });
+        handler.post(() -> { if (generation == playbackGeneration) { diagnoseRadio("data_source", "data_source_failed"); handleStreamFailure(); } });
       }
     }, "RafeeqAudioOpen").start();
   }
@@ -263,6 +272,7 @@ public class RafeeqAudioService extends Service {
   private void attachPreparedPlayer(MediaPlayer ready) {
     try {
       player = ready;
+      diagnoseRadio("prepare", "");
       preparing = true;
       updateSessionState();
       showNotification();
@@ -270,14 +280,15 @@ public class RafeeqAudioService extends Service {
         if (mp != player) return;
         handler.removeCallbacks(prepareTimeout);
         preparing = false;
-        try { mp.start(); } catch (IllegalStateException error) { handleStreamFailure(); return; }
+        try { mp.start(); } catch (IllegalStateException error) { diagnoseRadio("playing", "play_start_failed"); handleStreamFailure(); return; }
         isPlaying = true;
+        diagnoseRadio("playing", "");
         updateSessionState();
         showNotification();
       });
       player.setOnErrorListener((mp, what, extra) -> {
         android.util.Log.w("RafeeqRadio", "platform-error=" + what + "/" + extra);
-        if (mp == player) handleStreamFailure();
+        if (mp == player) { diagnoseRadio("decoder", "media_" + what + "_" + extra); handleStreamFailure(); }
         return true;
       });
       player.setOnCompletionListener(mp -> {
@@ -287,6 +298,7 @@ public class RafeeqAudioService extends Service {
       });
       player.prepareAsync();
     } catch (Exception ignored) {
+      diagnoseRadio("prepare", "prepare_start_failed");
       handleStreamFailure();
     }
   }
@@ -307,6 +319,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void pausePlayback() {
+    diagnoseRadio("paused", "");
     playbackGeneration++;
     handler.removeCallbacksAndMessages(null);
     if (preparing) {
@@ -324,7 +337,7 @@ public class RafeeqAudioService extends Service {
     if (preparing) return;
     if (player != null) {
       if (requestFocus()) {
-        try { player.start(); isPlaying = true; } catch (Exception ignored) {}
+        try { player.start(); isPlaying = true; diagnoseRadio("playing", ""); } catch (Exception ignored) {}
       }
     } else if (curUrl != null && !curUrl.isEmpty()) {
       startUrl(curUrl);

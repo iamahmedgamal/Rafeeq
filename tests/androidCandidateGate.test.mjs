@@ -40,7 +40,7 @@ test('build302 requires exact delivered301 hash/signer and actual in-place upgra
 
 test('next integrated candidate preserves public305 metadata and reserves a build above immutable313',()=>{
  const planner=fs.readFileSync(new URL('../scripts/plan-android-release.mjs',import.meta.url),'utf8')
- assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,315\)/)
+ assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,316\)/)
  assert.equal(JSON.parse(fs.readFileSync(new URL('../public/version.json',import.meta.url),'utf8')).build,305)
  assert.doesNotMatch(planner,/ليست منشورة/)
  assert.match(planner,/التحقق على الأجهزة الفعلية/)

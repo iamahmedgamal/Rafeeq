@@ -1,0 +1,12 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {reconcileNativeRadio} from '../src/utils/nativeRadioState.js'
+function clock(){let time=0;return{now:()=>time,sleep:async ms=>{time+=ms},bound:async promise=>promise}}
+test('lost event is reconciled from authoritative playing without stopping native audio',async()=>{const seen=[];let reads=0;const outcome=await reconcileNativeRadio({...clock(),isCurrent:()=>true,readState:async()=>({state:++reads<3?'loading':'playing'}),onState:s=>seen.push(s.state)});assert.equal(outcome,'playing');assert.equal(reads,3);assert.deepEqual(seen,['playing'])})
+test('pending state never becomes assumed playback and is bounded',async()=>{const c=clock();let reads=0;const result=await reconcileNativeRadio({...c,isCurrent:()=>true,readState:async()=>{reads++;return{state:'loading'}},onState:()=>assert.fail('no terminal state')});assert.equal(result,'unconfirmed');assert.equal(c.now(),25000);assert.equal(reads,25)})
+test('missed failed and paused events are recovered',async()=>{for(const state of ['failed','paused']){let observed;assert.equal(await reconcileNativeRadio({...clock(),isCurrent:()=>true,readState:async()=>({state}),onState:r=>{observed=r.state}}),state);assert.equal(observed,state)}})
+test('late state after cancellation cannot mutate new attempt',async()=>{let current=true;const r=await reconcileNativeRadio({...clock(),isCurrent:()=>current,readState:async()=>{current=false;return{state:'playing'}},onState:()=>assert.fail('stale result')});assert.equal(r,'cancelled')})
+test('unanswered bridge reads are themselves bounded and report uncertainty',async()=>{let calls=0;const result=await reconcileNativeRadio({timeoutMs:25,readTimeoutMs:5,intervalMs:1,isCurrent:()=>true,readState:()=>{calls++;return new Promise(()=>{})},onState:()=>assert.fail('not confirmed')});assert.equal(result,'unconfirmed');assert.ok(calls>0&&calls<10)})
+test('idle startup snapshot is not a terminal failure',async()=>{let reads=0;assert.equal(await reconcileNativeRadio({...clock(),isCurrent:()=>true,readState:async()=>({state:++reads===1?'idle':'playing'}),onState:()=>{}}),'playing');assert.equal(reads,2)})
+
+test('diagnostic samples do not need a terminal state',async()=>{const seen=[];await reconcileNativeRadio({...clock(),timeoutMs:1,isCurrent:()=>true,readState:async()=>({state:'loading',phase:'prepare',code:'prepare_timeout'}),onSample:r=>seen.push(r.phase),onState:()=>assert.fail('not terminal')});assert.deepEqual(seen,['prepare'])})

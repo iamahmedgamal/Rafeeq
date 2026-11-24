@@ -502,6 +502,20 @@ jobs:
           adb uninstall eg.rafeeq.app
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered314/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private314-upgrade-plan.json"
           echo 'Private314 to first-five315 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test private315 to diagnostic316 in-place upgrade
+        if: steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '316'
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          mkdir -p "$RUNNER_TEMP/delivered315"
+          gh run download 45394177686 --repo "$GITHUB_REPOSITORY" --name Rafeeq-v2.10.14-Build-315-Signed-APK --dir "$RUNNER_TEMP/delivered315"
+          printf '%s  %s\n' '0964a0f94eb0eccb5d137557e1d281e7af4b5ca816ea2566f79819a4a4eb0ea2' "$RUNNER_TEMP/delivered315/app-release.apk" | sha256sum --check --strict
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync(process.argv[1]));fs.writeFileSync(process.argv[2],JSON.stringify({...p,baselineBuild:315,baselineVersion:'2.10.14'}))" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/private315-upgrade-plan.json"
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb uninstall eg.rafeeq.app
+          bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered315/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private315-upgrade-plan.json"
       - name: Test the exact signed candidate critical navigation offline
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 10
@@ -511,6 +525,22 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           python3 scripts/test-android-native-smoke.py
           node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
+      - name: Verify exact packaged native radio phase and bounded error UI offline
+        if: steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '316'
+        timeout-minutes: 2
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/test-android-radio-diagnostic.py
+      - name: Keep packaged native diagnostic evidence
+        if: always() && steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '316'
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-radio-diagnostic-${{ github.run_number }}
+          path: ${{ runner.temp }}/rafeeq-radio-diagnostic
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify signed candidate direct radio UI
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 12

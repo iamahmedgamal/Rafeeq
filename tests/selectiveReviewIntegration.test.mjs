@@ -10,8 +10,8 @@ test('explicit inactive response blocks initial and pagination fallback, both re
  assert.match(s,/setCatalogLimit\(25\)/)
 })
 test('radio cancels connecting attempt without stale native completion issuing global stop',()=>{
- const s=read('src/components/Worship.jsx');assert.match(s,/radioConnectingRef.current && forceIdx === null/)
+ const s=read('src/components/Worship.jsx');assert.match(s,/\(radioConnectingRef.current \|\| radioUnknown\) && forceIdx === null/)
  assert.doesNotMatch(s,/if \(!current\(\)\) \{ if \(!radioConnectingRef.current\) syncMediaPlaybackNotif\(false\)/)
- assert.match(s,/await syncMediaPlaybackNotif\(true,[\s\S]*?if \(!current\(\)\) return/)
+ assert.match(s,/const command = syncMediaPlaybackNotif\(true,[\s\S]*?await Promise\.race\([\s\S]*?if \(!current\(\)\) return/)
  assert.doesNotMatch(read('src/firebase.js'),/persistentSingleTabManager/)
 })
