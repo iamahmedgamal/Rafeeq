@@ -1,3 +1,4 @@
+import UserDirectory from './UserDirectory'
 import { publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useState } from 'react'
@@ -55,13 +56,14 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
 
   if (!d.usersLoaded) return <div>
     <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
-    <Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.</p>}</Card>
+    <UserDirectory onOpen={openUser360}/><Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.</p>}</Card>
   </div>
 
   return (
     <div>
       <PageHeader title="المستخدمون" subtitle="أحدث 1000 سجل عنده lastSeen. الطريقة المحفوظة مش كل طرق Auth ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه."
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></>} />
+      <UserDirectory onOpen={openUser360}/>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
         <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
@@ -72,7 +74,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
-            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو الإيميل أو UID" className={inputCls + ' ps-9'} />
+            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="بحث جزئي في العينة المحمّلة فقط" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
             <option value="all">كل طرق التسجيل</option>

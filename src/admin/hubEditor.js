@@ -1,3 +1,4 @@
+import {PUBLIC_BUSES} from '../data/transit.js'
 import {isValidHttpsUrl,isValidIsoDate} from '../utils/dataValidation.js'
 import {sameService} from './serviceEditor.js'
 export const BUS_EDIT_FIELDS={route:'نص مسار الأتوبيس',note:'ملاحظة الخط'}
@@ -25,8 +26,9 @@ export async function commitHubEdit({transaction,ref,auditRef,expected,after,act
 }
 
 export function busForm(row){return{route:row?.route||'',note:row?.note||'',sourceUrl:row?.contentEdit?.sourceUrl||'',sourceDate:row?.contentEdit?.sourceDate||''}}
+export function validBoundBus(before){return before?.type==='bus'&&typeof before.targetNo==='string'&&/^نقل جماعي (?:\d{1,4}|G[12])$/.test(before.targetNo)&&before.no===before.targetNo&&PUBLIC_BUSES.filter(row=>row.no===before.targetNo).length===1&&isValidHttpsUrl(before.source)&&isValidIsoDate(before.sourceDocumentDate)}
 export function busDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
- if(before?.type!=='bus'||before.targetNo!==undefined||typeof before.no!=='string'||!before.no||typeof before.route!=='string'||before.note!=null&&typeof before.note!=='string')throw Error('التحرير متاح لخط أتوبيس سحابي مستقل فقط. تصحيحات الهوية المرتبطة بالدليل الأساسي لها مسار مراجعة منفصل.')
+ if(before?.type!=='bus'||before.targetNo!==undefined&&!validBoundBus(before)||typeof before.no!=='string'||!before.no||typeof before.route!=='string'||before.note!=null&&typeof before.note!=='string')throw Error('السجل لازم يكون خط مستقل سليم أو تصحيح مرتبط بهوية نقل جماعي أصلية ومصدر مؤرخ. الهوية والمصدر الأصلي مش بيتغيروا هنا.')
  const route=String(form.route??'').trim(),note=String(form.note??'').trim()
  if(!route||route.length>450||note.length>1600||before.note&&!note)throw Error('اكتب مسارًا حتى450حرف وملاحظة حتى1600، من غير مسح ملاحظة منشورة ضمنيًا.')
  if(!isValidHttpsUrl(form.sourceUrl)||!isValidIsoDate(form.sourceDate)||form.sourceDate>today)throw Error('اكتب مصدر HTTPS وتاريخ قراءة صحيح غير مستقبلي.')

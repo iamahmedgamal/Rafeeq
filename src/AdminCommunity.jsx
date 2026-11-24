@@ -1,8 +1,14 @@
+import {filterReviewSnapshot} from './admin/filterReviewSnapshot'
+import {memberRecordedDate} from './admin/communityMemberDate'
+import {profilePatch} from './admin/userProfilePatch'
+import {moderationSettingsSnapshot,moderationSettingsDraft} from './admin/moderationSettings'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+import ConfirmModal from './components/ui/ConfirmModal'
 import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
+import { collection, documentId, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from './utils/profanityFilter'
@@ -13,14 +19,42 @@ const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-x
 
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
+  const [filterDecision,setFilterDecision]=useState(null),[filterDecisionError,setFilterDecisionError]=useState('')
+  const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
+
+  const [listsBaseline,setListsBaseline]=useState(null),[listsReview,setListsReview]=useState(null),[listsSaving,setListsSaving]=useState(false),[listsError,setListsError]=useState(''),[listsLoadedText,setListsLoadedText]=useState(null)
+  const listsLock=useRef(false),listsDirtyRef=useRef(false)
+  const [controlReview,setControlReview]=useState(null),[controlSaving,setControlSaving]=useState(false),[controlError,setControlError]=useState('')
+  const controlLock=useRef(false)
+  const planControl=(post,key)=>{setControlError('');setControlReview({post:{...post},key,value:!post[key],accountUid:auth.currentUser?.uid})}
+  const [memberReview,setMemberReview]=useState(null),[memberSaving,setMemberSaving]=useState(false),[memberError,setMemberError]=useState('')
+  const memberLock=useRef(false)
+  const planMember=async(uid,mode,reason)=>{if(memberLock.current)return;memberLock.current=true;setMemberSaving(true);setMemberError('');try{const snapshot=await getDoc(doc(db,'communityProfiles',uid));if(!snapshot.exists())throw Error('ملف العضو غير موجود في القراءة الحالية.');const profile=snapshot.data();setMemberReview({uid,mode,reason,profile,accountUid:auth.currentUser?.uid})}catch{setMsg('حالة العضو ما اتأكدتش من الخادم. مفيش إجراء اتبعت.')}finally{memberLock.current=false;setMemberSaving(false)}}
+  const [contentReview,setContentReview]=useState(null),[contentSaving,setContentSaving]=useState(false),[contentSaveError,setContentSaveError]=useState('')
+  const contentSaveLock=useRef(false)
+  const planContent=(post,status)=>{setContentSaveError('');setContentReview({post:{...post},status,accountUid:auth.currentUser?.uid})}
+  const [reportReview,setReportReview]=useState(null),[reportSaving,setReportSaving]=useState(false),[reportSaveError,setReportSaveError]=useState('')
+  const reportSaveLock=useRef(false)
+  const planReport=(report,status)=>{setReportSaveError('');setReportReview({report:{...report},status,accountUid:auth.currentUser?.uid})}
   const [posts, setPosts] = useState([])
   const [postCursor, setPostCursor] = useState(null)
   const [postMore, setPostMore] = useState(false)
+  const [postScope,setPostScope]=useState('recent'),[postError,setPostError]=useState('')
+  const postReadLock=useRef(false),postScopeRef=useRef('recent')
+  const resetPostScope=async scope=>{if(postReadLock.current||dataLoading)return;postReadLock.current=true;setPostBusy(true);setPostError('');try{const snapshot=await getDocs(query(collection(db,'communityPosts'),scope==='all'?orderBy(documentId()):orderBy('createdAt','desc'),limit(81))),page=snapshot.docs.slice(0,80);postScopeRef.current=scope;setPostScope(scope);setPosts(page.map(d=>({...d.data(),id:d.id})));setPostCursor(page.at(-1)||null);setPostMore(snapshot.size>80)}catch{setPostError('تغيير نطاق المنشورات ما اتأكدش. النتائج والنطاق السابق محفوظين.')}finally{postReadLock.current=false;setPostBusy(false)}}
   const [postBusy, setPostBusy] = useState(false)
   const [commentHistory, setCommentHistory] = useState({})
+  const commentReadLocks=useRef(new Set())
   const [legacyReports,setLegacyReports]=useState([])
   const [reports, setReports] = useState([])
+  const [reportCursor,setReportCursor]=useState(null),[reportMore,setReportMore]=useState(false),[reportBusy,setReportBusy]=useState(false),[reportError,setReportError]=useState('')
+  const reportLock=useRef(false)
   const [profiles, setProfiles] = useState([])
+  const [profileScope,setProfileScope]=useState('points'),[profileCursor,setProfileCursor]=useState(null),[profileMore,setProfileMore]=useState(false),[profileBusy,setProfileBusy]=useState(false),[profilePageError,setProfilePageError]=useState('')
+  const profileReadLock=useRef(false),profileScopeRef=useRef('points')
+  const readProfiles=async(scope=profileScopeRef.current,append=false)=>{if(profileReadLock.current||dataLoading)return;profileReadLock.current=true;setProfileBusy(true);setProfilePageError('');const revision=dataRevision.current;try{const snapshot=await getDocs(query(collection(db,'communityProfiles'),scope==='all'?orderBy(documentId()):orderBy('points','desc'),...(append&&profileCursor?[startAfter(profileCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==dataRevision.current)return;profileScopeRef.current=scope;setProfileScope(scope);setProfiles(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setProfileCursor(page.at(-1)||null);setProfileMore(snapshot.size>150)}catch{if(revision===dataRevision.current)setProfilePageError('دفعة الأعضاء ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.')}finally{profileReadLock.current=false;setProfileBusy(false)}}
+  const [reviewScope,setReviewScope]=useState('pending'),[reviewError,setReviewError]=useState('')
+  const reviewReadLock=useRef(false),reviewScopeRef=useRef('pending'),reviewRetryRef=useRef({scope:'pending',append:false})
   const [reviewCursor,setReviewCursor]=useState(null),[reviewMore,setReviewMore]=useState(false),[reviewLoading,setReviewLoading]=useState(false)
   const [modLogs, setModLogs] = useState([])
   const [blockedText, setBlockedText] = useState(DEFAULT_BLOCKED_WORDS.join(', '))
@@ -28,8 +62,12 @@ export default function AdminCommunity({ onInspectUser }) {
   const [reservedText, setReservedText] = useState(RESERVED_USERNAMES.join(', '))
   const [usersMap, setUsersMap] = useState({})
   const [q, setQ] = useState('')
-  const [editComment,setEditComment]=useState(null),[commentSaving,setCommentSaving]=useState(false)
-  const commentSaveLock=useRef(false)
+  const [editComment,setEditComment]=useState(null)
+  const [editReview,setEditReview]=useState(null),[editSaving,setEditSaving]=useState(false),[editError,setEditError]=useState('')
+  const commentSaving=editSaving
+  const editLock=useRef(false)
+  const planEdit=(target,body,title)=>{const text=String(body||'').trim(),heading=title===undefined?undefined:String(title||'').trim();if(text.length<2||text.length>(target.type==='comment'?1000:1500)||heading?.length>120){setMsg('راجع النص: من2 إلى'+(target.type==='comment'?'1000':'1500')+' حرف، والعنوان حتى120، من غير قص تلقائي.');return}setEditError('');setEditReview({...target,body:text,...(heading!==undefined?{title:heading}:{}),accountUid:auth.currentUser?.uid})}
+  const commitEdit=async()=>{if(editLock.current||!editReview||editError)return;editLock.current=true;setEditSaving(true);try{const review=editReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_edit',targetType:review.type,postId:review.postId,...(review.commentId?{commentId:review.commentId}:{}),body:review.body,...(review.title!==undefined?{title:review.title}:{}),expectedBody:review.expectedBody,...(review.expectedTitle!==undefined?{expectedTitle:review.expectedTitle}:{})});if(!ok)throw Error('الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وحدّث المحتوى قبل محاولة جديدة.');if(review.type==='comment'){await loadCommentHistory(review.postId);setEditComment(null)}else setEditId(null);setEditReview(null);setMsg('النص وسجل المراجعة اتحفظوا مع بعض. وسم التعديل بيظهر للناس.')}catch(error){setEditError(error.message)}finally{editLock.current=false;setEditSaving(false)}}
   const [editExpected,setEditExpected]=useState(null)
   const [editId, setEditId] = useState(null)
   const [editTitle, setEditTitle] = useState('')
@@ -37,12 +75,24 @@ export default function AdminCommunity({ onInspectUser }) {
   const [selectedUid, setSelectedUid] = useState('')
   const [postFilter, setPostFilter] = useState('all')
   const [editUser, setEditUser] = useState(null) // { uid, displayName, username, avatarId, points, manualBadges, customTag, nameColor }
+  const [profileReview,setProfileReview]=useState(null),[profileSaving,setProfileSaving]=useState(false),[profileError,setProfileError]=useState('')
+  const profileLock=useRef(false),profileOpenLock=useRef(false)
+  const profileForm=profile=>({displayName:profile.displayName||'',username:profile.username||'',avatarId:profile.avatarId||'av_1',points:profile.points??0,manualBadges:profile.manualBadges||[],customTag:profile.customTag||null,nameColor:profile.nameColor||''})
+  const openMemberEditor=async uid=>{if(profileOpenLock.current)return;profileOpenLock.current=true;try{const accountUid=auth.currentUser?.uid,snapshot=await getDoc(doc(db,'communityProfiles',uid));if(!snapshot.exists()||accountUid!==auth.currentUser?.uid)throw Error();const profile=snapshot.data(),form=profileForm(profile);setEditUser({...form,uid,profile,baseline:form,accountUid});setProfileError('')}catch{setMsg('ملف العضو ما اتأكدش من الخادم. مفيش مسودة قديمة اتفتحت.')}finally{profileOpenLock.current=false}}
+  const [dmReview,setDmReview]=useState(null),[dmSaving,setDmSaving]=useState(false),[dmError,setDmError]=useState('')
+  const dmLock=useRef(false)
+  const [grantReview,setGrantReview]=useState(null),[grantSaving,setGrantSaving]=useState(false),[grantError,setGrantError]=useState('')
+  const grantLock=useRef(false)
+  const planGrant=async uid=>{if(grantLock.current)return;grantLock.current=true;setGrantSaving(true);setGrantError('');try{const accountUid=auth.currentUser?.uid,[p,s]=await Promise.all([getDoc(doc(db,'communityProfiles',uid)),getDoc(doc(db,'subscriptions',uid))]);if(!p.exists()||accountUid!==auth.currentUser?.uid)throw Error();setGrantReview({uid,name:p.data().displayName||'',accountUid,subscription:s.exists()?s.data():null})}catch{setMsg('العضو والاشتراك ما اتأكدوش من الخادم. مفيش منحة اتبعتت.')}finally{grantLock.current=false;setGrantSaving(false)}}
+  const commitGrant=async()=>{if(grantLock.current||!grantReview||grantError)return;grantLock.current=true;setGrantSaving(true);try{const review=grantReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_grant_pro',targetUid:review.uid,days:30,expectedSubscription:review.subscription}))throw Error('المنحة ما اتأكدتش. اقفل المراجعة وأعد القراءة.');setGrantReview(null);setMsg('منحة30 يوم وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setGrantError(error.message)}finally{grantLock.current=false;setGrantSaving(false)}}
   const [dmTarget, setDmTarget] = useState(null) // { uid, email, name, body }
   const [msg, setMsg] = useState('')
+  listsDirtyRef.current=!!listsLoadedText&&(blockedText!==listsLoadedText.blocked||whitelistText!==listsLoadedText.white||reservedText!==listsLoadedText.reserved)
+  useAdminDraftProtection(!!(editId||editComment||editReview||editUser||profileReview||dmTarget?.body?.trim()||dmReview||grantReview||listsReview||contentReview||reportReview||memberReview||controlReview||filterDecision)||listsDirtyRef.current,editSaving||dmSaving||grantSaving||profileSaving||listsSaving||contentSaving||reportSaving||memberSaving||controlSaving||reviewSaving)
 
   const [dataLoading,setDataLoading]=useState(false),[dataLoaded,setDataLoaded]=useState(false),[dataError,setDataError]=useState('')
   const dataRevision=useRef(0)
-  const loadAll = async () => {
+  const loadAll = async (replaceLists=false) => {
     const revision=++dataRevision.current
     setDataLoading(true);setDataError('')
     let timeout
@@ -50,34 +100,32 @@ export default function AdminCommunity({ onInspectUser }) {
       await auth.authStateReady?.()
       if(!auth.currentUser)throw new Error('No authenticated session')
       const [pSnap, rSnap, prSnap, uSnap, mSnap, mlSnap, pendingSnap, legacySnap] = await Promise.race([Promise.all([
-        getDocs(query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'), limit(80))),
-        getDocs(query(collection(db, 'communityReports'), orderBy('ts', 'desc'), limit(80))),
-        getDocs(query(collection(db, 'communityProfiles'), orderBy('points', 'desc'), limit(150))),
+        getDocs(query(collection(db, 'communityPosts'), postScopeRef.current==='all'?orderBy(documentId()):orderBy('createdAt', 'desc'), limit(81))),
+        getDocs(query(collection(db, 'communityReports'), orderBy(documentId()), limit(81))),
+        getDocs(query(collection(db, 'communityProfiles'), profileScopeRef.current==='all'?orderBy(documentId()):orderBy('points', 'desc'), limit(151))),
         getDocs(query(collection(db, 'users'), limit(150))),
         getDoc(doc(db, 'settings', 'moderation')),
         getDocs(query(collection(db, 'communityModerationLogs'), orderBy('ts', 'desc'), limit(40))),
-        getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),limit(50))),
+        getDocs(query(collection(db,'communityModerationLogs'),...(reviewScopeRef.current==='pending'?[where('status','==','pending')]:[]),orderBy(documentId()),limit(51))),
         getDocs(query(collection(db,'userReports'),limit(30)))
       ]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Community read timeout')),15000)})])
       if(revision!==dataRevision.current)return false
       setDataLoaded(true)
-      setPosts(pSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-      setPostCursor(pSnap.docs.at(-1)||null)
-      setPostMore(pSnap.size===80)
-      setLegacyReports(legacySnap.docs.map(d=>({id:d.id,...d.data()})))
-      setReports(rSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-      setProfiles(prSnap.docs.map(d => ({ id: d.id, ...d.data() })))
+      setPosts(pSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })))
+      setPostCursor(pSnap.docs.slice(0,80).at(-1)||null)
+      setPostMore(pSnap.size>80);setPostError('')
+      setLegacyReports(legacySnap.docs.map(d=>({...d.data(),id:d.id})))
+      setReports(rSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })));setReportCursor(rSnap.docs.slice(0,80).at(-1)||null);setReportMore(rSnap.size>80);setReportError('')
+      setProfiles(prSnap.docs.slice(0,150).map(d => ({ ...d.data(), id: d.id })));setProfileCursor(prSnap.docs.slice(0,150).at(-1)||null);setProfileMore(prSnap.size>150);setProfilePageError('')
       const um = {}
       uSnap.docs.forEach(d => { um[d.id] = d.data() })
       setUsersMap(um)
-      if (mSnap.exists()) {
-        const md = mSnap.data()
-        if (Array.isArray(md.blockedWords)) setBlockedText([...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '))
-        if (Array.isArray(md.whitelistWords)) setWhitelistText(md.whitelistWords.join(', '))
-        if (Array.isArray(md.reservedUsernames)) setReservedText([...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '))
+      if(!listsDirtyRef.current||replaceLists){
+        const md=mSnap.exists()?mSnap.data():{},text={blocked:Array.isArray(md.blockedWords)?[...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '):DEFAULT_BLOCKED_WORDS.join(', '),white:Array.isArray(md.whitelistWords)?md.whitelistWords.join(', '):'',reserved:Array.isArray(md.reservedUsernames)?[...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '):RESERVED_USERNAMES.join(', ')}
+        setListsBaseline(moderationSettingsSnapshot(md));setListsLoadedText(text);setBlockedText(text.blocked);setWhitelistText(text.white);setReservedText(text.reserved)
       }
-      setModLogs([...new Map([...pendingSnap.docs,...mlSnap.docs].map(d=>[d.id,{id:d.id,...d.data()}])).values()])
-      setReviewCursor(pendingSnap.docs.at(-1)||null);setReviewMore(pendingSnap.size===50)
+      setModLogs([...new Map([...pendingSnap.docs.slice(0,50),...(reviewScopeRef.current==='pending'?mlSnap.docs:[])].map(d=>[d.id,{...d.data(),id:d.id}])).values()])
+      setReviewCursor(pendingSnap.docs.slice(0,50).at(-1)||null);setReviewMore(pendingSnap.size>50);setReviewError('')
       return true
     } catch (error) {console.warn('Community server refresh failed',error?.code||'timeout-or-offline');if(revision===dataRevision.current)setDataError('بيانات المجتمع ما اتأكدتش من الخادم. المعروض، لو موجود، آخر نسخة اتحمّلت. حدّث وجرب تاني.');return false}
     finally {clearTimeout(timeout);if(revision===dataRevision.current)setDataLoading(false)}
@@ -85,43 +133,54 @@ export default function AdminCommunity({ onInspectUser }) {
 
   const refreshLock=useRef(false)
   const retryAll=async()=>{
-    if(refreshLock.current)return
+    if(refreshLock.current||postReadLock.current||profileReadLock.current||reviewReadLock.current)return
+    if(editId||editComment){setMsg('اقفل مسودة النص أو احفظها قبل تحديث المجتمع.');return}
+    if(listsDirtyRef.current&&!window.confirm('تحديث المجتمع هيستبدل مسودة قوائم المراجعة غير المحفوظة. تكمل؟'))return
     refreshLock.current=true;setDataLoading(true)
-    try{await disableNetwork(db);await enableNetwork(db);return await loadAll()}
+    try{await disableNetwork(db);await enableNetwork(db);return await loadAll(true)}
     catch{setDataError('تعذر تجديد الاتصال. آخر بيانات اتحمّلت لسه محفوظة، جرّب تاني لما الاتصال يرجع.');setDataLoading(false);return false}
     finally{refreshLock.current=false}
   }
-  const loadMoreReviews=async()=>{
-    if(reviewLoading||!reviewCursor)return
-    setReviewLoading(true)
-    try{const snap=await getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),startAfter(reviewCursor),limit(50)));setModLogs(old=>[...new Map([...old,...snap.docs.map(d=>({id:d.id,...d.data()}))].map(row=>[row.id,row])).values()]);setReviewCursor(snap.docs.at(-1)||null);setReviewMore(snap.size===50)}
-    catch{setMsg('طلبات المراجعة الأقدم ما اتحمّلتش. جرّب تاني.')}
-    finally{setReviewLoading(false)}
+  const readReviews=async(scope=reviewScopeRef.current,append=false)=>{
+    if(reviewReadLock.current||dataLoading||(append&&(!reviewCursor||!reviewMore)))return
+    reviewReadLock.current=true;reviewRetryRef.current={scope,append};setReviewLoading(true);setReviewError('');const revision=dataRevision.current
+    try{const snapshot=await getDocs(query(collection(db,'communityModerationLogs'),...(scope==='pending'?[where('status','==','pending')]:[]),orderBy(documentId()),...(append?[startAfter(reviewCursor)]:[]),limit(51))),page=snapshot.docs.slice(0,50);if(revision!==dataRevision.current)return;reviewScopeRef.current=scope;setReviewScope(scope);setModLogs(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setReviewCursor(page.at(-1)||null);setReviewMore(snapshot.size>50)}
+    catch{if(revision===dataRevision.current)setReviewError('دفعة سجل الفلتر ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.')}
+    finally{reviewReadLock.current=false;setReviewLoading(false)}
+  }
+  const loadMoreReports=async()=>{
+    if(reportLock.current||dataLoading||!reportMore||!reportCursor)return
+    reportLock.current=true;setReportBusy(true);setReportError('');const revision=dataRevision.current
+    try{const snapshot=await getDocs(query(collection(db,'communityReports'),orderBy(documentId()),startAfter(reportCursor),limit(81)));if(revision!==dataRevision.current)return;const page=snapshot.docs.slice(0,80);setReports(previous=>[...new Map([...previous,...page.map(row=>({...row.data(),id:row.id}))].map(row=>[row.id,row])).values()]);setReportCursor(page.at(-1)||null);setReportMore(snapshot.size>80)}
+    catch{if(revision===dataRevision.current)setReportError('دفعة البلاغات ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.')}
+    finally{reportLock.current=false;setReportBusy(false)}
   }
   const loadOlderPosts=async()=>{
-    if(postBusy||!postCursor)return
-    setPostBusy(true)
+    if(postReadLock.current||dataLoading||!postCursor||!postMore)return
+    postReadLock.current=true;setPostBusy(true);setPostError('');const revision=dataRevision.current
     try{
-      const snapshot=await getDocs(query(collection(db,'communityPosts'),orderBy('createdAt','desc'),startAfter(postCursor),limit(80)))
-      setPosts(old=>[...old,...snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(row=>!old.some(p=>p.id===row.id))])
-      setPostCursor(snapshot.docs.at(-1)||null);setPostMore(snapshot.size===80)
-    }catch{setMsg('المنشورات الأقدم ما اتحمّلتش. جرّب تاني.')}
-    finally{setPostBusy(false)}
+      const snapshot=await getDocs(query(collection(db,'communityPosts'),postScopeRef.current==='all'?orderBy(documentId()):orderBy('createdAt','desc'),startAfter(postCursor),limit(81)))
+      if(revision!==dataRevision.current)return
+      setPosts(old=>[...old,...snapshot.docs.slice(0,80).map(d=>({...d.data(),id:d.id})).filter(row=>!old.some(p=>p.id===row.id))])
+      setPostCursor(snapshot.docs.slice(0,80).at(-1)||null);setPostMore(snapshot.size>80)
+    }catch{if(revision===dataRevision.current)setPostError('دفعة المنشورات ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.')}
+    finally{postReadLock.current=false;setPostBusy(false)}
   }
   const loadCommentHistory=async(postId,more=false)=>{
     const current=commentHistory[postId]
-    if(current?.busy)return
+    if(commentReadLocks.current.has(postId))return
+    commentReadLocks.current.add(postId)
     setCommentHistory(old=>({...old,[postId]:{...current,open:true,busy:true,error:''}}))
     try{
-      const filters=[orderBy('createdAt','desc'),...(more&&current?.cursor?[startAfter(current.cursor)]:[]),limit(50)]
+      const filters=[orderBy(documentId()),...(more&&current?.cursor?[startAfter(current.cursor)]:[]),limit(51)]
       const snapshot=await getDocs(query(collection(db,'communityPosts',postId,'comments'),...filters))
-      setCommentHistory(old=>({...old,[postId]:{open:true,busy:false,error:'',rows:[...(more?current?.rows||[]:[]),...snapshot.docs.map(d=>({id:d.id,...d.data()}))],cursor:snapshot.docs.at(-1)||null,more:snapshot.size===50}}))
-    }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}
+      setCommentHistory(old=>({...old,[postId]:{open:true,busy:false,error:'',rows:[...(more?current?.rows||[]:[]),...snapshot.docs.slice(0,50).map(d=>({...d.data(),id:d.id}))],cursor:snapshot.docs.slice(0,50).at(-1)||null,more:snapshot.size>50}}))
+    }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}finally{commentReadLocks.current.delete(postId)}
   }
 
-  useModal(!!editUser,()=>setEditUser(null))
-  useModal(!!dmTarget,()=>setDmTarget(null))
-  useEffect(() => { loadAll() }, [])
+  const editUserRef=useModal(!!editUser,()=>{if(!profileSaving&&!profileReview&&window.confirm('تجاهل مسودة العضو؟'))setEditUser(null)})
+  const dmRef=useModal(!!dmTarget,()=>{if(!dmSaving&&!dmReview&&(!dmTarget?.body?.trim()||window.confirm('تجاهل مسودة الرسالة؟')))setDmTarget(null)})
+  useEffect(() => { loadAll();return()=>{dataRevision.current++} }, [])
 
   const callAdmin = async payload => {
     setMsg('')
@@ -142,51 +201,64 @@ export default function AdminCommunity({ onInspectUser }) {
     }
   }
 
-  const saveCommentEdit=async()=>{
-    if(!editComment||commentSaveLock.current)return
-    const current=editComment
-    commentSaveLock.current=true;setCommentSaving(true)
-    try{if(await callAdmin({action:'admin_edit',targetType:'comment',postId:current.postId,commentId:current.id,body:current.body,expectedBody:current.expectedBody})){await loadCommentHistory(current.postId);setEditComment(null);setMsg('اتحفظ التعليق. وسم التعديل بيظهر للناس.')}}
-    finally{commentSaveLock.current=false;setCommentSaving(false)}
+  const saveControlReview=async()=>{
+    if(controlLock.current||!controlReview||controlError)return
+    controlLock.current=true;setControlSaving(true)
+    try{const plan=controlReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_pin_lock',postId:plan.post.id,[plan.key]:plan.value,expectedPostControl:Object.fromEntries(['pinned','locked','status','title'].map(key=>[key,plan.post[key]??null]))});if(!ok)throw Error('تعذر تأكيد الإعداد. حدّث وراجع قبل محاولة جديدة.');setControlReview(null);setMsg('إعداد المنشور وسجل المراجعة اتحفظوا مع بعض.')}
+    catch(error){setControlError(error.message)}finally{controlLock.current=false;setControlSaving(false)}
   }
-  const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
-  const saveFilterReview=async(reviewId,decision)=>{if(reviewSaveLock.current)return;reviewSaveLock.current=true;setReviewSaving(true);try{if(await callAdmin({action:'admin_review_filtered',reviewId,decision}))setMsg(decision==='approve'?'الموافقة اتحفظت والمحتوى اتحدّث. مفيش نقاط أو عقوبات تلقائية.':'طلب المراجعة اتقفل من غير نشر النص المقترح. النص محفوظ ومفيش حظر تلقائي.')}finally{reviewSaveLock.current=false;setReviewSaving(false)}}
-  const saveModerationWords = async () => {
-    const blockedWords = blockedText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
-    const whitelistWords = whitelistText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
-    const reservedUsernames = reservedText.split(/[,\n،]+/).map(x => x.trim()).filter(Boolean)
-    if (await callAdmin({ action: 'admin_update_moderation', blockedWords, whitelistWords, reservedUsernames })) {
-      setMsg('تم حفظ الكلمات المحظورة، القائمة البيضاء، واليوزرات المحجوزة.')
-    }
+  const saveMemberReview=async()=>{
+    if(memberLock.current||!memberReview||memberError)return
+    memberLock.current=true;setMemberSaving(true)
+    try{const plan=memberReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_ban',targetUid:plan.uid,mode:plan.mode,reason:plan.reason,expectedModeration:{banned:plan.profile.banned??null,mutedUntil:plan.profile.mutedUntil??null}});if(!ok)throw Error('تعذر تأكيد إجراء العضو. حدّث وراجع قبل محاولة جديدة.');setMemberReview(null);setMsg('حالة العضو وسجل المراجعة اتحفظوا مع بعض. السبب وتفاصيل المشرف للإدارة فقط.')}
+    catch(error){setMemberError(error.message)}finally{memberLock.current=false;setMemberSaving(false)}
+  }
+  const saveContentReview=async()=>{
+    if(contentSaveLock.current||!contentReview||contentSaveError)return
+    contentSaveLock.current=true;setContentSaving(true)
+    try{const plan=contentReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_moderate',targetType:'post',postId:plan.post.id,status:plan.status,expectedContent:{status:plan.post.status??null,title:plan.post.title??null,body:plan.post.body??null,uid:plan.post.uid??null}});if(!ok)throw Error('تعذر تأكيد القرار. حدّث المنشور وراجع قبل محاولة جديدة.');setContentReview(null);setMsg('قرار المنشور وسجل المراجعة اتحفظوا مع بعض.')}
+    catch(error){setContentSaveError(error.message)}finally{contentSaveLock.current=false;setContentSaving(false)}
+  }
+  const saveReportReview=async()=>{
+    if(reportSaveLock.current||!reportReview||reportSaveError)return
+    reportSaveLock.current=true;setReportSaving(true)
+    try{const plan=reportReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_moderate',targetType:plan.report.targetType,postId:plan.report.postId,commentId:plan.report.commentId,status:plan.status,reportId:plan.report.id,expectedReport:plan.report});if(!ok)throw Error('تعذر تأكيد القرار. حدّث السجل وراجع قبل محاولة جديدة.');setReportReview(null);setMsg('قرار المحتوى وإغلاق البلاغ وسجل المراجعة اتحفظوا مع بعض.')}
+    catch(error){setReportSaveError(error.message)}finally{reportSaveLock.current=false;setReportSaving(false)}
+  }
+  const saveCommentEdit=()=>{if(!editComment)return;planEdit({type:'comment',postId:editComment.postId,commentId:editComment.id,expectedBody:editComment.expectedBody},editComment.body)}
+  const planFilterReview=(review,decision)=>{setFilterDecisionError('');setFilterDecision({review:{...review},decision,accountUid:auth.currentUser?.uid})}
+  const saveFilterReview=async()=>{if(reviewSaveLock.current||!filterDecision||filterDecisionError)return;reviewSaveLock.current=true;setReviewSaving(true);try{const plan=filterDecision;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_review_filtered',reviewId:plan.review.id,decision:plan.decision,expectedReview:filterReviewSnapshot(plan.review)}))throw Error('القرار ما اتأكدش. اقفل المراجعة وحدّث السجل قبل محاولة جديدة.');setFilterDecision(null);setMsg(plan.decision==='approve'?'الموافقة اتحفظت والمحتوى اتحدّث. مفيش نقاط أو عقوبات تلقائية.':'طلب المراجعة اتقفل من غير نشر النص المقترح. النص محفوظ ومفيش حظر تلقائي.')}catch(error){setFilterDecisionError(error.message)}finally{reviewSaveLock.current=false;setReviewSaving(false)}}
+  const splitList=text=>text.split(/[,\n،]+/).map(x=>x.trim()).filter(Boolean)
+  const planModerationWords=()=>{if(!listsBaseline||listsSaving)return;try{const draft=moderationSettingsDraft({blockedWords:splitList(blockedText),whitelistWords:splitList(whitelistText),reservedUsernames:splitList(reservedText)});setListsError('');setListsReview({draft,baseline:listsBaseline,accountUid:auth.currentUser?.uid})}catch(error){setMsg(error.message)}}
+  const saveModerationWords=async()=>{
+    if(listsLock.current||!listsReview||listsError)return
+    listsLock.current=true;setListsSaving(true)
+    try{const plan=listsReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_update_moderation',...plan.draft,expectedSettings:plan.baseline});if(!ok)throw Error('تعذر تأكيد حفظ القوائم. المسودة محفوظة، حدّث وراجع قبل محاولة جديدة.');setListsBaseline(moderationSettingsSnapshot(plan.draft));setListsLoadedText({blocked:plan.draft.blockedWords.join(', '),white:plan.draft.whitelistWords.join(', '),reserved:plan.draft.reservedUsernames.join(', ')});setBlockedText(plan.draft.blockedWords.join(', '));setWhitelistText(plan.draft.whitelistWords.join(', '));setReservedText(plan.draft.reservedUsernames.join(', '));setListsReview(null);setMsg('القوائم وسجل المراجعة اتحفظوا مع بعض.')}
+    catch(error){setListsError(error.message)}finally{listsLock.current=false;setListsSaving(false)}
   }
 
-  const saveUserEdit = async () => {
-    if (!editUser) return
-    const ok = await callAdmin({
-      action: 'admin_update_user',
-      targetUid: editUser.uid,
-      displayName: editUser.displayName,
-      username: editUser.username,
-      avatarId: editUser.avatarId,
-      points: Number(editUser.points) || 0,
-      manualBadges: editUser.manualBadges || [],
-      customTag: editUser.customTag?.label ? editUser.customTag : null,
-      nameColor: editUser.nameColor || ''
-    })
-    if (ok) { setEditUser(null); setMsg('تم تحديث بيانات العضو ومنشوراته بنجاح.') }
+  const saveUserEdit = () => {
+    if(!editUser||profileSaving)return
+    const points=Number(editUser.points)
+    if(String(editUser.points).trim()===''||!Number.isFinite(points)||points<0||points>1e7){setMsg('النقاط لازم تكون رقم من0 إلى10000000، من غير تحويل قيمة غير صحيحة لصفر.');return}
+    const after={...profileForm(editUser),points,customTag:editUser.customTag?.label?editUser.customTag:null}
+    const patch=profilePatch(editUser.baseline,after,editUser.profile)
+    if(!Object.keys(patch.after).length){setMsg('مفيش تغيير في الملف للحفظ.');return}
+    setProfileError('');setProfileReview({uid:editUser.uid,name:editUser.profile.displayName||'',accountUid:editUser.accountUid,patch})
+  }
+  const commitUserEdit=async()=>{
+    if(profileLock.current||!profileReview||profileError)return
+    profileLock.current=true;setProfileSaving(true)
+    try{const review=profileReview;if(!review.accountUid||auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_update_user',targetUid:review.uid,...review.patch.after,expectedProfile:review.patch.expected,pointsReason:'تعديل إداري من مراجعة ملف عضو المجتمع'});if(!ok)throw Error('الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وأعد قراءة الملف قبل محاولة جديدة.');setProfileReview(null);setEditUser(null);setMsg('اتحفظت الحقول المعدلة وسجل المراجعة مع بعض.')}
+    catch(error){setProfileError(error.message)}finally{profileLock.current=false;setProfileSaving(false)}
   }
 
-  const sendDirectDm = async () => {
-    if (!dmTarget || !dmTarget.body?.trim()) return
-    const ok = await callAdmin({
-      action: 'admin_dm_user',
-      targetUid: dmTarget.uid,
-      targetEmail: dmTarget.email,
-      targetName: dmTarget.name,
-      body: dmTarget.body
-    })
-    if (ok) { setDmTarget(null); setMsg('تم إرسال الرسالة المباشرة للمستخدم بنجاح.') }
+  const sendDirectDm = () => {
+    if(!dmTarget?.body?.trim()||dmSaving)return
+    if(dmTarget.body.trim().length>1000){setMsg('الرسالة حدها1000 حرف، من غير قص تلقائي.');return}
+    setDmError('');setDmReview({...dmTarget,body:dmTarget.body.trim(),accountUid:auth.currentUser?.uid})
   }
+  const commitDirectDm=async()=>{if(dmLock.current||!dmReview||dmError)return;dmLock.current=true;setDmSaving(true);try{const review=dmReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_dm_user',targetUid:review.uid,targetEmail:review.email,targetName:review.name,body:review.body}))throw Error('الإرسال ما اتأكدش. المسودة محفوظة، راجع التذاكر قبل إعادة المحاولة عشان ما تتكررش.');setDmReview(null);setDmTarget(null);setMsg('الرسالة وتذكرة الرد وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setDmError(error.message)}finally{dmLock.current=false;setDmSaving(false)}}
 
   const nq = q.trim().toLowerCase()
   const filteredPosts = posts.filter(p =>
@@ -201,11 +273,22 @@ export default function AdminCommunity({ onInspectUser }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmModal open={!!filterDecision} title="مراجعة قرار فلتر المجتمع" confirmText="تأكيد قرار الفلتر" cancelText="إلغاء القرار" confirmDisabled={reviewSaving||!!filterDecisionError} cancelDisabled={reviewSaving} error={filterDecisionError} onCancel={()=>{if(!reviewSaving){setFilterDecision(null);setFilterDecisionError('')}}} onConfirm={saveFilterReview} message={filterDecision?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{filterDecision.decision==='approve'?'السماح بالنشر بعد المراجعة':'عدم نشر النص المقترح'}</b><span className="block" dir="ltr">{filterDecision.review.id}</span><span className="block">الهدف: {filterDecision.review.targetType} · {filterDecision.review.postId}{filterDecision.review.commentId?' / '+filterDecision.review.commentId:''}</span><span className="block" dir="ltr">{filterDecision.review.uid}</span>{filterDecision.review.operation==='edit_post'&&<span className="block"><b className="block">النسخة الأصلية وقت الطلب</b><span className="block whitespace-pre-wrap">{filterDecision.review.originalTitle}</span><span className="block whitespace-pre-wrap">{filterDecision.review.originalBody}</span></span>}<b className="block">النص المقترح</b><span className="block whitespace-pre-wrap">{filterDecision.review.title}</span><span className="block whitespace-pre-wrap">{filterDecision.review.fullText}</span><span className="block">{filterDecision.decision==='approve'?(filterDecision.review.operation==='edit_post'?'هيستبدل النص المنشور بالنسخة المقترحة مع وسم التعديل لو النسخة الأصلية ما اتغيرتش.':'هيظهر النص لو ما زال معلق وبنفس المحتوى، والعدادات تتحدث مرة واحدة. مفيش نقاط مكافأة.'):'الطلب يتقفل والنص يفضل محفوظ للإدارة. النص المعلق المطابق يختفي، وأي محتوى متغير أو تعديل منشور يفضل زي ما هو.'} مفيش حظر أو عقوبة تلقائية. القرار وسجل المراجعة يتحفظوا مع بعض. تغيير الطلب بعد المراجعة يوقف الحفظ.</span></span>:''}/>
+      <ConfirmModal open={!!editReview} title="مراجعة تعديل محتوى المجتمع" confirmText="تأكيد حفظ النص" cancelText="رجوع للنص" confirmDisabled={editSaving||!!editError} cancelDisabled={editSaving} error={editError} onCancel={()=>{if(!editSaving){setEditReview(null);setEditError('')}}} onConfirm={commitEdit} message={editReview?<span className="block space-y-3 break-words [overflow-wrap:anywhere]"><b className="block">{editReview.type==='comment'?'تعديل تعليق':'تعديل منشور'}</b><span className="block" dir="ltr">{editReview.postId}{editReview.commentId?' / '+editReview.commentId:''}</span><span className="block">النص الحالي المقروء</span>{editReview.expectedTitle!==undefined&&<b className="block whitespace-pre-wrap">{editReview.expectedTitle}</b>}<span className="block whitespace-pre-wrap">{editReview.expectedBody}</span><b className="block">النص بعد الحفظ</b>{editReview.title!==undefined&&<b className="block whitespace-pre-wrap">{editReview.title}</b>}<span className="block whitespace-pre-wrap">{editReview.body}</span><span className="block">هيظهر للناس وسم التعديل. النص وسجل المراجعة يتحفظوا مع بعض. مفيش تغيير حالة النشر أو النقاط. أي تغيير متزامن يوقف الحفظ. الرجوع يحتفظ بالمسودة.</span></span>:''}/>
+      <ConfirmModal open={!!dmReview} title="مراجعة رسالة العضو" confirmText="تأكيد إرسال الرسالة" cancelText="رجوع للرسالة" confirmDisabled={dmSaving||!!dmError} cancelDisabled={dmSaving} error={dmError} onCancel={()=>{if(!dmSaving){setDmReview(null);setDmError('')}}} onConfirm={commitDirectDm} message={dmReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{dmReview.name||'بدون اسم'}</b><span className="block" dir="ltr">{dmReview.uid} · {dmReview.email||'بدون بريد'}</span><span className="block whitespace-pre-wrap">{dmReview.body}</span><span className="block">هتوصله كتذكرة دعم يقدر يرد عليها، مش بريد إلكتروني أو حملة عامة. الرسالة وسجل المراجعة يتحفظوا مع بعض. الإلغاء يحتفظ بالمسودة.</span></span>:''}/>
+      <ConfirmModal open={!!grantReview} title="مراجعة منحة Pro للعضو" confirmText="تأكيد منحة30 يوم" cancelText="إلغاء المنحة" confirmDisabled={grantSaving||!!grantError} cancelDisabled={grantSaving} error={grantError} onCancel={()=>{if(!grantSaving){setGrantReview(null);setGrantError('')}}} onConfirm={commitGrant} message={grantReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{grantReview.name||'بدون اسم'}</b><span className="block" dir="ltr">{grantReview.uid}</span><span className="block">منحة إدارية30 يوم. بتضاف لنهاية الاشتراك المستقبلية لو موجودة، وإلا بتبدأ من وقت الحفظ. مش تحصيل فلوس أو دفع أو استرداد.</span><span className="block">النهاية المقروءة: {grantReview.subscription?.expiresAt||'غير مسجلة'}</span><span className="block">الاشتراك وعلامة Pro وسجل المراجعة يتحفظوا مع بعض. أي تغيير متزامن يوقف الحفظ. الإلغاء من غير تغيير.</span></span>:''}/>
+      <ConfirmModal open={!!profileReview} title="مراجعة تعديل عضو المجتمع" confirmText="تأكيد تعديل العضو" cancelText="رجوع للمسودة" confirmDisabled={profileSaving||!!profileError} cancelDisabled={profileSaving} error={profileError} onCancel={()=>{if(!profileSaving){setProfileReview(null);setProfileError('')}}} onConfirm={commitUserEdit} message={profileReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{profileReview.name}</b><span className="block" dir="ltr">{profileReview.uid}</span><span className="block">الحقول المتغيرة فقط. غيرها، زي الإطار والنقاط غير المعدلة، يفضل زي ما هو. لو قيمة اتغيرت بعد القراءة الحفظ يترفض. الإلغاء يحتفظ بالمسودة.</span>{Object.keys(profileReview.patch.after).map(key=><span key={key} className="block"><b>{({displayName:'الاسم',username:'اسم المستخدم',points:'النقاط',avatarId:'الأفاتار',manualBadges:'البادجات',customTag:'التاج وألوانه',nameColor:'لون الاسم'})[key]||key}</b><span className="block whitespace-pre-wrap" dir="auto">{JSON.stringify(profileReview.patch.expected[key].value??'غير مسجل')} ← {JSON.stringify(profileReview.patch.after[key])}</span></span>)}</span>:''}/>
+
+      <ConfirmModal open={!!listsReview} title="مراجعة قوائم المجتمع" confirmText="تأكيد حفظ القوائم" cancelText="إلغاء المراجعة" confirmDisabled={listsSaving||!!listsError} cancelDisabled={listsSaving} error={listsError} onCancel={()=>{if(!listsSaving){setListsReview(null);setListsError('')}}} onConfirm={saveModerationWords} message={listsReview?<span className="block space-y-3 break-words [overflow-wrap:anywhere]">{[['blockedWords','ألفاظ المراجعة'],['whitelistWords','الاستثناءات'],['reservedUsernames','الأسماء المحجوزة']].map(([key,label])=><span key={key} className="block"><b className="block">{label}: {listsReview.baseline[key]?.length??'غير مسجلة'} ← {listsReview.draft[key].length}</b><span className="block">المضاف، أول 8 فقط: {listsReview.draft[key].filter(value=>!(listsReview.baseline[key]||[]).includes(value)).slice(0,8).join('، ')||'مفيش'}</span><span className="block">المحذوف، أول 8 فقط: {(listsReview.baseline[key]||[]).filter(value=>!listsReview.draft[key].includes(value)).slice(0,8).join('، ')||'مفيش'}</span><details><summary>القائمة السابقة كاملة</summary><span className="block">{listsReview.baseline[key]?.join('، ')||'غير مسجلة'}</span></details><details><summary>القائمة النهائية كاملة</summary><span className="block">{listsReview.draft[key].join('، ')||'قائمة فاضية'}</span></details></span>)}<span className="block">القوائم وسجل المراجعة يتحفظوا مع بعض. مفيش إعادة تقييم أو عقوبة أو سحب أسماء لحسابات قديمة. الإلغاء يحتفظ بالمسودة.</span></span>:''}/>
+      <ConfirmModal open={!!controlReview} title="مراجعة إعداد المنشور" confirmText="تأكيد إعداد المنشور" cancelText="إلغاء المراجعة" confirmDisabled={controlSaving||!!controlError} cancelDisabled={controlSaving} error={controlError} onCancel={()=>{if(!controlSaving){setControlReview(null);setControlError('')}}} onConfirm={saveControlReview} message={controlReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{controlReview.key==='pinned'?(controlReview.value?'تثبيت المنشور':'إلغاء التثبيت'):(controlReview.value?'قفل التعليقات':'فتح التعليقات')}</b><span className="block" dir="ltr">{controlReview.post.id}</span><span className="block">{controlReview.post.title||'بدون عنوان'}</span><span className="block">الحالة المقروءة: {controlReview.post.status} · التثبيت: {controlReview.post.pinned?'نعم':'لا'} · التعليقات: {controlReview.post.locked?'مقفولة':'مفتوحة'}</span><span className="block">بيتغيّر الإعداد ده بس، مش حالة النشر أو النص أو النقاط. القرار وسجل المراجعة يتحفظوا مع بعض.</span></span>:''}/>
+      <ConfirmModal open={!!memberReview} danger={memberReview?.mode!=='unban'} title="مراجعة إجراء العضو" confirmText="تأكيد إجراء العضو" cancelText="إلغاء المراجعة" confirmDisabled={memberSaving||!!memberError} cancelDisabled={memberSaving} error={memberError} onCancel={()=>{if(!memberSaving){setMemberReview(null);setMemberError('')}}} onConfirm={saveMemberReview} message={memberReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم 24 ساعة',mute_7d:'كتم 7 أيام'})[memberReview.mode]}</b><span className="block">{memberReview.profile.displayName||memberReview.profile.username||'بدون اسم'}</span><span className="block" dir="ltr">{memberReview.uid}</span><span className="block">الحالة المقروءة: {memberReview.profile.banned?'محظور':'مش محظور'} · نهاية الكتم المسجلة: {memberReview.profile.mutedUntil||'غير مسجلة'}</span><span className="block">السبب: {memberReview.reason||'فك إجراء سابق'}</span><span className="block">{memberReview.mode.startsWith('mute')?'الكتم يبدأ من وقت الحفظ. الإجراء يستبدل حالة الحظر والكتم الحالية.':memberReview.mode==='ban'?'الحظر يستبدل الكتم الحالي.':'بيتشال الحظر والكتم الحاليين.'} مفيش حذف للمحتوى أو تغيير للنقاط. الحالة وسجل المراجعة يتحفظوا مع بعض، والسبب للمشرفين فقط.</span></span>:''}/>
+      <ConfirmModal open={!!contentReview} danger={contentReview?.status==='deleted'} title="مراجعة قرار المنشور" confirmText="تأكيد قرار المنشور" cancelText="إلغاء المراجعة" confirmDisabled={contentSaving||!!contentSaveError} cancelDisabled={contentSaving} error={contentSaveError} onCancel={()=>{if(!contentSaving){setContentReview(null);setContentSaveError('')}}} onConfirm={saveContentReview} message={contentReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({active:'إظهار المنشور',hidden:'إخفاء المنشور',deleted:'حذف المنشور من العرض'})[contentReview.status]}</b><span className="block" dir="ltr">{contentReview.post.id}</span><span className="block">الحالة المقروءة: {contentReview.post.status} · الكاتب: {contentReview.post.authorName||contentReview.post.uid||'غير مسجل'}</span><span className="block font-bold">{contentReview.post.title||'بدون عنوان'}</span><span className="block whitespace-pre-wrap">{contentReview.post.body}</span><span className="block">القرار وسجل المراجعة يتحفظوا مع بعض. لو بيانات المنشور اتغيّرت بعد المراجعة، الحفظ يترفض. حذف العرض مش مسح دائم للتاريخ ولا حظر للعضو.</span></span>:''}/>
+      <ConfirmModal open={!!reportReview} title="مراجعة قرار بلاغ المحتوى" confirmText="تأكيد قرار البلاغ" cancelText="إلغاء المراجعة" confirmDisabled={reportSaving||!!reportSaveError} cancelDisabled={reportSaving} error={reportSaveError} onCancel={()=>{if(!reportSaving){setReportReview(null);setReportSaveError('')}}} onConfirm={saveReportReview} message={reportReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{reportReview.status==='deleted'?'حذف المحتوى من العرض':'تجاهل البلاغ وإظهار المحتوى'}</b><span className="block" dir="ltr">{reportReview.report.id}</span><span className="block">الهدف: {reportReview.report.targetType} · {reportReview.report.postId}{reportReview.report.commentId?' / '+reportReview.report.commentId:''}</span><span className="block">الحالة المقروءة: {reportReview.report.status} · السبب: {reportReview.report.reason}</span><span className="block whitespace-pre-wrap">{reportReview.report.preview}</span><span className="block">قرار المحتوى وإغلاق البلاغ وسجل المراجعة يتحفظوا مع بعض. حذف العرض مش مسح دائم للتاريخ، ومش حظر للعضو أو مكافأة تلقائية.</span></span>:''}/>
       <div className={card + ' flex flex-wrap items-center justify-between gap-2'}>
         <div>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
           <h2 className="font-bold">إدارة المجتمع وقاعدة بيانات الأعضاء</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور و80 بلاغ، وأعلى 150 ملف بالنقاط. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره.80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر يبدأ بأحدث40 ومعاه50 معلّق، أو كل الحالات بترتيب الهوية عند اختيارها،50 في الدفعة.</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -233,6 +316,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {sub === 'posts' && (
         <div className="space-y-2.5">
+          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">نطاق سجل المنشورات<select aria-label="نطاق سجل المنشورات" disabled={postBusy||dataLoading} className={inp} value={postScope} onChange={e=>resetPostScope(e.target.value)}><option value="recent">الأحدث بتاريخ مسجل</option><option value="all">كل السجلات بترتيب الهوية، يشمل بدون تاريخ</option></select></label><p>{postScope==='all'?'الترتيب هنا بالهوية مش الأحدث، يشمل المحذوف واللي بدون تاريخ.':'الأحدث أولًا للسجلات اللي عندها تاريخ فقط. اختر كل السجلات لو محتاج السجلات القديمة أو بدون تاريخ.'} تحميل80 في الدفعة، مش كل قاعدة البيانات مرة واحدة.</p>{postError&&<p role="alert">{postError}</p>}</div>
           <div className="flex flex-wrap gap-1.5">
             {[['all', 'كل البوستات'], ['hold', 'معلّق للمراجعة (' + posts.filter(p => p.status === 'hold').length + ')'], ['active', 'منشور'], ['hidden', 'مخفي']].map(([fk, fl]) => (
               <button key={fk} onClick={() => setPostFilter(fk)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold ' + (postFilter === fk ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{fl}</button>
@@ -247,16 +331,16 @@ export default function AdminCommunity({ onInspectUser }) {
                   {p.locked && <span className="mr-1 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">مغلق</span>}
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, pinned: !p.pinned })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">{p.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
-                  <button onClick={() => callAdmin({ action: 'admin_pin_lock', postId: p.id, locked: !p.locked })} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">{p.locked ? 'فتح التعليقات' : 'قفل التعليقات'}</button>
+                  <button disabled={controlSaving} onClick={() => planControl(p,'pinned')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">{p.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+                  <button disabled={controlSaving} onClick={() => planControl(p,'locked')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">{p.locked ? 'فتح التعليقات' : 'قفل التعليقات'}</button>
                   {p.status==='active'&&<button type="button" onClick={async()=>{
                     if(await callAdmin({action:'points_knowledge_stage',reference:p.id}))setMsg('المرجع وصل لرادار الأسرة للمراجعة، من غير نشر نص المشاركة.')
                   }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">ترشيح للرادار</button>}
                   <button disabled={['deleted','deleted_by_user'].includes(p.status)||p.deletedByUser} onClick={() => { setEditId(p.id); setEditExpected({body:p.body,title:p.title}); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
                   {p.status==='active'&&!p.qualifiedAt&&<button type="button" onClick={()=>{if(window.confirm('اعتماد المنشور كمساهمة مفيدة؟'))callAdmin({action:'points_post_award',reference:p.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد مساهمة</button>}
-                  {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
-                  {p.status === 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'hidden' })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}
-                  <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'deleted' })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف</button>
+                  {p.status !== 'active' && <button disabled={contentSaving} onClick={() => planContent(p,'active')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
+                  {p.status === 'active' && <button disabled={contentSaving} onClick={() => planContent(p,'hidden')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}
+                  <button disabled={contentSaving} onClick={() => planContent(p,'deleted')} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف</button>
                 </div>
               </div>
               {editId === p.id ? (
@@ -264,8 +348,8 @@ export default function AdminCommunity({ onInspectUser }) {
                   <input aria-label="عنوان المنشور المعدل" className={inp} value={editTitle} onChange={e => setEditTitle(e.target.value)} />
                   <textarea aria-label="نص المنشور المعدل" className={inp} rows={3} value={editBody} onChange={e => setEditBody(e.target.value)} />
                   <div className="flex gap-2">
-                    <button onClick={async () => { if (await callAdmin({ action: 'admin_edit', targetType: 'post', postId: p.id, title: editTitle, body: editBody, expectedBody:editExpected?.body, expectedTitle:editExpected?.title })) setEditId(null) }} className="rounded-xl bg-brand px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
-                    <button onClick={() => setEditId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">إلغاء</button>
+                    <button disabled={editSaving} onClick={() => planEdit({type:'post',postId:p.id,expectedBody:editExpected?.body,expectedTitle:editExpected?.title},editBody,editTitle)} className="rounded-xl bg-brand px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
+                    <button disabled={editSaving} onClick={() => setEditId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">إلغاء</button>
                   </div>
                 </div>
               ) : (
@@ -276,7 +360,7 @@ export default function AdminCommunity({ onInspectUser }) {
               )}
               <button type="button" aria-expanded={!!commentHistory[p.id]?.open} className="rounded-xl border border-line px-3 py-2 font-bold text-brand dark:text-mint" onClick={()=>commentHistory[p.id]?.open?setCommentHistory(old=>({...old,[p.id]:{...old[p.id],open:false}})):loadCommentHistory(p.id)}>سجل التعليقات، بما فيها المحذوفة</button>
               {commentHistory[p.id]?.open&&<section aria-label="سجل تعليقات المنشور" className="space-y-2 rounded-xl border border-line p-3">
-                <p className="text-slate-500">سجل للإدارة فقط. العرض ده مش بيعيد نشر أي تعليق.</p>
+                <p className="text-slate-500">سجل للإدارة فقط.50 تعليق في الدفعة بترتيب الهوية، مش الأحدث، بما فيها اللي من غير تاريخ. العرض ده مش بيعيد نشر أي تعليق.</p>
                 {(commentHistory[p.id].rows||[]).map(c=><article key={c.id} className="rounded-lg bg-slate-50 p-3 dark:bg-night">
                   <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span>{c.status||'غير محدد'}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
                   {c.parentCommentId&&<p className="text-slate-500">رد على تعليق: <bdi>{c.parentCommentId}</bdi></p>}
@@ -286,45 +370,48 @@ export default function AdminCommunity({ onInspectUser }) {
                 </article>)}
                 {!commentHistory[p.id].busy&&!commentHistory[p.id].error&&!commentHistory[p.id].rows?.length&&<p>مفيش تعليقات مسجلة.</p>}
                 {commentHistory[p.id].error&&<p role="alert">{commentHistory[p.id].error}</p>}
-                {commentHistory[p.id].busy&&<p role="status">جاري تحميل السجل…</p>}
-                {(commentHistory[p.id].more||commentHistory[p.id].error)&&<button type="button" disabled={commentHistory[p.id].busy} className="font-bold underline" onClick={()=>loadCommentHistory(p.id,!!commentHistory[p.id].more)}>{commentHistory[p.id].error?'إعادة المحاولة':'تحميل تعليقات أقدم'}</button>}
+                <p>التعليقات المحمّلة: {commentHistory[p.id].rows?.length||0}</p>{commentHistory[p.id].busy&&<p role="status">جاري تحميل السجل…</p>}
+                {(commentHistory[p.id].more||commentHistory[p.id].error)&&<button type="button" disabled={commentHistory[p.id].busy} className="font-bold underline" onClick={()=>loadCommentHistory(p.id,!!commentHistory[p.id].more)}>{commentHistory[p.id].error?'إعادة المحاولة':'تحميل50 تعليق تالي'}</button>}
               </section>}
             </div>
           ))}
-          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {posts.length}. الأحدث أولًا، بما فيها المحذوفة.</p>
-          {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':'تحميل منشورات أقدم'}</button>}
+          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {posts.length}. {postScope==='all'?'بترتيب الهوية، يشمل بدون تاريخ والمحذوف.':'الأحدث أولًا للسجلات المؤرخة، بما فيها المحذوفة.'}</p>
+          {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':(postScope==='all'?'تحميل80 منشور تالي بالهوية':'تحميل منشورات أقدم')}</button>}
         </div>
       )}
 
       {sub === 'reports' && (
         <div className="space-y-2.5">
+          <div className={card+' space-y-2 text-xs'}><p>محمّل {reports.length} بلاغ محتوى، 80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.</p>{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
           {reports.map(r => (
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
                 <span className="font-bold text-red-600">{r.reason} · ({r.targetType})</span>
                 <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-night">{r.status}</span>
               </div>
+              <p className="break-all text-[10px] text-slate-500 dark:text-slate-400" dir="ltr">{r.id}</p>
               <p className="rounded-xl bg-slate-50 p-2 dark:bg-night">{r.preview}</p>
               <div className="flex flex-wrap gap-1.5">
                 {r.reason==='misleading'&&r.status==='open'&&<button type="button" onClick={()=>{if(window.confirm('تأكيد إن البلاغ كشف معلومة غلط؟'))callAdmin({action:'points_report_award',reference:r.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد البلاغ</button>}
-                <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'deleted', reportId: r.id })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف المحتوى</button>
-                <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: r.targetType, postId: r.postId, commentId: r.commentId, status: 'active', reportId: r.id })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">تجاهل البلاغ وإظهار</button>
+                <button disabled={reportSaving||r.status!=='open'} onClick={() => planReport(r,'deleted')} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف المحتوى</button>
+                <button disabled={reportSaving||r.status!=='open'} onClick={() => planReport(r,'active')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">تجاهل البلاغ وإظهار</button>
                 {r.targetAuthorUid && (
                   <>
-                    <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: r.targetAuthorUid, mode: 'mute_24h', reason: r.reason })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">كتم 24 ساعة</button>
-                    <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: r.targetAuthorUid, mode: 'ban', reason: r.reason })} className="rounded-lg bg-navy px-2.5 py-1 font-bold text-white">حظر نهائي</button>
+                    <button disabled={memberSaving} onClick={() => planMember(r.targetAuthorUid,'mute_24h',r.reason)} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">كتم 24 ساعة</button>
+                    <button disabled={memberSaving} onClick={() => planMember(r.targetAuthorUid,'ban',r.reason)} className="rounded-lg bg-navy px-2.5 py-1 font-bold text-white">حظر نهائي</button>
                   </>
                 )}
               </div>
             </div>
           ))}
           <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30 ({legacyReports.length})</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'} · منشور: {r.postId||'غير محدد'}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
-          {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>لا توجد بلاغات حالياً.</p>}
+          {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>مفيش بلاغات محتوى في القراءة المؤكدة دي.</p>}
         </div>
       )}
 
       {sub === 'users' && (
         <div className="space-y-2.5">
+          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">نطاق ملفات الأعضاء<select aria-label="نطاق ملفات الأعضاء" disabled={profileBusy||dataLoading} value={profileScope} className={inp} onChange={e=>readProfiles(e.target.value)}><option value="points">الأعلى بالنقاط المسجلة</option><option value="all">كل الملفات بالهوية</option></select></label><p>{profileScope==='all'?'ترتيب بالهوية مش بالنقاط، يشمل الملفات اللي بدون نقاط مسجلة.':'الأعلى بالنقاط، الملفات اللي بدون حقل نقاط مش ضمن النطاق ده.'}150 ملف في الدفعة، مش إجمالي الحسابات أو قائمة Firebase Auth.</p><p>ملفات الأعضاء المحمّلة: {profiles.length}</p>{profilePageError&&<p role="alert">{profilePageError}</p>}</div>
           {filteredProfiles.map(pr => {
             const uid = pr.id || pr.uid
             const u = usersMap[uid] || {}
@@ -341,18 +428,18 @@ export default function AdminCommunity({ onInspectUser }) {
                         {' · '}
                         <span className={`rounded-full px-2 py-0.5 text-[10px] ${tr.bg} ${tr.text}`}>{tr.label} ({pr.points || 0} ن)</span>
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">{u.email || uid} · انضم: {u.firstSeen ? u.firstSeen.slice(0, 10) : (pr.createdAt ? pr.createdAt.slice(0, 10) : '—')}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">{u.email || uid} · انضم: {memberRecordedDate(u,pr)}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1">
-                    <button onClick={() => setEditUser({ uid, displayName: pr.displayName || '', username: pr.username || '', avatarId: pr.avatarId || 'av_1', points: pr.points || 0, manualBadges: pr.manualBadges || [], customTag: pr.customTag || { label: '', bg: '#123F46', text: '#F4B942' }, nameColor: pr.nameColor || '' })} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
-                    <button onClick={() => callAdmin({ action: 'admin_grant_pro', targetUid: uid, days: 30 })} className="rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30ي</button>
+                    <button onClick={() => openMemberEditor(uid)} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
+                    <button disabled={grantSaving} onClick={() => planGrant(uid)} className="rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30ي</button>
                     <button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">رسالة للعضو</button>
                     <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">مشاركاته ({pr.postsCount || 0})</button>
                     {pr.banned || pr.mutedUntil ? (
-                      <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: uid, mode: 'unban' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">فك الحظر</button>
+                      <button disabled={memberSaving} onClick={() => planMember(uid,'unban','')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">فك الحظر</button>
                     ) : (
-                      <button onClick={() => callAdmin({ action: 'admin_ban', targetUid: uid, mode: 'ban', reason: 'مخالفة قواعد المجتمع' })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حظر</button>
+                      <button disabled={memberSaving} onClick={() => planMember(uid,'ban','مخالفة قواعد المجتمع')} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حظر</button>
                     )}
                   </div>
                 </div>
@@ -365,6 +452,7 @@ export default function AdminCommunity({ onInspectUser }) {
             )
           })}
           {dataLoaded&&!filteredProfiles.length && <p className={card + ' text-xs text-slate-500'}>لا يوجد أعضاء مطابقون للبحث.</p>}
+          {profileMore&&<button type="button" disabled={profileBusy} onClick={()=>readProfiles(profileScope,true)} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{profileBusy?'جاري تحميل الأعضاء…':'تحميل150 عضو تالي'}</button>}
         </div>
       )}
 
@@ -373,28 +461,31 @@ export default function AdminCommunity({ onInspectUser }) {
           <div className={card + ' space-y-2.5 text-xs'}>
             <h3 className="font-bold text-sm">ألفاظ التشابه المحتمل للمراجعة (افصل بفاصلة)</h3>
             <p className="text-slate-500">الألفاظ الإضافية بتدخل فلتر المراجعة دائماً، مش بتعمل عقوبة. استخدم القائمة البيضاء لاستثناء الألفاظ المسموحة.</p>
-            <textarea rows={3} className={inp} value={blockedText} onChange={e => setBlockedText(e.target.value)} />
+            <textarea aria-label="ألفاظ مراجعة المجتمع" disabled={listsSaving||!!listsReview||!listsBaseline} rows={3} className={inp} value={blockedText} onChange={e => setBlockedText(e.target.value)} />
             <h3 className="font-bold text-sm">القائمة البيضاء / الاستثناءات (White List)</h3>
-            <textarea rows={2} className={inp} placeholder="كلمات مسموحة حتى لو تشابهت..." value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
+            <textarea aria-label="استثناءات مراجعة المجتمع" disabled={listsSaving||!!listsReview||!listsBaseline} rows={2} className={inp} placeholder="كلمات مسموحة حتى لو تشابهت..." value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
             <h3 className="font-bold text-sm">اليوزرات المحجوزة للإدارة فقط (Reserved Usernames)</h3>
-            <textarea rows={4} className={inp} dir="ltr" placeholder="أسماء إضافية محجوزة..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
+            <textarea aria-label="أسماء المجتمع المحجوزة" disabled={listsSaving||!!listsReview||!listsBaseline} rows={4} className={inp} dir="ltr" placeholder="أسماء إضافية محجوزة..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
             <p className="mt-1 text-[10px] text-slate-500">أسماء الإدارة والدعم ورفيق الأساسية محمية دائماً، ومعاها الأسماء المكررة والمتسلسلة جداً. الحجز يمنع المطالبة الجديدة، مش بيسحب أسماء حسابات موجودة. الإدارة تقدر تخصّص اسماً محجوزاً من ملف المستخدم.</p>
-            <button onClick={saveModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
+            <button disabled={listsSaving||!!listsReview||!listsBaseline} onClick={planModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
           </div>
           <div className={card + ' space-y-2 text-xs'}>
             <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر، المعروض ({dataLoaded?modLogs.length:'...'})</h3>
             <p className="text-slate-500">التشابه اللفظي مش مخالفة مؤكدة. النصوص المقترحة مش ظاهرة للناس، وتعديلات المنشورات ما بتبدلش النسخة المنشورة إلا بعد الموافقة. القرار يدوي، من غير حظر أو إنذار عقابي أو نقاط تلقائية.</p>
+            <label className="block font-bold">نطاق سجل الفلتر<select aria-label="نطاق سجل الفلتر" className={inp} value={reviewScope} disabled={reviewLoading||dataLoading} onChange={e=>readReviews(e.target.value)}><option value="pending">المعلق، مع أحدث سجل عند التحديث</option><option value="all">كل الحالات بالهوية، يشمل بدون تاريخ</option></select></label>
+            <p className="text-slate-500">{reviewScope==='all'?'كل الحالات بترتيب الهوية، مش الأحدث. يشمل السجلات بدون تاريخ.':'دفعات المعلق بترتيب الهوية، والتحديث يضيف أحدث40 سجل مؤرخ من باقي الحالات.'}50 في الدفعة. العدد للمعروض بس، مش إجمالي السجل.</p>
+            {reviewError&&<p role="alert" className="text-rose-600">{reviewError}<button type="button" disabled={reviewLoading||dataLoading} onClick={()=>readReviews(reviewRetryRef.current.scope,reviewRetryRef.current.append)} className="ms-2 underline">إعادة المحاولة</button></p>}
             {modLogs.map(ml => (
               <div key={ml.id} className="rounded-xl bg-slate-50 p-2.5 dark:bg-night">
                 <p className="font-bold text-amber-700">تشابه محتمل: {ml.matchedWord} · ({ml.type}) · {ml.status==='pending'?'معلق':ml.status==='approved'?'نُشر بعد المراجعة':ml.status==='rejected'?'لم يُنشر':ml.status==='superseded'?'استُبدل بطلب أحدث':'سجل قديم'}</p>
                 {ml.operation==='edit_post'&&<div className="my-2 space-y-1 rounded-xl border border-line bg-white p-2 dark:bg-night-2"><p className="font-bold">تعديل مقترح. النسخة وقت إرسال الطلب:</p><p dir="auto" className="break-words font-bold">{ml.originalTitle}</p><p dir="auto" className="whitespace-pre-wrap break-words">{ml.originalBody}</p><p className="pt-2 font-bold text-amber-700">النص المقترح للمراجعة:</p></div>}
                 {ml.title&&<p className="font-bold" dir="auto">{ml.title}</p>}
                 <p dir="auto" className="whitespace-pre-wrap break-words text-slate-600 dark:text-slate-300">{ml.fullText||ml.preview}</p>
-                {ml.status==='pending'&&ml.source==='automatic_filter'&&<div className="mt-2 flex flex-wrap gap-2"><button type="button" disabled={reviewSaving} onClick={()=>saveFilterReview(ml.id,'approve')} className="rounded-xl bg-brand px-3 py-2 font-bold text-white">{ml.operation==='edit_post'?'اعتماد التعديل مع وسم الشفافية':'السماح بالنشر بعد المراجعة'}</button><button type="button" disabled={reviewSaving} onClick={()=>saveFilterReview(ml.id,'reject')} className="rounded-xl bg-slate-200 px-3 py-2 font-bold text-slate-800">{ml.operation==='edit_post'?'قفل طلب التعديل من غير تغيير المنشور':'عدم النشر مع حفظ النص'}</button></div>}
-                <p className="text-[10px] text-slate-400" dir="ltr">{ml.email} · {ml.ts}</p>
+                {ml.status==='pending'&&ml.source==='automatic_filter'&&<div className="mt-2 flex flex-wrap gap-2"><button type="button" disabled={reviewSaving} onClick={()=>planFilterReview(ml,'approve')} className="rounded-xl bg-brand px-3 py-2 font-bold text-white">{ml.operation==='edit_post'?'اعتماد التعديل مع وسم الشفافية':'السماح بالنشر بعد المراجعة'}</button><button type="button" disabled={reviewSaving} onClick={()=>planFilterReview(ml,'reject')} className="rounded-xl bg-slate-200 px-3 py-2 font-bold text-slate-800">{ml.operation==='edit_post'?'قفل طلب التعديل من غير تغيير المنشور':'عدم النشر مع حفظ النص'}</button></div>}
+                <p className="text-[10px] text-slate-400" dir="ltr">{ml.email} · {memberRecordedDate({firstSeen:ml.ts})}</p>
               </div>
             ))}
-            {reviewMore&&<button type="button" disabled={reviewLoading} onClick={loadMoreReviews} className="rounded-xl border border-line px-3 py-2 font-bold text-brand">{reviewLoading?'تحميل المراجعات...':'تحميل طلبات مراجعة معلقة أقدم'}</button>}
+            {reviewMore&&<button type="button" disabled={reviewLoading||dataLoading} onClick={()=>readReviews(reviewScope,true)} className="rounded-xl border border-line px-3 py-2 font-bold text-brand">{reviewLoading?'تحميل المراجعات...':'تحميل50 سجل فلتر إضافي'}</button>}
             {dataLoaded&&!modLogs.length && <p className="text-slate-500">لا يوجد سجل مراجعة متاح.</p>}
           </div>
         </div>
@@ -402,8 +493,8 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {editUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-navy/60 p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
-            <h3 className="text-sm font-bold">تحكم كامل في العضو ({editUser.displayName || editUser.uid})</h3>
+          <div ref={editUserRef} role="dialog" aria-modal="true" aria-label="تعديل عضو المجتمع" className="rf-dialog-panel w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
+            <h3 className="text-sm font-bold">تحكم كامل في العضو ({editUser.displayName || editUser.uid})</h3><button disabled={profileSaving} onClick={()=>{if(window.confirm("إعادة القراءة تستبدل المسودة الحالية. تكمل؟"))openMemberEditor(editUser.uid)}} className="rounded-xl border p-2">إعادة قراءة ملف العضو</button>
             <div className="grid grid-cols-2 gap-2">
               <div><label className="mb-1 block font-bold">الاسم الظاهر</label><input className={inp} value={editUser.displayName} onChange={e => setEditUser(x => ({ ...x, displayName: e.target.value }))} /></div>
               <div><label className="mb-1 block font-bold">اليوزرنيم (@username)</label><input className={inp} dir="ltr" value={editUser.username} onChange={e => setEditUser(x => ({ ...x, username: e.target.value }))} /></div>
@@ -458,8 +549,8 @@ export default function AdminCommunity({ onInspectUser }) {
             </div>
 
             <div className="flex gap-2 pt-2">
-              <button onClick={saveUserEdit} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">حفظ التعديلات</button>
-              <button onClick={() => setEditUser(null)} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
+              <button disabled={profileSaving} onClick={saveUserEdit} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">حفظ التعديلات</button>
+              <button disabled={profileSaving} onClick={() => {if(window.confirm('تجاهل مسودة العضو؟'))setEditUser(null)}} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>
@@ -467,12 +558,12 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {dmTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
+          <div ref={dmRef} role="dialog" aria-modal="true" aria-label="رسالة لعضو المجتمع" className="rf-dialog-panel w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
             <h3 className="text-sm font-bold">إرسال رسالة مباشرة إلى {dmTarget.name || dmTarget.email}</h3>
             <textarea rows={4} className={inp} placeholder="اكتب رسالتك (هتوصله في تذاكر الدعم ويقدر يرد عليك)..." value={dmTarget.body} onChange={e => setDmTarget(d => ({ ...d, body: e.target.value }))} />
             <div className="flex gap-2">
-              <button onClick={sendDirectDm} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">إرسال</button>
-              <button onClick={() => setDmTarget(null)} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
+              <button disabled={dmSaving} onClick={sendDirectDm} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">إرسال</button>
+              <button disabled={dmSaving} onClick={() => {if(!dmTarget.body?.trim()||window.confirm('تجاهل مسودة الرسالة؟'))setDmTarget(null)}} className="flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>

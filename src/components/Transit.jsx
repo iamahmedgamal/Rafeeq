@@ -495,7 +495,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
               {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
               {b.note&&<p className="text-[10px] text-slate-500 dark:text-slate-400">{b.note}</p>}
-              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-[10px] text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {b.contentEdit.sourceDate} · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
+              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-[10px] text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{b.contentEdit.sourceDate}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.currentOperationConfirmed===false&&<p className="text-[10px] text-slate-500 dark:text-slate-400">{b.contentEdit?'التشغيل الحالي غير مؤكد، راجع الجهة قبل التحرك.':'مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.'}</p>}
             </div>
           ))}
@@ -547,6 +547,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <button type="button" onClick={()=>shareTripCard({title:`قطار ${t.no} · ${t.type}`,from:t.leg.from,to:t.leg.to,price:t.priceVerifiedAt?t.price:undefined,stationsCount:t.stops.length,schedule:t.leg.scheduled?`${t.leg.dep||'—'} · ${t.leg.arr||'—'}`:'راجع جدول الحجز',note:`المحطات المسجّلة: ${t.stops.join(' ← ')} · enr.gov.eg`,modeLabel:'سكك حديد مصر'},`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)} className="rounded-lg bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>
+        {t.contentEdit?.verification==='unconfirmed'&&<p data-testid="train-manual-entry" className="text-[11px] leading-6 text-amber-800 dark:text-amber-200">إدخال يدوي غير مؤكد · <bdi>{t.contentEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(t.contentEdit.sourceUrl||'')?t.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. رقم القطار ومحطاته محفوظة؛ المصدر القديم مش اعتماد للمواعيد أو الدرجة المعدلة. راجع الجهة لتاريخ رحلتك.</p>}
         <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد استرشادية من الدليل'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
         {siteContent.trainNotes[t.no]&&<p className="rounded-xl bg-amber-50 px-3 py-2 leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة من فريق رفيق (آخر مراجعة <bdi dir="ltr" className="whitespace-nowrap">{siteContent.trainNotes[t.no].reviewedAt}</bdi>): {siteContent.trainNotes[t.no].note}{siteContent.trainNotes[t.no].source&&<> <a className="font-bold underline" href={siteContent.trainNotes[t.no].source} target="_blank" rel="noopener noreferrer">المصدر</a></>}</p>}
         <details className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">

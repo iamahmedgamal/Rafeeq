@@ -1,3 +1,5 @@
+import {moderationSettingsSnapshot,moderationSettingsDraft} from '../src/admin/moderationSettings.js'
+import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
 import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
@@ -925,7 +927,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     }
 
     if (action === 'admin_review_filtered') {
-      const result=await resolveFilterReview({base,headers:fsHeaders,root:filterRoot,actor:staff,reviewId:req.body?.reviewId,decision:req.body?.decision,nowIso})
+      const result=await resolveFilterReview({base,headers:fsHeaders,root:filterRoot,actor:staff,reviewId:req.body?.reviewId,decision:req.body?.decision,expectedReview:req.body?.expectedReview,nowIso})
       return res.status(result.status).json(result.body)
     }
 
@@ -937,6 +939,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const beforeRaw = await beforeResponse.json(), before = fromFsDoc(beforeRaw)
       if (['deleted','deleted_by_user'].includes(before.status) || before.deletedByUser) return res.status(409).json({ error: 'المحتوى المحذوف محفوظ في السجل للقراءة فقط.' })
       if ((req.body?.expectedBody !== undefined && req.body.expectedBody !== before.body) || (req.body?.expectedTitle !== undefined && req.body.expectedTitle !== before.title)) return res.status(409).json({ error: 'المحتوى اتغير. احتفظ بتعديلك وراجع آخر نسخة.' })
+      if(title!==undefined&&String(title).trim().length>120)return res.status(400).json({error:'العنوان حدّه120 حرف، من غير قص تلقائي'})
+      if(body!==undefined&&String(body).trim().length>(targetType==='comment'?1000:1500))return res.status(400).json({error:'النص أطول من الحد المسموح، من غير قص تلقائي'})
       const fields = { updatedAt: nowIso, editedAt: nowIso, editedByAdmin: true }
       if (targetType === 'post' && title !== undefined) fields.title = String(title).trim().slice(0, 120)
       if (body !== undefined) fields.body = String(body).trim().slice(0, targetType === 'comment' ? 1000 : 1500)
@@ -952,28 +956,27 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const fields = { updatedAt: nowIso }
       if (typeof pinned === 'boolean') fields.pinned = pinned
       if (typeof locked === 'boolean') fields.locked = locked
-      const r = await patchFields(base, targetPathOf('post', postId), fields, fsHeaders)
-      if (!r.ok) return res.status(404).json({ error: 'المشاركة غير موجودة' })
+      if(typeof pinned!=='boolean'&&typeof locked!=='boolean')return res.status(400).json({error:'حدد تغيير التثبيت أو التعليقات'})
+      const path=targetPathOf('post',postId),beforeRaw=await readRewardDoc(path)
+      if(!beforeRaw)return res.status(404).json({error:'المشاركة غير موجودة'})
+      const before=fromFsDoc(beforeRaw)
+      if(req.body.expectedPostControl&&['pinned','locked','status','title'].some(key=>JSON.stringify(before[key]??null)!==JSON.stringify(req.body.expectedPostControl[key]??null)))return res.status(409).json({error:'بيانات المنشور اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
+      const writes=[partialUpdateWrite(beforeRaw.name,fields,{updateTime:beforeRaw.updateTime}),{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'control_community_post',postId,previous:{pinned:before.pinned??null,locked:before.locked??null},changes:fields}),ts:{timestampValue:nowIso}}}}]
+      const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if(!r.ok)return res.status(409).json({error:'المنشور اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.'})
       return res.status(200).json({ ok: true })
     }
 
     if (action === 'admin_update_moderation') {
       const { blockedWords = [], whitelistWords = [], reservedUsernames = DEFAULT_RESERVED_USERNAMES } = req.body || {}
-      const list = v => (Array.isArray(v) ? v : [])
-      const cleanBlocked = [...new Set(list(blockedWords).map(w => String(w).trim()).filter(Boolean))].slice(0, 500)
-      const cleanWhitelist = [...new Set(list(whitelistWords).map(w => String(w).trim()).filter(Boolean))].slice(0, 300)
-      const suppliedReserved = list(reservedUsernames).map(adminUsername)
-      if (suppliedReserved.some(value => value === null)) return res.status(400).json({ error: 'كل اسم محجوز لازم يكون من حرف إلى64 حرف إنجليزي أو رقم أو شرطة سفلية.' })
-      const cleanReserved = [...new Set([...DEFAULT_RESERVED_USERNAMES, ...suppliedReserved])].slice(0, 500)
-      // Partial update: other moderation settings (e.g. customTags) are preserved.
-      await patchFields(base, 'settings/moderation', {
-        blockedWords: cleanBlocked,
-        whitelistWords: cleanWhitelist,
-        reservedUsernames: cleanReserved,
-        updatedBy: staff.email,
-        updatedAt: nowIso
-      }, fsHeaders, { mustExist: false })
-      return res.status(200).json({ ok: true, blockedWords: cleanBlocked, whitelistWords: cleanWhitelist, reservedUsernames: cleanReserved })
+      let changes
+      try{changes=moderationSettingsDraft({blockedWords,whitelistWords,reservedUsernames})}catch(error){return res.status(400).json({error:error.message})}
+      const previousRaw=await readRewardDoc('settings/moderation'),previous=previousRaw?fromFsDoc(previousRaw):{}
+      if(req.body.expectedSettings&&JSON.stringify(moderationSettingsSnapshot(previous))!==JSON.stringify(moderationSettingsSnapshot(req.body.expectedSettings)))return res.status(409).json({error:'قوائم المراجعة اتغيّرت. حدّث وراجع المسودة من جديد.'})
+      const writes=[partialUpdateWrite(docName('settings/moderation'),{...changes,updatedBy:staff.email,updatedAt:nowIso},previousRaw?{updateTime:previousRaw.updateTime}:{exists:false}),{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'update_community_moderation_lists',before:moderationSettingsSnapshot(previous),after:changes}),ts:{timestampValue:nowIso}}}}]
+      const result=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if(!result.ok)return res.status(409).json({error:'القوائم اتغيّرت أو الحفظ ما اكتملش. مفيش تغيير جزئي.'})
+      return res.status(200).json({ok:true,...changes})
     }
 
     if (action === 'admin_update_user') {
@@ -983,6 +986,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!pRes.ok && pRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.' })
       const currentRaw = pRes.ok ? await pRes.json() : null
       const cur = currentRaw ? fromFsDoc(currentRaw) : { uid: targetUid, points: 0, badges: [] }
+      if(req.body.expectedProfile!==undefined&&!profilePatchMatches(currentRaw?cur:{},req.body.expectedProfile))return res.status(409).json({error:'بيانات العضو اتغيرت من نسخة تانية. المسودة محفوظة، أعد قراءة الملف قبل الحفظ.'})
+      if(req.body.expectedProfile!==undefined&&['displayName','username','avatarId','frameId','emoteId','points','manualBadges','customTag','nameColor'].some(key=>req.body[key]!==undefined&&!Object.hasOwn(req.body.expectedProfile,key)))return res.status(400).json({error:'كل حقل متغيّر محتاج قيمة مرجعية للمراجعة.'})
 
       const nextUsername = username === undefined ? (cur.username || '') : (username === '' && !cur.username ? '' : adminUsername(username))
       if (nextUsername === null) return res.status(400).json({ error: 'للإدارة: اليوزرنيم من1 إلى64 حرف إنجليزي أو رقم أو شرطة سفلية، من غير قص تلقائي أو مسح الاسم الحالي.' })
@@ -1025,6 +1030,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       writes.push(partialUpdateWrite(docName(`communityProfiles/${targetUid}`), changes, currentRaw ? { updateTime: currentRaw.updateTime } : { exists: false }))
       const pointsEntry = adminPointsLedgerWrite({ root, id: crypto.randomUUID(), uid: targetUid, delta: ptsDelta, reason: pointsReason, actor: staff.email || 'admin', at: nowIso })
       if (pointsEntry) writes.push(pointsEntry)
+      writes.push({currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'admin_profile_patch',targetUid,fields:Object.keys(req.body.expectedProfile||changes),before:Object.fromEntries(Object.keys(req.body.expectedProfile||changes).map(key=>[key,cur[key]??null])),after:Object.fromEntries(Object.keys(req.body.expectedProfile||changes).map(key=>[key,changes[key]??null]))}),ts:{timestampValue:nowIso}}}})
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر حفظ بيانات العضو' })
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, {
@@ -1042,7 +1048,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       const d = Math.max(1, Math.min(365, Math.floor(Number(days) || 30)))
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
-      const cur = subRes.ok ? fromFsDoc(await subRes.json()) : {}
+      if(!subRes.ok&&subRes.status!==404)return res.status(503).json({error:'تعذر تأكيد الاشتراك الحالي'})
+      const subRaw=subRes.ok?await subRes.json():null,cur=subRaw?fromFsDoc(subRaw):{}
+      if(Object.hasOwn(req.body,'expectedSubscription')&&JSON.stringify(Object.keys({...cur,...(req.body.expectedSubscription||{})}).sort().map(key=>[key,cur[key]??null]))!==JSON.stringify(Object.keys({...cur,...(req.body.expectedSubscription||{})}).sort().map(key=>[key,req.body.expectedSubscription?.[key]??null])))return res.status(409).json({error:'الاشتراك اتغيّر بعد المراجعة'})
+      const profileRaw=await readRewardDoc('communityProfiles/'+targetUid)
+      if(!profileRaw)return res.status(404).json({error:'ملف العضو غير موجود'})
       const curExp = Date.parse(cur.expiresAt || '')
       const baseTime = Number.isFinite(curExp) && curExp > now ? curExp : now
       const expIso = new Date(baseTime + d * 86400000).toISOString()
@@ -1060,20 +1070,21 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
               expiresAt: expIso,
               grantedBy: staff.email,
               updatedAt: nowIso
-            }),
+            },subRaw?{updateTime:subRaw.updateTime}:{exists:false}),
             // Only touch isPro on the profile (other profile fields are preserved).
-            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, proAppearanceUntil:expIso, updatedAt: nowIso })
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, proAppearanceUntil:expIso, updatedAt: nowIso },{updateTime:profileRaw.updateTime}),
+            {currentDocument:{exists:false},update:{name:docName(`proAuditLogs/${crypto.randomUUID()}`),fields:toFsDoc({action:'admin_grant_pro',uid:targetUid,by:staff.email,days:d,at:nowIso,previousExpiresAt:cur.expiresAt||'',expiresAt:expIso})}}
           ]
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر منح الاشتراك' })
-      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: toFsDoc({ action: 'admin_grant_pro', uid: targetUid, by: staff.email, days: d, at: nowIso }) }) }).catch(() => {})
       return res.status(200).json({ ok: true, expiresAt: expIso })
     }
 
     if (action === 'admin_dm_user') {
       const { targetUid, targetEmail = '', targetName = '', body } = req.body || {}
-      const cleanBody = String(body || '').trim().slice(0, 1000)
+      const cleanBody = String(body || '').trim()
+      if(cleanBody.length>1000)return res.status(400).json({error:'الرسالة حدها1000 حرف، من غير قص تلقائي'})
       if (!isSafeId(targetUid) || !cleanBody) return res.status(400).json({ error: 'targetUid والرسالة مطلوبان' })
       const ticketId = `dm_${now}_${targetUid.slice(0, 6)}`
       const r = await fetch(`${base}:commit`, {
@@ -1102,7 +1113,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
                 sentBy: staff.email
               })
             }
-          }]
+          },{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:toFsDoc({action:'community_member_direct_message',targetUid,ticketId,by:staff.email,at:nowIso})}}]
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر إرسال الرسالة' })
@@ -1111,7 +1122,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
     if (action === 'admin_moderate') {
       const { targetType, postId, commentId, status = 'active', reportId } = req.body || {}
-      const nextStatus = ALLOWED_MOD_STATUSES.has(status) ? status : 'active'
+      if(!ALLOWED_MOD_STATUSES.has(status))return res.status(400).json({error:'حالة المراجعة غير صالحة'})
+      const nextStatus = status
       const targetPath = targetPathOf(targetType, postId, commentId)
       // Filter candidates must use the atomic review decision, not the older status-only action.
       const reviewCheck=await fetch(`${base}/communityModerationLogs/review_${encodeURIComponent(targetType==='comment'?commentId:postId)}`,{headers:fsHeaders})
@@ -1120,14 +1132,25 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // Only the status changes; title/body/author stay intact.
       const moderationRaw=await readRewardDoc(targetPath)
       if(!moderationRaw)return res.status(404).json({error:'العنصر غير موجود'})
+      const currentContent=fromFsDoc(moderationRaw)
+      if(req.body.expectedContent&&['status','title','body','uid'].some(key=>JSON.stringify(currentContent[key]??null)!==JSON.stringify(req.body.expectedContent[key]??null)))return res.status(409).json({error:'بيانات المحتوى اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
+      let reportRaw=null
+      if(reportId){
+        if(!isSafeId(reportId))return res.status(400).json({error:'هوية البلاغ غير صالحة'})
+        reportRaw=await readRewardDoc('communityReports/'+reportId)
+        if(!reportRaw)return res.status(404).json({error:'البلاغ غير موجود'})
+        const report=fromFsDoc(reportRaw)
+        if(req.body.expectedReport&&['status','targetType','postId','commentId','reason','preview'].some(key=>JSON.stringify(report[key]??null)!==JSON.stringify(req.body.expectedReport[key]??null)))return res.status(409).json({error:'بيانات البلاغ اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
+        if(report.status!=='open'||report.targetType!==targetType||report.postId!==postId||(targetType==='comment'&&report.commentId!==commentId))return res.status(409).json({error:'البلاغ اتغيّر أو مش لنفس المحتوى. حدّث وراجع تاني.'})
+      }
       const moderationPost=targetType==='post'?moderationRaw:await readRewardDoc('communityPosts/'+postId)
       const rewardWrites=nextStatus==='deleted'&&moderationPost?await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:moderationPost,actor:user.uid,at:nowIso}):[]
       const changes={status:nextStatus,updatedAt:nowIso,moderatedBy:staff.email,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
-      const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]})})
-      if (!r.ok) return res.status(404).json({ error: 'العنصر غير موجود' })
-      if (reportId && isSafeId(reportId)) {
-        await patchFields(base, `communityReports/${reportId}`, { status: 'resolved', resolvedBy: staff.email, resolvedAt: nowIso }, fsHeaders).catch(() => {})
-      }
+      const writes=[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]
+      if(reportRaw)writes.push(partialUpdateWrite(reportRaw.name,{status:'resolved',resolvedBy:staff.email,resolvedAt:nowIso},{updateTime:reportRaw.updateTime}))
+      writes.push({currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'moderate_community_content',targetPath,reportId:reportId||'',previousStatus:fromFsDoc(moderationRaw).status||'',nextStatus}),ts:{timestampValue:nowIso}}}})
+      const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if (!r.ok) return res.status(409).json({ error: 'المحتوى أو البلاغ اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي. حدّث وراجع تاني.' })
       return res.status(200).json({ ok: true })
     }
 
@@ -1135,6 +1158,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const { targetUid, mode = 'ban', reason = '' } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       if (!['ban', 'unban', 'mute_24h', 'mute_7d'].includes(mode)) return res.status(400).json({ error: 'نوع الإجراء غير صالح' })
+      const moderationProfileRaw=await readRewardDoc('communityProfiles/'+targetUid)
+      if(!moderationProfileRaw)return res.status(404).json({error:'ملف العضو غير موجود'})
+      const moderationProfile=fromFsDoc(moderationProfileRaw)
+      if(req.body.expectedModeration&&['banned','mutedUntil'].some(key=>JSON.stringify(moderationProfile[key]??null)!==JSON.stringify(req.body.expectedModeration[key]??null)))return res.status(409).json({error:'حالة العضو اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
+      const privateModerationRaw=await readRewardDoc('communityModeration/'+targetUid)
       const mutedUntil = mode === 'mute_24h' ? new Date(now + 86400000).toISOString()
         : mode === 'mute_7d' ? new Date(now + 7 * 86400000).toISOString()
           : ''
@@ -1144,18 +1172,19 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         body: JSON.stringify({
           writes: [
             // Public profile keeps only the flags the app needs; the reason and moderator stay staff-only.
-            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { banned: mode === 'ban', mutedUntil, updatedAt: nowIso }),
+            partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { banned: mode === 'ban', mutedUntil, updatedAt: nowIso },{updateTime:moderationProfileRaw.updateTime}),
             {
               update: {
                 name: docName(`communityModeration/${targetUid}`),
                 fields: toFsDoc({ uid: targetUid, mode, banReason: mode === 'unban' ? '' : String(reason || '').slice(0, 200), moderatedBy: staff.email, updatedAt: nowIso })
-              }
-            }
+              },currentDocument:privateModerationRaw?{updateTime:privateModerationRaw.updateTime}:{exists:false}
+            },
+            {currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'moderate_community_member',targetUid,mode,reason:mode==='unban'?'':String(reason||'').slice(0,200),previousBanned:moderationProfile.banned??null,previousMutedUntil:moderationProfile.mutedUntil??null,nextBanned:mode==='ban',nextMutedUntil:mutedUntil}),ts:{timestampValue:nowIso}}}}
           ]
         })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تنفيذ الإجراء' })
-      return res.status(200).json({ ok: true })
+      return res.status(200).json({ ok: true,mutedUntil,banned:mode==='ban' })
     }
 
     if (action === 'admin_verify') {
@@ -1163,9 +1192,13 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       const { targetUid, verified = true } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
-      const nowIso = new Date().toISOString()
-      const updated = await patchFields(base, `communityProfiles/${encodeURIComponent(targetUid)}`, { isVerified: !!verified, updatedAt: nowIso }, fsHeaders)
-      if (!updated.ok) return res.status(updated.status === 404 ? 404 : 503).json({ error: 'تعذر تحديث توثيق الحساب' })
+      const nowIso = new Date().toISOString(),profileRaw=await readRewardDoc('communityProfiles/'+targetUid)
+      if(!profileRaw)return res.status(404).json({error:'ملف العضو غير موجود'})
+      const profile=fromFsDoc(profileRaw),expected=req.body.expectedVerified
+      if(expected&&(Object.hasOwn(profile,'isVerified')!==expected.exists||JSON.stringify(profile.isVerified??null)!==JSON.stringify(expected.value??null)))return res.status(409).json({error:'علامة التوثيق اتغيّرت بعد المراجعة'})
+      const writes=[partialUpdateWrite(docName('communityProfiles/'+targetUid),{isVerified:!!verified,updatedAt:nowIso},{updateTime:profileRaw.updateTime}),{currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:toFsDoc({action:'verify_community_member',targetUid,by:staff.email,at:nowIso,previous:profile.isVerified??null,verified:!!verified})}}]
+      const updated=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
+      if(!updated.ok)return res.status(409).json({error:'التوثيق اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.'})
       await cascadeAuthorUpdates(base, sa, fsHeaders, targetUid, { authorVerified: !!verified })
       return res.status(200).json({ ok: true, targetUid, isVerified: !!verified })
     }

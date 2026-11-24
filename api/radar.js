@@ -1,3 +1,4 @@
+import {fetchPublicPage,PUBLIC_PAGE_MAX_BYTES} from '../server/_publicPage.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 
@@ -214,7 +215,7 @@ export function extractStructuredWebItems(htmlOrText = '', targetMode = 'transit
       title: line.slice(0, 110),
       summary: line,
       source: pageTitle || (sourceUrl ? new URL(sourceUrl).hostname : 'استخراج ويب'),
-      link: sourceUrl || 'https://digital.gov.eg',
+      link: sourceUrl || '',
       sourceUrl: sourceUrl || '',
       ...cls
     })
@@ -241,20 +242,16 @@ export default async function handler(req, res) {
     const targetMode = String(body.targetMode || 'transit')
     const targetUrl = String(body.url || '').trim()
     const rawText = String(body.rawText || '').trim()
-    let htmlContent = rawText
-    if (!htmlContent && targetUrl && /^https?:\/\//i.test(targetUrl)) {
+    if(!['gov','transit','trains','family','schools','tips'].includes(targetMode)||Buffer.byteLength(rawText)>PUBLIC_PAGE_MAX_BYTES)return res.status(400).json({error:'Unsupported extraction request'})
+    let htmlContent = rawText,sourceUrl=targetUrl
+    if (!htmlContent && targetUrl) {
       try {
-        const ctrl = new AbortController()
-        const t = setTimeout(() => ctrl.abort(), 6000)
-        const r = await fetch(targetUrl, {
-          signal: ctrl.signal,
-          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RafeeqDataExtractor/1.7)' }
-        })
-        clearTimeout(t)
-        if (r.ok) htmlContent = await r.text()
-      } catch {}
+        const page=await fetchPublicPage(targetUrl)
+        htmlContent=page.text;sourceUrl=page.url
+      } catch {return res.status(400).json({error:'Public page unavailable or unsupported. Paste a bounded text excerpt instead.'})}
     }
-    const extracted = extractStructuredWebItems(htmlContent, targetMode, targetUrl)
+    if(sourceUrl){try{const parsed=new URL(sourceUrl);if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password)throw Error('Invalid source')}catch{return res.status(400).json({error:'Invalid source address'})}}
+    const extracted = extractStructuredWebItems(htmlContent, targetMode, sourceUrl)
     return res.status(200).json({
       items: extracted,
       verifiedSources: VERIFIED_SOURCES,

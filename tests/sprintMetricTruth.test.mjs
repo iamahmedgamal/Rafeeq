@@ -14,7 +14,7 @@ test('B4 promo code and redemption failure are not confirmed zero, export needs 
 })
 test('B4 audience refresh invalidates retained samples and token acceptance is not delivery or unique devices',()=>{
  const s=text('AdminAudience.jsx')
- assert.ok(s.includes('setSources({});setUsers([]);setTickets([]);setTokens({});setHist([])'))
+ assert.ok(s.includes('setTickets([]);setTokens({});loadHistory(false);loadAudience(audienceScopeRef.current,false)'));assert.ok(s.includes("mode!=='all'&&audienceError"));assert.ok(s.includes('if(audienceBusy)'))
  assert.ok(s.includes('revision!==loadRevision.current'))
  assert.ok(s.includes('مش تأكيد وصول أو عدد أجهزة فريدة'))
  assert.ok(!s.includes('Push مفعّل'))
@@ -34,7 +34,7 @@ test('B4 landing visits exclude invalid and future timestamps instead of countin
 test('B4 referral refresh and profile-source failure cannot expose retained profile counters as current',()=>{
  const s=text('admin/AdminGrowth.jsx')
  assert.ok(s.includes('referralMetrics(d.profilesLoaded?d.cProfs:[], ledger)'))
- assert.ok(s.includes("setLedger(null);setLedgerState('loading'); try"))
+ assert.ok(s.includes("if(!append){setLedger(null);ledgerCursor.current=null;setLedgerMore(false)}setLedgerState('loading')"))
 })
 
 test('B4 Auth metric response rejects malformed counts rather than plausible NaN/negative metrics',async()=>{

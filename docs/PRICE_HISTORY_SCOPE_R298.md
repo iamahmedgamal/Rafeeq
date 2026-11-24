@@ -1,0 +1,3 @@
+# r298 price history scope
+
+Local after00d4b9a. Existing dated30pages preserved; optional allID30pages/31lookahead includes missingts. Readlock/revision+unmount/failed-scope-preservation/exactfailedrequestretry/refreshchosen scope. No edits to service fees, currency, entitlements or save policy. Actual87fixture30/60/deniedretain60/retry87end/undatedtail/refresh30all passed.977regular/lint/exactemulatorbuild pass.320scope/count/rows inspected, native select truncation explained in full paragraph, no spill. No deployment, production3513d8b unchanged,69.05/broadopen. r297gate predates this change, refresh affected compatibility before later coherent gate.

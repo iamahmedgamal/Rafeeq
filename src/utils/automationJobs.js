@@ -29,7 +29,7 @@ export const AUTOMATION_JOBS = [
     name: 'D. مزامنة ومراجعة دليل المدارس (School Sync)',
     schedule: '0 3 * * *',
     category: 'catalog',
-    description: 'يقارن بيانات المدارس الجديدة مع الحالية ويحفظ نسخة احتياطية قبل النشر مع منع النشر التلقائي للمصروفات غير الموثقة.',
+    description: 'يقارن آخر نسخة مصدر محفوظة بعينة من السجلات الحالية بهوياتها فقط. مراجعة يدوية، من غير جلب مصدر جديد أو تغيير أو نشر مصروفات.',
     retryPolicy: 'max_2_retries_exponential'
   },
   {
@@ -37,7 +37,7 @@ export const AUTOMATION_JOBS = [
     name: 'E. مراقب المجتمع ومكافحة السبام (Community Moderation)',
     schedule: '*/30 * * * *',
     category: 'moderation',
-    description: 'يكتشف المنشورات المكررة أو السبام ويرتب بلاغات الأعضاء حسب الأولوية.',
+    description: 'مراجعة يدوية لأحدث80 منشور و80 بلاغ: تشابه النصوص وأولوية بلاغات الأعضاء فقط، من غير حذف أو حظر.',
     retryPolicy: 'no_retry'
   },
   {
@@ -45,7 +45,7 @@ export const AUTOMATION_JOBS = [
     name: 'F. فاحص صحة المنظومة والمصادر (System Health)',
     schedule: '0 */6 * * *',
     category: 'health',
-    description: 'يراقب حالة قاعدة البيانات وروابط البوابات الرسمية وحالة مهام المزامنة والإشعارات.',
+    description: 'فحص إعدادات المنظومة فقط: وجود إعداد قاعدة البيانات وعدد المراجع المسجلة. مش اختبار اتصال أو روابط أو وصول إشعارات.',
     retryPolicy: 'max_1_retry'
   },
   {
@@ -53,8 +53,8 @@ export const AUTOMATION_JOBS = [
     name: 'G. مراقب استهلاك وكاش الذكاء الاصطناعي (AI Usage Monitor)',
     schedule: '0 */4 * * *',
     category: 'ai',
-    description: 'يحسب نسبة إصابة الكاش (Cache Hit Ratio)، استهلاك الحصص اليومية، ويرسل تنبيهاً عند تجاوز 80% من الحد اليومي.',
+    description: 'عينة حتى300 سجل للمساعد لحساب إصابات الكاش والبدائل داخل العينة فقط. مش إجمالي يومي ومفيش تنبيه حد80%.',
     retryPolicy: 'no_retry'
   }
 ]
-export const IMPLEMENTED_AUTOMATION_JOBS=new Set(['data_watchdog','system_health','ai_usage_monitor'])
+export const IMPLEMENTED_AUTOMATION_JOBS=new Set(['data_watchdog','system_health','ai_usage_monitor','community_moderation','school_sync'])

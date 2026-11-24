@@ -17,7 +17,7 @@ function versionValue(document) { return validate(fromFsDoc(document).value) }
 return async function handleContentPublication(req, res) {
   const staff = await requireStaff(req, 'settings')
   if (!staff.ok) return fail(res, staff.status, staff.status >= 500 ? 'تعذر التحقق من صلاحية الإعدادات.' : 'تحتاج صلاحية تعديل الإعدادات.')
-  const { operation = 'save', value, version, baseRevision } = req.body || {}
+  const { operation = 'save', value, version, baseRevision, after } = req.body || {}
   if (!['read', 'history', 'preview', 'save', 'restore'].includes(operation) || (['preview', 'restore'].includes(operation) && !isSafeId(version))) return fail(res, 400, 'طلب المحتوى غير صالح.')
   if (['save', 'restore'].includes(operation) && (!Object.hasOwn(req.body, 'baseRevision') || !validRevision(baseRevision))) return fail(res, 400, 'حمّل النسخة الحالية من السيرفر قبل الحفظ.')
   const account = getServiceAccount()
@@ -27,7 +27,8 @@ return async function handleContentPublication(req, res) {
     const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
     const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
     if (operation === 'history') {
-      const response = await fetch(`${base}/settings/${kind}:runQuery`, { method: 'POST', headers, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'versions' }], select: { fields: ['publishedAt', 'itemCount', 'source', 'restoredFrom'].map(fieldPath => ({ fieldPath })) }, orderBy: [{ field: { fieldPath: 'publishedAt' }, direction: 'DESCENDING' }], limit: 20 } }) })
+      if(after!==undefined&&(!after||typeof after!=='object'||Array.isArray(after)||!isSafeId(after.id)||!validRevision(after.publishedAt)||typeof after.publishedAt!=='string'))return fail(res,400,'مؤشر سجل النسخ غير صالح.')
+      const response = await fetch(`${base}/settings/${kind}:runQuery`, { method: 'POST', headers, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'versions' }], select: { fields: ['publishedAt', 'itemCount', 'source', 'restoredFrom'].map(fieldPath => ({ fieldPath })) }, orderBy: [{ field: { fieldPath: 'publishedAt' }, direction: 'DESCENDING' },{field:{fieldPath:'__name__'},direction:'DESCENDING'}], ...(after?{startAt:{values:[{stringValue:after.publishedAt},{referenceValue:root+'/settings/'+kind+'/versions/'+after.id}],before:false}}:{}), limit: 21 } }) })
       if (!response.ok) throw Error('History unavailable')
       const data = await response.json()
       if (!Array.isArray(data) || data.some(row => !row || typeof row !== 'object' || (Object.hasOwn(row, 'error') || (Object.hasOwn(row, 'document') ? !row.document || typeof row.document !== 'object' : typeof row.readTime !== 'string' || !validRevision(row.readTime))))) throw Error('Malformed history')
@@ -36,7 +37,8 @@ return async function handleContentPublication(req, res) {
         if (!document.name?.startsWith(`${root}/settings/${kind}/versions/`) || !isSafeId(id) || !Number.isFinite(Date.parse(fields.publishedAt)) || !Number.isInteger(fields.itemCount) || fields.itemCount < 0 || fields.itemCount > maxCount) throw Error('Malformed history row')
         return { id, publishedAt: fields.publishedAt, itemCount: fields.itemCount, source: fields.source === 'baseline' ? 'baseline' : fields.source === 'restore' ? 'restore' : 'save' }
       })
-      return res.status(200).json({ ok: true, rows, limit: 20 })
+      const page=rows.slice(0,20),last=page.at(-1)
+      return res.status(200).json({ ok: true, rows:page, limit: 20, more:rows.length>20, cursor:last?{id:last.id,publishedAt:last.publishedAt}:null })
     }
     let candidate
     if (['preview', 'restore'].includes(operation)) {

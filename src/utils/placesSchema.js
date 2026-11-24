@@ -13,6 +13,7 @@ function slugifyId(text = '') {
 }
 
 export function haversineKm(lat1, lng1, lat2, lng2) {
+  if([lat1,lng1,lat2,lng2].some(value=>value===null||value===undefined||typeof value==='string'&&!value.trim()))return null
   const a1 = Number(lat1), o1 = Number(lng1), a2 = Number(lat2), o2 = Number(lng2)
   if (![a1, o1, a2, o2].every(Number.isFinite)) return null
   const r = x => (x * Math.PI) / 180
@@ -24,11 +25,11 @@ export function haversineKm(lat1, lng1, lat2, lng2) {
 
 export function normalizePlace(raw = {}, defaults = {}) {
   const name = String(raw.name || defaults.name || '').trim()
-  const lat = Number(raw.latitude ?? raw.lat)
-  const lng = Number(raw.longitude ?? raw.lng)
+  const coordinate=value=>value===null||value===undefined||typeof value==='string'&&!value.trim()?null:Number(value)
+  const lat = coordinate(raw.latitude ?? raw.lat)
+  const lng = coordinate(raw.longitude ?? raw.lng)
   const category = String(raw.category || defaults.category || 'general').trim()
   const governorate = String(raw.governorate || defaults.governorate || getGovernorate(name)).trim()
-  const nowIso = new Date().toISOString()
 
   const id = String(
     raw.id ||
@@ -63,7 +64,7 @@ export function normalizePlace(raw = {}, defaults = {}) {
     sourceType,
     verificationStatus,
     verifiedAt: raw.verifiedAt || defaults.verifiedAt || null,
-    lastUpdatedAt: raw.lastUpdatedAt || defaults.lastUpdatedAt || nowIso,
+    lastUpdatedAt: raw.lastUpdatedAt || defaults.lastUpdatedAt || null,
     confidence,
     metadata: raw.metadata && typeof raw.metadata === 'object' ? raw.metadata : {}
   }
@@ -122,8 +123,9 @@ export function detectDuplicatePlaces(places = [], distanceThresholdKm = 0.12) {
 }
 
 export function validatePlaceRecord(p = {}) {
-  const validLat = typeof p.lat === 'number' && p.lat >= 21.5 && p.lat <= 31.9
-  const validLng = typeof p.lng === 'number' && p.lng >= 24.5 && p.lng <= 37.2
+  const lat=p.latitude??p.lat,lng=p.longitude??p.lng
+  const validLat = typeof lat === 'number' && Number.isFinite(lat) && lat >= 21.5 && lat <= 32.0
+  const validLng = typeof lng === 'number' && Number.isFinite(lng) && lng >= 24.5 && lng <= 37.2
   const validName = typeof p.name === 'string' && p.name.trim().length >= 2
   return { valid: Boolean(validName && validLat && validLng), validName, validLat, validLng }
 }

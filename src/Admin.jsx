@@ -1,3 +1,8 @@
+import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
+import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
+import {profilePatch} from './admin/userProfilePatch'
+import {USER_POST_PAGE,userPostPage,mergeUserPosts} from './admin/userPostPages'
+const AdminStaff=lazy(()=>import('./admin/AdminStaff'))
 import {changedSettings,settingsFieldSnapshot,commitSettingsPatch} from './admin/settingsPatch'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import RoleSourceError from './components/ui/RoleSourceError'
@@ -23,7 +28,7 @@ import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/famil
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,disableNetwork,doc,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,where,writeBatch} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,disableNetwork,doc,documentId,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {invalidateRefCache} from './utils/refCache'
@@ -78,12 +83,6 @@ export const PERMS={
   analytics:'الاطلاع على الإحصائيات',
   settings:'إعدادات التطبيق'
 }
-const ROLE_PRESETS={
-  support:{tickets:true,outbound:true,analytics:true},
-  community_mod:{tickets:true,analytics:true},
-  editor:{services:true,catalog:true,analytics:true},
-  full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,payments:true,settings:true}
-}
 export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
 
@@ -121,7 +120,7 @@ function AdminSession({s}){
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
-  const [a,setA]=useState({email:'',role:'admin',perms:{}}),[apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
+  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('')
   const [tariffsSources,setTariffsSources]=useState({})
@@ -196,28 +195,35 @@ function AdminSession({s}){
     return()=>media.removeEventListener('change',sync)
   },[])
 
-  const [patchJson,setPatchJson]=useState('')
-  const [uniJson,setUniJson]=useState('')
-  const [uniPreview,setUniPreview]=useState(null)
-  const [importing,setImporting]=useState(false)
+
   const [aiDiag,setAiDiag]=useState('')
   const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
   const [u360Edit,setU360Edit]=useState(null)
+  const [u360SaveStatus,setU360SaveStatus]=useState('')
+  const u360FormBaseline=useRef(null),u360Target=useRef(null)
   const [userPosts,setUserPosts]=useState(null)
   const selectedUserUid=user360?.u.uid
   const u360Posts=userPosts?.uid===selectedUserUid?userPosts?.items||[]:[]
   const postsStatus=userPosts?.uid===selectedUserUid?userPosts?.status:'loading'
+  const userPostEpoch=useRef(0),userPostLock=useRef(false)
+  const loadUserPosts=async(append=false)=>{
+    if(!selectedUserUid||userPostLock.current)return
+    userPostLock.current=true
+    const uid=selectedUserUid,epoch=++userPostEpoch.current
+    setUserPosts(previous=>({...(previous?.uid===uid?previous:{}),uid,status:'loading'}))
+    try{
+      const snapshot=await getDocsFromServer(query(col('communityPosts'),where('uid','==',uid),orderBy(documentId()),...(append&&userPosts?.cursor?[startAfter(userPosts.cursor)]:[]),limit(USER_POST_PAGE+1)))
+      if(epoch!==userPostEpoch.current)return
+      const page=userPostPage(snapshot.docs)
+      setUserPosts(previous=>({uid,status:'ready',...page,items:append?mergeUserPosts(previous?.uid===uid?previous.items||[]:[],page.items):page.items}))
+    }catch{if(epoch===userPostEpoch.current)setUserPosts(previous=>({...(previous?.uid===uid?previous:{}),uid,status:'error'}))}
+    finally{if(epoch===userPostEpoch.current)userPostLock.current=false}
+  }
   useEffect(()=>{
-    if(!selectedUserUid)return
-    let current=true
-    const posts=query(col('communityPosts'),where('uid','==',selectedUserUid),limit(10))
-    getDocs(posts).then(snapshot=>{
-      if(current)setUserPosts({uid:selectedUserUid,status:'ready',items:snapshot.docs.map(post=>({...post.data(),id:post.id}))})
-    }).catch(()=>{
-      if(current)setUserPosts({uid:selectedUserUid,status:'error',items:[]})
-    })
-    return()=>{current=false}
+    userPostEpoch.current++;userPostLock.current=false
+    if(selectedUserUid)loadUserPosts(false)
+    return()=>{userPostEpoch.current++;userPostLock.current=false}
   },[selectedUserUid])
   const [u360Days,setU360Days]=useState(30)
   const [u360MsgTitle,setU360MsgTitle]=useState('')
@@ -230,7 +236,15 @@ function AdminSession({s}){
   const [cmdQuery,setCmdQuery]=useState('')
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
   const mobileNavRef=useModal(mobileNavVisible,()=>setMobileNavOpen(false))
-  const userPanelRef=useModal(adminVisible&&!!user360,()=>setUser360(null))
+  const closeUserPanel=()=>{
+    if(saving||pendingAction.current)return
+    if(u360Edit&&u360FormBaseline.current){
+      const after={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360?.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)}
+      if(Object.keys(profilePatch(u360FormBaseline.current,after,user360?.cp||{}).after).length&&!window.confirm('فيه تعديلات في ملف المستخدم لسه متحفظتش. تتجاهل المسودة وتقفل؟'))return
+    }
+    setUser360(null);u360Target.current=null
+  }
+  const userPanelRef=useModal(adminVisible&&!!user360,closeUserPanel)
   const commandRef=useModal(adminVisible&&cmdOpen,()=>setCmdOpen(false))
   const [previewKey,setPreviewKey]=useState(0)
   const [customFaqs,setCustomFaqs]=useState([])
@@ -458,10 +472,16 @@ function AdminSession({s}){
   }
   const confirmDelete=(title,message,remove)=>setConfirmDlg({title,message,danger:true,onConfirm:()=>run(remove)})
   const moderateUser=(action,patch,success)=>run(async()=>{
-    const targetUid=user360.u.uid
-    const result=await adminApi('/api/community',{action,targetUid,...patch})
+    const targetUid=user360.u.uid,accountUid=auth.currentUser?.uid
+    const snapshot=await getDocFromServer(doc(db,'communityProfiles',targetUid))
+    if(!snapshot.exists())throw Error('ملف العضو مش موجود في القراءة الحالية.')
+    const profile=snapshot.data(),mode=patch.mode,verify=action==='admin_verify',label=verify?(patch.verified?'توثيق الحساب':'إلغاء توثيق الحساب'):({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم24 ساعة'})[mode]
+    if(!window.confirm(label+'\n'+(profile.displayName||profile.username||'بدون اسم')+'\n'+targetUid+'\nالحالة الحالية: '+(profile.banned?'محظور':'غير محظور')+' · الكتم: '+(profile.mutedUntil||'غير مسجل')+' · التوثيق: '+(profile.isVerified?'نعم':'لا')+'\n'+(verify?'تغيير علامة التوثيق فقط.':mode==='unban'?'بيتشال الحظر والكتم الحاليين.':mode==='ban'?'الحظر يستبدل الكتم الحالي.':'الكتم يستبدل الحظر الحالي ويبدأ من وقت الحفظ.')+'\nمفيش تغيير للنقاط أو حذف محتوى. القرار وسجل المراجعة يتحفظوا مع بعض. إلغاء من غير تغيير.'))return 'اتلغى إجراء العضو، مفيش تغيير.'
+    if(auth.currentUser?.uid!==accountUid)throw Error('جلسة الإدارة اتغيّرت.')
+    const expected=verify?{expectedVerified:{exists:Object.hasOwn(profile,'isVerified'),value:profile.isVerified??null}}:{expectedModeration:{banned:profile.banned??null,mutedUntil:profile.mutedUntil??null}}
+    const result=await adminApi('/api/community',{action,targetUid,...patch,...expected})
     if(!result.ok)throw new Error(result.error||'تعذر تعديل المستخدم.')
-    setUser360(row=>row?.u.uid===targetUid?{...row,cp:result.profile||{...row.cp,...(action==='admin_ban'?{banned:patch.mode==='ban'}:{isVerified:result.isVerified})}}:row)
+    setUser360(row=>row?.u.uid===targetUid?{...row,cp:result.profile||{...row.cp,...(action==='admin_ban'?{banned:patch.mode==='ban',mutedUntil:result.mutedUntil}:{isVerified:result.isVerified})}}:row)
     return success
   })
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
@@ -527,69 +547,9 @@ function AdminSession({s}){
   ]
 
 
-  const writeCatalogBatch=async entries=>{
-    if(!entries.length||entries.length>200)throw new Error('اختر من عنصر واحد إلى 200 عنصر لكل عملية.')
-    const batch=writeBatch(db)
-    const paths=new Set()
-    for(const [name,item] of entries){
-      if(!item||typeof item!=='object'||Array.isArray(item))throw new Error('كل عنصر يجب أن يكون كائن JSON.')
-      if(item.id!=null&&(typeof item.id!=='string'||!item.id.trim()||item.id.includes('/')||['.','..'].includes(item.id)||item.id.length>200))throw new Error('معرّف عنصر غير صالح.')
-      const ref=item.id?doc(db,name,item.id):doc(col(name))
-      if(paths.has(ref.path))throw new Error('يوجد معرّف مكرر في الملف.')
-      paths.add(ref.path)
-      batch.set(ref,{...item,id:ref.id},{merge:true})
-    }
-    await batch.commit()
-  }
-
-  const applyJsonPatch=()=>run(async()=>{
-    const parsed=JSON.parse(patchJson.trim())
-    const name=parsed.collection||'services'
-    if(!['services','schoolsCatalog','transitData','familyGuides'].includes(name))throw new Error('اختر مجموعة بيانات من دليل الخدمات أو المدارس أو المواصلات أو الأسرة.')
-    const items=Array.isArray(parsed)?parsed:(parsed.items||[parsed])
-    if(!Array.isArray(items))throw new Error('أرسل العناصر في قائمة JSON.')
-    await writeCatalogBatch(items.map(item=>[name,item&&typeof item==='object'&&!Array.isArray(item)?{...item,updatedAt:today()}:item]))
-    setPatchJson('')
-  })
-
-  const previewCatalog=()=>run(async()=>{
-    setUniPreview(null)
-    const p=JSON.parse(uniJson)
-    const sch=p.schools||p.schools_delta||[]
-    const trB=p.transport_delta?.group_transport_routes||[]
-    const trD=p.transit||p.transitData||[]
-    const fam=p.family||p.familyGuides||p.family_parenting_delta?.content||[]
-    const svc=p.services||(p.collection==='services'?p.items:[])||[]
-    const groups=[sch,trB,trD,fam,svc]
-    if(groups.some(list=>!Array.isArray(list)||list.some(item=>!item||typeof item!=='object'||Array.isArray(item))))throw new Error('أرسل كل مجموعة في قائمة من كائنات JSON.')
-    const total=groups.reduce((sum,list)=>sum+list.length,0)
-    if(!total||total>200)throw new Error('اختر من عنصر واحد إلى 200 عنصر لكل عملية.')
-    setUniPreview({sch,trB,trD,fam,svc})
-  })
-
-  const importCatalog=async()=>{
-    if(importing||!uniPreview)return
-    setImporting(true)
-    try{
-      const {sch,trB,trD,fam,svc}=uniPreview
-      await writeCatalogBatch([
-        ...sch.map(item=>['schoolsCatalog',{id:item.id,name:item.name||item.name_ar||'',gov:item.gov||item.city||'',area:item.area||'',type:item.type||(Array.isArray(item.curricula)?item.curricula.join(' / '):''),fees:typeof item.fees==='string'?item.fees:'وفق الدليل',updatedAt:today()}]),
-        ...trB.map(item=>['transitData',{id:item.id,type:'bus',no:`نقل جماعي ${item.route_number||''}`,route:item.stops_sequence_text||'',updatedAt:today()}]),
-        ...trD.map(item=>['transitData',{...item,updatedAt:serverTimestamp()}]),
-        ...fam.map(item=>['familyGuides',{id:item.id,type:'qa',age:item.age||'0–3 سنوات',q:item.q||item.title_ar||'',a:item.a||item.content_ar||'',updatedAt:serverTimestamp()}]),
-        ...svc.map(item=>['services',{...item,verifiedAt:today()}])
-      ])
-      setUniJson('')
-      setUniPreview(null)
-      setMsg('تم استيراد جميع العناصر.')
-    }catch(e){setMsg('تعذر استيراد الملف: '+e.message)}
-    finally{setImporting(false)}
-  }
-
   const resetTestAnalytics=async()=>{
     setConfirmDlg({title:'تصفير ذروة المتصلين',message:'هنبدأ حساب أعلى عدد للمتصلين من جديد.',onConfirm:()=>run(async()=>{
-      await setDoc(doc(db,'settings','app'),{peakLive:0},{merge:true})
-      await audit('reset_peak_live','تصفير ذروة المتصلين')
+      await runTransaction(db,async transaction=>{transaction.set(doc(db,'settings','app'),{peakLive:0},{merge:true});transaction.set(doc(collection(db,'auditLog')),{action:'reset_peak_live',by:user.email,ts:serverTimestamp()})})
       setPeakLive(0)
       try{localStorage.removeItem('rfq_peak_live')}catch{}
       await loadStatic()
@@ -604,16 +564,29 @@ function AdminSession({s}){
   const paymentSummary=summarizePayments(d.payReqs||[])
   const {EGP:totalEgp,USD:totalUsd}=paymentSummary
   const pendingPays=d.paymentsLoaded?paymentSummary.pendingCount:null
-  const openUser360=uid=>{
+  const openUser360=(uid,fresh)=>{
     if(!uid)return
-    const u=(d.users||[]).find(x=>x.uid===uid)||{uid}
-    const cp=(d.cProfs||[]).find(c=>c.uid===uid)
+    const u=fresh?.u||(d.users||[]).find(x=>x.uid===uid)||{uid}
+    const cp=fresh?fresh.cp:(d.cProfs||[]).find(c=>c.uid===uid)
     if(user360?.u.uid!==uid)setUserPosts(null)
+    setU360SaveStatus('')
+    u360Target.current=uid
     setUser360({u,cp})
     setU360Edit({displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:customTagText(cp?.customTag),avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,badges:(cp?.manualBadges||[]).join(', ')})
+    u360FormBaseline.current={displayName:cp?.displayName||u.name||'',username:cp?.username||'',customTag:customTagPatch(customTagText(cp?.customTag),cp?.customTag),avatarId:cp?.avatarId||'av_1',frameId:cp?.frameId||'default',points:cp?.points??0,manualBadges:cp?.manualBadges||[]}
     setU360MsgTitle('')
     setU360MsgBody('')
   }
+  const changeUserSubscription=action=>run(async()=>{
+    const review=captureSubscriptionAction({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',action,days:u360Days})
+    if(!window.confirm(subscriptionActionReview(review)))return 'اتلغى تغيير الاشتراك، مفيش تغيير.'
+    const result=await adminApi('/api/promo',{action:review.action,uid:review.uid,...(review.action==='admin_extend'?{addDays:review.addDays}:{})})
+    if(!result.ok)throw Error(result.error||'تعذر تغيير الاشتراك')
+    const isPro=review.action==='admin_extend'
+    setUser360(previous=>previous?.u.uid===review.uid?{...previous,cp:{...(previous.cp||{}),isPro,...(isPro?{proAppearanceUntil:result.expiresAt}:{proAppearanceUntil:''})}}:previous)
+    await loadStatic()
+    return isPro?`تم منح/تمديد Pro (${review.addDays} يوم) للمستخدم المحدد.`:'تم سحب اشتراك Pro من المستخدم المحدد.'
+  })
   const dbNeedle=dbQ.trim().toLowerCase()
   const mergedUsersMap={}
   ;(d.users||[]).forEach(u=>{if(u?.uid)mergedUsersMap[u.uid]=u})
@@ -667,7 +640,7 @@ function AdminSession({s}){
         </div>}
         {msg&&<div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-brand/25 bg-mint-wash px-4 py-2.5 text-[13px] font-medium text-nile dark:border-brand/30 dark:bg-brand/15 dark:text-white"><span>{msg}</span><button type="button" onClick={()=>setMsg('')} className="shrink-0 text-slate-500 hover:text-nile dark:hover:text-white" aria-label="إغلاق"><XIcon size={15}/></button></div>}
 
-        {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={()=>setUser360(null)}>
+        {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={closeUserPanel}>
       <div ref={userPanelRef} role="dialog" aria-modal="true" aria-label="ملف المستخدم" className="w-full max-w-4xl max-h-[88vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 border-b border-softgray pb-2 dark:border-night-line">
           <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم — {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {user360.cp?.referralCode||'—'} · مدعو من: {user360.cp?.referredBy||'مباشر'} · عدد دعواته: {(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length}</p>
@@ -677,7 +650,7 @@ function AdminSession({s}){
             <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات في العينة: {d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:'—'}</span>
             <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر في العينة: {d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:'—'}</span>
           </div></div>
-          <button onClick={()=>setUser360(null)} className="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night">إغلاق</button>
+          <button onClick={closeUserPanel} className="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night">إغلاق</button>
         </div>
         <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold text-brand">{user360.cp?.isPro?'PRO':'مجاني'}</p><p className="text-[10px] text-slate-500">الاشتراك</p></div>
@@ -686,7 +659,15 @@ function AdminSession({s}){
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
-        <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. عينة المنشورات حدها 10 ومن غير ترتيب زمني مضمون.</p>
+        <Button disabled={saving} onClick={()=>run(async()=>{
+          if(!window.confirm('إعادة قراءة الملف من الخادم هتستبدل مسودة الملف الحالية. تكمل؟'))return 'المسودة محفوظة.'
+          const uid=user360.u.uid,snapshot=await getDocFromServer(doc(db,'communityProfiles',uid)),cp=snapshot.exists()?snapshot.data():{},u=user360.u
+          if(u360Target.current!==uid)return 'اتغير الملف المفتوح، مفيش مسودة اتبدلت.'
+          setUser360(x=>x?.u.uid===uid?{...x,cp}:x);setU360Edit({displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagText(cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,badges:(cp.manualBadges||[]).join(', ')})
+          u360FormBaseline.current={displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagPatch(customTagText(cp.customTag),cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,manualBadges:cp.manualBadges||[]};setU360SaveStatus('اتقرت بيانات الملف من الخادم، وبدأت مسودة جديدة.');return 'اتحدث ملف المستخدم من الخادم.'
+        })}>إعادة قراءة ملف المستخدم</Button>
+        {u360SaveStatus&&<p role="status" className="rounded-xl border border-brand/30 p-3 text-xs leading-6">{u360SaveStatus}</p>}
+        <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. المنشورات20 في الدفعة مع تحميل التالي بترتيب الهوية، مش ترتيب زمني.</p>
         {u360Edit&&<div className="space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">تخصيص الحساب (اختيار مرئي مباشر)</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -728,16 +709,16 @@ function AdminSession({s}){
               {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'rounded-lg px-2 py-1 text-[10px] font-bold '+(Number(u360Days)===dn?'bg-brand text-white':'bg-white dark:bg-night-2')}>{dn} يوم</button>)}
               <input type="number" min="1" max="365" value={u360Days} onChange={e=>setU360Days(Math.max(1,Math.min(365,Number(e.target.value)||1)))} className="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-night-line dark:bg-night-2"/>
             </div>
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_extend',uid:user360.u.uid,addDays:Number(u360Days)||30})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التفعيل');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:true}}:null);await loadStatic();return `تم منح اشتراك Pro (${u360Days} يوم) للمستخدم.`})} className={btn+' bg-brand-deep text-brand-gold'}>منح Pro ({u360Days} يوم) ★</button>
-              <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_revoke_sub',uid:user360.u.uid})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر الإلغاء');setUser360(x=>x?{...x,cp:{...(x.cp||{}),isPro:false}}:null);await loadStatic();return 'تم سحب اشتراك Pro من المستخدم.'})} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
+            <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
+              <button type="button" disabled={saving} onClick={()=>changeUserSubscription('admin_extend')} className={btn+' bg-brand-deep text-brand-gold'}>منح Pro ({u360Days} يوم) ★</button>
+              <button type="button" disabled={saving} onClick={()=>changeUserSubscription('admin_revoke_sub')} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>سحب Pro</button>
             </div>
           </div>}
           {(can(s,'tickets')||can(s,'settings'))&&<div className="grid grid-cols-2 gap-2">
             <Button disabled={saving||user360.cp?.banned} onClick={()=>moderateUser('admin_ban',{mode:'mute_24h'},'تم كتم المستخدم 24 ساعة في المجتمع.')}>كتم 24 ساعة</Button>
             <Button variant="danger" disabled={saving} onClick={()=>{
               const banned=!user360.cp?.banned
-              setConfirmDlg({title:banned?'حظر من المجتمع':'فك الحظر',message:banned?'المستخدم مش هيقدر يشارك في المجتمع بعد الحظر.':'المستخدم هيقدر يشارك في المجتمع تاني.',danger:banned,onConfirm:()=>moderateUser('admin_ban',{mode:banned?'ban':'unban'},banned?'تم حظر المستخدم.':'تم فك الحظر.')})
+              moderateUser('admin_ban',{mode:banned?'ban':'unban'},banned?'تم حظر المستخدم.':'تم فك الحظر.')
             }}>{user360.cp?.banned?'فك الحظر':'حظر من المجتمع'}</Button>
             {can(s,'users')&&<Button className="col-span-2" disabled={saving} onClick={()=>{
               const verified=!user360.cp?.isVerified
@@ -747,27 +728,45 @@ function AdminSession({s}){
           {can(s,'outbound')&&<div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
             <label className="block text-[10px] font-bold text-slate-500">إرسال رسالة / إشعار مباشر لهذا المستخدم:</label>
             <input className={inp} value={u360MsgTitle} onChange={e=>setU360MsgTitle(e.target.value)} placeholder="عنوان الرسالة (مثال: تفعيل حسابك)"/>
-            <div className="flex gap-1.5">
+            <div className="flex flex-col gap-1.5 sm:flex-row">
               <input className={inp} value={u360MsgBody} onChange={e=>setU360MsgBody(e.target.value)} placeholder="نص الرسالة..."/>
-              <Button variant="primary" disabled={saving||!u360MsgBody.trim()} onClick={()=>run(async()=>{
-                const uid=user360.u.uid
-                const title=u360MsgTitle.trim()||'رسالة من إدارة رفيق'
-                await addDoc(col('messages'),{title,body:u360MsgBody.trim(),kind:'inbox',to:'group',toUids:[uid],from:user.email,ts:serverTimestamp()})
-                const response=await adminApi('/api/notify',{uids:[uid],title:'رسالة من رفيق',body:'افتح رفيق لقراءة الرسالة.'})
-                setU360MsgTitle('');setU360MsgBody('')
-                return response.ok&&response.sent>0?'تم حفظ الرسالة وإرسال إشعار.':'تم حفظ الرسالة. إشعار الموبايل ما اتأكدش.'
+              <Button className="shrink-0 whitespace-nowrap" variant="primary" disabled={saving||!u360MsgBody.trim()} onClick={()=>run(async()=>{
+                const message=captureDirectMessage({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',title:u360MsgTitle,body:u360MsgBody})
+                if(!window.confirm(directMessageReview(message)))return 'اتلغى إرسال الرسالة، المسودة لسه موجودة.'
+                const messageRef=doc(col('messages')),auditRef=doc(col('auditLog'))
+                return deliverDirectMessage({commit:async()=>{
+                  await runTransaction(db,async transaction=>writeDirectMessage({transaction,messageRef,auditRef,message,actor:user.email,timestamp:serverTimestamp()}))
+                  if(u360Target.current===message.uid){setU360MsgTitle('');setU360MsgBody('')}
+                },notify:()=>adminApi('/api/notify',{uids:[message.uid],title:'رسالة من رفيق',body:'افتح رفيق لقراءة الرسالة.'})})
               })}>إرسال</Button>
             </div>
           </div>}
-          <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?.u.uid===selectedUserUid?{...x,cp:j.profile}:x);await loadStatic();return 'تم تحديث بيانات المستخدم.'})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
+          <button type="button" disabled={saving} onClick={()=>run(async()=>{
+            setU360SaveStatus('')
+            const targetUid=user360.u.uid,afterForm={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)},patch=profilePatch(u360FormBaseline.current||{},afterForm,user360.cp||{})
+            if(!Object.keys(patch.after).length)return 'مفيش تعديل في الملف للحفظ.'
+            if(!window.confirm('مراجعة تعديل ملف المستخدم: '+targetUid+'\nالحقول المتغيرة فقط. أي تغيير متزامن يوقف الحفظ.\n'+JSON.stringify({before:patch.expected,after:patch.after},null,2)))return 'اتلغى حفظ الملف، المسودة محفوظة.'
+            const result=await adminApi('/api/community',{action:'admin_update_user',targetUid,...patch.after,expectedProfile:patch.expected,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم'})
+            if(!result.ok){setU360SaveStatus(result.error||'فشل التحديث');throw Error(result.error||'فشل التحديث')}
+            setUser360(x=>x?.u.uid===targetUid?{...x,cp:result.profile}:x);if(u360Target.current===targetUid)u360FormBaseline.current=afterForm
+            setU360SaveStatus('اتحفظت الحقول المعدّلة والتدقيق مع بعض.');await loadStatic();return 'اتحفظت الحقول المعدّلة والتدقيق مع بعض.'
+          })} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
         {postsStatus==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل منشورات المستخدم…</p>}
-        {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">منشورات المستخدم ما اتحمّلتش.</p>}
-        {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم المحمّلة ({u360Posts.length}، بحد أقصى 10):</p>
+        {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">دفعة منشورات المستخدم ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.</p>}
+        <div className="flex flex-wrap gap-2"><Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(false)}>تحديث منشورات المستخدم</Button>{userPosts?.uid===selectedUserUid&&userPosts.more&&<Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(true)}>تحميل20 منشور تالي بالهوية</Button>}</div>
+        {postsStatus==='ready'&&!u360Posts.length&&<p className="text-xs">مفيش منشورات في القراءة المؤكدة.</p>}
+        {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم المحمّلة ({u360Posts.length}،20 في الدفعة بترتيب الهوية، مش الأحدث):</p>
           {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night">
             <span className="truncate flex-1">[{p.status||'active'}] {p.title||p.body?.slice(0,55)}</span>
             <button type="button" onClick={()=>run(async()=>{
-              const result=await adminApi('/api/community',{action:'delete_item',targetType:'post',postId:p.id})
+              const accountUid=auth.currentUser?.uid,snapshot=await getDocFromServer(doc(db,'communityPosts',p.id))
+              if(!snapshot.exists())throw Error('المنشور مش موجود في القراءة الحالية.')
+              const post=snapshot.data()
+              if(post.uid!==selectedUserUid)throw Error('كاتب المنشور مش الحساب المفتوح. مفيش قرار اتبعت.')
+              if(!window.confirm('تأكيد حذف منشور المستخدم: '+(post.title||'بدون عنوان')+'\nالهوية: '+p.id+'\nالكاتب: '+post.uid+'\nالحالة: '+(post.status||'غير مسجلة')+'\n'+(post.body||'')+'\nهيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.'))return 'اتلغى حذف المنشور، مفيش تغيير.'
+              if(auth.currentUser?.uid!==accountUid)throw Error('جلسة الإدارة اتغيّرت.')
+              const result=await adminApi('/api/community',{action:'admin_moderate',targetType:'post',postId:p.id,status:'deleted',expectedContent:Object.fromEntries(['status','title','body','uid'].map(key=>[key,post[key]??null]))})
               if(!result.ok)throw new Error(result.error||'تعذر حذف المنشور')
               setUserPosts(previous=>previous?.uid===selectedUserUid?{...previous,items:previous.items.filter(post=>post.id!==p.id)}:previous)
             })} className="text-rose-600 font-bold shrink-0">حذف</button>
@@ -840,7 +839,7 @@ function AdminSession({s}){
           {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
-          {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation setMsg={setMsg}/>}
+          {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
@@ -854,15 +853,7 @@ function AdminSession({s}){
           {tab==='export'&&role==='owner'&&<AdminCustomerExport/>}
           {tab==='health'&&top&&<AdminHealth/>}
 
-          {tab==='staff'&&top&&<div className="space-y-3"><div className={card+' space-y-2'}><input className={inp} dir="ltr" placeholder="البريد الإلكتروني للمشرف" value={a.email} onChange={e=>setA({...a,email:e.target.value})}/>
-            <select className={inp} value={a.role} onChange={e=>setA({...a,role:e.target.value})}>{role==='owner'&&<option value="superadmin">Super Admin</option>}<option value="admin">Admin</option><option value="community_mod">أدمن مجتمع (Community Admin)</option><option value="moderator">Moderator</option></select>
-            {a.role==='community_mod'&&<p className="text-xs text-slate-500 dark:text-slate-400">دور أدمن المجتمع مع صلاحية التذاكر يتيح مراجعة المجتمع وسجل المنشورات والتعليقات المحذوفة. لا يمنح إعدادات أو مدفوعات تلقائيًا.</p>}
-            {a.role!=='superadmin'&&<div className="space-y-2"><div className="flex flex-wrap gap-2"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">قوالب جاهزة:</span>
-              {[['support','دعم فني فقط'],['editor','محرر محتوى'],['full','صلاحيات كاملة']].map(([pk,pl])=><button key={pk} onClick={()=>setA({...a,perms:{...ROLE_PRESETS[pk]}})} className="rounded-xl bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 text-xs font-semibold">{pl}</button>)}</div>
-              <div className="grid grid-cols-2 gap-1 text-sm">{Object.entries(PERMS).map(([k,l])=><label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!!a.perms[k]} onChange={e=>setA({...a,perms:{...a.perms,[k]:e.target.checked}})}/>{l}</label>)}</div></div>}
-            <button className={btn+' bg-brand text-white'} onClick={()=>a.email.includes('@')&&run(async()=>{await setDoc(doc(db,'admins',a.email.trim().toLowerCase()),{role:a.role,perms:a.role==='superadmin'?{}:a.perms});await audit('إضافة أو تعديل مشرف',a.role);await loadStatic()})}>حفظ المشرف</button></div>
-            {d.staff.map(x=><div key={x.email} className={card+' flex items-center justify-between'}><span dir="ltr" className="text-sm">{x.email} · {x.role}</span>
-              <button className="text-sm text-red-500 font-bold" disabled={saving} onClick={()=>confirmDelete('حذف مشرف','هيتم إلغاء صلاحيات الحساب في لوحة التحكم.',async()=>{await deleteDoc(doc(db,'admins',x.email));await audit('حذف مشرف');await loadStatic()})}>حذف</button></div>)}</div>}
+          {tab==='staff'&&top&&<AdminStaff actorRole={role}/>}
 
           {tab==='schools'&&<div className="space-y-4">
             <PageHeader title="دليل المدارس" subtitle="راجع المدارس المضافة يدويًا أو حدّث دليل المصدر الخارجي."
@@ -1308,28 +1299,10 @@ function AdminSession({s}){
             </div>
 
             <div className={card+' space-y-2.5'}>
-              <p className="font-bold text-sm">📦 مستورد JSON الموحد الذكي (يرفع ويوزع كل الأقسام تلقائياً)</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">ارفع أو الصق ملف JSON واحد (مدارس، خطوط مواصلات/باصات، إرشادات أسرة، أو خدمات)، وسيتم فرزهم وتوزيعهم تلقائياً بعد المعاينة.</p>
-              <div className="flex flex-wrap items-center gap-2">
-                <label className="cursor-pointer rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand">📁 اختيار ملف JSON<input type="file" accept=".json,application/json" className="hidden" onChange={async e=>{const f=e.target.files?.[0];if(f){setUniPreview(null);setUniJson(await f.text())}}}/></label>
-                <button type="button" onClick={previewCatalog} disabled={importing} className={btn+' bg-nile text-white text-xs'}>معاينة وتصنيف الملف</button>
-              </div>
-              <textarea rows={4} className={inp} dir="ltr" value={uniJson} disabled={importing} onChange={e=>{setUniJson(e.target.value);setUniPreview(null)}} placeholder='{"schools":[...],"transit":[...],"familyGuides":[...],"services":[...]}'/>
-              {uniPreview&&<div className="rounded-xl bg-paper p-3 text-xs space-y-2 dark:bg-night">
-                <p className="font-bold text-nile dark:text-mint">المعاينة: مدارس ({uniPreview.sch.length}) · باصات/مواصلات ({uniPreview.trB.length+uniPreview.trD.length}) · إرشادات أسرة ({uniPreview.fam.length}) · خدمات ({uniPreview.svc.length})</p>
-                <button type="button" disabled={importing} onClick={importCatalog} className={btn+' bg-brand text-white'}>{importing?'جاري الاستيراد…':'اعتماد واستيراد جميع العناصر'}</button>
-              </div>}
-            </div>
-
-            <div className={card+' space-y-2.5'}>
-              <button type="button" onClick={()=>setOpenSet(o=>({...o,patcher:!o.patcher}))} className="flex w-full items-center justify-between font-bold text-sm">
-                <span>تحديث البيانات المباشر (JSON Patcher — بدون APK جديد)</span>
-                <span className="text-xs text-brand">{openSet.patcher?'إخفاء ▲':'فتح ▼'}</span>
-              </button>
-              {openSet.patcher&&<div className="space-y-2.5 pt-2">
-              <p className="text-xs text-slate-500 dark:text-slate-400">الصق كود JSON لتحديث الخدمات أو الأسعار أو المدارس فوراً على موبايلات كل المستخدمين.</p>
-              <textarea rows={4} className={inp} dir="ltr" value={patchJson} onChange={e=>setPatchJson(e.target.value)} placeholder='{"collection":"services","items":[{"id":"id-card","note":"تحديث فوري"}]}'/>
-              <button className={btn+' bg-nile text-white dark:bg-brand'} onClick={applyJsonPatch}>تطبيق التحديث فوراً</button></div>}
+              <p className="font-bold text-sm">استيراد JSON وCSV وتحديث البيانات</p>
+              <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">المستورد الموحد وتحديث JSON موجودين في مسار مراجعة الدليل: ملف أو لصق JSON، اختيار النوع، مراجعة الحقول والمصدر والفرق، ثم نشر الصفوف المختارة بس مع سجل وتعارض آمن. مفيش نشر فوري من غير مراجعة أو إضافة تواريخ تحقق تلقائية.</p>
+              <Button disabled={!can(s,'catalog')} onClick={()=>go('data')}>فتح استيراد ومراجعة الدليل</Button>
+              {!can(s,'catalog')&&<p className="text-xs">يحتاج صلاحية الدليل. تعديل الخدمات متاح حسب صلاحية الخدمات في قسمها.</p>}
             </div>
           </div>}
           </Suspense>

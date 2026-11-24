@@ -67,3 +67,14 @@ test('Users Pro filtering and export require the matching profile source, not on
   assert.ok(src.includes('{proFilterUnavailable ? <p role="alert"'))
   assert.ok(src.includes(': <DataTable label="جدول المستخدمين"'))
 })
+
+
+test('quota rejection stays unavailable and never becomes confirmed empty',async()=>{
+ for(const error of [{code:'resource-exhausted'},{code:'firestore/resource-exhausted'},{code:'RESOURCE_EXHAUSTED'},{status:429}]){
+  assert.equal(sourceFailure(error),'quota')
+  const result=await readAdminSource(()=>Promise.reject(error))
+  assert.deepEqual(result,{state:'quota',value:null})
+  assert.equal(sourceHasData(result.state),false)
+ }
+ assert.match(sourceMessage('quota'),/حد الاستخدام/)
+})

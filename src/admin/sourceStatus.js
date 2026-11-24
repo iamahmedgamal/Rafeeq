@@ -7,6 +7,7 @@ const messages = {
   unavailable: 'الخدمة مش متاحة على الخادم ده',
   invalid: 'المصدر رجّع بيانات غير متوقعة',
   empty: 'مفيش بيانات مسجلة',
+  quota: 'المصدر وصل لحد الاستخدام، مش بيانات فاضية. بلاش تكرار التحديث؛ ميعاد الرجوع غير مؤكد.',
   error: 'حصل خطأ أثناء التحميل'
 }
 
@@ -17,6 +18,7 @@ export function sourceMessage(state) {
 export function sourceFailure(error) {
   const code = String(error?.code || '').split('/').at(-1)
   const status = error?.status
+  if (['resource-exhausted', 'RESOURCE_EXHAUSTED'].includes(code) || status === 429) return 'quota'
   if (['permission-denied', 'unauthenticated'].includes(code) || [401, 403].includes(status)) return 'forbidden'
   if (code === 'failed-precondition' || status === 503 && error?.configured === false) return 'configuration'
   if (code === 'deadline-exceeded' || error?.name === 'AbortError') return 'timeout'

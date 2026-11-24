@@ -1,3 +1,4 @@
+import {filterReviewSnapshot} from '../src/admin/filterReviewSnapshot.js'
 import crypto from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite, toFsDoc } from './_firebaseAdmin.js'
 
@@ -8,13 +9,14 @@ export function filterReviewWrite(root, { id, type, postId, commentId = '', uid,
   return { currentDocument: { exists: false }, update: { name: `${root}/communityModerationLogs/${id}`, fields: toFsDoc({ source: 'automatic_filter', status: 'pending', targetType: type, type, postId, commentId, uid, email, matchedWord, title, fullText: text, preview: (title + ' ' + text).trim().slice(0, 140), ts: nowIso }) } }
 }
 
-export async function resolveFilterReview({ base, headers, root, actor, reviewId, decision, nowIso, fetcher = fetch }) {
+export async function resolveFilterReview({ base, headers, root, actor, reviewId, decision, expectedReview, nowIso, fetcher = fetch }) {
   const fail = (status, error) => ({ status, body: { error } })
   if (!isSafeId(reviewId) || !['approve', 'reject'].includes(decision)) return fail(400, 'قرار المراجعة غير صالح.')
   const rr = await fetcher(`${base}/communityModerationLogs/${reviewId}`, { headers })
   if (!rr.ok) return fail(rr.status === 404 ? 404 : 503, 'تعذر تأكيد طلب المراجعة.')
   const raw = await rr.json(), review = fromFsDoc(raw)
   if (review.source !== 'automatic_filter' || review.status !== 'pending' || !isSafeId(review.postId) || !isSafeId(review.uid) || !['post', 'comment'].includes(review.targetType) || (review.targetType === 'comment' && !isSafeId(review.commentId)) || (review.operation && review.operation !== 'edit_post')) return fail(409, 'طلب المراجعة مش معلق أو بياناته محتاجة مراجعة.')
+  if(expectedReview!==undefined&&JSON.stringify(filterReviewSnapshot(review))!==JSON.stringify(filterReviewSnapshot(expectedReview)))return fail(409,'طلب المراجعة اتغيّر بعد القراءة. حدّث وراجع النص الحالي قبل القرار.')
   const editing = review.operation === 'edit_post'
   if (editing && review.targetType !== 'post') return fail(409, 'نوع التعديل المقترح غير صالح.')
   const path = `communityPosts/${review.postId}` + (review.targetType === 'comment' ? `/comments/${review.commentId}` : '')

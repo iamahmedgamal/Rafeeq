@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { addDoc, collection, disableNetwork, enableNetwork, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { addDoc, collection, disableNetwork, enableNetwork, getDocsFromServer, documentId, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { storedConversationMetrics, loadedConversationMetrics, mergeConversationPages } from '../utils/conversationMetrics'
 import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, ShieldCheck, User, X } from 'lucide-react'
@@ -105,29 +105,36 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   }
 
   const [direct, setDirect] = useState(false)
+  const [convScope,setConvScope]=useState('recent'),[allCursor,setAllCursor]=useState(null),[allMore,setAllMore]=useState(false)
+  const convScopeRef=useRef('recent'),convReadLock=useRef(false),convReadRevision=useRef(0),convRetry=useRef(null)
   // Direct Firestore read (rules allow staff with the AI permission). Used when /api/ai is unreachable.
   const loadDirect = async ({ more, uid, search }) => {
     const base = collection(db, 'aiConversations')
     const qy = uid ? query(base, where('uid', '==', uid), limit(200))
       : more && next ? query(base, orderBy('updatedAt', 'desc'), startAfter(next), limit(search ? 500 : 150))
       : query(base, orderBy('updatedAt', 'desc'), limit(search ? 500 : 150))
-    const rows = (await getDocsFromServer(qy)).docs.map(x => summarizeConversation({ docId: x.id, ...x.data() }))
+    const rows = (await getDocsFromServer(qy)).docs.map(x => summarizeConversation({ ...x.data(), docId: x.id }))
       .filter(c => matchesConversation(c, search))
       .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
     return { rows, nextBefore: !uid && !search && rows.length >= 150 ? rows[rows.length - 1].updatedAt : '' }
   }
-  const loadConvs = async ({ more = false, uid = forUid, search = activeQ, retry = false } = {}) => {
-    setBusy(true); setConvErr('')
+  const loadConvs = async ({ more = false, uid = forUid, search = activeQ, retry = false, scope=convScopeRef.current } = {}) => {
+    if(convReadLock.current)return
+    convRetry.current={more,uid,search,retry,scope}
+    if(scope==='all'){convReadLock.current=true;setBusy(true);setConvErr('');const revision=++convReadRevision.current;try{const snapshot=await getDocsFromServer(query(collection(db,'aiConversations'),...(uid?[where('uid','==',uid)]:[]),orderBy(documentId()),...(more&&allCursor?[startAfter(allCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==convReadRevision.current)return;setConvs(previous=>[...new Map([...(more?previous||[]:[]),...page.map(row=>summarizeConversation({...row.data(),docId:row.id}))].map(row=>[row.docId,row])).values()]);setAllCursor(page.at(-1)||null);setAllMore(snapshot.size>150);setNext('');setDirect(true);setForUid(uid);setOpened(null);convScopeRef.current=scope;setConvScope(scope)}catch(error){setConvErr('دفعة المحادثات ما اتأكدتش. النطاق والنتائج والمؤشر السابق محفوظين. '+(error?.code||''))}finally{convReadLock.current=false;setBusy(false)}return}
+    convReadLock.current=true;const revision=++convReadRevision.current;setBusy(true); setConvErr('')
+    try{
     let rows, nextBefore
-    const r = direct && !retry ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: 150, uid, q: search, before: more ? next : '' }, 30000)
+    const r = direct && !retry && convScopeRef.current==='recent' ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: 150, uid, q: search, before: more ? next : '' }, 30000)
     if (r.ok && Array.isArray(r.conversations)) { rows = r.conversations; nextBefore = r.nextBefore || ''; setDirect(false) }
     else {
       try { ({ rows, nextBefore } = await loadDirect({ more, uid, search })); setDirect(true) }
-      catch (e) { setBusy(false); if (!more) setConvs(null); setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
+      catch (e) { if(revision!==convReadRevision.current)return;setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
     }
-    setBusy(false)
-    setConvs(prev => mergeConversationPages(more ? prev : [], rows))
-    setNext(nextBefore)
+    if(revision!==convReadRevision.current)return
+    setForUid(uid);setOpened(null);setConvs(prev => mergeConversationPages(more ? prev : [], rows))
+    setNext(nextBefore);convScopeRef.current=scope;setConvScope(scope)
+    }finally{convReadLock.current=false;if(revision===convReadRevision.current)setBusy(false)}
   }
   const retryConversations = async () => {
     setBusy(true)
@@ -153,24 +160,27 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
     try { await disableNetwork(db); await enableNetwork(db) } catch { /* Each confirmed read below reports its own failure. */ }
     loadStats()
   }
-  useEffect(() => { loadConvs(); loadStats() }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { loadConvs(); loadStats();return()=>{convReadRevision.current++} }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = async c => {
+    if(busy)return
     if (direct && Array.isArray(c.messages)) {
       setOpened(c)
       const by = auth.currentUser?.email || ''
       addDoc(collection(db, 'auditLog'), { action: 'ai_conversation_read', detail: `${c.docId} — عرض من لوحة التحكم`, targetUid: c.uid || '', by, ts: new Date().toISOString() }).catch(() => {})
       return
     }
+    const revision=convReadRevision.current
     setOpeningId(c.docId)
     const r = await adminApi('/api/ai', { action: 'admin_read_conversation', docId: c.docId })
+    if(revision!==convReadRevision.current)return
     setOpeningId('')
     if (r.ok) setOpened(r.conversation); else setConvErr(r.error)
   }
-  const filterUser = uid => { setForUid(uid); setOpened(null); loadConvs({ uid }) }
-  const runSearch = e => { e?.preventDefault(); setActiveQ(q.trim()); loadConvs({ search: q.trim() }) }
+  const filterUser = uid => { if(busy)return;loadConvs({ uid }) }
+  const runSearch = e => { e?.preventDefault();if(busy)return; setActiveQ(q.trim()); if(convScope!=='all')loadConvs({ search: q.trim() }) }
 
-  const shown = (convs || []).filter(c => seg === 'all' || (seg === 'members' && c.anonymous === false) || (seg === 'guests' && c.anonymous === true) || (seg === 'fallback' && c.fallbacks > 0))
+  const shown = (convs || []).filter(c => (convScope!=='all'||matchesConversation(c,activeQ))&&(seg === 'all' || (seg === 'members' && c.anonymous === false) || (seg === 'guests' && c.anonymous === true) || (seg === 'fallback' && c.fallbacks > 0)))
   const conversationCounts = loadedConversationMetrics(convs)
 
   const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: 1000, partial: logs.length >= 1000 } : null), [stats, logs, metricNow])
@@ -194,15 +204,16 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat label="رسائل مستخدم محفوظة" value={fmtNum(conversationCounts?.questions)} icon={Bot} foot={conversationCounts?.unknownQuestions ? `مجموع المتاح؛ ${conversationCounts.unknownQuestions} محادثة من غير عدّاد مؤكد` : 'من نافذة الرسائل المحفوظة، من غير تقدير'} />
           <Stat label="محادثات باحتياطي مسجّل" value={fmtNum(conversationCounts?.fallbackConversations)} tone="warn" foot={conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده'} />
         </div>
-        <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status">{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} القائمة العادية بترجع حتى 150 محادثة في الصفحة. البحث بيفحص حتى 500 محادثة حديثة، أو 200 للمعرّف. كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها. {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
-        {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.</p>}
+        <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status">{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : convScope==='all'?'المصدر: قراءة مؤكدة مباشرة من قاعدة البيانات.':direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} {convScope==='all'?'نطاق كل السجلات بالهوية، يشمل اللي بدون تاريخ تحديث.150 في الدفعة. البحث في المحمّل فقط، مش بحث شامل. تصفية المعرّف ليها دفعات مستقلة.':'القائمة العادية بترجع حتى 150 محادثة في الصفحة. البحث بيفحص حتى 500 محادثة حديثة، أو 200 للمعرّف.'} كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها. {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
+        {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.<button type="button" disabled={busy} onClick={()=>convRetry.current&&loadConvs(convRetry.current)} className="ms-2 underline">إعادة محاولة المحادثات</button></p>}
         <Card className="mt-4 overflow-hidden" pad={false}>
           <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
+            <label className="w-full text-xs font-bold">نطاق سجل المحادثات<select aria-label="نطاق سجل المحادثات" disabled={busy} value={convScope} onChange={e=>loadConvs({scope:e.target.value})} className={inputCls}><option value="recent">الأحدث بالتاريخ</option><option value="all">كل السجلات بالهوية</option></select></label>
             <form onSubmit={runSearch} className="relative min-w-[220px] flex-1">
               <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
-              <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث في نص المحادثات (اضغط Enter)" className={inputCls + ' ps-9'} />
+              <input aria-label="بحث في المحادثات المحملة" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث في نص المحادثات (اضغط Enter)" className={inputCls + ' ps-9'} />
             </form>
-            <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['members', 'مسجلين'], ['guests', 'زوار'], ['fallback', 'رد احتياطي']]} />
+            <div className="w-full [&>div]:flex-wrap [&_button]:whitespace-nowrap"><Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['members', 'مسجلين'], ['guests', 'زوار'], ['fallback', 'رد احتياطي']]} /></div>
             <Button onClick={retryConversations} disabled={busy}><RefreshCw size={14} className={busy ? 'animate-spin' : ''} />تحديث</Button>
             <Button onClick={exportList} disabled={!shown.length}><Download size={14} />CSV</Button>
           </div>
@@ -227,13 +238,15 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                         </span>
                       </button>
                     </li>) })}
-                  {next && !activeQ && !forUid && <li className="p-3"><Button className="w-full" disabled={busy} onClick={() => loadConvs({ more: true })}>{busy ? 'جاري التحميل…' : 'تحميل محادثات أقدم'}</Button></li>}
+                  {convScope==='all'&&allMore&&<li className="p-3"><Button className="w-full" disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل150 محادثة إضافية</Button></li>}
+                  {convScope==='recent'&&next && !activeQ && !forUid && <li className="p-3"><Button className="w-full" disabled={busy} onClick={() => loadConvs({ more: true })}>{busy ? 'جاري التحميل…' : 'تحميل محادثات أقدم'}</Button></li>}
                 </ul>}
             </div>
             <div className={cx('min-h-0', !opened && 'hidden lg:block')}>
               <Thread conv={opened} who={whoOf(opened)} onClose={() => setOpened(null)} onUser={() => openUser360(opened?.uid)} onAllForUser={() => filterUser(opened?.uid)} />
             </div>
           </div>
+          {convScope==='all'&&allMore&&!shown.length&&<Button disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل150 محادثة إضافية</Button>}
         </Card>
         <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-400"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
       </>}

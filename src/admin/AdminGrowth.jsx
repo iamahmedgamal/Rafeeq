@@ -1,9 +1,10 @@
+import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { collection, disableNetwork, enableNetwork, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { collection, documentId, startAfter, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
@@ -22,17 +23,17 @@ export function AdminReferrals({ d, openUser360 }) {
   const metricNow = useMetricClock()
   const [ledger, setLedger] = useState(null)
   const [ledgerState, setLedgerState] = useState('loading')
-  const [refreshLedger, setRefreshLedger] = useState(0)
-  useEffect(() => {
-    let active = true
-    setLedger(null)
-    setLedgerState('loading')
-    readAdminSource(async () => {
-      const snapshot = await getDocsFromServer(query(collection(db, 'referrals'), orderBy('ts', 'desc'), limit(1000)))
-      return snapshot.docs.map(x => ({ id: x.id, ...x.data() }))
-    }).then(result => { if (active) { setLedger(result.value); setLedgerState(result.state) } })
-    return () => { active = false }
-  }, [refreshLedger])
+  const [ledgerScope,setLedgerScope]=useState('dated')
+  const [ledgerMore,setLedgerMore]=useState(false)
+  const ledgerCursor=useRef(null),ledgerLock=useRef(false),ledgerEpoch=useRef(0)
+  const loadLedger=async(append=false,scope=ledgerScope)=>{
+    if(ledgerLock.current)return
+    ledgerLock.current=true;const epoch=ledgerEpoch.current;if(!append){setLedger(null);ledgerCursor.current=null;setLedgerMore(false)}setLedgerState('loading')
+    const result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'referrals'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&ledgerCursor.current?[startAfter(ledgerCursor.current)]:[]),limit(REFERRAL_PAGE+1)));return referralPage(snapshot.docs)})
+    if(epoch===ledgerEpoch.current){if(result.state==='ready'){setLedger(previous=>append?mergeReferrals(previous||[],result.value.rows):result.value.rows);ledgerCursor.current=result.value.cursor;setLedgerMore(result.value.more)}setLedgerState(result.state)}
+    if(epoch===ledgerEpoch.current)ledgerLock.current=false
+  }
+  useEffect(()=>{loadLedger();return()=>{ledgerEpoch.current++;ledgerLock.current=false}},[])
   const [awardForm,setAwardForm]=useState({referralInviter:'',referralInvitee:''})
   const [awardBaseline,setAwardBaseline]=useState(null)
   const [awardState,setAwardState]=useState('loading')
@@ -76,7 +77,13 @@ export function AdminReferrals({ d, openUser360 }) {
   return (
     <div>
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
-      <PageHeader title="الدعوات" subtitle="كل رقم موضح بمصدره: أحدث 1000 دعوة مسجلة وملفات المجتمع المحمّلة. العينة مش إجمالي كل التاريخ." actions={<Button disabled={ledgerState==='loading'} onClick={async () => { setLedger(null);setLedgerState('loading'); try { await disableNetwork(db); await enableNetwork(db); setRefreshLedger(value => value + 1) } catch { setLedger(null); setLedgerState('offline') } }}>تحديث سجل الدعوات</Button>} />
+      <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. اقرأ دفعات أقدم لاستكمال السجل؛ الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
+      <label className="mb-3 block text-xs">نطاق سجل الدعوات<select aria-label="نطاق سجل الدعوات" className={inputCls} value={ledgerScope} disabled={ledgerState==='loading'} onChange={e=>{if(ledgerLock.current)return;const scope=e.target.value;setLedgerScope(scope);loadLedger(false,scope)}}><option value="dated">سجلات مؤرخة، الأحدث أولاً</option><option value="all">كل السجلات، بترتيب الهوية</option></select></label>
+      <p className="mb-2 text-xs">محمّل {ledger?.length||0} سجل دعوة، {REFERRAL_PAGE} في الدفعة. {ledgerScope==='dated'?'الترتيب بتاريخ التسجيل والهوية. السجلات بدون تاريخ مش ضمن القراءة.':'ترتيب الهوية مش زمني، ويشمل السجلات بدون تاريخ. السجل بدون تاريخ مش داخل الرسم اليومي.'} الدفعات مش لقطة ثابتة.</p>
+      {ledgerMore&&<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(true)}>{ledgerScope==='dated'?'تحميل 100 دعوة أقدم':'تحميل 100 دعوة تالية'}</Button>}
+      {ledger!==null&&ledgerState==='loading'&&<p role="status">جاري قراءة دفعة الدعوات…</p>}
+      {ledger!==null&&!['ready','empty','loading'].includes(ledgerState)&&<p role="alert">{sourceMessage(ledgerState)}. النتائج السابقة والمؤشر محفوظين. جرّب تاني أو حدّث السجل من البداية.</p>}
+
       {ledger === null && <p role={ledgerState==='loading'?'status':'alert'} className="mb-3 rounded-xl border border-line p-3 text-sm">{sourceMessage(ledgerState)}. الأرقام الناقصة مش صفر.</p>}
       {!d.profilesLoaded&&<p role="alert" className="mb-3 text-sm text-amber-700">عينة ملفات المجتمع مش مؤكدة. أسماء وأكواد وعدادات الملفات القديمة مش معروضة؛ أرقام سجل الدعوات مستقلة لو اتحمّل بنجاح.</p>}
       {metrics.excludedRows > 0 && <p className="mb-3 text-xs text-amber-700">مستبعد من عدد الدعوات الناجحة: {fmtNum(metrics.excludedRows)} سجل حالته أو بياناته غير مكتملة.</p>}
@@ -100,10 +107,10 @@ export function AdminReferrals({ d, openUser360 }) {
         </div>
       </Card>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم بتوقيت القاهرة من أحدث 1000 سجل بحالة registered">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <ColumnChart data={series} valueLabel="دعوة" emptyText="مفيش دعوات مثبتة في الفترة من العينة المحمّلة" />}</Card>
+        <Card className="xl:col-span-2" title="دعوات يومياً" subtitle="آخر 30 يوم بتوقيت القاهرة من السجل المحمّل بحالة registered">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <ColumnChart data={series} valueLabel="دعوة" emptyText="مفيش دعوات مثبتة في الفترة من العينة المحمّلة" />}</Card>
         <Card title="أكتر ناس بتدعو في العينة">{ledger === null ? <Empty title={sourceMessage(ledgerState)} /> : <BarList total={metrics.total} scaleToTotal items={inviters.slice().sort((a, b) => b.count - a.count).slice(0, 8).map(x => ({ label: x.name, value: x.count }))} emptyText="مفيش دعوات مثبتة في العينة" />}</Card>
       </div>
-      <Card className="mt-4" title="جدول أكواد الدعوة وإحصائيات كل عضو" subtitle="عدد الدعوات والنقاط من أحدث 1000 سجل فقط. عداد الملف القديم ظاهر منفصل، ومش بنحسب مكافآت قديمة بسعر النهارده.">
+      <Card className="mt-4" title="جدول أكواد الدعوة وإحصائيات كل عضو" subtitle="عدد الدعوات والنقاط من السجل المحمّل فقط. عداد الملف القديم ظاهر منفصل، ومش بنحسب مكافآت قديمة بسعر النهارده.">
         <div className="mb-3">
           <input className={inputCls} placeholder="ابحث بكود الدعوة (مثال: RFQ-...) أو الاسم أو @username..." value={codeSearch} onChange={e => setCodeSearch(e.target.value)} />
         </div>
@@ -121,7 +128,7 @@ export function AdminReferrals({ d, openUser360 }) {
           ]}
         />
       </Card>
-      <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="أحدث 1000 سجل. كل حالة معروضة زي ما اتسجلت، ومش كل الحالات دعوات ناجحة" pad={false}>
+      <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="السجل المحمّل. كل حالة معروضة زي ما اتسجلت، ومش كل الحالات دعوات ناجحة" pad={false}>
         {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
             columns={[

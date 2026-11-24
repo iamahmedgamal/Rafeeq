@@ -1,3 +1,5 @@
+import {catalogServiceValue} from './_catalogServiceSafety.js'
+import { matchesCatalogReview } from '../src/admin/catalogReview.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
@@ -83,11 +85,11 @@ export function normalizeCatalogRow(kind,row) {
 }
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value
 const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b))
-export function compareCatalogRow(row,before){
+export function compareCatalogRow(row,before,kind){
   if(!before)return 'new'
   if(row.targetNo&&typeof before.sourceDocumentDate==='string'&&before.sourceDocumentDate>row.sourceDocumentDate)return 'older'
   if(typeof before.verifiedAt==='string'&&before.verifiedAt>row.verifiedAt)return 'older'
-  return Object.entries(row).every(([key,value])=>equal(before[key],value))?'same':'changed'
+  return Object.entries(row).every(([key,value])=>kind==='services'&&key==='fees'&&Array.isArray(before.fees)?equal(before.fees.map(fee=>({label:fee.label,price:String(fee.price)})),value.map(fee=>({label:fee.label,price:String(fee.price)}))):equal(before[key],value))?'same':'changed'
 }
 
 export function planCatalogRollback(batchId,batch,reads) {
@@ -149,24 +151,27 @@ export async function handleCatalogImport(req,res){
         const before=await read(c+'/'+row.id)
         const fields=before?fromFsDoc(before):null
         const bundledPrevious=kind==='transit'&&row.value.targetNo?PUBLIC_BUSES.find(item=>item.no===row.value.targetNo):undefined
-        const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields)
-        const previous=Object.fromEntries([...Object.keys(row.value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
-        return {...row,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
+        const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields,kind)
+        const value=kind==='services'&&['new','changed'].includes(status)?catalogServiceValue(row.id,row.value,fields,now):row.value
+        const previous=Object.fromEntries([...Object.keys(value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
+        return {...row,value,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
       }))
       const entries=result.filter(row=>['new','changed'].includes(row.status))
       const id=randomUUID()
       if(entries.length&&!await commit([partialUpdateWrite(`${root}/catalogImports/${id}`,{kind,stage:'review',entries,actor:staff.email,at:now},{exists:false})]))return fail(409,'تعذر حفظ مسودة المراجعة.')
-      return res.status(200).json({ok:true,batchId:entries.length?id:'',rows:result})
+      return res.status(200).json({ok:true,batchId:entries.length?id:'',rows:result,...(entries.length?{review:{kind,stage:'review',entries,at:now}}:{})})
     }
     if(!isSafeId(batchId))return fail(400,'معرّف الدفعة غلط.')
     const raw=await read('catalogImports/'+batchId)
     const batch=fromFsDoc(raw||{})
     if(!raw||batch.kind!==kind)return fail(404,'دفعة الاستيراد مش موجودة.')
+    if(!matchesCatalogReview(batch,req.body.expectedReview))return fail(409,'دفعة المراجعة اتغيّرت أو نسخة المراجعة ناقصة. ألغِ القرار وحدّث الدفعات وراجعها من جديد.')
     const state={updateTime:raw.updateTime}
     const audit=outcome=>partialUpdateWrite(`${root}/auditLog/${randomUUID()}`,{action:'catalog_'+outcome,detail:kind+' '+batchId,by:staff.email,ts:now},{exists:false})
     if(action==='catalog_publish'||action==='catalog_reject'){
       if(batch.stage!=='review')return fail(409,'الدفعة دي اتراجعت قبل كده.')
       const selected=new Set(Array.isArray(req.body.selected)?req.body.selected:[])
+      if(action==='catalog_publish'&&(!Array.isArray(req.body.selected)||selected.size!==req.body.selected.length||[...selected].some(id=>!batch.entries.some(row=>row.id===id))))return fail(400,'اختيار الصفوف غير متوافق مع الدفعة اللي اتراجعت.')
       const entries=batch.entries.filter(row=>selected.has(row.id))
       const publish=action==='catalog_publish'
       if(publish&&!entries.length)return fail(400,'اختار الصفوف المقبولة الأول.')

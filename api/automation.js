@@ -1,3 +1,5 @@
+import {reviewSchoolSample,SCHOOL_REVIEW_LIMIT} from '../server/_schoolAutomation.js'
+import {reviewCommunitySample,MODERATION_SAMPLE_LIMIT} from '../server/_communityAutomation.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, serverError, toFsDoc } from '../server/_firebaseAdmin.js'
@@ -9,19 +11,21 @@ import { VERIFIED_SOURCES } from './radar.js'
 export {AUTOMATION_JOBS} from '../src/utils/automationJobs.js'
 import {AUTOMATION_JOBS} from '../src/utils/automationJobs.js'
 
+export function summarizeServiceFreshness(services, now = new Date()) {
+  const states = services.map(service => getPlaceFreshness({verifiedAt:service.verifiedAt}, now).status)
+  return {staleServicesCount:states.filter(state=>state==='stale').length,unverifiedServicesCount:states.filter(state=>state==='unverified').length}
+}
+
 export function runDeterministicWatchdog() {
   const started = Date.now()
   const allPlaces = Object.entries(PLACES_BY_SERVICE).flatMap(([cat, arr]) =>
-    (arr || []).map(p => normalizePlace(p, { category: cat, verifiedAt: '2026-11-17' }))
+    (arr || []).map(p => normalizePlace(p, { category: cat }))
   )
   const invalidCoords = allPlaces.filter(
     p => p.latitude === null || p.longitude === null || p.latitude < 21.5 || p.latitude > 32.0 || p.longitude < 24.5 || p.longitude > 37.0
   )
   const duplicates = detectDuplicatePlaces(allPlaces)
-  const staleServices = (BUILTIN || []).filter(s => {
-    const f = getPlaceFreshness({ verifiedAt: s.verifiedAt || '2026-11-15' })
-    return f.status === 'stale'
-  })
+  const serviceFreshness = summarizeServiceFreshness(BUILTIN || [])
 
   return {
     jobId: 'data_watchdog',
@@ -33,7 +37,7 @@ export function runDeterministicWatchdog() {
       totalServicesAudited: BUILTIN.length,
       invalidCoordinatesCount: invalidCoords.length,
       duplicatePlacesCount: duplicates.length,
-      staleServicesCount: staleServices.length,
+      ...serviceFreshness,
       verifiedSourcesCount: VERIFIED_SOURCES.length
     },
     duplicates: duplicates.slice(0, 10),
@@ -45,18 +49,19 @@ export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
 
+  const { action = 'run_job', jobId = 'data_watchdog' } = req.body || req.query || {}
   const cronHeader = req.headers['authorization'] || ''
   const isCron = Boolean(process.env.CRON_SECRET && cronHeader === `Bearer ${process.env.CRON_SECRET}`)
 
+  if(isCron&&['community_moderation','school_sync'].includes(jobId))return res.status(403).json({error:'Manual review only'})
   let triggeredBy = "cron"
   if (!isCron) {
-    const authCheck = await requireStaff(req, ['services', 'settings'])
+    const authCheck = await requireStaff(req, jobId==='community_moderation'?'community':jobId==='school_sync'?['catalog','services']:['services', 'settings'])
     if (!authCheck.ok) return res.status(authCheck.status).json({ error: authCheck.error })
     triggeredBy = authCheck.email
   }
 
   const sa = getServiceAccount()
-  const { action = 'run_job', jobId = 'data_watchdog' } = req.body || req.query || {}
 
   if (action === 'list_jobs') {
     return res.status(200).json({ ok: true, jobs: AUTOMATION_JOBS })
@@ -83,13 +88,13 @@ export default async function handler(req, res) {
         },
         executedAt: new Date().toISOString()
       }
-    } else if (jobId === 'ai_usage_monitor') {
+    } else if (['ai_usage_monitor','community_moderation','school_sync'].includes(jobId)) {
       report = {
         jobId,
         status: 'unavailable',
         durationMs: Math.max(2, Date.now() - startedAt),
         processedCount: 0,
-        summary: { note: 'سجلات المساعد مش متاحة.' },
+        summary: { note: jobId==='community_moderation'?'عينة المجتمع مش متاحة. مفيش إجراء حصل.':jobId==='school_sync'?'نسخة المدارس أو عينة المقارنة مش متاحة. مفيش إجراء حصل.':'سجلات المساعد مش متاحة.' },
         executedAt: new Date().toISOString()
       }
     } else {
@@ -108,6 +113,29 @@ export default async function handler(req, res) {
         const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
         const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
         const fsHeaders = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+
+        if(jobId==='school_sync'){
+          const [snapshotResponse,sampleResponse]=await Promise.all([
+            fetch(`${base}/schoolsCatalog/egyptschools_info`,{headers:fsHeaders}),
+            fetch(`${base}:runQuery`,{method:'POST',headers:fsHeaders,body:JSON.stringify({structuredQuery:{from:[{collectionId:'schoolsCatalog'}],orderBy:[{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:SCHOOL_REVIEW_LIMIT}})})
+          ])
+          if(!snapshotResponse.ok||!sampleResponse.ok)throw Error('School comparison unavailable')
+          const snapshot=fromFsDoc(await snapshotResponse.json()),sample=await sampleResponse.json()
+          if(!Array.isArray(sample))throw Error('Invalid school sample')
+          const rows=sample.filter(row=>row.document).map(row=>({...fromFsDoc(row.document),id:row.document.name.split('/').at(-1)}))
+          report={...report,...reviewSchoolSample(snapshot.items,rows),sourceSnapshotAt:typeof snapshot.syncedAt==='string'?snapshot.syncedAt:'',status:'success',processedCount:rows.length}
+        }
+
+        if(jobId==='community_moderation'){
+          const read=async(collection,field)=>{
+            const r=await fetch(`${base}:runQuery`,{method:'POST',headers:fsHeaders,body:JSON.stringify({structuredQuery:{from:[{collectionId:collection}],orderBy:[{field:{fieldPath:field},direction:'DESCENDING'},{field:{fieldPath:'__name__'},direction:'DESCENDING'}],limit:MODERATION_SAMPLE_LIMIT}})})
+            if(!r.ok)throw Error('Review sample unavailable')
+            const rows=await r.json();if(!Array.isArray(rows))throw Error('Invalid review sample')
+            return rows.filter(row=>row.document).map(row=>({...fromFsDoc(row.document),id:row.document.name.split('/').at(-1)}))
+          }
+          const [posts,reports]=await Promise.all([read('communityPosts','createdAt'),read('communityReports','ts')])
+          report={...report,...reviewCommunitySample(posts,reports),status:'success',processedCount:posts.length+reports.length}
+        }
 
         if (jobId === 'ai_usage_monitor') {
           const r = await fetch(`${base}/aiUsageLogs?pageSize=300`, { headers: fsHeaders })
@@ -129,10 +157,12 @@ export default async function handler(req, res) {
           }
         }
 
+        // Shared run history has broader readers than community moderation. Never persist candidate identities there.
+        const historyReport=['community_moderation','school_sync'].includes(jobId)?{jobId,status:report.status,durationMs:report.durationMs,executedAt:report.executedAt,processedCount:0,summary:{note:'نتيجة المقارنة والمراجعة مش محفوظة في سجل التشغيل المشترك. افتح المهمة بصلاحيتها للمراجعة.'}}:report
         const entry = await fetch(`${base}/automationRuns`, {
           method: 'POST',
           headers: fsHeaders,
-          body: JSON.stringify({ fields: toFsDoc({ ...report, triggeredBy }) })
+          body: JSON.stringify({ fields: toFsDoc({ ...historyReport, triggeredBy }) })
         })
         logged = entry.ok
       } catch {}

@@ -61,7 +61,10 @@ test('V13.3 Auth-gated Community rules & Full-control Dashboard features', () =>
   assert.ok(comm.includes('parentCommentId'))
   assert.ok(ac.includes('admin_update_user') && ac.includes('admin_grant_pro') && ac.includes('admin_dm_user'))
   assert.ok(ap.includes('exportPromoCodesCsv') && ap.includes('monthlyEgp'))
-  assert.ok(ad.includes('applyJsonPatch'))
+  // Direct JSON updates now share the source-validated reviewed catalog path.
+  const catalog=fs.readFileSync('src/admin/AdminCatalogImport.jsx','utf8')
+  assert.ok(ad.includes('فتح استيراد ومراجعة الدليل'))
+  assert.ok(catalog.includes('JSON للمراجعة')&&catalog.includes('catalog_preview')&&catalog.includes('catalog_publish'))
 })
 
 test('V13.3 Payment logos, hidden-by-default Pro plans, mailto proof & paymentRequests checklist', () => {
@@ -189,5 +192,5 @@ test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab
   const rd = fs.readFileSync('api/radar.js', 'utf8')
   assert.ok(rd.includes('CURATED_FAMILY_TIPS') && rd.includes('egyptschools.info/wp-json/wp/v2/school'))
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
-  assert.ok(ad.includes('community_mod') && ad.includes('حذف بيانات المستخدم'))
+  assert.ok(fs.readFileSync('src/admin/AdminStaff.jsx','utf8').includes('community_mod') && ad.includes('حذف بيانات المستخدم'))
 })

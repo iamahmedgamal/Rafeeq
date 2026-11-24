@@ -1,10 +1,16 @@
+import {commitRadarDecision,commitRadarRollback,radarServiceAfter} from './admin/radarDecision'
+import {commitRadarQueueDelete} from './admin/radarQueueDelete'
+import {radarQueuePayload} from './admin/radarQueuePayload'
+import {assertReviewedRadarQueue,RADAR_QUEUE_DESTINATIONS} from './admin/radarQueueReview'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+import {RADAR_LISTS,mergeRadarPage,radarPageResult} from './admin/radarPages'
 import { invalidateRefCache } from './utils/refCache'
 import { adminApi } from './admin/api'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { Button, PageHeader } from './admin/ui'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { addDoc, collection, deleteDoc, doc, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { addDoc, collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
@@ -38,26 +44,46 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
   const [readState,setReadState]=useState('loading')
   const [readErrors,setReadErrors]=useState([])
-  const [confirmRemove,setConfirmRemove]=useState(null)
+  const [confirmRemove,setConfirmRemove]=useState(null),[removeError,setRemoveError]=useState('')
+  const [rollbackReview,setRollbackReview]=useState(null),[rollbackError,setRollbackError]=useState('')
+  const [decisionReview,setDecisionReview]=useState(null),[decisionError,setDecisionError]=useState('')
+  const [queueReview,setQueueReview]=useState(null),[queueReviewError,setQueueReviewError]=useState('')
   const [reviewBusy,setReviewBusy]=useState(false)
   const reviewLock=useRef(false)
-  const loadAll = async () => {
+  useAdminDraftProtection(!!queueReview||!!confirmRemove||!!decisionReview||!!rollbackReview,reviewBusy)
+  const [pageState,setPageState]=useState({})
+  const pageRefs=useRef({}),pageLocks=useRef({})
+  const setters={radarChanges:setStaged,radarQueue:setQueue,serviceVersions:setSnapshots}
+  const loadPage=async(name,append=false)=>{
+    if(pageLocks.current[name])return
+    pageLocks.current[name]=true
+    const config=RADAR_LISTS[name],previous=pageRefs.current[name]||{}
+    setPageState(old=>({...old,[name]:{...old[name],state:'loading'}}))
+    try{
+      const snapshot=await getDocsFromServer(query(collection(db,name),orderBy(config.sort,'desc'),orderBy('__name__','desc'),...(append&&previous.cursor?[startAfter(previous.cursor)]:[]),limit(config.size+1)))
+      const next=radarPageResult(snapshot.docs,config.size)
+      setters[name](old=>mergeRadarPage(old,next.rows,append))
+      pageRefs.current[name]={cursor:next.cursor,more:next.more}
+      setPageState(old=>({...old,[name]:{state:'ready',more:next.more}}))
+      setReadErrors(old=>old.filter(label=>label!==config.label))
+    }catch{
+      setPageState(old=>({...old,[name]:{...old[name],state:'error'}}))
+      setReadErrors(old=>[...new Set([...old,config.label])])
+    }finally{pageLocks.current[name]=false}
+  }
+  const loadAll=async()=>{
+    if(Object.values(pageLocks.current).some(Boolean)||queueReview)return
     setReadState('loading')
-    const sources=[
-      ['radarChanges','detectedAt',40,setStaged,'التغييرات'],
-      ['radarQueue','createdAt',80,setQueue,'طابور المراجعة'],
-      ['serviceVersions','archivedAt',20,setSnapshots,'النسخ السابقة']
-    ]
-    const results=await Promise.all(sources.map(async ([name,sort,max,setRows,label])=>{
-      try{
-        const snapshot=await getDocsFromServer(query(collection(db,name),orderBy(sort,'desc'),limit(max)))
-        setRows(snapshot.docs.map(row=>({...row.data(),id:row.id})))
-        return null
-      }catch{return label}
-    }))
-    setReadErrors(results.filter(Boolean))
+    await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
     setReadState('ready')
   }
+  const pageControls=name=><div className="space-y-2 text-xs" data-testid={'radar-page-'+name}>
+    <p>المعروض سجلات محمّلة فقط، مش إجمالي التاريخ. السجلات اللي تاريخ ترتيبها ناقص مش ضمن القراءة دي.</p>
+    {pageState[name]?.state==='error'&&<p role="alert">فشلت قراءة {RADAR_LISTS[name].label}. السجلات السابقة ظاهرة للمراجعة فقط. إعادة المحاولة تحتفظ بمكان القراءة.</p>}
+    <div className="flex flex-wrap gap-2"><Button disabled={reviewBusy||!!queueReview||pageState[name]?.state==='loading'} onClick={()=>loadPage(name)}>تحديث {RADAR_LISTS[name].label}</Button>
+    {(pageState[name]?.more||pageRefs.current[name]?.more)&&<Button disabled={reviewBusy||!!queueReview||pageState[name]?.state==='loading'} onClick={()=>loadPage(name,true)}>تحميل المزيد: {RADAR_LISTS[name].label}</Button>}</div>
+    {pageState[name]?.state==='loading'&&<p role="status">جاري قراءة الدفعة…</p>}
+  </div>
 
   const review=async work=>{
     if(reviewLock.current)return
@@ -71,7 +97,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   const stageItemsToQueue = async (items, modeOverride = section) => {
     let added = 0
     for (const item of items.slice(0, 8)) {
-      if (readState!=='ready'||readErrors.includes('طابور المراجعة')) throw new Error('حدّث طابور المراجعة قبل إضافة نتائج جديدة.')
+      if (readState!=='ready'||pageState.radarQueue?.state!=='ready'||readErrors.includes('طابور المراجعة')) throw new Error('حدّث طابور المراجعة قبل إضافة نتائج جديدة.')
       if (queue.some(q => q.title === item.title && q.mode === (item.mode || modeOverride))) continue
       await addDoc(collection(db, 'radarQueue'), {
         mode: item.mode || modeOverride,
@@ -162,91 +188,19 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     }
     try {
       const reviewer = auth.currentUser?.email || 'admin'
-      const ref = doc(db, 'radarQueue', item.id)
+      radarQueuePayload(item,{reviewer,timestamp:null})
+      const {id,...expected}=item
+      const ref = doc(db, 'radarQueue', id),auditRef=doc(collection(db,'auditLog'))
       await runTransaction(db, async transaction => {
         const current = await transaction.get(ref)
-        if (!current.exists() || current.data().status !== 'pending') throw new Error('العنصر اتراجع بالفعل')
+        assertReviewedRadarQueue(current.exists()?current.data():null,expected)
         const item = current.data()
         const publish = (name, data) => {
           const target = doc(collection(db, name))
           transaction.set(target, { ...data, id: target.id })
         }
-        if (item.mode === 'schools') {
-          publish('schoolsCatalog', {
-            name: item.title,
-            area: item.area || '',
-            gov: item.gov || '',
-            type: item.type || '',
-            sourceUrl: item.sourceUrl || '',
-            reviewedBy: reviewer,
-            verifiedAt: new Date().toISOString().slice(0, 10),
-            createdAt: serverTimestamp()
-          })
-        } else if (item.mode === 'transit') {
-          publish('transitData', {
-            type: 'bus',
-            no: item.no || 'خط جديد',
-            typeLabel: item.description || 'مواصلات عامة',
-            route: item.route || item.summary || item.title,
-            fare: item.fare || 'حسب التعريفة',
-            sourceUrl: item.sourceUrl || '',
-            reviewedBy: reviewer,
-            verifiedAt: new Date().toISOString().slice(0, 10),
-            createdAt: serverTimestamp()
-          })
-        } else if (item.mode === 'trains') {
-          publish('transitData', {
-            type: 'train',
-            no: item.no || item.title,
-            line: item.route || 'القاهرة ← المحافظات',
-            dep: item.dep || 'راجع الجدول',
-            arr: item.arr || 'راجع الجدول',
-            price: item.fare || 'حسب الدرجة',
-            stops: Array.isArray(item.stops) && item.stops.length ? item.stops : [item.summary || item.title],
-            sourceUrl: item.sourceUrl || 'https://obs.enr.gov.eg',
-            reviewedBy: reviewer,
-            createdAt: serverTimestamp()
-          })
-        } else if (item.mode === 'family') {
-          publish('familyTips', {
-            title: item.title,
-            description: item.summary || item.description || item.title,
-            ageGroup: item.ageGroup || 'الكل',
-            sourceUrl: item.sourceUrl || '',
-            reviewedBy: reviewer,
-            createdAt: serverTimestamp()
-          })
-          publish('familyGuides', {
-            type: 'qa',
-            age: item.ageGroup || 'الكل',
-            q: item.title,
-            a: item.summary || item.description || item.title,
-            source: item.sourceName || 'دليل الأسرة',
-            createdAt: serverTimestamp()
-          })
-        } else if (item.mode === 'tips') {
-          publish('messages', {
-            title: item.title,
-            body: item.summary || item.description || item.title,
-            kind: 'inbox',
-            to: 'all',
-            from: reviewer,
-            ts: serverTimestamp()
-          })
-        } else {
-          publish('services', {
-            name: item.title,
-            online: 'راجع الرابط الرسمي',
-            docs: [],
-            note: item.summary || item.description || '',
-            steps: ['مراجعة التفاصيل من المصدر الرسمي'],
-            fees: [{ label: 'الرسوم', price: item.fare || 'تحدد حسب المصلحة' }],
-            link: item.sourceUrl || 'https://digital.gov.eg',
-            source: item.sourceName || 'رادار رفيق',
-            reviewedBy: reviewer,
-            verifiedAt: new Date().toISOString().slice(0, 10)
-          })
-        }
+        for(const row of radarQueuePayload(item,{reviewer,timestamp:serverTimestamp()}))publish(row.collection,row.data)
+        transaction.set(auditRef,{action:'radar_queue_publish',target:id,mode:item.mode,title:item.title||'',before:expected,by:reviewer,ts:serverTimestamp()})
         transaction.update(ref, {
           status: 'published',
           workflowStage: 'published',
@@ -255,21 +209,27 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
         })
       })
       invalidateRefCache()
-      await audit('radar_queue_publish', `${item.mode}: ${item.title} (by ${reviewer})`)
+      setQueueReview(null);setQueueReviewError('')
       setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة مع توثيق هوية المراجع!')
-      loadAll()
+      await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
     } catch (e) {
+      setQueueReviewError(e.message||'تعذر النشر. النتيجة ما اتغيرتش.');
       setMsg('تعذر النشر: ' + e.message)
     }
   }
 
-  const removeQueueItem = async (id,knowledge) => {
-    if(knowledge){
-      const result=await adminApi('/api/community',{action:'points_knowledge_reject',reference:id})
-      if(!result.ok)throw new Error(result.error)
-    }else await deleteDoc(doc(db, 'radarQueue', id))
-    setMsg('تم حذف العنصر من طابور المراجعة.')
-    await loadAll()
+  const removeQueueItem = async (item) => {
+    try{
+      if(item.knowledgeCandidate){
+        const result=await adminApi('/api/community',{action:'points_knowledge_reject',reference:item.id})
+        if(!result.ok)throw new Error(result.error)
+      }else{
+        const {id,...expected}=item
+        await runTransaction(db,transaction=>commitRadarQueueDelete({transaction,ref:doc(db,'radarQueue',id),auditRef:doc(collection(db,'auditLog')),expected,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))
+      }
+      setConfirmRemove(null);setRemoveError('');setMsg('تم حذف العنصر من طابور المراجعة. سجل التدقيق محفوظ.')
+      await loadPage('radarQueue')
+    }catch(e){setRemoveError(e.message||'تعذر إزالة النتيجة.')}
   }
 
   const stageChange = e => {
@@ -291,69 +251,46 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     })
   }
 
-  const decide = async (item, status) => {
-    try {
-      const by = auth.currentUser?.email || ''
-      const changeRef = doc(db, 'radarChanges', item.id)
-      await runTransaction(db, async transaction => {
-        const change = await transaction.get(changeRef)
-        if (!change.exists()) throw new Error('التغيير مش موجود')
-        const record = change.data()
-        if (['approved', 'published', 'rejected', 'rolled_back'].includes(record.reviewStatus)) throw new Error('التغيير اتراجع بالفعل')
-        const verifiedAt = new Date().toISOString().slice(0, 10)
-        if (status === 'approved' && record.serviceId) {
-          const serviceRef = doc(db, 'services', record.serviceId)
-          const service = await transaction.get(serviceRef)
-          const live = service.exists() ? service.data() : BUILTIN.find(entry => entry.id === record.serviceId)
-          if (!live) throw new Error('الخدمة مش موجودة')
-          transaction.set(doc(collection(db, 'serviceVersions')), {
-            serviceId: record.serviceId, serviceName: live.name, radarChangeId: item.id,
-            previousInfo: record.previousInfo || '', newInfo: record.newInfo || '',
-            snapshot: live, archivedAt: serverTimestamp(), by
-          })
-          transaction.set(serviceRef, {
-            ...live, verifiedAt, source: record.sourceAuthority || live.source || '',
-            link: record.officialSourceUrl || live.link || '',
-            lastChangeNote: record.userExplanation || record.newInfo || '',
-            reviewedBy: by, radarChangeId: item.id
-          })
-        }
-        transaction.update(changeRef, {
-          reviewStatus: status, workflowStage: status, reviewerEmail: by, lastVerified: verifiedAt,
-          approvalHistory: [...(record.approvalHistory || []), { status, by, at: new Date().toISOString() }]
-        })
-      })
-      invalidateRefCache('services')
-      await audit('radar_decide', `${item.id} → ${status}`)
-      setMsg(`تم تحديث حالة السجل إلى (${RADAR_REVIEW_STATUSES[status]?.label || status}).`)
-      loadAll()
-    } catch (e) {
-      setMsg('تعذر اعتماد التغيير: ' + e.message)
-    }
+  const openDecision=async(item,status)=>{
+    setDecisionError('')
+    try{
+      const {id,...expectedChange}=item
+      let expectedService=null,effectiveService=null
+      if(status==='approved'){
+        if(!item.serviceId)throw Error('هوية الخدمة ناقصة.')
+        const fresh=await getDocFromServer(doc(db,'services',item.serviceId))
+        expectedService=fresh.exists()?fresh.data():null
+        effectiveService=expectedService||BUILTIN.find(row=>row.id===item.serviceId)
+        radarServiceAfter(effectiveService,expectedChange,id,auth.currentUser?.email||'')
+      }
+      setDecisionReview({id,status,expectedChange,expectedService,effectiveService})
+    }catch(e){setMsg(e.message||'تعذر تحميل الخدمة للمراجعة.')}
+  }
+  const decide=async()=>{
+    const approved=decisionReview;if(!approved)return
+    try{
+      await runTransaction(db,transaction=>commitRadarDecision({transaction,changeRef:doc(db,'radarChanges',approved.id),serviceRef:approved.status==='approved'?doc(db,'services',approved.expectedChange.serviceId):null,versionRef:doc(collection(db,'serviceVersions')),auditRef:doc(collection(db,'auditLog')),...approved,actor:auth.currentUser?.email||'',timestamp:serverTimestamp(),at:new Date().toISOString()}))
+      invalidateRefCache('services');setDecisionReview(null);setMsg('اتحفظ القرار. اعتماد التحديث هنا ينشر ملاحظة مصدرية، مش استبدال الرسوم والأوراق أو توثيق الخدمة كلها.')
+      await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
+    }catch(e){setDecisionError(e.message||'تعذر حفظ القرار.')}
   }
 
-  const rollbackSnapshot = async snap => {
-    if (!snap?.serviceId || !snap?.snapshot || !snap.radarChangeId) return
-    try {
-      const by = auth.currentUser?.email || ''
-      const serviceRef = doc(db, 'services', snap.serviceId)
-      await runTransaction(db, async transaction => {
-        const service = await transaction.get(serviceRef)
-        if (service.data()?.radarChangeId !== snap.radarChangeId) throw new Error('فيه نسخة أحدث أو النسخة دي اتراجعت بالفعل')
-        transaction.set(serviceRef, {
-          ...snap.snapshot, rolledBackAt: new Date().toISOString().slice(0, 10), rolledBackBy: by
-        })
-        transaction.update(doc(db, 'radarChanges', snap.radarChangeId), {
-          reviewStatus: 'rolled_back', workflowStage: 'rolled_back'
-        })
-      })
-      invalidateRefCache('services')
-      await audit('radar_rollback', `${snap.serviceId} restored by ${by}`)
-      setMsg(`تم استرجاع النسخة السابقة من «${snap.serviceName || snap.serviceId}».`)
-      loadAll()
-    } catch (e) {
-      setMsg('فشل استعادة النسخة السابقة: ' + e.message)
-    }
+  const openRollback=async snapshot=>{
+    setRollbackError('')
+    try{
+      const {id,...expectedVersion}=snapshot
+      if(expectedVersion.schemaVersion!==2||!expectedVersion.after||!Object.hasOwn(expectedVersion,'previousCloud'))throw Error('النسخة القديمة مش مدعومة للاسترجاع الآمن. استخدم محرر الخدمة ومراجعة الحقول.')
+      const [service,change]=await Promise.all([getDocFromServer(doc(db,'services',snapshot.serviceId)),getDocFromServer(doc(db,'radarChanges',snapshot.radarChangeId))])
+      if(!service.exists()||!change.exists())throw Error('الخدمة أو قرار التحديث مش متاح.')
+      setRollbackReview({id,expectedVersion,expectedService:service.data(),expectedChange:change.data()})
+    }catch(e){setMsg(e.message||'تعذر تحميل مراجعة الاسترجاع.')}
+  }
+  const rollbackSnapshot=async()=>{
+    const captured=rollbackReview;if(!captured)return
+    try{
+      await runTransaction(db,transaction=>commitRadarRollback({transaction,serviceRef:doc(db,'services',captured.expectedVersion.serviceId),changeRef:doc(db,'radarChanges',captured.expectedVersion.radarChangeId),versionRef:doc(db,'serviceVersions',captured.id),auditRef:doc(collection(db,'auditLog')),...captured,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))
+      invalidateRefCache('services');setRollbackReview(null);setMsg('اترجعت النسخة السابقة مع سجل تدقيق.');await loadAll()
+    }catch(e){setRollbackError(e.message||'تعذر الاسترجاع.')}
   }
 
   const visibleQueue = queue.filter(q => q.mode === section && !['published','rejected'].includes(q.status))
@@ -372,9 +309,13 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       <PageHeader title="الرادار ومراجعة البيانات" actions={<Button disabled={readState==='loading'||reviewBusy} onClick={loadAll}>تحديث السجلات</Button>}/>
       {readState==='loading'&&<p role="status" className="text-sm">جاري تحميل سجلات المراجعة…</p>}
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
-      <ConfirmModal open={!!confirmRemove} danger title="حذف نتيجة من طابور المراجعة" message="النتيجة هتتشال من طابور المراجعة."
-        onCancel={()=>setConfirmRemove(null)} onConfirm={()=>{const {id,knowledgeCandidate}=confirmRemove;setConfirmRemove(null);review(()=>removeQueueItem(id,knowledgeCandidate))}}/>
-      <p className="text-xs text-slate-500 dark:text-slate-400">عدادات القوائم من أحدث 80 نتيجة مراجعة وأحدث 20 نسخة سابقة فقط، مش إجمالي التاريخ.</p>
+      <ConfirmModal open={!!rollbackReview} danger title="مراجعة استرجاع نسخة الخدمة" confirmText="تأكيد استرجاع الخدمة" confirmDisabled={reviewBusy||!!rollbackError} cancelDisabled={reviewBusy} error={rollbackError} onCancel={()=>{if(!reviewBusy){setRollbackReview(null);setRollbackError('')}}} onConfirm={()=>review(rollbackSnapshot)} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{rollbackReview?.expectedVersion.serviceId}</bdi><b className="block">{rollbackReview?.expectedVersion.serviceName}</b><span className="block">الاسترجاع يعيد السجل السابق بالكامل، أو يزيل التجاوز السحابي لو الخدمة كانت مدمجة فقط. أي تعديل أحدث يوقف العملية. النسخ القديمة غير المسجلة بالمقارنة الآمنة لا تُسترجع تلقائيًا.</span><span className="block whitespace-pre-wrap" dir="auto">{rollbackReview&&JSON.stringify(rollbackReview.expectedVersion.previousCloud,null,2)}</span></span>}/>
+      <ConfirmModal open={!!decisionReview} title="مراجعة قرار تحديث الخدمة" confirmText="تأكيد قرار التحديث" confirmDisabled={reviewBusy||!!decisionError} cancelDisabled={reviewBusy} error={decisionError} onCancel={()=>{if(!reviewBusy){setDecisionReview(null);setDecisionError('')}}} onConfirm={()=>review(decide)} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{decisionReview?.id}</bdi><b className="block">{decisionReview?.expectedChange.serviceName}</b><span className="block">القرار: {RADAR_REVIEW_STATUSES[decisionReview?.status]?.label}</span><span className="block">قبل: {decisionReview?.expectedChange.previousInfo||'غير مسجل'}</span><span className="block">المقترح: {decisionReview?.expectedChange.newInfo}</span><bdi className="block">{decisionReview?.expectedChange.officialSourceUrl}</bdi><span className="block">الاعتماد ينشر ملاحظة مصدرية فقط، مش تعديل تلقائي للرسوم أو الأوراق أو الخطوات، ومش توثيق جديد لكل حقول الخدمة. استخدم محرر الخدمة للتعديل المنظم. أي تغيير متزامن في التحديث أو الخدمة يوقف الحفظ.</span></span>}/>
+      <ConfirmModal open={!!queueReview} title="مراجعة نشر نتيجة الرادار" confirmText="تأكيد نشر النتيجة" confirmDisabled={reviewBusy||!!queueReviewError} cancelDisabled={reviewBusy} error={queueReviewError} onCancel={()=>{if(!reviewBusy){setQueueReview(null);setQueueReviewError('')}}} onConfirm={()=>review(()=>approveQueueItem(queueReview))} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{queueReview?.id}</bdi><span className="block">الوجهة: {RADAR_QUEUE_DESTINATIONS[queueReview?.mode]||'غير مدعومة'}</span><b className="block">{queueReview?.title}</b><span className="block">{queueReview?.summary||queueReview?.description||'مفيش ملخص مسجل'}</span>{queueReview?.route&&<span className="block">المسار: {queueReview.route}</span>}{queueReview?.fare&&<span className="block">نص السعر في النتيجة: {queueReview.fare}</span>}<bdi className="block">{queueReview?.sourceUrl||'مفيش رابط مصدر مسجل'}</bdi><span className="block whitespace-pre-wrap" dir="auto">{queueReview&&JSON.stringify(Object.fromEntries(Object.entries(queueReview).filter(([key])=>key!=='id')),null,2)}</span><span className="block">النشر يضيف سجلات ظاهرة للمستخدمين، مش مجرد نقل لطابور تاني. اسم الجهة أو نطاقها مش تحقق من كل التفاصيل. راجع النص والمصدر وهوية الهدف قبل التأكيد. أي تغيير في النتيجة بعد فتح المراجعة يوقف الحفظ.</span></span>}/>
+      <ConfirmModal open={!!confirmRemove} danger title={'حذف نتيجة الطابور: '+(confirmRemove?.title||'')} message={<span className="block break-words"><bdi className="block">{confirmRemove?.id}</bdi><span className="block">{confirmRemove?.summary||confirmRemove?.description||''}</span><span className="block">الإزالة من طابور المراجعة فقط، مش حذف سجلات منشورة أو سجل التدقيق. أي تغيير في النتيجة بعد فتح التأكيد يوقف الإزالة.</span></span>} error={removeError} confirmDisabled={reviewBusy||!!removeError} cancelDisabled={reviewBusy}
+        onCancel={()=>{if(!reviewBusy){setConfirmRemove(null);setRemoveError('')}}} onConfirm={()=>review(()=>removeQueueItem(confirmRemove))}/>
+
+      <p className="text-xs text-slate-500 dark:text-slate-400">عدادات القوائم تخص السجلات المحمّلة فقط. حمّل دفعات إضافية لكل قائمة للوصول للتاريخ الأقدم.</p>
       {/* Workflow Pipeline Banner */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs dark:bg-night">
         <span className="font-extrabold text-nile dark:text-mint">مسار حوكمة البيانات الصارم:</span>
@@ -440,7 +381,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
         <div className="space-y-2">
           <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة والاعتماد ({visibleQueue.length})</h3>
-          {visibleQueue.map(item => (
+          {pageControls('radarQueue')}{visibleQueue.map(item => (
             <div key={item.id} className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-200 p-3 text-xs dark:border-night-line">
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -453,10 +394,10 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                 {(item.route || item.fare) && <p className="text-[11px] font-bold text-nile dark:text-mint">{item.route ? `المسار: ${item.route}` : ''} {item.fare ? `· السعر: ${item.fare}` : ''}</p>}
                 <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
               </div>
-              <div className="flex flex-wrap gap-1.5 shrink-0">
-                <button disabled={reviewBusy||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => review(()=>approveQueueItem(item))} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
+              <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
+                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(e.message)}}}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
                 {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
-                <button disabled={reviewBusy} onClick={() => setConfirmRemove(item)} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
+                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={() => {setConfirmRemove(item);setRemoveError('')}} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>
             </div>
           ))}
@@ -494,7 +435,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
           <div className={card + ' space-y-2'}>
             <h3 className="text-sm font-bold">قائمة التغييرات المسجلة ومقارنة قبل/بعد ({staged.length})</h3>
-            {staged.map(item => (
+            {pageControls('radarChanges')}{staged.map(item => (
               <div key={item.id} className="space-y-2 rounded-xl border border-slate-200 dark:border-night-line p-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold">{item.serviceName} · {RADAR_CATEGORIES.find(c => c.id === item.category)?.label}</span>
@@ -516,9 +457,9 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                   <p className="text-[10px] text-slate-400">آخر مراجع: {item.reviewerEmail} · {item.lastVerified || ''}</p>
                 )}
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  <button disabled={reviewBusy} onClick={() => review(()=>decide(item, 'needs_verification'))} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق (Needs Verification)</button>
-                  <button disabled={reviewBusy} onClick={() => review(()=>decide(item, 'approved'))} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر (Approve & Publish)</button>
-                  <button disabled={reviewBusy} onClick={() => review(()=>decide(item, 'rejected'))} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
+                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'needs_verification'))} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق (Needs Verification)</button>
+                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'approved'))} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر (Approve & Publish)</button>
+                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'rejected'))} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
                 </div>
               </div>
             ))}
@@ -526,9 +467,9 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
           {/* Historical Snapshots & 1-Click Rollback */}
           <div className={card + ' space-y-2'}>
-            <h3 className="text-sm font-bold">⏪ النسخ التاريخية والتراجع الفوري (Historical Snapshots & Rollback — {snapshots.length})</h3>
-            <p className="text-xs text-slate-500">يتم حفظ لقطة تلقائية قبل نشر أي تعديل على الخدمات الحكومية لتتمكن من استعادتها بضغطة زر.</p>
-            {snapshots.map(s => (
+            <h3 className="text-sm font-bold">⏪ النسخ التاريخية والاسترجاع بعد المراجعة (Historical Snapshots & Rollback — {snapshots.length})</h3>
+            <p className="text-xs text-slate-500">يتم حفظ لقطة تلقائية قبل نشر أي تعديل على الخدمات الحكومية لمراجعة استرجاعها بأمان، من غير الكتابة فوق تعديلات أحدث.</p>
+            {pageControls('serviceVersions')}{snapshots.map(s => (
               <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
                 <div>
                   <p className="font-bold text-nile dark:text-white">{s.serviceName || s.serviceId}</p>
@@ -536,7 +477,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                 </div>
                 <button
                   type="button"
-                  disabled={reviewBusy} onClick={() => review(()=>rollbackSnapshot(s))}
+                  disabled={reviewBusy||pageState.serviceVersions?.state!=='ready'} onClick={() => review(()=>openRollback(s))}
                   className="rounded-lg border border-brand px-3 py-1 font-bold text-brand hover:bg-brand hover:text-white transition"
                 >
                   استعادة هذه النسخة (Rollback)

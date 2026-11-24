@@ -1,3 +1,4 @@
+import {toDate} from './admin/analytics'
 import { apiUrl } from './utils/apiBase'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {collection,documentId,getCountFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
@@ -16,12 +17,13 @@ import AgedPaymentsStatus from './admin/AgedPaymentsStatus'
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
-const auditDate=value=>value?.toDate?.()||(typeof value==='string'?new Date(value):null)
+const auditDate=value=>{try{return toDate(value)}catch{return null}}
 
 export default function AdminHealth(){
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
   const [logState,setLogState]=useState('loading'),[logCursor,setLogCursor]=useState(null),[logMore,setLogMore]=useState(false),[logError,setLogError]=useState('')
-  const logLock=useRef(false)
+  const logLock=useRef(false),logScopeRef=useRef('dated'),logRevision=useRef(0),logRetry=useRef({append:false,scope:'dated'})
+  const [logScope,setLogScope]=useState('dated'),[logSearch,setLogSearch]=useState('')
   const [agedPayments,setAgedPayments]=useState({state:'loading',value:null})
   const checkAgedPayments=async()=>{
     setAgedPayments({state:'loading',value:null})
@@ -40,17 +42,19 @@ export default function AdminHealth(){
     setAgedPayments(result)
   }
   const [showSvcDates,setShowSvcDates]=useState(false)
-  const loadLog=async(append=false)=>{
+  const loadLog=async(append=false,scope=logScopeRef.current)=>{
     if(logLock.current)return
-    logLock.current=true;setLogState('loading');setLogError('')
+    logLock.current=true;logRetry.current={append,scope};const revision=++logRevision.current;setLogState('loading');setLogError('')
     try{
-      const snap=await getDocsFromServer(query(collection(db,'auditLog'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&logCursor?[startAfter(logCursor)]:[]),limit(51)))
+      const snap=await getDocsFromServer(query(collection(db,'auditLog'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&logCursor?[startAfter(logCursor)]:[]),limit(51)))
+      if(revision!==logRevision.current)return
       const page=snap.docs.slice(0,50),rows=page.map(d=>({...d.data(),id:d.id,date:auditDate(d.data().ts)}))
       setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setLogCursor(page.at(-1)||null);setLogMore(snap.docs.length>50)
-      setLogState('ready')
-    }catch{setLogError('سجل العمليات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.');setLogState('error')}finally{logLock.current=false}
+      logScopeRef.current=scope;setLogScope(scope);setLogState('ready')
+    }catch{if(revision!==logRevision.current)return;setLogError('سجل العمليات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.');setLogState('error')}finally{logLock.current=false}
   }
-  useEffect(()=>{loadLog();checkAgedPayments()},[])
+  useEffect(()=>{loadLog();checkAgedPayments();return()=>{logRevision.current++}},[])
+  const visibleLog=log.filter(row=>!logSearch.trim()||[row.action,row.detail,row.by,row.actor,row.id].some(value=>String(value||'').toLocaleLowerCase().includes(logSearch.trim().toLocaleLowerCase())))
   const run=async()=>{
     setBusy(true);const out=[]
     try{
@@ -102,11 +106,14 @@ export default function AdminHealth(){
     </div>
     <Card title="سجل العمليات الإدارية" actions={<Button onClick={()=>loadLog(false)} disabled={logState==='loading'}>تحديث السجل</Button>}>
       {logState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
-      {logError&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{logError}</p>}
-      <p className="text-xs">محمّل {log.length} عملية،50في الدفعة. ترتيب حقل التاريخ في Firestore ثم الهوية. التواريخ النصية والطوابع الزمنية القديمة نوعين مختلفين، فده مش ترتيب زمني موحد بينهم. السجلات بدون حقل تاريخ مش ضمن القراءة، والدفعات مش لقطة ثابتة.</p>
+      {logError&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{logError}<button type="button" disabled={logState==='loading'} onClick={()=>loadLog(logRetry.current.append,logRetry.current.scope)} className="ms-2 underline">إعادة محاولة السجل</button></p>}
+      <label className="block text-xs font-bold">نطاق العمليات<select aria-label="نطاق العمليات" value={logScope} disabled={logState==='loading'} onChange={e=>loadLog(false,e.target.value)} className="mt-1 w-full rounded-xl border border-line bg-white p-2 dark:bg-night"><option value="dated">السجلات المؤرخة</option><option value="all">كل العمليات بالهوية، يشمل بدون تاريخ</option></select></label>
+      <label className="block text-xs">بحث في الإجراء أو المنفّذ أو التفاصيل، في المحمّل فقط<input aria-label="بحث في العمليات المحملة" placeholder="بحث في المحمّل: الإجراء أو المنفّذ أو التفاصيل" value={logSearch} onChange={e=>setLogSearch(e.target.value)} className="w-full rounded-xl border border-line bg-white p-2 text-xs dark:bg-night"/></label>
+      <p className="text-xs">محمّل {log.length} عملية،50في الدفعة. {logScope==='all'?'ترتيب الهوية، يشمل السجلات بدون تاريخ، مش ترتيب زمني.':'ترتيب حقل التاريخ في Firestore ثم الهوية.'} {logScope==='dated'?'التواريخ النصية والطوابع الزمنية القديمة نوعين مختلفين، فده مش ترتيب زمني موحد بينهم. السجلات بدون حقل تاريخ مش ضمن القراءة،':''} والدفعات مش لقطة ثابتة.</p>
+      {logSearch.trim()&&<p className="text-xs">نتائج البحث في المحمّل: {visibleLog.length}، مش بحث شامل في قاعدة البيانات.</p>}
       {logMore&&<Button disabled={logState==='loading'} onClick={()=>loadLog(true)}>تحميل 50 عملية إضافية</Button>}
       {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>:<ul className="space-y-2">
-        {log.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
+        {visibleLog.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
           <p className="font-bold" dir="auto">{row.action}</p>
           <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400">

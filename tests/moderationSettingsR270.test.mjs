@@ -1,0 +1,5 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {moderationSettingsDraft,moderationSettingsSnapshot} from '../src/admin/moderationSettings.js'
+test('moderation draft normalizes exactly once and keeps fixed protected names',()=>{const draft=moderationSettingsDraft({blockedWords:[' x ','x',''],whitelistWords:[' ok '],reservedUsernames:['Custom_Name']});assert.deepEqual(draft.blockedWords,['x']);assert.deepEqual(draft.whitelistWords,['ok']);assert.ok(draft.reservedUsernames.includes('custom_name'));assert.ok(draft.reservedUsernames.includes('admin'));assert.deepEqual(moderationSettingsDraft(draft),draft)})
+test('moderation snapshot distinguishes absent from empty and oversized lists are not truncated',()=>{assert.deepEqual(moderationSettingsSnapshot({}),{blockedWords:null,whitelistWords:null,reservedUsernames:null});assert.deepEqual(moderationSettingsSnapshot({blockedWords:[]}).blockedWords,[]);assert.throws(()=>moderationSettingsDraft({blockedWords:Array.from({length:501},(_,i)=>String(i))}));assert.throws(()=>moderationSettingsDraft({reservedUsernames:['not valid']}));assert.throws(()=>moderationSettingsDraft({blockedWords:'bad'}))})

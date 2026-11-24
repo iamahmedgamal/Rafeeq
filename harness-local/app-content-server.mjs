@@ -30,6 +30,7 @@ globalThis.fetch=async(url,init={})=>{
 const {default:account}=await import('../api/account.js')
 const {default:transit}=await import('../api/transit.js')
 const {default:promo}=await import('../api/promo.js')
+const {default:community}=await import('../api/community.js')
 const {default:automation}=await import('../api/automation.js')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'}
 http.createServer(async(req,res)=>{
@@ -45,12 +46,12 @@ http.createServer(async(req,res)=>{
   res.setHeader('Content-Type','application/json');res.end(JSON.stringify({currentFailure,historyFailure,commitFailure,pauseCommit,commits}));return
  }
  if(parsed.pathname.startsWith('/api/')){
-  if(req.method!=='POST'||!['/api/account','/api/transit','/api/automation','/api/promo'].includes(parsed.pathname)){res.statusCode=503;res.end(JSON.stringify({error:'Synthetic unavailable service'}));return}
+  if(req.method!=='POST'||!['/api/account','/api/transit','/api/automation','/api/promo','/api/community'].includes(parsed.pathname)){res.statusCode=503;res.end(JSON.stringify({error:'Synthetic unavailable service'}));return}
   let body='';for await(const chunk of req)body+=chunk
   const response={setHeader:(key,value)=>res.setHeader(key,value),getHeader:key=>res.getHeader(key),status(code){res.statusCode=code;return this},json(value){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(value));return this},end(){res.end();return this}}
   const payload=JSON.parse(body)
   if(apiHistoryFailure&&payload.operation==='history'){response.status(200).json({ok:true,rows:[{id:'malformed',publishedAt:{invalid:true},itemCount:'bad',source:'save'}],limit:20});return}
-  await (parsed.pathname==='/api/promo'?promo:parsed.pathname==='/api/transit'?transit:parsed.pathname==='/api/automation'?automation:account)({method:req.method,headers:req.headers,body:payload},response);return
+  await (parsed.pathname==='/api/community'?community:parsed.pathname==='/api/promo'?promo:parsed.pathname==='/api/transit'?transit:parsed.pathname==='/api/automation'?automation:account)({method:req.method,headers:req.headers,body:payload},response);return
  }
  let file=path.join(root,decodeURIComponent(parsed.pathname));if(file.endsWith('/'))file+='index.html'
  if(!file.startsWith(root)||!fs.existsSync(file)||fs.statSync(file).isDirectory())file=path.join(root,'index.html')

@@ -16,8 +16,10 @@ export function mergeBusCatalog(bundled = [], remote = []) {
       // Route-only correction cannot inherit a historic fare/schedule/pin as a
       // newly reviewed claim. Existing other records and local trip logs stay.
       if (typeof rows[index].sourceDocumentDate === 'string' && rows[index].sourceDocumentDate > item.sourceDocumentDate) continue
+      const manual=item.contentEdit?.verification==='unconfirmed'
+      if(item.contentEdit&&(!manual||!isValidHttpsUrl(item.contentEdit.sourceUrl)||!isValidIsoDate(item.contentEdit.sourceDate)||Date.parse(item.contentEdit.sourceDate)>Date.now()||!Array.isArray(item.contentEdit.fields)||!item.contentEdit.fields.length||item.contentEdit.fields.some(field=>!['route','note'].includes(field))))continue
       const route = item.route.trim(), stops = route.split(/\s+[–−—]\s+/)
-      rows[index] = { ...rows[index], from: stops[0], to: stops.at(-1), route, source: item.source, sourceDocumentDate: item.sourceDocumentDate, reviewedAt: item.verifiedAt || '', currentOperationConfirmed: false, fareVerifiedAt: undefined }
+      rows[index] = { ...rows[index], from: stops[0], to: stops.at(-1), route, source: item.source, sourceDocumentDate: item.sourceDocumentDate, reviewedAt: manual?'':item.verifiedAt || '', currentOperationConfirmed: false, fareVerifiedAt: undefined, scheduleVerifiedAt:undefined,...(manual?{contentEdit:item.contentEdit,note:typeof item.note==='string'?item.note:''}:{}) }
     } else rows.push(item)
   }
   return rows

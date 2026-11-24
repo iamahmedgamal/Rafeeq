@@ -113,6 +113,18 @@ export default function AdminAppContent() {
   useAdminDraftProtection(dirty, busy)
   const lock = useRef(false), epoch = useRef(0), mounted = useRef(true)
   const target = useMemo(() => editable.find(row => `${row.serviceId}/${row.variantId}` === pick), [pick])
+  const [historyMore,setHistoryMore]=useState(false),[historyCursor,setHistoryCursor]=useState(null),[historyBusy,setHistoryBusy]=useState(false)
+  const historyLock=useRef(false)
+  const appendHistory=async()=>{
+    if(historyLock.current||(!historyError&&(!historyMore||!historyCursor)))return
+    historyLock.current=true;setHistoryBusy(true)
+    const ticket=epoch.current,result=await appContentApi('history',historyCursor?{after:historyCursor}:{})
+    if(mounted.current&&ticket===epoch.current){
+      if(result.ok){setHistory(old=>[...new Map([...old,...result.rows].map(row=>[row.id,row])).values()]);setHistoryCursor(result.cursor);setHistoryMore(result.more===true);setHistoryError(false)}else setHistoryError(true)
+    }
+    if(mounted.current)setHistoryBusy(false)
+    historyLock.current=false
+  }
   const load = async ({ preserveMessage = false } = {}) => {
     const ticket = ++epoch.current
     setLoading(true); setReady(false)
@@ -122,7 +134,7 @@ export default function AdminAppContent() {
       setItems(head.value.items); setRevision(head.revision); setVersion(head.version || ''); setReady(true); setDirty(false)
       if (!preserveMessage) setMessage('')
     } else setMessage(head.error || 'نسخة الخادم مش متوافقة مع محرر المحتوى الآمن. الحفظ موقوف.')
-    if (versions.ok && Array.isArray(versions.rows)) { setHistory(versions.rows); setHistoryError(false) } else setHistoryError(true)
+    if (versions.ok && Array.isArray(versions.rows)) { setHistory(versions.rows); setHistoryCursor(versions.cursor||null);setHistoryMore(versions.more===true);setHistoryError(false) } else setHistoryError(true)
     setLoading(false)
   }
   useEffect(() => { mounted.current = true; load(); return () => { mounted.current = false; epoch.current++ } }, [])
@@ -182,11 +194,11 @@ export default function AdminAppContent() {
       {!items.length && ready && <p className="text-sm">مفيش تعديلات. التطبيق بيعرض النص الأصلي.</p>}
       {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold">{itemTitle(item)}</p><ItemValue item={item}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (abandon()) propose({ schemaVersion: 1, items: items.filter(row => keyText(row) !== keyText(item)) }, `إزالة تعديل ${itemTitle(item)}`) }}>مراجعة إزالة التعديل</Button></div>)}
     </Card>
-    <Card title="النسخ المحفوظة" subtitle="آخر20 نسخة أو نقطة بداية. المعاينة لوحدها مش بتنشر حاجة.">
+    <Card title="النسخ المحفوظة" subtitle="20 نسخة في الدفعة، حمّل الأقدم للتاريخ. المعاينة لوحدها مش بتنشر حاجة.">
       {historyError && <p role="alert" className="mb-2 text-xs">سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.</p>}
       {!historyError && !history.length && <p className="text-sm">مفيش نسخ محفوظة في القراءة المؤكدة.</p>}
       {history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{row.publishedAt}</bdi> · {row.itemCount} تعديل {row.source === 'baseline' ? '· نقطة البداية' : ''} {row.id === version ? '· الحالية' : ''}</span><Button data-version={row.id} disabled={busy || !ready || row.id === version || historyError} onClick={() => previewVersion(row)}>معاينة النسخة</Button></div>)}
-    </Card>
+    {(historyMore||historyError)&&<Button disabled={busy||historyBusy} onClick={appendHistory}>{historyBusy?'جاري تحميل النسخ…':historyError?'إعادة محاولة سجل النسخ':'تحميل 20 نسخة أقدم'}</Button>}</Card>
     <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
   </fieldset>
 }

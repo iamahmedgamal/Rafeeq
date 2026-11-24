@@ -7,7 +7,7 @@ import {IMPLEMENTED_AUTOMATION_JOBS} from '../src/utils/automationJobs.js'
 test('automation dashboard and API share exact identities and distinguish unimplemented work',()=>{
  assert.deepEqual(uiJobs,serverJobs);assert.equal(uiJobs[0].id,'data_watchdog');assert.equal(uiJobs.length,7)
  for(const id of IMPLEMENTED_AUTOMATION_JOBS)assert.ok(serverJobs.some(j=>j.id===id))
- assert.deepEqual([...IMPLEMENTED_AUTOMATION_JOBS],['data_watchdog','system_health','ai_usage_monitor'])
+ assert.deepEqual([...IMPLEMENTED_AUTOMATION_JOBS],['data_watchdog','system_health','ai_usage_monitor','community_moderation','school_sync'])
 })
 test('local-only fallback has report identity and no invented health score',()=>{
  const r=runDeterministicWatchdog();assert.equal(r.jobId,'data_watchdog');assert.equal(r.status,'local_fallback');assert.ok(r.processedCount>0);assert.ok(r.executedAt);assert.equal(r.summary.healthScore,undefined)

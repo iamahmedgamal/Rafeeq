@@ -1,5 +1,7 @@
+import {resolveStudioSnapshot} from './studioSnapshot'
+import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { ASSET_SIZES, profileAssets } from '../utils/profileAssets'
 import { adminApi } from './api'
@@ -22,23 +24,32 @@ export default function AdminProfileAssets() {
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const [loading,setLoading]=useState(true),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
-  const lock=useRef(false)
+  const lock=useRef(false),historyLock=useRef(false),historyEpoch=useRef(0)
+  const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false),[historyState,setHistoryState]=useState('idle')
   const dirty=JSON.stringify(draft)!==JSON.stringify(assets.find(row=>row.id===draft.id)||empty)
   useAdminDraftProtection(dirty,busy||loading)
   const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه أصل بمسودة غير محفوظة. تسيب التغييرات دي؟'))
   const choose=row=>{if(abandon())setDraft(row||empty)}
   const refresh=async()=>{
+    historyEpoch.current++
     setLoading(true);setVersion(null)
     try{
       const [head,versions]=await Promise.all([
         getDocFromServer(doc(db,'settings','profileAssets')),
-        getDocsFromServer(query(collection(db,'settings','profileAssets','versions'),orderBy('publishedAt','desc'),limit(10)))
+        readSettingsVersionPage('profileAssets')
       ])
       const id=head.data()?.version||''
-      const rows=versions.docs.map(row=>({id:row.id,...row.data()}))
-      setAssets(profileAssets(rows.find(row=>row.id===id)?.value||head.data())?.assets||[])
-      setHistory(rows);setVersion(id)
+      const rows=versions.rows
+      const config=await resolveStudioSnapshot(head.exists()?head.data():null,rows,async version=>(await getDocFromServer(doc(db,'settings','profileAssets','versions',version))).data()?.value,profileAssets)
+      setAssets(config?.assets||[])
+      setHistory(rows);setHistoryCursor(versions.cursor);setHistoryMore(versions.more);setHistoryState('ready');setVersion(id)
     }catch{setVersion(null);setMessage('الأصول وإصداراتها ما اتحمّلوش. الحفظ مقفول ومسودتك لسه موجودة.')}finally{setLoading(false)}
+  }
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current||busy||loading||review)return
+    historyLock.current=true;const epoch=historyEpoch.current;setHistoryState('loading')
+    try{const page=await readSettingsVersionPage('profileAssets',append?historyCursor:null);if(epoch!==historyEpoch.current)return;setHistory(previous=>append?[...new Map([...previous,...page.rows].map(row=>[row.id,row])).values()]:page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
+    catch{if(epoch===historyEpoch.current)setHistoryState('error')}finally{historyLock.current=false}
   }
   useEffect(()=>{refresh()},[])
   const addStarters=async()=>{
@@ -98,14 +109,14 @@ export default function AdminProfileAssets() {
     if(!restore&&!value){setMessage('اكتب اسم وارفع صورة مناسبة. الحد الأقصى 12 أصل.');return}
     const selected=restore?history.find(row=>row.id===restore):null
     if(restore&&!selected){setMessage('الإصدار مش موجود في السجل المحمّل.');return}
-    setReviewError('');setReview({type:restore?'restore':'asset',restore,value,baseVersion:version,title:restore?'استرجاع إصدار الأصول':'حفظ الأصل: '+draft.name,items:restore?(selected.value?.assets||[]):[draft],publishedAt:selected?.publishedAt})
+    setReviewError('');setReview({type:restore?'restore':'asset',restore,restoreValue:selected?.value,value,baseVersion:version,title:restore?'استرجاع إصدار الأصول':'حفظ الأصل: '+draft.name,items:restore?(selected.value?.assets||[]):[draft],publishedAt:selected?.publishedAt})
   }
   const save=async()=>{
     if(lock.current||!review||reviewError)return
     lock.current=true;setBusy(true)
     const approved=review
     try{
-      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore}:{value:approved.value})})
+      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore,expectedRestoreValue:approved.restoreValue}:{value:approved.value})})
       if(result.ok){if(approved.type!=='starters')setDraft(empty);setReview(null);await refresh();setMessage('اتحفظ إصدار جديد.')}
       else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
@@ -130,10 +141,11 @@ export default function AdminProfileAssets() {
       {message&&<p role="status" className="mt-2 text-sm">{message}</p>}
     </Card>
     <Card title="الإصدارات">
-      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 text-sm"><bdi>{row.publishedAt}</bdi><Button disabled={busy||version===row.id} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
+      <p className="text-xs">محمّل {history.length} إصدار،15في الدفعة. ترتيب تاريخ النشر والهوية. السجل بدون تاريخ نشر مش ضمن القراءة، والدفعات مش لقطة ثابتة. تحميل التاريخ مش بيستبدل المسودة.</p><div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإصدارات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>{historyState==='loading'&&<p role="status">جاري قراءة تاريخ الإصدارات…</p>}{historyState==='error'&&<p role="alert">التاريخ ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
+      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 text-sm"><span className="min-w-0"><bdi className="block">{row.publishedAt}</bdi><bdi className="block break-all text-xs">{row.id}</bdi></span><Button disabled={busy||version===row.id} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
     </fieldset>
     {loading&&<p role="status">جاري تحميل الأصول من الخادم…</p>}
-    <ConfirmModal open={!!review} title={review?.title} confirmText="تأكيد حفظ الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={save} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words">{review?.type==='restore'&&<span className="block">الإصدار: {review.restore} · {review.publishedAt}. الاسترجاع يستبدل المجموعة كإصدار جديد ويلغي المسودة المفتوحة عند نجاحه. السجل مش بيتحذف.</span>}{review?.items?.map(item=><span key={item.id} className="block rounded-xl border p-2"><img src={item.image} alt={'مراجعة '+item.name} className="mx-auto max-h-24 max-w-full rounded-lg"/><b className="block">{item.name}</b><bdi className="block break-all">{item.id}</bdi><span className="block">{ASSET_SIZES[item.kind]?.label} · {item.access==='pro'?'Pro':'الكل'} · {item.enabled?'متاح للاختيار':'مسودة غير متاحة'} · {item.motion?'حركة خفيفة':'ثابت'}</span></span>)}{review?.type==='starters'&&<span className="block">الإضافة كمسودات غير متاحة للاختيار. مسودتك المفتوحة هتفضل موجودة.</span>}<span className="block">الإلغاء يحافظ على المسودة. أي إصدار متزامن يوقف الحفظ.</span></span>}/>
+    <ConfirmModal open={!!review} title={review?.title} confirmText="تأكيد حفظ الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={save} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words">{review?.type==='restore'&&<span className="block">الإصدار: <bdi>{review.restore}</bdi><bdi className="block">{review.publishedAt}</bdi> الاسترجاع يستبدل المجموعة كإصدار جديد ويلغي المسودة المفتوحة عند نجاحه. السجل مش بيتحذف.</span>}{review?.items?.map(item=><span key={item.id} className="block rounded-xl border p-2"><img src={item.image} alt={'مراجعة '+item.name} className="mx-auto max-h-24 max-w-full rounded-lg"/><b className="block">{item.name}</b><bdi className="block break-all">{item.id}</bdi><span className="block">{ASSET_SIZES[item.kind]?.label} · {item.access==='pro'?'Pro':'الكل'} · {item.enabled?'متاح للاختيار':'مسودة غير متاحة'} · {item.motion?'حركة خفيفة':'ثابت'}</span></span>)}{review?.type==='starters'&&<span className="block">الإضافة كمسودات غير متاحة للاختيار. مسودتك المفتوحة هتفضل موجودة.</span>}<span className="block">الإلغاء يحافظ على المسودة. أي إصدار متزامن يوقف الحفظ.</span></span>}/>
   </div>
 }

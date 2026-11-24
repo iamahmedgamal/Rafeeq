@@ -11,3 +11,13 @@ test('live and entitlement version history continues independently of current dr
  assert.ok(source.includes('النتائج السابقة والمؤشر محفوظين'))
  assert.ok(source.includes('تحميل 15 إصدار إضافي'))
 })
+test('card and profile studios page history without replacing draft and ignore superseded reads',()=>{
+ for(const file of ['AdminCardsStudio.jsx','AdminProfileAssets.jsx']){
+  const source=fs.readFileSync(new URL('../src/admin/'+file,import.meta.url),'utf8')
+  assert.ok(source.includes('append?historyCursor:null'))
+  assert.ok(source.includes('if(epoch!==historyEpoch.current)return'))
+  assert.ok(source.includes('historyEpoch.current++'))
+  assert.ok(source.includes('النتائج السابقة والمؤشر محفوظين'))
+  assert.ok(source.includes('تحميل 15 إصدار إضافي'))
+ }
+})

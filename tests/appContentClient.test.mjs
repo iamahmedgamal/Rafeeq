@@ -48,3 +48,9 @@ test('content client rejects unknown operations before identity or network acces
  const client=createAppContentClient({getToken:async()=>{called=true},fetcher:async()=>{called=true}})
  assert.equal((await client('other')).code,'invalid-argument');assert.equal(called,false)
 })
+test('content history validates continuation cursor and preserves old-server compatibility',async()=>{
+ const row={id:'local-one',publishedAt:stamp,itemCount:1,source:'save'},history={ok:true,rows:[row],limit:20,more:true,cursor:{id:row.id,publishedAt:stamp}}
+ assert.equal((await clientFor(history)('history')).ok,true)
+ for(const patch of [{more:'true'},{cursor:{id:'other',publishedAt:stamp}},{cursor:{id:row.id,publishedAt:'invalid'}},{cursor:null},{rows:[]}])assert.equal((await clientFor({...history,...patch})('history')).ok,false)
+ assert.equal((await clientFor({ok:true,rows:[],limit:20,more:false,cursor:null})('history')).ok,true)
+})
