@@ -1,0 +1,5 @@
+# Product draft protection, r192
+
+Local implementation only. Product editor now tracks the selected baseline and protects changed product text, staged JSON batch and criteria selection through the shared cancelable navigation guard. Refresh and selecting a different product/candidate/new product ask before abandoning edits. Replacing JSON with research leads asks before overwriting. Successful product save establishes a new clean baseline. No product criteria, sources or live data changed.
+
+Actual full built dashboard/local Firestore with two fictional products: changed name survives declined record switch, declined refresh and declined dashboard navigation; explicit confirmation switches to the other product.925 regular tests, lint and production build pass.390light/320dark retained-draft pixels inspected, no overflow.96 rules result retained from r191, no rule changes. This protects accidental draft loss, not a full editor workflow claim. No live reads/writes, CI, push, APK or publication.

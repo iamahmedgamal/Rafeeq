@@ -1,3 +1,4 @@
+import {useAdminDraftProtection} from './useAdminDraftProtection'
 import ProductHistory from './ProductHistory'
 import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getCountFromServer, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
@@ -13,6 +14,7 @@ const clean = () => ({classification:'unknown',alternatives:[]})
 
 export default function AdminProducts({ canSetCriteria=false }) {
   const [draft,setDraft] = useState(clean)
+  const [draftBase,setDraftBase]=useState(clean)
   const [result,setResult] = useState({})
   const [suggestion,setSuggestion] = useState(null)
   const [sourceId,setSourceId] = useState('')
@@ -29,6 +31,9 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const [cursor,setCursor]=useState(null)
   const [indexCursor,setIndexCursor]=useState('')
   const [indexDone,setIndexDone]=useState(false)
+  const dirty=JSON.stringify(draft)!==JSON.stringify(draftBase)||!!batchText.trim()||JSON.stringify(candidateCriteria)!==JSON.stringify(criteria?.required||['campaign'])
+  useAdminDraftProtection(dirty,busy)
+  const abandon=()=>!busy&&(!dirty||window.confirm('فيه مسودة منتج أو دفعة غير محفوظة. تتجاهلها؟'))
   const pageProducts=async(after=null)=>{
     const page=await getDocsFromServer(query(collection(db,'products'),orderBy(documentId()),...(after?[startAfter(after)]:[]),limit(51)))
     setCursor(page.size>50?page.docs[49]:null)
@@ -90,9 +95,10 @@ export default function AdminProducts({ canSetCriteria=false }) {
     setReviewed(false)
   }
   const pick = (record = clean(), candidate = null) => {
-    setDraft(record);setSuggestion(candidate);setSourceId(candidate?.id || '');setPreview(false);setReviewed(false);setMessage('')
+    setDraft(record);setDraftBase(record);setSuggestion(candidate);setSourceId(candidate?.id || '');setPreview(false);setReviewed(false);setMessage('')
   }
   const openSuggestion = async row => {
+    if(!abandon())return
     setBusy(true);setMessage('')
     try {
       const id = row.productId || row.gtin
@@ -132,13 +138,13 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const products = result.products?.value || []
   const suggestions = (result.pending?.value || []).filter(row=>row.status==='pending')
   return <div className="space-y-4">
-    <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button disabled={busy||pendingBusy} onClick={()=>{refresh();loadCriteria()}}>تحديث</Button>}/>
+    <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button disabled={busy||pendingBusy} onClick={()=>{if(abandon()){pick();setBatchText('');setBatchPreview(null);refresh();loadCriteria()}}}>تحديث</Button>}/>
     <p role="status" className="text-sm">منشور: {result.publishedCount?.value??sourceMessage(result.publishedCount?.state||'loading')} · قيد المراجعة: {result.pendingCount?.value??sourceMessage(result.pendingCount?.state||'loading')}</p>
     {result.publishedCount?.value===0&&<p className="rounded-xl border border-line p-3 text-sm dark:border-night-line">الدليل مفيهوش سجلات منشورة. افتح سجل جديد أو راجع اقتراح من Radar، سجّل المصدر وتاريخ المراجعة، وانشر السجل من هنا.</p>}
     <Card title="استيراد دفعة للمراجعة">
       <div className="space-y-2">
         <label className="grid gap-1 text-sm">سجلات JSON<textarea dir="ltr" rows={4} maxLength={16000} className={inputCls} value={batchText} onChange={event=>{setBatchText(event.target.value);setBatchPreview(null)}}/></label>
-        <div className="flex flex-wrap gap-2"><Button onClick={()=>{setBatchText(JSON.stringify(PRODUCT_REVIEW_LEADS,null,2));setBatchPreview(null)}}>حمّل مراجع البحث المرشحة</Button><Button onClick={inspectBatch}>معاينة الدفعة</Button><Button disabled={busy||!batchPreview} onClick={stageBatch}>حفظ في Radar</Button></div>
+        <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(!batchText.trim()||window.confirm('تستبدل مسودة الدفعة بالمراجع المرشحة؟')){setBatchText(JSON.stringify(PRODUCT_REVIEW_LEADS,null,2));setBatchPreview(null)}}}>حمّل مراجع البحث المرشحة</Button><Button onClick={inspectBatch}>معاينة الدفعة</Button><Button disabled={busy||!batchPreview} onClick={stageBatch}>حفظ في Radar</Button></div>
         {batchPreview&&<ul className="space-y-1">{batchPreview.map(row=><li key={row.key} className="break-words text-sm">{row.name} · <a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر المرشح</a></li>)}</ul>}
       </div>
     </Card>
@@ -160,7 +166,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
     </Card>
     <Card title="السجلات">
       <p role="status" className="text-sm">{result.products ? sourceMessage(result.products.state):'جاري التحميل…'}</p>
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>pick()} disabled={busy}>إضافة منتج</Button>{products.map(row=><Button key={row.id} onClick={()=>pick(row)} disabled={busy}><span dir="auto">{row.name||row.nameEn}{!row.listed?' · غير منشور':currentProductClassification(row,criteria)==='unknown'?' · محتاج مراجعة':''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(abandon())pick()}} disabled={busy}>إضافة منتج</Button>{products.map(row=><Button key={row.id} onClick={()=>{if(abandon())pick(row)}} disabled={busy}><span dir="auto">{row.name||row.nameEn}{!row.listed?' · غير منشور':currentProductClassification(row,criteria)==='unknown'?' · محتاج مراجعة':''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
         {cursor&&<Button disabled={busy} onClick={async()=>{setBusy(true);try{const value=await pageProducts(cursor);setResult(current=>({...current,products:{state:'ready',value}}))}catch{setMessage('الصفحة التالية ما اتحمّلتش.')}finally{setBusy(false)}}}>الصفحة التالية</Button>}
         <Button disabled={busy||indexDone} onClick={runIndex}>{indexDone?'الفهرسة اكتملت':indexCursor?'كمّل فهرسة السجلات':'فهرس السجلات القديمة'}</Button>
       </div>
