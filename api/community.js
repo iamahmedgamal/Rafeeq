@@ -939,6 +939,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const beforeRaw = await beforeResponse.json(), before = fromFsDoc(beforeRaw)
       if (['deleted','deleted_by_user'].includes(before.status) || before.deletedByUser) return res.status(409).json({ error: 'المحتوى المحذوف محفوظ في السجل للقراءة فقط.' })
       if ((req.body?.expectedBody !== undefined && req.body.expectedBody !== before.body) || (req.body?.expectedTitle !== undefined && req.body.expectedTitle !== before.title)) return res.status(409).json({ error: 'المحتوى اتغير. احتفظ بتعديلك وراجع آخر نسخة.' })
+      if(title!==undefined&&String(title).trim().length>120)return res.status(400).json({error:'العنوان حدّه120 حرف، من غير قص تلقائي'})
+      if(body!==undefined&&String(body).trim().length>(targetType==='comment'?1000:1500))return res.status(400).json({error:'النص أطول من الحد المسموح، من غير قص تلقائي'})
       const fields = { updatedAt: nowIso, editedAt: nowIso, editedByAdmin: true }
       if (targetType === 'post' && title !== undefined) fields.title = String(title).trim().slice(0, 120)
       if (body !== undefined) fields.body = String(body).trim().slice(0, targetType === 'comment' ? 1000 : 1500)

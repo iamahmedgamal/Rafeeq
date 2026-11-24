@@ -37,6 +37,7 @@ export default function AdminCommunity({ onInspectUser }) {
   const [postMore, setPostMore] = useState(false)
   const [postBusy, setPostBusy] = useState(false)
   const [commentHistory, setCommentHistory] = useState({})
+  const commentReadLocks=useRef(new Set())
   const [legacyReports,setLegacyReports]=useState([])
   const [reports, setReports] = useState([])
   const [reportCursor,setReportCursor]=useState(null),[reportMore,setReportMore]=useState(false),[reportBusy,setReportBusy]=useState(false),[reportError,setReportError]=useState('')
@@ -49,8 +50,12 @@ export default function AdminCommunity({ onInspectUser }) {
   const [reservedText, setReservedText] = useState(RESERVED_USERNAMES.join(', '))
   const [usersMap, setUsersMap] = useState({})
   const [q, setQ] = useState('')
-  const [editComment,setEditComment]=useState(null),[commentSaving,setCommentSaving]=useState(false)
-  const commentSaveLock=useRef(false)
+  const [editComment,setEditComment]=useState(null)
+  const [editReview,setEditReview]=useState(null),[editSaving,setEditSaving]=useState(false),[editError,setEditError]=useState('')
+  const commentSaving=editSaving
+  const editLock=useRef(false)
+  const planEdit=(target,body,title)=>{const text=String(body||'').trim(),heading=title===undefined?undefined:String(title||'').trim();if(text.length<2||text.length>(target.type==='comment'?1000:1500)||heading?.length>120){setMsg('راجع النص: من2 إلى'+(target.type==='comment'?'1000':'1500')+' حرف، والعنوان حتى120، من غير قص تلقائي.');return}setEditError('');setEditReview({...target,body:text,...(heading!==undefined?{title:heading}:{}),accountUid:auth.currentUser?.uid})}
+  const commitEdit=async()=>{if(editLock.current||!editReview||editError)return;editLock.current=true;setEditSaving(true);try{const review=editReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_edit',targetType:review.type,postId:review.postId,...(review.commentId?{commentId:review.commentId}:{}),body:review.body,...(review.title!==undefined?{title:review.title}:{}),expectedBody:review.expectedBody,...(review.expectedTitle!==undefined?{expectedTitle:review.expectedTitle}:{})});if(!ok)throw Error('الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وحدّث المحتوى قبل محاولة جديدة.');if(review.type==='comment'){await loadCommentHistory(review.postId);setEditComment(null)}else setEditId(null);setEditReview(null);setMsg('النص وسجل المراجعة اتحفظوا مع بعض. وسم التعديل بيظهر للناس.')}catch(error){setEditError(error.message)}finally{editLock.current=false;setEditSaving(false)}}
   const [editExpected,setEditExpected]=useState(null)
   const [editId, setEditId] = useState(null)
   const [editTitle, setEditTitle] = useState('')
@@ -71,7 +76,7 @@ export default function AdminCommunity({ onInspectUser }) {
   const [dmTarget, setDmTarget] = useState(null) // { uid, email, name, body }
   const [msg, setMsg] = useState('')
   listsDirtyRef.current=!!listsLoadedText&&(blockedText!==listsLoadedText.blocked||whitelistText!==listsLoadedText.white||reservedText!==listsLoadedText.reserved)
-  useAdminDraftProtection(!!(editUser||profileReview||dmTarget?.body?.trim()||dmReview||grantReview||listsReview||contentReview||reportReview||memberReview||controlReview)||listsDirtyRef.current,dmSaving||grantSaving||profileSaving||listsSaving||contentSaving||reportSaving||memberSaving||controlSaving)
+  useAdminDraftProtection(!!(editId||editComment||editReview||editUser||profileReview||dmTarget?.body?.trim()||dmReview||grantReview||listsReview||contentReview||reportReview||memberReview||controlReview)||listsDirtyRef.current,editSaving||dmSaving||grantSaving||profileSaving||listsSaving||contentSaving||reportSaving||memberSaving||controlSaving)
 
   const [dataLoading,setDataLoading]=useState(false),[dataLoaded,setDataLoaded]=useState(false),[dataError,setDataError]=useState('')
   const dataRevision=useRef(0)
@@ -149,13 +154,14 @@ export default function AdminCommunity({ onInspectUser }) {
   }
   const loadCommentHistory=async(postId,more=false)=>{
     const current=commentHistory[postId]
-    if(current?.busy)return
+    if(commentReadLocks.current.has(postId))return
+    commentReadLocks.current.add(postId)
     setCommentHistory(old=>({...old,[postId]:{...current,open:true,busy:true,error:''}}))
     try{
-      const filters=[orderBy('createdAt','desc'),...(more&&current?.cursor?[startAfter(current.cursor)]:[]),limit(50)]
+      const filters=[orderBy(documentId()),...(more&&current?.cursor?[startAfter(current.cursor)]:[]),limit(51)]
       const snapshot=await getDocs(query(collection(db,'communityPosts',postId,'comments'),...filters))
-      setCommentHistory(old=>({...old,[postId]:{open:true,busy:false,error:'',rows:[...(more?current?.rows||[]:[]),...snapshot.docs.map(d=>({...d.data(),id:d.id}))],cursor:snapshot.docs.at(-1)||null,more:snapshot.size===50}}))
-    }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}
+      setCommentHistory(old=>({...old,[postId]:{open:true,busy:false,error:'',rows:[...(more?current?.rows||[]:[]),...snapshot.docs.slice(0,50).map(d=>({...d.data(),id:d.id}))],cursor:snapshot.docs.slice(0,50).at(-1)||null,more:snapshot.size>50}}))
+    }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}finally{commentReadLocks.current.delete(postId)}
   }
 
   const editUserRef=useModal(!!editUser,()=>{if(!profileSaving&&!profileReview&&window.confirm('تجاهل مسودة العضو؟'))setEditUser(null)})
@@ -205,13 +211,7 @@ export default function AdminCommunity({ onInspectUser }) {
     try{const plan=reportReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_moderate',targetType:plan.report.targetType,postId:plan.report.postId,commentId:plan.report.commentId,status:plan.status,reportId:plan.report.id,expectedReport:plan.report});if(!ok)throw Error('تعذر تأكيد القرار. حدّث السجل وراجع قبل محاولة جديدة.');setReportReview(null);setMsg('قرار المحتوى وإغلاق البلاغ وسجل المراجعة اتحفظوا مع بعض.')}
     catch(error){setReportSaveError(error.message)}finally{reportSaveLock.current=false;setReportSaving(false)}
   }
-  const saveCommentEdit=async()=>{
-    if(!editComment||commentSaveLock.current)return
-    const current=editComment
-    commentSaveLock.current=true;setCommentSaving(true)
-    try{if(await callAdmin({action:'admin_edit',targetType:'comment',postId:current.postId,commentId:current.id,body:current.body,expectedBody:current.expectedBody})){await loadCommentHistory(current.postId);setEditComment(null);setMsg('اتحفظ التعليق. وسم التعديل بيظهر للناس.')}}
-    finally{commentSaveLock.current=false;setCommentSaving(false)}
-  }
+  const saveCommentEdit=()=>{if(!editComment)return;planEdit({type:'comment',postId:editComment.postId,commentId:editComment.id,expectedBody:editComment.expectedBody},editComment.body)}
   const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
   const saveFilterReview=async(reviewId,decision)=>{if(reviewSaveLock.current)return;reviewSaveLock.current=true;setReviewSaving(true);try{if(await callAdmin({action:'admin_review_filtered',reviewId,decision}))setMsg(decision==='approve'?'الموافقة اتحفظت والمحتوى اتحدّث. مفيش نقاط أو عقوبات تلقائية.':'طلب المراجعة اتقفل من غير نشر النص المقترح. النص محفوظ ومفيش حظر تلقائي.')}finally{reviewSaveLock.current=false;setReviewSaving(false)}}
   const splitList=text=>text.split(/[,\n،]+/).map(x=>x.trim()).filter(Boolean)
@@ -259,6 +259,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmModal open={!!editReview} title="مراجعة تعديل محتوى المجتمع" confirmText="تأكيد حفظ النص" cancelText="رجوع للنص" confirmDisabled={editSaving||!!editError} cancelDisabled={editSaving} error={editError} onCancel={()=>{if(!editSaving){setEditReview(null);setEditError('')}}} onConfirm={commitEdit} message={editReview?<span className="block space-y-3 break-words [overflow-wrap:anywhere]"><b className="block">{editReview.type==='comment'?'تعديل تعليق':'تعديل منشور'}</b><span className="block" dir="ltr">{editReview.postId}{editReview.commentId?' / '+editReview.commentId:''}</span><span className="block">النص الحالي المقروء</span>{editReview.expectedTitle!==undefined&&<b className="block whitespace-pre-wrap">{editReview.expectedTitle}</b>}<span className="block whitespace-pre-wrap">{editReview.expectedBody}</span><b className="block">النص بعد الحفظ</b>{editReview.title!==undefined&&<b className="block whitespace-pre-wrap">{editReview.title}</b>}<span className="block whitespace-pre-wrap">{editReview.body}</span><span className="block">هيظهر للناس وسم التعديل. النص وسجل المراجعة يتحفظوا مع بعض. مفيش تغيير حالة النشر أو النقاط. أي تغيير متزامن يوقف الحفظ. الرجوع يحتفظ بالمسودة.</span></span>:''}/>
       <ConfirmModal open={!!dmReview} title="مراجعة رسالة العضو" confirmText="تأكيد إرسال الرسالة" cancelText="رجوع للرسالة" confirmDisabled={dmSaving||!!dmError} cancelDisabled={dmSaving} error={dmError} onCancel={()=>{if(!dmSaving){setDmReview(null);setDmError('')}}} onConfirm={commitDirectDm} message={dmReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{dmReview.name||'بدون اسم'}</b><span className="block" dir="ltr">{dmReview.uid} · {dmReview.email||'بدون بريد'}</span><span className="block whitespace-pre-wrap">{dmReview.body}</span><span className="block">هتوصله كتذكرة دعم يقدر يرد عليها، مش بريد إلكتروني أو حملة عامة. الرسالة وسجل المراجعة يتحفظوا مع بعض. الإلغاء يحتفظ بالمسودة.</span></span>:''}/>
       <ConfirmModal open={!!grantReview} title="مراجعة منحة Pro للعضو" confirmText="تأكيد منحة30 يوم" cancelText="إلغاء المنحة" confirmDisabled={grantSaving||!!grantError} cancelDisabled={grantSaving} error={grantError} onCancel={()=>{if(!grantSaving){setGrantReview(null);setGrantError('')}}} onConfirm={commitGrant} message={grantReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{grantReview.name||'بدون اسم'}</b><span className="block" dir="ltr">{grantReview.uid}</span><span className="block">منحة إدارية30 يوم. بتضاف لنهاية الاشتراك المستقبلية لو موجودة، وإلا بتبدأ من وقت الحفظ. مش تحصيل فلوس أو دفع أو استرداد.</span><span className="block">النهاية المقروءة: {grantReview.subscription?.expiresAt||'غير مسجلة'}</span><span className="block">الاشتراك وعلامة Pro وسجل المراجعة يتحفظوا مع بعض. أي تغيير متزامن يوقف الحفظ. الإلغاء من غير تغيير.</span></span>:''}/>
       <ConfirmModal open={!!profileReview} title="مراجعة تعديل عضو المجتمع" confirmText="تأكيد تعديل العضو" cancelText="رجوع للمسودة" confirmDisabled={profileSaving||!!profileError} cancelDisabled={profileSaving} error={profileError} onCancel={()=>{if(!profileSaving){setProfileReview(null);setProfileError('')}}} onConfirm={commitUserEdit} message={profileReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{profileReview.name}</b><span className="block" dir="ltr">{profileReview.uid}</span><span className="block">الحقول المتغيرة فقط. غيرها، زي الإطار والنقاط غير المعدلة، يفضل زي ما هو. لو قيمة اتغيرت بعد القراءة الحفظ يترفض. الإلغاء يحتفظ بالمسودة.</span>{Object.keys(profileReview.patch.after).map(key=><span key={key} className="block"><b>{({displayName:'الاسم',username:'اسم المستخدم',points:'النقاط',avatarId:'الأفاتار',manualBadges:'البادجات',customTag:'التاج وألوانه',nameColor:'لون الاسم'})[key]||key}</b><span className="block whitespace-pre-wrap" dir="auto">{JSON.stringify(profileReview.patch.expected[key].value??'غير مسجل')} ← {JSON.stringify(profileReview.patch.after[key])}</span></span>)}</span>:''}/>
@@ -331,8 +332,8 @@ export default function AdminCommunity({ onInspectUser }) {
                   <input aria-label="عنوان المنشور المعدل" className={inp} value={editTitle} onChange={e => setEditTitle(e.target.value)} />
                   <textarea aria-label="نص المنشور المعدل" className={inp} rows={3} value={editBody} onChange={e => setEditBody(e.target.value)} />
                   <div className="flex gap-2">
-                    <button onClick={async () => { if (await callAdmin({ action: 'admin_edit', targetType: 'post', postId: p.id, title: editTitle, body: editBody, expectedBody:editExpected?.body, expectedTitle:editExpected?.title })) setEditId(null) }} className="rounded-xl bg-brand px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
-                    <button onClick={() => setEditId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">إلغاء</button>
+                    <button disabled={editSaving} onClick={() => planEdit({type:'post',postId:p.id,expectedBody:editExpected?.body,expectedTitle:editExpected?.title},editBody,editTitle)} className="rounded-xl bg-brand px-3 py-1.5 font-bold text-white">حفظ التعديل</button>
+                    <button disabled={editSaving} onClick={() => setEditId(null)} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">إلغاء</button>
                   </div>
                 </div>
               ) : (
@@ -343,7 +344,7 @@ export default function AdminCommunity({ onInspectUser }) {
               )}
               <button type="button" aria-expanded={!!commentHistory[p.id]?.open} className="rounded-xl border border-line px-3 py-2 font-bold text-brand dark:text-mint" onClick={()=>commentHistory[p.id]?.open?setCommentHistory(old=>({...old,[p.id]:{...old[p.id],open:false}})):loadCommentHistory(p.id)}>سجل التعليقات، بما فيها المحذوفة</button>
               {commentHistory[p.id]?.open&&<section aria-label="سجل تعليقات المنشور" className="space-y-2 rounded-xl border border-line p-3">
-                <p className="text-slate-500">سجل للإدارة فقط. العرض ده مش بيعيد نشر أي تعليق.</p>
+                <p className="text-slate-500">سجل للإدارة فقط.50 تعليق في الدفعة بترتيب الهوية، مش الأحدث، بما فيها اللي من غير تاريخ. العرض ده مش بيعيد نشر أي تعليق.</p>
                 {(commentHistory[p.id].rows||[]).map(c=><article key={c.id} className="rounded-lg bg-slate-50 p-3 dark:bg-night">
                   <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span>{c.status||'غير محدد'}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
                   {c.parentCommentId&&<p className="text-slate-500">رد على تعليق: <bdi>{c.parentCommentId}</bdi></p>}
@@ -353,8 +354,8 @@ export default function AdminCommunity({ onInspectUser }) {
                 </article>)}
                 {!commentHistory[p.id].busy&&!commentHistory[p.id].error&&!commentHistory[p.id].rows?.length&&<p>مفيش تعليقات مسجلة.</p>}
                 {commentHistory[p.id].error&&<p role="alert">{commentHistory[p.id].error}</p>}
-                {commentHistory[p.id].busy&&<p role="status">جاري تحميل السجل…</p>}
-                {(commentHistory[p.id].more||commentHistory[p.id].error)&&<button type="button" disabled={commentHistory[p.id].busy} className="font-bold underline" onClick={()=>loadCommentHistory(p.id,!!commentHistory[p.id].more)}>{commentHistory[p.id].error?'إعادة المحاولة':'تحميل تعليقات أقدم'}</button>}
+                <p>التعليقات المحمّلة: {commentHistory[p.id].rows?.length||0}</p>{commentHistory[p.id].busy&&<p role="status">جاري تحميل السجل…</p>}
+                {(commentHistory[p.id].more||commentHistory[p.id].error)&&<button type="button" disabled={commentHistory[p.id].busy} className="font-bold underline" onClick={()=>loadCommentHistory(p.id,!!commentHistory[p.id].more)}>{commentHistory[p.id].error?'إعادة المحاولة':'تحميل50 تعليق تالي'}</button>}
               </section>}
             </div>
           ))}
