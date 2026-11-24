@@ -81,7 +81,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
     try{
       const response=await adminApi('/api/account',{action:approved.action,kind:approved.kind,batchId:approved.id,selected:approved.selected,expectedReview:approved.expectedReview})
       const confirmed=response.ok===true&&Number.isSafeInteger(response.count)&&response.count>=0
-      if(!confirmed){setReviewError(response.error||'نتيجة الحفظ مش مؤكدة. ألغِ القرار وحدّث الدفعات قبل إعادة المحاولة.');return}
+      if(!confirmed){setReviewError((response.error?response.error+' ':'')+'نتيجة الحفظ مش مؤكدة من الشاشة. ألغِ القرار وحدّث سجل الدفعات قبل أي محاولة جديدة، ممكن القرار اتحفظ رغم انقطاع الرد.');return}
       setReview(null);setMessage('تم حفظ قرار المراجعة.')
       setDrafts(items=>items.filter(item=>item.id!==approved.id));await load()
     }catch{setReviewError('نتيجة الحفظ مش مؤكدة. ألغِ القرار وحدّث الدفعات قبل إعادة المحاولة.')}
