@@ -1,3 +1,5 @@
+import ConfirmModal from './components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { Button, Card, Empty, PageHeader } from './admin/ui'
@@ -15,9 +17,12 @@ const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceNa
 export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
-  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null)
+  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null)
   const lock=useRef(false),pageLock=useRef(false),pageStarted=useRef(false),pageEpoch=useRef(0)
   const [pageCursor,setPageCursor]=useState(null),[pageMore,setPageMore]=useState(false),[pageBusy,setPageBusy]=useState(false),[pageError,setPageError]=useState('')
+  const replyDirty=!!draft.trim()||!!editing&&editing.text!==editing.expectedText
+  useAdminDraftProtection(replyDirty||!!replyReview,busy)
+  const abandonReply=()=>!busy&&!replyReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
   useEffect(()=>setEditing(null),[sel])
   useEffect(()=>{const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache)return
@@ -56,22 +61,24 @@ export default function AdminDesk({onOpenUser}){
     finally{lock.current=false;setBusy(false)}
   }
   const selectTicket=async id=>{
-    if(lock.current)return
+    if(lock.current||!abandonReply())return
     lock.current=true;setBusy(true);setMsg('')
     try{const current=await getDocFromServer(doc(db,'tickets',id));if(!current.exists()){setRows(previous=>previous.filter(row=>row.id!==id));setMsg('التذكرة مش موجودة على الخادم.');return}setRows(previous=>previous.map(row=>row.id===id?{...current.data(),id}:row));setSel(id);setDraft('');setMsg('')}
     catch{setMsg('التذكرة ما اتفتحتش من الخادم. جرّب تاني.')}finally{lock.current=false;setBusy(false)}
   }
+  const proposeReply=()=>{if(!cur||busy||!draft.trim())return;setReplyReview({ticketId:cur.id,uid:cur.uid||'',name:cur.name||cur.email||'زائر',text:draft.trim()})}
   const send=()=>{
-    const text=draft.trim()
-    if(!text)return
+    const approved=replyReview
+    if(!approved||approved.ticketId!==cur?.id)return
+    const text=approved.text
     change(async()=>{
       const batch=writeBatch(db)
       batch.set(doc(collection(db,'tickets',cur.id,'thread')),{by:'staff',text,staff:auth.currentUser?.email||'',ts:serverTimestamp()})
       batch.update(doc(db,'tickets',cur.id),{status:'answered',lastBy:'staff',lastReply:text,updatedAt:serverTimestamp(),unreadUser:true})
       await batch.commit()
-      setDraft('')
-      if(!cur.uid)return 'تم حفظ الرد في المحادثة.'
-      const notification=await adminApi('/api/notify',{uids:[cur.uid],title:'رد جديد من فريق رفيق',body:'افتح الدعم الفني لقراءة الرد.',targetTab:'support'})
+      setDraft('');setReplyReview(null)
+      if(!approved.uid)return 'تم حفظ الرد في المحادثة.'
+      const notification=await adminApi('/api/notify',{uids:[approved.uid],title:'رد جديد من فريق رفيق',body:'افتح الدعم الفني لقراءة الرد.',targetTab:'support'})
       return notification.ok&&notification.sent>0?'تم حفظ الرد وإرسال إشعار.':'تم حفظ الرد. إشعار الموبايل ما اتأكدش.'
     })
   }
@@ -120,8 +127,8 @@ export default function AdminDesk({onOpenUser}){
       {!cur?<p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">اختار محادثة من القائمة.</p>:
       <div className="space-y-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div><button className="mb-1 text-xs underline md:hidden" disabled={busy} onClick={()=>setSel(null)}>رجوع للقائمة</button>
-            <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>onOpenUser(cur.uid)} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
+          <div><button className="mb-1 text-xs underline md:hidden" disabled={busy||!!replyReview} onClick={()=>{if(abandonReply()){setDraft('');setEditing(null);setSel(null)}}}>رجوع للقائمة</button>
+            <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>{if(abandonReply())onOpenUser(cur.uid)}} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
             <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
               <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{cur.appType || (/Capacitor|wv/i.test(cur.device||'') ? '📱 تطبيق أندرويد (APK)' : '🌐 نسخة الويب')}</span>
               {cur.appVersion && <span className="rounded-lg bg-brand/10 px-2 py-0.5 text-brand" dir="ltr">{cur.appVersion}</span>}
@@ -145,11 +152,11 @@ export default function AdminDesk({onOpenUser}){
           <textarea aria-label="تعديل الرد المرسل" className={inp} rows={3} maxLength={900} disabled={busy} value={editing.text} onChange={e=>setEditing(previous=>({...previous,text:e.target.value}))}/>
           <div className="flex gap-2"><Button variant="primary" disabled={busy||!editing.text.trim()||editing.text.trim()===editing.expectedText} onClick={saveEdit}>حفظ تعديل الرد</Button><Button disabled={busy} onClick={()=>setEditing(null)}>إلغاء التعديل</Button></div>
         </div>}
-        <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} onClick={()=>setDraft(c)} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
+        <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} disabled={busy||!!editing||!!replyReview} onClick={()=>{if(!draft.trim()||window.confirm('تستبدل مسودة الرد بالنص الجاهز؟'))setDraft(c)}} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
         <textarea aria-label="نص الرد" disabled={busy||!!editing} maxLength={900} className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
-        <Button variant="primary" disabled={busy||!!editing||!draft.trim()} onClick={send}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
+        <Button variant="primary" disabled={busy||!!editing||!draft.trim()} onClick={proposeReply}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
       </div>}
       {msg&&<p role="status" className="mt-2 text-sm">{msg}</p>}
     </div>
-  </div></div>
+  </div><ConfirmModal open={!!replyReview} title="مراجعة إرسال الرد" confirmText="تأكيد إرسال الرد" confirmDisabled={busy||replyReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setReplyReview(null)}} onConfirm={send} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {replyReview?.name}</span><bdi className="block break-all">{replyReview?.ticketId}</bdi><span className="block whitespace-pre-wrap rounded-xl border p-3">{replyReview?.text}</span><span className="block">الرد هيتحفظ في المحادثة مع محاولة إشعار العميل. الإلغاء يحتفظ بالمسودة، ومفيش ضمان لوصول إشعار الموبايل.</span></span>}/></div>
 }
