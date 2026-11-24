@@ -286,6 +286,17 @@ jobs:
             -Pandroid.injected.signing.key.password="$KEY_PASS"
           test -s app/build/outputs/apk/release/app-release.apk
           echo "built=true" >> "$GITHUB_OUTPUT"
+      - name: Prepare actual Android radio runtime test
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p android/app/src/androidTest/java/eg/rafeeq/app
+          cp tests/android-radio-runtime/RadioRuntimeTest.java android/app/src/androidTest/java/eg/rafeeq/app/
+          mkdir -p android/app/src/debug/java/eg/rafeeq/app
+          cp tests/android-radio-runtime/RuntimeServiceProbe.java tests/android-radio-runtime/RuntimeActivity.java android/app/src/debug/java/eg/rafeeq/app/
+          printf '%s\n' '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:usesCleartextTraffic="true"><activity android:name="eg.rafeeq.app.RuntimeActivity" android:exported="false" /><service android:name="eg.rafeeq.app.RuntimeServiceProbe" android:exported="false" android:foregroundServiceType="mediaPlayback" /></application></manifest>' > android/app/src/debug/AndroidManifest.xml
+          echo "android { defaultConfig { testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner' }; buildTypes { debug { applicationIdSuffix '.runtime' } } }" >> android/app/build.gradle
+          echo "dependencies { androidTestImplementation 'androidx.test:runner:1.5.2'; androidTestImplementation 'androidx.test.ext:junit:1.1.5' }" >> android/app/build.gradle
+          cd android && ./gradlew assembleDebug assembleAndroidTest -x processDebugGoogleServices
       - name: Verify APK against the approved signing certificate
         id: verify
         if: steps.signed.outputs.built == 'true'
@@ -443,6 +454,23 @@ jobs:
           adb uninstall eg.rafeeq.app
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered312/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private312-upgrade-plan.json"
           echo 'Private311 to integrated313 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test private313 to first-five314 in-place upgrade
+        if: steps.verify.outputs.approved == 'true' && steps.plan.outputs.build == '314'
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          mkdir -p "$RUNNER_TEMP/delivered313"
+          gh run download 45369283175 --repo "$GITHUB_REPOSITORY" --name Rafeeq-v2.10.14-Build-313-Signed-APK --dir "$RUNNER_TEMP/delivered313"
+          printf '%s  %s\n' '21f2058937d890ed53c380e4088ef146096241f12ec30d49a95a92f2deab123e' "$RUNNER_TEMP/delivered313/app-release.apk" | sha256sum --check --strict
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          bash scripts/verify-apk-signer.sh "$signer" android-src/release-signer.sha256 "$RUNNER_TEMP/delivered313/app-release.apk"
+          node scripts/plan-private313-upgrade.mjs "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/private313-upgrade-plan.json"
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb uninstall eg.rafeeq.app
+          bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered313/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/private313-upgrade-plan.json"
+          echo 'Private313 to first-five314 in-place upgrade retained app marker. Not a physical-device check.' >> "$GITHUB_STEP_SUMMARY"
       - name: Test the exact signed candidate critical navigation offline
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 10
@@ -452,6 +480,22 @@ jobs:
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
           python3 scripts/test-android-native-smoke.py
           node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
+      - name: Execute actual platform radio over isolated network relay
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 4
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/test-android-radio-runtime.py
+      - name: Keep actual radio runtime evidence
+        if: always() && steps.verify.outputs.approved == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-radio-runtime-${{ github.run_number }}
+          path: ${{ runner.temp }}/rafeeq-radio-runtime
+          if-no-files-found: warn
+          retention-days: 7
       - name: Keep final native evidence for inspection before publication
         if: always() && steps.verify.outputs.approved == 'true'
         uses: actions/upload-artifact@v5

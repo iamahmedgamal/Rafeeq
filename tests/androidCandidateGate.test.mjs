@@ -38,9 +38,9 @@ test('native smoke-only path is confined to private staging and cannot publish',
 
 test('build302 requires exact delivered301 hash/signer and actual in-place upgrade',()=>{assert.match(workflow,/steps.plan.outputs.build == '302'/);assert.match(workflow,/gh run download 45078583110/);assert.match(workflow,/4d13663c1ca809633589a76cc829b5b927921746231a661c3a46fe5152ef88a9/);const gate=workflow.slice(workflow.indexOf('- name: Test upgrade from the privately delivered'),workflow.indexOf('- name: Test the exact signed candidate'));assert.match(gate,/verify-apk-signer.sh/);assert.match(gate,/bash scripts\/test-android-upgrade.sh/);assert.ok(gate.indexOf('sha256sum --check --strict')<gate.indexOf('adb uninstall'));assert.match(gate,/ANDROID_SERIAL: emulator-5554/);assert.match(workflow,/actions: read/)})
 
-test('next integrated candidate preserves public305 metadata and reserves a build above immutable312',()=>{
+test('next integrated candidate preserves public305 metadata and reserves a build above immutable313',()=>{
  const planner=fs.readFileSync(new URL('../scripts/plan-android-release.mjs',import.meta.url),'utf8')
- assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,313\)/)
+ assert.match(planner,/RAFEEQ_PRIVATE_CANDIDATE==='true'\)plan.build=Math.max\(plan.build,314\)/)
  assert.equal(JSON.parse(fs.readFileSync(new URL('../public/version.json',import.meta.url),'utf8')).build,305)
  assert.doesNotMatch(planner,/ليست منشورة/)
  assert.match(planner,/التحقق على الأجهزة الفعلية/)
@@ -72,4 +72,18 @@ test('private313 pins exact delivered312 upgrade without relaxing previous gates
  const gate=workflow.slice(workflow.indexOf('- name: Test private312'),workflow.indexOf('- name: Test the exact signed candidate'))
  assert.match(gate,/steps.plan.outputs.build == '313'/);assert.match(gate,/45360474985/);assert.match(gate,/bc83c32b5582ffcfcb965bb593adcdd64c849f36b9db4c69b6535049e27d4a08/);assert.match(gate,/plan-private312-upgrade/)
  const p=fs.readFileSync(new URL('../scripts/plan-private312-upgrade.mjs',import.meta.url),'utf8');assert.match(p,/plan.build!==313/);assert.match(p,/baselineBuild:312/)
+})
+
+
+test('first-five314 pins exact delivered313 upgrade and keeps runtime network isolated',()=>{
+ const gate=workflow.slice(workflow.indexOf('- name: Test private313'),workflow.indexOf('- name: Test the exact signed candidate'))
+ assert.match(gate,/steps.plan.outputs.build == '314'/)
+ assert.match(gate,/gh run download 45369283175/)
+ assert.match(gate,/21f2058937d890ed53c380e4088ef146096241f12ec30d49a95a92f2deab123e/)
+ assert.ok(gate.indexOf('sha256sum --check --strict')<gate.indexOf('adb uninstall'))
+ assert.match(gate,/verify-apk-signer.sh/)
+ const runtime=fs.readFileSync(new URL('../scripts/test-android-radio-runtime.py',import.meta.url),'utf8')
+ assert.match(runtime,/'-C','OUTPUT','!','-o','lo','-j','REJECT'/)
+ assert.match(runtime,/eg.rafeeq.app.runtime.test/)
+ assert.match(workflow,/applicationIdSuffix '.runtime'/)
 })
