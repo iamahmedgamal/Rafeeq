@@ -1,8 +1,9 @@
+import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { collection, disableNetwork, enableNetwork, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, setDoc } from 'firebase/firestore'
+import { collection, disableNetwork, enableNetwork, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
@@ -139,6 +140,9 @@ const EMPTY_RELEASE = { latestVersion: '', latestBuild: '', apkUrl: '', apkSha25
 
 export function AdminReleases({ d, setMsg }) {
   const [r, setR] = useState(EMPTY_RELEASE)
+  const [releaseInitial,setReleaseInitial]=useState(null)
+  const [releaseBaseline,setReleaseBaseline]=useState(null),[releaseReview,setReleaseReview]=useState(null),[releaseError,setReleaseError]=useState('')
+  const releaseLock=useRef(false)
   const [manifest, setManifest] = useState(null)
   const [saving, setSaving] = useState(false)
   const [sending, setSending] = useState(false)
@@ -166,7 +170,8 @@ export function AdminReleases({ d, setMsg }) {
       setSettingsState(result.state)
       if (result.state !== 'ready') return
       const x = result.value
-      setR({
+      setReleaseBaseline(releaseSnapshot(x))
+      const loadedForm={
         ...EMPTY_RELEASE,
         ...Object.fromEntries(Object.keys(EMPTY_RELEASE).filter(k => x[k] !== undefined).map(k => [k, x[k]])),
         latestVersion: x.latestVersion ?? APP_VERSION,
@@ -174,7 +179,8 @@ export function AdminReleases({ d, setMsg }) {
         apkUrl: x.apkUrl ?? '',
         minSupportedBuild: String(x.minSupportedBuild ?? ''),
         releaseNotesAr: x.releaseNotesAr ?? ''
-      })
+      }
+      setR(loadedForm);setReleaseInitial(loadedForm)
     })
     return () => { active = false; controller.abort() }
   }, [reloadRelease])
@@ -196,18 +202,22 @@ export function AdminReleases({ d, setMsg }) {
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 1000. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const preview = decideUpdateUi({ currentBuild: Number(r.latestBuild || 0) - 1, remote: { build: Number(r.latestBuild || 0) }, cfg: { ...r, minSupportedBuild: 0 } })
+  const releaseDirty=!!releaseInitial&&JSON.stringify(r)!==JSON.stringify(releaseInitial)
+  useAdminDraftProtection(releaseDirty,saving)
   const save = async () => {
     if (settingsState !== 'ready' || saving || formError) return
-    setSaving(true)
-    try {
-      await setDoc(doc(db, 'settings', 'app'), { ...r, latestBuild: Number(r.latestBuild) || 0, minSupportedBuild: Number(r.minSupportedBuild) || 0, apkSha256: String(r.apkSha256 || '').trim().toLowerCase() }, { merge: true })
-      await audit('save_release', `${r.latestVersion} (${r.latestBuild}) · ${r.updateMode}`)
-      setMsg?.('تم حفظ إعدادات الإصدار')
-    } catch (e) { setMsg?.('تعذر الحفظ: ' + e.message) }
-    setSaving(false)
+    setReleaseError('');setReleaseReview({expected:{...releaseBaseline},after:releaseDraft(r)})
+  }
+  const confirmRelease=async()=>{
+    if(releaseLock.current||!releaseReview||releaseError)return
+    releaseLock.current=true;setSaving(true)
+    try{const approved=releaseReview;await runTransaction(db,transaction=>commitReleaseSettings({transaction,ref:doc(db,'settings','app'),auditRef:doc(collection(db,'auditLog')),expected:approved.expected,after:approved.after,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));setReleaseBaseline(approved.after);setReleaseInitial({...r});setReleaseReview(null);setMsg?.('اتحفظت إعدادات الإصدار وسجل المراجعة مع بعض. ده مش نشر APK أو إرسال إشعار.')}
+    catch(e){setReleaseError(e.message||'تعذر الحفظ. المسودة موجودة.')}
+    finally{releaseLock.current=false;setSaving(false)}
   }
   const announce = async () => {
     if (settingsState !== 'ready' || sending || formError) return
+    if(releaseReview||saving)return
     if (!confirm('هيتبعت إشعار لكل الرموز المفعّلة. قبول خدمة الإرسال مش تأكيد الوصول. متأكد؟')) return
     setSending(true)
     const body = (r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 2).join(' · ') || 'نسخة جديدة فيها تحسينات وإصلاحات.'
@@ -218,8 +228,9 @@ export function AdminReleases({ d, setMsg }) {
   }
   return (
     <div>
+      <ConfirmModal open={!!releaseReview} title="مراجعة إعدادات الإصدار" confirmText="تأكيد حفظ إعدادات الإصدار" confirmDisabled={saving||!!releaseError} cancelDisabled={saving} error={releaseError} onCancel={()=>{if(!saving){setReleaseReview(null);setReleaseError('')}}} onConfirm={confirmRelease} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{releaseReview?.after.latestVersion} · Build {releaseReview?.after.latestBuild}</bdi><bdi className="block">{releaseReview?.after.apkUrl}</bdi><span className="block">طريقة التحديث: {releaseReview?.after.updateMode} · أقل بناء: {releaseReview?.after.minSupportedBuild}</span><span className="block">عرض الجديد: {releaseReview?.after.showWhatsNew?'نعم':'لا'}</span><bdi className="block">SHA256: {releaseReview?.after.apkSha256||'غير مسجلة'}</bdi><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesAr}</span><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesEn}</span><span className="block">الحفظ يغير إعدادات التحديث فقط، مش نشر ملف APK أو إرسال إشعار. أي تغيير متزامن في حقول الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
       <PageHeader title="الإصدارات والتحديثات" subtitle="تحكم في طريقة ظهور التحديث للمستخدمين: اختياري، إجباري، أو بدون إشعار، وفي شاشة «الجديد في رفيق»."
-        actions={<><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving}>🔄 قراءة من version.json</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!formError}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!formError}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
+        actions={<><Button disabled={saving||sending||!!releaseReview||settingsState==='loading'} onClick={()=>{if(!releaseDirty||window.confirm('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟'))setReloadRelease(x=>x+1)}}>إعادة قراءة إعدادات الإصدار</Button><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving||!!releaseReview}>🔄 قراءة من version.json</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!releaseReview||!!formError}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!releaseReview||!!formError}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
       {settingsState === 'loading' && <p role="status" className="mb-3 text-sm">جاري تحميل إعدادات الإصدار من الخادم. الحفظ متوقف لحد تأكيد القراءة.</p>}
       {settingsState !== 'loading' && settingsState !== 'ready' && <div role="alert" className="mb-3 text-sm text-rose-700 dark:text-rose-300">إعدادات الإصدار ما اتحمّلتش: {sourceMessage(settingsState)}. الحفظ متوقف، مش هنكتب قيماً افتراضية.<Button onClick={() => setReloadRelease(value => value + 1)}>إعادة قراءة إعدادات الإصدار</Button></div>}
       {settingsState === 'ready' && formError && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
@@ -231,7 +242,7 @@ export function AdminReleases({ d, setMsg }) {
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار">
-          <fieldset disabled={settingsState !== 'ready' || saving} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
+          <fieldset disabled={settingsState !== 'ready' || saving||!!releaseReview} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
             <Field label="رقم الإصدار" hint="مثال: 2.1.0"><input className={inputCls} dir="ltr" value={r.latestVersion} onChange={e => set('latestVersion', e.target.value)} /></Field>
             <Field label="رقم البناء (Build)" hint="لازم يكون أكبر من الإصدار الحالي عشان التحديث يظهر"><input className={inputCls} dir="ltr" type="number" value={r.latestBuild} onChange={e => set('latestBuild', e.target.value)} /></Field>
             <Field label="رابط ملف APK"><input className={inputCls} dir="ltr" value={r.apkUrl} onChange={e => set('apkUrl', e.target.value)} placeholder="https://github.com/…/releases/latest/download/rafeeq.apk" /></Field>
