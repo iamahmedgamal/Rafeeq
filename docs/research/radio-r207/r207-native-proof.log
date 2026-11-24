@@ -6,7 +6,10 @@ eval true
 eval {"pauseRetainsNativeSession":true}
 eval true
 eval {"nativeResumeRequested":true,"webPlays":0,"calls":["play","play","pause","play"]}
-BODY 1736|المواقيت
+eval true
+eval true
+eval {"livePauseDuringConnectHonored":true}
+BODY 1741|المواقيت
 المصحف
 الأذكار
 المسبحة
@@ -57,4 +60,4 @@ BODY 1736|المواقيت
 32. السجدة
 33. الأحزاب
 34. سبأ
-35. فاطر MAIN:676.5:1 SY:0 H:844
+35. فاطر MAIN:724.5:1 SY:0 H:844

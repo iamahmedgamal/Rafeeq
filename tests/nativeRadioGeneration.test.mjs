@@ -33,4 +33,6 @@ test('Android path never silently falls back to a browser engine and user pause 
  const explicit=src.slice(src.indexOf('if (ACT_PAUSE_ONLY.equals(action))'),src.indexOf('if (ACT_PAUSE.equals(action))'))
  assert.match(explicit,/pausePlayback\(\)/);assert.doesNotMatch(explicit,/resumePlayback/)
  assert.match(worship,/radio-engine/)
+ assert.match(worship,/if \(initialRead && radioConnectingRef.current/)
+ assert.match(worship,/reflectRadioState\(state, true\)/)
 })

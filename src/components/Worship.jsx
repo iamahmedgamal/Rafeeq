@@ -424,10 +424,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (active) listeners.push(handle)
       else handle?.remove?.()
     })
-    const reflectRadioState = ({ state } = {}) => {
+    const reflectRadioState = ({ state } = {}, initialRead = false) => {
       if (!active) return
-      // The bridge can report its initial idle/paused state before a new start arrives.
-      if (radioConnectingRef.current && (state === 'idle' || state === 'paused')) return
+      // Ignore only the initial snapshot racing a start, not a live pause/focus-loss event.
+      if (initialRead && radioConnectingRef.current && (state === 'idle' || state === 'paused')) return
       if (state !== 'loading') radioConnectingRef.current = false
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
@@ -444,7 +444,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }).catch(()=>{})
     if (mn.getRadioState) listen('radioState', reflectRadioState)
-      .then(()=>mn.getRadioState()).then(reflectRadioState).catch(()=>{})
+      .then(()=>mn.getRadioState()).then(state=>reflectRadioState(state, true)).catch(()=>{})
     return () => {
       active = false
       listeners.forEach(handle => handle?.remove?.())
@@ -1317,7 +1317,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
           <button type="button" onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
-            {radioLoading ? (en?'Connecting… tap to cancel':'جاري الاتصال… اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
+            {radioLoading ? (en?'Connecting… tap to cancel':'جاري الاتصال… اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Pause radio':'إيقاف مؤقت'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioEngine && <p data-testid="radio-engine" className="text-[11px] text-slate-500">{radioEngine === 'android-service' ? (en ? 'Android audio service' : 'مشغّل أندرويد للصوت') : (en ? 'Browser audio, background playback depends on the browser' : 'مشغّل المتصفح، استمرار الصوت في الخلفية حسب المتصفح')}</p>}

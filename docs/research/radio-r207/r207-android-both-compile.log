@@ -1,0 +1,48 @@
+----------
+1. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/MediaNotifPlugin.java (at line 169)
+	: new Notification.Builder(ctx);
+	      ^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor Notification.Builder(Context) is deprecated
+----------
+2. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/MediaNotifPlugin.java (at line 179)
+	.addAction(new Notification.Action.Builder(android.R.drawable.ic_media_pause, "????? ????", togglePi).build())
+	               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor Notification.Action.Builder(int, CharSequence, PendingIntent) is deprecated
+----------
+3. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/MediaNotifPlugin.java (at line 180)
+	.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "?????", stopPi).build());
+	               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor Notification.Action.Builder(int, CharSequence, PendingIntent) is deprecated
+----------
+----------
+4. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/RafeeqAudioService.java (at line 155)
+	return audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+	                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method requestAudioFocus(AudioManager.OnAudioFocusChangeListener, int, int) from the type AudioManager is deprecated
+----------
+5. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/RafeeqAudioService.java (at line 163)
+	audioManager.abandonAudioFocus(focusListener);
+	             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method abandonAudioFocus(AudioManager.OnAudioFocusChangeListener) from the type AudioManager is deprecated
+----------
+6. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/RafeeqAudioService.java (at line 318)
+	stopForeground(true);
+	^^^^^^^^^^^^^^^^^^^^
+The method stopForeground(boolean) from the type Service is deprecated
+----------
+7. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/RafeeqAudioService.java (at line 354)
+	: new Notification.Builder(this);
+	      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor Notification.Builder(Context) is deprecated
+----------
+8. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/RafeeqAudioService.java (at line 369)
+	.addAction(new Notification.Action.Builder(isPlaying || preparing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying || preparing ? "????? ????" : "?????", pausePi).build())
+	               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor Notification.Action.Builder(int, CharSequence, PendingIntent) is deprecated
+----------
+9. WARNING in /downloads/rafeeq-post311/android-src/eg/rafeeq/app/RafeeqAudioService.java (at line 370)
+	.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "?????", stopPi).build());
+	               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The constructor Notification.Action.Builder(int, CharSequence, PendingIntent) is deprecated
+----------
+9 problems (9 warnings)
