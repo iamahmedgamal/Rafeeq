@@ -45,6 +45,25 @@ try:
   time.sleep(8)
   session=adb('shell','dumpsys','media_session');(out/('session-'+str(index)+'.txt')).write_text(session)
   if 'state=PLAYING(3)' in session and 'RafeeqMediaSession' in session:report['playingObserved']=True;break
+ if report.get('playingObserved'):
+  def require_state(expected,label):
+   session=adb('shell','dumpsys','media_session')
+   (out/(label+'-session.txt')).write_text(session)
+   match=re.search(r'RafeeqMediaSession eg\.rafeeq\.app/RafeeqMediaSession.*?state=PlaybackState \{state=([A-Z]+)\(',session,re.S)
+   assert match and match.group(1)==expected,label+': unexpected native state'
+   (out/(label+'-audio.txt')).write_text(adb('shell','dumpsys','media.audio_flinger'))
+  require_state('PLAYING','direct-start')
+  adb('shell','input','keyevent','3');time.sleep(30);require_state('PLAYING','background30')
+  adb('shell','input','keyevent','223')
+  for minute in range(5):
+   time.sleep(60);require_state('PLAYING','screenoff-minute'+str(minute+1))
+  adb('shell','cmd','media_session','dispatch','pause');time.sleep(2);require_state('PAUSED','system-pause')
+  adb('shell','cmd','media_session','dispatch','play');time.sleep(4);require_state('PLAYING','system-resume')
+  time.sleep(15);require_state('PLAYING','resumed15')
+  adb('shell','input','keyevent','224');adb('shell','wm','dismiss-keyguard',check=False)
+  adb('shell','am','start','-n','eg.rafeeq.app/.MainActivity');time.sleep(3)
+  require_state('PLAYING','foreground-return')
+  report['sustainedDirectLifecycle']={'backgroundSeconds':30,'screenOffSeconds':300,'systemMediaPauseResume':True,'foregroundReturn':True}
  screen('final');(out/'final.xml').write_text(adb('exec-out','cat','/sdcard/radio.xml',check=False))
  report.setdefault('playingObserved',False)
  report['mediaSessionFinal']=adb('shell','dumpsys','media_session')

@@ -513,7 +513,7 @@ jobs:
           node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
       - name: Verify signed candidate direct radio UI
         if: steps.verify.outputs.approved == 'true'
-        timeout-minutes: 5
+        timeout-minutes: 12
         env:
           ANDROID_SERIAL: emulator-5554
           RAFEEQ_REQUIRE_RADIO_PLAYING: true
@@ -640,7 +640,7 @@ jobs:
           node scripts/verify-release-evidence.mjs native "$RUNNER_TEMP/rafeeq-native-smoke/result.json"
       - name: Probe unmodified signed release radio over direct restricted network
         if: inputs.radio_network == true
-        timeout-minutes: 5
+        timeout-minutes: 12
         env:
           ANDROID_SERIAL: emulator-5554
         run: |
