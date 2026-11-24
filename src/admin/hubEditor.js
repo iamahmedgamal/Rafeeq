@@ -35,3 +35,17 @@ export function busDraft(form,before,today=new Date().toLocaleDateString('en-CA'
  delete after.fareVerifiedAt;delete after.scheduleVerifiedAt
  return after
 }
+
+export const NEW_HUB_FIELDS={hub:'اسم الموقف',city:'مدينة الموقف',...HUB_EDIT_FIELDS}
+export const NEW_BUS_FIELDS={no:'رقم أو اسم خط الأتوبيس',...BUS_EDIT_FIELDS}
+export function independentTransitDraft(form,type,today){
+ if(!['hub','bus'].includes(type))throw Error('نوع سجل غير مدعوم.')
+ if(type==='hub'){
+  const hub=String(form.hub??'').trim(),city=String(form.city??'').trim()
+  if(!hub||!city||hub.length>250||city.length>120)throw Error('اكتب اسم موقف ومدينة واضحين.')
+  return hubDraft(form,{type:'hub',hub,city,routes:[],note:''},today)
+ }
+ const no=String(form.no??'').trim()
+ if(!no||no.length>120)throw Error('اكتب رقم أو اسم الخط حتى120حرف.')
+ return busDraft(form,{type:'bus',no,route:'',note:''},today)
+}
