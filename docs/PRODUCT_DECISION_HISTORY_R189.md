@@ -1,0 +1,5 @@
+# Product decision history reader, r189
+
+Local implementation only. Added a product-bound read-only history panel to the existing product editor, using the already-written product history collection and existing access rules.25 decisions per explicit page with26 lookahead, deterministic identity cursor, de-duplication, retained rows/cursor on failure, retry/refresh and identity-change reset/epoch guard. Shows recorded publish/unpublish, date, classification and full stored decision JSON. Missing publication state stays explicitly unknown. Existing history is not a complete product snapshot, so the UI says no automatic full-record restore is available from it. No fake restoration or history backfill.
+
+Actual built dashboard/local Firestore:57 fictional decisions,25→50→denied append retains50→retry57→no false more→refresh25. Inspected390light/320dark pixels and no-overflow assertion.922 regular tests, lint and production build pass;95 rules result retained from r187 and no new rules. Product history writes, classification policy and public visibility unchanged. No production reads/writes, CI, push, APK or publication.

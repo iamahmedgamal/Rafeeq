@@ -1,3 +1,4 @@
+import ProductHistory from './ProductHistory'
 import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getCountFromServer, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -164,6 +165,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
         <Button disabled={busy||indexDone} onClick={runIndex}>{indexDone?'الفهرسة اكتملت':indexCursor?'كمّل فهرسة السجلات':'فهرس السجلات القديمة'}</Button>
       </div>
     </Card>
+    {draft.id&&<ProductHistory key={draft.id} productId={draft.id} disabled={busy}/> }
     <Card title={suggestion?'مراجعة اقتراح '+suggestion.title:draft.id?'تعديل المنتج':'سجل جديد'}>
       <div className="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
         {Object.entries(fields).map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<input className={inputCls} type={key==='verifiedAt'?'date':key.endsWith('Source')||key==='source'?'url':'text'} value={draft[key]||''} onChange={event=>change({[key]:event.target.value})} disabled={busy} dir={['source','campaignSource','gtin','verifiedAt'].includes(key)?'ltr':undefined}/></label>)}
