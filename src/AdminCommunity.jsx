@@ -46,6 +46,9 @@ export default function AdminCommunity({ onInspectUser }) {
   const [reportCursor,setReportCursor]=useState(null),[reportMore,setReportMore]=useState(false),[reportBusy,setReportBusy]=useState(false),[reportError,setReportError]=useState('')
   const reportLock=useRef(false)
   const [profiles, setProfiles] = useState([])
+  const [profileScope,setProfileScope]=useState('points'),[profileCursor,setProfileCursor]=useState(null),[profileMore,setProfileMore]=useState(false),[profileBusy,setProfileBusy]=useState(false),[profilePageError,setProfilePageError]=useState('')
+  const profileReadLock=useRef(false),profileScopeRef=useRef('points')
+  const readProfiles=async(scope=profileScopeRef.current,append=false)=>{if(profileReadLock.current||dataLoading)return;profileReadLock.current=true;setProfileBusy(true);setProfilePageError('');const revision=dataRevision.current;try{const snapshot=await getDocs(query(collection(db,'communityProfiles'),scope==='all'?orderBy(documentId()):orderBy('points','desc'),...(append&&profileCursor?[startAfter(profileCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==dataRevision.current)return;profileScopeRef.current=scope;setProfileScope(scope);setProfiles(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setProfileCursor(page.at(-1)||null);setProfileMore(snapshot.size>150)}catch{if(revision===dataRevision.current)setProfilePageError('دفعة الأعضاء ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.')}finally{profileReadLock.current=false;setProfileBusy(false)}}
   const [reviewCursor,setReviewCursor]=useState(null),[reviewMore,setReviewMore]=useState(false),[reviewLoading,setReviewLoading]=useState(false)
   const [modLogs, setModLogs] = useState([])
   const [blockedText, setBlockedText] = useState(DEFAULT_BLOCKED_WORDS.join(', '))
@@ -93,7 +96,7 @@ export default function AdminCommunity({ onInspectUser }) {
       const [pSnap, rSnap, prSnap, uSnap, mSnap, mlSnap, pendingSnap, legacySnap] = await Promise.race([Promise.all([
         getDocs(query(collection(db, 'communityPosts'), postScopeRef.current==='all'?orderBy(documentId()):orderBy('createdAt', 'desc'), limit(81))),
         getDocs(query(collection(db, 'communityReports'), orderBy(documentId()), limit(81))),
-        getDocs(query(collection(db, 'communityProfiles'), orderBy('points', 'desc'), limit(150))),
+        getDocs(query(collection(db, 'communityProfiles'), profileScopeRef.current==='all'?orderBy(documentId()):orderBy('points', 'desc'), limit(151))),
         getDocs(query(collection(db, 'users'), limit(150))),
         getDoc(doc(db, 'settings', 'moderation')),
         getDocs(query(collection(db, 'communityModerationLogs'), orderBy('ts', 'desc'), limit(40))),
@@ -107,7 +110,7 @@ export default function AdminCommunity({ onInspectUser }) {
       setPostMore(pSnap.size>80);setPostError('')
       setLegacyReports(legacySnap.docs.map(d=>({...d.data(),id:d.id})))
       setReports(rSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })));setReportCursor(rSnap.docs.slice(0,80).at(-1)||null);setReportMore(rSnap.size>80);setReportError('')
-      setProfiles(prSnap.docs.map(d => ({ ...d.data(), id: d.id })))
+      setProfiles(prSnap.docs.slice(0,150).map(d => ({ ...d.data(), id: d.id })));setProfileCursor(prSnap.docs.slice(0,150).at(-1)||null);setProfileMore(prSnap.size>150);setProfilePageError('')
       const um = {}
       uSnap.docs.forEach(d => { um[d.id] = d.data() })
       setUsersMap(um)
@@ -124,7 +127,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   const refreshLock=useRef(false)
   const retryAll=async()=>{
-    if(refreshLock.current||postReadLock.current)return
+    if(refreshLock.current||postReadLock.current||profileReadLock.current)return
     if(editId||editComment){setMsg('اقفل مسودة النص أو احفظها قبل تحديث المجتمع.');return}
     if(listsDirtyRef.current&&!window.confirm('تحديث المجتمع هيستبدل مسودة قوائم المراجعة غير المحفوظة. تكمل؟'))return
     refreshLock.current=true;setDataLoading(true)
@@ -278,7 +281,7 @@ export default function AdminCommunity({ onInspectUser }) {
         <div>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
           <h2 className="font-bold">إدارة المجتمع وقاعدة بيانات الأعضاء</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره.80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره.80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -401,6 +404,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {sub === 'users' && (
         <div className="space-y-2.5">
+          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">نطاق ملفات الأعضاء<select aria-label="نطاق ملفات الأعضاء" disabled={profileBusy||dataLoading} value={profileScope} className={inp} onChange={e=>readProfiles(e.target.value)}><option value="points">الأعلى بالنقاط المسجلة</option><option value="all">كل الملفات بالهوية</option></select></label><p>{profileScope==='all'?'ترتيب بالهوية مش بالنقاط، يشمل الملفات اللي بدون نقاط مسجلة.':'الأعلى بالنقاط، الملفات اللي بدون حقل نقاط مش ضمن النطاق ده.'}150 ملف في الدفعة، مش إجمالي الحسابات أو قائمة Firebase Auth.</p><p>ملفات الأعضاء المحمّلة: {profiles.length}</p>{profilePageError&&<p role="alert">{profilePageError}</p>}</div>
           {filteredProfiles.map(pr => {
             const uid = pr.id || pr.uid
             const u = usersMap[uid] || {}
@@ -441,6 +445,7 @@ export default function AdminCommunity({ onInspectUser }) {
             )
           })}
           {dataLoaded&&!filteredProfiles.length && <p className={card + ' text-xs text-slate-500'}>لا يوجد أعضاء مطابقون للبحث.</p>}
+          {profileMore&&<button type="button" disabled={profileBusy} onClick={()=>readProfiles(profileScope,true)} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{profileBusy?'جاري تحميل الأعضاء…':'تحميل150 عضو تالي'}</button>}
         </div>
       )}
 
