@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Local auth fixture</title></head><body><main id="root">Local auth emulator only</main><script type="module">
+import {auth,ensureAuth} from '../src/firebase.js';
+window.authQA={auth,ensureAuth,run:async()=>{
+ const users=await Promise.all(Array.from({length:25},()=>ensureAuth()));
+ const uid=users[0]?.uid;if(!uid||!users.every(u=>u.uid===uid))throw Error('Concurrent auth identities differ');
+ const previous=localStorage.getItem('r208_expected_uid');if(previous&&previous!==uid)throw Error('Persisted identity replaced');
+ localStorage.setItem('r208_expected_uid',uid);return {sameIdentity25:true,restored:!!previous,anonymous:users[0].isAnonymous};
+}};
+</script></body></html>

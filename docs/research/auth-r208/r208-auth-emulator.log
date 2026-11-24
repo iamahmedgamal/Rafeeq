@@ -1,0 +1,10 @@
+i  emulators: Starting emulators: auth
+i  Running script: node harness-local/auth-singleflight-r208-proof.cjs
+eval {"sameIdentity25":true,"restored":false,"anonymous":true}
+eval {"sameIdentity25":true,"restored":true,"anonymous":true}
+BODY 24|Local auth emulator only MAIN:18:1 SY:0 H:2121
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
