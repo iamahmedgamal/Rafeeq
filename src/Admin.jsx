@@ -1,3 +1,4 @@
+import {USER_POST_PAGE,userPostPage,mergeUserPosts} from './admin/userPostPages'
 const AdminStaff=lazy(()=>import('./admin/AdminStaff'))
 import {changedSettings,settingsFieldSnapshot,commitSettingsPatch} from './admin/settingsPatch'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
@@ -24,7 +25,7 @@ import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/famil
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,disableNetwork,doc,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,where} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,disableNetwork,doc,documentId,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {invalidateRefCache} from './utils/refCache'
@@ -200,16 +201,24 @@ function AdminSession({s}){
   const selectedUserUid=user360?.u.uid
   const u360Posts=userPosts?.uid===selectedUserUid?userPosts?.items||[]:[]
   const postsStatus=userPosts?.uid===selectedUserUid?userPosts?.status:'loading'
+  const userPostEpoch=useRef(0),userPostLock=useRef(false)
+  const loadUserPosts=async(append=false)=>{
+    if(!selectedUserUid||userPostLock.current)return
+    userPostLock.current=true
+    const uid=selectedUserUid,epoch=++userPostEpoch.current
+    setUserPosts(previous=>({...(previous?.uid===uid?previous:{}),uid,status:'loading'}))
+    try{
+      const snapshot=await getDocsFromServer(query(col('communityPosts'),where('uid','==',uid),orderBy(documentId()),...(append&&userPosts?.cursor?[startAfter(userPosts.cursor)]:[]),limit(USER_POST_PAGE+1)))
+      if(epoch!==userPostEpoch.current)return
+      const page=userPostPage(snapshot.docs)
+      setUserPosts(previous=>({uid,status:'ready',...page,items:append?mergeUserPosts(previous?.uid===uid?previous.items||[]:[],page.items):page.items}))
+    }catch{if(epoch===userPostEpoch.current)setUserPosts(previous=>({...(previous?.uid===uid?previous:{}),uid,status:'error'}))}
+    finally{if(epoch===userPostEpoch.current)userPostLock.current=false}
+  }
   useEffect(()=>{
-    if(!selectedUserUid)return
-    let current=true
-    const posts=query(col('communityPosts'),where('uid','==',selectedUserUid),limit(10))
-    getDocs(posts).then(snapshot=>{
-      if(current)setUserPosts({uid:selectedUserUid,status:'ready',items:snapshot.docs.map(post=>({...post.data(),id:post.id}))})
-    }).catch(()=>{
-      if(current)setUserPosts({uid:selectedUserUid,status:'error',items:[]})
-    })
-    return()=>{current=false}
+    userPostEpoch.current++;userPostLock.current=false
+    if(selectedUserUid)loadUserPosts(false)
+    return()=>{userPostEpoch.current++;userPostLock.current=false}
   },[selectedUserUid])
   const [u360Days,setU360Days]=useState(30)
   const [u360MsgTitle,setU360MsgTitle]=useState('')
@@ -618,7 +627,7 @@ function AdminSession({s}){
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'—'}</p><p className="text-[10px] text-slate-500">{user360.u.platform||'web'} · IP</p></div>
         </div>
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
-        <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. عينة المنشورات حدها 10 ومن غير ترتيب زمني مضمون.</p>
+        <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. المنشورات20 في الدفعة مع تحميل التالي بترتيب الهوية، مش ترتيب زمني.</p>
         {u360Edit&&<div className="space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">تخصيص الحساب (اختيار مرئي مباشر)</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -694,11 +703,14 @@ function AdminSession({s}){
           <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const manualBadges=u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean);const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_update_user',targetUid:user360.u.uid,displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم',manualBadges})});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل التحديث');setUser360(x=>x?.u.uid===selectedUserUid?{...x,cp:j.profile}:x);await loadStatic();return 'تم تحديث بيانات المستخدم.'})} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
         {postsStatus==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل منشورات المستخدم…</p>}
-        {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">منشورات المستخدم ما اتحمّلتش.</p>}
-        {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم المحمّلة ({u360Posts.length}، بحد أقصى 10):</p>
+        {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">دفعة منشورات المستخدم ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.</p>}
+        <div className="flex flex-wrap gap-2"><Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(false)}>تحديث منشورات المستخدم</Button>{userPosts?.uid===selectedUserUid&&userPosts.more&&<Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(true)}>تحميل20 منشور تالي بالهوية</Button>}</div>
+        {postsStatus==='ready'&&!u360Posts.length&&<p className="text-xs">مفيش منشورات في القراءة المؤكدة.</p>}
+        {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم المحمّلة ({u360Posts.length}،20 في الدفعة بترتيب الهوية، مش الأحدث):</p>
           {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night">
             <span className="truncate flex-1">[{p.status||'active'}] {p.title||p.body?.slice(0,55)}</span>
             <button type="button" onClick={()=>run(async()=>{
+              if(!window.confirm('تأكيد حذف منشور المستخدم: '+(p.title||p.body?.slice(0,55)||'بدون عنوان')+'\nالهوية: '+p.id+'\nهيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.'))return 'اتلغى حذف المنشور، مفيش تغيير.'
               const result=await adminApi('/api/community',{action:'delete_item',targetType:'post',postId:p.id})
               if(!result.ok)throw new Error(result.error||'تعذر حذف المنشور')
               setUserPosts(previous=>previous?.uid===selectedUserUid?{...previous,items:previous.items.filter(post=>post.id!==p.id)}:previous)
