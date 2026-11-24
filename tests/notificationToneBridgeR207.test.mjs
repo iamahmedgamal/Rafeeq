@@ -1,0 +1,52 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+// Do not keep Node alive for the production permission-dialog safety timer.
+const realTimeout=globalThis.setTimeout
+globalThis.setTimeout=(fn,ms,...args)=>{const timer=realTimeout(fn,ms,...args);if(ms===90000)timer.unref();return timer}
+const store=new Map()
+globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))}
+globalThis.window={Capacitor:{isNativePlatform:()=>true},dispatchEvent:()=>{}}
+const calls={channels:[],scheduled:[],cancelled:[]}
+let denied=false,failOnce=false
+globalThis.__tonePlugin={
+ createChannel:async v=>calls.channels.push(v),deleteChannel:async()=>{},
+ checkPermissions:async()=>({display:denied?'denied':'granted'}),requestPermissions:async()=>({display:denied?'denied':'granted'}),
+ checkExactNotificationSetting:async()=>({exact_alarm:'granted'}),
+ cancel:async v=>calls.cancelled.push(v),
+ schedule:async v=>{if(failOnce){failOnce=false;throw Error('controlled exact scheduling rejection')}calls.scheduled.push(v)},
+ getPending:async()=>({notifications:calls.scheduled.flatMap(v=>v.notifications)})
+}
+const load=async path=>{
+ let source=readFileSync(new URL('../'+path,import.meta.url),'utf8')
+ source=source.replace(/^import .*ANDROID_NOTIFICATION_BRAND.*$/m,"const ANDROID_NOTIFICATION_BRAND={smallIcon:'ic_stat_rafeeq',largeIcon:'ic_notification_rafeeq_large',iconColor:'#0F766E'}")
+ source=source.replace(/^import .*localDateKey.*$/m,'const localDateKey=()=>{},prayerInstant=()=>{},upcomingPrayerDays=()=>[]')
+ source=source.replace(/^import .*LocalNotifications.*$/m,'const LocalNotifications=globalThis.__tonePlugin')
+ return import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))
+}
+const prefs=await load('src/utils/notificationPrefs.js'),reminders=await load('src/utils/reminders.js')
+const reset=()=>{store.clear();calls.channels=[];calls.scheduled=[];calls.cancelled=[];denied=false;failOnce=false}
+test('all six native app tones create matching sound channels and both vibration variants are scheduled by real reminder flow',async()=>{
+ reset()
+ for(let tone=1;tone<=6;tone++)for(const vibration of [true,false]){
+  const id='tone'+tone;store.set('rfq_notif_prefs',JSON.stringify({appTone:id,vibration}))
+  const n=await reminders.syncGroup('fam',[{key:'controlled',title:'Local fixture',body:'Local fixture',at:new Date(Date.now()+60000)}])
+  assert.equal(n,1);const notification=calls.scheduled.at(-1).notifications[0],expected=prefs.appToneChannelFor(id,vibration)
+  assert.equal(notification.channelId,expected.id)
+  const ch=calls.channels.find(c=>c.id===expected.id);assert.ok(ch);assert.equal(ch.sound,'rafeeq_tone_'+tone);assert.equal(ch.vibration,vibration)
+ }
+ assert.equal(calls.scheduled.length,12)
+})
+test('native prayer test queues matching raw sound and checks pending result; family test follows selected sixth tone',async()=>{
+ reset();store.set('rfq_notif_prefs',JSON.stringify({appTone:'tone6',vibration:false,adhanStyle:'voice'}))
+ const result=await prefs.scheduleTestNotification();assert.equal(result.ok,true)
+ const prayer=calls.scheduled.at(-1).notifications[0];assert.equal(prayer.channelId,'rafeeq_prayer_voice_fajr_v6_novib');assert.equal(prayer.sound,'prayer_fajr');assert.equal(prayer.schedule.allowWhileIdle,true)
+ await reminders.testReminder();const family=calls.scheduled.at(-1).notifications[0];assert.equal(family.channelId,'rafeeq_family_tone_6_v7_novib')
+ assert.ok(calls.channels.some(c=>c.id===family.channelId&&c.sound==='rafeeq_tone_6'))
+})
+test('denied native permission schedules nothing and exact scheduling rejection falls back to an inexact schedule',async()=>{
+ reset();denied=true;assert.equal((await prefs.scheduleTestNotification()).ok,false);assert.equal(calls.scheduled.length,0)
+ denied=false;failOnce=true;store.set('rfq_notif_prefs',JSON.stringify({appTone:'tone2'}))
+ await reminders.syncGroup('fam',[{key:'fixture',title:'Local fixture',body:'Local fixture',at:new Date(Date.now()+60000)}])
+ assert.equal(calls.scheduled.length,1);assert.equal(calls.scheduled[0].notifications[0].schedule.allowWhileIdle,undefined)
+})
