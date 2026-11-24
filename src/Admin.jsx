@@ -558,10 +558,10 @@ function AdminSession({s}){
   const paymentSummary=summarizePayments(d.payReqs||[])
   const {EGP:totalEgp,USD:totalUsd}=paymentSummary
   const pendingPays=d.paymentsLoaded?paymentSummary.pendingCount:null
-  const openUser360=uid=>{
+  const openUser360=(uid,fresh)=>{
     if(!uid)return
-    const u=(d.users||[]).find(x=>x.uid===uid)||{uid}
-    const cp=(d.cProfs||[]).find(c=>c.uid===uid)
+    const u=fresh?.u||(d.users||[]).find(x=>x.uid===uid)||{uid}
+    const cp=fresh?fresh.cp:(d.cProfs||[]).find(c=>c.uid===uid)
     if(user360?.u.uid!==uid)setUserPosts(null)
     setU360SaveStatus('')
     u360Target.current=uid
