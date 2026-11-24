@@ -1,14 +1,16 @@
+import ConfirmModal from '../components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './useAdminDraftProtection'
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
-import { useEffect, useMemo, useState } from 'react'
-import { collection, disableNetwork, enableNetwork, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, setDoc } from 'firebase/firestore'
-import { db } from '../firebase'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { collection, disableNetwork, enableNetwork, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, setDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
 import { APP_BUILD, APP_VERSION } from '../utils/updater'
 import { decideUpdateUi } from '../utils/releases'
 import { Badge, BarList, Button, Card, ColumnChart, DataTable, Empty, Field, PageHeader, Segmented, Stat, Toggle, fmtNum, inputCls, textareaCls } from './ui'
 import { dailySeries, toDate } from './analytics'
-import {referralAwardSettings,referralAwardInput,mergeReferralAwards} from './referralSettings'
+import {referralAwardSettings,referralAwardInput,commitReferralAwards} from './referralSettings'
 import { referralMetrics } from './referralMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { useMetricClock } from './useMetricClock'
@@ -36,6 +38,8 @@ export function AdminReferrals({ d, openUser360 }) {
   const [awardReload,setAwardReload]=useState(0)
   const [awardSaving,setAwardSaving]=useState(false)
   const [refSaveMsg,setRefSaveMsg]=useState('')
+  const [awardReview,setAwardReview]=useState(null),[awardError,setAwardError]=useState('')
+  const awardLock=useRef(false)
   const [codeSearch,setCodeSearch]=useState('')
   useEffect(()=>{let active=true;setAwardState('loading');setAwardBaseline(null);setAwardForm({referralInviter:'',referralInvitee:''});setRefSaveMsg('')
     readAdminSource(async()=>{const snap=await getDocFromServer(doc(db,'settings','app'));const value=referralAwardSettings(snap.exists()?snap.data():{});if(!value)throw{code:'invalid-response'};return value}).then(result=>{if(!active)return;setAwardState(result.state);if(result.state==='ready'){setAwardForm(result.value);setAwardBaseline(result.value)}})
@@ -43,17 +47,17 @@ export function AdminReferrals({ d, openUser360 }) {
   },[awardReload])
   const awardsDirty=!!awardBaseline&&Object.keys(awardForm).some(k=>awardForm[k]!==awardBaseline[k])
   const validAwards=referralAwardInput(awardForm.referralInviter)!==null&&referralAwardInput(awardForm.referralInvitee)!==null
+  useAdminDraftProtection(awardsDirty,awardSaving)
+  const proposeAwards=()=>{if(awardState==='ready'&&!awardSaving&&validAwards){setAwardError('');setAwardReview({form:{...awardForm},baseline:{...awardBaseline}})}}
   const saveRefSettings=async()=>{
-    if(awardState!=='ready'||awardSaving||!validAwards)return
+    if(awardState!=='ready'||awardLock.current||awardSaving||!awardReview||awardError)return
+    awardLock.current=true
     setAwardSaving(true);setRefSaveMsg('')
     try{
-      await runTransaction(db,async tx=>{const ref=doc(db,'settings','app'),snap=await tx.get(ref),current=snap.exists()?snap.data():{},merged=mergeReferralAwards(current,awardForm,awardBaseline)
-        if(merged.error)throw Error(merged.error==='conflict'?'نقاط الدعوة اتغيرت من نسخة تانية. أعد تحميل الإعدادات قبل الحفظ.':'إعدادات المصدر أو القيم غير صالحة. أعد التحميل.')
-        tx.set(ref,{communityPointsRules:merged.rules},{merge:true})
-      })
-      setAwardBaseline(Object.fromEntries(Object.entries(awardForm).map(([k,v])=>[k,String(Number(v))])));setRefSaveMsg('اتحفظت نقاط الدعوة. السجلات والمكافآت القديمة ما اتغيرتش.')
-      try{await audit('save_referral_points',`inviter=${awardForm.referralInviter}, invitee=${awardForm.referralInvitee}`)}catch{setRefSaveMsg('اتحفظت نقاط الدعوة، لكن تسجيل المراجعة تعذر. متكررش الحفظ لمجرد إصلاح السجل.')}
-    }catch(e){setRefSaveMsg('تعذر الحفظ: '+e.message)}finally{setAwardSaving(false)}
+      const approved=awardReview
+      await runTransaction(db,transaction=>commitReferralAwards({transaction,ref:doc(db,'settings','app'),auditRef:doc(collection(db,'auditLog')),form:approved.form,baseline:approved.baseline,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))
+      setAwardBaseline(Object.fromEntries(Object.entries(approved.form).map(([k,v])=>[k,String(Number(v))])));setAwardReview(null);setRefSaveMsg('اتحفظت نقاط الدعوة وسجل المراجعة مع بعض. السجلات والمكافآت القديمة ما اتغيرتش.')
+    }catch(e){setAwardError('تعذر الحفظ: '+e.message)}finally{awardLock.current=false;setAwardSaving(false)}
   }
   const profiles = useMemo(() => new Map((d.profilesLoaded?d.cProfs||[]:[]).map(p => [p.uid, p])), [d.cProfs,d.profilesLoaded])
   const metrics = useMemo(() => referralMetrics(d.profilesLoaded?d.cProfs:[], ledger), [d.cProfs,d.profilesLoaded, ledger])
@@ -70,6 +74,7 @@ export function AdminReferrals({ d, openUser360 }) {
   const nameOf = uid => { const p = profiles.get(uid); return p?.displayName || (p?.username ? '@' + p.username : String(uid).slice(0, 8) + '…') }
   return (
     <div>
+      <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
       <PageHeader title="الدعوات" subtitle="كل رقم موضح بمصدره: أحدث 1000 دعوة مسجلة وملفات المجتمع المحمّلة. العينة مش إجمالي كل التاريخ." actions={<Button disabled={ledgerState==='loading'} onClick={async () => { setLedger(null);setLedgerState('loading'); try { await disableNetwork(db); await enableNetwork(db); setRefreshLedger(value => value + 1) } catch { setLedger(null); setLedgerState('offline') } }}>تحديث سجل الدعوات</Button>} />
       {ledger === null && <p role={ledgerState==='loading'?'status':'alert'} className="mb-3 rounded-xl border border-line p-3 text-sm">{sourceMessage(ledgerState)}. الأرقام الناقصة مش صفر.</p>}
       {!d.profilesLoaded&&<p role="alert" className="mb-3 text-sm text-amber-700">عينة ملفات المجتمع مش مؤكدة. أسماء وأكواد وعدادات الملفات القديمة مش معروضة؛ أرقام سجل الدعوات مستقلة لو اتحمّل بنجاح.</p>}
@@ -83,12 +88,12 @@ export function AdminReferrals({ d, openUser360 }) {
       <Card className="mt-4" title="التحكم في مكافأة نقاط الدعوة" subtitle="قيم إعدادات المصدر للتسجيلات الجديدة فقط، مش إعادة حساب المكافآت القديمة أو إثبات صرفها.">
         {awardState!=='ready'&&<p role={awardState==='loading'?'status':'alert'} className="mb-3 text-sm">{sourceMessage(awardState)}. الحفظ مقفول لحد قراءة الإعدادات من الخادم.</p>}
         {awardState==='ready'&&!validAwards&&<p role="status" className="mb-3 text-xs">قيمة غير مسجلة أو غير صالحة. اكتب عددًا صحيحًا غير سالب لكل طرف قبل الحفظ، مش قيمة افتراضية محسوبة.</p>}
-        <Button disabled={awardSaving||awardState==='loading'} onClick={()=>{if(!awardsDirty||window.confirm('إعادة التحميل هتستبدل مسودة نقاط الدعوة غير المحفوظة. تكمل؟'))setAwardReload(x=>x+1)}}>إعادة تحميل إعدادات الدعوة</Button>
+        <Button disabled={awardSaving||!!awardReview||awardState==='loading'} onClick={()=>{if(!awardsDirty||window.confirm('إعادة التحميل هتستبدل مسودة نقاط الدعوة غير المحفوظة. تكمل؟'))setAwardReload(x=>x+1)}}>إعادة تحميل إعدادات الدعوة</Button>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 items-end">
-          <Field label="نقاط صاحب الكود (الداعي)"><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||awardState!=='ready'} value={awardForm.referralInviter} onChange={e=>setAwardForm(f=>({...f,referralInviter:e.target.value}))} /></Field>
-          <Field label="نقاط الصديق الجديد (المدعو)"><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||awardState!=='ready'} value={awardForm.referralInvitee} onChange={e=>setAwardForm(f=>({...f,referralInvitee:e.target.value}))} /></Field>
+          <Field label="نقاط صاحب الكود (الداعي)"><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||!!awardReview||awardState!=='ready'} value={awardForm.referralInviter} onChange={e=>setAwardForm(f=>({...f,referralInviter:e.target.value}))} /></Field>
+          <Field label="نقاط الصديق الجديد (المدعو)"><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||!!awardReview||awardState!=='ready'} value={awardForm.referralInvitee} onChange={e=>setAwardForm(f=>({...f,referralInvitee:e.target.value}))} /></Field>
           <div className="flex flex-wrap items-center gap-2">
-            <Button className="shrink-0 whitespace-nowrap" variant="primary" disabled={awardSaving||awardState!=='ready'||!validAwards} onClick={saveRefSettings}><Save size={14} />حفظ نقاط الدعوة</Button>
+            <Button className="shrink-0 whitespace-nowrap" variant="primary" disabled={awardSaving||!!awardReview||awardState!=='ready'||!validAwards} onClick={proposeAwards}><Save size={14} />حفظ نقاط الدعوة</Button>
             {refSaveMsg && <span role="status" className="min-w-0 text-xs font-bold text-brand">{refSaveMsg}</span>}
           </div>
         </div>

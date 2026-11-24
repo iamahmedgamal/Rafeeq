@@ -16,3 +16,10 @@ export function mergeReferralAwards(settings,form,baseline){
  if(inviter===null||invitee===null)return{error:'input'}
  return{rules:{...(settings.communityPointsRules||{}),referralInviter:inviter,referralInvitee:invitee}}
 }
+
+export async function commitReferralAwards({transaction,ref,auditRef,form,baseline,actor,timestamp}) {
+ const snapshot=await transaction.get(ref),current=snapshot.exists()?snapshot.data():{},merged=mergeReferralAwards(current,form,baseline)
+ if(merged.error)throw Error(merged.error==='conflict'?'نقاط الدعوة اتغيرت من نسخة تانية. أعد تحميل الإعدادات قبل الحفظ.':'إعدادات المصدر أو القيم غير صالحة. أعد التحميل.')
+ transaction.set(ref,{communityPointsRules:merged.rules},{merge:true})
+ transaction.set(auditRef,{action:'save_referral_points',by:actor,ts:timestamp,before:referralAwardSettings(current),after:{referralInviter:String(merged.rules.referralInviter),referralInvitee:String(merged.rules.referralInvitee)}})
+}
