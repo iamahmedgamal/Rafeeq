@@ -35,6 +35,9 @@ export default function AdminCommunity({ onInspectUser }) {
   const [posts, setPosts] = useState([])
   const [postCursor, setPostCursor] = useState(null)
   const [postMore, setPostMore] = useState(false)
+  const [postScope,setPostScope]=useState('recent'),[postError,setPostError]=useState('')
+  const postReadLock=useRef(false),postScopeRef=useRef('recent')
+  const resetPostScope=async scope=>{if(postReadLock.current||dataLoading)return;postReadLock.current=true;setPostBusy(true);setPostError('');try{const snapshot=await getDocs(query(collection(db,'communityPosts'),scope==='all'?orderBy(documentId()):orderBy('createdAt','desc'),limit(81))),page=snapshot.docs.slice(0,80);postScopeRef.current=scope;setPostScope(scope);setPosts(page.map(d=>({...d.data(),id:d.id})));setPostCursor(page.at(-1)||null);setPostMore(snapshot.size>80)}catch{setPostError('تغيير نطاق المنشورات ما اتأكدش. النتائج والنطاق السابق محفوظين.')}finally{postReadLock.current=false;setPostBusy(false)}}
   const [postBusy, setPostBusy] = useState(false)
   const [commentHistory, setCommentHistory] = useState({})
   const commentReadLocks=useRef(new Set())
@@ -88,7 +91,7 @@ export default function AdminCommunity({ onInspectUser }) {
       await auth.authStateReady?.()
       if(!auth.currentUser)throw new Error('No authenticated session')
       const [pSnap, rSnap, prSnap, uSnap, mSnap, mlSnap, pendingSnap, legacySnap] = await Promise.race([Promise.all([
-        getDocs(query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'), limit(80))),
+        getDocs(query(collection(db, 'communityPosts'), postScopeRef.current==='all'?orderBy(documentId()):orderBy('createdAt', 'desc'), limit(81))),
         getDocs(query(collection(db, 'communityReports'), orderBy(documentId()), limit(81))),
         getDocs(query(collection(db, 'communityProfiles'), orderBy('points', 'desc'), limit(150))),
         getDocs(query(collection(db, 'users'), limit(150))),
@@ -99,9 +102,9 @@ export default function AdminCommunity({ onInspectUser }) {
       ]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Community read timeout')),15000)})])
       if(revision!==dataRevision.current)return false
       setDataLoaded(true)
-      setPosts(pSnap.docs.map(d => ({ ...d.data(), id: d.id })))
-      setPostCursor(pSnap.docs.at(-1)||null)
-      setPostMore(pSnap.size===80)
+      setPosts(pSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })))
+      setPostCursor(pSnap.docs.slice(0,80).at(-1)||null)
+      setPostMore(pSnap.size>80);setPostError('')
       setLegacyReports(legacySnap.docs.map(d=>({...d.data(),id:d.id})))
       setReports(rSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })));setReportCursor(rSnap.docs.slice(0,80).at(-1)||null);setReportMore(rSnap.size>80);setReportError('')
       setProfiles(prSnap.docs.map(d => ({ ...d.data(), id: d.id })))
@@ -121,7 +124,8 @@ export default function AdminCommunity({ onInspectUser }) {
 
   const refreshLock=useRef(false)
   const retryAll=async()=>{
-    if(refreshLock.current)return
+    if(refreshLock.current||postReadLock.current)return
+    if(editId||editComment){setMsg('اقفل مسودة النص أو احفظها قبل تحديث المجتمع.');return}
     if(listsDirtyRef.current&&!window.confirm('تحديث المجتمع هيستبدل مسودة قوائم المراجعة غير المحفوظة. تكمل؟'))return
     refreshLock.current=true;setDataLoading(true)
     try{await disableNetwork(db);await enableNetwork(db);return await loadAll(true)}
@@ -143,14 +147,15 @@ export default function AdminCommunity({ onInspectUser }) {
     finally{reportLock.current=false;setReportBusy(false)}
   }
   const loadOlderPosts=async()=>{
-    if(postBusy||!postCursor)return
-    setPostBusy(true)
+    if(postReadLock.current||dataLoading||!postCursor||!postMore)return
+    postReadLock.current=true;setPostBusy(true);setPostError('');const revision=dataRevision.current
     try{
-      const snapshot=await getDocs(query(collection(db,'communityPosts'),orderBy('createdAt','desc'),startAfter(postCursor),limit(80)))
-      setPosts(old=>[...old,...snapshot.docs.map(d=>({...d.data(),id:d.id})).filter(row=>!old.some(p=>p.id===row.id))])
-      setPostCursor(snapshot.docs.at(-1)||null);setPostMore(snapshot.size===80)
-    }catch{setMsg('المنشورات الأقدم ما اتحمّلتش. جرّب تاني.')}
-    finally{setPostBusy(false)}
+      const snapshot=await getDocs(query(collection(db,'communityPosts'),postScopeRef.current==='all'?orderBy(documentId()):orderBy('createdAt','desc'),startAfter(postCursor),limit(81)))
+      if(revision!==dataRevision.current)return
+      setPosts(old=>[...old,...snapshot.docs.slice(0,80).map(d=>({...d.data(),id:d.id})).filter(row=>!old.some(p=>p.id===row.id))])
+      setPostCursor(snapshot.docs.slice(0,80).at(-1)||null);setPostMore(snapshot.size>80)
+    }catch{if(revision===dataRevision.current)setPostError('دفعة المنشورات ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.')}
+    finally{postReadLock.current=false;setPostBusy(false)}
   }
   const loadCommentHistory=async(postId,more=false)=>{
     const current=commentHistory[postId]
@@ -273,7 +278,7 @@ export default function AdminCommunity({ onInspectUser }) {
         <div>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
           <h2 className="font-bold">إدارة المجتمع وقاعدة بيانات الأعضاء</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور و80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره.80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر أحدث 40 ومعاه حتى 50 معلّق.</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -301,6 +306,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {sub === 'posts' && (
         <div className="space-y-2.5">
+          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">نطاق سجل المنشورات<select aria-label="نطاق سجل المنشورات" disabled={postBusy||dataLoading} className={inp} value={postScope} onChange={e=>resetPostScope(e.target.value)}><option value="recent">الأحدث بتاريخ مسجل</option><option value="all">كل السجلات بترتيب الهوية، يشمل بدون تاريخ</option></select></label><p>{postScope==='all'?'الترتيب هنا بالهوية مش الأحدث، يشمل المحذوف واللي بدون تاريخ.':'الأحدث أولًا للسجلات اللي عندها تاريخ فقط. اختر كل السجلات لو محتاج السجلات القديمة أو بدون تاريخ.'} تحميل80 في الدفعة، مش كل قاعدة البيانات مرة واحدة.</p>{postError&&<p role="alert">{postError}</p>}</div>
           <div className="flex flex-wrap gap-1.5">
             {[['all', 'كل البوستات'], ['hold', 'معلّق للمراجعة (' + posts.filter(p => p.status === 'hold').length + ')'], ['active', 'منشور'], ['hidden', 'مخفي']].map(([fk, fl]) => (
               <button key={fk} onClick={() => setPostFilter(fk)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold ' + (postFilter === fk ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{fl}</button>
@@ -359,8 +365,8 @@ export default function AdminCommunity({ onInspectUser }) {
               </section>}
             </div>
           ))}
-          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {posts.length}. الأحدث أولًا، بما فيها المحذوفة.</p>
-          {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':'تحميل منشورات أقدم'}</button>}
+          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {posts.length}. {postScope==='all'?'بترتيب الهوية، يشمل بدون تاريخ والمحذوف.':'الأحدث أولًا للسجلات المؤرخة، بما فيها المحذوفة.'}</p>
+          {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':(postScope==='all'?'تحميل80 منشور تالي بالهوية':'تحميل منشورات أقدم')}</button>}
         </div>
       )}
 
