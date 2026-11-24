@@ -14,6 +14,9 @@ const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-x
 
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
+  const [contentReview,setContentReview]=useState(null),[contentSaving,setContentSaving]=useState(false),[contentSaveError,setContentSaveError]=useState('')
+  const contentSaveLock=useRef(false)
+  const planContent=(post,status)=>{setContentSaveError('');setContentReview({post:{...post},status,accountUid:auth.currentUser?.uid})}
   const [reportReview,setReportReview]=useState(null),[reportSaving,setReportSaving]=useState(false),[reportSaveError,setReportSaveError]=useState('')
   const reportSaveLock=useRef(false)
   const planReport=(report,status)=>{setReportSaveError('');setReportReview({report:{...report},status,accountUid:auth.currentUser?.uid})}
@@ -67,12 +70,12 @@ export default function AdminCommunity({ onInspectUser }) {
       ]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Community read timeout')),15000)})])
       if(revision!==dataRevision.current)return false
       setDataLoaded(true)
-      setPosts(pSnap.docs.map(d => ({ id: d.id, ...d.data() })))
+      setPosts(pSnap.docs.map(d => ({ ...d.data(), id: d.id })))
       setPostCursor(pSnap.docs.at(-1)||null)
       setPostMore(pSnap.size===80)
-      setLegacyReports(legacySnap.docs.map(d=>({id:d.id,...d.data()})))
+      setLegacyReports(legacySnap.docs.map(d=>({...d.data(),id:d.id})))
       setReports(rSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })));setReportCursor(rSnap.docs.slice(0,80).at(-1)||null);setReportMore(rSnap.size>80);setReportError('')
-      setProfiles(prSnap.docs.map(d => ({ id: d.id, ...d.data() })))
+      setProfiles(prSnap.docs.map(d => ({ ...d.data(), id: d.id })))
       const um = {}
       uSnap.docs.forEach(d => { um[d.id] = d.data() })
       setUsersMap(um)
@@ -100,7 +103,7 @@ export default function AdminCommunity({ onInspectUser }) {
   const loadMoreReviews=async()=>{
     if(reviewLoading||!reviewCursor)return
     setReviewLoading(true)
-    try{const snap=await getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),startAfter(reviewCursor),limit(50)));setModLogs(old=>[...new Map([...old,...snap.docs.map(d=>({id:d.id,...d.data()}))].map(row=>[row.id,row])).values()]);setReviewCursor(snap.docs.at(-1)||null);setReviewMore(snap.size===50)}
+    try{const snap=await getDocs(query(collection(db,'communityModerationLogs'),where('status','==','pending'),startAfter(reviewCursor),limit(50)));setModLogs(old=>[...new Map([...old,...snap.docs.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]);setReviewCursor(snap.docs.at(-1)||null);setReviewMore(snap.size===50)}
     catch{setMsg('طلبات المراجعة الأقدم ما اتحمّلتش. جرّب تاني.')}
     finally{setReviewLoading(false)}
   }
@@ -116,7 +119,7 @@ export default function AdminCommunity({ onInspectUser }) {
     setPostBusy(true)
     try{
       const snapshot=await getDocs(query(collection(db,'communityPosts'),orderBy('createdAt','desc'),startAfter(postCursor),limit(80)))
-      setPosts(old=>[...old,...snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(row=>!old.some(p=>p.id===row.id))])
+      setPosts(old=>[...old,...snapshot.docs.map(d=>({...d.data(),id:d.id})).filter(row=>!old.some(p=>p.id===row.id))])
       setPostCursor(snapshot.docs.at(-1)||null);setPostMore(snapshot.size===80)
     }catch{setMsg('المنشورات الأقدم ما اتحمّلتش. جرّب تاني.')}
     finally{setPostBusy(false)}
@@ -128,7 +131,7 @@ export default function AdminCommunity({ onInspectUser }) {
     try{
       const filters=[orderBy('createdAt','desc'),...(more&&current?.cursor?[startAfter(current.cursor)]:[]),limit(50)]
       const snapshot=await getDocs(query(collection(db,'communityPosts',postId,'comments'),...filters))
-      setCommentHistory(old=>({...old,[postId]:{open:true,busy:false,error:'',rows:[...(more?current?.rows||[]:[]),...snapshot.docs.map(d=>({id:d.id,...d.data()}))],cursor:snapshot.docs.at(-1)||null,more:snapshot.size===50}}))
+      setCommentHistory(old=>({...old,[postId]:{open:true,busy:false,error:'',rows:[...(more?current?.rows||[]:[]),...snapshot.docs.map(d=>({...d.data(),id:d.id}))],cursor:snapshot.docs.at(-1)||null,more:snapshot.size===50}}))
     }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}
   }
 
@@ -155,6 +158,12 @@ export default function AdminCommunity({ onInspectUser }) {
     }
   }
 
+  const saveContentReview=async()=>{
+    if(contentSaveLock.current||!contentReview||contentSaveError)return
+    contentSaveLock.current=true;setContentSaving(true)
+    try{const plan=contentReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_moderate',targetType:'post',postId:plan.post.id,status:plan.status,expectedContent:{status:plan.post.status??null,title:plan.post.title??null,body:plan.post.body??null,uid:plan.post.uid??null}});if(!ok)throw Error('تعذر تأكيد القرار. حدّث المنشور وراجع قبل محاولة جديدة.');setContentReview(null);setMsg('قرار المنشور وسجل المراجعة اتحفظوا مع بعض.')}
+    catch(error){setContentSaveError(error.message)}finally{contentSaveLock.current=false;setContentSaving(false)}
+  }
   const saveReportReview=async()=>{
     if(reportSaveLock.current||!reportReview||reportSaveError)return
     reportSaveLock.current=true;setReportSaving(true)
@@ -220,6 +229,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmModal open={!!contentReview} danger={contentReview?.status==='deleted'} title="مراجعة قرار المنشور" confirmText="تأكيد قرار المنشور" cancelText="إلغاء المراجعة" confirmDisabled={contentSaving||!!contentSaveError} cancelDisabled={contentSaving} error={contentSaveError} onCancel={()=>{if(!contentSaving){setContentReview(null);setContentSaveError('')}}} onConfirm={saveContentReview} message={contentReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({active:'إظهار المنشور',hidden:'إخفاء المنشور',deleted:'حذف المنشور من العرض'})[contentReview.status]}</b><span className="block" dir="ltr">{contentReview.post.id}</span><span className="block">الحالة المقروءة: {contentReview.post.status} · الكاتب: {contentReview.post.authorName||contentReview.post.uid||'غير مسجل'}</span><span className="block font-bold">{contentReview.post.title||'بدون عنوان'}</span><span className="block whitespace-pre-wrap">{contentReview.post.body}</span><span className="block">القرار وسجل المراجعة يتحفظوا مع بعض. لو بيانات المنشور اتغيّرت بعد المراجعة، الحفظ يترفض. حذف العرض مش مسح دائم للتاريخ ولا حظر للعضو.</span></span>:''}/>
       <ConfirmModal open={!!reportReview} title="مراجعة قرار بلاغ المحتوى" confirmText="تأكيد قرار البلاغ" cancelText="إلغاء المراجعة" confirmDisabled={reportSaving||!!reportSaveError} cancelDisabled={reportSaving} error={reportSaveError} onCancel={()=>{if(!reportSaving){setReportReview(null);setReportSaveError('')}}} onConfirm={saveReportReview} message={reportReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{reportReview.status==='deleted'?'حذف المحتوى من العرض':'تجاهل البلاغ وإظهار المحتوى'}</b><span className="block" dir="ltr">{reportReview.report.id}</span><span className="block">الهدف: {reportReview.report.targetType} · {reportReview.report.postId}{reportReview.report.commentId?' / '+reportReview.report.commentId:''}</span><span className="block">الحالة المقروءة: {reportReview.report.status} · السبب: {reportReview.report.reason}</span><span className="block whitespace-pre-wrap">{reportReview.report.preview}</span><span className="block">قرار المحتوى وإغلاق البلاغ وسجل المراجعة يتحفظوا مع بعض. حذف العرض مش مسح دائم للتاريخ، ومش حظر للعضو أو مكافأة تلقائية.</span></span>:''}/>
       <div className={card + ' flex flex-wrap items-center justify-between gap-2'}>
         <div>
@@ -274,9 +284,9 @@ export default function AdminCommunity({ onInspectUser }) {
                   }} className="rounded-lg bg-mint-wash px-2.5 py-1 font-bold text-brand dark:bg-brand/20 dark:text-mint">ترشيح للرادار</button>}
                   <button disabled={['deleted','deleted_by_user'].includes(p.status)||p.deletedByUser} onClick={() => { setEditId(p.id); setEditExpected({body:p.body,title:p.title}); setEditTitle(p.title); setEditBody(p.body) }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">تعديل</button>
                   {p.status==='active'&&!p.qualifiedAt&&<button type="button" onClick={()=>{if(window.confirm('اعتماد المنشور كمساهمة مفيدة؟'))callAdmin({action:'points_post_award',reference:p.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد مساهمة</button>}
-                  {p.status !== 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'active' })} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
-                  {p.status === 'active' && <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'hidden' })} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}
-                  <button onClick={() => callAdmin({ action: 'admin_moderate', targetType: 'post', postId: p.id, status: 'deleted' })} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف</button>
+                  {p.status !== 'active' && <button disabled={contentSaving} onClick={() => planContent(p,'active')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">إظهار</button>}
+                  {p.status === 'active' && <button disabled={contentSaving} onClick={() => planContent(p,'hidden')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">إخفاء</button>}
+                  <button disabled={contentSaving} onClick={() => planContent(p,'deleted')} className="rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">حذف</button>
                 </div>
               </div>
               {editId === p.id ? (

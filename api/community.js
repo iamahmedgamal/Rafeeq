@@ -1125,6 +1125,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // Only the status changes; title/body/author stay intact.
       const moderationRaw=await readRewardDoc(targetPath)
       if(!moderationRaw)return res.status(404).json({error:'العنصر غير موجود'})
+      const currentContent=fromFsDoc(moderationRaw)
+      if(req.body.expectedContent&&['status','title','body','uid'].some(key=>JSON.stringify(currentContent[key]??null)!==JSON.stringify(req.body.expectedContent[key]??null)))return res.status(409).json({error:'بيانات المحتوى اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
       let reportRaw=null
       if(reportId){
         if(!isSafeId(reportId))return res.status(400).json({error:'هوية البلاغ غير صالحة'})
