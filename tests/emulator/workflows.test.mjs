@@ -509,3 +509,14 @@ test('intercity import invalidates inherited schedule and fare checks, rollback 
  const repeated=await call(account,owner,{action:'catalog_preview',kind:'intercity',rows:[{id,company:old.company,route:'New route',from:'A',to:'B',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(repeated.data.batchId,'')
  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'intercity',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('intercityData/'+id),old)
 })
+
+test('train import clears inherited schedule and price checks, exact rollback restores original markers',async t=>{
+ installBoundary(t)
+ const id='r311_train',old={type:'train',no:'9999',line:'Fictional A to B',dep:'10:00',arr:'11:00',stops:['A','B'],price:'100',scheduleVerifiedAt:'2026-02-01',priceVerifiedAt:'2026-02-01',fareVerifiedAt:'2026-02-01',extra:'keep'}
+ await write('transitData/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'transit',rows:[{id,type:'train',no:old.no,line:old.line,dep:'12:00',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ const value=p.data.rows[0].value;assert.equal(value.scheduleVerifiedAt,null);assert.equal(value.priceVerifiedAt,null);assert.equal(value.currentOperationConfirmed,false)
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'transit',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('transitData/'+id);assert.equal(current.dep,'12:00');assert.equal(current.scheduleVerifiedAt,null);assert.equal(current.priceVerifiedAt,null);assert.deepEqual(current.stops,old.stops);assert.equal(current.extra,'keep')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('transitData/'+id),old)
+})
