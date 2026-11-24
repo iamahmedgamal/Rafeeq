@@ -6,9 +6,21 @@ out=Path(os.environ['RUNNER_TEMP'])/'rafeeq-release-radio';out.mkdir(exist_ok=Tr
 def adb(*args,check=True,timeout=25):return subprocess.run(['adb',*args],capture_output=True,text=True,check=check,timeout=timeout).stdout.strip()
 def screen(name):
  p=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,check=True,timeout=15);(out/(name+'.png')).write_bytes(p.stdout)
+capture_count=0
 def tree():
- adb('shell','uiautomator','dump','/sdcard/radio.xml',check=False,timeout=20)
- return ET.fromstring(adb('exec-out','cat','/sdcard/radio.xml'))
+ global capture_count
+ capture_count+=1
+ for attempt in range(3):
+  remote='/sdcard/direct-radio-'+str(capture_count)+'-'+str(attempt)+'.xml'
+  adb('shell','rm','-f',remote,check=False)
+  result=adb('shell','uiautomator','dump',remote,check=False)
+  raw=adb('exec-out','cat',remote,check=False)
+  if raw.lstrip().startswith('<'):
+   try:return ET.fromstring(raw)
+   except ET.ParseError:pass
+  adb('shell','pkill','-f','uiautomator',check=False);time.sleep(.7)
+ (out/'dump-failed.png').write_bytes(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,check=True).stdout)
+ raise AssertionError('Fresh hierarchy unavailable after3bounded attempts')
 def tap(label,partial=False):
  for node in tree().iter('node'):
   text=node.get('text','') or node.get('content-desc','')
@@ -34,7 +46,11 @@ try:
  adb('shell','cmd','connectivity','airplane-mode','disable');adb('shell','svc','wifi','enable');time.sleep(4)
  (out/'iptables-before.txt').write_text(adb('shell','iptables-save'))
  adb('logcat','-c')
- assert tap('صلاتك'),'Worship nav missing'
+ adb('shell','am','force-stop','eg.rafeeq.app');adb('shell','am','start','-W','-n','eg.rafeeq.app/.MainActivity')
+ for _ in range(5):
+  if tap('صلاتك'):break
+  time.sleep(.5)
+ else:raise AssertionError('Worship nav missing after bounded cold launch')
  assert tap('الاستماع'),'Listen tab missing'
  for _ in range(8):
   if tap('تشغيل البث المباشر'):break
@@ -64,7 +80,7 @@ try:
   adb('shell','am','start','-n','eg.rafeeq.app/.MainActivity');time.sleep(3)
   require_state('PLAYING','foreground-return')
   report['sustainedDirectLifecycle']={'backgroundSeconds':30,'screenOffSeconds':300,'systemMediaPauseResume':True,'foregroundReturn':True}
- screen('final');(out/'final.xml').write_text(adb('exec-out','cat','/sdcard/radio.xml',check=False))
+ screen('final');(out/'final.xml').write_text(ET.tostring(tree(),encoding='unicode'))
  report.setdefault('playingObserved',False)
  report['mediaSessionFinal']=adb('shell','dumpsys','media_session')
  (out/'audio-flinger.txt').write_text(adb('shell','dumpsys','media.audio_flinger'))
