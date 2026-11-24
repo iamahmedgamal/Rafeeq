@@ -1,7 +1,7 @@
 // Isolated public-site acceptance. Emulator data only, HTTPS blocked in the browser.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{spawn}=require('node:child_process')
 const {initializeTestEnvironment}=require('../node_modules/@firebase/rules-unit-testing'),{doc,setDoc}=require('../node_modules/firebase/firestore')
-const root=path.resolve(__dirname,'..'),dist='/tmp/rafeeq-r234-dist',projectId='rafeeq-22196'
+const root=path.resolve(__dirname,'..'),dist=process.env.RAFEEQ_QA_DIST||'/tmp/rafeeq-r234-dist',projectId='rafeeq-22196'
 const features=['services','transit','worship','family','cards','products','ask']
 let mode=0,env,server
 const app={fbUrl:'https://example.test/facebook',igUrl:'javascript:alert(1)',landingTitle:'رفيق معاك في كل خطوة'}
