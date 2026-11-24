@@ -3,7 +3,7 @@ import {provision,users,env,doc,setDoc,read,setWriteHook} from './selected-api-e
 import promo from '../api/promo.js'
 for(const who of ['staff','first','second','third'])await provision(who)
 const e=await env(),base='https://firestore.googleapis.com/v1/projects/rafeeq-22196/databases/(default)/documents'
-async function invoke(who,body){let status=200,result;await promo({method:'POST',headers:{authorization:'Bearer '+users[who].token,origin:'http://localhost:8803'},body},{setHeader(){},getHeader(){},status(value){status=value;return this},json(value){result=value;return this},end(){return this}});return{status,...result}}
+async function invoke(who,body){let status=200,result;await promo({method:'POST',headers:{authorization:'Bearer '+users[who].token,origin:'http://localhost:8803'},body},{setHeader(){},getHeader(){},status(value){status=value;return this},json(value){result=value;return this},end(){return this}});return{...result,status}}
 const fields=async p=>(await read(p)).data.fields
 const seed=async(path,value)=>e.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),...path.split('/')),value))
 const clearRate=who=>seed('rateLimits/promo_'+users[who].uid,{windowStart:Date.now()-3600001,lastAttemptMs:0,count:0})
