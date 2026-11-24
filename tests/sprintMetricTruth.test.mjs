@@ -34,7 +34,7 @@ test('B4 landing visits exclude invalid and future timestamps instead of countin
 test('B4 referral refresh and profile-source failure cannot expose retained profile counters as current',()=>{
  const s=text('admin/AdminGrowth.jsx')
  assert.ok(s.includes('referralMetrics(d.profilesLoaded?d.cProfs:[], ledger)'))
- assert.ok(s.includes("setLedger(null);setLedgerState('loading'); try"))
+ assert.ok(s.includes("if(!append){setLedger(null);ledgerCursor.current=null;setLedgerMore(false)}setLedgerState('loading')"))
 })
 
 test('B4 Auth metric response rejects malformed counts rather than plausible NaN/negative metrics',async()=>{

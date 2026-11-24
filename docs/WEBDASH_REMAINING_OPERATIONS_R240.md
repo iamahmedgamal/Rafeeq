@@ -10,7 +10,7 @@
 | community | Existing moderation/history/source fixes retained | Every campaign/moderation policy and retrospective scale branch |
 | msgs | r166 captured campaign review | All targeting/retry/privacy combinations |
 | ai | Existing window/source metric repairs retained | All conversation administration; no daily budget/alert guarantee |
-| referrals | r173 atomic audited settings review | Ledger1000sample, not full history; every reward enforcement branch |
+| referrals | r173 atomic audited settings review | r246 explicit 100-row continuation proved to1047 with failure/retry/reset; undated records and every reward enforcement branch remain |
 | services | Typed individual edits/create/history/restore and customer consumers | Every structural schema/source coverage |
 | prices | r197 history paging closes old30cap | Malformed legacy formats and full fee taxonomy |
 | radar | r222pages/r223safe public extraction/r225–229review/decision/exact rollback/queue deletion | All source extraction/real provider paths and scale |
@@ -22,8 +22,8 @@
 | family | r171/177guide authoring/r179history/r186vaultalerts | Clinical restrictions intentional; all health/editor controls |
 | promos | r143pricing/r144–146review/state/r151inventory/r152source waits | All payment/refund/expiry combinations and large undated legacy rows |
 | releases | r175reviewed settings | Actual release/forced-update/migration paths require own scope and evidence |
-| profileAssets | r211history; r242 actual restore/cancel/failure/retry/audit with enabled Free/Pro and disabled image assets | All upload formats, crop/transparency and customer/device combinations |
-| cards | r211history; r242 actual restore/cancel/failure/retry/audit and full restored-content review | Every authoring/format/custom content combination |
+| profileAssets | r211history; r242 actual restore/cancel/failure/retry/audit with enabled Free/Pro and disabled image assets | r245 JPEG crop/PNG transparency/rejection/cancel/save proved; WebP, corrupt/oversize/browser and customer/device combinations remain |
+| cards | r211history; r242 actual restore/cancel/failure/retry/audit and full restored-content review | r244 create/cancel/save/daily-only draft isolation/unpublish-auto-unpin proved; every format/custom content combination remains |
 | website | C1responsive/55route-interaction accepted; r187 changed fields | Every remaining legacy form branch and custom content combination |
 | audio | Baseline tones and bounded display retained | Native tone effects paused with Android; all admin control branches |
 | export | r164session guard/r236–237audit pages+dates; r241 multipart, all-source projection/date/privacy proofs with isolated boundaries | Real Google reauth/native picker/provider limits and resumable interrupted exports |
