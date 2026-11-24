@@ -1,0 +1,7 @@
+# Support ticket history pagination, r188
+
+Local implementation only. Support list previously stopped at300 newest tickets. Kept the latest300 live stream and added explicit older100-record pages with lookahead, deterministic timestamp/document-identity ties, de-duplication, append lock, cursor retention on failure and unmount epoch guard. Counts/search explicitly apply only to loaded dated tickets. Older pages are not presented as live or a fixed full-history snapshot. Source changes leaving the live window are checked directly so deleted tickets are removed without silently losing merely displaced tickets. Selecting any ticket now refreshes its record from the server before opening the existing live thread.
+
+Actual full built dashboard/local Firestore used407 independent fictional same-timestamp tickets:300→400→denied append retains400→retry407→no false next, search found the oldest ticket, opening it refreshed source and loaded its actual thread. Inspected390light/320dark pixels and whole-document no-overflow assertion.921 regular tests, lint and production build pass.95 rules result retained from r187; no rule changes. Existing send/edit/status handlers were not replaced, no external messages were sent.
+
+Tickets without ts remain outside this chronological query and the UI says so. This is not proof of native delivery or every support transition. No production reads/writes, new permissions, CI, push, APK or publication.

@@ -2,7 +2,7 @@ import { adminApi } from './admin/api'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import { Button, Card, Empty, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
-import {collection,doc,limit,onSnapshot,orderBy,query,serverTimestamp,updateDoc,writeBatch} from 'firebase/firestore'
+import {collection,doc,getDocFromServer,getDocsFromServer,limit,onSnapshot,orderBy,query,serverTimestamp,startAfter,updateDoc,writeBatch} from 'firebase/firestore'
 import {auth,db} from './firebase'
 
 const slaBadge=t=>{const hrs=t?.ts?.seconds?(Date.now()/1000-t.ts.seconds)/3600:0;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
@@ -16,12 +16,25 @@ export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
   const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null)
-  const lock=useRef(false)
+  const lock=useRef(false),pageLock=useRef(false),pageStarted=useRef(false),pageEpoch=useRef(0)
+  const [pageCursor,setPageCursor]=useState(null),[pageMore,setPageMore]=useState(false),[pageBusy,setPageBusy]=useState(false),[pageError,setPageError]=useState('')
   useEffect(()=>setEditing(null),[sel])
-  useEffect(()=>onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),limit(300)),{includeMetadataChanges:true},snap=>{
+  useEffect(()=>{const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache)return
-    setRows(snap.docs.map(d=>({...d.data(),id:d.id})));setListState('ready')
-  },()=>setListState('error')),[])
+    const page=snap.docs.slice(0,300),incoming=page.map(d=>({...d.data(),id:d.id}))
+    setRows(previous=>[...new Map([...previous,...incoming].map(row=>[row.id,row])).values()]);setListState('ready')
+    const epoch=pageEpoch.current
+    for(const change of snap.docChanges().filter(change=>change.type==='removed'))getDocFromServer(change.doc.ref).then(current=>{if(epoch!==pageEpoch.current)return;setRows(previous=>current.exists()?previous.map(row=>row.id===current.id?{...current.data(),id:current.id}:row):previous.filter(row=>row.id!==change.doc.id))}).catch(()=>setPageError('تعذر تأكيد تغيير تذكرة خرجت من الجزء المباشر. راجع المصدر قبل إجراء عليها.'))
+    if(!pageStarted.current){setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>300);pageStarted.current=true}
+  },()=>setListState('error'));return()=>{pageEpoch.current++;unsubscribe()}},[])
+  const older=async()=>{
+    if(pageLock.current||!pageCursor||!pageMore)return
+    pageLock.current=true;setPageBusy(true);setPageError('');const epoch=pageEpoch.current
+    try{const snap=await getDocsFromServer(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),startAfter(pageCursor),limit(101))),page=snap.docs.slice(0,100)
+      if(epoch!==pageEpoch.current)return
+      setRows(previous=>[...new Map([...page.map(d=>({...d.data(),id:d.id})),...previous].map(row=>[row.id,row])).values()]);setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>100)
+    }catch{setPageError('دفعة التذاكر القديمة ما اتحمّلتش. القائمة والمؤشر محفوظين، جرّب تاني.')}finally{pageLock.current=false;setPageBusy(false)}
+  }
   useEffect(()=>{
     setThread([]);setThreadState('loading')
     if(!sel)return
@@ -41,6 +54,12 @@ export default function AdminDesk({onOpenUser}){
     try{setMsg(await work())}
     catch{setMsg('التغيير ما اتحفظش. اتأكد من الاتصال والصلاحيات وحاول تاني.')}
     finally{lock.current=false;setBusy(false)}
+  }
+  const selectTicket=async id=>{
+    if(lock.current)return
+    lock.current=true;setBusy(true);setMsg('')
+    try{const current=await getDocFromServer(doc(db,'tickets',id));if(!current.exists()){setRows(previous=>previous.filter(row=>row.id!==id));setMsg('التذكرة مش موجودة على الخادم.');return}setRows(previous=>previous.map(row=>row.id===id?{...current.data(),id}:row));setSel(id);setDraft('');setMsg('')}
+    catch{setMsg('التذكرة ما اتفتحتش من الخادم. جرّب تاني.')}finally{lock.current=false;setBusy(false)}
   }
   const send=()=>{
     const text=draft.trim()
@@ -79,13 +98,15 @@ export default function AdminDesk({onOpenUser}){
     <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
     {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
 
-  return <div><PageHeader title="الدعم الفني" subtitle="الأحدث حتى 300 تذكرة. العدادات والبحث في العينة دي، مش كل تاريخ الدعم. راجع التذاكر وردّ من نفس المحادثة."/>
+  return <div><PageHeader title="الدعم الفني" subtitle="الأحدث300 بتحديث مباشر، والتاريخ الأقدم في دفعات100. العدادات والبحث في المحمّل فقط، مش كل تاريخ الدعم. الدفعات مش لقطة ثابتة، والتذاكر بدون تاريخ مش ضمن ترتيب التاريخ."/>
     <div className="grid gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
     <div className={'space-y-2 '+(sel?'hidden md:block':'')}>
       <div className="flex flex-wrap gap-1.5">{[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']].map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{l}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>
       <input type="search" aria-label="البحث في التذاكر" className={inp} placeholder="بحث بالاسم أو البريد أو النص..." value={q} onChange={e=>setQ(e.target.value)}/>
+      <p role="status" className="text-xs">محمّل {rows.length} تذكرة مؤرّخة. المطابق {list.length}. التذاكر القديمة المحمّلة مش باشتراك مباشر.</p>
+      {pageMore&&<Button disabled={busy||pageBusy} onClick={older}>تحميل 100 تذكرة أقدم</Button>}{pageBusy&&<p role="status">جاري تحميل دفعة أقدم…</p>}{pageError&&<p role="alert">{pageError}</p>}
       <div className="max-h-[70vh] space-y-1.5 overflow-y-auto">
-        {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>{setSel(x.id);setDraft('');setMsg('')}} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
+        {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
           <div className="flex items-center justify-between gap-2"><span className="truncate text-sm font-bold">{x.name||x.email||'زائر'}</span><span className="shrink-0 text-[10px] text-slate-500 dark:text-slate-400">{when(x.updatedAt||x.ts)}</span></div>
           <p className="truncate text-xs text-slate-500 dark:text-slate-400">{subj(x)}</p>
           <p className="truncate text-xs">{x.lastBy==='staff'?'أنت: ':''}{x.lastReply&&x.lastBy==='staff'?x.lastReply:x.text}</p>
