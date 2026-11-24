@@ -107,14 +107,14 @@ export default function AdminProfileAssets() {
     if(!restore&&!value){setMessage('اكتب اسم وارفع صورة مناسبة. الحد الأقصى 12 أصل.');return}
     const selected=restore?history.find(row=>row.id===restore):null
     if(restore&&!selected){setMessage('الإصدار مش موجود في السجل المحمّل.');return}
-    setReviewError('');setReview({type:restore?'restore':'asset',restore,value,baseVersion:version,title:restore?'استرجاع إصدار الأصول':'حفظ الأصل: '+draft.name,items:restore?(selected.value?.assets||[]):[draft],publishedAt:selected?.publishedAt})
+    setReviewError('');setReview({type:restore?'restore':'asset',restore,restoreValue:selected?.value,value,baseVersion:version,title:restore?'استرجاع إصدار الأصول':'حفظ الأصل: '+draft.name,items:restore?(selected.value?.assets||[]):[draft],publishedAt:selected?.publishedAt})
   }
   const save=async()=>{
     if(lock.current||!review||reviewError)return
     lock.current=true;setBusy(true)
     const approved=review
     try{
-      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore}:{value:approved.value})})
+      const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore,expectedRestoreValue:approved.restoreValue}:{value:approved.value})})
       if(result.ok){if(approved.type!=='starters')setDraft(empty);setReview(null);await refresh();setMessage('اتحفظ إصدار جديد.')}
       else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
@@ -144,6 +144,6 @@ export default function AdminProfileAssets() {
     </Card>
     </fieldset>
     {loading&&<p role="status">جاري تحميل الأصول من الخادم…</p>}
-    <ConfirmModal open={!!review} title={review?.title} confirmText="تأكيد حفظ الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={save} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words">{review?.type==='restore'&&<span className="block">الإصدار: {review.restore} · {review.publishedAt}. الاسترجاع يستبدل المجموعة كإصدار جديد ويلغي المسودة المفتوحة عند نجاحه. السجل مش بيتحذف.</span>}{review?.items?.map(item=><span key={item.id} className="block rounded-xl border p-2"><img src={item.image} alt={'مراجعة '+item.name} className="mx-auto max-h-24 max-w-full rounded-lg"/><b className="block">{item.name}</b><bdi className="block break-all">{item.id}</bdi><span className="block">{ASSET_SIZES[item.kind]?.label} · {item.access==='pro'?'Pro':'الكل'} · {item.enabled?'متاح للاختيار':'مسودة غير متاحة'} · {item.motion?'حركة خفيفة':'ثابت'}</span></span>)}{review?.type==='starters'&&<span className="block">الإضافة كمسودات غير متاحة للاختيار. مسودتك المفتوحة هتفضل موجودة.</span>}<span className="block">الإلغاء يحافظ على المسودة. أي إصدار متزامن يوقف الحفظ.</span></span>}/>
+    <ConfirmModal open={!!review} title={review?.title} confirmText="تأكيد حفظ الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={save} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words">{review?.type==='restore'&&<span className="block">الإصدار: <bdi>{review.restore}</bdi><bdi className="block">{review.publishedAt}</bdi> الاسترجاع يستبدل المجموعة كإصدار جديد ويلغي المسودة المفتوحة عند نجاحه. السجل مش بيتحذف.</span>}{review?.items?.map(item=><span key={item.id} className="block rounded-xl border p-2"><img src={item.image} alt={'مراجعة '+item.name} className="mx-auto max-h-24 max-w-full rounded-lg"/><b className="block">{item.name}</b><bdi className="block break-all">{item.id}</bdi><span className="block">{ASSET_SIZES[item.kind]?.label} · {item.access==='pro'?'Pro':'الكل'} · {item.enabled?'متاح للاختيار':'مسودة غير متاحة'} · {item.motion?'حركة خفيفة':'ثابت'}</span></span>)}{review?.type==='starters'&&<span className="block">الإضافة كمسودات غير متاحة للاختيار. مسودتك المفتوحة هتفضل موجودة.</span>}<span className="block">الإلغاء يحافظ على المسودة. أي إصدار متزامن يوقف الحفظ.</span></span>}/>
   </div>
 }

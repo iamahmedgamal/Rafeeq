@@ -1,3 +1,4 @@
+import {samePublicationSnapshot} from '../src/admin/publicationSnapshot.js'
 import { handleSiteContentPublication } from './_siteContentPublication.js'
 import { handleAppContentPublication } from './_appContentPublication.js'
 import { profileAssets } from '../src/utils/profileAssets.js'
@@ -39,11 +40,13 @@ export async function handlePublishedSettings(req,res) {
     const base='https://firestore.googleapis.com/v1/'+root
     const token=await getGoogleAccessToken(account,['https://www.googleapis.com/auth/datastore'])
     const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
-    let input=value
+    let input=value,restoreDocument=null
     if(version){
       const published=await fetch(`${base}/settings/${kind}/versions/${version}`,{headers})
       if(!published.ok)return res.status(404).json({error:'النسخة مش موجودة.'})
-      input=fromFsDoc(await published.json()).value
+      restoreDocument=await published.json()
+      input=fromFsDoc(restoreDocument).value
+      if(req.body.expectedRestoreValue!==undefined&&!samePublicationSnapshot(input,req.body.expectedRestoreValue))return res.status(409).json({error:'الإصدار المختار اتغير بعد المراجعة. ألغِ وحدّث السجل قبل الاسترجاع.'})
     }
     const normalized=validatePublication(kind,input)
     if(!normalized)return res.status(400).json({error:'راجع الحقول والحدود قبل النشر.'})
@@ -55,6 +58,7 @@ export async function handlePublishedSettings(req,res) {
     const publishedAt=new Date().toISOString()
     const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:kind==='profileAssets'?{...normalized,assets:normalized.assets.filter(row=>row.enabled)}:normalized
     const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
+      ...(restoreDocument?[{verify:restoreDocument.name,currentDocument:{updateTime:restoreDocument.updateTime}}]:[]),
       partialUpdateWrite(`${root}/settings/${kind}`,{...publicValue,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
       partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:normalized,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),
       partialUpdateWrite(`${root}/auditLog/${id}`,{action:version?'restore_settings':'publish_settings',detail:kind,ts:publishedAt,by:staff.email},{exists:false})

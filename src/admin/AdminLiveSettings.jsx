@@ -70,7 +70,7 @@ export default function AdminLiveSettings({ kind }) {
     lock.current=true;setBusy(true)
     const approved=review
     try{
-      const result=await adminApi('/api/account',{action:'publish_settings',kind:approved.kind,baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore}:{value:approved.value})})
+      const result=await adminApi('/api/account',{action:'publish_settings',kind:approved.kind,baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore,expectedRestoreValue:approved.value}:{value:approved.value})})
       if(result.ok){try{localStorage.removeItem(draftKey)}catch{};setReview(null);setPreview(false);await refresh();setMessage('تم نشر نسخة جديدة.')}
       else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}

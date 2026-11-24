@@ -22,18 +22,20 @@
 | family | r171/177guide authoring/r179history/r186vaultalerts | Clinical restrictions intentional; all health/editor controls |
 | promos | r143pricing/r144–146review/state/r151inventory/r152source waits | All payment/refund/expiry combinations and large undated legacy rows |
 | releases | r175reviewed settings | Actual release/forced-update/migration paths require own scope and evidence |
-| profileAssets | r211history continues past10 | Enabled/Pro/restore branch operation proof |
-| cards | r211history continues past10 | Restore/publication branch operation proof |
+| profileAssets | r211history; r242 actual restore/cancel/failure/retry/audit with enabled Free/Pro and disabled image assets | All upload formats, crop/transparency and customer/device combinations |
+| cards | r211history; r242 actual restore/cancel/failure/retry/audit and full restored-content review | Every authoring/format/custom content combination |
 | website | C1responsive/55route-interaction accepted; r187 changed fields | Every remaining legacy form branch and custom content combination |
 | audio | Baseline tones and bounded display retained | Native tone effects paused with Android; all admin control branches |
-| export | r164session guard/r236auditpages+dates | Real Google reauth/native picker/large-file multipart resume/all scopes |
+| export | r164session guard/r236–237audit pages+dates; r241 multipart, all-source projection/date/privacy proofs with isolated boundaries | Real Google reauth/native picker/provider limits and resumable interrupted exports |
 | health | r196auditpaging closes old50cap | Live integration probes and all audit filters |
 | staff | r215 reviewed CRUD/presets/conflict/self-protection | All permission combinations/large staff population |
-| live | r199history continues past15 | Actual restore branch proof beyond review/cancel |
+| live | r199history; r242 actual restore/cancel/failure/retry/audit | Every card/state/banner consumer combination |
 | siteContent | r232history20→43paging and cancellation | All legacy field/custom identity combinations |
 | appContent | r232history20→43paging; typed customer consumers | Universal structural/clinical authoring not promised by text editors |
 | rewards | r233actual catalog/grant/customer redemption races/cancel/conflict | Complete-store acceptance beyond tested scopes; no unapproved policy activation |
-| entitlements | r199shared history and review | Kind-specific restore/publication browser proof; existing policy unchanged |
+| entitlements | r199shared history; r242 kind-specific restore/cancel/failure/retry/audit | All policy combinations and enforcement consumers; existing policy unchanged |
 | set | r187only changed fields/captured review/atomic audit/conflict | All general caller branches/migration/history semantics |
 
 These remaining entries are operational boundaries, not a request for Ahmed to audit the code. Continue concrete lifecycle/scale gaps without rewriting policies, fabricating sources or promoting broad completed status. No next tiny publication. Android remains paused until website/dashboard outcome is settled separately.
+
+Local r242 addendum: restored source is fenced both against the reviewed snapshot and against replacement before atomic commit. These rows are selective closure, not a complete website/dashboard acceptance claim.
