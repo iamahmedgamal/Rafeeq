@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
-import { collection, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { collection, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
 import { db } from './firebase'
 import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
@@ -17,19 +17,22 @@ export default function AdminAutomation({ setMsg }) {
     }
   })
   const [runs, setRuns] = useState([])
+  const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
   const [historyState, setHistoryState] = useState('loading')
   const [busyJob, setBusyJob] = useState('')
   const [lastReport, setLastReport] = useState(null)
 
   const operationLock=useRef(false),historyLock=useRef(false)
   useAdminDraftProtection(false,!!busyJob)
-  const loadRuns = async () => {
+  const loadRuns = async (append=false) => {
     if(historyLock.current)return
     historyLock.current=true
     setHistoryState('loading')
     try {
-      const snap = await getDocsFromServer(query(collection(db, 'automationRuns'), orderBy('executedAt', 'desc'), limit(25)))
-      setRuns(snap.docs.map(d => ({ ...d.data(), id: d.id })))
+      const snap = await getDocsFromServer(query(collection(db, 'automationRuns'), orderBy('executedAt', 'desc'),orderBy('__name__','desc'),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(26)))
+      const page=snap.docs.slice(0,25)
+      setRuns(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})))
+      setHistoryCursor(page.at(-1)||null);setHistoryMore(snap.docs.length>25)
       setHistoryState('ready')
     } catch { setHistoryState('error') }finally{historyLock.current=false}
   }
@@ -187,11 +190,12 @@ export default function AdminAutomation({ setMsg }) {
       {/* Execution History Log */}
       <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-extrabold text-nile dark:text-white">📜 سجل تشغيل المهام · أحدث 25 سجل مؤرّخ</h3>
-          <button type="button" onClick={loadRuns} disabled={historyState==='loading'||!!busyJob} className="text-xs font-bold text-brand underline">تحديث السجل</button>
+          <h3 className="text-sm font-extrabold text-nile dark:text-white">📜 سجل تشغيل المهام · سجلات مؤرّخة، 25 في الدفعة</h3>
+          <button type="button" onClick={()=>loadRuns(false)} disabled={historyState==='loading'||!!busyJob} className="text-xs font-bold text-brand underline">تحديث السجل</button>
         </div>
+        <p className="text-xs text-slate-500">محمّل {runs.length} سجل مؤرّخ. السجلات القديمة من غير تاريخ تنفيذ مش ضمن الترتيب ده. القراءة مش لقطة ثابتة لكل التاريخ.</p>
         <div className="max-h-56 overflow-y-auto space-y-1.5 text-xs">
-          {historyState==='ready'&&runs.map(r => (
+          {runs.map(r => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
               <div className="flex items-center gap-2">
                 <span className="font-semibold">{({success:'اكتمل',warning:'تحذير',unavailable:'غير متاح',not_implemented:'غير منفّذ',local_fallback:'فحص محلي'})[r.status]||'حالة غير معروفة'}</span>
@@ -202,9 +206,10 @@ export default function AdminAutomation({ setMsg }) {
             </div>
           ))}
           {historyState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
-          {historyState==='error'&&<Empty title="تعذر تحميل سجل التشغيل" />}
+          {historyState==='error'&&<Empty title="تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ، مش إثبات لحالة الخادم دلوقتي." />}
           {historyState==='ready'&&!runs.length&&<Empty title="مفيش مهام مسجلة لحد دلوقتي" />}
         </div>
+        {historyMore&&<Button disabled={historyState==='loading'||!!busyJob} onClick={()=>loadRuns(true)}>تحميل 25 تشغيل أقدم</Button>}
       </div>
     </div>
   )
