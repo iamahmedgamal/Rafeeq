@@ -1,3 +1,4 @@
+import {TICKET_THREAD_PAGE,ticketThreadPage,mergeTicketThread} from './admin/ticketThreadPages'
 import {commitTicketReply} from './admin/ticketReply'
 import {commitTicketState} from './admin/ticketState'
 import ConfirmModal from './components/ui/ConfirmModal'
@@ -18,6 +19,8 @@ const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceNa
 
 export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
+  const threadCursor=useRef(null),threadLock=useRef(false),threadEpoch=useRef(0),threadStarted=useRef(false)
+  const [threadMore,setThreadMore]=useState(false),[threadOlderState,setThreadOlderState]=useState('idle'),[threadReload,setThreadReload]=useState(0)
   const [lookupId,setLookupId]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
   const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null),[replyError,setReplyError]=useState(''),[stateReview,setStateReview]=useState(null),[stateError,setStateError]=useState(''),[editReview,setEditReview]=useState(null)
@@ -44,13 +47,26 @@ export default function AdminDesk({onOpenUser}){
     }catch{setPageError('دفعة التذاكر القديمة ما اتحمّلتش. القائمة والمؤشر محفوظين، جرّب تاني.')}finally{pageLock.current=false;setPageBusy(false)}
   }
   useEffect(()=>{
-    setThread([]);setThreadState('loading')
+    const epoch=++threadEpoch.current;threadCursor.current=null;threadLock.current=false;threadStarted.current=false
+    setThread([]);setThreadState('loading');setThreadMore(false);setThreadOlderState('idle')
     if(!sel)return
-    return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','asc')),{includeMetadataChanges:true},snap=>{
-      if(snap.metadata.fromCache)return
-      setThread(snap.docs.map(d=>({...d.data(),id:d.id})));setThreadState('ready')
-    },()=>setThreadState('error'))
-  },[sel])
+    const unsubscribe=onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(TICKET_THREAD_PAGE+1)),{includeMetadataChanges:true},snap=>{
+      if(snap.metadata.fromCache||epoch!==threadEpoch.current)return
+      const page=ticketThreadPage(snap.docs)
+      setThread(previous=>mergeTicketThread(previous,page.rows));setThreadState('ready')
+      if(!threadStarted.current){threadCursor.current=page.cursor;setThreadMore(page.more);threadStarted.current=true}
+      for(const change of snap.docChanges().filter(row=>row.type==='removed'))getDocFromServer(change.doc.ref).then(current=>{if(epoch!==threadEpoch.current)return;setThread(previous=>current.exists()?mergeTicketThread(previous,[{...current.data(),id:current.id}]):previous.filter(row=>row.id!==change.doc.id))}).catch(()=>{if(epoch===threadEpoch.current)setThreadOlderState('error')})
+    },()=>{if(epoch===threadEpoch.current)setThreadState('error')})
+    return()=>{threadEpoch.current++;unsubscribe()}
+  },[sel,threadReload])
+  const olderThread=async()=>{
+    if(threadLock.current||!threadMore||!threadCursor.current)return
+    threadLock.current=true;setThreadOlderState('loading');const epoch=threadEpoch.current
+    try{const snap=await getDocsFromServer(query(collection(db,'tickets',sel,'thread'),orderBy('ts','desc'),orderBy('__name__','desc'),startAfter(threadCursor.current),limit(TICKET_THREAD_PAGE+1)))
+      if(epoch!==threadEpoch.current)return
+      const page=ticketThreadPage(snap.docs);setThread(previous=>mergeTicketThread(previous,page.rows));threadCursor.current=page.cursor;setThreadMore(page.more);setThreadOlderState('ready')
+    }catch{if(epoch===threadEpoch.current)setThreadOlderState('error')}finally{if(epoch===threadEpoch.current)threadLock.current=false}
+  }
   const datedCount=rows.filter(row=>row.ts).length,undatedCount=rows.length-datedCount
   const cnt=k=>rows.filter(x=>(x.status||'open')===k).length
   const nq=catalogSearchKey(q)
@@ -144,6 +160,8 @@ export default function AdminDesk({onOpenUser}){
             <p className="text-xs text-slate-500 dark:text-slate-400">{subj(cur)} · تذاكر العميل في القائمة: {history.length} · {slaBadge(cur)}</p></div>
           <div className="flex shrink-0 flex-wrap gap-1.5"><Button size="sm" disabled={busy} onClick={toggleEscalate}>{cur.escalated?'إلغاء التصعيد':'تصعيد'}</Button>{cur.status==='closed'?<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" disabled={busy} onClick={()=>setStatus('open')}>إعادة فتح</button>:<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" disabled={busy} onClick={()=>setStatus('closed')}>إغلاق</button>}</div>
         </div>
+        <div className="flex flex-wrap gap-2 text-xs"><span>محمّل {thread.length} رد. الأحدث {TICKET_THREAD_PAGE} مباشر، والأقدم دفعات. الردود بدون تاريخ مش ضمن الترتيب.</span><Button disabled={busy||threadState==='loading'||threadOlderState==='loading'} onClick={()=>setThreadReload(value=>value+1)}>تحديث الردود</Button>{threadMore&&<Button disabled={busy||threadOlderState==='loading'} onClick={olderThread}>تحميل 50 رد أقدم</Button>}</div>
+        {threadOlderState==='loading'&&<p role="status">جاري قراءة ردود أقدم…</p>}{threadOlderState==='error'&&<p role="alert">تعذر قراءة بعض الردود. النتائج السابقة والمؤشر محفوظين؛ جرّب تاني أو حدّث الردود. المسودة محفوظة.</p>}
         <div className="flex max-h-[45vh] flex-col gap-2 overflow-y-auto rounded-xl bg-slate-50 p-3 dark:bg-night">
           <Bubble by="user" text={cur.text} ts={cur.ts}/>
           {cur.reply&&<Bubble by="staff" text={cur.reply}/>}

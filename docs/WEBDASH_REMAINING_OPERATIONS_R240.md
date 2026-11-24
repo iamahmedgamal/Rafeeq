@@ -6,7 +6,7 @@
 |---|---|---|
 | home | Bounded definitions/live read/source failure retained | Every quick action and device combination |
 | users | r237 server post paging/retry; r238–239 changed-field review/audit/conflict/recovery/dirty close | All profile cosmetic branches, full auth/user population search/export, moderation variants |
-| tickets | r188 thread paging, r190reply/r191state/r195edit reviewed conflict-safe | All attachments, long-thread compound races |
+| tickets | r188 thread paging, r190reply/r191state/r195edit reviewed conflict-safe | r247 reviewed recipient/state fence plus atomic reply/audit; r248 bounded50-live/older paging proved138 with retry/reset/realtime139. Attachment paths and every compound race remain |
 | community | Existing moderation/history/source fixes retained | Every campaign/moderation policy and retrospective scale branch |
 | msgs | r166 captured campaign review | All targeting/retry/privacy combinations |
 | ai | Existing window/source metric repairs retained | All conversation administration; no daily budget/alert guarantee |
