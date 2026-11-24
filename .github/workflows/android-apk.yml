@@ -296,7 +296,17 @@ jobs:
           printf '%s\n' '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:usesCleartextTraffic="true"><activity android:name="eg.rafeeq.app.RuntimeActivity" android:exported="false" /><service android:name="eg.rafeeq.app.RuntimeServiceProbe" android:exported="false" android:foregroundServiceType="mediaPlayback" /></application></manifest>' > android/app/src/debug/AndroidManifest.xml
           echo "android { defaultConfig { testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner' }; buildTypes { debug { applicationIdSuffix '.runtime' } } }" >> android/app/build.gradle
           echo "dependencies { androidTestImplementation 'androidx.test:runner:1.5.2'; androidTestImplementation 'androidx.test.ext:junit:1.1.5' }" >> android/app/build.gradle
-          cd android && ./gradlew assembleDebug assembleAndroidTest -x processDebugGoogleServices
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const path='android/app/google-services.json';
+          const config=JSON.parse(fs.readFileSync(path,'utf8'));
+          const client=structuredClone(config.client.find(entry=>entry.client_info.android_client_info.package_name==='eg.rafeeq.app'));
+          if(!client)throw Error('Production Android client missing');
+          client.client_info.android_client_info.package_name='eg.rafeeq.app.runtime';
+          config.client.push(client);
+          fs.writeFileSync(path,JSON.stringify(config));
+          NODE
+          cd android && ./gradlew assembleDebug assembleAndroidTest
       - name: Verify APK against the approved signing certificate
         id: verify
         if: steps.signed.outputs.built == 'true'
