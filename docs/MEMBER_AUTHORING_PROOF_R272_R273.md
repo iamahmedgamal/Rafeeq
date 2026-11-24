@@ -16,3 +16,5 @@ Proofs:
 -974 regular tests pass, lint and exact emulator build pass. These are isolated synthetic fixtures, not production write tests.
 
 Remaining before rollout: full coherent compatibility/rules/production-build gate, grant concurrent-write variant and all entitlement branches, owner live readonly verification after deployment. No broad closure or score increase.
+
+r274 gate: exact current rebuild and production build passed.974regular/98rules/lint/zero production vulnerabilities.31dashboard desktop/mobile firstviews passed with no recorded horizontal overflow; contact sheet visually inspected. Public55route gate unchanged fromr264, no public-site code changed in this batch, not rerun. Grant actual UI now also confirms once with exact target30days/captured absent subscription; fixture reset isolates it from preceding API tests. Concurrent30-day extensions: one200/one409, exactlyone additional audit and30days added,731points preserved. Earlier listing of grant-confirm/race as outstanding is now closed for this specific variant. Broader entitlement branches remain open. No deployment.
