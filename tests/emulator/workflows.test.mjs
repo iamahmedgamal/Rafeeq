@@ -531,3 +531,13 @@ test('guide import replaces stale editor source and rollback restores exact old 
  const current=await get('familyGuides/'+id);assert.equal(current.a,'New nonclinical text');assert.equal(current.age,'Family');assert.equal(current.extra,'keep');assert.equal(current.contentEdit.sourceUrl,'https://example.test/new')
  assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'guides',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('familyGuides/'+id),old)
 })
+
+test('ordinary bus import replaces stale editor attribution, clears fare check and restores exact snapshot on rollback',async t=>{
+ installBoundary(t)
+ const id='r313_bus',old={type:'bus',no:'Fictional bus313',route:'Old route',fare:'100',fareVerifiedAt:'2026-02-01',scheduleVerifiedAt:'2026-02-01',extra:'keep',contentEdit:{sourceUrl:'https://example.test/old',sourceDate:'2026-01-01',fields:['route'],verification:'unconfirmed'}}
+ await write('transitData/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'transit',rows:[{id,type:'bus',no:old.no,route:'New route',source:'https://example.test/new',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'transit',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('transitData/'+id);assert.equal(current.fareVerifiedAt,null);assert.equal(current.fare,'100');assert.equal(current.extra,'keep');assert.equal(current.contentEdit.sourceUrl,'https://example.test/new')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('transitData/'+id),old)
+})
