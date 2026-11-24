@@ -1,0 +1,7 @@
+# Independent intercity trip creation, r181
+
+Local implementation only. The intercity record manager now adds independent sourced trips using captured random cloud identity and the same bounded text schema as existing edits. Creation does not replace a similarly named bundled trip. Company, route, departure and arrival city, source HTTPS URL and nonfuture reading date are required. Current fare, schedule verification and seats are never minted by this editor.
+
+Review/cancel retains the draft and identity. The r180 transaction checks that the identity is absent, atomically saves the new record, null-before version and audit, and rejects collision. The actual customer card shows separate manual/unconfirmed provenance, unverified current price and unconfirmed schedule. Optional missing booking/duration fields are not invented.
+
+Validation:908 regular tests, lint and production web build passed. Actual built full dashboard → local Firestore → actual customer intercity card tested creation review/cancel/save, row readback, null-before audit and customer provenance. Inspected320dark review and320customer card. Existing edit/conflict flow also reran. Full93 rules tests last passed at r180; no rule change here. Harness conflict-copy and null-before audit assertions were updated to the new versioned operation and rerun successfully. No actual trip/source research, production read, CI, push, deployment or policy change.
