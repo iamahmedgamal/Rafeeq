@@ -1,0 +1,7 @@
+# Large export and all-source privacy proof
+
+24November2026. Local next batch, not publication. Actual current AdminCustomerExport component exercised with isolated service boundaries: three JSON browser-memory parts4.5MB/4.5MB/1.5MB,21unique records, per-part metadata/summary parse and correct cumulative total. Changing selectors midway does not change retained scope/format. CSV output neutralizes formula-leading dedicated cells. Direct-file stub writes/closes on success, aborts without close on source failure, and native-picker cancellation keeps cancellation distinct.390light/320dark pixels inspected.
+
+Found and fixed stale download link: beginning another accepted export now revokes the prior prepared link, so a failed replacement does not leave an older file looking like its result. Picker cancellation occurs before this revocation and leaves the prior valid file available, clearly accompanied by canceled status. No production data exported.
+
+All-source test loops every declared schema, verifies query projections exclude unknown credentials/receipts/tokens, deleted rows skipped, same Firestore readTime passed, original nested source paths preserved. Date-filter boundary test excludes invalid/undated/before/after records, no fabricated date.942regular/lint pass. Existing server tests cover owner-only/freshGoogle/project claims, signed cursor and audit-before-release. This is not realGoogle reauthentication/native OS picker or provider-memory proof. Mock transport is explicit. No privacy exclusions relaxed or user data written.

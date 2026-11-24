@@ -131,6 +131,7 @@ export default function AdminCustomerExport() {
       if (!account) throw new Error('سجّل دخولك الأول.')
       check()
       if (file){output = await file.createWritable();check()}
+      URL.revokeObjectURL(fallbackUrl.current);fallbackUrl.current='';setDownload(null)
       const write = async value => {
         check()
         if (output) await output.write(value)
