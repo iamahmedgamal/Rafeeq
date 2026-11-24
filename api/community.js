@@ -768,7 +768,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     }
 
     if (action === 'best_answer') {
-      const { postId, commentId } = req.body || {}
+      const { postId, commentId, unselect = false } = req.body || {}
       const postPath = targetPathOf('post', postId)
       const commentPath = targetPathOf('comment', postId, commentId)
       const postRes = await fetch(`${base}/${postPath}`, { headers: fsHeaders })
@@ -783,18 +783,20 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const cDoc = await cRes.json()
       const comment = fromFsDoc(cDoc)
       if(post.uid===comment.uid||post.status!=='active'||comment.status!=='active')return res.status(400).json({error:'الإجابة دي مش مؤهلة للاختيار.'})
-      if (post.acceptedCommentId === commentId) return res.status(200).json({ ok: true, acceptedCommentId: commentId })
+      if (unselect !== true && post.acceptedCommentId === commentId) return res.status(200).json({ ok: true, acceptedCommentId: commentId })
+      if (unselect === true && post.acceptedCommentId !== commentId) return res.status(409).json({ error: 'الإجابة المقبولة اتغيرت. حدّث السؤال قبل إزالة الاختيار.' })
+      const nextAcceptedId = unselect === true ? '' : commentId
 
       const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
       const writes = [
-        partialUpdateWrite(docName(postPath), { acceptedCommentId: commentId, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
-        partialUpdateWrite(docName(commentPath), { isAccepted: true }, { updateTime: cDoc.updateTime })
+        partialUpdateWrite(docName(postPath), { acceptedCommentId: nextAcceptedId, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
+        partialUpdateWrite(docName(commentPath), { isAccepted: unselect !== true }, { updateTime: cDoc.updateTime })
       ]
       const authoritativePolicy=await readRewardDoc('rewardPolicies/bestAnswer')
       if(authoritativePolicy&&!validBestAnswerPolicy(fromFsDoc(authoritativePolicy)))return res.status(503).json({error:'سياسة المكافآت غير صالحة. مفيش تغيير اتحفظ.'})
       const rewardSettings={bestAnswerPolicy:authoritativePolicy?fromFsDoc(authoritativePolicy):{enabled:false,bonus:15}}
       const existingReward=await readRewardDoc('qualifiedAwards/'+awardKey('bestAnswer',postId))
-      const rewardPlan=authoritativePolicy||fromFsDoc(existingReward||{}).policyVersion===1?await planBestAnswerReward({root,read:readRewardDoc,postId,postRaw:postDoc,nextCommentId:commentId,nextCommentRaw:cDoc,actor:user.uid,eligible:post.uid===user.uid&&isTrustedReporter(curProf,now),settings:rewardSettings,at:nowIso}):{handled:false,writes:[]}
+      const rewardPlan=authoritativePolicy||fromFsDoc(existingReward||{}).policyVersion===1?await planBestAnswerReward({root,read:readRewardDoc,postId,postRaw:postDoc,nextCommentId:nextAcceptedId,nextCommentRaw:unselect===true?null:cDoc,withdraw:unselect===true,actor:user.uid,eligible:post.uid===user.uid&&isTrustedReporter(curProf,now),settings:rewardSettings,at:nowIso}):{handled:false,writes:[]}
       // Points are tracked per author: switching the accepted answer moves the bonus instead of
       // granting it again (prevents farming by toggling between two comments).
       const pointDeltas = new Map()
@@ -803,7 +805,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         const cur = pointDeltas.get(uid) || { pts: 0, cnt: 0 }
         pointDeltas.set(uid, { pts: cur.pts + pts, cnt: cur.cnt + cnt })
       }
-      if (post.acceptedCommentId && isSafeId(post.acceptedCommentId)) {
+      if (post.acceptedCommentId && isSafeId(post.acceptedCommentId) && unselect !== true) {
         const prevPath = targetPathOf('comment', postId, post.acceptedCommentId)
         const pRes = await fetch(`${base}/${prevPath}`, { headers: fsHeaders })
         if (pRes.ok) {
@@ -813,7 +815,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
           addDelta(prev.uid, -POINTS.bestAnswer, -1)
         }
       }
-      addDelta(comment.uid, POINTS.bestAnswer, 1)
+      if (unselect !== true) addDelta(comment.uid, POINTS.bestAnswer, 1)
 
       for (const [uid, d] of rewardPlan.handled?[]:pointDeltas) {
         if (!d.pts && !d.cnt) continue
@@ -828,12 +830,12 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       }
 
       writes.push(...rewardPlan.writes)
-      if(!rewardPlan.handled&&!post.acceptedCommentId&&post.uid===user.uid&&isTrustedReporter(curProf,now)){
+      if(unselect!==true&&!rewardPlan.handled&&!post.acceptedCommentId&&post.uid===user.uid&&isTrustedReporter(curProf,now)){
         writes.push(...qualifiedAwardWrites({root,kind:'bestAnswer',reference:postId,uid:comment.uid,actor:user.uid,points:ptsRules.bestAnswer,at:nowIso}))
       }
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'تعذر تعيين أفضل إجابة' })
-      return res.status(200).json({ ok: true, acceptedCommentId: commentId })
+      return res.status(200).json({ ok: true, acceptedCommentId: nextAcceptedId })
     }
 
     if (action === 'delete_item') {
@@ -850,7 +852,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const delStatus = isUserSelfDelete ? 'deleted_by_user' : 'deleted'
       const deletionPost=targetType==='post'?deletionRaw:await readRewardDoc('communityPosts/'+postId)
       if(!deletionPost)return res.status(404).json({error:'المشاركة غير موجودة'})
-      const rewardWrites=await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:deletionPost,actor:user.uid,at:nowIso})
+      const rewardWrites=targetType==='post'&&isUserSelfDelete?[]:await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:deletionPost,actor:user.uid,at:nowIso})
       const deletionChanges={status:delStatus,deletedByUser:isUserSelfDelete,deletedAt: nowIso,updatedAt:nowIso,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
       const r = await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(deletionRaw.name,deletionChanges,{updateTime:deletionRaw.updateTime}),...rewardWrites]})})
       if (!r.ok) return res.status(409).json({ error: 'تعذر الحذف' })

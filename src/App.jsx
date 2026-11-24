@@ -1303,7 +1303,7 @@ export default function SuperApp({theme,setTheme}){
         {visible('inbox')&&<button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>}
       </div>
     </header>
-      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
+      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="mb-3 flex min-h-11 justify-end" data-testid="assistant-floating-host">
         {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
         {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<MaintenanceAssistantEntry lang={lang} onClick={()=>openPortal('ask')}/>}
       </div>}

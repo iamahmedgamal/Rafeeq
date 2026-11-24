@@ -29,7 +29,6 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const isEn = lang === 'en'
   const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR, welcome: true }
   const [open, setOpen] = useState(false)
-  const scrolling = useFloatingScroll()
   const [view, setView] = useState('chat')
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
@@ -118,11 +117,11 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
 
   return (
     <>
-      {!visible&&createPortal(<button type="button" data-testid="assistant-floating-entry" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}
-        style={{position:'fixed',right:'max(12px, env(safe-area-inset-right, 0px))',bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40,opacity:scrolling?0:0.35,pointerEvents:scrolling?'none':'auto'}}
+      {!visible&&<button type="button" data-testid="assistant-floating-entry" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}
+        style={{position:'relative'}}
         className="rf-ai-fab inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-nile px-4 py-2 text-[13px] font-bold text-white shadow-lg ring-2 ring-white/70 transition-opacity hover:!opacity-100 focus:!opacity-100 active:scale-95 dark:bg-brand dark:ring-night">
         <Avatar size={24} /><span>{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
-      </button>,document.body)}
+      </button>}
 
       {visible && createPortal(
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-2.5 sm:items-center sm:p-6" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={isEn ? 'Rafeeq assistant' : 'مساعد رفيق'}>
@@ -188,17 +187,6 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   )
 }
 
-function useFloatingScroll(){
- const [scrolling,setScrolling]=useState(false)
-  useEffect(() => {
-    let timer
-    const onScroll=()=>{setScrolling(true);clearTimeout(timer);timer=setTimeout(()=>setScrolling(false),500)}
-    window.addEventListener('scroll',onScroll,{passive:true,capture:true})
-    return()=>{window.removeEventListener('scroll',onScroll,true);clearTimeout(timer)}
-  },[])
- return scrolling
-}
 export function MaintenanceAssistantEntry({lang='ar',onClick}){
- const scrolling=useFloatingScroll()
- return <button type="button" data-testid="assistant-maintenance-entry" onClick={onClick} style={{position:'fixed',right:'max(12px, env(safe-area-inset-right, 0px))',bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40,opacity:scrolling?0:0.35,pointerEvents:scrolling?'none':'auto'}} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-nile px-4 py-2 text-[13px] font-bold text-white shadow-lg transition-opacity hover:!opacity-100 focus:!opacity-100 dark:bg-brand">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>
+ return <button type="button" data-testid="assistant-maintenance-entry" onClick={onClick} style={{position:'relative'}} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-nile px-4 py-2 text-[13px] font-bold text-white shadow-lg transition-opacity hover:!opacity-100 focus:!opacity-100 dark:bg-brand">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>
 }

@@ -473,10 +473,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       {[...groups.values()].slice(0,term||exact?undefined:Math.max(seedLimit,catalogLimit,records.length)).map(group=>{
         const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
         const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
-        return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
-          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-2">
-            <BrandMark brand={group.brand}/>
-            <span className="min-w-0 basis-[calc(100%-8rem)] flex-1"><span dir="auto" className="block break-words text-sm font-extrabold text-nile [overflow-wrap:anywhere] sm:text-base dark:text-white">{group.brand}</span>{alias&&!en&&<span className="text-xs text-slate-500">{alias}</span>}</span>
+        return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className={"min-w-0 rounded-2xl border p-3 lg:col-span-2 "+(status.tone==='boycott'?'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30':'border-line bg-white dark:border-night-line dark:bg-night-2')}>
+          <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+            <span className="flex min-w-0 items-center gap-3"><BrandMark brand={group.brand}/>
+            <span className="min-w-0 flex-1"><span dir="auto" className="block break-words text-sm font-extrabold text-nile [overflow-wrap:anywhere] sm:text-base dark:text-white">{group.brand}</span>{alias&&!en&&<span className="text-xs text-slate-500">{alias}</span>}</span></span>
             <span className={'rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
           </summary>
           <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
