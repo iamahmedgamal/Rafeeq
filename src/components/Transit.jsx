@@ -657,7 +657,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p><CatalogEvidence record={item}/>{item.catalogBatch&&<p className="text-[11px] text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-[11px] leading-6 text-amber-800 dark:text-amber-200">إدخال يدوي غير مؤكد · <bdi>{item.contentEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:<CatalogEvidence record={item}/>}{item.catalogBatch&&<p className="text-[11px] text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
             <span>💰 <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد غير مؤكد (اتأكد من الشركة)'}: {item.schedule||'راجع الشركة'}</span>
