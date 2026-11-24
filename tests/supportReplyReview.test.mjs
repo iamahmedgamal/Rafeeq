@@ -6,7 +6,7 @@ test('support reply review captures recipient and words and guards draft navigat
  assert.match(s,/setReplyReview\(\{ticketId:cur.id,uid:cur.uid\|\|'',name:/)
  assert.match(s,/text:draft.trim\(\)/);assert.match(s,/approved.ticketId!==cur\?\.id/)
  assert.match(s,/const text=approved.text/);assert.match(s,/uids:\[approved.uid\]/)
- assert.match(s,/useAdminDraftProtection\(replyDirty\|\|!!replyReview\|\|!!stateReview,busy\)/)
+ assert.match(s,/useAdminDraftProtection\(replyDirty\|\|!!replyReview\|\|!!stateReview\|\|!!editReview,busy\)/)
  assert.match(s,/if\(lock.current\|\|!abandonReply\(\)\)return/)
  assert.match(s,/onClick=\{proposeReply\}/);assert.match(s,/confirmText="تأكيد إرسال الرد"/)
 })

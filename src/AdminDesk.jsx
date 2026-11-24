@@ -19,12 +19,12 @@ export default function AdminDesk({onOpenUser}){
   const [rows,setRows]=useState([]),[f,setF]=useState('open'),[q,setQ]=useState(''),[sel,setSel]=useState(null),[thread,setThread]=useState([]),[draft,setDraft]=useState(''),[msg,setMsg]=useState('')
   const [lookupId,setLookupId]=useState('')
   const [listState,setListState]=useState('loading'),[threadState,setThreadState]=useState('loading')
-  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null),[stateReview,setStateReview]=useState(null),[stateError,setStateError]=useState('')
+  const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null),[stateReview,setStateReview]=useState(null),[stateError,setStateError]=useState(''),[editReview,setEditReview]=useState(null)
   const lock=useRef(false),pageLock=useRef(false),pageStarted=useRef(false),pageEpoch=useRef(0)
   const [pageCursor,setPageCursor]=useState(null),[pageMore,setPageMore]=useState(false),[pageBusy,setPageBusy]=useState(false),[pageError,setPageError]=useState('')
   const replyDirty=!!draft.trim()||!!editing&&editing.text!==editing.expectedText
-  useAdminDraftProtection(replyDirty||!!replyReview||!!stateReview,busy)
-  const abandonReply=()=>!busy&&!replyReview&&!stateReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
+  useAdminDraftProtection(replyDirty||!!replyReview||!!stateReview||!!editReview,busy)
+  const abandonReply=()=>!busy&&!replyReview&&!stateReview&&!editReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
   useEffect(()=>setEditing(null),[sel])
   useEffect(()=>{const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache)return
@@ -87,12 +87,12 @@ export default function AdminDesk({onOpenUser}){
     })
   }
   const saveEdit=()=>{
-    if(!editing||!cur)return
-    const current=editing
+    if(!editReview||editReview.ticketId!==cur?.id)return
+    const current=editReview
     change(async()=>{
-      const result=await adminApi('/api/community',{action:'admin_edit_support_reply',ticketId:cur.id,messageId:current.id,text:current.text,expectedText:current.expectedText})
+      const result=await adminApi('/api/community',{action:'admin_edit_support_reply',ticketId:current.ticketId,messageId:current.id,text:current.text,expectedText:current.expectedText})
       if(!result.ok)return result.error||'التعديل ما اتحفظش. النص لسه موجود.'
-      setEditing(null)
+      setEditing(null);setEditReview(null)
       return 'اتحفظ تعديل ردك. سجل التعديل محفوظ للمراجعة الداخلية، ومش بيظهر للعميل وسم تعديل.'
     })
   }
@@ -109,7 +109,7 @@ export default function AdminDesk({onOpenUser}){
   const Bubble=({by,text,ts,staff,message})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
     <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-brand text-white':'bg-slate-100 text-navy dark:bg-night-2 dark:text-line')}>{text}</div>
     <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
-    {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
+    {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{if(editing&&editing.text!==editing.expectedText&&!window.confirm('فيه تعديل رد غير محفوظ. تتجاهله وتعدل رد تاني؟'))return;setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
 
   return <div><PageHeader title="الدعم الفني" subtitle="الأحدث300 بتحديث مباشر، والتاريخ الأقدم في دفعات100. العدادات والبحث في المحمّل فقط، مش كل تاريخ الدعم. الدفعات مش لقطة ثابتة، والتذاكر بدون تاريخ تقدر تفتحها بالهوية، مش ضمن ترتيب التاريخ."/>
     <div className="grid gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
@@ -156,13 +156,13 @@ export default function AdminDesk({onOpenUser}){
         </div>
         {editing&&<div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
           <p className="text-xs">تعديل ردك المرسل. حالة التذكرة وعلامة القراءة مش هيتغيروا. السجل الداخلي محفوظ.</p>
-          <textarea aria-label="تعديل الرد المرسل" className={inp} rows={3} maxLength={900} disabled={busy} value={editing.text} onChange={e=>setEditing(previous=>({...previous,text:e.target.value}))}/>
-          <div className="flex gap-2"><Button variant="primary" disabled={busy||!editing.text.trim()||editing.text.trim()===editing.expectedText} onClick={saveEdit}>حفظ تعديل الرد</Button><Button disabled={busy} onClick={()=>setEditing(null)}>إلغاء التعديل</Button></div>
+          <textarea aria-label="تعديل الرد المرسل" className={inp} rows={3} maxLength={900} disabled={busy||!!editReview} value={editing.text} onChange={e=>setEditing(previous=>({...previous,text:e.target.value}))}/>
+          <div className="flex gap-2"><Button variant="primary" disabled={busy||!editing.text.trim()||editing.text.trim()===editing.expectedText} onClick={()=>setEditReview({...editing,text:editing.text.trim(),ticketId:cur.id,name:cur.name||cur.email||'زائر'})}>حفظ تعديل الرد</Button><Button disabled={busy} onClick={()=>{if(editing.text===editing.expectedText||window.confirm('تتجاهل تعديل الرد غير المحفوظ؟'))setEditing(null)}}>إلغاء التعديل</Button></div>
         </div>}
         <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} disabled={busy||!!editing||!!replyReview} onClick={()=>{if(!draft.trim()||window.confirm('تستبدل مسودة الرد بالنص الجاهز؟'))setDraft(c)}} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
         <textarea aria-label="نص الرد" disabled={busy||!!editing} maxLength={900} className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
         <Button variant="primary" disabled={busy||!!editing||!draft.trim()} onClick={proposeReply}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
       </div>}
     </div>
-  </div>{msg&&<p role="status" className="mt-2 text-sm">{msg}</p>}<ConfirmModal open={!!stateReview} title="مراجعة حالة التذكرة" confirmText="تأكيد تغيير الحالة" confirmDisabled={busy||!!stateError||stateReview?.id!==cur?.id} cancelDisabled={busy} error={stateError} onCancel={()=>{if(!busy){setStateReview(null);setStateError('')}}} onConfirm={confirmState} message={<span className="block space-y-2 break-words"><span className="block">التذكرة: {stateReview?.name}</span><bdi className="block">{stateReview?.id}</bdi><span className="block">التغيير: {stateReview?.field==='status'?'حالة المحادثة':'التصعيد'}</span><bdi className="block">{String(stateReview?.expected)} → {String(stateReview?.after)}</bdi><span className="block">أي تغيير متزامن في نفس الحالة يوقف الحفظ. الحالة والتدقيق يتحفظوا مع بعض. المسودة غير المرسلة مش هتتحذف.</span></span>}/><ConfirmModal open={!!replyReview} title="مراجعة إرسال الرد" confirmText="تأكيد إرسال الرد" confirmDisabled={busy||replyReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setReplyReview(null)}} onConfirm={send} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {replyReview?.name}</span><bdi className="block break-all">{replyReview?.ticketId}</bdi><span className="block whitespace-pre-wrap rounded-xl border p-3">{replyReview?.text}</span><span className="block">الرد هيتحفظ في المحادثة مع محاولة إشعار العميل. الإلغاء يحتفظ بالمسودة، ومفيش ضمان لوصول إشعار الموبايل.</span></span>}/></div>
+  </div>{msg&&<p role="status" className="mt-2 text-sm">{msg}</p>}<ConfirmModal open={!!editReview} title="مراجعة تعديل الرد المرسل" confirmText="تأكيد تعديل الرد" confirmDisabled={busy||editReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setEditReview(null)}} onConfirm={saveEdit} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {editReview?.name}</span><bdi className="block break-all">{editReview?.ticketId} / {editReview?.id}</bdi><span className="block">قبل:</span><span className="block whitespace-pre-wrap rounded-xl border p-3">{editReview?.expectedText}</span><span className="block">بعد:</span><span className="block whitespace-pre-wrap rounded-xl border p-3">{editReview?.text}</span><span className="block">التعديل يخص ردك ده فقط. النص السابق محفوظ في السجل الداخلي. حالة التذكرة والقراءة مش هيتغيروا. الإلغاء يحتفظ بالمسودة.</span></span>}/><ConfirmModal open={!!stateReview} title="مراجعة حالة التذكرة" confirmText="تأكيد تغيير الحالة" confirmDisabled={busy||!!stateError||stateReview?.id!==cur?.id} cancelDisabled={busy} error={stateError} onCancel={()=>{if(!busy){setStateReview(null);setStateError('')}}} onConfirm={confirmState} message={<span className="block space-y-2 break-words"><span className="block">التذكرة: {stateReview?.name}</span><bdi className="block">{stateReview?.id}</bdi><span className="block">التغيير: {stateReview?.field==='status'?'حالة المحادثة':'التصعيد'}</span><bdi className="block">{String(stateReview?.expected)} → {String(stateReview?.after)}</bdi><span className="block">أي تغيير متزامن في نفس الحالة يوقف الحفظ. الحالة والتدقيق يتحفظوا مع بعض. المسودة غير المرسلة مش هتتحذف.</span></span>}/><ConfirmModal open={!!replyReview} title="مراجعة إرسال الرد" confirmText="تأكيد إرسال الرد" confirmDisabled={busy||replyReview?.ticketId!==cur?.id} cancelDisabled={busy} onCancel={()=>{if(!busy)setReplyReview(null)}} onConfirm={send} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">المستلم: {replyReview?.name}</span><bdi className="block break-all">{replyReview?.ticketId}</bdi><span className="block whitespace-pre-wrap rounded-xl border p-3">{replyReview?.text}</span><span className="block">الرد هيتحفظ في المحادثة مع محاولة إشعار العميل. الإلغاء يحتفظ بالمسودة، ومفيش ضمان لوصول إشعار الموبايل.</span></span>}/></div>
 }
