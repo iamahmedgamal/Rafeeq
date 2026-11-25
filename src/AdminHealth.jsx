@@ -1,3 +1,4 @@
+import {requireMetricCount} from './admin/metricCounts'
 import {toDate} from './admin/analytics'
 import { apiUrl } from './utils/apiBase'
 import {useEffect,useMemo,useRef,useState} from 'react'
@@ -31,7 +32,7 @@ export default function AdminHealth(){
     const result=await readAdminSource(async()=>{
       const pending=query(collection(db,'paymentRequests'),where('status','in',REVIEW_STATES),where('createdAt','<=',cutoff),orderBy('createdAt','desc'))
       try{
-        return (await getCountFromServer(pending)).data().count
+        return requireMetricCount((await getCountFromServer(pending)).data().count)
       }catch(error){
         if(!isMissingIndexError(error))throw error
         // The compound index is not active on this project. Read the newest old requests and count the open ones, and say when that is only a lower bound.
