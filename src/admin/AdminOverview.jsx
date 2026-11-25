@@ -26,6 +26,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const [authErr, setAuthErr] = useState('')
   const [queueCounts, setQueueCounts] = useState({})
   const [refresh, setRefresh] = useState(0)
+  const [requested,setRequested]=useState(false)
   const [downloads, setDownloads] = useState({ state: 'loading', value: null })
   const [androidRelease,setAndroidRelease]=useState(null)
   useEffect(()=>{
@@ -41,6 +42,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const users = d.users || []
 
   useEffect(() => {
+    if(!requested){setEvents(null);setEventStatus('not_requested');setDownloads({state:'not_requested',value:null});return}
     let active = true
     const ctrl = new AbortController()
     const since = new Date(Date.now() - 90 * DAY)
@@ -72,7 +74,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       return Number.isFinite(count) ? count : null
     }).then(result => { if (active) setDownloads(result) }).finally(() => ctrl.abort())
     return () => { active=false;ctrl.abort() }
-  }, [refresh, canReadAuthStats])
+  }, [refresh, canReadAuthStats,requested])
 
   const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
@@ -91,12 +93,13 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   const openTickets = queueCounts.tickets?.value
   const sources = d.sources || {}
-  const status = key => sourceMessage(sources[key] || 'loading')
+  const status = key => sourceMessage(sources[key] || 'not_requested')
   const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من Firebase Auth' : 'من Firebase Auth'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const queueKey = allowedTabs.join(',')
 
   useEffect(() => {
+    if(!requested){setEvents(null);setEventStatus('not_requested');setDownloads({state:'not_requested',value:null});return}
     let active = true
     setQueueCounts({})
     const allowed = queueKey.split(',')
@@ -108,14 +111,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       })
     }
     return () => { active = false }
-  }, [queueKey, refresh])
+  }, [queueKey, refresh,requested])
 
   return (
     <div>
       <PageHeader
         title="نظرة عامة"
-        subtitle="كل مؤشر موضح بمصدره. الشرطة (—) معناها إن الرقم مش متاح."
-        actions={<><Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /><Button onClick={() => { setRefresh(value => value + 1); onRefresh() }}><RefreshCw size={14} />تحديث</Button></>}
+        subtitle="المؤشرات الكبيرة لا تتحمل تلقائيًا حفاظًا على الحصة المجانية. اضغط تحميل عند الحاجة؛ الشرطة (—) مش صفر."
+        actions={<><Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /><Button onClick={() => { setRequested(true);setRefresh(value => value + 1); onRefresh() }}><RefreshCw size={14} />تحميل بيانات النظرة العامة عند الطلب</Button></>}
       />
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         Web · v{import.meta.env.VITE_RAFEEQ_WEB_BUILD.version} · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
@@ -137,7 +140,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من GitHub Releases'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'سجلات fcmTokens، مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
-        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?'loading':'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
+        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(requested?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
       </div>
 
