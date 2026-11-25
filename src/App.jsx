@@ -1,3 +1,4 @@
+import {privacyIdentity,privacySections,deletionAttemptMessage} from './privacyCopy.js'
 import SupportChoiceDialog from './components/SupportChoiceDialog'
 import {feedbackDue} from './utils/feedbackTiming.js'
 import SocialLinks from './components/SocialLinks'
@@ -388,7 +389,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
   }
-  const deleteAccount=async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg('تم حذف حسابك وكل بياناتك نهائياً.')}catch{setCMsg('تعذر إكمال الحذف تلقائياً. أرسل لنا طلب حذف وسننفذه خلال 7 أيام عمل.');window.open('/delete-account.html','_blank')}}
+  const deleteAccount=async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(u){const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open('/delete-account.html','_blank')}}
   const checkUpdates=async()=>{
     if(checkingUpdateRef.current)return
     checkingUpdateRef.current=true
@@ -670,27 +671,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </PfSheet>
     <PfSheet open={sheet==='privacy'} onClose={closeSheet} title={en?'Privacy Policy & Data Rights':'سياسة الخصوصية وحذف البيانات'}>
-      <div className="space-y-3.5 text-xs leading-6 text-slate-600 dark:text-slate-300">
-        <div className="rounded-2xl bg-mint-wash/60 p-3 text-nile dark:bg-brand/15 dark:text-mint">
-          <p className="font-extrabold">رفيق — معاك في كل خطوة</p>
-          <p className="mt-0.5 text-[11px] opacity-90">تطبيق رفيق مبادرة مستقلة لتبسيط الوصول للمعلومات والخدمات اليومية في مصر، ولا يمثل أي جهة حكومية.</p>
-        </div>
-        <div className="space-y-1">
-          <h3 className="text-sm font-extrabold text-nile dark:text-white">1. بيانات محفوظة على جهازك فقط</h3>
-          <p>• مستندات وصور <strong>الخزنة المحلية</strong> تُحفظ داخل جهازك فقط ولا تُرفع لخوادمنا، وتُشفَّر محلياً بمعيار AES-256 عند تفعيل الرقم السري.</p>
-          <p>• سجلات صحة الأسرة والأطفال (الأدوية، التطعيمات، الحرارة، النمو) تُحفظ محلياً على جهازك ما لم تقم بتفعيل المشاركة العائلية السحابية.</p>
-        </div>
-        <div className="space-y-1">
-          <h3 className="text-sm font-extrabold text-nile dark:text-white">2. البيانات السحابية الاختيارية</h3>
-          <p>• عند تسجيل الدخول بحساب Google أو تفعيل الإشعارات أو إرسال تذكرة دعم، يتم حفظ البريد الإلكتروني ومعرف الحساب ورمز الإشعارات (FCM) في Firebase Firestore بصلاحيات مؤمّنة.</p>
-          <p>• في المجتمع: يظهر اسمك المختار واسم المستخدم (@username) والصورة الرمزية فقط، ولا يظهر بريدك الإلكتروني لأي عضو.</p>
-          <p>• في المساعد الذكي: تُحفظ المحادثات لتتمكن من استكمالها لاحقاً ولتحسين جودة الردود، ويمكنك مسحها في أي وقت من شاشة المحادثات. لا تكتب رقمك القومي أو بيانات سرية في المساعد.</p>
-          <p>• لا نبيع أو نشارك بياناتك الشخصية أو الطبية مع أي جهات إعلانية.</p>
-        </div>
-        <div className="space-y-1">
-          <h3 className="text-sm font-extrabold text-nile dark:text-white">3. حذف الحساب والبيانات</h3>
-          <p>يمكنك حذف حسابك وكل بياناتك السحابية والمحلية فوراً في أي وقت من زر <strong>«حذف حسابي وبياناتي»</strong> الموجود أسفل صفحة «حسابي»، أو بمراسلتنا عبر تبويب «تواصل معانا» أو البريد <span dir="ltr" className="font-mono text-brand">rafeeqapp.eg@gmail.com</span>.</p>
-        </div>
+      <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
+        <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">{privacyIdentity}</p>
+        {privacySections.map(section=><section key={section.title} className="space-y-2"><h3 className="text-sm font-extrabold text-nile dark:text-white">{section.title}</h3>{section.paragraphs.map(text=><p key={text}>{text}</p>)}</section>)}
+        <a href="/privacy.html" target="_blank" rel="noreferrer" className="block break-words font-bold text-brand underline">سياسة الخصوصية في المتصفح</a>
         <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">رجوع لحسابي</button>
       </div>
     </PfSheet>
@@ -1460,4 +1444,4 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-    }
+                 }
