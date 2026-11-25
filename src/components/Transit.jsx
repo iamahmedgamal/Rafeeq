@@ -195,7 +195,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const totalLoggedSpend=tripLogs.reduce((s,x)=>s+(Number(x.cost)||0),0)
 
   return <div className="space-y-4">
-    <RefStatus lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
+    <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub}
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة LRT',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
@@ -217,7 +217,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                     : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
-        <button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>
+        {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>}
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
       </div>
     </div>
@@ -357,7 +357,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       <p className="text-xs text-slate-600 px-2 dark:text-slate-400">المصدر: {TRANSIT_SOURCES.metro.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p>
     </div>}
 
-    {sub==='brt'&&<div className="space-y-3 ps-12">
+    {sub==='brt'&&<div className="w-full min-w-0 space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -403,7 +403,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       <p className="text-xs text-slate-600 px-2 dark:text-slate-400">المصدر: {BRT_ROUTE.source} · التعريفة المسجلة تحتاج مراجعة دورية قبل اعتمادها كسعر حالي.</p>
     </div>}
 
-    {(sub==='lrt'||sub==='monorail')&&<div className="space-y-3 ps-12">
+    {(sub==='lrt'||sub==='monorail')&&<div className="w-full min-w-0 space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
         <p className="font-extrabold text-nile dark:text-mint">🚝 حاسبة رحلات قطار العاصمة (LRT) والمونوريل</p>
         <div className="flex flex-wrap gap-1.5">
@@ -447,7 +447,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     {sub==='community'&&(()=>{
       const hubCities=['الكل','القاهرة','الجيزة','القليوبية','الإسكندرية','القاهرة الجديدة','الشرقية','الغربية','الدقهلية']
       const fHubs=allHubs.filter(h=>hubMatchesCity(h,hubCity)&&hubMatchesSearch(h,hubQ))
-      return <div className="space-y-4 ps-12">
+      return <div className="w-full min-w-0 space-y-4">
         <CommunityTransit openSignal={suggestSignal} activeMode={sub} lang={lang}/>
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -476,7 +476,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         </div>
       </div>
     })()}
-    {sub==='buses'&&<div className="space-y-3 ps-12">
+    {sub==='buses'&&<div className="w-full min-w-0 space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -508,7 +508,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       </label>
       {shareStatus&&<p role="alert" className="text-xs text-red-700 dark:text-red-300">{shareStatus}</p>}
     </div>}
-    {sub==='trains'&&<div className="space-y-3 ps-12">
+    {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
       <EnrDatedSamples/>
       <details className="space-y-3 rounded-3xl border border-line p-3 dark:border-night-line">
         <summary className="cursor-pointer text-xs font-bold text-amber-800 dark:text-amber-200">الدليل السابق ومحطاته، غير مراجع بالكامل</summary>
@@ -619,7 +619,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
         const q=icQ.trim().toLowerCase()
         return !q||String(x.company||'').toLowerCase().includes(q)||String(x.route||'').toLowerCase().includes(q)||String(x.to||'').toLowerCase().includes(q)
       })
-      return <div className="space-y-3 ps-12">
+      return <div className="w-full min-w-0 space-y-3">
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
