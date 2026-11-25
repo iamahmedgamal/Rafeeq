@@ -1,5 +1,6 @@
 const messages = {
   loading: 'جاري التحميل',
+  not_requested: 'لم يُطلب المصدر بعد، اضغط تحميل البيانات عند الحاجة',
   forbidden: 'الحساب معندوش صلاحية للمصدر ده',
   offline: 'الاتصال بالمصدر مش متاح',
   timeout: 'مهلة تحميل المصدر انتهت',
@@ -47,14 +48,16 @@ export async function readAdminSource(read, timeout = 12000) {
 }
 
 export function pendingAdminSources(previous, readers) {
-  // Invalidate metric readiness, not cached records or independent realtime streams.
-  return {
-    ...previous,
-    usersLoaded: false, paymentsLoaded: false, profilesLoaded: false,
-    st: { ...previous.st, events: null, installs: null, usersTotal: null },
-    tokensCount: null,
-    sources: Object.fromEntries(Object.entries(readers).map(([key, read]) => [key, read ? 'loading' : 'forbidden']))
+  const next={...previous,st:{...previous.st},sources:{...previous.sources}}
+  const flags={users:'usersLoaded',payments:'paymentsLoaded',profiles:'profilesLoaded'}
+  const counters={eventsTotal:'events',installs:'installs',usersTotal:'usersTotal'}
+  for(const [key,read] of Object.entries(readers)){
+    next.sources[key]=read?'loading':'forbidden'
+    if(flags[key])next[flags[key]]=false
+    if(counters[key])next.st[counters[key]]=null
+    if(key==='tokens')next.tokensCount=null
   }
+  return next
 }
 
 export function sourceHasData(state) {
