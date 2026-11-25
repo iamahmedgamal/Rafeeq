@@ -1,0 +1,7 @@
+import test from'node:test'
+import assert from'node:assert/strict'
+import {productLookupRecord,productLookupLabel}from'../src/admin/productLookup.js'
+test('product lookup validates editable shapes without normalizing existing values or record id',()=>{const d={id:'spoof',name:'اسم',alternatives:[{name:'بديل',source:'https://example.invalid'}],aliases:['اسم2'],listed:false,unknownLegacy:{v:1}};const r=productLookupRecord({id:'real',data:d});assert.equal(r.id,'real');assert.equal(r.listed,false);assert.deepEqual(r.unknownLegacy,{v:1});assert.equal(d.id,'spoof');for(const data of [{name:{}},{gtin:1},{aliases:{}},{alternatives:[null]},{alternatives:[{source:{}}]},[]])assert.equal(productLookupRecord({id:'p',data}),null);assert.equal(productLookupRecord({id:'bad/id',data:{}}),null)})
+test('product lookup labels never render arbitrary values',()=>{assert.equal(productLookupLabel({name:{},nameEn:'Text'}),'Text');assert.equal(productLookupLabel({name:3}),'منتج بدون اسم نصي')})
+
+test('optional legacy alternatives omissions get empty editor view without mutating saved source',()=>{const data={name:'قديم'};const result=productLookupRecord({id:'old',data});assert.deepEqual(result.alternatives,[]);assert.equal(Object.hasOwn(data,'alternatives'),false);for(const patch of [{evidence:[]},{evidence:{campaign:{source:{}}}},{listed:'false'},{aliases:[{}]},{imageUrl:{}},{alternatives:{}}])assert.equal(productLookupRecord({id:'old',data:{...data,...patch}}),null)})
