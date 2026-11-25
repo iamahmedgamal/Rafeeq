@@ -221,7 +221,8 @@ test('criminal record variants are route-specific, never one mixed checklist', (
   const office = v.find(x => x.id === 'work'), online = v.find(x => x.id === 'work-online')
   assert.ok(office && online)
   assert.ok(!online.docs.some(d => /شهادة الميلاد|صورة 4/.test(d)))
-  assert.ok(office.docs.some(d => /واحد منهم/.test(d)) && office.docs.some(d => /أقل من 16/.test(d)))
+  assert.ok(office.docs.some(d => /لم تتأكد/.test(d)))
+  assert.ok(!office.docs.some(d => /4×6|16 سنة/.test(d)))
   assert.ok(!office.steps.concat(online.steps).some(d => /72 ساعة/.test(d) && /24 ساعة/.test(d)))
 })
 
