@@ -1020,6 +1020,7 @@ export default function SuperApp({theme,setTheme}){
   const [unameBusy,setUnameBusy]=useState(false)
   const feedbackVisible=ok&&rateOpen&&!tour&&!needUname&&!popup
   const feedbackRef=useModal(feedbackVisible||supportChoiceOpen,()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))})
+  useEffect(()=>{if(supportChoiceOpen)feedbackRef.current?.querySelector('button')?.focus({preventScroll:true})},[supportChoiceOpen])
   const closeSupportChoice=()=>{setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     syncUser()
@@ -1459,4 +1460,4 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-                             }
+    }
