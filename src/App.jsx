@@ -1019,7 +1019,7 @@ export default function SuperApp({theme,setTheme}){
   const [unameErr,setUnameErr]=useState('')
   const [unameBusy,setUnameBusy]=useState(false)
   const feedbackVisible=ok&&rateOpen&&!tour&&!needUname&&!popup
-  const feedbackRef=useModal(feedbackVisible,()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)})
+  const feedbackRef=useModal(feedbackVisible||supportChoiceOpen,()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))})
   const closeSupportChoice=()=>{setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     syncUser()
@@ -1393,8 +1393,9 @@ export default function SuperApp({theme,setTheme}){
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
+    <div ref={feedbackRef} tabIndex={-1}>
     {feedbackVisible&&<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
-      <div ref={feedbackRef} role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" tabIndex={-1} className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+      <div role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" tabIndex={-1} className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2"><Star size={20} className="text-brass"/><h3 id="feedback-dialog-title" className="text-base font-extrabold text-nile dark:text-white">{t('fbTitle')}</h3></div>
           <button aria-label={lang==='en'?'Close rating and support reminder':'إغلاق تذكير التقييم والدعم'} onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)}} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><X size={16}/></button>
@@ -1412,7 +1413,8 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </div>}
 
-    <SupportChoiceDialog open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>
+    <SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>
+    </div>
     <main id="app-content" tabIndex={-1}>
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
@@ -1457,4 +1459,4 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-      }
+                             }
