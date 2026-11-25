@@ -1,6 +1,6 @@
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.13'
 export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 305
-export const APP_RELEASE_NOTES = "إصلاح تعليق دليل المنتجات وتحسين استجابة التنقل"
+export const APP_RELEASE_NOTES = "تحسينات المجتمع والمحفوظات، وأسعار الذهب بمصدر وتوقيت واضحين، وتحسين عرض رفيق وروابط المتابعة."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
