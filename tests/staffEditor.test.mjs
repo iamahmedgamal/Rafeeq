@@ -15,3 +15,8 @@ test('staff transaction rejects changed baseline and writes targeted audit atomi
  await assert.rejects(()=>commitStaffChange({transaction:tx,ref,auditRef,expected:{role:'admin'},after:null,actor}));assert.equal(writes.length,0)
  await commitStaffChange({transaction:tx,ref,auditRef,expected:before,after:null,actor,timestamp:1});assert.equal(writes.length,2);assert.equal(writes[1][1].target,ref.id);assert.deepEqual(writes[1][1].before,before);assert.equal(writes[1][1].after,null)
 })
+
+test('users and AI grants are explicit and preserve unknown permissions',()=>{
+ const allowed=staffDraft({email:'target@example.test',role:'admin',perms:{tickets:true,users:true,ai:true}},before,actor).after;assert.equal(allowed.perms.users,true);assert.equal(allowed.perms.ai,true);assert.equal(allowed.perms.legacy,true);
+ const removed=staffDraft({email:'target@example.test',role:'admin',perms:{tickets:true,users:false,ai:false}},allowed,actor).after;assert.equal(removed.perms.users,false);assert.equal(removed.perms.ai,false);assert.equal(removed.perms.legacy,true);
+})
