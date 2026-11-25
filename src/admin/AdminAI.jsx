@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { addDoc, collection, disableNetwork, enableNetwork, getDocsFromServer, documentId, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { addDoc, collection, getDocsFromServer, documentId, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { storedConversationMetrics, loadedConversationMetrics, mergeConversationPages } from '../utils/conversationMetrics'
 import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, ShieldCheck, User, X } from 'lucide-react'
@@ -138,7 +138,6 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   }
   const retryConversations = async () => {
     setBusy(true)
-    try { await disableNetwork(db); await enableNetwork(db) } catch { /* Confirmed reads below decide whether recovery worked. */ }
     loadConvs({ retry: true })
   }
   const loadStats = () => {
@@ -157,10 +156,9 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   }
   const retryStats = async () => {
     setStats(null);setLogs(null);setStatsState('loading'); setLogsState('loading')
-    try { await disableNetwork(db); await enableNetwork(db) } catch { /* Each confirmed read below reports its own failure. */ }
     loadStats()
   }
-  useEffect(() => { loadConvs(); loadStats();return()=>{convReadRevision.current++} }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { loadConvs(); loadStats();return()=>{convReadRevision.current++;statsRevision.current++} }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = async c => {
     if(busy)return
