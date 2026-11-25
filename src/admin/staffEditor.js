@@ -1,5 +1,5 @@
 import {sameService} from './serviceEditor.js'
-export const STAFF_PERMS={services:'تعديل الخدمات والأسعار',catalog:'المدارس والمواصلات',payments:'مراجعة طلبات الدفع',tickets:'التذاكر وخدمة العملاء',outbound:'الرسائل والإشعارات',analytics:'الاطلاع على الإحصائيات',settings:'إعدادات التطبيق'}
+export const STAFF_PERMS={users:'توثيق الحسابات، مع صلاحية التذاكر لفتح الملف',ai:'سجل وإدارة المساعد (بيانات خاصة)',services:'تعديل الخدمات والأسعار',catalog:'المدارس والمواصلات',payments:'مراجعة طلبات الدفع',tickets:'التذاكر وخدمة العملاء',outbound:'الرسائل والإشعارات',analytics:'الاطلاع على الإحصائيات',settings:'إعدادات التطبيق'}
 export const STAFF_PRESETS={support:{tickets:true,outbound:true,analytics:true},editor:{services:true,catalog:true,analytics:true},full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,payments:true,settings:true}}
 const owners=new Set(['iamahmedgamal.ag@gmail.com','rafeeqapp.eg@gmail.com'])
 export const staffEmail=v=>String(v||'').trim().toLowerCase()
