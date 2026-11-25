@@ -114,6 +114,25 @@ public class MediaNotifPlugin extends Plugin {
   }
 
   @PluginMethod
+  public void resumeNative(PluginCall call) {
+    Context ctx = getContext();
+    try {
+      ctx.startService(new Intent(ctx, RafeeqAudioService.class).setAction(RafeeqAudioService.ACT_RESUME));
+      call.resolve();
+    } catch (Exception error) { call.reject(error.getMessage()); }
+  }
+
+  @PluginMethod
+  public void pauseNative(PluginCall call) {
+    Context ctx = getContext();
+    try {
+      Intent svc = new Intent(ctx, RafeeqAudioService.class).setAction(RafeeqAudioService.ACT_SET_PAUSE);
+      ctx.startService(svc);
+      call.resolve();
+    } catch (Exception error) { call.reject(error.getMessage()); }
+  }
+
+  @PluginMethod
   public void stopNative(PluginCall call) {
     Context ctx = getContext();
     try {
