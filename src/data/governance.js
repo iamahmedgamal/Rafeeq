@@ -32,14 +32,7 @@ export const SERVICE_GOVERNANCE = {
     status: 'published',
     feeType: 'estimate'
   },
-  'criminal-record': {
-    sourceLabel: 'وزارة الداخلية — الأدلة الجنائية',
-    sourceUrl: 'https://moi.gov.eg/',
-    lastVerified: '2026-11-05',
-    nextReview: '2027-02-05',
-    status: 'published',
-    feeType: 'official'
-  },
+  'criminal-record': {"sourceLabel": "مصر الرقمية: شروط الأونلاين فقط؛ تفاصيل الفرع والرسوم غير مؤكدة", "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9", "lastVerified": null, "nextReview": null, "status": "needs-review", "feeType": "unconfirmed"},
   'driving-license': {
     sourceLabel: 'بوابة مرور مصر — وزارة الداخلية',
     sourceUrl: 'https://traffic.moi.gov.eg/',
