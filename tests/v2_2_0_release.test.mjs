@@ -59,7 +59,7 @@ test('AI chats: every conversation is stored (guests too) and staff can search a
   assert.ok(conversationMatches(c, 'الرسوم') && !conversationMatches(c, 'مترو'))
   const page = read('src/admin/AdminAI.jsx')
   assert.ok(page.includes('loadDirect') && page.includes("action: 'ai_conversation_read'"), 'direct-read fallback is audited too')
-  assert.ok(read('public/privacy.html').includes('سواء داخل بحساب جوجل أو من غير حساب'))
+  assert.ok(read('public/privacy.html').includes('فريق رفيق قد يراجع المحادثات بصلاحيات محددة وتسجيل للمراجعة'))
 })
 
 test('website: real screenshots, no invented reviews, share card and structured data', () => {
