@@ -191,10 +191,31 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
+  const radioAttempt = useRef(0), radioNative = useRef(false)
+  useEffect(() => () => { radioAttempt.current++ }, [])
+  useEffect(() => {
+    const changeOwner = event => {
+      if (event.detail === 'radio') return
+      radioAttempt.current++
+      radioNative.current = false
+      radioRef.current?.pause()
+      setRadioOn(false)
+      setRadioLoading(false)
+    }
+    window.addEventListener('rafeeq-media-owner', changeOwner)
+    return () => window.removeEventListener('rafeeq-media-owner', changeOwner)
+  }, [])
   useEffect(() => {
     if (!radioLoading) return
+    const loadingAttempt = radioAttempt.current
     const radioLoadingTimeout = setTimeout(() => {
+      if (loadingAttempt !== radioAttempt.current) return
       setRadioLoading(false)
+      radioAttempt.current++
+      radioNative.current = false
+      const audio = radioRef.current
+      if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load() }
+      window.Capacitor?.Plugins?.MediaNotif?.stopNative?.().catch(()=>{})
       if (!radioOn) setRadioErr('البث أخد وقت طويل في الاتصال. جرّب تبديل السيرفر أو حاول تاني.')
     }, 25000)
     return () => clearTimeout(radioLoadingTimeout)
@@ -399,19 +420,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       else handle?.remove?.()
     })
     const reflectRadioState = ({ state } = {}) => {
-      if (!active) return
+      if (!active || !radioNative.current) return
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
       if (state === 'failed') {
-        const a = radioRef.current
-        if (a && radioUrlsRef.current?.urls?.length) {
-          a.src = radioUrlsRef.current.urls[0]
-          a.play().then(() => { if (active) { setRadioOn(true); setRadioLoading(false); setRadioErr('') } })
-            .catch(() => { if (active) setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.') })
-        } else {
-          setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.')
-        }
-      }
+        radioNative.current = false
+        setRadioErr('البث وقف أو تعذر تشغيله. جرّب تبديل السيرفر أو حاول تاني.')
+      } else if (state === 'playing') setRadioErr('')
     }
     listen('mediaAction', ev => {
       if (ev?.action === 'stop' || ev?.action === 'toggle') {
@@ -423,7 +438,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }).catch(()=>{})
     if (mn.getRadioState) listen('radioState', reflectRadioState)
-      .then(()=>mn.getRadioState()).then(reflectRadioState).catch(()=>{})
+      .then(()=>mn.getRadioState()).then(snapshot=>{
+        if (radioAttempt.current !== 0) return
+        if (['playing','loading','paused'].includes(snapshot?.state)) radioNative.current = true
+        reflectRadioState(snapshot)
+      }).catch(()=>{})
     return () => {
       active = false
       listeners.forEach(handle => handle?.remove?.())
@@ -555,52 +574,63 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   const toggleRadio = async (forceIdx = null) => {
-    if (radioLoading) return
+    quranAudioRef.current?.pause()
+    setPlayingAudio(false)
+    window.dispatchEvent(new CustomEvent('rafeeq-media-owner',{detail:'radio'}))
+    const attempt = ++radioAttempt.current
     const a = radioRef.current
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
     const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
     setRadioErr('')
     haptic(10)
-    if (radioOn && forceIdx === null) {
+    if ((radioOn || radioLoading) && forceIdx === null) {
       if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
       setRadioOn(false)
-      syncMediaPlaybackNotif(false)
+      setRadioLoading(false)
+      if (radioNative.current && !radioLoading && cap.Plugins.MediaNotif.pauseNative) await cap.Plugins.MediaNotif.pauseNative()
+      else { radioNative.current = false; await syncMediaPlaybackNotif(false) }
+      return
+    }
+    if (radioNative.current && forceIdx === null && cap?.Plugins?.MediaNotif?.resumeNative) {
+      setRadioLoading(true)
+      try { await cap.Plugins.MediaNotif.resumeNative() } catch { setRadioLoading(false); setRadioErr('تعذر استكمال الإذاعة. حاول تاني.') }
       return
     }
     if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
     setRadioLoading(true)
+    if (radioNative.current && cap?.Plugins?.MediaNotif?.stopNative) await cap.Plugins.MediaNotif.stopNative()
+    radioNative.current = false
     const rawUrls = await loadRadioUrls()
+    if (attempt !== radioAttempt.current) return
     const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
     const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
     if (isAndroidNative && urls[0]) {
+      radioNative.current = true
       try {
-        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
-        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); setRadioLoading(false); return }
-        const okNative = await new Promise(resolve => {
-          let done = false
-          const finish = val => { if (!done) { done = true; resolve(val) } }
-          const t = setTimeout(() => finish(false), 6000)
-          const poll = setInterval(() => {
-            cap.Plugins.MediaNotif.getRadioState().then(r => {
-              if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
-              else if (r?.state === 'failed') { clearTimeout(t); clearInterval(poll); finish(false) }
-            }).catch(() => {})
-          }, 500)
-          setTimeout(() => clearInterval(poll), 6200)
-        })
-        if (okNative) { setRadioOn(true); setRadioLoading(false); return }
-        syncMediaPlaybackNotif(false)
-      } catch {}
+        await cap.Plugins.MediaNotif.playUrl({url:urls[0],title:'إذاعة القرآن الكريم — القاهرة',artist:'بث مباشر · تطبيق رفيق',alternatives:urls.slice(1),live:true})
+        if (attempt !== radioAttempt.current) return
+        // The native service owns preparation and bounded retries. Do not kill it
+        // after six seconds or start a second web player while it is connecting.
+        return
+      } catch {
+        if (attempt !== radioAttempt.current) return
+        radioNative.current = false
+        setRadioLoading(false)
+        setRadioErr('تعذر بدء تشغيل الإذاعة. حاول تاني أو بدّل السيرفر.')
+        return
+      }
     }
     if (!a) { setRadioLoading(false); return }
     // The station redirects to plain http, which a https page blocks; the app's own
     // endpoint hands back the same stream over https, so try it first.
     const webUrls = [apiUrl('/api/ip?radio=1'), ...urls]
     for (const u of webUrls) {
+      if (attempt !== radioAttempt.current) return
       let timeout
       try {
         a.src = u
         await Promise.race([a.play(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 4500) })])
+        if (attempt !== radioAttempt.current) return
         setRadioOn(true)
         setRadioLoading(false)
         syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
@@ -618,6 +648,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         }
         return
       } catch {
+        if (attempt !== radioAttempt.current) return
         a.pause()
         a.removeAttribute('src')
         a.load()
@@ -1278,8 +1309,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <h3 className="text-base font-extrabold">إذاعة القرآن الكريم من القاهرة</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
-          <button type="button" disabled={radioLoading} onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
-            {radioLoading ? (en?'Connecting…':'جاري الاتصال…') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
+          <button type="button" onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
+            {radioLoading ? (en?'Cancel connection':'إلغاء الاتصال') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Pause radio':'إيقاف مؤقت'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
@@ -1295,7 +1326,12 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   const [sura,setSura]=useState(()=>Number(ls.get('rafeeq_listen_surah'))||1)
   const [on,setOn]=useState(false)
   const [err,setErr]=useState('')
-  const ref=useRef(null)
+  const ref=useRef(null), playbackAttempt=useRef(0)
+  useEffect(()=>{
+    const changeOwner=event=>{if(event.detail!=='surah'){playbackAttempt.current++;ref.current?.pause();setOn(false)}}
+    window.addEventListener('rafeeq-media-owner',changeOwner)
+    return()=>window.removeEventListener('rafeeq-media-owner',changeOwner)
+  },[])
   const urlFor=(r,n)=>`${RECITER_URLS[r]}/${String(n).padStart(3,'0')}.mp3`
   useEffect(()=>{
     const mn=typeof window!=='undefined'?window.Capacitor?.Plugins?.MediaNotif:null
@@ -1320,6 +1356,8 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
     }catch{}
   }
   const go=(n,r=rec)=>{
+    window.dispatchEvent(new CustomEvent('rafeeq-media-owner',{detail:'surah'}))
+    const attempt=++playbackAttempt.current
     const a=ref.current
     const srcUrl=urlFor(r,n)
     const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]
@@ -1327,14 +1365,14 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
     const cap=typeof window!=='undefined'?window.Capacitor:null
     setErr('');setSura(n);ls.set('rafeeq_listen_surah',String(n));ls.set('rafeeq_listen_reciter',r)
     if(cap?.isNativePlatform?.()&&cap?.Plugins?.MediaNotif?.playUrl){
-      syncMediaPlaybackNotif(true,'سورة '+nm,art,srcUrl).then(()=>setOn(true)).catch(()=>setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت.'))
+      syncMediaPlaybackNotif(true,'سورة '+nm,art,srcUrl).then(()=>{if(attempt===playbackAttempt.current)setOn(true)}).catch(()=>{if(attempt===playbackAttempt.current)setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت.')})
       return
     }
     if(!a)return
     a.src=srcUrl
-    a.play().then(()=>{setOn(true);meta(r,n)}).catch(()=>{setOn(false);syncMediaPlaybackNotif(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')})
+    a.play().then(()=>{if(attempt===playbackAttempt.current){setOn(true);meta(r,n)}}).catch(()=>{if(attempt===playbackAttempt.current){setOn(false);syncMediaPlaybackNotif(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')}})
   }
-  const stop=()=>{const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false);syncMediaPlaybackNotif(false)}
+  const stop=()=>{playbackAttempt.current++;const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false);syncMediaPlaybackNotif(false)}
   return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
     <h3 className="text-base font-extrabold">{en ? 'Listen to Quran Recitations' : 'استماع للقرآن بدون فتح المصحف'}</h3>
     <p className="text-xs text-slate-500 dark:text-slate-400">اختر القارئ والسورة، وتنتقل للسورة التالية تلقائياً.</p>
@@ -1354,4 +1392,4 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
     {err&&<p className="text-xs font-semibold text-rose-600">{err}</p>}
     <audio ref={ref} preload="none" onEnded={()=>go(sura<114?sura+1:1)} onError={()=>{setOn(false);syncMediaPlaybackNotif(false);setErr('تعذر تشغيل التلاوة. تحقق من اتصالك.')}} />
   </div>
-}
+            }
