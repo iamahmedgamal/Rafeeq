@@ -1,3 +1,5 @@
+import CatalogExactLookup from './CatalogExactLookup'
+import {productLookupRecord,productLookupLabel} from './productLookup.js'
 import ProductReview from './ProductReview'
 import { prepareProductImage } from '../utils/productImageUpload'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
@@ -34,7 +36,9 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const [candidateCriteria,setCandidateCriteria]=useState(['campaign'])
   const [pendingCursor,setPendingCursor]=useState(null),[pendingMore,setPendingMore]=useState(false),[pendingBusy,setPendingBusy]=useState(false)
   const pendingLock=useRef(false),pendingEpoch=useRef(0)
-  const [cursor,setCursor]=useState(null)
+  const [cursor,setCursor]=useState(null),[pageNumber,setPageNumber]=useState(1),[listBusy,setListBusy]=useState(false)
+  const listLock=useRef(false),listEpoch=useRef(0)
+  useEffect(()=>()=>{listEpoch.current++},[])
   const [indexCursor,setIndexCursor]=useState('')
   const [indexDone,setIndexDone]=useState(false)
   const dirty=JSON.stringify(draft)!==JSON.stringify(draftBase)||!!batchText.trim()||JSON.stringify(candidateCriteria)!==JSON.stringify(criteria?.required||['campaign'])
@@ -42,8 +46,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const abandon=()=>!busy&&(!dirty||window.confirm('فيه مسودة منتج أو دفعة غير محفوظة. تتجاهلها؟'))
   const pageProducts=async(after=null)=>{
     const page=await getDocsFromServer(query(collection(db,'products'),orderBy(documentId()),...(after?[startAfter(after)]:[]),limit(51)))
-    setCursor(page.size>50?page.docs[49]:null)
-    return page.docs.slice(0,50).map(row=>({...row.data(),id:row.id}))
+    return {next:page.size>50?page.docs[49]:null,rows:page.docs.slice(0,50).map(row=>({...row.data(),id:row.id}))}
   }
   const loadCriteria=async()=>{
     try{
@@ -84,7 +87,8 @@ export default function AdminProducts({ canSetCriteria=false }) {
   }
   useEffect(()=>()=>{pendingEpoch.current++},[])
   const refresh = async () => {
-    setPendingBusy(true)
+    if(listLock.current)return
+    listLock.current=true;const epoch=listEpoch.current;setListBusy(true);setPendingBusy(true)
     const pendingQuery=query(collection(db,'radarQueue'),where('productCandidate','==',true),where('status','==','pending'))
     const count=ref=>readAdminSource(async()=>(await getCountFromServer(ref)).data().count)
     const [products,publishedCount,pendingCount] = await Promise.all([
@@ -92,7 +96,8 @@ export default function AdminProducts({ canSetCriteria=false }) {
       count(query(collection(db,'products'),where('listed','==',true))),
       count(pendingQuery)
     ])
-    setResult(current=>({...current,products,publishedCount,pendingCount}));await pageSuggestions(false)
+    if(epoch!==listEpoch.current)return
+    if(products.state==='ready'){setCursor(products.value.next);setPageNumber(1);products.value=products.value.rows;products.state=products.value.length?'ready':'empty'}else setCursor(null);setResult(current=>({...current,products,publishedCount,pendingCount}));await pageSuggestions(false);listLock.current=false;setListBusy(false)
   }
   useEffect(()=>{refresh();loadCriteria()},[])
   const change = patch => {
@@ -162,7 +167,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
   const products = result.products?.value || []
   const suggestions = (result.pending?.value || []).filter(row=>row.status==='pending')
   return <div className="space-y-4">
-    <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button disabled={busy||pendingBusy} onClick={()=>{if(abandon()){pick();setBatchText('');setBatchPreview(null);refresh();loadCriteria()}}}>تحديث</Button>}/>
+    <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button disabled={busy||pendingBusy||listBusy} onClick={()=>{if(abandon()){pick();setBatchText('');setBatchPreview(null);refresh();loadCriteria()}}}>تحديث</Button>}/>
     <p role="status" className="text-sm">منشور: {result.publishedCount?.value??sourceMessage(result.publishedCount?.state||'loading')} · قيد المراجعة: {result.pendingCount?.value??sourceMessage(result.pendingCount?.state||'loading')}</p>
     {result.publishedCount?.value===0&&<p className="rounded-xl border border-line p-3 text-sm dark:border-night-line">الدليل مفيهوش سجلات منشورة. افتح سجل جديد أو راجع اقتراح من Radar، سجّل المصدر وتاريخ المراجعة، وانشر السجل من هنا.</p>}
     <Card title="استيراد دفعة للمراجعة">
@@ -189,9 +194,12 @@ export default function AdminProducts({ canSetCriteria=false }) {
       {pendingBusy&&<p role="status">جاري تحميل دفعة الاقتراحات…</p>}{pendingMore&&<Button disabled={busy||pendingBusy} onClick={()=>pageSuggestions(true)}>تحميل 50 اقتراح منتج آخر</Button>}
     </Card>
     <Card title="السجلات">
+      <p className="text-xs leading-6">50 سجل بالهوية في الصفحة، مش ترتيب الأحدث. الصفحة الحالية {pageNumber}، محمّل فيها {products.length} سجل فقط. العدد المنشور فوق مستقل عن الصفحة. التحديث بيرجع لأول صفحة، ومش معناه إنك شفت كل الدليل.</p>
+      <CatalogExactLookup key={JSON.stringify(draft)} collectionName="products" disabled={busy||listBusy||imageBusy||preview} renderResult={row=>{const value=productLookupRecord(row);return <><p className="break-words text-sm font-bold">{productLookupLabel(row.data)}</p>{value?<Button disabled={busy||listBusy} onClick={()=>{if(abandon())pick(value)}}>فتح المنتج للمراجعة</Button>:<p className="text-xs text-amber-800 dark:text-amber-200">السجل بصيغة غير مدعومة للمحرر. لم يتم تغييره أو إضافة قيم بديلة.</p>}</>}}/>
+
       <p role="status" className="text-sm">{result.products ? sourceMessage(result.products.state):'جاري التحميل…'}</p>
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(abandon())pick()}} disabled={busy}>إضافة منتج</Button>{products.map(row=><Button key={row.id} onClick={()=>{if(abandon())pick(row)}} disabled={busy}><span dir="auto">{row.name||row.nameEn}{!row.listed?' · غير منشور':currentProductClassification(row,criteria)==='unknown'?' · محتاج مراجعة':''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
-        {cursor&&<Button disabled={busy} onClick={async()=>{setBusy(true);try{const value=await pageProducts(cursor);setResult(current=>({...current,products:{state:'ready',value}}))}catch{setMessage('الصفحة التالية ما اتحمّلتش.')}finally{setBusy(false)}}}>الصفحة التالية</Button>}
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(abandon())pick()}} disabled={busy}>إضافة منتج</Button>{products.map(row=><Button key={row.id} onClick={()=>{if(abandon())pick(productLookupRecord({id:row.id,data:row}))}} disabled={busy||!productLookupRecord({id:row.id,data:row})}><span dir="auto">{productLookupLabel(row)}{!productLookupRecord({id:row.id,data:row})?' · صيغة غير مدعومة':!row.listed?' · غير منشور':currentProductClassification(row,criteria)==='unknown'?' · محتاج مراجعة':''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
+        {cursor&&<Button disabled={busy||listBusy} onClick={async()=>{if(listLock.current)return;listLock.current=true;const epoch=listEpoch.current;setListBusy(true);try{const page=await pageProducts(cursor);if(epoch!==listEpoch.current)return;setCursor(page.next);setPageNumber(n=>n+1);setResult(current=>({...current,products:{state:page.rows.length?'ready':'empty',value:page.rows}}));setMessage('')}catch{setMessage('الصفحة التالية ما اتحمّلتش. الصفحة الحالية ومؤشرها محفوظين، جرّب تاني.')}finally{listLock.current=false;setListBusy(false)}}}>الصفحة التالية (50 سجل)</Button>}
         <Button disabled={busy||indexDone} onClick={runIndex}>{indexDone?'الفهرسة اكتملت':indexCursor?'كمّل فهرسة السجلات':'فهرس السجلات القديمة'}</Button>
       </div>
     </Card>
