@@ -1,0 +1,23 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {planAndroidRelease} from '../scripts/plan-android-release.mjs'
+import {artifactBuilds} from '../scripts/inventory-android-channels.mjs'
+test('public306 cannot reset higher private version floor',()=>{
+ const p=planAndroidRelease({version:'2.10.13',build:305,notes:'same'}, {version:'2.10.14',build:306},{maxBuild:317})
+ assert.equal(p.build,318);assert.equal(p.version,'2.10.15');assert.equal(p.notes,'same')
+ for(const build of [305,306,307,308,309,312,313,315,317])assert.ok(p.build>build)
+ assert.throws(()=>planAndroidRelease({version:'2.10.13',build:305},{version:'2.10.14',build:306},{maxBuild:NaN}))
+})
+test('inventory includes retained private artifacts, rejects unknown signed names',()=>{
+ assert.equal(artifactBuilds([{artifacts:[{name:'Rafeeq-PRIVATE-NONRADIO-v2.10.14-Build-317-Signed-APK',expired:false}]}])[0].build,317)
+ assert.deepEqual(artifactBuilds([{artifacts:[{name:'Rafeeq-v2.10.14-Build-399-Signed-APK',expired:true}]}]),[])
+ assert.throws(()=>artifactBuilds([{artifacts:[{name:'unknown-Signed-APK'}]}]))
+ assert.throws(()=>artifactBuilds([]))
+})
+test('CI all-channel planning and pinned private matrix cannot be bypassed by public version',()=>{
+ const s=fs.readFileSync('.github/workflows/android-apk.yml','utf8'),m=fs.readFileSync('scripts/test-android-private-upgrades.sh','utf8')
+ assert.match(s,/node scripts\/inventory-android-channels.mjs/);assert.match(s,/test-android-private-upgrades.sh/)
+ for(const b of [312,313,315,317])assert.ok(m.includes(b+'|'))
+ assert.match(m,/sha256sum --check --strict/);assert.match(m,/verify-apk-signer/);assert.match(m,/ANDROID_SERIAL:-.*emulator-5554/)
+})
