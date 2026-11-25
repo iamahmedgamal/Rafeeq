@@ -240,6 +240,7 @@ try:
   root=settle('products-back-home-'+str(cycle),HOME,width,height)
   product_regression.append({'cycle':cycle,'recordsVisible':True,'androidBackHomeVerified':True,'entryWithEvidenceSeconds':entry_seconds,'backWithEvidenceSeconds':time.monotonic()-back_started})
 
+ subprocess.run(['python3','scripts/test-android-radio-controls.py'],check=True)
  adb('shell','am','force-stop',package)
  again=adb('shell','am','start','-W','-n',package+'/.MainActivity');assert 'Status: ok' in again
  relaunch=settle('cold-relaunch',HOME,width,height);assert adb('shell','pidof',package)
