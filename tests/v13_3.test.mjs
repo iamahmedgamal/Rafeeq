@@ -188,7 +188,7 @@ test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab
   const ca = fs.readFileSync('api/community.js', 'utf8')
   assert.ok(cm.includes('commentOfficial') && ca.includes('deleted_by_user') && ca.includes('isOfficialRafeeq'))
   const fm = fs.readFileSync('src/components/Family.jsx', 'utf8')
-  assert.ok(fm.includes('isAdultMem(active)') && fm.includes('منحنى تطور الوزن') && fm.includes('مدة كورس الدواء'))
+  assert.ok(fm.includes('isAdultMem(active)') && fm.includes('منحنى تطور الوزن') && fm.includes('مدة التذكير بالأيام'))
   const rd = fs.readFileSync('api/radar.js', 'utf8')
   assert.ok(rd.includes('CURATED_FAMILY_TIPS') && rd.includes('egyptschools.info/wp-json/wp/v2/school'))
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
