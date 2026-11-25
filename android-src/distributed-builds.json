@@ -1,0 +1,17 @@
+{
+  "builds": [
+    301,
+    305,
+    306,
+    307,
+    308,
+    309,
+    312,
+    313,
+    315,
+    317
+  ],
+  "highestVerifiedSignedBuild": 317,
+  "evidenceRun317": "45486068324",
+  "note": "Retained floor includes delivered private and signed internal artifacts; never reset from public latest alone."
+}
