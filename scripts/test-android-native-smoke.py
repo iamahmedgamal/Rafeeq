@@ -118,7 +118,10 @@ def settle(name,marker,width,height,probes=8):
  """Probe cheaply (XML only) until the requested page's title marker is present,
     then take the real capture. Never labels a screen without its identity."""
  global provider_restart_used
- for i in range(probes):
+ # Prompt dismissal and one verified provider relaunch do not consume readiness probes.
+ # Both still have a finite total capture budget.
+ readiness_probes=0
+ for i in range(probes+8):
   root=capture(name+'-probe-'+str(i))
   if accessibility_disabled:
    capture(name+'-requested-unverified',with_tree=False);return None
@@ -133,6 +136,8 @@ def settle(name,marker,width,height,probes=8):
     continue
   if has_marker(root,marker):
    return capture(name)
+  readiness_probes+=1
+  if readiness_probes>=probes:break
   time.sleep(1)
  raise RuntimeError('page identity not confirmed for '+name+' (marker '+marker+')')
 
