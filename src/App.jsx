@@ -1,3 +1,5 @@
+import SupportChoiceDialog from './components/SupportChoiceDialog'
+import {feedbackDue} from './utils/feedbackTiming.js'
 import SocialLinks from './components/SocialLinks'
 import {mergeServiceRequestCases} from './utils/serviceRequestCases'
 import Places from './components/Places'
@@ -996,7 +998,7 @@ export default function SuperApp({theme,setTheme}){
     if(shouldShowWhatsNew({currentBuild:APP_BUILD,lastSeenBuild:last,cfg:remoteCfg}))setWhatsNew(true)
     ls.set('rfq_last_build',String(APP_BUILD))
   },[remoteCfg.showWhatsNew])
-  const [rateOpen,setRateOpen]=useState(false)
+  const [rateOpen,setRateOpen]=useState(false),[supportChoiceOpen,setSupportChoiceOpen]=useState(false)
   const [pushBanner,setPushBanner]=useState(null)
   const [isOffline,setIsOffline]=useState(()=>typeof navigator!=='undefined'?navigator.onLine===false:false)
   const [pushPrompt,setPushPrompt]=useState(false)
@@ -1016,6 +1018,9 @@ export default function SuperApp({theme,setTheme}){
   const [unameRef,setUnameRef]=useState('')
   const [unameErr,setUnameErr]=useState('')
   const [unameBusy,setUnameBusy]=useState(false)
+  const feedbackVisible=ok&&rateOpen&&!tour&&!needUname&&!popup
+  const feedbackRef=useModal(feedbackVisible,()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)})
+  const closeSupportChoice=()=>{setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     syncUser()
     if(u?.email){
@@ -1111,12 +1116,10 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{
     try{
       const v=Number(ls.get('rfq_visits_count')||0)+1;ls.set('rfq_visits_count',String(v))
-      if(ls.get('rfq_fb_never')==='1')return
       if(remoteCfg?.feedbackEnabled===false)return
-      const days=Math.max(1,Number(remoteCfg?.feedbackIntervalDays||3))
       const last=Number(ls.get('rfq_fb_last')||0)
       if(!last){ls.set('rfq_fb_last',String(Date.now()));return}
-      if(v>=2&&(Date.now()-last)>=days*86400000){
+      if(feedbackDue({enabled:remoteCfg?.feedbackEnabled,interval:remoteCfg?.feedbackIntervalDays,last,visits:v})){
         const tm=setTimeout(()=>setRateOpen(true),2200)
         return()=>clearTimeout(tm)
       }
@@ -1145,7 +1148,7 @@ export default function SuperApp({theme,setTheme}){
       if(dismissActiveModal())return true
       const m=modalRef.current
       if(m.needUname){dismissNeedUname();return true}
-      if(m.rateOpen){setRateOpen(false);return true}
+      if(m.rateOpen){ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);return true}
       if(m.tour){ls.set('tour_done','1');setTour(false);return true}
       if(m.popup){const n=[...m.seenPop,m.popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n));return true}
       if(isCap){
@@ -1390,26 +1393,26 @@ export default function SuperApp({theme,setTheme}){
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
-    {ok&&rateOpen&&!tour&&!needUname&&!popup&&<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
-      <div className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+    {feedbackVisible&&<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
+      <div ref={feedbackRef} role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" tabIndex={-1} className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2"><Star size={20} className="text-brass"/><h3 className="text-base font-extrabold text-nile dark:text-white">{t('fbTitle')}</h3></div>
-          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)}} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><X size={16}/></button>
+          <div className="flex items-center gap-2"><Star size={20} className="text-brass"/><h3 id="feedback-dialog-title" className="text-base font-extrabold text-nile dark:text-white">{t('fbTitle')}</h3></div>
+          <button aria-label={lang==='en'?'Close rating and support reminder':'إغلاق تذكير التقييم والدعم'} onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)}} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><X size={16}/></button>
         </div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{t('fbBody')}</p>
         <div className="grid grid-cols-1 gap-2">
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);if(remoteCfg?.playStoreUrl)window.open(remoteCfg.playStoreUrl,'_blank','noreferrer');else openPortal('suggest')}} className="rf-press w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{t('fbRate')}</button>
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);openPortal('suggest')}} className="rf-press w-full rounded-2xl border border-softgray bg-cream py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint">{t('fbContact')}</button>
-          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);openPortal('profile')}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(true)}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>
         </div>
         <SocialLinks lang={lang}/>
         <div className="flex items-center justify-between pt-1 text-[11px] font-semibold text-slate-500">
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)}} className="hover:underline">{t('fbLater')}</button>
-          <button onClick={()=>{ls.set('rfq_fb_never','1');setRateOpen(false)}} className="text-rose-500 hover:underline">{t('fbNever')}</button>
         </div>
       </div>
     </div>}
 
+    <SupportChoiceDialog open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>
     <main id="app-content" tabIndex={-1}>
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
@@ -1454,4 +1457,4 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-}
+      }
