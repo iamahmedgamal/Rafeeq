@@ -12,10 +12,12 @@
     317,
     318,
     319,
-    320
+    320,
+    321
   ],
-  "highestVerifiedSignedBuild": 320,
+  "highestVerifiedSignedBuild": 321,
   "evidenceRun317": "45486068324",
   "note": "Retained floor includes delivered private and signed internal artifacts; never reset from public latest alone.",
-  "evidenceRun320": "45677513897"
+  "evidenceRun320": "45677513897",
+  "evidenceRun321": "45680234166"
 }
