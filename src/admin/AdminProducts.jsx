@@ -1,3 +1,4 @@
+import {requireMetricCount} from './metricCounts'
 import CatalogExactLookup from './CatalogExactLookup'
 import {productLookupRecord,productLookupLabel} from './productLookup.js'
 import ProductReview from './ProductReview'
@@ -90,7 +91,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
     if(listLock.current)return
     listLock.current=true;const epoch=listEpoch.current;setListBusy(true);setPendingBusy(true)
     const pendingQuery=query(collection(db,'radarQueue'),where('productCandidate','==',true),where('status','==','pending'))
-    const count=ref=>readAdminSource(async()=>(await getCountFromServer(ref)).data().count)
+    const count=ref=>readAdminSource(async()=>requireMetricCount((await getCountFromServer(ref)).data().count))
     const [products,publishedCount,pendingCount] = await Promise.all([
       readAdminSource(()=>pageProducts()),
       count(query(collection(db,'products'),where('listed','==',true))),
