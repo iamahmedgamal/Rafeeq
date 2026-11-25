@@ -27,10 +27,10 @@ test('dashboard reads are isolated and distinguish failures without displaying p
 
 test('refresh invalidates batch metric readiness and counts without inventing zero',()=>{
   const prior={usersLoaded:true,paymentsLoaded:true,profilesLoaded:true,st:{events:10,installs:3,usersTotal:4},tokensCount:8}
-  const next=pendingAdminSources(prior,{users:()=>{},payments:()=>{},profiles:()=>{},tokens:null})
+  const next=pendingAdminSources(prior,{users:()=>{},payments:()=>{},profiles:()=>{},tokens:null,eventsTotal:()=>{},installs:()=>{},usersTotal:()=>{}})
   assert.equal(next.usersLoaded,false);assert.equal(next.paymentsLoaded,false);assert.equal(next.profilesLoaded,false)
   assert.deepEqual(next.st,{events:null,installs:null,usersTotal:null});assert.equal(next.tokensCount,null)
-  assert.deepEqual(next.sources,{users:'loading',payments:'loading',profiles:'loading',tokens:'forbidden'})
+  assert.deepEqual(next.sources,{users:'loading',payments:'loading',profiles:'loading',tokens:'forbidden',eventsTotal:'loading',installs:'loading',usersTotal:'loading'})
 })
 
 test('refresh preserves cached records, independent realtime streams and the original state',()=>{
@@ -45,11 +45,11 @@ test('refresh preserves cached records, independent realtime streams and the ori
 test('the actual batch loader invalidates AI and batch source readiness before awaiting reads',()=>{
   const src=fs.readFileSync(new URL('../src/Admin.jsx',import.meta.url),'utf8'),start=src.indexOf('const loadStatic=async'),end=src.indexOf('const result=Object.fromEntries',start),prefix=src.slice(start,end)
   assert.ok(prefix.includes('setAiStats(summarizeAiUsage(null))'))
-  assert.ok(prefix.includes('setD(prev=>pendingAdminSources(prev,sources))'))
+  assert.ok(prefix.includes('dataSnapshot.current=pendingAdminSources(dataSnapshot.current,sources)'))
   assert.ok(src.includes('const pendingPays=d.paymentsLoaded?paymentSummary.pendingCount:null'))
-  assert.ok(prefix.includes('if(reconnect===true)'))
-  assert.ok(prefix.includes('await disableNetwork(db);await enableNetwork(db)'))
-  assert.ok(src.includes('onRefresh={()=>loadStatic(true)}'))
+  assert.ok(!prefix.includes('if(reconnect===true)'))
+  assert.ok(!prefix.includes('await disableNetwork(db);await enableNetwork(db)'))
+  assert.ok(src.includes("onRefresh={()=>loadStatic(false,['settings','eventsTotal'"))
 })
 
 test('Users exposes its guarded shared refresh action after successful loading too',()=>{
@@ -57,7 +57,7 @@ test('Users exposes its guarded shared refresh action after successful loading t
   assert.ok(src.includes('actions={<><Button onClick={reload} disabled={loading}>'))
   assert.ok(src.indexOf('if (!d.usersLoaded)')<src.indexOf('actions={<><Button'))
   const parent=fs.readFileSync(new URL('../src/Admin.jsx',import.meta.url),'utf8')
-  assert.ok(parent.includes('loading={staticLoading} reload={()=>loadStatic(true)}'))
+  assert.ok(parent.includes("loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','usersTotal'])}"))
 })
 
 test('Users Pro filtering and export require the matching profile source, not only user rows',()=>{
