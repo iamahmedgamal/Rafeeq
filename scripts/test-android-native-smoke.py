@@ -32,6 +32,7 @@ dump_fail_streak=0
 accessibility_disabled=False
 dump_budget_remaining=180.0
 diagnostic_warnings=[]
+provider_restart_used=False
 
 def adb(*args,check=True,timeout=35):
  return subprocess.run(['adb',*args],capture_output=True,check=check,timeout=timeout).stdout.decode('utf-8',errors='replace').strip()
@@ -116,11 +117,20 @@ def has_marker(root,marker):
 def settle(name,marker,width,height,probes=8):
  """Probe cheaply (XML only) until the requested page's title marker is present,
     then take the real capture. Never labels a screen without its identity."""
+ global provider_restart_used
  for i in range(probes):
   root=capture(name+'-probe-'+str(i))
   if accessibility_disabled:
    capture(name+'-requested-unverified',with_tree=False);return None
   if dismiss_known(root):time.sleep(.5);continue
+  if name=='home' and not provider_restart_used and not adb('shell','pidof',package,check=False):
+   startup_log=adb('logcat','-d','-v','brief')
+   if re.search(r'Killing .*eg\.rafeeq\.app.*depends on provider com\.google\.android\.gms/\.fonts\.provider\.FontsProvider in dying proc',startup_log):
+    provider_restart_used=True
+    (out/'verified-provider-death.txt').write_text(startup_log)
+    started=adb('shell','am','start','-W','-n',package+'/.MainActivity')
+    assert 'Status: ok' in started
+    continue
   if has_marker(root,marker):
    return capture(name)
   time.sleep(1)
