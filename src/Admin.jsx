@@ -1227,13 +1227,14 @@ function AdminSession({s}){
                 <p className="text-xs font-extrabold text-nile dark:text-mint">نافذة التقييم والدعم الدورية (Feedback Popup)</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={fbOn} onChange={e=>setFbOn(e.target.checked)}/> تفعيل النافذة الدورية للمستخدمين</label>
-                  <select className={inp+' w-auto'} value={fbDays} onChange={e=>setFbDays(e.target.value)}>
+                  <select aria-label="مدة ظهور نافذة التقييم والدعم" className={inp+' w-auto'} value={fbDays} onChange={e=>setFbDays(e.target.value)}>
                     <option value="1">كل يوم (1 يوم)</option>
                     <option value="2">كل يومين (2 يوم)</option>
                     <option value="3">كل 3 أيام (افتراضي)</option>
                     <option value="7">مرة أسبوعياً (7 أيام)</option>
                   </select>
                 </div>
+                <p className="text-xs leading-6">المدة بين مرات التذكير على نفس الجهاز. «فكرني بعدين» والإغلاق بيأجلوا النافذة للمدة المختارة، من غير إيقاف دائم. الضغط على التقييم مش دليل إن المستخدم كمّله.</p>
               </div>
 
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2.5">
@@ -1349,4 +1350,4 @@ function AdminSession({s}){
       </main>
     </div>
   </div>
-      }
+                }
