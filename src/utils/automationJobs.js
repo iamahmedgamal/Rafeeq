@@ -48,6 +48,7 @@ export const AUTOMATION_JOBS = [
     description: 'فحص إعدادات المنظومة فقط: وجود إعداد قاعدة البيانات وعدد المراجع المسجلة. مش اختبار اتصال أو روابط أو وصول إشعارات.',
     retryPolicy: 'max_1_retry'
   },
+  {id:'source_health',name:'فحص وصول المصادر العامة',schedule:'manual',category:'health',description:'فحص يدوي لثلاث صفحات عامة ثابتة: مصر الرقمية والداخلية ومحافظة القاهرة، بحد6ثواني و256كيلوبايت لكل صفحة. مفيش سعر أو نشر أو مراقبة دورية. الوصول مش ضمان صحة البيانات أو شروط استخدامها.',retryPolicy:'no_retry'},
   {
     id: 'ai_usage_monitor',
     name: 'G. مراقب استهلاك وكاش الذكاء الاصطناعي (AI Usage Monitor)',
@@ -57,4 +58,4 @@ export const AUTOMATION_JOBS = [
     retryPolicy: 'no_retry'
   }
 ]
-export const IMPLEMENTED_AUTOMATION_JOBS=new Set(['data_watchdog','system_health','ai_usage_monitor','community_moderation','school_sync'])
+export const IMPLEMENTED_AUTOMATION_JOBS=new Set(['source_health','data_watchdog','system_health','ai_usage_monitor','community_moderation','school_sync'])

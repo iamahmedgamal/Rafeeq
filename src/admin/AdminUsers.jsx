@@ -1,4 +1,4 @@
-import UserDirectory from './UserDirectory'
+import UserDirectory from './UserDirectory.jsx'
 import { publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useState } from 'react'

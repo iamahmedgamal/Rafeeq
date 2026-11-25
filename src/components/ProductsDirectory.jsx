@@ -1,3 +1,5 @@
+import PublicProductHistory from './PublicProductHistory'
+import { prepareProductImage } from '../utils/productImageUpload'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { Camera, CupSoda, ExternalLink, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
@@ -59,27 +61,6 @@ function mergeWithSeed(remoteRows, term, browseKey, exact) {
   const seen = new Set(remoteRows.flatMap(r => [r.id, r.gtin].filter(Boolean)))
   return [...remoteRows, ...seed.filter(r => !seen.has(r.id) && !(r.gtin && seen.has(r.gtin))).slice(0, 25)]
 }
-function compressProductThumb(file) {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    const url = URL.createObjectURL(file)
-    img.onload = () => {
-      URL.revokeObjectURL(url)
-      const max = 256
-      const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1))
-      const c = document.createElement('canvas')
-      c.width = Math.max(1, Math.round(img.width * scale))
-      c.height = Math.max(1, Math.round(img.height * scale))
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-      const data = c.toDataURL('image/webp', 0.82)
-      resolve(data.length <= 150000 ? data : c.toDataURL('image/jpeg', 0.72))
-    }
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('invalid image')) }
-    img.src = url
-  })
-}
-
-
 const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Sparkles, cleaning: SprayCan, home: Package, other: Package }
 
 export default function ProductsDirectory({ lang = 'ar', title }) {
@@ -101,10 +82,39 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const video = useRef(null)
   const [history, setHistory] = useState(null)
   const [showSuggest, setShowSuggest] = useState(false)
+  const [suggestTarget,setSuggestTarget]=useState(null),[suggestDirty,setSuggestDirty]=useState(false)
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [sharing,setSharing]=useState('')
-  const [suggestImg,setSuggestImg]=useState('')
+  const [suggestImg,setSuggestImg]=useState(''),[suggestImageBusy,setSuggestImageBusy]=useState(false),[suggestImageMessage,setSuggestImageMessage]=useState('')
+  const suggestRequest=useRef(null),suggestEpoch=useRef(0),suggestLock=useRef(false)
+  const cancelSuggestImage=()=>{suggestEpoch.current++;suggestRequest.current?.abort();suggestRequest.current=null;setSuggestImageBusy(false);setSuggestImageMessage('')}
+  const openSuggest=()=>{
+    if(busy||showSuggest)return
+    const target=visible.length===1?visible[0]:null
+    cancelSuggestImage();setSuggestImg('');setSuggestDirty(false);setStatus('')
+    setSuggestTarget({productId:target?.__bundled?'':target?.id||'',name:target?.name||'',gtin:exact||'',sourceOptional:!!exact})
+    setShowSuggest(true)
+  }
+  const toggleSuggest=()=>{
+    if(busy)return
+    if(!showSuggest){openSuggest();return}
+    if((suggestDirty||suggestImg||suggestImageBusy)&&!window.confirm(tr('فيه اقتراح أو صورة غير مبعوتة. تتجاهل المسودة وتقفل؟','Discard this unsent suggestion and photo?')))return
+    cancelSuggestImage();setSuggestImg('');setSuggestTarget(null);setSuggestDirty(false);setShowSuggest(false)
+  }
+  useEffect(()=>()=>{suggestEpoch.current++;suggestRequest.current?.abort()},[])
+  const uploadSuggestImage=async event=>{
+    const picked=event.target.files?.[0];event.target.value=''
+    if(!picked||busy)return
+    cancelSuggestImage();const epoch=suggestEpoch.current,controller=new AbortController()
+    suggestRequest.current=controller;setSuggestImageBusy(true)
+    try{
+      const value=await prepareProductImage(picked,{signal:controller.signal})
+      if(epoch!==suggestEpoch.current)return
+      setSuggestImg(value);setSuggestDirty(true);setSuggestImageMessage(tr('الصورة جاهزة للاقتراح. لسه ما اتبعتتش.','Photo ready. Not sent yet.'))
+    }catch{if(epoch===suggestEpoch.current)setSuggestImageMessage(tr('اختار صورة JPG أو PNG أو WebP أو GIF سليمة، بحد أقصى 10 ميجابايت وأبعاد 8192 بكسل. الصورة السابقة محفوظة.','Use a valid JPG, PNG, WebP or GIF up to 10 MiB and 8192 pixels per edge. Previous photo kept.'))}
+    finally{if(epoch===suggestEpoch.current){suggestRequest.current=null;setSuggestImageBusy(false)}}
+  }
   const file = useRef(null)
   const size = 25
   const exact = codeFromScan(search)
@@ -276,29 +286,23 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       setScanMessage('')
     }catch{setScanMessage('الباركود ما اتقراش. جرّب صورة أوضح أو اكتب الرقم.')}
   }
-  const loadHistory = async id => {
-    setHistory({ id, state:'loading', rows:[] })
-    try {
-      const result = await getDocsFromServer(query(collection(db, 'products', id, 'history'), where('listed','==',true), limit(40)))
-      setHistory(current => current?.id === id ? { id, state:'ready', rows:result.docs.map(row => row.data()).sort((a,b)=>b.at.localeCompare(a.at)) } : current)
-    } catch { setHistory(current => current?.id === id ? { id, state:'error', rows:[] } : current) }
-  }
   const suggest = async event => {
     event.preventDefault()
+    if(suggestLock.current||suggestImageBusy||suggestRequest.current)return
     const data = new FormData(event.currentTarget)
     const user = auth.currentUser
     if (!user?.emailVerified) { setStatus(tr('سجّل الدخول بحساب ببريد مؤكد عشان تبعت الاقتراح.', 'Sign in with a verified email to submit.')); return }
-    setBusy(true); setStatus('')
+    suggestLock.current=true;setBusy(true); setStatus('')
     try {
       const response = await fetch(apiUrl('/api/account'), {
         method:'POST', headers:{'Content-Type':'application/json',Authorization:'Bearer '+await user.getIdToken()},
-        body:JSON.stringify({action:'product_suggest',value:{...Object.fromEntries(data),...(suggestImg?{imageUrl:suggestImg}:{})}})
+        body:JSON.stringify({action:'product_suggest',value:{...Object.fromEntries(data),productId:suggestTarget?.productId||'',...(suggestImg?{imageUrl:suggestImg}:{})}})
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error)
-      setShowSuggest(false); setSuggestImg(''); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
+      cancelSuggestImage();setShowSuggest(false);setSuggestTarget(null);setSuggestDirty(false); setSuggestImg(''); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
     } catch (error) { setStatus(error.message || tr('الاقتراح ما اتبعتش.', 'Could not send the suggestion.')) }
-    finally { setBusy(false) }
+    finally { suggestLock.current=false;setBusy(false) }
   }
 
   const shareProduct=async(row,classification)=>{
@@ -375,19 +379,22 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{exact?tr('تقدر تبلّغنا عنه عشان نراجعه بمصدر.','You can report it so we can review it with a source.'):narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>
       {narrowed&&<button type="button" className={link} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
       {exact&&gs1CountryHint(exact)&&<p className="text-xs text-slate-500 dark:text-slate-400">{tr('بلد تسجيل الباركود (معلومة مساعدة وليست دليل ملكية): ','Barcode prefix (registration only, not ownership): ')}{gs1CountryHint(exact)[en?'en':'ar']}</p>}
-      {exact&&<button type="button" className={link} onClick={()=>setShowSuggest(true)}>{tr('الباركود ده مش عندنا. ابلّغ عنه عشان نراجعه','Not in our directory. Report this barcode')}</button>}
+      {exact&&<button type="button" className={link} disabled={busy} onClick={openSuggest}>{tr('الباركود ده مش عندنا. ابلّغ عنه عشان نراجعه','Not in our directory. Report this barcode')}</button>}
     </section>}
-    <button type="button" className={action} onClick={()=>setShowSuggest(value=>!value)}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>
-    {showSuggest&&<form onSubmit={suggest} className="grid gap-2 rounded-xl border border-line p-3 dark:border-night-line">
-      <input type="hidden" name="productId" value={visible.length===1?visible[0].id:''}/>
-      <label>{tr('اسم المنتج','Product name')}<input className={input} name="name" maxLength={100} required defaultValue={visible.length===1?visible[0].name:''}/></label>
-      <label>{exact?tr('المصدر (اختياري مع الباركود)','Source (optional with barcode)'):tr('المصدر','Source')}<input className={input} name="source" type="url" maxLength={500} required={!exact} dir="ltr"/></label>
-      <label>{tr('الباركود لو متاح','Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={exact} dir="ltr"/></label>
-      <label className="grid gap-1 text-sm">{tr('صورة المنتج أو لوجو الشركة (اختياري)','Product photo or brand logo (optional)')}
-        <input type="file" accept="image/*" className="text-xs" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{setSuggestImg(await compressProductThumb(f))}catch{setStatus(tr('الصورة غير صالحة.','Invalid image.'))}}}/>
-        {suggestImg&&<img src={suggestImg} alt="" className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/>}
+    <button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>
+    {showSuggest&&<form onSubmit={suggest} onChange={()=>setSuggestDirty(true)} className="grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-line p-3 dark:border-night-line">
+      <p className="text-xs break-words">{suggestTarget?.productId?tr('تصحيح للسجل: ','Correction for record: ')+suggestTarget.productId:tr('اقتراح للمراجعة، مش تعديل مباشر على سجل منشور.','Suggestion for review, not a direct edit to a published record.')}{tr(' تغيير البحث لا يغير هدف المسودة المفتوحة.',' Changing search does not change this draft target.')}</p>
+      <input type="hidden" name="productId" value={suggestTarget?.productId||''}/>
+      <label className="min-w-0">{tr('اسم المنتج','Product name')}<input className={input} name="name" maxLength={100} required defaultValue={suggestTarget?.name||''}/></label>
+      <label className="min-w-0">{suggestTarget?.sourceOptional?tr('المصدر (اختياري مع الباركود)','Source (optional with barcode)'):tr('المصدر','Source')}<input className={input} name="source" type="url" maxLength={500} required={!suggestTarget?.sourceOptional} dir="ltr"/></label>
+      <label className="min-w-0">{tr('الباركود لو متاح','Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={suggestTarget?.gtin||''} dir="ltr"/></label>
+      <label className="grid min-w-0 gap-1 text-sm">{tr('صورة المنتج أو لوجو الشركة (اختياري)','Product photo or brand logo (optional)')}
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={busy} className="min-w-0 w-full max-w-full text-xs" onChange={uploadSuggestImage}/>
+        {suggestImageMessage&&<span role="status" className="text-sm break-words">{suggestImageMessage}</span>}
+        {suggestImageBusy&&<span role="status">{tr('جاري تجهيز الصورة…','Preparing photo…')} <button type="button" onClick={cancelSuggestImage} className={link}>{tr('إلغاء تجهيز الصورة','Cancel photo preparation')}</button></span>}
+        {suggestImg&&<span className="flex items-center gap-2"><img src={suggestImg} alt={tr('صورة الاقتراح','Suggestion photo')} className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/><button type="button" disabled={busy} className={link} onClick={()=>{cancelSuggestImage();setSuggestImg('');setSuggestDirty(true)}}>{tr('حذف الصورة','Remove photo')}</button></span>}
       </label>
-      <button className={action} type="submit" disabled={busy}>{tr('ابعته لرادار','Send to Radar')}</button>
+      <button className={action} type="submit" disabled={busy||suggestImageBusy}>{tr('ابعته لرادار','Send to Radar')}</button>
     </form>}
     {status&&<p role="status" className="text-sm">{status}</p>}
     <div className="grid gap-3 lg:grid-cols-2">
@@ -431,12 +438,12 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
             {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
               <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
             <div className="flex flex-wrap gap-3 pt-1">
-              <button type="button" className={link} onClick={()=>loadHistory(row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
+              <button type="button" className={link} onClick={()=>setHistory(current=>current===row.id?null:row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
               {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>}
             </div>
           </div>
         </details>
-        {history?.id===row.id&&<div className="space-y-1 text-sm" role="status">{history.state==='loading'?tr('جاري التحميل…','Loading…'):history.state==='error'?tr('السجل ما اتحمّلش.','Could not load history.'):history.rows.map(item=><p key={item.at}><bdi>{item.at.slice(0,10)}</bdi> · {(label[item.classification]||label.unknown)[en?1:0]} {item.campaign&&<a className={link} href={item.campaignSource} target="_blank" rel="noreferrer">{item.campaign}</a>}</p>)}</div>}
+        {history===row.id&&<PublicProductHistory key={row.id} productId={row.id} lang={lang}/>}
       </article>
     }
     const groups=new Map()

@@ -1,5 +1,5 @@
-import SchoolHistory from './SchoolHistory'
-import {commitSchoolChange} from './schoolHistory'
+import SchoolHistory from './SchoolHistory.jsx'
+import {commitSchoolChange} from './schoolHistory.js'
 import {useRef,useState} from 'react'
 import {collection,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'
 import {auth,db} from '../firebase'

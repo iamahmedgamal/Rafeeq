@@ -24,9 +24,13 @@ globalThis.fetch=async(url,init={})=>{
   }
   return realFetch(value.replace('https://firestore.googleapis.com','http://127.0.0.1:8085'),init)
  }
+ if(process.env.RAFEEQ_QA_GOLD==='1'&&value.startsWith('https://fcm.googleapis.com/'))return Response.json({name:'synthetic-accepted'})
+ if(process.env.RAFEEQ_QA_GOLD==='1'&&value.startsWith('https://getdaleelak.com/api/v1/feed.json')){const t=new Date().toISOString();return Response.json({schemaVersion:1,generatedAt:t,assets:['gold-24k','gold-21k','gold-18k','gold-pound'].map((slug,i)=>({slug,category:'metals',kind:'metal',market:'competitive',unit:i===3?'EGP':'EGP/g',observedAt:t,freshness:{state:'fresh',stale:false},sellers:[{seller:'iSagha',buy:100+i,sell:105+i}]}))})}
  if(value.startsWith('http://127.0.0.1:'))return realFetch(url,init)
  throw Error('External network refused for app-content QA')
 }
+const {default:notify}=await import('../api/notify.js')
+const {default:ip}=await import('../api/ip.js')
 const {default:account}=await import('../api/account.js')
 const {default:transit}=await import('../api/transit.js')
 const {default:promo}=await import('../api/promo.js')
@@ -44,6 +48,11 @@ http.createServer(async(req,res)=>{
   for(const [key,set] of [['current',value=>currentFailure=value],['history',value=>historyFailure=value],['commit',value=>commitFailure=value],['apiHistory',value=>apiHistoryFailure=value],['pause',value=>pauseCommit=value]])if(parsed.searchParams.has(key))set(parsed.searchParams.get(key)==='error')
   if(!pauseCommit)pending.splice(0).forEach(resolve=>resolve())
   res.setHeader('Content-Type','application/json');res.end(JSON.stringify({currentFailure,historyFailure,commitFailure,pauseCommit,commits}));return
+ }
+ if(process.env.RAFEEQ_QA_GOLD==='1'&&['/api/ip','/api/notify'].includes(parsed.pathname)){
+ const response={setHeader:(key,value)=>res.setHeader(key,value),status(code){res.statusCode=code;return this},json(value){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(value));return this},end(){res.end();return this}}
+ let body='';for await(const chunk of req)body+=chunk
+ await (parsed.pathname==='/api/ip'?ip:notify)({method:req.method,headers:req.headers,query:Object.fromEntries(parsed.searchParams),body:body?JSON.parse(body):{}},response);return
  }
  if(parsed.pathname.startsWith('/api/')){
   if(req.method!=='POST'||!['/api/account','/api/transit','/api/automation','/api/promo','/api/community'].includes(parsed.pathname)){res.statusCode=503;res.end(JSON.stringify({error:'Synthetic unavailable service'}));return}

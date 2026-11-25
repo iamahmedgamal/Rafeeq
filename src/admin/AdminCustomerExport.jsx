@@ -114,6 +114,7 @@ export default function AdminCustomerExport() {
     let pieces = []
     let bytes = 0
     let next
+    let interrupted=''
     const stamp=session.current.capture()
     const check=()=>{if(!session.current.valid(stamp,auth.currentUser?.uid))throw new Error('جلسة الإدارة اتغيرت. مفيش ملف جاهز من الجلسة القديمة.')}
     try {
@@ -140,9 +141,17 @@ export default function AdminCustomerExport() {
       next = progress.cursor
       do {
         if (disposed.current || auth.currentUser?.uid !== account.uid) throw new Error('جلسة الإدارة اتغيرت.')
-        const result = await adminApi('/api/account', { action: 'customer_export', ...(next ? { cursor: next } : progress.scope) }, 55000)
-        check()
-        if (!result.ok) throw new Error(result.error || 'دفعة التصدير ما اتحمّلتش.')
+        let result
+        try{
+          result=await adminApi('/api/account', { action: 'customer_export', ...(next ? { cursor: next } : progress.scope) }, 55000)
+          check()
+          if(!result.ok)throw new Error(result.error||'دفعة التصدير ما اتحمّلتش.')
+        }catch(reason){
+          check()
+          if(!writer)throw reason
+          interrupted=reason?.message||'دفعة التصدير ما اتحمّلتش.'
+          break
+        }
         progress.metadata ||= { id: result.id, readTime: result.readTime, scope: result.scope, exclusions: result.exclusions }
         if (!writer) {
           writer = createExportWriter(fileFormat, { ...progress.metadata, part: partNumber })
@@ -163,7 +172,8 @@ export default function AdminCustomerExport() {
       check()
       retained.current = next ? { ...progress, cursor: next, part: partNumber } : null
       setResume(Boolean(next))
-      setStatus(next ? `الجزء ${partNumber} جاهز. استكمل باقي التصدير بعد حفظ الملف.` : `التصدير اكتمل: ${progress.total.toLocaleString('ar-EG-u-nu-latn')} سجل.`)
+      if(interrupted)setError('التصدير متوقف: '+interrupted+' الجزء الجاهز فيه الدفعات المؤكدة فقط. احفظه ثم استكمل من نفس المؤشر؛ مفيش تكرار للسجلات المحفوظة.')
+      setStatus(next ? `الجزء ${partNumber} جاهز${interrupted?' رغم توقف الدفعة التالية':''}. استكمل باقي التصدير بعد حفظ الملف.` : `التصدير اكتمل: ${progress.total.toLocaleString('ar-EG-u-nu-latn')} سجل.`)
     } catch (reason) {
       try { await output?.abort() } catch { /* ignore an already closed destination */ }
       if(!session.current.valid(stamp,auth.currentUser?.uid))return
@@ -190,7 +200,7 @@ export default function AdminCustomerExport() {
         <div className="flex flex-wrap gap-2">
           <Button onClick={recheck} disabled={busy}>تأكيد الدخول بجوجل</Button>
           <Button type="submit" variant="primary" disabled={busy||!authAt}>{busy?'جاري التحضير…':'بدء التصدير'}</Button>
-          {resume&&<p className="text-xs leading-6">الاستكمال لنفس القسم والفترة والصيغة اللي بدأت بيهم، حتى لو غيّرت الاختيارات فوق. بداية جديدة تنشئ تصدير منفصل.</p>}
+          {resume&&<p className="text-xs leading-6">الاستكمال محفوظ داخل الصفحة والجلسة الحالية فقط، مش بعد إعادة التحميل. احفظ كل جزء قبل الاستكمال. المؤشر له مدة صلاحية45دقيقة من بداية التصدير. الاستكمال لنفس القسم والفترة والصيغة اللي بدأت بيهم، حتى لو غيّرت الاختيارات فوق. بداية جديدة تنشئ تصدير منفصل.</p>}
           {resume&&<Button onClick={()=>exportData(true)} disabled={busy||!authAt}>استكمال التصدير</Button>}
           {download&&<a href={download.url} download={download.name} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">تحميل الجزء الجاهز</a>}
         </div>

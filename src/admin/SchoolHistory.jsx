@@ -2,7 +2,7 @@ import {readVersionPage,mergeVersionEntries} from './versionPages'
 import {useEffect,useRef,useState} from 'react'
 import {collection,doc,getDocFromServer,runTransaction,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from '../firebase'
-import {commitSchoolChange,schoolRestoreSnapshot} from './schoolHistory'
+import {commitSchoolChange,schoolRestoreSnapshot} from './schoolHistory.js'
 import {Button,Card,inputCls} from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
 export default function SchoolHistory({canEdit,disabled,onChanged,onBusyChange,onReviewChange}){

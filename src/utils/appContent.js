@@ -1,3 +1,4 @@
+import {BUILTIN as BUILTIN_SERVICES} from '../data/services.js'
 import { isValidIsoDate } from './dataValidation.js'
 
 // Pure logic for dashboard content overrides and strict server publication validation.
@@ -5,9 +6,13 @@ import { isValidIsoDate } from './dataValidation.js'
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
   placeDetails: { fields: {address:'string',hours:'string',phone:'string',url:'string'}, key:['itemId'] },
+  schoolDocumentCreate: { fields: { text: 'string', classification: 'string', serviceId: 'string' }, key: ['itemId','rowId'] },
+  schoolDocument: { fields: { text: 'string', classification: 'string', serviceId: 'string' }, key: ['itemId','rowId'] },
   schoolFlow: { fields: { age: 'string', steps: 'stringList' }, key: ['itemId'] },
   schoolGuide: { fields: { title: 'string', points: 'stringList' }, key: ['itemId'] },
   variantLogistics: { fields: { online: 'string', duration: 'string', fees: 'fees' }, key: ['serviceId', 'variantId'] },
+  visaCreate: { fields: { country: 'string', countryEn: 'string', intro: 'string', name: 'string', eligibility: 'string', docs: 'stringList', steps: 'stringList', where: 'stringList', caveats: 'stringList' }, key: ['countryId','typeId'] },
+  variantCreate: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
   variants: { fields: { name: 'string', docs: 'stringList', steps: 'stringList', note: 'string' }, key: ['serviceId', 'variantId'] },
   embassyDetails: { fields: { address: 'string', phone: 'string', hours: 'string', url: 'string' }, key: ['cityId'] },
   embassyNote: { fields: { note: 'string' }, key: ['cityId'] },
@@ -75,6 +80,8 @@ export function validateOverrideItem(item) {
       patch[field] = list
     }
   }
+  if(['schoolDocument','schoolDocumentCreate'].includes(item.kind)&&(!patch.text||!['document','guidance'].includes(patch.classification)||(patch.classification==='guidance'&&patch.serviceId)||item.sourceDate>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})||url.username||url.password))return null
+  if(item.kind==='schoolDocumentCreate'&&!/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(ids.rowId))return null
   if (item.kind === 'visaDocument' && (!['document','guidance'].includes(patch.classification) || !patch.text || item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   if (['placeDetails','schoolFlow','schoolGuide','visaProcedure','visaEligibility','visaPractical','consularGuide','travelOverview','travelCenter','visaContact'].includes(item.kind) && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   if (item.kind === 'visaContact') {
@@ -93,6 +100,8 @@ export function validateOverrideItem(item) {
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
     if (patch.url) { try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password) return null } catch { return null } }
   }
+  if (item.kind === 'variantCreate' && (!['name','docs','steps','note'].every(key=>Object.hasOwn(patch,key)) || new Set(patch.docs||[]).size!==(patch.docs||[]).length || !/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(ids.variantId) || item.sourceDate > new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}) || url.username || url.password)) return null
+  if(item.kind==='visaCreate'&&(!Object.keys(CONTENT_KINDS.visaCreate.fields).every(key=>Object.hasOwn(patch,key))||!/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(ids.typeId)||item.sourceDate>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})||url.username||url.password||new Set(patch.docs||[]).size!==(patch.docs||[]).length))return null
   if (!Object.keys(patch).length) return null
   if (Object.keys(item.patch || {}).some(f => !(f in spec.fields))) return null
   return { kind: item.kind, ...ids, patch, sourceUrl: url.href, sourceDate: item.sourceDate }
@@ -123,8 +132,16 @@ export function normalizeAppContent(raw) {
 }
 
 // Applies valid `variants` overrides over the built-in VARIANTS map. Returns a new map. Never mutates `base`.
-// Unknown service or variant ids are ignored, so a stale override cannot create content.
+// Existing override kinds cannot create identities. Explicit variantCreate items append separately validated custom identities.
 export function mergeVariantOverrides(base, items) {
+  const additions=(items||[]).filter(i=>i.kind==='variantCreate').map(validateOverrideItem).filter(Boolean)
+  let merged=base
+  for(const hit of additions){
+    if(!BUILTIN_SERVICES.some(service=>service.id===hit.serviceId) || (base[hit.serviceId]||[]).some(v=>v.id===hit.variantId) || (merged[hit.serviceId]||[]).some(v=>v.id===hit.variantId))continue
+    if(merged===base)merged={...base}
+    merged[hit.serviceId]=[...(merged[hit.serviceId]||[]),{id:hit.variantId,...hit.patch,customVariant:true,documentKeys:hit.patch.docs.map(text=>'custom-'+Array.from(text).map(c=>c.codePointAt(0).toString(16)).join('-')),fees:[{label:'رسوم الحالة الجديدة غير مؤكدة',price:'غير مؤكد',state:'unconfirmed'}],online:'طريقة التقديم للحالة الجديدة غير مؤكدة؛ راجع المصدر الرسمي.',duration:'غير مؤكدة',contentSource:{url:hit.sourceUrl,date:hit.sourceDate}}]
+  }
+  base=merged
   const hits = (items || []).filter(i => ['variants', 'variantLogistics'].includes(i.kind)).map(validateOverrideItem).filter(Boolean)
   if (!hits.length) return base
   const out = { ...base }
@@ -217,4 +234,25 @@ export function consularGuideFor(items, itemId) {
 
 export function visaPracticalFor(items,countryId,typeId){
  return(items||[]).map(validateOverrideItem).find(item=>item?.kind==='visaPractical'&&item.countryId===countryId&&item.typeId===typeId)||null
+}
+
+// Explicit sourced additions only. Built-in identities are never replaced by creation records.
+export function mergeVisaCreations(base,items=[]){
+ const out=base.map(g=>({...g,types:[...g.types],sources:[...g.sources]}))
+ for(const hit of items.filter(i=>i.kind==='visaCreate').map(validateOverrideItem).filter(Boolean)){
+  let g=out.find(g=>g.id===hit.countryId)
+  if(!g){if(!/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(hit.countryId))continue;g={id:hit.countryId,country:hit.patch.country,countryEn:hit.patch.countryEn,intro:hit.patch.intro,readAt:hit.sourceDate,sources:[],types:[],customCountry:true};out.push(g)}
+  if(g.types.some(t=>t.id===hit.typeId))continue
+  const sourceId='created-'+hit.typeId
+  g.sources.push({id:sourceId,name:'مصدر الحالة المضافة من الداشبورد',url:hit.sourceUrl,kind:'admin-source'})
+  const sourced=text=>({text,src:[sourceId]})
+  g.types.push({id:hit.typeId,name:hit.patch.name,customVisa:true,creationSource:{url:hit.sourceUrl,date:hit.sourceDate},eligibility:sourced(hit.patch.eligibility),documents:hit.patch.docs.map(sourced),steps:hit.patch.steps.map(sourced),where:hit.patch.where.map(sourced),caveats:hit.patch.caveats,costs:[{label:'الرسوم والإجمالي للحالة الجديدة',amount:'غير متاح',unknown:true,state:'unknown',kind:'total',src:[]}],medical:{text:'متطلبات الفحص الطبي للحالة الجديدة غير موثقة هنا؛ راجع الجهة المختصة.',src:[]}})
+ }
+ return out
+}
+
+// Removing a custom case also removes its dependent logistics, in one reviewed publication.
+export function removeContentItem(items,target){
+ const spec=CONTENT_KINDS[target.kind];if(!spec)return items
+ return items.filter(row=>!(row.kind===target.kind&&spec.key.every(key=>row[key]===target[key]))&&!(target.kind==='variantCreate'&&row.kind==='variantLogistics'&&row.serviceId===target.serviceId&&row.variantId===target.variantId))
 }

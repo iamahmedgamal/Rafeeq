@@ -1,3 +1,4 @@
+import {probePublicSources} from '../server/_sourceHealth.js'
 import {reviewSchoolSample,SCHOOL_REVIEW_LIMIT} from '../server/_schoolAutomation.js'
 import {reviewCommunitySample,MODERATION_SAMPLE_LIMIT} from '../server/_communityAutomation.js'
 import { applyCors } from '../server/_cors.js'
@@ -53,7 +54,7 @@ export default async function handler(req, res) {
   const cronHeader = req.headers['authorization'] || ''
   const isCron = Boolean(process.env.CRON_SECRET && cronHeader === `Bearer ${process.env.CRON_SECRET}`)
 
-  if(isCron&&['community_moderation','school_sync'].includes(jobId))return res.status(403).json({error:'Manual review only'})
+  if(isCron&&['community_moderation','school_sync','source_health'].includes(jobId))return res.status(403).json({error:'Manual review only'})
   let triggeredBy = "cron"
   if (!isCron) {
     const authCheck = await requireStaff(req, jobId==='community_moderation'?'community':jobId==='school_sync'?['catalog','services']:['services', 'settings'])
@@ -74,6 +75,9 @@ export default async function handler(req, res) {
     if (jobId === 'data_watchdog') {
       report = runDeterministicWatchdog()
       report.jobId = jobId
+    } else if (jobId === 'source_health') {
+      const probe=await probePublicSources()
+      report={jobId,status:probe.results.every(row=>row.status==='reachable')?'success':'warning',processedCount:probe.results.length,durationMs:Math.max(1,Date.now()-startedAt),executedAt:new Date().toISOString(),...probe}
     } else if (jobId === 'system_health') {
       report = {
         jobId: 'system_health',

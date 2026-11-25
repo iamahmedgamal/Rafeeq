@@ -10,7 +10,7 @@ import ConfirmModal from './components/ui/ConfirmModal'
 import { Button, PageHeader } from './admin/ui'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { addDoc, collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter } from 'firebase/firestore'
+import { addDoc, collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, documentId } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
@@ -52,21 +52,25 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   const reviewLock=useRef(false)
   useAdminDraftProtection(!!queueReview||!!confirmRemove||!!decisionReview||!!rollbackReview,reviewBusy)
   const [pageState,setPageState]=useState({})
-  const pageRefs=useRef({}),pageLocks=useRef({})
+  const pageRefs=useRef({}),pageLocks=useRef({}),pageRetries=useRef({}),pageGeneration=useRef(0)
+  useEffect(()=>()=>{pageGeneration.current++},[])
   const setters={radarChanges:setStaged,radarQueue:setQueue,serviceVersions:setSnapshots}
-  const loadPage=async(name,append=false)=>{
+  const loadPage=async(name,append=false,scope=pageRefs.current[name]?.scope||'dated')=>{
     if(pageLocks.current[name])return
     pageLocks.current[name]=true
-    const config=RADAR_LISTS[name],previous=pageRefs.current[name]||{}
+    const config=RADAR_LISTS[name],previous=pageRefs.current[name]||{},generation=pageGeneration.current
+    pageRetries.current[name]={append,scope}
     setPageState(old=>({...old,[name]:{...old[name],state:'loading'}}))
     try{
-      const snapshot=await getDocsFromServer(query(collection(db,name),orderBy(config.sort,'desc'),orderBy('__name__','desc'),...(append&&previous.cursor?[startAfter(previous.cursor)]:[]),limit(config.size+1)))
+      const snapshot=await getDocsFromServer(query(collection(db,name),...(scope==='all'?[orderBy(documentId(),'asc')]:[orderBy(config.sort,'desc'),orderBy(documentId(),'desc')]),...(append&&previous.cursor?[startAfter(previous.cursor)]:[]),limit(config.size+1)))
+      if(generation!==pageGeneration.current)return
       const next=radarPageResult(snapshot.docs,config.size)
       setters[name](old=>mergeRadarPage(old,next.rows,append))
-      pageRefs.current[name]={cursor:next.cursor,more:next.more}
-      setPageState(old=>({...old,[name]:{state:'ready',more:next.more}}))
+      pageRefs.current[name]={cursor:next.cursor,more:next.more,scope}
+      setPageState(old=>({...old,[name]:{state:'ready',more:next.more,scope,count:append?(old[name]?.count||0)+next.rows.length:next.rows.length}}))
       setReadErrors(old=>old.filter(label=>label!==config.label))
     }catch{
+      if(generation!==pageGeneration.current)return
       setPageState(old=>({...old,[name]:{...old[name],state:'error'}}))
       setReadErrors(old=>[...new Set([...old,config.label])])
     }finally{pageLocks.current[name]=false}
@@ -78,8 +82,10 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     setReadState('ready')
   }
   const pageControls=name=><div className="space-y-2 text-xs" data-testid={'radar-page-'+name}>
-    <p>المعروض سجلات محمّلة فقط، مش إجمالي التاريخ. السجلات اللي تاريخ ترتيبها ناقص مش ضمن القراءة دي.</p>
+    <p role="status">محمّل {pageState[name]?.count||0} سجل: {RADAR_LISTS[name].label}. {(pageState[name]?.scope||'dated')==='all'?'كل الهويات، بما فيها بلا تاريخ، بترتيب الهوية مش الأحدث.':'المرتب بالتاريخ فقط، السجلات بلا تاريخ مش ضمن القراءة دي.'} مش إجمالي التاريخ ولا لقطة ثابتة.</p>
+    <label className="grid gap-1">نطاق {RADAR_LISTS[name].label}<select aria-label={'نطاق '+RADAR_LISTS[name].label} className={inp} value={pageState[name]?.scope||'dated'} disabled={reviewBusy||!!queueReview||pageState[name]?.state==='loading'} onChange={event=>loadPage(name,false,event.target.value)}><option value="dated">السجلات المرتبة بالتاريخ</option><option value="all">كل الهويات، بما فيها بلا تاريخ</option></select></label>
     {pageState[name]?.state==='error'&&<p role="alert">فشلت قراءة {RADAR_LISTS[name].label}. السجلات السابقة ظاهرة للمراجعة فقط. إعادة المحاولة تحتفظ بمكان القراءة.</p>}
+    {pageState[name]?.state==='error'&&<Button disabled={reviewBusy||!!queueReview} onClick={()=>{const retry=pageRetries.current[name];loadPage(name,retry?.append||false,retry?.scope||'dated')}}>إعادة محاولة: {RADAR_LISTS[name].label}</Button>}
     <div className="flex flex-wrap gap-2"><Button disabled={reviewBusy||!!queueReview||pageState[name]?.state==='loading'} onClick={()=>loadPage(name)}>تحديث {RADAR_LISTS[name].label}</Button>
     {(pageState[name]?.more||pageRefs.current[name]?.more)&&<Button disabled={reviewBusy||!!queueReview||pageState[name]?.state==='loading'} onClick={()=>loadPage(name,true)}>تحميل المزيد: {RADAR_LISTS[name].label}</Button>}</div>
     {pageState[name]?.state==='loading'&&<p role="status">جاري قراءة الدفعة…</p>}

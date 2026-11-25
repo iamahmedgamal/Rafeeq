@@ -86,10 +86,10 @@ test('V1.8.0 Phase 1: AI prompt-injection protection, account ai_ cleanup, and A
   assert.ok(stateViews.includes('OfflineBanner') && stateViews.includes('FreshnessBadge') && stateViews.includes('SectionCard'))
 })
 
-test('V1.8.0 Full Suite: Automation Center (7 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
+test('V1.8.0 Full Suite: Automation Center (8 jobs), Controlled Radar Workflow, Global Website, and Super-App Features', () => {
   assert.equal(APP_VERSION, REL.version)
   assert.equal(APP_BUILD, REL.build)
-  assert.equal(AUTOMATION_JOBS.length, 7)
+  assert.equal(AUTOMATION_JOBS.length, 8)
   const watchdog = runDeterministicWatchdog()
   assert.equal(watchdog.status, 'success')
   assert.ok(watchdog.summary.totalPlacesAudited >= 100)

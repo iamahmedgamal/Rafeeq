@@ -1,3 +1,4 @@
+import LocalGold from './LocalGold'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
 import { useEffect, useState } from 'react'
@@ -11,10 +12,11 @@ import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDispla
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, embassyNoteFor, consularGuideFor } from '../utils/appContent'
 
-export default function Abroad({ initialSection = 'visas' }) {
+export default function Abroad({ initialSection = 'currency' }) {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
-  const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'visas')
+  const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'currency')
+  useEffect(() => { setSection(['visas','embassies','currency'].includes(initialSection) ? initialSection : 'currency') }, [initialSection])
   const [prayer, setPrayer] = useState(null)
   const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
   const [egpInput, setEgpInput] = useState(100)
@@ -40,10 +42,10 @@ export default function Abroad({ initialSection = 'visas' }) {
   return (
     <div className="space-y-4">
       <header className="space-y-3 rounded-3xl bg-white p-4 dark:bg-night-2">
-        <h2 className="text-lg font-extrabold text-nile dark:text-white">جهّز سفرك خطوة بخطوة</h2>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">اختار اللي محتاجه. التأشيرات والأوراق، البعثات المصرية، أو أسعار العملات، كل جزء لوحده.</p>
-        <div role="tablist" aria-label="أقسام السفر والعملات" onKeyDown={event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...event.currentTarget.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowLeft'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click()}} className="grid grid-cols-3 gap-2">
-          {[['visas','التأشيرات',BookOpen],['embassies','السفارات',Globe],['currency','العملات',Coins]].map(([id,label,Icon])=><button id={`travel-tab-${id}`} key={id} type="button" role="tab" aria-selected={section===id} tabIndex={section===id?0:-1} aria-controls={`travel-panel-${id}`} onClick={()=>setSection(id)} className={'flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 text-xs font-bold '+(section===id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><Icon size={18}/>{label}</button>)}
+        <h2 className="text-lg font-extrabold text-nile dark:text-white">السفر والعملات والدهب</h2>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">أسعار العملات والدهب، والتأشيرات والسفارات، كل جزء في تبويب مستقل.</p>
+        <div role="tablist" aria-label="أقسام السفر والعملات والدهب" onKeyDown={event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...event.currentTarget.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowLeft'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click()}} className="grid grid-cols-3 gap-2">
+          {[['currency','العملات والدهب',Coins],['visas','التأشيرات',BookOpen],['embassies','السفارات',Globe]].map(([id,label,Icon])=><button id={`travel-tab-${id}`} key={id} type="button" role="tab" aria-selected={section===id} tabIndex={section===id?0:-1} aria-controls={`travel-panel-${id}`} onClick={()=>setSection(id)} className={'flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 text-xs font-bold '+(section===id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><Icon size={18}/>{label}</button>)}
         </div>
       </header>
       <div id="travel-panel-visas" role="tabpanel" aria-labelledby="travel-tab-visas" hidden={section!=='visas'}><VisaGuide /></div>
@@ -91,6 +93,7 @@ export default function Abroad({ initialSection = 'visas' }) {
         </div>
       )}
 
+      <LocalGold active={section==='currency'}/>
       </div>
       <div id="travel-panel-embassies" role="tabpanel" aria-labelledby="travel-tab-embassies" hidden={section!=='embassies'} className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
@@ -165,7 +168,7 @@ export default function Abroad({ initialSection = 'visas' }) {
         </div>
       </div>
       </div>
-      <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+      <p hidden={section==='currency'} className="text-center text-xs text-slate-500 dark:text-slate-400">
         {ABROAD_META.note}<br />المصدر: {ABROAD_META.source} · آخر مراجعة: {ABROAD_META.verifiedAt}
       </p>
     </div>

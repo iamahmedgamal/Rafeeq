@@ -1,3 +1,4 @@
+import OsmSourceReview from './admin/OsmSourceReview'
 import { useEffect, useRef, useState } from 'react'
 import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
 import { collection, getDocsFromServer, limit, orderBy, query, startAfter, documentId } from 'firebase/firestore'
@@ -106,21 +107,23 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
 
   return (
     <div className="space-y-4">
-      <PageHeader title="الأتمتة" subtitle="المدعوم: فحص البيانات المحلية، فحص إعدادات المنظومة وعينة استخدام المساعد ومراجعة عينة المجتمع ومقارنة عينة المدارس. الباقي غير منفّذ. مفاتيح التشغيل تخص المتصفح ده، مش تعطيل جدول الخادم."
+      <PageHeader title="الأتمتة" subtitle="المدعوم: فحص البيانات المحلية وإعدادات المنظومة، وعينة استخدام المساعد والمجتمع والمدارس، وفحص يدوي محدود لوصول ثلاث صفحات عامة. الباقي غير منفّذ. مفاتيح التشغيل تخص المتصفح ده، مش تعطيل جدول الخادم."
         actions={<Button onClick={() => executeJobNow(AUTOMATION_JOBS[0])} disabled={!!busyJob || jobsState.data_watchdog?.enabled===false}>تشغيل فحص جودة البيانات</Button>} />
+      <OsmSourceReview/>
       {lastReport && <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h2 className="text-sm font-bold">{AUTOMATION_JOBS.find(job=>job.id===lastReport.jobId)?.name}</h2>
         <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
-          {lastReport.status==='local_fallback'?'فحص محلي لبيانات التطبيق':lastReport.status==='success'?'اكتمل الفحص':lastReport.summary?.note||lastReport.summary?.statusLabel||'راجع حالة التنفيذ في السجل'}
+          {lastReport.status==='local_fallback'?'فحص محلي لبيانات التطبيق':lastReport.status==='success'?'اكتمل الفحص':lastReport.status==='warning'?'نتائج تحتاج مراجعة':'راجع حالة التنفيذ في السجل'}
           {Number.isFinite(lastReport.processedCount)&&` · ${lastReport.processedCount} سجل`}
           {lastReport.summary?.note&&<span className="block">{lastReport.summary.note}</span>}
           {lastReport.summary?.statusLabel&&<span className="block">{lastReport.summary.statusLabel}</span>}
         </p>
+        {lastReport.jobId==='source_health'&&Array.isArray(lastReport.results)&&<div className="mt-3 space-y-2 text-xs">{lastReport.results.map(row=><div key={row.id} className="rounded-lg border p-3"><a href={row.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{row.label}</a><p>{({reachable:'صفحة عامة قابلة للوصول، لم نتحقق من بياناتها',challenge:'صفحة منع أو تحدي، المحتوى غير متحقق',redirect_review:'تحويل لموقع مختلف، يحتاج مراجعة',unverified_content:'استجابة قصيرة، المحتوى غير متحقق',unavailable:'القراءة غير متاحة، مش دليل أن الموقع متعطل'})[row.status]||'غير متحقق'}</p><bdi className="block break-all">{row.checkedAt}</bdi></div>)}</div>}
         {Array.isArray(lastReport.candidates)&&lastReport.jobId==='community_moderation'&&<div className="mt-3 space-y-2 text-xs"><p>مرشحات للمراجعة فقط، افتح قسم المجتمع وافحص الهوية والمحتوى قبل أي قرار. السجلات بدون تاريخ الترتيب مش ضمن العينة.</p>{lastReport.candidates.map(row=><div key={row.postId} className="rounded-lg border border-line p-2 dark:border-night-line"><bdi className="block break-all">{row.postId}</bdi><p>{row.reasons.map(reason=>({duplicate_text_sample:'نص متكرر داخل العينة',member_safety_report:'بلاغ عضو: إساءة أو بيانات شخصية',member_report:'بلاغ عضو'}[reason]||reason)).join(' · ')}</p><p>{row.reportIds.length} بلاغ ضمن العينة</p></div>)}</div>}
         {lastReport.jobId==='school_sync'&&Array.isArray(lastReport.candidates)&&<div className="mt-3 space-y-2 text-xs"><p>تاريخ نسخة المصدر المسجل: <bdi dir="ltr" className="block break-all">{lastReport.sourceSnapshotAt||'غير متاح'}</bdi>، مش تاريخ تحقق جديد.</p><p>اختلافات للمراجعة فقط، مش اختيار تلقائي للقيمة الصحيحة.</p>{lastReport.candidates.map(row=><div key={row.schoolId} className="rounded-lg border p-2"><bdi className="block break-all">{row.schoolId}</bdi><p>{row.fields.map(field=>({name:'الاسم',type:'النوع',gov:'المحافظة',area:'المنطقة',address:'العنوان',phone:'الهاتف',url:'الموقع',fees:'نص المصروفات'}[field]||field)).join(' · ')}</p></div>)}<p>مطابقات الهوية: {lastReport.summary.matched} · بدون هوية مقابلة: {lastReport.summary.unmatched} · هويات مصدر مكررة: {lastReport.summary.ambiguousCount}</p></div>}
       </section>}
 
-      {/* 7 Automation Jobs Grid */}
+      {/* Manual job controls */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {AUTOMATION_JOBS.map(job => {
           const st = jobsState[job.id] || {}
@@ -156,7 +159,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-line pt-2.5 dark:border-night-line">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-2.5 dark:border-night-line">
                 <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald">
                   <ShieldCheck size={13} /> لا ينشر أي تعديل بدون مراجعة المشرف
                 </span>
@@ -164,7 +167,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                   type="button"
                   disabled={!enabled || !!busyJob||denied||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                   onClick={() => executeJobNow(job)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 sm:min-h-9"
                 >
                   <Play size={12} />
                   <span>{denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?'غير منفّذ':'تشغيل يدوي الآن'}</span>

@@ -1,4 +1,5 @@
 import ProductReview from './ProductReview'
+import { prepareProductImage } from '../utils/productImageUpload'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import ProductHistory from './ProductHistory'
 import { useEffect, useRef, useState } from 'react'
@@ -14,6 +15,10 @@ const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'ال
 const clean = () => ({classification:'unknown',alternatives:[]})
 
 export default function AdminProducts({ canSetCriteria=false }) {
+  const imageRequest=useRef(null),imageEpoch=useRef(0)
+  const [imageBusy,setImageBusy]=useState(false),[imageMessage,setImageMessage]=useState('')
+  const cancelImage=()=>{imageEpoch.current++;imageRequest.current?.abort();imageRequest.current=null;setImageBusy(false);setImageMessage('')}
+  useEffect(()=>()=>{imageEpoch.current++;imageRequest.current?.abort()},[])
   const [draft,setDraft] = useState(clean)
   const [draftBase,setDraftBase]=useState(clean)
   const [result,setResult] = useState({})
@@ -91,12 +96,29 @@ export default function AdminProducts({ canSetCriteria=false }) {
   }
   useEffect(()=>{refresh();loadCriteria()},[])
   const change = patch => {
+    if('imageUrl' in patch)cancelImage()
     setDraft(value=>({...value,...patch}))
     setPreview(false)
     setReviewed(false)
   }
   const pick = (record = clean(), candidate = null) => {
+    cancelImage()
     setDraft(record);setDraftBase(record);setSuggestion(candidate);setSourceId(candidate?.id || '');setPreview(false);setReviewed(false);setMessage('')
+  }
+  const uploadImage=async event=>{
+    const file=event.target.files?.[0];event.target.value=''
+    if(!file)return
+    cancelImage();const epoch=imageEpoch.current,controller=new AbortController()
+    imageRequest.current=controller;setImageBusy(true);setImageMessage('')
+    setPreview(false);setReviewed(false)
+    try{
+      const imageUrl=await prepareProductImage(file,{signal:controller.signal})
+      if(epoch!==imageEpoch.current)return
+      setDraft(value=>({...value,imageUrl}));setImageMessage('الصورة جاهزة للمعاينة. لسه ما اتنشرتش.')
+    }catch(error){
+      if(epoch!==imageEpoch.current)return
+      setImageMessage(error.message==='file'?'اختار صورة JPG أو PNG أو WebP أو GIF، أكبر من صفر وبحد أقصى 10 ميجابايت. الصورة السابقة محفوظة.':error.message==='dimensions'?'أبعاد الصورة كبيرة جدًا. الحد 8192 لكل ضلع و32 مليون بكسل. الصورة السابقة محفوظة.':'الصورة ما اتحمّلتش. اتأكد من الملف وجرّب تاني. الصورة السابقة محفوظة.')
+    }finally{if(epoch===imageEpoch.current){imageRequest.current=null;setImageBusy(false)}}
   }
   const openSuggestion = async row => {
     if(!abandon())return
@@ -111,7 +133,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
     finally { setBusy(false) }
   }
   const send = async action => {
-    if (busy) return
+    if (busy||imageBusy) return
     setBusy(true);setMessage('')
     try {
       const response = await adminApi('/api/account',{action,value:{...normalizeProduct(draft),evidence:draft.evidence},criteriaVersion:criteria?.version||'',id:draft.id,revision:draft.revision,suggestionId:action==='product_unpublish'?'':sourceId,reviewed})
@@ -178,8 +200,10 @@ export default function AdminProducts({ canSetCriteria=false }) {
       <div className="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
         {Object.entries(fields).map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<input className={inputCls} type={key==='verifiedAt'?'date':key.endsWith('Source')||key==='source'?'url':'text'} value={draft[key]||''} onChange={event=>change({[key]:event.target.value})} disabled={busy} dir={['source','campaignSource','gtin','verifiedAt'].includes(key)?'ltr':undefined}/></label>)}
                 <label className="grid gap-1 text-sm">رابط صورة المنتج / اللوجو (HTTPS اختياري)<input className={inputCls} type="url" dir="ltr" value={draft.imageUrl||''} onChange={event=>change({imageUrl:event.target.value})} disabled={busy}/></label>
-        <label className="grid gap-1 text-sm">أو ارفع صورة المنتج / اللوجو من جهازك<input className="w-full min-w-0 max-w-full text-xs" type="file" accept="image/*" disabled={busy} onChange={event=>{const f=event.target.files?.[0];event.target.value='';if(!f)return;const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u);const m=256,sc=Math.min(1,m/Math.max(img.width||1,img.height||1)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));c.getContext('2d').drawImage(img,0,0,c.width,c.height);const d=c.toDataURL('image/webp',0.82);change({imageUrl:d.length<=150000?d:c.toDataURL('image/jpeg',0.72)})};img.src=u}}/></label>
-        {draft.imageUrl&&<div className="flex items-center gap-2"><img src={draft.imageUrl} alt="" className="h-12 w-12 rounded-xl border border-line bg-white object-contain p-1"/><Button onClick={()=>change({imageUrl:''})}>حذف الصورة</Button></div>}
+        <label className="grid gap-1 text-sm">أو ارفع صورة المنتج / اللوجو من جهازك<input className="w-full min-w-0 max-w-full text-xs" type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={busy} onChange={uploadImage}/></label>
+        {imageMessage&&<p role="status" className="text-sm break-words">{imageMessage}</p>}
+        {imageBusy&&<p role="status" className="text-sm">جاري تجهيز الصورة… <Button onClick={cancelImage}>إلغاء تجهيز الصورة</Button></p>}
+        {draft.imageUrl&&<div className="flex items-center gap-2"><img src={draft.imageUrl} alt="معاينة صورة المنتج" className="h-12 w-12 rounded-xl border border-line bg-white object-contain p-1"/><Button onClick={()=>change({imageUrl:''})}>حذف الصورة</Button></div>}
         <label className="grid gap-1 text-sm">الفئة<select className={inputCls} value={draft.category||''} onChange={event=>change({category:event.target.value})}><option value="">بدون فئة</option>{Object.entries(PRODUCT_CATEGORIES).map(([id,[name]])=><option value={id} key={id}>{name}</option>)}</select></label>
         <label className="grid gap-1 text-sm">أسماء بديلة للبحث (افصل بفاصلة)<input className={inputCls} maxLength={360} value={(draft.aliases||[]).join('،')} onChange={event=>change({aliases:event.target.value.split(/[,،]/)})}/></label>
         <label className="grid gap-1 text-sm">التصنيف<select className={inputCls} value={draft.classification} onChange={event=>change({classification:event.target.value})}><option value="unknown">معندناش معلومات كفاية لتحديد موقفه</option><option value="reviewed">غير مدرج ضمن الحملات المراجعة</option><option value="listed">مدرج ضمن حملة موثقة</option></select></label>
@@ -199,7 +223,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
         {draft.alternatives.length<5&&<Button onClick={()=>change({alternatives:[...draft.alternatives,{name:'',source:''}]})}>أضف بديل</Button>}
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button disabled={busy} onClick={()=>{setPreview(true);setReviewed(false)}}>معاينة</Button>
+        <Button disabled={busy||imageBusy} onClick={()=>{setPreview(true);setReviewed(false)}}>معاينة</Button>
         {draft.listed&&<Button disabled={busy} onClick={()=>{if(window.confirm('إخفاء المنتج مع الاحتفاظ بتاريخه؟\nالاسم: '+(draft.name||draft.nameEn||'بدون اسم')+'\nالهوية: '+draft.id+'\nالتصنيف المسجل: '+draft.classification+'\nإلغاء بدون أي تغيير.'))send('product_unpublish')}}>إيقاف عرض المنتج</Button>}
         {suggestion&&<Button disabled={busy} onClick={()=>{if(window.confirm('ترفض الاقتراح ده؟'))send('product_reject')}}>رفض الاقتراح</Button>}
       </div>
@@ -209,7 +233,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
         {normalized.campaign&&<p className="break-words text-sm"><a className="underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
         <ProductReview product={normalized} evidence={reviewEvidence||{}}/>
         <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.</label>
-        <Button variant="primary" disabled={busy||!reviewed||criteria===undefined} onClick={()=>send('product_publish')}>اعتماد ونشر</Button>
+        <Button variant="primary" disabled={busy||imageBusy||!reviewed||criteria===undefined} onClick={()=>send('product_publish')}>اعتماد ونشر</Button>
       </div>:<p className="mt-2 text-sm" role="alert">راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.</p>)}
       {message&&<p className="mt-2 text-sm" role="status">{message}</p>}
     </Card>

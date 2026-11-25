@@ -10,7 +10,8 @@ test('community feed errors name the failure class and never read as an empty fe
   assert.match(communityFeedErrorText('permission-denied'), /permission-denied/)
   assert.match(communityFeedErrorText('unavailable'), /الاتصال/)
   assert.match(communityFeedErrorText('x', true), /Try again/)
-  assert.match(read('src/components/Community.jsx'), /!loading && !feedError && !visiblePosts\.length/)
+  assert.match(read('src/components/Community.jsx'), /savedLoading \|\| savedError \|\| savedMore : loading \|\| feedError/)
+  assert.match(read('src/components/Community.jsx'), /&& !visiblePosts\.length/)
 })
 
 test('products: plain browsing keeps the page size, unconfirmed hidden by default, no alternatives on unconfirmed', () => {

@@ -1,3 +1,5 @@
+import {handlePriceSubscriptions} from '../server/_priceSubscriptions.js'
+import { handleLocalGold } from '../server/_localGold.js'
 import { handleExchangeRates } from '../server/_exchangeRates.js'
 import { handleExchangeRates as handleLegacyExchangeRates } from '../server/_exchangeRatesLegacy.js'
 import { applyCors } from '../server/_cors.js'
@@ -71,6 +73,8 @@ async function handleRadio(req, res) {
 export default async function handler(req, res) {
   if (applyCors(req, res)) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.query?.action === 'daily_gold_preferences') return handlePriceSubscriptions(req, res)
+  if (req.query?.action === 'local_gold_v1') return handleLocalGold(req, res)
   // Versioned fixed action preserves installed300's source contract and attribution.
   if (req.query?.action === 'exchange_rates') return handleLegacyExchangeRates(req, res)
   if (req.query?.action === 'exchange_rates_geneh_v1') return handleExchangeRates(req, res)

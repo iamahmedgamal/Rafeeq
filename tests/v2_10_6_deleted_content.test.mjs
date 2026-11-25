@@ -12,7 +12,11 @@ test('post rules do not let ordinary readers see deleted content', () => {
   assert.match(block, /communityPosts\/\$\(pid\)\)\.data\.status == 'active'/)
 })
 test('client queries filter on status so they satisfy the rules', () => {
-  assert.equal((community.match(/where\('status', '==', 'active'\)/g) || []).length >= 3, true)
+  const pagedComments = community.slice(community.indexOf('const loadComments ='), community.indexOf('const [commentDraft'))
+  assert.match(pagedComments, /where\('status', '==', 'active'\)/)
+  assert.match(community, /where\('status','==','active'\)/)
+  assert.match(community, /await loadComments\(focusPostId, true\)/)
+  assert.match(community, /if \(live && target.exists\(\) && target.data\(\).status === 'active'/)
 })
 test('delete_item records deletedAt', () => { assert.match(api, /deletedAt: nowIso/) })
 

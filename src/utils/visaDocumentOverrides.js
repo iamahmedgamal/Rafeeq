@@ -14,3 +14,11 @@ export function mergeVisaDocumentOverrides(countryId, type, items = []) {
   }
   return { documents, guidance }
 }
+
+// Preparation marks apply to these exact requirements and their evidence only.
+// Include classification, issuer and resolved source metadata, not just display text.
+export function visaChecklistRevision(preparation,type,sources=[]){
+ const sourceById=new Map(sources.map(source=>[source.id,source]))
+ const rows=classification=>(preparation[classification]||[]).map(row=>[row.id,row.text,row.contentSource||null,row.issuer||null,(row.src||[]).map(id=>[id,sourceById.get(id)||null])])
+ return JSON.stringify([type?.id,type?.creationSource||null,rows('documents'),rows('guidance')])
+}

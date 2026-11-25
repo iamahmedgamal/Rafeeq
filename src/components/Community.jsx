@@ -1,3 +1,5 @@
+import { COMMENT_PAGE_SIZE, commentPage, commentThreads } from '../utils/communityComments.js'
+import { SAVED_PAGE_SIZE, readSavedPostPage, mergeSavedPosts } from '../utils/communitySaved.js'
 import { withRequestDeadline } from '../utils/requestDeadline'
 import { usernameMentions } from '../utils/usernames'
 import { createPortal } from 'react-dom'
@@ -12,7 +14,7 @@ import { apiUrl } from '../utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import ConfirmModal from './ui/ConfirmModal'
 import { communityDeletePrompt } from '../utils/communityDelete'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { collection, doc, documentId, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import { Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, WifiOff, X } from 'lucide-react'
 import { auth, db } from '../firebase'
@@ -32,8 +34,6 @@ const REPORT_REASONS = [
   ['personal_info', 'نشر أرقام هواتف أو بيانات شخصية']
 ]
 
-const tsMs = v => (v && typeof v.toMillis === 'function') ? v.toMillis() : (typeof v === 'number' ? v : Date.parse(v) || 0)
-const byCreatedAt = (a, b) => tsMs(a.createdAt) - tsMs(b.createdAt)
 
 function renderMentionText(text = '', onMentionClick = null) {
   return usernameMentions(text).parts.map((part, i) =>
@@ -67,6 +67,63 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [posts, setPosts] = useState([])
   const [feedError,setFeedError]=useState('')
   const [bookmarkedIds, setBookmarkedIds] = useState([])
+  const [savedPosts, setSavedPosts] = useState([])
+  const [savedCount, setSavedCount] = useState(0)
+  const [savedMore, setSavedMore] = useState(false)
+  const [savedLoading, setSavedLoading] = useState(false)
+  const [savedError, setSavedError] = useState('')
+  const feedRead = useRef({ busy: false, retryReset: true })
+  const commentWrite = useRef(null)
+  const postWrite = useRef(null)
+  const reportWrite = useRef(null)
+  const interactionWrites = useRef(new Set())
+  const bookmarkWrites = useRef(new Set())
+  const savedState = useRef({ uid: user?.uid, epoch: 0, cursor: null, busy: false })
+  const resetSaved = uid => {
+    savedState.current = { uid, epoch: savedState.current.epoch + 1, cursor: null, busy: false }
+    setProfile(null); setIsAdminUser(false); setLiveProfiles({}); setMyVotes({}); setMsg('');
+    commentWrite.current = null; postWrite.current = null; reportWrite.current = null; setReportSending(false); setReportError(''); setBusy(false);
+    setShowNew(false); setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setHelperWait(''); setHelperFee('');
+    feedRead.current = { busy: false, retryReset: true }; setPosts([]); setLastDoc(null); setHasMore(false); setFeedError(''); setLoading(false);
+    commentPages.current = {}; setCommentsByPost({}); setCommentReads({}); setOpenPostId(null); setCommentDraft({}); setReplyTarget(null);
+    setSavedPosts([]); setSavedCount(0); setSavedMore(false); setSavedError(''); setSavedLoading(false); setBookmarkedIds([])
+  }
+  const loadSaved = async (reset = false) => {
+    const state = savedState.current
+    if (!state.uid || state.busy || bookmarkWrites.current.size) return
+    state.busy = true; setSavedLoading(true); setSavedError('')
+    try {
+      const page = await readSavedPostPage(async () => (await getDocs(query(collection(db, 'communityBookmarks'), where('uid', '==', state.uid), orderBy(documentId()), ...(!reset && state.cursor ? [startAfter(state.cursor)] : []), limit(SAVED_PAGE_SIZE + 1)))).docs,
+        async ids => {
+          const rows = await Promise.all(ids.map(async id => {
+            try {
+              const result = await getDoc(doc(db, 'communityPosts', id))
+              return result.exists() ? { ...result.data(), id: result.id } : null
+            } catch (error) {
+              // A saved target may have been removed or moderated. Never widen its read grant.
+              if (String(error?.code || '').replace('firestore/', '') === 'permission-denied') return null
+              throw error
+            }
+          }))
+          return rows.filter(Boolean)
+        })
+      if (savedState.current !== state) return
+      state.cursor = page.cursor
+      setSavedPosts(prev => reset ? page.posts : mergeSavedPosts(prev, page.posts))
+      setSavedCount(n => (reset ? 0 : n) + page.checked)
+      setSavedMore(page.hasMore)
+      setBookmarkedIds(prev => [...new Set([...prev, ...page.entries.map(e => e.postId)])])
+      hydrateProfiles(page.posts)
+    } catch (error) {
+      try { console.warn('Saved page read failed', error?.code) } catch {}
+      if (savedState.current === state) setSavedError(en ? 'Saved posts could not be checked. Your loaded posts are kept. Retry.' : 'تعذر التحقق من المحفوظات. المشاركات اللي اتحملت لسه موجودة. حاول تاني.')
+    } finally {
+      state.busy = false
+      if (savedState.current === state) setSavedLoading(false)
+    }
+  }
+  useEffect(() => () => { savedState.current = { epoch: savedState.current.epoch + 1 } }, [])
+  const changePosts = update => { setPosts(update); setSavedPosts(update) }
   const [lastDoc, setLastDoc] = useState(null)
   const [hasMore, setHasMore] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -103,12 +160,35 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [focusCommentId, setFocusCommentId] = useState(() => { try { const v = sessionStorage.getItem('rfq_focus_comment') || ''; if (v) sessionStorage.removeItem('rfq_focus_comment'); return v } catch { return '' } })
   const [liveProfiles, setLiveProfiles] = useState({})
   const [commentsByPost, setCommentsByPost] = useState({})
+  const [commentReads, setCommentReads] = useState({})
+  const commentPages = useRef({})
+  const loadComments = async (postId, reset = false) => {
+    const scope = savedState.current
+    const state = commentPages.current[postId] ||= { busy: false, cursor: null }
+    if (!scope.uid || state.busy) return
+    state.busy = true
+    setCommentReads(previous => ({ ...previous, [postId]: { ...previous[postId], loading: true, error: '' } }))
+    try {
+      const result = await getDocs(query(collection(db, 'communityPosts', postId, 'comments'), where('status', '==', 'active'), orderBy(documentId()), ...(!reset && state.cursor ? [startAfter(state.cursor)] : []), limit(COMMENT_PAGE_SIZE + 1)))
+      if (savedState.current !== scope || commentPages.current[postId] !== state) return
+      const page = commentPage(result.docs)
+      state.cursor = page.cursor
+      setCommentsByPost(previous => ({ ...previous, [postId]: reset ? page.rows : mergeSavedPosts(previous[postId] || [], page.rows) }))
+      setCommentReads(previous => ({ ...previous, [postId]: { loaded: true, more: page.hasMore, loading: false, error: '' } }))
+      hydrateProfiles(page.rows)
+    } catch {
+      if (savedState.current === scope && commentPages.current[postId] === state) setCommentReads(previous => ({ ...previous, [postId]: { ...previous[postId], loading: false, error: en ? 'Comments could not be checked. Loaded comments are kept.' : 'تعذر التحقق من التعليقات. التعليقات المحمّلة لسه موجودة.' } }))
+    } finally { state.busy = false }
+  }
   const [commentDraft, setCommentDraft] = useState({})
   const [commentOfficial, setCommentOfficial] = useState(false)
   const [replyTarget, setReplyTarget] = useState(null) // { postId, parentId, username }
   const [myVotes, setMyVotes] = useState({})
   const [reportTarget, setReportTarget] = useState(null)
   const [reportReason, setReportReason] = useState('spam')
+  const [reportSending, setReportSending] = useState(false)
+  const [reportError, setReportError] = useState('')
+  useEffect(() => { setReportError('') }, [reportTarget])
   const [appearanceClock,setAppearanceClock]=useState(Date.now)
   useEffect(()=>{
     const update=()=>setAppearanceClock(Date.now())
@@ -122,7 +202,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
   const [sortBy, setSortBy] = useState('latest')
   const profilePanelRef = useModal(!!user?.email && !!profileModal, closeProfileModal)
-  const reportPanelRef = useModal(!!user?.email && !!reportTarget, () => setReportTarget(null))
+  const reportPanelRef = useModal(!!user?.email && !!reportTarget, () => { if (!reportWrite.current) setReportTarget(null) })
   const [blockedUids, setBlockedUids] = useState(() => { try { return JSON.parse(localStorage.getItem('rfq_blocked_uids') || '[]') } catch { return [] } })
   const blockUser = (uid) => {
     if (!uid) return
@@ -144,7 +224,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }, [])
 
   useEffect(() => { if (initialRoom) setRoom(initialRoom) }, [initialRoom])
-  useEffect(() => onAuthStateChanged(auth, u => { profileRevision.current++; setProfileModal(null); setReportTarget(null); setDeleteTarget(null); setUser(u) }), [])
+  useEffect(() => onAuthStateChanged(auth, u => { profileRevision.current++; if (savedState.current.uid !== u?.uid) resetSaved(u?.uid); setProfileModal(null); setReportTarget(null); setDeleteTarget(null); setUser(u) }), [])
   useEffect(() => {
     const onOpenPost = ev => {
       const pid = ev?.detail?.postId || ''
@@ -176,11 +256,18 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           setPosts(prev => prev.some(x => x.id === pObj.id) ? prev : [pObj, ...prev])
         }
         setOpenPostId(focusPostId)
-        const cSnap = await getDocs(query(collection(db, 'communityPosts', focusPostId, 'comments'), where('status', '==', 'active'), limit(200)))
+        await loadComments(focusPostId, true)
         if (!live) return
-        const cList = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active').sort(byCreatedAt).slice(0, 80)
-        setCommentsByPost(p => ({ ...p, [focusPostId]: cList }))
+        if (focusCommentId) {
+          try {
+            const target = await getDoc(doc(db, 'communityPosts', focusPostId, 'comments', focusCommentId))
+            if (live && target.exists() && target.data().status === 'active' && !target.data().deletedByUser) {
+              setCommentsByPost(previous => ({ ...previous, [focusPostId]: mergeSavedPosts(previous[focusPostId] || [], [{ ...target.data(), id: target.id }]) }))
+            }
+          } catch { /* Do not expand access to an unavailable notification target. */ }
+        }
         setTimeout(() => {
+          if (!live) return
           const el = (focusCommentId && document.getElementById('rfq-cmt-' + focusCommentId)) || document.getElementById('rfq-post-' + focusPostId)
           if (el) {
             el.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -200,45 +287,59 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }, [focusPostId, focusCommentId, user])
 
   useEffect(() => {
-    if (!user || !user.email) { setProfile(null); setIsAdminUser(false); setBookmarkedIds([]); setPosts([]); return }
+    let active = true
+    const scope = savedState.current
+    const current = () => active && savedState.current === scope && auth.currentUser?.uid === user?.uid
+    if (!user?.email) { setProfile(null); setIsAdminUser(false); return }
     const em = user.email.toLowerCase()
     if (em === OWNER_EMAIL || OWNER_EMAILS.includes(em)) setIsAdminUser(true)
-    else getDoc(doc(db, 'admins', em)).then(s => setIsAdminUser(s.exists())).catch(() => setIsAdminUser(false))
-
+    else getDoc(doc(db, 'admins', em)).then(s => { if (current()) setIsAdminUser(s.exists()) }).catch(() => { if (current()) setIsAdminUser(false) })
     getDoc(doc(db, 'communityProfiles', user.uid)).then(s => {
-      if (s.exists()) setProfile(s.data())
-      else setProfile({
-        uid: user.uid,
-        displayName: user.displayName || user.email.split('@')[0],
-        username: '',
-        avatarId: pickDefaultAvatar(user.uid).id,
-        points: 0,
-        badges: []
+      if (!current()) return
+      setProfile(s.exists() ? s.data() : {
+        uid: user.uid, displayName: user.displayName || user.email.split('@')[0], username: '',
+        avatarId: pickDefaultAvatar(user.uid).id, points: 0, badges: []
       })
     }).catch(() => {})
-
-    getDocs(query(collection(db, 'communityBookmarks'), where('uid', '==', user.uid), limit(50)))
-      .then(s => setBookmarkedIds(s.docs.map(d => d.data().postId).filter(Boolean)))
-      .catch(() => {})
+    loadSaved(true)
+    return () => { active = false }
   }, [user])
 
   const loadFeed = async (reset = true) => {
-    if (!user?.email) return
+    if (!user?.email || feedRead.current.busy) return
+    const operation = feedRead.current
+    operation.busy = true; operation.retryReset = reset
+    const feedScope = savedState.current
     setLoading(true)
     setFeedError('')
     try {
       const q=query(collection(db,'communityPosts'),where('status','==','active'),orderBy('createdAt','desc'),...(!reset&&lastDoc?[startAfter(lastDoc)]:[]),limit(15))
       const snap=await getDocs(q)
+      if (savedState.current !== feedScope) return
       const list=snap.docs.map(d=>({...d.data(),id:d.id}))
       setPosts(previous=>reset?list:[...new Map([...previous,...list].map(item=>[item.id,item])).values()])
       hydrateProfiles(list)
+      try {
+      const savedScope = savedState.current
+      const matches = []
+      for (let at = 0; at < list.length; at += 10) {
+        const ids = list.slice(at, at + 10).map(p => p.id)
+        if (ids.length) {
+          const bookmarks = await getDocs(query(collection(db, 'communityBookmarks'), where('uid', '==', user.uid), where('postId', 'in', ids)))
+          matches.push(...bookmarks.docs.map(d => d.data().postId))
+        }
+      }
+      if (savedState.current === savedScope) setBookmarkedIds(prev => [...new Set([...prev, ...matches])])
+      } catch {}
+      if (savedState.current !== feedScope || feedRead.current !== operation) return
       setLastDoc(snap.docs.at(-1)||null)
       setHasMore(snap.docs.length===15)
     }catch(error){
+      if (savedState.current !== feedScope) return
       const code=String(error?.code||'').replace('firestore/','')
       try{console.warn('community feed failed',code)}catch{}
       setFeedError(communityFeedErrorText(code,en))
-    }finally{setLoading(false)}
+    }finally{operation.busy = false; if (savedState.current === feedScope) setLoading(false)}
   }
 
   useEffect(()=>{if(viewMode==='feed')loadFeed(true)},[viewMode,user?.uid])
@@ -295,18 +396,21 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     }
   }
 
-  const callApi = async payload => {
+  const callApi = async (payload, signal) => {
     if (!auth.currentUser || !auth.currentUser.email) {
       setMsg('سجّل الدخول بجوجل أولاً للمشاركة والتفاعل.')
       return null
     }
+    const callerUid = auth.currentUser.uid
     const token = await auth.currentUser.getIdToken()
+    if (auth.currentUser?.uid !== callerUid) throw Error('Session changed')
     const r = await fetch(apiUrl('/api/community'), {
-      method: 'POST',
+      method: 'POST', signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify(payload)
     })
     const j = await r.json().catch(() => ({}))
+    if (auth.currentUser?.uid !== callerUid) throw Error('Session changed')
     if (!r.ok || !j.ok) {
       setMsg(j.error || 'تعذر تنفيذ العملية.')
       return null
@@ -321,15 +425,27 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }
 
   const toggleBookmark = async postId => {
-    const res = await callApi({ action: 'bookmark', postId })
-    if (!res) return
-    haptic(6)
-    setBookmarkedIds(prev => res.bookmarked ? [...new Set([...prev, postId])] : prev.filter(id => id !== postId))
+    const scope = savedState.current
+    if (scope.busy || bookmarkWrites.current.has(postId)) return
+    bookmarkWrites.current.add(postId)
+    try {
+      const res = await withRequestDeadline(signal => callApi({ action: 'bookmark', postId }, signal))
+      if (!res || savedState.current !== scope) return
+      if (!res.bookmarked) setSavedPosts(prev => prev.filter(p => p.id !== postId))
+      else setSavedPosts(prev => mergeSavedPosts(prev, posts.filter(p => p.id === postId)))
+      haptic(6)
+      setBookmarkedIds(prev => res.bookmarked ? [...new Set([...prev, postId])] : prev.filter(id => id !== postId))
+    } catch {
+      if (savedState.current === scope) setMsg(en ? 'Save status is unconfirmed. The displayed state is unchanged. Refresh before trying again.' : 'حالة الحفظ ما اتأكدتش. المعروض زي ما هو. حدّث قبل ما تحاول تاني.')
+    } finally { bookmarkWrites.current.delete(postId) }
   }
 
+  const postDraft = { room, newTag, newTitle, newBody, helperLoc, helperType, helperWait, helperFee, asOfficial }
+  const postDraftRef = useRef(postDraft)
+  postDraftRef.current = postDraft
   const submitPost = async e => {
     e.preventDefault()
-    if (busy) return
+    if (busy || postWrite.current) return
     const bLen = newBody.trim().length
     if (bLen < 4) {
       setMsg(`اكتب تفاصيل واضحة للمشاركة (4 أحرف على الأقل — الحالي ${bLen}).`)
@@ -339,16 +455,27 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       setMsg('⚠️ لحماية خصوصيتك، يمنع نشر الرقم القومي (14 رقماً) أو أرقام الهواتف الشخصية في المجتمع العام.')
       return
     }
+    const operation = { scope: savedState.current, draft: postDraft }
+    postWrite.current = operation
     setBusy(true); setMsg('')
-    const fullBody = newBody.trim()
-    const res = await callApi({ action: 'create_post', room, tag: newTag, title: newTitle.trim(), body: fullBody, asOfficialRafeeq: isAdminUser && asOfficial })
-    setBusy(false)
-    if (res?.reviewRequired) {setMsg(res.message);setNewTitle('');setNewBody('');setShowNew(false)}
-    if (res?.post) {
-      haptic(12); playPostSound()
-      setPosts(p => [res.post, ...p])
+    const clearSentDraft = () => {
+      if (JSON.stringify(postDraftRef.current) !== JSON.stringify(operation.draft)) return
       setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setHelperWait(''); setHelperFee(''); setShowNew(false)
-      setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
+    }
+    try {
+      const res = await withRequestDeadline(signal => callApi({ action: 'create_post', room, tag: newTag, title: newTitle.trim(), body: newBody.trim(), asOfficialRafeeq: isAdminUser && asOfficial }, signal))
+      if (savedState.current !== operation.scope || postWrite.current !== operation) return
+      if (res?.reviewRequired) { setMsg(res.message); clearSentDraft() }
+      if (res?.post) {
+        haptic(12); playPostSound()
+        setPosts(p => mergeSavedPosts([res.post], p))
+        clearSentDraft()
+        setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
+      }
+    } catch {
+      if (savedState.current === operation.scope && postWrite.current === operation) setMsg(en ? 'Post delivery is unconfirmed. Your draft is kept. Check the feed before sending again to avoid a duplicate.' : 'إرسال المشاركة ما اتأكدش. مسودتك محفوظة. راجع المشاركات قبل ما تبعتها تاني عشان ما تتكررش.')
+    } finally {
+      if (postWrite.current === operation) { postWrite.current = null; setBusy(false) }
     }
   }
 
@@ -360,7 +487,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       const res = await callApi({ action: 'edit_own_post', postId: draft.id, title: draft.title, body: draft.body, tag: draft.tag, expectedBody:draft.expectedBody, expectedTitle:draft.expectedTitle })
       if (res?.reviewRequired) {setMsg(res.message);setEditingPost(null);return}
       if (res?.ok) {
-        setPosts(p => p.map(x => x.id === draft.id ? { ...x, title: res.title, body: res.body, tag:res.tag, editedAt: res.editedAt } : x))
+        changePosts(p => p.map(x => x.id === draft.id ? { ...x, title: res.title, body: res.body, tag:res.tag, editedAt: res.editedAt } : x))
         setEditingPost(null)
         if(res.supersededReview)setMsg('اتحفظ التعديل، واتقفل طلب المراجعة الأقدم من غير نشره.')
       }
@@ -369,6 +496,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }
 
   const hydrateProfiles = async (items = []) => {
+    const scope = savedState.current
     const uids = [...new Set(items.filter(x => x?.uid && !x.isOfficialRafeeq).map(x => x.uid))].filter(uid => !liveProfiles[uid]).slice(0, 20)
     if (!uids.length) return
     const entries = await Promise.all(uids.map(async uid => {
@@ -378,7 +506,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       } catch { return null }
     }))
     const valid = entries.filter(Boolean)
-    if (valid.length) setLiveProfiles(prev => ({ ...prev, ...Object.fromEntries(valid) }))
+    if (valid.length && savedState.current === scope) setLiveProfiles(prev => ({ ...prev, ...Object.fromEntries(valid) }))
   }
 
   const shownModal=profileModal&&(profileModal.isOfficial?profileModal:{...profileModal,...publicAppearance(profileModal,appearanceClock)})
@@ -400,61 +528,77 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     }
   }
 
-  const toggleComments = async postId => {
+  const toggleComments = postId => {
     if (openPostId === postId) { setOpenPostId(null); return }
     setOpenPostId(postId)
-    try {
-      const snap = await getDocs(query(collection(db, 'communityPosts', postId, 'comments'), where('status', '==', 'active'), limit(200)))
-      const cList = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status === 'active').sort(byCreatedAt).slice(0, 80)
-      setCommentsByPost(p => ({ ...p, [postId]: cList }))
-      hydrateProfiles(cList)
-    } catch {}
+    if (!commentReads[postId]?.loaded) loadComments(postId)
   }
 
   const submitComment = async (postId, parentId = '', replyToUsername = '') => {
     const key = parentId ? `reply_${parentId}` : postId
-    const body = (commentDraft[key] || '').trim()
+    const original = commentDraft[key] || '', body = original.trim()
     if (body.length < 2) { setMsg('اكتب تعليقاً لا يقل عن حرفين.'); return }
-    if (busy) return
+    if (busy || commentWrite.current) return
+    const operation = { scope: savedState.current }
+    commentWrite.current = operation
     setBusy(true); setMsg('')
-    const res = await callApi({ action: 'create_comment', postId, body, parentCommentId: parentId, replyToUsername, asOfficialRafeeq: isAdminUser && commentOfficial })
-    setBusy(false)
-    if (res?.reviewRequired) {setMsg(res.message);setCommentDraft(d=>({...d,[key]:''}));if(parentId)setReplyTarget(null)}
-    if (res?.comment) {
-      haptic(10); playReplySound()
-      setCommentsByPost(p => ({ ...p, [postId]: [...(p[postId] || []), res.comment] }))
-      setPosts(p => p.map(x => x.id === postId ? { ...x, commentsCount: (x.commentsCount || 0) + 1 } : x))
-      setCommentDraft(d => ({ ...d, [key]: '' }))
-      if (parentId) setReplyTarget(null)
-      setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
+    const clearSentDraft = () => setCommentDraft(d => d[key] === original ? { ...d, [key]: '' } : d)
+    try {
+      const res = await withRequestDeadline(signal => callApi({ action: 'create_comment', postId, body, parentCommentId: parentId, replyToUsername, asOfficialRafeeq: isAdminUser && commentOfficial }, signal))
+      if (savedState.current !== operation.scope || commentWrite.current !== operation) return
+      if (res?.reviewRequired) { setMsg(res.message); clearSentDraft(); if (parentId) setReplyTarget(null) }
+      if (res?.comment) {
+        haptic(10); playReplySound()
+        setCommentsByPost(p => ({ ...p, [postId]: mergeSavedPosts(p[postId] || [], [res.comment]) }))
+        changePosts(p => p.map(x => x.id === postId ? { ...x, commentsCount: (x.commentsCount || 0) + 1 } : x))
+        clearSentDraft()
+        if (parentId) setReplyTarget(null)
+        setProfile(pr => pr ? { ...pr, points: res.points, badges: res.badges } : pr)
+      }
+    } catch {
+      if (savedState.current === operation.scope && commentWrite.current === operation) setMsg(en ? 'Comment delivery is unconfirmed. Your text is kept. Check the thread before sending again to avoid a duplicate.' : 'إرسال التعليق ما اتأكدش. نصك محفوظ. راجع التعليقات قبل ما تبعته تاني عشان ما يتكررش.')
+    } finally {
+      if (commentWrite.current === operation) { commentWrite.current = null; setBusy(false) }
     }
   }
 
   const handleVote = async (targetType, postId, commentId, vote) => {
     const key = `${targetType}_${commentId || postId}`
-    const res = await callApi({ action: 'vote', targetType, postId, commentId, vote })
-    if (!res) return
+    if (interactionWrites.current.has(key)) return
+    const scope = savedState.current
+    interactionWrites.current.add(key)
+    try {
+    const res = await withRequestDeadline(signal => callApi({ action: 'vote', targetType, postId, commentId, vote }, signal))
+    if (!res || savedState.current !== scope) return
     haptic(6); playLikeSound()
     setMyVotes(v => ({ ...v, [key]: res.myVote }))
     if (targetType === 'post') {
-      setPosts(p => p.map(x => x.id === postId ? { ...x, likesCount: res.likesCount, dislikesCount: res.dislikesCount } : x))
+      changePosts(p => p.map(x => x.id === postId ? { ...x, likesCount: res.likesCount, dislikesCount: res.dislikesCount } : x))
     } else {
       setCommentsByPost(p => ({
         ...p,
         [postId]: (p[postId] || []).map(c => c.id === commentId ? { ...c, likesCount: res.likesCount, dislikesCount: res.dislikesCount } : c)
       }))
     }
+    } catch { if (savedState.current === scope) setMsg(en ? 'Vote status is unconfirmed. Refresh before trying again.' : 'حالة التصويت ما اتأكدتش. حدّث قبل ما تحاول تاني.') }
+    finally { interactionWrites.current.delete(key) }
   }
 
   const markBest = async (postId, commentId, unselect = false) => {
-    const res = await callApi({ action: 'best_answer', postId, commentId, ...(unselect ? { unselect: true } : {}) })
-    if (!res) return
+    const key = `best_${postId}`, scope = savedState.current
+    if (interactionWrites.current.has(key)) return
+    interactionWrites.current.add(key)
+    try {
+    const res = await withRequestDeadline(signal => callApi({ action: 'best_answer', postId, commentId, ...(unselect ? { unselect: true } : {}) }, signal))
+    if (!res || savedState.current !== scope) return
     haptic(12); playPostSound()
-    setPosts(p => p.map(x => x.id === postId ? { ...x, acceptedCommentId: res.acceptedCommentId } : x))
+    changePosts(p => p.map(x => x.id === postId ? { ...x, acceptedCommentId: res.acceptedCommentId } : x))
     setCommentsByPost(p => ({
       ...p,
       [postId]: (p[postId] || []).map(c => ({ ...c, isAccepted: c.id === res.acceptedCommentId }))
     }))
+    } catch { if (savedState.current === scope) setMsg(en ? 'Best-answer status is unconfirmed. Refresh before trying again.' : 'حالة أفضل إجابة ما اتأكدتش. حدّث قبل ما تحاول تاني.') }
+    finally { interactionWrites.current.delete(key) }
   }
 
   const requestDelete = (targetType, postId, commentId, preview) => {
@@ -479,7 +623,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         return { r, j }
       })
       if (r.status !== 404 && (!r.ok || !j.ok)) { setDeleteError(j.error || 'تعذر الحذف. جرّب تاني.'); return }
-      if (targetType === 'post') setPosts(p => p.filter(x => x.id !== postId))
+      if (targetType === 'post') changePosts(p => p.filter(x => x.id !== postId))
       else setCommentsByPost(p => ({ ...p, [postId]: (p[postId] || []).filter(c => c.id !== commentId) }))
       setDeleteTarget(null)
       setMsg(r.status === 404 ? 'المشاركة مش موجودة بالفعل، واتشالت من القائمة.' : targetType === 'post' ? 'تم حذف المنشور من العرض.' : 'تم حذف التعليق من العرض.')
@@ -488,10 +632,20 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }
 
   const sendReport = async () => {
-    if (!reportTarget) return
-    const res = await callApi({ action: 'report', ...reportTarget, reason: reportReason })
-    setReportTarget(null)
-    if (res?.ok) setMsg(res.autoHidden ? 'تم إرسال البلاغ وتعليق المحتوى للمراجعة.' : 'تم إرسال البلاغ للإدارة بنجاح.')
+    if (!reportTarget || reportWrite.current) return
+    const operation = { scope: savedState.current, target: reportTarget, reason: reportReason }
+    reportWrite.current = operation; setReportSending(true); setReportError('')
+    try {
+      const res = await withRequestDeadline(signal => callApi({ action: 'report', ...operation.target, reason: operation.reason }, signal))
+      if (savedState.current !== operation.scope || reportWrite.current !== operation) return
+      if (!res?.ok) { setReportError(en ? 'The report was not accepted. The selected target and reason are kept.' : 'البلاغ ما اتقبلش. المشاركة والسبب اللي اخترتهم محفوظين.'); return }
+      setReportTarget(current => current === operation.target ? null : current)
+      setMsg(res.autoHidden ? 'تم إرسال البلاغ وتعليق المحتوى للمراجعة.' : 'تم إرسال البلاغ للإدارة بنجاح.')
+    } catch {
+      if (savedState.current === operation.scope && reportWrite.current === operation) setReportError(en ? 'Report delivery is unconfirmed. Target and reason are kept. Do not resend immediately, it may already have arrived.' : 'وصول البلاغ ما اتأكدش. المشاركة والسبب محفوظين. متبعتوش تاني فورًا، ممكن يكون وصل بالفعل.')
+    } finally {
+      if (reportWrite.current === operation) { reportWrite.current = null; setReportSending(false) }
+    }
   }
 
   const toggleMute = () => {
@@ -516,7 +670,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const visiblePosts = filterPostsByRoom(tagFilter === 'all'
     ? posts
     : tagFilter === 'saved'
-      ? posts.filter(p => bookmarkedIds.includes(p.id))
+      ? savedPosts.filter(p => bookmarkedIds.includes(p.id))
       : tagFilter === 'solved'
         ? posts.filter(p => !!p.acceptedCommentId)
         : posts.filter(p => (p.tag || 'question') === tagFilter), roomFilter)
@@ -600,7 +754,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               تم الحل ({posts.filter(p => !!p.acceptedCommentId).length})
             </button>
             <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'saved' ? 'bg-brass text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
-              <Bookmark size={11} />المحفوظات ({bookmarkedIds.length})
+              <Bookmark size={11} />المحفوظات
             </button>
           </div>
           </div>
@@ -669,7 +823,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         <RewardsCenter lang={lang}/>
       ) : (
         <div className="space-y-3 pb-16 ps-12">
-          {feedError&&<div role="status" className="flex items-center justify-between gap-2 rounded-xl bg-paper p-3 text-sm dark:bg-night">{feedError}<button type="button" disabled={loading} onClick={()=>loadFeed(true)} className="font-bold text-brand dark:text-mint">{en?'Retry':'حاول تاني'}</button></div>}
+          {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="rounded-xl px-3 py-2 text-xs font-bold text-brand dark:text-mint">{en ? 'Refresh feed from start' : 'تحديث المشاركات من البداية'}</button>}
+          {feedError&&<div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 text-sm dark:bg-night">{feedError}<button type="button" disabled={loading} onClick={()=>loadFeed(feedRead.current.retryReset)} className="shrink-0 rounded-lg px-3 py-2 font-bold text-brand dark:text-mint">{en?'Retry':'حاول تاني'}</button></div>}
           {loading && !posts.length && (
             <div className="space-y-3">
               {[1, 2, 3].map(i => <div key={i} className="rf-skeleton h-28 rounded-3xl" />)}
@@ -683,7 +838,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="rounded-lg bg-rose-50 px-2 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
             </div>
           </div>
-          {!loading && !feedError && !visiblePosts.length && <div role="status" className="space-y-2 rounded-3xl bg-white p-6 text-center text-sm leading-6 text-slate-600 dark:bg-night-2 dark:text-slate-300">لسه مفيش مشاركات هنا. ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.{tagFilter!=='all'&&<><br/><button type="button" onClick={()=>setTagFilter('all')} className="font-bold text-brand underline dark:text-mint">اعرض كل المشاركات</button></>}</div>}
+          {tagFilter === 'saved' && <div className="space-y-2 rounded-xl bg-paper p-3 text-xs dark:bg-night" role="status">
+            <p>{en ? `Checked ${savedCount} saved entries. Filters apply to loaded saved posts only. Unavailable posts or posts without read access are not shown.` : `تم فحص ${savedCount} عنصر محفوظ. الفلاتر على المحفوظات المحمّلة بس. المشاركات غير المتاحة أو اللي مش مسموح نقراها مش بتظهر.`}</p>
+            {savedLoading && <p>{en ? 'Loading saved posts…' : 'جاري تحميل المحفوظات…'}</p>}
+            {savedError && <p>{savedError}</p>}
+            {(savedMore || savedError) && <button type="button" disabled={savedLoading} className="font-bold text-brand dark:text-mint" onClick={() => loadSaved(false)}>{savedError ? (en ? 'Retry saved posts' : 'إعادة محاولة المحفوظات') : (en ? 'Load more saved posts' : 'تحميل محفوظات أكتر')}</button>}
+          </div>}
+          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="space-y-2 rounded-3xl bg-white p-6 text-center text-sm leading-6 text-slate-600 dark:bg-night-2 dark:text-slate-300">لسه مفيش مشاركات هنا. ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.{tagFilter!=='all'&&<><br/><button type="button" onClick={()=>setTagFilter('all')} className="font-bold text-brand underline dark:text-mint">اعرض كل المشاركات</button></>}</div>}
           {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]
@@ -691,11 +852,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             const isOwner = user?.uid === p.uid
             const isSaved = bookmarkedIds.includes(p.id)
             const allCmts = commentsByPost[p.id] || []
-            const topCmts = allCmts.filter(c => !c.parentCommentId)
-            const repliesMap = {}
-            allCmts.filter(c => c.parentCommentId).forEach(r => {
-              ;(repliesMap[r.parentCommentId] = repliesMap[r.parentCommentId] || []).push(r)
-            })
+            const { roots: topCmts, replies: repliesMap } = commentThreads(allCmts)
+            const commentRead = commentReads[p.id] || {}
 
             return (
               <div id={'rfq-post-' + p.id} key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 ' + (p.pinned ? 'border-brass' : 'border-softgray dark:border-night-line')}>
@@ -725,7 +883,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     </button>
                     <div className="flex shrink-0 items-center justify-between gap-1 sm:flex-col sm:items-end">
                       <div className="flex items-center gap-0.5">
-                      <button onClick={() => toggleBookmark(p.id)} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
+                      <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
                       {isOwner && isPro && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
@@ -775,6 +933,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
                 {openPostId === p.id && (
                   <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-night-line">
+                    <div role="status" className="space-y-2 text-xs leading-5">
+                      <p>{en ? `Loaded ${allCmts.length} comments. Pages use record identity, not date order. A reply may appear before its parent is loaded.` : `محمّل ${allCmts.length} تعليق. الصفحات بترتيب السجل، مش التاريخ. الرد ممكن يظهر قبل تحميل التعليق الأصلي.`}</p>
+                      <button type="button" disabled={commentRead.loading || busy} className="font-bold text-brand dark:text-mint" onClick={() => loadComments(p.id, true)}>{en ? 'Refresh comments from start' : 'تحديث التعليقات من البداية'}</button>
+                      {commentRead.loading && <p>{en ? 'Loading comments…' : 'جاري تحميل التعليقات…'}</p>}
+                      {commentRead.error && <p>{commentRead.error}</p>}
+                      {(commentRead.more || commentRead.error) && <button type="button" disabled={commentRead.loading} className="font-bold text-brand dark:text-mint" onClick={() => loadComments(p.id)}>{commentRead.error ? (en ? 'Retry comments' : 'إعادة محاولة التعليقات') : (en ? 'Load 25 more comments' : 'تحميل 25 تعليق تالي')}</button>}
+                      {commentRead.loaded && !commentRead.more && !commentRead.error && <p>{en ? 'End of this read.' : 'دي نهاية القراءة الحالية.'}</p>}
+                    </div>
                     {topCmts.map(rawC => { const c = resolveAuthor(rawC)
                       const cVote = myVotes[`comment_${c.id}`] || 0
                       const isBest = p.acceptedCommentId === c.id || c.isAccepted
@@ -803,6 +969,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id, targetUid: c.uid })} className="text-slate-400"><Flag size={12} /></button>
                               </div>
                             </div>
+                            {c.parentCommentId && <p className="break-words text-[10px] text-slate-500 dark:text-slate-400">{en ? 'Reply. Its original comment may be outside this loaded thread or unavailable.' : 'رد. التعليق الأصلي ممكن يكون خارج الجزء المحمّل أو غير متاح.'}</p>}
                             <CommunityTime row={c} lang={lang}/>
                             <p className="break-words [overflow-wrap:anywhere] leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body, openUserByUsername)}</p>
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
@@ -917,7 +1084,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               </div>
             )
           })}
-          {hasMore && <button onClick={() => loadFeed(false)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-brand shadow-sm dark:bg-night-2">تحميل مشاركات أقدم</button>}
+          {tagFilter !== 'saved' && hasMore && <button disabled={loading} onClick={() => loadFeed(false)} className="w-full rounded-2xl bg-white py-3 text-xs font-bold text-brand shadow-sm dark:bg-night-2">تحميل مشاركات أقدم</button>}
         </div>
       )}
 
@@ -967,13 +1134,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         <div ref={reportPanelRef} role="dialog" aria-modal="true" aria-label="الإبلاغ عن مشاركة" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
             <h3 className="flex items-center gap-2 text-sm font-bold"><ShieldCheck size={17} className="text-amber-600" />إبلاغ عن مخالفة</h3>
-            <select value={reportReason} onChange={e => setReportReason(e.target.value)} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
+            <select disabled={reportSending} value={reportReason} onChange={e => setReportReason(e.target.value)} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
               {REPORT_REASONS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select>
-            <div className="flex gap-2">
-              <button onClick={sendReport} className="flex-1 rounded-xl bg-red-600 py-2 text-xs font-bold text-white">إرسال البلاغ</button>
-              {reportTarget?.targetUid && <button type="button" onClick={() => { blockUser(reportTarget.targetUid); setReportTarget(null) }} className="rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white">حظر المستخدم</button>}
-              <button onClick={() => setReportTarget(null)} className="flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold dark:bg-slate-700">إلغاء</button>
+            {reportError && <p role="alert" className="text-xs leading-6 text-red-700 dark:text-red-300">{reportError}</p>}
+            <div className="flex flex-wrap gap-2">
+              <button disabled={reportSending} onClick={sendReport} className="flex-1 rounded-xl bg-red-600 py-2 text-xs font-bold text-white">إرسال البلاغ</button>
+              {reportTarget?.targetUid && <button type="button" disabled={reportSending} onClick={() => { blockUser(reportTarget.targetUid); setReportTarget(null) }} className="rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white">حظر المستخدم</button>}
+              <button disabled={reportSending} onClick={() => setReportTarget(null)} className="flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>

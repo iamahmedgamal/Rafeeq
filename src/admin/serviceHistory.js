@@ -1,3 +1,4 @@
+import {validServiceRequestCases} from '../utils/serviceRequestCases.js'
 import {sameService,validServiceEditorRow} from './serviceEditor.js'
 export function serviceHistoryEntry({serviceId,before,after,action,by,archivedAt}){
  if(!serviceId||!['save','delete','restore'].includes(action)||!validServiceEditorRow(before)||!validServiceEditorRow(after))throw Error('Invalid service history')
@@ -14,6 +15,7 @@ export async function commitServiceChange({transaction,currentRef,versionRef,aud
  const before=current.exists()?current.data():null
  if(!sameService(before,expected))throw Error('السجل اتغيّر من نسخة تانية. ألغِ المراجعة وحدّث البيانات، وبعدها اختار السجل من جديد. مسودتك لسه موجودة.')
  if(version.exists())throw Error('تعذر إنشاء نسخة تاريخية جديدة. لم يتم تغيير الخدمة.')
+ if(after&&Object.hasOwn(after,'requestCases')&&!validServiceRequestCases(after.requestCases,currentRef.id))throw Error('بنية حالات الخدمة غير صالحة. لم يتم تغيير الخدمة.')
  const history=serviceHistoryEntry({serviceId:currentRef.id,before,after,action,by:actor,archivedAt:timestamp})
  if(after===null)transaction.delete(currentRef)
  else transaction.set(currentRef,after)

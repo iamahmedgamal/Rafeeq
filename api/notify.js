@@ -1,3 +1,4 @@
+import {handleDailyGoldCron} from '../server/_dailyPriceBrief.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, serverError } from '../server/_firebaseAdmin.js'
@@ -9,7 +10,7 @@ export const MAX_TITLE = 80
 export const MAX_BODY = 400
 export const SEND_CONCURRENCY = 25
 export const MAX_BROADCAST_TOKENS = 5000
-export const NOTIFY_TABS = ['home', 'bills', 'vault', 'inbox', 'support', 'community', 'services', 'worship', 'family', 'transit']
+export const NOTIFY_TABS = ['home', 'bills', 'vault', 'inbox', 'support', 'community', 'services', 'worship', 'family', 'transit', 'abroad']
 
 // Broadcast to everyone needs the "outbound" permission. "tickets" staff may only notify specific users.
 export function canSend(staffPerms, all) {
@@ -36,6 +37,7 @@ async function sendBatch(tokens, projectId, accessToken, title, body, data = {})
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.query?.action === 'daily_gold') return handleDailyGoldCron(req,res)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const { uids = [], all = false } = req.body || {}
   const title = String(req.body?.title || 'رفيق').trim().slice(0, MAX_TITLE)

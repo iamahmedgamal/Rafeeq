@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { VARIANTS } from '../data/variants'
-import { upsertContentItem } from '../utils/appContent'
+import { upsertContentItem, mergeVariantOverrides } from '../utils/appContent'
 import { Button, Card, Field, inputCls, textareaCls } from './ui'
-const targets = Object.entries(VARIANTS).flatMap(([serviceId, rows]) => rows.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
+const baseTargets = Object.entries(VARIANTS).flatMap(([serviceId, rows]) => rows.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
 const feeStates = { unconfirmed: 'غير مؤكدة', undated: 'غير مؤرخة', conflict: 'تعارض', current: 'مبلغ مؤرّخ من مصدر رسمي' }
 const blankFee = () => ({ label: '', price: '', state: 'unconfirmed' })
 export default function VariantLogisticsEditor({ items, ready, busy, propose, setMessage, abandon, markDirty }) {
   const [pick, setPick] = useState(''), [form, setForm] = useState({ online: '', duration: '', sourceUrl: '', sourceDate: '', fees: [] }), [feeEdit, setFeeEdit] = useState(false), [official, setOfficial] = useState(false)
-  const target = useMemo(() => targets.find(row => `${row.serviceId}/${row.variantId}` === pick), [pick])
+  const targets=useMemo(()=>[...baseTargets,...Object.entries(mergeVariantOverrides(VARIANTS,items.filter(x=>x.kind==='variantCreate'))).flatMap(([serviceId,rows])=>rows.filter(x=>x.customVariant).map(base=>({serviceId,variantId:base.id,base})))],[items])
+  const target = useMemo(() => targets.find(row => `${row.serviceId}/${row.variantId}` === pick), [pick,targets])
   useEffect(() => {
     const hit = target && items.find(row => row.kind === 'variantLogistics' && row.serviceId === target.serviceId && row.variantId === target.variantId)
     const current = { ...target?.base, ...hit?.patch }
@@ -28,7 +29,7 @@ export default function VariantLogisticsEditor({ items, ready, busy, propose, se
     if (!next) { setMessage('راجع التغيير والمصدر HTTPS والتاريخ. الرسوم من1إلى12صفًا، وكل صف لازم وصف ومبلغ أو نص وحالة. حالة المبلغ المؤرّخ تتطلب نطاق gov.eg ومبلغًا رقميًا واحدًا، من غير نطاق أو جمع رسوم.'); return }
     propose({ schemaVersion: 1, items: next.items }, `${target.base.name}: رسوم وتقديم ومدة`)
   }
-  return <Card title="رسوم وتقديم ومدة نوع الطلب" subtitle="نفس56هوية طلب، بدون إنشاء هوية جديدة أو تعديل شروط طبية. التغيير هنا مستقل عن الأوراق والخطوات. كتابة مبلغ لا تعني التحقق منه.">
+  return <Card title="رسوم وتقديم ومدة نوع الطلب" subtitle="حالات الطلب الأصلية والإضافات المحفوظة، بدون إنشاء هوية من النموذج ده أو تعديل شروط طبية. حذف حالة إضافية يزيل لوجستياتها في نفس المراجعة. التغيير هنا مستقل عن الأوراق والخطوات. كتابة مبلغ لا تعني التحقق منه.">
     <select aria-label="نوع طلب الرسوم" className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }}><option value="">اختار...</option>{targets.map(row => <option key={`${row.serviceId}/${row.variantId}`} value={`${row.serviceId}/${row.variantId}`}>{row.serviceId} / {row.base.name}</option>)}</select>
     {target&&<p data-testid="logistics-selected-identity" className="mt-2 break-words rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{target.base.name}</p>}
     {target && <div className="mt-3 grid gap-3">

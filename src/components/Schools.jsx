@@ -1,7 +1,7 @@
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent} from '../utils/appContent'
 import { SCHOOL_FLOWS } from '../data/schoolFlows'
-import { mergeSchoolTextOverrides } from '../utils/schoolContent'
+import { mergeSchoolTextOverrides, mergeSchoolDocumentOverrides, schoolDocumentKey } from '../utils/schoolContent'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -127,7 +127,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
     return ['الكل', ...[...set].sort((a, b) => a.localeCompare(b, 'ar'))]
   }, [allSchools, region])
 
-  const flows=useMemo(()=>mergeSchoolTextOverrides(SCHOOL_FLOWS,appContent.items,'schoolFlow'),[appContent])
+  const flows=useMemo(()=>mergeSchoolDocumentOverrides(mergeSchoolTextOverrides(SCHOOL_FLOWS,appContent.items,'schoolFlow'),appContent.items),[appContent])
   const educationGuide=useMemo(()=>mergeSchoolTextOverrides(EDUCATION_GUIDE,appContent.items,'schoolGuide'),[appContent])
   const curFlow = flows.find(f => f.id === flowId) || flows[0]
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
@@ -174,17 +174,18 @@ export default function Schools({ onOpenService, lang='ar' }) {
             </div>
 
             <div>
-              <h5 className="mb-1.5 text-xs font-bold">الأوراق المطلوبة (علّم على اللي معاك):</h5>
+              <h5 className="mb-1.5 text-xs font-bold">أوراق التجهيز والتنبيهات (علّم على الأوراق فقط):</h5>
               <div className="space-y-1.5">
                 {curFlow.docs.map((d, idx) => {
-                  const key = `${curFlow.id}_${idx}`, done = !!checkedDocs[key]
+                  const key = schoolDocumentKey(curFlow.id,idx,d), done = !!checkedDocs[key]
                   return (
                     <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs dark:bg-slate-700/50">
-                      <button onClick={() => toggleDoc(key)} className="flex items-center gap-2 text-right">
+                      {d.classification==='guidance'?<p className="font-semibold">شرط أو تنبيه، مش ورقة: {d.label}</p>:<button onClick={() => toggleDoc(key)} className="flex items-center gap-2 text-right">
                         {done ? <CheckSquare size={15} className="shrink-0 text-brand" /> : <Square size={15} className="shrink-0 text-slate-400" />}
                         <span className={done ? 'line-through text-slate-400' : 'font-semibold'}>{d.label}</span>
-                      </button>
-                      {!done && d.serviceId && onOpenService && (
+                      </button>}
+                      {d.contentSource&&<p className="w-full text-[11px] leading-6">تعديل هذا البند فقط، مش تأكيد اكتمال الملف أو فتح التقديم. <a className="underline" href={d.contentSource.url} target="_blank" rel="noreferrer">مصدر بند المدرسة</a> · <bdi>{d.contentSource.date}</bdi></p>}
+                      {!done && d.classification!=='guidance' && d.serviceId && onOpenService && (
                         <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand underline dark:text-emerald">
                           أستخرجها منين؟
                         </button>

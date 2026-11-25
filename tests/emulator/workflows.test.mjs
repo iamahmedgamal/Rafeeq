@@ -427,3 +427,117 @@ test('catalog rejection fences reviewed entries and leaves targets absent',async
  assert.equal((await get('catalogImports/'+batchId)).stage,'rejected')
  assert.equal(await get('schoolsCatalog/'+id),null)
 })
+
+
+const catalogKindsR302={
+ intercity:{collection:'intercityData',row:{company:'Fictional carrier',route:'Fictional A to B',from:'Fictional A',to:'Fictional B',duration:'source text'}},
+ schools:{collection:'schoolsCatalog',row:{name:'Fictional school',gov:'القاهرة',address:'Fictional address'}},
+ transit:{collection:'transitData',row:{type:'bus',no:'Fictional 302',route:'Fictional route'}},
+ services:{collection:'services',row:{name:'Fictional service',docs:['Fictional document'],steps:['Fictional step'],fees:[{label:'Fictional fee',price:'Unconfirmed text'}]}},
+ guides:{collection:'familyGuides',row:{type:'qa',q:'Fictional question',a:'Fictional answer'}},
+ products:{collection:'products',row:{name:'Fictional product',brand:'Fictional brand',parent:'Fictional parent',classification:'unknown',alternatives:[{name:'Fictional alternative',source:'https://example.test/alternative'}]}}
+}
+for(const [kind,fixture]of Object.entries(catalogKindsR302))test('catalog '+kind+' selected subset retains unrelated fields and exact rollback restores absence',async t=>{
+ installBoundary(t)
+ const first='r302_'+kind+'_first',second='r302_'+kind+'_second'
+ const old={...fixture.row,source:'https://example.test/old',verifiedAt:'2025-01-01',unexposed:{keep:'private existing metadata'},updatedAt:'old-update',catalogBatch:'older-batch'}
+ await write(fixture.collection+'/'+first,old)
+ const rows=[{...fixture.row,id:first,source:'https://example.test/new',verifiedAt:'2026-02-01'},{...fixture.row,id:second,source:'https://example.test/new',verifiedAt:'2026-02-01'}]
+ const preview=await call(account,owner,{action:'catalog_preview',kind,rows})
+ assert.equal(preview.code,200);assert.deepEqual(preview.data.rows.map(r=>r.status),['changed','new'])
+ const batchId=preview.data.batchId,request={action:'catalog_publish',kind,batchId,selected:[first],expectedReview:preview.data.review}
+ const result=await call(account,owner,request);assert.equal(result.code,200);assert.equal(result.data.count,1)
+ const current=await get(fixture.collection+'/'+first);assert.equal(current.source,rows[0].source);assert.deepEqual(current.unexposed,old.unexposed);assert.equal(await get(fixture.collection+'/'+second),null)
+ const batch=await get('catalogImports/'+batchId);assert.equal(batch.entries.length,1);assert.equal(batch.entries[0].id,first)
+ assert.equal((await call(account,owner,request)).code,409)
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind,batchId})).code,200)
+ assert.deepEqual(await get(fixture.collection+'/'+first),old);assert.equal(await get(fixture.collection+'/'+second),null)
+})
+
+test('catalog service publication rejects stale target and commit failure leaves target batch and audit unchanged',async t=>{
+ const id='r302_atomic_service',row={id,name:'Fictional atomic service',source:'https://example.test/atomic',verifiedAt:'2026-02-01'}
+ installBoundary(t)
+ const preview=await call(account,owner,{action:'catalog_preview',kind:'services',rows:[row]})
+ const batchId=preview.data.batchId,request={action:'catalog_publish',kind:'services',batchId,selected:[id],expectedReview:preview.data.review}
+ await write('services/'+id,{name:'Different concurrent service'})
+ assert.equal((await call(account,owner,request)).code,409)
+ assert.equal((await get('catalogImports/'+batchId)).stage,'review');assert.equal((await get('services/'+id)).name,'Different concurrent service')
+ const secondId='r302_failed_service',second=await call(account,owner,{action:'catalog_preview',kind:'services',rows:[{...row,id:secondId}]})
+ const secondBatch=second.data.batchId,baseFetch=globalThis.fetch
+ let attemptedWrites
+ t.mock.method(globalThis,'fetch',async(url,opts)=>{if(String(url).startsWith('https://firestore.googleapis.com/')&&String(url).endsWith(':commit')){attemptedWrites=JSON.parse(opts.body).writes;return Response.json({error:'synthetic commit failure'},{status:503})}return baseFetch(url,opts)})
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'services',batchId:secondBatch,selected:[secondId],expectedReview:second.data.review})).code,409)
+ assert.equal(attemptedWrites.length,3);assert(attemptedWrites.some(w=>w.update.name.includes('/auditLog/')))
+ assert.equal(await get('services/'+secondId),null);assert.equal((await get('catalogImports/'+secondBatch)).stage,'review')
+})
+
+test('catalog service source safety previews exact keys and invalidation then restores original evidence',async t=>{
+ installBoundary(t)
+ const id='r303_service',old={name:'Fictional R303 service',docs:['Keep','Old'],documentKeys:['keep-key','old-key'],fees:[{label:'Fee',price:'10',state:'current',privateHint:'keep'}],checkedFields:['docs','fees','current-tariff'],unresolvedFields:['existing'],checkedAt:'2026-02-01',sourceUrl:'https://example.gov.eg/original',source:'Old source',extra:'retained'}
+ await write('services/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'services',rows:[{id,name:old.name,docs:['Keep','New'],fees:[{label:'Fee',price:'20'}],source:'https://example.test/manual',verifiedAt:'2026-02-01'}]})
+ assert.equal(p.code,200)
+ const v=p.data.rows[0].value
+ assert.deepEqual(v.checkedFields,[]);assert(v.unresolvedFields.includes('current-tariff'));assert.equal(v.documentKeys[0],'keep-key');assert.notEqual(v.documentKeys[1],'old-key');assert.equal(v.fees[0].state,'unconfirmed');assert.equal(v.contentEdit.verification,'unconfirmed')
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'services',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const saved=await get('services/'+id)
+ assert.equal(saved.extra,'retained');assert.equal(saved.checkedAt,old.checkedAt);assert.equal(saved.fees[0].privateHint,'keep');assert.deepEqual(saved.checkedFields,[]);assert.deepEqual(saved.documentKeys,v.documentKeys)
+ const repeated=await call(account,owner,{action:'catalog_preview',kind:'services',rows:[{id,name:old.name,docs:['Keep','New'],fees:[{label:'Fee',price:'20'}],source:'https://example.test/manual',verifiedAt:'2026-02-01'}]});assert.equal(repeated.code,200);assert.equal(repeated.data.rows[0].status,'same');assert.equal(repeated.data.batchId,'')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'services',batchId:p.data.batchId})).code,200)
+ assert.deepEqual(await get('services/'+id),old)
+})
+
+test('school catalog import invalidates changed field evidence and exact rollback restores prior verification',async t=>{
+ installBoundary(t)
+ const id='r308_school',old={name:'Fictional school308',gov:'القاهرة',address:'Old address',phone:'123',coordinatesVerified:true,fieldSources:{address:{url:'https://example.gov.eg/old',checkedAt:'2026-02-01'},phone:{url:'https://example.gov.eg/phone',checkedAt:'2026-02-01'}},extra:'keep'}
+ await write('schoolsCatalog/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'schools',rows:[{id,name:old.name,gov:old.gov,address:'New address',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ const value=p.data.rows[0].value;assert.equal(value.fieldSources.address,undefined);assert.equal(value.coordinatesVerified,false);assert.equal(value.schoolEdit.verification,'unconfirmed')
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'schools',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('schoolsCatalog/'+id);assert.deepEqual(current.fieldSources.phone,old.fieldSources.phone);assert.equal(current.address,'New address');assert.equal(current.extra,'keep')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'schools',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('schoolsCatalog/'+id),old)
+})
+
+test('intercity import invalidates inherited schedule and fare checks, rollback restores exact prior fields',async t=>{
+ installBoundary(t)
+ const id='r310_intercity',old={company:'Fictional carrier',route:'Old route',from:'A',to:'B',schedule:'Old timetable',fare:'100',fareVerifiedAt:'2026-02-01',scheduleVerifiedAt:'2026-02-01',extra:'keep'}
+ await write('intercityData/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'intercity',rows:[{id,company:old.company,route:'New route',from:'A',to:'B',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ const value=p.data.rows[0].value;assert.equal(value.fareVerifiedAt,null);assert.equal(value.scheduleVerifiedAt,null);assert.deepEqual(value.contentEdit.fields,['route'])
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'intercity',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('intercityData/'+id);assert.equal(current.scheduleVerifiedAt,null);assert.equal(current.fareVerifiedAt,null);assert.equal(current.fare,'100');assert.equal(current.schedule,'Old timetable');assert.equal(current.extra,'keep');assert.equal(current.contentEdit.verification,'unconfirmed')
+ const repeated=await call(account,owner,{action:'catalog_preview',kind:'intercity',rows:[{id,company:old.company,route:'New route',from:'A',to:'B',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(repeated.data.batchId,'')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'intercity',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('intercityData/'+id),old)
+})
+
+test('train import clears inherited schedule and price checks, exact rollback restores original markers',async t=>{
+ installBoundary(t)
+ const id='r311_train',old={type:'train',no:'9999',line:'Fictional A to B',dep:'10:00',arr:'11:00',stops:['A','B'],price:'100',scheduleVerifiedAt:'2026-02-01',priceVerifiedAt:'2026-02-01',fareVerifiedAt:'2026-02-01',extra:'keep'}
+ await write('transitData/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'transit',rows:[{id,type:'train',no:old.no,line:old.line,dep:'12:00',source:'https://example.test/manual',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ const value=p.data.rows[0].value;assert.equal(value.scheduleVerifiedAt,null);assert.equal(value.priceVerifiedAt,null);assert.equal(value.currentOperationConfirmed,false)
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'transit',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('transitData/'+id);assert.equal(current.dep,'12:00');assert.equal(current.scheduleVerifiedAt,null);assert.equal(current.priceVerifiedAt,null);assert.deepEqual(current.stops,old.stops);assert.equal(current.extra,'keep')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('transitData/'+id),old)
+})
+
+test('guide import replaces stale editor source and rollback restores exact old attribution',async t=>{
+ installBoundary(t)
+ const id='r312_guide',old={type:'qa',q:'Fictional question',a:'Old nonclinical text',age:'Family',extra:'keep',contentEdit:{sourceUrl:'https://example.test/old',sourceDate:'2026-01-01',fields:['a'],verification:'unconfirmed'}}
+ await write('familyGuides/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'guides',rows:[{id,type:'qa',q:old.q,a:'New nonclinical text',source:'https://example.test/new',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ assert.equal(p.data.rows[0].value.contentEdit.sourceUrl,'https://example.test/new')
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'guides',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('familyGuides/'+id);assert.equal(current.a,'New nonclinical text');assert.equal(current.age,'Family');assert.equal(current.extra,'keep');assert.equal(current.contentEdit.sourceUrl,'https://example.test/new')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'guides',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('familyGuides/'+id),old)
+})
+
+test('ordinary bus import replaces stale editor attribution, clears fare check and restores exact snapshot on rollback',async t=>{
+ installBoundary(t)
+ const id='r313_bus',old={type:'bus',no:'Fictional bus313',route:'Old route',fare:'100',fareVerifiedAt:'2026-02-01',scheduleVerifiedAt:'2026-02-01',extra:'keep',contentEdit:{sourceUrl:'https://example.test/old',sourceDate:'2026-01-01',fields:['route'],verification:'unconfirmed'}}
+ await write('transitData/'+id,old)
+ const p=await call(account,owner,{action:'catalog_preview',kind:'transit',rows:[{id,type:'bus',no:old.no,route:'New route',source:'https://example.test/new',verifiedAt:'2026-03-01'}]});assert.equal(p.code,200)
+ assert.equal((await call(account,owner,{action:'catalog_publish',kind:'transit',batchId:p.data.batchId,selected:[id],expectedReview:p.data.review})).code,200)
+ const current=await get('transitData/'+id);assert.equal(current.fareVerifiedAt,null);assert.equal(current.fare,'100');assert.equal(current.extra,'keep');assert.equal(current.contentEdit.sourceUrl,'https://example.test/new')
+ assert.equal((await call(account,owner,{action:'catalog_rollback',kind:'transit',batchId:p.data.batchId})).code,200);assert.deepEqual(await get('transitData/'+id),old)
+})

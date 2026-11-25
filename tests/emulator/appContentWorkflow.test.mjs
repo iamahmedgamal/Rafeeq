@@ -254,3 +254,80 @@ test('document issuer stays coupled to reviewed document in atomic save and rest
  assert.equal((await call('save',{baseRevision:latest.body.revision,value})).status,409)
  const current=await call('read');const restore=await call('restore',{baseRevision:current.body.revision,version:first.body.version});assert.equal(restore.status,200);assert.notEqual(restore.body.version,first.body.version);assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),3)
 })
+
+test('new variant authoring is revision-safe atomic audited and restorable without changing builtin variants',async t=>{
+ boundary(t);await reset()
+ const row={kind:'variantCreate',serviceId:'id-card',variantId:'custom-emulator-one',patch:{name:'Synthetic new variant',docs:['Synthetic document'],steps:['Synthetic step'],note:'Synthetic isolated test only'},sourceUrl:'https://example.test/source',sourceDate:'2026-11-25'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,variantId:'renew'}]}})).status,400)
+ const first=await call('save',{baseRevision:null,value});assert.equal(first.status,200);assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1)
+ const head=await call('read'),changed={...value,items:[{...row,patch:{...row.patch,name:'Edited synthetic variant'}}]}
+ const replies=await Promise.all([call('save',{baseRevision:head.body.revision,value:changed}),call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})])
+ assert.deepEqual(replies.map(r=>r.status).sort(),[200,409])
+ const before=await read('settings/appContent');fault='commit-fail';assert.equal((await call('save',{baseRevision:before.updateTime,value:{schemaVersion:1,items:[{...row,patch:{...row.patch,name:'Must not commit'}}]}})).status,503);assert.deepEqual(await read('settings/appContent'),before);fault=''
+ const latest=await call('read');assert.equal((await call('restore',{baseRevision:latest.body.revision,version:first.body.version})).status,200);assert.deepEqual((await call('read')).body.value,value)
+ const baseline=(await call('history')).body.rows.find(x=>x.source==='baseline'),now=await call('read');assert.equal((await call('restore',{baseRevision:now.body.revision,version:baseline.id})).status,200);assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]})
+})
+
+test('new country visa addition uses existing settings scope and atomic revision restore without new fee or medical fields',async t=>{
+ boundary(t);await reset()
+ const row={kind:'visaCreate',countryId:'custom-qa-country',typeId:'custom-qa-visa',patch:{country:'Synthetic country',countryEn:'Synthetic country',intro:'Synthetic only',name:'Synthetic visa',eligibility:'Synthetic eligibility',docs:['Synthetic document'],steps:['Synthetic step'],where:['Synthetic destination'],caveats:['Synthetic caution']},sourceUrl:'https://example.test/source',sourceDate:'2026-11-25'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,patch:{...row.patch,medical:'Unsupported field'}}]}})).status,400)
+ const saved=await call('save',{baseRevision:null,value});assert.equal(saved.status,200);assert.equal(await count('auditLog'),1);assert.deepEqual((await call('read')).body.value,value)
+ const head=await call('read');assert.equal((await call('save',{baseRevision:null,value:{schemaVersion:1,items:[]}})).status,409)
+ fault='commit-fail';assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})).status,503);fault='';assert.deepEqual((await call('read')).body.value,value)
+ const baseline=(await call('history')).body.rows.find(x=>x.source==='baseline');assert.equal((await call('restore',{baseRevision:head.body.revision,version:baseline.id})).status,200);assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]})
+})
+
+test('school document publication is scoped atomic revision-safe and restorable',async t=>{
+ boundary(t);await reset()
+ const [{SCHOOL_FLOWS},{schoolDocumentId}]=await Promise.all([import('../../src/data/schoolFlows.js'),import('../../src/utils/schoolContent.js')]),flow=SCHOOL_FLOWS[0]
+ const row={kind:'schoolDocument',itemId:flow.id,rowId:schoolDocumentId(flow.docs[0],0),patch:{text:'Synthetic local document',classification:'document',serviceId:'birth-cert'},sourceUrl:'https://example.test/school',sourceDate:'2026-11-25'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,rowId:'missing'}]}})).status,400)
+ const first=await call('save',{baseRevision:null,value});assert.equal(first.status,200);assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1)
+ const head=await call('read');fault='commit-fail';assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})).status,503);fault='';assert.deepEqual((await call('read')).body.value,value)
+ assert.equal((await call('save',{baseRevision:null,value})).status,409)
+ const changed={schemaVersion:1,items:[{...row,patch:{text:'Synthetic guidance',classification:'guidance'}}]};assert.equal((await call('save',{baseRevision:head.body.revision,value:changed})).status,200)
+ const current=await call('read');assert.equal((await call('restore',{baseRevision:current.body.revision,version:first.body.version})).status,200);assert.deepEqual((await call('read')).body.value,value)
+})
+
+test('new school document creation is scoped atomic revision-safe and restorable',async t=>{
+ boundary(t);await reset()
+ const {SCHOOL_FLOWS}=await import('../../src/data/schoolFlows.js'),flow=SCHOOL_FLOWS[0]
+ const row={kind:'schoolDocumentCreate',itemId:flow.id,rowId:'custom-new-proof',patch:{text:'Synthetic local document',classification:'document',serviceId:'birth-cert'},sourceUrl:'https://example.test/school',sourceDate:'2026-11-25'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,rowId:'missing'}]}})).status,400)
+ const first=await call('save',{baseRevision:null,value});assert.equal(first.status,200);assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1)
+ const head=await call('read');fault='commit-fail';assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})).status,503);fault='';assert.deepEqual((await call('read')).body.value,value)
+ assert.equal((await call('save',{baseRevision:null,value})).status,409)
+ const changed={schemaVersion:1,items:[{...row,patch:{text:'Synthetic guidance',classification:'guidance'}}]};assert.equal((await call('save',{baseRevision:head.body.revision,value:changed})).status,200)
+ const current=await call('read');assert.equal((await call('restore',{baseRevision:current.body.revision,version:first.body.version})).status,200);assert.deepEqual((await call('read')).body.value,value)
+})
+
+test('first variant on unbranched builtin is revision-safe atomic audited and restorable without changing builtin variants',async t=>{
+ boundary(t);await reset()
+ const row={kind:'variantCreate',serviceId:'tax-card',variantId:'custom-emulator-one',patch:{name:'Synthetic new variant',docs:['Synthetic document'],steps:['Synthetic step'],note:'Synthetic isolated test only'},sourceUrl:'https://example.test/source',sourceDate:'2026-11-25'},value={schemaVersion:1,items:[row]}
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ assert.equal((await call('save',{baseRevision:null,value:{...value,items:[{...row,variantId:'__proto__'}]}})).status,400)
+ const first=await call('save',{baseRevision:null,value});assert.equal(first.status,200);assert.deepEqual((await call('read')).body.value,value);assert.equal(await count('auditLog'),1)
+ const head=await call('read'),changed={...value,items:[{...row,patch:{...row.patch,name:'Edited synthetic variant'}}]}
+ const replies=await Promise.all([call('save',{baseRevision:head.body.revision,value:changed}),call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})])
+ assert.deepEqual(replies.map(r=>r.status).sort(),[200,409])
+ const before=await read('settings/appContent');fault='commit-fail';assert.equal((await call('save',{baseRevision:before.updateTime,value:{schemaVersion:1,items:[{...row,patch:{...row.patch,name:'Must not commit'}}]}})).status,503);assert.deepEqual(await read('settings/appContent'),before);fault=''
+ const latest=await call('read');assert.equal((await call('restore',{baseRevision:latest.body.revision,version:first.body.version})).status,200);assert.deepEqual((await call('read')).body.value,value)
+ const baseline=(await call('history')).body.rows.find(x=>x.source==='baseline'),now=await call('read');assert.equal((await call('restore',{baseRevision:now.body.revision,version:baseline.id})).status,200);assert.deepEqual((await call('read')).body.value,{schemaVersion:1,items:[]})
+})
+
+
+test('custom variant logistics are paired atomic stale-fenced and removed together',async t=>{
+ boundary(t);await reset()
+ const creation={kind:'variantCreate',serviceId:'tax-card',variantId:'custom-logistics-proof',patch:{name:'Synthetic case',docs:['Synthetic doc'],steps:['Synthetic step'],note:'Synthetic only'},sourceUrl:'https://example.test/source',sourceDate:'2026-11-25'},logistics={kind:'variantLogistics',serviceId:creation.serviceId,variantId:creation.variantId,patch:{online:'Synthetic logistics',duration:'Unknown duration'},sourceUrl:'https://example.test/logistics',sourceDate:'2026-11-25'},value={schemaVersion:1,items:[creation,logistics]}
+ assert.equal((await call('save',{baseRevision:null,value:{schemaVersion:1,items:[logistics]}})).status,400)
+ assert.equal((await call('save',{baseRevision:null,value},'limited@example.test')).status,403)
+ const saved=await call('save',{baseRevision:null,value});assert.equal(saved.status,200);const head=await call('read');assert.deepEqual(head.body.value,value)
+ fault='commit-fail';assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})).status,503);fault='';assert.deepEqual((await call('read')).body.value,value)
+ assert.equal((await call('save',{baseRevision:null,value:{schemaVersion:1,items:[]}})).status,409)
+ assert.equal((await call('save',{baseRevision:head.body.revision,value:{schemaVersion:1,items:[]}})).status,200);const now=await call('read');assert.equal((await call('restore',{baseRevision:now.body.revision,version:saved.body.version})).status,200);assert.deepEqual((await call('read')).body.value,value)
+})

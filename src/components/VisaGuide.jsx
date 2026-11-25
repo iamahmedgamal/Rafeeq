@@ -1,11 +1,11 @@
 import {travelOverviewFor,mergeTravelCenters,visaContactFor}from '../utils/travelContent'
 import {VISA_COST_STATES}from '../utils/visaPractical'
 import { useEffect, useState } from 'react'
-import { mergeVisaDocumentOverrides } from '../utils/visaDocumentOverrides'
+import { mergeVisaDocumentOverrides, visaChecklistRevision } from '../utils/visaDocumentOverrides'
 import { Check, ExternalLink, FileText } from 'lucide-react'
-import { VISA_GUIDES } from '../data/visaGuides'
+import { VISA_GUIDES as BUILTIN_VISA_GUIDES } from '../data/visaGuides'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { normalizeAppContent, visaNoteFor, visaProcedureFor, visaEligibilityFor, visaPracticalFor } from '../utils/appContent'
+import { normalizeAppContent, mergeVisaCreations, visaNoteFor, visaProcedureFor, visaEligibilityFor, visaPracticalFor } from '../utils/appContent'
 
 const KIND = { official: 'رسمي', 'official-listing': 'قائمة على منصة رسمية', 'authorized-agent': 'وكيل معتمد' }
 
@@ -24,11 +24,13 @@ function ReferenceSource({item,fields,testId}){
 }
 export default function VisaGuide() {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
-  const [ci, setCi] = useState(0)
-  const [ti, setTi] = useState(0)
-  const [prepared, setPrepared] = useState({})
-  const g = VISA_GUIDES[ci]
-  const t = g.types[ti] || g.types[0]
+  const [ci, setCi] = useState('')
+  const [ti, setTi] = useState('')
+  const [preparationMarks, setPreparationMarks] = useState({revision:'',marks:{}})
+  const VISA_GUIDES=mergeVisaCreations(BUILTIN_VISA_GUIDES,appContent?.items)
+  const g = VISA_GUIDES.find(x=>x.id===ci) || VISA_GUIDES[0]
+  const t = g.types.find(x=>x.id===ti) || g.types[0]
+  const selectionRemoved=!!ci&&!VISA_GUIDES.some(x=>x.id===ci)||!!ti&&!g.types.some(x=>x.id===ti)
   const procedure = visaProcedureFor(appContent?.items, g.id, t.id)
   const overview=travelOverviewFor(appContent?.items,g.id)
   const contactOverride=visaContactFor(appContent?.items,g.id,t.id)
@@ -38,16 +40,20 @@ export default function VisaGuide() {
   const practical=visaPracticalFor(appContent?.items,g.id,t.id)
   const eligibility = visaEligibilityFor(appContent?.items, g.id, t.id)
   const prep = mergeVisaDocumentOverrides(g.id, t, appContent?.items)
-  const documentRevision = JSON.stringify([...prep.documents, ...prep.guidance].map(row => [row.id, row.text, row.contentSource]))
-  useEffect(() => { setPrepared({}) }, [documentRevision])
+  const documentRevision = visaChecklistRevision(prep,t,g.sources)
+  useEffect(()=>{setPreparationMarks(current=>current.revision===documentRevision?current:{revision:documentRevision,marks:{}})},[documentRevision])
+  const prepared=preparationMarks.revision===documentRevision?preparationMarks.marks:{}
+  const setPrepared=update=>setPreparationMarks(current=>({revision:documentRevision,marks:typeof update==='function'?update(current.revision===documentRevision?current.marks:{}):update}))
   const byId = Object.fromEntries(g.sources.map(s => [s.id, s]))
   return (
     <div className="space-y-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2" data-testid="visa-guide">
       <div className="space-y-1"><h3 className="text-base font-extrabold">تأشيرتك والأوراق المطلوبة</h3><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">١. اختار الدولة والغرض. ٢. راجع القائمة. ٣. جهّز الأوراق واتأكد من جهة التقديم.</p></div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="space-y-1 text-xs font-bold"><span>١ · الدولة</span><select aria-label="دولة التأشيرة" value={ci} onChange={event=>{setCi(Number(event.target.value));setTi(0);setPrepared({})}} className="min-h-12 w-full min-w-0 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">{VISA_GUIDES.map((x,i)=><option key={x.id} value={i}>{x.country}</option>)}</select></label>
-        <label className="space-y-1 text-xs font-bold"><span>٢ · نوع التأشيرة</span><select aria-label="نوع التأشيرة" value={ti} onChange={event=>{setTi(Number(event.target.value));setPrepared({})}} className="min-h-12 w-full min-w-0 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">{g.types.map((x,i)=><option key={x.id} value={i}>{x.name}</option>)}</select></label>
+        <label className="space-y-1 text-xs font-bold"><span>١ · الدولة</span><select aria-label="دولة التأشيرة" value={g.id} onChange={event=>{setCi(event.target.value);setTi('');setPrepared({})}} className="min-h-12 w-full min-w-0 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">{VISA_GUIDES.map(x=><option key={x.id} value={x.id}>{x.country}</option>)}</select></label>
+        <label className="space-y-1 text-xs font-bold"><span>٢ · نوع التأشيرة</span><select aria-label="نوع التأشيرة" value={t.id} onChange={event=>{setTi(event.target.value);setPrepared({})}} className="min-h-12 w-full min-w-0 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">{g.types.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
       </div>
+      {selectionRemoved&&<p role="status" className="rounded-xl border border-amber-300 p-3 text-xs leading-6">الدولة أو النوع اللي اخترته لم يعد متاحًا في النسخة الجديدة. المعروض الآن موضح في الاختيارات والعنوان؛ اختار من جديد قبل تجهيز الأوراق.</p>}
+      {t.creationSource&&<p data-testid="visa-created-source" className="rounded-xl border border-amber-300 p-3 text-xs leading-6">حالة أضيفت من الداشبورد، ليست تأكيد أهلية أو قبول أو اكتمال أوراق. الرسوم والفحص الطبي غير مؤكدة. <a href={t.creationSource.url} target="_blank" rel="noreferrer" className="font-bold underline">مصدر الحالة</a> · اتقرا <bdi dir="ltr">{t.creationSource.date}</bdi></p>}
       <p data-testid="visa-selected-type" className="rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold leading-6 text-brand dark:text-mint">{g.country} · {t.name}</p>
       <details className="text-xs leading-6 text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">حدود الدليل ومراجعة المصادر · <bdi dir="ltr" className="inline-block whitespace-nowrap">{g.readAt}</bdi></summary><p className="pt-1">{overview?.patch.intro||g.intro}{overview?.patch.intro&&<ReferenceSource testId="travel-intro-source" item={overview} fields="المقدمة فقط"/>} تاريخ اطلاعنا على المصادر: {g.readAt} (مش تاريخ نشرها).</p></details>
       <div className="space-y-3 rounded-2xl bg-paper p-3 text-xs leading-6 dark:bg-night">
@@ -55,7 +61,7 @@ export default function VisaGuide() {
         {!!prep.guidance.length&&<section className="space-y-2 rounded-xl border border-amber-200 p-3 dark:border-amber-900"><h4 className="text-xs font-bold">شروط وتنبيهات، مش أوراق تتحط عليها علامة تجهيز</h4>{prep.guidance.map(d=><p key={d.id} className="text-xs leading-6">{d.text}{d.contentSource ? <a href={d.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل البند · <bdi dir="ltr">{d.contentSource.date}</bdi></a> : <Srcs ids={d.src} byId={byId}/>}</p>)}</section>}
         <section aria-label="قائمة تجهيز أوراق التأشيرة" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="flex items-center gap-2 text-sm font-extrabold"><FileText size={17}/>قائمة تجهيز الأوراق</h4><span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:text-mint">{Object.values(prepared).filter(Boolean).length} / {prep.documents.length} اتجهز</span></div>
-          <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">علامة التجهيز للمراجعة هنا بس، مش حفظ مستندات ولا تأكيد قبولها. الاختيارات بتتصفّر عند تغيير الدولة أو النوع أو مغادرة الصفحة.</p>
+          <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">علامة التجهيز للمراجعة هنا بس، مش حفظ مستندات ولا تأكيد قبولها. الاختيارات بتتصفّر عند تغيير الدولة أو النوع أو الأوراق أو مصادرها وجهة استخراجها، أو مغادرة الصفحة.</p>
           {!prep.documents.length&&<p className="rounded-xl bg-white p-3 text-xs dark:bg-night-2">مفيش قائمة أوراق موثّقة نقدر نعمل لها متابعة هنا. راجع التنبيهات وجهة التقديم، مش معناها إن التأشيرة من غير أوراق.</p>}
           <ol className="space-y-2">{prep.documents.map(d=><li key={d.id} className="space-y-2 rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2"><label className="flex min-h-11 cursor-pointer items-start gap-3"><input type="checkbox" checked={!!prepared[d.id]} onChange={event=>setPrepared(current=>({...current,[d.id]:event.target.checked}))} className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"/><span className="min-w-0 text-xs font-bold leading-6">{d.text}</span>{prepared[d.id]&&<Check size={16} className="mt-1 shrink-0 text-brand"/>}</label><p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">مصدر البند:{d.contentSource ? <a data-testid="visa-document-source" href={d.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل البند · <bdi dir="ltr">{d.contentSource.date}</bdi></a> : <Srcs ids={d.src} byId={byId}/>}</p><p className="border-t border-line pt-2 text-[11px] leading-5 text-slate-600 dark:border-night-line dark:text-slate-300"><b>تجهّزه منين؟</b> {d.issuer?.text||'جهة الاستخراج وعنوانها: غير موثّقين هنا. راجع مصدر البند قبل التحرك.'}</p>{d.issuer&&<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"><a href={d.issuer.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 font-bold text-brand underline dark:text-mint">جهة استخراج الورقة<ExternalLink size={13}/></a>{d.issuer.directoryUrl&&<a href={d.issuer.directoryUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">دليل الفروع الرسمي</a>}<span className="text-slate-500">اتقرا <bdi dir="ltr">{d.issuer.readAt}</bdi></span></div>}</li>)}</ol>
         </section>

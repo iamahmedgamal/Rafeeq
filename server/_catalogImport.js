@@ -1,3 +1,9 @@
+import {catalogBusValue} from './_catalogBusSafety.js'
+import {catalogGuideValue} from './_catalogGuideSafety.js'
+import {catalogTrainValue} from './_catalogTrainSafety.js'
+import {catalogIntercityValue} from './_catalogIntercitySafety.js'
+import {catalogSchoolValue} from './_catalogSchoolSafety.js'
+import {catalogServiceValue} from './_catalogServiceSafety.js'
 import { matchesCatalogReview } from '../src/admin/catalogReview.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
@@ -84,11 +90,11 @@ export function normalizeCatalogRow(kind,row) {
 }
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value
 const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b))
-export function compareCatalogRow(row,before){
+export function compareCatalogRow(row,before,kind){
   if(!before)return 'new'
   if(row.targetNo&&typeof before.sourceDocumentDate==='string'&&before.sourceDocumentDate>row.sourceDocumentDate)return 'older'
   if(typeof before.verifiedAt==='string'&&before.verifiedAt>row.verifiedAt)return 'older'
-  return Object.entries(row).every(([key,value])=>equal(before[key],value))?'same':'changed'
+  return Object.entries(row).every(([key,value])=>kind==='services'&&key==='fees'&&Array.isArray(before.fees)?equal(before.fees.map(fee=>({label:fee.label,price:String(fee.price)})),value.map(fee=>({label:fee.label,price:String(fee.price)}))):equal(before[key],value))?'same':'changed'
 }
 
 export function planCatalogRollback(batchId,batch,reads) {
@@ -150,9 +156,10 @@ export async function handleCatalogImport(req,res){
         const before=await read(c+'/'+row.id)
         const fields=before?fromFsDoc(before):null
         const bundledPrevious=kind==='transit'&&row.value.targetNo?PUBLIC_BUSES.find(item=>item.no===row.value.targetNo):undefined
-        const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields)
-        const previous=Object.fromEntries([...Object.keys(row.value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
-        return {...row,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
+        const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields,kind)
+        const value=['new','changed'].includes(status)?kind==='services'?catalogServiceValue(row.id,row.value,fields,now):kind==='schools'?catalogSchoolValue(row.id,row.value,fields):kind==='intercity'?catalogIntercityValue(row.value,fields):kind==='transit'&&row.value.type==='train'?catalogTrainValue(row.value,fields):kind==='guides'?catalogGuideValue(row.value,fields):kind==='transit'&&row.value.type==='bus'?catalogBusValue(row.value,fields):row.value:row.value
+        const previous=Object.fromEntries([...Object.keys(value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
+        return {...row,value,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
       }))
       const entries=result.filter(row=>['new','changed'].includes(row.status))
       const id=randomUUID()

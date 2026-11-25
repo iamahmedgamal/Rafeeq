@@ -1,5 +1,5 @@
-import FamilyGuideHistory from './FamilyGuideHistory'
-import {commitFamilyGuideChange} from './familyGuideHistory'
+import FamilyGuideHistory from './FamilyGuideHistory.jsx'
+import {commitFamilyGuideChange} from './familyGuideHistory.js'
 import {invalidateRefCache} from '../utils/refCache'
 import {FAMILY_GUIDE_FIELDS,familyGuideForm,familyGuideDraft} from './familyGuideEditor'
 import {useRef,useState} from 'react'

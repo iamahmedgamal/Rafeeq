@@ -3,7 +3,7 @@ import {invalidateRefCache} from '../utils/refCache'
 import {useEffect,useRef,useState} from 'react'
 import {collection,doc,getDocFromServer,runTransaction,serverTimestamp} from 'firebase/firestore'
 import {auth,db} from '../firebase'
-import {commitTransportChange,transportRestoreSnapshot} from './transportHistory'
+import {commitTransportChange,transportRestoreSnapshot} from './transportHistory.js'
 import {Button,Card,inputCls} from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
 export default function TransportHistory({canEdit,collectionName,disabled,onChanged,onBusyChange,onReviewChange}){
