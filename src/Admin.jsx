@@ -1,3 +1,4 @@
+import {adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
 import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
 import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
 import {profilePatch} from './admin/userProfilePatch'
@@ -28,7 +29,7 @@ import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/famil
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,disableNetwork,doc,documentId,enableNetwork,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,where} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,documentId,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {invalidateRefCache} from './utils/refCache'
@@ -116,7 +117,8 @@ function AdminSession({s}){
   const rollingBackNavigation=useRef(false)
   const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false,ticketsLoaded:false})
   const [staticLoading,setStaticLoading]=useState(true)
-  const loadRevision=useRef(0)
+  const loadRevision=useRef(0),dataSnapshot=useRef(d),activeLoad=useRef(false),queuedLoad=useRef([])
+  dataSnapshot.current=d
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
@@ -374,15 +376,22 @@ function AdminSession({s}){
     finally{pendingAction.current=false;setSaving(false)}
   }
 
-  const loadStatic=async(reconnect=false)=>{
-    if(settingsReview||settingsDirty&&!window.confirm('فيه إعدادات غير محفوظة. تتجاهلها وتعيد القراءة؟'))return
+  const settingsLoadGuard=useRef({});settingsLoadGuard.current={review:settingsReview,dirty:settingsDirty}
+  const loadStatic=async(reconnect=false,explicit,force=!!explicit)=>{
+    const wanted=explicit||adminSourcesForTab(selectedTab)
+    if(activeLoad.current){queuedLoad.current.push({wanted,force});return}
+    activeLoad.current=true
+    try{
+    const requested=new Set(wanted.filter(key=>force||!sourceHasData(dataSnapshot.current.sources?.[key])))
+    if(!requested.size)return
+    if(requested.has('settings')&&(settingsLoadGuard.current.review||settingsLoadGuard.current.dirty&&!window.confirm('فيه إعدادات غير محفوظة. تتجاهلها وتعيد القراءة؟')))return
     const revision=++loadRevision.current
     setStaticLoading(true)
-    setSettingsReady(false)
+    if(requested.has('settings'))setSettingsReady(false)
     const canReadUsers=can(s,'outbound')||can(s,'tickets')
     const canReadPayments=can(s,'payments')||can(s,'settings')
     const canReadAi=can(s,'ai')||can(s,'settings')
-    const sources={
+    const availableSources={
       settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
       eventsTotal:()=>cnt(col('events')),
       installs:()=>cnt(query(col('events'),where('p','==','install'))),
@@ -396,49 +405,61 @@ function AdminSession({s}){
       ai:canReadAi?()=>rows(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)),x=>x.data()):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
-    setAiStats(summarizeAiUsage(null))
-    setD(prev=>pendingAdminSources(prev,sources))
-    if(reconnect===true){try{await disableNetwork(db);await enableNetwork(db)}catch{/* Source readers below report the current failure. */}}
+    const sources=selectAdminReaders(availableSources,selectedTab,[...requested])
+    if(!Object.keys(sources).length){activeLoad.current=false;setStaticLoading(false);return}
+    if(Object.hasOwn(sources,'ai'))setAiStats(summarizeAiUsage(null))
+    dataSnapshot.current=pendingAdminSources(dataSnapshot.current,sources)
+    setD(dataSnapshot.current)
+    // Do not reconnect Firestore: reconnecting replays unrelated listeners and costs reads.
+    void reconnect
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
-    if(revision!==loadRevision.current)return
-    const {settings,eventsTotal,installs,usersTotal,staff,users,events,redemptions,payments,profiles,ai,tokens}=result
+    if(revision!==loadRevision.current){activeLoad.current=false;return}
+    const previous=dataSnapshot.current,retained=(key,value)=>result[key]||{state:previous.sources?.[key]||'not_requested',value}
+    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),staff=retained('staff',previous.staff),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount)
     const apd=settings.value||{}
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
-    if(sourceHasData(settings.state)){
+    if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
       settingsRaw.current=apd;settingsCapture.current=true
       setSettingsReady(true)
       setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setAdsOn(!!apd.adsEnabled);setLatestBuild(String(apd.latestBuild||''));setBundleUrl(apd.bundleUrl||'');setTariffsUpdatedAt(apd.tariffsUpdatedAt||'');setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||39));setProPriceYearly(String(apd.proPriceYearly||299));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||'https://rafeeq-eg.vercel.app/')
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       if(Number(apd.peakLive||0)>peakLive)setPeakLive(Number(apd.peakLive));setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
     }
-    setAiStats(summarizeAiUsage(ai.value))
-    setD(prev=>({...prev,
+    if(Object.hasOwn(result,'ai'))setAiStats(summarizeAiUsage(ai.value))
+    const prev=dataSnapshot.current
+    const nextData={...prev,
       st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value},
       staff:staff.value||[],users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
       payReqs:payments.value||[],cProfs:profiles.value||[],apk:sourceHasData(settings.state)?apkUrl:prev.apk,
       notice:sourceHasData(settings.state)?appNotice:prev.notice,tokensCount:tokens.value,
       usersLoaded:sourceHasData(users.state),paymentsLoaded:sourceHasData(payments.state),profilesLoaded:sourceHasData(profiles.state),
-      sources:Object.fromEntries(Object.entries(result).map(([key,entry])=>[key,entry.state]))
-    }))
+      sources:{...prev.sources,...Object.fromEntries(Object.entries(result).map(([key,entry])=>[key,entry.state]))}
+    }
+    dataSnapshot.current=nextData;setD(nextData)
+    activeLoad.current=false
     setStaticLoading(false)
+    }finally{
+      activeLoad.current=false;setStaticLoading(false)
+      const next=queuedLoad.current.shift();if(next)await loadStatic(false,next.wanted,next.force)
+    }
   }
 
+  useEffect(()=>()=>{loadRevision.current++;queuedLoad.current=[]},[])
   useEffect(()=>{
     if(!role)return
     loadStatic()
+  },[role,selectedTab])
+  const [pageVisible,setPageVisible]=useState(()=>document.visibilityState!=='hidden')
+  useEffect(()=>{const changed=()=>setPageVisible(document.visibilityState!=='hidden');document.addEventListener('visibilitychange',changed);return()=>document.removeEventListener('visibilitychange',changed)},[])
+  useEffect(()=>{
+    if(!role||!pageVisible)return
     const unsubs=[]
-    if(can(s,'tickets')){
-      unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(snap.metadata.fromCache)return;setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
-    }
-    if(can(s,'outbound')){
-      unsubs.push(onSnapshot(query(col('messages'),orderBy('ts','desc'),limit(60)),snap=>setD(p=>({...p,msgs:snap.docs.map(x=>({...x.data(),id:x.id}))})),()=>{}))
-    }
-    unsubs.push(onSnapshot(col('presence'),{includeMetadataChanges:true},snap=>{
-      if(snap.metadata.fromCache){setPresenceRows(null);return}
-      setPresenceRows(snap.docs.map(row=>row.data()))
-    },()=>setPresenceRows(null)))
-    return()=>{loadRevision.current++;unsubs.forEach(u=>u())}
-  },[role])
+    if(selectedTab==='tickets'&&can(s,'tickets'))unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache)setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
+    if(selectedTab==='msgs'&&can(s,'outbound'))unsubs.push(onSnapshot(query(col('messages'),orderBy('ts','desc'),limit(60)),snap=>setD(p=>({...p,msgs:snap.docs.map(x=>({...x.data(),id:x.id}))})),()=>{}))
+    // Presence is not polled globally. Its figure remains unavailable until a bounded source is requested.
+    setPresenceRows(null)
+    return()=>unsubs.forEach(stop=>stop())
+  },[role,selectedTab,pageVisible])
 
   useEffect(()=>{
     window.history.replaceState(acceptedNavigation.current,'')
@@ -552,7 +573,7 @@ function AdminSession({s}){
       await runTransaction(db,async transaction=>{transaction.set(doc(db,'settings','app'),{peakLive:0},{merge:true});transaction.set(doc(collection(db,'auditLog')),{action:'reset_peak_live',by:user.email,ts:serverTimestamp()})})
       setPeakLive(0)
       try{localStorage.removeItem('rfq_peak_live')}catch{}
-      await loadStatic()
+      await loadStatic(false,['settings'])
     })})
   }
   const exportFullDashboardJson=()=>{
@@ -596,7 +617,7 @@ function AdminSession({s}){
     if(!result.ok)throw Error(result.error||'تعذر تغيير الاشتراك')
     const isPro=review.action==='admin_extend'
     setUser360(previous=>previous?.u.uid===review.uid?{...previous,cp:{...(previous.cp||{}),isPro,...(isPro?{proAppearanceUntil:result.expiresAt}:{proAppearanceUntil:''})}}:previous)
-    await loadStatic()
+    await loadStatic(false,['profiles','payments'])
     return isPro?`تم منح/تمديد Pro (${review.addDays} يوم) للمستخدم المحدد.`:'تم سحب اشتراك Pro من المستخدم المحدد.'
   })
   const dbNeedle=dbQ.trim().toLowerCase()
@@ -765,7 +786,7 @@ function AdminSession({s}){
             const result=await adminApi('/api/community',{action:'admin_update_user',targetUid,...patch.after,expectedProfile:patch.expected,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم'})
             if(!result.ok){setU360SaveStatus(result.error||'فشل التحديث');throw Error(result.error||'فشل التحديث')}
             setUser360(x=>x?.u.uid===targetUid?{...x,cp:result.profile}:x);if(u360Target.current===targetUid)u360FormBaseline.current=afterForm
-            setU360SaveStatus('اتحفظت الحقول المعدّلة والتدقيق مع بعض.');await loadStatic();return 'اتحفظت الحقول المعدّلة والتدقيق مع بعض.'
+            setU360SaveStatus('اتحفظت الحقول المعدّلة والتدقيق مع بعض.');await loadStatic(false,['profiles']);return 'اتحفظت الحقول المعدّلة والتدقيق مع بعض.'
           })} className={btn+' w-full bg-brand text-white'}>حفظ تعديلات المستخدم</button>
         </div>}
         <div data-user-section="posts" className="scroll-mt-36"><h4 className="mb-2 text-sm font-extrabold">نشاط المجتمع</h4></div>
@@ -839,7 +860,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
-            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={()=>loadStatic(true)} lang={lang}/>
+            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} onRefresh={()=>loadStatic(false,['settings','eventsTotal','installs','usersTotal','users','profiles','payments','ai','tokens'])} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
                 <span>تصدير البيانات وإدارة الإحصائيات</span>
@@ -849,7 +870,7 @@ function AdminSession({s}){
               {top&&<button className={btn+' bg-brand text-white'} onClick={exportFullDashboardJson}>تصدير ملخص الداشبورد (JSON)</button>}
               {d.usersLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['طريقة التسجيل','المنصة','الإصدار'],d.users.map(publicUserRow))}>تصدير ملخص المستخدمين (CSV)</button>}
               {d.paymentsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['الباقة','الطريقة','المبلغ','العملة','الحالة'],d.payReqs.map(publicPaymentRow))}>تصدير ملخص المدفوعات (CSV)</button>}
-              {can(s,'tickets')&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['الحالة'],d.tickets.map(publicTicketRow))}>تصدير ملخص التذاكر (CSV)</button>}
+              {can(s,'tickets')&&d.ticketsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['الحالة'],d.tickets.map(publicTicketRow))}>تصدير ملخص التذاكر (CSV)</button>}
               {can(s,'settings')&&<button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>تصفير ذروة المتصلين</button>}
             </div>}</div>
           </div>}
@@ -863,7 +884,7 @@ function AdminSession({s}){
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
-          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(true)} openUser360={openUser360} exportCsv={exportCsv}/>}
+          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','usersTotal'])} openUser360={openUser360} exportCsv={exportCsv}/>}
           {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}
@@ -1312,7 +1333,7 @@ function AdminSession({s}){
               </div>
 
               </div>}
-              <Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic()}>إعادة قراءة الإعدادات من الخادم</Button>
+              <Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'])}>إعادة قراءة الإعدادات من الخادم</Button>
               <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
@@ -1328,4 +1349,4 @@ function AdminSession({s}){
       </main>
     </div>
   </div>
-}
+              }
