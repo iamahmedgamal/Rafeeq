@@ -3,10 +3,11 @@ import json,os,runpy,subprocess,sys,time
 from pathlib import Path
 script,mode,target=sys.argv[1:]
 os.environ['RUNNER_TEMP']=target
-state={'page':'home','started':False,'checks':0,'dumps':0}
+state={'page':'home','started':False,'checks':0,'dumps':0,'starts':0}
 markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟','products':'دليل المنتجات والبدائل'}
 labels=['حسابي','بيتك','صلاتك','مواصلات','ورقك','الرئيسية']
 def tree():
+ if mode in ['provider-death','generic-death'] and state['starts']==1:return '<hierarchy><node text="Launcher" class="android.widget.TextView"/></hierarchy>'
  nodes=[f'<node text="{markers[state["page"]]}" class="android.widget.TextView" bounds="[10,80][310,150]"/>','<node text="التنقل الرئيسي" bounds="[0,584][320,640]"/>']
  for i,label in enumerate(labels):nodes.append(f'<node text="{label}" class="android.widget.Button" bounds="[{int(i*320/6)},585][{int((i+1)*320/6)},640]"/>')
  if state['page']=='home':
@@ -18,7 +19,7 @@ def fake_run(cmd,**kw):
  a=cmd[1:];rc=0;s=''
  if a[:3]==['shell','id','-u']:s='2000' if mode=='root-failure' else '0'
  elif a[:3]==['shell','am','start']:
-  state['started']=True;state['page']='home';s='Status: ok'
+  state['started']=True;state['starts']+=1;state['page']='home';s='Status: ok'
  elif a[:3]==['shell','wm','size']:s='Physical size: 320x640'
  elif a[:3]==['exec-out','screencap','-p']:return subprocess.CompletedProcess(cmd,0,b'\x89PNG\r\n\x1a\nSIMULATED',b'')
  elif a[:3]==['shell','uiautomator','dump']:
@@ -29,7 +30,8 @@ def fake_run(cmd,**kw):
   if y>=584:state['page']={1:'family',2:'worship',3:'transit',4:'services',5:'home'}.get(min(5,int(x*6/320)),'home')
   elif state['page']=='home':state['page']='products' if y<270 else 'bills' if y<410 else 'services'
  elif a[:4]==['shell','input','keyevent','4']:state['page']='home'
- elif a[:2]==['shell','pidof']:s='1234' if state['started'] else ''
+ elif a[:2]==['shell','pidof']:s='' if mode in ['provider-death','generic-death'] and state['starts']==1 else '1234' if state['started'] else ''
+ elif a[:1]==['logcat'] and mode=='provider-death':s='ActivityManager: Killing 4239:eg.rafeeq.app/u0a193 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent'
  elif a[:2] in [['shell','iptables-save'],['shell','ip6tables-save']]:s='-A OUTPUT ! -o lo -j REJECT'
  elif len(a)>2 and a[1] in ['iptables','ip6tables'] and a[2]=='-C':
   state['checks']+=1
