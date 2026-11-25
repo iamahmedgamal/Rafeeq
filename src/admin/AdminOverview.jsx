@@ -1,3 +1,4 @@
+import ManualPresence from './ManualPresence'
 import {requireMetricCount,latestApkDownloadCount} from './metricCounts'
 import { useEffect, useMemo, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
@@ -135,7 +136,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?'حسب السجل المحفوظ في عينة التطبيق، حتى 1000 سجل':status('users')} />
-        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={`آخر ظهور خلال 3 دقايق: ${fmtNum(d.onlineCount)} · ${d.usersLoaded?'من العينة المحمّلة':status('users')}`} />
+        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'آخر ظهور مسجل من عينة المستخدمين، مش اتصال حي':status('users')} />
         <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من GitHub Releases'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'سجلات fcmTokens، مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
@@ -143,6 +144,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
       </div>
 
+      <ManualPresence />
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="أول ظهور في السجلات يومياً" subtitle={`آخر ${days} يوم بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب`}>
           {d.usersLoaded?<ColumnChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />}
