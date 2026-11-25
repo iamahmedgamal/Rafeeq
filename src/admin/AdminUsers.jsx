@@ -1,3 +1,4 @@
+import {sourceMessage} from './sourceStatus'
 import UserDirectory from './UserDirectory.jsx'
 import { publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
@@ -56,7 +57,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
 
   if (!d.usersLoaded) return <div>
     <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
-    <UserDirectory onOpen={openUser360}/><Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.</p>}</Card>
+    <UserDirectory onOpen={openUser360}/><Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{sourceMessage(d.sources?.users)||'سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.'}</p>}</Card>
   </div>
 
   return (
