@@ -15,6 +15,9 @@ def tree():
  if state['page']=='products':nodes+=['<node text="Coca-Cola" class="android.widget.TextView" bounds="[16,300][160,400]"/>']
  return '<hierarchy>'+''.join(nodes)+'</hierarchy>'
 def fake_run(cmd,**kw):
+ if cmd==['python3','scripts/test-android-radio-controls.py']:
+  state['radioHarnessDelegated']=True
+  return subprocess.CompletedProcess(cmd,0,b'',b'')
  assert cmd[0]=='adb',cmd
  a=cmd[1:];rc=0;s=''
  if a[:3]==['shell','id','-u']:s='2000' if mode=='root-failure' else '0'
