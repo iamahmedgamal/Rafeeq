@@ -1,3 +1,4 @@
+import {manualMedicationSchedule} from '../utils/manualMedication.js'
 import {refreshedOverrides} from '../utils/referenceRefresh'
 import VaccineEvidence from './VaccineEvidence'
 import { usePublishedConfig } from '../utils/publishedConfig'
@@ -16,7 +17,7 @@ import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
 import { loadRefCollection } from '../utils/refCache'
 import RefStatus from './RefStatus'
-import {FAMILY_VACCINES,LEGACY_VACCINE_RECORDS,WHO_GROWTH,PARENTING_QA,MED_PRESETS,FIRST_AID_GUIDES} from '../data/family'
+import {FAMILY_VACCINES,LEGACY_VACCINE_RECORDS,WHO_GROWTH,PARENTING_QA,FIRST_AID_GUIDES} from '../data/family'
 import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
 import { generateFamilyHealthCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -84,9 +85,9 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
 
   // Medications (manual input only — with Jojo-inspired Doctor, Diagnosis, Autocomplete & Ongoing Daily Supplement mode)
   const [meds,setMeds]=useState(()=>ls.get('rfq_fam_meds',[]))
-  const [medName,setMedName]=useState(''),[medDose,setMedDose]=useState(''),[medHrs,setMedHrs]=useState('8'),[medDays,setMedDays]=useState('5')
+  const [medName,setMedName]=useState(''),[medDose,setMedDose]=useState(''),[medHrs,setMedHrs]=useState(''),[medDays,setMedDays]=useState('')
   const [medDoctor,setMedDoctor]=useState(''),[medDiag,setMedDiag]=useState(''),[medOngoing,setMedOngoing]=useState(false)
-  const [medStart,setMedStart]=useState(()=>new Date(Date.now()+600000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16))
+  const [medStart,setMedStart]=useState('')
 
   // Fever & Temperature Log (Jojo-inspired unified timeline with medications, strictly record-only)
   const [fevers,setFevers]=useState(()=>ls.get('rfq_fam_fevers',[]))
@@ -214,8 +215,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     e.preventDefault();if(locked||!medName.trim()||!medDose.trim())return
     const activeMedication=meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total))
     if(activeMedication.length>=(famPro?policy.proMedication:policy.freeMedication)){setNotice('وصلت لحد الأدوية النشطة في باقتك. تقدر توقف جدول دواء انتهى أو تصدر الجداول.');return}
-    const hrs=Math.max(1,Number(medHrs)||8),days=medOngoing?365:Math.max(1,Number(medDays)||5)
-    const total=Math.max(1,Math.round((days*24)/hrs))
+    let schedule;try{schedule=manualMedicationSchedule({hours:medHrs,days:medDays,ongoing:medOngoing,startAt:medStart})}catch(error){setNotice(error.message);return}
+    const {hrs,days,total,startAt}=schedule
     haptic(10)
     setMeds([{
       id:'med_'+Date.now(),
@@ -230,9 +231,9 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       stopped:false,
       doctor:medDoctor.trim(),
       diagnosis:medDiag.trim(),
-      startAt:new Date(medStart||Date.now()).toISOString()
+      startAt
     },...meds])
-    setMedName('');setMedDose('');setMedDiag('')
+    setMedName('');setMedDose('');setMedDiag('');setMedHrs('');setMedDays('');setMedStart('');setMedOngoing(false)
   }
 
   const addFever=(e)=>{
@@ -474,45 +475,30 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       <p className="text-xs text-slate-600 px-2 dark:text-slate-400">المصدر: وزارة الصحة والسكان المصرية والمصل واللقاح (VACSERA) · تُراجع المواعيد والأسعار مع مكتب الصحة.</p>
     </div>}
 
-    {/* 2. Medications (Manual Entry + Presets + Doctor/Diagnosis + Ongoing Vitamin/Supplement Mode) */}
+    {/* 2. Medications (Manual reminder entry, no clinical presets) */}
     {tab==='meds'&&<div className="space-y-4">
       <form onSubmit={addMed} className="space-y-4 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-bold text-base text-nile dark:text-white">إضافة دواء أو مكمل</h3>
         </div>
-        <details className="rounded-xl border border-line p-3 dark:border-night-line">
-          <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">قوالب سريعة</summary>
-          <div className="mt-2 flex flex-wrap gap-2">
-          {MED_PRESETS.map(pr=>(
-            <button
-              key={pr.label}
-              type="button"
-              onClick={()=>{setMedName(pr.name);setMedDose(pr.dose);setMedHrs(pr.hrs);setMedDays(pr.days);setMedOngoing(!!pr.ongoing)}}
-              className="rounded-xl border border-brand/25 bg-brand/5 px-2.5 py-1 text-[10px] font-bold text-brand hover:bg-brand/15 dark:text-mint"
-            >
-              + {pr.label}
-            </button>
-          ))}
-          </div>
-        </details>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">سجّل اسم الدواء والجرعة والفاصل والمدة كما وصفهم الطبيب أو الصيدلي. رفيق بينظم التذكيرات بس، ومش بيختار علاج أو جرعة أو مدة.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <label className="grid min-w-0 gap-1.5 text-xs font-bold">اسم الدواء<input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
-          <label className="grid min-w-0 gap-1.5 text-xs font-bold">الجرعة<input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة (مثال: 5 سم / 4 نقط)" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
-          <select aria-label="تكرار الجرعة" value={medHrs} onChange={e=>setMedHrs(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night sm:col-span-2">
-            <option value="4">كل 4 ساعات</option><option value="6">كل 6 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option><option value="24">كل 24 ساعة (يومياً)</option>
-          </select>
+          <label className="grid min-w-0 gap-1.5 text-xs font-bold">الجرعة<input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة كما في الوصفة، من غير اقتراح من رفيق" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">الفاصل بين التذكيرات بالساعات<input aria-label="الفاصل بين التذكيرات بالساعات" required type="number" min="1" max="24" step="1" value={medHrs} onChange={e=>setMedHrs(e.target.value)} placeholder="حسب التعليمات المسجلة عندك" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          {!medOngoing&&<label className="grid gap-1.5 text-xs font-bold sm:col-span-2">مدة التذكير بالأيام<input aria-label="مدة التذكير بالأيام" required type="number" min="1" max="90" step="1" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="المدة اللي حددها الطبيب أو الصيدلي" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>}
+          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">ميعاد أول تذكير<input aria-label="ميعاد أول تذكير" required type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
           <details className="sm:col-span-2 rounded-2xl border border-softgray bg-paper p-2.5 dark:border-night-line dark:bg-night">
-            <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">خيارات إضافية (الطبيب، التشخيص، ميعاد أول جرعة، مدة الكورس)</summary>
+            <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">خيارات إضافية (الطبيب، التشخيص، تذكير مستمر)</summary>
             <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input type="text" list="rfq_doctors_list" value={medDoctor} onChange={e=>setMedDoctor(e.target.value)} placeholder="اسم الطبيب المعالج (اختياري)" className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
               <datalist id="rfq_doctors_list">{knownDoctors.map(d=><option key={d} value={d}/>)}</datalist>
               <input type="text" value={medDiag} onChange={e=>setMedDiag(e.target.value)} placeholder="سبب الزيارة أو التشخيص (اختياري)" className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
               <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-bold cursor-pointer dark:border-night-line dark:bg-night-2 sm:col-span-2">
                 <input type="checkbox" checked={medOngoing} onChange={e=>setMedOngoing(e.target.checked)} className="accent-brand h-4 w-4"/>
-                <span>مستمر يومياً (فيتامين / مكمل بدون تاريخ انتهاء)</span>
+                <span>تذكير مستمر بدون تاريخ انتهاء، حسب التعليمات المسجلة</span>
               </label>
-              <label className="text-[11px] font-bold text-slate-500 sm:col-span-2">ميعاد أول جرعة<input type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-normal dark:border-night-line dark:bg-night-2"/></label>
-              {!medOngoing&&<div className="space-y-1 sm:col-span-2"><label className="block text-[11px] font-bold text-slate-500">مدة كورس الدواء بالأيام</label><input type="number" min="1" max="90" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="عدد الأيام" className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/></div>}
+
             </div>
           </details>
         </div>
