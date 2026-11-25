@@ -26,6 +26,8 @@ export default function AdminDesk({onOpenUser}){
   const [busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[replyReview,setReplyReview]=useState(null),[replyError,setReplyError]=useState(''),[stateReview,setStateReview]=useState(null),[stateError,setStateError]=useState(''),[editReview,setEditReview]=useState(null)
   const lock=useRef(false),pageLock=useRef(false),pageStarted=useRef(false),pageEpoch=useRef(0)
   const [listReload,setListReload]=useState(0)
+  const [pageVisible,setPageVisible]=useState(()=>document.visibilityState!=='hidden')
+  useEffect(()=>{const changed=()=>setPageVisible(document.visibilityState!=='hidden');document.addEventListener('visibilitychange',changed);return()=>document.removeEventListener('visibilitychange',changed)},[])
   const [scope,setScope]=useState('dated'),scopeRef=useRef('dated'),mounted=useRef(true),listRetry=useRef({append:false,scope:'dated'})
   const [pageCursor,setPageCursor]=useState(null),[pageMore,setPageMore]=useState(false),[pageBusy,setPageBusy]=useState(false),[pageError,setPageError]=useState('')
   const replyDirty=!!draft.trim()||!!editing&&editing.text!==editing.expectedText
@@ -33,14 +35,14 @@ export default function AdminDesk({onOpenUser}){
   const abandonReply=()=>!busy&&!replyReview&&!stateReview&&!editReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
   useEffect(()=>setEditing(null),[sel])
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;pageEpoch.current++}},[])
-  useEffect(()=>{if(scope!=='dated')return;const subscriptionEpoch=pageEpoch.current;const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
+  useEffect(()=>{if(scope!=='dated'||!pageVisible)return;const subscriptionEpoch=pageEpoch.current;const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache||subscriptionEpoch!==pageEpoch.current)return
     const page=snap.docs.slice(0,300),incoming=page.map(d=>({...d.data(),id:d.id}))
     setRows(previous=>[...new Map([...previous,...incoming].map(row=>[row.id,row])).values()]);setListState('ready')
     const epoch=pageEpoch.current
     for(const change of snap.docChanges().filter(change=>change.type==='removed'))getDocFromServer(change.doc.ref).then(current=>{if(epoch!==pageEpoch.current)return;setRows(previous=>current.exists()?previous.map(row=>row.id===current.id?{...current.data(),id:current.id}:row):previous.filter(row=>row.id!==change.doc.id))}).catch(()=>{if(mounted.current&&epoch===pageEpoch.current)setPageError('تعذر تأكيد تغيير تذكرة خرجت من الجزء المباشر. راجع المصدر قبل إجراء عليها.')})
     if(!pageStarted.current){setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>300);pageStarted.current=true}
-  },()=>{if(subscriptionEpoch===pageEpoch.current)setListState('error')});return()=>{unsubscribe()}},[scope,listReload])
+  },()=>{if(subscriptionEpoch===pageEpoch.current)setListState('error')});return()=>{unsubscribe()}},[scope,listReload,pageVisible])
   const readTickets=async(append=false,nextScope=scopeRef.current)=>{
     if(pageLock.current||busy||replyReview||stateReview||editReview||append&&(!pageCursor||!pageMore))return
     if(!append&&replyDirty&&!window.confirm('تغيير نطاق القائمة هيقفل المحادثة الحالية بعد نجاح القراءة. تتجاهل مسودة الرد أو التعديل غير المحفوظ؟'))return
@@ -58,6 +60,7 @@ export default function AdminDesk({onOpenUser}){
   }
   const older=()=>readTickets(true)
   useEffect(()=>{
+    if(!pageVisible)return
     const epoch=++threadEpoch.current;threadCursor.current=null;threadLock.current=false;threadStarted.current=false
     setThread([]);setThreadState('loading');setThreadMore(false);setThreadOlderState('idle')
     if(!sel)return
@@ -69,7 +72,7 @@ export default function AdminDesk({onOpenUser}){
       for(const change of snap.docChanges().filter(row=>row.type==='removed'))getDocFromServer(change.doc.ref).then(current=>{if(epoch!==threadEpoch.current)return;setThread(previous=>current.exists()?mergeTicketThread(previous,[{...current.data(),id:current.id}]):previous.filter(row=>row.id!==change.doc.id))}).catch(()=>{if(epoch===threadEpoch.current)setThreadOlderState('error')})
     },()=>{if(epoch===threadEpoch.current)setThreadState('error')})
     return()=>{threadEpoch.current++;unsubscribe()}
-  },[sel,threadReload])
+  },[sel,threadReload,pageVisible])
   const olderThread=async()=>{
     if(threadLock.current||!threadMore||!threadCursor.current)return
     threadLock.current=true;setThreadOlderState('loading');const epoch=threadEpoch.current
