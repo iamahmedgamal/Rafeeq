@@ -150,7 +150,8 @@ export default function AdminAppContent() {
     const current = { ...target.base, ...(hit?.patch || {}) }
     setForm({ name: current.name || '', docs: (current.docs || []).join('\n'), steps: (current.steps || []).join('\n'), note: current.note || '', sourceUrl: hit?.sourceUrl || '', sourceDate: hit?.sourceDate || '' })
   }, [pick, items])
-  const abandon = () => { if (dirty && !window.confirm('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟')) return false; setDirty(false); return true }
+  const allowDraftBoundary = () => !dirty || window.confirm('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟')
+  const abandon = () => { if (!allowDraftBoundary()) return false; setDirty(false); return true }
   const set = (key, value) => { setDirty(true); setForm(old => ({ ...old, [key]: value })) }
   const propose = (value, label, restoreVersion = '') => {
     const valid = validateAppContentPublication(value)
@@ -180,14 +181,14 @@ export default function AdminAppContent() {
     lock.current = false
   }
   const previewVersion = async row => {
-    if (lock.current || !ready || !abandon()) return
+    if (lock.current || !ready || !allowDraftBoundary()) return
     lock.current = true; setBusy(true)
     const result = await appContentApi('preview', { version: row.id })
     if (mounted.current) { if (result.ok) propose(result.value, `استرجاع نسخة ${row.publishedAt}`, row.id); else setMessage(result.error); setBusy(false) }
     lock.current = false
   }
   return <fieldset disabled={busy || loading} className="min-w-0 space-y-4">
-    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="نصوص وإضافات بمصدر وتاريخ، ومراجعة قبل النشر. الإضافات تحتاج نسخة تطبيق تدعمها." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>إعادة تحميل المحتوى</Button>}/>
+    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="نصوص وإضافات بمصدر وتاريخ، ومراجعة قبل النشر. الإضافات تحتاج نسخة تطبيق تدعمها." actions={<Button disabled={busy || loading} onClick={() => { if (allowDraftBoundary()) load() }}>إعادة تحميل المحتوى</Button>}/>
     <details className="rounded-xl border border-line bg-white px-4 py-3 text-xs dark:border-night-line dark:bg-night-2"><summary className="cursor-pointer font-semibold text-nile dark:text-white">المحتوى المتاح وحدود التعديل</summary><p className="mt-2 max-w-3xl leading-6 text-slate-600 dark:text-slate-300">تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر وبنود أوراق التأشيرات وتصنيفها وخطوات وجهة التقديم، ورسوم أنواع الطلبات والتقديم والمدة، وأسماء اللقاحات وطريقة إعطائها ومكانها، ونصوص مسارات تقديم المدارس ودليل التعليم وبيانات عناوين وتواصل ومواعيد المكاتب الموجودة، وبنود أوراق المدارس، وإنشاء حالات طلب ودول وأنواع تأشيرات بمصدر وتاريخ. الإضافات تحتاج نسخة تطبيق تدعمها. مش كل بيانات التطبيق.</p></details>
     {message && <p role="status" className="break-words rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
     {!ready && <p role="alert" className="text-sm text-amber-700">{loading ? 'جاري تحميل نسخة مؤكدة من السيرفر...' : 'الحفظ موقوف لحد تحميل نسخة مؤكدة ومتوافقة من السيرفر. المسودة مش اتنشرت تلقائيًا.'}</p>}
@@ -200,7 +201,7 @@ export default function AdminAppContent() {
     </Card> : mode === 'variantLogistics' ? <VariantLogisticsEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaDocument' ? <VisaDocumentEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'consularGuide' ? <ConsularGuideEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : ['travelOverview','travelCenter','visaContact'].includes(mode) ? <TravelReferenceEditor key={mode} kind={mode} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaPractical' ? <VisaPracticalEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaEligibility' ? <VisaEligibilityEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaProcedure' ? <VisaProcedureEditor items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : <NoteEditor key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/>}
     <Card title="التعديلات المنشورة" subtitle={ready ? `${items.length} تعديل في النسخة المؤكدة` : 'آخر نسخة محمّلة، غير مؤكدة حاليًا'}>
       {!items.length && ready && <p className="text-sm">مفيش تعديلات. التطبيق بيعرض النص الأصلي.</p>}
-      {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold">{itemTitle(item)}</p><ItemValue item={item}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (abandon()) propose({ schemaVersion: 1, items: removeContentItem(items,item) }, `إزالة تعديل ${itemTitle(item)}`) }}>مراجعة إزالة التعديل</Button></div>)}
+      {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold">{itemTitle(item)}</p><ItemValue item={item}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (allowDraftBoundary()) propose({ schemaVersion: 1, items: removeContentItem(items,item) }, `إزالة تعديل ${itemTitle(item)}`) }}>مراجعة إزالة التعديل</Button></div>)}
     </Card>
     <Card title="النسخ المحفوظة" subtitle="20 نسخة في الدفعة، حمّل الأقدم للتاريخ. المعاينة لوحدها مش بتنشر حاجة.">
       {historyError && <p role="alert" className="mb-2 text-xs">سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.</p>}
