@@ -26,13 +26,13 @@ test('all generated service guides withhold legacy fees and separate reference d
 test('static privacy and deletion pages describe existing administrative record exceptions', () => {
   for(const file of ['privacy.html','delete-account.html']){
     const html=fs.readFileSync(new URL('../public/'+file,import.meta.url),'utf8')
-    assert.ok(html.includes('سجلات التدقيق والإشراف'),file)
-    assert.ok(html.includes('حذف الحساب ليس وعدًا بإزالة كل سجل إداري سابق'),file)
+    assert.ok(html.includes('سجلات التدقيق وقياس استخدام المساعد'),file)
+    assert.ok(html.includes('قد يكون الحذف جزئيًا أو يحتاج متابعة'),file)
   }
   const deletion=fs.readFileSync(new URL('../public/delete-account.html',import.meta.url),'utf8')
   assert.ok(!deletion.includes('جميع بياناتك السحابية'))
   const privacy=fs.readFileSync(new URL('../public/privacy.html',import.meta.url),'utf8')
-  assert.ok(privacy.includes('معرّف دخول مجهول'))
+  assert.ok(privacy.includes('معرف مجهول لإحصاءات زيارة الموقع'))
 })
 
 test('public help and transit copy do not promise universal encryption, fastest routing or current fares', () => {
