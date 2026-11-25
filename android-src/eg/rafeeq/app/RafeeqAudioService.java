@@ -26,6 +26,8 @@ public class RafeeqAudioService extends Service {
   public static final int NOTIF_ID = 9901;
   public static final String ACT_PLAY = "eg.rafeeq.app.AUDIO_PLAY";
   public static final String ACT_PAUSE = "eg.rafeeq.app.AUDIO_PAUSE";
+  public static final String ACT_RESUME = "eg.rafeeq.app.AUDIO_RESUME";
+  public static final String ACT_SET_PAUSE = "eg.rafeeq.app.AUDIO_SET_PAUSE";
   static final String ACT_RADIO_STATE = "eg.rafeeq.app.RADIO_STATE";
   static volatile String radioStatus = "idle";
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
@@ -45,6 +47,8 @@ public class RafeeqAudioService extends Service {
   private boolean pausedByFocusLoss = false;
   private ArrayList<String> alternatives = new ArrayList<>();
   private int retryCount = 0;
+  private int playbackGeneration = 0;
+  private boolean destroyed = false;
   private final Runnable prepareTimeout = this::handleStreamFailure;
 
   private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
@@ -99,6 +103,15 @@ public class RafeeqAudioService extends Service {
     if (ACT_STOP.equals(action)) {
       shutdownService();
       return START_NOT_STICKY;
+    }
+    if (ACT_RESUME.equals(action)) {
+      resumePlayback();
+      return START_STICKY;
+    }
+    if (ACT_SET_PAUSE.equals(action)) {
+      pausedByFocusLoss = false;
+      pausePlayback();
+      return START_STICKY;
     }
     if (ACT_PAUSE.equals(action)) {
       pausedByFocusLoss = false;
@@ -164,6 +177,10 @@ public class RafeeqAudioService extends Service {
       shutdownService();
       return;
     }
+    preparing = true;
+    updateSessionState();
+    showNotification();
+    final int generation = playbackGeneration;
     try {
       final String targetUrl = url;
       new Thread(() -> {
@@ -188,7 +205,9 @@ public class RafeeqAudioService extends Service {
           resolved = current;
         } catch (Exception ignored) {}
         final String finalUrl = resolved;
-        handler.post(() -> startResolvedUrl(finalUrl));
+        handler.post(() -> {
+          if (!destroyed && generation == playbackGeneration) startResolvedUrl(finalUrl);
+        });
       }).start();
       return;
     } catch (Exception ignored) {
@@ -282,6 +301,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void releasePlayer() {
+    playbackGeneration++;
     preparing = false;
     isPlaying = false;
     handler.removeCallbacksAndMessages(null);
@@ -345,7 +365,7 @@ public class RafeeqAudioService extends Service {
       .setContentText(curArtist)
       .setSubText("رفيق · صوتيات")
       .setContentIntent(openPi)
-      .setOngoing(isPlaying || preparing)
+      .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -366,6 +386,7 @@ public class RafeeqAudioService extends Service {
 
   @Override
   public void onDestroy() {
+    destroyed = true;
     stopPlayer();
     if (!"failed".equals(radioStatus)) publishRadio("idle");
     if (noisyReceiver != null) {
