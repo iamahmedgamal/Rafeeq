@@ -1,3 +1,4 @@
+import {requireMetricCount,latestApkDownloadCount} from './metricCounts'
 import { useEffect, useMemo, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -69,9 +70,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       const response = await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest', { signal: ctrl.signal })
       if (!response.ok) throw { status: response.status }
       const release = await response.json()
-      if (!Array.isArray(release.assets)) throw { code: 'invalid-response' }
-      const count = release.assets.find(asset => asset.name === 'rafeeq.apk')?.download_count
-      return Number.isFinite(count) ? count : null
+      return latestApkDownloadCount(release)
     }).then(result => { if (active) setDownloads(result) }).finally(() => ctrl.abort())
     return () => { active=false;ctrl.abort() }
   }, [refresh, canReadAuthStats,requested])
@@ -106,7 +105,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     for (const item of QUEUES.filter(entry => allowed.includes(entry.tab))) {
       const records = query(collection(db, item.collection),
         item.statuses ? where('status', 'in', item.statuses) : where('status', '==', item.status))
-      readAdminSource(async () => (await getCountFromServer(records)).data().count).then(result => {
+      readAdminSource(async () => requireMetricCount((await getCountFromServer(records)).data().count)).then(result => {
         if (active) setQueueCounts(counts => ({ ...counts, [item.tab]: result }))
       })
     }
