@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getRefStatus, refreshRefCollection, subscribeRefStatus } from '../utils/refCache'
 
 // Visible freshness line for public reference data (prices, transit, guides) with a deliberate refresh.
-export default function RefStatus({ names, onRefreshed, lang = 'ar' }) {
+export default function RefStatus({ names, onRefreshed, lang = 'ar', compact = false }) {
   const ar = lang !== 'en'
   const [, bump] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -25,6 +25,10 @@ export default function RefStatus({ names, onRefreshed, lang = 'ar' }) {
     if (out.every(o => o.throttled)) setNote(ar ? 'اتحدّثت من شوية. جرّب بعد 5 دقايق.' : 'Refreshed a moment ago. Try again in 5 minutes.')
     else onRefreshed && onRefreshed(out)
   }
+  if(compact)return <div className="flex w-full flex-wrap items-start gap-2 rounded-2xl border border-line bg-white px-3 py-2 text-[11px] leading-5 text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-400" data-testid="ref-status">
+    <details className="min-w-0 flex-1"><summary className="cursor-pointer font-semibold">{oldest?(ar?'بيانات محفوظة · آخر جلب: ':'Saved data · fetched: ')+when:(ar?'بيانات التطبيق المدمجة، راجع المصدر قبل التحرك':'Built-in reference data, check the source before travelling')}{failed?(ar?' · تعذر التحديث':' · refresh failed'):''}</summary><p className="pt-1">{text}</p><p>{ar?'وقت الجلب مش تأكيد لتحديث الأسعار أو المواعيد. المصدر وتاريخه في كل بند.':'Fetch time does not verify fares or schedules. Each item shows its source and date.'}</p></details>
+    <button type="button" disabled={busy} onClick={go} className="shrink-0 rounded-lg border border-line px-2 py-1 font-bold text-brand dark:border-night-line">{busy?(ar?'جاري التحديث':'Refreshing'):(ar?'تحديث':'Refresh')}</button>{note&&<span className="basis-full">{note}</span>}
+  </div>
   return (
     <div className="flex flex-wrap items-center gap-2 px-2 text-xs text-slate-600 dark:text-slate-400" data-testid="ref-status">
       <span>{text}</span>
