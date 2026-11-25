@@ -80,6 +80,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           PUBLISH: ${{ inputs.publish }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "$PUBLISH" == "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
             echo "::error::Publishing a Release APK requires running from main."
@@ -88,7 +89,8 @@ jobs:
           metadata=$(bash scripts/read-public-android-apk.sh "$RUNNER_TEMP/rafeeq-baseline.apk")
           read -r package build version <<< "$metadata"
           test "$package" = eg.rafeeq.app
-          node scripts/plan-android-release.mjs "$version" "$build" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/rafeeq-baseline.apk"
+          node scripts/inventory-android-channels.mjs "$RUNNER_TEMP/android-channels.json"
+          node scripts/plan-android-release.mjs "$version" "$build" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/rafeeq-baseline.apk" "$RUNNER_TEMP/android-channels.json"
       - name: Build web application
         env:
           VITE_ANDROID_RELEASE_VERSION: ${{ steps.plan.outputs.version }}
@@ -371,6 +373,13 @@ jobs:
           adb uninstall eg.rafeeq.app
           bash scripts/test-android-upgrade.sh "$RUNNER_TEMP/delivered-r74/app-release.apk" android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/delivered-upgrade-plan.json"
           echo 'Delivered private301 → final302 install-in-place passed; private application marker retained.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify all privately delivered Android upgrade baselines
+        if: steps.verify.outputs.approved == 'true'
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANDROID_SERIAL: emulator-5554
+        run: bash scripts/test-android-private-upgrades.sh android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/android-plan.json"
       - name: Test the exact signed candidate critical navigation offline
         if: steps.verify.outputs.approved == 'true'
         timeout-minutes: 10
