@@ -214,7 +214,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
       )}
 
       {sub === 'dir' && (
-        <div className="space-y-3 ps-12">
+        <div className="w-full min-w-0 space-y-3">
           <div data-testid="school-source-status" role="status" className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
             {(bulkState === 'loading' || managedState === 'loading') && <p>جاري مراجعة اتصال دليل المدارس. البيانات الظاهرة قد تكون محفوظة من قبل.</p>}
             {(bulkState === 'failed' || managedState === 'failed') && <p>تحديث دليل المدارس ما اكتملش. المعروض من الدليل الأساسي وآخر بيانات اتحملت، وممكن ما يشملش أحدث التعديلات. ده مش تأكيد إن مفيش مدارس أو تعديلات.</p>}
