@@ -1,3 +1,5 @@
+import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
+import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
 import {adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
 import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
 import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
@@ -263,10 +265,6 @@ function AdminSession({s}){
   const [newTplMin,setNewTplMin]=useState('0')
   const [newTplWeekday,setNewTplWeekday]=useState('0')
   const [newTplTab,setNewTplTab]=useState('worship')
-  const [newFaqQ,setNewFaqQ]=useState('')
-  const [newFaqQEn,setNewFaqQEn]=useState('')
-  const [newFaqAEn,setNewFaqAEn]=useState('')
-  const [newFaqA,setNewFaqA]=useState('')
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
   const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين في تطبيق واحد.')
   const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
@@ -361,6 +359,7 @@ function AdminSession({s}){
     try{
       const all=currentSettingsForm(),after=changedSettings(settingsForm.current,all,keys)
       if(!Object.keys(after).length){setMsg('مفيش تغيير في الحقول المختارة.');return}
+      if(Object.hasOwn(after,'customFaqs'))validateWebsiteFaqs(after.customFaqs)
       if(after.tariffsSources&&Object.values(after.tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&(!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now())))throw Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
       if(['fbUrl','igUrl','ttUrl','ytUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
       setSettingsError('');setSettingsReview({section,after,expected:settingsFieldSnapshot(settingsRaw.current,Object.keys(after))})
@@ -928,23 +927,8 @@ function AdminSession({s}){
                 {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'أزرار الدعم']].map(([checked,setChecked,label])=>
                   <label key={label} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}</label>)}
               </div>
-              <div className="mt-4 space-y-3 border-t border-line pt-4 dark:border-night-line">
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <label className="grid gap-1 text-xs font-bold">السؤال بالعربي<input className={inp} value={newFaqQ} onChange={e=>setNewFaqQ(e.target.value)} /></label>
-                  <label className="grid gap-1 text-xs font-bold">الإجابة بالعربي<input className={inp} value={newFaqA} onChange={e=>setNewFaqA(e.target.value)} /></label>
-                  <label className="grid gap-1 text-xs font-bold">السؤال بالإنجليزي<input className={inp} dir="ltr" lang="en" value={newFaqQEn} onChange={e=>setNewFaqQEn(e.target.value)} /></label>
-                  <label className="grid gap-1 text-xs font-bold">الإجابة بالإنجليزي<input className={inp} dir="ltr" lang="en" value={newFaqAEn} onChange={e=>setNewFaqAEn(e.target.value)} /></label>
-                </div>
-                <Button disabled={!newFaqQ.trim()||!newFaqA.trim()||Boolean(newFaqQEn.trim())!==Boolean(newFaqAEn.trim())} onClick={()=>{
-                  setCustomFaqs(old=>[...old,{id:'faq_'+Date.now(),q:newFaqQ.trim(),a:newFaqA.trim(),qEn:newFaqQEn.trim(),aEn:newFaqAEn.trim()}])
-                  setNewFaqQ('');setNewFaqA('');setNewFaqQEn('');setNewFaqAEn('')
-                }}>إضافة سؤال</Button>
-                {!customFaqs.length&&<p className="text-xs text-slate-600 dark:text-slate-300">الموقع بيعرض الأسئلة الأساسية. تقدر تضيف سؤال خاص هنا.</p>}
-                {customFaqs.map(fq=><div key={fq.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper p-3 dark:bg-night">
-                  <span className="min-w-0 break-words text-sm">{fq.q}</span>
-                  <Button variant="danger" size="sm" onClick={()=>setCustomFaqs(old=>old.filter(item=>item.id!==fq.id))}>إزالة من المسودة</Button>
-                </div>)}
-              </div>
+              <WebsiteFaqEditor value={customFaqs} onChange={setCustomFaqs} disabled={saving||staticLoading||!settingsReady||!!settingsReview}/>
+
             </Card>}
             {websiteSection==='links'&&<Card title="الروابط والأسعار الاحتياطية"
               subtitle="أسعار الباقات المعتمدة بتتعدل من الاشتراكات والمدفوعات. الموقع بيستخدم الأسعار هنا لو إعدادات التسعير المستقلة مش متاحة.">
@@ -1350,4 +1334,4 @@ function AdminSession({s}){
       </main>
     </div>
   </div>
-                }
+    }
