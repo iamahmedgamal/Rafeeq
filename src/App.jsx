@@ -265,7 +265,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-ink dark:text-softgray">المصدر: {cur.source || g.sourceLabel}</span>
                 <span className="rounded-full bg-mint/50 px-2 py-0.5 text-[10px] font-bold text-navy dark:bg-emerald/20 dark:text-mint">
-                  {g.feeType === 'official' ? 'رسوم رسمية' : 'تقدير استرشادي — راجع الجهة'}
+                  {g.feeType === 'official' ? 'رسوم رسمية' : g.feeType === 'unconfirmed' ? 'الرسوم الحالية غير مؤكدة' : 'تقدير استرشادي — راجع الجهة'}
                 </span>
               </div>
               <CatalogEvidence record={cur} lang={lang}/>
@@ -1444,4 +1444,4 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-                                                                                                                        }
+                    }
