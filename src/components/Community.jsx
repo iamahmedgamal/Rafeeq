@@ -822,7 +822,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       {viewMode === 'leaderboard' ? (
         <RewardsCenter lang={lang}/>
       ) : (
-        <div className="space-y-3 pb-16 ps-12">
+        <div className="w-full min-w-0 space-y-3 pb-16">
           {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="rounded-xl px-3 py-2 text-xs font-bold text-brand dark:text-mint">{en ? 'Refresh feed from start' : 'تحديث المشاركات من البداية'}</button>}
           {feedError&&<div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 text-sm dark:bg-night">{feedError}<button type="button" disabled={loading} onClick={()=>loadFeed(feedRead.current.retryReset)} className="shrink-0 rounded-lg px-3 py-2 font-bold text-brand dark:text-mint">{en?'Retry':'حاول تاني'}</button></div>}
           {loading && !posts.length && (
@@ -1149,4 +1149,4 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       <ConfirmModal open={!!deleteTarget} {...(deleteTarget ? communityDeletePrompt(deleteTarget.targetType, deleteTarget.preview) : {})} danger confirmText={deleting ? 'جاري الحذف…' : deleteTarget ? communityDeletePrompt(deleteTarget.targetType).confirmText : 'حذف'} confirmDisabled={deleting} cancelDisabled={deleting} error={deleteError} onCancel={cancelDelete} onConfirm={confirmDelete}/>
     </div>
   )
-}
+  }
