@@ -1,3 +1,4 @@
+import {requireMetricCount} from './admin/metricCounts'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
 import {adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
@@ -90,7 +91,7 @@ export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
 
 const col=n=>collection(db,n)
-const cnt=async q=>(await getCountFromServer(q)).data().count
+const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
 const rows=async (ref, map)=>(await getDocsFromServer(ref)).docs.map(map)
 const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='rounded-xl px-4 py-2 text-sm font-semibold'
@@ -1334,4 +1335,4 @@ function AdminSession({s}){
       </main>
     </div>
   </div>
-    }
+                                                      }
