@@ -247,10 +247,10 @@ test('criminal record office and online variants carry only their own fee rows',
 test('id-lost, death copy and driving lost/damaged variants are scoped, separate and flagged', () => {
   for (const id of ['lost', 'stolen', 'damaged']) {
     const v = _VARS['id-lost'].find(x => x.id === id)
-    assert.ok(v.note && /مصدر قديم|ما اتأكدناش/.test(v.note), `id-lost ${id} needs a visible legacy note`)
+    assert.ok(v.note && /غير محسوم|غير مؤرخة|لم نتحقق/.test(v.note), `id-lost ${id} needs visible source or uncertainty scope`)
   }
   const stolen = _VARS['id-lost'].find(x => x.id === 'stolen')
-  assert.match(stolen.note, /الفاقد والتالف بس/)
+  assert.match(stolen.note, /لم نتحقق من خدمة مستقلة للمسروق/)
   const dl = _VARS.driving.filter(x => ['lost', 'damaged'].includes(x.id))
   assert.equal(dl.length, 2)
   assert.ok(dl.find(x => x.id === 'damaged').docs.some(d => /الرخصة التالفة/.test(d)))
