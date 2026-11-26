@@ -464,5 +464,411 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "checkedAt": "2026-11-26"
   },
+  {
+    "brand": "Camay",
+    "company": "Camay",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Twix",
+    "company": "Twix",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Pampers",
+    "company": "Pampers",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Union Air",
+    "company": "Union Air",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Hugo",
+    "company": "Hugo",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Kodak",
+    "company": "Kodak",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Lux",
+    "company": "Lux",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Axe",
+    "company": "Axe",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Rexona",
+    "company": "Rexona",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Sunsilk",
+    "company": "Sunsilk",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Dove",
+    "company": "Dove",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Lipton",
+    "company": "Lipton Teas and Infusions",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Volvo",
+    "company": "Volvo",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Comfort",
+    "company": "Comfort",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Spotify",
+    "company": "Spotify",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "IKEA",
+    "company": "IKEA",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Scania",
+    "company": "Scania",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Vaseline",
+    "company": "Vaseline",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Lifebuoy",
+    "company": "Lifebuoy",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Knorr",
+    "company": "Knorr",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Kellogg's",
+    "company": "Kellogg's",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Philips",
+    "company": "Philips",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Chiclets",
+    "company": "Chiclets",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Dasani",
+    "company": "Dasani",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Olay",
+    "company": "Olay",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Braun",
+    "company": "Braun",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Maggi",
+    "company": "Maggi",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Doritos",
+    "company": "Doritos",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Cheetos",
+    "company": "Cheetos",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "7Up",
+    "company": "7Up",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Sprite",
+    "company": "Sprite",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Pringles",
+    "company": "Pringles",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Oreo",
+    "company": "Oreo",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Nestlé",
+    "company": "Nestlé",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Dairy Milk",
+    "company": "Dairy Milk",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Bubbly",
+    "company": "Bubbly",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Flake",
+    "company": "Flake",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Mars",
+    "company": "Mars",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Bounty",
+    "company": "Bounty",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Snickers",
+    "company": "Snickers",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Signal",
+    "company": "Signal",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Mirinda",
+    "company": "Mirinda",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Danette",
+    "company": "Danette",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Activia",
+    "company": "Activia",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "KitKat",
+    "company": "KitKat",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Galaxy",
+    "company": "Galaxy",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Fanta",
+    "company": "Fanta",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Halls",
+    "company": "Halls",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "TUC",
+    "company": "TUC",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Clear",
+    "company": "Clear",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Trident",
+    "company": "Trident",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Clorets",
+    "company": "Clorets",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Pert",
+    "company": "Pert",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Aquafina",
+    "company": "Aquafina",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Tang",
+    "company": "Tang",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Kraft",
+    "company": "Kraft",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Persil",
+    "company": "Persil",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Johnson's",
+    "company": "Johnson's",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]

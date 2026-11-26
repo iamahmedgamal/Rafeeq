@@ -1269,3 +1269,7 @@ export const EDUCATION_GUIDE = [
 const DUPLICATE_SCHOOL_NAMES = new Set(['المدرسة المصرية اليابانية — الشيخ زايد', 'المدرسة المصرية اليابانية بالشيخ زايد', 'المدرسة المصرية اليابانية (الشيخ زايد)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالمعادي', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM المعادي للبنات)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالسادس من أكتوبر', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)', 'مدرسة WE للتكنولوجيا التطبيقية (مدينة نصر)', 'مدرسة وي (WE) للتكنولوجيا التطبيقية — مدينة نصر', 'المدرسة المصرية اليابانية — زهراء مدينة نصر', 'مدرسة النيل المصرية الدولية (الشروق)', 'مدرسة النيل المصرية الدولية — فرع الشيخ زايد', 'مدرسة أورمان سمارت للغات — المعادي', 'مدرسة ويست كليف الدولية — المريوطية الهرم', 'مدرسة منارة الفاروق الإسلامية للغات — القاهرة الجديدة'])
 export const SCHOOLS = SCHOOLS_RAW.filter(school => !DUPLICATE_SCHOOL_NAMES.has(school.name))
 
+// egyptschools.info rows (831) live in their own file and are bundled as a separate lazy chunk, so the
+// ~2MB list is not part of the main bundle. Load it with loadEgyptSchoolsInfo() when the directory opens.
+export const SCHOOLS_BASE = SCHOOLS
+export const loadEgyptSchoolsInfo = () => import('./schoolsEgyptSchoolsInfo.js').then(m => m.EGYPTSCHOOLS_INFO_RAW)

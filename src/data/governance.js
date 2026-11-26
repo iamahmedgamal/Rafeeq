@@ -4,33 +4,39 @@ export const GOV_META_DEFAULT = {
   lastVerified: '2026-11-01',
   nextReview: '2027-02-01',
   status: 'published',
-  feeType: 'estimate'
+  feeType: 'estimate',
 }
 
 export const SERVICE_GOVERNANCE = {
+  "notary-appointment-booking": {"sourceLabel":"مصر الرقمية: حجز ميعاد توثيق","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%AD%D8%AC%D8%B2-%D9%85%D9%8A%D8%B9%D8%A7%D8%AF-%D8%AA%D9%88%D8%AB%D9%8A%D9%82","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  "marriage-doc-copy": {"sourceLabel":"مصر الرقمية: مستخرج صورة رسمية من وثيقة زواج","sourceUrl":"https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  "divorce-doc-copy": {"sourceLabel":"مصر الرقمية: مستخرج صورة رسمية من وثيقة طلاق","sourceUrl":"https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B7%D9%84%D8%A7%D9%82","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  "travel-declaration-family": {"sourceLabel":"مصر الرقمية: تحرير إقرار رسمي بسفر الزوجة / الإبن","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D8%A9","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  "civil-case-filing-lawyer": {"sourceLabel":"مصر الرقمية: إقامة دعوى مدنية","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%A5%D9%82%D8%A7%D9%85%D8%A9-%D8%AF%D8%B9%D9%88%D9%89-%D9%85%D8%AF%D9%86%D9%8A%D8%A9","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  "case-inquiries-lawyer": {"sourceLabel":"مصر الرقمية: استعلام عن رول دعوى","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%B1%D9%88%D9%84-%D8%AF%D8%B9%D9%88%D9%89","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
   'id-card': {
     sourceLabel: 'قطاع الأحوال المدنية — وزارة الداخلية',
     sourceUrl: 'https://cso.moi.gov.eg/',
-    lastVerified: '2026-11-10',
-    nextReview: '2027-02-10',
+    lastVerified: '2026-11-26',
+    nextReview: '2027-02-26',
     status: 'published',
-    feeType: 'official'
+    feeType: 'unconfirmed'
   },
   'birth-cert': {
     sourceLabel: 'بوابة مصر الرقمية — الأحوال المدنية',
     sourceUrl: 'https://digital.gov.eg/',
-    lastVerified: '2026-11-10',
-    nextReview: '2027-02-10',
+    lastVerified: '2026-11-26',
+    nextReview: '2027-02-26',
     status: 'published',
-    feeType: 'official'
+    feeType: 'unconfirmed'
   },
   passport: {
     sourceLabel: 'الإدارة العامة للجوازات والهجرة',
-    sourceUrl: 'https://moi.gov.eg/',
-    lastVerified: '2026-11-10',
-    nextReview: '2027-02-10',
+    sourceUrl: 'https://www.moi.gov.eg/passports',
+    lastVerified: '2026-11-26',
+    nextReview: '2027-02-26',
     status: 'published',
-    feeType: 'estimate'
+    feeType: 'unconfirmed'
   },
   'criminal-record': {"sourceLabel": "مصر الرقمية: شروط الأونلاين فقط؛ تفاصيل الفرع والرسوم غير مؤكدة", "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9", "lastVerified": null, "nextReview": null, "status": "needs-review", "feeType": "unconfirmed"},
   'driving-license': {
