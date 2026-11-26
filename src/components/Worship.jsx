@@ -3,7 +3,7 @@ import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
-import { loadPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getCoordsIfAllowed, getCurrentCoords } from '../utils/location'
@@ -23,7 +23,7 @@ import {
   surahForPage
 } from '../utils/mushafCache'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
-import { cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
 import { apiUrl } from '../utils/apiBase'
 
@@ -171,8 +171,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [city, setCity] = useState(prayerCityPreference)
   const [prayerResume,setPrayerResume]=useState(0)
   const [prayerError,setPrayerError]=useState(false)
-  const [prayers, setPrayers] = useState(() => ls.get('rafeeq_prayer_times') || null)
-  const [prayerCalendar, setPrayerCalendar] = useState(() => ls.get('rfq_prayer_calendar'))
+  const [prayers, setPrayers] = useState(() => readCachedPrayerSchedule().snapshot)
+  const [prayerCalendar, setPrayerCalendar] = useState(() => readCachedPrayerSchedule().calendar)
+  const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   const [prayerClock, setPrayerClock] = useState(() => new Date())
   const prayerDateKey = localDateKey(prayerClock, prayers?.timezone || 'Africa/Cairo')
   const [loadingPrayers, setLoadingPrayers] = useState(false)
@@ -513,6 +514,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     setPrayerError(false)
     const apply = ({snapshot,calendar}) => {setPrayers(snapshot);setPrayerCalendar(calendar)}
     getCoordsIfAllowed().then(async pos => {
+      const cleared=await clearObsoleteGpsPrayerNotifications()
+      if(cancelled)return
+      setPrayerMigrationError(!cleared)
+      if(!cleared)throw Error('Old prayer notification cancellation failed')
+      if(readCachedPrayerSchedule().rejectedLegacyGps)await syncAllWidgets()
       if(cancelled)return
       const location=prayerLocation(city,pos)
       const cache=readPrayerSchedule(location)
@@ -643,7 +649,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return next
   }) }
   const { today: prayerToday, next: nextPrayer, progress: prayerProg } = getDatedPrayerState(prayers, prayerCalendar, prayerClock)
-  const fasting = getFastingReminder(prayerToday?.hijri, now)
+  const fasting = getFastingReminder(prayerToday?.hijri, prayerClock, prayers?.timezone)
 
   const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
   const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
@@ -1108,7 +1114,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 ))}
               </select>
             </div>
-            {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · توقيت مصر</p>}
+            {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
+            {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن مواعيدها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
             <details className="mb-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة الهيئة المصرية العامة للمساحة. قارن المواقيت بأذان مسجدك المحلي.</p></details>
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}

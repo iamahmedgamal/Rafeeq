@@ -24,17 +24,21 @@ export function prayerLocation(city, pos) {
   return { ...coords, city: city || 'Cairo', coordTag }
 }
 
+export function readCachedPrayerSchedule() {
+  const snapshot=read(snapshotKey,null), calendar=read(calendarKey,[])
+  const rejectedLegacyGps=Boolean(snapshot?.locationIsGps||snapshot?.coordTag)&&snapshot?.timezoneVersion!==2
+  return rejectedLegacyGps?{snapshot:null,calendar:[],rejectedLegacyGps:true}:{snapshot,calendar:Array.isArray(calendar)?calendar:[],rejectedLegacyGps:false}
+}
 export function readPrayerSchedule(location) {
-  const snapshot = read(snapshotKey, null)
-  const calendar = read(calendarKey, [])
+  const cached=readCachedPrayerSchedule(),{snapshot}=cached
   return snapshot?.city === location.city && (snapshot.coordTag || '') === location.coordTag
     && Boolean(snapshot.locationIsGps) === Boolean(location.coordTag)
-    ? { snapshot, calendar } : { snapshot: null, calendar: [] }
+    ? cached : {snapshot:null,calendar:[],rejectedLegacyGps:cached.rejectedLegacyGps}
 }
 
 export function loadPrayerSchedule(location, now = new Date()) {
-  const today = localDateKey(now, PRAYER_TIMEZONE)
   const cached = readPrayerSchedule(location)
+  const today = localDateKey(now, cached.snapshot?.timezone || PRAYER_TIMEZONE)
   if (cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
     return Promise.resolve(cached)
   }
@@ -43,9 +47,9 @@ export function loadPrayerSchedule(location, now = new Date()) {
   const promise = (async () => {
     const calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(15000))
     const deviceCity=location.coordTag?await resolveDeviceCity(location.latitude,location.longitude):''
-    const current = calendar.find(day => day.dateKey === today)
+    const current = calendar.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
-    const snapshot = { ...current, city: location.city, coordTag: location.coordTag,
+    const snapshot = { ...current, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
       locationIsGps: Boolean(location.coordTag),
       gov: location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city) }
     return { snapshot, calendar, refreshed: true }

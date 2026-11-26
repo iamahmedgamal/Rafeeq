@@ -39,10 +39,10 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
   if (!byGps && PRAYER_CITY_COORDS[city]) {
     ;[latitude, longitude] = PRAYER_CITY_COORDS[city]
   }
-  const [year, month] = localDateKey(now, 'Africa/Cairo').split('-').map(Number)
+  const [year, month] = localDateKey(now, byGps ? 'UTC' : 'Africa/Cairo').split('-').map(Number)
   const months = [new Date(Date.UTC(year, month-1, 1)), new Date(Date.UTC(year, month, 1))]
   const hasCoords = Number.isFinite(latitude) && Number.isFinite(longitude)
-  const days = await Promise.all(months.map(async month => {
+  const fetchMonth = async month => {
     const query = new URLSearchParams({ method:'5', month:String(month.getUTCMonth()+1), year:String(month.getUTCFullYear()) })
     if (hasCoords) { query.set('latitude', String(latitude)); query.set('longitude', String(longitude)) }
     else { query.set('city',city); query.set('country','Egypt') }
@@ -53,10 +53,25 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
     if (!byGps && payload.data.some(d => d?.meta?.timezone && d.meta.timezone !== 'Africa/Cairo')) throw new Error('Prayer calendar returned a non-Egypt timezone')
     return payload.data.map(day => {
       const [d,m,y] = String(day.date?.gregorian?.date || '').split('-')
-      return { dateKey:`${y}-${m}-${d}`, timezone:'Africa/Cairo', timings:day.timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '' }
+      const timezone = day.meta?.timezone || (!byGps ? 'Africa/Cairo' : '')
+      try { if (!timezone) throw new Error('missing'); new Intl.DateTimeFormat('en', {timeZone:timezone}).format(now) } catch { throw new Error('Invalid prayer calendar timezone') }
+      return { dateKey:`${y}-${m}-${d}`, timezone, timings:day.timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '' }
     }).filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day.dateKey))
-  }))
-  return days.flat()
+  }
+  const days = (await Promise.all(months.map(fetchMonth))).flat()
+  const zones = new Set(days.map(day=>day.timezone))
+  if (zones.size !== 1) throw new Error('Inconsistent prayer calendar timezone')
+  const timezone = days[0]?.timezone
+  if (!timezone) throw new Error('Empty prayer calendar')
+  const today = localDateKey(now,timezone)
+  // West of UTC, the first hours of a month still belong to the previous month.
+  if (byGps && !days.some(day=>day.dateKey===today)) {
+    const [y,m]=today.split('-').map(Number)
+    const extra=await fetchMonth(new Date(Date.UTC(y,m-1,1)))
+    if(extra.some(day=>day.timezone!==timezone))throw new Error('Inconsistent prayer calendar timezone')
+    days.push(...extra)
+  }
+  return days
 }
 
 

@@ -15,10 +15,10 @@ export function calcQiblaAngle(lat,lng){
   return{degrees:brng,dirLabel}
 }
 
-export function getFastingReminder(hijriDateStr='',now=new Date()){
+export function getFastingReminder(hijriDateStr='',now=new Date(),timezone){
   const parts=String(hijriDateStr||'').split('-').map(Number)
   const hDay=parts[0]||0,hMonth=parts[1]||0
-  const wd=now.getDay() // 0=Sun, 1=Mon, 3=Wed, 4=Thu
+  const wd=timezone?new Date(localDateKey(now,timezone)+'T12:00:00Z').getUTCDay():now.getDay() // 0=Sun, 1=Mon, 3=Wed, 4=Thu
 
   if(hMonth===9)return{title:'شهر رمضان المبارك',detail:'نسأل الله أن يتقبل صيامكم وقيامكم.',kind:'ramadan'}
   if(hMonth===12&&hDay===9)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
