@@ -7,7 +7,7 @@ import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
 import {IMPLEMENTED_AUTOMATION_JOBS} from './utils/automationJobs'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
-const formatRunDate=value=>{try{const d=typeof value?.toDate==='function'?value.toDate():typeof value==='object'&&Number.isFinite(value?.seconds)?new Date(value.seconds*1000):new Date(value);return value&&Number.isFinite(d.getTime())?d.toLocaleString('ar-EG'):''}catch{return ''}}
+const formatRunDate=value=>{try{const d=typeof value?.toDate==='function'?value.toDate():typeof value==='object'&&Number.isFinite(value?.seconds)?new Date(value.seconds*1000):new Date(value);return value&&Number.isFinite(d.getTime())?d.toLocaleString('ar-EG-u-nu-latn'):''}catch{return ''}}
 import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
 
 export default function AdminAutomation({ setMsg,canReviewCommunity=false,canReviewSchools=false }) {

@@ -80,6 +80,11 @@ test('widgets select dated tables and medication storage matches the Family page
   assert.ok(!source.includes('${nxt.name}'))
   assert.ok(native.includes('day.optJSONObject("timings")'))
   assert.ok(native.includes('افتح رفيق لتحديث مواقيت اليوم'))
+  assert.ok(!native.includes('" · -"'), 'countdown must never carry a minus sign')
+  assert.ok(native.includes('" · بعد "'))
+  assert.ok(native.includes('(tomorrow ? nextDay : cal).clone()'), 'after Isha the target is tomorrow Fajr, so the difference is positive')
+  const workflow=read('.github/workflows/android-apk.yml')
+  assert.ok(workflow.includes('android:previewLayout="@layout/widget_prayer_card"') && workflow.includes('android:previewLayout="@layout/widget_rafeeq_card"'))
 })
 
 test('production Android publication never silently substitutes a debug APK', () => {
@@ -108,4 +113,14 @@ test('modal stack consumes Back once, closes only the top dialog and leaves app 
     a();assert.equal(hasActiveModal(),false)
     assert.equal(emit('popstate'),false)
   } finally {globalThis.window=previous}
+})
+
+import { feeShareLine } from '../src/utils/fees.js'
+import { BUILTIN as __SVCS } from '../src/data/services.js'
+test('shared service text never contains [object', () => {
+  for (const s of __SVCS) {
+    const lines = [...(s.fees || []), ...((s.variants || []).flatMap(v => v.fees || []))].map(feeShareLine)
+    for (const l of lines) assert.ok(!l.includes('[object'), s.id)
+  }
+  assert.equal(feeShareLine({ label: 'رسم', price: 50 }), 'رسم 50 ج')
 })

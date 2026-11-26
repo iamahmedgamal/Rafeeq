@@ -3,6 +3,11 @@ import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
 // Brand-level reference, kept apart from product identity rows. Each row: who names the brand, their link and the date we checked it.
 // A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
 export const BOYCOTT_TIERS = {
+  "egypt-boycott-americana": {
+    "ar": "مقاطعة موثقة في مصر لمشغّل الامتياز أمريكانا (الجزيرة نت)",
+    "en": "Documented boycott in Egypt of the franchise operator Americana (Al Jazeera)",
+    "kind": "boycott"
+  },
   "brand-identity": {
     "ar": "مصدر للتعريف بالشركة أو العلامة فقط؛ مش حكم مقاطعة",
     "en": "Company or brand identity source only; not a campaign verdict",
@@ -215,23 +220,23 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "KFC",
     "company": "Yum! Brands / Americana (Egypt operator)",
-    "tier": "egypt-press-documented",
+    "tier": "egypt-boycott-americana",
     "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-21"
+    "checkedAt": "2026-11-26"
   },
   {
     "brand": "Krispy Kreme",
     "company": "Americana (Egypt operator)",
-    "tier": "egypt-press-documented",
+    "tier": "egypt-boycott-americana",
     "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-21"
+    "checkedAt": "2026-11-26"
   },
   {
     "brand": "Hardee's",
     "company": "Americana (Egypt operator)",
-    "tier": "egypt-press-documented",
+    "tier": "egypt-boycott-americana",
     "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-21"
+    "checkedAt": "2026-11-26"
   },
   {
     "brand": "Chipsy",
@@ -411,9 +416,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Americana",
     "company": "Americana",
-    "tier": "egypt-press-reported-list",
-    "source": "https://www.cairo24.com/1896213",
-    "checkedAt": "2026-11-21"
+    "tier": "egypt-boycott-americana",
+    "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
+    "checkedAt": "2026-11-26"
   },
   {
     "brand": "Lay's",
@@ -872,3 +877,4 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   ...IDENTITY_BRAND_REFERENCE
 ]
+

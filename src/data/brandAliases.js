@@ -26,7 +26,7 @@ export const BRAND_ALIASES = {
   'la roche posay': ['لاروش بوزيه', 'لا روش بوزيه'], 'johnson johnson': ['جونسون اند جونسون', 'جونسون وجونسون'],
   'unilever': ['يونيليفر'], 'netflix': ['نتفليكس', 'نتفلكس'], 'schweppes': ['شويبس'],
   'loreal': ['لوريال', 'لوريأل'], 'marlboro': ['مارلبورو'], 'glad': ['جلاد'], 'zest': ['زيست'],
-  'head shoulders': ['هيد اند شولدرز', 'هيد آند شولدرز'], 'americana': ['امريكانا', 'أمريكانا'], 'pantene': ['بانتين'],
+  'head shoulders': ['هيد اند شولدرز', 'هيد آند شولدرز'], 'americana': ['امريكانا', 'أمريكانا', 'أميركانا', 'americana quality', 'americana (غير مؤكد)'], 'pantene': ['بانتين'],
   'dolphin': ['دولفين'], 'rose garden': ['روز جاردن'], 'lino': ['لينو'], 'v7': ['في سفن'],
   'caltex': ['كالتكس'], 'texaco': ['تكساكو'], 'marvel': ['مارفل'], 'ring': ['رينج'], 'hewlett packard enterprise': ['هيوليت باكارد انتربرايز'],
   'camay': ['كاميه'], 'twix': ['تويكس'], 'pampers': ['بامبرز'], 'union air': ['يونيون إير'], 'hugo': ['هوجو'], 'kodak': ['كوداك'], 'lux': ['لوكس'], 'axe': ['أكس للعطور'], 'rexona': ['ريكسونا'], 'dove': ['دوف'], 'lipton': ['ليبتون'], 'volvo': ['فولفو'], 'comfort': ['كومفورت'], 'spotify': ['سبوتيفاي'], 'ikea': ['إكيكا'], 'scania': ['سكانيا'], 'vaseline': ['فازلين'], 'lifebuoy': ['لايف بوي'], 'knorr': ['كينور'], 'kellogg\'s': ['كيلوجز'], 'philips': ['فيليبس'], 'chiclets': ['تشيلكتس'], 'dasani': ['دساني'], 'olay': ['أولاي'], 'braun': ['براون'], 'maggi': ['ماجي'], 'cheetos': ['شيتوس'], '7up': ['سفن آب'], 'pringles': ['برينجلز'], 'dairy milk': ['ديري ميلك'], 'bubbly': ['بابلي'], 'flake': ['فلاك'], 'mars': ['مارس'], 'bounty': ['باونتي'], 'snickers': ['سنيكرز'], 'signal': ['سيجنال'], 'mirinda': ['ميرندا'], 'danette': ['دانيت'], 'activia': ['اكتيفيا'], 'halls': ['هولز'], 'tuc': ['توك'], 'clear': ['كلير'], 'trident': ['ترايدنت'], 'clorets': ['كلورتس'], 'pert': ['بيرت'], 'aquafina': ['أكوافينا'], 'tang': ['تانج'], 'kraft': ['كرافت'], 'persil': ['بيرسيل'], 'johnson\'s': ['جونسون']
@@ -52,3 +52,4 @@ export function canonicalBrandKey(value) {
 export function brandAliasesFor(searchText) {
   return [...(aliasesByCanonical.get(canonicalBrandKey(searchText)) || [])]
 }
+

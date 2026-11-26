@@ -129,7 +129,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       int hh = diff / 60, mm = diff % 60;
       long interval = diff <= 10 ? 60000L : 5 * 60000L;
       refreshAt = Math.min(refreshAt, Math.min(target.getTimeInMillis() + 1000, now + interval));
-      countdown = prayers[nextIdx][0] + " · -" + (hh > 0 ? hh + "س " : "") + mm + "د";
+      countdown = prayers[nextIdx][0] + " · بعد " + (hh > 0 ? hh + "س " : "") + mm + "د";
 
     } else {
       countdown = "افتح رفيق لتحديث مواقيت اليوم";

@@ -80,3 +80,13 @@ export function tripFeeTotals(fees = [], toNumber) {
   }
   return { total, unknown }
 }
+
+// One readable line per fee for share text. Fees are objects ({label, price, ...}); never print them raw.
+export function feeShareLine(fee) {
+  if (fee == null) return ''
+  if (typeof fee !== 'object') return String(fee)
+  const label = fee.label || fee.name || fee.title || ''
+  const price = fee.price ?? fee.amount ?? fee.value
+  const priceText = price === undefined || price === null || price === '' ? '' : (typeof price === 'number' ? `${price} ج` : (/[^\d.\s]/.test(String(price)) ? String(price) : `${price} ج`))
+  return [label, priceText].filter(Boolean).join(' ').trim()
+}

@@ -88,7 +88,7 @@ export default function Abroad({ initialSection = 'currency' }) {
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{CURRENCY_NAMES_AR[k] || k}</option>)}
               </select>
             ) : null}
-            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (convertExchangeAmount(egpInput, rates.rates[convCur], egpToForeign)?.toFixed(2) + (egpToForeign ? ' ' + convCur : ' ج.م')) : '—'}</strong></span>
+            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (convertExchangeAmount(egpInput, rates.rates[convCur], egpToForeign)?.toLocaleString('ar-EG-u-nu-latn',{minimumFractionDigits:2,maximumFractionDigits:2}) + (egpToForeign ? ' ' + convCur : ' ج.م')) : '—'}</strong></span>
           </div>
         </div>
       )}

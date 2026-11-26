@@ -360,7 +360,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 
-          {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{new Date(expiresAt).toLocaleString(lang==='en'?'en-EG':'ar-EG',{timeZone:'Africa/Cairo'})}</bdi></p>}
+          {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{new Date(expiresAt).toLocaleString(lang==='en'?'en-EG':'ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</bdi></p>}
           {paymentsStatus && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{paymentsStatus}</p>}
           {payments.length > 0 && <section className="space-y-2" aria-label={lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}>
             <h3 className="text-xs font-bold">{lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}</h3>

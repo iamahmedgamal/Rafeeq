@@ -24,6 +24,18 @@ const PAGE_SIZE = 25
 const TYPE_ALIAS = { 'مدارس التكنولوجيا التطبيقية': 'التكنولوجيا التطبيقية', 'إنترناشونال (أمريكي/بريطاني)': 'إنترناشونال', 'مدارس خاصة لغات': 'لغات / خاص' }
 const typeKey = t => TYPE_ALIAS[t] || t
 
+// Merged sources name some schools "Arabic - English". Show one language: the Arabic part when the tail is Latin only.
+const schoolDisplayName = name => {
+  const text = String(name || '')
+  const cut = text.lastIndexOf(' - ')
+  if (cut > 0) {
+    const head = text.slice(0, cut).trim(), tail = text.slice(cut + 3).trim()
+    if (/[\u0600-\u06FF]/.test(head) && tail && !/[\u0600-\u06FF]/.test(tail)) return head
+  }
+  return text
+}
+const kmLabel = km => km < 1 ? 'أقل من 1' : String(Math.round(km * 10) / 10)
+
 // The same area appears under two naming conventions across the merged sources; merge the options without rewriting school data.
 const AREA_ALIAS = { 'التجمع الخامس': 'القاهرة · التجمع الخامس', 'القاهرة الجديدة / التجمع الخامس': 'القاهرة · التجمع الخامس', 'القاهرة الجديدة / التجمع الثالث': 'القاهرة · التجمع التالت', 'التجمع الأول / البنفسج': 'القاهرة · التجمع الأول', 'المعادي': 'القاهرة · المعادي', 'المعادي / دجلة': 'القاهرة · المعادي', 'المعادي الجديدة / زهراء المعادي': 'القاهرة · زهراء المعادي', 'المريوطية / الهرم': 'الجيزة · المريوطية', 'الأندلس (القاهرة الجديدة)': 'القاهرة · القاهرة الجديدة', 'الياسمين (القاهرة الجديدة)': 'القاهرة · القاهرة الجديدة', 'القاهرة · وسط القاهرة': 'القاهرة · وسط البلد', 'الجيزة · حدائق أكتوبر': 'الجيزة · 6 أكتوبر' }
 const areaKey = a => AREA_ALIAS[a] || a
@@ -257,7 +269,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
 
       {sub === 'dir' && (
         <div className="w-full min-w-0 space-y-3">
-          <div data-testid="school-source-status" role="status" className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+          <div data-testid="school-source-status" role="status" className={'space-y-2 rounded-2xl border p-3 text-xs leading-6 ' + (bulkState === 'ready' && managedState === 'ready' && egyptState !== 'failed' ? 'border-slate-200 bg-slate-50 text-slate-700 dark:border-night-line dark:bg-night-2 dark:text-slate-200' : 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100')}>
             {egyptState === 'loading' && <p>جاري تحميل مدارس egyptschools.info من التطبيق.</p>}
             {egyptState === 'failed' && <p>مدارس egyptschools.info ما اتحمّلتش. <button type="button" onClick={() => setEgyptRetry(v => v + 1)} className="min-h-10 font-bold underline">جرّب تاني</button></p>}
             {(bulkState === 'loading' || managedState === 'loading') && <p>جاري مراجعة اتصال دليل المدارس. البيانات الظاهرة قد تكون محفوظة من قبل.</p>}
@@ -266,14 +278,18 @@ export default function Schools({ onOpenService, lang='ar' }) {
             {(managedSchools.length > 0 || managedMore) && <p>البحث والترتيب هنا في البيانات المحمّلة بس. الإضافات الإدارية: {managedSchools.length} سجل محمّل بالاسم. {managedMore ? 'فيه سجلات تانية، حمّل الدفعة التالية عشان تدخل في البحث.' : managedState === 'ready' ? 'وصلنا لنهاية القراءة دي، والتحديث يبدأ من الأول.' : ''}</p>}
             {managedAppendFailed && <p>الدفعة التالية ما اتحمّلتش. السجلات السابقة ومكان الاستكمال محفوظين، جرّب نفس الدفعة تاني.</p>}
             {managedMore && <button type="button" disabled={managedState === 'loading'} onClick={() => loadManaged(true)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{managedState === 'loading' ? 'جاري تحميل الإضافات…' : managedAppendFailed ? 'إعادة محاولة الدفعة التالية' : 'تحميل 100 مدرسة أخرى'}</button>}
-            <button type="button" disabled={bulkState === 'loading' || managedState === 'loading'} onClick={() => setSourceRetry(value => value + 1)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">إعادة تحميل دليل المدارس</button>
+            {(bulkState === 'failed' || managedState === 'failed') && <button type="button" disabled={bulkState === 'loading' || managedState === 'loading'} onClick={() => setSourceRetry(value => value + 1)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">إعادة تحميل دليل المدارس</button>}
           </div>
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mint-wash/50 p-3 text-xs dark:bg-night">
               <div>
                 <p className="flex items-center gap-1 font-extrabold text-nile dark:text-white"><MapPin size={14} aria-hidden="true" />ترتيب تقريبي للمدارس حسب موقعك (GPS)</p>
                 {nearestSchool ? (
-                  <p className="mt-0.5 text-[11px] font-bold text-brand">{nearestSchool.school.name}{nearestSchool.school.coordinatesVerified === true ? ` (${nearestSchool.km} كم)` : ` (تقريباً ${Math.round(nearestSchool.km)} كم، حسب إحداثيات من دليل قديم غير مؤكدة. مش ترتيب دقيق، دوّر على الخريطة وراجع المدرسة)`}</p>
+                  <>
+                  <p className="mt-0.5 text-[11px] font-bold text-brand">{schoolDisplayName(nearestSchool.school.name)}{nearestSchool.school.coordinatesVerified === true ? ` (${kmLabel(nearestSchool.km)} كم)` : ` (تقريباً ${kmLabel(nearestSchool.km)} كم، حسب إحداثيات من دليل قديم غير مؤكدة. مش ترتيب دقيق، دوّر على الخريطة وراجع المدرسة)`}</p>
+                  {(nearestSchool.school.address || nearestSchool.school.area) && <p className="text-[11px] text-slate-600 dark:text-slate-300">{nearestSchool.school.address || nearestSchool.school.area}</p>}
+                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${nearestSchool.school.lat},${nearestSchool.school.lng}`} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-10 items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} aria-hidden="true" />افتح في الخرائط</a>
+                  </>
                 ) : (
                   <p className="text-[11px] text-slate-500">الترتيب بالمسافة التقريبية. إحداثيات كتير من المدارس غير مؤكدة، فاتأكد من العنوان قبل ما تروح.</p>
                 )}
@@ -333,7 +349,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
             <div key={s.id || i} className="rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
               <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{s.name}</h4>
+                  <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{schoolDisplayName(s.name)}</h4>
                   {s.type && <span className="mt-0.5 inline-block text-[11px] font-semibold text-brand">{s.type}</span>}
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-emerald">{s.area}</span>
