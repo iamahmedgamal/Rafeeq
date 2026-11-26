@@ -118,6 +118,8 @@ const feeTag=f=>{if(!feeIsUnconfirmed(f)||/غير مؤكد|بدون تاريخ|�
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 
+const SVC_GROUPS={passport:['passport-renew'],driving:['driving-renew','lost-driving-license'],'id-card':['id-lost'],'marriage-doc':['marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy'],'car-license-renewal':['vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-ownership-transfer','vehicle-data-certificate'],'work-stub':['work-stub-profession-change','work-stub-verify'],'tax-card':['tax-card-extract'],'ration-card':['ration-card-service']}
+const SVC_GROUPED=new Set(Object.values(SVC_GROUPS).flat())
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
@@ -133,7 +135,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
   const nq=searchKey(q)
-  const filtered=sorted.filter(s=>(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||(searchKey(s.name).includes(nq)||searchKey(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>searchKey(v.name).includes(nq))))
+  const filtered=sorted.filter(s=>(nq||!SVC_GROUPED.has(s.id))&&(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||(searchKey(s.name).includes(nq)||searchKey(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>searchKey(v.name).includes(nq))))
   const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
   const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
@@ -204,6 +206,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <p className="mt-2 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400 rf-num">الخطوة {activeStep} من 5</p>
       </div>
 
+      {!!SVC_GROUPS[cur.id]?.length&&<div className="space-y-2"><p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">حالات تانية قريبة</p><div className="flex flex-wrap gap-2">{SVC_GROUPS[cur.id].map(id=>byId(id)).filter(Boolean).map(m=><button key={m.id} type="button" onClick={()=>goSvc(m.id)} className="min-h-10 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{m.name}</button>)}</div></div>}
       {!!vs.length&&<div className="grid grid-cols-3 gap-2">
         {!BUILTIN_VARIANTS[cur.id]?.length&&<button onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className="rounded-2xl border p-3 text-xs font-bold">الدليل الأساسي للخدمة</button>}
         {vs.map(x=>{const isAct=v&&v.id===x.id;return <button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'flex flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white p-3 text-center transition-all dark:bg-night-2 '+(isAct?'border-2 border-brand bg-brand/10 text-nile shadow-sm dark:bg-brand/20 dark:text-white':'border-slate-200/80 text-slate-600 dark:border-night-line dark:text-slate-300')}>
