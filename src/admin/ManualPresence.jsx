@@ -9,6 +9,8 @@ import {Button,fmtNum} from './ui'
 export default function ManualPresence(){
  const now=useMetricClock(),[result,setResult]=useState({state:'not_requested',value:null}),lock=useRef(false),mounted=useRef(true)
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
+ const autoStarted=useRef(false)
+ useEffect(()=>{if(autoStarted.current)return;autoStarted.current=true;load()},[])
  const load=async()=>{
   if(lock.current)return
   lock.current=true;setResult({state:'loading',value:null})
@@ -22,9 +24,9 @@ export default function ManualPresence(){
  }
  const sample=result.value,count=currentPresenceCount(sample,Math.max(now,sample?.asOf||0))
  return <section className="mt-3 rounded-xl border border-line p-3 text-sm" aria-label="ظهور الحسابات الحديث">
-  <div className="flex flex-wrap items-center justify-between gap-2"><b>ظهور حسابات خلال آخر 3 دقايق</b><Button onClick={load} disabled={result.state==='loading'}>قراءة الظهور مرة واحدة</Button></div>
+  <div className="flex flex-wrap items-center justify-between gap-2"><b>ظهور حسابات خلال آخر 3 دقايق</b><Button onClick={load} disabled={result.state==='loading'}>إعادة قراءة الظهور</Button></div>
   <p role="status" className="mt-2">{sample?<><strong>{sample.partial?'على الأقل ':''}{fmtNum(count)}</strong> هوية حساب في اللقطة المحمّلة. لقطة: <time dateTime={new Date(sample.asOf).toISOString()}>{new Date(sample.asOf).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time> بتوقيت القاهرة.</>:sourceMessage(result.state)}</p>
-  <p className="mt-1 text-xs leading-6">مصدر Firestore presence، سجل لكل معرّف حساب، مش عدد أشخاص ولا ضمان اتصال حي. قراءة يدوية بحد 200 سجل ومعاينة سجل إضافي لاكتشاف النقص. مفيش تحديث تلقائي أو مستمع خلفية. الأرقام بتقل محلياً مع انتهاء 3 دقايق؛ الظهور الجديد مش هيتضاف غير بقراءة جديدة.</p>
+  <p className="mt-1 text-xs leading-6">مصدر Firestore presence، سجل لكل معرّف حساب، مش عدد أشخاص ولا ضمان اتصال حي. قراءة تلقائية مرة واحدة عند فتح الصفحة بحد 200 سجل ومعاينة سجل إضافي لاكتشاف النقص، ومفيش مستمع خلفية. الأرقام بتقل محلياً مع انتهاء 3 دقايق؛ الظهور الجديد مش هيتضاف غير بقراءة جديدة.</p>
   {sample?.partial&&<p className="mt-1 text-xs">الحد اتملأ؛ الرقم حد أدنى من أحدث السجلات، مش إجمالي مؤكد.</p>}
   {sample?.excluded>0&&<p className="mt-1 text-xs">مستبعد من اللقطة: {fmtNum(sample.excluded)} سجل بتوقيت أو هوية غير صالحين.</p>}
  </section>
