@@ -58,3 +58,4 @@ npm run test:rules    # اختبارات قواعد Firestore على المحا�
 Rafeeq v2.8.1 — Build 281
 
 مراجعة النسخة الحالية: [جاهزية الإطلاق](LAUNCH_READINESS.md) · [تغطية البيانات](DATA_COVERAGE.md) · [حالة النشر](DEPLOYMENT_STATUS.md) · [النقاط المفتوحة](KNOWN_LIMITATIONS.md).
+<!-- redeploy-trigger 2026-11-26T13:48+02:00: no content change; forces a production build to publish main -->
