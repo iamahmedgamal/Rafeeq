@@ -43,11 +43,32 @@ const offReady = import('../data/productsOpenFoodFacts.json').then(m => {
     seedProductsList.push({ ...row, searchKeys: productSearchKeys(row), browseKeys: productBrowseKeys(row) })
   }
 }).catch(() => {})
+// The seed's stored browse keys carry the criteria version of their import day; the live
+// classification filter stamps the CURRENT version, so a whole-key match can come back empty
+// and surface «الدليل ما اتحمّلش» even though local rows exist. Match facet by facet, and for
+// classification match the value (the card re-computes the verdict live under current criteria).
+function seedBrowseMatch(row, browseKey) {
+  if (!browseKey || browseKey === '[]') return true
+  if (row.browseKeys.includes(browseKey)) return true
+  let entries
+  try { entries = JSON.parse(browseKey) } catch { return false }
+  if (!Array.isArray(entries)) return false
+  return entries.every(([key, value]) => {
+    if (key === 'classification') {
+      const stamp = String(value).indexOf(':')
+      const want = stamp > -1 ? String(value).slice(stamp + 1) : String(value)
+      const version = stamp > -1 ? String(value).slice(0, stamp) : ''
+      if ((row.classification || 'unknown') !== want) return false
+      return !row.criteriaVersion || !version || row.criteriaVersion === version
+    }
+    return row.browseKeys.includes(JSON.stringify([[key, value]]))
+  })
+}
 function filterSeedProducts(term, browseKey, exact) {
   if (exact) return seedProductsList.filter(r => r.gtin === exact || r.id === exact)
   return seedProductsList.filter(r => {
     if (term && !r.searchKeys.includes(term)) return false
-    if (browseKey && browseKey !== '[]' && !r.browseKeys.includes(browseKey)) return false
+    if (!seedBrowseMatch(r, browseKey)) return false
     return true
   })
 }
@@ -405,6 +426,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       const classification=rawClass==='reviewed'?'unknown':rawClass
       const hasSource=isValidHttpsUrl(row.source)
       const [ar, english, tone] = label[classification]
+      const displayName=((en?row.nameEn:row.name)||row.name||row.nameEn||'').trim()
+      const brandDuplicatesName=(row.brand||'').trim().toLowerCase()===displayName.toLowerCase()
       const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم (من السجل)','Parent company (from record)'),row.parent],[tr('المنشأ (من السجل)','Origin (from record)'),row.origin],[tr('التصنيع (من السجل، مش متحقق)','Manufacture (from record, unverified)'),row.manufacture],[tr('الملكية (من السجل)','Ownership (from record, unverified)'),row.ownership]].filter(([,value])=>value)
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
         <div className="flex items-center gap-3">
@@ -412,7 +435,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
             ?<img src={row.imageUrl} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
             :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200')}><Icon size={22}/></span>})()}
           <div className="min-w-0 flex-1">
-            <h2 dir="auto" className="text-lg font-bold leading-snug">{(en?row.nameEn:row.name)||row.name||row.nameEn}</h2>
+            <h2 dir="auto" className="text-lg font-bold leading-snug">{displayName}</h2>
             {!row.brand&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل منتج: هوية العلامة غير متحققة','Product record: brand identity unverified')}</p>}
             {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
           </div>
@@ -420,7 +443,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
-          {row.brand&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
+          {row.brand&&!brandDuplicatesName&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
         </div>
         {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
         <details className="text-xs">
@@ -480,4 +503,4 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     </button>}
 
   </div>
-}
+                                 }
