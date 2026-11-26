@@ -1,7 +1,7 @@
 import {catalogSearchKey} from '../utils/catalogBrowse.js'
 export const CONTENT_EDITOR_GROUPS=[['services','الخدمات والمكاتب'],['travel','السفر والتأشيرات والبعثات'],['schools','المدارس والتعليم'],['family','الأسرة']]
 export const CONTENT_EDITOR_CHOICES=[
- ['variants','أنواع الطلبات: أوراق وخطوات','services'],['variantLogistics','أنواع الطلبات: رسوم وتقديم ومدة','services'],['variantCreate','أنواع الطلبات: إنشاء حالة جديدة','services'],['placeDetails','المكاتب: عنوان وتواصل ومواعيد','services'],
+ ['variants','أنواع الطلبات: أوراق وخطوات','services'],['variantLogistics','أنواع الطلبات: رسوم وتقديم ومدة','services'],['variantCreate','أنواع الطلبات: إنشاء حالة جديدة','services'],['placeDetails','المكاتب: اسم وموقع وتواصل','services'],
  ['travelOverview','السفر: مقدمة الدولة وملاحظة الفروع','travel'],['travelCenter','السفر: بيانات المراكز الموجودة','travel'],['visaCreate','التأشيرات: إنشاء دولة أو نوع جديد','travel'],['visaDocument','التأشيرات: بند أوراق أو تنبيه','travel'],['visaPractical','التأشيرات: التكلفة والفحص الطبي','travel'],['visaEligibility','التأشيرات: أهلية وتنبيهات','travel'],['visaProcedure','التأشيرات: خطوات وجهة التقديم','travel'],['visaContact','السفر: تواصل البعثة للتأشيرة','travel'],['visaNote','ملاحظة على نوع تأشيرة','travel'],['consularGuide','دليل الخدمات القنصلية','travel'],['embassyDetails','بيانات البعثات: عنوان وتواصل ومواعيد','travel'],['embassyNote','ملاحظة على سفارة أو قنصلية','travel'],
  ['schoolDocument','المدارس: بنود الأوراق والتنبيهات','schools'],['schoolFlow','المدارس: مسارات التقديم','schools'],['schoolGuide','المدارس: دليل التعليم','schools'],['familyVaccines','بيانات اللقاحات: اسم وطريقة ومكان','family']
 ]
