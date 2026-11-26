@@ -1,0 +1,1355 @@
+{
+  "serviceCount": 47,
+  "caseFamilyCount": 18,
+  "caseCount": 59,
+  "historicalDelta": {
+    "services": 24,
+    "cases": 16,
+    "meaning": "touched checkpoint records, not total verified coverage"
+  },
+  "services": [
+    {
+      "id": "travel-movements-cert",
+      "name": "استخراج شهادة تحركات (الجوازات)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "published-docs",
+        "application-channel",
+        "representation",
+        "judicial-route"
+      ],
+      "unresolvedFields": [
+        "current-tariff",
+        "duration",
+        "complete-online-request",
+        "office-jurisdiction-by-case"
+      ],
+      "sourceUrl": "https://moi.gov.eg/passports/certificate"
+    },
+    {
+      "id": "lost-driving-license",
+      "name": "بدل فاقد أو تالف رخصة القيادة",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "delivery",
+        "police-report-requirement"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9"
+    },
+    {
+      "id": "legal-aid-notary",
+      "name": "توكيل رسمي عام في القضايا",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "duration",
+        "notary-steps",
+        "by-capacity-route"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D9%8A%D8%A7-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87"
+    },
+    {
+      "id": "post-services",
+      "name": "خدمات الأحوال المدنية عبر البريد المصري",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "listed-documents",
+        "post-collection-or-delivery"
+      ],
+      "unresolvedFields": [
+        "docs",
+        "fees",
+        "duration",
+        "branch-availability",
+        "online-request",
+        "first-or-repeat-conditions"
+      ],
+      "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/"
+    },
+    {
+      "id": "poison-centers",
+      "name": "التسمم والطوارئ: الإسعاف ومراكز السموم",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "ambulance-number",
+        "center-scope"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "center-direct-emergency-lines",
+        "live-capacity",
+        "required-docs",
+        "round-the-clock-all-centers"
+      ],
+      "sourceUrl": "https://eao.gov.eg/home"
+    },
+    {
+      "id": "notary",
+      "name": "توثيق الشهر العقاري والتوكيلات",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "duration",
+        "notary-steps",
+        "other-poa-types"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D8%B1%D8%B3%D9%85%D9%8A-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87"
+    },
+    {
+      "id": "id-card",
+      "name": "بطاقة الرقم القومي",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "online",
+        "steps",
+        "validity",
+        "damaged-replacement-online"
+      ],
+      "unresolvedFields": [
+        "docs",
+        "fees"
+      ],
+      "sourceUrl": "https://cso.moi.gov.eg/questions"
+    },
+    {
+      "id": "passport",
+      "name": "جواز السفر",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "steps",
+        "online"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "current-tariff"
+      ],
+      "sourceUrl": "https://moi.gov.eg/Passports/home/PassportRequiredPapers"
+    },
+    {
+      "id": "driving",
+      "name": "رخصة القيادة الخاصة (أول مرة)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "one-window",
+        "no-extra-payments",
+        "safety-equipment-requirement-removed",
+        "trial-start-2026-10-01"
+      ],
+      "unresolvedFields": [
+        "docs",
+        "steps",
+        "fees",
+        "online",
+        "medical",
+        "training"
+      ],
+      "sourceUrl": "https://moi.gov.eg/news/getdetails?newsId=e59ca651-7f58-45c2-9ffe-62481b6dd47f"
+    },
+    {
+      "id": "insurance",
+      "name": "الرقم التأميني وبرنت التأمينات",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "number-query-inputs",
+        "number-query-steps",
+        "number-registration-fallback"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "certified-print",
+        "print-docs",
+        "data-update"
+      ],
+      "sourceUrl": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx"
+    },
+    {
+      "id": "birth-cert",
+      "name": "شهادة الميلاد المميكنة",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "online",
+        "online-conditions",
+        "embassy-route",
+        "change-of-data"
+      ],
+      "unresolvedFields": [
+        "docs",
+        "fees"
+      ],
+      "sourceUrl": "https://cso.moi.gov.eg/questions"
+    },
+    {
+      "id": "criminal-record",
+      "name": "صحيفة الحالة الجنائية (الفيش)",
+      "checkedAt": "2026-11-26",
+      "checkedFields": [
+        "online-public-terms",
+        "online-listed-document",
+        "online-post-handoff-not-delivery"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "in-person-docs",
+        "first-issue-procedure",
+        "current-tariff",
+        "live-availability",
+        "delivery-date",
+        "paper-route-current-availability",
+        "foreign-or-special-purpose-route"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9"
+    },
+    {
+      "id": "driving-renew",
+      "name": "تجديد رخصة القيادة الخاصة",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "one-window",
+        "no-extra-payments",
+        "safety-equipment-requirement-removed",
+        "trial-start-2026-10-01"
+      ],
+      "unresolvedFields": [
+        "docs",
+        "steps",
+        "fees",
+        "online",
+        "medical",
+        "training"
+      ],
+      "sourceUrl": "https://moi.gov.eg/news/getdetails?newsId=e59ca651-7f58-45c2-9ffe-62481b6dd47f"
+    },
+    {
+      "id": "passport-renew",
+      "name": "تجديد جواز السفر",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "general-passport-documents",
+        "photos"
+      ],
+      "unresolvedFields": [
+        "renewal-specific-documents",
+        "old-passport-handover",
+        "fees",
+        "online-process",
+        "marital-certificate"
+      ],
+      "sourceUrl": "https://moi.gov.eg/Passports/home/PassportRequiredPapers"
+    },
+    {
+      "id": "marriage-doc",
+      "name": "وثيقة الزواج المميكنة (القسيمة)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "delivery",
+        "first-issue"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%82%D8%B3%D9%8A%D9%85%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7"
+    },
+    {
+      "id": "death-cert",
+      "name": "شهادة الوفاة المميكنة (استخراج نسخة)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "online-copy-conditions",
+        "online-docs"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "new-certificate",
+        "in-person-route"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7"
+    },
+    {
+      "id": "family-record",
+      "name": "القيد العائلي",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "repeat-family-record-online"
+      ],
+      "unresolvedFields": [
+        "first-issue",
+        "individual-record",
+        "docs",
+        "fees",
+        "duration",
+        "smart-kiosk-support"
+      ],
+      "sourceUrl": "https://cso.moi.gov.eg/questions"
+    },
+    {
+      "id": "id-lost",
+      "name": "بطاقة الرقم القومي: بدل فاقد أو تالف",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "online-docs",
+        "online-delivery"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "in-person-docs",
+        "guarantor",
+        "steps"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%82%D9%85-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A"
+    },
+    {
+      "id": "military-cert",
+      "name": "شهادة الجيش (الموقف من التجنيد)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "service-channel",
+        "follow-up"
+      ],
+      "unresolvedFields": [
+        "docs",
+        "fees",
+        "delivery",
+        "exemption-procedure"
+      ],
+      "sourceUrl": "https://seglat.mod.gov.eg/Application.aspx"
+    },
+    {
+      "id": "address-change",
+      "name": "تغيير محل الإقامة في البطاقة",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "online",
+        "docs-general",
+        "application-channel"
+      ],
+      "unresolvedFields": [
+        "address-proof-by-case",
+        "fees",
+        "penalty",
+        "duration"
+      ],
+      "sourceUrl": "https://cso.moi.gov.eg/questions"
+    },
+    {
+      "id": "travel-permit",
+      "name": "تصريح السفر (للشباب في سن التجنيد)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "application-outline",
+        "review-outcomes",
+        "online-fee-query",
+        "student-exception-reference"
+      ],
+      "unresolvedFields": [
+        "individual-eligibility",
+        "case-specific-docs",
+        "current-tariff",
+        "validity",
+        "duration"
+      ],
+      "sourceUrl": "https://tagned.mod.gov.eg/18militaryServiceTravelPermissionC.aspx"
+    },
+    {
+      "id": "work-stub",
+      "name": "كعب العمل (شهادة القيد)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "duration",
+        "upload-requirements",
+        "lost-copy"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF"
+    },
+    {
+      "id": "ration-card",
+      "name": "بطاقة التموين: بدل فاقد أو تالف، النقل، وضم الأفراد",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "eligibility"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "transfer-service",
+        "add-members",
+        "steps"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D8%AA%D8%A7%D9%84%D9%81-%D8%A3%D9%88-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%86"
+    },
+    {
+      "id": "integrated-card",
+      "name": "كارت الخدمات المتكاملة (للأشخاص ذوي الإعاقة)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "registration-follow-up",
+        "functional-evaluation",
+        "published-docs"
+      ],
+      "unresolvedFields": [
+        "current-tariff",
+        "medical-portal-availability",
+        "renewal",
+        "case-eligibility",
+        "delivery"
+      ],
+      "sourceUrl": "https://rdis.moss.gov.eg/EDR/OnlineRegistration/OnlineRegistrationHome"
+    },
+    {
+      "id": "tax-card",
+      "name": "استخراج البطاقة الضريبية (لأول مرة)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "steps",
+        "fees",
+        "delivery-time",
+        "channels",
+        "rejection-flow"
+      ],
+      "unresolvedFields": [
+        "edition-currency",
+        "simplified-registration",
+        "current-tariff",
+        "current-duration"
+      ],
+      "sourceUrl": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf"
+    },
+    {
+      "id": "commercial-reg",
+      "name": "استخراج أو تجديد السجل التجاري",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "renewal",
+        "new-registration"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A"
+    },
+    {
+      "id": "work-permit",
+      "name": "استخراج أو تجديد تصريح العمل بالخارج",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "listed-service-types",
+        "renewal-login-boundary",
+        "consular-vs-domestic-scope"
+      ],
+      "unresolvedFields": [
+        "domestic-docs",
+        "authenticated-workflow",
+        "current-tariff",
+        "duration",
+        "individual-approval"
+      ],
+      "sourceUrl": "https://www.moi.gov.eg/home/directoryservices"
+    },
+    {
+      "id": "takaful",
+      "name": "التقديم على معاش تكافل وكرامة",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "application-channel",
+        "docs-published",
+        "published-no-application-fee"
+      ],
+      "unresolvedFields": [
+        "individual-eligibility",
+        "current-criteria-conflicts",
+        "portal-availability",
+        "payment-cycle"
+      ],
+      "sourceUrl": "https://www.moss.gov.eg/%D8%A7%D9%84%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9/"
+    },
+    {
+      "id": "state-treatment",
+      "name": "قرار العلاج على نفقة الدولة",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "hospital-application-route",
+        "published-docs",
+        "hospital-follow-up"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "individual-eligibility",
+        "current-processing-time",
+        "self-query-channel",
+        "coverage"
+      ],
+      "sourceUrl": "https://www.smcegy.com/site/Services/Details.aspx?id=860"
+    },
+    {
+      "id": "gafi-company",
+      "name": "تأسيس شركة أو منشأة فردية (مركز خدمات المستثمرين)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs-capital-companies",
+        "steps",
+        "channels"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "partnership-docs",
+        "sole-proprietorship",
+        "one-person-company-docs",
+        "free-zone"
+      ],
+      "sourceUrl": "https://gafiadmin.gafi.gov.eg/style-library/ExtractedVirtualLibraries/7128/78ccc877976242ddb554fed4e6497e96/isc/ISC%20Guide%20Gafi%202026.pdf"
+    },
+    {
+      "id": "traffic-fines",
+      "name": "الاستعلام وسداد مخالفات المرور والتظلم",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "certificate-delivery"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "payment-steps",
+        "appeal",
+        "ppo-route",
+        "title-body-mismatch"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9"
+    },
+    {
+      "id": "smart-electricity-meter",
+      "name": "التقديم على عداد كهرباء كودي أو ذكي",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "coded-meter-definition",
+        "coded-meter-application-outline"
+      ],
+      "unresolvedFields": [
+        "smart-meter-route",
+        "replacement-route",
+        "company-specific-docs",
+        "current-tariff",
+        "installation-time"
+      ],
+      "sourceUrl": "https://eservices.eehc.gov.eg/"
+    },
+    {
+      "id": "marriage-cert",
+      "name": "مستخرج وثيقة زواج أو طلاق مميكنة",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions",
+        "delivery"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "divorce",
+        "non-muslim",
+        "civil-registry-route"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC"
+    },
+    {
+      "id": "car-poa",
+      "name": "توكيل بيع سيارة (الشهر العقاري)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "duration",
+        "notary-steps"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%A8%D9%8A%D8%B9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9"
+    },
+    {
+      "id": "real-estate-tax",
+      "name": "الاستعلام وسداد الضريبة العقارية",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "e-payment-page-status",
+        "public-login-boundary",
+        "published-office-payment-reference"
+      ],
+      "unresolvedFields": [
+        "authenticated-online-services",
+        "current-payment-channels",
+        "individual-liability",
+        "exemption-eligibility",
+        "current-tariff"
+      ],
+      "sourceUrl": "https://www.rta.gov.eg/coming-soon?id=4"
+    },
+    {
+      "id": "universal-health",
+      "name": "التسجيل في التأمين الصحي الشامل",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions",
+        "steps"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "governorates"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D8%B3%D8%B1%D8%A9-%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9"
+    },
+    {
+      "id": "power-bill-installment",
+      "name": "جدولة مديونية أو تظلم فاتورة الكهرباء",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "installment-guide-documents",
+        "installment-customer-center-channel",
+        "installment-approval-and-interest-reference",
+        "bill-complaint-public-form-fields"
+      ],
+      "unresolvedFields": [
+        "current-guide-edition",
+        "current-installment-policy",
+        "fees",
+        "interest-rate",
+        "downpayment",
+        "installment-count",
+        "approval-conditions",
+        "duration",
+        "complaint-submit-success",
+        "complaint-resolution"
+      ],
+      "sourceUrl": "https://eehc.gov.eg/cMSeehc/services/all.pdf"
+    },
+    {
+      "id": "car-license-renewal",
+      "name": "تجديد رخصة السيارة والفحص الفني",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "conditions"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "duration",
+        "inspection-requirements"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9"
+    },
+    {
+      "id": "ration-card-service",
+      "name": "خدمات بطاقة التموين (بدل تالف / فصل / نقل)",
+      "checkedAt": "2026-11-22",
+      "checkedFields": [
+        "docs",
+        "eligibility"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "transfer-service",
+        "phone-requirement",
+        "steps"
+      ],
+      "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D8%AA%D8%A7%D9%84%D9%81-%D8%A3%D9%88-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%86"
+    },
+    {
+      "id": "marriage-health-cert",
+      "name": "الشهادة الصحية للمقبلين على الزواج",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "application-channel",
+        "published-fee-text",
+        "published-delivery-text",
+        "validity",
+        "privacy"
+      ],
+      "unresolvedFields": [
+        "docs",
+        "current-tariff",
+        "center-specific-availability"
+      ],
+      "sourceUrl": "https://100millionseha.eg/marriage/question-answer"
+    },
+    {
+      "id": "tax-card-extract",
+      "name": "استخراج البطاقة الضريبية (للمشروعات والأعمال)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "service-scope",
+        "published-docs",
+        "application-channels",
+        "new-registration-visit"
+      ],
+      "unresolvedFields": [
+        "edition-currency",
+        "current-tariff",
+        "case-specific-regime",
+        "replacement-extract"
+      ],
+      "sourceUrl": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf"
+    },
+    {
+      "id": "social-insurance-print",
+      "name": "استخراج برنت تأمينات اجتماعية (الرقم التأميني)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "number-query-inputs",
+        "number-query-steps",
+        "number-registration-fallback"
+      ],
+      "unresolvedFields": [
+        "fees",
+        "certified-print",
+        "print-docs",
+        "data-update"
+      ],
+      "sourceUrl": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx"
+    },
+    {
+      "id": "vehicle-inspection-renew",
+      "name": "تجديد رخصة سيارة ملاكي (فحص ودفع أونلاين)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "portal-vehicle-conditions",
+        "delivery-exclusions",
+        "portal-docs",
+        "dated-equipment-requirement-change"
+      ],
+      "unresolvedFields": [
+        "current-tariff",
+        "individual-inspection",
+        "trial-implementation",
+        "duration"
+      ],
+      "sourceUrl": "https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx"
+    },
+    {
+      "id": "water-meter-install",
+      "name": "توصيل وتركيب عداد مياه",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "digital-service-follow-up",
+        "provider-customer-service"
+      ],
+      "unresolvedFields": [
+        "meter-specific-docs",
+        "meter-type-availability",
+        "fees",
+        "inspection-sequence",
+        "property-debt-condition"
+      ],
+      "sourceUrl": "https://dsp.hcww.com.eg/"
+    },
+    {
+      "id": "cairo-giza-civil-malls",
+      "name": "مراكز السجل المدني المميكنة بالمولات (القاهرة والجيزة)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "published-kiosk-document-scope",
+        "published-kiosk-location-reference",
+        "first-id-online-exclusion"
+      ],
+      "unresolvedFields": [
+        "current-kiosk-operation",
+        "mall-counter-services",
+        "current-hours",
+        "booking",
+        "fees",
+        "delivery-time",
+        "id-card-docs"
+      ],
+      "sourceUrl": "https://cso.moi.gov.eg/news1"
+    },
+    {
+      "id": "cairo-giza-traffic-units",
+      "name": "وحدات المرور المميكنة والملصق الإلكتروني (القاهرة والجيزة)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "listed-booking-service",
+        "listed-sticker-service",
+        "renewal-doc-reference"
+      ],
+      "unresolvedFields": [
+        "unit-locations",
+        "appointment-availability",
+        "unit-specific-services",
+        "current-tariff",
+        "mobile-unit-locations",
+        "hours"
+      ],
+      "sourceUrl": "https://traffic.moi.gov.eg/Arabic/Pages/default.aspx"
+    },
+    {
+      "id": "cairo-giza-passport-offices",
+      "name": "مكاتب الجوازات في القاهرة والجيزة (الاختصاص المكاني)",
+      "checkedAt": "2026-11-25",
+      "checkedFields": [
+        "published-directory",
+        "published-required-papers",
+        "jurisdiction-principle"
+      ],
+      "unresolvedFields": [
+        "overlapping-jurisdictions",
+        "current-fees",
+        "current-hours",
+        "individual-document-exceptions"
+      ],
+      "sourceUrl": "https://moi.gov.eg/passports/home/index"
+    }
+  ],
+  "cases": [
+    {
+      "serviceId": "id-card",
+      "id": "first",
+      "name": "بطاقة لأول مرة (سن 16)",
+      "redirect": null,
+      "note": "الأوراق والخطوات دي من مصدر قديم ما اتأكدناش منه من صفحة رسمية. اسأل السجل المدني قبل ما تروح.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "id-card",
+      "id": "renew",
+      "name": "تجديد بطاقة منتهية",
+      "redirect": null,
+      "note": "الأوراق والخطوات دي من مصدر قديم ما اتأكدناش منه من صفحة رسمية. اسأل السجل المدني قبل ما تروح.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "id-card",
+      "id": "change",
+      "name": "تغيير بيانات (مهنة، حالة اجتماعية، عنوان)",
+      "redirect": null,
+      "note": "الأوراق والخطوات دي من مصدر قديم ما اتأكدناش منه من صفحة رسمية. اسأل السجل المدني قبل ما تروح.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "id-card",
+      "id": "damaged",
+      "name": "بطاقة تالفة",
+      "redirect": null,
+      "note": "المصدر: صفحة بدل تالف على digital.gov.eg والأسئلة الشائعة cso.moi.gov.eg (قرأناهم 22 نوفمبر 2026). الرسوم غير مؤكدة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "id-card",
+      "id": "lost",
+      "name": "بطاقة فاقدة أو مسروقة",
+      "redirect": "id-lost",
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "birth-cert",
+      "id": "new",
+      "name": "مولود جديد (تسجيل ميلاد)",
+      "redirect": null,
+      "note": "الأوراق والخطوات دي من مصدر قديم ما اتأكدناش منه من صفحة رسمية. اسأل السجل المدني قبل ما تروح.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "birth-cert",
+      "id": "copy",
+      "name": "نسخة جديدة من شهادة موجودة",
+      "redirect": null,
+      "note": "المصدر: صفحتان على digital.gov.eg (قرأناهم 22 نوفمبر 2026). الرسوم غير مؤكدة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "birth-cert",
+      "id": "late",
+      "name": "تسجيل متأخر",
+      "redirect": null,
+      "note": "التسجيل بعد المدة القانونية بيحتاج إجراء إضافي، والمكتب هو اللي بيحدده.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "birth-cert",
+      "id": "fix",
+      "name": "تصحيح بيانات خاطئة",
+      "redirect": null,
+      "note": "التصحيح البسيط بيتم في السجل المدني، والجوهري ممكن يحتاج حكم.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "criminal-record",
+      "id": "work",
+      "name": "للعمل داخل مصر: التقديم في وحدة إصدار",
+      "redirect": null,
+      "note": "تفاصيل التقديم الحضوري الحالية غير متحققة. صفحة الداخلية المرجعية غير مؤرخة؛ لم نثبت استمرار كل صور الورقي أو رسومها أو عدد مواقعها.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "criminal-record",
+      "id": "work-online",
+      "name": "للعمل داخل مصر: طلب مميكن أونلاين",
+      "redirect": null,
+      "note": "شروط الصفحة العامة مقروءة 26 نوفمبر 2026، من غير دخول أو طلب فعلي. الأونلاين مش نفس قائمة التقديم في الوحدة. غياب الصورة من القائمة مش إعفاء عام.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "criminal-record",
+      "id": "abroad",
+      "name": "للسفر أو الهجرة: تحقق من متطلبات الجهة",
+      "redirect": null,
+      "note": "لم نثبت متطلبات حالتك الحالية أو التصديقات. لا نفترض أن الترجمة أو تصديق الخارجية مطلوبان للجميع.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "criminal-record",
+      "id": "govjob",
+      "name": "لوظيفة حكومية أو شرطة أو قضاء: راجع الجهة",
+      "redirect": null,
+      "note": "دليل عام، مش اعتماد لمتطلبات توظيف أو جهة محددة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving",
+      "id": "private",
+      "name": "رخصة خاصة لأول مرة",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving",
+      "id": "pro",
+      "name": "رخصة مهنية (أجرة أو نقل)",
+      "redirect": null,
+      "note": "مدة الرخصة الخاصة السابقة المطلوبة بتختلف حسب الفئة، اسأل المرور.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving",
+      "id": "bike",
+      "name": "رخصة دراجة نارية",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving",
+      "id": "renew",
+      "name": "تجديد رخصة",
+      "redirect": "driving-renew",
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving",
+      "id": "lost",
+      "name": "بدل فاقد",
+      "redirect": null,
+      "note": "المصدر: صفحة بدل فاقد رخصة قيادة على digital.gov.eg (قرأناها 22 نوفمبر 2026). الرسوم والتسليم غير مؤكدين.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving",
+      "id": "damaged",
+      "name": "بدل تالف",
+      "redirect": null,
+      "note": "المصدر: صفحة بدل تالف رخصة قيادة على digital.gov.eg (قرأناها 22 نوفمبر 2026). الرسوم والتسليم غير مؤكدين.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving-renew",
+      "id": "private",
+      "name": "تجديد رخصة خاصة",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving-renew",
+      "id": "pro",
+      "name": "تجديد رخصة مهنية",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "driving-renew",
+      "id": "expired",
+      "name": "رخصة منتهية من فترة",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "passport",
+      "id": "adult",
+      "name": "جواز لأول مرة (15 سنة فأكتر)",
+      "redirect": null,
+      "note": "المصدر: صفحة المستندات اللازمة على موقع الجوازات (قرأناها 22 نوفمبر 2026). الرسوم الحالية غير مؤكدة، اسأل الجوازات.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "passport",
+      "id": "child",
+      "name": "جواز لمن أقل من 15 سنة",
+      "redirect": null,
+      "note": "مستندات الولي وحضوره مش مذكورة في الصفحة الرسمية اللي قرأناها، فاسأل الجوازات عنهم. بين 15 و16 سنة المطلوب بطاقة الرقم القومي حسب الصفحة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "passport",
+      "id": "renew",
+      "name": "تجديد جواز",
+      "redirect": "passport-renew",
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "passport",
+      "id": "lost",
+      "name": "بدل فاقد أو تالف",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "passport-renew",
+      "id": "expiry",
+      "name": "تجديد جواز منتهي",
+      "redirect": null,
+      "note": "مستندات الجوازات العامة اتقرت من صفحة الداخلية يوم 22 نوفمبر 2026 وهي مش مخصصة للتجديد. خطوات التجديد ومستنداته الخاصة والرسوم من مصدر قديم ما اتأكدناش منه.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "passport-renew",
+      "id": "pages",
+      "name": "تجديد بسبب امتلاء الصفحات",
+      "redirect": null,
+      "note": "مستندات الجوازات العامة اتقرت من صفحة الداخلية يوم 22 نوفمبر 2026 وهي مش مخصصة للتجديد. خطوات التجديد ومستنداته الخاصة والرسوم من مصدر قديم ما اتأكدناش منه.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "passport-renew",
+      "id": "data",
+      "name": "تعديل بيانات في الجواز",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "insurance",
+      "id": "online",
+      "name": "الاستعلام عن الرقم التأميني أونلاين",
+      "redirect": null,
+      "note": "الاستعلام عن الرقم مش شهادة مختومة ولا سجل مدد اشتراك. لم نثبت رسومًا أو نجاح طلب فعلي، ولم ندخل بيانات أي شخص.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "insurance",
+      "id": "office",
+      "name": "استخراج من مكتب التأمينات",
+      "redirect": null,
+      "note": "هذه حالة تسجيل أو الاستدلال على الرقم، وليست قائمة أوراق البرنت المعتمد لكل الحالات.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "insurance",
+      "id": "update",
+      "name": "تعديل أو تحديث بيانات",
+      "redirect": null,
+      "note": "صفحتا الاستعلام والتسجيل لا تثبتان إجراءات تعديل البيانات؛ لا نعمم خطواتهما على هذه الحالة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "marriage-doc",
+      "id": "first",
+      "name": "وثيقة زواج جديدة",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "marriage-doc",
+      "id": "copy",
+      "name": "نسخة من وثيقة موجودة",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "marriage-doc",
+      "id": "divorce",
+      "name": "وثيقة طلاق",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "death-cert",
+      "id": "new",
+      "name": "شهادة وفاة جديدة",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "death-cert",
+      "id": "copy",
+      "name": "نسخة جديدة من شهادة وفاة موجودة",
+      "redirect": null,
+      "note": "المصدر: صفحة الخدمة على digital.gov.eg (قرأناها 22 نوفمبر 2026). الرسوم غير مؤكدة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "family-record",
+      "id": "single",
+      "name": "قيد فردي",
+      "redirect": null,
+      "note": "إتاحة القيد العائلي المميكن ثاني مرة لا تثبت شروط أو إتاحة القيد الفردي أونلاين.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "family-record",
+      "id": "family",
+      "name": "قيد عائلي",
+      "redirect": null,
+      "note": "لا توجد تعريفة أو مدة حديثة محسومة من الصفحة المقروءة. لا نعتمد رسوم الدليل القديم.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "id-lost",
+      "id": "lost",
+      "name": "بطاقة فاقدة",
+      "redirect": null,
+      "note": "الأونلاين اتقرا من صفحة digital.gov.eg يوم 22 نوفمبر 2026. الأوراق والخطوات والرسوم لمسار السجل المدني من مصدر قديم ما اتأكدناش منه من صفحة رسمية.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "id-lost",
+      "id": "stolen",
+      "name": "بطاقة مسروقة",
+      "redirect": null,
+      "note": "الصفحة الرسمية اللي قرأناها بتغطي الفاقد والتالف بس، مش المسروق. الأوراق والخطوات والرسوم هنا من مصدر قديم ما اتأكدناش منه من صفحة رسمية.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "id-lost",
+      "id": "damaged",
+      "name": "بطاقة تالفة",
+      "redirect": null,
+      "note": "الأونلاين اتقرا من صفحة digital.gov.eg يوم 22 نوفمبر 2026. مسار السجل المدني والرسوم من مصدر قديم ما اتأكدناش منه من صفحة رسمية.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "military-cert",
+      "id": "done",
+      "name": "أديت الخدمة (شهادة أداء)",
+      "redirect": null,
+      "note": "المقروء هو صفحة تقديم ومتابعة خدمات السجلات العسكرية. تفاصيل شهادة الأداء ورسومها ومدتها لم تُراجع خدمة بخدمة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "military-cert",
+      "id": "exempt",
+      "name": "إعفاء (طبي أو عائل أو غيره)",
+      "redirect": null,
+      "note": "وزارة الدفاع تشير لموقع tagned.mod.gov.eg. رُفض فتحه أثناء فحص 25 نوفمبر 2026، فلم نراجع نموذج الإعفاء أو شروطه أو رسومه.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "military-cert",
+      "id": "delay",
+      "name": "تأجيل (دراسة أو غيره)",
+      "redirect": null,
+      "note": "المصدر الرسمي يذكر إتاحة نموذج التأجيل الدراسي 2/3 جند إلكترونيًا، لكنه لا يثبت كل شروط أو إجراءات التأجيل.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "military-cert",
+      "id": "abroad",
+      "name": "مقيم بالخارج",
+      "redirect": null,
+      "note": "لا نعتمد قائمة أوراق أو رسوم أو مدة من الدليل القديم لهذه الحالة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "address-change",
+      "id": "inside",
+      "name": "تغيير محل الإقامة داخل نفس المحافظة",
+      "redirect": null,
+      "note": "هذه مستندات عامة من مركز خدمات مصر وقناة تقديم من قطاع الأحوال المدنية. لم نتحقق من متطلبات مستقلة للانتقال داخل المحافظة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "address-change",
+      "id": "other",
+      "name": "الانتقال لمحافظة تانية",
+      "redirect": null,
+      "note": "لم نتحقق من شروط مستقلة لتغيير المحافظة. لا نفترض أن إيصال مرافق أو عقدًا غير موثق يكفي في كل الحالات.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "travel-permit",
+      "id": "student",
+      "name": "طالب",
+      "redirect": null,
+      "note": "المصدر يذكر استثناء ظروف السفر خارج الإجازة بهيئة التنظيم والإدارة، لا موافقة تلقائية أو مجرد خطاب من جهة الدراسة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "travel-permit",
+      "id": "worker",
+      "name": "موظف أو عامل",
+      "redirect": null,
+      "note": "العمل وحده لا يثبت الأحقية ولا يلغي مراجعة الموقف التجنيدي.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "travel-permit",
+      "id": "conscript",
+      "name": "مطلوب للتجنيد",
+      "redirect": null,
+      "note": "لم نثبت سماحًا عامًا للمطلوبين للتجنيد؛ القرار للجهة المختصة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "work-stub",
+      "id": "new",
+      "name": "شهادة قيد جديدة (مكتب العمل / بوابة مصر الرقمية)",
+      "redirect": null,
+      "note": "الصفحة الرسمية بتعرض المستندات \"لا يوجد\"، لكن شروطها بتطلب رفع الأوراق اللي فوق. اعتبرها مطلوبة لحد ما تتأكد من شاشات الخدمة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "work-stub",
+      "id": "copy",
+      "name": "بدل لشهادة القيد (صفحة بدل)",
+      "redirect": null,
+      "note": "المستندات دي من شروط صفحة البدل على البوابة (قرأناها 22 نوفمبر 2026) وبتتطلب رفع. الرسوم والمدة ما اتأكدناش منها.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "ration-card",
+      "id": "new",
+      "name": "بطاقة تموين جديدة",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "ration-card",
+      "id": "add",
+      "name": "إضافة مولود أو فرد",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "ration-card",
+      "id": "remove",
+      "name": "حذف فرد (وفاة أو غيره)",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "ration-card",
+      "id": "lost",
+      "name": "بدل فاقد أو تالف",
+      "redirect": null,
+      "note": null,
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "integrated-card",
+      "id": "first",
+      "name": "كارت الخدمات المتكاملة لأول مرة",
+      "redirect": null,
+      "note": "إجراءات منشورة فقط، مش ضمان استحقاق أو تسليم. قناة الكشف الطبي لم تُفتح بنجاح في هذا الفحص والرسوم الحالية غير متحققة.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    },
+    {
+      "serviceId": "integrated-card",
+      "id": "renew",
+      "name": "تجديد",
+      "redirect": null,
+      "note": "بوابة إعادة الإصدار عند الفقد أو التلف أو خطأ البيانات ليست إثباتًا لقواعد التجديد الدوري، فلم نعممها.",
+      "hasOwnSourceLink": false,
+      "hasOwnCheckedFields": false
+    }
+  ]
+}

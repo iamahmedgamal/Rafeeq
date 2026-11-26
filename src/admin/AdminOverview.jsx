@@ -1,6 +1,7 @@
 import ManualPresence from './ManualPresence'
 import {requireMetricCount,latestApkDownloadCount} from './metricCounts'
-import { useEffect, useMemo, useState } from 'react'
+import {OVERVIEW_FAMILIES,overviewFamily} from './overviewFamilies'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
 import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
@@ -20,61 +21,56 @@ const QUEUES = [
   { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة' }
 ]
 
-export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, lang = 'ar' }) {
+export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   const metricNow = useMetricClock()
   const [range, setRange] = useState('30')
-  const [events, setEvents] = useState(undefined)
+  const [events, setEvents] = useState(null)
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
   const [queueCounts, setQueueCounts] = useState({})
-  const [refresh, setRefresh] = useState(0)
-  const [requested,setRequested]=useState(false)
-  const [downloads, setDownloads] = useState({ state: 'loading', value: null })
+  const [familyStates,setFamilyStates]=useState({})
+  const locks=useRef(new Set()),mounted=useRef(true)
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
+  const [downloads,setDownloads]=useState({state:'not_requested',value:null})
   const [androidRelease,setAndroidRelease]=useState(null)
-  useEffect(()=>{
-    const controller=new AbortController()
-    setAndroidRelease(null)
-    fetch('/api/account?action=android_release',{signal:controller.signal})
-      .then(response=>response.ok?response.json():null)
-      .then(value=>setAndroidRelease(validAndroidRelease(value)?value:null)).catch(()=>{})
-    return()=>controller.abort()
-  },[refresh])
-  const [eventStatus, setEventStatus] = useState('loading')
-  const days = Number(range)
-  const users = d.users || []
-
-  useEffect(() => {
-    if(!requested){setEvents(null);setEventStatus('not_requested');setDownloads({state:'not_requested',value:null});return}
-    let active = true
-    const ctrl = new AbortController()
-    const since = new Date(Date.now() - 90 * DAY)
-    setEvents(undefined)
-    setAuthErr('')
-    setAuthStats(null)
-    setDownloads({ state: 'loading', value: null })
-    setEventStatus('loading')
-    readAdminSource(async () => {
-      const snapshot = await getDocsFromServer(query(collection(db, 'events'), where('ts', '>=', since), orderBy('ts', 'desc'), limit(5000)))
-      return snapshot.docs.map(x => x.data())
-    }).then(result => {
-      if (active) { setEvents(result.value); setEventStatus(result.state) }
-    })
-    if (canReadAuthStats) readAdminSource(async () => {
-      const result = await adminApi('/api/account', { action: 'auth_stats' }, 10000)
-      if (!result.ok) throw result
-      if (!validAuthMetricSummary(result)) throw { code: 'invalid-response' }
-      return result
-    }).then(result => {
-      if (active) { setAuthStats(result.value); setAuthErr(sourceMessage(result.state)) }
-    })
-    readAdminSource(async () => {
-      const response = await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest', { signal: ctrl.signal })
-      if (!response.ok) throw { status: response.status }
-      const release = await response.json()
-      return latestApkDownloadCount(release)
-    }).then(result => { if (active) setDownloads(result) }).finally(() => ctrl.abort())
-    return () => { active=false;ctrl.abort() }
-  }, [refresh, canReadAuthStats,requested])
+  const [eventStatus,setEventStatus]=useState('not_requested')
+  const days=Number(range),users=d.users||[]
+  const loadFamily=async id=>{
+    const family=overviewFamily(id)
+    if(!family||locks.current.size>0||sourceBusy)return
+    if(id==='auth'&&(!canReadAuthStats||!window.confirm('قراءة Auth قد تمسح حتى 20000 حساب وتعدّ طلبات الحذف. تبدأ القراءة المستقلة دي؟')))return
+    locks.current.add(id);setFamilyStates(old=>({...old,[id]:{state:'loading',asOf:null}}))
+    let result
+    try{
+      if(family.sources.length){await onRefresh(family.sources);result={state:'settled',value:null}}
+      else if(id==='events'){
+        setEvents(undefined);setEventStatus('loading')
+        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Date.now()-90*DAY)),orderBy('ts','desc'),limit(5000)));return snapshot.docs.map(row=>row.data())})
+        if(mounted.current){setEvents(result.value);setEventStatus(result.state)}
+      }else if(id==='auth'){
+        setAuthStats(null);setAuthErr('')
+        result=await readAdminSource(async()=>{const value=await adminApi('/api/account',{action:'auth_stats'},10000);if(!value.ok)throw value;if(!validAuthMetricSummary(value))throw {code:'invalid-response'};return value})
+        if(mounted.current){setAuthStats(result.value);setAuthErr(sourceMessage(result.state))}
+      }else if(id==='queues'){
+        if(mounted.current)setQueueCounts({})
+        const rows=await Promise.all(QUEUES.filter(row=>allowedTabs.includes(row.tab)).map(async item=>{
+          const records=query(collection(db,item.collection),item.statuses?where('status','in',item.statuses):where('status','==',item.status))
+          return [item.tab,await readAdminSource(async()=>requireMetricCount((await getCountFromServer(records)).data().count))]
+        }))
+        if(mounted.current)setQueueCounts(Object.fromEntries(rows))
+        result={state:'settled',value:null}
+      }else if(id==='release'){
+        setAndroidRelease(null);setDownloads({state:'loading',value:null})
+        const [releaseResult,downloadResult]=await Promise.all([
+          readAdminSource(async()=>{const response=await fetch('/api/account?action=android_release');if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
+          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest');if(!response.ok)throw {status:response.status};return latestApkDownloadCount(await response.json())})
+        ])
+        if(mounted.current){setAndroidRelease(releaseResult.value);setDownloads(downloadResult)}
+        result={state:'settled',value:null}
+      }
+    }catch{result={state:'error',value:null}}
+    finally{locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
+  }
 
   const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
@@ -96,30 +92,21 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const status = key => sourceMessage(sources[key] || 'not_requested')
   const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من Firebase Auth' : 'من Firebase Auth'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
-  const queueKey = allowedTabs.join(',')
-
-  useEffect(() => {
-    if(!requested){setEvents(null);setEventStatus('not_requested');setDownloads({state:'not_requested',value:null});return}
-    let active = true
-    setQueueCounts({})
-    const allowed = queueKey.split(',')
-    for (const item of QUEUES.filter(entry => allowed.includes(entry.tab))) {
-      const records = query(collection(db, item.collection),
-        item.statuses ? where('status', 'in', item.statuses) : where('status', '==', item.status))
-      readAdminSource(async () => requireMetricCount((await getCountFromServer(records)).data().count)).then(result => {
-        if (active) setQueueCounts(counts => ({ ...counts, [item.tab]: result }))
-      })
-    }
-    return () => { active = false }
-  }, [queueKey, refresh,requested])
 
   return (
     <div>
       <PageHeader
         title="نظرة عامة"
         subtitle="المؤشرات الكبيرة لا تتحمل تلقائيًا حفاظًا على الحصة المجانية. اضغط تحميل عند الحاجة؛ الشرطة (—) مش صفر."
-        actions={<><Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /><Button onClick={() => { setRequested(true);setRefresh(value => value + 1); onRefresh() }}><RefreshCw size={14} />تحميل بيانات النظرة العامة عند الطلب</Button></>}
+        actions={<Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
+      <section aria-label="تحميل مصادر المؤشرات بشكل مستقل" className="mb-4 grid gap-3 sm:grid-cols-2">
+        {OVERVIEW_FAMILIES.filter(row=>row.id!=='auth'||canReadAuthStats).map(row=>{const state=familyStates[row.id],busy=state?.state==='loading';return <div key={row.id} className="min-w-0 rounded-xl border border-line p-3 text-sm">
+          <Button disabled={busy||sourceBusy||Object.values(familyStates).some(value=>value.state==='loading')} onClick={()=>loadFamily(row.id)}><RefreshCw size={14}/>تحميل {row.label}</Button>
+          <p className="mt-2 text-xs leading-6">{row.cost}</p>
+          <p role="status" className="mt-1 text-xs">{state?.state==='settled'?'انتهت المحاولة؛ راجع حالة كل مصدر أدناه.':sourceMessage(state?.state||'not_requested')}{state?.asOf&&<> آخر انتهاء محاولة: <time dateTime={new Date(state.asOf).toISOString()}>{new Date(state.asOf).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time>. ده وقت الجلب مش ضمان حداثة السجلات.</>}</p>
+        </div>})}
+      </section>
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         Web · v{import.meta.env.VITE_RAFEEQ_WEB_BUILD.version} · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
       </p>}
@@ -140,7 +127,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من GitHub Releases'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'سجلات fcmTokens، مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
-        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(requested?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
+        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(familyStates.queues?.state==='loading'?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
       </div>
 
@@ -156,7 +143,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               return <li key={item.tab}>
                 <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
                   <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
-                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? sourceMessage(count?.state || (requested?'loading':'not_requested')) : fmtNum(count.value)}</span>
+                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? sourceMessage(count?.state || (familyStates.queues?.state==='loading'?'loading':'not_requested')) : fmtNum(count.value)}</span>
                 </button>
               </li>
             })}

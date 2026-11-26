@@ -49,7 +49,7 @@ test('the actual batch loader invalidates AI and batch source readiness before a
   assert.ok(src.includes('const pendingPays=d.paymentsLoaded?paymentSummary.pendingCount:null'))
   assert.ok(!prefix.includes('if(reconnect===true)'))
   assert.ok(!prefix.includes('await disableNetwork(db);await enableNetwork(db)'))
-  assert.ok(src.includes("onRefresh={()=>loadStatic(false,['settings','eventsTotal'"))
+  assert.ok(src.includes("sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)}"))
 })
 
 test('Users exposes its guarded shared refresh action after successful loading too',()=>{
