@@ -20,6 +20,16 @@ const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
 
 
+// The same school type appears under two spellings in the merged data; show one option for each.
+const TYPE_ALIAS = { 'مدارس التكنولوجيا التطبيقية': 'التكنولوجيا التطبيقية', 'إنترناشونال (أمريكي/بريطاني)': 'إنترناشونال', 'مدارس خاصة لغات': 'لغات / خاص' }
+const typeKey = t => TYPE_ALIAS[t] || t
+
+// The same area appears under two naming conventions across the merged sources; merge the options without rewriting school data.
+const AREA_ALIAS = { 'التجمع الخامس': 'القاهرة · التجمع الخامس', 'القاهرة الجديدة / التجمع الخامس': 'القاهرة · التجمع الخامس', 'القاهرة الجديدة / التجمع الثالث': 'القاهرة · التجمع التالت', 'التجمع الأول / البنفسج': 'القاهرة · التجمع الأول', 'المعادي': 'القاهرة · المعادي', 'المعادي / دجلة': 'القاهرة · المعادي', 'المعادي الجديدة / زهراء المعادي': 'القاهرة · زهراء المعادي', 'المريوطية / الهرم': 'الجيزة · المريوطية', 'الأندلس (القاهرة الجديدة)': 'القاهرة · القاهرة الجديدة', 'الياسمين (القاهرة الجديدة)': 'القاهرة · القاهرة الجديدة', 'القاهرة · وسط القاهرة': 'القاهرة · وسط البلد', 'الجيزة · حدائق أكتوبر': 'الجيزة · 6 أكتوبر' }
+const areaKey = a => AREA_ALIAS[a] || a
+// Arabic count agreement for مدرسة: 2 takes the dual, 3-10 the plural, otherwise the singular.
+const schoolUnit = n => n === 2 ? 'مدرستين' : (n >= 3 && n <= 10) ? 'مدارس' : 'مدرسة'
+
 export default function Schools({ onOpenService, lang='ar' }) {
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const [sub, setSub] = useState('wizard')
@@ -129,16 +139,24 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, egyptRows, syncedSchools?.items, managedSchools), [egyptRows, syncedSchools, managedSchools])
 
   const types = useMemo(() => {
-    const set = new Set(['مدارس النيل', 'المدارس اليابانية', 'مدارس المتفوقين STEM', 'مدارس التكنولوجيا التطبيقية'])
-    allSchools.forEach(s => { if (s.type) set.add(s.type) })
-    return ['الكل', ...set]
-  }, [allSchools])
+    // Options come only from schools that match the other active filters, so no option leads to an empty list.
+    const set = new Set()
+    allSchools.forEach(s => {
+      if (!s.type) return
+      if (region !== 'الكل' && schoolRegion(s) !== region) return
+      if (areaFilter !== 'الكل' && areaKey(s.area) !== areaFilter) return
+      if (stage !== 'الكل' && !schoolStages(s).includes(stage)) return
+      set.add(typeKey(s.type))
+    })
+    if (filter !== 'الكل') set.add(filter)
+    return ['الكل', ...[...set].sort((a, b) => a.localeCompare(b, 'ar'))]
+  }, [allSchools, region, areaFilter, stage, filter])
 
   const regions = ['الكل', 'القاهرة', 'الجيزة و6 أكتوبر', 'الإسكندرية', 'الدلتا والقناة', 'الصعيد', 'أخرى']
 
   const areas = useMemo(() => {
     const set = new Set()
-    allSchools.forEach(s => { if (s.area && (region === 'الكل' || schoolRegion(s) === region)) set.add(s.area) })
+    allSchools.forEach(s => { if (s.area && (region === 'الكل' || schoolRegion(s) === region)) set.add(areaKey(s.area)) })
     return ['الكل', ...[...set].sort((a, b) => a.localeCompare(b, 'ar'))]
   }, [allSchools, region])
 
@@ -158,9 +176,9 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const list = useMemo(() => {
     const nq = catalogSearchKey(dq)
     return indexed.filter(({ s, key, region: r }) =>
-      (filter === 'الكل' || s.type === filter) &&
+      (filter === 'الكل' || typeKey(s.type) === filter) &&
       (region === 'الكل' || r === region) &&
-      (areaFilter === 'الكل' || s.area === areaFilter) &&
+      (areaFilter === 'الكل' || areaKey(s.area) === areaFilter) &&
       (stage === 'الكل' || schoolStages(s).includes(stage)) &&
       (!nq || key.includes(nq))
     ).map(x => x.s)
@@ -245,7 +263,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
             {(bulkState === 'loading' || managedState === 'loading') && <p>جاري مراجعة اتصال دليل المدارس. البيانات الظاهرة قد تكون محفوظة من قبل.</p>}
             {(bulkState === 'failed' || managedState === 'failed') && <p>تحديث دليل المدارس ما اكتملش. المعروض من الدليل الأساسي وآخر بيانات اتحملت، وممكن ما يشملش أحدث التعديلات. ده مش تأكيد إن مفيش مدارس أو تعديلات.</p>}
             {bulkState === 'ready' && managedState === 'ready' && <p>اتحمّلت بيانات الدليل المتاحة. ده مش تحقق رسمي جديد من كل مدرسة أو مصروفاتها.</p>}
-            <p>البحث والترتيب هنا في البيانات المحمّلة بس. الإضافات الإدارية: {managedSchools.length} سجل محمّل بالاسم. {managedMore ? 'فيه سجلات تانية، حمّل الدفعة التالية عشان تدخل في البحث.' : managedState === 'ready' ? 'وصلنا لنهاية القراءة دي، والتحديث يبدأ من الأول.' : ''}</p>
+            {(managedSchools.length > 0 || managedMore) && <p>البحث والترتيب هنا في البيانات المحمّلة بس. الإضافات الإدارية: {managedSchools.length} سجل محمّل بالاسم. {managedMore ? 'فيه سجلات تانية، حمّل الدفعة التالية عشان تدخل في البحث.' : managedState === 'ready' ? 'وصلنا لنهاية القراءة دي، والتحديث يبدأ من الأول.' : ''}</p>}
             {managedAppendFailed && <p>الدفعة التالية ما اتحمّلتش. السجلات السابقة ومكان الاستكمال محفوظين، جرّب نفس الدفعة تاني.</p>}
             {managedMore && <button type="button" disabled={managedState === 'loading'} onClick={() => loadManaged(true)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{managedState === 'loading' ? 'جاري تحميل الإضافات…' : managedAppendFailed ? 'إعادة محاولة الدفعة التالية' : 'تحميل 100 مدرسة أخرى'}</button>}
             <button type="button" disabled={bulkState === 'loading' || managedState === 'loading'} onClick={() => setSourceRetry(value => value + 1)} className="min-h-10 rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">إعادة تحميل دليل المدارس</button>
@@ -306,7 +324,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
                 {types.map(t => <option key={t} value={t}>{t === 'الكل' ? 'كل أنواع المدارس' : t}</option>)}
               </select>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">عرض {shown.length} من أصل {list.length} مدرسة</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">عرض {shown.length} من أصل {list.length} {schoolUnit(list.length)}</p>
           </div>
 
           {!shown.length && <p role="status" className="text-center text-xs text-slate-500">مفيش مدارس مطابقة للبحث ده.</p>}
