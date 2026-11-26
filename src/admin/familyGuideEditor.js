@@ -3,7 +3,7 @@ import {sameService} from './serviceEditor.js'
 export const FAMILY_GUIDE_FIELDS={q:'السؤال',a:'الإجابة',age:'الفئة العمرية المذكورة'}
 export function familyGuideForm(row){return{q:row?.q||'',a:row?.a||'',age:row?.age||'',sourceUrl:row?.contentEdit?.sourceUrl||row?.sourceUrl||'',sourceDate:row?.contentEdit?.sourceDate||''}}
 export function familyGuideDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
- if(before&&(before.type&&before.type!=='qa'||typeof before.q!=='string'||typeof before.a!=='string'||before.age!=null&&typeof before.age!=='string'))throw Error('التحرير متاح لسجلات سؤال وإجابة فقط. السجل غير المدعوم يفضل محفوظ زي ما هو.')
+ if(before&&(before.type!=null&&before.type!=='qa'||typeof before.q!=='string'||typeof before.a!=='string'||before.age!=null&&typeof before.age!=='string'))throw Error('التحرير متاح لسجلات سؤال وإجابة فقط. السجل غير المدعوم يفضل محفوظ زي ما هو.')
  const patch=Object.fromEntries(Object.keys(FAMILY_GUIDE_FIELDS).map(k=>[k,String(form[k]??'').trim()]))
  if(!patch.q||!patch.a||patch.q.length>300||patch.a.length>5000||patch.age.length>120)throw Error('اكتب السؤال والإجابة. السؤال لحد300حرف والإجابة5000والعمر120.')
  if(before?.age&&!patch.age)throw Error('الفئة العمرية المنشورة ما تتمسحش ضمنيًا.')
