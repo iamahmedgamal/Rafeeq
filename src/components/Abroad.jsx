@@ -10,7 +10,7 @@ import { useExchangeRates } from '../utils/useExchangeRates'
 import { convertExchangeAmount } from '../utils/exchangeRates'
 import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDisplay'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { normalizeAppContent, embassyNoteFor, consularGuideFor } from '../utils/appContent'
+import { normalizeAppContent, embassyNoteFor, consularGuideFor, mergeAbroadServiceOverrides } from '../utils/appContent'
 
 export default function Abroad({ initialSection = 'currency' }) {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
@@ -159,7 +159,7 @@ export default function Abroad({ initialSection = 'currency' }) {
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <h3 className="mb-2 text-sm font-bold">روابط رسمية للمصريين بالخارج</h3>
         <div className="space-y-2">
-          {ABROAD_SERVICES.map((s, i) => (
+          {mergeAbroadServiceOverrides(ABROAD_SERVICES, appContent?.items).map((s, i) => (
             <a key={i} href={s.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-paper px-3.5 py-2.5 text-xs font-bold dark:bg-night">
               <span>{s.name}</span>
               <ExternalLink size={14} className="text-emerald" />
