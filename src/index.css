@@ -55,6 +55,9 @@
 }
 /* Brand-colored text needs a lighter tone on dark backgrounds to stay readable (WCAG AA) */
 .dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
+.dark .text-slate-500:not([class*="dark:text-"]) { color: #94a3b8; }
+.dark .text-coral.bg-coral\/15 { color: #ff9a85; }
+.dark .text-rose-600:not([class*="dark:text-"]) { color: #fda4af; }
 
 /* Calm surfaces: hairlines instead of drop shadows; depth only where something floats */
 .shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-line)) !important; }

@@ -136,7 +136,7 @@ test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.
   assert.ok(delPage.includes('rafeeqapp.eg@gmail.com') && privPage.includes('rafeeqapp.eg@gmail.com'))
 
   const app = fs.readFileSync('src/App.jsx', 'utf8') + fs.readFileSync('src/components/NotificationHealth.jsx', 'utf8')
-  for (const s of ['خزنة أوراقك', 'مدارس ولادك', 'السفر والعملات والدهب', 'نجدة وطوارئ', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية', 'limit(60)']) {
+  for (const s of ['الخزنة', 'مدارس ولادك', 'سفر وفلوس', 'النجدة', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية', 'limit(60)']) {
     assert.ok(app.includes(s), `Missing in App.jsx: ${s}`)
   }
 

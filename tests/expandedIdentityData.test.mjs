@@ -6,9 +6,9 @@ import { FIRST_PARTY_BRAND_LOGOS } from '../src/data/brandLogosFirstParty.js'
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const rows=JSON.parse(read('src/data/productsOpenFoodFacts.json'))
 test('expanded extract retains exact counts, valid source codes and no added country claims',()=>{
- assert.equal(rows.length,2571)
- assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-21').length,910)
- assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-22').length,1661)
+ assert.equal(rows.length,2547)
+ assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-21').length,898)
+ assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-22').length,1649)
  for(const r of rows){assert.equal(productBarcode(new URL(r.source).pathname.split('/')[2]),r.gtin);assert.equal(r.origin,'');assert.equal(r.manufacture,'');assert.equal(r.ownership,'')}
  const metadata=JSON.parse(read('public/open-data/EXTRACTION_2026_11_22.json'))
  assert.equal(metadata.heldRows.length,8);assert.match(metadata.selection.recordLevelCountryTags,/not independently verified/)

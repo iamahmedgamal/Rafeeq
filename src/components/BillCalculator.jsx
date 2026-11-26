@@ -90,7 +90,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
 
   const switchMode=next=>{haptic(8);setMode(next)}
 
-  return <div className="ms-12 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
+  return <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 className="font-bold text-sm text-nile dark:text-white">حاسبة الكهرباء والمياه والغاز</h3>

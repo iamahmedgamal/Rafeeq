@@ -154,7 +154,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
           </button>}
           {nextTrip&&<button onClick={()=>openPortal('services')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
             <FileText size={14} className="shrink-0 text-brass"/>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">مشوار قادم <span className="text-[11px] font-normal text-white/70">· {nextTrip.name}</span></span>
+            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">مشوار قادم{nextTrip.name?<span className="text-[11px] font-normal text-white/70"> · {nextTrip.name}</span>:''}</span>
             <Chev size={13} className="shrink-0 text-white/50"/>
           </button>}
         </div>}

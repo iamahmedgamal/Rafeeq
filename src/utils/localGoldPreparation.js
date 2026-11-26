@@ -12,7 +12,21 @@ export function prepareLocalGold(payload, now = Date.now()) {
     const sellers = asset.sellers.filter(s => typeof s?.seller === 'string' && s.seller.trim() && s.seller.length <= 120 && positive(s.buy) && positive(s.sell) && s.buy <= s.sell).slice(0, 30).map(s => ({ name: s.seller, nameAr: typeof s.sellerAr === 'string' && s.sellerAr.length <= 120 ? s.sellerAr : '', buy: s.buy, sell: s.sell }))
     if (sellers.length && !rows.some(row => row.slug === asset.slug)) rows.push({ slug: asset.slug, unit: asset.unit, observedAt: asset.observedAt, sellers })
   }
+  if (rows.length && !karatRatiosPlausible(rows)) return null
   return rows.length ? { generatedAt: payload.generatedAt, sourceUrl: LOCAL_GOLD_SOURCE, rows } : null
+}
+
+// Guard: karat prices must keep their physical ratios (21k = 0.875 and 18k = 0.75 of 24k), else the feed is mislabeled.
+function karatRatiosPlausible(rows) {
+  const median = slug => {
+    const row = rows.find(r => r.slug === slug)
+    if (!row) return null
+    const v = row.sellers.map(x => x.sell).sort((a, b) => a - b)
+    return v[Math.floor(v.length / 2)]
+  }
+  const k24 = median('gold-24k')
+  const within = (k, lo, hi) => k === null || k24 === null || (k / k24 >= lo && k / k24 <= hi)
+  return within(median('gold-21k'), 0.82, 0.93) && within(median('gold-18k'), 0.68, 0.80)
 }
 
 export function validLocalGold(snapshot, now = Date.now()) {

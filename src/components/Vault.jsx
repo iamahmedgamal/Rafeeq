@@ -308,7 +308,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         const at=new Date(exp.getTime()-Number(off)*86400000)
         if(at.getTime()<=now+2000)return
         const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${d.expiry})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${d.expiry})`
-        const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id','جواز السفر':'passport','رخصة القيادة':'driving-license','رخصة السيارة':'car-license','شهادة الميلاد':'birth'}
+        const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id-card','جواز السفر':'passport','رخصة القيادة':'driving','رخصة السيارة':'car-license-renewal','شهادة الميلاد':'birth-cert'}
         const serviceId=svcMap[d.cat]||''
         items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
       })

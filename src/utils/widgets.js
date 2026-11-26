@@ -1,13 +1,19 @@
 import {readCachedPrayerSchedule} from './prayerSchedule'
 import { ADHKAR } from '../data/worship'
 import { getDatedPrayerState } from './worshipHelpers'
+import { expensesWidgetData } from './expensesStore'
 
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
   { id: 'dhikr', title: '📿 ذكر اليوم', desc: 'يعرض ذكر أو دعاء يومي متجدد من حصن المسلم' },
   { id: 'med', title: '💊 متابعة الأدوية', desc: 'يعرض أقرب دواء مسجل للأسرة أو الأطفال' },
+  { id: 'expenses', title: '💸 مصروفاتك', desc: 'صرفت كام الشهر ده، وزرار تسجّل مصروف بسرعة' },
   { id: 'quick', title: '🚌 رفيق السريع', desc: 'ملخص سريع لحالة التذكير والوصول السريع للخدمات' }
 ]
+
+function safeExpenses() {
+  try { return expensesWidgetData() } catch { return {} }
+}
 
 export function buildWidgetSnapshot() {
   let prayerMain = 'مواقيت الصلاة'
@@ -45,10 +51,20 @@ export function buildWidgetSnapshot() {
   try {
     const meds = JSON.parse(localStorage.getItem('rfq_fam_meds') || '[]')
     if (Array.isArray(meds) && meds.length) {
-      const m = meds.find(m=>(m.taken||0)<(m.total||1))
-      if(!m)throw new Error('No pending medication')
-      medMain = `${m.name || 'دواء'}${m.dose ? ' · ' + m.dose : ''}`
-      medSub = m.hrs ? `كل ${m.hrs} ساعات` : 'تذكير يومي'
+      const active = meds.filter(m => !m.stopped)
+      if (!active.length) {
+        medMain = 'كل الأدوية متوقفة'
+        medSub = ''
+      } else {
+        const m = active.find(m => m.ongoing) || active.find(m => (m.taken||0) < (m.total||1))
+        if (m) {
+          medMain = `${m.name || 'دواء'}${m.dose ? ' · ' + m.dose : ''}`
+          medSub = m.ongoing ? 'دواء مستمر' : (m.hrs ? `كل ${m.hrs} ساعات` : 'تذكير يومي')
+        } else {
+          medMain = 'تم أخذ كل جرعات اليوم'
+          medSub = ''
+        }
+      }
     }
   } catch {}
 
@@ -73,7 +89,8 @@ export function buildWidgetSnapshot() {
     medSub,
     quickTitle: '🚌 رفيق السريع',
     quickMain: 'المصالح · المواصلات · المصحف',
-    quickSub: 'اضغط للفتح السريع'
+    quickSub: 'اضغط للفتح السريع',
+    ...safeExpenses()
   }
 }
 

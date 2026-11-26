@@ -2168,7 +2168,7 @@ export const VISA_GUIDES = [
     "id": "om",
     "country": "سلطنة عُمان",
     "countryEn": "Oman",
-    "readAt": "2026-11-26",
+    "readAt": "2026-11-27",
     "intro": "المصدر وزارة الخارجية العُمانية وشرطة عُمان السلطانية (ROP). 'غير متاح' معناها ما لقيناش مصدر رسمي مقروء. الحالات الفردية مش متغطية. مش استشارة قانونية.",
     "sources": [
       {
@@ -2198,6 +2198,13 @@ export const VISA_GUIDES = [
         "url": "https://evisa.rop.gov.om/visa-eligibility",
         "kind": "official",
         "checkedAt": "2026-11-26"
+      },
+      {
+        "id": "rop-tourist-fee",
+        "name": "شرطة عُمان السلطانية: تأشيرة الزيارة السياحية (الرسوم)",
+        "url": "https://www.rop.gov.om/newmobilesite/arabic/dg_pr_visas_tourist.html",
+        "kind": "official",
+        "checkedAt": "2026-11-27"
       }
     ],
     "types": [
@@ -2336,12 +2343,12 @@ export const VISA_GUIDES = [
         "costs": [
           {
             "label": "رسم التأشيرة",
-            "unknown": true,
             "kind": "base",
             "src": [
-              "rop-evisa"
+              "rop-tourist-fee"
             ],
-            "note": "الرسم بيظهر في المنصة بعد معالج الأهلية، وما لقيناش رقم رسمي مقروء."
+            "note": "صفحة شرطة عُمان السلطانية عن تأشيرة الزيارة السياحية بتنشر 20 ريالًا (غير مؤرخة، قُرئت 27 نوفمبر 2026). الصفحة بتوصف مسار الكفيل المحلي؛ منصة eVisa بتعرض رسم التأشيرة غير المكفولة عند الدفع، فاتأكد منها قبل السداد.",
+            "amount": "20 ريال عماني"
           },
           {
             "label": "الإجمالي",
@@ -2952,3 +2959,4 @@ export const VISA_GUIDES = [
     ]
   }
 ];
+

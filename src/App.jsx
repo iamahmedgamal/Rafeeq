@@ -61,6 +61,7 @@ import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inbox
 import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 const BillCalculator=lazy(()=>import('./components/BillCalculator'))
+const Expenses=lazy(()=>import('./components/Expenses'))
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic,HAPTIC_LEVELS,getHapticLevel,setHapticLevel} from './utils/haptics'
 import {playNotificationChime,playReplySound} from './utils/soundFx'
@@ -142,7 +143,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${v?.customVariant&&Array.isArray(v.documentKeys)?v.documentKeys[i]:!v&&Array.isArray(s.documentKeys)?s.documentKeys[i]??i:i}`
   const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
-  const toggleTrip=(s,v)=>{haptic(10);setTrips(t=>inTrip(s,v)?t.filter(x=>x.k!==tripKey(s,v)):[...t,{k:tripKey(s,v),svc:s.id,v:v?v.id:null,fee:feePick[s.id]||0}])}
+  const toggleTrip=(s,v)=>{haptic(10);setTrips(t=>inTrip(s,v)?t.filter(x=>x.k!==tripKey(s,v)):[...t,{k:tripKey(s,v),svc:s.id,name:s.name,v:v?v.id:null,fee:feePick[s.id]||0}])}
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
@@ -869,18 +870,18 @@ function Tour({onClose}){
 const CardsGallery=lazy(()=>import('./components/CardsGallery'))
 const ProductsDirectory=lazy(()=>import('./components/ProductsDirectory'))
 const HOME_CARDS=[
-  {id:'cards',t:'بطاقات رفيق',d:'بطاقات عامة للمعاينة والمشاركة',I:Share2,core:false},
-  {id:'products',t:'دليل المنتجات والبدائل',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
+  {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
+  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
   {id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
   {id:'community',t:'اسأل مجرّب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
-  {id:'vault',t:'خزنة أوراقك',d:'مستنداتك بقفل',I:Lock,core:false},
+  {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
-  {id:'abroad',t:'السفر والعملات والدهب',d:'عملات ودهب وتأشيرات وسفارات',I:Globe,core:false},
-  {id:'emergency',t:'نجدة وطوارئ',d:'أرقام ساخنة',I:Siren,core:false}
+  {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:Globe,core:false},
+  {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:Siren,core:false}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
@@ -891,7 +892,7 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},li
   const input=useRef(null)
   const en=lang==='en'
   const index=useMemo(()=>[
-    ...BUILTIN.map(x=>({title:pickLang(x,'name',lang),label:en?'Government service':'خدمة حكومية',tab:'services',serviceId:x.id,keywords:[x.name,...(x.docs||[]),...(BUILTIN_VARIANTS[x.id]||[]).map(v=>v.name),{id:'تجديد بطاقة بدل فاقد',criminal:'فيش جنائي',birth:'شهادة ميلاد'}[x.id]].filter(Boolean).join(' ')})),
+    ...BUILTIN.map(x=>({title:pickLang(x,'name',lang),label:en?'Government service':'خدمة حكومية',tab:'services',serviceId:x.id,keywords:[x.name,...(x.docs||[]),...(BUILTIN_VARIANTS[x.id]||[]).map(v=>v.name),{'id-lost':'تجديد بطاقة بدل فاقد','criminal-record':'فيش جنائي','birth-cert':'شهادة ميلاد'}[x.id]].filter(Boolean).join(' ')})),
     ...SCHOOL_PORTALS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools'})),
     ...SCHOOLS.map(x=>({title:x.name,label:en?'School':'مدارس',tab:'schools',keywords:[x.area,x.type].filter(Boolean).join(' ')})),
     ...EMBASSIES.map(x=>({title:x.country,label:en?'Embassy':'سفارة',tab:'abroad'})),
@@ -958,6 +959,8 @@ export default function SuperApp({theme,setTheme}){
   const {lang,t}=useAppLang()
   const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
+  const [billsSub,setBillsSub]=useState('bills')
+  const [expenseAdd,setExpenseAdd]=useState(false)
   const [tab,setTab]=useState('home')
   const section=liveSection(live,tab,lang)
   const visible=id=>liveSection(live,id).state!=='hidden'
@@ -1033,6 +1036,7 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{
     const routeFromNotif=(extra,title='',body='')=>{
       const txt=`${title} ${body}`
+      if(extra?.billsSub==='expenses'){setBillsSub('expenses');setExpenseAdd(!!extra.expenseAdd);setTab('bills');ls.set('rfq_last_tab','bills');return}
       if(extra?.worshipIntent){
         queueWorshipIntent(extra.worshipIntent)
         if(extra.worshipIntent.sub)setWorshipSub(extra.worshipIntent.sub)
@@ -1048,7 +1052,7 @@ export default function SuperApp({theme,setTheme}){
       }
       if(extra?.serviceId){
         const found=BUILTIN.find(x=>x.id===extra.serviceId)
-        if(found){setTargetSvc(found);setTab('services');ls.set('rfq_last_tab','services');return}
+        if(found){setTargetSvc(found.id);setTab('services');ls.set('rfq_last_tab','services');return}
       }
       const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
@@ -1368,7 +1372,7 @@ export default function SuperApp({theme,setTheme}){
           <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
           <button type="button" onClick={dismissNeedUname} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-night"><X size={16}/></button>
         </div>
-        <p className="text-xs leading-5 text-slate-500 dark:text-slate-300">{lang==='en'?'Choose an avatar and confirm your unique @username (min. 3 characters) to finish signing in:':'اختار شكل شخصيتك وأكّد اسم المستخدم الفريد (@username — 3 حروف على الأقل) لإتمام تسجيل الدخول:'}</p>
+        <p className="text-xs leading-5 text-slate-500 dark:text-slate-300">{lang==='en'?`Choose an avatar and confirm your unique @username (min. ${Number(remoteCfg?.minUsernameLen)||5} characters) to finish signing in:`:`اختار شكل شخصيتك وأكّد اسم المستخدم الفريد (@username — ${Number(remoteCfg?.minUsernameLen)||5} حروف على الأقل) لإتمام تسجيل الدخول:`}</p>
         <div className="grid grid-cols-4 gap-2 max-h-36 overflow-y-auto rounded-2xl bg-paper p-2 dark:bg-night">
           {AVATARS.filter(a=>!a.proOnly&&!a.vipOnly).map(av=>(
             <button type="button" key={av.id} onClick={()=>setUnameAvatar(av.id)} className={'flex flex-col items-center gap-1 rounded-xl p-1.5 border transition '+(unameAvatar===av.id?'border-brand bg-brand/10 ring-2 ring-brand/40':'border-transparent hover:bg-white dark:hover:bg-night-2')}>
@@ -1419,7 +1423,12 @@ export default function SuperApp({theme,setTheme}){
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
-      {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
+      {tab==='bills'&&<div className="space-y-3">
+        <div role="tablist" aria-label="الفواتير والمصروفات" className="grid grid-cols-2 gap-1 rounded-2xl bg-paper p-1 dark:bg-night">
+          {[['bills','حاسبة الفواتير'],['expenses','مصروفاتك']].map(([id,label])=><button key={id} type="button" role="tab" aria-selected={billsSub===id} onClick={()=>{haptic(8);setBillsSub(id);setExpenseAdd(false)}} className={'min-h-11 rounded-xl px-3 text-xs font-bold '+(billsSub===id?'bg-brand text-white':'text-slate-600 dark:text-slate-300')}>{label}</button>)}
+        </div>
+        {billsSub==='expenses'?<Expenses focusAdd={expenseAdd}/>:<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
+      </div>}
       {tab==='community'&&<Community studioAssets={studio?.assets} initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}

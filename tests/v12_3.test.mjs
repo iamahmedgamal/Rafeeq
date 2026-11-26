@@ -22,7 +22,7 @@ test('V12.3 separates BillCalculator into standalone bills section with tariff u
   const calc = readFileSync('src/components/BillCalculator.jsx', 'utf8')
   assert.equal(app.includes('[showCalc,setShowCalc]'), false)
   assert.ok(app.includes("{id:'bills',t:'فاتورتك بكام؟'"))
-  assert.ok(app.includes("tab==='bills'&&<BillCalculator"))
+  assert.ok(app.includes("tab==='bills'") && app.includes('<BillCalculator remoteCfg'))
   assert.ok(calc.includes('tariffsSources') && calc.includes('CatalogEvidence record={tariff}'))
 })
 
