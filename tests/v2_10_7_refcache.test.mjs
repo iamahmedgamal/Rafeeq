@@ -258,11 +258,12 @@ test('id-lost, death copy and driving lost/damaged variants are scoped, separate
   const dc = _VARS['death-cert'].find(x => x.id === 'copy')
   assert.ok(dc.docs.some(d => /أقارب الدرجة الأولى/.test(d)))
 })
-test('marriage-cert row names the Family Prosecution Muslim-marriage scope and keeps other routes flagged', () => {
+test('marriage-cert row names separate read Family Prosecution routes and retains personal/cost limits', () => {
   const r = _BUILTIN.find(s => s.id === 'marriage-cert')
   assert.match(r.online, /نيابة الأسرة/); assert.match(r.online, /مسلمين/)
-  assert.ok(r.docs.some(d => /مصدر قديم/.test(d)))
-  assert.ok(r.unresolvedFields.includes('divorce') && r.unresolvedFields.includes('non-muslim'))
+  assert.ok(r.docs.some(d => /يتحقق النظام/.test(d)))
+  assert.ok(r.checkedFields.includes('published-divorce-extract') && r.checkedFields.includes('published-nonmuslim-marriage-extract'))
+  assert.ok(r.unresolvedFields.includes('case-eligibility') && r.unresolvedFields.includes('current-tariff'))
 })
 
 test('checked rows with a descriptive source carry an explicit office, so provenance is never shown as destination', () => {
