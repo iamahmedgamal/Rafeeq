@@ -2,6 +2,7 @@ export function catalogRecordId(value){const raw=String(value??'');const id=raw.
 export function catalogText(...values){return values.find(v=>typeof v==='string'&&v.trim()||typeof v==='number'&&Number.isFinite(v))??''}
 export function catalogLookupEditable(data,collectionName){
  if(!data||typeof data!=='object'||Array.isArray(data))return false
+ if(collectionName==='familyGuides')return (data.type==null||data.type==='qa')&&typeof data.q==='string'&&typeof data.a==='string'&&(data.age==null||typeof data.age==='string')&&(data.contentEdit==null||typeof data.contentEdit==='object'&&!Array.isArray(data.contentEdit)&&['sourceUrl','sourceDate'].every(k=>data.contentEdit[k]==null||typeof data.contentEdit[k]==='string'))
  const common=['name','type','route','line','no','hub','company','area','gov']
  const fields=collectionName==='schoolsCatalog'?['name','type','gov','area','address','phone','url','fees']:collectionName==='intercityData'?['company','route','from','to','schedule','duration','url','source']:['trainClass','line','dep','arr','no','hub','city','route','note']
  if([...common,...fields].some(k=>data[k]!=null&&typeof data[k]!=='string'))return false

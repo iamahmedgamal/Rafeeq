@@ -18,3 +18,17 @@ test('collection editor lifetime and list-loading fences remain explicit',async(
  for(const source of [transit,schools])assert.match(source,/<CatalogExactLookup[^>]+disabled=\{historyReview\|\|busy\|\|state==='loading'/)
  const parent=readFileSync(new URL('../src/AdminTransit.jsx',import.meta.url),'utf8');assert.match(parent,/<AdminTransitRecords canEdit collectionName="transitData"/);assert.match(parent,/<AdminTransitRecords canEdit collectionName="intercityData"/)
 })
+test('family exact lookup permits supported QA only without coercing legacy fields',async()=>{
+ const {catalogLookupEditable:e}=await import('../src/admin/catalogIdentity.js')
+ assert.equal(e({type:'qa',q:'Question',a:'Answer',extra:{kept:true}},'familyGuides'),true)
+ for(const row of [...[false,0,''].map(type=>({type,q:'Q',a:'A'})),{q:{bad:true},a:'Answer'},{q:'Q',a:['A']},{type:'medical',q:'Q',a:'A'},{q:'Q',a:'A',age:[]},{q:'Q',a:'A',contentEdit:{sourceDate:{bad:true}}}])assert.equal(e(row,'familyGuides'),false)
+ const source=(await import('node:fs')).readFileSync(new URL('../src/admin/AdminFamilyGuides.jsx',import.meta.url),'utf8');assert.match(source,/<CatalogExactLookup collectionName="familyGuides"/);assert.match(source,/canEdit&&catalogLookupEditable\(row.data,'familyGuides'\)/)
+})
+
+test('family serializer keeps unknown root but replaces source metadata rather than retaining old authority',async()=>{
+ const {familyGuideForm,familyGuideDraft}=await import('../src/admin/familyGuideEditor.js')
+ const before={type:'qa',q:'Q',a:'Old',age:'Family',extra:{keep:true},contentEdit:{customNote:'keep metadata',sourceUrl:'https://example.test/old',sourceDate:'2026-01-01',verification:'official',fields:['q']}}
+ const form={...familyGuideForm(before),a:'New',sourceUrl:'https://example.test/new',sourceDate:'2026-11-25'}
+ const result=familyGuideDraft(form,before,'2026-11-26');assert.deepEqual(result.extra,{keep:true});assert.equal(result.contentEdit.customNote,undefined);assert.equal(result.contentEdit.verification,'unconfirmed');assert.equal(result.contentEdit.sourceUrl,form.sourceUrl);assert.deepEqual(result.contentEdit.fields,['a']);assert.equal(before.a,'Old')
+ for(const type of [false,0,''])assert.throws(()=>familyGuideDraft(form,{...before,type},'2026-11-26'))
+})
