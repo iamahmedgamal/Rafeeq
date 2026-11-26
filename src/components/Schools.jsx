@@ -1,5 +1,5 @@
 import {usePublishedConfig} from '../utils/publishedConfig'
-import {normalizeAppContent} from '../utils/appContent'
+import {normalizeAppContent,mergeSchoolPortalOverrides} from '../utils/appContent'
 import { SCHOOL_FLOWS } from '../data/schoolFlows'
 import { mergeSchoolTextOverrides, mergeSchoolDocumentOverrides, schoolDocumentKey } from '../utils/schoolContent'
 import CatalogEvidence from './ui/CatalogEvidence'
@@ -203,7 +203,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <h3 className="mb-3 flex items-center gap-2 font-bold"><GraduationCap size={18} className="text-emerald" />بوابات التقديم الرسمية</h3>
           <div className="space-y-2">
-            {SCHOOL_PORTALS.map((p, i) => (
+            {mergeSchoolPortalOverrides(SCHOOL_PORTALS, appContent.items).map((p, i) => (
               <a key={i} href={p.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-slate-50 px-3.5 py-2.5 text-sm font-semibold dark:bg-slate-700/60">
                 <span>{p.name}</span>
                 <ExternalLink size={15} className="shrink-0 text-emerald" />
