@@ -35108,8 +35108,8 @@ export const EGYPTSCHOOLS_INFO_RAW = [
     "تستقبل المدرسة حتي الصف الثالث الاعدادي (Prep 3)"
    ]
   },
-  "lat": 29.26,
-  "lng": 29.67,
+  "lat": null,
+  "lng": null,
   "stages": [
    "الإعدادي",
    "الابتدائي",
@@ -38606,8 +38606,8 @@ export const EGYPTSCHOOLS_INFO_RAW = [
     "يتم تدريس اللغة الثانية من الصف الأول الاعدادي"
    ]
   },
-  "lat": 29.26,
-  "lng": 29.67,
+  "lat": null,
+  "lng": null,
   "stages": [
    "الإعدادي",
    "الابتدائي",
@@ -47705,8 +47705,8 @@ export const EGYPTSCHOOLS_INFO_RAW = [
    ],
    "stale": true
   },
-  "lat": 29.26,
-  "lng": 29.67,
+  "lat": null,
+  "lng": null,
   "stages": [
    "الإعدادي",
    "الابتدائي",

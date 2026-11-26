@@ -29,7 +29,20 @@ export const BRAND_ALIASES = {
   'head shoulders': ['هيد اند شولدرز', 'هيد آند شولدرز'], 'americana': ['امريكانا', 'أمريكانا', 'أميركانا', 'americana quality', 'americana (غير مؤكد)'], 'pantene': ['بانتين'],
   'dolphin': ['دولفين'], 'rose garden': ['روز جاردن'], 'lino': ['لينو'], 'v7': ['في سفن'],
   'caltex': ['كالتكس'], 'texaco': ['تكساكو'], 'marvel': ['مارفل'], 'ring': ['رينج'], 'hewlett packard enterprise': ['هيوليت باكارد انتربرايز'],
-  'camay': ['كاميه'], 'twix': ['تويكس'], 'pampers': ['بامبرز'], 'union air': ['يونيون إير'], 'hugo': ['هوجو'], 'kodak': ['كوداك'], 'lux': ['لوكس'], 'axe': ['أكس للعطور'], 'rexona': ['ريكسونا'], 'dove': ['دوف'], 'lipton': ['ليبتون'], 'volvo': ['فولفو'], 'comfort': ['كومفورت'], 'spotify': ['سبوتيفاي'], 'ikea': ['إكيكا'], 'scania': ['سكانيا'], 'vaseline': ['فازلين'], 'lifebuoy': ['لايف بوي'], 'knorr': ['كينور'], 'kellogg\'s': ['كيلوجز'], 'philips': ['فيليبس'], 'chiclets': ['تشيلكتس'], 'dasani': ['دساني'], 'olay': ['أولاي'], 'braun': ['براون'], 'maggi': ['ماجي'], 'cheetos': ['شيتوس'], '7up': ['سفن آب'], 'pringles': ['برينجلز'], 'dairy milk': ['ديري ميلك'], 'bubbly': ['بابلي'], 'flake': ['فلاك'], 'mars': ['مارس'], 'bounty': ['باونتي'], 'snickers': ['سنيكرز'], 'signal': ['سيجنال'], 'mirinda': ['ميرندا'], 'danette': ['دانيت'], 'activia': ['اكتيفيا'], 'halls': ['هولز'], 'tuc': ['توك'], 'clear': ['كلير'], 'trident': ['ترايدنت'], 'clorets': ['كلورتس'], 'pert': ['بيرت'], 'aquafina': ['أكوافينا'], 'tang': ['تانج'], 'kraft': ['كرافت'], 'persil': ['بيرسيل'], 'johnson\'s': ['جونسون']
+  'camay': ['كاميه'], 'twix': ['تويكس'], 'pampers': ['بامبرز'], 'union air': ['يونيون إير'], 'hugo': ['هوجو'], 'kodak': ['كوداك'], 'lux': ['لوكس'], 'axe': ['أكس للعطور'], 'rexona': ['ريكسونا'], 'dove': ['دوف'], 'lipton': ['ليبتون'], 'volvo': ['فولفو'], 'comfort': ['كومفورت'], 'spotify': ['سبوتيفاي'], 'ikea': ['إكيكا'], 'scania': ['سكانيا'], 'vaseline': ['فازلين'], 'lifebuoy': ['لايف بوي'], 'knorr': ['كينور'], 'kellogg\'s': ['كيلوجز'], 'philips': ['فيليبس'], 'chiclets': ['تشيلكتس'], 'dasani': ['دساني'], 'olay': ['أولاي'], 'braun': ['براون'], 'maggi': ['ماجي'], 'cheetos': ['شيتوس'], '7up': ['سفن آب'], 'pringles': ['برينجلز'], 'dairy milk': ['ديري ميلك'], 'bubbly': ['بابلي'], 'flake': ['فلاك'], 'mars': ['مارس'], 'bounty': ['باونتي'], 'snickers': ['سنيكرز'], 'signal': ['سيجنال'], 'mirinda': ['ميرندا'], 'danette': ['دانيت'], 'activia': ['اكتيفيا'], 'halls': ['هولز'], 'tuc': ['توك'], 'clear': ['كلير'], 'trident': ['ترايدنت'], 'clorets': ['كلورتس'], 'pert': ['بيرت'], 'aquafina': ['أكوافينا', 'اكوافينا'], 'tang': ['تانج'], 'kraft': ['كرافت'], 'persil': ['بيرسيل'], 'johnson\'s': ['جونسون'],
+'mcvitie\'s': ['ماكفيتيز'],
+  'breadfast': ['بريدفاست'],
+  'farm frites': ['فارم فريتس'],
+  'yopolis': ['يوبوليس'],
+  'hero': ['هيرو'],
+  'imtenan': ['امتنان'],
+  'atyab': ['أطياب', 'اطياب'],
+  'indomie': ['اندومي', 'إندومي'],
+  'president': ['بريزيدون', 'بريزيدنت'],
+  'haribo': ['هاريبو'],
+  'mountain dew': ['ماونتن ديو'],
+  'quaker': ['كويكر']
+
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey

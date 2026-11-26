@@ -15,7 +15,7 @@ const fields={freeChildren:'الأطفال في Free',proMembers:'أفراد ا�
 const draftOf=(kind,raw)=>{
   if(kind==='entitlements')return entitlementPolicy(raw)
   const value=liveConfiguration(raw)||{schemaVersion:1,cards:[],banner:{}}
-  return {...value,cards:[...value.cards,...LIVE_SECTION_IDS.filter(id=>!value.cards.some(row=>row.id===id)).map(id=>({id}))]}
+  return liveConfiguration({...value,cards:[...value.cards,...LIVE_SECTION_IDS.filter(id=>!value.cards.some(row=>row.id===id)).map(id=>({id}))]})
 }
 
 export default function AdminLiveSettings({ kind }) {

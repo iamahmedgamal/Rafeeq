@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { CARD_FORMATS, publicCardsStudio } from '../utils/cardsStudio'
 import DailyCardHome from './DailyCardHome'
-import { cairoDay, dailyCardHistory } from '../utils/dailyCards'
+import { cairoDay, dailyCardHistory, dailyCardOn } from '../utils/dailyCards'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { generateStudioCardPng, RAFEEQ_OFFICIAL_URL, shareOrDownloadPngBlob } from '../utils/familyCard'
+import { generateStudioCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 
 export function CardPreview({ template, format='square', lang='ar' }) {
   const [image,setImage]=useState(null)
@@ -32,12 +32,15 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const en=lang==='en'
   const {value:config,status}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
   const [selected,setSelected]=useState(initialId)
-  const [format,setFormat]=useState('square')
+  const [format,setFormat]=useState('portrait')
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const templates=config?.templates?.filter(row=>row.published)||[]
-  const current=templates.find(row=>row.id===selected)||(!selected?templates[0]:null)
-  const archive=dailyCardHistory(config,cairoDay())
+  const today=cairoDay()
+  const todayCard=dailyCardOn(config,today)
+  const current=templates.find(row=>row.id===selected)||(!selected?(todayCard||templates[0]):null)
+  const isToday=!!current&&!!todayCard&&current.id===todayCard.id
+  const archive=dailyCardHistory(config,today).slice(1,8)
   const unavailable=status==='denied'||status==='offline'||status==='invalid'
   const share=async()=>{
     if(busy||!current)return
@@ -49,24 +52,15 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     } catch { setMessage(en?'Could not export the card.':'البطاقة ما اتصدّرتش.') }
     finally { setBusy(false) }
   }
-  const copy=async()=>{
-    try{
-      await navigator.clipboard.writeText(new URL('?card='+encodeURIComponent(current.id),RAFEEQ_OFFICIAL_URL).href)
-      setMessage(en?'Link copied.':'تم نسخ الرابط.')
-    }catch{setMessage(en?'Could not copy the link.':'الرابط ما اتنسخش.')}
-  }
   return <section className="space-y-3">
-    <h1 className="text-2xl font-extrabold">{title||(en?'Rafeeq cards':'بطاقات رفيق')}</h1>
+    <h1 className="text-2xl font-extrabold">{title||(en?'Card of the day':'بطاقة اليوم')}</h1>
     <DailyCardHome config={config} lang={lang} openCard={setSelected}/>
-    {!!templates.length&&<label className="grid gap-1 text-sm">{en?'Choose a card':'اختار بطاقة'}<select className="w-full rounded-xl border border-line bg-white px-3 py-2 dark:border-night-line dark:bg-night-2" value={current?.id||''} onChange={event=>setSelected(event.target.value)}>
-      {!current&&<option value="">{en?'Select a published card':'اختار بطاقة منشورة'}</option>}
-      {templates.map(row=><option key={row.id} value={row.id}>{row.title}</option>)}</select></label>}
-    {current?<><label className="grid gap-1 text-sm">{en?'Image format':'مقاس الصورة'}<select value={format} onChange={event=>setFormat(event.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2 dark:border-night-line dark:bg-night-2">
-      {Object.entries(CARD_FORMATS).map(([id,[,,ratio]])=><option key={id} value={id}>{ratio}</option>)}
-    </select></label>
+    <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{en?'A new card every day: a reminder, a tip or a dua you can save as an image and share.':'كل يوم بطاقة جديدة: تذكرة أو معلومة أو دعاء تقدر تحفظها كصورة وتبعتها لحد.'}</p>
+    {current?<>{isToday&&<p className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:bg-brand/20 dark:text-emerald">{en?'Today':'بطاقة النهارده'}</p>}
+    <div role="group" aria-label={en?'Image format':'مقاس الصورة'} className="flex flex-wrap gap-1.5">{Object.entries(CARD_FORMATS).map(([id,[,,ratio]])=><button key={id} type="button" aria-pressed={format===id} onClick={()=>setFormat(id)} className={'min-h-9 rounded-full px-3 text-xs font-bold '+(format===id?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>{ratio}</button>)}</div>
       <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang}/></div>
-      <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'مشاركة أو حفظ الصورة'}</button>
-      <button type="button" className="rounded-xl border border-line px-3 py-2 text-sm font-bold" onClick={copy}>{en?'Copy public link':'انسخ الرابط العام'}</button></div>
+      <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'احفظها أو ابعتها كصورة'}</button>
+</div>
     </>:status==='loading'?<div role="status" className="space-y-2">
       <p className="text-sm">{en?'Checking for published cards…':'جاري تحميل البطاقات المنشورة…'}</p>
       <div className="rf-skeleton h-36 rounded-2xl" aria-hidden="true"/>
@@ -75,7 +69,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
       ? (en?'Could not refresh cards. Check your connection.':'ما قدرناش نحدّث البطاقات. راجع الاتصال.')
       : (en?'Published cards could not be loaded right now.':'البطاقات المنشورة مش متاحة حاليًا.')}</p>}
     {!!archive.length&&<details className="rounded-xl border border-line p-3">
-      <summary className="cursor-pointer text-sm font-bold">{en?'Recent daily cards':'أرشيف بطاقات اليوم'}</summary>
+      <summary className="cursor-pointer text-sm font-bold">{en?'Recent daily cards':'بطاقات الأيام اللي فاتت'}</summary>
       <ul className="mt-2 space-y-2">{archive.map(({day,card})=><li key={day}><button className="w-full text-start text-sm underline" type="button" onClick={()=>setSelected(card.id)}><time dateTime={day} dir="ltr">{day}</time> · <bdi>{card.title}</bdi></button></li>)}</ul>
     </details>}
     {message&&<p role="status" className="text-sm">{message}</p>}

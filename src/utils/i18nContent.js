@@ -208,7 +208,9 @@ export const EN_EMERGENCY = {
   '01221110000': { n: 'Highway Rescue', d: 'General Traffic Dept. — highway accidents' },
   '126': { n: 'Tourist Police', d: 'Tourist assistance & safety reports' },
   '19588': { n: 'Consumer Protection', d: 'Pricing & commercial fraud complaints' },
-  '16217': { n: 'Social Insurance Hotline', d: 'National Organization for Social Insurance' }
+  '16217': { n: 'Social Insurance Hotline', d: 'National Organization for Social Insurance' },
+  '16528': { n: 'Unified Government Complaints', d: 'Government services complaints portal (www.shakwa.eg)' },
+  '19468': { n: 'Labor Complaints Hotline', d: 'Ministry of Labor — worker complaints & inquiries' }
 }
 
 const EN_UI = {
@@ -228,7 +230,7 @@ const EN_UI = {
   'مجاني': 'Free',
   'قريباً': 'Coming Soon',
   // Emergency
-  'نجدة وطوارئ': 'Emergency Hotlines',
+  'النجدة': 'Emergency Hotlines',
   'أرقام الطوارئ المصرية الرسمية — اضغط للاتصال الفوري': 'Official Egyptian emergency numbers — tap to call immediately',
   'اتصال': 'Call',
   // Services
@@ -238,7 +240,7 @@ const EN_UI = {
   'الموقع الرسمي': 'Official Portal',
   'متاح أونلاين': 'Online Availability',
   'ملاحظة مهمة': 'Important Note',
-  'اسأل المجتمع': 'Ask Community',
+  'اسأل مجرّب': 'Ask Community',
   // Transit
   'المترو': 'Metro',
   'الميكروباصات والمواقف': 'Microbus & Hubs',

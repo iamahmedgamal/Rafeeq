@@ -60,6 +60,21 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     } else super.onReceive(context, intent);
   }
 
+  private static final String[] HIJRI_MONTHS = {"محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"};
+
+  // Umm al-Qura Hijri date, Latin digits. Empty when the device API cannot compute it (below API 24).
+  private static String hijriLabel(Calendar cal) {
+    if (android.os.Build.VERSION.SDK_INT < 24) return "";
+    try {
+      android.icu.util.IslamicCalendar h = new android.icu.util.IslamicCalendar(new android.icu.util.ULocale("ar@calendar=islamic-umalqura"));
+      h.setCalculationType(android.icu.util.IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);
+      h.setTimeInMillis(cal.getTimeInMillis());
+      int m = h.get(android.icu.util.Calendar.MONTH);
+      if (m < 0 || m > 11) return "";
+      return h.get(android.icu.util.Calendar.DAY_OF_MONTH) + " " + HIJRI_MONTHS[m] + " " + h.get(android.icu.util.Calendar.YEAR);
+    } catch (Throwable t) { return ""; }
+  }
+
   @Override
   public void onAppWidgetOptionsChanged(Context context, AppWidgetManager mgr, int id, android.os.Bundle newOptions) {
     onUpdate(context, mgr, new int[] { id });
@@ -146,6 +161,13 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     String nextName = nextIdx >= 0 ? prayers[nextIdx][0] : "الصلاة القادمة";
     String nextTime = nextIdx >= 0 ? (tomorrow ? WidgetUi.time12(tomorrowTimings != null ? tomorrowTimings.optString("Fajr") : "") : WidgetUi.time12(prayers[nextIdx][1])) : "--:--";
     String[] keys = {"fajr", "dhuhr", "asr", "maghrib", "isha"};
+    String hijri = hijriLabel(cal);
+    String phase = "night";
+    for (int k = 0; k < prayers.length; k++) {
+      int pm = toMins(prayers[k][1]);
+      if (pm >= 0 && pm <= nowMins) phase = keys[k];
+    }
+    int phaseRes = WidgetUi.drawable(context, "wg_ph_" + phase);
     for (int id : ids) {
       int[] size = WidgetUi.sizeDp(mgr, id);
       boolean full = size[0] >= 240 && size[1] >= 100;
@@ -156,6 +178,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       rv.setTextViewText(WidgetUi.id(context, "wp_name"), nextName);
       rv.setTextViewText(WidgetUi.id(context, "wp_time"), nextTime);
       rv.setTextViewText(WidgetUi.id(context, "wp_cd"), countdown);
+      if (phaseRes != 0) rv.setImageViewResource(WidgetUi.id(context, "wp_icon"), phaseRes);
+      if (!hijri.isEmpty()) rv.setTextViewText(WidgetUi.id(context, "wp_hijri"), hijri);
       if (full) {
         rv.setTextViewText(WidgetUi.id(context, "wp_label"), tomorrow ? "فجر بكرة" : "الصلاة القادمة");
         for (int k = 0; k < 5; k++) {

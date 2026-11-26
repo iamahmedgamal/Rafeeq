@@ -184,9 +184,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // Adhkar & Tasbeeh state
   const [dhikrCat, setDhikrCat] = useState(ADHKAR_CATS[0])
   const [dhikrQ, setDhikrQ] = useState('')
-  const [dhikrCounts, setDhikrCounts] = useState({})
+  const cairoDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+  const [dhikrCounts, setDhikrCounts] = useState(() => { const s = ls.get('rfq_dhikr_counts'); return s && s.day === cairoDay() && s.counts ? s.counts : {} })
   const [tasbeeh, setTasbeeh] = useState(() => ls.get('rfq_tasbeeh_count') || 0)
-  const [tasbeehTarget, setTasbeehTarget] = useState(33)
+  const [tasbeehTarget, setTasbeehTarget] = useState(() => Number(ls.get('rfq_tasbeeh_target')) || 33)
+  useEffect(() => { ls.set('rfq_dhikr_counts', { day: cairoDay(), counts: dhikrCounts }) }, [dhikrCounts])
+  useEffect(() => { ls.set('rfq_tasbeeh_target', tasbeehTarget) }, [tasbeehTarget])
 
   // Radio state
   const [radioOn, setRadioOn] = useState(false)
@@ -202,6 +205,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }, [radioLoading, radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
+  useEffect(() => {
+    const stopRadio = () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) }
+    window.addEventListener('rfq_stop_radio', stopRadio)
+    return () => window.removeEventListener('rfq_stop_radio', stopRadio)
+  }, [])
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
 
@@ -537,24 +545,23 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const radioUrlsRef = useRef(null)
   const radioOverride = remoteCfg?.radioStreamOverride
+  const radioExtraRef = useRef({ override: undefined, url: '', started: false })
   const loadRadioUrls = async () => {
-    if (radioUrlsRef.current && radioUrlsRef.current.override === radioOverride) return radioUrlsRef.current.urls
     const list = [radioOverride, WORSHIP_META.radioStream, ...WORSHIP_META.radioFallbacks]
       .filter(url => /^https:\/\//i.test(url || ''))
-    const ctrl = new AbortController()
-    const timeout = setTimeout(() => ctrl.abort(), 4000)
-    try {
-      const response = await fetch(WORSHIP_META.radioApi, { signal: ctrl.signal })
-      if (response.ok) {
-        const data = await response.json()
+    const extra = radioExtraRef.current
+    if (!extra.started || extra.override !== radioOverride) {
+      // Station lookup runs in the background so the first tap never waits on it.
+      radioExtraRef.current = { override: radioOverride, url: '', started: true }
+      const ctrl = new AbortController()
+      const timeout = setTimeout(() => ctrl.abort(), 4000)
+      fetch(WORSHIP_META.radioApi, { signal: ctrl.signal }).then(r => r.ok ? r.json() : null).then(data => {
         const station = (data?.radios || []).find(radio =>
-          /إذاعة القرآن الكريم.*القاهرة/.test(radio?.name || '') && /^https:\/\//i.test(radio?.url || '')
-        )
-        if (station) list.push(station.url)
-      }
-    } catch {} finally {
-      clearTimeout(timeout)
+          /إذاعة القرآن الكريم.*القاهرة/.test(radio?.name || '') && /^https:\/\//i.test(radio?.url || ''))
+        if (station) radioExtraRef.current.url = station.url
+      }).catch(() => {}).finally(() => clearTimeout(timeout))
     }
+    if (radioExtraRef.current.url) list.push(radioExtraRef.current.url)
     const urls = [...new Set(list)]
     radioUrlsRef.current = { override: radioOverride, urls }
     return urls
@@ -585,14 +592,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         const okNative = await new Promise(resolve => {
           let done = false
           const finish = val => { if (!done) { done = true; resolve(val) } }
-          const t = setTimeout(() => finish(false), 6000)
+          const t = setTimeout(() => finish(false), 9000)
           const poll = setInterval(() => {
             cap.Plugins.MediaNotif.getRadioState().then(r => {
               if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
               else if (r?.state === 'failed') { clearTimeout(t); clearInterval(poll); finish(false) }
             }).catch(() => {})
           }, 500)
-          setTimeout(() => clearInterval(poll), 6200)
+          setTimeout(() => clearInterval(poll), 9200)
         })
         if (okNative) { setRadioOn(true); setRadioLoading(false); return }
         syncMediaPlaybackNotif(false)
@@ -1327,6 +1334,7 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
     }catch{}
   }
   const go=(n,r=rec)=>{
+    window.dispatchEvent(new Event('rfq_stop_radio'))
     const a=ref.current
     const srcUrl=urlFor(r,n)
     const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]

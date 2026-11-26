@@ -82,7 +82,7 @@ test('verified family policy propagates only exact researched ownership chains',
   assert.equal(brandCardPresentation(r).tone,'boycott')
   assert.equal(currentProductClassification({brand:name,classification:'unknown'},{}),'listed')
  }
- for(const name of ['Nestlé','Nescafé','Monster','Schweppes','7UP','Sprite UK independent testing']){
+ for(const name of ['Nestlé','Nescafé','Monster','7UP','Sprite UK independent testing']){
   assert.notEqual(findBrandReference(name)?.tier,'rafeeq-verified-family-policy')
   assert.equal(currentProductClassification({brand:name,classification:'unknown'},{}),'unknown')
  }

@@ -201,7 +201,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
   return (
     <div className="space-y-4">
       <SectionSwitch label="أقسام المدارس" value={sub} onChange={setSub}
-        options={ [['wizard','خطوات التقديم'],['portals','بوابات التقديم'],['dir',`دليل المدارس (${allSchools.length})`]] } />
+        options={ [['wizard','خطوات التقديم'],['portals','بوابات التقديم'],['dir',egyptState === 'ready' ? `دليل المدارس (${allSchools.length})` : 'دليل المدارس']] } />
 
       {sub === 'wizard' && (
         <div className="space-y-3">
@@ -332,10 +332,13 @@ export default function Schools({ onOpenService, lang='ar' }) {
               <select aria-label="المرحلة" value={stage} onChange={e => { setStage(e.target.value); setVisibleCount(PAGE_SIZE) }} className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
                 {stages.map(t => <option key={t} value={t}>{t === 'الكل' ? 'كل المراحل' : t}</option>)}
               </select>
-              <select aria-label="المنطقة" value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
-                <option value="الكل">كل المناطق ({areas.length - 1})</option>
-                {areas.filter(a => a !== 'الكل').map(a => <option key={a} value={a}>{a}</option>)}
-              </select>
+              {region === 'الكل' ? (
+                <p className="flex min-h-11 items-center rounded-xl border border-dashed border-slate-300 px-3 text-[11px] font-bold text-slate-500 dark:border-slate-600 dark:text-slate-400">اختار المحافظة من فوق عشان تظهرلك مناطقها</p>
+              ) : (
+                <div role="group" aria-label="المنطقة" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 sm:col-span-1">
+                  {areas.map(a => (<button key={a} type="button" aria-pressed={areaFilter === a} onClick={() => { setAreaFilter(a); setVisibleCount(PAGE_SIZE) }} className={'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (areaFilter === a ? 'bg-brand text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>{a === 'الكل' ? `كل المناطق (${areas.length - 1})` : a}</button>))}
+                </div>
+              )}
               <select aria-label="نوع المدرسة" value={filter} onChange={e => { setFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
                 {types.map(t => <option key={t} value={t}>{t === 'الكل' ? 'كل أنواع المدارس' : t}</option>)}
               </select>

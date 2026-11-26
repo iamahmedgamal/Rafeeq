@@ -47,9 +47,12 @@ function CommunityTime({ row, lang }) {
   const format=new Intl.DateTimeFormat(lang==='en'?'en-EG':'ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',dateStyle:'long',timeStyle:'short'})
   const render=(value, edited=false)=>{
     const date=value?.toDate?.()||new Date(value||'')
-    return Number.isFinite(date.getTime())&&<time dateTime={date.toISOString()}>{edited&&(lang==='en'?'Edited ':'اتعدّل ')}{format.format(date)}</time>
+    if(!Number.isFinite(date.getTime()))return false
+    const mins=Math.max(0,Math.round((Date.now()-date.getTime())/60000))
+    const rel=mins<1?(lang==='en'?'just now':'دلوقتي'):mins<60?(lang==='en'?`${mins}m ago`:`من ${mins} دقيقة`):mins<1440?(lang==='en'?`${Math.floor(mins/60)}h ago`:`من ${Math.floor(mins/60)} ساعة`):mins<10080?(lang==='en'?`${Math.floor(mins/1440)}d ago`:`من ${Math.floor(mins/1440)} يوم`):format.format(date)
+    return <time dateTime={date.toISOString()} title={format.format(date)}>{edited&&(lang==='en'?'Edited ':'اتعدّل ')}{rel}</time>
   }
-  return <span className="flex flex-wrap gap-x-2 text-[10px] text-slate-500 dark:text-slate-400">{render(row.createdAt)}{render(row.editedAt,true)}</span>
+  return <span className="flex flex-wrap gap-x-2 text-[11px] text-slate-500 dark:text-slate-300">{render(row.createdAt)}{render(row.editedAt,true)}</span>
 }
 
 export default function Community({ initialRoom = 'services', remoteCfg = {}, lang = 'ar', studioAssets=[] }) {
@@ -712,7 +715,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     <div className="space-y-3">
             {isAdminUser && (
         <div className="flex items-center justify-between gap-2 rounded-2xl border border-blue-300/60 bg-blue-50 px-3.5 py-2 text-[11px] font-bold text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <span>🛡️ أنت مشرف في المجتمع — يظهر للناس شارة «مشرف المجتمع» بجانب اسمك</span>
+          <span>🛡️ أنت مشرف في اسأل مجرّب — يظهر للناس شارة «مشرف اسأل مجرّب» بجانب اسمك</span>
         </div>
       )}
       {offline && (
@@ -739,13 +742,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
         {viewMode === 'feed' && (
           <div className="space-y-2">
-          <div className="grid grid-cols-2 gap-1.5" role="group" aria-label={en ? 'Community areas' : 'أقسام المجتمع'}>
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap" role="group" aria-label={en ? 'Community areas' : 'أقسام اسأل مجرّب'}>
             <button type="button" aria-pressed={roomFilter === 'all'} onClick={() => setRoomFilter('all')} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-[11px] font-bold ' + (roomFilter === 'all' ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All areas' : 'كل الأقسام'}</button>
             {COMMUNITY_ROOMS.map(r => (
               <button type="button" key={r.id} aria-pressed={roomFilter === r.id} onClick={() => setRoomFilter(r.id)} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-[11px] font-bold ' + (roomFilter === r.id ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{getRoomLabel(r)}</button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
             <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All' : 'الكل'}</button>
             {activeTags.map(tg => (
               <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
@@ -764,35 +767,19 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <input
               value={commSearch}
               onChange={e => setCommSearch(e.target.value)}
-              placeholder={en ? '🔍 Search community...' : '🔍 ابحث في المجتمع...'}
+              placeholder={en ? '🔍 Search community...' : '🔍 ابحث في اسأل مجرّب...'}
               className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-semibold outline-none focus:border-brand dark:border-night-line dark:bg-night"
             />
           </div>
         )}
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">{en?'One feed for all of Egypt. Topics are optional.':'مجتمع واحد لكل مصر. اختار التصنيف اللي يهمك.'}</p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-3.5 shadow-sm dark:bg-night-2">
-        <button onClick={() => openUserModal(user.uid, profile?.displayName, profile?.avatarId, isPro)} className="flex items-center gap-2.5 text-right">
+      <div className="flex items-center gap-2.5 rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
+        <button type="button" aria-label={en ? 'My profile' : 'ملفي'} onClick={() => openUserModal(user.uid, profile?.displayName, profile?.avatarId, isPro)} className="shrink-0">
           <AvatarSvg avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
-          <div>
-            <div className="flex flex-wrap items-center gap-1">
-              <span className={'text-sm font-extrabold ' + (isPro && profile?.nameColor ? 'rf-glow-name' : '')} style={isPro && profile?.nameColor ? { color: profile.nameColor } : undefined}>
-                {profile?.displayName || user.displayName || 'مستخدم رفيق'}
-              </span>
-              {profile?.username && <span className="max-w-full break-all text-[10px] text-slate-400" dir="ltr">@{profile.username}</span>}
-              {isPro && <span className={`rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
-              {profile?.customTag?.label && (
-                <span className={`rounded-full font-extrabold ${badgeCls}`} style={{ backgroundColor: profile.customTag.bg || '#123F46', color: profile.customTag.text || '#F4B942' }}>
-                  {profile.customTag.label}
-                </span>
-              )}
-              {(() => { const tr = getTierForPoints(profile?.points || 0); return <><span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={18}/>{tr.label}</span><span className="whitespace-nowrap rounded-full bg-brand/10 px-1.5 py-0.5 text-[10px] font-extrabold text-brand dark:bg-mint/15 dark:text-mint">{formatPoints(profile?.points || 0)} ن</span></> })()}
-            </div>
-          </div>
         </button>
-        <button onClick={() => setShowNew(v => !v)} className="rf-grad-btn inline-flex items-center gap-1 rounded-2xl px-3.5 py-2 text-xs font-bold">
-          <Plus size={14} />{showNew ? (en ? 'Cancel' : 'إلغاء') : (en ? 'New Post' : 'بوست جديد')}
+        <button type="button" onClick={() => setShowNew(v => !v)} className="min-h-11 flex-1 rounded-full bg-paper px-4 py-2 text-start text-sm font-semibold text-slate-600 dark:bg-night dark:text-slate-300">
+          {showNew ? (en ? 'Cancel' : 'إلغاء') : (en ? 'Ask or share your experience...' : 'اسأل أو شارك تجربتك...')}
         </button>
       </div>
 
@@ -823,7 +810,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         <RewardsCenter lang={lang}/>
       ) : (
         <div className="w-full min-w-0 space-y-3 pb-16">
-          {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="rounded-xl px-3 py-2 text-xs font-bold text-brand dark:text-mint">{en ? 'Refresh feed from start' : 'تحديث المشاركات من البداية'}</button>}
+          {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="rounded-xl px-3 py-2 text-xs font-bold text-brand dark:text-mint">{en ? 'Refresh feed from start' : 'تحديث'}</button>}
           {feedError&&<div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 text-sm dark:bg-night">{feedError}<button type="button" disabled={loading} onClick={()=>loadFeed(feedRead.current.retryReset)} className="shrink-0 rounded-lg px-3 py-2 font-bold text-brand dark:text-mint">{en?'Retry':'حاول تاني'}</button></div>}
           {loading && !posts.length && (
             <div className="space-y-3">
@@ -831,7 +818,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
-            <span className="text-xs">قواعد المجتمع: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع.</span>
+            <span className="text-xs">قواعد اسأل مجرّب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع.</span>
             <div className="flex flex-wrap items-center gap-1.5">
               <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
               <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>
@@ -839,7 +826,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             </div>
           </div>
           {tagFilter === 'saved' && <div className="space-y-2 rounded-xl bg-paper p-3 text-xs dark:bg-night" role="status">
-            <p>{en ? `Checked ${savedCount} saved entries. Filters apply to loaded saved posts only. Unavailable posts or posts without read access are not shown.` : `تم فحص ${savedCount} عنصر محفوظ. الفلاتر على المحفوظات المحمّلة بس. المشاركات غير المتاحة أو اللي مش مسموح نقراها مش بتظهر.`}</p>
+
             {savedLoading && <p>{en ? 'Loading saved posts…' : 'جاري تحميل المحفوظات…'}</p>}
             {savedError && <p>{savedError}</p>}
             {(savedMore || savedError) && <button type="button" disabled={savedLoading} className="font-bold text-brand dark:text-mint" onClick={() => loadSaved(false)}>{savedError ? (en ? 'Retry saved posts' : 'إعادة محاولة المحفوظات') : (en ? 'Load more saved posts' : 'تحميل محفوظات أكتر')}</button>}
@@ -883,12 +870,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     </button>
                     <div className="flex shrink-0 items-center justify-between gap-1 sm:flex-col sm:items-end">
                       <div className="flex items-center gap-0.5">
-                      <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'rounded-lg p-1.5 ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
+                      <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'flex min-h-10 min-w-10 items-center justify-center rounded-lg ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
+                      <details className="relative"><summary aria-label="المزيد" className="flex min-h-10 min-w-10 cursor-pointer list-none items-center justify-center rounded-lg text-lg font-extrabold text-slate-500 dark:text-slate-300">⋯</summary><div className="absolute end-0 z-20 mt-1 flex gap-1 rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
                       {isOwner && isPro && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
                       {(isOwner || isAdminUser) && <button onClick={() => requestDelete('post', p.id, undefined, p.title || p.body)} aria-label="حذف المنشور" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
                       <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
+                      </div></details>
                       </div>
                       <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold transition hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
                     </div>
@@ -919,14 +908,16 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 )}
 
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                  <button onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === 1 ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
+                  <span className="inline-flex items-center overflow-hidden rounded-full bg-paper dark:bg-night">
+                  <button aria-label="إعجاب" onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex min-h-10 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === 1 ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
                     <ThumbsUp size={13} />{p.likesCount || 0}
                   </button>
-                  <button onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ' + (myV === -1 ? 'bg-red-600 text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
+                  <button aria-label="عدم إعجاب" onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex min-h-10 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === -1 ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
                     <ThumbsDown size={13} />{p.dislikesCount || 0}
                   </button>
-                  <button onClick={() => toggleComments(p.id)} className="inline-flex items-center gap-1.5 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-white">
-                    <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? `عرض التعليقات (${p.commentsCount})` : 'اكتب أول تعليق'}
+                  </span>
+                  <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
+                    <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? `${p.commentsCount} تعليق` : 'اكتب أول تعليق'}
                   </button>
                   {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-[10px] font-bold text-brand"><Award size={12} />محلولة ✓</span>}
                 </div>
@@ -934,7 +925,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 {openPostId === p.id && (
                   <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-night-line">
                     <div role="status" className="space-y-2 text-xs leading-5">
-                      <p>{en ? `Loaded ${allCmts.length} comments. Pages use record identity, not date order. A reply may appear before its parent is loaded.` : `محمّل ${allCmts.length} تعليق. الصفحات بترتيب السجل، مش التاريخ. الرد ممكن يظهر قبل تحميل التعليق الأصلي.`}</p>
+
                       <button type="button" disabled={commentRead.loading || busy} className="font-bold text-brand dark:text-mint" onClick={() => loadComments(p.id, true)}>{en ? 'Refresh comments from start' : 'تحديث التعليقات من البداية'}</button>
                       {commentRead.loading && <p>{en ? 'Loading comments…' : 'جاري تحميل التعليقات…'}</p>}
                       {commentRead.error && <p>{commentRead.error}</p>}
@@ -969,7 +960,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: c.id, targetUid: c.uid })} className="text-slate-400"><Flag size={12} /></button>
                               </div>
                             </div>
-                            {c.parentCommentId && <p className="break-words text-[10px] text-slate-500 dark:text-slate-400">{en ? 'Reply. Its original comment may be outside this loaded thread or unavailable.' : 'رد. التعليق الأصلي ممكن يكون خارج الجزء المحمّل أو غير متاح.'}</p>}
+
                             <CommunityTime row={c} lang={lang}/>
                             <p className="break-words [overflow-wrap:anywhere] leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body, openUserByUsername)}</p>
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
