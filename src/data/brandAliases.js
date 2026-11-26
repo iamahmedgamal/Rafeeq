@@ -27,7 +27,8 @@ export const BRAND_ALIASES = {
   'unilever': ['يونيليفر'], 'netflix': ['نتفليكس', 'نتفلكس'], 'schweppes': ['شويبس'],
   'loreal': ['لوريال', 'لوريأل'], 'marlboro': ['مارلبورو'], 'glad': ['جلاد'], 'zest': ['زيست'],
   'head shoulders': ['هيد اند شولدرز', 'هيد آند شولدرز'], 'americana': ['امريكانا', 'أمريكانا'], 'pantene': ['بانتين'],
-  'dolphin': ['دولفين'], 'rose garden': ['روز جاردن'], 'lino': ['لينو'], 'v7': ['في سفن']
+  'dolphin': ['دولفين'], 'rose garden': ['روز جاردن'], 'lino': ['لينو'], 'v7': ['في سفن'],
+  'caltex': ['كالتكس'], 'texaco': ['تكساكو'], 'marvel': ['مارفل'], 'ring': ['رينج'], 'hewlett packard enterprise': ['هيوليت باكارد انتربرايز']
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey

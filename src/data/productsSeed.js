@@ -11,7 +11,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "BDS Movement",
+    "campaign": "BDS Movement (أهداف شعبية عضوية)",
     "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [
@@ -47,8 +47,8 @@ export const EGYPT_PRODUCTS_SEED = [
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "علامة تابعة لشركة كوكاكولا المدرجة ضمن أهداف المقاطعة المدعومة من حركة BDS.",
+    "campaign": "BDS Movement (أهداف شعبية عضوية)",
+    "reason": "علامة تابعة لكوكاكولا المدرجة ضمن أهداف المقاطعة الشعبية العضوية التي تدعمها حركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [
       {
@@ -73,18 +73,18 @@ export const EGYPT_PRODUCTS_SEED = [
   {
     "name": "بيبسي كولا 1.25 لتر",
     "nameEn": "Pepsi Cola 1.25L",
-    "source": "https://www.inlanddistributors.com.au/shop/BEVERAGE?%24Mode=List&%24Sort=Code",
+    "source": "https://world.openfoodfacts.org/product/09313820004044",
     "verifiedAt": "2026-11-20",
     "gtin": "09313820004044",
-    "classification": "unknown",
+    "classification": "listed",
     "brand": "Pepsi",
     "parent": "PepsiCo",
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
+    "campaign": "BDS Movement (عبر سوداستريم)",
+    "reason": "بيبسيكو مالكة سوداستريم، المدرجة ضمن أهداف المقاطعة ذات الأولوية في دليل BDS، وتُصنَّف الشركة الأم مقاطعة وفق سياسة الدليل (استحواذ بيبسيكو على سوداستريم 2018: pepsico.com).",
+    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [
       {
         "name": "في كولا (V Cola)",
@@ -150,7 +150,13 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "Ethical Consumer / Baby Milk Action",
     "reason": "شركة نستله مدرجة في حملات مقاطعة مستمرة موثقة لدى Ethical Consumer.",
     "campaignSource": "https://www.ethicalconsumer.org/company-profile/nestle-sa",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "بن شاهين (Shaheen Coffee)",
+        "source": "https://shaheencoffee.com/ar/pages/about",
+        "reason": "محمصة قهوة مصرية منذ 1937 مقرها الدقي بالجيزة، حسب صفحة من نحن الرسمية."
+      }
+    ],
     "category": "drinks",
     "aliases": [
       "Nescafe Gold",
@@ -209,7 +215,13 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "",
     "campaignSource": "",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "هارفست فودز (Harvest)",
+        "source": "https://www.harvestfoods.com.eg/",
+        "reason": "شركة صناعات غذائية مصرية (تأسست 1998، مقرها 6 أكتوبر بالجيزة) تنتج صلصة ومنتجات طماطم، حسب ملف الشركة الرسمي وموقعها."
+      }
+    ],
     "category": "food",
     "aliases": [
       "Heinz",
@@ -233,7 +245,13 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "",
     "campaignSource": "",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "شاي العروسة",
+        "source": "https://elarosatea.com/",
+        "reason": "علامة شاي مصرية مملوكة لمجموعة بدوي المصرية للصناعات الغذائية، حسب موقع العلامة وموقع المجموعة badawygroup.net."
+      }
+    ],
     "category": "drinks",
     "aliases": [
       "Lipton",
@@ -330,7 +348,23 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "BDS Movement",
     "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS بسبب شراكاتها في المستوطنات.",
     "campaignSource": "https://bdsmovement.net/boycott-carrefour",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "فتح الله ماركت",
+        "source": "https://www.fathallamarket.com.eg/",
+        "reason": "سلسلة هايبر ماركت مصرية منذ 1948؛ الموقع الرسمي يصفها كمشروع وطني."
+      },
+      {
+        "name": "جملة ماركت (فتح الله جملة سابقاً)",
+        "source": "https://www.gomlamarket.com/about-us",
+        "reason": "شركة مساهمة مصرية بفروع في الإسكندرية والقاهرة، حسب صفحة من نحن الرسمية."
+      },
+      {
+        "name": "كازيون",
+        "source": "https://www.ifc.org/en/pressroom/2025/ifc-and-kazyon-strengthen-partnership-to-boost-morocco-s-food-retail-sector-create",
+        "reason": "سلسلة ديسكاونت مصرية تأسست 2014 وأكبر سلسلة بقالة تخفيضات في مصر، وفق بيان مؤسسة التمويل الدولية (البنك الدولي)."
+      }
+    ],
     "category": "other",
     "aliases": [
       "Carrefour",
@@ -351,7 +385,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "BDS Movement",
+    "campaign": "BDS Movement (أهداف شعبية عضوية)",
     "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [],
@@ -376,8 +410,8 @@ export const EGYPT_PRODUCTS_SEED = [
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+    "campaign": "BDS Movement (أهداف شعبية عضوية)",
+    "reason": "بيتزا هت مدرجة باسمها ضمن أهداف المقاطعة الشعبية العضوية التي تدعمها حركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [],
     "category": "restaurants",
@@ -400,8 +434,8 @@ export const EGYPT_PRODUCTS_SEED = [
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
+    "campaign": "BDS Movement (أهداف شعبية عضوية)",
+    "reason": "برجر كينج مدرج باسمه ضمن أهداف المقاطعة الشعبية العضوية التي تدعمها حركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [],
     "category": "restaurants",
@@ -424,7 +458,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "BDS Movement",
+    "campaign": "BDS Movement (أهداف شعبية عضوية)",
     "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [],
@@ -448,7 +482,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "BDS Movement",
+    "campaign": "BDS Movement (أهداف شعبية عضوية)",
     "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [],
@@ -687,16 +721,22 @@ export const EGYPT_PRODUCTS_SEED = [
     "source": "https://www.halalthai.or.th/en/product/detail/539703",
     "verifiedAt": "2026-11-20",
     "gtin": "08850718802524",
-    "classification": "unknown",
+    "classification": "listed",
     "brand": "Lay's",
     "parent": "PepsiCo",
     "origin": "الولايات المتحدة",
     "manufacture": "",
     "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
+    "campaign": "BDS Movement (عبر سوداستريم)",
+    "reason": "بيبسيكو مالكة سوداستريم، المدرجة ضمن أهداف المقاطعة ذات الأولوية في دليل BDS، وتُصنَّف الشركة الأم مقاطعة وفق سياسة الدليل (استحواذ بيبسيكو على سوداستريم 2018: pepsico.com).",
+    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "alternatives": [
+      {
+        "name": "داي شيبسي (Day Chipsy)",
+        "source": "https://day.oudek.net/",
+        "reason": "الموقع الرسمي يصفها علامة شيبس مصرية تصنعها وتسوقها شركة OuDek المصرية."
+      }
+    ],
     "category": "food",
     "aliases": [
       "Lays",
@@ -720,7 +760,13 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "",
     "campaignSource": "",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "مسحوق غسيل أوكسي (Oxi)",
+        "source": "https://www.carrefouregypt.com/mafegy/en/detergent-liquid/oxi-l-s-gel-3k/p/533156",
+        "reason": "مسحوق غسيل مصري مدرج بالفعل كمنتج مصري مُراجع في دليل رفيق (seed_49)."
+      }
+    ],
     "category": "cleaning",
     "aliases": [
       "Persil",
@@ -983,7 +1029,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "ownership": "",
     "campaign": "BDS Movement",
     "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/chevron",
+    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [],
     "category": "other",
     "aliases": [
@@ -1008,7 +1054,13 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "BDS Movement",
     "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
     "campaignSource": "https://bdsmovement.net/chevron",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "مصر للبترول",
+        "source": "https://www.misrpetroleum.com.eg/MisrPetroleumArabic/aboutus.html",
+        "reason": "شركة مصرية لتسويق المنتجات البترولية تابعة للقطاع العام (تم تمصيرها عام 1964) بمحطات في كل المحافظات، حسب موقعها الرسمي."
+      }
+    ],
     "category": "other",
     "aliases": [
       "Chevron",
@@ -1034,7 +1086,13 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "BDS Movement",
     "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "مصر للتأمين",
+        "source": "https://www.misrins.com.eg/ar/",
+        "reason": "أقدم وأكبر شركة تأمين مصرية (تأسست 1934) ومملوكة للدولة عبر صندوق مصر السيادي، حسب موقعها الرسمي."
+      }
+    ],
     "category": "other",
     "aliases": [
       "AXA",
@@ -1058,7 +1116,13 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "BDS Movement",
     "reason": "مدرجة ضمن أهداف المقاطعة الرسمية لحركة BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
+    "alternatives": [
+      {
+        "name": "WATCH IT",
+        "source": "https://ums.com.eg/watch-it/",
+        "reason": "منصة رقمية مصرية تابعة للمتحدة للخدمات الإعلامية، حسب الصفحة الرسمية للشركة المالكة."
+      }
+    ],
     "category": "other",
     "aliases": [
       "Disney",

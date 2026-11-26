@@ -429,5 +429,40 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.cairo24.com/1896213",
     "checkedAt": "2026-11-21"
   },
+  {
+    "brand": "Caltex",
+    "company": "Chevron (Caltex/Texaco)",
+    "tier": "bds-priority",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Texaco",
+    "company": "Chevron (Caltex/Texaco)",
+    "tier": "bds-priority",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Marvel",
+    "company": "The Walt Disney Company",
+    "tier": "bds-priority",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Ring",
+    "company": "Amazon",
+    "tier": "bds-pressure",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Hewlett Packard Enterprise",
+    "company": "HP Inc / HPE",
+    "tier": "bds-priority",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-26"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]
