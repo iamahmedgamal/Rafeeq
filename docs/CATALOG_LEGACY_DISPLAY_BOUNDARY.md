@@ -1,0 +1,7 @@
+# Legacy catalog list rendering boundary
+
+Actual Schools and Transit components previously crashed on object-valued legacy name/hub/area labels. Isolated actual-component fixtures reproduce the prior failure: malformed-list identity never renders. Patched components use existing catalogText for primitive labels and keep unsupported records read-only. The existing supported editor gate is now used for list edit buttons and the edit callback as well as exact lookup. No legacy field is rewritten or coerced. Removal behavior is unchanged and no removal is executed.
+
+Acceptance uses actual DataTable and real catalog editor components with isolated Firebase read fixture and a transport that refuses all writes. Schools, intercity and transit hub each render one malformed row alongside one supported row. Matched malformed edit buttons must be present and disabled; matched supported buttons must be present and enabled. Each source read is one bounded list, no real account reads. Baseline Schools and intercity fail, patched paths pass. Mobile320 screenshots checked for identity, disabled/enabled actions and wrapping. This does not claim all possible schema shapes or save/transaction acceptance.
+
+Reproduce: node harness-local/catalog-legacy-build.mjs then python harness-local/catalog-legacy-proof.py, repeat with '?transit' and '?transit-hub'. Requires existing Chrome, Node and websocket-client.1170tests/lint/build passed. Deployment scope remains only these display/entry gates and fixtures.
