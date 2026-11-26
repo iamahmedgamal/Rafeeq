@@ -183,9 +183,9 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
       </div>
       {(live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
-        { title: 'الأهم والأكثر استخداماً', ids: ['community','services','transit','family','vault','worship'] },
-        { title: 'البيت والمدارس والأهداف', ids: ['bills','schools','goals','products','cards'] },
-        { title: 'السفر والطوارئ', ids: ['abroad','emergency'] }
+        { title: 'الأهم والأكثر استخداماً', ids: ['services','transit','worship','family','emergency','community'] },
+        { title: 'فلوسك وبيتك', ids: ['expenses','bills','products','vault','schools','goals'] },
+        { title: 'بطاقات وسفر', ids: ['cards','abroad'] }
       ]).map(grp=>{
         const items=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null

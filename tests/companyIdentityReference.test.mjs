@@ -42,7 +42,7 @@ test('identity additions have a source, date and accepted logo without duplicate
 
 test('new card aliases do not assign bare Corona to the chocolate company or merge product lines', async () => {
   const { findBrandReference } = await import('../src/utils/brandPresentation.js')
-  assert.equal(IDENTITY_BRAND_REFERENCE.length, 26)
+  assert.equal(IDENTITY_BRAND_REFERENCE.length, 25)
   assert.equal(findBrandReference('Corona'), null)
   assert.equal(findBrandReference('كورونا'), null)
   assert.equal(findBrandReference('كورونا للشوكولاتة').brand, 'Corona (chocolate)')
@@ -91,4 +91,14 @@ test('latest quality floor holds missing brands and unusable names without rewri
   assert.equal(metadata.heldRows.length, 374)
   assert.equal(metadata.incomingRows, metadata.acceptedRows + metadata.heldRows.length)
   assert.equal(metadata.semanticReview.missingBrandHeld, 361)
+})
+
+test('V7 and Vicola show the sourced Egyptian-owned, not-boycotted state', async () => {
+  const { findBrandReference, brandCardPresentation } = await import('../src/utils/brandPresentation.js')
+  for (const name of ['V7', 'فيكولا', 'Vicola']) {
+    const row = findBrandReference(name)
+    assert.equal(row.tier, 'egypt-local-verified')
+    assert.match(row.source, /^https:\/\/www\.zawya\.com\//)
+    assert.equal(brandCardPresentation(row).tone, 'clear')
+  }
 })

@@ -35,7 +35,7 @@ import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
-import {BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
+import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
 import {loadRefCollection} from './utils/refCache'
 import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
@@ -873,18 +873,19 @@ function Tour({onClose}){
 const CardsGallery=lazy(()=>import('./components/CardsGallery'))
 const ProductsDirectory=lazy(()=>import('./components/ProductsDirectory'))
 const HOME_CARDS=[
-  {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
-  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
-  {id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
+  {id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true},
+  {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:Siren,core:false},
   {id:'community',t:'اسأل مجرّب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
+  {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:Wallet,core:false},
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
+  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
   {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
-  {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:Globe,core:false},
-  {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:Siren,core:false}
+  {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
+  {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:Globe,core:false}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
@@ -962,7 +963,6 @@ export default function SuperApp({theme,setTheme}){
   const {lang,t}=useAppLang()
   const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
-  const [billsSub,setBillsSub]=useState('bills')
   const [expenseAdd,setExpenseAdd]=useState(false)
   const [tab,setTab]=useState('home')
   const section=liveSection(live,tab,lang)
@@ -1039,7 +1039,7 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{
     const routeFromNotif=(extra,title='',body='')=>{
       const txt=`${title} ${body}`
-      if(extra?.billsSub==='expenses'){setBillsSub('expenses');setExpenseAdd(!!extra.expenseAdd);setTab('bills');ls.set('rfq_last_tab','bills');return}
+      if(extra?.billsSub==='expenses'||extra?.targetTab==='expenses'){setExpenseAdd(!!extra.expenseAdd);setTab('expenses');ls.set('rfq_last_tab','expenses');return}
       if(extra?.worshipIntent){
         queueWorshipIntent(extra.worshipIntent)
         if(extra.worshipIntent.sub)setWorshipSub(extra.worshipIntent.sub)
@@ -1426,12 +1426,8 @@ export default function SuperApp({theme,setTheme}){
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
-      {tab==='bills'&&<div className="space-y-3">
-        <div role="tablist" aria-label="الفواتير والمصروفات" className="grid grid-cols-2 gap-1 rounded-2xl bg-paper p-1 dark:bg-night">
-          {[['bills','حاسبة الفواتير'],['expenses','مصروفاتك']].map(([id,label])=><button key={id} type="button" role="tab" aria-selected={billsSub===id} onClick={()=>{haptic(8);setBillsSub(id);setExpenseAdd(false)}} className={'min-h-11 rounded-xl px-3 text-xs font-bold '+(billsSub===id?'bg-brand text-white':'text-slate-600 dark:text-slate-300')}>{label}</button>)}
-        </div>
-        {billsSub==='expenses'?<Expenses focusAdd={expenseAdd}/>:<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
-      </div>}
+      {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
+      {tab==='expenses'&&<Expenses focusAdd={expenseAdd}/>}
       {tab==='community'&&<Community studioAssets={studio?.assets} initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}

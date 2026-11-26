@@ -15,7 +15,8 @@ export function parseAppDeepLink(value) {
     const cardId=url.searchParams.get('card')
     if(targetTab==='cards'&&/^[a-z0-9_-]{1,40}$/.test(cardId||''))return {targetTab,cardId}
     const sub = url.searchParams.get('sub')
-    if (targetTab === 'bills' && sub === 'expenses') return { targetTab, billsSub: 'expenses', expenseAdd: url.searchParams.get('add') === '1' }
+    if (targetTab === 'expenses') return { targetTab, billsSub: 'expenses', expenseAdd: url.searchParams.get('add') === '1' }
+    if (targetTab === 'bills' && sub === 'expenses') return { targetTab: 'expenses', billsSub: 'expenses', expenseAdd: url.searchParams.get('add') === '1' }
     return targetTab === 'worship' && WORSHIP.has(sub) ? { targetTab, worshipIntent:{sub} } : {targetTab}
   } catch { return null }
 }
