@@ -3,6 +3,11 @@ import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
 // Brand-level reference, kept apart from product identity rows. Each row: who names the brand, their link and the date we checked it.
 // A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
 export const BOYCOTT_TIERS = {
+  "albadeel-boycott-list": {
+    "ar": "مدرجة كمقاطعة في دليل البدائل (albadeel.org)",
+    "en": "Listed as boycotted in the albadeel.org alternatives guide",
+    "kind": "boycott"
+  },
   "egypt-boycott-americana": {
     "ar": "مقاطعة موثقة في مصر لمشغّل الامتياز أمريكانا (الجزيرة نت)",
     "en": "Documented boycott in Egypt of the franchise operator Americana (Al Jazeera)",
@@ -89,9 +94,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Dettol",
-    "company": "Reckitt (UK)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.reckitt.com/brands/",
+    "company": "Reckitt Benckiser",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/",
     "checkedAt": "2026-11-26"
   },
   {
@@ -103,9 +108,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Vanish",
-    "company": "Reckitt (UK)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.reckitt.com/brands/",
+    "company": "Reckitt Benckiser",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
     "checkedAt": "2026-11-26"
   },
   {
