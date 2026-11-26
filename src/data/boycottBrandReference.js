@@ -8,6 +8,11 @@ export const BOYCOTT_TIERS = {
     "en": "Documented boycott in Egypt of the franchise operator Americana (Al Jazeera)",
     "kind": "boycott"
   },
+  "egypt-local-verified": {
+    "ar": "شركة مصرية مملوكة لمصريين، ومش مدرجة في المراجع اللي بنعتمد عليها",
+    "en": "Egyptian-owned company, not listed in the references we rely on",
+    "kind": "clear"
+  },
   "brand-identity": {
     "ar": "مصدر للتعريف بالشركة أو العلامة فقط؛ مش حكم مقاطعة",
     "en": "Company or brand identity source only; not a campaign verdict",
@@ -412,6 +417,13 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "egypt-press-reported-list",
     "source": "https://www.cairo24.com/1896213",
     "checkedAt": "2026-11-21"
+  },
+  {
+    "brand": "V7",
+    "company": "Benefit (V7 / V Cola)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Americana",

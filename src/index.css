@@ -27,14 +27,14 @@
   --r-card: 20px;
   --r-pill: 9999px;
 }
-[data-theme="royal_gold"]           { --c-brand: 176 120 26;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70; }
+[data-theme="royal_gold"]           { --c-brand: 139 94 19;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70; }
 [data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56; }
 [data-theme="midnight_indigo"]      { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100; }
 [data-theme="burgundy_velvet"]      { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45; }
 [data-theme="royal_violet"]         { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98; }
-[data-theme="papyrus_sand"]         { --c-brand: 180 102 28;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 250 246 238; --c-line: 232 222 204; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 28 18 10; --c-night-2: 42 28 16; --c-night-line: 74 52 32; }
-[data-theme="mediterranean_breeze"] { --c-brand: 2 132 199;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 242 248 252; --c-line: 216 232 244; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 8 28 44;  --c-night-2: 14 42 66; --c-night-line: 30 68 102; }
-[data-theme="nubian_terracotta"]    { --c-brand: 194 65 12;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 252 246 242; --c-line: 238 220 210; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 32 14 8;  --c-night-2: 48 22 14; --c-night-line: 84 40 26; }
+[data-theme="papyrus_sand"]         { --c-brand: 152 86 23;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 250 246 238; --c-line: 232 222 204; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 28 18 10; --c-night-2: 42 28 16; --c-night-line: 74 52 32; }
+[data-theme="mediterranean_breeze"] { --c-brand: 0 112 169;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 242 248 252; --c-line: 216 232 244; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 8 28 44;  --c-night-2: 14 42 66; --c-night-line: 30 68 102; }
+[data-theme="nubian_terracotta"]    { --c-brand: 188 63 11;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 252 246 242; --c-line: 238 220 210; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 32 14 8;  --c-night-2: 48 22 14; --c-night-line: 84 40 26; }
 
 /* Legacy variables used by the landing page and older components */
 :root {
@@ -294,7 +294,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   --c-night-2: 17 32 66; --c-night-line: 36 56 100;
 }
 [data-theme="warm_night"] {
-  --c-brand: 180 83 9; --c-brand-light: 253 186 116; --c-nile: 120 53 15;
+  --c-brand: 174 80 8; --c-brand-light: 253 186 116; --c-nile: 120 53 15;
   --c-paper: 255 251 242; --c-line: 238 226 207; --c-mint: 253 230 138;
   --c-mint-wash: 250 240 218; --c-ink: 67 45 28; --c-night: 35 22 13;
   --c-night-2: 52 33 20; --c-night-line: 91 60 36;

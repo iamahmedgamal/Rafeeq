@@ -203,6 +203,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     }, 25000)
     return () => clearTimeout(radioLoadingTimeout)
   }, [radioLoading, radioOn])
+  useEffect(() => { if (radioOn) setRadioErr('') }, [radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
   useEffect(() => {
@@ -1296,7 +1297,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {radioLoading ? (en?'Connecting…':'جاري الاتصال…') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
-          {radioErr && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
+          {radioErr && !radioOn && !radioLoading && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}
     </div>}

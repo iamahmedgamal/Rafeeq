@@ -9,7 +9,7 @@ import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
 
-const labels={services:'الخدمات',transit:'المواصلات',family:'الأسرة',worship:'العبادات',community:'المجتمع',vault:'الخزنة',schools:'المدارس',bills:'الفواتير',abroad:'السفر',emergency:'الطوارئ',goals:'الأهداف',products:'دليل المنتجات والبدائل',cards:'بطاقات رفيق',inbox:'الإشعارات',profile:'الحساب',suggest:'الدعم الفني',ask:'اسأل رفيق'}
+const labels={services:'الخدمات',transit:'المواصلات',family:'الأسرة',worship:'العبادات',community:'المجتمع',vault:'الخزنة',schools:'المدارس',bills:'الفواتير',expenses:'المصروفات',abroad:'السفر',emergency:'الطوارئ',goals:'الأهداف',products:'دليل المنتجات والبدائل',cards:'بطاقات رفيق',inbox:'الإشعارات',profile:'الحساب',suggest:'الدعم الفني',ask:'اسأل رفيق'}
 const stateLabels={active:'نشط',maintenance:'صيانة',hidden:'مخفي من الأقسام'}
 const fields={freeChildren:'الأطفال في Free',proMembers:'أفراد الأسرة في Pro',freeDocuments:'مستندات Free',proDocuments:'مستندات Pro',documentMiB:'حجم المستند بالميجابايت',vaultMiB:'إجمالي مساحة الخزنة بالميجابايت',freeMedication:'الأدوية النشطة في Free',proMedication:'الأدوية النشطة في Pro',medicationGraceDays:'الفترة الانتقالية للأدوية بالأيام',renewalGraceHours:'مهلة التجديد الموثق بالساعات (0 لإيقافها)',proNoticeLeadDays:'التنبيه الأول قبل الانتهاء بالأيام (0 لإيقافه)',proNoticeFinalDays:'التنبيه الأخير قبل الانتهاء بالأيام (0 لإيقافه)',proNoticeAtExpiry:'تنبيه لحظة الانتهاء (1 تشغيل أو 0 إيقاف)',proNoticeFollowUpDays:'التنبيه بعد الانتهاء بالأيام (0 لإيقافه)'}
 const draftOf=(kind,raw)=>{

@@ -10,6 +10,7 @@ export const BRAND_STATUS_TONES = {
   boycott: 'bg-rose-600 text-white',
   pressure: 'bg-orange-100 text-orange-950',
   unknown: 'bg-slate-200 text-slate-800',
+  clear: 'bg-emerald-700 text-white',
 }
 export function BrandSourceDetails({ row, tr }) {
   const status = brandPresentation(row)

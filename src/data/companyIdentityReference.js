@@ -81,13 +81,6 @@ export const IDENTITY_BRAND_REFERENCE = [
     "source": "https://www.spirospathis.com/about-spiro-spathis/",
     "checkedAt": "2026-11-22"
   },
-  {
-    "brand": "V7",
-    "company": "V7",
-    "tier": "brand-identity",
-    "source": "https://v7-benefits.com/about-us/",
-    "checkedAt": "2026-11-22"
-  },
 {
     "brand": "Almarai",
     "company": "Almarai",
