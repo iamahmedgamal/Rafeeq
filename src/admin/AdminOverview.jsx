@@ -72,6 +72,15 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     finally{locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
   }
 
+  const AUTO_FAMILIES=['users','profilesPayments','ai','counts','queues','release']
+  const autoLoadStarted=useRef(false)
+  useEffect(()=>{
+    if(autoLoadStarted.current||sourceBusy)return
+    autoLoadStarted.current=true
+    ;(async()=>{for(const id of AUTO_FAMILIES){try{await loadFamily(id)}catch{}}})()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[sourceBusy])
+
   const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
   const activity = useMemo(() => dailySeries(events || [], e => e.ts, days, metricNow), [events, days, metricNow])
@@ -97,7 +106,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     <div>
       <PageHeader
         title="نظرة عامة"
-        subtitle="المؤشرات الكبيرة لا تتحمل تلقائيًا حفاظًا على الحصة المجانية. اضغط تحميل عند الحاجة؛ الشرطة (—) مش صفر."
+        subtitle="المؤشرات الأساسية بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة. اللي بيفضل يدوي حفاظًا على الحصة: عينة الأحداث (حتى 5000 سجل) وقراءة Auth (حتى 20000 حساب). الشرطة (—) مش صفر."
         actions={<Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
       <section aria-label="تحميل مصادر المؤشرات بشكل مستقل" className="mb-4 grid gap-3 sm:grid-cols-2">
