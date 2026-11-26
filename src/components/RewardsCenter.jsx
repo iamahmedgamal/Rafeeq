@@ -14,6 +14,8 @@ export default function RewardsCenter({ lang='ar' }) {
   const [view,setView]=useState('board')
   const [period,setPeriod]=useState('month')
   const [data,setData]=useState(null)
+  const [storeError,setStoreError]=useState(false)
+  const [storeAttempt,setStoreAttempt]=useState(0)
   const [board,setBoard]=useState(null)
   const [message,setMessage]=useState('')
   const [busy,setBusy]=useState(false)
@@ -24,9 +26,14 @@ export default function RewardsCenter({ lang='ar' }) {
   useEffect(()=>{
     if(!opened||!authorized)return
     let active=true
-    adminApi('/api/community',{action:'points_store'}).then(result=>{if(active&&result.ok)setData(result)})
+    setData(null);setStoreError(false)
+    adminApi('/api/community',{action:'points_store'}).then(result=>{
+      if(!active)return
+      if(result.ok)setData(result)
+      else setStoreError(true)
+    }).catch(()=>{if(active)setStoreError(true)})
     return()=>{active=false}
-  },[opened,authorized])
+  },[opened,authorized,storeAttempt])
   useEffect(()=>{
     if(!opened||!authorized||view!=='board')return
     let active=true
@@ -52,7 +59,8 @@ export default function RewardsCenter({ lang='ar' }) {
       const out=await adminApi('/api/community',body)
       if(out.ok&&refresh){
         const latest=await adminApi('/api/community',{action:'points_store'})
-        if(latest.ok){setData(latest);if(!latest.rewards.length)setView('board')}
+        if(latest.ok){setData(latest);setStoreError(false);if(!latest.rewards.length)setView('board')}
+        else {setData(null);setStoreError(true)}
       }
       setMessage(out.ok?t('تم الحفظ.','Saved.'):out.error)
       return out.ok
@@ -65,6 +73,7 @@ export default function RewardsCenter({ lang='ar' }) {
       <ChevronDown size={17} className={opened?'rotate-180':''} aria-hidden="true"/>
     </button>
     {opened&&(!authorized?<p className="text-sm">{t('سجّل دخول بجوجل عشان تتابع نقاطك.','Sign in with Google to see your points.')}</p>:<>
+      {storeError?<div role="alert" className="space-y-2 text-sm"><p>{t('تعذر تحميل رصيدك والمكافآت. الرصيد غير مؤكد. أعد التحميل قبل أي استبدال.','Could not load your balance and rewards. Your balance is unconfirmed. Reload before redeeming.')}</p><button type="button" className={choice} onClick={()=>setStoreAttempt(value=>value+1)}>{t('إعادة التحميل','Retry loading')}</button></div>:!data&&<p role="status" className="text-sm">{t('جاري تحميل رصيدك والمكافآت…','Loading your balance and rewards…')}</p>}
       {data&&<div className="space-y-2 text-sm">
         <dl className="grid grid-cols-2 gap-2">{[[t('رصيد المكافآت','Reward balance'),data.balance],[t('السمعة','Reputation XP'),data.xp]].map(([label,value])=><div key={label} className="rounded-xl bg-paper p-2.5 dark:bg-night"><dt className="text-xs">{label}</dt><dd className="mt-1 text-lg font-bold">{value}</dd></div>)}</dl>
         <label className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={data.visible} onChange={e=>submit({action:'points_visibility',visible:e.target.checked})}/>{t('إظهار اسم المستخدم في الترتيب','Show my username on the leaderboard')}</label>

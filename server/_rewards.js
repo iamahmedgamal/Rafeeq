@@ -76,7 +76,7 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
   const read=async path=>{
     const response=await fetch(base+'/'+path,{headers})
     if(response.status===404)return null
-    if(!response.ok)throw new Error('Firestore read unavailable')
+    if(!response.ok)throw Object.assign(new Error('Firestore read unavailable'),{source:'firestore',operation:'read',collection:path.split('/')[0],upstreamStatus:response.status})
     return response.json()
   }
   const commit=async writes=>(await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes})})).ok
@@ -84,7 +84,7 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
     const response=await fetch(base+parent+':runQuery',{method:'POST',headers,body:JSON.stringify({structuredQuery:{
       from:[{collectionId:collection}],orderBy:[{field:{fieldPath:order},direction:'DESCENDING'}],limit
     }})})
-    if(!response.ok)throw new Error('Firestore query unavailable')
+    if(!response.ok)throw Object.assign(new Error('Firestore query unavailable'),{source:'firestore',operation:'query',collection,upstreamStatus:response.status})
     return (await response.json()).filter(row=>row.document).map(row=>({id:row.document.name.split('/').at(-1),...fromFsDoc(row.document),revision:row.document.updateTime}))
   }
   if(action==='points_board'){
