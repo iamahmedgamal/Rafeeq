@@ -1,0 +1,8 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {validateEditableAppContent} from '../server/_appContentPublication.js'
+import {mergePlaceOverrides} from '../src/utils/placeContent.js'
+import {PLACES_BY_SERVICE} from '../src/data/places.js'
+const row={kind:'placeServices',itemId:'office-001',patch:{serviceIds:['passport']},sourceUrl:'https://example.test/office-services',sourceDate:'2026-11-25'}
+test('existing office service reassignment keeps one identity/text, preserves unrelated rows and removal restores base',()=>{assert(validateEditableAppContent({schemaVersion:1,items:[row]}));const civil=PLACES_BY_SERVICE['id-card'],pass=PLACES_BY_SERVICE.passport;const snapshot=JSON.stringify([civil,pass]);assert(!mergePlaceOverrides(civil,[row],'id-card').some(x=>x.id===row.itemId));const target=mergePlaceOverrides(pass,[row],'passport');assert.equal(target.filter(x=>x.id===row.itemId).length,1);assert.equal(target.find(x=>x.id===row.itemId).name,civil[0].name);assert.equal(target.find(x=>x.id===row.itemId).placeServiceSource.url,row.sourceUrl);assert.deepEqual(mergePlaceOverrides(civil,[],'id-card'),civil);assert.equal(JSON.stringify([civil,pass]),snapshot)})
+test('service reassignment rejects unknown office/service empty/duplicate list unsafe source futuredate and extra fields',()=>{for(const change of [{itemId:'custom-office-x'},{patch:{serviceIds:[]}},{patch:{serviceIds:['missing']}},{patch:{serviceIds:['passport','passport']}},{patch:{serviceIds:['passport'],coordinatesVerified:true}},{sourceUrl:'http://example.test'},{sourceDate:'2099-01-01'}])assert.equal(validateEditableAppContent({schemaVersion:1,items:[{...row,...change}]}),null)})
