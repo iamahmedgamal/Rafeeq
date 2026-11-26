@@ -48,6 +48,13 @@ export const BOYCOTT_TIERS = {
 }
 export const BOYCOTT_BRAND_REFERENCE = [
   {
+    "brand": "Downy",
+    "company": "Procter & Gamble",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
     "brand": "Chevron",
     "company": "Chevron (Caltex/Texaco)",
     "tier": "bds-priority",
@@ -423,7 +430,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Benefit (V7 / V Cola)",
     "tier": "egypt-local-verified",
     "source": "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-11-26"
   },
   {
     "brand": "Americana",
