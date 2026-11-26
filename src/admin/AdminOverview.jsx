@@ -1,6 +1,6 @@
 import ManualPresence from './ManualPresence'
 import {requireMetricCount,latestApkDownloadCount} from './metricCounts'
-import {OVERVIEW_FAMILIES,overviewFamily} from './overviewFamilies'
+import {overviewFamily} from './overviewFamilies'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -74,10 +74,22 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
   const AUTO_FAMILIES=['users','profilesPayments','ai','counts','queues','release']
   const autoLoadStarted=useRef(false)
+  const autoBusy=useRef(false)
+  const [eventsCap,setEventsCap]=useState(1000)
+  const runAutoLoad=async()=>{
+    if(autoBusy.current)return
+    autoBusy.current=true
+    try{
+      for(const id of AUTO_FAMILIES){try{await loadFamily(id)}catch{}}
+      setEventStatus('loading')
+      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Date.now()-90*DAY)),orderBy('ts','desc'),limit(1000)));return snapshot.docs.map(row=>row.data())})
+      if(mounted.current){setEvents(light.value);setEventStatus(light.state);setEventsCap(1000)}
+    }finally{autoBusy.current=false}
+  }
   useEffect(()=>{
     if(autoLoadStarted.current||sourceBusy)return
     autoLoadStarted.current=true
-    ;(async()=>{for(const id of AUTO_FAMILIES){try{await loadFamily(id)}catch{}}})()
+    void runAutoLoad()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[sourceBusy])
 
@@ -101,21 +113,21 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const status = key => sourceMessage(sources[key] || 'not_requested')
   const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من Firebase Auth' : 'من Firebase Auth'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
+  const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
 
   return (
     <div>
       <PageHeader
         title="نظرة عامة"
-        subtitle="المؤشرات الأساسية بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة. اللي بيفضل يدوي حفاظًا على الحصة: عينة الأحداث (حتى 5000 سجل) وقراءة Auth (حتى 20000 حساب). الشرطة (—) مش صفر."
+        subtitle="المؤشرات بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة تحفظ الحصة المجانية. قراءتين ثقيلتين بس يدويتين عند الحاجة: عينة أحداث أكبر وقراءة Auth. الشرطة (—) مش صفر."
         actions={<Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
-      <section aria-label="تحميل مصادر المؤشرات بشكل مستقل" className="mb-4 grid gap-3 sm:grid-cols-2">
-        {OVERVIEW_FAMILIES.filter(row=>row.id!=='auth'||canReadAuthStats).map(row=>{const state=familyStates[row.id],busy=state?.state==='loading';return <div key={row.id} className="min-w-0 rounded-xl border border-line p-3 text-sm">
-          <Button disabled={busy||sourceBusy||Object.values(familyStates).some(value=>value.state==='loading')} onClick={()=>loadFamily(row.id)}><RefreshCw size={14}/>تحميل {row.label}</Button>
-          <p className="mt-2 text-xs leading-6">{row.cost}</p>
-          <p role="status" className="mt-1 text-xs">{state?.state==='settled'?'انتهت المحاولة؛ راجع حالة كل مصدر أدناه.':sourceMessage(state?.state||'not_requested')}{state?.asOf&&<> آخر انتهاء محاولة: <time dateTime={new Date(state.asOf).toISOString()}>{new Date(state.asOf).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time>. ده وقت الجلب مش ضمان حداثة السجلات.</>}</p>
-        </div>})}
-      </section>
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث البيانات</Button>
+        <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{await loadFamily('events');if(mounted.current)setEventsCap(5000)}}>عينة أحداث أكبر (5000)</Button>
+        {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
+        {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{new Date(lastRefresh).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time></span>}
+      </div>
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         Web · v{import.meta.env.VITE_RAFEEQ_WEB_BUILD.version} · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
       </p>}
@@ -161,7 +173,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث استخدام مسجلة، مش أشخاص فريدين · آخر ${days} يوم بتوقيت القاهرة من أحدث 5000 حدث`}>
+        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث استخدام مسجلة، مش أشخاص فريدين · آخر ${days} يوم بتوقيت القاهرة من أحدث ${eventsCap} حدث`}>
           {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
         </Card>
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
@@ -176,7 +188,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين">{d.usersLoaded ? <BarList items={versions} total={users.length} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('users')} />}</Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
-            { label: 'زيارات الموقع ضمن أحدث 5000 حدث / 90 يوم', value: Array.isArray(events)?countSince(events.filter(e=>e.p==='landing_visit'),e=>e.ts,90*DAY,metricNow):null },
+            { label: `زيارات الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>e.p==='landing_visit'),e=>e.ts,90*DAY,metricNow):null },
             { label: 'أحداث تثبيت مسجلة داخل التطبيق', value: d.st?.installs },
             { label: 'سجلات مستخدمين في Firestore', value: total },
             { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
