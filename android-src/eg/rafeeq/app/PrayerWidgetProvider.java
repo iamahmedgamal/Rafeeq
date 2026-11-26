@@ -9,7 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.net.Uri;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 import java.util.Locale;
@@ -59,6 +58,11 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       AppWidgetManager widgets = AppWidgetManager.getInstance(context);
       onUpdate(context, widgets, widgets.getAppWidgetIds(new ComponentName(context, PrayerWidgetProvider.class)));
     } else super.onReceive(context, intent);
+  }
+
+  @Override
+  public void onAppWidgetOptionsChanged(Context context, AppWidgetManager mgr, int id, android.os.Bundle newOptions) {
+    onUpdate(context, mgr, new int[] { id });
   }
 
   @Override
@@ -129,7 +133,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       int hh = diff / 60, mm = diff % 60;
       long interval = diff <= 10 ? 60000L : 5 * 60000L;
       refreshAt = Math.min(refreshAt, Math.min(target.getTimeInMillis() + 1000, now + interval));
-      countdown = prayers[nextIdx][0] + " · بعد " + (hh > 0 ? hh + "س " : "") + mm + "د";
+      countdown = "بعد " + (hh > 0 ? hh + "س " : "") + mm + "د";
 
     } else {
       countdown = "افتح رفيق لتحديث مواقيت اليوم";
@@ -138,34 +142,31 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
 
     scheduleNextRefresh(context, refreshAt);
 
-    Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-    if (launch != null) launch.setAction(Intent.ACTION_VIEW).setData(Uri.parse("eg.rafeeq.app://open?tab=worship&sub=prayers"));
-    PendingIntent pi = PendingIntent.getActivity(context, 9911, launch != null ? launch : new Intent(), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    String pkg = context.getPackageName();
-    int layoutId = context.getResources().getIdentifier("widget_prayer_card", "layout", pkg);
-    if (layoutId == 0) layoutId = context.getResources().getIdentifier("widget_rafeeq_card", "layout", pkg);
-
-    String[] timeIds = {"wp_fajr_t", "wp_dhuhr_t", "wp_asr_t", "wp_maghrib_t", "wp_isha_t"};
-    String[] nameIds = {"wp_fajr_n", "wp_dhuhr_n", "wp_asr_n", "wp_maghrib_n", "wp_isha_n"};
+    PendingIntent pi = WidgetUi.open(context, 9911, "tab=worship&sub=prayers");
+    String nextName = nextIdx >= 0 ? prayers[nextIdx][0] : "الصلاة القادمة";
+    String nextTime = nextIdx >= 0 ? (tomorrow ? WidgetUi.time12(tomorrowTimings != null ? tomorrowTimings.optString("Fajr") : "") : WidgetUi.time12(prayers[nextIdx][1])) : "--:--";
+    String[] keys = {"fajr", "dhuhr", "asr", "maghrib", "isha"};
     for (int id : ids) {
-      RemoteViews rv = new RemoteViews(pkg, layoutId);
-      int govId = context.getResources().getIdentifier("wp_gov", "id", pkg);
-      int nextId = context.getResources().getIdentifier("wp_next", "id", pkg);
-      if (govId != 0) rv.setTextViewText(govId, "📍 " + gov);
-      if (nextId != 0) rv.setTextViewText(nextId, countdown);
-      for (int k = 0; k < 5; k++) {
-        int tid = context.getResources().getIdentifier(timeIds[k], "id", pkg);
-        int nid = context.getResources().getIdentifier(nameIds[k], "id", pkg);
-        if (tid != 0) {
-          rv.setTextViewText(tid, prayers[k][1]);
-          rv.setTextColor(tid, !tomorrow && k == nextIdx ? Color.parseColor("#F4B942") : Color.parseColor("#FFFFFF"));
-        }
-        if (nid != 0) {
-          rv.setTextColor(nid, !tomorrow && k == nextIdx ? Color.parseColor("#F4B942") : Color.parseColor("#BDE5D9"));
+      int[] size = WidgetUi.sizeDp(mgr, id);
+      boolean full = size[0] >= 240 && size[1] >= 100;
+      int layoutId = WidgetUi.layout(context, full ? "wg_prayer_full" : "wg_prayer_compact");
+      if (layoutId == 0) continue;
+      RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId);
+      rv.setTextViewText(WidgetUi.id(context, "wp_gov"), "رفيق · مواقيت الصلاة · " + gov);
+      rv.setTextViewText(WidgetUi.id(context, "wp_name"), nextName);
+      rv.setTextViewText(WidgetUi.id(context, "wp_time"), nextTime);
+      rv.setTextViewText(WidgetUi.id(context, "wp_cd"), countdown);
+      if (full) {
+        rv.setTextViewText(WidgetUi.id(context, "wp_label"), tomorrow ? "فجر بكرة" : "الصلاة القادمة");
+        for (int k = 0; k < 5; k++) {
+          boolean on = !tomorrow && k == nextIdx;
+          rv.setTextViewText(WidgetUi.id(context, "wp_" + keys[k] + "_t"), WidgetUi.time12(prayers[k][1]));
+          rv.setTextColor(WidgetUi.id(context, "wp_" + keys[k] + "_t"), Color.parseColor(on ? "#06201B" : "#FFFFFF"));
+          rv.setTextColor(WidgetUi.id(context, "wp_" + keys[k] + "_n"), Color.parseColor(on ? "#06201B" : "#BFD6D1"));
+          rv.setInt(WidgetUi.id(context, "wp_row_" + keys[k]), "setBackgroundResource", WidgetUi.drawable(context, on ? "wg_row_on" : "wg_row_off"));
         }
       }
-      int rootId = context.getResources().getIdentifier("widget_root", "id", pkg);
-      if (rootId != 0) rv.setOnClickPendingIntent(rootId, pi);
+      rv.setOnClickPendingIntent(WidgetUi.id(context, "widget_root"), pi);
       mgr.updateAppWidget(id, rv);
     }
   }

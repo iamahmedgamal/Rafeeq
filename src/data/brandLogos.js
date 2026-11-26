@@ -186,6 +186,54 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
     "license": null,
     "guidelines": "https://brand.netflix.com/en/assets/logos",
     "packageVersion": "16.38.1"
+  },
+  "ikea": {
+    "src": "/brand-logos/ikea.svg",
+    "title": "IKEA",
+    "source": "https://www.ikea.com",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "volvo": {
+    "src": "/brand-logos/volvo.svg",
+    "title": "Volvo",
+    "source": "https://www.media.volvocars.com/global/en-gb/logos",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "scania": {
+    "src": "/brand-logos/scania.svg",
+    "title": "Scania",
+    "source": "https://digitaldesign.scania.com/resources/brand/logotype",
+    "license": null,
+    "guidelines": "https://digitaldesign.scania.com/resources/brand/logotype",
+    "packageVersion": "16.38.1"
+  },
+  "spotify": {
+    "src": "/brand-logos/spotify.svg",
+    "title": "Spotify",
+    "source": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+    "license": null,
+    "guidelines": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+    "packageVersion": "16.38.1"
+  },
+  "kodak": {
+    "src": "/brand-logos/kodak.svg",
+    "title": "Kodak",
+    "source": "https://www.kodak.com",
+    "license": null,
+    "guidelines": "https://www.kodak.com/en/company/page/site-terms",
+    "packageVersion": "16.38.1"
+  },
+  "ring": {
+    "src": "/brand-logos/ring.svg",
+    "title": "Ring",
+    "source": "https://store.ring.com/press",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
   }
 }
 

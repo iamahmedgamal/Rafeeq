@@ -10,6 +10,17 @@ import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { productSearchText as normalizeBrandText } from '../utils/products'
 const brandGroupKey = canonicalBrandKey
+// Display name in one language: when a source gives "Almarai, المراعي", show the Arabic part.
+const oneLanguageBrand = name => {
+  const parts = String(name || '').split(/\s*[,،/]\s*/).filter(Boolean)
+  if (parts.length > 1) return parts.find(part => /[\u0600-\u06FF]/.test(part)) || parts[0]
+  return String(name || '')
+}
+// A product with no brand field but a known brand as its first word joins that brand's group.
+const inferBrandFromName = name => {
+  const first = String(name || '').trim().split(/\s+/)[0]
+  return first && brandAliasesFor(first).length ? first : ''
+}
 
 import { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
 import BrandMark from './BrandMark'
@@ -472,7 +483,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     const groups=new Map()
     const loose=[]
     for(const row of visible){
-      const name=String(row.brand||'').trim()
+      const name=String(row.brand||'').trim()||inferBrandFromName(row.name)
       if(!name){loose.push(row);continue}
       const key=brandGroupKey(name)
       if(!groups.has(key))groups.set(key,{brand:name,rows:[]})
@@ -486,7 +497,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
           <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3">
             <BrandMark brand={group.brand}/>
-            <span className="min-w-0 flex-1"><span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{group.brand}</span>{alias&&!en&&<span className="text-xs text-slate-500">{alias}</span>}</span>
+            <span className="min-w-0 flex-1"><span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span></span>
             <span className={'rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
           </summary>
           <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>

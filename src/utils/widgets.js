@@ -41,7 +41,7 @@ export function buildWidgetSnapshot() {
   const dhikrSub = dItem.cat || 'أذكار المسلم'
 
   let medMain = 'لا توجد أدوية مسجلة'
-  let medSub = 'أضف دواء من قسم بيتك'
+  let medSub = 'أضف دواءك من التطبيق'
   try {
     const meds = JSON.parse(localStorage.getItem('rfq_fam_meds') || '[]')
     if (Array.isArray(meds) && meds.length) {

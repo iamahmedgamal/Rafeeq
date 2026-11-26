@@ -81,10 +81,12 @@ test('widgets select dated tables and medication storage matches the Family page
   assert.ok(native.includes('day.optJSONObject("timings")'))
   assert.ok(native.includes('افتح رفيق لتحديث مواقيت اليوم'))
   assert.ok(!native.includes('" · -"'), 'countdown must never carry a minus sign')
-  assert.ok(native.includes('" · بعد "'))
+  assert.ok(native.includes('"بعد "'))
   assert.ok(native.includes('(tomorrow ? nextDay : cal).clone()'), 'after Isha the target is tomorrow Fajr, so the difference is positive')
   const workflow=read('.github/workflows/android-apk.yml')
-  assert.ok(workflow.includes('android:previewLayout="@layout/widget_prayer_card"') && workflow.includes('android:previewLayout="@layout/widget_rafeeq_card"'))
+  for (const f of ["res/layout/wg_prayer_full.xml","res/layout/wg_prayer_compact.xml","res/layout/wg_dhikr_card.xml","res/layout/wg_quick_full.xml","res/xml/widget_prayer_info.xml"]) assert.ok(fs.existsSync("android-src/"+f), f)
+  assert.ok(fs.readFileSync("android-src/res/xml/widget_prayer_info.xml","utf8").includes("previewLayout"))
+  for (const k of ['Dhikr','Med','Quick']) assert.ok(read('android-src/eg/rafeeq/app/'+k+'WidgetProvider.java').includes('onAppWidgetOptionsChanged'), k)
 })
 
 test('production Android publication never silently substitutes a debug APK', () => {
