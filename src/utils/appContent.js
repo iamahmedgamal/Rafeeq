@@ -5,6 +5,8 @@ import { isValidIsoDate } from './dataValidation.js'
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
+  placeServices:{fields:{serviceIds:'stringList'},key:['itemId']},
+  placeCreate:{fields:{serviceId:'string',name:'string',address:'string',hours:'string',phone:'string',url:'string',lat:'coordinate',lng:'coordinate'},key:['itemId']},
   placeDetails: { fields: {name:'string',lat:'coordinate',lng:'coordinate',address:'string',hours:'string',phone:'string',url:'string'}, key:['itemId'] },
   schoolDocumentCreate: { fields: { text: 'string', classification: 'string', serviceId: 'string' }, key: ['itemId','rowId'] },
   schoolDocument: { fields: { text: 'string', classification: 'string', serviceId: 'string' }, key: ['itemId','rowId'] },
@@ -96,12 +98,14 @@ export function validateOverrideItem(item) {
       try { const source=new URL(patch[key]);if(source.protocol!=='https:'||source.username||source.password)return null }catch{return null}
     }
   }
-  if(item.kind==='placeDetails'&&(('lat' in patch)!==('lng' in patch)||patch.lat===0&&patch.lng===0))return null
-  if (['embassyDetails','placeDetails'].includes(item.kind)) {
+  if(['placeDetails','placeCreate'].includes(item.kind)&&(('lat' in patch)!==('lng' in patch)||patch.lat===0&&patch.lng===0))return null
+  if (['embassyDetails','placeDetails','placeCreate'].includes(item.kind)) {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
     if (patch.url) { try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password) return null } catch { return null } }
   }
+  if(item.kind==='placeServices'&&(!patch.serviceIds||new Set(patch.serviceIds).size!==patch.serviceIds.length||item.sourceDate>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})||url.username||url.password))return null
+  if(item.kind==='placeCreate'&&(!/^custom-office-[a-z0-9][a-z0-9-]{0,31}$/.test(item.itemId)||!['serviceId','name','address','hours'].every(k=>patch[k])))return null
   if (item.kind === 'variantCreate' && (!['name','docs','steps','note'].every(key=>Object.hasOwn(patch,key)) || new Set(patch.docs||[]).size!==(patch.docs||[]).length || !/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(ids.variantId) || item.sourceDate > new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}) || url.username || url.password)) return null
   if(item.kind==='visaCreate'&&(!Object.keys(CONTENT_KINDS.visaCreate.fields).every(key=>Object.hasOwn(patch,key))||!/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(ids.typeId)||item.sourceDate>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})||url.username||url.password||new Set(patch.docs||[]).size!==(patch.docs||[]).length))return null
   if (!Object.keys(patch).length) return null

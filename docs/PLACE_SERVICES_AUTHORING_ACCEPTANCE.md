@@ -1,0 +1,13 @@
+# Coherent office authoring extension
+
+Completes missing existing-office service linkage together with accepted custom-office create/edit/move/remove capability in this batch. Existing office name/location/text edits already shipped PR32. Uses existing appContent reviewed publication/version/audit/revision architecture, no new endpoint, collection, roles, verification policy or real office data edits.
+
+New placeServices source item identifies known existing office and replaces its service list with existing known service IDs. Source HTTPS/date, nonempty unique list(max20), known office/service, whitelist and whole-document duplicate-key validation enforced. Office ID/name/location are not changed by linkage. Consumer excludes it from removed services and includes it once in added services, retaining text/location overrides and separate service-link source/caution. Removing the override restores bundled links. No claim that selected services actually operate at an office without valid data evidence; UI calls it an unconfirmed sourced administrative change.
+
+Actual component fixture: existing office001 baseline relationships selected, user replaces with passport, exact ID/service review, cancel0save, save captured link. Actual Places no longer shows it under id-card and shows same identity/name with source/date under passport. Removing override restores id-card.320review/customer pixels inspected. Pure server/consumer tests enforce known identities, empty/duplicate/unsafe rejection, immutability, inclusion/exclusion/no duplicate and baseline restore. The selected editor resets on approved parent item replacement and uses existing dirty/abandon guard.
+
+Combined custom-office fixture rerun unchanged against combined source, including duplicate trimmed-ID rejection, stale-sheet clearing, refresh handling, create/edit/service move/removal.1177tests/lint/build passed. Isolated API/source fixture only, not production Firebase handler acceptance. Generic history/revision/audit framework unchanged, not new history UI proof.
+
+Reproduce node harness-local/place-services-build.mjs then python harness-local/place-services-proof.py; custom office uses place-create-build.mjs/place-create-proof.py. Existing Chrome/Node/websocket only.
+
+Finite places B2 capability now includes existing name/location/text, existing office service reassignment, sourced independent additions with ID/service/text/location editing and reviewed removal. Arbitrary new service/category creation is outside these place controls; no meaning assigned to unknown legacy shapes. Whole B2 remains partial for brand/logo/alias authoring and remaining source/schema coverage. No frozen-row promotion.

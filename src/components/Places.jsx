@@ -13,7 +13,7 @@ import CatalogEvidence from './ui/CatalogEvidence'
 import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
 export default function Places({id}){
   const content=usePublishedConfig('appContent',normalizeAppContent)
-  const list=useMemo(()=>mergePlaceOverrides(PLACES_BY_SERVICE[id]||[],content.items),[id,content.items])
+  const list=useMemo(()=>mergePlaceOverrides(PLACES_BY_SERVICE[id]||[],content.items,id),[id,content.items])
   const [nearestValue,setNearest]=useState(null)
   const nearest=nearestValue?nearestPlace(list,nearestValue.lat,nearestValue.lng):null
   const [locBusy,setLocBusy]=useState(false)
@@ -24,7 +24,8 @@ export default function Places({id}){
   const [favOnly,setFavOnly]=useState(false)
   const [favPlaces,setFavPlaces]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_fav_places')||'[]')}catch{return []}})
   const [sheetValue,setSheet]=useState(null)
-  const sheet=sheetValue?(list.find(row=>row.id===sheetValue.id)||sheetValue):null
+  const sheet=sheetValue?list.find(row=>row.id===sheetValue.id)||null:null
+  useEffect(()=>{if(sheetValue&&!list.some(row=>row.id===sheetValue.id))setSheet(null)},[list,sheetValue])
   const favoriteKey=place=>'place:'+place.id
   const placeIsFavorite=place=>favPlaces.includes(favoriteKey(place))||favPlaces.includes(place.name)||!!place.originalPlaceName&&favPlaces.includes(place.originalPlaceName)
   const toggleFavPlace=(e,place)=>{e?.stopPropagation?.();const next=placeIsFavorite(place)?favPlaces.filter(x=>x!==favoriteKey(place)&&x!==place.name&&x!==place.originalPlaceName):[...favPlaces,favoriteKey(place)];setFavPlaces(next);try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}}
@@ -51,7 +52,7 @@ export default function Places({id}){
     setNearest({lat:res.lat,lng:res.lng});setLocBusy(false)
   }
 
-  const textEvidence=record=>record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">تعديل إداري بمصدر للحقول: {record.placeTextSource.fields.map(key=>({name:'الاسم',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي',address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key])).join('، ')} · <bdi>{record.placeTextSource.date}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد رسمي أو توثيق للإحداثيات.</p>
+  const textEvidence=record=><>{record?.placeServiceSource&&<p data-testid="place-service-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">ربط المكتب بالخدمة تعديل إداري غير مؤكد رسميًا · <bdi>{record.placeServiceSource.date}</bdi> · <a href={record.placeServiceSource.url} target="_blank" rel="noreferrer" className="underline">مصدر ربط الخدمة</a></p>}{record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">تعديل إداري بمصدر للحقول: {record.placeTextSource.fields.map(key=>({name:'الاسم',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي',address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key])).join('، ')} · <bdi>{record.placeTextSource.date}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد رسمي أو توثيق للإحداثيات.</p>}</>
   const govs=['الكل',...Array.from(new Set(list.map(p=>getGovernorate(p.name))))]
   const filteredList=list.filter(p=>{
     if(gov!=='الكل'&&getGovernorate(p.name)!==gov)return false
