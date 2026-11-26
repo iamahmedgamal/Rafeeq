@@ -27,12 +27,20 @@ export const CONTENT_KINDS = Object.freeze({
   visaDocument: { fields: { text: 'string', classification: 'string', issuerText: 'string', issuerUrl: 'string', issuerDirectoryUrl: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
   visaProcedure: { fields: { steps: 'stringList', where: 'stringList' }, key: ['countryId', 'typeId'] },
   visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
-  familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] }
+  familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] },
+  // Official lists. Ids are derived from built-in row content (see the *RowId helpers); built-in data files are not changed.
+  emergencyNumbers: { fields: { name: 'string', note: 'string' }, key: ['itemId'] },
+  schoolPortal: { fields: { name: 'string', url: 'string' }, key: ['itemId'] },
+  abroadService: { fields: { name: 'string', url: 'string' }, key: ['itemId'] },
+  metroSubscription: { fields: { price: 'string', note: 'string' }, key: ['itemId'] }
 })
 const MAX_STR = 600
 const MAX_LIST = 20
 const SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/
 const BAD_TEXT = /<[^>]*>|javascript:|data:text/i
+const OFFICIAL_LIST_KINDS = ['emergencyNumbers', 'schoolPortal', 'abroadService', 'metroSubscription']
+const METRO_PRICE = /^\d{1,5}(?:\.\d{1,2})?(?: ?[–-] ?\d{1,5}(?:\.\d{1,2})?)? ج$/
+const officialHost = host => host === 'gov.eg' || host.endsWith('.gov.eg')
 
 const cleanString = v => (typeof v === 'string' && v.trim() && v.length <= MAX_STR && !BAD_TEXT.test(v) ? v.trim() : null)
 
@@ -108,6 +116,16 @@ export function validateOverrideItem(item) {
   if(item.kind==='placeCreate'&&(!/^custom-office-[a-z0-9][a-z0-9-]{0,31}$/.test(item.itemId)||!['serviceId','name','address','hours'].every(k=>patch[k])))return null
   if (item.kind === 'variantCreate' && (!['name','docs','steps','note'].every(key=>Object.hasOwn(patch,key)) || new Set(patch.docs||[]).size!==(patch.docs||[]).length || !/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(ids.variantId) || item.sourceDate > new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}) || url.username || url.password)) return null
   if(item.kind==='visaCreate'&&(!Object.keys(CONTENT_KINDS.visaCreate.fields).every(key=>Object.hasOwn(patch,key))||!/^custom-[a-z0-9][a-z0-9-]{0,39}$/.test(ids.typeId)||item.sourceDate>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})||url.username||url.password||new Set(patch.docs||[]).size!==(patch.docs||[]).length))return null
+  if (OFFICIAL_LIST_KINDS.includes(item.kind)) {
+    if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
+    const host = url.hostname.toLowerCase()
+    if (item.kind === 'emergencyNumbers' && !officialHost(host)) return null
+    if (item.kind === 'metroSubscription' && !(officialHost(host) || host === 'mobilitycairo.com' || host.endsWith('.mobilitycairo.com'))) return null
+    if (item.kind === 'metroSubscription' && patch.price && !METRO_PRICE.test(patch.price)) return null
+    if (patch.url) {
+      try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password || site.port || /^[\d.]+$/.test(site.hostname) || site.hostname.includes(':')) return null } catch { return null }
+    }
+  }
   if (!Object.keys(patch).length) return null
   if (Object.keys(item.patch || {}).some(f => !(f in spec.fields))) return null
   return { kind: item.kind, ...ids, patch, sourceUrl: url.href, sourceDate: item.sourceDate }
@@ -261,4 +279,44 @@ export function mergeVisaCreations(base,items=[]){
 export function removeContentItem(items,target){
  const spec=CONTENT_KINDS[target.kind];if(!spec)return items
  return items.filter(row=>!(row.kind===target.kind&&spec.key.every(key=>row[key]===target[key]))&&!(target.kind==='variantCreate'&&row.kind==='variantLogistics'&&row.serviceId===target.serviceId&&row.variantId===target.variantId))
+}
+
+
+// Stable ids for official-list rows. Derived from built-in row content so the built-in data files stay unchanged.
+// A row whose built-in content changes simply stops matching its old override (safe default: built-in text shows).
+const fnv = text => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h.toString(16).padStart(8, '0') }
+export const emergencyRowId = number => 'em-' + String(number).replace(/[^0-9]/g, '')
+export const schoolPortalRowId = url => 'sp-' + fnv(String(url))
+export const abroadServiceRowId = url => 'as-' + fnv(String(url))
+export const metroSubscriptionRowId = (group, label) => 'ms-' + fnv(String(group) + '|' + String(label))
+
+const validHits = (items, kind) => new Map((items || []).map(validateOverrideItem).filter(item => item?.kind === kind).map(item => [item.itemId, item]))
+const source = hit => ({ url: hit.sourceUrl, date: hit.sourceDate })
+
+// EMERGENCY rows are [name, number, note]. The number is never overridden. A fourth element carries the source.
+export function mergeEmergencyOverrides(base, items) {
+  const hits = validHits(items, 'emergencyNumbers')
+  if (!hits.size) return base
+  return base.map(row => {
+    const hit = hits.get(emergencyRowId(row[1]))
+    return hit ? [hit.patch.name ?? row[0], row[1], hit.patch.note ?? row[2], source(hit)] : row
+  })
+}
+
+export function mergeSchoolPortalOverrides(base, items) {
+  const hits = validHits(items, 'schoolPortal')
+  if (!hits.size) return base
+  return base.map(row => { const hit = hits.get(schoolPortalRowId(row.url)); return hit ? { ...row, ...hit.patch, contentSource: source(hit) } : row })
+}
+
+export function mergeAbroadServiceOverrides(base, items) {
+  const hits = validHits(items, 'abroadService')
+  if (!hits.size) return base
+  return base.map(row => { const hit = hits.get(abroadServiceRowId(row.url)); return hit ? { ...row, ...hit.patch, contentSource: source(hit) } : row })
+}
+
+export function mergeMetroSubscriptionOverrides(base, items) {
+  const hits = validHits(items, 'metroSubscription')
+  if (!hits.size) return base
+  return base.map(group => ({ ...group, items: group.items.map(row => { const hit = hits.get(metroSubscriptionRowId(group.group, row.label)); return hit ? { ...row, ...hit.patch, contentSource: source(hit) } : row }) }))
 }

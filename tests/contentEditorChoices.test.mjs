@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {CONTENT_EDITOR_CHOICES as choices,CONTENT_EDITOR_GROUPS as groups,contentEditorMatches as find} from '../src/admin/contentEditorChoices.js'
-test('all22existing editor identities remain unique and grouped',()=>{assert.equal(choices.length,22);assert.equal(new Set(choices.map(r=>r[0])).size,22);assert.equal(groups.length,4);for(const row of choices)assert.ok(groups.some(g=>g[0]===row[2]));assert.deepEqual(find(''),choices)})
+test('all26existing editor identities remain unique and grouped',()=>{assert.equal(choices.length,26);assert.equal(new Set(choices.map(r=>r[0])).size,26);assert.equal(groups.length,4);for(const row of choices)assert.ok(groups.some(g=>g[0]===row[2]));assert.deepEqual(find(''),choices)})
 test('content editor Arabic normalized search matches all words, no invented empty fallback',()=>{assert.ok(find('تَأْشِيرَات').length>0);assert.ok(find('رسوم تقديم').some(r=>r[0]==='variantLogistics'));assert.deepEqual(find('لقاحات').map(r=>r[0]),['familyVaccines']);assert.equal(find('غيرموجودنهائيا').length,0);assert.deepEqual(find('SCHOOLguide').map(r=>r[0]),['schoolGuide'])})
 
 import {readFileSync} from 'node:fs'
@@ -13,6 +13,6 @@ test('picker exactly covers actual editor dispatch modes and NOTE_KINDS',()=>{
  const literalModes=[...dispatch.matchAll(/mode\s*===\s*'([^']+)'/g)].map(m=>m[1])
  const groupedModes=[...dispatch.matchAll(/\[([^\]]+)\]\.includes\(mode\)/g)].flatMap(m=>[...m[1].matchAll(/'([^']+)'/g)].map(x=>x[1]))
  const actual=[...new Set([...literalModes,...groupedModes,...noteKinds])].sort()
- assert.equal(actual.length,22)
+ assert.equal(actual.length,26)
  assert.deepEqual(choices.map(r=>r[0]).sort(),actual)
 })

@@ -42,7 +42,7 @@ import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushTok
 import {BUILTIN,EMERGENCY} from './data/services'
 import {PLACES_BY_SERVICE} from './data/places'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
-import {normalizeAppContent,mergeVariantOverrides} from './utils/appContent'
+import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from './utils/appContent'
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {SCHOOLS,SCHOOL_PORTALS} from './data/schools'
 import {EMBASSIES} from './data/abroad'
@@ -303,7 +303,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
 }
 
 function Emergency({lang='ar',extra=[]}){
-  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[...EMERGENCY,...(Array.isArray(extra)?extra:[])].map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
+  const emergencyContent=usePublishedConfig('appContent',normalizeAppContent)
+  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[...mergeEmergencyOverrides(EMERGENCY,emergencyContent?.items),...(Array.isArray(extra)?extra:[])].map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-emerald" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
 }
 
 function PfSheet({open,onClose,title,children}){
@@ -1445,4 +1446,4 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-                                                                                                                        }
+        }
