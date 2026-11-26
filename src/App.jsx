@@ -100,10 +100,14 @@ function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شع
 
 const SVC_PRIORITY=['id-card','birth-cert','criminal-record','passport','driving','driving-renew','family-record','marriage-doc','military-cert','passport-renew','id-lost','address-change','death-cert','insurance','travel-permit','work-stub','ration-card','integrated-card','post-services','poison-centers']
 const SVC_CATS={
-  'أحوال مدنية':['id-card','birth-cert','family-record','marriage-doc','death-cert','id-lost','address-change','criminal-record'],
-  'مرور':['driving','driving-renew'],
-  'جوازات وتجنيد':['passport','passport-renew','military-cert','travel-permit'],
-  'تأمينات وتموين':['insurance','work-stub','ration-card','integrated-card','post-services','poison-centers']
+  'أحوال مدنية':['id-card','birth-cert','family-record','marriage-doc','death-cert','id-lost','address-change','criminal-record','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','cairo-giza-civil-malls'],
+  'مرور ومركبات':['driving','driving-renew','lost-driving-license','car-license-renewal','vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-data-certificate','vehicle-ownership-transfer','traffic-fines','cairo-giza-traffic-units'],
+  'جوازات وتجنيد':['passport','passport-renew','military-cert','travel-permit','travel-movements-cert','travel-declaration-family','cairo-giza-passport-offices'],
+  'تأمينات وتموين':['insurance','work-stub','ration-card','integrated-card','post-services','poison-centers','ration-card-service','social-insurance-print','work-stub-profession-change','work-stub-verify','takaful'],
+  'صحة':['universal-health','state-treatment','marriage-health-cert'],
+  'توثيق وتوكيلات':['notary','legal-aid-notary','car-poa','marital-affairs-poa','notary-appointment-booking','property-dispositions-cert','mfa-attestation','civil-case-filing-lawyer','case-inquiries-lawyer','case-data-inquiry'],
+  'ضرائب وأعمال':['tax-card','tax-card-extract','commercial-reg','gafi-company','e-invoice-receipt','work-permit','practice-license','skill-measure-cert','real-estate-tax'],
+  'عدادات وفواتير':['smart-electricity-meter','power-bill-installment','water-meter-install']
 }
 const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد عائلي','family-record'],['زواج','marriage-doc'],['وفاة','death-cert'],['فيش','criminal-record'],['تجنيد','military-cert'],['جيش','military-cert'],['تأمين','insurance'],['جواز','passport'],['رخصة','driving'],['تموين','ration-card'],['إقامة','address-change']]
 
@@ -285,18 +289,18 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   return <div className="space-y-3">
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
-        <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث بالاسم، مثل: تجديد بطاقة" value={q} onChange={e=>setQ(e.target.value)}/>
+        <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
         <RefStatus names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}}/>
         <div className="flex items-center gap-2">
           <button onClick={()=>setView('trips')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}
         </div>
       </div>
-      <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'rounded-2xl min-h-9 px-3 py-2 text-xs font-bold '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
       <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</button>
-      <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-1.5 '+(isFav?'text-gold':'text-slate-300 dark:text-slate-600')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
+      <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-300 dark:text-slate-600')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-brand dark:text-emerald">افتح</span>
     </div>})}
   </div>
@@ -1446,4 +1450,4 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </nav>
   </div>
-        }
+                 }
