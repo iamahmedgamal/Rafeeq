@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {SCHOOLS,SCHOOL_PORTALS} from '../src/data/schools.js';
 test('school portal list contains portals only, with official condition link',()=>{
- assert.equal(SCHOOL_PORTALS.length,6);assert(SCHOOL_PORTALS.every(x=>!x.type&&!x.lat&&!x.phone));assert(SCHOOL_PORTALS.some(x=>x.url==='https://exls.emis.gov.eg/'));
+ assert.equal(SCHOOL_PORTALS.length,8);assert(SCHOOL_PORTALS.every(x=>!x.type&&!x.lat&&!x.phone));assert(SCHOOL_PORTALS.some(x=>x.url==='https://exls.emis.gov.eg/'));
 });
 test('NES additions have field evidence, no invented coordinates or record-wide verification',()=>{
  const rows=SCHOOLS.filter(x=>x.id?.startsWith('nes-official-20261122-'));assert.equal(rows.length,5);
