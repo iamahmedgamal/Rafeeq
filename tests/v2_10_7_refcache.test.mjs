@@ -313,9 +313,9 @@ test('legacy vaccine ids keep their original text and are not reused (2.10.7)', 
   assert.match(LEGACY_VACCINE_RECORDS.v_ob.name, /فيتامين/)
 })
 
-test('optional vaccine slots are flagged unverified and supplements are flagged (2.10.7)', async () => {
+test('optional vaccine slots carry sourced placements and supplements are flagged (2.10.7)', async () => {
   const { FAMILY_VACCINES } = await import('../src/data/family.js')
-  for (const st of FAMILY_VACCINES) for (const v of st.optional) assert.equal(v.unverified, true, v.id)
+  for (const st of FAMILY_VACCINES) for (const v of st.optional) assert.ok(!v.unverified, v.id)
   const sup = FAMILY_VACCINES.flatMap(s => s.mandatory).filter(v => /مش تطعيم/.test(v.name))
   assert.ok(sup.length >= 3)
   for (const v of sup) assert.equal(v.supplement, true, v.id)
