@@ -25,7 +25,7 @@ test('every section that existed in v1.3.0 is still rendered and reachable', () 
   const rendered = new Set([...app.matchAll(/\{tab==='(\w+)'&&</g)].map(m => m[1]))
   for (const k of ['home', 'services', 'transit', 'family', 'worship', 'bills', 'community', 'vault', 'schools', 'abroad', 'goals', 'emergency', 'inbox', 'suggest', 'profile']) assert.ok(rendered.has(k), k)
   const cards = [...app.matchAll(/\{id:'(\w+)',t:'/g)].map(m => m[1])
-  assert.deepEqual(cards, ['services', 'transit', 'worship', 'family', 'emergency', 'community', 'expenses', 'bills', 'products', 'vault', 'schools', 'cards', 'abroad'])
+  assert.deepEqual(cards, ['community', 'expenses', 'cards', 'products', 'services', 'transit', 'worship', 'family', 'bills', 'vault', 'schools', 'emergency', 'abroad'])
 })
 
 test('app shell: docked tab bar, section title + help in the app bar', () => {
