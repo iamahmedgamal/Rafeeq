@@ -873,18 +873,18 @@ function Tour({onClose}){
 const CardsGallery=lazy(()=>import('./components/CardsGallery'))
 const ProductsDirectory=lazy(()=>import('./components/ProductsDirectory'))
 const HOME_CARDS=[
+  {id:'community',t:'اسأل مجرّب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
+  {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:Wallet,core:false},
+  {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
+  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
   {id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true},
-  {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:Siren,core:false},
-  {id:'community',t:'اسأل مجرّب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
-  {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:Wallet,core:false},
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
-  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
   {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
-  {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
+  {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:Siren,core:false},
   {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:Globe,core:false}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
