@@ -5,11 +5,12 @@ import { mergeSchoolTextOverrides, mergeSchoolDocumentOverrides, schoolDocumentK
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
-import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image } from 'lucide-react'
+import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image, Wallet, CalendarDays, AlertTriangle, Layers } from 'lucide-react'
 import { db } from '../firebase'
-import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE } from '../data/schools'
+import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE, loadEgyptSchoolsInfo } from '../data/schools'
+import { feeView, schoolStages, UNCONFIRMED_LABEL } from '../utils/schoolFees'
 import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion, schoolFieldEvidence } from '../utils/catalogBrowse'
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
@@ -27,6 +28,11 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const [region, setRegion] = useState('الكل')
   const [areaFilter, setAreaFilter] = useState('الكل')
   const [q, setQ] = useState('')
+  const [stage, setStage] = useState('الكل')
+  const [egyptRows, setEgyptRows] = useState([])
+  const [egyptState, setEgyptState] = useState('idle')
+  const [egyptRetry, setEgyptRetry] = useState(0)
+  const dq = useDeferredValue(q)
   const [nearestSchool, setNearestSchool] = useState(null)
   const [locBusy, setLocBusy] = useState(false)
   const [locationError, setLocationError] = useState('')
@@ -98,6 +104,15 @@ export default function Schools({ onOpenService, lang='ar' }) {
   }, [sub, sourceRetry, loadManaged])
 
   useEffect(() => {
+    if (sub !== 'dir' || egyptState === 'ready') return
+    let active = true
+    setEgyptState('loading')
+    loadEgyptSchoolsInfo().then(rows => { if (active) { setEgyptRows(Array.isArray(rows) ? rows : []); setEgyptState('ready') } }).catch(() => { if (active) setEgyptState('failed') })
+    return () => { active = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sub, egyptRetry])
+
+  useEffect(() => {
     let active = true
     setBulkState('loading')
     readSchoolSource(async () => schoolBulkPayload(await getDocFromServer(doc(db, 'schoolsCatalog', 'egyptschools_info'))))
@@ -111,7 +126,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
     return () => { active = false }
   }, [sourceRetry])
 
-  const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, syncedSchools?.items, managedSchools), [syncedSchools, managedSchools])
+  const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, egyptRows, syncedSchools?.items, managedSchools), [egyptRows, syncedSchools, managedSchools])
 
   const types = useMemo(() => {
     const set = new Set(['مدارس النيل', 'المدارس اليابانية', 'مدارس المتفوقين STEM', 'مدارس التكنولوجيا التطبيقية'])
@@ -132,15 +147,24 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const curFlow = flows.find(f => f.id === flowId) || flows[0]
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
+  // Search key and region are computed once per data change, not on every keystroke.
+  const indexed = useMemo(() => allSchools.map(s => ({ s, key: catalogSearchKey([s.name, s.gov, s.area, s.address, s.type].filter(Boolean).join(' ')), region: schoolRegion(s) })), [allSchools])
+  const stages = useMemo(() => {
+    const set = new Set()
+    allSchools.forEach(s => schoolStages(s).forEach(x => set.add(x)))
+    const order = ['الحضانة', 'التمهيدي', 'الابتدائي', 'الإعدادي', 'الثانوي']
+    return ['الكل', ...order.filter(x => set.has(x)), ...[...set].filter(x => !order.includes(x))]
+  }, [allSchools])
   const list = useMemo(() => {
-    const nq = catalogSearchKey(q)
-    return allSchools.filter(s =>
+    const nq = catalogSearchKey(dq)
+    return indexed.filter(({ s, key, region: r }) =>
       (filter === 'الكل' || s.type === filter) &&
-      (region === 'الكل' || schoolRegion(s) === region) &&
+      (region === 'الكل' || r === region) &&
       (areaFilter === 'الكل' || s.area === areaFilter) &&
-      (!nq || catalogSearchKey([s.name, s.gov, s.area, s.address, s.type].filter(Boolean).join(' ')).includes(nq))
-    )
-  }, [allSchools, filter, region, areaFilter, q])
+      (stage === 'الكل' || schoolStages(s).includes(stage)) &&
+      (!nq || key.includes(nq))
+    ).map(x => x.s)
+  }, [indexed, filter, region, areaFilter, stage, dq])
 
   const shown = list.slice(0, visibleCount)
 
@@ -216,6 +240,8 @@ export default function Schools({ onOpenService, lang='ar' }) {
       {sub === 'dir' && (
         <div className="w-full min-w-0 space-y-3">
           <div data-testid="school-source-status" role="status" className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+            {egyptState === 'loading' && <p>جاري تحميل مدارس egyptschools.info من التطبيق.</p>}
+            {egyptState === 'failed' && <p>مدارس egyptschools.info ما اتحمّلتش. <button type="button" onClick={() => setEgyptRetry(v => v + 1)} className="min-h-10 font-bold underline">جرّب تاني</button></p>}
             {(bulkState === 'loading' || managedState === 'loading') && <p>جاري مراجعة اتصال دليل المدارس. البيانات الظاهرة قد تكون محفوظة من قبل.</p>}
             {(bulkState === 'failed' || managedState === 'failed') && <p>تحديث دليل المدارس ما اكتملش. المعروض من الدليل الأساسي وآخر بيانات اتحملت، وممكن ما يشملش أحدث التعديلات. ده مش تأكيد إن مفيش مدارس أو تعديلات.</p>}
             {bulkState === 'ready' && managedState === 'ready' && <p>اتحمّلت بيانات الدليل المتاحة. ده مش تحقق رسمي جديد من كل مدرسة أو مصروفاتها.</p>}
@@ -227,7 +253,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mint-wash/50 p-3 text-xs dark:bg-night">
               <div>
-                <p className="font-extrabold text-nile dark:text-white">📍 ترتيب تقريبي للمدارس حسب موقعك (GPS)</p>
+                <p className="flex items-center gap-1 font-extrabold text-nile dark:text-white"><MapPin size={14} aria-hidden="true" />ترتيب تقريبي للمدارس حسب موقعك (GPS)</p>
                 {nearestSchool ? (
                   <p className="mt-0.5 text-[11px] font-bold text-brand">{nearestSchool.school.name}{nearestSchool.school.coordinatesVerified === true ? ` (${nearestSchool.km} كم)` : ` (تقريباً ${Math.round(nearestSchool.km)} كم، حسب إحداثيات من دليل قديم غير مؤكدة. مش ترتيب دقيق، دوّر على الخريطة وراجع المدرسة)`}</p>
                 ) : (
@@ -268,12 +294,15 @@ export default function Schools({ onOpenService, lang='ar' }) {
             <div className="flex flex-wrap gap-1.5">
               {regions.map(r => (<button key={r} type="button" aria-pressed={region === r} onClick={() => { setRegion(r); setAreaFilter('الكل'); setVisibleCount(PAGE_SIZE) }} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (region === r ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{r}</button>))}
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <select aria-label="المنطقة" value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <select aria-label="المرحلة" value={stage} onChange={e => { setStage(e.target.value); setVisibleCount(PAGE_SIZE) }} className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
+                {stages.map(t => <option key={t} value={t}>{t === 'الكل' ? 'كل المراحل' : t}</option>)}
+              </select>
+              <select aria-label="المنطقة" value={areaFilter} onChange={e => { setAreaFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
                 <option value="الكل">كل المناطق ({areas.length - 1})</option>
                 {areas.filter(a => a !== 'الكل').map(a => <option key={a} value={a}>{a}</option>)}
               </select>
-              <select aria-label="نوع المدرسة" value={filter} onChange={e => { setFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
+              <select aria-label="نوع المدرسة" value={filter} onChange={e => { setFilter(e.target.value); setVisibleCount(PAGE_SIZE) }} className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold dark:border-slate-600 dark:bg-slate-700">
                 {types.map(t => <option key={t} value={t}>{t === 'الكل' ? 'كل أنواع المدارس' : t}</option>)}
               </select>
             </div>
@@ -294,17 +323,20 @@ export default function Schools({ onOpenService, lang='ar' }) {
               {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
               {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi dir="ltr" className="whitespace-nowrap">{s.schoolEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الإدخال</a></p>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
-              {!s.sourceUrl && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.</p>}
+              {(schoolStages(s).length > 0 || s.gender) && <p className="mb-2 flex items-start gap-1.5 text-[11px] text-slate-600 dark:text-slate-300"><Layers size={13} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{[schoolStages(s).join('، '), s.gender].filter(Boolean).join(' · ')}</span></p>}
+              {!s.sourceUrl && !s.source && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.</p>}
               {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-[11px] leading-5 text-brand dark:text-emerald" data-testid="school-field-evidence">
                 {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name', 'area'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:'العنوان',phone:'التليفون',name:'الاسم',area:'المنطقة'})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">مصدر الجهة</a> · <bdi>{evidence.checkedAt}</bdi></p>)}
                 <p className="text-amber-700 dark:text-amber-300">المراجعة للحقول المذكورة فقط. باقي البيانات، ومنها الإحداثيات والمصروفات، لسه محتاجة تأكيد.</p>
               </div>}
-              {s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
+              {s.source && <SourceLine s={s} />}
+              {(() => { const f = feeView(s); return f ? <FeeBlock f={f} /> : null })()}
+              {!s.feeInfo && s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">المصروفات: {s.fees}</p><p className="text-[10px] opacity-80">مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة</p></div>}
               <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 dark:border-night-line">
                 {hasCatalogCoordinates(s) && (s.coordinatesVerified === true
                   ? <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
                   : <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([s.name, s.area].filter(Boolean).join(' '))}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/80 px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />دوّر عليها في الخريطة</a>)}
-                {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && !schoolFieldEvidence(s).phone && <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">(غير مؤكد)</span>}</a>}
+                {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && !s.source && !schoolFieldEvidence(s).phone && <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">(غير مؤكد)</span>}</a>}
                 {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-emerald">شروط التقديم والأوراق</button>
                 <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand disabled:opacity-60 dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':'معاينة بطاقة المدرسة'}</button>
@@ -347,3 +379,44 @@ export default function Schools({ onOpenService, lang='ar' }) {
 }
 
 function SchoolTextEvidence({row}){return <p data-testid="school-text-source" className="text-xs leading-6 text-brand">تعديل إداري بمصدر وتاريخ، مش تأكيد فتح التقديم أو اكتمال الشروط. <a href={row.contentSource.url} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a> · <bdi dir="ltr">{row.contentSource.date}</bdi>. المراجعة تخص: {row.contentSource.fields.map(key=>({age:"شروط السن",steps:"الخطوات",title:"العنوان",points:"النقاط"})[key]).join("، ")}. باقي النصوص والأوراق مش مراجَعة تلقائيًا.</p>}
+
+function FeeBlock({ f }) {
+  const tone = f.unsure ? 'bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200' : 'bg-mint-wash/60 text-nile dark:bg-night dark:text-slate-100'
+  return (
+    <div data-testid="school-fee" className={'mb-2 rounded-xl px-2.5 py-2 text-xs ' + tone}>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
+        <Wallet size={14} className="shrink-0" aria-hidden="true" />
+        {f.amountText ? <span>المصروفات من <bdi dir="rtl">{f.amountText}</bdi></span> : <span>المصروفات</span>}
+        {f.unsure && <span data-testid="school-fee-unsure" className="inline-flex items-center gap-1 rounded-lg bg-amber-200/70 px-1.5 py-0.5 text-[10px] text-amber-950 dark:bg-amber-900/60 dark:text-amber-100"><AlertTriangle size={11} aria-hidden="true" />{UNCONFIRMED_LABEL}{f.date ? <> · <bdi dir="ltr">{f.date}</bdi></> : null}</span>}
+      </p>
+      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] opacity-90">
+        <CalendarDays size={12} className="shrink-0" aria-hidden="true" />
+        <span>{f.year ? <>العام الدراسي <bdi dir="ltr">{f.year}</bdi></> : 'العام الدراسي غير محدد'}</span>
+        {f.stale && <span className="font-bold text-red-700 dark:text-red-300">قديمة</span>}
+        {f.date && <span>· آخر تحديث للصفحة <bdi dir="ltr">{f.date}</bdi></span>}
+      </p>
+      <p className="mt-1 text-[11px]">
+        المصدر: {f.sourceUrl ? <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="font-bold underline">{f.source || 'المصدر'}</a> : (f.source || 'غير محدد')} · آخر مصروفات معروفة، <b>راجع المدرسة</b> للتأكيد
+      </p>
+      {(f.byGrade.length > 0 || f.notes.length > 0) && (
+        <details className="mt-1.5 text-[11px]">
+          <summary className="min-h-8 cursor-pointer py-1 font-bold">تفاصيل المصروفات</summary>
+          {f.byGrade.length > 0 && <ul className="list-disc space-y-0.5 pr-4">{f.byGrade.map((x, i) => <li key={i}><bdi>{x}</bdi></li>)}</ul>}
+          {f.notes.length > 0 && <ul className="mt-1 list-disc space-y-0.5 pr-4 opacity-90">{f.notes.map((x, i) => <li key={i}>{x}</li>)}</ul>}
+        </details>
+      )}
+    </div>
+  )
+}
+
+const FIELD_AR = { area: 'المنطقة', address: 'العنوان', phone: 'التليفون', coordinates: 'الموقع على الخريطة', languages: 'اللغات', stages: 'المراحل', fees: 'المصروفات' }
+function SourceLine({ s }) {
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(s.sourceUpdatedAt || '') ? s.sourceUpdatedAt : ''
+  const open = (Array.isArray(s.unconfirmed) ? s.unconfirmed : []).filter(k => k !== 'fees' || !s.feeInfo).map(k => FIELD_AR[k]).filter(Boolean)
+  return (
+    <div data-testid="school-source" className="mb-2 space-y-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">
+      {!s.feeInfo && <p>المصدر: {/^https:\/\//.test(s.url || '') ? <a href={s.url} target="_blank" rel="noreferrer" className="font-bold underline">{s.source}</a> : s.source}{date && <> · آخر تحديث <bdi dir="ltr">{date}</bdi></>}</p>}
+      {open.length > 0 && <p className="flex items-start gap-1 text-amber-800 dark:text-amber-300"><AlertTriangle size={12} className="mt-1 shrink-0" aria-hidden="true" /><span><b>{UNCONFIRMED_LABEL}:</b> {open.join('، ')}{date && <> · <bdi dir="ltr">{date}</bdi></>}</span></p>}
+    </div>
+  )
+}
