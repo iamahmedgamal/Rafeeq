@@ -18,6 +18,10 @@
       "destination": "/privacy.html"
     },
     {
+      "source": "/delete-account",
+      "destination": "/delete-account.html"
+    },
+    {
       "source": "/services",
       "destination": "/services/index.html"
     },
@@ -42,7 +46,7 @@
       "destination": "/about/index.html"
     },
     {
-      "source": "/((?!api/|privacy\\.html|build-info\\.json).*)",
+      "source": "/((?!api/|privacy\\.html|delete-account\\.html|build-info\\.json|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ],

@@ -1,7 +1,7 @@
 import { prayerCityLabel } from '../utils/prayerCities'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, Syringe } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
@@ -71,6 +71,12 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
   const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
   const cardDesc=c=>c.id==='cards'?(lang==='en'?'Preview and share public cards':c.d):c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
   const orderedCards=cards
+  const [userOrder,setUserOrder]=useState(()=>{const v=ls.getJson('rfq_home_order',null);return Array.isArray(v)?v.filter(x=>typeof x==='string'):null})
+  const [editOrder,setEditOrder]=useState(false)
+  const saveOrder=next=>{setUserOrder(next);if(next)ls.setJson('rfq_home_order',next);else{try{localStorage.removeItem('rfq_home_order')}catch{}}}
+  const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['community','expenses','cards','products','services','transit','worship','family','bills','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+  const userOrderedCards=userOrder?[...userOrder.map(id=>baseItems.find(c=>c.id===id)).filter(Boolean),...baseItems.filter(c=>!userOrder.includes(c.id))]:baseItems
+  const moveCard=(id,dir)=>{const ids=userOrderedCards.map(c=>c.id),i=ids.indexOf(id),j=i+dir;if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];saveOrder(ids)}
 
   const famMeds=ls.getJson('rfq_fam_meds',[])
   const famMembers=ls.getJson('rfq_fam_members',[])
@@ -181,13 +187,17 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
+        <span className="flex items-center gap-2">
+          {userOrder&&<button type="button" onClick={()=>{saveOrder(null);setEditOrder(false)}} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-[11px] font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><RotateCcw size={12}/>{lang==='en'?'Reset order':'رجّع الترتيب الأصلي'}</button>}
+          <button type="button" onClick={()=>setEditOrder(v=>!v)} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange cards':'رتّب الأقسام')}</button>
+        </span>
       </div>
-      {(live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
+      {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: 'الأهم والأكثر استخداماً', ids: ['community','expenses','cards','products','services','transit'] },
         { title: 'يومك وبيتك', ids: ['worship','family','bills','vault','schools','goals'] },
         { title: 'نجدة وسفر', ids: ['emergency','abroad'] }
       ]).map(grp=>{
-        const items=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+        const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           <p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>
@@ -195,10 +205,11 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
             {items.map(c=>{
               const Icon=c.I,isNew=!visited.includes(c.id)
               const tone='bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint'
-              return <button key={c.id} onClick={()=>openPortal(c.id)} className={'rf-service-card rf-tap flex min-h-[116px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
+              return <button key={c.id} onClick={()=>{if(!editOrder)openPortal(c.id)}} className={'rf-service-card rf-tap flex min-h-[116px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
                 <span className="flex w-full items-start justify-between">
                   <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>
-                  {isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
+                  {editOrder&&<span className="flex gap-1"><span role="button" tabIndex={0} aria-label="فوق" onClick={e=>{e.stopPropagation();moveCard(c.id,-1)}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowUp size={16}/></span><span role="button" tabIndex={0} aria-label="تحت" onClick={e=>{e.stopPropagation();moveCard(c.id,1)}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowDown size={16}/></span></span>}
+                  {!editOrder&&isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
                 <span className="block min-w-0 break-words">
                   <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>

@@ -45,3 +45,6 @@
 .rs-fade { animation: rs-fade .35s ease both; }
 @keyframes rs-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rs-fade, .rs-cta { animation: none; transition: none; } }
+
+/* Footer links: reach the 24px minimum target size (they were 18px tall). */
+footer ul a { display: inline-block; padding-block: 5px; min-height: 24px; }

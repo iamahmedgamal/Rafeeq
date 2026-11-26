@@ -13,6 +13,11 @@ export const BOYCOTT_TIERS = {
     "en": "Egyptian-owned company, not listed in the references we rely on",
     "kind": "clear"
   },
+  "not-boycotted-verified": {
+    "ar": "ملكية غير أمريكية ومش مرتبطة بالاحتلال، ومش مدرجة في دليل BDS ولا قوائم الصحف المصرية اللي بنعتمد عليها",
+    "en": "Non-American ownership with no link to the occupation; not in the BDS guide or the Egyptian press lists we rely on",
+    "kind": "clear"
+  },
   "brand-identity": {
     "ar": "مصدر للتعريف بالشركة أو العلامة فقط؛ مش حكم مقاطعة",
     "en": "Company or brand identity source only; not a campaign verdict",
@@ -47,6 +52,97 @@ export const BOYCOTT_TIERS = {
   }
 }
 export const BOYCOTT_BRAND_REFERENCE = [
+  {
+    "brand": "EVA",
+    "company": "EVA Cosmetics (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://eva-cosmetics.com/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Fresh",
+    "company": "Fresh Electric for Home Appliances (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://fresh.com.eg/en/about",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Kiriazi",
+    "company": "Kiriazi Group (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://kiriazi.com/aboutus",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "TORNADO",
+    "company": "ELARABY Group (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2024/elaraby-group/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Oxi",
+    "company": "Arma - HSA Group (Yemen)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.armagroupeg.com/about-us/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Dettol",
+    "company": "Reckitt (UK)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.reckitt.com/brands/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Harpic",
+    "company": "Reckitt (UK)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.reckitt.com/brands/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Vanish",
+    "company": "Reckitt (UK)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.reckitt.com/brands/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Finish",
+    "company": "Reckitt (UK)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.reckitt.com/brands/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Molfix",
+    "company": "Hayat Kimya (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.hayat.com/en-tr/our-brands/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Molped",
+    "company": "Hayat Kimya (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.hayat.com/en-tr/our-brands/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Papia",
+    "company": "Hayat Kimya (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.hayat.com/en-tr/our-brands/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Olympic Electric",
+    "company": "Electrolux (Sweden)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.electroluxgroup.com/en/electrolux-has-completed-the-acquisition-of-olympic-group-11655/",
+    "checkedAt": "2026-11-26"
+  },
   {
     "brand": "Downy",
     "company": "Procter & Gamble",
@@ -430,6 +526,83 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Benefit (V7 / V Cola)",
     "tier": "egypt-local-verified",
     "source": "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Spiro Spathis",
+    "company": "MYMCO Spiro Spathis",
+    "tier": "egypt-local-verified",
+    "source": "https://www.cairo24.com/1893135",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Juhayna",
+    "company": "Juhayna Food Industries",
+    "tier": "egypt-local-verified",
+    "source": "https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Obour Land",
+    "company": "Obour Land for Food Industries",
+    "tier": "egypt-local-verified",
+    "source": "https://english.mubasher.info/markets/EGX/stocks/OLFI/profile/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Edita",
+    "company": "Edita Food Industries",
+    "tier": "egypt-local-verified",
+    "source": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Lamar",
+    "company": "Alexandria Agriculture Co. (Lamar Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://lamaregypt.com/en/management",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Dina Farms",
+    "company": "Dina Farms (Qalaa Holdings)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.qalaaholdings.com/en/dina-farms",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Corona (chocolate)",
+    "company": "Alexandria Confectionery & Chocolate (Soneed Group)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Tiger",
+    "company": "Egypt Foods Group",
+    "tier": "egypt-local-verified",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Faragalla",
+    "company": "Faragalla Group",
+    "tier": "egypt-local-verified",
+    "source": "https://faragalla.com/ar/about-us/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Rich Bake",
+    "company": "Modern Bakeries (Rich Bake)",
+    "tier": "egypt-local-verified",
+    "source": "https://busenq.com/bread-beyond-borders/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Panda",
+    "company": "Arab Dairy Company (Panda)",
+    "tier": "egypt-local-verified",
+    "source": "https://arabdairy.com/ar-investors.html",
     "checkedAt": "2026-11-26"
   },
   {

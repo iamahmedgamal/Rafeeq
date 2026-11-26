@@ -1092,7 +1092,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               {prayerProg && (
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span>الصلاة القادمة: {prayerProg.nextLabel}</span>
+                    <span className="whitespace-nowrap">الصلاة القادمة: {prayerProg.nextLabel}</span>
                     <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د</span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
@@ -1129,7 +1129,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
             {prayerToday?.timings && (
               <div className="space-y-2">
-                {prayerToday.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayerToday.hijri} · {prayerToday.date}</p>}
+                {prayerToday.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayerToday.hijri} · {/^\d{4}-\d{2}-\d{2}$/.test(prayerToday.dateKey||'')?new Date(prayerToday.dateKey+'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):prayerToday.date}</p>}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>

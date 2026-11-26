@@ -335,7 +335,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
             {!!socials.length && <div className="mt-3 flex flex-wrap gap-2">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a} className="grid h-9 min-w-9 place-items-center rounded-lg bg-paper px-2 text-[12px] font-bold text-nile hover:text-brand dark:bg-night dark:text-slate-200">{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
           </div>
         </div>
-        <p className="border-t border-line py-4 text-center text-[12px] text-slate-400 dark:border-night-line" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
+        <p className="border-t border-line py-4 text-center text-[12px] text-slate-500 dark:border-night-line dark:text-slate-400" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
       </footer>
 
       {installHelp && <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:bottom-4 sm:left-auto sm:right-4 sm:max-w-sm" role="dialog" aria-labelledby="install-help-title">
