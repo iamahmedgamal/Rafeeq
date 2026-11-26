@@ -17,7 +17,7 @@ export default function InfantTracker({ activeChild }) {
 
   useEffect(() => {
     if (!feedStart) { setElapsedSec(0); return }
-    const iv = setInterval(() => setElapsedSec(Math.floor((Date.now() - feedStart) / 1000)), 1000)
+    const iv = setInterval(() => setElapsedSec(Math.floor((Date.now() - feedStart.startedAt) / 1000)), 1000)
     return () => clearInterval(iv)
   }, [feedStart])
 
@@ -29,14 +29,14 @@ export default function InfantTracker({ activeChild }) {
   const diaperCount = last24h.filter(l => l.type === 'diaper').length
   const sleepCount = last24h.filter(l => l.type === 'sleep').length
 
-  const addLog = (type, detail) => {
-    setLogs(prev => [{ id: 'inf_' + Date.now(), childId: activeChild.id, type, detail, ts: Date.now() }, ...prev].slice(0, 200))
+  const addLog = (type, detail, childId = activeChild.id) => {
+    setLogs(prev => [{ id: 'inf_' + crypto.randomUUID(), childId, type, detail, ts: Date.now() }, ...prev].slice(0, 200))
     setNote('')
   }
 
   const stopFeedTimer = () => {
-    const mins = Math.max(1, Math.round((Date.now() - feedStart) / 60000))
-    addLog('feed', `رضاعة (${mins} دقيقة)${note ? ' · ' + note : ''}`)
+    const mins = Math.max(1, Math.round((Date.now() - feedStart.startedAt) / 60000))
+    addLog('feed', `رضاعة (${mins} دقيقة)${feedStart.note ? ' · ' + feedStart.note : ''}`, feedStart.childId)
     setFeedStart(null)
   }
 
@@ -65,14 +65,15 @@ export default function InfantTracker({ activeChild }) {
         <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-lavender">{sleepCount}</p><p className="text-[10px] text-slate-500">قيلولة/نوم</p></div>
       </div>
 
+      {feedStart && feedStart.childId !== activeChild.id && <p role="status" className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-100">مؤقت الرضاعة شغال لـ {feedStart.childName}، مش {activeChild.name}. الإيقاف هيحفظه في سجل {feedStart.childName} بس. ارجع لملفه عشان تشوف التسجيل.</p>}
       <div className="grid grid-cols-2 gap-2 text-xs">
         {!feedStart ? (
-          <button onClick={() => setFeedStart(Date.now())} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-coral px-3 py-2.5 font-bold text-white">
+          <button onClick={() => setFeedStart({ startedAt: Date.now(), childId: activeChild.id, childName: activeChild.name, note })} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-coral px-3 py-2.5 font-bold text-white">
             <Play size={14} /> بدء مؤقت رضاعة
           </button>
         ) : (
           <button onClick={stopFeedTimer} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-navy px-3 py-2.5 font-bold text-white">
-            <Square size={14} /> إيقاف وحفظ ({fmtTimer(elapsedSec)})
+            <Square size={14} /> إيقاف وحفظ لـ {feedStart.childName} ({fmtTimer(elapsedSec)})
           </button>
         )}
         <button onClick={() => addLog('feed', 'رضاعة سريعة / ببرونة')} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cream px-3 py-2.5 font-bold text-ink dark:bg-night dark:text-softgray">
