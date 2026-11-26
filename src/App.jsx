@@ -1199,8 +1199,9 @@ export default function SuperApp({theme,setTheme}){
         if(ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true)
         return
       }
-      if(state==='default'||state==='prompt'||String(state).startsWith('prompt-')||state==='unknown')setPushPrompt(true)
-    }).catch(()=>setPushPrompt(true))
+      if(ls.get('push_prompt_dismissed')==='1'||ls.get('push_prompt_shown')==='1')return
+      if(state==='default'||state==='prompt'||String(state).startsWith('prompt-')||state==='unknown'){ls.set('push_prompt_shown','1');setPushPrompt(true)}
+    }).catch(()=>{})
   }
 
   const askSystemPush=async()=>{
@@ -1215,8 +1216,8 @@ export default function SuperApp({theme,setTheme}){
       }else r=await enablePush(VAPID_KEY)
       setPushStatus(r.msg||'')
       const state=await getNotificationPermissionState()
-      if(r.ok&&state==='granted'){setPushPrompt(false);if(isNative())autoScheduleStartupReminders().catch(()=>{})}
-      else if(state==='denied')setPushDeniedHelp(true)
+      if(r.ok&&state==='granted'){setPushPrompt(false);ls.set('push_prompt_dismissed','1');if(isNative())autoScheduleStartupReminders().catch(()=>{})}
+      else if(state==='denied'){setPushPrompt(false);ls.set('push_prompt_dismissed','1');if(ls.get('push_denied_seen')!=='1'){ls.set('push_denied_seen','1');setPushDeniedHelp(true)}}
     }catch(e){setPushStatus('تعذر تفعيل الإشعارات: '+(e?.message||'حاول مرة أخرى.'))}
     finally{setPushBusy(false)}
   }

@@ -1,12 +1,26 @@
 // Search aliases only: the Arabic spelling people type for a brand name that is stored in Latin letters.
 // This is transliteration for finding records. It says nothing about who owns a brand or its boycott status.
 export const BRAND_ALIASES = {
+  'eva': ['إيفا', 'ايفا'],
+  'fresh': ['فريش'],
+  'kiriazi': ['كريازي'],
+  'tornado': ['تورنيدو', 'تورنادو'],
+  'oxi': ['أوكسي', 'اوكسي'],
+  'dettol': ['ديتول'],
+  'harpic': ['هاربيك'],
+  'vanish': ['فانيش'],
+  'finish': ['فينيش'],
+  'molfix': ['مولفيكس'],
+  'molped': ['مولبيد'],
+  'papia': ['بابيا'],
+  'olympic electric': ['أوليمبيك إلكتريك', 'اوليمبيك الكتريك', 'أوليمبيك', 'اوليمبيك'],
+  'arma': ['أرما', 'ارما'],
   'domty': ['دومتي'], 'obour land': ['عبور لاند'], 'lamar': ['لمار'], 'beyti': ['بيتي'],
   'bisco misr': ['بسكو مصر'], 'spiro spathis': ['سبيرو سباتس', 'سبيرو سباتيس'],
   'corona chocolate': ['كورونا للشوكولاتة', 'كورونا شوكولاتة'],
   'juhayna': ['جهينة'], 'coca cola': ['كوكاكولا', 'كوكا كولا'], 'pepsi': ['بيبسي'],
   'nestle': ['نستله', 'نسلة'], 'nescafe': ['نسكافيه'], 'almarai': ['المراعي'],
-  'edita': ['إيديتا', 'ايديتا'], 'lays': ['ليز'], 'chipsy': ['شيبسي'], 'cadbury': ['كادبوري'],
+  'edita': ['إيديتا', 'ايديتا', 'مولتو', 'تودو', 'هوهوز', 'بيك رولز', 'بيك ستيكس', 'مورو'], 'lays': ['ليز'], 'chipsy': ['شيبسي'], 'cadbury': ['كادبوري'],
   'heinz': ['هاينز'], 'sunsilk': ['صن سيلك', 'صنسيلك'], 'fanta': ['فانتا'], 'sprite': ['سبرايت'],
   'oreo': ['أوريو', 'اوريو'], 'galaxy': ['جالاكسي'], 'kitkat': ['كيت كات'], 'doritos': ['دوريتوس'],
   'red bull': ['ريد بول'], 'carrefour': ['كارفور'], 'danone': ['دانون'], 'dina farms': ['دينا فارمز'],
@@ -47,6 +61,8 @@ export const BRAND_ALIASES = {
   'safi': ['صافي'],
   'elano': ['إيلانو', 'ايلانو'],
   'dixie mills': ['ديكسي ميلز'],
+  'faragalla': ['فرج الله', 'فرجالو', 'faragello'],
+  'panda': ['باندا'],
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey

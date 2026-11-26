@@ -5,27 +5,29 @@ import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 
 const ORIGIN = 'https://rafeeq-eg.vercel.app'
+// Stable link to the newest release APK (GitHub redirects to the latest tag).
+const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const slug = s => String(s.id || '').replace(/[^a-zA-Z0-9-_]/g, '-')
 const today = new Date().toISOString().slice(0, 10)
 
 const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9;overflow-wrap:anywhere}
-main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#168B78;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#168B78;font-weight:700}nav a{display:inline-block;padding:6px 0}
 h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3em 0}
 .card{background:#fff;border:1px solid #dfe8e5;border-radius:18px;padding:16px;margin:12px 0}
 .cta{display:inline-block;background:#168B78;color:#fff;border-radius:14px;padding:10px 22px;text-decoration:none}
-.note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}`
+.note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}`
 
 function page({ path, title, desc, body }) {
   const url = `${ORIGIN}${path}`
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | رفيق</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="${ORIGIN}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og.jpg">
 <link rel="icon" href="/icon.svg"><style>${css}</style><script type="application/ld+json">${ld}</script></head><body><main>
 <nav><a href="/">رفيق</a><a href="/services/">الخدمات الحكومية</a><a href="/transit/">المواصلات</a><a href="/schools/">المدارس</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a></nav>
 ${body}
-<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p class="note">الخدمات الحكومية والمواصلات والمصحف وصحة الأسرة في تطبيق واحد.</p><a class="cta" href="/">حمّل التطبيق</a></div>
+<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p class="note">الخدمات الحكومية والمواصلات والمصحف وصحة الأسرة في تطبيق واحد.</p><a class="cta" href="${APK_DOWNLOAD}" rel="noopener">حمّل التطبيق</a></div>
 <p class="note">رفيق مبادرة مستقلة وغير رسمية ولا تمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.</p>
 </main></body></html>`
 }
@@ -68,6 +70,8 @@ const simple = [
   ['/about/', 'عن رفيق', 'رفيق مبادرة مستقلة تجمع الخدمات الحكومية والمواصلات والعبادات وصحة الأسرة في تطبيق واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق مجاني يساعدك في الخدمات الحكومية والمواصلات والمصحف وصحة الأسرة. معاك في كل خطوة.</p>']
 ]
 for (const [path, title, desc, body] of simple) { write(path, page({ path, title, desc, body })); urls.push(path) }
+// Pages Play Console and users link to; they are static HTML in public/.
+urls.push('/privacy.html', '/delete-account.html')
 
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 console.log('pages:', urls.length)

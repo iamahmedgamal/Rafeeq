@@ -964,10 +964,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                             <CommunityTime row={c} lang={lang}/>
                             <p className="break-words [overflow-wrap:anywhere] leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body, openUserByUsername)}</p>
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                              <button onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-night-2')}>
+                              <button aria-label="إعجاب" onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 min-h-8 rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-night-2')}>
                                 <ThumbsUp size={10} />{c.likesCount || 0}
                               </button>
-                              <button onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-night-2')}>
+                              <button aria-label="عدم إعجاب" onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 min-h-8 rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-night-2')}>
                                 <ThumbsDown size={10} />{c.dislikesCount || 0}
                               </button>
                               {!p.locked && (
@@ -1009,10 +1009,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 <CommunityTime row={rc} lang={lang}/>
                             <p className="break-words [overflow-wrap:anywhere] leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.replyToUsername ? String(rc.body || '').replace(new RegExp(`(^|\\s)@${rc.replyToUsername}\\b`, 'gi'), '').trim() : rc.body, openUserByUsername)}</p>
                                 <div className="flex items-center gap-2">
-                                  <button onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-paper dark:bg-night-2')}>
+                                  <button aria-label="إعجاب" onClick={() => handleVote('comment', p.id, rc.id, 1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === 1 ? 'rf-grad-btn' : 'bg-paper dark:bg-night-2')}>
                                     <ThumbsUp size={10} />{rc.likesCount || 0}
                                   </button>
-                                  <button onClick={() => handleVote('comment', p.id, rc.id, -1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === -1 ? 'bg-red-600 text-white' : 'bg-paper dark:bg-night-2')}>
+                                  <button aria-label="عدم إعجاب" onClick={() => handleVote('comment', p.id, rc.id, -1)} className={'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ' + (rVote === -1 ? 'bg-red-600 text-white' : 'bg-paper dark:bg-night-2')}>
                                     <ThumbsDown size={10} />{rc.dislikesCount || 0}
                                   </button>
                                   {!p.locked && (

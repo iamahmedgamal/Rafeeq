@@ -1,5 +1,6 @@
 import { COMPANY_BRAND_LOGOS } from './brandLogosCompanies.js'
 import { FIRST_PARTY_BRAND_LOGOS } from './brandLogosFirstParty.js'
+import { BATCH2_BRAND_LOGOS } from './brandLogosBatch2.js'
 import { COMMONS_BRAND_LOGOS } from './brandLogosCommons.js'
 // Identification artwork from Simple Icons 16.38.1. Its package is CC0; individual artwork rights and trademark rules may differ. See each entry and the included disclaimer.
 const SIMPLE_ICONS_BRAND_LOGOS = {
@@ -237,4 +238,4 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   }
 }
 
-export const BRAND_LOGOS = { ...SIMPLE_ICONS_BRAND_LOGOS, ...COMMONS_BRAND_LOGOS, ...FIRST_PARTY_BRAND_LOGOS, ...COMPANY_BRAND_LOGOS }
+export const BRAND_LOGOS = { ...SIMPLE_ICONS_BRAND_LOGOS, ...COMMONS_BRAND_LOGOS, ...FIRST_PARTY_BRAND_LOGOS, ...BATCH2_BRAND_LOGOS, ...COMPANY_BRAND_LOGOS }
