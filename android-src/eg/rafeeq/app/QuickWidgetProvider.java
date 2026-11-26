@@ -1,28 +1,36 @@
 package eg.rafeeq.app;
 
-import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.widget.RemoteViews;
 
 public class QuickWidgetProvider extends AppWidgetProvider {
+  private static final String[][] TILES = {
+    { "wq_transit", "tab=transit" }, { "wq_services", "tab=services" },
+    { "wq_bills", "tab=bills" }, { "wq_worship", "tab=worship" }
+  };
+
   @Override
-  public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) {
-    SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
-    String title = sp.getString("quickTitle", "🚌 رفيق السريع");
-    String main = sp.getString("quickMain", "المواصلات والمصالح");
-    String sub = sp.getString("quickSub", "افتح رفيق للمتابعة");
-    Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-    PendingIntent pi = PendingIntent.getActivity(context, 0, launch != null ? launch : new Intent(), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+  public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) { render(context, mgr, ids); }
+
+  @Override
+  public void onAppWidgetOptionsChanged(Context context, AppWidgetManager mgr, int id, Bundle newOptions) {
+    render(context, mgr, new int[] { id });
+  }
+
+  private static void render(Context context, AppWidgetManager mgr, int[] ids) {
+    if (ids == null) return;
     for (int id : ids) {
-      RemoteViews rv = new RemoteViews(context.getPackageName(), context.getResources().getIdentifier("widget_rafeeq_card", "layout", context.getPackageName()));
-      rv.setTextViewText(context.getResources().getIdentifier("widget_title", "id", context.getPackageName()), title);
-      rv.setTextViewText(context.getResources().getIdentifier("widget_main", "id", context.getPackageName()), main);
-      rv.setTextViewText(context.getResources().getIdentifier("widget_sub", "id", context.getPackageName()), sub);
-      rv.setOnClickPendingIntent(context.getResources().getIdentifier("widget_root", "id", context.getPackageName()), pi);
+      int[] size = WidgetUi.sizeDp(mgr, id);
+      boolean row = size[1] < 120;
+      int layoutId = WidgetUi.layout(context, row ? "wg_quick_compact" : "wg_quick_full");
+      if (layoutId == 0) continue;
+      RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId);
+      for (int k = 0; k < TILES.length; k++) {
+        rv.setOnClickPendingIntent(WidgetUi.id(context, TILES[k][0]), WidgetUi.open(context, 9940 + k, TILES[k][1]));
+      }
       mgr.updateAppWidget(id, rv);
     }
   }

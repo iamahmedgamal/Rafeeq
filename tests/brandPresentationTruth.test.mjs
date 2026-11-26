@@ -42,7 +42,7 @@ test('old press and no source never become a current boycott or no-boycott verdi
   assert.equal(brandPresentation(findBrandReference('Intel')).checkedAt,'2026-11-22')
 })
 test('logos exist locally, retain provenance and do not imply all artwork is CC0', () => {
-  assert.equal(Object.keys(BRAND_LOGOS).length,63)
+  assert.equal(Object.keys(BRAND_LOGOS).length,105)
   for (const logo of Object.values(BRAND_LOGOS)) {
     assert.ok(fs.existsSync(new URL('../public'+logo.src,import.meta.url)))
     assert.match(logo.source,/^https:\/\//)

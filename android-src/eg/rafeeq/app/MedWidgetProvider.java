@@ -1,28 +1,35 @@
 package eg.rafeeq.app;
 
-import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.widget.RemoteViews;
 
 public class MedWidgetProvider extends AppWidgetProvider {
   @Override
-  public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) {
+  public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) { render(context, mgr, ids); }
+
+  @Override
+  public void onAppWidgetOptionsChanged(Context context, AppWidgetManager mgr, int id, Bundle newOptions) {
+    render(context, mgr, new int[] { id });
+  }
+
+  private static void render(Context context, AppWidgetManager mgr, int[] ids) {
+    if (ids == null) return;
     SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
-    String title = sp.getString("medTitle", "💊 متابعة الأدوية");
     String main = sp.getString("medMain", "لا توجد جرعات قادمة");
-    String sub = sp.getString("medSub", "افتح رفيق لإضافة دواء");
-    Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-    PendingIntent pi = PendingIntent.getActivity(context, 0, launch != null ? launch : new Intent(), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    String sub = sp.getString("medSub", "أضف دواءك من التطبيق");
     for (int id : ids) {
-      RemoteViews rv = new RemoteViews(context.getPackageName(), context.getResources().getIdentifier("widget_rafeeq_card", "layout", context.getPackageName()));
-      rv.setTextViewText(context.getResources().getIdentifier("widget_title", "id", context.getPackageName()), title);
-      rv.setTextViewText(context.getResources().getIdentifier("widget_main", "id", context.getPackageName()), main);
-      rv.setTextViewText(context.getResources().getIdentifier("widget_sub", "id", context.getPackageName()), sub);
-      rv.setOnClickPendingIntent(context.getResources().getIdentifier("widget_root", "id", context.getPackageName()), pi);
+      int[] size = WidgetUi.sizeDp(mgr, id);
+      boolean compact = size[1] < 100 || size[0] < 130;
+      int layoutId = WidgetUi.layout(context, compact ? "wg_med_compact" : "wg_med_card");
+      if (layoutId == 0) continue;
+      RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId);
+      rv.setTextViewText(WidgetUi.id(context, "wm_main"), main);
+      if (!compact) rv.setTextViewText(WidgetUi.id(context, "wm_sub"), sub);
+      rv.setOnClickPendingIntent(WidgetUi.id(context, "widget_root"), WidgetUi.open(context, 9930, "tab=family"));
       mgr.updateAppWidget(id, rv);
     }
   }
