@@ -56,7 +56,14 @@ export const SERVICE_GOVERNANCE = {
     nextReview: '2027-02-14',
     status: 'published',
     feeType: 'estimate'
-  }
+  },
+  'legal-aid-notary': {"sourceLabel":"مصلحة الشهر العقاري والتوثيق — عبر بوابة مصر الرقمية","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A7%D9%8A%D8%A7-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  'notary': {"sourceLabel":"مصلحة الشهر العقاري والتوثيق — عبر بوابة مصر الرقمية","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D8%B1%D8%B3%D9%85%D9%8A-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  'car-poa': {"sourceLabel":"مصلحة الشهر العقاري والتوثيق — عبر بوابة مصر الرقمية","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%A8%D9%8A%D8%B9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  'work-stub': {"sourceLabel":"وزارة العمل — خدمة شهادة القيد عبر بوابة مصر الرقمية","sourceUrl":"https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  'work-permit': {"sourceLabel":"وزارة الداخلية — تصاريح العمل؛ وزارة الخارجية للمسار القنصلي","sourceUrl":"https://www.moi.gov.eg/home/directoryservices","lastVerified":"2026-11-25","nextReview":"2027-02-25","status":"published","feeType":"unconfirmed"},
+  'military-cert': {"sourceLabel":"إدارة السجلات العسكرية — القوات المسلحة","sourceUrl":"https://seglat.mod.gov.eg/Application.aspx","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
+  'travel-permit': {"sourceLabel":"إدارة التجنيد والتعبئة — القوات المسلحة","sourceUrl":"https://tagned.mod.gov.eg/18militaryServiceTravelPermissionC.aspx","lastVerified":"2026-11-25","nextReview":"2027-02-25","status":"published","feeType":"unconfirmed"},
 }
 
 export function getServiceGovernance(id) {
