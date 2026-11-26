@@ -111,7 +111,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
   const dlUrl = androidRelease?.apkUrl || APK_URL
   const dlLabel = copy.landingCta || (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
   const trackDl = event => { lastDownload.current = event.currentTarget; try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
-  const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
+  const socials = [['Facebook', 'فيسبوك', cfg.fbUrl || 'https://www.facebook.com/app.rafeeq'], ['Instagram', 'إنستجرام', cfg.igUrl || 'https://www.instagram.com/app.rafeeq'], ['TikTok', 'تيك توك', cfg.ttUrl || 'https://www.tiktok.com/@app.rafeeq'], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
   const dark = theme === 'dark' || theme === 'amoled' || (theme === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
 
   const FEATURES = [
@@ -119,8 +119,8 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx('محطات المترو والتحويلات وأسعار التذاكر', 'Metro stations, transfers and fares'), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
     { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، وصفحات المصحف المحفوظة للقراءة أوفلاين، والأذكار والمسبحة.', 'Prayer times with audio alerts, saved Mushaf pages for offline reading, adhkar and tasbih.'), points: [tx('احفظ صفحات المصحف للقراءة من غير نت', 'Save Mushaf pages to read offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('اتجاه القبلة ومنظم ختمة', 'Qibla and a khatma planner')] },
     { id: 'family', icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('متابعة تطعيمات كل طفل مع توضيح حدود التحقق', 'Track each child’s vaccines with verification limits shown'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] },
-    { id:'cards', icon:Share2, title:tx('بطاقات رفيق','Rafeeq cards'), body:tx('افتح البطاقات العامة وانسخ روابطها أو شاركها.','Preview public cards and share their links.'), points:[] },
-    { id: 'products', icon: ShoppingBag, title: tx('دليل المنتجات والبدائل','Products & alternatives'), body: tx('ابحث عن المنتجات بالمصادر والباركود من دليل رفيق.','Look up products and review sources by name or barcode.'), points: [] },
+    { id:'cards', icon:Share2, title:tx('بطاقات رفيق','Rafeeq cards'), body:tx('بطاقات معلومات مختصرة بروابط جاهزة للمشاركة مع أهلك وصحابك.','Short info cards with links ready to share with family and friends.'), points:[tx('بطاقات بمحتوى من أقسام رفيق','Cards with content from Rafeeq sections'),tx('مشاركة برابط في ثوانٍ','Share by link in seconds')] },
+    { id: 'products', icon: ShoppingBag, title: tx('دليل المنتجات والبدائل','Products & alternatives'), body: tx('دليل للمنتجات وبدائلها بالمصادر وتواريخ المراجعة حيث تتوفر.','A directory of products and their alternatives with sources and review dates where available.'), points: [tx('بحث بالاسم أو الباركود','Search by name or barcode'),tx('بدائل محلية موثقة بالمصادر','Local alternatives documented with sources')] },
     { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('يرجع لبيانات رفيق، ومش بديل للمصدر الرسمي', 'Uses Rafeeq data and does not replace official sources'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
   ].map(row => {
     const section=liveSection(live,row.id==='ai'?'ask':row.id,lang)
@@ -230,8 +230,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light"><active.icon size={22} /></span>
               <h3 className="mt-4 text-[22px] font-extrabold text-nile dark:text-white">{active.title}</h3>
               <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
-              {active.id==='products'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href="?directory=products">{tx('افتح الدليل','Open directory')}</a>}
-              {active.id==='cards'&&active.state==='active'&&<a className="mt-3 inline-block font-bold text-brand underline dark:text-mint" href="?card=">{tx('افتح البطاقات','Open cards')}</a>}
               <ul className="mt-5 space-y-3">{active.state==='active'&&active.points.map(p => <li key={p} className="flex items-start gap-2.5 text-[15px] text-nile dark:text-slate-100"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check size={12} /></span>{p}</li>)}</ul>
             </div>
           </div>
@@ -304,7 +302,6 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
           <div>
             <div className="flex items-center gap-2.5"><img src="/icon.svg" width="34" height="34" alt="" className="rounded-[28%]" /><span className="text-[17px] font-extrabold text-nile dark:text-white">{tx('رفيق', 'Rafeeq')}</span></div>
             <p className="mt-3 max-w-sm text-[13px] leading-7 text-slate-500 dark:text-slate-400">{tx('رفيق مبادرة مستقلة وغير رسمية، ومش بيمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.', 'Rafeeq is an independent, unofficial initiative and does not represent any government body. Always verify with official sources.')}</p>
-            {!!socials.length && <div className="mt-4 flex flex-wrap gap-2">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile hover:text-brand dark:bg-night dark:text-slate-200">{en ? e : a}</a>)}</div>}
           </div>
           <div>
             <p className="mb-3 text-[13px] font-bold text-nile dark:text-white">{tx('أدلة', 'Guides')}</p>
@@ -323,6 +320,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[12px] font-bold text-white"><InstaPayLogo />{tx('ادعمنا', 'Support')}</a>}
               {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile dark:bg-night dark:text-white"><PayPalLogo />PayPal</a>}
             </div>}
+            {!!socials.length && <div className="mt-3 flex flex-wrap gap-2">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile hover:text-brand dark:bg-night dark:text-slate-200">{en ? e : a}</a>)}</div>}
           </div>
         </div>
         <p className="border-t border-line py-4 text-center text-[12px] text-slate-400 dark:border-night-line" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
