@@ -10,7 +10,7 @@ import { FAMILY_VACCINES } from '../data/family'
 import { getCoordsIfAllowed } from '../utils/location'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
-import { scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
 
 const ls={
@@ -26,6 +26,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
   const {snapshot:fx}=useExchangeRates(abroadActive)
   const [,setTick]=useState(0)
   const [resume,setResume]=useState(0)
+  const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   const [schedule,setSchedule]=useState({snapshot:null,calendar:[]})
   const pt=schedule.snapshot
   const todayKey=localDateKey(new Date(),pt?.timezone||'Africa/Cairo')
@@ -45,6 +46,10 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       const coords=pos?.ok&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lng)?{lat:pos.lat,lng:pos.lng}:null
       fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
       if(!worshipActive||!live)return
+      const cleared=await clearObsoleteGpsPrayerNotifications()
+      if(!live)return
+      setPrayerMigrationError(!cleared)
+      if(!cleared){setSchedule({snapshot:null,calendar:[]});return}
       const location=prayerLocation(prayerCityPreference(),pos)
       const cache=readPrayerSchedule(location)
       setSchedule(cache)
@@ -53,7 +58,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         if(!live)return
         savePrayerSchedule(next)
         setSchedule(next)
-        if(next.refreshed&&next.snapshot.dateKey===todayKey){
+        if(next.refreshed&&next.snapshot.dateKey===localDateKey(new Date(),next.snapshot.timezone)){
           scheduleWorshipNotifications(next.snapshot.timings,next.calendar,next.snapshot).catch(()=>{})
           syncAllWidgets().catch(()=>{})
         }
@@ -91,7 +96,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
     : prayerCityLabel(pt?.city||pt?.gov)
 
-  const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri):null
+  const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri,new Date(),pt.timezone):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||'إيه اللي محتاج تخلصه النهارده؟'
@@ -101,6 +106,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
   const align=lang==='en'?'text-left':'text-right'
 
   return <div className="rf-home space-y-4">
+    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن مواعيدها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="space-y-2">
       <div className="px-0.5">
         <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
