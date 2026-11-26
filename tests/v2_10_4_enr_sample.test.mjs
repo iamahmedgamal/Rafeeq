@@ -26,14 +26,21 @@ test('unverified rows blank their times and fares instead of borrowing the porta
   // ENR was unreachable at the 2026-11-26 review, so recorded dep/arr/price are blanked to 'غير مؤكد'.
   // Without a recorded departure no sample leg can match exactly, so no portal fare is surfaced.
   for (const t of TRAINS) {
+    if (t.sampleDate) {
+      // Dated official ENR booking sample: confirmed values carry source, check date and sample date.
+      assert.ok(t.source?.startsWith('https://'), t.no)
+      assert.equal(t.checkedAt, '2026-11-26')
+      assert.equal(t.unconfirmed, undefined)
+    } else {
     assert.equal(t.dep, 'غير مؤكد')
     assert.equal(t.arr, 'غير مؤكد')
     assert.equal(t.price, 'غير مؤكد')
     assert.equal(t.unconfirmed, true)
+    }
     const legs = enrSampleFor(t, TRAINS)
-    // A leg may surface only when the official sample recorded no departure for it
-    // (number/origin/destination match with no time to conflict); nothing time-matched.
-    if (legs) assert.ok(legs.every(l => l.depKnown === false), t.no)
+    // Unconfirmed rows may surface a leg only when the official sample recorded no departure for it
+    // (number/origin/destination match with no time to conflict); dated-official rows may time-match.
+    if (legs && !t.sampleDate) assert.ok(legs.every(l => l.depKnown === false), t.no)
   }
   assert.equal(fare('965', 'المنصورة', 'AC 2'), undefined)
   // 2030's official sample row recorded no departure, so it still surfaces as a dated portal sample.
@@ -41,15 +48,13 @@ test('unverified rows blank their times and fares instead of borrowing the porta
 })
 
 test('records that do not match exactly stay unconfirmed instead of borrowing a nearby fare', () => {
-  for (const no of ['2022 تالجو', '915 مكيف', '1902 VIP', '2026', '2032', '4603', '941', '939', '86 نوم', '87 نوم', '970 VIP', '1110', '951 إكسبريس']) {
+  for (const no of ['2022 تالجو', '915 مكيف', '2032', '4603', '939', '86 نوم', '87 نوم', '970 VIP', '1110', '951 إكسبريس']) {
     const legs = enrSampleFor(byNo(no), TRAINS)
     if (legs) assert.ok(legs.every(l => l.depKnown === false), no)
   }
-  assert.equal(byNo('2026'), undefined)
   assert.equal(byNo('2032'), undefined)
-  assert.equal(byNo('941'), undefined)
-  assert.equal(byNo('951'), undefined)
-  assert.match(enrSampleNote(byNo('970 VIP')), /مش دليل/)
+  assert.equal(byNo('970 VIP'), undefined)
+  assert.match(enrSampleNote(byNo('86 نوم')), /فمفيش سعر مؤكد/)
   assert.match(enrSampleNote(byNo('4603')), /مفيش سعر مؤكد/)
 })
 
