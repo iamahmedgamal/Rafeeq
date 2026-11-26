@@ -503,4 +503,4 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     </button>}
 
   </div>
-                                 }
+}
