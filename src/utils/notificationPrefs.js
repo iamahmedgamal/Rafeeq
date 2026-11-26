@@ -1,3 +1,4 @@
+import {readCachedPrayerSchedule} from './prayerSchedule.js'
 import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
 import { localDateKey, prayerInstant, upcomingPrayerDays } from './prayerCalendar.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
@@ -454,8 +455,8 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
 export async function stopWorshipNotifications(){
   prayerNotificationUpdate=prayerNotificationUpdate.then(async()=>{
     const ln=getLN()
-    if(!ln)return
-    try{await ln.cancel({notifications:prayerNotificationIds.map(id=>({id}))})}catch{}
+    if(!ln)return false
+    try{await ln.cancel({notifications:prayerNotificationIds.map(id=>({id}))});return true}catch{return false}
   })
   return prayerNotificationUpdate
 }
@@ -557,13 +558,17 @@ export async function scheduleSmartNotifications(customTemplates=null){
   }catch{return false}
 }
 
+export async function clearObsoleteGpsPrayerNotifications(){
+  if(!readCachedPrayerSchedule().rejectedLegacyGps||!window.Capacitor?.isNativePlatform?.())return true
+  return await stopWorshipNotifications()===true
+}
+
 export async function autoScheduleStartupReminders(customTemplates=null) {
   try {
+    if(!await clearObsoleteGpsPrayerNotifications())return false
     if(await getNotificationPermissionState()!=='granted')return false
-    const raw = localStorage.getItem('rafeeq_prayer_times')
-    const parsed = raw ? JSON.parse(raw) : null
-    const calendar=JSON.parse(localStorage.getItem('rfq_prayer_calendar')||'[]')
-    if (upcomingPrayerDays(calendar).length) await scheduleWorshipNotifications(parsed?.timings||{},calendar)
+    const {snapshot:parsed,calendar}=readCachedPrayerSchedule()
+    if (upcomingPrayerDays(calendar).length) await scheduleWorshipNotifications(parsed?.timings||{},calendar,parsed||{})
     else if (parsed?.dateKey===localDateKey(new Date(),parsed?.timezone||'Africa/Cairo')&&parsed?.timings) await scheduleWorshipNotifications(parsed.timings,[],parsed)
     else await stopWorshipNotifications()
     await scheduleSmartNotifications(customTemplates)
