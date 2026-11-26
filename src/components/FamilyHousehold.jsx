@@ -1,5 +1,5 @@
 import { apiUrl } from '../utils/apiBase'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { addDoc, arrayRemove, collection, doc, getDocs, limit, onSnapshot, orderBy, query, updateDoc, where } from 'firebase/firestore'
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
@@ -31,6 +31,23 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const [actualDose, setActualDose] = useState('')
   const [doseNote, setDoseNote] = useState('')
   const [dupWarning, setDupWarning] = useState(null)
+  const [logsState, setLogsState] = useState('loading')
+  const [familyCurrent, setFamilyCurrent] = useState(false)
+  const [logsRetry, setLogsRetry] = useState(0)
+  const [doseBusy, setDoseBusy] = useState(false)
+  const doseLock = useRef(false)
+  const confirmedLogs = useRef(new Map())
+  const uncertainFamilies = useRef(new Set())
+  const reconcileFamily = useRef(null)
+  const [, refreshDoseState] = useState(0)
+  const familyRef = useRef(familyId)
+  familyRef.current = familyId
+  const uncertainWrite = uncertainFamilies.current.has(familyId)
+  const reloadLogs = () => { reconcileFamily.current = familyId; setLogsRetry(n => n + 1) }
+  const scopeRef = useRef('')
+  const doseScope = JSON.stringify([familyId, myUid, activeChild?.id, selectedMedId || meds[0]?.id, activeChild?.name, meds, actualDose, doseNote, hasFamilyPro])
+  scopeRef.current = doseScope
+  useEffect(() => { setDupWarning(null) }, [doseScope])
 
   useEffect(() => {
     ensureAuth().then(async u => {
@@ -49,19 +66,29 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   }, [])
 
   useEffect(() => {
-    if (!familyId) { setFamily(null); setMedLogs([]); return }
-    const u1 = onSnapshot(doc(db, 'families', familyId), snap => {
-      setSyncErr(false)
-      if (snap.exists()) setFamily({ id: snap.id, ...snap.data() })
-      else setSyncErr(true)
-    }, () => {
-      setSyncErr(true)
-    })
-    const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc')), snap => {
-      setMedLogs(snap.docs.map(d => ({ id: d.id, ...d.data() })))
-    }, () => {})
-    return () => { u1(); u2() }
-  }, [familyId])
+    let alive = true
+    setFamily(null); setFamilyCurrent(false); setMedLogs([]); setLogsState('loading'); setDupWarning(null)
+    if (!familyId) return
+    const u1 = onSnapshot(doc(db, 'families', familyId), { includeMetadataChanges: true }, snap => {
+      if (!alive) return
+      setSyncErr(!snap.exists()); setFamilyCurrent(snap.exists() && !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites)
+      setFamily(snap.exists() ? { ...snap.data(), id: snap.id } : null)
+    }, () => { if (alive) { setFamily(null); setFamilyCurrent(false); setSyncErr(true) } })
+    const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc')), { includeMetadataChanges: true }, snap => {
+      if (!alive) return
+      const rows = snap.docs.map(d => ({ ...d.data(), id: d.id }))
+      const current = !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites
+      const own = confirmedLogs.current.get(familyId) || new Map()
+      if (current) for (const row of rows) own.delete(row.id)
+      confirmedLogs.current.set(familyId, own)
+      setMedLogs([...own.values(), ...rows.filter(row => !own.has(row.id))])
+      if (current && reconcileFamily.current === familyId) {
+        uncertainFamilies.current.delete(familyId); reconcileFamily.current = null
+      }
+      setLogsState(current ? 'ready' : 'cached')
+    }, () => { if (alive) { setLogsState('error'); setDupWarning(null) } })
+    return () => { alive = false; u1(); u2() }
+  }, [familyId, logsRetry])
 
   const myMemberRole = family?.members?.[myUid]?.role || null
   const isAdmin = canManageFamily(myMemberRole)
@@ -191,33 +218,46 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   }
 
   const logDose = async (force = false) => {
-    const med = meds.find(m => m.id === selectedMedId) || meds[0]
+    if (doseLock.current || logsState !== 'ready' || uncertainWrite || !familyCurrent || !family || family.id !== familyId || !family.memberUids?.includes(myUid)) return
+    const med = meds.find(m => m.id === (selectedMedId || meds[0]?.id))
     if (!med || !activeChild || !familyId || !hasFamilyPro) return
+    const capturedScope = doseScope
     const minInterval = Math.max(60, Math.round((Number(med.hrs) || 8) * 60 * 0.5))
     const dup = checkDuplicateAdministration(medLogs, activeChild.id, med.id, minInterval)
-    if (dup.duplicate && !force) {
-      setDupWarning(dup)
+    const lastId = dup.lastLog?.id || null
+    if (dup.duplicate && (!force || dupWarning?.scope !== capturedScope || dupWarning?.lastId !== lastId)) {
+      setDupWarning({ ...dup, scope: capturedScope, lastId, childName: activeChild.name, medName: med.name })
       return
     }
-    setDupWarning(null)
+    setDupWarning(null); doseLock.current = true; setDoseBusy(true)
+    const administeredAt = new Date().toISOString()
     try {
-      await addDoc(collection(db, 'families', familyId, 'medLogs'), {
+      const saved = await addDoc(collection(db, 'families', familyId, 'medLogs'), {
         childId: activeChild.id,
         childName: activeChild.name,
         medId: med.id,
         medName: med.name,
         prescribedDose: med.dose || '',
         actualDose: actualDose.trim() || med.dose || '',
-        administeredAt: new Date().toISOString(),
+        administeredAt,
         administeredByUid: myUid,
         administeredByRole: FAMILY_ROLES[myMemberRole]?.label || 'ولي أمر',
         notes: doseNote.trim()
       })
+      const own = confirmedLogs.current.get(familyId) || new Map()
+      const confirmed = { id: saved.id, childId: activeChild.id, medId: med.id, childName: activeChild.name, medName: med.name, actualDose: actualDose.trim() || med.dose || '', administeredAt, administeredByRole: FAMILY_ROLES[myMemberRole]?.label || 'ولي أمر' }
+      own.set(saved.id, confirmed); confirmedLogs.current.set(familyId, own)
+      if (familyRef.current === familyId) setMedLogs(rows => [confirmed, ...rows.filter(row => row.id !== saved.id)])
+      if (scopeRef.current !== capturedScope) return
       setActualDose(''); setDoseNote('')
-      onNotice?.(`تم تسجيل جرعة ${med.name} لـ ${activeChild.name} وإشعار الأسرة.`)
+      onNotice?.(`تم حفظ تسجيل جرعة ${med.name} لـ ${activeChild.name} في السجل المشترك. ده تأكيد حفظ، مش تأكيد وصول إشعار لأفراد الأسرة.`)
     } catch {
-      onNotice?.('تعذر تسجيل الجرعة في السجل المشترك.')
-    }
+      uncertainFamilies.current.add(familyId); refreshDoseState(n => n + 1)
+      if (scopeRef.current === capturedScope) {
+        setLogsState('error')
+        onNotice?.('تعذر تأكيد حفظ الجرعة. راجع السجل بعد إعادة تحميله قبل أي تسجيل جديد لتجنب التكرار. مسودتك محفوظة هنا.')
+      }
+    } finally { doseLock.current = false; setDoseBusy(false) }
   }
 
   return (
@@ -259,7 +299,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
           {isAdmin && (
             <div className="rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <div className="flex flex-wrap items-center gap-2">
-                <select value={inviteRole} onChange={e => setInviteRole(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 dark:border-night-line dark:bg-night-2">
+                <select aria-label="دور الدعوة" value={inviteRole} onChange={e => setInviteRole(e.target.value)} className="min-w-0 w-full max-w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 dark:border-night-line dark:bg-night-2">
                   {Object.entries(FAMILY_ROLES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                 </select>
                 <button type="button" disabled={busy} onClick={createInvite} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white disabled:opacity-50">
@@ -292,21 +332,23 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
           {!!meds.length && activeChild && (
             <div className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <p className="flex items-center gap-1.5 font-bold"><Pill size={14} className="text-coral" /> تسجيل إعطاء جرعة مشتركة لـ {activeChild.name}</p>
-              <select value={selectedMedId || meds[0]?.id} onChange={e => setSelectedMedId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2">
+              <select disabled={doseBusy} aria-label="الدواء للتسجيل المشترك" value={selectedMedId || meds[0]?.id} onChange={e => setSelectedMedId(e.target.value)} className="min-w-0 w-full max-w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2">
                 {meds.map(m => <option key={m.id} value={m.id}>{m.name} (المقررة: {m.dose || '—'})</option>)}
               </select>
               <div className="grid grid-cols-2 gap-2">
-                <input value={actualDose} onChange={e => setActualDose(e.target.value)} placeholder="الجرعة المعطاة فعلياً" className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2" />
-                <input value={doseNote} onChange={e => setDoseNote(e.target.value)} placeholder="ملاحظة (اختياري)" className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2" />
+                <input disabled={doseBusy} aria-label="الجرعة المعطاة فعلياً" value={actualDose} onChange={e => setActualDose(e.target.value)} placeholder="الجرعة المعطاة فعلياً" className="min-w-0 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2" />
+                <input disabled={doseBusy} aria-label="ملاحظة تسجيل الجرعة" maxLength={500} value={doseNote} onChange={e => setDoseNote(e.target.value)} placeholder="ملاحظة (اختياري)" className="min-w-0 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-night-line dark:bg-night-2" />
               </div>
-              {dupWarning && (
+              {(logsState !== 'ready' || !familyCurrent || uncertainWrite) && <p role="status" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{uncertainWrite ? 'نتيجة آخر تسجيل غير مؤكدة. أعد تحميل السجل وراجعه قبل أي تسجيل جديد.' : logsState === 'loading' ? 'بنحمّل سجل الجرعات قبل السماح بتسجيل جديد.' : logsState === 'cached' || !familyCurrent ? 'المعروض نسخة محفوظة، لازم اتصال بالسجل الحالي قبل تسجيل جرعة جديدة.' : 'تعذر تأكيد سجل الجرعات الحالي. راجع السجل بعد إعادة التحميل قبل التسجيل.'} <button type="button" disabled={doseBusy} onClick={reloadLogs} className="font-bold underline">إعادة تحميل السجل</button></p>}
+              <p className="text-xs leading-6">تنبيه التكرار بيعتمد على السجل اللي وصل للتطبيق، مش ضمان ضد تسجيل متزامن من جهاز تاني ولا نصيحة طبية.</p>
+              {dupWarning && dupWarning.scope === doseScope && (
                 <div className="rounded-xl border border-coral/50 bg-coral/15 p-2.5 text-[11px]">
                   <p className="flex items-center gap-1 font-bold text-coral"><ShieldAlert size={14} /> تنبيه تكرار الجرعة!</p>
-                  <p className="mt-1">تم إعطاء هذا الدواء منذ {dupWarning.minutesAgo} دقيقة بواسطة ({dupWarning.lastLog?.administeredByRole}).</p>
-                  <button onClick={() => logDose(true)} className="mt-1.5 rounded-lg bg-coral px-3 py-1 font-bold text-white">تأكيد التسجيل رغم ذلك</button>
+                  <p className="mt-1">سجل {dupWarning.childName} للدواء {dupWarning.medName}: تم تسجيل جرعة منذ {dupWarning.minutesAgo} دقيقة بواسطة ({dupWarning.lastLog?.administeredByRole}).</p>
+                  <button disabled={doseBusy || uncertainWrite || logsState !== 'ready' || !familyCurrent} onClick={() => logDose(true)} className="mt-1.5 rounded-lg bg-coral px-3 py-1 font-bold text-white">تأكيد التسجيل رغم ذلك</button>
                 </div>
               )}
-              <button onClick={() => logDose(false)} className="w-full rounded-xl bg-brand py-2 font-bold text-white">تسجيل الجرعة الآن</button>
+              <button disabled={doseBusy || uncertainWrite || logsState !== 'ready' || !familyCurrent || !hasFamilyPro} onClick={() => logDose(false)} className="w-full disabled:opacity-50 rounded-xl bg-brand py-2 font-bold text-white">{doseBusy ? 'جاري حفظ التسجيل…' : 'تسجيل الجرعة الآن'}</button>
             </div>
           )}
 
