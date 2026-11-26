@@ -233,7 +233,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
             >
               <span className="flex items-center gap-2">
                 <Train size={15} className="text-brand" />
-                <span>{locBusy ? 'جاري تحديد أقرب محطة...' : nearestMetro ? `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)` : 'تحديد أقرب محطة مترو لموقعي'}</span>
+                <span>{locBusy ? 'جاري تحديد أقرب محطة...' : nearestMetro ? `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم، إحداثيات المحطات تقريبية غير مؤكدة)` : 'تحديد أقرب محطة مترو لموقعي'}</span>
               </span>
               <ChevronLeft size={15} className="text-slate-400" />
             </button>}
