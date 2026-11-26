@@ -27,6 +27,7 @@ import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonor
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
 import {usePublishedConfig} from '../utils/publishedConfig'
+import {normalizeAppContent,mergeMetroSubscriptionOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
 
 function distKm(lat1,lng1,lat2,lng2){
@@ -60,6 +61,7 @@ function ticketTier(count){
 const ROUTE_AR={Alexandria:'الإسكندرية',Sohag:'سوهاج',Minya:'المنيا','Port Said':'بورسعيد',Asyut:'أسيوط',Hurghada:'الغردقة','Sharm El-Sheikh':'شرم الشيخ'}
 export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
+  const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const [sub,setSub]=useState('metro')
   const [suggestSignal,setSuggestSignal]=useState(0)
   const [fromSt,setFromSt]=useState('')
@@ -279,10 +281,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             <p className="font-extrabold text-nile dark:text-mint">اشتراكات المترو وقطار العاصمة الرسمية (شهري / ربع سنوي / سنوي)</p>
             <a href="https://files2.mobilitycairo.com/s3fs-public/documents/V2024.05.14%20V1_%20Subscription%20Guide%20.pdf" target="_blank" rel="noreferrer" className="text-[11px] font-bold text-brand underline">دليل الاشتراكات PDF ↗</a>
           </div>
-          {METRO_SUBSCRIPTIONS.map(g => (
+          {mergeMetroSubscriptionOverrides(METRO_SUBSCRIPTIONS, appContent?.items).map(g => (
             <div key={g.group} className="rounded-2xl bg-paper p-2.5 dark:bg-night space-y-1">
               <p className="font-extrabold text-[11px] text-brand">{g.group}</p>
-              {g.items.map(it => <div key={it.label} className="flex justify-between text-[11px]"><span>{it.label}</span><span className="font-bold">{it.price}</span></div>)}
+              {g.items.map(it => <div key={it.label} className="text-[11px]"><div className="flex justify-between"><span>{it.label}</span><span className="font-bold">{it.price}</span></div>{(it.note||it.contentSource)&&<p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">{it.note}{it.contentSource&&<> <a href={it.contentSource.url} target="_blank" rel="noreferrer" className="font-bold underline">المصدر ↗</a> <bdi dir="ltr">{it.contentSource.date}</bdi></>}</p>}</div>)}
             </div>
           ))}
         </div>
