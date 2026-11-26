@@ -1,6 +1,6 @@
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.13'
 export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 305
-export const APP_RELEASE_NOTES = "تحسينات المجتمع والمحفوظات، وأسعار الذهب بمصدر وتوقيت واضحين، وتحسين عرض رفيق وروابط المتابعة."
+export const APP_RELEASE_NOTES = "إيه الجديد في رفيق:\n- مواصلات القاهرة والجيزة اتحدثت بالكامل: خطوط نقل جماعي وميكروباص جديدة، تعريفات محدثة من المصادر الرسمية، واشتراكات المترو بأسعار يونيو 2026.\n- أكتر من 800 مدرسة جديدة بالمصروفات وسنة المصروفات ومصدرها.\n- خدمات حكومية جديدة: حجز ميعاد توثيق، مستخرجات زواج وطلاق، وخدمات للمحامين.\n- تحديث قطارات وسفر المحافظات بمواعيد وأسعار أحدث.\n- تحديث دليل المقاطعة بمصادر أوضح."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
