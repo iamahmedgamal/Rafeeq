@@ -1,3 +1,4 @@
+import {readCachedPrayerSchedule} from './prayerSchedule'
 import { ADHKAR } from '../data/worship'
 import { getDatedPrayerState } from './worshipHelpers'
 
@@ -15,14 +16,12 @@ export function buildWidgetSnapshot() {
   let prayerDate = '', prayerTimezone = 'Africa/Cairo', prayerCalendar = '[]'
   let prayerFajr = '', prayerDhuhr = '', prayerAsr = '', prayerMaghrib = '', prayerIsha = ''
   try {
-    const raw = localStorage.getItem('rafeeq_prayer_times')
-    const cached = raw ? JSON.parse(raw) : null
-    const days = JSON.parse(localStorage.getItem('rfq_prayer_calendar') || '[]')
+    const {snapshot:cached,calendar:days}=readCachedPrayerSchedule()
     prayerCalendar = JSON.stringify(Array.isArray(days)?days:[])
     const { today: parsed, timezone, next: nxt } = getDatedPrayerState(cached, days)
     prayerDate = parsed?.dateKey || ''
-    prayerTimezone = timezone
-    prayerGov = cached?.gov || 'القاهرة الكبرى'
+    prayerTimezone = cached?timezone:''
+    prayerGov = cached?.gov || 'افتح رفيق لتحديث الموقع'
     if (parsed?.timings) {
       prayerFajr = String(parsed.timings.Fajr || '')
       prayerDhuhr = String(parsed.timings.Dhuhr || '')
