@@ -13,5 +13,5 @@ test('family read merge preserves stages, safety flags, dose structure, original
  const before=structuredClone(FAMILY_VACCINES),result=mergeFamilyVaccineOverrides(FAMILY_VACCINES,[item])
  assert.deepEqual(FAMILY_VACCINES,before)
  assert.deepEqual(result.map(s=>[s.stage,s.months,s.mandatory.map(x=>x.id),s.optional.map(x=>[x.id,x.unverified])]),before.map(s=>[s.stage,s.months,s.mandatory.map(x=>x.id),s.optional.map(x=>[x.id,x.unverified])]))
- const row=result.flatMap(s=>s.optional).find(r=>r.id==='v_flu');assert.equal(row.name,'Synthetic flu label');assert.equal(row.unverified,true);assert.deepEqual(row.contentSource,{url:item.sourceUrl,date:item.sourceDate})
+ const row=result.flatMap(s=>s.optional).find(r=>r.id==='v_flu');assert.equal(row.name,'Synthetic flu label');assert.ok(!row.unverified);assert.deepEqual(row.contentSource,{url:item.sourceUrl,date:item.sourceDate})
 })

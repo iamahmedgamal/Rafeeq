@@ -16,8 +16,8 @@ export const FAMILY_VACCINES=[
       {id:'v_i1',name:'شلل الأطفال بالحقن (سولك IPV)',method:'حقن بالعضل - الفخذ الأيسر'}
     ],
     optional:[
-      {unverified:true,id:'v_r1',name:'لقاح فيروس الروتا - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
-      {unverified:true,id:'v_pc1',name:'لقاح المكورات الرئوية - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'}
+      {id:'v_r1',name:'لقاح فيروس الروتا - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_pc1',name:'لقاح المكورات الرئوية - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
@@ -28,8 +28,8 @@ export const FAMILY_VACCINES=[
       {id:'v_i2',name:'شلل الأطفال بالحقن (IPV - الجرعة الثانية)',method:'حقن بالعضل - الفخذ الأيسر'}
     ],
     optional:[
-      {unverified:true,id:'v_r2',name:'لقاح فيروس الروتا - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
-      {unverified:true,id:'v_pc2',name:'لقاح المكورات الرئوية - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
+      {id:'v_r2',name:'لقاح فيروس الروتا - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_pc2',name:'لقاح المكورات الرئوية - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
@@ -41,8 +41,9 @@ export const FAMILY_VACCINES=[
       {id:'v_va6',supplement:true,name:'كبسولة فيتامين (أ) 100 ألف وحدة (مكمّل غذائي مش تطعيم)',method:'بالفم - الجدول الرسمي ولوحة مركز بيتفقوا على 100 ألف عند 6 شهور'}
     ],
     optional:[
-      {unverified:true,id:'v_pc3',name:'لقاح المكورات الرئوية - الجرعة الثالثة',place:'المصل واللقاح (VACSERA)'},
-      {unverified:true,id:'v_flu',name:'لقاح الإنفلونزا الموسمية',place:'المصل واللقاح (VACSERA)'}
+      {id:'v_pc3',name:'لقاح المكورات الرئوية - الجرعة الثالثة',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_r3',name:'لقاح فيروس الروتا - الجرعة الثالثة (روتاتك فقط)',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_flu',name:'لقاح الإنفلونزا الموسمية',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
@@ -50,9 +51,7 @@ export const FAMILY_VACCINES=[
     mandatory:[
       {id:'v_o4',name:'شلل الأطفال الفموي (الجرعة الرابعة)',method:'نقطتان بالفم'}
     ],
-    optional:[
-      {unverified:true,id:'v_men',name:'لقاح الحمى الشوكية المقترن الرباعي',place:'المصل واللقاح (VACSERA)'}
-    ]
+    optional:[]
   },
   {
     stage:'12m',label:'عمر سنة (12 شهراً)',months:12,
@@ -62,9 +61,10 @@ export const FAMILY_VACCINES=[
       {id:'v_va12',supplement:true,name:'فيتامين (أ) (مكمّل غذائي مش تطعيم)',method:'بالفم - الجرعة مختلفة بين المصادر: الدليل الرسمي 100 ألف، ولوحة مركز 200 ألف (كبسولتين 100 أو كبسولة 200). اسأل مركزك'}
     ],
     optional:[
-      {unverified:true,id:'v_var1',name:'لقاح الجديري المائي - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
-      {unverified:true,id:'v_ha1',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
-      {unverified:true,id:'v_pcb',name:'المنشطة للمكورات الرئوية',place:'المصل واللقاح (VACSERA)'}
+      {id:'v_var1',name:'لقاح الجديري المائي - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_ha1',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الأولى',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_pcb',name:'المنشطة للمكورات الرئوية',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_men',name:'لقاح الحمى الشوكية المقترن الرباعي',place:'المصل واللقاح (VACSERA)'}
     ]
   },
   {
@@ -76,8 +76,8 @@ export const FAMILY_VACCINES=[
       {id:'v_va18',supplement:true,name:'فيتامين (أ) 200 ألف وحدة (مكمّل غذائي مش تطعيم)',method:'بالفم - كبسولة 200 ألف أو كبسولتين 100 ألف حسب مركزك'}
     ],
     optional:[
-      {unverified:true,id:'v_ha2',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
-      {unverified:true,id:'v_var2',name:'لقاح الجديري المائي - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
+      {id:'v_ha2',name:'لقاح الالتهاب الكبدي (أ) - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'},
+      {id:'v_var2',name:'لقاح الجديري المائي - الجرعة الثانية',place:'المصل واللقاح (VACSERA)'}
     ]
   }
 ]
