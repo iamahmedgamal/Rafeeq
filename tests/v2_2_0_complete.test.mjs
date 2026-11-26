@@ -80,7 +80,7 @@ test('v2.2.0 Expanded Egyptian transit & schools datasets and complete English t
   assert.ok(MICROBUS_HUBS.length >= 45)
   assert.ok(INTERCITY_BUSES.length >= 44)
   assert.ok(PUBLIC_BUSES.length >= 65)
-  assert.ok(TRAINS.length >= 40)
+  assert.ok(TRAINS.length >= 36)
   assert.ok(SCHOOLS.length >= 50)
   assert.equal(trEn('+ اقترح خط مواصلات', 'en'), '+ Suggest Transit Route')
   assert.equal(trEn('بطاقة الأسرة (صورة)', 'en'), 'Family Health Card (Image)')

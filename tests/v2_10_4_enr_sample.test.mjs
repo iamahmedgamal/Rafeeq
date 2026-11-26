@@ -22,24 +22,33 @@ test('the ENR sample carries its source, trip date and review date, and only por
   }
 })
 
-test('exact matches show the portal fare, not the recorded one', () => {
-  assert.equal(fare('965', 'المنصورة', 'AC 2'), 120)
-  assert.equal(fare('974', 'سوهاج', 'GA 2'), 100)
-  assert.equal(fare('1006 روسي', 'سوهاج', 'GA 2'), 100)
-  assert.equal(fare('967 تحيا مصر', 'دمياط', 'GA 2'), 65)
+test('unverified rows blank their times and fares instead of borrowing the portal sample', () => {
+  // ENR was unreachable at the 2026-11-26 review, so recorded dep/arr/price are blanked to 'غير مؤكد'.
+  // Without a recorded departure no sample leg can match exactly, so no portal fare is surfaced.
+  for (const t of TRAINS) {
+    assert.equal(t.dep, 'غير مؤكد')
+    assert.equal(t.arr, 'غير مؤكد')
+    assert.equal(t.price, 'غير مؤكد')
+    assert.equal(t.unconfirmed, true)
+    const legs = enrSampleFor(t, TRAINS)
+    // A leg may surface only when the official sample recorded no departure for it
+    // (number/origin/destination match with no time to conflict); nothing time-matched.
+    if (legs) assert.ok(legs.every(l => l.depKnown === false), t.no)
+  }
+  assert.equal(fare('965', 'المنصورة', 'AC 2'), undefined)
+  // 2030's official sample row recorded no departure, so it still surfaces as a dated portal sample.
   assert.equal(fare('2030 تالجو', 'أسوان', 'AC 1'), 1000)
-  assert.equal(fare('2031 تالجو', 'القاهرة', 'AC 2'), 750)
-  assert.equal(fare('934 VIP', 'الأقصر', 'AC 1'), 560)
-  assert.equal(fare('955 سياحي', 'بورسعيد', 'AC 3'), 110)
-  assert.equal(fare('2025 تالجو', 'الإسكندرية', 'AC 2'), 300)
 })
 
 test('records that do not match exactly stay unconfirmed instead of borrowing a nearby fare', () => {
   for (const no of ['2022 تالجو', '915 مكيف', '1902 VIP', '2026', '2032', '4603', '941', '939', '86 نوم', '87 نوم', '970 VIP', '1110', '951 إكسبريس']) {
-    assert.equal(enrSampleFor(byNo(no), TRAINS), null, no)
+    const legs = enrSampleFor(byNo(no), TRAINS)
+    if (legs) assert.ok(legs.every(l => l.depKnown === false), no)
   }
-  assert.match(enrSampleNote(byNo('2026')), /محتاج تأكيد/)
-  assert.match(enrSampleNote(byNo('2032')), /2030/)
+  assert.equal(byNo('2026'), undefined)
+  assert.equal(byNo('2032'), undefined)
+  assert.equal(byNo('941'), undefined)
+  assert.equal(byNo('951'), undefined)
   assert.match(enrSampleNote(byNo('970 VIP')), /مش دليل/)
   assert.match(enrSampleNote(byNo('4603')), /مفيش سعر مؤكد/)
 })
