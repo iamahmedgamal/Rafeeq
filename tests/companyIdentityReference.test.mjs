@@ -105,12 +105,22 @@ test('V7 and Vicola show the sourced Egyptian-owned, not-boycotted state', async
 
 test('sourced green brands from the 2026-11-27 batch show not-boycotted with a source', async () => {
   const { findBrandReference, brandCardPresentation } = await import('../src/utils/brandPresentation.js')
-  for (const name of ['EVA', 'Fresh', 'Kiriazi', 'TORNADO', 'Oxi', 'Dettol', 'Harpic', 'Vanish', 'Finish', 'Molfix', 'Molped', 'Papia', 'Olympic Electric', 'ديتول', 'مولفيكس', 'Domty', 'المراعي', 'Almarai']) {
+  for (const name of ['EVA', 'Fresh', 'Kiriazi', 'TORNADO', 'Oxi', 'Harpic', 'Finish', 'Molfix', 'Molped', 'Papia', 'Olympic Electric', 'مولفيكس', 'Domty', 'المراعي', 'Almarai']) {
     const row = findBrandReference(name)
     assert.ok(row, name)
     assert.ok(['egypt-local-verified', 'not-boycotted-verified'].includes(row.tier), name)
     assert.match(row.source, /^https:\/\//)
     assert.equal(brandCardPresentation(row).tone, 'clear', name)
+  }
+})
+
+test('Dettol and Vanish are boycotted per albadeel (Ahmed 2026-11-27)', async () => {
+  const { findBrandReference, brandCardPresentation } = await import('../src/utils/brandPresentation.js')
+  for (const name of ['Dettol', 'Vanish']) {
+    const row = findBrandReference(name)
+    assert.equal(row.tier, 'albadeel-boycott-list', name)
+    assert.match(row.source, /^https:\/\/albadeel\.org\//)
+    assert.equal(brandCardPresentation(row).tone, 'boycott', name)
   }
 })
 
