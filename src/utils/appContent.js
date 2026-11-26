@@ -5,7 +5,7 @@ import { isValidIsoDate } from './dataValidation.js'
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
 // No network, no Firestore here.
 export const CONTENT_KINDS = Object.freeze({
-  placeDetails: { fields: {address:'string',hours:'string',phone:'string',url:'string'}, key:['itemId'] },
+  placeDetails: { fields: {name:'string',lat:'coordinate',lng:'coordinate',address:'string',hours:'string',phone:'string',url:'string'}, key:['itemId'] },
   schoolDocumentCreate: { fields: { text: 'string', classification: 'string', serviceId: 'string' }, key: ['itemId','rowId'] },
   schoolDocument: { fields: { text: 'string', classification: 'string', serviceId: 'string' }, key: ['itemId','rowId'] },
   schoolFlow: { fields: { age: 'string', steps: 'stringList' }, key: ['itemId'] },
@@ -72,6 +72,7 @@ export function validateOverrideItem(item) {
       if (fees.some(row => row.state === 'current') && !(url.hostname === 'gov.eg' || url.hostname.endsWith('.gov.eg'))) return null
       patch[field] = fees
     }
+    else if (type === 'coordinate') {if(typeof v!=='number'||!Number.isFinite(v)||Math.abs(v)>(field==='lat'?90:180))return null;patch[field]=v}
     else if (type === 'string') { const s = cleanString(v); if (s === null) return null; patch[field] = s }
     else {
       if (!Array.isArray(v) || !v.length || v.length > MAX_LIST) return null
@@ -95,6 +96,7 @@ export function validateOverrideItem(item) {
       try { const source=new URL(patch[key]);if(source.protocol!=='https:'||source.username||source.password)return null }catch{return null}
     }
   }
+  if(item.kind==='placeDetails'&&(('lat' in patch)!==('lng' in patch)||patch.lat===0&&patch.lng===0))return null
   if (['embassyDetails','placeDetails'].includes(item.kind)) {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     if (patch.phone && (!/^\+?[\d ()-]{6,35}$/.test(patch.phone) || (patch.phone.match(/\d/g) || []).length < 6)) return null
