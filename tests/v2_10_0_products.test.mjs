@@ -17,7 +17,7 @@ test('Open Food Facts catalogue rows are valid, sourced, dated and carry no boyc
     assert.equal(r.campaignSource, '')
     assert.equal(r.listed, false)
     assert.match(r.source, /^https:\/\/world\.(openfoodfacts|openbeautyfacts|openproductsfacts)\.org\/product\/\d+$/)
-    assert.ok(['2026-11-21','2026-11-22'].includes(r.verifiedAt))
+    assert.ok(['2026-11-21','2026-11-22','2026-11-26'].includes(r.verifiedAt))
     assert.ok(!ids.has(r.id)); ids.add(r.id)
   }
 })
