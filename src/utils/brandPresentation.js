@@ -69,3 +69,11 @@ export function brandCardPresentation(row) {
   if (detail.tone === 'pressure') return { ...detail, tone: 'boycott', sourceTone: 'pressure', policyApplied: true, ar: 'مقاطعة', en: 'Boycott' }
   return { ...detail, ar: 'غير مؤكد', en: 'Unconfirmed' }
 }
+
+// Fixed prominence order for default (not searched) lists: the best-known boycott targets first.
+const PROMINENT_BRANDS = ['pepsi', 'cocacola', 'nescafe', 'sprite', 'mcdonalds', 'kfc', 'nestle', 'starbucks', 'pizzahut', 'burgerking', 'dominos', 'danone', 'carrefour', 'lays', 'fanta', 'oreo', 'nivea', 'loreal', 'unilever', 'pg', 'procterandgamble']
+export function brandProminenceRank(brand) {
+  const key = canonicalBrandKey(brand)
+  const index = PROMINENT_BRANDS.indexOf(key)
+  return index === -1 ? PROMINENT_BRANDS.length : index
+}

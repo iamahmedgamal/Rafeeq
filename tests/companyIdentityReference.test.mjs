@@ -42,7 +42,7 @@ test('identity additions have a source, date and accepted logo without duplicate
 
 test('new card aliases do not assign bare Corona to the chocolate company or merge product lines', async () => {
   const { findBrandReference } = await import('../src/utils/brandPresentation.js')
-  assert.equal(IDENTITY_BRAND_REFERENCE.length, 16)
+  assert.equal(IDENTITY_BRAND_REFERENCE.length, 14)
   assert.equal(findBrandReference('Corona'), null)
   assert.equal(findBrandReference('كورونا'), null)
   assert.equal(findBrandReference('كورونا للشوكولاتة').brand, 'Corona (chocolate)')
@@ -105,11 +105,20 @@ test('V7 and Vicola show the sourced Egyptian-owned, not-boycotted state', async
 
 test('sourced green brands from the 2026-11-27 batch show not-boycotted with a source', async () => {
   const { findBrandReference, brandCardPresentation } = await import('../src/utils/brandPresentation.js')
-  for (const name of ['EVA', 'Fresh', 'Kiriazi', 'TORNADO', 'Oxi', 'Dettol', 'Harpic', 'Vanish', 'Finish', 'Molfix', 'Molped', 'Papia', 'Olympic Electric', 'ديتول', 'مولفيكس']) {
+  for (const name of ['EVA', 'Fresh', 'Kiriazi', 'TORNADO', 'Oxi', 'Dettol', 'Harpic', 'Vanish', 'Finish', 'Molfix', 'Molped', 'Papia', 'Olympic Electric', 'ديتول', 'مولفيكس', 'Domty', 'المراعي', 'Almarai']) {
     const row = findBrandReference(name)
     assert.ok(row, name)
     assert.ok(['egypt-local-verified', 'not-boycotted-verified'].includes(row.tier), name)
     assert.match(row.source, /^https:\/\//)
     assert.equal(brandCardPresentation(row).tone, 'clear', name)
   }
+})
+
+test('default brand lists put the best-known boycott targets first by a fixed order', async () => {
+  const { brandProminenceRank } = await import('../src/utils/brandPresentation.js')
+  const order = ['Pepsi', 'Coca-Cola', 'Nescafe', 'Sprite', "McDonald's", 'KFC']
+  const ranks = order.map(brandProminenceRank)
+  assert.deepEqual([...ranks].sort((a, b) => a - b), ranks)
+  assert.equal(new Set(ranks).size, ranks.length)
+  assert.ok(brandProminenceRank('Unknown brand') > brandProminenceRank('KFC'))
 })
