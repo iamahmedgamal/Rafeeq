@@ -15,7 +15,7 @@ export default function Places({id}){
   const content=usePublishedConfig('appContent',normalizeAppContent)
   const list=useMemo(()=>mergePlaceOverrides(PLACES_BY_SERVICE[id]||[],content.items),[id,content.items])
   const [nearestValue,setNearest]=useState(null)
-  const nearest=nearestValue?{...nearestValue,p:list.find(row=>row.id===nearestValue.p.id)||nearestValue.p}:null
+  const nearest=nearestValue?nearestPlace(list,nearestValue.lat,nearestValue.lng):null
   const [locBusy,setLocBusy]=useState(false)
   const [locErr,setLocErr]=useState('')
   const [showAll,setShowAll]=useState(false)
@@ -25,7 +25,13 @@ export default function Places({id}){
   const [favPlaces,setFavPlaces]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_fav_places')||'[]')}catch{return []}})
   const [sheetValue,setSheet]=useState(null)
   const sheet=sheetValue?(list.find(row=>row.id===sheetValue.id)||sheetValue):null
-  const toggleFavPlace=(e,name)=>{e?.stopPropagation?.();const next=favPlaces.includes(name)?favPlaces.filter(x=>x!==name):[...favPlaces,name];setFavPlaces(next);try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}}
+  const favoriteKey=place=>'place:'+place.id
+  const placeIsFavorite=place=>favPlaces.includes(favoriteKey(place))||favPlaces.includes(place.name)||!!place.originalPlaceName&&favPlaces.includes(place.originalPlaceName)
+  const toggleFavPlace=(e,place)=>{e?.stopPropagation?.();const next=placeIsFavorite(place)?favPlaces.filter(x=>x!==favoriteKey(place)&&x!==place.name&&x!==place.originalPlaceName):[...favPlaces,favoriteKey(place)];setFavPlaces(next);try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}}
+
+  useEffect(()=>{
+    setFavPlaces(previous=>{const next=[...new Set(previous.map(value=>{const place=list.find(p=>p.id&&(value===p.name||value===p.originalPlaceName));return place?'place:'+place.id:value}))];if(JSON.stringify(next)===JSON.stringify(previous))return previous;try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}return next})
+  },[list])
 
   useEffect(()=>{
     if(!sheet)return
@@ -42,15 +48,15 @@ export default function Places({id}){
     if(!res.ok){setLocErr(res.error);setLocBusy(false);return}
     const best=nearestPlace(list,res.lat,res.lng)
     if(!best){setLocErr('مفيش إحداثيات صالحة للمقارنة في الدليل ده. ابحث بالاسم والعنوان.');setLocBusy(false);return}
-    setNearest(best);setLocBusy(false)
+    setNearest({lat:res.lat,lng:res.lng});setLocBusy(false)
   }
 
-  const textEvidence=record=>record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">تعديل إداري بمصدر للحقول: {record.placeTextSource.fields.map(key=>({address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key])).join('، ')} · <bdi>{record.placeTextSource.date}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">مصدر النص</a>. مش تأكيد رسمي أو توثيق للإحداثيات.</p>
+  const textEvidence=record=>record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">تعديل إداري بمصدر للحقول: {record.placeTextSource.fields.map(key=>({name:'الاسم',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي',address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key])).join('، ')} · <bdi>{record.placeTextSource.date}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد رسمي أو توثيق للإحداثيات.</p>
   const govs=['الكل',...Array.from(new Set(list.map(p=>getGovernorate(p.name))))]
   const filteredList=list.filter(p=>{
     if(gov!=='الكل'&&getGovernorate(p.name)!==gov)return false
     if(eveOnly&&!getPlaceStatus(p.hours).isEvening)return false
-    if(favOnly&&!favPlaces.includes(p.name))return false
+    if(favOnly&&!placeIsFavorite(p))return false
     return true
   })
 
@@ -107,7 +113,7 @@ export default function Places({id}){
         <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد الواردة في الدليل، مش حالة تشغيل حية: {sheet.hours}</p><p className="text-xs text-amber-800 dark:text-amber-200">{placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات تقريبية وغير مؤكدة. البحث بالاسم والعنوان، مش توجيه مباشر للدبوس.'}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
           <div><CatalogEvidence record={sheet}/>{textEvidence(sheet)}</div>
-          <button type="button" onClick={e=>toggleFavPlace(e,sheet.name)} className="font-extrabold text-amber-600 dark:text-brass">{favPlaces.includes(sheet.name)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
+          <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-extrabold text-amber-600 dark:text-brass">{placeIsFavorite(sheet)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
           <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?'ابدأ المسار':'ابحث بالاسم والعنوان'}</a>
