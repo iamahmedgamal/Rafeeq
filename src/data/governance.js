@@ -64,6 +64,7 @@ export const SERVICE_GOVERNANCE = {
   'work-permit': {"sourceLabel":"وزارة الداخلية — تصاريح العمل؛ وزارة الخارجية للمسار القنصلي","sourceUrl":"https://www.moi.gov.eg/home/directoryservices","lastVerified":"2026-11-25","nextReview":"2027-02-25","status":"published","feeType":"unconfirmed"},
   'military-cert': {"sourceLabel":"إدارة السجلات العسكرية — القوات المسلحة","sourceUrl":"https://seglat.mod.gov.eg/Application.aspx","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"},
   'travel-permit': {"sourceLabel":"إدارة التجنيد والتعبئة — القوات المسلحة","sourceUrl":"https://tagned.mod.gov.eg/18militaryServiceTravelPermissionC.aspx","lastVerified":"2026-11-25","nextReview":"2027-02-25","status":"published","feeType":"unconfirmed"},
+  'mfa-attestation': {"sourceLabel":"وزارة الخارجية المصرية: مكاتب التصديقات","sourceUrl":"https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure","lastVerified":"2026-11-26","nextReview":"2027-02-26","status":"published","feeType":"unconfirmed"}
 }
 
 export function getServiceGovernance(id) {
