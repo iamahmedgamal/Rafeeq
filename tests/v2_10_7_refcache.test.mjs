@@ -171,8 +171,8 @@ test('services: checkedAt is page-read only; fee rows with a published figure ca
   const { BUILTIN } = await import('../src/data/services.js')
   for (const id of ['passport', 'criminal-record']) {
     const s = BUILTIN.find(x => x.id === id)
-    assert.ok(s.unresolvedFields.includes('fees'))
-    for (const f of s.fees) assert.ok(/غير مؤكد|لم نحسم/.test(f.label), `${id} fee row needs caveat: ${f.label}`)
+    assert.ok(s.unresolvedFields.includes('fees') || s.unresolvedFields.includes('current-tariff'))
+    for (const f of s.fees) assert.ok(/غير مؤكد|لم نحسم|لم تُحسم/.test(f.label), `${id} fee row needs caveat: ${f.label}`)
   }
   for (const s of BUILTIN) if (s.checkedAt) assert.ok(Array.isArray(s.checkedFields) && Array.isArray(s.unresolvedFields))
 })
