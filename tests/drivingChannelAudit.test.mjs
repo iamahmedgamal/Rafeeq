@@ -31,7 +31,7 @@ test('vehicle licence delivery has three exclusions without conflating delivery 
 });
 test('unresolved first licence and professional cases are not recertified by replacement audit',()=>{
  for(const id of ['driving','driving-renew']){
-  const row=service(id);assert(row.unverified);assert.equal(row.checkedAt,'2026-11-22');
-  for(const item of VARIANTS[id].filter(item=>!item.goto&&!['lost','damaged'].includes(item.id)))assert.match(item.note,/غير متحقق حاليًا/);
+  const row=service(id);assert(row.unverified);assert.equal(row.checkedAt,'2026-11-26');assert(row.unresolvedFields.includes('current-national-checklist'));
+  for(const item of VARIANTS[id].filter(item=>!item.goto&&!['lost','damaged'].includes(item.id)))assert.match(item.note,/غير متحقق حاليًا|غير مؤرخة/);
  }
 });
