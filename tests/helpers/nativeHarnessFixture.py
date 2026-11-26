@@ -4,14 +4,14 @@ from pathlib import Path
 script,mode,target=sys.argv[1:]
 os.environ['RUNNER_TEMP']=target
 state={'page':'home','started':False,'checks':0,'dumps':0,'starts':0}
-markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟','products':'دليل المنتجات والبدائل'}
+markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟','products':'بدّل منتجك'}
 labels=['حسابي','بيتك','صلاتك','مواصلات','ورقك','الرئيسية']
 def tree():
  if mode in ['provider-death','generic-death'] and state['starts']==1:return '<hierarchy><node text="Launcher" class="android.widget.TextView"/></hierarchy>'
  nodes=[f'<node text="{markers[state["page"]]}" class="android.widget.TextView" bounds="[10,80][310,150]"/>','<node text="التنقل الرئيسي" bounds="[0,584][320,640]"/>']
  for i,label in enumerate(labels):nodes.append(f'<node text="{label}" class="android.widget.Button" bounds="[{int(i*320/6)},585][{int((i+1)*320/6)},640]"/>')
  if state['page']=='home':
-  nodes+=['<node text="دليل المنتجات والبدائل" class="android.widget.Button" bounds="[16,180][160,260]"/>','<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
+  nodes+=['<node text="بدّل منتجك" class="android.widget.Button" bounds="[16,180][160,260]"/>','<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
  if state['page']=='products':nodes+=['<node text="Coca-Cola" class="android.widget.TextView" bounds="[16,300][160,400]"/>']
  return '<hierarchy>'+''.join(nodes)+'</hierarchy>'
 def fake_run(cmd,**kw):

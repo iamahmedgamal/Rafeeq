@@ -222,14 +222,14 @@ try:
  for cycle in range(0 if accessibility_disabled else 2):
   tap_nav(root,'الرئيسية',width,height)
   root=settle('products-home-'+str(cycle),HOME,width,height)
-  card=find_card(root,'دليل المنتجات')
+  card=find_card(root,'بدّل منتجك')
   for attempt in range(9):
    if card is not None:break
    adb('shell','input','swipe',str(width//2),str(height*4//5),str(width//2),str(height//3),'300');time.sleep(.3)
-   root=dump_tree('find-products-'+str(cycle)+'-'+str(attempt));card=find_card(root,'دليل المنتجات')
+   root=dump_tree('find-products-'+str(cycle)+'-'+str(attempt));card=find_card(root,'بدّل منتجك')
   assert card is not None,'Product home card not reachable'
   began=time.monotonic();tap_node(card,clamp_top=nav_top_of(root))
-  root=settle('products-'+str(cycle),'دليل المنتجات والبدائل',width,height)
+  root=settle('products-'+str(cycle),'بدّل منتجك',width,height)
   for attempt in range(12):
    if root is not None and not any('جاري تحميل السجلات' in text(n) for n in root.iter('node')):break
    time.sleep(.3);root=dump_tree('products-ready-'+str(cycle)+'-'+str(attempt))
