@@ -22,6 +22,7 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone){
 
   if(hMonth===9)return{title:'شهر رمضان المبارك',detail:'نسأل الله أن يتقبل صيامكم وقيامكم.',kind:'ramadan'}
   if(hMonth===12&&hDay===9)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
+  if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay===1))return null
   if(hMonth===1&&hDay===10)return{title:'صيام يوم عاشوراء',detail:'يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه.',kind:'ashura'}
   if(hMonth===1&&hDay===9)return{title:'تاسوعاء (وغداً عاشوراء)',detail:'فرصة لصيام يومي تاسوعاء وعاشوراء.',kind:'ashura'}
   if([13,14,15].includes(hDay))return{title:`الأيام البيض (${hDay} هجرياً)`,detail:'من صيام ثلاثة أيام من كل شهر، كصيام الدهر.',kind:'white'}

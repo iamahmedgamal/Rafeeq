@@ -26,7 +26,7 @@ export function getPlaceStatus(hours='',now=new Date()){
   const curMins=now.getHours()*60+now.getMinutes()
   const openMins=startH*60+startM
   const closeMins=endH*60+endM
-  const isOpen=curMins>=openMins&&curMins<closeMins
+  const isOpen=closeMins>openMins?(curMins>=openMins&&curMins<closeMins):(curMins>=openMins||curMins<closeMins)
   return{isOpen,isEvening,label:isOpen?'مفتوح الآن':'مغلق حالياً'}
 }
 
