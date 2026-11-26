@@ -7,7 +7,9 @@ import VisaCreateEditor from './VisaCreateEditor'
 import VariantCreateEditor from './VariantCreateEditor'
 import SchoolTextEditor from './SchoolTextEditor'
 import {SCHOOL_FLOWS} from '../data/schoolFlows'
-import {EDUCATION_GUIDE} from '../data/schools'
+import {EDUCATION_GUIDE,SCHOOL_PORTALS} from '../data/schools'
+import {EMERGENCY} from '../data/services'
+import {METRO_SUBSCRIPTIONS} from '../data/transit'
 import TravelReferenceEditor from './TravelReferenceEditor'
 import VisaPracticalEditor from './VisaPracticalEditor'
 import { visaPreparation, visaRowId } from '../utils/visaPreparation'
@@ -21,9 +23,9 @@ import { createPortal } from 'react-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FAMILY_VACCINES } from '../data/family'
 import { VARIANTS } from '../data/variants'
-import { EMBASSIES, CONSULAR_SERVICES_GUIDE } from '../data/abroad'
+import { EMBASSIES, CONSULAR_SERVICES_GUIDE, ABROAD_SERVICES } from '../data/abroad'
 import { VISA_GUIDES } from '../data/visaGuides'
-import { CONTENT_KINDS, removeContentItem, embassyCityId, upsertContentItem, validateAppContentPublication } from '../utils/appContent'
+import { CONTENT_KINDS, removeContentItem, embassyCityId, upsertContentItem, validateAppContentPublication, emergencyRowId, schoolPortalRowId, abroadServiceRowId, metroSubscriptionRowId } from '../utils/appContent'
 import { useModal } from '../utils/useModal'
 import { appContentApi } from './appContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
@@ -34,12 +36,16 @@ const NOTE_KINDS = [
  {kind:'placeDetails',title:'المكاتب: اسم وموقع وتواصل',subtitle:'تصحيح مكتب موجود بنفس هويته بمصدر وتاريخ. الإحداثيات تتكتب كزوج، وتفضل تقريبية غير موثقة. مفيش إنشاء هوية أو تغيير خدمات المكتب أو منح حالة تحقق. ترك الإحداثيين فاضيين يرجع لإحداثيات الدليل الأساسي. مراجعة قبل النشر بتعرض التعديل السحابي الكامل.',label:'المكتب المستهدف',fields:[{key:'name',label:'اسم المكتب حسب المصدر'},{key:'lat',label:'خط العرض (latitude)'},{key:'lng',label:'خط الطول (longitude)'},{key:'address',label:'عنوان المكتب'},{key:'hours',label:'مواعيد المكتب حسب المصدر'},{key:'phone',label:'هاتف المكتب'},{key:'url',label:'موقع المكتب (HTTPS)'}],options:EDITABLE_PLACES.map(row=>({id:row.id,label:row.name+' · '+row.id,base:row})),keys:id=>({itemId:id})},
   { kind: 'embassyDetails', title: 'بيانات البعثات: عنوان وتواصل ومواعيد', subtitle: 'نفس البعثات الموجودة، بمصدر وتاريخ لكل حزمة. لا تعديل إحداثيات أو هوية أو حالة تحقق. اكتب الحقول المطلوب استبدالها فقط.', label: 'بيانات البعثة', fields: [{ key: 'address', label: 'عنوان البعثة' }, { key: 'phone', label: 'هاتف البعثة' }, { key: 'hours', label: 'مواعيد البعثة حسب المصدر' }, { key: 'url', label: 'موقع البعثة (HTTPS)' }], options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
   { kind: 'familyVaccines', title: 'بيانات اللقاحات: اسم وطريقة ومكان', subtitle: 'تعديل نصوص بمصدر فقط. مفيش تغيير للأعمار أو عدد الجرعات أو حالة التحقق أو سجلات الأسرة.', label: 'بند اللقاح', fields: [{ key: 'name', label: 'الاسم' }, { key: 'method', label: 'طريقة الإعطاء' }, { key: 'place', label: 'المكان' }], options: FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional].map(row => ({ id: row.id, label: stage.label + ' / ' + row.name, base: row }))), keys: id => ({ itemId: id }) },
+  { kind: 'emergencyNumbers', title: 'أرقام الطوارئ: الاسم والوصف', subtitle: 'مصدر حكومي رسمي (gov.eg) فقط. الرقم نفسه مش بيتغيّر من هنا، وأي رقم تاني داخل النص بيتم رفضه.', label: 'رقم الطوارئ', fields: [{ key: 'name', label: 'اسم الجهة' }, { key: 'note', label: 'وصف الخدمة' }], options: EMERGENCY.map(row => ({ id: emergencyRowId(row[1]), label: row[0] + ' · ' + row[1], base: { name: row[0], note: row[2] } })), keys: id => ({ itemId: id }) },
+  { kind: 'schoolPortal', title: 'بوابات التقديم للمدارس: الاسم والرابط', subtitle: 'الرابط الجديد HTTPS ومن موقع حكومي gov.eg أو نفس موقع الرابط الحالي.', label: 'البوابة', fields: [{ key: 'name', label: 'اسم البوابة' }, { key: 'url', label: 'رابط البوابة (HTTPS)' }], options: SCHOOL_PORTALS.map(row => ({ id: schoolPortalRowId(row.url), label: row.name, base: row })), keys: id => ({ itemId: id }) },
+  { kind: 'abroadService', title: 'روابط المصريين بالخارج: الاسم والرابط', subtitle: 'الرابط الجديد HTTPS ومن موقع حكومي gov.eg أو دومين قنصليات رسمي أو نفس موقع الرابط الحالي.', label: 'الرابط الرسمي', fields: [{ key: 'name', label: 'اسم الخدمة' }, { key: 'url', label: 'الرابط (HTTPS)' }], options: ABROAD_SERVICES.map(row => ({ id: abroadServiceRowId(row.url), label: row.name, base: row })), keys: id => ({ itemId: id }) },
+  { kind: 'metroSubscription', title: 'اشتراكات المترو: السعر والملاحظة', subtitle: 'السعر رقم بالجنيه بالشكل 310 ج أو 310 – 390 ج. المصدر جهة حكومية gov.eg أو دليل المشغّل المنشور.', label: 'بند الاشتراك', fields: [{ key: 'price', label: 'السعر' }, { key: 'note', label: 'ملاحظة السعر' }], options: METRO_SUBSCRIPTIONS.flatMap(group => group.items.map(row => ({ id: metroSubscriptionRowId(group.group, row.label), label: group.group + ' / ' + row.label, base: { price: row.price, note: '' } }))), keys: id => ({ itemId: id }) },
   { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
   { kind: 'visaNote', title: 'ملاحظة على نوع تأشيرة', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر الشروط ولا الرسوم.', label: 'نوع التأشيرة', options: VISA_GUIDES.flatMap(g => g.types.map(t => ({ id: `${g.id}/${t.id}`, label: `${g.country} / ${t.name || t.id}` }))), keys: id => { const [countryId, typeId] = id.split('/'); return { countryId, typeId } } }
 ]
 const keyText = item => JSON.stringify([item.kind, ...CONTENT_KINDS[item.kind].key.map(key => item[key])])
 const editable = Object.entries(VARIANTS).flatMap(([serviceId, list]) => list.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
-const fieldNames = { serviceIds:'الخدمات المرتبطة بالمكتب', serviceId: 'خدمة استخراج مرتبطة',country:'الدولة بالعربي',countryEn:'الدولة بالإنجليزي',age:'شروط السن',title:'عنوان الدليل',points:'نقاط الدليل', issuerText:'وصف جهة استخراج الورقة',issuerUrl:'رابط جهة استخراج الورقة',issuerDirectoryUrl:'دليل فروع جهة الورقة', intro:'مقدمة الدولة',visaCentersNote:'ملاحظة الفروع',city:'المدينة',addressNote:'تنبيه العنوان',email:'البريد',days:'أيام استقبال الطلبات',appointmentHours:'فترات المواعيد', name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', where: 'جهة التقديم', text: 'نص البند', classification: 'تصنيف البند', costs: 'بنود التكلفة', medical: 'الفحص الطبي', eligibility: 'مين يقدر يقدّم', caveats: 'تنبيهات التأشيرة', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم', address: 'العنوان', phone: 'الهاتف', hours: 'المواعيد', url: 'الموقع',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي' }
+const fieldNames = { name:'الاسم',url:'الرابط',price:'السعر', serviceIds:'الخدمات المرتبطة بالمكتب', serviceId: 'خدمة استخراج مرتبطة',country:'الدولة بالعربي',countryEn:'الدولة بالإنجليزي',age:'شروط السن',title:'عنوان الدليل',points:'نقاط الدليل', issuerText:'وصف جهة استخراج الورقة',issuerUrl:'رابط جهة استخراج الورقة',issuerDirectoryUrl:'دليل فروع جهة الورقة', intro:'مقدمة الدولة',visaCentersNote:'ملاحظة الفروع',city:'المدينة',addressNote:'تنبيه العنوان',email:'البريد',days:'أيام استقبال الطلبات',appointmentHours:'فترات المواعيد', name: 'الاسم', docs: 'الأوراق', steps: 'الخطوات', where: 'جهة التقديم', text: 'نص البند', classification: 'تصنيف البند', costs: 'بنود التكلفة', medical: 'الفحص الطبي', eligibility: 'مين يقدر يقدّم', caveats: 'تنبيهات التأشيرة', note: 'الملاحظة', method: 'طريقة الإعطاء', place: 'المكان', online: 'طريقة التقديم', duration: 'المدة', fees: 'الرسوم', address: 'العنوان', phone: 'الهاتف', hours: 'المواعيد', url: 'الموقع',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي' }
 function itemTitle(item) {
   if(['schoolDocument','schoolDocumentCreate'].includes(item.kind))return `بند مدرسة ${item.itemId} / ${item.rowId}`
   if(item.kind==='visaCreate')return `${item.patch.country} / ${item.patch.name} · ${item.countryId}/${item.typeId}`
@@ -51,6 +57,10 @@ function itemTitle(item) {
   if(item.kind==='schoolFlow')return SCHOOL_FLOWS.find(row=>row.id===item.itemId)?.label||item.itemId
   if(item.kind==='schoolGuide')return EDUCATION_GUIDE.find(row=>row.id===item.itemId)?.title||item.itemId
   if (item.kind === 'consularGuide') return CONSULAR_SERVICES_GUIDE.find(row=>row.id===item.itemId)?.title || item.itemId
+  if (item.kind === 'emergencyNumbers') return (EMERGENCY.find(row => emergencyRowId(row[1]) === item.itemId) || [item.itemId]).slice(0, 2).join(' · ')
+  if (item.kind === 'schoolPortal') return SCHOOL_PORTALS.find(row => schoolPortalRowId(row.url) === item.itemId)?.name || item.itemId
+  if (item.kind === 'abroadService') return ABROAD_SERVICES.find(row => abroadServiceRowId(row.url) === item.itemId)?.name || item.itemId
+  if (item.kind === 'metroSubscription') { for (const group of METRO_SUBSCRIPTIONS) { const row = group.items.find(r => metroSubscriptionRowId(group.group, r.label) === item.itemId); if (row) return group.group + ' / ' + row.label } return item.itemId }
   if (item.kind === 'familyVaccines') return FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).find(row => row.id === item.itemId)?.name || item.itemId
   const guide = VISA_GUIDES.find(row => row.id === item.countryId)
   if(item.kind==='travelOverview')return guide?.country||item.countryId
@@ -215,3 +225,4 @@ export default function AdminAppContent() {
     <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
   </fieldset>
 }
+
