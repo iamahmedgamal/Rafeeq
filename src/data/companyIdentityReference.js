@@ -1,13 +1,6 @@
 // Identity sources only. Inclusion is not a boycott/no-boycott verdict.
 export const IDENTITY_BRAND_REFERENCE = [
   {
-    "brand": "Domty",
-    "company": "Domty",
-    "tier": "brand-identity",
-    "source": "https://domty.org/about-us/",
-    "checkedAt": "2026-11-22"
-  },
-  {
     "brand": "Abu Auf",
     "company": "Abu Auf",
     "tier": "brand-identity",
@@ -27,13 +20,6 @@ export const IDENTITY_BRAND_REFERENCE = [
     "tier": "brand-identity",
     "source": "https://www.armagroupeg.com/bisco-masr/",
     "checkedAt": "2026-11-22"
-  },
-{
-    "brand": "Almarai",
-    "company": "Almarai",
-    "tier": "brand-identity",
-    "source": "https://www.almarai.com/en/",
-    "checkedAt": "2026-11-26"
   },
   {
     "brand": "McVitie's",

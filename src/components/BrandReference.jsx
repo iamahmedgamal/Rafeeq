@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
 import { BRAND_LOGOS } from '../data/brandLogos'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
-import { brandPresentation, brandCardPresentation, brandReferenceMatches } from '../utils/brandPresentation'
+import { brandPresentation, brandCardPresentation, brandProminenceRank, brandReferenceMatches } from '../utils/brandPresentation'
 import BrandMark from './BrandMark'
 
 const link = 'break-words font-bold text-brand underline dark:text-mint'
@@ -28,7 +28,7 @@ export function BrandSourceDetails({ row, tr }) {
 export default function BrandReference({ tr }) {
   const [term, setTerm] = useState('')
   const [expanded, setExpanded] = useState(false)
-  const rows = BOYCOTT_BRAND_REFERENCE.filter(row => brandReferenceMatches(row, term)).sort((a, b) => Number(Boolean(BRAND_LOGOS[canonicalBrandKey(b.brand)])) - Number(Boolean(BRAND_LOGOS[canonicalBrandKey(a.brand)])))
+  const rows = BOYCOTT_BRAND_REFERENCE.filter(row => brandReferenceMatches(row, term)).sort((a, b) => (term.trim() ? 0 : brandProminenceRank(a.brand) - brandProminenceRank(b.brand)) || Number(Boolean(BRAND_LOGOS[canonicalBrandKey(b.brand)])) - Number(Boolean(BRAND_LOGOS[canonicalBrandKey(a.brand)])))
   const shown = term.trim() || expanded ? rows : rows.slice(0, 8)
   return <section className="space-y-3 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label={tr('الشركات والعلامات ومصادر المقاطعة', 'Companies, brands and boycott sources')}>
     <div><h2 className="text-base font-extrabold text-nile dark:text-white">{tr('الشركات والعلامات', 'Companies and brands')}</h2><p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('اختار الشركة عشان تشوف السبب والمصدر وتاريخ المراجعة. غير مؤكد يعني معلوماتنا مش كفاية، مش غير مقاطعة.', 'Open a company for its reason, source and review date. Unconfirmed means not enough evidence, not not-boycotted.')}</p></div>

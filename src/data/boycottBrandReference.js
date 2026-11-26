@@ -543,6 +543,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "checkedAt": "2026-11-26"
   },
   {
+    "brand": "Domty",
+    "company": "Arabian Food Industries (Domty)",
+    "tier": "egypt-local-verified",
+    "source": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
+    "checkedAt": "2026-11-26"
+  },
+  {
+    "brand": "Almarai",
+    "company": "Almarai Company",
+    "tier": "not-boycotted-verified",
+    "source": "https://albadeel.org/%d8%a7%d9%84%d9%85%d8%b1%d8%a7%d8%b9%d9%8a-almarai/",
+    "checkedAt": "2026-11-26"
+  },
+  {
     "brand": "Obour Land",
     "company": "Obour Land for Food Industries",
     "tier": "egypt-local-verified",
