@@ -73,6 +73,7 @@ export function enrSampleNote(train){
 // Records whose number, direction or class conflicts with the official sample. The title says so up front,
 // because a confident title with a warning below still reads as a confirmed schedule.
 export function enrRecordFlag(train){
+  if(train?.sampleDate)return ''
   const no=trainNumber(train?.no)
   if(no==='2032')return 'غير مؤكد: الرقم أو الموعد'
   if(no==='2026'&&/^القاهرة/.test(String(train?.line||'')))return 'غير مؤكد: الرقم أو الاتجاه'
