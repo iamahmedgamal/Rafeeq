@@ -1,0 +1,23 @@
+name: unpack-329c
+on:
+  push:
+    branches: [release-329c]
+    paths: ['.github/workflows/*unpack329c.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle
+        run: |
+          B=$(ls *bundle329c.tgz | head -1)
+          sha256sum "$B"
+          tar xzf "$B"
+          git rm -q -f "$B"
+          git config user.name "rafeeq-release"
+          git config user.email "release@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Rafeeq 329c: unpack release bundle"
+          git push
