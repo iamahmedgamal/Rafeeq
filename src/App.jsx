@@ -71,6 +71,7 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {withReferral} from './utils/referralLink'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
@@ -421,7 +422,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const tier=getTierForPoints(cStats.points||0)
   const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
   const shareBase=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقط هدية فوراً:').replace(/\{CODE\}/g,myRefCode)
-  const shareLink=(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://rafeeq-eg.vercel.app/')
+  const shareLink=withReferral(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||'https://rafeeq-eg.vercel.app/',myRefCode)
   const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:shareBase,url:shareLink,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')}
   const prayersOn=Object.values(nprefs.prayers||{}).filter(v=>v!=='off').length
   const frameOwned=frame=>rewardGrants.some(item=>item.kind==='frame'&&item.target===frame)
