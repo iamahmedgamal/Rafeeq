@@ -1,4 +1,11 @@
-import crypto from 'node:crypto'
+// Runtime-neutral RS256 signer (Web Crypto): works on Node 18+ and Cloudflare Workers,
+// so the same file serves Vercel today and Pages Functions after the move.
+async function signJwtRS256(data, pem) {
+  const der = Uint8Array.from(atob(pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '')), c => c.charCodeAt(0))
+  const key = await globalThis.crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await globalThis.crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(data))
+  return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
 
 const b64url = s => Buffer.from(s).toString('base64url')
 
@@ -29,7 +36,7 @@ export async function getGoogleAccessToken(sa, scopes = ['https://www.googleapis
     iat: now,
     exp: now + 3600
   }))
-  const sig = crypto.sign('RSA-SHA256', Buffer.from(`${header}.${claim}`), sa.private_key).toString('base64url')
+  const sig = await signJwtRS256(`${header}.${claim}`, sa.private_key)
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -195,3 +202,4 @@ export async function isDeadTokenResponse(r) {
   if (r.status === 404) return true
   try { const j = await r.clone().json(); const s = JSON.stringify(j); return /UNREGISTERED|registration-token-not-registered/.test(s) || (r.status === 400 && /INVALID_ARGUMENT/.test(s) && /token/i.test(s)) } catch { return false }
 }
+

@@ -3,6 +3,7 @@ const EXACT_ORIGINS = new Set([
   'https://rafeeq.app',
   'https://www.rafeeq.app',
   'https://rafeeq-eg.vercel.app',
+  'https://rafeeq-eg.pages.dev',
   'https://rafeeq-iamahmedgamalag-1645.vercel.app',
   'capacitor://localhost',
   'ionic://localhost',
@@ -11,6 +12,7 @@ const EXACT_ORIGINS = new Set([
 ])
 
 const PATTERN_ORIGINS = [
+  /^https:\/\/[a-z0-9-]+\.rafeeq-eg\.pages\.dev$/,
   /^https:\/\/rafeeq-[a-z0-9-]+-iamahmedgamalag-1645\.vercel\.app$/,
   /^http:\/\/localhost:\d{2,5}$/,
   /^http:\/\/127\.0\.0\.1:\d{2,5}$/
@@ -39,3 +41,4 @@ export function applyCors(req, res, methods = 'GET, POST, OPTIONS') {
   }
   return false
 }
+
