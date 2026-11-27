@@ -85,6 +85,9 @@ async function buildReq(request, url) {
     headers,
     query: buildQuery(url),
     body,
+    // Cloudflare geo/metadata object (undefined on Vercel, which keeps the
+    // Vercel header path below authoritative there).
+    cf: request.cf || undefined,
     socket: undefined,
     on() {},
     end() {}

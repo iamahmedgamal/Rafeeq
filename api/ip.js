@@ -81,11 +81,12 @@ export default async function handler(req, res) {
   if (req.query?.radio !== undefined || /[?&]radio(=|&|$)/.test(String(req.url || ''))) return handleRadio(req, res)
   const fwd = req.headers['x-forwarded-for']
   const ip = (typeof fwd === 'string' ? fwd.split(',')[0] : Array.isArray(fwd) ? fwd[0] : '') || req.headers['x-real-ip'] || req.socket?.remoteAddress || ''
-  const countryCode = String(req.headers['x-vercel-ip-country'] || req.headers['cf-ipcountry'] || '').trim().toUpperCase()
+  const cf = req.cf || {}
+  const countryCode = String(req.headers['x-vercel-ip-country'] || req.headers['cf-ipcountry'] || cf.country || '').trim().toUpperCase()
   let city = ''
-  try { city = decodeURIComponent(String(req.headers['x-vercel-ip-city'] || '').trim()) } catch { city = String(req.headers['x-vercel-ip-city'] || '').trim() }
-  const region = String(req.headers['x-vercel-ip-country-region'] || '').trim()
-  const timezone = String(req.headers['x-vercel-ip-timezone'] || '').trim()
+  try { city = decodeURIComponent(String(req.headers['x-vercel-ip-city'] || cf.city || '').trim()) } catch { city = String(req.headers['x-vercel-ip-city'] || cf.city || '').trim() }
+  const region = String(req.headers['x-vercel-ip-country-region'] || cf.regionCode || cf.region || '').trim()
+  const timezone = String(req.headers['x-vercel-ip-timezone'] || cf.timezone || '').trim()
   const countryName = COUNTRY_NAMES_AR[countryCode] || (countryCode ? countryCode : '')
   res.status(200).json({
     ip: String(ip).trim(),
