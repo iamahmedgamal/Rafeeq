@@ -4,7 +4,7 @@ import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Smartphone, Sparkles, Star, Train, Users, Wifi, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Sparkles, Star, Train, Users, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
@@ -70,6 +70,32 @@ function PlayBadge({ href, top, name, size = '' }) {
   )
 }
 
+function CountUp({ to, prefix = '' }) {
+  const ref = useRef(null)
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced || typeof IntersectionObserver === 'undefined') { setN(to); return }
+    let raf
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return
+      io.disconnect()
+      const t0 = performance.now()
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / 1500)
+        setN(Math.round(to * (1 - Math.pow(1 - p, 3))))
+        if (p < 1) raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf) }
+  }, [to])
+  return <span ref={ref}>{prefix}{n}</span>
+}
+
 export default function SiteLanding() {
   const lang='ar'
   const en = lang === 'en'
@@ -120,10 +146,21 @@ export default function SiteLanding() {
     return () => { root.lang = previousLang; root.dir = previousDir }
   }, [lang, en])
 
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.rs-reveal'))
+    if (!els.length) return
+    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced || typeof IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('rs-in')); return }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('rs-in'); io.unobserve(entry.target) } })
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' })
+    els.forEach(el => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
-  const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '')
   const dlUrl = androidRelease?.apkUrl || APK_URL
-  const dlLabel = copy.landingCta || (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
+  const dlLabel = copy.landingCta || tx('حمّل التطبيق لأندرويد', 'Download for Android')
   const trackDl = event => { lastDownload.current = event.currentTarget; try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl || 'https://www.facebook.com/app.rafeeq'], ['Instagram', 'إنستجرام', cfg.igUrl || 'https://www.instagram.com/app.rafeeq'], ['TikTok', 'تيك توك', cfg.ttUrl || 'https://www.tiktok.com/@app.rafeeq'], ['Threads', 'ثريدز', cfg.threadsUrl || 'https://www.threads.com/@app.rafeeq'], ['X', 'إكس', cfg.xUrl || 'https://x.com/app_rafeeq'], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
 
@@ -156,6 +193,24 @@ export default function SiteLanding() {
     [tx('بياناتي في أمان؟', 'Is my data safe?'), tx('صور الخزنة بتتحفظ على جهازك ومش بتترفع. محادثات المساعد بتتحفظ، فمتكتبش فيها بيانات حساسة. تقدر تحذف حسابك من التطبيق؛ سجلات المعاملات والتدقيق ليها استثناءات موضحة في سياسة الخصوصية.', 'Vault images stay on your device. Assistant chats are stored, so do not enter sensitive data. Account deletion is available in the app; transaction and audit-record exceptions are explained in the privacy policy.')],
   ]
 
+  const autoRotate = useRef(true)
+  const hoverPause = useRef(false)
+  const featureIds = useRef([])
+  useEffect(() => { featureIds.current = FEATURES.map(f => f.id) })
+  useEffect(() => {
+    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
+    const timer = setInterval(() => {
+      if (!autoRotate.current || hoverPause.current || document.visibilityState === 'hidden') return
+      setFeature(current => {
+        const ids = featureIds.current
+        const i = ids.indexOf(current)
+        return ids[(i + 1) % ids.length] || current
+      })
+    }, 7000)
+    return () => clearInterval(timer)
+  }, [])
+
   const download = { href: dlUrl, label: dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: trackDl }
   const selectFeatureByKey = event => {
     const index = FEATURES.findIndex(item => event.target.id === `feature-tab-${item.id}`)
@@ -169,6 +224,7 @@ export default function SiteLanding() {
     else if (event.key === back) next = (index + FEATURES.length - 1) % FEATURES.length
     else return
     event.preventDefault()
+    autoRotate.current = false
     const id = FEATURES[next].id
     setFeature(id)
     document.getElementById(`feature-tab-${id}`)?.focus()
@@ -210,7 +266,7 @@ export default function SiteLanding() {
       <section id="top" className="rs-hero">
         <div className={'rs-wrap rs-hero-grid'+(showMockups?'':' rs-hero-centered')}>
           <div className="rs-hero-copy">
-            <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{androidRelease?tx(`Android · الإصدار ${androidRelease.version}`,`Android · Version ${androidRelease.version}`):tx('رفيق لأندرويد','Rafeeq for Android')}</span>
+            <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{tx('رفيق لأندرويد','Rafeeq for Android')}</span>
             <h1 className="rs-h1">{copy.landingTitle || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="rs-accent">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
             <p className="rs-sub">{copy.landingSubtitle || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.')}</p>
             <div className="rs-cta-row">
@@ -219,11 +275,8 @@ export default function SiteLanding() {
                 : <DownloadLink {...download} big />}
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            {playStoreUrl && dlUrl && <div className="rs-cta-row" style={{ marginTop: 12 }}>
-              <DownloadLink {...download} label={tx('أو حمّل ملف APK مباشرة', 'Or download the APK directly')} />
-            </div>}
             <ul className="rs-trust">
-              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('معمول لمصر', 'Made for Egypt')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
+              {[[Check, tx('مجاني', 'Free')], [Train, tx('+100 محطة مترو وقطار', '100+ metro and train stations')], [BookOpen, tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
           </div>
           {showMockups && <>
@@ -238,23 +291,31 @@ export default function SiteLanding() {
         </div>
       </section>
 
+      <section className="rs-stats" aria-label={tx('رفيق في لمحة', 'Rafeeq at a glance')}>
+        <div className="rs-wrap rs-stats-grid">
+          <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={100} prefix="+" /></span><span className="rs-stat-label">{tx('محطة مترو وقطار', 'Metro and train stations')}</span></div>
+          <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={30} prefix="+" /></span><span className="rs-stat-label">{tx('مكتب سجل مدني وتأمينات', 'Civil registry and insurance offices')}</span></div>
+          <div className="rs-stat rs-reveal"><span className="rs-stat-num"><BookOpen size={26} aria-hidden="true" /></span><span className="rs-stat-label">{tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')}</span></div>
+        </div>
+      </section>
+
       {active&&<section id="features" className="rs-section" tabIndex={-1}>
         <div className="rs-wrap">
-          <header className="rs-sec-head">
+          <header className="rs-sec-head rs-reveal">
             <p className="rs-eyebrow">{tx('المميزات', 'Features')}</p>
             <h2 className="rs-h2">{tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')}</h2>
             {showMockups && <p className="rs-lead">{tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.')}</p>}
           </header>
-          <div className="rs-tabs" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
+          <div className="rs-tabs rs-reveal" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
             {FEATURES.map(({ id, icon: Icon, title }) => {
               const selected = id === active.id
               return <button type="button" key={id} id={`feature-tab-${id}`} role="tab" tabIndex={selected ? 0 : -1}
-                aria-selected={selected} aria-controls="feature-panel" onClick={() => setFeature(id)} className="rs-tab">
+                aria-selected={selected} aria-controls="feature-panel" onClick={() => { autoRotate.current = false; setFeature(id) }} className="rs-tab">
                 <Icon size={16} aria-hidden="true"/>{title}
               </button>
             })}
           </div>
-          <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className="rs-feature-panel">
+          <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className="rs-feature-panel rs-reveal" onMouseEnter={() => { hoverPause.current = true }} onMouseLeave={() => { hoverPause.current = false }}>
             <div>
               <div key={active.id} className="rs-fade rs-feature-card">
                 <span className="rs-feature-icon"><active.icon size={24} aria-hidden="true" /></span>
@@ -270,7 +331,7 @@ export default function SiteLanding() {
 
       <section id="how" className="rs-section" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
         <div className="rs-wrap">
-          <header className="rs-sec-head">
+          <header className="rs-sec-head rs-reveal">
             <p className="rs-eyebrow">{tx('إزاي تبدأ', 'Get started')}</p>
             <h2 className="rs-h2">{tx('3 خطوات وتبقى جاهز', 'Ready in three steps')}</h2>
           </header>
@@ -278,7 +339,7 @@ export default function SiteLanding() {
             {[[Download, tx('حمّل رفيق', 'Download Rafeeq'), tx('من الزرار هنا، والتحديثات الجاية بتوصلك جوه التطبيق.', 'From the button here; updates arrive inside the app.')],
               [ShieldCheck, tx('ادخل بجوجل أو من غير حساب', 'Sign in or skip'), tx('التطبيق شغال من غير حساب. الحساب بيحفظ رسايلك ويديلك كود دعوة.', 'Works without an account. Signing in keeps your messages and gives you an invite code.')],
               [Bot, tx('اختار اللي محتاجه', 'Browse sections'), tx('افتح القسم اللي محتاجه من الصفحة الرئيسية أو البحث.','Open a section from the home screen or search.')]].map(([I, t, b], i) => (
-              <li key={t} className="rs-step">
+              <li key={t} className="rs-step rs-reveal">
                 <span className="rf-num" aria-hidden="true">{i + 1}</span>
                 <span className="rs-step-icon"><I size={21} aria-hidden="true" /></span>
                 <h3>{t}</h3>
@@ -290,7 +351,7 @@ export default function SiteLanding() {
 
       <section className="rs-section" style={{ paddingBlock: 40 }}>
         <div className="rs-wrap">
-          <div className="rs-invite">
+          <div className="rs-invite rs-reveal">
             <div>
               <span className="rs-pill"><Gift size={14} aria-hidden="true" />{tx('ادعُ صحابك', 'Invite friends')}</span>
               <h2>{tx('شارك كود دعوتك مع صحابك', 'Share your invite code with friends')}</h2>
@@ -307,17 +368,17 @@ export default function SiteLanding() {
 
       {cfg.landingShowPlans !== false && <section id="pro" className="rs-section" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
         <div className="rs-wrap">
-          <header className="rs-sec-head">
+          <header className="rs-sec-head rs-reveal">
             <p className="rs-eyebrow">{tx('الباقات', 'Plans')}</p>
             <h2 className="rs-h2">{tx('مجاني للكل، وبرو لمزايا أكتر', 'Free for everyone, Pro for more')}</h2>
           </header>
           <div className="rs-plans">
-            <div className="rs-plan">
+            <div className="rs-plan rs-reveal">
               <h3>{tx('مجاني', 'Free')}</h3>
               <p className="rs-plan-price">0 <small>{tx('جنيه', 'EGP')}</small></p>
               <ul>{[tx('كل المصالح والمواصلات والصلاة والأسرة', 'All services, transit, prayer and family'), tx(`خزنة بسعة ${policy.freeDocuments} مستند في المجاني`, `Vault with ${policy.freeDocuments} document slots on Free`), tx('المساعد الذكي بعدد أسئلة يومي', 'Assistant with daily questions'), tx('المجتمع والنقاط وكود الدعوة', 'Community, points and invite code')].map(p => <li key={p}><Check size={17} aria-hidden="true" />{p}</li>)}</ul>
             </div>
-            <div className="rs-plan rs-plan-pro">
+            <div className="rs-plan rs-plan-pro rs-reveal">
               <span className="rs-plan-flag"><Star size={11} aria-hidden="true" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
               <h3>{tx('برو', 'Pro')}</h3>
               <ul>{[tx(`خزنة بسعة لحد ${policy.proDocuments} مستند`, `Vault with up to ${policy.proDocuments} document slots`), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p}><Check size={17} aria-hidden="true" />{p}</li>)}</ul>
@@ -328,13 +389,13 @@ export default function SiteLanding() {
 
       {cfg.landingShowFaq !== false && <section id="faq" className="rs-section" tabIndex={-1}>
         <div className="rs-wrap">
-          <header className="rs-sec-head">
+          <header className="rs-sec-head rs-reveal">
             <p className="rs-eyebrow">{tx('الأسئلة', 'FAQ')}</p>
             <h2 className="rs-h2">{tx('أسئلة بتتسأل كتير', 'Frequently asked')}</h2>
           </header>
           <div className="rs-faq">
             {FAQ.map(([q, a], i) => (
-              <div key={i+q} className="rs-faq-item">
+              <div key={i+q} className="rs-faq-item rs-reveal">
                 <button onClick={() => setFaq(faq === i ? -1 : i)} aria-expanded={faq === i} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
                 <p id={`faq-answer-${i}`} hidden={faq !== i} className="rs-fade rs-faq-a">{a}</p>
               </div>))}
@@ -342,7 +403,7 @@ export default function SiteLanding() {
         </div>
       </section>}
 
-      <section className="rs-section rs-final">
+      <section className="rs-section rs-final rs-reveal">
         <div className="rs-wrap">
           <img src="/icon.svg" width="72" height="72" alt="" />
           <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل مشوار', 'Take Rafeeq on every errand')}</h2>
@@ -375,9 +436,14 @@ export default function SiteLanding() {
               <li><a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a></li>
               <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
             </ul>
-            {cfg.landingShowSupport !== false && <div className="rs-support">
-              {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo />{tx('ادعمنا (تبرع اختياري)', 'Support (optional donation)')}</a>}
-              {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo />PayPal</a>}
+            {cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && <div className="rs-support-block">
+              <p className="rs-support-title">{tx('ادعمنا', 'Support us')}</p>
+              <p>{tx('رفيق مجاني وبيفضل مجاني للكل.', 'Rafeeq is free, and stays free for everyone.')}</p>
+              <p>{tx('لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر.', 'If it helped you, your support keeps us building.')}</p>
+              <div className="rs-support">
+                {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="rs-support-btn"><InstaPayLogo />{tx('انستاباي', 'InstaPay')}</a>}
+                {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="rs-support-btn"><PayPalLogo />{tx('باي بال', 'PayPal')}</a>}
+              </div>
             </div>}
             {!!socials.length && <div className="rs-socials">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a}>{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
           </div>
@@ -398,3 +464,4 @@ export default function SiteLanding() {
     </div>
   )
 }
+
