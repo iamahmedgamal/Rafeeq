@@ -147,7 +147,8 @@ export default function SiteLanding() {
   }, [lang, en])
 
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.rs-reveal'))
+    // no dep array: late-rendered reveals (e.g. dashboard FAQs after settings load) get observed too
+    const els = Array.from(document.querySelectorAll('.rs-reveal:not(.rs-in)'))
     if (!els.length) return
     const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced || typeof IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('rs-in')); return }
@@ -156,7 +157,7 @@ export default function SiteLanding() {
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' })
     els.forEach(el => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  })
 
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   const dlUrl = androidRelease?.apkUrl || APK_URL
