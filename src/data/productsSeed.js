@@ -5001,5 +5001,143 @@ export const EGYPT_PRODUCTS_SEED = [
       "Cheetos"
     ],
     "alternatives": []
+  },
+  {
+    "name": "كنور",
+    "nameEn": "Knorr",
+    "source": "https://www.buycott.com/upc/6221155123763",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221155123763",
+    "id": "06221155123763",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Knorr",
+    "parent": "Unilever",
+    "origin": "بريطانيا/هولندا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Knorr من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%86%d9%88%d8%b1-knorr/",
+    "logo": "/product-logos/06221155123763.webp",
+    "category": "food",
+    "aliases": [
+      "كنور",
+      "Knorr"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "كنور",
+    "nameEn": "Knorr",
+    "source": "https://www.buycott.com/upc/6221155096593",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221155096593",
+    "id": "06221155096593",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Knorr",
+    "parent": "Unilever",
+    "origin": "بريطانيا/هولندا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Knorr من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%86%d9%88%d8%b1-knorr/",
+    "logo": "/product-logos/06221155096593.webp",
+    "category": "food",
+    "aliases": [
+      "كنور",
+      "Knorr"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "كنور",
+    "nameEn": "Knorr",
+    "source": "https://www.buycott.com/upc/6221048810176",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221048810176",
+    "id": "06221048810176",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Knorr",
+    "parent": "Unilever",
+    "origin": "بريطانيا/هولندا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Knorr من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%86%d9%88%d8%b1-knorr/",
+    "logo": "/product-logos/06221048810176.webp",
+    "category": "food",
+    "aliases": [
+      "كنور",
+      "Knorr"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "بريل",
+    "nameEn": "Pril",
+    "source": "https://www.buycott.com/upc/6221143086643",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221143086643",
+    "id": "06221143086643",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Pril",
+    "parent": "Henkel",
+    "origin": "ألمانيا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Pril من منتجات Henkel ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%a8%d8%b1%d9%8a%d9%84-pril/",
+    "logo": "/product-logos/06221143086643.webp",
+    "category": "cleaning",
+    "aliases": [
+      "بريل",
+      "Pril"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "بريل",
+    "nameEn": "Pril",
+    "source": "https://www.buycott.com/upc/6221143087398",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221143087398",
+    "id": "06221143087398",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Pril",
+    "parent": "Henkel",
+    "origin": "ألمانيا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Pril من منتجات Henkel ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%a8%d8%b1%d9%8a%d9%84-pril/",
+    "logo": "/product-logos/06221143087398.webp",
+    "category": "cleaning",
+    "aliases": [
+      "بريل",
+      "Pril"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "بريل",
+    "nameEn": "Pril",
+    "source": "https://www.buycott.com/upc/6221143093290",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221143093290",
+    "id": "06221143093290",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Pril",
+    "parent": "Henkel",
+    "origin": "ألمانيا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Pril من منتجات Henkel ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%a8%d8%b1%d9%8a%d9%84-pril/",
+    "logo": "/product-logos/06221143093290.webp",
+    "category": "cleaning",
+    "aliases": [
+      "بريل",
+      "Pril"
+    ],
+    "alternatives": []
   }
 ]
