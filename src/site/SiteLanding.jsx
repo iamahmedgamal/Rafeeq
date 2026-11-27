@@ -274,7 +274,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
         </div>
       </Section>
 
-      {cfg.landingShowPlans !== false && <Section id="pro" className="bg-white dark:bg-night-2" eyebrow={tx('الباقات', 'Plans')} title={tx('مجاني للكل، وبرو لو حبيت تدعمنا', 'Free for everyone, Pro if you want to support us')}>
+      {cfg.landingShowPlans !== false && <Section id="pro" className="bg-white dark:bg-night-2" eyebrow={tx('الباقات', 'Plans')} title={tx('مجاني للكل، وبرو لمزايا أكتر', 'Free for everyone, Pro for more')}>
         <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
           <div className="rounded-[24px] border border-line bg-paper p-7 dark:border-night-line dark:bg-night">
             <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('مجاني', 'Free')}</h3>
@@ -329,7 +329,7 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
               <li><a href="mailto:rafeeqapp.eg@gmail.com" className="hover:text-brand" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
             </ul>
             {cfg.landingShowSupport !== false && <div className="mt-4 flex flex-wrap gap-2">
-              {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[12px] font-bold text-white"><InstaPayLogo />{tx('ادعمنا', 'Support')}</a>}
+              {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[12px] font-bold text-white"><InstaPayLogo />{tx('ادعمنا (تبرع اختياري)', 'Support (optional donation)')}</a>}
               {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile dark:bg-night dark:text-white"><PayPalLogo />PayPal</a>}
             </div>}
             {!!socials.length && <div className="mt-3 flex flex-wrap gap-2">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a} className="grid h-9 min-w-9 place-items-center rounded-lg bg-paper px-2 text-[12px] font-bold text-nile hover:text-brand dark:bg-night dark:text-slate-200">{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
