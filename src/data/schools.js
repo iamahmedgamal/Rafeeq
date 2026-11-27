@@ -108,9 +108,11 @@ const SCHOOLS_RAW = [
     "address": "شارع أحمد فخري، المنطقة السادسة، مدينة نصر",
     "phone": "",
     "fees": "مصروفات الصف والمسار والسنة غير مؤكدة؛ راجع المدرسة",
-    "lat": 30.0685,
-    "lng": 31.3389,
-    "url": "https://egyptschools.info/"
+    "lat": 30.0458974,
+    "lng": 31.3386656,
+    "url": "https://egyptschools.info/",
+    "coordinatesNote": "صُححت 2026-11-27: موقع مدارس WE للتكنولوجيا التطبيقية يذكر عنوان فرع القاهرة: 75 شارع ابن المهدي أمام السجلات العسكرية، حي الزهور، مدينة نصر (وزارة الدفاع تذكر السجلات العسكرية في 27 ابن المهدي، المنطقة الأولى). كانت الإحداثيات القديمة أبعد شمالًا بحوالي 2.5 كم. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
+    "sourceUrl": "https://we-ats.com/school-locations/"
   },
   {
     "id": "rfq-school-b9fa1eb14ab68731",
@@ -204,11 +206,13 @@ const SCHOOLS_RAW = [
     "name": "المدرسة المصرية اليابانية — المنطقة الصناعية 6 أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · 6 أكتوبر",
-    "address": "المنطقة الصناعية، قسم ثان 6 أكتوبر، الجيزة",
+    "address": "الحي 11، الشماليات، المنطقة الصناعية، 6 أكتوبر، الجيزة",
     "phone": "+201145623295",
-    "lat": 29.93194,
-    "lng": 30.88256,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "lat": 29.981961,
+    "lng": 30.8825492,
+    "url": "https://ejs4students.moe.gov.eg/",
+    "coordinatesNote": "صُححت 2026-11-27: العنوان من بوابة المدارس المصرية اليابانية الرسمية (الحي 11 - الشماليات - المنطقة الصناعية). الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL) وكانت القديمة أبعد جنوبًا بحوالي 5.5 كم.",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/"
   },
   {
     "id": "rfq-school-148d449a2317216f",
@@ -228,9 +232,11 @@ const SCHOOLS_RAW = [
     "area": "الجيزة · 6 أكتوبر",
     "address": "الحي الحادي عشر بجوار سنتر الوجيه، 6 أكتوبر، الجيزة",
     "phone": "",
-    "lat": 29.9722,
-    "lng": 30.9355,
-    "url": "https://www.stemegypt.net/"
+    "lat": 29.9619276,
+    "lng": 30.9021212,
+    "url": "https://www.stemegypt.net/",
+    "coordinatesNote": "صُححت 2026-11-27: عنوان الصف (الحي الحادي عشر بجوار سنتر الوجيه) يطابق دبوس خرائط جوجل 'STEM 11th district 6th of October' (مركز الوجيه، OPERATIONAL). كانت الإحداثيات القديمة أبعد بحوالي 3.4 كم. المدرسة مدرجة في قائمة وزارة التربية والتعليم: 6 أكتوبر الحي 11 المشتركة.",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf"
   },
   {
     "id": "rfq-school-3e38844810a42bc0",
@@ -360,22 +366,25 @@ const SCHOOLS_RAW = [
     "name": "مدرسة القاهرة الدولية بالجيزة (Cairo International School)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · الهرم",
-    "address": "منطقة خدمات (ك) قطعة 16/3، البوابة الثانية، حدائق الأهرام، الجيزة",
+    "address": "منطقة خدمات (ك) قطعة 16/3، البوابة الثانية، حدائق الأهرام، الجيزة (الموقع غير مؤكد)",
     "phone": "+201085549687",
-    "lat": 29.9742,
-    "lng": 31.1018,
-    "url": "https://egyptschools.info/"
+    "lat": null,
+    "lng": null,
+    "url": "https://egyptschools.info/",
+    "coordinatesUnavailable": true
   },
   {
     "id": "rfq-school-1cef4b0579a91d4c",
     "name": "مدرسة القاهرة الدولية الحديثة (CMIS)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "القاهرة · القاهرة الجديدة",
-    "address": "التجمع الخامس، القاهرة الجديدة",
+    "address": "الكمباوند الأول، طريق مدينة الرحاب الرئيسي، التجمع الأول، القاهرة الجديدة",
     "phone": "",
-    "lat": 30.0154,
-    "lng": 31.4342,
-    "url": "https://egyptschools.info/"
+    "lat": 30.0573598,
+    "lng": 31.4611801,
+    "url": "https://egyptschools.info/",
+    "coordinatesNote": "صُححت 2026-11-27: موقع المدرسة يذكر العنوان: المجاورة الأولى، طريق مدينة الرحاب الرئيسي، التجمع الأول. كانت الإحداثيات القديمة أبعد بحوالي 5.3 كم. يوجد على خرائط جوجل فرع آخر بنفس الاسم في قصر الدوبارة، لا علاقة له بالصف. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
+    "sourceUrl": "https://cmsamerican.com/contact/"
   },
   {
     "id": "rfq-school-35cd6b47d0401a2b",
@@ -403,11 +412,13 @@ const SCHOOLS_RAW = [
     "name": "مدرسة إيجلز للغات بالجيزة (Eagles Language School)",
     "type": "لغات / خاص",
     "area": "الجيزة · فيصل والهرم",
-    "address": "الجيزة، مصر",
+    "address": "153 زاوية أبو مسلم، أبو الهول، الهرم، الجيزة",
     "phone": "",
-    "lat": 30.0045,
-    "lng": 31.1682,
-    "url": "https://egyptschools.info/"
+    "lat": 29.9508862,
+    "lng": 31.1638329,
+    "url": "https://egyptschools.info/",
+    "coordinatesNote": "صُححت 2026-11-27: العنوان من دليل IECF: 153 زاوية أبو مسلم، أبو الهول، الهرم، الجيزة (مصدر غير رسمي مؤرخ؛ دبوس خرائط جوجل في زاوية أبو مسلم يتفق معه). كانت الإحداثيات القديمة أبعد بحوالي 6 كم. يوجد فرع آخر باسم Eagles في العبور، منفصل. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
+    "sourceUrl": "https://www.iecf-edu.com/ar/education/schools?page=136"
   },
   {
     "id": "rfq-school-e8d395dee962dd0e",
@@ -456,11 +467,13 @@ const SCHOOLS_RAW = [
     "name": "مدرسة منارة الفاروق الإسلامية للغات",
     "type": "لغات / خاص",
     "area": "القاهرة · القاهرة الجديدة",
-    "address": "قرية النخيل، القاهرة الجديدة، القاهرة",
+    "address": "قطعة 4، قرية النخيل بجوار أكاديمية الشرطة، التجمع الأول، القاهرة الجديدة",
     "phone": "+20223899107",
-    "lat": 30.0578,
-    "lng": 31.4671,
-    "url": "https://egyptschools.info/"
+    "lat": 30.057741,
+    "lng": 31.4173199,
+    "url": "https://egyptschools.info/",
+    "coordinatesNote": "صُححت 2026-11-27: العنوان من دليل المدارس: قطعة 4، قرية النخيل بجوار أكاديمية الشرطة، التجمع الأول، القاهرة الجديدة (easyschools وelmasareef، محدثة أكتوبر 2026). كانت الإحداثيات القديمة أبعد شرقًا بحوالي 4.8 كم. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
+    "sourceUrl": "https://elmasareef.com/schools/manaret-al-farouk-new-cairo"
   },
   {
     "id": "rfq-school-161ea46f0ae12d52",
@@ -480,8 +493,8 @@ const SCHOOLS_RAW = [
     "area": "القاهرة · التجمع الخامس",
     "address": "اللوتس، التجمع الخامس، القاهرة الجديدة",
     "phone": "+20225428777",
-    "lat": 30.0235,
-    "lng": 31.4912,
+    "lat": 30.0019185,
+    "lng": 31.4072483,
     "url": "https://isccairo.sabis.net/",
     "fieldSources": {
       "phone": {
@@ -492,7 +505,9 @@ const SCHOOLS_RAW = [
         "url": "https://isccairo.sabis.net/contact-us",
         "checkedAt": "2026-11-22"
       }
-    }
+    },
+    "coordinatesNote": "صُححت 2026-11-27: موقع المدرسة الرسمي (SABIS) يذكر الحرم في الحي الخامس بالقاهرة الجديدة (Fifth Urban Community). الإحداثيات من دبوس خرائط جوجل (OPERATIONAL) بنفس العنوان، وكانت القديمة أبعد بحوالي 8.4 كم. عنوان الشارع القديم 'اللوتس' غير مؤكد من مصدر رسمي فتُرك كما هو.",
+    "sourceUrl": "https://isccairo.sabis.net/"
   },
   {
     "id": "rfq-school-2edf7bbaf9ec3935",
@@ -574,11 +589,12 @@ const SCHOOLS_RAW = [
     "name": "مدرسة نيو جينيريشن الدولية (NGIS) — 6 أكتوبر",
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · 6 أكتوبر",
-    "address": "التوسعات الشمالية، 6 أكتوبر، الجيزة",
+    "address": "التوسعات الشمالية، 6 أكتوبر، الجيزة (الموقع غير مؤكد)",
     "phone": "",
-    "lat": 30.0085,
-    "lng": 30.9588,
-    "url": "https://egyptschools.info/"
+    "lat": null,
+    "lng": null,
+    "url": "https://egyptschools.info/",
+    "coordinatesUnavailable": true
   },
   {
     "id": "rfq-school-fe405e90d7bcd8d9",
@@ -632,15 +648,17 @@ const SCHOOLS_RAW = [
     "area": "القاهرة · المعادي",
     "address": "طريق المعادي الدائري، القاهرة",
     "phone": "",
-    "lat": 29.9745,
-    "lng": 31.2945,
+    "lat": 29.9766385,
+    "lng": 31.3308915,
     "url": "https://www.tiba.school/",
     "fieldSources": {
       "url": {
         "url": "https://www.tiba.school/",
         "checkedAt": "2026-11-22"
       }
-    }
+    },
+    "coordinatesNote": "صُححت 2026-11-27: موقع المدرسة الرسمي يذكر العنوان: شارع السعادة، منطقة المدارس، زهراء المعادي. كانت الإحداثيات القديمة أبعد بحوالي 3.5 كم. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
+    "sourceUrl": "https://www.thebes-school.com/contact.html"
   },
   {
     "id": "rfq-school-0c22312d0d5ec2e7",
@@ -681,14 +699,15 @@ const SCHOOLS_RAW = [
     "id": "stem-october",
     
     "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)",
-    "area": "6 أكتوبر - الجيزة",
+    "area": "6 أكتوبر - الجيزة (الموقع غير مؤكد)",
     "gov": "الجيزة",
     "type": "مدارس المتفوقين STEM",
     "fees": "1,000 - 5,000 ج/سنة (داخلية)",
     "lang": "إنجليزي (STEM)",
-    "lat": 29.9482,
-    "lng": 30.9024,
-    "url": "https://moe.gov.eg/"
+    "lat": null,
+    "lng": null,
+    "url": "https://moe.gov.eg/",
+    "coordinatesUnavailable": true
   },
   {
     "id": "stem-maadi",
@@ -720,27 +739,31 @@ const SCHOOLS_RAW = [
     "id": "we-suez",
     
     "name": "مدرسة WE للتكنولوجيا التطبيقية (السويس)",
-    "area": "حي فيصل - السويس",
+    "area": "عتاقة - السويس",
     "gov": "السويس",
     "type": "مدارس التكنولوجيا التطبيقية",
     "fees": "حكومية مجانية / مصروفات رمزية",
     "lang": "اتصالات وتكنولوجيا معلومات",
-    "lat": 29.9668,
-    "lng": 32.5498,
-    "url": "https://moe.gov.eg/"
+    "lat": 29.9674355,
+    "lng": 32.4872839,
+    "url": "https://moe.gov.eg/",
+    "coordinatesNote": "صُححت 2026-11-27: موقع مدارس WE للتكنولوجيا التطبيقية يذكر عنوان فرع السويس: مدينة الشهداء - عتاقة. الإحداثيات من دبوس خرائط جوجل لمدرسة WE بالسويس (OPERATIONAL، السمد - عتاقة) بدل 'حي فيصل'. تقريبية.",
+    "sourceUrl": "https://we-ats.com/school-locations/"
   },
   {
     "id": "rfq-school-4b44e22d09c81b9a",
-    "name": "المدرسة الأمريكية الدولية (AIS) — التجمع الخامس",
+    "name": "المدرسة الأمريكية الدولية (AIS) — أبتاون كايرو، المقطم",
     "gov": "القاهرة",
-    "area": "القاهرة الجديدة / التجمع الخامس",
+    "area": "القاهرة · المقطم (أبتاون كايرو)",
     "type": "دولي أمريكي / IB",
     "fees": "تحددها المدرسة سنوياً (الموقع الرسمي)",
-    "lat": 30.0212,
-    "lng": 31.421,
-    "address": "محور العروبة، القاهرة الجديدة",
+    "lat": 30.0181612,
+    "lng": 31.3175203,
+    "address": "أبتاون كايرو (إعمار مصر)، المقطم، القاهرة",
     "phone": "+20226174002",
-    "url": "https://www.aisegypt.com/"
+    "url": "https://www.aisegypt.com/",
+    "coordinatesNote": "صُححت 2026-11-27: موقع المدرسة الرسمي يذكر أن الحرم الرئيسي انتقل من القاهرة الجديدة إلى حرم أبتاون كايرو (إعمار مصر) وافتُتح في سبتمبر 2025، والعنوان البريدي: أبتاون كايرو، المقطم. الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL، محور العروبة بالمقطم)، وكانت القديمة في التجمع الخامس. الهاتف في الصف لم يُراجع.",
+    "sourceUrl": "https://www.aisegypt.com/admissions/uptown"
   },
   {
     "id": "rfq-school-378383ea7b6b310b",
@@ -826,8 +849,8 @@ const SCHOOLS_RAW = [
     "area": "المريوطية / الهرم",
     "type": "دولي بريطاني / أمريكي",
     "fees": "تحددها المدرسة سنوياً",
-    "lat": 29.969,
-    "lng": 31.1485,
+    "lat": 29.947588,
+    "lng": 31.184687,
     "address": "طريق سقارة المريوطية، الجيزة",
     "phone": "+20233625364",
     "url": "https://www.westcliffschool.com/",
@@ -840,7 +863,9 @@ const SCHOOLS_RAW = [
         "url": "https://www.westcliffschool.com/",
         "checkedAt": "2026-11-22"
       }
-    }
+    },
+    "coordinatesNote": "صُححت 2026-11-27: موقع المدرسة يذكر موقعها بالقرب من مخرج سقارة على الطريق الدائري (طريق سقارة، المريوطية). كانت الإحداثيات القديمة أبعد بحوالي 4.2 كم. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
+    "sourceUrl": "https://www.westcliffschool.com/about/faq"
   },
   {
     "id": "rfq-school-3cfd27315ab3f39a",
@@ -909,10 +934,12 @@ const SCHOOLS_RAW = [
     "area": "القاهرة الجديدة / التجمع الخامس",
     "type": "المدارس اليابانية",
     "fees": "تحددها الوزارة سنوياً",
-    "lat": 30.0154,
-    "lng": 31.4512,
-    "address": "حي النرجس، التجمع الخامس، القاهرة الجديدة",
-    "url": "https://ejs4students.moe.gov.eg/"
+    "lat": 29.9899167,
+    "lng": 31.4798889,
+    "address": "القاهرة الجديدة، جاردينيا هايتس (أبو الهول سابقًا)، جنينة المستثمرين الجنوبية، التجمع الخامس، خلف سور الغابة المتحجرة",
+    "url": "https://ejs4students.moe.gov.eg/",
+    "coordinatesNote": "صُححت 2026-11-27: العنوان من بوابة المدارس المصرية اليابانية الرسمية (جاردينيا هايتس، خلف سور الغابة المتحجرة) بدل 'حي النرجس'. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL) وكانت القديمة أبعد بحوالي 4 كم. تقريبية على مستوى المبنى.",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/"
   },
   {
     "id": "rfq-school-413325b9199fd290",
@@ -956,10 +983,12 @@ const SCHOOLS_RAW = [
     "area": "حدائق أكتوبر / 6 أكتوبر",
     "type": "مدارس المتفوقين STEM",
     "fees": "رسوم حكومية رمزية + تأمين اللاب توب",
-    "lat": 29.9341,
-    "lng": 31.0285,
+    "lat": 29.9330165,
+    "lng": 31.0728064,
     "address": "القرية الكونية، حدائق أكتوبر، الجيزة",
-    "url": "https://moe.gov.eg/stem/"
+    "url": "https://moe.gov.eg/stem/",
+    "coordinatesNote": "صُححت 2026-11-27: المدرسة مدرجة في قائمة وزارة التربية والتعليم باسم 6 أكتوبر بنين، وعنوانها المنشور القرية الكونية أمام جامعة زويل (حدائق أكتوبر). الإحداثيات من دبوس خرائط جوجل 'STEM High School for Boys - 6th of October' (OPERATIONAL، حدائق أكتوبر) على بعد حوالي 1.5 كم من مدينة زويل. كانت القديمة أبعد غربًا بحوالي 4 كم. تقريبية.",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf"
   },
   {
     "id": "rfq-school-56d0efd8d0bb7f29",
@@ -1223,6 +1252,833 @@ const SCHOOLS_RAW = [
       }
     },
     "fees": "مصروفات الصف والسنة غير مؤكدة؛ راجع المدرسة",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "es-7dd58b6b7857",
+    "name": "مدارس فضل الخاصة - Fadl Private School",
+    "type": "لغات / خاص",
+    "area": "الجيزة · الهرم",
+    "address": "4 شارع فضل السيسى متفرع من شارع عثمان محرم، الطالبية، الهرم، الجيزة",
+    "phone": "0235637373",
+    "phones": [
+      "0235637373",
+      "01144602424"
+    ],
+    "fees": "غير مؤكدة. آخر رقم منشور قديم جداً (4,460–4,730 جنيه للعام الدراسي 2016/2017 حسب دليل madaresegypt، غير رسمي)؛ راجع المدرسة",
+    "feeInfo": {
+      "from": 4460,
+      "currency": "EGP",
+      "schoolYear": "2016/2017",
+      "byGrade": null,
+      "pageLastUpdated": null,
+      "status": "old (2016/2017), confirm with school",
+      "notes": [
+        "مدارس خاصة عربي ولغات من رياض الأطفال حتى الثانوية (حسب صفحة المدرسة على فيسبوك)"
+      ]
+    },
+    "lat": 29.9948791,
+    "lng": 31.1840056,
+    "stages": [
+      "الحضانة",
+      "الابتدائي",
+      "الإعدادي",
+      "الثانوي"
+    ],
+    "languages": [
+      "العربية",
+      "الإنجليزية"
+    ],
+    "gender": "غير مؤكد",
+    "certificates": null,
+    "accreditation": [
+      "وزارة التربية والتعليم (معتمدة)",
+      "مجموعة إدارة مدارس ٣٠ يونيو"
+    ],
+    "siteTypes": [
+      "خاصة"
+    ],
+    "url": "https://fadlprivate.com/",
+    "source": "الموقع الرسمي fadlprivate.com + خرائط جوجل (Google Maps place ChIJ61AeYGVGWBQREWcqh4xY_No)",
+    "sourceUpdatedAt": null,
+    "checkedAt": "2026-11-27",
+    "unconfirmed": [
+      "المصروفات الحالية",
+      "بنين/بنات/مختلط",
+      "الشهادات الممنوحة"
+    ]
+  },
+  {
+    "id": "ejs-3deb9ceccb95",
+    "name": "المدرسة المصرية اليابانية بحلوان - 15 مايو",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "طريق الاوتوستراد - مدينه الابطال - امام مدخل ١٥ مايو",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-8aa486783072",
+    "name": "المدرسة المصرية اليابانية بالشروق 4",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "حى النوادى بالقرب من نادى الشروق الرياضى",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-e7f990c2dc9b",
+    "name": "المدرسة المصرية اليابانية بالمستقبل",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "مدينة المستقبل المجمع التعليمي",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-62bbaf92e972",
+    "name": "المدرسة المصرية اليابانية بالعاصمة الإدارية",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "الحي السكني R2 بالعاصمه الادارية",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-fccceb58bc15",
+    "name": "المدرسة المصرية اليابانية بزهراء مدينة نصر 2",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "مدينة مساكن الظباط –بجوار مسجد الرحمة المهداه – زهراء مدينة نصر - مدينة نصر – القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-e2a03edb50bd",
+    "name": "المدرسة المصرية اليابانية بحدائق الزيتون 1",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "روكسى شارع ترعه الجبل - مقابل قصر القبة - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-faf9d2c2715e",
+    "name": "المدرسة المصرية اليابانية ببدر",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "ميدان المدرسة اليابانية بدر متفرع من طريق الفريق سعد الدين الشاذلي - بدر - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-8239f3f69a04",
+    "name": "المدرسة المصرية اليابانية بالعباسية",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "العباسية - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true,
+    "catchment": "النطاق الجغرافى للمدرسة: العباسية - الويلى - باب الشعرية - باب الفتح - الدراسة - أحمد سعيد - شرق مدينة نصر - صلاح سالم (باتجاه نفق الزهر)"
+  },
+  {
+    "id": "ejs-e667d8393319",
+    "name": "المدرسة المصرية اليابانية بالسيدة زينب",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "شارع عبد المجيد اللبان - السيدة زينب - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true,
+    "catchment": "النطاق الجغرافى للمدرسة: السيدة زينب - الفسطاط - السيدة عائشة - المنيل - مصر القديمة - البساتين - القلعة - عابدين - الحلمية"
+  },
+  {
+    "id": "ejs-1c0d25bac860",
+    "name": "المدرسة المصرية اليابانية بالقصر العيني",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "القصر العيني - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true,
+    "catchment": "النطاق الجغرافى للمدرسة: القصر العينى - جاردن سيتى - المنيل بحر - وسط البلد (التحرير) - ماسبيرو - الجزيرة - الاوبرا - البحر الاعظم - ميدان الجيزة - الدقى"
+  },
+  {
+    "id": "ejs-20a87b2f3c35",
+    "name": "المدرسة المصرية اليابانية بروض الفرج",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "شارع عبيد - روض الفرج - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true,
+    "catchment": "النطاق الجغرافى للمدرسة: روض الفرج - الترعة البولاقية - بولاق أبو العلا - السبتيه - الساحل - المسرة - شبرا - الشربية - الوراق بحر - مساكن امبابة"
+  },
+  {
+    "id": "ejs-390a23d8d35b",
+    "name": "المدرسة المصرية اليابانية بغمرة",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "غمرة - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true,
+    "catchment": "النطاق الجغرافى للمدرسة: غمرة - السكاكينى - الازبكية - الظاهر بيبرس - رمسيس - امتداد شارع بورسعيد - ترعة الجبل - الخليفة المأمون - مصر الجديدة - الميرالند"
+  },
+  {
+    "id": "ejs-8b2a316c430d",
+    "name": "المدرسة المصرية اليابانية بحدائق الزيتون 2",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "الزيتون الغربية - القاهرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-5c690a9bd2b1",
+    "name": "المدرسة المصرية اليابانية بكيان سيتي",
+    "type": "المدارس اليابانية",
+    "area": "القاهرة",
+    "address": "كيان سيتي - منطقة كرما 2 - بجوار نادي كرما 2 - بوابة 2",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-90dbd7da2060",
+    "name": "المدرسة المصرية اليابانية بكفر طهرمس",
+    "type": "المدارس اليابانية",
+    "area": "الجيزة",
+    "address": "شارع العشرين - فيصل - الجيزة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-c909b5df86a1",
+    "name": "المدرسة المصرية اليابانية بالقناطر الخيرية",
+    "type": "المدارس اليابانية",
+    "area": "القليوبية",
+    "address": "طريق القناطر الخيرية - باجور حبيبة - شيرا شهاب",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-f21dc399046e",
+    "name": "المدرسة المصرية اليابانية بالمنتزة 1",
+    "type": "المدارس اليابانية",
+    "area": "الإسكندرية",
+    "address": "اخر مدرسة علي اليمين بشارع الجراج ناصية مدرسة الزراعة امام شركة ادفينا ميدان عبد الوهاب الراس السودا",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-0c35911bda01",
+    "name": "المدرسة المصرية اليابانية بالمنتزة 2",
+    "type": "المدارس اليابانية",
+    "area": "الإسكندرية",
+    "address": "إدارة المنتزة - أول شارع الجراج متفرع من شارع مصطفى كامل",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-774a5b6eaf0f",
+    "name": "المدرسة المصرية اليابانية ببرج العرب 1",
+    "type": "المدارس اليابانية",
+    "area": "الإسكندرية",
+    "address": "الحى السكنى الاول أمام قصر ثقافة برج العرب",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-4953f72027e2",
+    "name": "المدرسة المصرية اليابانية ببرج العرب 2",
+    "type": "المدارس اليابانية",
+    "area": "الإسكندرية",
+    "address": "الاسكندرية برج العرب الجديدة الحى الثانى خلف مدرسة الشهيد مهيد الرسمية",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-abe50eb3020e",
+    "name": "المدرسة المصرية اليابانية بحوش عيسي",
+    "type": "المدارس اليابانية",
+    "area": "البحيرة",
+    "address": "قرية الشعراوي- حوش عيسى- البحيرة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-336d9e729b1d",
+    "name": "المدرسة المصرية اليابانية بالدلنجات",
+    "type": "المدارس اليابانية",
+    "area": "البحيرة",
+    "address": "وسط مجمع الإرشاد التعليمى بالدلنجات - مدينة الدلنجات",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-72bf97592bbe",
+    "name": "المدرسة المصرية اليابانية بدمياط الجديدة 1",
+    "type": "المدارس اليابانية",
+    "area": "دمياط",
+    "address": "مدينة دمياط الجديدة الحي المتميز بجوار كمبوند دار مصر",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-7e23673f7058",
+    "name": "المدرسة المصرية اليابانية بكفر البطيخ",
+    "type": "المدارس اليابانية",
+    "area": "دمياط",
+    "address": "قرية البساتين- مركز كفر البطيخ",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-79c5cfb5a1b2",
+    "name": "المدرسة المصرية اليابانية بدمياط الجديدة 2",
+    "type": "المدارس اليابانية",
+    "area": "دمياط",
+    "address": "الحي الرابع - دمياط الجديدة - دمياط",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-9d221e30217c",
+    "name": "المدرسة المصرية اليابانية ميت غمر",
+    "type": "المدارس اليابانية",
+    "area": "الدقهلية",
+    "address": "طريق ميت غمر القاهرة – ارض المصانع بجوار المنطقة الاستثمارية",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-ba115ddc3c27",
+    "name": "المدرسة المصرية اليابانية ببنى عبيد",
+    "type": "المدارس اليابانية",
+    "area": "الدقهلية",
+    "address": "محافظة الدقهلية مركز بني عبيد بجوار استاد بني عبيد الرياضي",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-39bc45d0941b",
+    "name": "المدرسة المصرية اليابانية بجمصة",
+    "type": "المدارس اليابانية",
+    "area": "الدقهلية",
+    "address": "جمصة - الدقهلية بجوار مدرسة المتفوقين",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-394a83e1a777",
+    "name": "المدرسة المصرية اليابانية بتمي الامديد",
+    "type": "المدارس اليابانية",
+    "area": "الدقهلية",
+    "address": "قرية الربع - تمي الامديد",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-353b52bb885f",
+    "name": "المدرسة المصرية اليابانية بطلخا - المنصورة",
+    "type": "المدارس اليابانية",
+    "area": "الدقهلية",
+    "address": "السرايا - دميره - طلخا - الدقهلية",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-16fba7ffe384",
+    "name": "المدرسة المصرية اليابانية بدكرنس",
+    "type": "المدارس اليابانية",
+    "area": "الدقهلية",
+    "address": "شارع ابو سليمان بجوار التجريبية للغات مدينة دكرنس",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-22ead84fb916",
+    "name": "المدرسة المصرية اليابانية بكفر صقر",
+    "type": "المدارس اليابانية",
+    "area": "الشرقية",
+    "address": "الشرقية - مركز كفر صقر- قرية سنجها (المؤانسة)-الزعاقة",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-733d892445f2",
+    "name": "المدرسة المصرية اليابانية بالزقازيق",
+    "type": "المدارس اليابانية",
+    "area": "الشرقية",
+    "address": "قسم ثاني الزقازيق - حي كفر عبد العزيز - الزقازيق - الشرقية",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-3ad18c1e91f1",
+    "name": "المدرسة المصرية اليابانية بمدينة العاشر 1",
+    "type": "المدارس اليابانية",
+    "area": "الشرقية",
+    "address": "المجاورة 37 الحي الخامس - قسم ثان - العاشر من رمضان - الشرقية",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-1be7cb77868e",
+    "name": "المدرسة المصرية اليابانية بمدينة العاشر 2",
+    "type": "المدارس اليابانية",
+    "area": "الشرقية",
+    "address": "مجاورة 72 العاشر من رمضان",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-fc6f3b8d3d23",
+    "name": "المدرسة المصرية اليابانية بمنيا القمح",
+    "type": "المدارس اليابانية",
+    "area": "الشرقية",
+    "address": "منيا القمح - الشرقية",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-361f511d655c",
+    "name": "المدرسة المصرية اليابانية بطنطا",
+    "type": "المدارس اليابانية",
+    "area": "الشرقية",
+    "address": "اخر مجمع الجلاء التعليمى",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-7fa5e8f0e72c",
+    "name": "المدرسة المصرية اليابانية بسمنود",
+    "type": "المدارس اليابانية",
+    "area": "الشرقية",
+    "address": "محافظة الغربية - سمنود - قرية ميت هاشم - طريق المحلة زفتى",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-a442f1dd92e0",
+    "name": "المدرسة المصرية اليابانية ببيلا",
+    "type": "المدارس اليابانية",
+    "area": "كفر الشيخ",
+    "address": "قرية ابشاي- مركز بيلا",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-3af0f42934b0",
+    "name": "المدرسة المصرية اليابانية بالحامول",
+    "type": "المدارس اليابانية",
+    "area": "كفر الشيخ",
+    "address": "شارع الشيح - حى حامول العرب - مدينة الحامول",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-a21bc0254aa2",
+    "name": "المدرسة المصرية اليابانية بقويسنا",
+    "type": "المدارس اليابانية",
+    "area": "المنوفية",
+    "address": "المنوفية - قويسنا - المنطقة الصناعية - المنطقة الرابعة بجوار مصنع الطوب الرملي",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-f13149aa6125",
+    "name": "المدرسة المصرية اليابانية بشبين الكوم 1",
+    "type": "المدارس اليابانية",
+    "area": "المنوفية",
+    "address": "المنوفية - شبين الكوم - نزلة الكوبري العلوي",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-f71d625b5df2",
+    "name": "المدرسة المصرية اليابانية بشبين الكوم 2",
+    "type": "المدارس اليابانية",
+    "area": "المنوفية",
+    "address": "خلف كلية التربية الرياضية - شارع حوض النجارة المتفرع من شارع الكليات",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-2c44c166800a",
+    "name": "المدرسة المصرية اليابانية بفيصل بالسويس",
+    "type": "المدارس اليابانية",
+    "area": "السويس",
+    "address": "السلام١ بجوار سور الجامعه وخلف المعهد العالي للهندسة - حي فيصل - السويس",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-da385e7a6953",
+    "name": "المدرسة المصرية اليابانية بالاسماعيلية",
+    "type": "المدارس اليابانية",
+    "area": "الإسماعيلية",
+    "address": "الاسماعيلية -الكيلو 7- ارض فيديكو",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-1d787c223fa4",
+    "name": "المدرسة المصرية اليابانية بالإسماعيلية 2",
+    "type": "المدارس اليابانية",
+    "area": "الإسماعيلية",
+    "address": "الإسماعلية - حى ثانى",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-1de2f3da220c",
+    "name": "المدرسة المصرية اليابانية ببورسعيد",
+    "type": "المدارس اليابانية",
+    "area": "بورسعيد",
+    "address": "تقاطع شارع العبور و اسوان امام معمل البرج - حى العرب - بور سعيد",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-48940d3f62eb",
+    "name": "المدرسة المصرية اليابانية ببورفؤاد",
+    "type": "المدارس اليابانية",
+    "area": "بورسعيد",
+    "address": "بورسعيد - مدينة بورفؤاد - بجوار مركز شباب سبورتنج",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-9492b831a084",
+    "name": "المدرسة المصرية اليابانية بالعريش",
+    "type": "المدارس اليابانية",
+    "area": "شمال سيناء",
+    "address": "مدينة العريش -حي تقسيم ثانى العريش",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-ee3e204a88ee",
+    "name": "المدرسة المصرية اليابانية بطور سيناء",
+    "type": "المدارس اليابانية",
+    "area": "جنوب سيناء",
+    "address": "حي النصر - طور سيناء",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-b3e56a090833",
+    "name": "المدرسة المصرية اليابانية بشرم الشيخ",
+    "type": "المدارس اليابانية",
+    "area": "جنوب سيناء",
+    "address": "بجوار ارض الجمعية للبناء والاسكان امام جامعة الملك سلمان حى النور - شرم الشيخ",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-e2eca7c0e4f6",
+    "name": "المدرسة المصرية اليابانية بمدينة الفيوم",
+    "type": "المدارس اليابانية",
+    "area": "الفيوم",
+    "address": "مدينة الفيوم الجديده طريق اسيوط الغربي",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-420c72abb1f1",
+    "name": "المدرسة المصرية اليابانية بمنشأة سنورس",
+    "type": "المدارس اليابانية",
+    "area": "الفيوم",
+    "address": "الفيوم مركز سنورس منشأة طنطاوي مفارق كمال بركات",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-d6e75d78b8aa",
+    "name": "المدرسة المصرية اليابانية بمدينة المنيا الجديدة",
+    "type": "المدارس اليابانية",
+    "area": "المنيا",
+    "address": "المنيا الجديدة- الحي الخامس",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-28e5de3fdf05",
+    "name": "المدرسة المصرية اليابانية ببنى سويف الجديدة",
+    "type": "المدارس اليابانية",
+    "area": "بني سويف",
+    "address": "بني سويف الجديدة الحي الرابع",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-f3842a19f287",
+    "name": "المدرسة المصرية اليابانية بمدينة قنا",
+    "type": "المدارس اليابانية",
+    "area": "قنا",
+    "address": "قنا مساكن عثمان خلف نادى طلائع مينا",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-043ffa064774",
+    "name": "المدرسة المصرية اليابانية بطهطا بسوهاج",
+    "type": "المدارس اليابانية",
+    "area": "سوهاج",
+    "address": "ساحل طهطا- طهطا",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-98e3eca5946d",
+    "name": "المدرسة المصرية اليابانية بجهينة - سوهاج",
+    "type": "المدارس اليابانية",
+    "area": "سوهاج",
+    "address": "جهينة - سوهاج",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-a79b2761add5",
+    "name": "المدرسة المصرية اليابانية بالرديسية",
+    "type": "المدارس اليابانية",
+    "area": "أسوان",
+    "address": "الرديسية قبلي- مركز ادفو",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-11f30e45dd15",
+    "name": "المدرسة المصرية اليابانية بحي العقاد",
+    "type": "المدارس اليابانية",
+    "area": "أسوان",
+    "address": "امتداد العقاد بجوار نيابه المرور",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-153af238559c",
+    "name": "المدرسة المصرية اليابانية براس غارب",
+    "type": "المدارس اليابانية",
+    "area": "أسوان",
+    "address": "رأس غارب - شارع الحرية خلف بلوكات 48",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-e20d15de1059",
+    "name": "المدرسة المصرية اليابانية بالوادي الجديد",
+    "type": "المدارس اليابانية",
+    "area": "الوادي الجديد",
+    "address": "الخارجة - بجوار مركز الاشعاع الحضاري",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-03f68167974a",
+    "name": "المدرسة المصرية اليابانية بمرسى مطروح",
+    "type": "المدارس اليابانية",
+    "area": "مرسى مطروح",
+    "address": "حى الكيلو ٧",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
+    "coordinatesUnavailable": true
+  },
+  {
+    "id": "ejs-3ca10cebabec",
+    "name": "المدرسة المصرية اليابانية بالعلمين",
+    "type": "المدارس اليابانية",
+    "area": "مرسى مطروح",
+    "address": "مدينة العلمين الجديدة - حى الاسكان",
+    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
+    "url": "https://ejs4students.moe.gov.eg/programs/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-11-27",
     "coordinatesUnavailable": true
   }
 ]
