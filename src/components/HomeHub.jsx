@@ -141,7 +141,6 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
               <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
-          {weather&&<p className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-white/80"><CloudSun size={13} className="shrink-0 text-brass"/><span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span></p>}
           {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${prayerProgress.pct}%`}}/>

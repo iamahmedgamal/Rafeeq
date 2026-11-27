@@ -349,7 +349,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
       </div>
 
-      <div className="space-y-1"><div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>أفراد الأسرة</span><span>{members.length} أفراد</span></div><div className="flex flex-wrap gap-2">
+      <div className="space-y-1"><div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400"><span>أفراد الأسرة</span><span>{members.length} أفراد</span></div><div className="flex flex-wrap gap-2">
         {members.map(m=><button key={m.id} onClick={()=>{setIncludeVaccines(false);setSelId(m.id)}} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}
