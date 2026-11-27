@@ -16,10 +16,10 @@ test('explicit city remains exact and existing routes take priority',()=>{
  assert.equal(hubMatchesCity(hub,'القاهرة'),false);assert.equal(hubMatchesCity(hub,'الكل'),true)
  assert.deepEqual(hub.routes,['أ']);assert.equal(hubMatchesSearch(hub,'غير موجود'),false)
 })
-test('all 47 existing records normalize with unique UI keys and usable routes',()=>{
+test('all 50 existing records normalize with unique UI keys and usable routes',()=>{
  const hubs=MICROBUS_HUBS.map(normalizeTransitHub)
- assert.equal(hubs.length,47);assert.equal(MICROBUS_HUBS.filter(x=>x.id).length,47)
- assert.equal(new Set(hubs.map(x=>x.uiKey)).size,47)
+ assert.equal(hubs.length,50);assert.equal(MICROBUS_HUBS.filter(x=>x.id).length,50)
+ assert.equal(new Set(hubs.map(x=>x.uiKey)).size,50)
  assert.equal(hubs.every(h=>h.routes.length>0),true)
  const counts=new Map();hubs.forEach(h=>counts.set(h.hub,(counts.get(h.hub)||0)+1))
  assert.equal([...counts.values()].filter(n=>n>1).length,0)

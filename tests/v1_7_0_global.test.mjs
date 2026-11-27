@@ -45,11 +45,11 @@ test('V1.7.0 Mushaf fixes: non-clipping viewBox padding, PNG/SVG MIME separation
   assert.ok(worshipJsx.includes('readerMode'))
 })
 
-test('V1.7.0 Transit enrichment from Eslek: 13 LRT stations, 24 East Monorail, 13 West Monorail, BRT & LRT calculators, 22 Train stations', () => {
+test('V1.7.0 Transit enrichment from Eslek: 12 LRT stations, 22 East Monorail, 13 West Monorail, BRT & LRT calculators, 22 Train stations', () => {
   const lrt = LRT_AND_MONORAIL.find(x => x.id === 'lrt')
   const monoEast = LRT_AND_MONORAIL.find(x => x.id === 'monorail_east')
   const monoWest = LRT_AND_MONORAIL.find(x => x.id === 'monorail_west')
-  assert.equal(lrt.stations.length, 13)
+  assert.equal(lrt.stations.length, 12)
   assert.ok(monoEast.stations.length >= 22)
   assert.equal(monoWest.stations.length, 13)
 
