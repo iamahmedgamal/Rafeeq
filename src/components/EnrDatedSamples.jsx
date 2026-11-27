@@ -22,13 +22,13 @@ export default function EnrDatedSamples(){
       const candidate=evidence.stopLists23[`${row.no}|${selected}`]
       const stops=candidate?.fromDate===row.dep?candidate:null
       return <article key={date+selected+row.no+row.dep} className="space-y-2 rounded-2xl border border-line bg-paper p-3 leading-6 dark:border-night-line dark:bg-night">
-        <h4 className="font-extrabold text-brand dark:text-emerald">قطار <bdi>{row.no}</bdi> · {routeLabel(selected)}</h4>
+        <h4 className="font-extrabold text-brand dark:text-mint">قطار <bdi>{row.no}</bdi> · {routeLabel(selected)}</h4>
         <p>قيام <bdi>{row.dep.slice(11,16)}</bdi> يوم <bdi>{row.dep.slice(0,10)}</bdi><br/>وصول <bdi>{row.arr.slice(11,16)}</bdi> يوم <bdi>{row.arr.slice(0,10)}</bdi></p>
         <p className="font-bold">{row.fares.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi>{label}: {Number(fare).toLocaleString('en-US')}</bdi> ج.م</span>)}</p>
         {stops&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold">المحطات المقروءة لنفس الاتجاه والتاريخ</summary><p className="mt-2 break-words" dir="ltr">{stops.route.join(' → ')}</p><p className="mt-2 text-slate-500 dark:text-slate-400">الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.</p></details>}
       </article>
     })}
     {visible<rows.length&&<button type="button" onClick={()=>setVisible(v=>v+15)} className="min-h-10 w-full rounded-xl bg-brand px-3 py-2 font-bold text-white">عرض نتائج أكتر من العينة ({rows.length-visible})</button>}
-    <a href={evidence.source} target="_blank" rel="noreferrer" className="inline-block min-h-10 py-2 font-bold text-brand underline dark:text-emerald">راجع التاريخ والدرجة والسعر النهائي في موقع الحجز الرسمي</a>
+    <a href={evidence.source} target="_blank" rel="noreferrer" className="inline-block min-h-10 py-2 font-bold text-brand underline dark:text-mint">راجع التاريخ والدرجة والسعر النهائي في موقع الحجز الرسمي</a>
   </section>
 }

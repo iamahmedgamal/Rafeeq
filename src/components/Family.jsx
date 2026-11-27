@@ -531,7 +531,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
               <button onClick={()=>setMeds(meds.filter(x=>x.id!==m.id))} className="text-slate-400 hover:text-red-600"><Trash2 size={15}/></button>
             </div>
             <p className="text-slate-500">{m.ongoing?`كل ${m.hrs} ساعة · تم أخذ ${m.taken} جرعة`:`كل ${m.hrs} ساعات لمدة ${m.days} أيام (${m.taken} من ${m.total} جرعة)`}</p>
-            {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-emerald">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
+            {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-mint">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
             {!!m.doseHistory?.length&&<p className="text-[11px] text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {new Date(m.doseHistory[m.doseHistory.length-1]).toLocaleString('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</p>}
             {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=m.ongoing?(Math.floor((m.taken||0)/perDay)+1):Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
               <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · {m.ongoing?`اليوم ${curDay}`:`يوم ${curDay} من ${m.days}`}</span>

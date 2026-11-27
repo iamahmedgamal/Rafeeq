@@ -1093,7 +1093,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
                     <span className="whitespace-nowrap">الصلاة القادمة: {prayerProg.nextLabel}</span>
-                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د</span>
+                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--rf-brand-text))' }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د</span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
                     <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }} />
@@ -1134,7 +1134,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
                       <span className="font-bold">{label}</span>
-                      <span className="font-bold text-brand dark:text-emerald" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
+                      <span className="font-bold text-brand dark:text-mint" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
                     </div>
                   ))}
                 </div>
@@ -1218,8 +1218,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           {catCompleted && (
             <div className="rounded-3xl border border-emerald-300 bg-emerald-50/90 p-4 text-center shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40">
-              <p className="text-sm font-extrabold text-emerald-800 dark:text-emerald-200">تقبّل الله! أتممت جميع «{dhikrCat}» اليوم</p>
-              <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-300">جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
+              <p className="text-sm font-extrabold text-emerald-800 dark:text-mint-200">تقبّل الله! أتممت جميع «{dhikrCat}» اليوم</p>
+              <p className="mt-1 text-xs text-emerald-700 dark:text-mint-300">جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
             </div>
           )}
 

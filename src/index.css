@@ -7,6 +7,7 @@
    read them, so light/dark mode and the app themes switch the whole app at once. */
 :root, [data-theme="classic"] {
   --c-brand: 15 118 110;      /* #0F766E — readable white action labels (WCAG AA) */
+  --rf-brand-text: var(--c-brand); /* brand colour used as text; flips to the light tone in dark mode */
   --c-brand-light: 126 218 199;/* mint-teal brand text on dark */
   --c-nile: 18 63 70;         /* #123F46 headings, dark surfaces */
   --c-paper: 244 247 246;     /* #F4F7F6 Crisp Porcelain background */
@@ -56,6 +57,7 @@
 /* Brand-colored text needs a lighter tone on dark backgrounds to stay readable (WCAG AA) */
 .dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
 .dark .text-slate-500:not([class*="dark:text-"]) { color: #94a3b8; }
+.dark { --rf-brand-text: var(--c-brand-light); }
 /* Muted body text sat at 4.41:1 on white, just under AA; one step darker keeps the hierarchy and clears it */
 .text-slate-500 { color: #5B6B7D; }
 .dark .text-coral.bg-coral\/15 { color: #ff9a85; }

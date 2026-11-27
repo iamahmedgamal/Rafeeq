@@ -49,7 +49,7 @@ export function Button({ variant = 'secondary', size = 'md', className = '', ...
 const TONES = {
   neutral: 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200',
   brand: 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light',
-  good: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
+  good: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-mint-300',
   warn: 'bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200',
   bad: 'bg-rose-50 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300',
   pro: 'bg-brass/15 text-brass-deep dark:text-brass'
@@ -76,7 +76,7 @@ export function Stat({ label, value, delta, deltaLabel, foot, icon: Icon, tone =
         <p className="mt-2 text-[26px] font-bold leading-none text-nile rf-num dark:text-white" dir="ltr" style={{ textAlign: 'start' }}>{value}</p>
         {(delta !== undefined || foot) && (
           <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-            {typeof delta === 'number' && <span className={cx('font-semibold rf-num', up && 'text-emerald-700 dark:text-emerald-300', down && 'text-rose-700 dark:text-rose-300')} dir="ltr">{up ? '▲' : down ? '▼' : '•'} {Math.abs(delta)}{deltaLabel || ''}</span>}
+            {typeof delta === 'number' && <span className={cx('font-semibold rf-num', up && 'text-emerald-700 dark:text-mint-300', down && 'text-rose-700 dark:text-rose-300')} dir="ltr">{up ? '▲' : down ? '▼' : '•'} {Math.abs(delta)}{deltaLabel || ''}</span>}
             {foot && <span>{foot}</span>}
           </p>
         )}
