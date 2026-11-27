@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package } from 'lucide-react'
 import BudgetPanel from './BudgetPanel'
 import { haptic } from '../utils/haptics'
+import { useSubscription } from '../utils/pro'
+import { expensesToCsv } from '../utils/expensesCsv'
 import { syncAllWidgets } from '../utils/widgets'
 import {
   EXPENSE_CATS, catOf, cairoDateKey, fmtDay, fmtMoney, loadExpenses, loadStartDay, makeExpense,
@@ -28,6 +30,7 @@ export default function Expenses({ focusAdd = false }){
   const [saved,setSaved]=useState(false)
   const [settings,setSettings]=useState(false)
   const [confirmId,setConfirmId]=useState('')
+  const {isPro}=useSubscription()
   const [shown,setShown]=useState(SHOW_STEP)
   const amountRef=useRef(null)
   const todayKey=cairoDateKey()
@@ -47,6 +50,14 @@ export default function Expenses({ focusAdd = false }){
     setRows(next)
     if(!saveExpenses(next))setError('مقدرتش أحفظ على الجهاز. تأكد إن فيه مساحة فاضية.')
     syncAllWidgets().catch(()=>{})
+  }
+
+  const exportCsv=async()=>{
+    try{
+      const file=new File([expensesToCsv(rows)],'rafeeq-expenses-'+todayKey+'.csv',{type:'text/csv'})
+      if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'مصروفاتي'});return}
+      const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)
+    }catch(er){if(er?.name!=='AbortError')setError('مقدرتش أجهز الملف.')}
   }
 
   const submit=e=>{
@@ -173,6 +184,7 @@ export default function Expenses({ focusAdd = false }){
     </section>
 
     <BudgetPanel lang="ar"/>
+    {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تصدير المصروفات كملف CSV (برو)</button>}
     <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
   </div>
 }
