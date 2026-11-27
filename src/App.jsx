@@ -1201,6 +1201,7 @@ export default function SuperApp({theme,setTheme}){
   },[])
   useEffect(()=>{window.scrollTo(0,0)},[tab])
   const [abroadSection,setAbroadSection]=useState('currency')
+  useEffect(()=>{const h=()=>openPortal('profile');window.addEventListener('rfq_open_pro',h);return()=>window.removeEventListener('rfq_open_pro',h)})
   const openPortal=(id,worshipIntent)=>{if(!VALID_TABS.includes(id))return;haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
     if(id==='abroad')setAbroadSection(worshipIntent?.section||'currency')
     if(id==='worship'&&worshipIntent?.sub){

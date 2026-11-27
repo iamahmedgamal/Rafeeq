@@ -23,6 +23,7 @@ import InfantTracker from './InfantTracker'
 import { generateFamilyHealthCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useSubscription} from '../utils/pro'
 import {proLimitMessage} from '../utils/proCopy'
+import ProLimitCard from './ProLimitCard'
 import { haptic } from '../utils/haptics'
 
 const ls={
@@ -70,6 +71,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const [tab,setTab]=useState('vaccines')
   const [delMemberId,setDelMemberId]=useState(null)
   const [notice,setNotice]=useState('')
+  const [limitHit,setLimitHit]=useState(false)
   const [mCustomRel,setMCustomRel]=useState('')
   const [vacFilter,setVacFilter]=useState('all')
   const [selfRole,setSelfRole]=useState(()=>ls.get('rfq_fam_self_role','شخصي'))
@@ -208,14 +210,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     if(editId&&(!canEdit(edited)||(!famPro&&!isPersonalMember(edited)&&!isChildMember({relation:mRel}))))return
     if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:isPersonalMember(m)?m.relation:(mRel==='شخص بالغ'||mRel==='أخرى')&&mCustomRel.trim()?mCustomRel.trim():mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
-    if(famPro?members.length>=policy.proMembers:!isChildMember(item)||children.length>=policy.freeChildren){setNotice(proLimitMessage('child',policy,'ar',famPro));return}
+    if(famPro?members.length>=policy.proMembers:!isChildMember(item)||children.length>=policy.freeChildren){setNotice(proLimitMessage('child',policy,'ar',famPro));setLimitHit(!famPro);return}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
 
   const addMed=(e)=>{
     e.preventDefault();if(locked||!medName.trim()||!medDose.trim())return
     const activeMedication=meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total))
-    if(activeMedication.length>=(famPro?policy.proMedication:policy.freeMedication)){setNotice(proLimitMessage('medication',policy,'ar',famPro));return}
+    if(activeMedication.length>=(famPro?policy.proMedication:policy.freeMedication)){setNotice(proLimitMessage('medication',policy,'ar',famPro));setLimitHit(!famPro);return}
     let schedule;try{schedule=manualMedicationSchedule({hours:medHrs,days:medDays,ongoing:medOngoing,startAt:medStart})}catch(error){setNotice(error.message);return}
     const {hrs,days,total,startAt}=schedule
     haptic(10)
@@ -330,7 +332,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">ملف مقروء فيه سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك من غير مشاركة. احفظه في مكان آمن. للصورة استخدم «بطاقة متابعة الأدوية» ومعاينتها.</p>
       </details>
     </section>
-    {notice&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
+    {notice&&limitHit&&<ProLimitCard text={notice}/>}
+    {notice&&!limitHit&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
     {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">

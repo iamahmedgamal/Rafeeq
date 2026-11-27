@@ -1,4 +1,5 @@
 import {proLimitMessage} from '../utils/proCopy'
+import ProLimitCard from './ProLimitCard'
 import {recoverVaultRestore,restoreVaultBackup,validateVaultBackup,withVaultRestoreLock,VAULT_RESTORE_JOURNAL} from '../utils/vaultRestore'
 import { openVaultDatabase, vaultTransaction, VAULT_DOCUMENTS as STORE, VAULT_KEYS as KEYS } from '../utils/vaultStorage'
 import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
@@ -599,7 +600,8 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         </div>}
 
       </div>
-      {err&&<p className="text-xs text-red-600">{err}</p>}
+      {err&&!isPro&&err===proLimitMessage('document',policy)&&<ProLimitCard text={err}/>}
+      {err&&!(!isPro&&err===proLimitMessage('document',policy))&&<p className="text-xs text-red-600">{err}</p>}
     </div>
 
     {!!expiring.length&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 dark:bg-amber-900/30 dark:border-amber-700 dark:text-amber-200 flex items-center gap-2">

@@ -29,3 +29,9 @@ test('payment UI hidden for active Pro, shown for Free, expired, grace and near 
   const src = readFileSync('src/components/SubscriptionCard.jsx', 'utf8')
   assert.ok(src.includes('{showPayment && <>') && src.includes('if (!expanded || !showPayment || !LEGACY_MANUAL_PAYMENT) return'))
 })
+test('inline upsell card is wired to family and vault limits for Free only', () => {
+  const fam = readFileSync(new URL('../src/components/Family.jsx', import.meta.url), 'utf8')
+  const vault = readFileSync(new URL('../src/components/Vault.jsx', import.meta.url), 'utf8')
+  assert(fam.includes('<ProLimitCard') && fam.includes('setLimitHit(!famPro)'))
+  assert(vault.includes('<ProLimitCard') && vault.includes('!isPro&&err===proLimitMessage'))
+})
