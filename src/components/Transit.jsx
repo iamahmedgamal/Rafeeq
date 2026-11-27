@@ -27,7 +27,7 @@ import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonor
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
 import {usePublishedConfig} from '../utils/publishedConfig'
-import {normalizeAppContent,mergeMetroSubscriptionOverrides} from '../utils/appContent'
+import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
 
 function distKm(lat1,lng1,lat2,lng2){
@@ -62,6 +62,8 @@ const ROUTE_AR={Alexandria:'الإسكندرية',Sohag:'سوهاج',Minya:'ال
 export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
+  const metroLinesView=mergeMetroLineOverrides(METRO_LINES,appContent?.items)
+  const metroStationsView=mergeMetroStationOverrides(METRO_STATIONS,appContent?.items)
   const [sub,setSub]=useState('metro')
   const [suggestSignal,setSuggestSignal]=useState(0)
   const [fromSt,setFromSt]=useState('')
@@ -147,7 +149,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     stops:Array.isArray(train.stops)?train.stops.filter(stop=>typeof stop==='string'):[]
   }))
   const metroLocations=new Map(remoteTransit.filter(x=>x.type==='metro'&&hasCatalogCoordinates(x)).map(s=>[s.name,s]))
-  const allMetro=METRO_STATIONS.map(station=>{
+  const allMetro=metroStationsView.map(station=>{
     const location=metroLocations.get(station.name)
     return location?{...station,lat:location.lat,lng:location.lng}:station
   })
@@ -166,7 +168,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       return next
     })
   },[fromSt,toSt,incLine4])
-  const routedLines=Object.values(METRO_LINES).filter(line=>incLine4||line.id!=='line4')
+  const routedLines=Object.values(metroLinesView).filter(line=>incLine4||line.id!=='line4')
   const routedStations=new Set(routedLines.flatMap(line=>[...line.stations,...(line.branch||[])]))
   const visibleStations=allMetro.filter(station=>routedStations.has(station.name))
   const pickerStations=visibleStations.filter(s=>{
@@ -297,7 +299,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
             ))}
           </div>
           <div className="max-h-56 overflow-y-auto space-y-1.5 pr-2 border-r-2" style={{ borderColor: tlLine === 'line1' ? '#2563EB' : tlLine === 'line2' ? '#DC2626' : '#0D9488' }}>
-            {METRO_STATIONS.filter(s => s.lines.includes(tlLine)).map(s => (
+            {metroStationsView.filter(s => s.lines.includes(tlLine)).map(s => (
               <div key={s.name} className="flex items-center justify-between text-[11px]">
                 <span className="font-bold">● {s.name}</span>
                 {s.lines.length > 1 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">محطة تبادلية</span>}
@@ -325,7 +327,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       </div>
 
       {!route&&<p role="status" className="rounded-3xl bg-white p-4 text-center text-xs leading-6 text-slate-600 shadow-sm dark:bg-night-2 dark:text-slate-300">{fromSt&&toSt&&fromSt===toSt?'محطة الركوب والنزول نفس المحطة. اختار محطتين مختلفتين.':'اختار من أنهي محطة هتركب وفين هتنزل، وهنحسبلك المسار والأجرة وعدد المحطات.'}</p>}
-      {route&&<MetroRouteSummary key={`${route.from}:${route.to}`} route={route} tier={tier} stations={METRO_STATIONS}
+      {route&&<MetroRouteSummary key={`${route.from}:${route.to}`} route={route} tier={tier} stations={metroStationsView}
         onShare={async()=>{const noteTxt=route.interchanges?.length?`تبديل في محطة ${route.interchanges.map(ic=>ic.station).join(' ثم ')}`:'مسار مباشر على نفس الخط بدون تبديل';const blob=await generateTransitRouteCardPng({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,stationsCount:route.count,mins:route.minutes,note:noteTxt});await shareOrDownloadPngBlob(blob,`rafeeq-route-${route.from}-${route.to}.png`,`مسار ${route.from} إلى ${route.to} — رفيق`)}}
         onExpense={()=>logTripExpense(`مترو: ${route.from} ← ${route.to}`,route.fare)} onSave={saveTrip}/>}
 

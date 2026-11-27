@@ -9,7 +9,7 @@ import SchoolTextEditor from './SchoolTextEditor'
 import {SCHOOL_FLOWS} from '../data/schoolFlows'
 import {EDUCATION_GUIDE,SCHOOL_PORTALS} from '../data/schools'
 import {EMERGENCY} from '../data/services'
-import {METRO_SUBSCRIPTIONS} from '../data/transit'
+import {METRO_SUBSCRIPTIONS,METRO_LINES,METRO_STATIONS} from '../data/transit'
 import TravelReferenceEditor from './TravelReferenceEditor'
 import VisaPracticalEditor from './VisaPracticalEditor'
 import { visaPreparation, visaRowId } from '../utils/visaPreparation'
@@ -25,7 +25,7 @@ import { FAMILY_VACCINES } from '../data/family'
 import { VARIANTS } from '../data/variants'
 import { EMBASSIES, CONSULAR_SERVICES_GUIDE, ABROAD_SERVICES } from '../data/abroad'
 import { VISA_GUIDES } from '../data/visaGuides'
-import { CONTENT_KINDS, removeContentItem, embassyCityId, upsertContentItem, validateAppContentPublication, emergencyRowId, schoolPortalRowId, abroadServiceRowId, metroSubscriptionRowId } from '../utils/appContent'
+import { CONTENT_KINDS, removeContentItem, embassyCityId, upsertContentItem, validateAppContentPublication, emergencyRowId, schoolPortalRowId, abroadServiceRowId, metroSubscriptionRowId, metroStationRowId } from '../utils/appContent'
 import { useModal } from '../utils/useModal'
 import { appContentApi } from './appContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
@@ -40,6 +40,8 @@ const NOTE_KINDS = [
   { kind: 'schoolPortal', title: 'بوابات التقديم للمدارس: الاسم والرابط', subtitle: 'الرابط الجديد HTTPS ومن موقع حكومي gov.eg أو نفس موقع الرابط الحالي.', label: 'البوابة', fields: [{ key: 'name', label: 'اسم البوابة' }, { key: 'url', label: 'رابط البوابة (HTTPS)' }], options: SCHOOL_PORTALS.map(row => ({ id: schoolPortalRowId(row.url), label: row.name, base: row })), keys: id => ({ itemId: id }) },
   { kind: 'abroadService', title: 'روابط المصريين بالخارج: الاسم والرابط', subtitle: 'الرابط الجديد HTTPS ومن موقع حكومي gov.eg أو دومين قنصليات رسمي أو نفس موقع الرابط الحالي.', label: 'الرابط الرسمي', fields: [{ key: 'name', label: 'اسم الخدمة' }, { key: 'url', label: 'الرابط (HTTPS)' }], options: ABROAD_SERVICES.map(row => ({ id: abroadServiceRowId(row.url), label: row.name, base: row })), keys: id => ({ itemId: id }) },
   { kind: 'metroSubscription', title: 'اشتراكات المترو: السعر والملاحظة', subtitle: 'السعر رقم بالجنيه بالشكل 310 ج أو 310 – 390 ج. المصدر جهة حكومية gov.eg أو دليل المشغّل المنشور.', label: 'بند الاشتراك', fields: [{ key: 'price', label: 'السعر' }, { key: 'note', label: 'ملاحظة السعر' }], options: METRO_SUBSCRIPTIONS.flatMap(group => group.items.map(row => ({ id: metroSubscriptionRowId(group.group, row.label), label: group.group + ' / ' + row.label, base: { price: row.price, note: '' } }))), keys: id => ({ itemId: id }) },
+  { kind: 'metroLine', title: 'خطوط المترو: الاسم والملاحظة', subtitle: 'مصدر حكومي gov.eg أو دليل المشغّل المنشور. الاسم المعروض والملاحظة بس. المحطات وترتيبها ولون الخط مش بيتغيّروا من هنا.', label: 'خط المترو', fields: [{ key: 'name', label: 'اسم الخط المعروض' }, { key: 'note', label: 'ملاحظة على الخط' }], options: Object.values(METRO_LINES).map(row => ({ id: row.id, label: row.name, base: { name: row.name, note: '' } })), keys: id => ({ itemId: id }) },
+  { kind: 'metroStation', title: 'محطات المترو: ملاحظة وموقع', subtitle: 'مصدر حكومي gov.eg أو دليل المشغّل المنشور. اسم المحطة مفتاح الحساب وما بيتغيّرش. الإحداثيات بتتكتب كزوج، وعلامة «غير مؤكد» بتفضل زي ما هي.', label: 'المحطة', fields: [{ key: 'note', label: 'ملاحظة على المحطة' }, { key: 'lat', label: 'خط العرض (latitude)' }, { key: 'lng', label: 'خط الطول (longitude)' }], options: METRO_STATIONS.map(row => ({ id: metroStationRowId(row.name), label: row.name + ' · ' + row.lines.join('/'), base: { note: '', lat: row.lat, lng: row.lng } })), keys: id => ({ itemId: id }) },
   { kind: 'embassyNote', title: 'ملاحظة على سفارة أو قنصلية', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر العنوان ولا التليفون ولا المواعيد.', label: 'البعثة', options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
   { kind: 'visaNote', title: 'ملاحظة على نوع تأشيرة', subtitle: 'ملاحظة بمصدر وتاريخ. مش بتغيّر الشروط ولا الرسوم.', label: 'نوع التأشيرة', options: VISA_GUIDES.flatMap(g => g.types.map(t => ({ id: `${g.id}/${t.id}`, label: `${g.country} / ${t.name || t.id}` }))), keys: id => { const [countryId, typeId] = id.split('/'); return { countryId, typeId } } }
 ]
@@ -61,6 +63,8 @@ function itemTitle(item) {
   if (item.kind === 'schoolPortal') return SCHOOL_PORTALS.find(row => schoolPortalRowId(row.url) === item.itemId)?.name || item.itemId
   if (item.kind === 'abroadService') return ABROAD_SERVICES.find(row => abroadServiceRowId(row.url) === item.itemId)?.name || item.itemId
   if (item.kind === 'metroSubscription') { for (const group of METRO_SUBSCRIPTIONS) { const row = group.items.find(r => metroSubscriptionRowId(group.group, r.label) === item.itemId); if (row) return group.group + ' / ' + row.label } return item.itemId }
+  if (item.kind === 'metroLine') return METRO_LINES[item.itemId]?.name || item.itemId
+  if (item.kind === 'metroStation') return METRO_STATIONS.find(row => metroStationRowId(row.name) === item.itemId)?.name || item.itemId
   if (item.kind === 'familyVaccines') return FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).find(row => row.id === item.itemId)?.name || item.itemId
   const guide = VISA_GUIDES.find(row => row.id === item.countryId)
   if(item.kind==='travelOverview')return guide?.country||item.countryId
@@ -112,7 +116,7 @@ function NoteEditor({ spec, items, ready, busy, propose, setMessage, abandon, ma
   const review = () => {
     const existing=items.find(item=>item.kind===spec.kind&&CONTENT_KINDS[spec.kind].key.every(key=>item[key]===spec.keys(pick)[key]))
     const base=spec.options.find(row=>row.id===pick)?.base||{}
-    const patch = Object.fromEntries(fields.filter(({ key }) => form[key]?.trim()&&(spec.kind!=='placeDetails'||['lat','lng'].includes(key)||form[key].trim()!==String(base[key]??'')||Object.hasOwn(existing?.patch||{},key))).map(({ key }) => [key, spec.kind==='placeDetails'&&['lat','lng'].includes(key)?Number(form[key].trim()):form[key].trim()]))
+    const patch = Object.fromEntries(fields.filter(({ key }) => form[key]?.trim()&&(!['placeDetails','metroStation'].includes(spec.kind)||['lat','lng'].includes(key)||form[key].trim()!==String(base[key]??'')||Object.hasOwn(existing?.patch||{},key))).map(({ key }) => [key, ['placeDetails','metroStation'].includes(spec.kind)&&['lat','lng'].includes(key)?Number(form[key].trim()):form[key].trim()]))
     const next = pick && upsertContentItem(items, { kind: spec.kind, ...spec.keys(pick), patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
     if (!next) { setMessage('راجع النصوص ورابط مصدر HTTPS وتاريخ صحيح.'); return }
     propose({ schemaVersion: 1, items: next.items }, spec.title)

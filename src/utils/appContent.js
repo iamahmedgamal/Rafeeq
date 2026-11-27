@@ -32,13 +32,16 @@ export const CONTENT_KINDS = Object.freeze({
   emergencyNumbers: { fields: { name: 'string', note: 'string' }, key: ['itemId'] },
   schoolPortal: { fields: { name: 'string', url: 'string' }, key: ['itemId'] },
   abroadService: { fields: { name: 'string', url: 'string' }, key: ['itemId'] },
-  metroSubscription: { fields: { price: 'string', note: 'string' }, key: ['itemId'] }
+  metroSubscription: { fields: { price: 'string', note: 'string' }, key: ['itemId'] },
+  metroLine: { fields: { name: 'string', note: 'string' }, key: ['itemId'] },
+  metroStation: { fields: { note: 'string', lat: 'coordinate', lng: 'coordinate' }, key: ['itemId'] }
 })
 const MAX_STR = 600
 const MAX_LIST = 20
 const SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/
 const BAD_TEXT = /<[^>]*>|javascript:|data:text/i
-const OFFICIAL_LIST_KINDS = ['emergencyNumbers', 'schoolPortal', 'abroadService', 'metroSubscription']
+const OFFICIAL_LIST_KINDS = ['emergencyNumbers', 'schoolPortal', 'abroadService', 'metroSubscription', 'metroLine', 'metroStation']
+const METRO_SOURCE_KINDS = ['metroSubscription', 'metroLine', 'metroStation']
 const METRO_PRICE = /^\d{1,5}(?:\.\d{1,2})?(?: ?[–-] ?\d{1,5}(?:\.\d{1,2})?)? ج$/
 const officialHost = host => host === 'gov.eg' || host.endsWith('.gov.eg')
 
@@ -120,8 +123,9 @@ export function validateOverrideItem(item) {
     if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
     const host = url.hostname.toLowerCase()
     if (item.kind === 'emergencyNumbers' && !officialHost(host)) return null
-    if (item.kind === 'metroSubscription' && !(officialHost(host) || host === 'mobilitycairo.com' || host.endsWith('.mobilitycairo.com'))) return null
+    if (METRO_SOURCE_KINDS.includes(item.kind) && !(officialHost(host) || host === 'mobilitycairo.com' || host.endsWith('.mobilitycairo.com'))) return null
     if (item.kind === 'metroSubscription' && patch.price && !METRO_PRICE.test(patch.price)) return null
+    if (item.kind === 'metroStation' && (('lat' in patch) !== ('lng' in patch) || (patch.lat === 0 && patch.lng === 0))) return null
     if (patch.url) {
       try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password || site.port || /^[\d.]+$/.test(site.hostname) || site.hostname.includes(':')) return null } catch { return null }
     }
@@ -288,6 +292,7 @@ const fnv = text => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) 
 export const emergencyRowId = number => 'em-' + String(number).replace(/[^0-9]/g, '')
 export const schoolPortalRowId = url => 'sp-' + fnv(String(url))
 export const abroadServiceRowId = url => 'as-' + fnv(String(url))
+export const metroStationRowId = name => 'mst-' + fnv(String(name))
 export const metroSubscriptionRowId = (group, label) => 'ms-' + fnv(String(group) + '|' + String(label))
 
 const validHits = (items, kind) => new Map((items || []).map(validateOverrideItem).filter(item => item?.kind === kind).map(item => [item.itemId, item]))
@@ -319,4 +324,18 @@ export function mergeMetroSubscriptionOverrides(base, items) {
   const hits = validHits(items, 'metroSubscription')
   if (!hits.size) return base
   return base.map(group => ({ ...group, items: group.items.map(row => { const hit = hits.get(metroSubscriptionRowId(group.group, row.label)); return hit ? { ...row, ...hit.patch, contentSource: source(hit) } : row }) }))
+}
+
+// Metro lines are keyed by their built-in id (line1..line4). Only the display name and a note can change; stations, order and colour stay as built.
+export function mergeMetroLineOverrides(base, items) {
+  const hits = validHits(items, 'metroLine')
+  if (!hits.size) return base
+  return Object.fromEntries(Object.entries(base).map(([id, line]) => { const hit = hits.get(id); return [id, hit ? { ...line, ...hit.patch, contentSource: source(hit) } : line] }))
+}
+
+// Metro stations are keyed by a hash of the built-in name. The name is a route key and never changes; only a note and a coordinate pair can. The unconfirmed-coordinates flag is never cleared from here.
+export function mergeMetroStationOverrides(base, items) {
+  const hits = validHits(items, 'metroStation')
+  if (!hits.size) return base
+  return base.map(station => { const hit = hits.get(metroStationRowId(station.name)); return hit ? { ...station, ...hit.patch, contentSource: source(hit) } : station })
 }
