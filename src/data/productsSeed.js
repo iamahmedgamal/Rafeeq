@@ -5139,5 +5139,53 @@ export const EGYPT_PRODUCTS_SEED = [
       "Pril"
     ],
     "alternatives": []
+  },
+  {
+    "name": "شوفان كويكر أبيض 500 جم",
+    "nameEn": "Quaker White Oats 500 g",
+    "source": "https://world.openfoodfacts.org/product/6290400030095",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06290400030095",
+    "id": "06290400030095",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Quaker",
+    "parent": "PepsiCo",
+    "origin": "الولايات المتحدة",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "لأنها إحدى منتجات شركة بيبسيكو التي مقرها في الولايات المتحدة الأمريكية وهي الداعم الأول للاحتلال الصهيوني. كما أنها استحوذت على شركة سودا ستريم الإسرائيلية ، و لها تواجد قوي في الأسواق الإسرائيلية.",
+    "campaignSource": "https://albadeel.org/%d8%b4%d9%88%d9%81%d8%a7%d9%86-%d9%83%d9%88%d9%8a%d9%83%d8%b1-quaker-oats/",
+    "alternatives": [],
+    "category": "food",
+    "aliases": [
+      "Quaker"
+    ],
+    "logo": ""
+  },
+  {
+    "name": "كواليتي ستريت 850 جم",
+    "nameEn": "Quality Street 850 g",
+    "source": "https://world.openfoodfacts.org/product/6294003524296",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06294003524296",
+    "id": "06294003524296",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Quality Street",
+    "parent": "Nestlé",
+    "origin": "",
+    "manufacture": "",
+    "ownership": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%aa%d9%8a-%d8%b3%d8%aa%d8%b1%d9%8a%d8%aa-quality-street/",
+    "alternatives": [],
+    "category": "food",
+    "aliases": [
+      "Quality Street"
+    ],
+    "logo": ""
   }
 ]
