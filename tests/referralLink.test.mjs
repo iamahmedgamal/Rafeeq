@@ -19,3 +19,8 @@ test('web ?ref= is read and validated', () => {
   assert.equal(referralFromSearch('?ref=<script>'), '')
   assert.equal(referralFromSearch(''), '')
 })
+test('own code helpers do not throw without storage', async () => {
+  const m = await import('../src/utils/referralLink.js')
+  assert.equal(m.ownReferral(), '')
+  m.rememberOwnReferral('AB12CD')
+})

@@ -24,3 +24,10 @@ export function referralFromSearch(search = '') {
     return /^[A-Z0-9_-]{3,32}$/.test(c) ? c : ''
   } catch { return '' }
 }
+// The signed-in user's own code is kept locally so share buttons anywhere can attach it.
+export function rememberOwnReferral(code = '') {
+  try { const c = String(code || '').trim().toUpperCase(); if (/^[A-Z0-9_-]{3,32}$/.test(c)) localStorage.setItem('rf_myref', c); else localStorage.removeItem('rf_myref') } catch { /* storage blocked */ }
+}
+export function ownReferral() {
+  try { return localStorage.getItem('rf_myref') || '' } catch { return '' }
+}
