@@ -42,7 +42,7 @@ test('identity additions have a source, date and accepted logo without duplicate
 
 test('new card aliases do not assign bare Corona to the chocolate company or merge product lines', async () => {
   const { findBrandReference } = await import('../src/utils/brandPresentation.js')
-  assert.equal(IDENTITY_BRAND_REFERENCE.length, 14)
+  assert.equal(IDENTITY_BRAND_REFERENCE.length, 3)
   assert.equal(findBrandReference('Corona'), null)
   assert.equal(findBrandReference('كورونا'), null)
   assert.equal(findBrandReference('كورونا للشوكولاتة').brand, 'Corona (chocolate)')
