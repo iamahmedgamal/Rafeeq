@@ -1,0 +1,290 @@
+name: Rafeeq — Play AAB (private)
+run-name: "Rafeeq — Play AAB · ${{ github.ref_name }} · #${{ github.run_number }}"
+on:
+  workflow_dispatch:
+    inputs:
+      screens:
+        description: 'Boot an Android 36 emulator at 1080x2400 and capture store screenshots'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: play-aab-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  play_aab:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install dependencies and verify project
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm test
+          npm audit --omit=dev --audit-level=high
+      - name: Plan from the actual signed APK on the public link
+        id: plan
+        env:
+          PUBLISH: 'false'
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$PUBLISH" == "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Publishing a Release APK requires running from main."
+            exit 1
+          fi
+          metadata=$(bash scripts/read-public-android-apk.sh "$RUNNER_TEMP/rafeeq-baseline.apk")
+          read -r package build version <<< "$metadata"
+          test "$package" = eg.rafeeq.app
+          node scripts/inventory-android-channels.mjs "$RUNNER_TEMP/android-channels.json"
+          node scripts/plan-android-release.mjs "$version" "$build" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/rafeeq-baseline.apk" "$RUNNER_TEMP/android-channels.json"
+      - name: Build web application
+        env:
+          VITE_ANDROID_RELEASE_VERSION: ${{ steps.plan.outputs.version }}
+          VITE_ANDROID_RELEASE_BUILD: ${{ steps.plan.outputs.build }}
+          VITE_PLAY_BUILD: '1'
+        run: |
+          npm run build
+          if [[ -f "$RUNNER_TEMP/android-plan.json" ]]; then
+            cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+          fi
+      - name: Create Android project
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick ffmpeg
+          IMG_CMD=$(command -v convert || command -v magick)
+          npx cap add android
+          BUILD=$(node -p "require(process.env.RUNNER_TEMP+'/android-plan.json').build")
+          VER=$(node -p "require(process.env.RUNNER_TEMP+'/android-plan.json').version")
+          sed -i "s/versionCode 1$/versionCode $BUILD/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -q "versionCode $BUILD" android/app/build.gradle
+          echo "dependencies { implementation 'com.google.android.gms:play-services-auth:21.2.0' }" >> android/app/build.gradle
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera.any" android:required="false" />#' "$M"
+          R=android/app/src/main/res
+          rm -rf $R/mipmap-anydpi-v26
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${pair%%:*}; s=${pair##*:}
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              $IMG_CMD public/icon-512.png -resize ${s}x${s} $R/mipmap-$d/$n.png
+            done
+          done
+          mkdir -p $R/raw
+          # every selectable prayer sound is shipped (Android plays the sound of the chosen channel)
+          for f in public/audio/adhan_*.mp3; do
+            base=$(basename "$f" .mp3)
+            cp "$f" "$R/raw/${base}.mp3"
+            ffmpeg -y -i "$f" -t 11 -af "afade=t=out:st=9:d=2" "$R/raw/${base}_takbir.mp3" >/dev/null 2>&1 || cp "$f" "$R/raw/${base}_takbir.mp3"
+          done
+          if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
+          for f in public/audio/prayer_*.mp3 public/audio/rafeeq_*.mp3; do
+            [ -f "$f" ] && cp "$f" "$R/raw/$(basename "$f")"
+          done
+          # Firebase config (needed for Google sign-in on Android)
+          if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
+          mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
+          cp -R android-src/res/. "$R/"
+          cp public/icon-192.png "$R/drawable/ic_notification_rafeeq_large.png"
+          cp android-src/eg/rafeeq/app/*.java android/app/src/main/java/eg/rafeeq/app/
+          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
+          cp android-src/eg/rafeeq/app/ApkInstallerPlugin.java android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
+          python3 - << 'PYEOF'
+          import glob, pathlib
+          mp = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          ms = mp.read_text(encoding='utf-8')
+          prov = '<provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" /></provider>'
+          if 'usesCleartextTraffic' not in ms:
+              ms = ms.replace('<application ', '<application android:usesCleartextTraffic="true" ', 1)
+          if 'file_paths' not in ms and 'androidx.core.content.FileProvider' not in ms:
+              ms = ms.replace('</application>', prov + '\n    </application>', 1)
+          svc_and_widgets = '''    <service android:name="eg.rafeeq.app.RafeeqAudioService" android:foregroundServiceType="mediaPlayback" android:exported="false" />
+              <receiver android:name="eg.rafeeq.app.PrayerWidgetProvider" android:exported="false" android:label="رفيق — مواقيت الصلاة"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_info" /></receiver>
+              <receiver android:name="eg.rafeeq.app.DhikrWidgetProvider" android:exported="true" android:label="رفيق — ذكر اليوم"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dhikr_info" /></receiver>
+              <receiver android:name="eg.rafeeq.app.MedWidgetProvider" android:exported="true" android:label="رفيق — متابعة الأدوية"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_med_info" /></receiver>
+              <receiver android:name="eg.rafeeq.app.QuickWidgetProvider" android:exported="true" android:label="رفيق — وصول سريع"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_info" /></receiver>
+              <receiver android:name="eg.rafeeq.app.ExpensesWidgetProvider" android:exported="false" android:label="رفيق — مصروفاتك"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_expenses_info" /></receiver>'''
+          if 'android:scheme="eg.rafeeq.app"' not in ms:
+              links = '''    <intent-filter>
+                      <action android:name="android.intent.action.VIEW" />
+                      <category android:name="android.intent.category.DEFAULT" />
+                      <category android:name="android.intent.category.BROWSABLE" />
+                      <data android:scheme="eg.rafeeq.app" android:host="open" />
+                  </intent-filter>'''
+              ms = ms.replace('</activity>', links + '\n        </activity>', 1)
+          if 'RafeeqAudioService' not in ms:
+              ms = ms.replace('</application>', svc_and_widgets + '\n    </application>', 1)
+          for perm in ['android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK', 'android.permission.WAKE_LOCK']:
+              if perm not in ms:
+                  ms = ms.replace('<application', f'<uses-permission android:name="{perm}" />\n    <application', 1)
+          metadata = {
+              'com.google.firebase.messaging.default_notification_icon': '@drawable/ic_stat_rafeeq',
+              'com.google.firebase.messaging.default_notification_color': '@color/rafeeq_notification',
+          }
+          for name, resource in metadata.items():
+              if name not in ms:
+                  ms = ms.replace('</application>', f'<meta-data android:name="{name}" android:resource="{resource}"/>\n    </application>', 1)
+          mp.write_text(ms, encoding='utf-8')
+          pathlib.Path('android/app/src/main/res/drawable').mkdir(parents=True, exist_ok=True)
+          pathlib.Path('android/app/src/main/res/layout').mkdir(parents=True, exist_ok=True)
+          main_java = """package eg.rafeeq.app;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              registerPlugin(ApkInstallerPlugin.class);
+              registerPlugin(MediaNotifPlugin.class);
+              registerPlugin(WidgetBridgePlugin.class);
+              registerPlugin(RafeeqSystemPlugin.class);
+              super.onCreate(savedInstanceState);
+            }
+          }
+          """
+          targets = glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True) or ['android/app/src/main/java/eg/rafeeq/app/MainActivity.java']
+          for p in targets:
+              pathlib.Path(p).write_text('\n'.join(line[10:] if line.startswith('          ') else line for line in main_java.splitlines()) + '\n', encoding='utf-8')
+          PYEOF
+          grep -q "class MainActivity" android/app/src/main/java/eg/rafeeq/app/MainActivity.java
+          npx cap sync android
+
+      - name: Target Android 16 (API 36) for Google Play
+        run: |
+          V=android/variables.gradle
+          sed -i -E 's/compileSdkVersion *= *[0-9]+/compileSdkVersion = 36/; s/targetSdkVersion *= *[0-9]+/targetSdkVersion = 36/' "$V"
+          grep -E "compileSdkVersion|targetSdkVersion|minSdkVersion" "$V"
+          sed -i -E "s#(com.android.tools.build:gradle:)[0-9.]+#\\18.10.1#" android/build.gradle
+          sed -i -E 's#gradle-[0-9.]+-(all|bin)\.zip#gradle-8.11.1-all.zip#' android/gradle/wrapper/gradle-wrapper.properties
+          grep -n "com.android.tools.build" android/build.gradle
+          grep -n distributionUrl android/gradle/wrapper/gradle-wrapper.properties
+      - name: Handle system bars on Android 15+ (edge-to-edge is enforced at target 35+)
+        run: |
+          python3 - << 'PYEOF'
+          import pathlib
+          p = pathlib.Path('android/app/src/main/java/eg/rafeeq/app/MainActivity.java')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace('import android.os.Bundle;', 'import android.os.Bundle;\nimport android.view.View;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;', 1)
+          hook = """super.onCreate(savedInstanceState);
+              View content = findViewById(android.R.id.content);
+              ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
+                Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return WindowInsetsCompat.CONSUMED;
+              });"""
+          assert 'super.onCreate(savedInstanceState);' in s
+          s = s.replace('super.onCreate(savedInstanceState);', hook, 1)
+          p.write_text(s, encoding='utf-8')
+          PYEOF
+          grep -n "setOnApplyWindowInsetsListener" android/app/src/main/java/eg/rafeeq/app/MainActivity.java
+      - name: Build signed Play AAB and the matching signed APK for testing
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS || secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            echo "::error::Release signing requires the existing keystore, store password, key alias, and key password Secrets."
+            exit 1
+          fi
+          umask 077
+          keystore="$(mktemp "$RUNNER_TEMP/rafeeq-keystore.XXXXXX")"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          unset ANDROID_KEYSTORE_BASE64
+          ./gradlew bundleRelease assembleRelease \
+            -Pandroid.injected.signing.store.file="$keystore" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+          test -s app/build/outputs/bundle/release/app-release.aab
+          test -s app/build/outputs/apk/release/app-release.apk
+      - name: Verify the signer, target SDK and permissions
+        id: verify
+        shell: bash
+        run: |
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          aapt="$(dirname "$apksigner")/aapt"
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          bash scripts/verify-apk-signer.sh "$apksigner" android-src/release-signer.sha256 "$APK"
+          "$aapt" dump badging "$APK" > "$RUNNER_TEMP/play-badging.txt"
+          grep -E "^package:|targetSdkVersion|sdkVersion|uses-permission" "$RUNNER_TEMP/play-badging.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -q "package: name='eg.rafeeq.app'" "$RUNNER_TEMP/play-badging.txt"
+          grep -q "targetSdkVersion:'36'" "$RUNNER_TEMP/play-badging.txt"
+          if grep -qE "REQUEST_INSTALL_PACKAGES|USE_EXACT_ALARM" "$RUNNER_TEMP/play-badging.txt"; then echo "::error::Play build must not contain REQUEST_INSTALL_PACKAGES or USE_EXACT_ALARM"; exit 1; fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Upload private Play AAB, test APK and badging
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-Play-AAB-Build-${{ steps.plan.outputs.build }}
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/release/app-release.apk
+            ${{ runner.temp }}/play-badging.txt
+          if-no-files-found: error
+          retention-days: 14
+      - name: Enable emulator KVM
+        if: inputs.screens
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          mkdir -p "$RUNNER_TEMP/rafeeq-emulator-diagnostics"
+          test -r /dev/kvm && test -w /dev/kvm
+          rm -rf node_modules ~/.gradle/caches android/app/build/intermediates android/app/build/tmp
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/share/boost || true
+      - name: Install Android 36 test image
+        if: inputs.screens
+        timeout-minutes: 27
+        env:
+          ANDROID_TEST_API: '36'
+        run: bash scripts/install-android-test-image.sh
+      - name: Boot Android 36 emulator at 1080x2400
+        if: inputs.screens
+        timeout-minutes: 8
+        env:
+          ANDROID_TEST_API: '36'
+          ANDROID_TEST_LCD: 1080x2400x420
+        run: bash scripts/boot-android-test-emulator.sh
+      - name: Launch the Play build and capture screens
+        if: inputs.screens
+        timeout-minutes: 12
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb shell wm size
+          adb install android/app/build/outputs/apk/release/app-release.apk
+          python3 scripts/test-android-native-smoke.py
+      - name: Keep Play screen evidence
+        if: always() && inputs.screens
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-Play-screens-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/rafeeq-native-smoke
+            ${{ runner.temp }}/rafeeq-emulator-diagnostics
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Stop test emulator
+        if: always() && inputs.screens
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          timeout 5s adb -s emulator-5554 emu kill || true
