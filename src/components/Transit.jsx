@@ -15,6 +15,7 @@ import { loadRefCollection } from '../utils/refCache'
 import RefStatus from './RefStatus'
 import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords } from '../utils/location'
+import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
 import {enrSampleFor,enrSampleNote,enrRecordFlag} from '../utils/enrSample'
 import {ENR_SAMPLE} from '../data/enrSampleFares'
@@ -71,6 +72,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [line4Choice,setIncLine4]=useState(null)
   const incLine4=line4Choice??remoteCfg.metroLine4Enabled===true
   const [nearest,setNearest]=useState(null)
+  const [nearAll,setNearAll]=useState(null)
+  const [nearAllBusy,setNearAllBusy]=useState(false)
   const [shareAspect,setShareAspect]=useState('16:9')
   const [shareStatus,setShareStatus]=useState('')
   const shareTripCard=async (card, filename, title)=>{
@@ -197,6 +200,20 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     setSaved(next);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(next))}catch{}
   }
   const railStations=[...new Set(allTrains.flatMap(train=>train.stops))].sort((a,b)=>a.localeCompare(b,'ar'))
+  const locateAnyTransit=async()=>{
+    haptic(10);setNearAllBusy(true);setNearAll(null)
+    const res=await getCurrentCoords()
+    if(!res.ok){setNearAll({error:res.error||'مش قادرين نحدد موقعك دلوقتي.'});setNearAllBusy(false);return}
+    const hits=nearestAcross([
+      {kind:'metro',label:'مترو',items:metroStationsView},
+      {kind:'trains',label:'قطار',items:TRAIN_STATIONS},
+      {kind:'lrt',label:'LRT',items:LRT_AND_MONORAIL.find(n=>n.id==='lrt')?.stations||[]},
+      {kind:'monorail',label:'مونوريل',items:LRT_AND_MONORAIL.filter(n=>n.id.startsWith('monorail')).flatMap(n=>n.stations)},
+      {kind:'microbus',label:'ميكروباص',items:allHubs.map(h=>({name:h.hub,lat:h.lat,lng:h.lng}))}
+    ],res.lat,res.lng,{perKind:1,total:3})
+    setNearAll(hits.length?{hits}:{error:'لا تتوفر حالياً إحداثيات موثوقة للمواصلات القريبة للمقارنة.'})
+    setNearAllBusy(false)
+  }
   const filteredTrains=allTrains.flatMap(train=>{
     const q=catalogSearchKey(trainQ)
     if(![train.no,train.type,train.line,...train.stops].some(value=>catalogSearchKey(value).includes(q)))return []
@@ -215,6 +232,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة LRT',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
       <div className="flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:none]">
+        <button onClick={locateAnyTransit} disabled={nearAllBusy} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60"><Compass size={15}/>{nearAllBusy?'بنحدد موقعك...':'الأقرب ليا من كل المواصلات'}</button>
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)
           setNearest(null)
@@ -240,6 +258,15 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     {nearest&&nearest.item&&<div className="rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
       <span className="font-bold">أقرب مكان مناسب لموقعك: {nearest.item.name} ({nearest.km} كم)</span>
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
+    </div>}
+
+    {nearAll?.error&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearAll.error}</div>}
+    {nearAll?.hits&&<div className="space-y-2 rounded-2xl border border-emerald/30 bg-emerald/10 p-3" data-testid="nearest-any-transit">
+      <p className="text-xs font-extrabold text-nile dark:text-white">أقرب مواصلات لموقعك دلوقتي <span className="font-semibold text-slate-500 dark:text-slate-400">(مسافة خط مستقيم تقريبية)</span></p>
+      <ul className="space-y-1.5">{nearAll.hits.map(h=><li key={h.kind+':'+h.name} className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs dark:bg-night-2/80">
+        <span className="flex min-w-0 items-center gap-2"><span className="shrink-0 rounded-full bg-mint-wash px-2 py-0.5 text-[10px] font-extrabold text-brand dark:bg-brand/15 dark:text-mint">{h.label}</span><span className="min-w-0 break-words font-bold">{h.name}</span><span className="shrink-0 font-semibold text-slate-500 dark:text-slate-400" dir="ltr">{distanceLabel(h.km,lang)}</span></span>
+        <a href={h.url} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني</a>
+      </li>)}</ul>
     </div>}
 
     {sub==='metro'&&<div className="space-y-4">
