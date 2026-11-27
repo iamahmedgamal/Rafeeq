@@ -82,10 +82,11 @@ export function calcWaterBill(m3Input,withSewage=true,slabs=DEFAULT_WATER_SLABS)
   }
 }
 
+// تعريفة الغاز المنزلي - بيان وزارة البترول 10 مارس 2026 (6 / 8 / 12) - تم التحقق 27 نوفمبر 2026
 export const DEFAULT_GAS_SLABS = [
-  { max: 30, rate: 2.60 },
-  { max: 60, rate: 3.35 },
-  { max: Infinity, rate: 4.00 }
+  { max: 30, rate: 6 },
+  { max: 60, rate: 8 },
+  { max: Infinity, rate: 12 }
 ]
 export function calcGasBill(m3, slabs = DEFAULT_GAS_SLABS) {
   const n = Math.max(0, Number(m3) || 0)
