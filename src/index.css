@@ -550,3 +550,50 @@ html .text-\[9px\] { font-size: 10.5px; }
 
 .rf-pro-crown { background: linear-gradient(110deg, rgba(244,185,66,.22) 20%, rgba(255,236,170,.55) 45%, rgba(244,185,66,.22) 70%); background-size: 220% 100%; animation: rf-shimmer 4.5s linear infinite; box-shadow: 0 0 0 1px rgba(217,119,6,.35); }
 @media (prefers-reduced-motion: reduce) { .rf-pro-crown { animation: none; } }
+
+
+/* ===== Admin polish pass (2026-11-28) — visual only, no markup changes ===== */
+/* Sidebar: deeper gradient, glowing active item with inline-start accent bar */
+.rf-admin-sidebar {
+  background: linear-gradient(168deg, #10363d 0%, #0b2529 55%, #081d20 100%) !important;
+}
+.rf-admin-sidebar button {
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.rf-admin-sidebar button[aria-current="page"],
+.rf-admin-sidebar button[data-active="true"] {
+  background: linear-gradient(90deg, rgb(22 139 120 / .95), rgb(30 160 139 / .95)) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px -8px rgb(22 139 120 / .65), inset -3px 0 0 0 #7fd6c6;
+}
+[dir="ltr"] .rf-admin-sidebar button[aria-current="page"],
+[dir="ltr"] .rf-admin-sidebar button[data-active="true"] {
+  box-shadow: 0 8px 20px -8px rgb(22 139 120 / .65), inset 3px 0 0 0 #7fd6c6;
+}
+/* Sidebar group labels: quieter, tracked */
+.rf-admin-sidebar p[class*="text-white/45"] {
+  letter-spacing: .07em;
+  font-weight: 600;
+  color: #9cc8bd !important;
+}
+/* Thin styled scrollbar for the nav */
+.rf-admin-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .22) transparent; }
+.rf-admin-scroll::-webkit-scrollbar { width: 8px; }
+.rf-admin-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .2); border-radius: 8px; }
+.rf-admin-scroll::-webkit-scrollbar-track { background: transparent; }
+/* Sticky top bar: soft elevation so content slides under it cleanly */
+.rf-admin-shell header.sticky {
+  box-shadow: 0 1px 0 rgb(var(--c-line)), 0 14px 34px -22px rgb(var(--c-nile) / .3);
+}
+.dark .rf-admin-shell header.sticky {
+  box-shadow: 0 1px 0 rgb(var(--c-night-line)), 0 14px 34px -22px rgb(0 0 0 / .75);
+}
+/* Cards: gentle raise on the clickable ones (stat tiles, action cards) */
+.rf-a-card { transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease; }
+button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -16px rgb(var(--c-nile) / .28) !important; }
+.dark button.rf-a-card:hover { box-shadow: 0 16px 32px -16px rgb(0 0 0 / .65) !important; }
+/* Big numbers read like a dashboard, not a document */
+.rf-a-card .rf-num { letter-spacing: -.015em; }
+/* Tables: faint zebra so long lists stay scannable (hover color still wins) */
+.rf-admin-shell tbody tr:nth-child(even) td { background: rgb(var(--c-nile) / .016); }
+.dark .rf-admin-shell tbody tr:nth-child(even) td { background: rgb(255 255 255 / .02); }
