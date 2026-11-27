@@ -45,11 +45,12 @@ import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import HomeHub from './components/HomeHub'
 import GlobalSearch from './components/GlobalSearch'
+import OfflineModeNotice from './components/OfflineModeNotice'
 import {foldSearchText} from './utils/globalSearch'
 import {getServiceGovernance} from './data/governance'
 import { isStoredUsername } from './utils/usernames'
 import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
-import {LoadingState,OfflineBanner,StatusBadge} from './components/ui/StateViews'
+import {LoadingState,StatusBadge} from './components/ui/StateViews'
 import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {useSubscription} from './utils/pro'
@@ -948,7 +949,6 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{if(!isNative())return;import('./utils/playBilling').then(m=>m.isAndroidApp()&&m.recheckPlaySubscription({getIdToken:async()=>(await ensureAuth()).getIdToken()})).catch(()=>{})},[])
   const [rateOpen,setRateOpen]=useState(false),[supportChoiceOpen,setSupportChoiceOpen]=useState(false)
   const [pushBanner,setPushBanner]=useState(null)
-  const [isOffline,setIsOffline]=useState(()=>typeof navigator!=='undefined'?navigator.onLine===false:false)
   const [pushPrompt,setPushPrompt]=useState(false)
   const [pushBusy,setPushBusy]=useState(false)
   const [pushStatus,setPushStatus]=useState('')
@@ -1085,7 +1085,6 @@ export default function SuperApp({theme,setTheme}){
       }
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
-  useEffect(()=>{const on=()=>setIsOffline(false),off=()=>setIsOffline(true);window.addEventListener('online',on);window.addEventListener('offline',off);return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off)}},[])
   useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}}}).catch(()=>{})},[])
   useEffect(()=>{
     let unsub=()=>{}
@@ -1279,7 +1278,7 @@ export default function SuperApp({theme,setTheme}){
         {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} style={{position:'fixed',right:12,bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40}} className="min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}
 
-    {isOffline&&<div className="mb-3"><OfflineBanner message={lang==='en'?'You’re offline. Saved pages and built-in guides are still available.':'النت مش متاح. تقدر تفتح الصفحات المحفوظة والأدلة الموجودة في التطبيق.'}/></div>}
+    <OfflineModeNotice lang={lang}/>
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>
