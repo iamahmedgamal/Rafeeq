@@ -1203,7 +1203,7 @@ export default function SuperApp({theme,setTheme}){
         if(ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true)
         return
       }
-      if(ls.get('push_prompt_dismissed')==='1'||ls.get('push_prompt_shown')==='1')return
+      if(ls.get('push_prompt_dismissed')==='1'||ls.get('push_prompt_shown')==='1'||Date.now()<Number(ls.get('push_prompt_snooze')||0))return
       if(state==='default'||state==='prompt'||String(state).startsWith('prompt-')||state==='unknown'){ls.set('push_prompt_shown','1');setPushPrompt(true)}
     }).catch(()=>{})
   }
@@ -1353,17 +1353,17 @@ export default function SuperApp({theme,setTheme}){
     </div>}
     {notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
 
-    {pushPrompt&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+    {pushPrompt&&tab==='home'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>تفعيل إشعارات رفيق</h3>
       <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.</p>
       <div className="flex gap-2">
         <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60">{pushBusy?'جاري التفعيل...':'سماح بالإشعارات'}</button>
-        <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_dismissed','1')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
+        <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
       </div>
       {pushStatus&&<p role="status" className="mt-2 text-xs font-semibold leading-5 text-brand dark:text-mint">{pushStatus}</p>}
     </div>}
 
-    {pushDeniedHelp&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
+    {pushDeniedHelp&&tab==='home'&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
       <div className="flex items-start justify-between gap-2">
         <p className="font-bold">الإشعارات مش مفعّلة على موبايلك</p>
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>

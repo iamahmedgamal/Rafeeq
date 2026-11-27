@@ -5,7 +5,7 @@ import { haptic } from '../utils/haptics'
 import { syncAllWidgets } from '../utils/widgets'
 import {
   EXPENSE_CATS, catOf, cairoDateKey, fmtDay, fmtMoney, loadExpenses, loadStartDay, makeExpense,
-  periodFor, saveExpenses, saveStartDay, summarize
+  EXPENSES_CHANGED_EVENT, periodFor, saveExpenses, saveStartDay, summarize
 } from '../utils/expensesStore'
 
 const ICONS = { Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package }
@@ -41,6 +41,7 @@ export default function Expenses({ focusAdd = false }){
   },[period])
 
   useEffect(()=>{if(focusAdd)amountRef.current?.focus()},[focusAdd])
+  useEffect(()=>{const sync=()=>setRows(loadExpenses());window.addEventListener(EXPENSES_CHANGED_EVENT,sync);return()=>window.removeEventListener(EXPENSES_CHANGED_EVENT,sync)},[])
 
   const persist=next=>{
     setRows(next)
@@ -170,7 +171,7 @@ export default function Expenses({ focusAdd = false }){
       {sum.rows.length>shown&&<button type="button" onClick={()=>setShown(n=>n+SHOW_STEP)} className="rf-tap min-h-[44px] w-full border-t border-line text-[12px] font-bold text-brand dark:border-night-line">عرض أكتر</button>}
     </section>
 
-    <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
     <BudgetPanel lang="ar"/>
+    <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
   </div>
 }

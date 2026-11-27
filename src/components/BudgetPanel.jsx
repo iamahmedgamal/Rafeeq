@@ -1,8 +1,10 @@
-import {useState} from 'react'
+import {useState,useEffect} from 'react'
 import {ExternalLink,Info} from 'lucide-react'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {budgetPeriod, monthBudget, parseAmount} from '../utils/budgetTotals'
+import {loadExpenses, saveExpenses, EXPENSES_CHANGED_EVENT, catOf} from '../utils/expensesStore'
+import {syncAllWidgets} from '../utils/widgets'
 
 /** Monthly budget, transactions, voice logging and the household budget.
  *  Lives under مصروفاتك. The Bills screen only publishes its last calculator totals. */
@@ -24,7 +26,10 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
   const [newCategory,setNewCategory]=useState('')
   const [customCategories,setCustomCategories]=useState(()=>{try{const rows=JSON.parse(localStorage.getItem('rfq_budget_categories')||'[]');return Array.isArray(rows)?rows:[]}catch{return []}})
   const [budgetAlert,setBudgetAlert]=useState(()=>localStorage.getItem('rfq_budget_alert')==='1')
-  const [expenses,setExpenses]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_smart_expenses')||'[]')}catch{return []}})
+  const [expenses,setExpenses]=useState(()=>loadExpenses())
+  useEffect(()=>{const sync=()=>setExpenses(loadExpenses());window.addEventListener(EXPENSES_CHANGED_EVENT,sync);return()=>window.removeEventListener(EXPENSES_CHANGED_EVENT,sync)},[])
+  const LEGACY_TO_STORE={food:'food',transit:'transport',health:'health',bills:'home',schools:'kids',other:'other'}
+  const persistExpenses=next=>{setExpenses(next);saveExpenses(next);syncAllWidgets().catch(()=>{})}
   const addSmartExpense=txt=>{
     const parsed=parseSmartExpenseText(txt||smartInput)
     const chosen=[...EXPENSE_CATEGORIES,...customCategories].find(item=>item.id===category)
@@ -34,12 +39,12 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
     const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
     parsed.date=['year','month','day'].map(key=>date.find(part=>part.type===key).value).join('-')
     if(month!==parsed.date.slice(0,7))setMonth(parsed.date.slice(0,7))
-    const {raw,...entry}=parsed
+    const {raw,...legacyEntry}=parsed
+    const entry={...legacyEntry,category:LEGACY_TO_STORE[legacyEntry.category]||'other',categoryLabel:legacyEntry.categoryLabel||catOf(LEGACY_TO_STORE[legacyEntry.category]||'other').label,createdAt:Date.now()}
     const next=[entry,...expenses]
-    setExpenses(next)
+    persistExpenses(next)
     setSmartInput('')
     setVoiceMsg(`تم تسجيل ${parsed.amount} ج.م في (${parsed.categoryLabel}) ✓`)
-    try{localStorage.setItem('rfq_smart_expenses',JSON.stringify(next))}catch{}
   }
 
   const startVoiceExpense=()=>{
@@ -137,7 +142,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="font-extrabold text-brand">{ex.kind==='income'?'+':'−'}{ex.amount} {en?'EGP':'ج.م'}</span>
-                    <button type="button" aria-label={`${en?'Delete transaction':'حذف الحركة'}: ${ex.note}`} onClick={()=>{const nx=expenses.filter(i=>i.id!==ex.id);setExpenses(nx);try{localStorage.setItem('rfq_smart_expenses',JSON.stringify(nx))}catch{}}} className="text-rose-500 font-bold">✕</button>
+                    <button type="button" aria-label={`${en?'Delete transaction':'حذف الحركة'}: ${ex.note}`} onClick={()=>{persistExpenses(expenses.filter(i=>i.id!==ex.id))}} className="text-rose-500 font-bold">✕</button>
                   </div>
                 </div>
               ))}

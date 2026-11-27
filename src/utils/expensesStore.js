@@ -89,11 +89,54 @@ function clean(rows) {
 
 const store = storage => storage || (typeof localStorage !== 'undefined' ? localStorage : null)
 
+export const LEGACY_EXPENSES_KEY = 'rfq_smart_expenses'
+export const LEGACY_MIGRATED_KEY = 'rfq_expenses_merged_v1'
+export const EXPENSES_CHANGED_EVENT = 'rfq-expenses-changed'
+const LEGACY_CATS = { food: 'food', transit: 'transport', health: 'health', bills: 'home', schools: 'kids', other: 'other' }
+
+/** One-time merge of the old Bills-screen log (rfq_smart_expenses) into the Expenses store. The old key is left untouched as a backup. */
+export function migrateLegacyExpenses(storage) {
+  const st = store(storage)
+  if (!st) return 0
+  try {
+    if (st.getItem(LEGACY_MIGRATED_KEY)) return 0
+    const legacy = JSON.parse(st.getItem(LEGACY_EXPENSES_KEY) || '[]')
+    let current = []
+    try { current = clean(JSON.parse(st.getItem(EXPENSES_KEY) || '[]')) } catch { current = [] }
+    const seen = new Set(current.map(r => r.id))
+    const added = []
+    for (const old of Array.isArray(legacy) ? legacy : []) {
+      const amount = parseAmount(old?.amount)
+      if (!old || !Number.isFinite(amount) || amount <= 0 || amount > MAX_AMOUNT) continue
+      const stamp = Number((String(old.id || '').match(/^exp_(\d{10,})/) || [])[1]) || Number(old.createdAt) || 0
+      const date = isDateKey(old.date) ? old.date : (stamp ? cairoDateKey(new Date(stamp)) : '')
+      if (!date) continue
+      const id = 'lg_' + String(old.id || stamp || added.length)
+      if (seen.has(id)) continue
+      seen.add(id)
+      added.push({
+        id, amount: cents(amount), category: LEGACY_CATS[old.category] || 'other',
+        note: String(old.note || '').trim().slice(0, 80), date, createdAt: stamp || Date.now(),
+        ...(old.kind === 'income' ? { kind: 'income' } : {}),
+        ...(old.categoryLabel ? { categoryLabel: String(old.categoryLabel).slice(0, 40) } : {})
+      })
+    }
+    st.setItem(EXPENSES_KEY, JSON.stringify([...current, ...added]))
+    st.setItem(LEGACY_MIGRATED_KEY, '1')
+    return added.length
+  } catch { return 0 }
+}
+
 export function loadExpenses(storage) {
+  migrateLegacyExpenses(storage)
   try { return clean(JSON.parse(store(storage)?.getItem(EXPENSES_KEY) || '[]')) } catch { return [] }
 }
 export function saveExpenses(rows, storage) {
-  try { store(storage)?.setItem(EXPENSES_KEY, JSON.stringify(clean(rows))); return true } catch { return false }
+  try {
+    store(storage)?.setItem(EXPENSES_KEY, JSON.stringify(clean(rows)))
+    if (typeof window !== 'undefined' && window.dispatchEvent) window.dispatchEvent(new Event(EXPENSES_CHANGED_EVENT))
+    return true
+  } catch { return false }
 }
 export function loadStartDay(storage) {
   try { return clampStartDay(JSON.parse(store(storage)?.getItem(EXPENSES_SETTINGS_KEY) || '{}')?.startDay ?? 1) } catch { return 1 }
@@ -108,7 +151,7 @@ export function sortExpenses(rows) {
 }
 
 export function summarize(rows, period, todayKey) {
-  const list = clean(rows).filter(r => inPeriod(r.date, period))
+  const list = clean(rows).filter(r => r.kind !== 'income' && inPeriod(r.date, period))
   const byCat = new Map()
   let spent = 0, today = 0
   for (const r of list) {
