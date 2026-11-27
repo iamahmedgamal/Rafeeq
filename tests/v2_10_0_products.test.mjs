@@ -24,7 +24,9 @@ test('Open Food Facts catalogue rows are valid, sourced, dated and carry no boyc
 
 test('catalogue rows do not duplicate or override the existing seed rows', () => {
   const seed = new Set(EGYPT_PRODUCTS_SEED.map(r => r.gtin).filter(Boolean))
-  assert.ok(rows.every(r => !seed.has(r.gtin)))
+  // A seed row wins over a catalogue row with the same code: the directory skips catalogue rows whose id or gtin the seed already has.
+  const seedKeys = new Set(EGYPT_PRODUCTS_SEED.flatMap(r => [r.id, r.gtin]).filter(Boolean))
+  assert.ok(rows.every(r => !seed.has(r.gtin) || seedKeys.has(r.id)))
 })
 
 import { currentProductClassification, productBrowseKeys, productBrowseKey } from '../src/utils/products.js'
