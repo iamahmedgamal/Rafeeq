@@ -15,8 +15,8 @@ test('transit expenses support current cost schema and legacy fare schema', () =
   assert.equal(sumTransitExpenses({}), 0)
 })
 
-test('BillCalculator uses the real transit storage key and includes smart expenses in summaries', () => {
-  const source = read('src/components/BillCalculator.jsx')
+test('BudgetPanel (moved out of Bills) uses the real transit storage key and includes smart expenses in summaries', () => {
+  const source = read('src/components/BudgetPanel.jsx')
   assert.ok(source.includes("rfq_transit_expense_log"))
   assert.ok(source.includes('monthBudget(expenses,trips,month)'))
   assert.ok(source.includes('const transitSpend=budget.transit'))

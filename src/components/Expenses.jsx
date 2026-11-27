@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package } from 'lucide-react'
+import BudgetPanel from './BudgetPanel'
 import { haptic } from '../utils/haptics'
 import { syncAllWidgets } from '../utils/widgets'
 import {
@@ -170,5 +171,6 @@ export default function Expenses({ focusAdd = false }){
     </section>
 
     <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
+    <BudgetPanel lang="ar"/>
   </div>
 }

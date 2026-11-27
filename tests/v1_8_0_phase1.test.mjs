@@ -124,7 +124,7 @@ test('V1.8.0 Full Suite: Automation Center (8 jobs), Controlled Radar Workflow, 
   assert.ok(transitSrc.includes('MetroRouteSummary') && metroSummarySrc.includes('خطوات الرحلة') && metroSummarySrc.includes('مدة تقديرية'))
   assert.ok(!metroSummarySrc.includes('الأسرع') && !metroSummarySrc.includes('الأوفر'), 'Do not rank alternatives that were not compared')
 
-  const billSrc = fs.readFileSync(new URL('../src/components/BillCalculator.jsx', import.meta.url), 'utf8')
+  const billSrc = fs.readFileSync(new URL('../src/components/BudgetPanel.jsx', import.meta.url), 'utf8')
   assert.ok(billSrc.includes('rfq_household_budget_history') && billSrc.includes('ميزانية البيت والفواتير الشهرية الموحدة') && billSrc.includes('startVoiceExpense'))
 
   const schSrc = fs.readFileSync(new URL('../src/components/Schools.jsx', import.meta.url), 'utf8')
