@@ -1,0 +1,45 @@
+import { useRef, useState } from 'react'
+import { createDataBackup, restoreDataBackup } from '../utils/dataBackup'
+
+// Pro: encrypted backup file for Family and Expenses data. Everything stays on the device.
+export default function DataBackupCard() {
+  const [pass, setPass] = useState('')
+  const [msg, setMsg] = useState('')
+  const [busy, setBusy] = useState(false)
+  const fileRef = useRef(null)
+  const fail = e => setMsg(e?.message === 'wrong_password' ? 'كلمة السر غلط.' : e?.message === 'short_password' ? 'كلمة السر لازم تكون 6 حروف أو أرقام على الأقل.' : e?.message === 'bad_file' ? 'الملف ده مش نسخة احتياطية من رفيق.' : 'حصلت مشكلة. جرب تاني.')
+  const save = async () => {
+    setBusy(true); setMsg('')
+    try {
+      const text = await createDataBackup(pass)
+      const file = new File([text], 'rafeeq-backup-' + new Date().toISOString().slice(0, 10) + '.json', { type: 'application/json' })
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: 'نسخة رفيق الاحتياطية' })
+      else { const url = URL.createObjectURL(file); const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000) }
+      setMsg('النسخة جاهزة. احتفظ بكلمة السر، من غيرها مفيش استرجاع.')
+    } catch (e) { if (e?.name !== 'AbortError') fail(e) } finally { setBusy(false) }
+  }
+  const restore = async e => {
+    const f = e.target.files?.[0]; e.target.value = ''
+    if (!f) return
+    if (!window.confirm('الاسترجاع هيستبدل بيانات الأسرة والمصروفات الحالية على الجهاز ده. تكمل؟')) return
+    setBusy(true); setMsg('')
+    try {
+      const n = await restoreDataBackup(await f.text(), pass)
+      setMsg(n ? 'تم الاسترجاع. هنعيد تحميل التطبيق.' : 'الملف مفيهوش بيانات.')
+      if (n) setTimeout(() => window.location.reload(), 900)
+    } catch (er) { fail(er) } finally { setBusy(false) }
+  }
+  return (
+    <section className="space-y-2 rounded-2xl bg-white p-3 shadow-sm dark:bg-night-2">
+      <h3 className="text-[13px] font-extrabold text-ink dark:text-softgray">نسخة احتياطية للأسرة والمصروفات (برو)</h3>
+      <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">ملف مشفر بكلمة سر من اختيارك، بيتحفظ على موبايلك بس. تقدر تنقله لموبايل جديد.</p>
+      <input type="password" autoComplete="off" value={pass} onChange={e => setPass(e.target.value)} placeholder="كلمة سر النسخة" className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-[13px] dark:border-night dark:bg-night" />
+      <div className="flex gap-2">
+        <button type="button" disabled={busy || !pass} onClick={save} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-brand text-[12px] font-bold text-white disabled:opacity-50">احفظ نسخة</button>
+        <button type="button" disabled={busy || !pass} onClick={() => fileRef.current?.click()} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-paper text-[12px] font-bold text-brand disabled:opacity-50 dark:bg-night">استرجع من ملف</button>
+        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={restore} />
+      </div>
+      {msg && <p role="status" className="text-[11px] font-bold text-brand">{msg}</p>}
+    </section>
+  )
+}

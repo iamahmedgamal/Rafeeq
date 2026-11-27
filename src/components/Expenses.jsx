@@ -3,6 +3,7 @@ import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Hom
 import BudgetPanel from './BudgetPanel'
 import { haptic } from '../utils/haptics'
 import { useSubscription } from '../utils/pro'
+import DataBackupCard from './DataBackupCard'
 import { expensesToCsv } from '../utils/expensesCsv'
 import { syncAllWidgets } from '../utils/widgets'
 import {
@@ -185,6 +186,7 @@ export default function Expenses({ focusAdd = false }){
 
     <BudgetPanel lang="ar"/>
     {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تصدير المصروفات كملف CSV (برو)</button>}
+    {isPro&&<DataBackupCard/>}
     <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
   </div>
 }

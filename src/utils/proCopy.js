@@ -28,7 +28,7 @@ export const PRO_BENEFITS_AR = Object.freeze([
   'حد يومي أعلى لأسئلة مساعد رفيق.',
   'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق برو».',
   'تعديل منشوراتك في المجتمع.',
-  'تصدير مصروفاتك كملف CSV.'
+  'تصدير مصروفاتك كملف CSV، ونسخة احتياطية مشفرة للأسرة والمصروفات.'
 ])
 // Payment requests, plan picker, pay button, proof form and promo code are for Free users, expired users
 // and people in renewal grace. An active Pro user sees no payment UI until Pro actually ends.
