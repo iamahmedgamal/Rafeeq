@@ -1,4 +1,5 @@
 import PublicProductHistory from './PublicProductHistory'
+import ProductSheet from './ProductSheet'
 import { prepareProductImage } from '../utils/productImageUpload'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
@@ -121,6 +122,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [camera, setCamera] = useState(false)
   const video = useRef(null)
   const [history, setHistory] = useState(null)
+  const [sheetRow, setSheetRow] = useState(null)
   const [showSuggest, setShowSuggest] = useState(false)
   const [suggestTarget,setSuggestTarget]=useState(null),[suggestDirty,setSuggestDirty]=useState(false)
   const [status, setStatus] = useState('')
@@ -268,6 +270,10 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     }))
     return () => { current = false }
   }, [exact,reload])
+  useEffect(()=>{
+    if(!exact||!match||typeof match!=='object')return
+    setSheetRow(current=>current&&current.id===match.id?current:match)
+  }, [exact,match])
   const [showUnconfirmed,setShowUnconfirmed]=useState(false)
   const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
   const confirmedRows=useMemo(()=>records.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[records,criteria])
@@ -451,28 +457,36 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       const [ar, english, tone] = label[classification]
       const displayName=((en?row.nameEn:row.name)||row.name||row.nameEn||'').trim()
       const brandDuplicatesName=(row.brand||'').trim().toLowerCase()===displayName.toLowerCase()
+      const secondaryName=((en?row.name:row.nameEn)||'').trim()
+      const productLogoSrc=/^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(row.logo||'').trim())?String(row.logo).trim():''
+      const imageSrc=isValidProductImage(row.imageUrl)?row.imageUrl.trim():productLogoSrc
+      const brandLevel=Boolean(row.brand)&&(brandDuplicatesName||String(row.name||'').trim()===String(row.brand||'').trim())
+      const variants=brandLevel&&exact?seedProductsList.filter(item=>item.id!==row.id&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||'')).slice(0,6):[]
       const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم (من السجل)','Parent company (from record)'),row.parent],[tr('المنشأ (من السجل)','Origin (from record)'),row.origin],[tr('التصنيع (من السجل، مش متحقق)','Manufacture (from record, unverified)'),row.manufacture],[tr('الملكية (من السجل)','Ownership (from record, unverified)'),row.ownership]].filter(([,value])=>value)
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
-        <div className="flex items-center gap-3">
-          {isValidProductImage(row.imageUrl)
-            ?<img src={row.imageUrl} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
+        <button type="button" onClick={()=>setSheetRow(row)} className="flex w-full items-center gap-3 text-start">
+          {imageSrc
+            ?<img src={imageSrc} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
             :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200')}><Icon size={22}/></span>})()}
           <div className="min-w-0 flex-1">
             <h2 dir="auto" className="text-lg font-bold leading-snug">{displayName}</h2>
+            {secondaryName&&secondaryName!==displayName&&<p dir="auto" className="text-xs font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
+            {brandLevel&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل على مستوى العلامة، مش منتج بعينه.','Brand-level record, not one specific product.')}</p>}
             {!row.brand&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل منتج: هوية العلامة غير متحققة','Product record: brand identity unverified')}</p>}
             {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
           </div>
-        </div>
+        </button>
         
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
           {row.brand&&!brandDuplicatesName&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
         </div>
+        {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
         {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
-        <details className="text-xs">
+        {variants.length>0&&<div className="rounded-xl bg-paper p-2.5 text-xs dark:bg-night"><p className="font-bold">{tr('منتجات من نفس العلامة عندنا بتفاصيل أكتر:','More products from this brand, with more detail:')}</p><ul className="mt-1 space-y-1">{variants.map(item=><li key={item.id}><button type="button" className={link} onClick={()=>setSearch(item.gtin||item.id)}>{((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim()}</button>{item.gtin&&<bdi className="text-slate-500 dark:text-slate-400"> · {item.gtin}</bdi>}</li>)}</ul></div>}
+        <details className="text-xs" open={Boolean(exact)}>
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>
           <div className="mt-2 space-y-2">
-            {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
             <p>{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
             {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
             {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{row.verifiedAt}</bdi></p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a></div>}
@@ -524,6 +538,6 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
     </button>}
-
+    {sheetRow&&<ProductSheet row={sheetRow} criteria={criteria} lang={lang} onClose={()=>setSheetRow(null)} onShare={shareProduct} sharing={sharing}/>}
   </div>
 }
