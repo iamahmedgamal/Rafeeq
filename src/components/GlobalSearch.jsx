@@ -1,0 +1,121 @@
+import { useMemo, useRef, useState } from 'react'
+import {
+  BookOpen, Bus, FileText, Globe, GraduationCap, Landmark, LayoutGrid, MapPin,
+  MessageSquare, Search, ShoppingBag, Siren, Train, Volume2, X
+} from 'lucide-react'
+import {
+  buildGlobalSearchIndex, foldSearchText, groupGlobalResults,
+  searchGlobalIndex, searchGroupLabel
+} from '../utils/globalSearch'
+import { pushRecentSearch } from '../utils/recentSections'
+
+const GROUP_ICONS = {
+  services: Landmark, offices: MapPin, products: ShoppingBag, schools: GraduationCap,
+  quran: BookOpen, adhkar: BookOpen, radio: Volume2,
+  metro: Train, trains: Train, lrt: Train, monorail: Train, brt: Bus, buses: Bus,
+  microbus: Bus, intercity: Bus,
+  visas: FileText, embassies: Globe, emergency: Siren, sections: LayoutGrid, assistant: MessageSquare
+}
+
+const lsGet = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? f } catch { return f } }
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+
+const PER_GROUP = 6
+
+export default function GlobalSearch({ openPortal, openService, sections = [], t = (k => k), lang = 'ar', remoteCfg = {}, live = null }) {
+  const en = lang === 'en'
+  const [q, setQ] = useState('')
+  const [focused, setFocused] = useState(false)
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [recentQ, setRecentQ] = useState(() => pushRecentSearch(lsGet('rfq_recent_searches', []), ''))
+  const input = useRef(null)
+  const listRef = useRef(null)
+
+  const index = useMemo(() => buildGlobalSearchIndex({ lang, sections, live }), [lang, sections, live])
+  const queryKey = foldSearchText(q)
+  const disabledTabs = (Array.isArray(remoteCfg.disabledTabs) ? remoteCfg.disabledTabs : [])
+    .filter(id => !live?.cards?.some(row => row.id === id && row.state))
+  const results = useMemo(
+    () => searchGlobalIndex(index, queryKey, { live, disabledTabs }),
+    [index, queryKey, live, remoteCfg.disabledTabs])
+  const groups = useMemo(() => groupGlobalResults(results, { perGroup: PER_GROUP }), [results])
+  // Flattened display order for keyboard navigation and Enter-picks-first.
+  const flat = useMemo(() => groups.flatMap(g => g.items), [groups])
+
+  const choose = result => {
+    if (!result) return
+    const nr = pushRecentSearch(recentQ, result.title)
+    setRecentQ(nr); lsSet('rfq_recent_searches', nr)
+    const intent = result.intent || {}
+    if (intent.serviceId) openService(intent.serviceId)
+    else if (result.tab === 'worship') openPortal('worship', { sub: intent.sub, page: intent.page })
+    else if (result.tab === 'transit') openPortal('transit', intent)
+    else if (result.tab === 'products') openPortal('products', { query: intent.query || result.title })
+    else if (result.tab === 'abroad') openPortal('abroad', intent.section ? intent : { section: 'embassies' })
+    else openPortal(result.tab)
+    setQ('')
+    input.current?.blur()
+  }
+  const clear = () => { setQ(''); input.current?.focus() }
+
+  const onKeyDown = e => {
+    if (e.key === 'Escape' && q) { e.preventDefault(); clear(); return }
+    if (!flat.length) return
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const next = (activeIdx + (e.key === 'ArrowDown' ? 1 : -1) + flat.length) % flat.length
+      setActiveIdx(next)
+      listRef.current?.querySelector(`#rfq-search-opt-${next}`)?.scrollIntoView({ block: 'nearest' })
+    } else if (e.key === 'Home') { e.preventDefault(); setActiveIdx(0) }
+    else if (e.key === 'End') { e.preventDefault(); setActiveIdx(flat.length - 1) }
+  }
+
+  let optionIdx = -1
+  const searching = queryKey.length >= 2
+  return <section className="space-y-2" aria-label={en ? 'Search Rafeeq' : 'البحث في رفيق'}>
+    <form role="search" onSubmit={event => { event.preventDefault(); if (flat.length) choose(flat[Math.min(activeIdx, flat.length - 1)]) }}
+      className="rf-search flex items-center gap-2 rounded-2xl border border-line bg-white px-3 shadow-sm dark:border-night-line dark:bg-night-2">
+      <Search size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint" />
+      <input ref={input} type="search" dir="auto" autoComplete="off" value={q}
+        role="combobox" aria-expanded={searching && flat.length > 0} aria-controls="rfq-search-list" aria-activedescendant={flat.length ? `rfq-search-opt-${Math.min(activeIdx, flat.length - 1)}` : undefined}
+        onChange={e => { setQ(e.target.value); setActiveIdx(0) }}
+        onFocus={() => setFocused(true)} onBlur={() => setTimeout(() => setFocused(false), 150)}
+        onKeyDown={onKeyDown}
+        aria-label={en ? 'Search everything in Rafeeq' : 'دوّر في كل رفيق'}
+        placeholder={en ? 'Search anything: service, product, station, surah…' : 'دوّر على أي حاجة: خدمة، منتج، محطة، سورة…'}
+        className="min-h-12 min-w-0 flex-1 bg-transparent text-sm font-medium outline-none" />
+      {q && <button type="button" onClick={clear} aria-label={t('clearSearch')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={17} aria-hidden="true" /></button>}
+    </form>
+    {focused && !searching && !!recentQ.length && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
+      <div className="flex items-center justify-between px-3 pt-1"><p className="text-[10px] font-extrabold text-slate-500 dark:text-slate-400">{en ? 'Recent searches' : 'آخر ما بحثت عنه'}</p>
+        <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { setRecentQ([]); lsSet('rfq_recent_searches', []) }} className="min-h-9 px-2 text-[11px] font-bold text-brand dark:text-mint">{en ? 'Clear' : 'مسح'}</button></div>
+      <ul>{recentQ.map(term => <li key={term}><button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { setQ(term); input.current?.focus() }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm hover:bg-paper dark:hover:bg-night"><Search size={14} aria-hidden="true" className="shrink-0 text-slate-400" /><span className="min-w-0 break-words" dir="auto">{term}</span></button></li>)}</ul>
+    </div>}
+    {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
+      <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
+        {results.length ? (en ? `${results.length} results in ${groups.length} groups` : `${results.length} نتيجة في ${groups.length} أقسام`) : t('noResults')}</p>
+      {!!results.length && <div id="rfq-search-list" role="listbox" ref={listRef} aria-label={en ? 'Search results' : 'نتائج البحث'} className="max-h-[60vh] overflow-y-auto overscroll-contain">
+        {groups.map(g => {
+          const Icon = GROUP_ICONS[g.group] || Search
+          return <div key={g.group}>
+            <p className="flex items-center gap-1.5 px-3 pt-2 text-[10px] font-extrabold text-slate-500 dark:text-slate-400">
+              <Icon size={12} aria-hidden="true" />{searchGroupLabel(g.group, lang)}
+              {g.overflow > 0 && <span className="font-bold text-slate-400">· {en ? `+${g.overflow} more` : `+${g.overflow} غيرهم`}</span>}
+            </p>
+            <ul>{g.items.map(record => {
+              optionIdx++
+              const myIdx = optionIdx
+              const active = myIdx === activeIdx
+              return <li key={record.id} id={`rfq-search-opt-${myIdx}`} role="option" aria-selected={active}>
+                <button type="button" onMouseDown={e => e.preventDefault()} onMouseEnter={() => setActiveIdx(myIdx)} onClick={() => choose(record)}
+                  className={'flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-start text-sm ' + (active ? 'bg-mint-wash dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
+                  <span className="min-w-0 break-words font-semibold" dir="auto">{record.title}</span>
+                </button>
+              </li>
+            })}</ul>
+          </div>
+        })}
+      </div>}
+    </div>}
+  </section>
+}

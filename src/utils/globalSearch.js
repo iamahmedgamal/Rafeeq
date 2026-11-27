@@ -1,0 +1,271 @@
+// Global in-app search: one folded (Arabic-normalized) index over every section.
+// Pure logic, no React and no Firebase: unit-testable with node --test.
+import { catalogSearchKey } from './catalogBrowse.js'
+import { liveSection } from './liveControl.js'
+import { pickLang } from './i18nContent.js'
+import { BUILTIN, EMERGENCY } from '../data/services.js'
+import { PLACES_BY_SERVICE } from '../data/places.js'
+import { VARIANTS as BUILTIN_VARIANTS } from '../data/variants.js'
+import { SCHOOLS, SCHOOL_PORTALS } from '../data/schools.js'
+import { EMBASSIES } from '../data/abroad.js'
+import { SURAH_START_PAGES, SURAHS, ADHKAR_CATS, RECITERS } from '../data/worship.js'
+import {
+  METRO_STATIONS, MICROBUS_HUBS, TRAIN_STATIONS, TRAINS,
+  LRT_AND_MONORAIL, BRT_STATIONS, PUBLIC_BUSES, INTERCITY_BUSES
+} from '../data/transit.js'
+import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed.js'
+import { VISA_GUIDES } from '../data/visaGuides.js'
+
+// Everything catalogSearchKey folds (NFKC, harakat/tatweel, alef variants, ى→ي,
+// Arabic-Indic digits) plus the remaining Egyptian-typing confusables: ة→ه, ؤ→و, ئ→ي.
+export function foldSearchText(value) {
+  return catalogSearchKey(value)
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+}
+
+export const SEARCH_GROUPS = Object.freeze({
+  services:  { ar: 'خدمات حكومية',        en: 'Government services', priority: 10 },
+  offices:   { ar: 'مكاتب وأماكن',        en: 'Offices & places',    priority: 20 },
+  products:  { ar: 'منتجات وبدائل',       en: 'Products & brands',   priority: 30 },
+  schools:   { ar: 'مدارس',               en: 'Schools',             priority: 40 },
+  quran:     { ar: 'المصحف',              en: 'Quran',               priority: 50 },
+  adhkar:    { ar: 'الأذكار',             en: 'Adhkar',              priority: 55 },
+  radio:     { ar: 'الاستماع للقرآن',     en: 'Quran listening',     priority: 58 },
+  metro:     { ar: 'المترو',              en: 'Metro',               priority: 60 },
+  trains:    { ar: 'القطارات',            en: 'Trains',              priority: 62 },
+  lrt:       { ar: 'قطار العاصمة LRT',    en: 'LRT',                 priority: 64 },
+  monorail:  { ar: 'المونوريل',           en: 'Monorail',            priority: 66 },
+  brt:       { ar: 'الترددي BRT',         en: 'BRT',                 priority: 68 },
+  buses:     { ar: 'النقل العام',         en: 'Public buses',        priority: 70 },
+  microbus:  { ar: 'مواقف الميكروباص',    en: 'Microbus stops',      priority: 72 },
+  intercity: { ar: 'أوتوبيسات السفر',     en: 'Intercity buses',     priority: 74 },
+  visas:     { ar: 'التأشيرات',           en: 'Visas',               priority: 80 },
+  embassies: { ar: 'السفارات',            en: 'Embassies',           priority: 82 },
+  emergency: { ar: 'طوارئ',               en: 'Emergency',           priority: 90 },
+  sections:  { ar: 'أقسام التطبيق',       en: 'App sections',        priority: 95 },
+  assistant: { ar: 'المساعد',             en: 'Assistant',           priority: 99 }
+})
+
+export function searchGroupLabel(group, lang = 'ar') {
+  const g = SEARCH_GROUPS[group]
+  if (!g) return group
+  return lang === 'en' ? g.en : g.ar
+}
+
+const SERVICE_ALIASES = {
+  'id-lost': 'تجديد بطاقة بدل فاقد',
+  'criminal-record': 'فيش جنائي',
+  'birth-cert': 'شهادة ميلاد'
+}
+
+const join = (...parts) => parts.filter(Boolean).join(' ')
+
+// One record: {id, group, tab, title, keywords, intent}
+// intent is handed back to the caller's navigation: {serviceId} | {sub, page} | {query} | ...
+export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null } = {}) {
+  const en = lang === 'en'
+  const records = []
+
+  for (const x of BUILTIN) {
+    records.push({
+      id: 'svc:' + x.id, group: 'services', tab: 'services',
+      title: pickLang(x, 'name', lang),
+      keywords: join(x.name, x.nameEn, (x.docs || []).join(' '),
+        (BUILTIN_VARIANTS[x.id] || []).map(v => v.name).join(' '), SERVICE_ALIASES[x.id]),
+      intent: { serviceId: x.id }
+    })
+  }
+  for (const [serviceId, places] of Object.entries(PLACES_BY_SERVICE)) {
+    for (const place of places || []) {
+      records.push({
+        id: 'office:' + serviceId + ':' + (place.id || place.name), group: 'offices', tab: 'services',
+        title: place.name, keywords: join(place.name, place.hours),
+        intent: { serviceId }
+      })
+    }
+  }
+  for (const x of EGYPT_PRODUCTS_SEED) {
+    records.push({
+      id: 'product:' + (x.id || x.gtin || x.name), group: 'products', tab: 'products',
+      title: x.name, keywords: join(x.name, x.nameEn, x.brand, x.parent),
+      intent: { query: x.name }
+    })
+  }
+  for (const x of SCHOOL_PORTALS) {
+    records.push({ id: 'portal:' + x.name, group: 'schools', tab: 'schools', title: x.name, keywords: x.name })
+  }
+  for (const x of SCHOOLS) {
+    records.push({
+      id: 'school:' + (x.id || x.name), group: 'schools', tab: 'schools',
+      title: x.name, keywords: join(x.name, x.area, x.type, x.address)
+    })
+  }
+  for (const x of EMBASSIES) {
+    records.push({
+      id: 'embassy:' + x.country, group: 'embassies', tab: 'abroad',
+      title: x.country, keywords: join(x.country, x.countryEn, x.cityEn, (x.services || []).join(' ')),
+      intent: { section: 'embassies' }
+    })
+  }
+  SURAHS.forEach((x, i) => {
+    records.push({
+      id: 'surah:' + x[0], group: 'quran', tab: 'worship',
+      title: 'سورة ' + x[1], keywords: join('سورة', x[1], x[3], String(x[0])),
+      intent: { sub: 'quran', page: SURAH_START_PAGES[i] }
+    })
+  })
+  for (const cat of ADHKAR_CATS) {
+    records.push({
+      id: 'adhkar:' + cat, group: 'adhkar', tab: 'worship',
+      title: cat, keywords: join(cat, 'اذكار أذكار حصن المسلم'),
+      intent: { sub: 'adhkar' }
+    })
+  }
+  for (const r of RECITERS) {
+    records.push({
+      id: 'reciter:' + r.id, group: 'radio', tab: 'worship',
+      title: r.name, keywords: join(r.name, 'قران تلاوة استماع'),
+      intent: { sub: 'radio' }
+    })
+  }
+  for (const x of METRO_STATIONS) {
+    records.push({
+      id: 'metro:' + x.name, group: 'metro', tab: 'transit',
+      title: 'محطة ' + x.name, keywords: join('محطة مترو', x.name, (x.lines || []).join(' ')),
+      intent: { sub: 'metro', from: x.name }
+    })
+  }
+  for (const x of TRAIN_STATIONS) {
+    records.push({
+      id: 'trainstation:' + x.name, group: 'trains', tab: 'transit',
+      title: x.name, keywords: join('محطة قطار سكة حديد', x.name),
+      intent: { sub: 'trains', query: x.name }
+    })
+  }
+  for (const x of TRAINS) {
+    records.push({
+      id: 'train:' + x.no + ':' + x.line, group: 'trains', tab: 'transit',
+      title: `قطار ${x.no} · ${x.line}`,
+      keywords: join('قطار', x.no, x.line, (x.stops || []).join(' ')),
+      intent: { sub: 'trains', query: x.no }
+    })
+  }
+  for (const net of LRT_AND_MONORAIL) {
+    const group = net.id.startsWith('monorail') ? 'monorail' : 'lrt'
+    for (const st of net.stations || []) {
+      records.push({
+        id: net.id + ':' + st.name, group, tab: 'transit',
+        title: 'محطة ' + st.name, keywords: join('محطة', st.name, net.name),
+        intent: { sub: group }
+      })
+    }
+  }
+  for (const name of BRT_STATIONS) {
+    records.push({
+      id: 'brt:' + name, group: 'brt', tab: 'transit',
+      title: 'محطة ' + name + ' (BRT)', keywords: join('محطة ترددي بي ار تي brt', name),
+      intent: { sub: 'brt' }
+    })
+  }
+  for (const x of PUBLIC_BUSES) {
+    records.push({
+      id: 'bus:' + (x.id || x.no), group: 'buses', tab: 'transit',
+      title: `${x.no}: ${x.from} ← ${x.to}`,
+      keywords: join('اتوبيس أتوبيس نقل عام', x.no, x.from, x.to, x.route),
+      intent: { sub: 'buses', query: x.no }
+    })
+  }
+  for (const x of INTERCITY_BUSES) {
+    records.push({
+      id: 'ic:' + (x.id || x.route), group: 'intercity', tab: 'transit',
+      title: x.route || `${x.from} ← ${x.to}`,
+      keywords: join('اوتوبيس أوتوبيس سفر', x.company, x.from, x.to, x.route),
+      intent: { sub: 'intercity', query: x.to || x.from }
+    })
+  }
+  for (const x of MICROBUS_HUBS) {
+    records.push({
+      id: 'hub:' + (x.id || x.hub), group: 'microbus', tab: 'transit',
+      title: x.hub, keywords: join('موقف ميكروباص', x.hub, x.city, x.gov, (x.routes || []).join(' ')),
+      intent: { sub: 'community', query: x.hub }
+    })
+  }
+  for (const x of VISA_GUIDES) {
+    records.push({
+      id: 'visa:' + x.id, group: 'visas', tab: 'abroad',
+      title: en ? `Visa: ${x.countryEn}` : 'تأشيرة ' + x.country,
+      keywords: join('تأشيرة فيزا visa', x.country, x.countryEn, (x.types || []).map(t => join(t.name, t.nameEn)).join(' ')),
+      intent: { section: 'visas', country: x.id }
+    })
+  }
+  for (const [name, number, desc] of EMERGENCY) {
+    records.push({
+      id: 'emg:' + name, group: 'emergency', tab: 'emergency',
+      title: `${name} (${number})`, keywords: join(name, number, desc)
+    })
+  }
+  for (const x of sections) {
+    records.push({
+      id: 'section:' + x.id, group: 'sections', tab: x.id,
+      title: x.title, keywords: join(x.title, x.desc)
+    })
+  }
+  records.push({
+    id: 'ask', group: 'assistant', tab: 'ask',
+    title: en ? 'Ask Rafeeq' : 'اسأل رفيق', keywords: 'اسأل رفيق مساعد ذكاء اصطناعي ask ai'
+  })
+  if (live?.cards?.length) {
+    for (const row of live.cards) {
+      const title = liveSection(live, row.id, lang).title
+      if (title) records.push({ id: 'live:' + row.id, group: 'sections', tab: row.id, title, keywords: title })
+    }
+  }
+
+  for (const r of records) {
+    r.titleKey = foldSearchText(r.title)
+    r.keywordKey = foldSearchText(r.keywords)
+  }
+  return records
+}
+
+// 0 exact · 1 prefix · 2 word-prefix · 3 substring or all-words in title · 4 keywords
+// Multi-word queries match when every folded word appears, in any order.
+export function searchRank(record, queryKey) {
+  const t = record.titleKey
+  if (t === queryKey) return 0
+  if (t.startsWith(queryKey)) return 1
+  if (t.split(' ').some(w => w.startsWith(queryKey))) return 2
+  if (t.includes(queryKey)) return 3
+  const words = queryKey.split(' ').filter(Boolean)
+  if (words.length > 1 && words.every(w => t.includes(w))) return 3
+  if (record.keywordKey.includes(queryKey)) return 4
+  if (words.length > 1 && words.every(w => t.includes(w) || record.keywordKey.includes(w))) return 4
+  return -1
+}
+
+export function searchGlobalIndex(index, queryKey, { live = null, disabledTabs = [] } = {}) {
+  if (!queryKey || queryKey.length < 2) return []
+  const disabled = new Set(disabledTabs)
+  return index
+    .filter(r => liveSection(live, r.tab).state !== 'hidden' && !disabled.has(r.tab))
+    .map(r => ({ record: r, rank: searchRank(r, queryKey) }))
+    .filter(x => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.record.title.length - b.record.title.length)
+    .map(x => x.record)
+}
+
+// Records arrive rank-sorted from searchGlobalIndex, so a group's position follows its
+// best hit (firstIdx); fixed priority breaks exact ties. Each group is capped at perGroup
+// items; overflow is reported on the group.
+export function groupGlobalResults(records, { perGroup = 6 } = {}) {
+  const groups = new Map()
+  records.forEach((r, i) => {
+    let g = groups.get(r.group)
+    if (!g) { g = { group: r.group, items: [], overflow: 0, firstIdx: i }; groups.set(r.group, g) }
+    if (g.items.length < perGroup) g.items.push(r)
+    else g.overflow++
+  })
+  return [...groups.values()].sort((a, b) => a.firstIdx - b.firstIdx)
+}

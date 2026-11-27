@@ -12,7 +12,7 @@ import { exchangeUpdatedLabel, exchangeRateLabel } from '../utils/exchangeDispla
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, embassyNoteFor, consularGuideFor, mergeAbroadServiceOverrides } from '../utils/appContent'
 
-export default function Abroad({ initialSection = 'currency' }) {
+export default function Abroad({ initialSection = 'currency', initialCountry = '' }) {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
   const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'currency')
@@ -48,7 +48,7 @@ export default function Abroad({ initialSection = 'currency' }) {
           {[['currency','العملات والدهب',Coins],['visas','التأشيرات',BookOpen],['embassies','السفارات',Globe]].map(([id,label,Icon])=><button id={`travel-tab-${id}`} key={id} type="button" role="tab" aria-selected={section===id} tabIndex={section===id?0:-1} aria-controls={`travel-panel-${id}`} onClick={()=>setSection(id)} className={'flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 text-xs font-bold '+(section===id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><Icon size={18}/>{label}</button>)}
         </div>
       </header>
-      <div id="travel-panel-visas" role="tabpanel" aria-labelledby="travel-tab-visas" hidden={section!=='visas'}><VisaGuide /></div>
+      <div id="travel-panel-visas" role="tabpanel" aria-labelledby="travel-tab-visas" hidden={section!=='visas'}><VisaGuide initialCountry={initialCountry} /></div>
       <div id="travel-panel-currency" role="tabpanel" aria-labelledby="travel-tab-currency" hidden={section!=='currency'} className="space-y-4">
       {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? 'جارٍ التحقق من مصدر أسعار العملات…' : 'أسعار العملات غير متاحة أو آخر سعر محفوظ أقدم من المسموح. مش هنعرض رقم قديم على إنه حالي.'}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">إعادة المحاولة</button></div>}
       {rates && (

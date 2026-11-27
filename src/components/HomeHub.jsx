@@ -18,7 +18,7 @@ const ls={
   setJson:(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
 }
 
-export default function HomeHub({live,cards,SearchComponent,openPortal,openService,visited,recent=[],openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
+export default function HomeHub({live,cards,SearchComponent,searchSections=[],openPortal,openService,visited,recent=[],openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
   const sectionActive=id=>liveSection(live,id).state==='active'
   const worshipActive=sectionActive('worship')
   const abroadActive=sectionActive('abroad')
@@ -118,7 +118,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
         <h2 className="text-[18px] font-extrabold leading-snug text-nile dark:text-white">{welcomeTitle}</h2>
       </div>
-      <SearchComponent openPortal={openPortal} openService={openService} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
+      <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
 
     {/* Compact Today Card */}

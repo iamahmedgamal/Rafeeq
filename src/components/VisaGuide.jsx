@@ -22,9 +22,10 @@ const travelFields={name:'الاسم',city:'المدينة',address:'العنو�
 function ReferenceSource({item,fields,testId}){
  return <span data-testid={testId} className="mt-1 block text-[11px] leading-5 text-slate-600 dark:text-slate-300">مصدر تعديل {fields}: <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> · اتقرا <bdi dir="ltr" className="whitespace-nowrap">{item.sourceDate}</bdi>. باقي الحقول مش مراجعة جديدة، ومش تأكيد اعتماد أو توفر موعد.</span>
 }
-export default function VisaGuide() {
+export default function VisaGuide({ initialCountry = '' }) {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [ci, setCi] = useState('')
+  useEffect(() => { if (initialCountry && BUILTIN_VISA_GUIDES.some(x => x.id === initialCountry)) setCi(initialCountry) }, [initialCountry])
   const [ti, setTi] = useState('')
   const [preparationMarks, setPreparationMarks] = useState({revision:'',marks:{}})
   const VISA_GUIDES=mergeVisaCreations(BUILTIN_VISA_GUIDES,appContent?.items)

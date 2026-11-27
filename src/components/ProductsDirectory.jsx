@@ -103,11 +103,17 @@ function mergeWithSeed(remoteRows, term, browseKey, exact) {
 }
 const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Sparkles, cleaning: SprayCan, home: Package, other: Package }
 
-export default function ProductsDirectory({ lang = 'ar', title }) {
+export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '', onConsumeInitialQuery }) {
   const en = lang === 'en'
   const criteria=usePublishedConfig('productCriteria',productCriteria)
   const tr = (ar, english) => en ? english : ar
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState(() => String(initialQuery || '').trim())
+  useEffect(() => {
+    const q = String(initialQuery || '').trim()
+    if (!q) return
+    setSearch(q)
+    onConsumeInitialQuery?.()
+  }, [initialQuery])
   const [filters,setFilters] = useState({})
   const [records, setRecords] = useState([])
   const [page, setPage] = useState(null)

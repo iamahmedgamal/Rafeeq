@@ -59,7 +59,7 @@ function ticketTier(count){
 }
 
 const ROUTE_AR={Alexandria:'الإسكندرية',Sohag:'سوهاج',Minya:'المنيا','Port Said':'بورسعيد',Asyut:'أسيوط',Hurghada:'الغردقة','Sharm El-Sheikh':'شرم الشيخ'}
-export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
+export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=null,onConsumeFocus}){
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const metroLinesView=mergeMetroLineOverrides(METRO_LINES,appContent?.items)
@@ -98,6 +98,16 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
   const [metroPan,setMetroPan]=useState({x:0,y:0})
   const [touchState,setTouchState]=useState(null)
   const [hubCity,setHubCity]=useState('الكل')
+  // Deep link from the global search: open the right sub-tab and pre-fill its own search/route field.
+  useEffect(()=>{
+    if(!focus||typeof focus!=='object')return
+    const valid=['metro','community','buses','brt','lrt','monorail','trains','intercity']
+    if(valid.includes(focus.sub))setSub(focus.sub)
+    if(focus.sub==='metro'&&focus.from)setFromSt(focus.from)
+    if(focus.sub==='trains'&&focus.query)setTrainQ(focus.query)
+    if(focus.sub==='intercity'&&focus.query)setIcQ(focus.query)
+    onConsumeFocus?.()
+  },[focus])
   const [hubQ,setHubQ]=useState('')
   const [icFrom,setIcFrom]=useState('الكل')
   const [icTo,setIcTo]=useState('الكل')
