@@ -35,3 +35,8 @@ test('inline upsell card is wired to family and vault limits for Free only', () 
   assert(fam.includes('<ProLimitCard') && fam.includes('setLimitHit(!famPro)'))
   assert(vault.includes('<ProLimitCard') && vault.includes('!isPro&&err===proLimitMessage'))
 })
+test('PRO badge shimmer respects reduced motion', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  assert(css.includes('@keyframes rf-pro-shimmer'))
+  assert(/prefers-reduced-motion: reduce\) \{ \.rf-pro-shimmer \{ animation: none/.test(css))
+})

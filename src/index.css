@@ -550,3 +550,8 @@ html .text-\[9px\] { font-size: 10.5px; }
 
 .rf-pro-crown { background: linear-gradient(110deg, rgba(244,185,66,.22) 20%, rgba(255,236,170,.55) 45%, rgba(244,185,66,.22) 70%); background-size: 220% 100%; animation: rf-shimmer 4.5s linear infinite; box-shadow: 0 0 0 1px rgba(217,119,6,.35); }
 @media (prefers-reduced-motion: reduce) { .rf-pro-crown { animation: none; } }
+
+/* PRO badge: a slow gentle shine. Off for people who asked for reduced motion. */
+.rf-pro-shimmer { background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); background-size: 250% 100%; animation: rf-pro-shimmer 4.5s ease-in-out infinite; }
+@keyframes rf-pro-shimmer { 0% { background-position: 150% 0; } 60%, 100% { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .rf-pro-shimmer { animation: none; background-image: none; } }
