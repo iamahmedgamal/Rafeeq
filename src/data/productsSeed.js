@@ -3161,5 +3161,74 @@ export const EGYPT_PRODUCTS_SEED = [
       "Aquafina"
     ],
     "alternatives": []
+  },
+  {
+    "name": "شوكولاتة جالاكسي",
+    "nameEn": "Galaxy Chocolate",
+    "source": "https://www.buycott.com/upc/6221134003994",
+    "verifiedAt": "2026-11-27",
+    "gtin": "06221134003994",
+    "id": "06221134003994",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Galaxy",
+    "parent": "Mars",
+    "origin": "الولايات المتحدة",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Galaxy من منتجات Mars ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
+    "logo": "/product-logos/06221134003994.webp",
+    "category": "food",
+    "aliases": [
+      "شوكولاتة جالاكسي",
+      "Galaxy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "مسحوق برسيل",
+    "nameEn": "Persil Powder",
+    "source": "https://www.buycott.com/upc/6221143035443",
+    "verifiedAt": "2026-11-27",
+    "gtin": "06221143035443",
+    "id": "06221143035443",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Persil",
+    "parent": "Henkel",
+    "origin": "ألمانيا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Persil من منتجات Henkel ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
+    "logo": "/product-logos/06221143035443.webp",
+    "category": "cleaning",
+    "aliases": [
+      "مسحوق برسيل",
+      "Persil"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "برسيل",
+    "nameEn": "Persil",
+    "source": "https://www.buycott.com/upc/6221143086230",
+    "verifiedAt": "2026-11-27",
+    "gtin": "06221143086230",
+    "id": "06221143086230",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Persil",
+    "parent": "Henkel",
+    "origin": "ألمانيا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Persil من منتجات Henkel ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
+    "logo": "/product-logos/06221143086230.webp",
+    "category": "cleaning",
+    "aliases": [
+      "برسيل",
+      "Persil"
+    ],
+    "alternatives": []
   }
 ]
