@@ -1,6 +1,6 @@
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore'
+import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp, limit} from 'firebase/firestore'
 import { Flag, Plus, ThumbsUp, Bus, Train, Navigation, MapPin } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
 import { canSubmitTransitAction, fareReviewed, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
@@ -107,8 +107,15 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   const [form, setForm] = useState({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
 
   useEffect(() => {
-    const q = query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'))
-    return onSnapshot(q, snap => setRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))), () => {})
+    // Capped at 100 routes and paused while the app is in the background (free-tier reads).
+    const q = query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'), limit(100))
+    let stop = null
+    const start = () => { if (!stop) stop = onSnapshot(q, snap => setRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))), () => {}) }
+    const halt = () => { if (stop) { stop(); stop = null } }
+    const onVisibility = () => { if (document.visibilityState === 'hidden') halt(); else start() }
+    if (document.visibilityState !== 'hidden') start()
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => { document.removeEventListener('visibilitychange', onVisibility); halt() }
   }, [])
 
   // Dynamic places suggestions based on selected transport mode

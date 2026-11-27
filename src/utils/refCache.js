@@ -3,7 +3,7 @@
 
 export const REF_CACHE_COLLECTIONS = Object.freeze(['services', 'transitData', 'intercityData', 'familyGuides'])
 // Fresh window per collection (no network read inside it). Price-bearing data is shorter than stable guides.
-export const REF_TTL_MS = Object.freeze({ services: 2 * 3600e3, transitData: 2 * 3600e3, intercityData: 2 * 3600e3, familyGuides: 12 * 3600e3 })
+export const REF_TTL_MS = Object.freeze({ services: 24 * 3600e3, transitData: 24 * 3600e3, intercityData: 24 * 3600e3, familyGuides: 48 * 3600e3 })
 export const REF_FRESH_MS = REF_TTL_MS.familyGuides
 export const REF_MANUAL_MIN_MS = 5 * 60 * 1000        // a manual refresh is allowed at most once per 5 min per collection
 export const REF_BACKOFF_MS = 15 * 60 * 1000          // after a failed read, do not retry for this long

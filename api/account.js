@@ -154,6 +154,8 @@ return async function handler(req, res) {
     // Per-day AI rate-limit counters (ai_{uid}_{date}) and the referral code reservation
     for (const d of await runQuery(base, headers, 'rateLimits', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     for (const d of await runQuery(base, headers, 'referralCodes', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
+    // Opt-in barcode notifications (barcodeWatchers/<uid>_<gtin>) belong to the account
+    for (const d of await runQuery(base, headers, 'barcodeWatchers', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     for (const c of ['communityBookmarks', 'communityVotes']) {
       for (const d of await runQuery(base, headers, c, 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     }

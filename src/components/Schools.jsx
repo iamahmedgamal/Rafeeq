@@ -42,6 +42,9 @@ const areaKey = a => AREA_ALIAS[a] || a
 // Arabic count agreement for مدرسة: 2 takes the dual, 3-10 the plural, otherwise the singular.
 const schoolUnit = n => n === 2 ? 'مدرستين' : (n >= 3 && n <= 10) ? 'مدارس' : 'مدرسة'
 
+// Bundled schools (schools.js + the lazy egyptschools.info chunk) are the source of truth: no Firestore reads for the directory (free-tier limits).
+// Set true only to re-enable the server catalog.
+const SCHOOLS_REMOTE = false
 export default function Schools({ onOpenService, lang='ar' }) {
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const [sub, setSub] = useState('wizard')
@@ -100,6 +103,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const [managedAppendFailed, setManagedAppendFailed] = useState(false)
   const managedCursor = useRef(null), managedEpoch = useRef(0), managedLock = useRef(false)
   const loadManaged = useCallback(async (append = false) => {
+    if (!SCHOOLS_REMOTE) { setManagedState('ready'); return }
     if (managedLock.current || (append && !managedCursor.current)) return
     managedLock.current = true
     const request = ++managedEpoch.current
@@ -135,6 +139,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
   }, [sub, egyptRetry])
 
   useEffect(() => {
+    if (!SCHOOLS_REMOTE) { setBulkState('ready'); return }
     let active = true
     setBulkState('loading')
     readSchoolSource(async () => schoolBulkPayload(await getDocFromServer(doc(db, 'schoolsCatalog', 'egyptschools_info'))))

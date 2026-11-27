@@ -186,6 +186,33 @@ service cloud.firestore {
         && request.resource.data.tab is string && request.resource.data.tab.size() < 40;
       allow read: if isStaff();
     }
+    match /barcodeMisses/{id} {
+      allow create: if authed() && request.resource.data.keys().hasOnly(['gtin','ts'])
+        && request.resource.data.gtin is string && request.resource.data.gtin.matches('^[0-9]{8,14}$')
+        && request.resource.data.ts == request.time;
+      allow read, delete: if can('catalog') || can('services');
+      allow update: if false;
+    }
+    match /barcodeWatchers/{id} {
+      allow create: if authed() && request.resource.data.keys().hasOnly(['gtin','uid','ts'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.gtin is string && request.resource.data.gtin.matches('^[0-9]{8,14}$')
+        && id == request.auth.uid + '_' + request.resource.data.gtin
+        && request.resource.data.ts == request.time;
+      allow read, delete: if authed() && resource.data.uid == request.auth.uid;
+      allow read, delete: if can('outbound') || can('catalog');
+      allow update: if false;
+    }
+    match /barcodeWatchers/{id} {
+      allow create: if authed() && request.resource.data.keys().hasOnly(['gtin','uid','ts'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.gtin is string && request.resource.data.gtin.matches('^[0-9]{8,14}$')
+        && id == request.auth.uid + '_' + request.resource.data.gtin
+        && request.resource.data.ts == request.time;
+      allow read, delete: if authed() && resource.data.uid == request.auth.uid;
+      allow read: if can('outbound') || can('catalog');
+      allow update: if false;
+    }
     match /events/{id} {
       allow create: if authed() && request.resource.data.keys().hasOnly(['p','ts','u'])
         && request.resource.data.u == request.auth.uid

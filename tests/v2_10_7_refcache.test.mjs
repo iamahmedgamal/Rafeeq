@@ -76,7 +76,7 @@ test('admin invalidation clears cache and backoff; Timestamps are stored as plai
 })
 
 test('price-bearing collections use a shorter TTL than stable guides', () => {
-  assert.ok(C.REF_TTL_MS.services <= 2 * 3600e3 && C.REF_TTL_MS.transitData <= 2 * 3600e3 && C.REF_TTL_MS.intercityData <= 2 * 3600e3)
+  assert.ok(C.REF_TTL_MS.services <= 24 * 3600e3 && C.REF_TTL_MS.transitData <= 24 * 3600e3 && C.REF_TTL_MS.intercityData <= 24 * 3600e3)
   assert.ok(C.REF_TTL_MS.familyGuides > C.REF_TTL_MS.services)
 })
 

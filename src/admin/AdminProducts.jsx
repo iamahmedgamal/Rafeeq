@@ -5,6 +5,7 @@ import ProductReview from './ProductReview'
 import { prepareProductImage } from '../utils/productImageUpload'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import ProductHistory from './ProductHistory'
+import BarcodeMissesPanel from './BarcodeMissesPanel'
 import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getCountFromServer, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -246,5 +247,6 @@ export default function AdminProducts({ canSetCriteria=false }) {
       </div>:<p className="mt-2 text-sm" role="alert">راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.</p>)}
       {message&&<p className="mt-2 text-sm" role="status">{message}</p>}
     </Card>
+    <BarcodeMissesPanel/>
   </div>
 }

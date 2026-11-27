@@ -7,6 +7,8 @@ import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
+import { reportBarcodeMiss } from '../utils/barcodeMiss'
+import { watchBarcode, readWatched } from '../utils/barcodeWatch'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { productSearchText as normalizeBrandText } from '../utils/products'
 const brandGroupKey = canonicalBrandKey
@@ -39,6 +41,9 @@ const label = {
   reviewed: ['مراجعة قديمة (مش حكم)', 'Earlier review (not a verdict)', 'bg-slate-100 text-slate-700'],
   unknown: ['معندناش معلومات كفاية لتحديد موقفه', 'Not enough information to determine its boycott status', 'bg-amber-100 text-amber-900']
 }
+// The bundled directory is the source of truth. Search, browse and barcode lookups read no Firestore (free-tier limits).
+// Flip to true only to re-enable the old per-search server reads.
+const REMOTE_PRODUCTS = false
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
 
 
@@ -110,6 +115,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   const [seedLimit,setSeedLimit]=useState(25)
   const [reload, setReload] = useState(0)
   const [match, setMatch] = useState(undefined)
+  const [watchState, setWatchState] = useState('')
   const [state, setState] = useState('loading')
   const [scanMessage, setScanMessage] = useState('')
   const [camera, setCamera] = useState(false)
@@ -209,6 +215,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       const run=async()=>{
         try{
           await offReady
+          if(!REMOTE_PRODUCTS){if(current)applySeedFallback();return}
           const result=await fetchPage()
           if(!current)return
           if(browsing&&browseKey==='[]'&&result.empty){
@@ -249,7 +256,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
   useEffect(() => {
     let current = true
     setMatch(undefined)
-    if (exact) offReady.then(() => getDocFromServer(doc(db, 'products', exact)).then(result => {
+    if (exact&&!REMOTE_PRODUCTS) offReady.then(() => {if(current){const local=filterSeedProducts('', '[]', exact)[0]||null;setMatch(local);if(!local)reportBarcodeMiss(exact)}}).catch(()=>{if(current)setMatch(null)})
+    else if (exact) offReady.then(() => getDocFromServer(doc(db, 'products', exact)).then(result => {
       if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : (filterSeedProducts('', '[]', exact)[0] || null))
     }).catch(async error => {
       try{
@@ -413,6 +421,8 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{exact?tr('تقدر تبلّغنا عنه عشان نراجعه بمصدر.','You can report it so we can review it with a source.'):narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>
       {narrowed&&<button type="button" className={link} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
       {exact&&gs1CountryHint(exact)&&<p className="text-xs text-slate-500 dark:text-slate-400">{tr('بلد تسجيل الباركود (معلومة مساعدة وليست دليل ملكية): ','Barcode prefix (registration only, not ownership): ')}{gs1CountryHint(exact)[en?'en':'ar']}</p>}
+      {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
+      {exact&&<button type="button" className={link} disabled={watchState==='busy'||watchState==='watching'||readWatched().includes(exact)} onClick={async()=>{setWatchState('busy');setWatchState(await watchBarcode(exact))}}>{watchState==='watching'||watchState==='already'||readWatched().includes(exact)?tr('تمام، هنبلغك لما يتضاف','OK, we will tell you when it is added'):watchState==='failed'?tr('ما نفعش. جرّب تاني','Failed. Try again'):tr('ابلغني لما يتضاف','Notify me when it is added')}</button>}
       {exact&&<button type="button" className={link} disabled={busy} onClick={openSuggest}>{tr('الباركود ده مش عندنا. ابلّغ عنه عشان نراجعه','Not in our directory. Report this barcode')}</button>}
     </section>}
     <button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>
@@ -428,7 +438,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
         {suggestImageBusy&&<span role="status">{tr('جاري تجهيز الصورة…','Preparing photo…')} <button type="button" onClick={cancelSuggestImage} className={link}>{tr('إلغاء تجهيز الصورة','Cancel photo preparation')}</button></span>}
         {suggestImg&&<span className="flex items-center gap-2"><img src={suggestImg} alt={tr('صورة الاقتراح','Suggestion photo')} className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/><button type="button" disabled={busy} className={link} onClick={()=>{cancelSuggestImage();setSuggestImg('');setSuggestDirty(true)}}>{tr('حذف الصورة','Remove photo')}</button></span>}
       </label>
-      <button className={action} type="submit" disabled={busy||suggestImageBusy}>{tr('ابعته لرادار','Send to Radar')}</button>
+      <button className={action} type="submit" disabled={busy||suggestImageBusy}>{tr('ابعته للمراجعة','Send for review')}</button>
     </form>}
     {status&&<p role="status" className="text-sm">{status}</p>}
     <div className="grid gap-3 lg:grid-cols-2">
