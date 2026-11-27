@@ -4955,5 +4955,51 @@ export const EGYPT_PRODUCTS_SEED = [
       "Bounty"
     ],
     "logo": ""
+  },
+  {
+    "name": "لوكس غسول الجسم",
+    "nameEn": "Lux Body Wash",
+    "source": "https://www.buycott.com/upc/6221155054746",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221155054746",
+    "id": "06221155054746",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Lux",
+    "parent": "Unilever",
+    "origin": "بريطانيا/هولندا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Lux من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%b4%d8%a7%d9%85%d8%a8%d9%88-%d9%84%d9%88%d9%83%d8%b3-lux/",
+    "logo": "/product-logos/06221155054746.webp",
+    "category": "personal",
+    "aliases": [
+      "لوكس غسول الجسم",
+      "Lux"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "شيتوس",
+    "nameEn": "Cheetos",
+    "source": "https://www.buycott.com/upc/6221031494888",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221031494888",
+    "id": "06221031494888",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Cheetos",
+    "parent": "PepsiCo (Frito-Lay)",
+    "origin": "الولايات المتحدة",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Cheetos من منتجات PepsiCo (Frito-Lay) ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/",
+    "logo": "/product-logos/06221031494888.webp",
+    "category": "food",
+    "aliases": [
+      "شيتوس",
+      "Cheetos"
+    ],
+    "alternatives": []
   }
 ]
