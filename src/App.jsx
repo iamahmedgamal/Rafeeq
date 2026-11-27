@@ -32,7 +32,7 @@ import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
-import {openNotificationSettings} from './utils/nativeSystem'
+import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera} from 'lucide-react'
@@ -71,7 +71,7 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
-import {withReferral} from './utils/referralLink'
+import {withReferral,referralFromInstallReferrer,referralFromSearch} from './utils/referralLink'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
@@ -1025,6 +1025,13 @@ export default function SuperApp({theme,setTheme}){
   const [unameAvatar,setUnameAvatar]=useState('av_1')
   const [unameVal,setUnameVal]=useState('')
   const [unameRef,setUnameRef]=useState('')
+  useEffect(()=>{ // invite code from a ?ref= web link or the Play install referrer, used only to prefill the invite box
+    let alive=true
+    const apply=c=>{if(alive&&c)setUnameRef(v=>v||c)}
+    try{const s=referralFromSearch(window.location.search);if(s)localStorage.setItem('rf_ref',s);apply(localStorage.getItem('rf_ref')||'')}catch{}
+    getInstallReferrer().then(r=>{const c=referralFromInstallReferrer(r);if(c){try{localStorage.setItem('rf_ref',c)}catch{};apply(c)}}).catch(()=>{})
+    return()=>{alive=false}
+  },[])
   const [unameErr,setUnameErr]=useState('')
   const [unameBusy,setUnameBusy]=useState(false)
   const feedbackVisible=ok&&rateOpen&&!tour&&!needUname&&!popup

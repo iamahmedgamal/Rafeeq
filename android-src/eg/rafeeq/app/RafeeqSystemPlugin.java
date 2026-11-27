@@ -26,6 +26,8 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import android.Manifest;
+import com.android.installreferrer.api.InstallReferrerClient;
+import com.android.installreferrer.api.InstallReferrerStateListener;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
@@ -42,6 +44,28 @@ import com.getcapacitor.annotation.PermissionCallback;
   }
 )
 public class RafeeqSystemPlugin extends Plugin {
+
+  /** Play install referrer string (e.g. "ref=AB12CD") or "" when absent. Read once by the web layer, nothing else is read. */
+  @PluginMethod
+  public void getInstallReferrer(final PluginCall call) {
+    final JSObject r = new JSObject();
+    try {
+      final InstallReferrerClient client = InstallReferrerClient.newBuilder(getContext()).build();
+      client.startConnection(new InstallReferrerStateListener() {
+        @Override public void onInstallReferrerSetupFinished(int code) {
+          String v = "";
+          try { if (code == InstallReferrerClient.InstallReferrerResponse.OK) v = client.getInstallReferrer().getInstallReferrer(); } catch (Exception e) { v = ""; }
+          try { client.endConnection(); } catch (Exception e) { }
+          r.put("referrer", v == null ? "" : v);
+          call.resolve(r);
+        }
+        @Override public void onInstallReferrerServiceDisconnected() { }
+      });
+    } catch (Exception e) {
+      r.put("referrer", "");
+      call.resolve(r);
+    }
+  }
 
   @PluginMethod
   public void getInfo(PluginCall call) {

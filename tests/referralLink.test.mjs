@@ -13,3 +13,9 @@ test('install referrer string parses back to the code', () => {
   assert.equal(referralFromInstallReferrer('ref%3Dab12cd'), 'AB12CD')
   assert.equal(referralFromInstallReferrer('utm_source=x'), '')
 })
+import { referralFromSearch } from '../src/utils/referralLink.js'
+test('web ?ref= is read and validated', () => {
+  assert.equal(referralFromSearch('?ref=ab12cd&x=1'), 'AB12CD')
+  assert.equal(referralFromSearch('?ref=<script>'), '')
+  assert.equal(referralFromSearch(''), '')
+})

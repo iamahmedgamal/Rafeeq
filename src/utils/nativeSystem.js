@@ -20,3 +20,6 @@ export const showNativeNow = (title, body) => safe(() => RafeeqSystem.showNow({ 
 // Chinese-OEM skins kill scheduled alarms unless the app is allowed to run in the background.
 export const AGGRESSIVE_OEMS = ['xiaomi', 'redmi', 'poco', 'oppo', 'realme', 'vivo', 'huawei', 'honor', 'oneplus', 'infinix', 'tecno', 'itel', 'transsion']
 export const isAggressiveOem = m => AGGRESSIVE_OEMS.some(x => String(m || '').toLowerCase().includes(x))
+
+/** Play install referrer string such as "ref=AB12CD", or "" when there is none. */
+export const getInstallReferrer = () => safe(async () => (await RafeeqSystem.getInstallReferrer())?.referrer || '', '')

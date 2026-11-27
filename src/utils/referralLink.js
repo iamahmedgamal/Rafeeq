@@ -17,3 +17,10 @@ export function referralFromInstallReferrer(raw = '') {
     return /^[A-Z0-9_-]{3,32}$/.test(c) ? c : ''
   } catch { return '' }
 }
+// Web visit: ?ref=CODE in the address bar. Remembered locally until the invite is claimed.
+export function referralFromSearch(search = '') {
+  try {
+    const c = (new URLSearchParams(String(search)).get('ref') || '').trim().toUpperCase()
+    return /^[A-Z0-9_-]{3,32}$/.test(c) ? c : ''
+  } catch { return '' }
+}
