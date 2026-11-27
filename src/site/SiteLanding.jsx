@@ -1,6 +1,5 @@
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
-import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -101,7 +100,6 @@ export default function SiteLanding() {
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)
-  const policy=usePublishedConfig('entitlements',entitlementPolicy)
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const liveNotice=live?.banner?.showOnSite&&(en?live.banner.textEn:live.banner.text)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: 39, proPriceYearly: 299 })
@@ -316,7 +314,7 @@ export default function SiteLanding() {
               </button>
             })}
           </div>
-          <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className="rs-feature-panel rs-reveal" onMouseEnter={() => { hoverPause.current = true }} onMouseLeave={() => { hoverPause.current = false }}>
+          <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className="rs-feature-panel rs-reveal" onMouseEnter={() => { hoverPause.current = true }} onMouseLeave={() => { hoverPause.current = false }} onFocus={() => { hoverPause.current = true }} onBlur={() => { hoverPause.current = false }}>
             <div>
               <div key={active.id} className="rs-fade rs-feature-card">
                 <span className="rs-feature-icon"><active.icon size={24} aria-hidden="true" /></span>
@@ -367,23 +365,12 @@ export default function SiteLanding() {
         </div>
       </section>
 
-      {cfg.landingShowPlans !== false && <section id="pro" className="rs-section" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
+      {cfg.landingShowPlans !== false && <section id="pro" className="rs-section rs-pro-band" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
         <div className="rs-wrap">
-          <header className="rs-sec-head rs-reveal">
-            <p className="rs-eyebrow">{tx('الباقات', 'Plans')}</p>
-            <h2 className="rs-h2">{tx('مجاني للكل، وبرو لمزايا أكتر', 'Free for everyone, Pro for more')}</h2>
-          </header>
-          <div className="rs-plans">
-            <div className="rs-plan rs-reveal">
-              <h3>{tx('مجاني', 'Free')}</h3>
-              <p className="rs-plan-price">0 <small>{tx('جنيه', 'EGP')}</small></p>
-              <ul>{[tx('كل المصالح والمواصلات والصلاة والأسرة', 'All services, transit, prayer and family'), tx(`خزنة بسعة ${policy.freeDocuments} مستند في المجاني`, `Vault with ${policy.freeDocuments} document slots on Free`), tx('المساعد الذكي بعدد أسئلة يومي', 'Assistant with daily questions'), tx('المجتمع والنقاط وكود الدعوة', 'Community, points and invite code')].map(p => <li key={p}><Check size={17} aria-hidden="true" />{p}</li>)}</ul>
-            </div>
-            <div className="rs-plan rs-plan-pro rs-reveal">
-              <span className="rs-plan-flag"><Star size={11} aria-hidden="true" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
-              <h3>{tx('برو', 'Pro')}</h3>
-              <ul>{[tx(`خزنة بسعة لحد ${policy.proDocuments} مستند`, `Vault with up to ${policy.proDocuments} document slots`), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p}><Check size={17} aria-hidden="true" />{p}</li>)}</ul>
-            </div>
+          <div className="rs-pro-inner rs-reveal">
+            <span className="rs-pill"><Star size={13} aria-hidden="true" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
+            <h2 className="rs-h2">{tx('مجاني للكل، وبرو يدلّعك شوية', 'Free for everyone, Pro spoils you a little')}</h2>
+            <p className="rs-lead">{tx('كل الأقسام الأساسية مجانية وهتفضل مجانية. ولو حبيت تزوّد: خزنة أكبر لأوراقك، ثيمات وألوان حصرية، اسم متوهج في المجتمع، وأسئلة أكتر للمساعد الذكي كل يوم. الأسعار والتفاصيل موضحة جوه التطبيق.', 'Every core section is free and stays free. If you want more: a bigger document vault, exclusive themes, a glowing community name, and more daily assistant questions. Prices and details are inside the app.')}</p>
           </div>
         </div>
       </section>}
