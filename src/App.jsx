@@ -35,7 +35,7 @@ import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
-import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid} from 'lucide-react'
+import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera} from 'lucide-react'
 import {loadRefCollection} from './utils/refCache'
 import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
@@ -285,7 +285,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {cur.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button type="button" onClick={()=>{const txt=[`*${cur.name}* (عبر تطبيق رفيق — https://rafeeq-eg.vercel.app/)`,cur.docs?.length?`الأوراق: ${cur.docs.slice(0,5).join('، ')}`:'',cur.fees?.length?`الرسوم: ${cur.fees.slice(0,4).map(feeShareLine).filter(Boolean).join('، ')}`:'',cur.link?`الرابط الرسمي: ${cur.link}`:''].filter(Boolean).join('\n');window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank','noopener,noreferrer')}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
-            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm">📸 بطاقة المصلحة (صورة بهوية رفيق)</button>
+            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"><Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة المصلحة (صورة بهوية رفيق)</button>
           </div>
         </>}
       </div>
@@ -612,7 +612,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </div>
         <div>
           <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نغمة الأدوية والأسرة والرسائل</p>
-            {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار 🔊':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
+            {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(

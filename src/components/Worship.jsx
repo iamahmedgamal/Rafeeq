@@ -9,7 +9,7 @@ import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCar
 import { getCoordsIfAllowed, getCurrentCoords } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X } from 'lucide-react'
+import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera } from 'lucide-react'
 import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITER_URLS, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META } from '../data/worship'
 import {
   clearMushafCache,
@@ -698,7 +698,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       <div ref={tafsirDialog} role="dialog" aria-modal="true" aria-labelledby="tafsir-title" tabIndex={-1} onClick={e => e.stopPropagation()} className="rf-sheet-panel flex max-h-[84vh] w-full max-w-xl flex-col rounded-t-3xl bg-white p-4 shadow-2xl dark:bg-night-2 sm:rounded-3xl space-y-3">
         <div className="flex items-center justify-between gap-2 border-b border-softgray pb-2.5 dark:border-night-line">
           <div>
-            <h3 id="tafsir-title" className="text-sm font-extrabold text-nile dark:text-mint">📖 تفسير آيات صفحة {page} ({curSurahName})</h3>
+            <h3 id="tafsir-title" className="text-sm font-extrabold text-nile dark:text-mint"><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تفسير آيات صفحة {page} ({curSurahName})</h3>
             <p className="text-[11px] text-slate-500">اضغط على أي آية للاستماع لتلاوتها مباشرة بصوت القارئ المختار</p>
           </div>
           <button onClick={() => setTafsirOpen(false)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night"><X size={16} /></button>
@@ -794,7 +794,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 type="button"
                 onClick={() => setTafsirOpen(true)}
                 className={'whitespace-nowrap rounded-lg border px-2 py-1 text-[10px] font-extrabold ' + (night ? 'border-mint/30 bg-mint/15 text-mint' : 'border-brand/30 bg-brand/10 text-brand')}
-              >📖 التفسير</button>
+              ><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> التفسير</button>
               <button
                 type="button"
                 onClick={cycleReaderMode}
@@ -911,7 +911,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {pageMeta?.ayahs?.length > 0 && (
               <div className="flex items-center justify-between gap-1.5">
                 <span className="truncate text-[10px] font-bold text-brand dark:text-mint">
-                  {playingAudio && curAyahObj ? `🔊 يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اختر آية من الصفحة للاستماع المباشر:'}
+                  {playingAudio && curAyahObj ? `يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اختر آية من الصفحة للاستماع المباشر:'}
                 </span>
                 <div className="flex items-center gap-1 shrink-0">
                   <select
@@ -1247,7 +1247,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                       }}
                       className="rounded-xl border border-brand/25 bg-mint-wash/70 px-2.5 py-1.5 text-[11px] font-extrabold text-brand dark:bg-brand/15 dark:text-mint"
                     >
-                      📸 بطاقة الذكر (صورة)
+                      <Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الذكر (صورة)
                     </button>
                   </div>
                   <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: item.count }))} className="text-slate-400" aria-label="إعادة"><RotateCcw size={14} /></button>

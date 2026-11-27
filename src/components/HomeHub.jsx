@@ -141,6 +141,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
               <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
+          {weather&&<p className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-white/80"><CloudSun size={13} className="shrink-0 text-brass"/><span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span></p>}
           {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${prayerProgress.pct}%`}}/>
@@ -167,7 +168,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       </section>}
 
       {/* Weather and clearly sourced indicative exchange snapshot. */}
-      {(weather||abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-[11px] font-bold shadow-sm dark:border-night-line dark:bg-night-2">
+      {(abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-[11px] font-bold shadow-sm dark:border-night-line dark:bg-night-2">
         {weather
           ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
             <CloudSun size={14} className="shrink-0 text-brand"/>
@@ -194,19 +195,17 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
         </span>
       </div>
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
-        { title: 'الأهم والأكثر استخداماً', ids: ['community','expenses','cards','products','services','transit'] },
-        { title: 'يومك وبيتك', ids: ['worship','family','bills','vault','schools','goals'] },
-        { title: 'نجدة وسفر', ids: ['emergency','abroad'] }
+        { title: '', ids: ['services','worship','transit','family','expenses','community','bills','vault','cards','products','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
         const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
-          <p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>
+          {grp.title&&<p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
-            {items.map(c=>{
+            {items.map((c,cardIdx)=>{
               const Icon=c.I,isNew=!visited.includes(c.id)
               const tone='bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint'
-              return <button key={c.id} onClick={()=>{if(!editOrder)openPortal(c.id)}} className={'rf-service-card rf-tap flex min-h-[116px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
+              return <button key={c.id} onClick={()=>{if(!editOrder)openPortal(c.id)}} className={(items.length%2===1&&cardIdx===items.length-1?'col-span-2 sm:col-span-1 ':'')+'rf-service-card rf-tap flex min-h-[96px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
                 <span className="flex w-full items-start justify-between">
                   <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>
                   {editOrder&&<span className="flex gap-1"><span role="button" tabIndex={0} aria-label="فوق" onClick={e=>{e.stopPropagation();moveCard(c.id,-1)}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowUp size={16}/></span><span role="button" tabIndex={0} aria-label="تحت" onClick={e=>{e.stopPropagation();moveCard(c.id,1)}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowDown size={16}/></span></span>}
@@ -214,7 +213,6 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
                 </span>
                 <span className="block min-w-0 break-words">
                   <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>
                 </span>
               </button>
             })}

@@ -458,7 +458,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       return
     }
     if (/\b[23]\d{13}\b/.test(newBody + ' ' + newTitle) || /\b01[0125]\d{8}\b/.test(newBody + ' ' + newTitle)) {
-      setMsg('⚠️ لحماية خصوصيتك، يمنع نشر الرقم القومي (14 رقماً) أو أرقام الهواتف الشخصية في المجتمع العام.')
+      setMsg('لحماية خصوصيتك، يمنع نشر الرقم القومي (14 رقماً) أو أرقام الهواتف الشخصية في المجتمع العام.')
       return
     }
     const operation = { scope: savedState.current, draft: postDraft }
@@ -718,7 +718,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     <div className="space-y-3">
             {isAdminUser && (
         <div className="flex items-center justify-between gap-2 rounded-2xl border border-blue-300/60 bg-blue-50 px-3.5 py-2 text-[11px] font-bold text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <span>🛡️ أنت مشرف في اسأل مجرّب — يظهر للناس شارة «مشرف اسأل مجرّب» بجانب اسمك</span>
+          <span><ShieldCheck size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> أنت مشرف في اسأل مجرّب — يظهر للناس شارة «مشرف اسأل مجرّب» بجانب اسمك</span>
         </div>
       )}
       {offline && (
@@ -770,7 +770,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <input
               value={commSearch}
               onChange={e => setCommSearch(e.target.value)}
-              placeholder={en ? '🔍 Search community...' : '🔍 ابحث في اسأل مجرّب...'}
+              placeholder={en ? 'Search community...' : 'ابحث في اسأل مجرّب...'}
               className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-semibold outline-none focus:border-brand dark:border-night-line dark:bg-night"
             />
           </div>

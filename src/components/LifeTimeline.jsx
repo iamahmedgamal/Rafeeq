@@ -1,7 +1,7 @@
 import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X } from 'lucide-react'
+import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
 import { FAMILY_VACCINES } from '../data/family'
 import { METRO_STATION_COORDS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
@@ -204,21 +204,21 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
                 </div>
               </button>}
               {enabled('bills')&&<button type="button" onClick={() => go('bills')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
-                <span className="text-base">🎤</span>
+                <Mic size={18} aria-hidden="true"/>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">مصروف بالصوت</p>
                   <p className="text-[10px] text-slate-500">سجّل مصاريفك</p>
                 </div>
               </button>}
               {enabled('family')&&<button type="button" onClick={() => go('family')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
-                <span className="text-base">💊</span>
+                <Pill size={18} aria-hidden="true"/>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">حرارة / دواء</p>
                   <p className="text-[10px] text-slate-500">ملف الأسرة</p>
                 </div>
               </button>}
               {enabled('vault')&&<button type="button" onClick={() => go('vault')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
-                <span className="text-base">🔒</span>
+                <Lock size={18} aria-hidden="true"/>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">حفظ مستند</p>
                   <p className="text-[10px] text-slate-500">الخزنة المشفّرة</p>

@@ -4,7 +4,26 @@ import { HelpCircle, X } from 'lucide-react'
 import { useModal } from '../utils/useModal'
 
 export const SECTION_TUTORIALS = {
+  expenses: {
+    about: 'سجّل مصروفك في ثواني',
+    title: 'مصروفاتك',
+    subtitle: 'سجّل مصروفك في ثواني',
+    steps: ['اضغط إضافة، اكتب المبلغ واختار التصنيف.', 'الميزانية والمعاملات والتسجيل بالصوت كلهم في نفس الصفحة.']
+  },
+  cards: {
+    about: 'بطاقة جديدة كل يوم، احفظها وابعتها',
+    title: 'بطاقة اليوم',
+    subtitle: 'بطاقة جديدة كل يوم، احفظها وابعتها',
+    steps: ['اختار بطاقة اليوم أو اتصفح اللي فاتت.', 'احفظها أو ابعتها لحد من زر المشاركة.']
+  },
+  products: {
+    about: 'ابحث بالاسم أو الباركود',
+    title: 'بدّل منتجك',
+    subtitle: 'ابحث بالاسم أو الباركود',
+    steps: ['اكتب اسم المنتج أو امسح الباركود.', 'هتشوف حالة المقاطعة والبدائل المصرية لو موجودة.']
+  },
   services: {
+    about: 'الأوراق والرسوم وأقرب مكتب',
     title: 'دليل المصالح الحكومية',
     subtitle: 'جهّز ورقك ومشوارك قبل ما تنزل',
     steps: [
@@ -14,6 +33,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   transit: {
+    about: 'مترو، ترددي، وقطارات',
     title: 'دليل المواصلات والخطوط',
     subtitle: 'المترو، الترددي BRT، القطار الخفيف، والقطارات',
     steps: [
@@ -23,6 +43,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   family: {
+    about: 'تطعيمات، أدوية، ونمو',
     title: 'قسم الأسرة والأطفال',
     subtitle: 'تطعيمات، أدوية أوفلاين، ومتابعة النمو',
     steps: [
@@ -32,6 +53,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   worship: {
+    about: 'مصحف أوفلاين، مواقيت، وأذكار',
     title: 'العبادات والمصحف أوفلاين',
     subtitle: 'المصحف، مواقيت الصلاة، المسبحة، والإذاعة',
     steps: [
@@ -41,6 +63,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   community: {
+    about: 'غرف نقاش ونقاط وبادجات',
     title: 'مجتمع رفيق والنقاط',
     subtitle: 'اسأل، ساعد غيرك، واكسب رتب وبادجات',
     steps: [
@@ -50,6 +73,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   abroad: {
+    about: 'عملات ودهب وتأشيرات وسفارات',
     title: 'سفر وفلوس',
     subtitle: 'العملات أولًا، والتأشيرات والسفارات في تبويبات مستقلة',
     steps: [
@@ -59,6 +83,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   schools: {
+    about: 'بوابات ومواقع',
     title: 'دليل المدارس والمصروفات',
     subtitle: 'تصفية حسب المحافظة والمنطقة والنوع',
     steps: [
@@ -68,6 +93,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   vault: {
+    about: 'مستنداتك بقفل',
     title: 'الخزنة المحلية المشفّرة',
     subtitle: 'مستنداتك على جهازك فقط',
     steps: [
@@ -77,6 +103,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   bills: {
+    about: 'حاسبة شرائح الكهرباء والمياه',
     title: 'حاسبة الكهرباء والمياه',
     subtitle: 'حساب الشرائح وفق أحدث تعريفة',
     steps: [
@@ -93,6 +120,7 @@ export const SECTION_TUTORIALS = {
     ]
   },
   emergency: {
+    about: 'أرقام ساخنة',
     title: 'أرقام الطوارئ السريعة',
     subtitle: 'اتصال مباشر بضغطة واحدة',
     steps: [
@@ -133,6 +161,7 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
           <div>
             <h2 className="text-lg font-bold text-nile dark:text-white">{data.title}</h2>
             <p className="mt-1 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{data.subtitle}</p>
+            {data.about&&data.about!==data.subtitle&&<p className="text-[13px] font-semibold leading-6 text-nile dark:text-mint">{data.about}</p>}
           </div>
           <button type="button" onClick={dismiss} className="rf-icon-btn shrink-0" aria-label="إغلاق"><X size={18} /></button>
         </div>

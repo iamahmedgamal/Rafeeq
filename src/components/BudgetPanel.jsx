@@ -1,5 +1,5 @@
 import {useState,useEffect} from 'react'
-import {ExternalLink,Info} from 'lucide-react'
+import {ExternalLink,Info, Camera, BookText} from 'lucide-react'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {budgetPeriod, monthBudget, parseAmount} from '../utils/budgetTotals'
@@ -55,7 +55,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
       rec.lang='ar-EG'
       rec.interimResults=false
       setVoiceBusy(true)
-      setVoiceMsg('🎤 اتكلم دلوقتي (مثال: دفعت 200 جنيه سوبرماركت)...')
+      setVoiceMsg('اتكلم دلوقتي (مثال: دفعت 200 جنيه سوبرماركت)...')
       rec.onresult=ev=>{
         const transcript=ev?.results?.[0]?.[0]?.transcript||''
         setVoiceBusy(false)
@@ -109,7 +109,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           className="min-w-0 flex-1 basis-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold dark:border-night-line dark:bg-night"
         />
         <button type="button" onClick={startVoiceExpense} className={'rounded-xl px-3 py-2 text-xs font-extrabold text-white '+(voiceBusy?'bg-rose-600 animate-pulse':'bg-nile dark:bg-brand')}>
-          {voiceBusy?'جاري الاستماع...':'🎤 بالصوت'}
+          {voiceBusy?'جاري الاستماع...':'بالصوت'}
         </button>
         <button type="button" onClick={()=>addSmartExpense()} className="rounded-xl bg-brand px-3.5 py-2 text-xs font-extrabold text-white">
           + تسجيل
@@ -156,7 +156,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
     {/* Unified Household Monthly Budget Tracker */}
     <div className="rounded-2xl border border-brand/30 bg-mint-wash/40 p-3.5 text-xs dark:bg-night space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-extrabold text-nile dark:text-mint">📒 ميزانية البيت والفواتير الشهرية الموحدة</span>
+        <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> ميزانية البيت والفواتير الشهرية الموحدة</span>
         <span className="rounded-full bg-brand px-3 py-0.5 text-[11px] font-extrabold text-white">
           تقدير الشهر مع الفواتير: {Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)} ج.م
         </span>
@@ -210,7 +210,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
             steps:[`المتبقي من ميزانية الشهر (${monthlyLimit} ج.م): ${Math.max(0,monthlyLimit-total)} ج.م`]
           })
           await shareOrDownloadPngBlob(blob,'rafeeq-monthly-budget.png','ملخص ميزانية وفواتير البيت — رفيق')
-        }} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white shadow-sm">📸 بطاقة الفواتير والميزانية (صورة)</button>
+        }} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white shadow-sm"><Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الفواتير والميزانية (صورة)</button>
         {savedMonths.length>0&&<span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">آخر شهر محفوظ ({savedMonths[0].month}): <strong>{savedMonths[0].total} ج.م</strong></span>}
       </div>
     </div>

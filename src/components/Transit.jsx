@@ -19,7 +19,7 @@ import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg
 import {enrSampleFor,enrSampleNote,enrRecordFlag} from '../utils/enrSample'
 import {ENR_SAMPLE} from '../data/enrSampleFares'
 import { useEffect, useRef, useState } from 'react'
-import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus} from 'lucide-react'
+import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins } from 'lucide-react'
 import {SUPERJET_SAMPLE} from '../data/superjetSample'
 import {SUPERJET_SAMPLE_24} from '../data/superjetSample24'
 import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
@@ -202,7 +202,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة LRT',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:none]">
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)
           setNearest(null)
@@ -219,8 +219,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
                     : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
-        {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>}
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
+        {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
       </div>
     </div>
 
@@ -233,20 +233,20 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     {sub==='metro'&&<div className="space-y-4">
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2 space-y-2">
         <button type="button" onClick={()=>setMetroMapSlide(v=>!v)} className="flex w-full items-center justify-between gap-2 text-right">
-          <span className="text-xs font-extrabold text-nile dark:text-mint">🗺️ خريطة مترو القاهرة الرسمية</span>
+          <span className="text-xs font-extrabold text-nile dark:text-mint"><MapIcon size={14} className="ml-1 inline" aria-hidden="true"/> خريطة مترو القاهرة الرسمية</span>
           <span className="rounded-xl bg-brand/10 px-3 py-1 text-[11px] font-bold text-brand">{metroMapSlide?'إخفاء الخريطة ▲':'عرض الخريطة ▼'}</span>
         </button>
         {metroMapSlide&&<div className="space-y-2 pt-1">
           <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
             <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" className="w-full max-h-64 object-cover object-top"/>
           </button>
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة 🔍</button>
+          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-[11px] font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة <Search size={12} className="inline-block" aria-hidden="true"/></button>
         </div>}
       </div>
       <div className="grid grid-cols-3 gap-1.5">
-        <button type="button" onClick={() => setMetroPanel(p => p === 'calc' ? null : 'calc')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'calc' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🧮 احسب تكلفة مشوارك</button>
-        <button type="button" onClick={() => setMetroPanel(p => p === 'subs' ? null : 'subs')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'subs' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🎫 باقات المترو</button>
-        <button type="button" onClick={() => setMetroPanel(p => p === 'timeline' ? null : 'timeline')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'timeline' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}>🚇 مسار الخطوط</button>
+        <button type="button" onClick={() => setMetroPanel(p => p === 'calc' ? null : 'calc')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'calc' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}><Calculator size={14} className="mx-auto mb-0.5 block" aria-hidden="true"/>احسب تكلفة مشوارك</button>
+        <button type="button" onClick={() => setMetroPanel(p => p === 'subs' ? null : 'subs')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'subs' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}><Ticket size={14} className="mx-auto mb-0.5 block" aria-hidden="true"/>باقات المترو</button>
+        <button type="button" onClick={() => setMetroPanel(p => p === 'timeline' ? null : 'timeline')} className={'rounded-2xl border px-2 py-2.5 text-center text-[11px] leading-tight font-extrabold ' + (metroPanel === 'timeline' ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-white')}><Route size={14} className="mx-auto mb-0.5 block" aria-hidden="true"/>مسار الخطوط</button>
       </div>
       {metroPanel === 'calc' && route && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
@@ -339,7 +339,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
       {!!tripLogs.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2 text-xs">
         <div className="flex items-center justify-between">
-          <span className="font-extrabold text-nile dark:text-mint">📒 سجل مصاريف مشاويري ({tripLogs.length} رحلة)</span>
+          <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> سجل مصاريف مشاويري ({tripLogs.length} رحلة)</span>
           <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-extrabold text-brand">الإجمالي: {totalLoggedSpend} ج.م</span>
         </div>
         <div className="max-h-36 overflow-y-auto space-y-1">
@@ -369,7 +369,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           <span className="rounded-full bg-mint-wash px-2.5 py-1 text-[10px] font-bold text-nile dark:bg-brand/20 dark:text-mint">5 – 35 ج</span>
         </div>
         <div className="rounded-2xl bg-paper p-3 dark:bg-night space-y-2.5 text-xs">
-          <p className="font-extrabold text-nile dark:text-mint">🧮 حاسبة مسار وتذكرة الأتوبيس الترددي (BRT)</p>
+          <p className="font-extrabold text-nile dark:text-mint"><Calculator size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> حاسبة مسار وتذكرة الأتوبيس الترددي (BRT)</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select value={brtFrom} onChange={e=>setBrtFrom(e.target.value)} className="rounded-xl border border-softgray bg-white p-2 text-xs font-bold dark:border-night-line dark:bg-night-2">
               {BRT_ROUTE.stations.map(s=><option key={s} value={s}>من: {s}</option>)}
@@ -407,7 +407,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
 
     {(sub==='lrt'||sub==='monorail')&&<div className="w-full min-w-0 space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
-        <p className="font-extrabold text-nile dark:text-mint">🚝 حاسبة رحلات قطار العاصمة (LRT) والمونوريل</p>
+        <p className="font-extrabold text-nile dark:text-mint"><TramFront size={16} className="mr-1 inline" aria-hidden="true"/>حاسبة رحلات قطار العاصمة (LRT) والمونوريل</p>
         <div className="flex flex-wrap gap-1.5">
           {LRT_AND_MONORAIL.map(n=>(
             <button key={n.id} type="button" onClick={()=>{setLrtNet(n.id);setLrtFrom(n.stations[0]?.name||'');setLrtTo(n.stations[Math.min(5,n.stations.length-1)]?.name||'')}} className={'rounded-xl px-3 py-1.5 text-[11px] font-bold '+(lrtNet===n.id?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>
@@ -669,7 +669,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
           </div>
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-[11px] leading-6 text-amber-800 dark:text-amber-200">إدخال يدوي غير مؤكد · <bdi>{item.contentEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:<CatalogEvidence record={item}/>}{item.catalogBatch&&<p className="text-[11px] text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
-            <span>💰 <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
+            <span><Coins size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد غير مؤكد (اتأكد من الشركة)'}: {item.schedule||'راجع الشركة'}</span>
             {item.duration&&<span>⏱️ {item.duration}</span>}
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.</span>}
@@ -689,7 +689,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar'}){
     })()}
     {metroMapOpen&&createPortal(<div ref={metroMapRef} role="dialog" aria-modal="true" aria-label="خريطة مترو القاهرة" onClick={()=>setMetroMapOpen(false)} style={{height:'100dvh',paddingTop:'max(12px, env(safe-area-inset-top))',paddingBottom:'max(12px, env(safe-area-inset-bottom))'}} className="fixed inset-x-0 top-0 z-[140] flex flex-col bg-black px-3 select-none">
       <div onClick={e=>e.stopPropagation()} className="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-white">
-        <span className="text-xs font-extrabold truncate">🗺️ خريطة مترو القاهرة (اسحب وكبّر بإصبعين)</span>
+        <span className="text-xs font-extrabold truncate"><MapIcon size={14} className="ml-1 inline" aria-hidden="true"/> خريطة مترو القاهرة (اسحب وكبّر بإصبعين)</span>
         <div className="flex shrink-0 items-center gap-1.5" dir="ltr">
           <button type="button" onClick={()=>setMetroZoom(z=>{const nz=Math.max(1,Number((z-0.4).toFixed(2)));if(nz===1)setMetroPan({x:0,y:0});return nz})} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">−</button>
           <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0})}} className="min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white active:bg-white/25">{Math.round(metroZoom*100)}%</button>

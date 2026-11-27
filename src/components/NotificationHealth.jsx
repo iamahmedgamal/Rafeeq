@@ -36,14 +36,14 @@ async function instantNotification() {
 function Row({ ok, warn, icon: I, title, note, action, onAction }) {
   const tone = ok ? 'text-brand dark:text-brand-light' : warn ? 'text-amber-600 dark:text-amber-300' : 'text-rose-600 dark:text-rose-300'
   return (
-    <li className="flex items-center gap-3 py-2.5">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
       <I size={17} className={'shrink-0 ' + tone} />
       <div className="min-w-0 flex-1">
         <p className="text-[13px] font-semibold text-nile dark:text-white">{title}</p>
         {note && <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
       </div>
       {ok ? <CheckCircle2 size={17} className="shrink-0 text-brand" />
-        : action ? <button type="button" onClick={onAction} className="shrink-0 rounded-lg bg-nile px-2.5 py-1.5 text-[11px] font-bold text-white dark:bg-brand">{action}</button>
+        : action ? <button type="button" onClick={onAction} className="basis-full rounded-lg bg-nile px-2.5 py-2 text-[11px] font-bold text-white dark:bg-brand">{action}</button>
           : <XCircle size={17} className={'shrink-0 ' + tone} />}
     </li>
   )
@@ -111,7 +111,7 @@ export default function NotificationHealth() {
       <div className="flex items-start gap-3">
         <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (allGood ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold text-nile dark:text-white">الإشعارات <span className={'ms-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
+          <p className="text-[15px] font-bold text-nile dark:text-white">الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
           <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
             {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : 'عشان توصلك مواعيد الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.'}
           </p>

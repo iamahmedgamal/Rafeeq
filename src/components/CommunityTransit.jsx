@@ -8,14 +8,14 @@ import { EmptyState, StatusBadge } from './ui/StateViews'
 import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL } from '../data/transit'
 
 const TRANSPORT_MODES = [
-  { id: 'microbus', labelAr: '🚐 ميكروباص', labelEn: '🚐 Microbus', prefix: 'ميكروباص' },
-  { id: 'bus', labelAr: '🚌 نقل عام / ميني باص', labelEn: '🚌 Public Bus / Minibus', prefix: 'أتوبيس' },
-  { id: 'intercity', labelAr: '🚍 سوبر جيت / سفر', labelEn: '🚍 Intercity Coach', prefix: 'باص سفر' },
-  { id: 'train', labelAr: '🚆 قطارات', labelEn: '🚆 Rail', prefix: 'قطار' },
-  { id: 'metro', labelAr: '🚇 مترو الأنفاق', labelEn: '🚇 Metro', prefix: 'مترو' },
-  { id: 'brt', labelAr: '🚍 الترددي BRT', labelEn: '🚍 BRT', prefix: 'BRT' },
-  { id: 'lrt', labelAr: '🚈 قطار العاصمة LRT', labelEn: '🚈 LRT', prefix: 'LRT' },
-  { id: 'monorail', labelAr: '🚝 المونوريل', labelEn: '🚝 Monorail', prefix: 'مونوريل' }
+  { id: 'microbus', labelAr: 'ميكروباص', labelEn: 'Microbus', prefix: 'ميكروباص' },
+  { id: 'bus', labelAr: 'نقل عام / ميني باص', labelEn: 'Public Bus / Minibus', prefix: 'أتوبيس' },
+  { id: 'intercity', labelAr: 'سوبر جيت / سفر', labelEn: 'Intercity Coach', prefix: 'باص سفر' },
+  { id: 'train', labelAr: 'قطارات', labelEn: 'Rail', prefix: 'قطار' },
+  { id: 'metro', labelAr: 'مترو الأنفاق', labelEn: 'Metro', prefix: 'مترو' },
+  { id: 'brt', labelAr: 'الترددي BRT', labelEn: 'BRT', prefix: 'BRT' },
+  { id: 'lrt', labelAr: 'قطار العاصمة LRT', labelEn: 'LRT', prefix: 'LRT' },
+  { id: 'monorail', labelAr: 'المونوريل', labelEn: 'Monorail', prefix: 'مونوريل' }
 ]
 
 const INTERCITY_COMPANIES = [
@@ -365,14 +365,14 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               <input
                 list="rfq-transit-places-list"
                 className={inp}
-                placeholder={isEn ? 'From (Origin station / hub / city)...' : '📍 من: نقطة البداية (اختر أو اكتب)...'}
+                placeholder={isEn ? 'From (Origin station / hub / city)...' : 'من: نقطة البداية (اختر أو اكتب)...'}
                 value={form.origin}
                 onChange={e => setForm({ ...form, origin: e.target.value })}
               />
               <input
                 list="rfq-transit-places-list"
                 className={inp}
-                placeholder={isEn ? 'To (Destination station / hub / city)...' : '🏁 إلى: نقطة النهاية / الوصول (اختر أو اكتب)...'}
+                placeholder={isEn ? 'To (Destination station / hub / city)...' : 'إلى: نقطة النهاية / الوصول (اختر أو اكتب)...'}
                 value={form.destination}
                 onChange={e => setForm({ ...form, destination: e.target.value })}
               />
@@ -403,8 +403,8 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               {isEn ? '4. Fare & Schedule (enter only if confirmed):' : '4. الأجرة والمواعيد (اكتب السعر لو متأكد منه فقط):'}
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <input className={inp} placeholder={isEn ? 'Fare paid / confirmed (optional)' : '💰 الأجرة لو متأكد (اختياري، بتتراجع قبل ما تظهر)'} value={form.fare} onChange={e => setForm({ ...form, fare: e.target.value })} />
-              <input className={inp} placeholder={isEn ? 'Operating Hours / Schedule (Optional)' : '🕒 مواعيد العمل أو القيام (اختياري)'} value={form.schedule} onChange={e => setForm({ ...form, schedule: e.target.value })} />
+              <input className={inp} placeholder={isEn ? 'Fare paid / confirmed (optional)' : 'الأجرة لو متأكد (اختياري، بتتراجع قبل ما تظهر)'} value={form.fare} onChange={e => setForm({ ...form, fare: e.target.value })} />
+              <input className={inp} placeholder={isEn ? 'Operating Hours / Schedule (Optional)' : 'مواعيد العمل أو القيام (اختياري)'} value={form.schedule} onChange={e => setForm({ ...form, schedule: e.target.value })} />
             </div>
           </div>
 

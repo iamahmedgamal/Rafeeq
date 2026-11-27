@@ -372,7 +372,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             ) : (
               <p className="text-xs font-extrabold text-nile dark:text-white leading-snug">
                 {tier === 'expired' ? 'انتهت باقة برو' : 'الباقة الأساسية'}
-                <span className="mr-1.5 font-semibold text-brand">· ترقية لرفيق برو</span>
               </p>
             )}
           </div>
