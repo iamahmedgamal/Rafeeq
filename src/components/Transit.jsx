@@ -231,7 +231,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة LRT',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
-      <div className="flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:none]">
+      <div className="flex flex-wrap gap-2">
         <button onClick={locateAnyTransit} disabled={nearAllBusy} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60"><Compass size={15}/>{nearAllBusy?'بنحدد موقعك...':'الأقرب ليا من كل المواصلات'}</button>
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)

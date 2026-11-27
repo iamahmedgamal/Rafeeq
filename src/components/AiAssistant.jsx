@@ -179,14 +179,14 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
             )}
 
             <div className="shrink-0 border-t border-line bg-white px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 dark:border-night-line dark:bg-night-2">
-              <p className="mb-1.5 px-1 text-[10.5px] leading-4 text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
+              <p className="mb-1.5 px-1 text-[11px] leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
               <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
                 <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : 'اكتب سؤالك'} maxLength={400}
                   className="max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-[21px] border border-line bg-paper px-4 py-2.5 text-[14px] leading-6 text-ink outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
                 <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : 'إرسال'} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:opacity-40"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
               </form>
-              <p className="mt-1.5 text-center text-[11px] text-slate-400">{isEn ? "Chats are saved to improve Rafeeq. Don't share ID numbers or private data." : 'المحادثات بتتحفظ لتحسين رفيق. متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
+              <p className="mt-1.5 text-center text-[11px] text-slate-500 dark:text-slate-400">{isEn ? "Chats are saved to improve Rafeeq. Don't share ID numbers or private data." : 'المحادثات بتتحفظ لتحسين رفيق. متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
             </div>
           </div>
         </div>

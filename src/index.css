@@ -56,6 +56,8 @@
 /* Brand-colored text needs a lighter tone on dark backgrounds to stay readable (WCAG AA) */
 .dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
 .dark .text-slate-500:not([class*="dark:text-"]) { color: #94a3b8; }
+/* Muted body text sat at 4.41:1 on white, just under AA; one step darker keeps the hierarchy and clears it */
+.text-slate-500 { color: #5B6B7D; }
 .dark .text-coral.bg-coral\/15 { color: #ff9a85; }
 .dark .text-rose-600:not([class*="dark:text-"]) { color: #fda4af; }
 

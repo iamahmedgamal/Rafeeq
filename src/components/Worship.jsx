@@ -1158,8 +1158,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <button type="button" aria-pressed={!!khatmahDone[khatmaDay]} onClick={toggleKhatmahToday} className="rf-tap rounded-xl border border-brand/30 px-3 py-2 text-xs font-extrabold text-brand aria-pressed:bg-brand aria-pressed:text-white dark:text-mint">{khatmahDone[khatmaDay] ? '✓ خلّصت ورد النهاردة' : 'علّم إني خلّصت ورد النهاردة'}</button>
                 {khatmahStreak > 0 && <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{khatmahStreak} {khatmahStreak === 1 ? 'يوم' : 'أيام'} ورا بعض</span>}
               </div>
-              <label className="mt-2 flex items-center gap-2 text-xs">تذكير يومي اختياري
-                <input type="time" value={khatmahRemind} onChange={e => setKhatmahReminder(e.target.value)} className="rounded-lg border border-line bg-paper px-2 py-1 dark:border-night-line dark:bg-night" dir="ltr" />
+              <label className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">تذكير يومي اختياري
+                <input type="time" aria-label="وقت التذكير اليومي" value={khatmahRemind} onChange={e => setKhatmahReminder(e.target.value)} className="rounded-lg border border-line bg-paper px-2 py-1 dark:border-night-line dark:bg-night" dir="ltr" />
+                {!khatmahRemind && <span className="text-[11px] font-semibold text-slate-500">اضغط لتحديد الوقت</span>}
                 {khatmahRemind && <button type="button" onClick={() => setKhatmahReminder('')} className="font-bold text-brand underline dark:text-mint">إلغاء</button>}
               </label>
               {khatmahNote && <p role="status" className="text-xs text-slate-500">{khatmahNote}</p>}
