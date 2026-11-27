@@ -275,7 +275,7 @@ export default function SiteLanding() {
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
             <ul className="rs-trust">
-              {[[Check, tx('مجاني', 'Free')], [Train, tx('+100 محطة مترو وقطار', '100+ metro and train stations')], [BookOpen, tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
+              {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
           </div>
           {showMockups && <>
@@ -294,7 +294,7 @@ export default function SiteLanding() {
         <div className="rs-wrap rs-stats-grid">
           <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={100} prefix="+" /></span><span className="rs-stat-label">{tx('محطة مترو وقطار', 'Metro and train stations')}</span></div>
           <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={30} prefix="+" /></span><span className="rs-stat-label">{tx('مكتب سجل مدني وتأمينات', 'Civil registry and insurance offices')}</span></div>
-          <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={600} prefix="+" /></span><span className="rs-stat-label">{tx('صفحة مصحف أوفلاين', 'Mushaf pages, offline')}</span></div>
+          <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={27} /></span><span className="rs-stat-label">{tx('محافظة بمواقيت الصلاة والأذان', 'Governorates with prayer times and adhan')}</span></div>
         </div>
       </section>
 
