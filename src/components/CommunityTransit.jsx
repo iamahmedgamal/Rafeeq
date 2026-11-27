@@ -472,7 +472,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         )
       })}
 
-      {!visibleRoutes.length && <EmptyState title={isEn ? 'No community routes added yet' : 'لا توجد خطوط مجتمعية مضافة بعد'} description={isEn ? 'Be the first to suggest a route to help others.' : 'كن أول من يضيف خط مواصلات ليساعد غيره.'} />}
+      {!visibleRoutes.length && <EmptyState title={isEn ? 'No community routes added yet' : 'لا توجد خطوط مجتمعية مضافة بعد'} description={isEn ? 'Be the first to suggest a route to help others.' : 'كن أول من يضيف خط مواصلات ليساعد غيره.'} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : 'ضيف خط'}</button>} />}
     </div>
   )
 }

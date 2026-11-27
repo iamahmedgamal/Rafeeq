@@ -146,6 +146,7 @@ export default function Expenses({ focusAdd = false }){
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-mint-wash text-brand dark:bg-night"><Wallet size={22}/></span>
           <p className="mt-3 text-[13px] font-bold text-ink dark:text-white">لسه مفيش مصروفات في الشهر ده</p>
           <p className="mt-1 text-[12px] leading-6 text-slate-500 dark:text-slate-400">اكتب المبلغ فوق واختار النوع، وخلّصها في ثواني.</p>
+          <button type="button" onClick={()=>{window.scrollTo?.({top:0,behavior:'smooth'});amountRef.current?.focus()}} className="mt-3 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">سجّل أول مصروف</button>
         </div>
         :<ul className="mt-1 divide-y divide-line dark:divide-night-line">
           {visible.map(r=>{

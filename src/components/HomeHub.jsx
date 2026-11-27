@@ -18,7 +18,7 @@ const ls={
   setJson:(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
 }
 
-export default function HomeHub({live,cards,SearchComponent,openPortal,openService,visited,openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
+export default function HomeHub({live,cards,SearchComponent,openPortal,openService,visited,recent=[],openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
   const sectionActive=id=>liveSection(live,id).state==='active'
   const worshipActive=sectionActive('worship')
   const abroadActive=sectionActive('abroad')
@@ -112,7 +112,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
   const align=lang==='en'?'text-left':'text-right'
 
   return <div className="rf-home space-y-4">
-    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن مواعيدها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
+    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="space-y-2">
       <div className="px-0.5">
         <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
@@ -185,6 +185,12 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
     </section>}
 
+    {(()=>{const rc=(Array.isArray(recent)?recent:[]).map(id=>cards.find(c=>c.id===id)).filter(c=>c&&!(disabledTabs||[]).includes(c.id)&&liveSection(live,c.id).state!=='hidden').slice(0,3)
+      return rc.length>0&&!editOrder&&<section aria-label={lang==='en'?'Last opened':'آخر ما فتحته'} className="space-y-1.5">
+        <p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{lang==='en'?'Last opened':'آخر ما فتحته'}</p>
+        <div className="flex flex-wrap gap-2">{rc.map(c=>{const Ic=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-tap inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Ic size={15} className="text-brand dark:text-mint"/>{cardTitle(c)}</button>})}</div>
+      </section>})()}
+
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
@@ -213,6 +219,7 @@ export default function HomeHub({live,cards,SearchComponent,openPortal,openServi
                 </span>
                 <span className="block min-w-0 break-words">
                   <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+                  <span className="mt-0.5 block text-[11px] leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>
                 </span>
               </button>
             })}

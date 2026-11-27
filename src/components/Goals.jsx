@@ -63,7 +63,7 @@ export default function Goals() {
         <button onClick={() => toggle(x.id)} aria-label={x.done ? 'إلغاء الإنجاز' : 'تحديد كمنجز'} className="shrink-0 text-brand">{x.done ? <CheckCircle2 size={21}/> : <Circle size={21}/>}</button>
         <div className="min-w-0 flex-1"><p className={'text-xs font-bold '+(x.done ? 'text-slate-400 line-through' : '')}>{x.title}</p><p className="mt-1 text-[10px] text-slate-500">{x.category}{x.due ? ` · الموعد ${x.due}` : ''}</p></div>
         <button onClick={() => remove(x.id)} aria-label="حذف الهدف" className="shrink-0 rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"><Trash2 size={15}/></button>
-      </div>)}</div> : <div className="rounded-2xl bg-paper px-4 py-8 text-center dark:bg-night"><Target size={25} className="mx-auto text-brand"/><p className="mt-2 text-xs font-bold">{items.length ? 'مفيش أهداف في الفلتر ده' : 'لسه مفيش أهداف'}</p><p className="mt-1 text-[11px] text-slate-500">ابدأ بهدف صغير، وكل خطوة هتفرق.</p></div>}
+      </div>)}</div> : <div className="rounded-2xl bg-paper px-4 py-8 text-center dark:bg-night"><Target size={25} className="mx-auto text-brand"/><p className="mt-2 text-xs font-bold">{items.length ? 'مفيش أهداف في الفلتر ده' : 'لسه مفيش أهداف'}</p><p className="mt-1 text-[11px] text-slate-500">ابدأ بهدف صغير، وكل خطوة هتفرق.</p>{!items.length&&<button type="button" onClick={()=>document.querySelector('[placeholder^="مثلاً: أخلص ورق"]')?.focus()} className="mt-3 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">اكتب أول هدف</button>}</div>}
     </div>
 
     <div className="rounded-3xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">

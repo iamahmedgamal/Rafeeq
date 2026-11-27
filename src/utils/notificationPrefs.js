@@ -347,7 +347,7 @@ async function ensureAdhanChannel(ln){
       const sfx=vib?'':' (بدون هزاز)'
       await ln.createChannel({id:withVibSuffix('rafeeq_adhan_silent_v3',vib),name:`تنبيهات الصلاة الصامتة${sfx}`,description:'تنبيهات مواقيت الصلاة بدون صوت',importance:5,visibility:1,vibration:vib}).catch(()=>{})
       for(const [,pv] of Object.entries(PRAYER_VOICES)){
-        await ln.createChannel({id:withVibSuffix(pv.channelId,vib),name:`تنبيه صلاة ${pv.label}${sfx}`,description:`تنبيه صوتي لموعد صلاة ${pv.label}`,importance:5,visibility:1,sound:String(pv.raw||'').replace(/\.mp3$/i,''),vibration:vib}).catch(()=>{})
+        await ln.createChannel({id:withVibSuffix(pv.channelId,vib),name:`تنبيه صلاة ${pv.label}${sfx}`,description:`تنبيه صوتي لوقت صلاة ${pv.label}`,importance:5,visibility:1,sound:String(pv.raw||'').replace(/\.mp3$/i,''),vibration:vib}).catch(()=>{})
       }
       for(const t of APP_TONES){
         if(!t.raw){
@@ -378,7 +378,7 @@ export async function scheduleTestNotification(){
         id:9999,
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:'تجربة تنبيه الصلاة — رفيق',
-        body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن موعد أذان الفجر — التنبيهات شغّالة بنجاح!',
+        body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن وقت أذان الفجر — التنبيهات شغّالة بنجاح!',
         schedule:canExact?{at:new Date(Date.now()+5000),allowWhileIdle:true}:{at:new Date(Date.now()+5000)},
         sound:prefs.adhanStyle==='silent'?undefined:String(ch.sound||'').replace(/\.mp3$/i,'')
       }
@@ -386,7 +386,7 @@ export async function scheduleTestNotification(){
       let queued=true
       try{const pend=await ln.getPending();queued=(pend?.notifications||[]).some(n=>Number(n.id)===9999)}catch{}
       if(!queued)return {ok:false,msg:'أندرويد رفض جدولة التنبيه. افتح إعدادات الإشعارات واتأكد إن قناة «تنبيه صلاة» مش مقفولة.'}
-      if(!canExact)return {ok:false,needsExact:true,msg:'التنبيه اتجدول، بس أندرويد ممكن يأخره دقايق لأن «المنبهات والتذكيرات» مقفولة لرفيق. فعّلها عشان الأذان يوصل في ميعاده بالظبط.'}
+      if(!canExact)return {ok:false,needsExact:true,msg:'التنبيه اتجدول، بس أندرويد ممكن يأخره دقايق لأن «المنبهات والتذكيرات» مقفولة لرفيق. فعّلها عشان الأذان يوصل في وقتهه بالظبط.'}
       return {ok:true,msg:'تم جدولة تنبيه الصلاة. اقفل الشاشة وهيوصلك خلال 5 ثواني.'}
     }catch(e){return {ok:false,msg:'تعذر جدولة الاختبار: '+(e?.message||'')}}
   }
@@ -436,7 +436,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
       notifs.push({
         id:9200+dayIndex*5+prayerIndex,
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
-        title:`حان الآن موعد صلاة ${label}`,
+        title:`حان الآن وقت صلاة ${label}`,
         body:'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
         schedule:{at,allowWhileIdle:true},
         sound:ch.sound,

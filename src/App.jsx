@@ -75,6 +75,7 @@ import {withReferral} from './utils/referralLink'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
+import {pushRecentSection,pushRecentSearch,groupSearchResults} from './utils/recentSections'
 import { normalizePlace, haversineKm } from './utils/placesSchema'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
@@ -894,6 +895,8 @@ const searchKey=value=>catalogSearchKey(value).replace(/ة/g,'ه')
 
 function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},live=null}){
   const [q,setQ]=useState('')
+  const [focused,setFocused]=useState(false)
+  const [recentQ,setRecentQ]=useState(()=>pushRecentSearch(ls.getJson('rfq_recent_searches',[]),''))
   const input=useRef(null)
   const en=lang==='en'
   const index=useMemo(()=>[
@@ -917,6 +920,7 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},li
     .map(record=>({record,rank:record.titleKey===queryKey?0:record.titleKey.startsWith(queryKey)?1:record.titleKey.includes(queryKey)?2:3}))
     .sort((a,b)=>a.rank-b.rank).slice(0,8).map(({record})=>record)
   const choose=result=>{
+    const nr=pushRecentSearch(recentQ,result.title);setRecentQ(nr);ls.set('rfq_recent_searches',JSON.stringify(nr))
     if(result.serviceId)openService(result.serviceId)
     else openPortal(result.tab,result.page?{sub:'quran',page:result.page}:undefined)
     setQ('')
@@ -925,21 +929,27 @@ function GlobalSearch({openPortal,openService,t=(k=>k),lang='ar',remoteCfg={},li
   return <section className="space-y-2" aria-label={en?'Search Rafeeq':'البحث في رفيق'}>
     <form role="search" onSubmit={event=>{event.preventDefault();if(results.length)choose(results[0])}} className="rf-search flex items-center gap-2 rounded-2xl border border-line bg-white px-3 shadow-sm dark:border-night-line dark:bg-night-2">
       <Search size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint"/>
-      <input ref={input} type="search" dir="auto" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)}
+      <input ref={input} type="search" dir="auto" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)} onFocus={()=>setFocused(true)} onBlur={()=>setTimeout(()=>setFocused(false),150)}
         onKeyDown={e=>{if(e.key==='Escape'&&q){e.preventDefault();clear()}}}
         aria-label={en?'Search for a service, station or section':'ابحث عن خدمة أو محطة أو قسم'}
         placeholder={en?'Search a service or station':'ابحث عن خدمة أو محطة'}
         className="min-h-12 min-w-0 flex-1 bg-transparent text-sm font-medium outline-none"/>
       {q&&<button type="button" onClick={clear} aria-label={t('clearSearch')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={17} aria-hidden="true"/></button>}
     </form>
+    {focused&&queryKey.length<2&&!!recentQ.length&&<div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
+      <div className="flex items-center justify-between px-3 pt-1"><p className="text-[10px] font-extrabold text-slate-500 dark:text-slate-400">{en?'Recent searches':'آخر ما بحثت عنه'}</p>
+        <button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>{setRecentQ([]);ls.set('rfq_recent_searches','[]')}} className="min-h-9 px-2 text-[11px] font-bold text-brand dark:text-mint">{en?'Clear':'مسح'}</button></div>
+      <ul>{recentQ.map(term=><li key={term}><button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>{setQ(term);input.current?.focus()}} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm hover:bg-paper dark:hover:bg-night"><Search size={14} aria-hidden="true" className="shrink-0 text-slate-400"/><span className="min-w-0 break-words" dir="auto">{term}</span></button></li>)}</ul>
+    </div>}
     {queryKey.length>=2&&<div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       <p role="status" className={results.length?'sr-only':'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>{results.length?(en?`${results.length} results shown`:`${results.length} نتايج معروضة`):t('noResults')}</p>
-      {!!results.length&&<ul>{results.map((record,i)=><li key={`${record.tab}:${record.title}:${i}`}>
+      {!!results.length&&<div>{groupSearchResults(results).map(g=><div key={g.label}>
+        <p className="px-3 pt-2 text-[10px] font-extrabold text-slate-500 dark:text-slate-400">{g.label}</p>
+        <ul>{g.items.map((record,i)=><li key={`${record.tab}:${record.title}:${i}`}>
         <button type="button" onClick={()=>choose(record)} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-start text-sm hover:bg-paper dark:hover:bg-night">
           <span className="min-w-0 break-words font-semibold" dir="auto">{record.title}</span>
-          <span className="shrink-0 rounded-lg bg-mint-wash px-2 py-1 text-[10px] font-bold text-brand dark:bg-brand/20 dark:text-mint">{record.label}</span>
         </button>
-      </li>)}</ul>}
+      </li>)}</ul></div>)}</div>}
     </div>}
   </section>
 }
@@ -1003,6 +1013,7 @@ export default function SuperApp({theme,setTheme}){
   const [pushBusy,setPushBusy]=useState(false)
   const [pushStatus,setPushStatus]=useState('')
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
+  const [recentTabs,setRecentTabs]=useState(()=>pushRecentSection(ls.getJson('rfq_recent_tabs',[]),''))
   const [visited,setVisited]=useState(()=>{const v=ls.getJson('rafeeq_visited_tabs',[]);return Array.isArray(v)?v:[]})
   const ticketSource=useMyTickets(),myTickets=ticketSource.items,inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
   const [communityRoom,setCommunityRoom]=useState('services')
@@ -1190,6 +1201,7 @@ export default function SuperApp({theme,setTheme}){
     }
     if(!visited.includes(id)){const next=[...visited,id];setVisited(next);ls.set('rafeeq_visited_tabs',JSON.stringify(next))}
     if(id==='inbox'&&inbox.length){const ids=[...new Set([...seenInbox,...inbox.map(x=>x.id)])];setSeenInbox(ids);ls.set('rfq_seen_inbox',JSON.stringify(ids))}
+    if(id!==tab){const nextRecent=pushRecentSection(recentTabs,tab);setRecentTabs(nextRecent);ls.set('rfq_recent_tabs',JSON.stringify(nextRecent))}
     setTab(id);ls.set('rfq_last_tab',id)
   }
   const openCommunityRoom=r=>{setCommunityRoom(r);openPortal('community')}
@@ -1426,7 +1438,7 @@ export default function SuperApp({theme,setTheme}){
         <button type="button" className="rounded-xl bg-brand px-4 py-2 font-bold text-white" onClick={()=>openPortal('home')}>{t('home')}</button>
       </section>}
       {activePane&&<>
-      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} openTour={()=>setTour(true)} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}

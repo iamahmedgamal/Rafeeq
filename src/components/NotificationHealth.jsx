@@ -113,7 +113,7 @@ export default function NotificationHealth() {
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-bold text-nile dark:text-white">الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
           <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : 'عشان توصلك مواعيد الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.'}
+            {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : 'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.'}
           </p>
         </div>
       </div>
