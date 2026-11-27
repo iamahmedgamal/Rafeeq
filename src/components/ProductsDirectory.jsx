@@ -378,7 +378,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     finally{setSharing('')}
   }
 
-  return <div className="w-full min-w-0 space-y-3">
+  return <div className="w-full min-w-0 space-y-3 pb-24">
     <header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
       <h1 className="text-lg font-extrabold leading-snug text-nile dark:text-white">{title || tr('بدّل منتجك', 'Products & alternatives')}</h1>
       <p className="max-w-prose text-xs leading-5 text-slate-600 dark:text-slate-300">{tr('«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.','"Not enough information" means we have no judgement, not that a product is not boycotted.')}</p>
@@ -402,7 +402,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','With alternatives')}</button>
       </div>
       <div className="flex flex-wrap gap-1.5" aria-label={tr('التصنيفات','Categories')}>
-        {[['',tr('الكل','All')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
+        {[['',tr('كل الأقسام','All categories')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
           <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1 text-xs font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
       </div>
       <details>
@@ -473,7 +473,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         <button type="button" onClick={()=>setSheetRow(row)} className="flex w-full items-center gap-3 text-start">
           {imageSrc
             ?<img src={imageSrc} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
-            :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-mint-200')}><Icon size={22}/></span>})()}
+            :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-mint')}><Icon size={22}/></span>})()}
           <div className="min-w-0 flex-1">
             <h2 dir="auto" className="text-lg font-bold leading-snug">{displayName}</h2>
             {secondaryName&&secondaryName!==displayName&&<p dir="auto" className="text-xs font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
@@ -488,7 +488,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
           {row.brand&&!brandDuplicatesName&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
         </div>
         {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
-        {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint-200">{tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
         {variants.length>0&&<div className="rounded-xl bg-paper p-2.5 text-xs dark:bg-night"><p className="font-bold">{tr('منتجات من نفس العلامة عندنا بتفاصيل أكتر:','More products from this brand, with more detail:')}</p><ul className="mt-1 space-y-1">{variants.map(item=><li key={item.id}><button type="button" className={link} onClick={()=>setSearch(item.gtin||item.id)}>{((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim()}</button>{item.gtin&&<bdi className="text-slate-500 dark:text-slate-400"> · {item.gtin}</bdi>}</li>)}</ul></div>}
         <details className="text-xs" open={Boolean(exact)}>
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>

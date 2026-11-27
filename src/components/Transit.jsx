@@ -302,7 +302,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 font-extrabold text-emerald-800 dark:bg-emerald-950/30 dark:text-mint-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 font-extrabold text-emerald-800 dark:bg-emerald-950/30 dark:text-mint">
             <span>الإجمالي: {(paxReg * route.fare) + (paxSen * Math.max(4, Math.round(route.fare * 0.5))) + (paxDis * 5)} جنيه</span>
             <button
               type="button"

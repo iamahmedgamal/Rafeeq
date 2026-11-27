@@ -1218,8 +1218,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           {catCompleted && (
             <div className="rounded-3xl border border-emerald-300 bg-emerald-50/90 p-4 text-center shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40">
-              <p className="text-sm font-extrabold text-emerald-800 dark:text-mint-200">تقبّل الله! أتممت جميع «{dhikrCat}» اليوم</p>
-              <p className="mt-1 text-xs text-emerald-700 dark:text-mint-300">جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
+              <p className="text-sm font-extrabold text-emerald-800 dark:text-mint">تقبّل الله! أتممت جميع «{dhikrCat}» اليوم</p>
+              <p className="mt-1 text-xs text-emerald-700 dark:text-mint">جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
             </div>
           )}
 

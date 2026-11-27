@@ -12,7 +12,7 @@ import {auth,db} from './firebase'
 
 const slaBadge=t=>{if(!t?.ts?.seconds)return 'تاريخ الإنشاء مش متاح، مفيش تقييم SLA';const hrs=(Date.now()/1000-t.ts.seconds)/3600;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
 const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return new Date(s*1000).toLocaleDateString('ar-EG-u-nu-latn')}
-const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'],answered:['تم الرد','bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-mint-200'],closed:['مغلقة','bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']}
+const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'],answered:['تم الرد','bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-mint'],closed:['مغلقة','bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']}
 const CANNED=['شكراً لتواصلك معانا! هنراجع المعلومة ونحدّثها في أقرب وقت.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك وصلنا وضفناه لقائمة التطوير، شكراً لمشاركتك.']
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceName:(x.kind||x.serviceName||'رسالة')
@@ -168,7 +168,7 @@ export default function AdminDesk({onOpenUser}){
               <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{cur.appType || (/Capacitor|wv/i.test(cur.device||'') ? '📱 تطبيق أندرويد (APK)' : '🌐 نسخة الويب')}</span>
               {cur.appVersion && <span className="rounded-lg bg-brand/10 px-2 py-0.5 text-brand" dir="ltr">{cur.appVersion}</span>}
               <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{cur.deviceModel || (cur.device ? (/Android/i.test(cur.device) ? '📱 أندرويد' : /iPhone|iPad/i.test(cur.device) ? '🍎 آيفون' : /Windows/i.test(cur.device) ? '💻 كمبيوتر (Windows)' : '🌐 متصفح') : 'جهاز غير محدد')}</span>
-              {(cur.countryName || cur.country || cur.city) && <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-emerald-800 dark:bg-emerald-950/40 dark:text-mint-200">{cur.countryName || cur.country}{cur.city ? ` · ${cur.city}` : ''}</span>}
+              {(cur.countryName || cur.country || cur.city) && <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-emerald-800 dark:bg-emerald-950/40 dark:text-mint">{cur.countryName || cur.country}{cur.city ? ` · ${cur.city}` : ''}</span>}
               {cur.ip && <span className="rounded-lg bg-paper px-2 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-night" dir="ltr">IP: {cur.ip}</span>}
               {cur.screenRes && <span className="rounded-lg bg-paper px-2 py-0.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{cur.screenRes}</span>}
             </div>
