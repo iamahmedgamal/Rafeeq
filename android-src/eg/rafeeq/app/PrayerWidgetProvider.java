@@ -33,6 +33,37 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     return t.trim().split(" ")[0];
   }
 
+
+  private static final long WEATHER_TTL_MS = 30 * 60 * 1000L, WEATHER_MAX_AGE_MS = 3 * 60 * 60 * 1000L;
+
+  // Open-Meteo (free, no key). Cached in prefs; shown only while younger than 3 hours, otherwise the temperature is hidden.
+  private static void refreshWeather(Context context) {
+    SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
+    long at = sp.getLong("wxAt", 0);
+    String lat = sp.getString("weatherLat", ""), lng = sp.getString("weatherLng", "");
+    if (lat.isEmpty() || lng.isEmpty()) return;
+    if (System.currentTimeMillis() - at < WEATHER_TTL_MS && lat.equals(sp.getString("wxLat", "")) && lng.equals(sp.getString("wxLng", ""))) return;
+    java.net.HttpURLConnection c = null;
+    try {
+      java.net.URL u = new java.net.URL("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lng + "&current=temperature_2m&timezone=auto");
+      c = (java.net.HttpURLConnection) u.openConnection();
+      c.setConnectTimeout(6000); c.setReadTimeout(6000);
+      if (c.getResponseCode() != 200) return;
+      java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
+      StringBuilder sb = new StringBuilder(); String line;
+      while ((line = r.readLine()) != null && sb.length() < 20000) sb.append(line);
+      double t = new JSONObject(sb.toString()).getJSONObject("current").getDouble("temperature_2m");
+      sp.edit().putInt("wxTemp", (int) Math.round(t)).putLong("wxAt", System.currentTimeMillis()).putString("wxLat", lat).putString("wxLng", lng).apply();
+    } catch (Exception ignored) {
+    } finally { if (c != null) c.disconnect(); }
+  }
+
+  private static String tempLabel(SharedPreferences sp) {
+    long at = sp.getLong("wxAt", 0);
+    if (at <= 0 || System.currentTimeMillis() - at > WEATHER_MAX_AGE_MS) return "";
+    return sp.getInt("wxTemp", 0) + "°C";
+  }
+
   private static PendingIntent refreshIntent(Context context) {
     Intent intent = new Intent(context, PrayerWidgetProvider.class).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
     return PendingIntent.getBroadcast(context, 9910, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -40,7 +71,13 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
 
   private static void scheduleNextRefresh(Context context, long at) {
     AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-    if (alarms != null) alarms.set(AlarmManager.RTC, at, refreshIntent(context));
+    if (alarms == null) return;
+    // Exact alarm that also fires in Doze. USE_EXACT_ALARM is already declared by the build, so no new permission.
+    // The clock and the countdown are drawn by the system from the real time (TextClock / Chronometer), so a late alarm never shows a wrong time.
+    try {
+      if (android.os.Build.VERSION.SDK_INT >= 31 && !alarms.canScheduleExactAlarms()) alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, refreshIntent(context));
+      else alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, refreshIntent(context));
+    } catch (SecurityException e) { alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, refreshIntent(context)); }
   }
 
   @Override
@@ -55,8 +92,18 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
         || Intent.ACTION_TIME_CHANGED.equals(action) || (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)
         && !intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS))) {
-      AppWidgetManager widgets = AppWidgetManager.getInstance(context);
-      onUpdate(context, widgets, widgets.getAppWidgetIds(new ComponentName(context, PrayerWidgetProvider.class)));
+      final AppWidgetManager widgets = AppWidgetManager.getInstance(context);
+      final int[] all = widgets.getAppWidgetIds(new ComponentName(context, PrayerWidgetProvider.class));
+      onUpdate(context, widgets, all);
+      final PendingResult pending = goAsync();
+      final Context app = context.getApplicationContext();
+      new Thread(() -> {
+        try {
+          long before = app.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE).getLong("wxAt", 0);
+          refreshWeather(app);
+          if (app.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE).getLong("wxAt", 0) != before) onUpdate(app, widgets, all);
+        } finally { pending.finish(); }
+      }).start();
     } else super.onReceive(context, intent);
   }
 
@@ -137,6 +184,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     midnight.set(Calendar.SECOND, 2);
     midnight.set(Calendar.MILLISECOND, 0);
     long now = cal.getTimeInMillis();
+    long cdTarget = 0;
     long refreshAt = midnight.getTimeInMillis();
     if (nextMins >= 0) {
       Calendar target = (Calendar) (tomorrow ? nextDay : cal).clone();
@@ -144,9 +192,10 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       target.set(Calendar.MINUTE, nextMins % 60);
       target.set(Calendar.SECOND, 0);
       target.set(Calendar.MILLISECOND, 0);
+      cdTarget = target.getTimeInMillis();
       int diff = (int) Math.max(0, Math.ceil((target.getTimeInMillis() - cal.getTimeInMillis()) / 60000.0));
       int hh = diff / 60, mm = diff % 60;
-      long interval = diff <= 10 ? 60000L : 5 * 60000L;
+      long interval = WEATHER_TTL_MS;
       refreshAt = Math.min(refreshAt, Math.min(target.getTimeInMillis() + 1000, now + interval));
       countdown = "بعد " + (hh > 0 ? hh + "س " : "") + mm + "د";
 
@@ -177,7 +226,19 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       rv.setTextViewText(WidgetUi.id(context, "wp_gov"), "رفيق · مواقيت الصلاة · " + gov);
       rv.setTextViewText(WidgetUi.id(context, "wp_name"), nextName);
       rv.setTextViewText(WidgetUi.id(context, "wp_time"), nextTime);
-      rv.setTextViewText(WidgetUi.id(context, "wp_cd"), countdown);
+      int cdId = WidgetUi.id(context, "wp_cd");
+      if (cdTarget > 0 && android.os.Build.VERSION.SDK_INT >= 24) {
+        // Counts down against the system clock: base = elapsedRealtime + remaining ms computed now from the real time.
+        rv.setChronometerCountDown(cdId, true);
+        rv.setChronometer(cdId, android.os.SystemClock.elapsedRealtime() + Math.max(0, cdTarget - System.currentTimeMillis()), "بعد %s", true);
+      } else {
+        rv.setChronometer(cdId, android.os.SystemClock.elapsedRealtime(), countdown.replace("%", "%%"), false);
+      }
+      String temp = tempLabel(sp);
+      int clockId = WidgetUi.id(context, "wp_clock");
+      if (clockId != 0) rv.setString(clockId, "setTimeZone", timezone);
+      int tempId = WidgetUi.id(context, "wp_temp");
+      if (tempId != 0) { rv.setViewVisibility(tempId, temp.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE); rv.setTextViewText(tempId, temp); }
       if (phaseRes != 0) rv.setImageViewResource(WidgetUi.id(context, "wp_icon"), phaseRes);
       if (!hijri.isEmpty()) rv.setTextViewText(WidgetUi.id(context, "wp_hijri"), hijri);
       if (full) {

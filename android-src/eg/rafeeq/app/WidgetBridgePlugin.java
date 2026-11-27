@@ -15,7 +15,7 @@ public class WidgetBridgePlugin extends Plugin {
     SharedPreferences.Editor ed = sp.edit();
     String[] keys = {
       "prayerTitle","prayerMain","prayerSub","prayerGov","prayerDate","prayerCalendar","prayerTimezone",
-      "prayerFajr","prayerDhuhr","prayerAsr","prayerMaghrib","prayerIsha",
+      "weatherLat","weatherLng","prayerFajr","prayerDhuhr","prayerAsr","prayerMaghrib","prayerIsha",
       "dhikrTitle","dhikrMain","dhikrSub",
       "medTitle","medMain","medSub",
       "quickTitle","quickMain","quickSub",

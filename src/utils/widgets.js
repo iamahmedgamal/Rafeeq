@@ -1,4 +1,5 @@
-import {readCachedPrayerSchedule} from './prayerSchedule'
+import {readCachedPrayerSchedule,prayerCityPreference} from './prayerSchedule'
+import {PRAYER_CITY_COORDS} from './prayerCities'
 import { ADHKAR } from '../data/worship'
 import { getDatedPrayerState } from './worshipHelpers'
 import { expensesWidgetData } from './expensesStore'
@@ -68,7 +69,10 @@ export function buildWidgetSnapshot() {
     }
   } catch {}
 
+  let weatherLat='',weatherLng=''
+  try{const c=PRAYER_CITY_COORDS[prayerCityPreference()||'Cairo']||PRAYER_CITY_COORDS.Cairo;weatherLat=String(c[0]);weatherLng=String(c[1])}catch{}
   return {
+    weatherLat,weatherLng,
     prayerDate,
     prayerTimezone,
     prayerCalendar,

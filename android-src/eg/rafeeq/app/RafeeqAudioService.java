@@ -46,6 +46,35 @@ public class RafeeqAudioService extends Service {
   private ArrayList<String> alternatives = new ArrayList<>();
   private int retryCount = 0;
   private final Runnable prepareTimeout = this::handleStreamFailure;
+  // Live streams: a buffering stall longer than 15 s, or playback position frozen for 2 checks (16 s), restarts the stream.
+  private final Runnable stallTimeout = this::handleStreamFailure;
+  private int lastPos = -1, frozenChecks = 0;
+  private android.net.wifi.WifiManager.WifiLock wifiLock;
+  private final Runnable progressWatchdog = new Runnable() {
+    @Override public void run() {
+      if (player == null || !isPlaying || !liveStream) return;
+      try {
+        int pos = player.getCurrentPosition();
+        if (pos == lastPos) frozenChecks++; else { frozenChecks = 0; lastPos = pos; }
+      } catch (Exception ignored) {}
+      if (frozenChecks >= 2) { frozenChecks = 0; lastPos = -1; handleStreamFailure(); return; }
+      handler.postDelayed(this, 8000);
+    }
+  };
+
+  private void holdWifi() {
+    try {
+      if (wifiLock == null) {
+        android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
+        if (wm != null) wifiLock = wm.createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF, "rafeeq:radio");
+      }
+      if (wifiLock != null && !wifiLock.isHeld()) wifiLock.acquire();
+    } catch (Exception ignored) {}
+  }
+
+  private void dropWifi() {
+    try { if (wifiLock != null && wifiLock.isHeld()) wifiLock.release(); } catch (Exception ignored) {}
+  }
 
   private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
     if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
@@ -214,14 +243,22 @@ public class RafeeqAudioService extends Service {
         if (mp != player) return;
         handler.removeCallbacks(prepareTimeout);
         preparing = false;
+        retryCount = 0; // a stream that played counts as healthy: later drops get a fresh set of retries
         try { mp.start(); } catch (IllegalStateException error) { handleStreamFailure(); return; }
         isPlaying = true;
+        if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.removeCallbacks(progressWatchdog); handler.postDelayed(progressWatchdog, 8000); }
         updateSessionState();
         showNotification();
       });
       player.setOnErrorListener((mp, what, extra) -> {
         if (mp == player) handleStreamFailure();
         return true;
+      });
+      player.setOnInfoListener((mp, what, extra) -> {
+        if (mp != player) return false;
+        if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START && liveStream) handler.postDelayed(stallTimeout, 15000);
+        else if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END) handler.removeCallbacks(stallTimeout);
+        return false;
       });
       player.setOnCompletionListener(mp -> {
         if (mp != player) return;
@@ -239,7 +276,7 @@ public class RafeeqAudioService extends Service {
     stopPlayer();
     if (!alternatives.isEmpty()) {
       curUrl = alternatives.remove(0);
-    } else if (retryCount++ >= 2) {
+    } else if (retryCount++ >= (liveStream ? 8 : 2)) {
       if (liveStream) publishRadio("failed");
       shutdownService();
       return;
@@ -247,7 +284,7 @@ public class RafeeqAudioService extends Service {
     preparing = true;
     updateSessionState();
     showNotification();
-    handler.postDelayed(() -> startUrl(curUrl), 2000);
+    handler.postDelayed(() -> startUrl(curUrl), liveStream ? 2000L * Math.min(Math.max(retryCount, 1), 5) : 2000L);
   }
 
   private void pausePlayback() {
@@ -258,6 +295,7 @@ public class RafeeqAudioService extends Service {
     } else if (player != null) {
       try { player.pause(); } catch (Exception ignored) {}
     }
+    dropWifi();
     isPlaying = false;
     updateSessionState();
     showNotification();
@@ -267,7 +305,7 @@ public class RafeeqAudioService extends Service {
     if (preparing) return;
     if (player != null) {
       if (requestFocus()) {
-        try { player.start(); isPlaying = true; } catch (Exception ignored) {}
+        try { player.start(); isPlaying = true; if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.postDelayed(progressWatchdog, 8000); } } catch (Exception ignored) {}
       }
     } else if (curUrl != null && !curUrl.isEmpty()) {
       startUrl(curUrl);
@@ -285,6 +323,7 @@ public class RafeeqAudioService extends Service {
     preparing = false;
     isPlaying = false;
     handler.removeCallbacksAndMessages(null);
+    dropWifi();
     if (player != null) {
       try { if (player.isPlaying()) player.stop(); } catch (Exception ignored) {}
       try { player.release(); } catch (Exception ignored) {}

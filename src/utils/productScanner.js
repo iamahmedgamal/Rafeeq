@@ -60,13 +60,25 @@ export async function scanProductVideo(video, onResult, onStatus=()=>{}) {
   }})
   const [track]=stream.getVideoTracks()
   try {await track?.applyConstraints?.({advanced:[{focusMode:'continuous'}]})} catch {/* focus control is optional */}
+  // Wide strip centred on the barcode area: hardware zoom when the camera offers it, otherwise a centred CSS zoom.
+  let hardwareZoom=false
+  try {
+    const zoom=track?.getCapabilities?.().zoom
+    if(zoom&&Number.isFinite(zoom.max)&&zoom.max>1){
+      const target=Math.min(zoom.max,Math.max(zoom.min||1,2))
+      await track.applyConstraints({advanced:[{zoom:target}]})
+      hardwareZoom=true
+    }
+  } catch {/* zoom is optional */}
+  video.style.transformOrigin='center center'
+  video.style.transform=hardwareZoom?'none':'scale(1.8)'
   video.srcObject=stream
   await video.play().catch(()=>{})
   const detector=await nativeDetector()
   const canvas=document.createElement('canvas')
   const ctx=canvas.getContext('2d',{willReadFrequently:true})
   let stopped=false,frames=0,timer=0,misread=0
-  const stop=()=>{stopped=true;clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());video.srcObject=null}
+  const stop=()=>{stopped=true;clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());video.srcObject=null;video.style.transform='none'}
   const tick=async()=>{
     if(stopped)return
     try {
@@ -80,7 +92,7 @@ export async function scanProductVideo(video, onResult, onStatus=()=>{}) {
         }
         if(!code){
           // centre band, full resolution: barcodes are small, shrinking the frame loses the bars
-          const cw=Math.min(w,1280),ch=Math.round(h*0.6),sx=Math.round((w-cw)/2),sy=Math.round((h-ch)/2)
+          const cw=Math.min(Math.round(w*(hardwareZoom?0.85:0.6)),1280),ch=Math.round(h*(hardwareZoom?0.45:0.35)),sx=Math.round((w-cw)/2),sy=Math.round((h-ch)/2)
           canvas.width=cw;canvas.height=ch
           ctx.drawImage(video,sx,sy,cw,ch,0,0,cw,ch)
           code=decodeRgbaFrame(cw,ch,ctx.getImageData(0,0,cw,ch).data)

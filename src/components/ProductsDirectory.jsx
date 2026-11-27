@@ -379,7 +379,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
       <button className="rounded-xl border border-line px-3 py-2 text-sm font-bold text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
     </div>
     {camera&&<div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
-      <video ref={video} muted playsInline className="aspect-video w-full rounded-xl bg-night object-contain"/>
+      <div className="relative h-36 w-full overflow-hidden rounded-xl bg-night sm:h-44"><video ref={video} muted playsInline className="h-full w-full object-cover"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 bg-rose-500/80"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-4 inset-y-5 rounded-lg border-2 border-white/70"/></div>
       <p className="text-sm">وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.</p>
     </div>}
     {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
