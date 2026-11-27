@@ -40,3 +40,9 @@ test('PRO badge shimmer respects reduced motion', () => {
   assert(css.includes('@keyframes rf-pro-shimmer'))
   assert(/prefers-reduced-motion: reduce\) \{ \.rf-pro-shimmer \{ animation: none/.test(css))
 })
+test('locked avatars and frames preview without being saved', () => {
+  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
+  assert(app.includes("if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)"))
+  assert(app.includes("if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)"))
+  assert(!/body:JSON\.stringify\(\{action:'update_profile'[^}]*prev(Av|Frame)/.test(app))
+})
