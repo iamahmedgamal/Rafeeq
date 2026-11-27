@@ -24,9 +24,17 @@ function isWorkersRuntime() {
 
 async function defaultResolver(hostname) {
   if (isWorkersRuntime()) {
-    const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(hostname)}&type=A`, { headers: { accept: 'application/dns-json' } })
-    const j = await r.json()
-    return (j.Answer || []).filter(a => a.type === 1).map(a => a.data)
+    const ask = async type => {
+      const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(hostname)}&type=${type}`, { headers: { accept: 'application/dns-json' } })
+      if (!r.ok) throw Error('DNS lookup failed')
+      const j = await r.json()
+      if (j.Status !== 0) throw Error('DNS lookup failed')
+      return j.Answer || []
+    }
+    const [a, aaaa] = await Promise.all([ask('A'), ask('AAAA')])
+    // fetch() may connect over IPv6, which this guard cannot validate: refuse hosts that publish AAAA records.
+    if (aaaa.some(x => x.type === 28)) throw Error('Page host publishes IPv6')
+    return a.filter(x => x.type === 1).map(x => x.data)
   }
   const { resolve4 } = await import('node:dns/promises')
   return resolve4(hostname)
