@@ -4,7 +4,7 @@ import { entitlementPolicy } from '../utils/entitlements'
 // Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
 // are regenerated from the running app, so the site always shows the actual product.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, Moon, ShieldCheck, Share2, ShoppingBag, Smartphone, Sparkles, Star, Sun, Train, Users, Wifi, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Smartphone, Sparkles, Star, Train, Users, Wifi, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
@@ -33,21 +33,6 @@ function Phone({ src, alt, className = '', eager = false }) {
   )
 }
 
-function Section({ id, eyebrow, title, sub, children, className = '' }) {
-  return (
-    <section id={id} tabIndex={id ? -1 : undefined} className={'rs-section ' + className}>
-      <div className="rs-wrap">
-        {(eyebrow || title) && <header className="mx-auto mb-10 max-w-2xl text-center">
-          {eyebrow && <p className="mb-3 text-[13px] font-bold tracking-wide text-brand dark:text-brand-light">{eyebrow}</p>}
-          {title && <h2 className="text-[28px] font-extrabold leading-[1.35] text-nile sm:text-[36px] dark:text-white">{title}</h2>}
-          {sub && <p className="mt-3 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{sub}</p>}
-        </header>}
-        {children}
-      </div>
-    </section>
-  )
-}
-
 const SOCIAL_LOGO_PATHS = {
   facebook: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
   instagram: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077',
@@ -69,7 +54,23 @@ function DownloadLink({ href, label, unavailableLabel, onDownload, big = false, 
   </a>
 }
 
-export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
+const PLAY_PATHS = [
+  { d: 'M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35z', fill: '#00A0FF' },
+  { d: 'M16.81 15.12L6.05 21.34l8.49-8.49 2.27 2.27z', fill: '#FFCE00' },
+  { d: 'M20.16 10.81c.34.32.34.82 0 1.14l-2.43 2.07-2.9-2.9 2.9-2.9 2.43 2.07z', fill: '#FF3A44' },
+  { d: 'M6.05 2.66l10.76 6.22-2.27 2.27L6.05 2.66z', fill: '#00F076' }
+]
+function PlayBadge({ href, top, name, size = '' }) {
+  if (!href) return null
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className={'rs-play' + (size ? ' ' + size : '')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">{PLAY_PATHS.map(p => <path key={p.fill} d={p.d} fill={p.fill} />)}</svg>
+      <span className="rs-play-text"><span className="rs-play-top">{top}</span><span className="rs-play-name">{name}</span></span>
+    </a>
+  )
+}
+
+export default function SiteLanding() {
   const lang='ar'
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
@@ -119,13 +120,12 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     return () => { root.lang = previousLang; root.dir = previousDir }
   }, [lang, en])
 
-  const { showMockups, copy, customFaqs } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
+  const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '')
   const dlUrl = androidRelease?.apkUrl || APK_URL
   const dlLabel = copy.landingCta || (isAndroid ? tx('حمّل APK لأندرويد الآن', 'Download Android APK Now') : tx('حمّل التطبيق لأندرويد', 'Download for Android'))
   const trackDl = event => { lastDownload.current = event.currentTarget; try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl || 'https://www.facebook.com/app.rafeeq'], ['Instagram', 'إنستجرام', cfg.igUrl || 'https://www.instagram.com/app.rafeeq'], ['TikTok', 'تيك توك', cfg.ttUrl || 'https://www.tiktok.com/@app.rafeeq'], ['Threads', 'ثريدز', cfg.threadsUrl || 'https://www.threads.com/@app.rafeeq'], ['X', 'إكس', cfg.xUrl || 'https://x.com/app_rafeeq'], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
-  const dark = theme === 'dark' || theme === 'amoled' || (theme === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
 
   const FEATURES = [
     { id: 'services', icon: Landmark, title: tx('المصالح الحكومية', 'Government services'), body: tx('أدلة للأوراق والخطوات والرسوم المتاحة، مع مصادر وتواريخ مراجعة حيث تتوفر. اتأكد من الجهة الرسمية قبل ما تروح.', 'Guides to available papers, steps and fees, with sources and review dates where available. Check with the official authority before visiting.'), points: [tx('البطاقة والفيش والجواز والمرور والشهر العقاري', 'ID, criminal record, passport, traffic and notary services'), tx('الرسوم المتاحة بتاريخ مراجعتها، وغير المؤكدة معلّمة بوضوح', 'Available fees with review dates; unconfirmed clearly flagged'), tx('شارك المطلوب مع أي حد على واتساب', 'Share the checklist on WhatsApp')] },
@@ -174,174 +174,221 @@ export default function SiteLanding({ theme = 'light', setTheme = () => {} }) {
     document.getElementById(`feature-tab-${id}`)?.focus()
   }
 
+  const playTop = tx('احصل عليه على', 'GET IT ON')
+  const playName = tx('Google Play', 'Google Play')
+  const heroShot = SHOTS.dark || SHOTS.home
+
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
-      <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
-      {liveNotice&&<p className="bg-mint-wash px-4 py-2 text-center text-sm font-bold text-nile">{liveNotice}</p>}
-      {copy.landingNotice && <div className="bg-brand px-4 py-2 text-center text-[13px] font-semibold text-white">{copy.landingNotice}</div>}
+      <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-black">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
+      {liveNotice&&<p className="rs-notice rs-notice-live">{liveNotice}</p>}
+      {copy.landingNotice && <div className="rs-notice rs-notice-cfg">{copy.landingNotice}</div>}
 
       <header className="rs-nav" onKeyDown={closeMenuOnEscape}>
-        <div className="rs-wrap flex h-16 items-center gap-4">
-          <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label={tx('رفيق', 'Rafeeq')}>
-            <img src="/icon.svg" width="36" height="36" alt="" className="rounded-[28%]" />
-            <span className="text-[17px] font-extrabold text-nile dark:text-white">{tx('رفيق', 'Rafeeq')}</span>
+        <div className="rs-wrap rs-nav-inner">
+          <a href="#top" className="rs-logo" aria-label={tx('رفيق', 'Rafeeq')}>
+            <img src="/icon.svg" width="38" height="38" alt="" />
+            <span>{tx('رفيق', 'Rafeeq')}</span>
           </a>
-          <nav aria-label={tx('أقسام الموقع', 'Site sections')} className="ms-3 hidden items-center gap-4 text-[14px] font-semibold text-slate-600 lg:flex dark:text-slate-300">
-            {links.map(([href, label]) => <a key={href} href={href} className="hover:text-brand">{label}</a>)}
+          <nav aria-label={tx('أقسام الموقع', 'Site sections')} className="rs-nav-links">
+            {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <div className="ms-auto flex items-center gap-1.5">
-            <button onClick={() => setTheme(dark ? 'light' : 'dark')} className="rs-icon-btn" aria-label={tx('تغيير المظهر', 'Toggle theme')}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
-            <span className="hidden sm:inline-flex"><DownloadLink {...download} /></span>
-            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle gap-1 px-3 text-[13px] font-bold" style={{ width: 'auto' }} aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
+          <div className="rs-nav-side">
+            <span className="hidden sm:inline-flex">
+              {playStoreUrl ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-sm" /> : <DownloadLink {...download} />}
+            </span>
+            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle" aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
           </div>
         </div>
-        <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="border-t border-line bg-white px-4 py-3 lg:hidden dark:border-night-line dark:bg-night-2">
-          {links.map(([href, label]) => <a key={href} href={href} onClick={() => {setMenu(false);document.getElementById(href.slice(1))?.focus({preventScroll:true})}} className="block py-2.5 text-[15px] font-semibold text-nile dark:text-white">{label}</a>)}
-          <DownloadLink {...download} className="mt-2 w-full justify-center" />
+        <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="rs-mobile-nav lg:hidden">
+          {links.map(([href, label]) => <a key={href} href={href} onClick={() => {setMenu(false);document.getElementById(href.slice(1))?.focus({preventScroll:true})}}>{label}</a>)}
+          {playStoreUrl ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-sm" /> : <DownloadLink {...download} className="mt-2 w-full" />}
         </nav>
       </header>
 
       <main id="site-content" tabIndex={-1}>
       <section id="top" className="rs-hero">
-        <div className={'rs-wrap grid items-center gap-12 pb-16 pt-14 lg:pb-20 lg:pt-12 '+(showMockups?'lg:grid-cols-[1.05fr_.95fr]':'justify-items-center')}>
-          <div className={showMockups?'text-center lg:text-start':'max-w-2xl text-center'}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-bold text-mint"><Sparkles size={14} />{androidRelease?tx(`Android · الإصدار ${androidRelease.version}`,`Android · Version ${androidRelease.version}`):tx('رفيق لأندرويد','Rafeeq for Android')}</span>
-            <h1 className="mt-5 text-[38px] font-extrabold leading-[1.3] sm:text-[52px]" style={{ color: '#fff' }}>{copy.landingTitle || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="text-brand-light">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
-            <p className="mx-auto mt-5 max-w-xl text-[16px] leading-8 text-white/80 lg:mx-0">{copy.landingSubtitle || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.')}</p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <DownloadLink {...download} big />
+        <div className={'rs-wrap rs-hero-grid'+(showMockups?'':' rs-hero-centered')}>
+          <div className="rs-hero-copy">
+            <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{androidRelease?tx(`Android · الإصدار ${androidRelease.version}`,`Android · Version ${androidRelease.version}`):tx('رفيق لأندرويد','Rafeeq for Android')}</span>
+            <h1 className="rs-h1">{copy.landingTitle || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="rs-accent">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
+            <p className="rs-sub">{copy.landingSubtitle || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.')}</p>
+            <div className="rs-cta-row">
+              {playStoreUrl
+                ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-lg" />
+                : <DownloadLink {...download} big />}
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-white/75 lg:justify-start">
-              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('معمول لمصر', 'Made for Egypt')]].map(([I, l]) => <li key={l} className="flex items-center gap-1.5"><I size={15} className="text-brand-light" />{l}</li>)}
+            {playStoreUrl && dlUrl && <div className="rs-cta-row" style={{ marginTop: 12 }}>
+              <DownloadLink {...download} label={tx('أو حمّل ملف APK مباشرة', 'Or download the APK directly')} />
+            </div>}
+            <ul className="rs-trust">
+              {[[Check, tx('مجاني', 'Free')], [Wifi, tx('بعض المزايا أوفلاين', 'Some features work offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')], [Smartphone, tx('معمول لمصر', 'Made for Egypt')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
           </div>
-          {showMockups && <><div className="flex justify-center lg:hidden" aria-hidden="true"><Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
-          <div className="rs-hero-art" aria-hidden="true">
-            <Phone src={dark ? SHOTS.dark : SHOTS.home} alt="" className="rs-phone-main" eager />
-            {liveSection(live,'cards').state==='active'?<Phone src={SHOTS.cards} alt="" className="rs-phone-back" />:
-              liveSection(live,'worship').state==='active'&&<Phone src={SHOTS.worship} alt="" className="rs-phone-back" />}
-          </div></>}
+          {showMockups && <>
+            <div className="rs-hero-mobile-shot" aria-hidden="true"><Phone src={heroShot} alt="" className="rs-phone-sm" eager /></div>
+            <div className="rs-hero-art" aria-hidden="true">
+              <div className="rs-hero-glow" />
+              <Phone src={heroShot} alt="" className="rs-phone-main" eager />
+              {liveSection(live,'cards').state==='active'?<Phone src={SHOTS.cards} alt="" className="rs-phone-back" />:
+                liveSection(live,'worship').state==='active'&&<Phone src={SHOTS.worship} alt="" className="rs-phone-back" />}
+            </div>
+          </>}
         </div>
       </section>
 
-      {active&&<Section id="features" eyebrow={tx('المميزات', 'Features')} title={tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')} sub={showMockups?tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.'):undefined}>
-        <div className="flex flex-wrap justify-center gap-2 lg:justify-start" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
-          {FEATURES.map(({ id, icon: Icon, title }) => {
-            const selected = id === active.id
-            return <button type="button" key={id} id={`feature-tab-${id}`} role="tab" tabIndex={selected ? 0 : -1}
-              aria-selected={selected} aria-controls="feature-panel" onClick={() => setFeature(id)}
-              className={'flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition ' + (selected ? 'bg-nile text-white shadow-md dark:bg-brand' : 'bg-white text-slate-600 ring-1 ring-line hover:text-nile dark:bg-night-2 dark:text-slate-300 dark:ring-night-line')}>
-              <Icon size={16} aria-hidden="true"/>{title}
-            </button>
-          })}
+      {active&&<section id="features" className="rs-section" tabIndex={-1}>
+        <div className="rs-wrap">
+          <header className="rs-sec-head">
+            <p className="rs-eyebrow">{tx('المميزات', 'Features')}</p>
+            <h2 className="rs-h2">{tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')}</h2>
+            {showMockups && <p className="rs-lead">{tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.')}</p>}
+          </header>
+          <div className="rs-tabs" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
+            {FEATURES.map(({ id, icon: Icon, title }) => {
+              const selected = id === active.id
+              return <button type="button" key={id} id={`feature-tab-${id}`} role="tab" tabIndex={selected ? 0 : -1}
+                aria-selected={selected} aria-controls="feature-panel" onClick={() => setFeature(id)} className="rs-tab">
+                <Icon size={16} aria-hidden="true"/>{title}
+              </button>
+            })}
+          </div>
+          <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className="rs-feature-panel">
+            <div>
+              <div key={active.id} className="rs-fade rs-feature-card">
+                <span className="rs-feature-icon"><active.icon size={24} aria-hidden="true" /></span>
+                <h3>{active.title}</h3>
+                <p>{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
+                <ul className="rs-points">{active.state==='active'&&active.points.map(p => <li key={p}><span className="rs-check"><Check size={12} aria-hidden="true" /></span>{p}</li>)}</ul>
+              </div>
+            </div>
+            {showMockups && active.state==='active' && SHOTS[active.id] && <div className="rs-feature-shot"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" /></div>}
+          </div>
         </div>
-        <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className={'mt-8 grid items-center gap-8 rounded-2xl '+(showMockups?'lg:grid-cols-[1fr_auto]':'')}>
-          <div className="min-w-0">
-            <div key={active.id} className="rs-fade rounded-[24px] border border-line bg-white p-6 sm:p-8 dark:border-night-line dark:bg-night-2">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light"><active.icon size={22} /></span>
-              <h3 className="mt-4 text-[22px] font-extrabold text-nile dark:text-white">{active.title}</h3>
-              <p className="mt-2 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
-              <ul className="mt-5 space-y-3">{active.state==='active'&&active.points.map(p => <li key={p} className="flex items-start gap-2.5 text-[15px] text-nile dark:text-slate-100"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check size={12} /></span>{p}</li>)}</ul>
+      </section>}
+
+      <section id="how" className="rs-section" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
+        <div className="rs-wrap">
+          <header className="rs-sec-head">
+            <p className="rs-eyebrow">{tx('إزاي تبدأ', 'Get started')}</p>
+            <h2 className="rs-h2">{tx('3 خطوات وتبقى جاهز', 'Ready in three steps')}</h2>
+          </header>
+          <ol className="rs-steps">
+            {[[Download, tx('حمّل رفيق', 'Download Rafeeq'), tx('من الزرار هنا، والتحديثات الجاية بتوصلك جوه التطبيق.', 'From the button here; updates arrive inside the app.')],
+              [ShieldCheck, tx('ادخل بجوجل أو من غير حساب', 'Sign in or skip'), tx('التطبيق شغال من غير حساب. الحساب بيحفظ رسايلك ويديلك كود دعوة.', 'Works without an account. Signing in keeps your messages and gives you an invite code.')],
+              [Bot, tx('اختار اللي محتاجه', 'Browse sections'), tx('افتح القسم اللي محتاجه من الصفحة الرئيسية أو البحث.','Open a section from the home screen or search.')]].map(([I, t, b], i) => (
+              <li key={t} className="rs-step">
+                <span className="rf-num" aria-hidden="true">{i + 1}</span>
+                <span className="rs-step-icon"><I size={21} aria-hidden="true" /></span>
+                <h3>{t}</h3>
+                <p>{b}</p>
+              </li>))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="rs-section" style={{ paddingBlock: 40 }}>
+        <div className="rs-wrap">
+          <div className="rs-invite">
+            <div>
+              <span className="rs-pill"><Gift size={14} aria-hidden="true" />{tx('ادعُ صحابك', 'Invite friends')}</span>
+              <h2>{tx('شارك كود دعوتك مع صحابك', 'Share your invite code with friends')}</h2>
+              <p>{tx('كودك موجود في صفحة «حسابي». شروط احتساب نقاط الدعوة وقيمتها بتتحدد من الإعدادات الموضحة داخل التطبيق.', 'Your code is on your profile. Referral point amounts and eligibility follow the settings explained in the app.')}</p>
+            </div>
+            <div className="rs-cta-row">
+              {playStoreUrl
+                ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} />
+                : <DownloadLink {...download} big />}
             </div>
           </div>
-          {showMockups && active.state==='active' && SHOTS[active.id] && <div className="mx-auto"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" /></div>}
         </div>
-      </Section>}
+      </section>
 
-      <Section id="how" className="bg-white dark:bg-night-2" eyebrow={tx('إزاي تبدأ', 'Get started')} title={tx('3 خطوات وتبقى جاهز', 'Ready in three steps')}>
-        <ol className="grid gap-5 md:grid-cols-3">
-          {[[Download, tx('حمّل رفيق', 'Download Rafeeq'), tx('من الزرار هنا، والتحديثات الجاية بتوصلك جوه التطبيق.', 'From the button here; updates arrive inside the app.')],
-            [ShieldCheck, tx('ادخل بجوجل أو من غير حساب', 'Sign in or skip'), tx('التطبيق شغال من غير حساب. الحساب بيحفظ رسايلك ويديلك كود دعوة.', 'Works without an account. Signing in keeps your messages and gives you an invite code.')],
-            [Bot, tx('اختار اللي محتاجه', 'Browse sections'), tx('افتح القسم اللي محتاجه من الصفحة الرئيسية أو البحث.','Open a section from the home screen or search.')]].map(([I, t, b], i) => (
-            <li key={t} className="relative rounded-[22px] border border-line bg-paper p-6 dark:border-night-line dark:bg-night">
-              <span className="rf-num absolute top-5 text-[44px] font-extrabold leading-none text-brand/15 [inset-inline-end:20px]">{i + 1}</span>
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white"><I size={20} /></span>
-              <h3 className="mt-4 text-[18px] font-bold text-nile dark:text-white">{t}</h3>
-              <p className="mt-1.5 text-[14px] leading-7 text-slate-600 dark:text-slate-300">{b}</p>
-            </li>))}
-        </ol>
-      </Section>
-
-      <Section>
-        <div className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-nile p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-bold text-brass"><Gift size={14} />{tx('ادعُ صحابك', 'Invite friends')}</span>
-            <h2 className="mt-4 text-[26px] font-extrabold leading-snug sm:text-[32px]" style={{ color: '#fff' }}>{tx('شارك كود دعوتك مع صحابك', 'Share your invite code with friends')}</h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-8 text-white/75">{tx('كودك موجود في صفحة «حسابي». شروط احتساب نقاط الدعوة وقيمتها بتتحدد من الإعدادات الموضحة داخل التطبيق.', 'Your code is on your profile. Referral point amounts and eligibility follow the settings explained in the app.')}</p>
-          </div>
-          <DownloadLink {...download} big className="justify-self-center" />
-        </div>
-      </Section>
-
-      {cfg.landingShowPlans !== false && <Section id="pro" className="bg-white dark:bg-night-2" eyebrow={tx('الباقات', 'Plans')} title={tx('مجاني للكل، وبرو لمزايا أكتر', 'Free for everyone, Pro for more')}>
-        <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
-          <div className="rounded-[24px] border border-line bg-paper p-7 dark:border-night-line dark:bg-night">
-            <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('مجاني', 'Free')}</h3>
-            <p className="mt-1 text-[32px] font-extrabold text-nile dark:text-white">0 <span className="text-[15px] font-semibold text-slate-500">{tx('جنيه', 'EGP')}</span></p>
-            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx('كل المصالح والمواصلات والصلاة والأسرة', 'All services, transit, prayer and family'), tx(`خزنة بسعة ${policy.freeDocuments} مستند في المجاني`, `Vault with ${policy.freeDocuments} document slots on Free`), tx('المساعد الذكي بعدد أسئلة يومي', 'Assistant with daily questions'), tx('المجتمع والنقاط وكود الدعوة', 'Community, points and invite code')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brand" />{p}</li>)}</ul>
-          </div>
-          <div className="relative rounded-[24px] border-2 border-brass bg-white p-7 shadow-[0_24px_60px_-34px_rgba(138,106,43,.6)] dark:bg-night-2">
-            <span className="absolute -top-3 rounded-full bg-brass px-3 py-1 text-[11px] font-extrabold text-nile [inset-inline-start:24px]"><Star size={11} className="-mt-0.5 me-1 inline" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
-            <h3 className="text-[18px] font-bold text-nile dark:text-white">{tx('برو', 'Pro')}</h3>
-            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-700 dark:text-slate-200">{[tx(`خزنة بسعة لحد ${policy.proDocuments} مستند`, `Vault with up to ${policy.proDocuments} document slots`), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-brass-deep dark:text-brass" />{p}</li>)}</ul>
+      {cfg.landingShowPlans !== false && <section id="pro" className="rs-section" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
+        <div className="rs-wrap">
+          <header className="rs-sec-head">
+            <p className="rs-eyebrow">{tx('الباقات', 'Plans')}</p>
+            <h2 className="rs-h2">{tx('مجاني للكل، وبرو لمزايا أكتر', 'Free for everyone, Pro for more')}</h2>
+          </header>
+          <div className="rs-plans">
+            <div className="rs-plan">
+              <h3>{tx('مجاني', 'Free')}</h3>
+              <p className="rs-plan-price">0 <small>{tx('جنيه', 'EGP')}</small></p>
+              <ul>{[tx('كل المصالح والمواصلات والصلاة والأسرة', 'All services, transit, prayer and family'), tx(`خزنة بسعة ${policy.freeDocuments} مستند في المجاني`, `Vault with ${policy.freeDocuments} document slots on Free`), tx('المساعد الذكي بعدد أسئلة يومي', 'Assistant with daily questions'), tx('المجتمع والنقاط وكود الدعوة', 'Community, points and invite code')].map(p => <li key={p}><Check size={17} aria-hidden="true" />{p}</li>)}</ul>
+            </div>
+            <div className="rs-plan rs-plan-pro">
+              <span className="rs-plan-flag"><Star size={11} aria-hidden="true" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
+              <h3>{tx('برو', 'Pro')}</h3>
+              <ul>{[tx(`خزنة بسعة لحد ${policy.proDocuments} مستند`, `Vault with up to ${policy.proDocuments} document slots`), tx('سمات ألوان حصرية وأفاتارات وإطارات متحركة', 'Exclusive themes, avatars and animated frames'), tx('اسم متوهج وشارة «رفيق برو» في المجتمع', 'Glowing name and Pro badge in the community'), tx('أسئلة أكتر للمساعد يومياً ومشاركة الأسرة مع شريكك', 'More daily assistant questions and family sharing')].map(p => <li key={p}><Check size={17} aria-hidden="true" />{p}</li>)}</ul>
+            </div>
           </div>
         </div>
-      </Section>}
+      </section>}
 
-      {cfg.landingShowFaq !== false && <Section id="faq" eyebrow={tx('الأسئلة', 'FAQ')} title={tx('أسئلة بتتسأل كتير', 'Frequently asked')}>
-        <div className="mx-auto max-w-3xl divide-y divide-line overflow-hidden rounded-[22px] border border-line bg-white dark:divide-night-line dark:border-night-line dark:bg-night-2">
-          {FAQ.map(([q, a], i) => (
-            <div key={i+q}>
-              <button onClick={() => setFaq(faq === i ? -1 : i)} aria-expanded={faq === i} aria-controls={`faq-answer-${i}`} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-start text-[16px] font-bold text-nile dark:text-white">{q}<ChevronDown size={18} className={'shrink-0 text-slate-400 transition-transform ' + (faq === i ? 'rotate-180' : '')} /></button>
-              <p id={`faq-answer-${i}`} hidden={faq !== i} className="rs-fade px-6 pb-5 text-[15px] leading-8 text-slate-600 dark:text-slate-300">{a}</p>
-            </div>))}
+      {cfg.landingShowFaq !== false && <section id="faq" className="rs-section" tabIndex={-1}>
+        <div className="rs-wrap">
+          <header className="rs-sec-head">
+            <p className="rs-eyebrow">{tx('الأسئلة', 'FAQ')}</p>
+            <h2 className="rs-h2">{tx('أسئلة بتتسأل كتير', 'Frequently asked')}</h2>
+          </header>
+          <div className="rs-faq">
+            {FAQ.map(([q, a], i) => (
+              <div key={i+q} className="rs-faq-item">
+                <button onClick={() => setFaq(faq === i ? -1 : i)} aria-expanded={faq === i} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
+                <p id={`faq-answer-${i}`} hidden={faq !== i} className="rs-fade rs-faq-a">{a}</p>
+              </div>))}
+          </div>
         </div>
-      </Section>}
+      </section>}
 
-      <section className="rs-hero">
-        <div className="rs-wrap py-16 text-center">
-          <img src="/icon.svg" width="64" height="64" alt="" className="mx-auto rounded-[28%] shadow-lg" />
-          <h2 className="mt-5 text-[28px] font-extrabold sm:text-[36px]" style={{ color: '#fff' }}>{tx('خلّي رفيق معاك في كل مشوار', 'Take Rafeeq on every errand')}</h2>
-          <p className="mx-auto mt-3 max-w-lg text-[15px] leading-8 text-white/75">{tx('مجاني، خفيف، وبيتحدث باستمرار.', 'Free, light, and constantly updated.')}</p>
-          <div className="mt-7 flex justify-center"><DownloadLink {...download} big /></div>
+      <section className="rs-section rs-final">
+        <div className="rs-wrap">
+          <img src="/icon.svg" width="72" height="72" alt="" />
+          <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل مشوار', 'Take Rafeeq on every errand')}</h2>
+          <p className="rs-lead">{tx('مجاني، خفيف، وبيتحدث باستمرار.', 'Free, light, and constantly updated.')}</p>
+          <div className="rs-cta-row" style={{ justifyContent: 'center' }}>
+            {playStoreUrl
+              ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-lg" />
+              : <DownloadLink {...download} big />}
+          </div>
         </div>
       </section>
 
       </main>
-      <footer className="border-t border-line bg-white dark:border-night-line dark:bg-night-2">
-        <div className="rs-wrap grid gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
+      <footer className="rs-footer">
+        <div className="rs-wrap rs-footer-grid">
           <div>
-            <div className="flex items-center gap-2.5"><img src="/icon.svg" width="34" height="34" alt="" className="rounded-[28%]" /><span className="text-[17px] font-extrabold text-nile dark:text-white">{tx('رفيق', 'Rafeeq')}</span></div>
-            <p className="mt-3 max-w-sm text-[13px] leading-7 text-slate-500 dark:text-slate-400">{tx('رفيق مبادرة مستقلة وغير رسمية، ومش بيمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.', 'Rafeeq is an independent, unofficial initiative and does not represent any government body. Always verify with official sources.')}</p>
+            <div className="rs-logo"><img src="/icon.svg" width="38" height="38" alt="" /><span>{tx('رفيق', 'Rafeeq')}</span></div>
+            <p>{tx('رفيق مبادرة مستقلة وغير رسمية، ومش بيمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.', 'Rafeeq is an independent, unofficial initiative and does not represent any government body. Always verify with official sources.')}</p>
           </div>
           <div>
-            <p className="mb-3 text-[13px] font-bold text-nile dark:text-white">{tx('أدلة', 'Guides')}</p>
-            <ul className="space-y-2 text-[14px] text-slate-600 dark:text-slate-300">
-              {[['/services', tx('المصالح الحكومية', 'Government services')], ['/transit', tx('المواصلات', 'Transit')], ['/schools', tx('المدارس', 'Schools')], ['/help', tx('المساعدة', 'Help')], ['/about', tx('عن رفيق', 'About')]].map(([h, l]) => <li key={h}><a href={h} className="hover:text-brand">{l}</a></li>)}
+            <h4>{tx('أدلة', 'Guides')}</h4>
+            <ul>
+              {[['/services', tx('المصالح الحكومية', 'Government services')], ['/transit', tx('المواصلات', 'Transit')], ['/schools', tx('المدارس', 'Schools')], ['/help', tx('المساعدة', 'Help')], ['/about', tx('عن رفيق', 'About')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
             </ul>
           </div>
           <div>
-            <p className="mb-3 text-[13px] font-bold text-nile dark:text-white">{tx('الخصوصية والدعم', 'Privacy & support')}</p>
-            <ul className="space-y-2 text-[14px] text-slate-600 dark:text-slate-300">
-              <li><a href="/privacy.html" className="hover:text-brand">{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
-              <li><a href="/delete-account.html" className="hover:text-brand">{tx('حذف الحساب', 'Delete account')}</a></li>
-              <li><a href="mailto:rafeeqapp.eg@gmail.com" className="hover:text-brand" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
+            <h4>{tx('الخصوصية والدعم', 'Privacy & support')}</h4>
+            <ul>
+              <li><a href="/privacy.html">{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
+              <li><a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a></li>
+              <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
             </ul>
-            {cfg.landingShowSupport !== false && <div className="mt-4 flex flex-wrap gap-2">
-              {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[12px] font-bold text-white"><InstaPayLogo />{tx('ادعمنا (تبرع اختياري)', 'Support (optional donation)')}</a>}
-              {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-[12px] font-bold text-nile dark:bg-night dark:text-white"><PayPalLogo />PayPal</a>}
+            {cfg.landingShowSupport !== false && <div className="rs-support">
+              {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo />{tx('ادعمنا (تبرع اختياري)', 'Support (optional donation)')}</a>}
+              {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo />PayPal</a>}
             </div>}
-            {!!socials.length && <div className="mt-3 flex flex-wrap gap-2">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a} className="grid h-9 min-w-9 place-items-center rounded-lg bg-paper px-2 text-[12px] font-bold text-nile hover:text-brand dark:bg-night dark:text-slate-200">{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
+            {!!socials.length && <div className="rs-socials">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a}>{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
           </div>
         </div>
-        <p className="border-t border-line py-4 text-center text-[12px] text-slate-500 dark:border-night-line dark:text-slate-400" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
+        <p className="rs-copy" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
       </footer>
 
-      {installHelp && <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:bottom-4 sm:left-auto sm:right-4 sm:max-w-sm" role="dialog" aria-labelledby="install-help-title">
-        <div className="rs-fade rounded-2xl border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
-          <div className="flex items-start justify-between gap-3"><p id="install-help-title" className="text-[15px] font-bold text-nile dark:text-white">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn shrink-0 text-slate-400"><X size={18} /></button></div>
-          <ol className="mt-2 list-decimal space-y-1 ps-5 text-[13px] leading-6 text-slate-600 dark:text-slate-300">
+      {installHelp && <div className="rs-install" role="dialog" aria-labelledby="install-help-title">
+        <div className="rs-fade rs-install-card">
+          <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
+          <ol>
             <li>{tx('افتح الملف من الإشعارات أو «التنزيلات».', 'Open the file from notifications or Downloads.')}</li>
             <li>{tx('لو ظهر تحذير، اختار «الإعدادات» واسمح بالتثبيت من المتصفح.', 'If warned, allow installs from your browser in Settings.')}</li>
             <li>{tx('اضغط «تثبيت» وبعدين «فتح».', 'Tap Install, then Open.')}</li>
