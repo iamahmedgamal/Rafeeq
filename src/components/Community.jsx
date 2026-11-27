@@ -81,6 +81,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const reportWrite = useRef(null)
   const interactionWrites = useRef(new Set())
   const bookmarkWrites = useRef(new Set())
+  const hasBookmarks = useRef(null)
   const savedState = useRef({ uid: user?.uid, epoch: 0, cursor: null, busy: false })
   const resetSaved = uid => {
     savedState.current = { uid, epoch: savedState.current.epoch + 1, cursor: null, busy: false }
@@ -89,7 +90,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     setShowNew(false); setNewTitle(''); setNewBody(''); setHelperLoc(''); setHelperType(''); setHelperWait(''); setHelperFee('');
     feedRead.current = { busy: false, retryReset: true }; setPosts([]); setLastDoc(null); setHasMore(false); setFeedError(''); setLoading(false);
     commentPages.current = {}; setCommentsByPost({}); setCommentReads({}); setOpenPostId(null); setCommentDraft({}); setReplyTarget(null);
-    setSavedPosts([]); setSavedCount(0); setSavedMore(false); setSavedError(''); setSavedLoading(false); setBookmarkedIds([])
+    setSavedPosts([]); setSavedCount(0); setSavedMore(false); setSavedError(''); setSavedLoading(false); setBookmarkedIds([]); hasBookmarks.current = null
   }
   const loadSaved = async (reset = false) => {
     const state = savedState.current
@@ -115,6 +116,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       setSavedPosts(prev => reset ? page.posts : mergeSavedPosts(prev, page.posts))
       setSavedCount(n => (reset ? 0 : n) + page.checked)
       setSavedMore(page.hasMore)
+      if (page.entries.length) hasBookmarks.current = true
       setBookmarkedIds(prev => [...new Set([...prev, ...page.entries.map(e => e.postId)])])
       hydrateProfiles(page.posts)
     } catch (error) {
@@ -316,7 +318,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     setLoading(true)
     setFeedError('')
     try {
-      const q=query(collection(db,'communityPosts'),where('status','==','active'),orderBy('createdAt','desc'),...(!reset&&lastDoc?[startAfter(lastDoc)]:[]),limit(15))
+      const q=query(collection(db,'communityPosts'),where('status','==','active'),orderBy('createdAt','desc'),...(!reset&&lastDoc?[startAfter(lastDoc)]:[]),limit(10))
       const snap=await getDocs(q)
       if (savedState.current !== feedScope) return
       const list=snap.docs.map(d=>({...d.data(),id:d.id}))
@@ -325,7 +327,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       try {
       const savedScope = savedState.current
       const matches = []
-      for (let at = 0; at < list.length; at += 10) {
+      if (hasBookmarks.current === null) hasBookmarks.current = !(await getDocs(query(collection(db, 'communityBookmarks'), where('uid', '==', user.uid), limit(1)))).empty
+      for (let at = 0; hasBookmarks.current && at < list.length; at += 10) {
         const ids = list.slice(at, at + 10).map(p => p.id)
         if (ids.length) {
           const bookmarks = await getDocs(query(collection(db, 'communityBookmarks'), where('uid', '==', user.uid), where('postId', 'in', ids)))
@@ -336,7 +339,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       } catch {}
       if (savedState.current !== feedScope || feedRead.current !== operation) return
       setLastDoc(snap.docs.at(-1)||null)
-      setHasMore(snap.docs.length===15)
+      setHasMore(snap.docs.length===10)
     }catch(error){
       if (savedState.current !== feedScope) return
       const code=String(error?.code||'').replace('firestore/','')
@@ -430,7 +433,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const toggleBookmark = async postId => {
     const scope = savedState.current
     if (scope.busy || bookmarkWrites.current.has(postId)) return
-    bookmarkWrites.current.add(postId)
+    bookmarkWrites.current.add(postId); hasBookmarks.current = true
     try {
       const res = await withRequestDeadline(signal => callApi({ action: 'bookmark', postId }, signal))
       if (!res || savedState.current !== scope) return

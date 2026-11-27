@@ -1106,7 +1106,9 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{if(!ok||isNative()||!('Notification' in window)||Notification.permission!=='granted')return;enablePush(VAPID_KEY).catch(()=>{})},[ok])
   useEffect(()=>{
     const ping=async()=>{try{const u=await ensureAuth();await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
-    ping();const iv=setInterval(ping,60000)
+    const visible=()=>typeof document==='undefined'||document.visibilityState!=='hidden'
+    const tick=()=>{if(visible())ping()}
+    tick();const iv=setInterval(tick,600000)
     const onInst=()=>log('install')
     addEventListener('appinstalled',onInst)
     return()=>{clearInterval(iv);removeEventListener('appinstalled',onInst)}

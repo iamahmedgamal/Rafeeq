@@ -51,13 +51,23 @@ export function guestKeyFromReq(req) {
   return 'guest_' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16)
 }
 
+const SERVICES_CTX_CACHE = { docs: null, at: 0 }
+const SERVICES_CTX_TTL_MS = 30 * 60 * 1000
+
 async function loadVerifiedServicesContext(base, fsHeaders, question) {
   if (!base || !fsHeaders) return ''
   try {
-    const r = await fetch(`${base}/services?pageSize=60`, { headers: fsHeaders })
-    if (!r.ok) return ''
-    const j = await r.json()
-    const docs = (j.documents || []).map(fromFsDoc)
+    // One Firestore list read (60 docs) per 30 minutes per warm instance, not per question.
+    let docs
+    if (SERVICES_CTX_CACHE.docs && Date.now() - SERVICES_CTX_CACHE.at < SERVICES_CTX_TTL_MS) docs = SERVICES_CTX_CACHE.docs
+    else {
+      const r = await fetch(`${base}/services?pageSize=60`, { headers: fsHeaders })
+      if (!r.ok) return ''
+      const j = await r.json()
+      docs = (j.documents || []).map(fromFsDoc)
+      SERVICES_CTX_CACHE.docs = docs
+      SERVICES_CTX_CACHE.at = Date.now()
+    }
     const words = String(question || '').toLowerCase().split(/\s+/).filter(w => w.length > 2).slice(0, 6)
     const matched = docs.filter(d => {
       if(!d.verifiedAt||!(d.sourceUrl||d.link||d.source))return false
