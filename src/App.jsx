@@ -100,7 +100,7 @@ function queueWorshipIntent(intent){
 
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
 
-const SVC_PRIORITY=['id-card','birth-cert','criminal-record','passport','driving','driving-renew','family-record','marriage-doc','military-cert','passport-renew','id-lost','address-change','death-cert','insurance','travel-permit','work-stub','ration-card','integrated-card','post-services','poison-centers']
+const SVC_PRIORITY=['id-card','birth-cert','passport','driving','car-license-renewal','criminal-record','marriage-doc','military-cert','ration-card','insurance','work-stub','tax-card','notary','case-data-inquiry','smart-electricity-meter','takaful','traffic-fines','poison-centers']
 const SVC_CATS={
   'أحوال مدنية':['id-card','birth-cert','family-record','marriage-doc','death-cert','id-lost','address-change','criminal-record','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','cairo-giza-civil-malls'],
   'مرور ومركبات':['driving','driving-renew','lost-driving-license','car-license-renewal','vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-data-certificate','vehicle-ownership-transfer','traffic-fines','cairo-giza-traffic-units'],
@@ -119,7 +119,7 @@ const feeTag=f=>{if(!feeIsUnconfirmed(f)||/غير مؤكد|بدون تاريخ|�
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 
-const SVC_GROUPS={passport:['passport-renew'],driving:['driving-renew','lost-driving-license'],'id-card':['id-lost'],'marriage-doc':['marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy'],'car-license-renewal':['vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-ownership-transfer','vehicle-data-certificate'],'work-stub':['work-stub-profession-change','work-stub-verify'],'tax-card':['tax-card-extract'],'ration-card':['ration-card-service']}
+const SVC_GROUPS={'id-card':['id-lost','address-change','cairo-giza-civil-malls'],'birth-cert':['family-record','death-cert','post-services'],passport:['passport-renew','cairo-giza-passport-offices','travel-movements-cert'],driving:['driving-renew','lost-driving-license','cairo-giza-traffic-units'],'car-license-renewal':['vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-ownership-transfer','vehicle-data-certificate','car-poa'],'marriage-doc':['marriage-health-cert','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','marital-affairs-poa'],'military-cert':['travel-permit'],'ration-card':['ration-card-service'],insurance:['social-insurance-print','universal-health'],'work-stub':['work-stub-profession-change','work-stub-verify','work-permit','skill-measure-cert','practice-license'],'tax-card':['tax-card-extract','e-invoice-receipt','commercial-reg','gafi-company','real-estate-tax'],notary:['legal-aid-notary','notary-appointment-booking','property-dispositions-cert','travel-declaration-family','mfa-attestation'],'case-data-inquiry':['civil-case-filing-lawyer','case-inquiries-lawyer'],'smart-electricity-meter':['power-bill-installment','water-meter-install'],takaful:['state-treatment','integrated-card']}
 const SVC_GROUPED=new Set(Object.values(SVC_GROUPS).flat())
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
   const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
@@ -136,7 +136,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>{const ia=SVC_PRIORITY.indexOf(a.id),ib=SVC_PRIORITY.indexOf(b.id);return (ia===-1?99:ia)-(ib===-1?99:ib)})
   const nq=searchKey(q)
-  const filtered=sorted.filter(s=>(nq||!SVC_GROUPED.has(s.id))&&(cat==='الكل'||SVC_CATS[cat]?.includes(s.id))&&(!nq||(searchKey(s.name).includes(nq)||searchKey(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>searchKey(v.name).includes(nq))))
+  const filtered=sorted.filter(s=>(nq||!SVC_GROUPED.has(s.id))&&(cat==='الكل'||SVC_CATS[cat]?.includes(s.id)||(SVC_GROUPS[s.id]||[]).some(id=>SVC_CATS[cat]?.includes(id)))&&(!nq||(searchKey(s.name).includes(nq)||searchKey(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>searchKey(v.name).includes(nq))))
   const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
   const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
