@@ -3230,5 +3230,28 @@ export const EGYPT_PRODUCTS_SEED = [
       "Persil"
     ],
     "alternatives": []
+  },
+  {
+    "name": "نيفيا للرجال ديب",
+    "nameEn": "Nivea Men Deep",
+    "source": "https://www.buycott.com/upc/6223005991485",
+    "verifiedAt": "2026-11-27",
+    "gtin": "06223005991485",
+    "id": "06223005991485",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Nivea",
+    "parent": "Beiersdorf",
+    "origin": "ألمانيا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "نيفيا من منتجات بايرسدورف ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea/",
+    "logo": "/product-logos/06223005991485.webp",
+    "category": "personal",
+    "aliases": [
+      "نيفيا",
+      "Nivea"
+    ],
+    "alternatives": []
   }
 ]
