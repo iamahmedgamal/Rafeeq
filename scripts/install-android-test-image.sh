@@ -2,8 +2,9 @@
 set -euo pipefail
 
 sdk_root=${ANDROID_HOME:?Android SDK is required}
-image='system-images;android-34;google_apis;x86_64'
-image_path="$sdk_root/system-images/android-34/google_apis/x86_64"
+api=${ANDROID_TEST_API:-34}
+image="system-images;android-${api};google_apis;x86_64"
+image_path="$sdk_root/system-images/android-${api}/google_apis/x86_64"
 sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
 if [[ ! -x "$sdkmanager" ]]; then
   sdkmanager=$(command -v sdkmanager)

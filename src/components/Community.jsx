@@ -818,7 +818,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
-            <span className="text-xs">قواعد اسأل مجرّب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع.</span>
+            <span className="text-xs">قواعد اسأل مجرّب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع. تقدر تبلّغ عن أي منشور أو تحظر صاحبه من الزر جنب المنشور، أو تراسلنا على rafeeqapp.eg@gmail.com.</span>
             <div className="flex flex-wrap items-center gap-1.5">
               <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
               <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>

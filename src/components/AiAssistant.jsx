@@ -168,6 +168,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                         {m.error ? <button onClick={() => ask(m.retryText, { retry: true })} className="inline-flex items-center gap-1 font-semibold text-brand"><RotateCw size={12} />{isEn ? 'Try again' : 'حاول تاني'}</button>
                           : <button onClick={() => copy(m.text, idx)} className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white">{copied === idx ? <Check size={12} /> : <Copy size={12} />}{copied === idx ? (isEn ? 'Copied' : 'اتنسخ') : (isEn ? 'Copy' : 'نسخ')}</button>}
                         {m.mode === 'ai' && <span className="inline-flex items-center gap-1"><Sparkles size={11} />{isEn ? 'Smart answer' : 'إجابة ذكية'}</span>}
+                        {m.mode === 'ai' && <a href={'mailto:rafeeqapp.eg@gmail.com?subject=' + encodeURIComponent(isEn ? 'Report an AI answer' : 'إبلاغ عن إجابة المساعد الذكي') + '&body=' + encodeURIComponent((isEn ? 'Reason: \n\nAnswer: ' : 'السبب: \n\nالإجابة: ') + String(m.text || '').slice(0, 600))} className="inline-flex items-center gap-1 hover:text-rose-600">{isEn ? 'Report this answer' : 'إبلاغ عن الإجابة'}</a>}
                       </div>}
                     </div>
                   </div>
@@ -178,6 +179,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
             )}
 
             <div className="shrink-0 border-t border-line bg-white px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 dark:border-night-line dark:bg-night-2">
+              <p className="mb-1.5 px-1 text-[10.5px] leading-4 text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
               <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
                 <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : 'اكتب سؤالك'} maxLength={400}
