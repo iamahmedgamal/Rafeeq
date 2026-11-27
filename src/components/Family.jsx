@@ -24,6 +24,7 @@ import { generateFamilyHealthCardPng, shareOrDownloadPngBlob } from '../utils/fa
 import {useSubscription} from '../utils/pro'
 import {proLimitMessage} from '../utils/proCopy'
 import ProLimitCard from './ProLimitCard'
+import {familyReportHtml} from '../utils/familyReport'
 import { haptic } from '../utils/haptics'
 
 const ls={
@@ -150,6 +151,11 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     const url=URL.createObjectURL(new Blob([bytes],{type:mime}))
     const link=document.createElement('a');link.href=url;link.download=filename;link.click()
     setTimeout(()=>URL.revokeObjectURL(url),4000)
+  }
+  const printReport=()=>{
+    if(!active)return
+    const w=window.open('','_blank');if(!w){setNotice('المتصفح منع فتح الصفحة. اسمح بالنوافذ المنبثقة وجرّب تاني.');return}
+    w.document.write(familyReportHtml({member:active,vaccineStages:vaccines,growth}));w.document.close()
   }
   const exportHealth=()=>{
     try{
@@ -329,6 +335,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       </p>}
       <details className="basis-full space-y-2"><summary className="cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">خيارات تصدير كل بيانات الأسرة (اختياري)</summary>
       <button type="button" onClick={exportHealth} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">ملف Excel لكل الأسرة (اختياري)</button>
+      {famPro&&active&&<button type="button" onClick={printReport} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">تقرير PDF للتطعيمات والنمو ({active.name}) (برو)</button>}
       <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">ملف مقروء فيه سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك من غير مشاركة. احفظه في مكان آمن. للصورة استخدم «بطاقة متابعة الأدوية» ومعاينتها.</p>
       </details>
     </section>
