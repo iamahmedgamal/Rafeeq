@@ -15,7 +15,7 @@ export const BRAND_ALIASES = {
   'papia': ['بابيا'],
   'olympic electric': ['أوليمبيك إلكتريك', 'اوليمبيك الكتريك', 'أوليمبيك', 'اوليمبيك'],
   'arma': ['أرما', 'ارما'],
-  'domty': ['دومتي'], 'obour land': ['عبور لاند'], 'lamar': ['لمار'], 'beyti': ['بيتي'],
+  'domty': ['دومتي', 'domty plus', 'domty fresh'], 'obour land': ['عبور لاند'], 'lamar': ['لمار'], 'beyti': ['بيتي'],
   'bisco misr': ['بسكو مصر'], 'spiro spathis': ['سبيرو سباتس', 'سبيرو سباتيس'],
   'corona chocolate': ['كورونا للشوكولاتة', 'كورونا شوكولاتة'],
   'juhayna': ['جهينة'], 'coca cola': ['كوكاكولا', 'كوكا كولا'], 'pepsi': ['بيبسي'],

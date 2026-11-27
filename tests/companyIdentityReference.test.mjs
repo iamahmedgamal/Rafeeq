@@ -132,3 +132,11 @@ test('default brand lists put the best-known boycott targets first by a fixed or
   assert.equal(new Set(ranks).size, ranks.length)
   assert.ok(brandProminenceRank('Unknown brand') > brandProminenceRank('KFC'))
 })
+
+test('Almarai and Domty source name variants collapse to the one reviewed brand', async () => {
+  const { canonicalBrandKey } = await import('../src/data/brandAliases.js')
+  const { findBrandReference } = await import('../src/utils/brandPresentation.js')
+  for (const v of ['Almarai', 'AlMarai', 'المراعي']) assert.equal(canonicalBrandKey(v), canonicalBrandKey('Almarai'))
+  for (const v of ['Domty', 'Domty Plus', 'Domty Fresh', 'دومتي']) assert.equal(canonicalBrandKey(v), canonicalBrandKey('Domty'))
+  assert.ok(findBrandReference('Almarai') && findBrandReference('Domty Plus'))
+})

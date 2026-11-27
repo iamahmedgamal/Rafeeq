@@ -1113,7 +1113,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <div className="mb-3 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
-                {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-brand">الصلاة القادمة: {nextPrayer.label} ({formatPrayerTime(nextPrayer.time,lang)})</p>}
+                {nextPrayer && <p className="mt-0.5 text-[11px] font-bold text-brand">الصلاة القادمة: {nextPrayer.label} <span className="whitespace-nowrap">({formatPrayerTime(nextPrayer.time,lang)})</span></p>}
               </div>
               <select aria-label="مدينة مواقيت الصلاة" value={city} onChange={e => {const value=e.target.value;setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="min-w-0 max-w-[48%] shrink truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                 <option value="">حسب موقعي</option>

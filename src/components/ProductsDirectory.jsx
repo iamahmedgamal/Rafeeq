@@ -10,6 +10,8 @@ import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { productSearchText as normalizeBrandText } from '../utils/products'
 const brandGroupKey = canonicalBrandKey
+// A source can list one brand as "Almarai, المراعي". Use the part we have a reviewed reference for, so one brand is one entry.
+const resolveListedBrand = name => { if (!/[,،]/.test(name)) return name; const hit = name.split(/[,،]/).map(x => x.trim()).filter(Boolean).find(x => findBrandReference(x)); return hit || name }
 // Display name in one language: when a source gives "Almarai, المراعي", show the Arabic part.
 const oneLanguageBrand = name => {
   const parts = String(name || '').split(/\s*[,،/]\s*/).filter(Boolean)
@@ -483,7 +485,7 @@ export default function ProductsDirectory({ lang = 'ar', title }) {
     const groups=new Map()
     const loose=[]
     for(const row of visible){
-      const name=String(row.brand||'').trim()||inferBrandFromName(row.name)
+      const name=resolveListedBrand(String(row.brand||'').trim())||inferBrandFromName(row.name)
       if(!name){loose.push(row);continue}
       const key=brandGroupKey(name)
       if(!groups.has(key))groups.set(key,{brand:name,rows:[]})
