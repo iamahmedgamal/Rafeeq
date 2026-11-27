@@ -125,7 +125,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const [playPlans, setPlayPlans] = useState([])
   const [playBusy, setPlayBusy] = useState(false)
   const [playMsg, setPlayMsg] = useState('')
-  const showPayment = shouldShowPayment({ isPro, isExpiringSoon, inRenewalGrace })
+  const showPayment = shouldShowPayment({ isPro, inRenewalGrace })
   const [payments, setPayments] = useState([])
   const [paymentsStatus, setPaymentsStatus] = useState('')
 

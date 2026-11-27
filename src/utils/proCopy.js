@@ -29,8 +29,8 @@ export const PRO_BENEFITS_AR = Object.freeze([
   'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق برو».',
   'تعديل منشوراتك في المجتمع.'
 ])
-// Payment requests, plan picker, pay button, proof form and promo code are for Free users,
-// expired users, people in renewal grace, and Pro users close to expiry (so they can renew).
-export function shouldShowPayment({ isPro = false, isExpiringSoon = false, inRenewalGrace = false } = {}) {
-  return !isPro || Boolean(isExpiringSoon) || Boolean(inRenewalGrace)
+// Payment requests, plan picker, pay button, proof form and promo code are for Free users, expired users
+// and people in renewal grace. An active Pro user sees no payment UI until Pro actually ends.
+export function shouldShowPayment({ isPro = false, inRenewalGrace = false } = {}) {
+  return !isPro || Boolean(inRenewalGrace)
 }

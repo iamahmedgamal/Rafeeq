@@ -23,7 +23,8 @@ import { readFileSync } from 'node:fs'
 test('payment UI hidden for active Pro, shown for Free, expired, grace and near expiry', () => {
   assert.equal(shouldShowPayment({ isPro: true }), false)
   assert.equal(shouldShowPayment({ isPro: false }), true)
-  assert.equal(shouldShowPayment({ isPro: true, isExpiringSoon: true }), true)
+  assert.equal(shouldShowPayment({ isPro: true, isExpiringSoon: true }), false)
+  assert.equal(shouldShowPayment({ isPro: false, isExpiringSoon: false }), true)
   assert.equal(shouldShowPayment({ isPro: true, inRenewalGrace: true }), true)
   const src = readFileSync('src/components/SubscriptionCard.jsx', 'utf8')
   assert.ok(src.includes('{showPayment && <>') && src.includes('if (!expanded || !showPayment || !LEGACY_MANUAL_PAYMENT) return'))
