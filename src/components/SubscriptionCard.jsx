@@ -8,10 +8,15 @@ import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, doc, getDoc, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
 import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
-import { auth, db } from '../firebase'
+import { auth, db, ensureAuth } from '../firebase'
 import { INSTAPAY, PAYPAL } from '../config'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
+import { proComparisonRows, PRO_BENEFITS_AR, shouldShowPayment } from '../utils/proCopy'
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
+import { PLAY_STORE_URL, buyPlayPlan, isAndroidApp, loadPlayPlans, playProductIds, restorePlayPurchase } from '../utils/playBilling'
+
+// Manual InstaPay/PayPal purchase of Pro is closed. Pro is bought only through Google Play.
+const LEGACY_MANUAL_PAYMENT = false
 
 const fmtDate = iso => {
   if (!iso) return '—'
@@ -116,11 +121,39 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const pendingProof = useRef(null)
   const proofLock = useRef(false)
   const [lastProofText, setLastProofText] = useState('')
+  const onAndroid = isAndroidApp()
+  const [playPlans, setPlayPlans] = useState([])
+  const [playBusy, setPlayBusy] = useState(false)
+  const [playMsg, setPlayMsg] = useState('')
+  const showPayment = shouldShowPayment({ isPro, isExpiringSoon, inRenewalGrace })
   const [payments, setPayments] = useState([])
   const [paymentsStatus, setPaymentsStatus] = useState('')
 
   useEffect(() => {
-    if (!expanded) return
+    if (!expanded || !showPayment || !onAndroid) return
+    let live = true
+    loadPlayPlans(playProductIds(pricing.playProducts)).then(p => { if (live) setPlayPlans(p) }).catch(() => {})
+    return () => { live = false }
+  }, [expanded, showPayment, onAndroid, pricing.playProducts])
+  const getIdToken = async () => (await ensureAuth()).getIdToken()
+  const playBuy = async plan => {
+    if (playBusy) return
+    setPlayBusy(true); setPlayMsg('')
+    try {
+      const r = await buyPlayPlan(plan.productId, { getIdToken })
+      setPlayMsg(`تم تفعيل رفيق برو بنجاح حتى ${fmtDate(r.expiresAt)}`)
+    } catch (e) { setPlayMsg(e?.message || 'العملية اتلغت أو ما اكتملتش') } finally { setPlayBusy(false) }
+  }
+  const playRestore = async () => {
+    if (playBusy) return
+    setPlayBusy(true); setPlayMsg('')
+    try {
+      const r = await restorePlayPurchase({ getIdToken })
+      setPlayMsg(r ? `تم استرجاع اشتراكك حتى ${fmtDate(r.expiresAt)}` : 'مفيش اشتراك فعّال على حساب جوجل بلاي ده.')
+    } catch (e) { setPlayMsg(e?.message || 'تعذر استرجاع الاشتراك') } finally { setPlayBusy(false) }
+  }
+  useEffect(() => {
+    if (!expanded || !showPayment || !LEGACY_MANUAL_PAYMENT) return
     let stopRequests = () => {}
     const stopAuth = onAuthStateChanged(auth, user => {
       stopRequests()
@@ -160,7 +193,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       stopRequests = () => { active = false;clearTimeout(timeout);clearTimeout(retry);unsubscribe() }
     })
     return () => { stopAuth(); stopRequests() }
-  }, [expanded, lang])
+  }, [showPayment, expanded, lang])
 
   useEffect(() => {
     getDoc(doc(db, 'settings', 'pricing')).then(s => {
@@ -326,7 +359,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
         className="flex w-full items-center justify-between gap-2 px-4 py-3 text-right transition hover:bg-paper/70 dark:hover:bg-night/40"
       >
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${isPro ? 'bg-brass/20 text-[#D97706] dark:text-brass' : 'bg-brand/10 text-brand'}`}>
+          <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${isPro ? 'rf-pro-crown text-[#B45309] dark:text-brass' : 'bg-brand/10 text-brand'}`}>
             <Crown size={15} />
           </div>
           <div className="min-w-0">
@@ -355,12 +388,24 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
         <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-night-line">
           <div className="rounded-2xl bg-paper p-3 text-[11px] leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
             <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق برو:', lang)}</p>
-            <p>• سمات ألوان حصرية + أفاتارات وإطارات متحركة + اسم متوهج.</p>
-            <p>• شارة «رفيق برو» + تعديل منشوراتك + مشاركة الأسرة مع شريكك + خزنة مفتوحة.</p>
+            {PRO_BENEFITS_AR.map(line=><p key={line}>• {line}</p>)}
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 
           {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{new Date(expiresAt).toLocaleString(lang==='en'?'en-EG':'ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</bdi></p>}
+          {showPayment && <>
+            <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label="الاشتراك عبر جوجل بلاي">
+              <p className="font-bold text-nile dark:text-white">اشترك في رفيق برو عبر جوجل بلاي</p>
+              {onAndroid ? <>
+                {playPlans.length === 0 && <p className="text-slate-500 dark:text-slate-400">جاري تحميل الباقات من جوجل بلاي...</p>}
+                <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? 'سنوي' : 'شهري'} · {plan.priceString}</button>)}</div>
+                <button type="button" disabled={playBusy} onClick={playRestore} className="w-full rounded-xl bg-white py-2 text-[11px] font-bold text-slate-600 dark:bg-night-2 dark:text-slate-300">استرجاع اشتراكي</button>
+                <p className="text-[10px] leading-5 text-slate-500 dark:text-slate-400">الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.</p>
+              </> : <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 font-bold text-white"><ExternalLink size={13} />الاشتراك من تطبيق رفيق على جوجل بلاي</a>}
+              {playMsg && <p role="status" className="font-semibold text-brand">{playMsg}</p>}
+            </section>
+          </>}
+          {showPayment && <>
           {paymentsStatus && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{paymentsStatus}</p>}
           {payments.length > 0 && <section className="space-y-2" aria-label={lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}>
             <h3 className="text-xs font-bold">{lang === 'en' ? 'Recent payment requests' : 'طلبات الدفع الأخيرة'}</h3>
@@ -378,12 +423,15 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             </ul>
           </section>}
 
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="rounded-xl bg-paper p-3 dark:bg-night"><b>Free</b><p>{policy.freeChildren} {lang==='en'?'children':'طفل'} · {policy.freeDocuments} {lang==='en'?'documents':'مستند'}</p><p>{policy.freeMedication} {lang==='en'?'active medication reminders':'تذكير دواء نشط'}</p></div>
-            <div className="rounded-xl bg-paper p-3 dark:bg-night"><b>Pro</b><p>{policy.proMembers} {lang==='en'?'family members':'فرد في الأسرة'} · {policy.proDocuments} {lang==='en'?'documents':'مستند'}</p><p>{policy.proMedication} {lang==='en'?'active medication reminders':'تذكير دواء نشط'}</p></div>
-          </div>
+          </>}
+
+          <table className="w-full text-xs" aria-label={lang==='en'?'Free versus Pro':'مقارنة المجاني وبرو'}>
+            <thead><tr className="text-start"><th className="p-2 text-start"></th><th className="p-2 text-start">Free</th><th className="p-2 text-start text-brand dark:text-mint">Pro</th></tr></thead>
+            <tbody>{proComparisonRows(policy,lang).map(row=><tr key={row.id} className="border-t border-slate-200/70 dark:border-night-line"><th scope="row" className="p-2 text-start font-bold">{row.label}</th><td className="p-2">{row.free}</td><td className="p-2 font-bold">{row.pro}</td></tr>)}</tbody>
+          </table>
           <p className="text-xs">{lang==='en'?`Data stays saved after expiry. Extra medication schedules have a ${policy.medicationGraceDays}-day transition.`:`بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. التذكيرات الإضافية ليها فترة انتقالية ${policy.medicationGraceDays} أيام.`}</p>
-          {pricing.showPlans && (pricing.instapayEnabled!==false||pricing.paypalEnabled!==false) && (
+          {showPayment && <>
+          {LEGACY_MANUAL_PAYMENT && pricing.showPlans && (pricing.instapayEnabled!==false||pricing.paypalEnabled!==false) && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {pricing.instapayEnabled!==false&&<button type="button" onClick={() => setSelMethod('instapay')} aria-pressed={selMethod === 'instapay'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
@@ -447,6 +495,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             </div>
           )}
 
+          </>}
+
           {isPro && (
             <div className="space-y-1.5 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night">
               {startsAt && <div className="flex justify-between"><span className="text-slate-500">تاريخ البداية</span><span className="font-bold">{fmtDate(startsAt)}</span></div>}
@@ -456,7 +506,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             </div>
           )}
 
-          <form onSubmit={handleRedeem} className="space-y-2">
+          {showPayment && <form onSubmit={handleRedeem} className="space-y-2">
             <label className="block text-xs font-bold text-nile dark:text-slate-200">{trEn('تفعيل كود برومو', lang)}</label>
             <div className="flex gap-2">
               <div className="relative flex-1">
@@ -479,7 +529,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                 {msg.text}
               </p>
             )}
-          </form>
+          </form>}
         </div>
       )}
     </div>

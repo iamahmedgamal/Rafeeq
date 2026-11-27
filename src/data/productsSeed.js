@@ -288,6 +288,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "لبن جهينة"
     ],
     "id": "06223000350065",
+    "fp": "rfq-a7k2",
     "listed": true
   },
   {
@@ -482,6 +483,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "جبنة باندا"
     ],
     "id": "06223000204986",
+    "fp": "rfq-m3q9",
     "listed": true
   },
   {
@@ -1544,6 +1546,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "category": "food",
     "aliases": ["دومتي", "جبنة دومتي"],
     "id": "06223000757215",
+    "fp": "rfq-x5d1",
     "listed": true
   },
   {

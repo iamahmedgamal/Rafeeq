@@ -2,6 +2,7 @@ import {paymentStatusMatches} from '../src/admin/paymentStatusReview.js'
 import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
 import { randomUUID } from 'node:crypto'
+import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, mergedExpiry, playTokenId } from '../server/_playVerify.js'
 import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
@@ -90,6 +91,40 @@ export default async function handler(req, res) {
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+
+    if (action === 'play_verify') {
+      const user = await verifyUserToken(req)
+      if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول', code: 'login_required' })
+      const purchaseToken = cleanPlayToken(req.body.purchaseToken)
+      if (!purchaseToken) return res.status(400).json({ error: 'بيانات الشراء غير صحيحة' })
+      const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
+      const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
+      const got = await fetchPlaySubscription(purchaseToken, playAccess)
+      if (got.error) return res.status(got.error === 404 || got.error === 410 ? 404 : 503).json({ error: 'تعذر التأكد من الاشتراك من جوجل بلاي. جرّب بعد شوية.' })
+      const ent = entitlementFromSubscriptionV2(got.data, allowedPlayProducts())
+      if (!ent.ok) return res.status(400).json({ error: 'الاشتراك مش فعّال حالياً على جوجل بلاي', reason: ent.reason })
+      const nowIso = new Date().toISOString()
+      const tokId = playTokenId(purchaseToken)
+      const tokRes = await fetch(`${base}/playPurchases/${tokId}`, { headers: fsHeaders })
+      const tokDoc = tokRes.ok ? await tokRes.json() : null
+      if (tokDoc && fromFsDoc(tokDoc).uid !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
+      const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      const subDoc = subRes.ok ? await subRes.json() : null
+      const curSub = subDoc ? fromFsDoc(subDoc) : null
+      const expiresAt = mergedExpiry(ent.expiresAt, curSub)
+      const startsAt = (curSub?.tier === 'pro' && curSub.startsAt) || ent.startsAt || nowIso
+      const docBase = `projects/${sa.project_id}/databases/(default)/documents`
+      const commit = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+        { currentDocument: tokDoc ? { updateTime: tokDoc.updateTime } : { exists: false }, update: { name: `${docBase}/playPurchases/${tokId}`, fields: toFsDoc({ uid: user.uid, productId: ent.productId, lastVerifiedAt: nowIso, state: ent.state }) } },
+        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), updatedAt: toFsValue(nowIso) } } },
+        partialUpdateWrite(`${docBase}/communityProfiles/${user.uid}`, { isPro: true, proAppearanceUntil: expiresAt })
+      ] }) })
+      if (!commit.ok) return res.status(409).json({ error: 'تعذر تفعيل الاشتراك، حاول مرة أخرى' })
+      if (ent.needsAck) await acknowledgePlaySubscription(ent.productId, purchaseToken, playAccess).catch(() => false)
+      return res.status(200).json({ ok: true, tier: 'pro', packageName: 'Pro', startsAt, expiresAt, source: 'google_play' })
+    }
 
     if (action === 'redeem') {
       const user = await verifyUserToken(req)

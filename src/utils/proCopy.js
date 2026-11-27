@@ -1,0 +1,36 @@
+// Plain-language Free versus Pro copy. Numbers come from the entitlement policy so they never drift from the limits.
+// Existing data is never removed when a limit is reached.
+export function proComparisonRows(policy, lang = 'ar') {
+  const en = lang === 'en'
+  return [
+    { id: 'members', label: en ? 'Family profiles' : 'ملفات الأسرة', free: en ? `${policy.freeChildren} child` : `${policy.freeChildren} طفل`, pro: en ? `up to ${policy.proMembers} people` : `لحد ${policy.proMembers} فرد` },
+    { id: 'documents', label: en ? 'Vault documents' : 'مستندات الخزنة', free: String(policy.freeDocuments), pro: en ? `up to ${policy.proDocuments}` : `لحد ${policy.proDocuments}` },
+    { id: 'meds', label: en ? 'Active medication reminders' : 'تذكيرات الدواء النشطة', free: String(policy.freeMedication), pro: en ? `up to ${policy.proMedication}` : `لحد ${policy.proMedication}` },
+    { id: 'share', label: en ? 'Family sharing with a partner' : 'مشاركة الأسرة مع شريكك', free: '-', pro: en ? 'Included' : 'متاحة' },
+    { id: 'ai', label: en ? 'Daily questions to Rafeeq assistant' : 'أسئلة مساعد رفيق اليومية', free: en ? 'Daily limit' : 'حد يومي', pro: en ? 'Higher daily limit' : 'حد يومي أعلى' },
+    { id: 'look', label: en ? 'Themes, avatars, frames, PRO badge' : 'سمات وأفاتارات وإطارات وشارة PRO', free: en ? 'Basic' : 'الأساسي', pro: en ? 'All' : 'الكل' }
+  ]
+}
+const LIMIT_TEXT = {
+  child: p => ({ ar: `وصلت لحد ملفات الأسرة المجانية (${p.freeChildren} طفل). مع رفيق برو تضيف لحد ${p.proMembers} فرد. بياناتك الحالية بتفضل محفوظة.`, en: `You reached the free family limit (${p.freeChildren} child). Rafeeq Pro adds up to ${p.proMembers} people. Your saved data stays.` }),
+  member: p => ({ ar: `وصلت لحد ملفات الأسرة في باقتك (${p.proMembers} فرد).`, en: `You reached the family limit of your plan (${p.proMembers} people).` }),
+  medication: p => ({ ar: `وصلت لحد تذكيرات الدواء النشطة (${p.freeMedication} في المجاني). مع رفيق برو لحد ${p.proMedication}. تقدر كمان توقف جدول انتهى.`, en: `You reached the active medication limit (${p.freeMedication} on Free). Rafeeq Pro allows up to ${p.proMedication}. You can also stop a finished schedule.` }),
+  document: p => ({ ar: `الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع رفيق برو لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`, en: `Free keeps ${p.freeDocuments} vault document. Rafeeq Pro keeps up to ${p.proDocuments}. Your saved documents stay.` })
+}
+export function proLimitMessage(kind, policy, lang = 'ar', isPro = false) {
+  const key = isPro && kind === 'child' ? 'member' : kind
+  const text = (LIMIT_TEXT[key] || LIMIT_TEXT.child)(policy)
+  return lang === 'en' ? text.en : text.ar
+}
+export const PRO_BENEFITS_AR = Object.freeze([
+  'مشاركة الأسرة مع شريكك، وأفراد أكتر في الملفات.',
+  'مستندات أكتر في الخزنة وتذكيرات دواء أكتر.',
+  'حد يومي أعلى لأسئلة مساعد رفيق.',
+  'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق برو».',
+  'تعديل منشوراتك في المجتمع.'
+])
+// Payment requests, plan picker, pay button, proof form and promo code are for Free users,
+// expired users, people in renewal grace, and Pro users close to expiry (so they can renew).
+export function shouldShowPayment({ isPro = false, isExpiringSoon = false, inRenewalGrace = false } = {}) {
+  return !isPro || Boolean(isExpiringSoon) || Boolean(inRenewalGrace)
+}

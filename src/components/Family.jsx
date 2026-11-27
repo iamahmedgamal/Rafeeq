@@ -22,6 +22,7 @@ import FamilyHousehold from './FamilyHousehold'
 import InfantTracker from './InfantTracker'
 import { generateFamilyHealthCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useSubscription} from '../utils/pro'
+import {proLimitMessage} from '../utils/proCopy'
 import { haptic } from '../utils/haptics'
 
 const ls={
@@ -207,14 +208,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     if(editId&&(!canEdit(edited)||(!famPro&&!isPersonalMember(edited)&&!isChildMember({relation:mRel}))))return
     if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:isPersonalMember(m)?m.relation:(mRel==='شخص بالغ'||mRel==='أخرى')&&mCustomRel.trim()?mCustomRel.trim():mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
     const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
-    if(famPro?members.length>=policy.proMembers:!isChildMember(item)||children.length>=policy.freeChildren){setNotice('وصلت لحد ملفات الأسرة في باقتك.');return}
+    if(famPro?members.length>=policy.proMembers:!isChildMember(item)||children.length>=policy.freeChildren){setNotice(proLimitMessage('child',policy,'ar',famPro));return}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
 
   const addMed=(e)=>{
     e.preventDefault();if(locked||!medName.trim()||!medDose.trim())return
     const activeMedication=meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total))
-    if(activeMedication.length>=(famPro?policy.proMedication:policy.freeMedication)){setNotice('وصلت لحد الأدوية النشطة في باقتك. تقدر توقف جدول دواء انتهى أو تصدر الجداول.');return}
+    if(activeMedication.length>=(famPro?policy.proMedication:policy.freeMedication)){setNotice(proLimitMessage('medication',policy,'ar',famPro));return}
     let schedule;try{schedule=manualMedicationSchedule({hours:medHrs,days:medDays,ongoing:medOngoing,startAt:medStart})}catch(error){setNotice(error.message);return}
     const {hrs,days,total,startAt}=schedule
     haptic(10)

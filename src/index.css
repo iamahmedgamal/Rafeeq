@@ -544,3 +544,9 @@ button:disabled { cursor: not-allowed; }
 /* v2.10: smallest readable text on phones is 11px; 9px labels become 10.5px */
 html .text-\[10px\] { font-size: 11px; }
 html .text-\[9px\] { font-size: 10.5px; }
+
+.rf-pro-crown { background: linear-gradient(110deg, rgba(244,185,66,.22) 20%, rgba(255,236,170,.55) 45%, rgba(244,185,66,.22) 70%); background-size: 220% 100%; animation: rf-shimmer 4.5s linear infinite; box-shadow: 0 0 0 1px rgba(217,119,6,.35); }
+@media (prefers-reduced-motion: reduce) { .rf-pro-crown { animation: none; } }
+
+.rf-pro-crown { background: linear-gradient(110deg, rgba(244,185,66,.22) 20%, rgba(255,236,170,.55) 45%, rgba(244,185,66,.22) 70%); background-size: 220% 100%; animation: rf-shimmer 4.5s linear infinite; box-shadow: 0 0 0 1px rgba(217,119,6,.35); }
+@media (prefers-reduced-motion: reduce) { .rf-pro-crown { animation: none; } }

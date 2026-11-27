@@ -1,3 +1,4 @@
+import {proLimitMessage} from '../utils/proCopy'
 import {recoverVaultRestore,restoreVaultBackup,validateVaultBackup,withVaultRestoreLock,VAULT_RESTORE_JOURNAL} from '../utils/vaultRestore'
 import { openVaultDatabase, vaultTransaction, VAULT_DOCUMENTS as STORE, VAULT_KEYS as KEYS } from '../utils/vaultStorage'
 import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
@@ -36,7 +37,7 @@ async function saveManagedDocument(record,{edit,pro,selection,policy}){
         const existing=rows.some(row=>row.id===record.id)
         const canChange=pro||selectionWithinLimit(rows,selection,policy.freeDocuments).includes(record.id)
         if((edit&&(!existing||!canChange))||(!edit&&(existing||rows.length>=(pro?policy.proDocuments:policy.freeDocuments)))){
-          message='الملف مقفول أو وصلت لحد المستندات في باقتك.'
+          message=pro?'الملف مقفول أو وصلت لحد المستندات في باقتك.':proLimitMessage('document',policy)
           transaction.abort()
           return
         }

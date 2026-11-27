@@ -1,0 +1,30 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { proComparisonRows, proLimitMessage, PRO_BENEFITS_AR } from '../src/utils/proCopy.js'
+import { ENTITLEMENT_DEFAULTS as P } from '../src/utils/entitlements.js'
+
+test('comparison rows use the live policy numbers', () => {
+  const rows = proComparisonRows({ ...P, proDocuments: 30 })
+  assert.equal(rows.find(r => r.id === 'documents').pro, 'لحد 30')
+  assert.equal(rows.find(r => r.id === 'members').free, `${P.freeChildren} طفل`)
+  assert.equal(proComparisonRows(P, 'en')[0].label, 'Family profiles')
+})
+test('limit messages name both limits and reassure that data stays', () => {
+  for (const kind of ['child', 'medication', 'document']) {
+    const m = proLimitMessage(kind, P)
+    assert.match(m, /رفيق برو/)
+    assert.ok(/محفوظة/.test(m) || kind === 'medication')
+  }
+  assert.match(proLimitMessage('child', P, 'ar', true), /وصلت لحد ملفات الأسرة في باقتك/)
+  assert.ok(!PRO_BENEFITS_AR.some(line => line.includes('خزنة مفتوحة')))
+})
+import { shouldShowPayment } from '../src/utils/proCopy.js'
+import { readFileSync } from 'node:fs'
+test('payment UI hidden for active Pro, shown for Free, expired, grace and near expiry', () => {
+  assert.equal(shouldShowPayment({ isPro: true }), false)
+  assert.equal(shouldShowPayment({ isPro: false }), true)
+  assert.equal(shouldShowPayment({ isPro: true, isExpiringSoon: true }), true)
+  assert.equal(shouldShowPayment({ isPro: true, inRenewalGrace: true }), true)
+  const src = readFileSync('src/components/SubscriptionCard.jsx', 'utf8')
+  assert.ok(src.includes('{showPayment && <>') && src.includes('if (!expanded || !showPayment || !LEGACY_MANUAL_PAYMENT) return'))
+})
