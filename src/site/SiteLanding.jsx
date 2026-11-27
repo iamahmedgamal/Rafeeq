@@ -283,7 +283,7 @@ export default function SiteLanding() {
             <div className="rs-hero-art" aria-hidden="true">
               <div className="rs-hero-glow" />
               <Phone src={heroShot} alt="" className="rs-phone-main" eager />
-              {liveSection(live,'cards').state==='active'?<Phone src={SHOTS.cards} alt="" className="rs-phone-back" />:
+              {liveSection(live,'family').state==='active'?<Phone src={SHOTS.family} alt="" className="rs-phone-back" />:
                 liveSection(live,'worship').state==='active'&&<Phone src={SHOTS.worship} alt="" className="rs-phone-back" />}
             </div>
           </>}
@@ -294,7 +294,7 @@ export default function SiteLanding() {
         <div className="rs-wrap rs-stats-grid">
           <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={100} prefix="+" /></span><span className="rs-stat-label">{tx('محطة مترو وقطار', 'Metro and train stations')}</span></div>
           <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={30} prefix="+" /></span><span className="rs-stat-label">{tx('مكتب سجل مدني وتأمينات', 'Civil registry and insurance offices')}</span></div>
-          <div className="rs-stat rs-reveal"><span className="rs-stat-num"><BookOpen size={26} aria-hidden="true" /></span><span className="rs-stat-label">{tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')}</span></div>
+          <div className="rs-stat rs-reveal"><span className="rs-stat-num" dir="ltr"><CountUp to={600} prefix="+" /></span><span className="rs-stat-label">{tx('صفحة مصحف أوفلاين', 'Mushaf pages, offline')}</span></div>
         </div>
       </section>
 
