@@ -27,3 +27,10 @@ Tools: Node 20, JDK 17, ImageMagick (`convert` or `magick`), ffmpeg, python3, `s
 - Play flavour (`VITE_PLAY_BUILD=1`): the in-app GitHub APK update check, the download/install path and the "Check for updates" row are off.
 - minSdk is raised to 24 in the project step (CI and script). The SDK bump is applied only to the Play build. Not compiled yet: Capacitor 6 with AGP 8.10.1, Gradle 8.11.1 and API 36 needs a first real build to confirm. At target API 36 Android enforces edge-to-edge, so check system bar overlap on a device.
 - Firestore rules (`playPurchases`, `barcodeMisses`, `barcodeWatchers`) are deployed separately with Firebase, not by this script.
+
+## Play flavour has no health features
+
+`VITE_PLAY_BUILD=1` also switches `HEALTH_FEATURES` off (`src/utils/features.js`, folded to a literal by `vite.config.js`). The Family tab and
+hub, home rows, vaccine/medication reminders and copy, widget, family backup keys and Pro medication/family perks are not in the bundle.
+`scripts/play-strip-health.sh apply|restore` removes the medication widget (receiver, class, layouts) from `android/` after
+`play-sdk-bump.sh apply`; `restore` runs after `bundleRelease`. `tests/playHealthStrip.test.mjs` builds both flavours and fails on any health sentinel in the Play bundle.

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { HelpCircle, X } from 'lucide-react'
 import { useModal } from '../utils/useModal'
+import { HEALTH_FEATURES } from '../utils/features'
 
 export const SECTION_TUTORIALS = {
   expenses: {
@@ -42,6 +43,7 @@ export const SECTION_TUTORIALS = {
       'تقدر تضيف خط مواصلات جديد من تبويب «اسأل مجرّب» أو تدخل «غرفة المواصلات».'
     ]
   },
+  ...(HEALTH_FEATURES ? {
   family: {
     about: 'تطعيمات، أدوية، ونمو',
     title: 'قسم الأسرة والأطفال',
@@ -51,7 +53,8 @@ export const SECTION_TUTORIALS = {
       'فعّل التذكيرات لتنبيهات مواعيد التطعيمات وجرعات الأدوية حتى بدون إنترنت.',
       'اضغط «غرفة الأسرة» في «اسأل مجرّب» لتبادل الخبرات مع أولياء الأمور.'
     ]
-  },
+  }
+  } : {}),
   worship: {
     about: 'مصحف أوفلاين، مواقيت، وأذكار',
     title: 'العبادات والمصحف أوفلاين',

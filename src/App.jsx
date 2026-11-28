@@ -10,6 +10,7 @@ import CatalogEvidence from './components/ui/CatalogEvidence'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
 import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
+import { HEALTH_FEATURES } from './utils/features'
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { publicCardsStudio } from './utils/cardsStudio'
@@ -78,7 +79,7 @@ import { normalizePlace, haversineKm } from './utils/placesSchema'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
 const RewardsCenter=lazy(()=>import('./components/RewardsCenter'))
-const Family=lazy(()=>import('./components/Family'))
+const Family=HEALTH_FEATURES?lazy(()=>import('./components/Family')):null
 const Community=lazy(()=>import('./components/Community'))
 const Transit=lazy(()=>import('./components/Transit'))
 const Worship=lazy(()=>import('./components/Worship'))
@@ -614,7 +615,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <PfSegment value={nprefs.vibration!==false?'on':'off'} onChange={v=>updPref({...nprefs,vibration:v==='on'})} options={[['on','مفعّل'],['off','بدون هزاز']]}/>
         </div>
         <div>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نغمة الأدوية والأسرة والرسائل</p>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'نغمة الأدوية والأسرة والرسائل':'نغمة التذكيرات والرسائل')}</p>
             {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -654,7 +655,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <PfSegment value={nprefs.quietHours?.enabled===false?'off':'on'} onChange={v=>updPref({...nprefs,quietHours:{...(nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours),enabled:v==='on'}})} options={[['on','مفعّلة'],['off','مقفولة']]}/>
         </div>
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها</p>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها':'تذكيرات الوثائق والخدمات اللي ضبطتها')}</p>
           <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on','شغّالة'],['off','متوقفة']]}/>
         </div>
         <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="w-full rounded-xl bg-brand py-3 text-[13px] font-bold text-white disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
@@ -858,7 +859,7 @@ const TOUR_STEPS=[
   {t:'خلص ورقك ومشاويرك',d:'أوراق 27+ مصلحة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
   {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل أوفلاين، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
   {t:'اسأل مجرّب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
-  {t:'بيتك وولادك وحساباتك',d:'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.'},
+  {t:(HEALTH_FEATURES?'بيتك وولادك وحساباتك':'حساباتك ومستنداتك'),d:(HEALTH_FEATURES?'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.':'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.')},
   {t:'خصّص شكل تطبيقك',d:'6 ثيمات ألوان متناسقة، وضع نهاري وليلي، وقابلية تعديل ملفك وإشعاراتك في أي وقت من حسابك.'}
 ]
 
@@ -892,7 +893,7 @@ const HOME_CARDS=[
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين، مواقيت، وأذكار',I:BookOpen,core:true},
-  {id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true},
+  ...(HEALTH_FEATURES?[{id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true}]:[]),
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
   {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
@@ -920,7 +921,7 @@ export default function SuperApp({theme,setTheme}){
   const effectiveTheme=preferredTheme&&(!preferredThemeIsPaid||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
   useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
   const {lang,t}=useAppLang()
-  const VALID_TABS=['home',...LIVE_SECTION_IDS]
+  const VALID_TABS=['home',...LIVE_SECTION_IDS].filter(id=>HEALTH_FEATURES||id!=='family')
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
   const [tab,setTab]=useState('home')
@@ -938,7 +939,7 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{
     if(entitlementLoading)return
     syncProExpiryNotices(proExpiry,policy).catch(()=>{})
-    if(tab!=='family')loadLocalFamilySchedule({isPro:appIsPro,expiresAt:proExpiry},policy).catch(()=>{})
+    if(HEALTH_FEATURES&&tab!=='family')loadLocalFamilySchedule({isPro:appIsPro,expiresAt:proExpiry},policy).catch(()=>{})
   },[appIsPro,proExpiry,entitlementLoading,policy])
   const [appUpdate,setAppUpdate]=useState(null)
   const [updPct,setUpdPct]=useState(null)
@@ -1027,7 +1028,7 @@ export default function SuperApp({theme,setTheme}){
         const found=BUILTIN.find(x=>x.id===extra.serviceId)
         if(found){setTargetSvc(found.id);setTab('services');ls.set('rfq_last_tab','services');return}
       }
-      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
+      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':HEALTH_FEATURES&&/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
       const dest=target==='support'?'suggest':target
       if(dest&&VALID_TABS.includes(dest)){
@@ -1198,7 +1199,7 @@ export default function SuperApp({theme,setTheme}){
   }
 
   const lbl=(k,fb)=>liveSection(live,k,lang).title||(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
-  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],['family',lbl('family',t('family')),Baby],['profile',lbl('profile',t('profile')),User]].filter(([id])=>visible(id))
+  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),Baby]]:[]),['profile',lbl('profile',t('profile')),User]].filter(([id])=>visible(id))
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
   const seenToastIdsRef=useRef(null)
@@ -1229,7 +1230,7 @@ export default function SuperApp({theme,setTheme}){
   if(!ok){
     const slides=[
       {t:'خلص ورقك ومشاويرك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
-      {t:'بيتك وأسرتك بأمان',d:'تطعيمات وأدوية الأولاد، وخزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.'},
+      {t:(HEALTH_FEATURES?'بيتك وأسرتك بأمان':'مستنداتك بأمان'),d:(HEALTH_FEATURES?'تطعيمات وأدوية الأولاد، وخزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.':'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.')},
       {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل أوفلاين، مواقيت الصلاة والأذان، وإذاعة القرآن. رفيق مبادرة مستقلة ولا يمثل جهة رسمية.'}
     ]
     const curSlide=slides[onbStep]||slides[0]
@@ -1326,7 +1327,7 @@ export default function SuperApp({theme,setTheme}){
 
     {pushPrompt&&tab==='home'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>تفعيل إشعارات رفيق</h3>
-      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.</p>
+      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{(HEALTH_FEATURES?'عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.':'عشان تستفيد بكل الخدمات وتوصلك تذكيرات تجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.')}</p>
       <div className="flex gap-2">
         <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60">{pushBusy?'جاري التفعيل...':'سماح بالإشعارات'}</button>
         <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
@@ -1339,7 +1340,7 @@ export default function SuperApp({theme,setTheme}){
         <p className="font-bold">الإشعارات مش مفعّلة على موبايلك</p>
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
       </div>
-      <p className="mt-1">عشان توصلك تذكيرات الأدوية ومواعيد المستندات: افتح إعدادات الجهاز &gt; التطبيقات &gt; رفيق (أو إعدادات الموقع في المتصفح) &gt; الإشعارات، واسمح بها يدوياً. وتقدر ترجع تفعّلها في أي وقت من تبويب "حسابي".</p>
+      <p className="mt-1">{(HEALTH_FEATURES?"عشان توصلك تذكيرات الأدوية ومواعيد المستندات":"عشان توصلك تذكيرات مواعيد المستندات")}: افتح إعدادات الجهاز &gt; التطبيقات &gt; رفيق (أو إعدادات الموقع في المتصفح) &gt; الإشعارات، واسمح بها يدوياً. وتقدر ترجع تفعّلها في أي وقت من تبويب "حسابي".</p>
       {isNative()&&<button type="button" onClick={()=>{openNotificationSettings();setPushDeniedHelp(false);ls.set('push_denied_seen','1')}} className="mt-2 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-amber-200 dark:text-amber-950">افتح إعدادات الإشعارات</button>}
     </div>}
 
@@ -1400,7 +1401,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang} focus={transitFocus} onConsumeFocus={()=>setTransitFocus(null)}/>}
-      {tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
+      {HEALTH_FEATURES&&tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='expenses'&&<Expenses focusAdd={expenseAdd}/>}

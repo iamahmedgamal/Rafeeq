@@ -227,7 +227,7 @@ test('V2.0.0 Branded Card Image Engine: uses Alexandria font, draws official Raf
   assert.ok(fc.includes("RAFEEQ_OFFICIAL_URL = 'https://rafeeq-eg.vercel.app/'"))
   assert.ok(fc.includes('Alexandria'))
   assert.ok(fc.includes('drawRafeeqBrandLogo'))
-  assert.ok(fc.includes('generateFamilyHealthCardPng'))
+  assert.ok(fs.readFileSync('src/utils/familyHealthCard.js', 'utf8').includes('generateFamilyHealthCardPng'))
   assert.ok(fc.includes('generateServiceSummaryCardPng'))
   assert.ok(fc.includes('generateTransitRouteCardPng'))
   assert.ok(fc.includes('generateSocialPostCardPng'))

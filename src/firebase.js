@@ -1,4 +1,5 @@
 import { apiUrl } from './utils/apiBase'
+import { HEALTH_FEATURES } from './utils/features.js'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
@@ -107,7 +108,7 @@ export const enablePush=async vapidKey=>{
   if(!('serviceWorker' in navigator))return{ok:false,state:'unsupported',msg:'خدمة الإشعارات بالخلفية غير مدعومة في المتصفح ده.'}
   if(Notification.permission==='denied')return{ok:false,state:'denied',msg:'الإشعارات مقفولة من إعدادات الموبايل أو المتصفح. افتح إعدادات الموقع واسمح بالإشعارات.'}
   const perm=Notification.permission==='granted'?'granted':await Notification.requestPermission()
-  if(perm!=='granted')return{ok:false,state:perm,msg:'لو معملتش Allow مش هتوصلك تذكيرات الأدوية أو تجديد الورق.'}
+  if(perm!=='granted')return{ok:false,state:perm,msg:HEALTH_FEATURES?'لو معملتش Allow مش هتوصلك تذكيرات الأدوية أو تجديد الورق.':'لو معملتش Allow مش هتوصلك تنبيهات تجديد الورق.'}
   if(!vapidKey)return{ok:true,state:'permission-only',msg:'تم السماح بإشعارات المتصفح، لكن لم يتم إعداد مفتاح Push Server؛ التذكيرات المحلية تعمل فقط أثناء فتح التطبيق.'}
   try{
     if(!(await isSupported()))return{ok:true,state:'unsupported-push',msg:'تم السماح بإشعارات المتصفح، لكن الإشعارات الفورية بالخلفية غير مدعومة على هذا المتصفح. التذكيرات المحلية تعمل أثناء فتح التطبيق فقط.'}

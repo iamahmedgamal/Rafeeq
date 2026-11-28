@@ -1,4 +1,5 @@
 import { createPortal } from 'react-dom'
+import { HEALTH_FEATURES } from '../utils/features'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
 import { Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
@@ -6,8 +7,8 @@ import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { localSmartAnswer, maskPrivateQuestion } from '../utils/assistantGuidance'
 
-const WELCOME_AR = 'أهلاً! أنا رفيق. اسألني عن أي مصلحة حكومية، مشوار مترو أو مواصلات، أو حاجة تخص الأسرة والأطفال.'
-const WELCOME_EN = "Hi, I'm Rafeeq. Ask me about government services, metro and transit routes, or family care."
+const WELCOME_AR = (HEALTH_FEATURES?'أهلاً! أنا رفيق. اسألني عن أي مصلحة حكومية، مشوار مترو أو مواصلات، أو حاجة تخص الأسرة والأطفال.':'أهلاً! أنا رفيق. اسألني عن أي مصلحة حكومية، مشوار مترو أو مواصلات.')
+const WELCOME_EN = (HEALTH_FEATURES?"Hi, I'm Rafeeq. Ask me about government services, metro and transit routes, or family care.":"Hi, I'm Rafeeq. Ask me about government services, metro and transit routes.")
 export const CLIENT_TIMEOUT_MS = 25000
 const STORE_KEY = 'rfq_ai_chats_v1'
 const MAX_LOCAL_CHATS = 15

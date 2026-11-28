@@ -22,6 +22,7 @@ const load=async path=>{
  source=source.replace(/^import .*ANDROID_NOTIFICATION_BRAND.*$/m,"const ANDROID_NOTIFICATION_BRAND={smallIcon:'ic_stat_rafeeq',largeIcon:'ic_notification_rafeeq_large',iconColor:'#0F766E'}")
  source=source.replace(/^import .*readCachedPrayerSchedule.*$/m,'const readCachedPrayerSchedule=()=>({snapshot:null,calendar:[],rejectedLegacyGps:false})')
  source=source.replace(/^import .*localDateKey.*$/m,'const localDateKey=()=>{},prayerInstant=()=>{},upcomingPrayerDays=()=>[]')
+ source=source.replace(/^import .*HEALTH_FEATURES.*$/m,'const HEALTH_FEATURES=true')
  source=source.replace(/^import .*LocalNotifications.*$/m,'const LocalNotifications=globalThis.__tonePlugin')
  return import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))
 }

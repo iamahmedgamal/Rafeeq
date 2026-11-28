@@ -8,6 +8,7 @@ import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
 import { getDatedPrayerState, getFastingReminder } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
+import { HEALTH_FEATURES } from '../utils/features'
 import { getCoordsIfAllowed } from '../utils/location'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
@@ -145,12 +146,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   useEffect(()=>{if(!editOrder)finishDrag(true)},[editOrder])
 
-  const famMeds=ls.getJson('rfq_fam_meds',[])
-  const famMembers=ls.getJson('rfq_fam_members',[])
-  const nextMed=sectionActive('family')&&Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
+  const famMeds=HEALTH_FEATURES?ls.getJson('rfq_fam_meds',[]):[]
+  const famMembers=HEALTH_FEATURES?ls.getJson('rfq_fam_members',[]):[]
+  const nextMed=HEALTH_FEATURES&&sectionActive('family')&&Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
   const savedTrips=ls.getJson('rfq_trips',[])
   const nextTrip=sectionActive('services')&&Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
-  const nextVac=(()=>{
+  const nextVac=!HEALTH_FEATURES?null:(()=>{
     if(!sectionActive('family')||!Array.isArray(famMembers))return null
     for(const mm of famMembers){
       if(!mm?.birthDate)continue
@@ -214,13 +215,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             </div>
           </div>}
         </button>}
-        {(nextVac||nextMed||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/15">
-          {nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
+        {((HEALTH_FEATURES&&(nextVac||nextMed))||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/15">
+          {HEALTH_FEATURES&&nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
             <Syringe size={14} className="shrink-0 text-brass"/>
             <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">{nextVac.monthsLeft<=1?'تطعيم قرّب ميعاده':`التطعيم القادم (بعد ${nextVac.monthsLeft} شهور)`} <span className="text-[11px] font-normal text-white/70">· {nextVac.member}</span></span>
             <Chev size={13} className="shrink-0 text-white/50"/>
           </button>}
-          {nextMed&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
+          {HEALTH_FEATURES&&nextMed&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
             <Pill size={14} className="shrink-0 text-mint"/>
             <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">ميعاد دوا <span className="text-[11px] font-normal text-white/70">· {nextMed.name} ({nextMed.dose})</span></span>
             <Chev size={13} className="shrink-0 text-white/50"/>

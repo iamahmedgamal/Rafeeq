@@ -25,7 +25,7 @@ test('Notifications include targetTab metadata and App.jsx deep-links notificati
   const rems = read('src/utils/reminders.js')
   const app = read('src/App.jsx')
   assert.ok(prefs.includes("targetTab: 'worship'"))
-  assert.ok(prefs.includes("targetTab: 'family'"))
+  assert.ok(prefs.includes("targetTab: HEALTH_FEATURES?'family':'home'"))
   assert.ok(rems.includes("targetTab: group === 'wor' ? 'worship'"))
   assert.ok(app.includes('localNotificationActionPerformed'))
   assert.ok(app.includes('pushNotificationActionPerformed'))

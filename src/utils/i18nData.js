@@ -1,3 +1,4 @@
+import { HEALTH_FEATURES } from './features.js'
 export const DICT={
   ar:{
     appName:'رفيق',
@@ -42,7 +43,7 @@ export const DICT={
     retry:'إعادة المحاولة',
     downloadApk:'تحميل التطبيق للأندرويد (APK)',
     downloadPlay:'حمّل التطبيق من Google Play',
-    landingHero:'تطبيقك المصري للمصالح الحكومية (20+ خدمة)، حاسبة شرائح الكهرباء والمياه، دليل التجنيد والتأمينات، المترو والقطارات، ملف الأسرة وتطعيمات الأطفال، المصحف أوفلاين، وأذكار حصن المسلم — في مكان واحد.',
+    landingHero:(HEALTH_FEATURES?'تطبيقك المصري للمصالح الحكومية (20+ خدمة)، حاسبة شرائح الكهرباء والمياه، دليل التجنيد والتأمينات، المترو والقطارات، ملف الأسرة وتطعيمات الأطفال، المصحف أوفلاين، وأذكار حصن المسلم — في مكان واحد.':'تطبيقك المصري للمصالح الحكومية (20+ خدمة)، حاسبة شرائح الكهرباء والمياه، دليل التجنيد والتأمينات، المترو والقطارات، المصحف أوفلاين، وأذكار حصن المسلم — في مكان واحد.'),
     freePlan:'الباقة المجانية',
     proPlan:'رفيق Pro',
     faqTitle:'أسئلة شائعة',
@@ -52,7 +53,7 @@ export const DICT={
     card_transit_t:'أروح إزاي؟',
     card_transit_d:'مترو، ترددي، وقطارات',
     card_family_t:'بيتك وولادك',
-    card_family_d:'تطعيمات، أدوية، ونمو',
+    card_family_d:(HEALTH_FEATURES?'تطعيمات، أدوية، ونمو':'بيتك وأسرتك'),
     card_worship_t:'صلاتك ومصحفك',
     card_worship_d:'مصحف أوفلاين، مواقيت، وأذكار',
     card_community_t:'اسأل مجرّب',
@@ -124,7 +125,7 @@ export const DICT={
     retry:'Retry',
     downloadApk:'Download Android App (APK)',
     downloadPlay:'Get it on Google Play',
-    landingHero:'Your Egyptian companion for 20+ government services, electricity, water & gas bill calculator, metro & rail routes, family health & vaccines, offline Mushaf, and full Hisn Al-Muslim Adhkar — all in one place.',
+    landingHero:(HEALTH_FEATURES?'Your Egyptian companion for 20+ government services, electricity, water & gas bill calculator, metro & rail routes, family health & vaccines, offline Mushaf, and full Hisn Al-Muslim Adhkar — all in one place.':'Your Egyptian companion for 20+ government services, electricity, water & gas bill calculator, metro & rail routes, offline Mushaf, and full Hisn Al-Muslim Adhkar — all in one place.'),
     freePlan:'Standard Plan (For Everyone)',
     proPlan:'Rafeeq Pro (Via Activation Code)',
     faqTitle:'Frequently Asked Questions',
@@ -134,7 +135,7 @@ export const DICT={
     card_transit_t:'Transit & Rail',
     card_transit_d:'Metro, BRT & train schedules',
     card_family_t:'Family & Kids',
-    card_family_d:'Vaccines, meds & growth log',
+    card_family_d:(HEALTH_FEATURES?'Vaccines, meds & growth log':'Home & family'),
     card_worship_t:'Worship & Quran',
     card_worship_d:'Offline Mushaf, prayer times & Adhkar',
     card_community_t:'Community',

@@ -1,5 +1,7 @@
 // Professional English localization helpers & content dictionary for Rafeeq
 // Supports both static data translation and server-provided *En fields via pickLang().
+import { HEALTH_FEATURES } from './features.js'
+
 
 export const EN_SERVICES = {
   'egypt-post': {
@@ -274,11 +276,8 @@ const EN_UI = {
   // Family
   'بيتك وأسرتك': 'Your Home & Family',
   'إضافة فرد': 'Add Member',
-  'الأدوية والجرعات': 'Meds & Doses',
-  'النمو': 'Growth Log',
-  'التحاليل': 'Lab Tests',
+  ...(HEALTH_FEATURES ? { 'الأدوية والجرعات': 'Meds & Doses', 'النمو': 'Growth Log', 'التحاليل': 'Lab Tests', 'تذكيرات الأدوية والتطعيمات': 'Medication & Vaccine Reminders', 'بطاقة الأسرة (صورة)': 'Family Health Card (Image)' } : {}),
   'مشاركة العائلة (Family Pro)': 'Family Sharing (Family Pro)',
-  'تذكيرات الأدوية والتطعيمات': 'Medication & Vaccine Reminders',
   'زوج': 'Husband',
   'زوجة': 'Wife',
   'ابن': 'Son',
@@ -296,7 +295,6 @@ const EN_UI = {
   '3 شهور': '3 Months',
   'سنوي': 'Annual',
   // Branded Image Cards & New v2.2 Features
-  'بطاقة الأسرة (صورة)': 'Family Health Card (Image)',
   'بطاقة الخدمة (صورة)': 'Service Guide Card (Image)',
   'بطاقة المسار (صورة)': 'Transit Route Card (Image)',
   'بطاقة القطار (صورة)': 'Train Schedule Card (Image)',

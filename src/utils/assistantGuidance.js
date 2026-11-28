@@ -1,4 +1,5 @@
 import { BUILTIN, EMERGENCY } from '../data/services.js'
+import { HEALTH_FEATURES } from './features.js'
 import { METRO_STATIONS, INTERCITY_BUSES } from '../data/transit.js'
 import { SCHOOLS } from '../data/schools.js'
 
@@ -15,7 +16,7 @@ export function localSmartAnswer(value, lang='ar') {
   const en=lang==='en'||(/[a-z]/i.test(question)&&!/[\u0600-\u06ff]/.test(question))
   const say=(arabic,english)=>en?english:arabic
   if (/جرعه|جرعات|وصفه طبي|dose|dosage|prescription|diagnos/i.test(question)) {
-    return say('اسأل الطبيب أو الصيدلي عن الجرعة والعلاج. قسم «بيتك» يساعدك تسجّل تعليمات الطبيب وتتابعها.','Ask your doctor or pharmacist about doses or treatments. Family care can help you track their instructions.')
+    return say((HEALTH_FEATURES?'اسأل الطبيب أو الصيدلي عن الجرعة والعلاج. قسم «بيتك» يساعدك تسجّل تعليمات الطبيب وتتابعها.':'اسأل الطبيب أو الصيدلي عن الجرعة والعلاج.'),(HEALTH_FEATURES?'Ask your doctor or pharmacist about doses or treatments. Family care can help you track their instructions.':'Ask your doctor or pharmacist about doses or treatments.'))
   }
   if (/طوارئ|اسعاف|نجده|مطافي|حريق|emergency|ambulance/.test(question)) {
     return say('أهم أرقام الطوارئ في مصر:','Emergency contacts in Egypt:')+'\n'+EMERGENCY.slice(0,5).map(([name,number])=>`• ${name}: ${number}`).join('\n')

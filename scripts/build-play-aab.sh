@@ -55,6 +55,7 @@ npx cap copy android
 
 echo "== 5/6 Play target API"
 bash scripts/play-sdk-bump.sh apply
+bash scripts/play-strip-health.sh apply
 
 echo "== 6/6 bundleRelease"
 cd android

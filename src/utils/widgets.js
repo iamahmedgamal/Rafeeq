@@ -3,11 +3,12 @@ import {PRAYER_CITY_COORDS} from './prayerCities'
 import { ADHKAR } from '../data/worship'
 import { getDatedPrayerState } from './worshipHelpers'
 import { expensesWidgetData } from './expensesStore'
+import { HEALTH_FEATURES } from './features'
 
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
   { id: 'dhikr', title: '📿 ذكر اليوم', desc: 'يعرض ذكر أو دعاء يومي متجدد من حصن المسلم' },
-  { id: 'med', title: '💊 متابعة الأدوية', desc: 'يعرض أقرب دواء مسجل للأسرة أو الأطفال' },
+  ...(HEALTH_FEATURES ? [{ id: 'med', title: '💊 متابعة الأدوية', desc: 'يعرض أقرب دواء مسجل للأسرة أو الأطفال' }] : []),
   { id: 'expenses', title: '💸 مصروفاتك', desc: 'صرفت كام الشهر ده، وزرار تسجّل مصروف بسرعة' },
   { id: 'quick', title: '🚌 رفيق السريع', desc: 'ملخص سريع لحالة التذكير والوصول السريع للخدمات' }
 ]
@@ -47,9 +48,11 @@ export function buildWidgetSnapshot() {
   const dhikrMain = String(dItem.text || '').slice(0, 72)
   const dhikrSub = dItem.cat || 'أذكار المسلم'
 
-  let medMain = 'لا توجد أدوية مسجلة'
-  let medSub = 'أضف دواءك من التطبيق'
-  try {
+  let medMain = ''
+  let medSub = ''
+  if (HEALTH_FEATURES) try {
+    medMain = 'لا توجد أدوية مسجلة'
+    medSub = 'أضف دواءك من التطبيق'
     const meds = JSON.parse(localStorage.getItem('rfq_fam_meds') || '[]')
     if (Array.isArray(meds) && meds.length) {
       const active = meds.filter(m => !m.stopped)
@@ -88,9 +91,7 @@ export function buildWidgetSnapshot() {
     dhikrTitle: '📿 ذكر اليوم',
     dhikrMain,
     dhikrSub,
-    medTitle: '💊 متابعة الأدوية',
-    medMain,
-    medSub,
+    ...(HEALTH_FEATURES ? { medTitle: '💊 متابعة الأدوية', medMain, medSub } : {}),
     quickTitle: '🚌 رفيق السريع',
     quickMain: 'المصالح · المواصلات · المصحف',
     quickSub: 'اضغط للفتح السريع',

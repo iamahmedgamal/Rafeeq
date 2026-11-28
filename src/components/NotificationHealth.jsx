@@ -8,6 +8,7 @@ import { getNotificationPermissionState, requestAllNotificationPermissions, sche
 import { testReminder } from '../utils/reminders'
 import { getDeviceNotificationInfo, isAggressiveOem, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings, showNativeNow } from '../utils/nativeSystem'
 import { APP_BUILD, APP_VERSION } from '../utils/updater'
+import { HEALTH_FEATURES } from '../utils/features'
 import { registerNativePushToken } from '../firebase'
 
 async function instantNotification() {
@@ -113,7 +114,7 @@ export default function NotificationHealth() {
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-bold text-nile dark:text-white">الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
           <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : 'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.'}
+            {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : (HEALTH_FEATURES?'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.':'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.')}
           </p>
         </div>
       </div>
@@ -125,7 +126,7 @@ export default function NotificationHealth() {
             action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} />
           {native && info && info.sdk >= 31 && (
             <Row ok={exactOk} warn icon={AlarmClock} title="المنبهات والتذكيرات"
-              note={exactOk ? null : 'من غيرها أندرويد ممكن يأخر الأذان والأدوية دقايق.'} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
+              note={exactOk ? null : (HEALTH_FEATURES?'من غيرها أندرويد ممكن يأخر الأذان والأدوية دقايق.':'من غيرها أندرويد ممكن يأخر الأذان والتذكيرات دقايق.')} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
           )}
           {native && info && blocked > 0 && (
             <Row ok={false} icon={Settings2} title={`${blocked} نوع إشعارات مقفول`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو العيلة)." action="افتح" onAction={openNotificationSettings} />
@@ -139,7 +140,7 @@ export default function NotificationHealth() {
 
       {state !== 'unsupported' && (
         <div className="mt-2 grid grid-cols-3 gap-2">
-          {[['prayer', 'تنبيه صلاة', Timer, scheduleTestNotification, 'بعد 5 ثواني'], ['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني'], ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
+          {[['prayer', 'تنبيه صلاة', Timer, scheduleTestNotification, 'بعد 5 ثواني'], ...(HEALTH_FEATURES ? [['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني']] : []), ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
             <button key={k} type="button" disabled={!!busy || !granted} onClick={() => run(k, fn)} className="flex flex-col items-center gap-1.5 rounded-xl border border-line px-2 py-3 text-xs font-semibold text-nile transition-colors hover:border-brand/40 disabled:opacity-45 dark:border-night-line dark:text-slate-100">
               <I size={18} className="text-brand dark:text-brand-light" />{busy === k ? 'جاري…' : l}
               <span className="text-[10px] font-normal text-slate-600 dark:text-slate-400">{when}</span>

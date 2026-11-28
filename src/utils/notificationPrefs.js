@@ -1,4 +1,5 @@
 import {readCachedPrayerSchedule} from './prayerSchedule.js'
+import {HEALTH_FEATURES} from './features.js'
 import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
 import { localDateKey, prayerInstant, upcomingPrayerDays } from './prayerCalendar.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
@@ -111,7 +112,7 @@ export const ADHAN_STYLES=[
 export const SMART_NOTIF_CATEGORIES=[
   {key:'smartAdhkar',label:'أذكار الصباح والمساء والنوم والجمعة',sub:'تذكير يومي بأذكار الصباح والمساء والنوم وسورة الكهف'},
   {key:'smartFasting',label:'صيام الاثنين والخميس والأيام البيض',sub:'تذكير ليلة الصيام بفضل صيام التطوع'},
-  {key:'smartFamily',label:'نصائح تربوية وصحة الأسرة والأطفال',sub:'إرشادات يومية لصحة طفلك والأسرة'},
+  ...(HEALTH_FEATURES?[{key:'smartFamily',label:'نصائح تربوية وصحة الأسرة والأطفال',sub:'إرشادات يومية لصحة طفلك والأسرة'}]:[]),
   {key:'smartServices',label:'تذكيرات المصالح والفواتير والخدمات',sub:'قراءة العداد وتجديد الأوراق الرسمية'},
   {key:'smartGeneral',label:'إشعارات عامة وتربوية ودينية',sub:'رسائل تحفيزية وأدعية مختارة من رفيق'}
 ]
@@ -124,7 +125,7 @@ export const DEFAULT_SMART_TEMPLATES=[
   {id:'fasting_thu',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:4,title:'🌿 تذكير بصيام غدٍ الخميس',body:'غداً الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
   {id:'friday_kahf',cat:'smartAdhkar',enabled:true,hour:9,minute:30,weekday:6,title:'📖 جمعة مباركة — نور سورة الكهف',body:'من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (اضغط لفتح ص 293).',targetTab:'worship',worshipIntent:{sub:'quran',page:293}},
   {id:'friday_salawat',cat:'smartGeneral',enabled:true,hour:15,minute:30,weekday:6,title:'✨ ساعة استجابة يوم الجمعة',body:'أكثروا من الصلاة على النبي ﷺ والدعاء في آخر ساعة من عصر الجمعة.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'الاستخارة وأدعية الحاجة والفرج'}},
-  {id:'family_daily_tip',cat:'smartFamily',enabled:true,hour:13,minute:0,weekday:0,title:'👨‍👩‍👧 نصيحة رفيق التربوية والصحية',body:'متابعة جدول تطعيمات ونمو طفلك وشرب الماء بانتظام يحميه ويقوّي مناعته.',targetTab:'family'},
+  ...(HEALTH_FEATURES?[{id:'family_daily_tip',cat:'smartFamily',enabled:true,hour:13,minute:0,weekday:0,title:'👨‍👩‍👧 نصيحة رفيق التربوية والصحية',body:'متابعة جدول تطعيمات ونمو طفلك وشرب الماء بانتظام يحميه ويقوّي مناعته.',targetTab:'family'}]:[]),
   {id:'services_tip',cat:'smartServices',enabled:true,hour:18,minute:0,weekday:0,title:'📋 خدماتك وفواتيرك بدون طوابير',body:'راجع خطوات وأوراق المصالح الحكومية أو احسب فاتورة الكهرباء والمياه من رفيق.',targetTab:'services'}
 ]
 
@@ -477,7 +478,7 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum,
       body,
       schedule:{at:new Date(atDate),allowWhileIdle:true,...(every?{every}:{})},
       sound:ch.sound,
-      extra: { targetTab: 'family', ...(openTab?{targetTab:openTab}:{}) }
+      extra: { targetTab: HEALTH_FEATURES?'family':'home', ...(openTab?{targetTab:openTab}:{}) }
     }
     try{await ln.schedule({notifications:[fNotif]})}catch{await ln.schedule({notifications:[{...fNotif,schedule:{at:new Date(atDate)}}]})}
     return true

@@ -1,4 +1,5 @@
 import { FAMILY_VACCINES } from '../data/family.js'
+import { HEALTH_FEATURES } from './features.js'
 import { reminderEntitlements } from './entitlements.js'
 import { getNotifPrefs } from './notificationPrefs.js'
 import { syncGroup } from './reminders.js'
@@ -38,6 +39,7 @@ export function buildFamilyItems(members,meds,fevers,showNames){
 
 export function loadLocalFamilySchedule(access, policy) {
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
+  if(!HEALTH_FEATURES)return Promise.resolve(0)
   if(!read('rfq_rem_on',true))return syncGroup('fam',[])
   const members=read('rfq_fam_members',[])
   const meds=read('rfq_fam_meds',[])
@@ -60,14 +62,14 @@ export function proExpiryReminders(expiresAt, graceDays, policy={}) {
   const final=policy.proNoticeFinalDays??1
   const follow=policy.proNoticeFollowUpDays??7
   const notices=new Map()
-  if(policy.proNoticeAtExpiry!==0)notices.set(0,'اشتراك رفيق Pro انتهى. البيانات محفوظة، وراجع حالة التذكيرات في قسم الأسرة.')
+  if(policy.proNoticeAtExpiry!==0)notices.set(0,(HEALTH_FEATURES?'اشتراك رفيق Pro انتهى. البيانات محفوظة، وراجع حالة التذكيرات في قسم الأسرة.':'اشتراك رفيق Pro انتهى. بياناتك محفوظة، وتقدر تجدد من حسابك.'))
   for(const days of [first,final]){
-    if(days>0)notices.set(-days,`اشتراك Pro هينتهي بعد ${days} يوم. راجع جدول تذكيرات الأدوية والبدائل.`)
+    if(days>0)notices.set(-days,(HEALTH_FEATURES?`اشتراك Pro هينتهي بعد ${days} يوم. راجع جدول تذكيرات الأدوية والبدائل.`:`اشتراك Pro هينتهي بعد ${days} يوم. راجع خيارات التجديد من حسابك.`))
   }
-  if(follow>0)notices.set(follow,'راجع بيانات الأسرة وخيارات التجديد من حسابك لو محتاج ترجع تستخدم Pro.')
+  if(follow>0)notices.set(follow,(HEALTH_FEATURES?'راجع بيانات الأسرة وخيارات التجديد من حسابك لو محتاج ترجع تستخدم Pro.':'راجع خيارات التجديد من حسابك لو محتاج ترجع تستخدم Pro.'))
   return [...notices].sort(([a],[b])=>a-b)
     .map(([offset,body])=>({key:'pro:'+end+':'+offset,at:new Date(end+offset*day),title:'اشتراك رفيق Pro',body,extra:{targetTab:'profile'}}))
-    .concat({key:'pro:'+end+':grace',at:new Date(end+graceDays*day-3600000),title:'نهاية فترة تذكيرات Pro',body:'الفترة الانتقالية للتذكيرات الإضافية هتنتهي قريب. راجع الجدول واعمل بديل مناسب.',extra:{targetTab:'family'}})
+    .concat(HEALTH_FEATURES?[{key:'pro:'+end+':grace',at:new Date(end+graceDays*day-3600000),title:'نهاية فترة تذكيرات Pro',body:'الفترة الانتقالية للتذكيرات الإضافية هتنتهي قريب. راجع الجدول واعمل بديل مناسب.',extra:{targetTab:'family'}}]:[])
 }
 
 export const syncProExpiryNotices=(expiresAt,policy)=>syncGroup('pro',getNotifPrefs().general===false?[]:proExpiryReminders(expiresAt,policy.medicationGraceDays,policy))

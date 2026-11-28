@@ -11,8 +11,21 @@ const sha=process.env.VERCEL_GIT_COMMIT_SHA||revision(['rev-parse','HEAD'])
 const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-current'])
 const webBuild={version,build,sha:/^[a-f0-9]{40}$/.test(sha)?sha:'',branch}
 
+// Play flavour: replace the HEALTH_FEATURES constant with a literal in every source file, so the minifier removes
+// health-only branches and strings in every chunk (a shared constant is not folded across chunks).
+const healthLiteral=process.env.VITE_PLAY_BUILD==='1'?'false':'true'
+const healthFold={
+  name:'rafeeq-health-flag',
+  enforce:'pre',
+  transform(code,id){
+    if(!/[\\/]src[\\/]/.test(id)||/[\\/]utils[\\/]features\.js$/.test(id)||!code.includes('HEALTH_FEATURES'))return null
+    const out=code.split('\n').map(line=>/^\s*import\b/.test(line)?line:line.replace(/\bHEALTH_FEATURES\b/g,healthLiteral)).join('\n')
+    return out===code?null:{code:out,map:null}
+  }
+}
+
 export default defineConfig({
-  plugins: [react(),{
+  plugins: [healthFold,react(),{
     name:'rafeeq-build-info',
     generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(webBuild)})}
   }],
