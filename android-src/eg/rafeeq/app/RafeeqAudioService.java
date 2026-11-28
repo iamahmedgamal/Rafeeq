@@ -45,6 +45,8 @@ public class RafeeqAudioService extends Service {
   private boolean pausedByFocusLoss = false;
   private ArrayList<String> alternatives = new ArrayList<>();
   private int retryCount = 0;
+  // Bumped on every release/start so a slow redirect lookup from an older start can never create a second player.
+  private int startGen = 0;
   private final Runnable prepareTimeout = this::handleStreamFailure;
   // Live streams: a buffering stall longer than 15 s, or playback position frozen for 2 checks (16 s), restarts the stream.
   private final Runnable stallTimeout = this::handleStreamFailure;
@@ -195,6 +197,7 @@ public class RafeeqAudioService extends Service {
     }
     try {
       final String targetUrl = url;
+      final int gen = ++startGen;
       new Thread(() -> {
         String resolved = targetUrl;
         try {
@@ -202,8 +205,8 @@ public class RafeeqAudioService extends Service {
           for (int hop = 0; hop < 4; hop++) {
             HttpURLConnection conn = (HttpURLConnection) new URL(current).openConnection();
             conn.setInstanceFollowRedirects(false);
-            conn.setConnectTimeout(4500);
-            conn.setReadTimeout(4500);
+            conn.setConnectTimeout(3000);
+            conn.setReadTimeout(3000);
             conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
             int code = conn.getResponseCode();
             String loc = conn.getHeaderField("Location");
@@ -217,7 +220,7 @@ public class RafeeqAudioService extends Service {
           resolved = current;
         } catch (Exception ignored) {}
         final String finalUrl = resolved;
-        handler.post(() -> startResolvedUrl(finalUrl));
+        handler.post(() -> { if (gen == startGen) startResolvedUrl(finalUrl); });
       }).start();
       return;
     } catch (Exception ignored) {
@@ -227,6 +230,10 @@ public class RafeeqAudioService extends Service {
 
   private void startResolvedUrl(String url) {
     try {
+      if (player != null) {
+        try { player.release(); } catch (Exception ignored) {}
+        player = null;
+      }
       player = new MediaPlayer();
       player.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
       player.setAudioAttributes(new AudioAttributes.Builder()
@@ -289,7 +296,8 @@ public class RafeeqAudioService extends Service {
 
   private void pausePlayback() {
     handler.removeCallbacksAndMessages(null);
-    if (preparing) {
+    // A paused live stream keeps a dead socket and comes back stalled, so live radio is released and restarted fresh on resume.
+    if (preparing || liveStream) {
       releasePlayer();
       if (!pausedByFocusLoss) abandonFocus();
     } else if (player != null) {
@@ -320,6 +328,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void releasePlayer() {
+    startGen++;
     preparing = false;
     isPlaying = false;
     handler.removeCallbacksAndMessages(null);
