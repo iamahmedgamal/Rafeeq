@@ -5955,8 +5955,8 @@ export const EGYPT_PRODUCTS_SEED = [
     "alternatives": []
   },
   {
-    "name": "سيجنال معجون أسنان (باركود ...7413)",
-    "nameEn": "Signal Toothpaste (barcode ...7413)",
+    "name": "سيجنال معجون أسنان إنامل شيلد",
+    "nameEn": "Signal Toothpaste Enamel Shield",
     "source": "https://www.buycott.com/upc/6221048407413",
     "verifiedAt": "2026-11-28",
     "gtin": "06221048407413",
@@ -6001,8 +6001,8 @@ export const EGYPT_PRODUCTS_SEED = [
     "alternatives": []
   },
   {
-    "name": "سيجنال معجون أسنان (باركود ...7679)",
-    "nameEn": "Signal Toothpaste (barcode ...7679)",
+    "name": "سيجنال كومبليت 8",
+    "nameEn": "Signal Complete 8",
     "source": "https://www.buycott.com/upc/6221155127679",
     "verifiedAt": "2026-11-28",
     "gtin": "06221155127679",
