@@ -29,3 +29,13 @@ export function maskDmy(raw) {
   if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`
   return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`
 }
+
+// Display a specific moment as dd/mm/yyyy (Cairo time), optionally followed by the time.
+export function dmyTime(value, { time = true, year = true } = {}) {
+  const d = value instanceof Date ? value : new Date(value)
+  if (!Number.isFinite(d.getTime())) return ''
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d).map(p => [p.type, p.value]))
+  const date = `${parts.day}/${parts.month}${year ? '/' + parts.year : ''}`
+  if (!time) return date
+  return `${date} ${d.toLocaleTimeString('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' })}`
+}

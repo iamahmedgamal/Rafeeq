@@ -29,7 +29,7 @@ import {familyReportHtml} from '../utils/familyReport'
 import { haptic } from '../utils/haptics'
 import DateInput from './ui/DateInput.jsx'
 import DateTimeInput from './ui/DateTimeInput.jsx'
-import { dmy } from '../utils/dateFormat.js'
+import { dmy, dmyTime } from '../utils/dateFormat.js'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
@@ -335,7 +335,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     </div>}
     <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
       {!famPro&&paidDeadline>0&&<p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
-        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{new Date(paidDeadline).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
+        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{dmyTime(paidDeadline)}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
       </p>}
       <details className="basis-full space-y-2"><summary className="cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">خيارات تصدير كل بيانات الأسرة (اختياري)</summary>
       <button type="button" onClick={exportHealth} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">ملف Excel لكل الأسرة (اختياري)</button>
@@ -536,7 +536,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             </div>
             <p className="text-slate-500">{m.ongoing?`كل ${m.hrs} ساعة · تم أخذ ${m.taken} جرعة`:`كل ${m.hrs} ساعات لمدة ${m.days} أيام (${m.taken} من ${m.total} جرعة)`}</p>
             {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-mint">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
-            {!!m.doseHistory?.length&&<p className="text-[11px] text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {new Date(m.doseHistory[m.doseHistory.length-1]).toLocaleString('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</p>}
+            {!!m.doseHistory?.length&&<p className="text-[11px] text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {dmyTime(m.doseHistory[m.doseHistory.length-1],{year:false})}</p>}
             {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=m.ongoing?(Math.floor((m.taken||0)/perDay)+1):Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
               <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · {m.ongoing?`اليوم ${curDay}`:`يوم ${curDay} من ${m.days}`}</span>
               <div className="flex items-center gap-1.5">
@@ -597,7 +597,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
                     <span className="font-extrabold">{ev.title}</span>
                   </div>
                   {ev.sub&&<p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">{ev.sub}</p>}
-                  <p className="mt-0.5 text-[10px] text-slate-400">{new Date(ev.at).toLocaleString('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</p>
+                  <p className="mt-0.5 text-[10px] text-slate-400">{dmyTime(ev.at,{year:false})}</p>
                 </div>
                 {ev.kind==='fever'&&(
                   <button type="button" onClick={()=>setFevers(fevers.filter(x=>x.id!==ev.id))} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>
