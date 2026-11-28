@@ -10,9 +10,11 @@
     313,
     315,
     317,
-    318
+    318,
+    340,
+    341
   ],
   "highestVerifiedSignedBuild": 318,
   "evidenceRun317": "45486068324",
-  "note": "Retained floor includes delivered private and signed internal artifacts; never reset from public latest alone."
+  "note": "Retained floor includes delivered private and signed internal artifacts; never reset from public latest alone. Play-consumed codes 340 and 341 added 2026-11-28; next build must be 342 or higher."
 }

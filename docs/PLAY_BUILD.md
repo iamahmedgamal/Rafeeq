@@ -25,5 +25,5 @@ Tools: Node 20, JDK 17, ImageMagick (`convert` or `magick`), ffmpeg, python3, `s
 ## Notes
 
 - Play flavour (`VITE_PLAY_BUILD=1`): the in-app GitHub APK update check, the download/install path and the "Check for updates" row are off.
-- SDK bump is applied only to the Play build. Not compiled yet: Capacitor 6 with AGP 8.10.1, Gradle 8.11.1 and API 36 needs a first real build to confirm. At target API 36 Android enforces edge-to-edge, so check system bar overlap on a device.
+- minSdk is raised to 24 in the project step (CI and script). The SDK bump is applied only to the Play build. Not compiled yet: Capacitor 6 with AGP 8.10.1, Gradle 8.11.1 and API 36 needs a first real build to confirm. At target API 36 Android enforces edge-to-edge, so check system bar overlap on a device.
 - Firestore rules (`playPurchases`, `barcodeMisses`, `barcodeWatchers`) are deployed separately with Firebase, not by this script.
