@@ -137,9 +137,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201007402675"
     ],
-    "email": "info.october@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.october@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-7d692217c9183f40",
@@ -164,9 +162,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201026399446"
     ],
-    "email": "info.zayed@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.zayed@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-c1418700919203c3",
@@ -192,9 +188,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201115726764"
     ],
-    "email": "info.alshorouk@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.alshorouk@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-00e22efdb8908517",
@@ -379,9 +373,7 @@ const SCHOOLS_RAW = [
       "+201007189791",
       "+201147216988"
     ],
-    "email": "info.obour@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.obour@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-fe039f3189aef4f0",
@@ -1091,9 +1083,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201094920777"
     ],
-    "email": "info.mimia@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.mimia@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-c33fc8188e5415a2",
@@ -1130,9 +1120,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201275931480"
     ],
-    "email": "info.sadat@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.sadat@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-6e70e4c7b8f32aa0",
@@ -1158,9 +1146,7 @@ const SCHOOLS_RAW = [
       "+201029533872",
       "+20882048044"
     ],
-    "email": "info.assiut@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.assiut@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-860baebe4f1c2bfb",
@@ -1185,9 +1171,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201112684869"
     ],
-    "email": "info.portsaid@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.portsaid@nes.moe.edu.eg"
   },
   {
     "id": "rfq-school-26c549d3000f2dfa",
@@ -1212,9 +1196,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201153533455"
     ],
-    "email": "info.qena@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.qena@nes.moe.edu.eg"
   },
   {
     "id": "nes-official-20261122-1",
@@ -1240,9 +1222,7 @@ const SCHOOLS_RAW = [
       "+201099549682",
       "+201115726786"
     ],
-    "email": "info.jasmine@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.jasmine@nes.moe.edu.eg"
   },
   {
     "id": "nes-official-20261122-2",
@@ -1268,9 +1248,7 @@ const SCHOOLS_RAW = [
       "+201144251891",
       "+201144251898"
     ],
-    "email": "info.andalus@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.andalus@nes.moe.edu.eg"
   },
   {
     "id": "nes-official-20261122-3",
@@ -1296,9 +1274,7 @@ const SCHOOLS_RAW = [
       "+20952210988",
       "+201149940909"
     ],
-    "email": "info.luxor@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.luxor@nes.moe.edu.eg"
   },
   {
     "id": "nes-official-20261122-4",
@@ -1323,9 +1299,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201095910496"
     ],
-    "email": "info.aswan@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.aswan@nes.moe.edu.eg"
   },
   {
     "id": "nes-official-20261122-5",
@@ -1350,9 +1324,7 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201001946694"
     ],
-    "email": "info.damietta@nes.moe.edu.eg",
-    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-    "checkedAt": "2026-11-28"
+    "email": "info.damietta@nes.moe.edu.eg"
   },
   {
     "id": "es-7dd58b6b7857",
