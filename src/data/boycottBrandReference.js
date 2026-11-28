@@ -1840,6 +1840,13 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
     "checkedAt": "2026-11-29"
   },
+  {
+    "brand": "Safi",
+    "company": "Safi / Wataneya Natural Water Co., owned by the NSPO (Egyptian armed forces)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.nspo.com.eg/nspo/ar/safi.html",
+    "checkedAt": "2026-11-29"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]
 
