@@ -1,6 +1,11 @@
 const github = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/'
 const latest = 'https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest'
 const signer = '8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73'
+const assetBase = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/'
+// The release workflow publishes android-release.json next to the APK. That public asset needs
+// no token and no API quota, unlike api.github.com, whose unauthenticated budget is 60/hour per
+// IP and is exhausted on Cloudflare's shared egress.
+const assetManifest = assetBase + 'latest/download/android-release.json'
 const baseline = { version:'2.8.0', build:280, apkSha256:'abb11907ff9e7971ed9d600fd7941ca260d625a65d1f55cc1d766b68e5066ea5', packageName:'eg.rafeeq.app', signer }
 
 async function readRelease(release,fetcher,options) {
@@ -40,10 +45,31 @@ const failLookup=(what,response)=>{
   return null
 }
 
+async function readAssetRelease(fetcher, options) {
+  const response = await fetcher(assetManifest, options)
+  if (!response.ok) return failLookup('asset', response)
+  const record = await response.json().catch(() => null)
+  if (!record) return null
+  const version = String(record.version || '')
+  if (record.packageName !== baseline.packageName || record.signer !== signer ||
+    !/^\d+\.\d+\.\d+$/.test(version) || !Number.isInteger(record.build) || record.build <= baseline.build ||
+    !/^[a-f0-9]{64}$/.test(String(record.apkSha256 || ''))) return null
+  return {
+    version, build: record.build, packageName: record.packageName, apkSha256: record.apkSha256, signer,
+    apkUrl: `${assetBase}download/v${version}/rafeeq.apk`,
+    ...(Number.isInteger(record.size) && record.size > 0 ? { size: record.size } : {}),
+    ...(/^[a-f0-9]{40}$/.test(record.commitSha || '') ? { commitSha: record.commitSha } : {}),
+    ...(/^\d{1,20}$/.test(String(record.workflowRunId || '')) ? { workflowRunId: record.workflowRunId } : {}),
+    ...(typeof record.notes === 'string' ? { notes: record.notes.slice(0, 4000) } : {})
+  }
+}
+
 export async function publishedAndroidRelease(fetcher=fetch) {
   lastFailure=''
   const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
   const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
+  const fromAsset=await readAssetRelease(fetcher,options)
+  if(fromAsset)return fromAsset
   const response=await fetcher(latest,options)
   if(!response.ok)return failLookup('github',response)
   const head=await response.json()
