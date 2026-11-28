@@ -351,7 +351,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <div><span className="block text-[10px] text-slate-600 dark:text-slate-400">محطة الركوب</span><span className={'text-xs font-extrabold '+(fromSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{fromSt||'اختار محطة الركوب (مثلًا: عدلي منصور)'}</span></div>
             <Search size={14} className="text-brand"/>
           </button>
-          <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="sm:col-span-1 flex justify-center p-2.5 rounded-xl bg-slate-100 dark:bg-night active:scale-95 transition-transform" aria-label="تبديل"><ArrowUpDown size={15}/></button>
+          <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="mx-auto my-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-night active:scale-95 transition-transform sm:col-span-1 sm:my-0 sm:h-auto sm:w-auto sm:rounded-xl sm:p-2.5" aria-label="تبديل"><ArrowUpDown size={15}/></button>
           <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('to')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
             <div><span className="block text-[10px] text-slate-600 dark:text-slate-400">محطة النزول</span><span className={'text-xs font-extrabold '+(toSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{toSt||'اختار محطة النزول (مثلًا: السادات)'}</span></div>
             <Search size={14} className="text-brand"/>
