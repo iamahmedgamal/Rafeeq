@@ -1,6 +1,6 @@
 import { FAMILY_VACCINES } from '../data/family.js'
 import { HEALTH_FEATURES } from './features.js'
-import { reminderEntitlements } from './entitlements.js'
+import { reminderEntitlements, isPersonalMember, isChildMember } from './entitlements.js'
 import { getNotifPrefs } from './notificationPrefs.js'
 import { syncGroup } from './reminders.js'
 
@@ -54,22 +54,33 @@ export function loadLocalFamilySchedule(access, policy) {
   return syncGroup('fam',reminderEntitlements({items,members,meds,selected:read('rfq_free_children',[]),pro:access.isPro,expiresAt:access.expiresAt,graceEndsAt,policy}))
 }
 
-export function proExpiryReminders(expiresAt, graceDays, policy={}) {
+// Plan-expiry notices. One notice before expiry, only where medication/family features exist and the person has schedules
+// that would be affected. A final-day notice is opt-in. Nothing is sent after expiry.
+export function proExpiryReminders(expiresAt, graceDays, policy={}, opts={}) {
   const end=Date.parse(expiresAt)
   if(!Number.isFinite(end))return []
   const day=86400000
   const first=policy.proNoticeLeadDays??7
   const final=policy.proNoticeFinalDays??1
-  const follow=policy.proNoticeFollowUpDays??7
-  const notices=new Map()
-  if(policy.proNoticeAtExpiry!==0)notices.set(0,(HEALTH_FEATURES?'اشتراك رفيق برو انتهى. البيانات محفوظة، وراجع حالة التذكيرات في قسم الأسرة.':'اشتراك رفيق Pro انتهى. بياناتك محفوظة، وتقدر تجدد من حسابك.'))
-  for(const days of [first,final]){
-    if(days>0)notices.set(-days,(HEALTH_FEATURES?`اشتراك رفيق برو هينتهي بعد ${days} يوم. راجع جدول تذكيرات الأدوية والبدائل.`:`اشتراك Pro هينتهي بعد ${days} يوم. راجع خيارات التجديد من حسابك.`))
-  }
-  if(follow>0)notices.set(follow,(HEALTH_FEATURES?'راجع بيانات الأسرة وخيارات التجديد من حسابك لو محتاج ترجع تستخدم رفيق برو.':'راجع خيارات التجديد من حسابك لو محتاج ترجع تستخدم رفيق برو.'))
-  return [...notices].sort(([a],[b])=>a-b)
-    .map(([offset,body])=>({key:'pro:'+end+':'+offset,at:new Date(end+offset*day),title:'اشتراك رفيق برو',body,extra:{targetTab:'profile'}}))
-    .concat(HEALTH_FEATURES?[{key:'pro:'+end+':grace',at:new Date(end+graceDays*day-3600000),title:'نهاية فترة تذكيرات رفيق برو',body:'الفترة الانتقالية للتذكيرات الإضافية هتنتهي قريب. راجع الجدول واعمل بديل مناسب.',extra:{targetTab:'family'}}]:[])
+  const out=[]
+  if(HEALTH_FEATURES&&opts.affected&&first>0)out.push([first,`اشتراك رفيق برو هينتهي بعد ${first} يوم. راجع جدول تذكيرات الأدوية والبدائل.`])
+  if(opts.optIn&&final>0)out.push([final,HEALTH_FEATURES?`اشتراك رفيق برو هينتهي بعد ${final} يوم. راجع جدول تذكيرات الأدوية والبدائل.`:`اشتراك Pro هينتهي بعد ${final} يوم. راجع خيارات التجديد من حسابك.`])
+  return out.sort(([a],[b])=>b-a)
+    .map(([days,body])=>({key:'pro:'+end+':-'+days,at:new Date(end-days*day),title:'اشتراك رفيق برو',body,extra:{targetTab:'profile'}}))
 }
 
-export const syncProExpiryNotices=(expiresAt,policy)=>syncGroup('pro',getNotifPrefs().general===false?[]:proExpiryReminders(expiresAt,policy.medicationGraceDays,policy))
+// True when the person has schedules or family members beyond the Free limits (what expiry would affect).
+export function hasAffectedSchedules(policy={}) {
+  if(!HEALTH_FEATURES)return false
+  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
+  const members=read('rfq_fam_members',[])
+  const meds=read('rfq_fam_meds',[])
+  const others=members.filter(m=>!isPersonalMember(m))
+  const children=others.filter(isChildMember)
+  if(others.length>children.length||children.length>(policy.freeChildren??1))return true
+  const active=meds.filter(m=>!m.stopped&&(m.ongoing||Number(m.taken||0)<Number(m.total)))
+  return active.length>(policy.freeMedication??2)
+}
+
+// Independent of the prayer/general notification toggle: only the opt-in switch controls the extra notice.
+export const syncProExpiryNotices=(expiresAt,policy)=>syncGroup('pro',proExpiryReminders(expiresAt,policy.medicationGraceDays,policy,{affected:hasAffectedSchedules(policy),optIn:getNotifPrefs().renewalReminders===true}))

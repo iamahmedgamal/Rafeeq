@@ -30,17 +30,30 @@ export function proLimitMessage(kind, policy, lang = 'ar', isPro = false) {
   const text = (LIMIT_TEXT[key] || LIMIT_TEXT.child || LIMIT_TEXT.document)(policy)
   return lang === 'en' ? text.en : text.ar
 }
-export const PRO_BENEFITS_AR = Object.freeze([
+export function proBenefits(policy = {}) {
+  const docs = policy.proDocuments ?? 40
+  return Object.freeze([
   ...(HEALTH_FEATURES ? ['مشاركة الأسرة مع شريكك، وأفراد أكتر في الملفات.'] : []),
-  (HEALTH_FEATURES?'مستندات أكتر في الخزنة (لحد 40) وتذكيرات دواء أكتر، مع فلتر حسب نوع المستند.':'مستندات أكتر في الخزنة (لحد 40) مع فلتر حسب نوع المستند.'),
+  (HEALTH_FEATURES?`مستندات أكتر في الخزنة (لحد ${docs}) وجداول أدوية أكتر، مع فلتر حسب نوع المستند.`:`مستندات أكتر في الخزنة (لحد ${docs}) مع فلتر حسب نوع المستند.`),
   'حد يومي أعلى لأسئلة مساعد رفيق.',
   'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق برو».',
   'أشكال إضافية لبطاقات رفيق (ذهبي، زمردي، ليلي).',
   'تعديل منشوراتك في المجتمع في أي وقت (المجاني: أول 15 دقيقة بعد النشر).',
   (HEALTH_FEATURES?'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، وتقرير PDF للتطعيمات والنمو، ونسخة احتياطية مشفرة للأسرة والمصروفات.':'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للمصروفات.')
 ])
+}
+export const PRO_BENEFITS_AR = proBenefits()
 // Payment requests, plan picker, pay button, proof form and promo code are for Free users, expired users
 // and people in renewal grace. An active Pro user sees no payment UI until Pro actually ends.
 export function shouldShowPayment({ isPro = false, inRenewalGrace = false } = {}) {
   return !isPro || Boolean(inRenewalGrace)
+}
+
+// Data-stays-saved line under the comparison. The 7-day transition for extra medication schedules exists only where medication features exist.
+export function proDataNote(policy = {}, lang = 'ar') {
+  const en = lang === 'en'
+  if (!HEALTH_FEATURES) return en ? 'Your saved data stays saved after expiry.' : 'بياناتك بتفضل محفوظة بعد انتهاء الاشتراك.'
+  return en
+    ? `Data stays saved after expiry. Extra medication schedules have a ${policy.medicationGraceDays}-day transition.`
+    : `بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. جداول الأدوية الإضافية ليها فترة انتقالية ${policy.medicationGraceDays} أيام.`
 }

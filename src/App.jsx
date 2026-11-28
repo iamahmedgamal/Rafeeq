@@ -18,7 +18,7 @@ import { publicCardsStudio } from './utils/cardsStudio'
 import { useDailyCardNotifications } from './components/DailyCardHome'
 import { entitlementPolicy } from './utils/entitlements'
 import { liveConfiguration, liveSection, LIVE_SECTION_IDS } from './utils/liveControl'
-import { parseAppDeepLink } from './utils/appDeepLinks'
+import { parseAppDeepLink,deepLinkRouteFromParams } from './utils/appDeepLinks'
 import { useModal } from './utils/useModal'
 import { dismissActiveModal, hasActiveModal, hasPendingModalBack } from './utils/modalStack'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
@@ -394,7 +394,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [delOpen,setDelOpen]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
   const advicePolicy=getAdvicePolicy()
-  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
+  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);try{window.dispatchEvent(new Event('rfq_renewal_pref'))}catch{};if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
@@ -502,7 +502,6 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         {cMsg&&<p className="mt-2 text-xs font-bold text-brand">{cMsg}</p>}
       </div>}
     </section>}
-    {accountTools&&<div className="mb-5 space-y-3">{accountTools}</div>}
 
     <section id="pf-notif" className="mb-5 scroll-mt-20">
       <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{en?'Notifications':'الإشعارات'}</h2>
@@ -532,6 +531,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </PfGroup>
 
     <div className="mb-5 rounded-2xl bg-paper p-3 dark:bg-night-2"><SocialLinks lang={lang}/></div>
+    {accountTools&&<div className="mb-5 space-y-3" id="pf-plan">{accountTools}</div>}
     {(!IS_PLAY_BUILD||!!socials.length)&&<section id="pf-support" className="mb-5 scroll-mt-20">
       <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{IS_PLAY_BUILD?(en?'Follow Rafeeq':'تابع رفيق'):(en?'Support Rafeeq':'ادعم رفيق')}</h2>
       <div className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
@@ -678,6 +678,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <div>
           <p className="mb-2 text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها':'تذكيرات الوثائق والخدمات اللي ضبطتها')}</p>
           <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on','شغّالة'],['off','متوقفة']]}/>
+        </div>
+        <div>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">تنبيه قبل انتهاء الاشتراك (اختياري)</p>
+          <PfSegment value={nprefs.renewalReminders===true?'on':'off'} onChange={v=>updPref({...nprefs,renewalReminders:v==='on'})} options={[['on','شغّال'],['off','متوقف']]}/>
         </div>
         <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="w-full rounded-xl bg-brand py-3 text-[13px] font-bold text-white disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
         {testMsg&&<p role="status" className="rounded-xl bg-mint-wash/70 px-3 py-2 text-[12px] font-bold text-nile dark:bg-brand/15 dark:text-mint">{testMsg}</p>}
@@ -963,8 +967,11 @@ export default function SuperApp({theme,setTheme}){
   const [notice,setNotice]=useState('')
   useEffect(()=>{
     if(entitlementLoading)return
-    syncProExpiryNotices(proExpiry,policy).catch(()=>{})
+    const syncNotices=()=>syncProExpiryNotices(proExpiry,policy).catch(()=>{})
+    syncNotices()
+    window.addEventListener('rfq_renewal_pref',syncNotices)
     if(HEALTH_FEATURES&&tab!=='family')loadLocalFamilySchedule({isPro:appIsPro,expiresAt:proExpiry},policy).catch(()=>{})
+    return()=>window.removeEventListener('rfq_renewal_pref',syncNotices)
   },[appIsPro,proExpiry,entitlementLoading,policy])
   const [appUpdate,setAppUpdate]=useState(null)
   const [updPct,setUpdPct]=useState(null)
@@ -1064,7 +1071,9 @@ export default function SuperApp({theme,setTheme}){
     try{
       const params=new URLSearchParams(window.location.search)
       const urlTab=params.get('tab')
-      if(urlTab)routeFromNotif({targetTab:urlTab,cardId:params.get('card')})
+      const urlIntent=urlTab?deepLinkRouteFromParams(params):null
+      if(urlIntent)routeFromNotif(urlIntent)
+      else if(urlTab)routeFromNotif({targetTab:urlTab,cardId:params.get('card')})
     }catch{}
     let active=true
     const listeners=[]

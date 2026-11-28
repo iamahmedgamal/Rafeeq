@@ -11,7 +11,7 @@ import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, 
 import { auth, db, ensureAuth } from '../firebase'
 import { INSTAPAY, PAYPAL } from '../config'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
-import { proComparisonRows, PRO_BENEFITS_AR, shouldShowPayment } from '../utils/proCopy'
+import { proComparisonRows, proBenefits, proDataNote, shouldShowPayment } from '../utils/proCopy'
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
 import { PLAY_STORE_URL, buyPlayPlan, isAndroidApp, loadPlayPlans, playProductIds, restorePlayPurchase } from '../utils/playBilling'
 
@@ -125,7 +125,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const [playPlans, setPlayPlans] = useState([])
   const [playBusy, setPlayBusy] = useState(false)
   const [playMsg, setPlayMsg] = useState('')
-  const showPayment = shouldShowPayment({ isPro, inRenewalGrace })
+  const showPayment = !loading && shouldShowPayment({ isPro, inRenewalGrace })
   const [payments, setPayments] = useState([])
   const [paymentsStatus, setPaymentsStatus] = useState('')
 
@@ -377,7 +377,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           </div>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-paper px-3 py-1 text-[11px] font-bold text-nile dark:bg-night dark:text-mint">
-          {isPro ? 'التفاصيل' : 'ترقية'}
+          {loading ? null : isPro ? 'التفاصيل' : 'الباقات'}
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </span>
       </button>
@@ -387,10 +387,15 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
         <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-night-line">
           <div className="rounded-2xl bg-paper p-3 text-[11px] leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
             <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق برو:', lang)}</p>
-            {PRO_BENEFITS_AR.map(line=><p key={line}>• {line}</p>)}
+            {proBenefits(policy).map(line=><p key={line}>• {line}</p>)}
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 
+          <table className="w-full text-xs" aria-label={lang==='en'?'Free versus Pro':'مقارنة المجاني وبرو'}>
+            <thead><tr className="text-start"><th className="p-2 text-start"></th><th className="p-2 text-start">Free</th><th className="p-2 text-start text-brand dark:text-mint">Pro</th></tr></thead>
+            <tbody>{proComparisonRows(policy,lang).map(row=><tr key={row.id} className="border-t border-slate-200/70 dark:border-night-line"><th scope="row" className="p-2 text-start font-bold">{row.label}</th><td className="p-2">{row.free}</td><td className="p-2 font-bold">{row.pro}</td></tr>)}</tbody>
+          </table>
+          <p className="text-xs">{proDataNote(policy,lang)}</p>
           {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{new Date(expiresAt).toLocaleString(lang==='en'?'en-EG':'ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</bdi></p>}
           {showPayment && <>
             <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label="الاشتراك عبر جوجل بلاي">
@@ -424,11 +429,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
 
           </>}
 
-          <table className="w-full text-xs" aria-label={lang==='en'?'Free versus Pro':'مقارنة المجاني وبرو'}>
-            <thead><tr className="text-start"><th className="p-2 text-start"></th><th className="p-2 text-start">Free</th><th className="p-2 text-start text-brand dark:text-mint">Pro</th></tr></thead>
-            <tbody>{proComparisonRows(policy,lang).map(row=><tr key={row.id} className="border-t border-slate-200/70 dark:border-night-line"><th scope="row" className="p-2 text-start font-bold">{row.label}</th><td className="p-2">{row.free}</td><td className="p-2 font-bold">{row.pro}</td></tr>)}</tbody>
-          </table>
-          <p className="text-xs">{lang==='en'?`Data stays saved after expiry. Extra medication schedules have a ${policy.medicationGraceDays}-day transition.`:`بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. التذكيرات الإضافية ليها فترة انتقالية ${policy.medicationGraceDays} أيام.`}</p>
           {showPayment && <>
           {LEGACY_MANUAL_PAYMENT && pricing.showPlans && (pricing.instapayEnabled!==false||pricing.paypalEnabled!==false) && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
