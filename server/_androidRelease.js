@@ -33,13 +33,13 @@ export async function publishedAndroidRelease(fetcher=fetch) {
   const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
   const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
   const response=await fetcher(latest,options)
-  if(!response.ok)return null
+  if(!response.ok){try{console.error('release lookup failed',response.status,(await response.text()).slice(0,200))}catch{console.error('release lookup failed',response.status)}return null}
   const head=await response.json()
   const newest=await readRelease(head,fetcher,options)
   if(newest)return newest
   // A staged release can take over the APK alias before its verified receipt arrives.
   const history=await fetcher(latest.replace('/latest','?per_page=5'),options)
-  if(!history.ok)return null
+  if(!history.ok){try{console.error('release history lookup failed',history.status,(await history.text()).slice(0,200))}catch{console.error('release history lookup failed',history.status)}return null}
   const releases=await history.json()
   if(!Array.isArray(releases))return null
   for(const release of releases.filter(row=>row.tag_name!==head.tag_name)){
