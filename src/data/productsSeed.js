@@ -6114,5 +6114,166 @@ export const EGYPT_PRODUCTS_SEED = [
       "Clorox"
     ],
     "alternatives": []
+  },
+  {
+    "name": "هيرو كرز أسود",
+    "nameEn": "Hero Black Cherry Jam",
+    "source": "https://www.buycott.com/upc/6221024270376",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221024270376",
+    "id": "06221024270376",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Hero",
+    "parent": "Hero Group (Switzerland)",
+    "origin": "سويسرا / مصر",
+    "campaign": "",
+    "reason": "هيرو مصر جزء من مجموعة هيرو السويسرية ولديها مصنع في مصر؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "Hero"
+    ],
+    "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
+    "alternatives": []
+  },
+  {
+    "name": "هيرو كونفتير",
+    "nameEn": "Hero Confiture",
+    "source": "https://www.buycott.com/upc/6221024010033",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221024010033",
+    "id": "06221024010033",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Hero",
+    "parent": "Hero Group (Switzerland)",
+    "origin": "سويسرا / مصر",
+    "campaign": "",
+    "reason": "هيرو مصر جزء من مجموعة هيرو السويسرية ولديها مصنع في مصر؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "Hero"
+    ],
+    "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
+    "alternatives": []
+  },
+  {
+    "name": "فيتراك نكتار تفاح",
+    "nameEn": "Vitrac Apple Nectar",
+    "source": "https://www.buycott.com/upc/6221024240058",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221024240058",
+    "id": "06221024240058",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Vitrac",
+    "parent": "Hero Group (Switzerland)",
+    "origin": "سويسرا / مصر",
+    "campaign": "",
+    "reason": "هيرو مصر جزء من مجموعة هيرو السويسرية ولديها مصنع في مصر؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "drinks",
+    "aliases": [
+      "Vitrac"
+    ],
+    "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
+    "alternatives": []
+  },
+  {
+    "name": "فيتراك نكتار عنب أحمر",
+    "nameEn": "Vitrac Red Grape Nectar",
+    "source": "https://www.buycott.com/upc/6221024992742",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221024992742",
+    "id": "06221024992742",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Vitrac",
+    "parent": "Hero Group (Switzerland)",
+    "origin": "سويسرا / مصر",
+    "campaign": "",
+    "reason": "هيرو مصر جزء من مجموعة هيرو السويسرية ولديها مصنع في مصر؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "drinks",
+    "aliases": [
+      "Vitrac"
+    ],
+    "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
+    "alternatives": []
+  },
+  {
+    "name": "هيرو عسل",
+    "nameEn": "Hero Honey",
+    "source": "https://www.buycott.com/upc/6221024280207",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221024280207",
+    "id": "06221024280207",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Hero",
+    "parent": "Hero Group (Switzerland)",
+    "origin": "سويسرا / مصر",
+    "campaign": "",
+    "reason": "هيرو مصر جزء من مجموعة هيرو السويسرية ولديها مصنع في مصر؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "Hero"
+    ],
+    "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
+    "alternatives": []
+  },
+  {
+    "name": "هيرو مربى",
+    "nameEn": "Hero Jam",
+    "source": "https://www.buycott.com/upc/6221024270017",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221024270017",
+    "id": "06221024270017",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Hero",
+    "parent": "Hero Group (Switzerland)",
+    "origin": "سويسرا / مصر",
+    "campaign": "",
+    "reason": "هيرو مصر جزء من مجموعة هيرو السويسرية ولديها مصنع في مصر؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "Hero"
+    ],
+    "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
+    "alternatives": []
+  },
+  {
+    "name": "هيرو زبدة فول سوداني",
+    "nameEn": "Hero Peanut Butter",
+    "source": "https://www.buycott.com/upc/6221024992513",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221024992513",
+    "id": "06221024992513",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Hero",
+    "parent": "Hero Group (Switzerland)",
+    "origin": "سويسرا / مصر",
+    "campaign": "",
+    "reason": "هيرو مصر جزء من مجموعة هيرو السويسرية ولديها مصنع في مصر؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "Hero"
+    ],
+    "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
+    "alternatives": []
   }
 ]
