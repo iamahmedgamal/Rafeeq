@@ -15,7 +15,7 @@ test('V12.4 updates Tour steps and Landing copy to reflect current features accu
   const app = readFileSync('src/App.jsx', 'utf8')
   assert.ok(app.includes('TOUR_STEPS'))
   assert.ok(app.includes('المترو والترددي والقطارات'))
-  assert.ok(app.includes('27+ مصلحة حكومية'))
+  assert.ok(app.includes('أكتر من 60 خدمة حكومية'))
   const site = readFileSync('src/site/SiteLanding.jsx', 'utf8')
   assert.ok(site.includes('/landing/screens/home.webp') && site.includes('/landing/screens/worship.webp'), 'the website shows real app screens')
 })

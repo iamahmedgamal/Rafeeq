@@ -25,6 +25,7 @@ import {
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
+import QiblaCard from './QiblaCard'
 import { markWirdRead, saveAudioResume } from '../utils/wirdResume'
 import { apiUrl } from '../utils/apiBase'
 
@@ -1223,6 +1224,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             </div>
           </div>
+          <QiblaCard lang={lang}/>
         </div>
       )}
 

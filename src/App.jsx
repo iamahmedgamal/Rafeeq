@@ -1,4 +1,5 @@
 import {privacyIdentity,privacySections,deletionAttemptMessage} from './privacyCopy.js'
+import HolidaysCard from './components/HolidaysCard'
 import SupportChoiceDialog from './components/SupportChoiceDialog'
 import {feedbackDue} from './utils/feedbackTiming.js'
 import SocialLinks from './components/SocialLinks'
@@ -300,6 +301,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     </div>}
 
   return <div className="space-y-3">
+    <HolidaysCard/>
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
@@ -866,7 +868,7 @@ function Inbox({msgs,onOpenMsg}){
 }
 
 const TOUR_STEPS=[
-  {t:'خلص ورقك ومشاويرك',d:'أوراق 27+ مصلحة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
+  {t:'خلص ورقك ومشاويرك',d:'أوراق أكتر من 60 خدمة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
   {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل أوفلاين، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
   {t:'اسأل مجرّب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
   {t:(HEALTH_FEATURES?'بيتك وولادك وحساباتك':'حساباتك ومستنداتك'),d:(HEALTH_FEATURES?'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.':'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.')},
