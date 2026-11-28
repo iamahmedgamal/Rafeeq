@@ -20,3 +20,10 @@ test('users and AI grants are explicit and preserve unknown permissions',()=>{
  const allowed=staffDraft({email:'target@example.test',role:'admin',perms:{tickets:true,users:true,ai:true}},before,actor).after;assert.equal(allowed.perms.users,true);assert.equal(allowed.perms.ai,true);assert.equal(allowed.perms.legacy,true);
  const removed=staffDraft({email:'target@example.test',role:'admin',perms:{tickets:true,users:false,ai:false}},allowed,actor).after;assert.equal(removed.perms.users,false);assert.equal(removed.perms.ai,false);assert.equal(removed.perms.legacy,true);
 })
+
+test('the renamed owner address is protected like the other owner addresses', async () => {
+  const { OWNER_EMAILS } = await import('../src/config.js')
+  assert.ok(OWNER_EMAILS.includes('ahmedgamalhq@gmail.com'))
+  const rules = (await import('node:fs')).readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
+  assert.equal((rules.match(/ahmedgamalhq@gmail\.com/g) || []).length, 2)
+})

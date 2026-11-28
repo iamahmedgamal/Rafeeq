@@ -8,7 +8,7 @@ service cloud.firestore {
     function myEmail() { return request.auth.token.get('email', '').lower(); }
     function verified() { return authed() && request.auth.token.email_verified == true; }
     function email() { return request.auth.token.email.lower(); }
-    function isOwner() { return verified() && (email() == 'iamahmedgamal.ag@gmail.com' || email() == 'rafeeqapp.eg@gmail.com'); }
+    function isOwner() { return verified() && (email() == 'iamahmedgamal.ag@gmail.com' || email() == 'rafeeqapp.eg@gmail.com' || email() == 'ahmedgamalhq@gmail.com'); }
     function hasStaff() { return verified() && exists(/databases/$(database)/documents/admins/$(email())); }
     function staffDoc() { return get(/databases/$(database)/documents/admins/$(email())).data; }
     function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
@@ -211,7 +211,7 @@ service cloud.firestore {
     }
     match /admins/{id} {
       allow read: if isStaff() || (verified() && id == email());
-      allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com' && id != 'rafeeqapp.eg@gmail.com');
+      allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com' && id != 'rafeeqapp.eg@gmail.com' && id != 'ahmedgamalhq@gmail.com');
       allow update: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator'] && request.resource.data.role in ['admin','moderator']);
       allow delete: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator']);
     }

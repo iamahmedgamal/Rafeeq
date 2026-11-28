@@ -22,7 +22,7 @@ import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount
 import { checkProfanity, DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from '../src/utils/profanityFilter.js'
 import { AVATARS, AVATAR_FRAMES, computeEarnedBadges } from '../src/utils/communityProfile.js'
 
-const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com'])
+const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'])
 export const ALLOWED_ROOMS = new Set(['services', 'transit', 'family'])
 export const ALLOWED_TAGS = new Set(['question', 'experience', 'warning', 'fee_update'])
 export const ALLOWED_GENDERS = new Set(['male', 'female', 'unspecified'])

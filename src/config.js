@@ -6,4 +6,4 @@ export const APK_URL='https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest
 export const VAPID_KEY='BCzKMTqETkPaeKgKqQgHIe9fWo28--WM3W5uJKrxEZEkcnGRJ0YjCEkD3Fz2JtJLa0I0IrFT01_tH-gchFRGKDk'
 
 export const SUPPORT_EMAIL='rafeeqapp.eg@gmail.com'
-export const OWNER_EMAILS=['iamahmedgamal.ag@gmail.com','rafeeqapp.eg@gmail.com']
+export const OWNER_EMAILS=['iamahmedgamal.ag@gmail.com','rafeeqapp.eg@gmail.com','ahmedgamalhq@gmail.com']

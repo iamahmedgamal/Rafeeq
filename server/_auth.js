@@ -1,7 +1,7 @@
 import { getWebApiKey } from './_firebaseAdmin.js'
 
 const PROJECT = process.env.FIREBASE_PROJECT_ID || 'rafeeq-22196'
-const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com'])
+const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'])
 
 // يتحقق إن اللي بينادي مشرف مسجّل (بريد موثّق) وعنده الصلاحية المطلوبة.
 // perm = null → لازم يكون مالك أو superadmin.
