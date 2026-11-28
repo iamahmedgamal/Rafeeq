@@ -105,7 +105,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
         </select>
         <Button onClick={()=>download('rafeeq-'+kind+'.csv',['id','source','verifiedAt',...CATALOG_TYPES[kind].fields].join(',')+'\n','text/csv')}>قالب CSV</Button>
         <Button onClick={()=>download('rafeeq-'+kind+'.json',JSON.stringify({schemaVersion:1,rows:[]},null,2),'application/json')}>قالب JSON</Button>
-        <label className="grid w-full min-w-0 max-w-full gap-1 text-sm font-bold">معاينة ملف<input className="w-full min-w-0 max-w-full text-xs" type="file" accept=".json,.csv" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';preview(file)}}/></label>
+        <label className="grid w-full min-w-0 max-w-full gap-1 text-sm font-bold">معاينة ملف<span className="inline-flex min-h-11 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2 text-[13px] font-semibold text-nile transition-colors hover:bg-paper sm:min-h-9 sm:py-1.5 dark:border-night-line dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night">اختيار ملف JSON أو CSV</span><input className="hidden" type="file" accept=".json,.csv" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';preview(file)}}/></label>
         <label className="grid w-full gap-1 text-sm font-bold">لصق JSON للمراجعة<textarea aria-label="JSON للمراجعة" dir="ltr" className={inputCls} rows={5} value={pasted} disabled={busy} onChange={e=>setPasted(e.target.value)}/></label>
         <Button disabled={busy||!pasted.trim()} onClick={()=>preview(new File([pasted],'pasted.json',{type:'application/json'}))}>معاينة JSON قبل النشر</Button>
         <p className="w-full text-xs leading-5">نفس مسار الملف: اختار نوع البيانات، راجع كل صف والمصدر والفرق قبل النشر. مفيش تحديث فوري أو ختم تحقق تلقائي لمجرد الاستيراد، والوصول للتطبيق مرتبط بالنسخة الداعمة والكاش.</p>
@@ -141,3 +141,4 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
     </Card>
   </div>
 }
+
