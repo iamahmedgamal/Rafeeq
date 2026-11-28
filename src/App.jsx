@@ -842,7 +842,11 @@ function Inbox({msgs,onOpenMsg}){
         </div>
         {isActionable&&<ChevronLeft size={16} className="mt-1 shrink-0 text-brand"/>}
       </button>
-    })}</div>:<p className="py-6 text-center text-xs text-slate-500">مفيش رسائل أو إشعارات دلوقتي.</p>}
+    })}</div>:<div className="flex flex-col items-center gap-2 px-2 py-8 text-center">
+      <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><Bell size={20}/></span>
+      <p className="text-xs font-bold text-nile dark:text-white">مفيش رسائل أو إشعارات دلوقتي.</p>
+      <p className="max-w-[36ch] text-[11px] leading-5 text-slate-500 dark:text-slate-400">هتلاقي هنا تنبيهات المواقيت والتحديثات وردود رفيق على رسائلك.</p>
+    </div>}
   </div>
 }
 
