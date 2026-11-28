@@ -713,7 +713,9 @@ function Report({s}){
 }
 
 const secs=t=>t?.seconds||0
-const tAgo=t=>{const d=Date.now()/1000-secs(t);return !secs(t)?'':d<60?'دلوقتي':d<3600?Math.floor(d/60)+' د':d<86400?Math.floor(d/3600)+' س':new Date(secs(t)*1000).toLocaleDateString('ar-EG-u-nu-latn')}
+const tsSecs=t=>{if(!t)return 0;if(t.seconds)return t.seconds;if(typeof t.toDate==='function')return t.toDate().getTime()/1000;if(t instanceof Date)return t.getTime()/1000;if(typeof t==='number')return t>1e12?t/1000:t;if(typeof t==='string'){const m=Date.parse(t);return Number.isNaN(m)?0:m/1000}return 0}
+const dmyOf=ms=>{const d=new Date(ms);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+const tAgo=t=>{const s=tsSecs(t);const d=Date.now()/1000-s;return !s?'':d<60?'دلوقتي':d<3600?Math.floor(d/60)+' د':d<86400?Math.floor(d/3600)+' س':dmyOf(s*1000)}
 
 function useMyTickets(){
   const [u,setU]=useState(auth.currentUser),[source,setSource]=useState({uid:null,state:'loading',items:[]}),[revision,setRevision]=useState(0)
@@ -851,7 +853,7 @@ function Inbox({msgs,onOpenMsg}){
         <div className="min-w-0 flex-1 space-y-0.5">
           <p className="text-[13px] font-bold text-nile dark:text-white">{x.title}</p>
           <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{x.body}</p>
-          <p className="text-[10px] text-slate-400">{tAgo(x.ts)}{isActionable?' · اضغط لفتح المشاركة ←':''}</p>
+          <p className="text-[10px] text-slate-400">{[tAgo(x.ts),isActionable?'اضغط لفتح المشاركة ←':''].filter(Boolean).join(' · ')}</p>
         </div>
         {isActionable&&<ChevronLeft size={16} className="mt-1 shrink-0 text-brand"/>}
       </button>

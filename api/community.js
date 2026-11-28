@@ -224,6 +224,24 @@ async function sendFcmToUid(sa, base, fsHeaders, targetUid, title, body, dataPay
   } catch {}
 }
 
+// Deleting a post or comment leaves its inbox notifications behind unless we remove them here.
+// Best effort: a failure never blocks the delete. Capped at 200 docs per call (free-tier writes).
+export async function removeInboxForTarget(base, fsHeaders, field, value) {
+  try {
+    if (!['postId', 'commentId'].includes(field) || !value || !isSafeId(value)) return 0
+    const qRes = await fetch(`${base}:runQuery`, {
+      method: 'POST',
+      headers: fsHeaders,
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'messages' }], where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: String(value) } } }, limit: 200 } })
+    })
+    if (!qRes.ok) return 0
+    const names = (await qRes.json()).map(row => row?.document?.name).filter(Boolean)
+    if (!names.length) return 0
+    const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: names.map(name => ({ delete: name })) }) })
+    return r.ok ? names.length : 0
+  } catch { return 0 }
+}
+
 async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, body, postId, fromType = 'community_mention', commentId = '') {
   if (!targetUid || !isSafeId(targetUid)) return
   try {
@@ -859,6 +877,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const deletionChanges={status:delStatus,deletedByUser:isUserSelfDelete,deletedAt: nowIso,updatedAt:nowIso,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
       const r = await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(deletionRaw.name,deletionChanges,{updateTime:deletionRaw.updateTime}),...rewardWrites]})})
       if (!r.ok) return res.status(409).json({ error: 'تعذر الحذف' })
+      await removeInboxForTarget(base, fsHeaders, targetType === 'post' ? 'postId' : 'commentId', targetType === 'post' ? postId : commentId)
       return res.status(200).json({ ok: true })
     }
 
@@ -1152,6 +1171,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       writes.push({currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'moderate_community_content',targetPath,reportId:reportId||'',previousStatus:fromFsDoc(moderationRaw).status||'',nextStatus}),ts:{timestampValue:nowIso}}}})
       const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
       if (!r.ok) return res.status(409).json({ error: 'المحتوى أو البلاغ اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي. حدّث وراجع تاني.' })
+      if (nextStatus === 'deleted') await removeInboxForTarget(base, fsHeaders, targetType === 'post' ? 'postId' : 'commentId', targetType === 'post' ? postId : commentId)
       return res.status(200).json({ ok: true })
     }
 
