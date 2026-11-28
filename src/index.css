@@ -297,6 +297,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   --c-mint-wash: 232 240 255; --c-ink: 30 41 59; --c-night: 10 20 44;
   --c-night-2: 17 32 66; --c-night-line: 36 56 100;
 }
+[data-theme="graphite_slate"] {
+  --c-brand: 71 85 105; --c-brand-light: 203 213 225; --c-nile: 30 41 59;
+  --c-paper: 245 246 248; --c-line: 223 227 233; --c-mint: 203 213 225;
+  --c-mint-wash: 232 236 241; --c-ink: 24 30 40; --c-night: 12 14 18;
+  --c-night-2: 20 23 29; --c-night-line: 42 47 58;
+}
 [data-theme="warm_night"] {
   --c-brand: 174 80 8; --c-brand-light: 253 186 116; --c-nile: 120 53 15;
   --c-paper: 255 251 242; --c-line: 238 226 207; --c-mint: 253 230 138;
