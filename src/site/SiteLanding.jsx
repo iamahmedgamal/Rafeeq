@@ -414,7 +414,7 @@ export default function SiteLanding() {
           <div>
             <h4>{tx('أدلة', 'Guides')}</h4>
             <ul>
-              {[['/services', tx('المصالح الحكومية', 'Government services')], ['/transit', tx('المواصلات', 'Transit')], ['/schools', tx('المدارس', 'Schools')], ['/help', tx('المساعدة', 'Help')], ['/about', tx('عن رفيق', 'About')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
+              {[['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')], ['#pro', tx('رفيق برو', 'Rafeeq Pro')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
             </ul>
           </div>
           <div>
