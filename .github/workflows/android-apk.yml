@@ -204,20 +204,34 @@ jobs:
           npx cap sync android
       - name: Build Play Store AAB (clean manifest without REQUEST_INSTALL_PACKAGES)
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
-        working-directory: android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS || secrets.ANDROID_KEY_PASSWORD }}
+          VITE_ANDROID_RELEASE_VERSION: ${{ steps.plan.outputs.version }}
+          VITE_ANDROID_RELEASE_BUILD: ${{ steps.plan.outputs.build }}
         run: |
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            # Play flavour: web bundle with the in-app APK self-update switched off, Play target API
+            VITE_PLAY_BUILD=1 npm run build
+            cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+            npx cap copy android
+            bash scripts/play-sdk-bump.sh apply
+            cd android
             echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
             ./gradlew bundleRelease \
               -Pandroid.injected.signing.store.file="$PWD/app/release.keystore" \
               -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
               -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
               -Pandroid.injected.signing.key.password="$KEY_PASS"
+            cd ..
+            # back to the direct-APK flavour for the steps below (current SDK, self-update web bundle)
+            bash scripts/play-sdk-bump.sh restore
+            rm -f android/app/release.keystore
+            npm run build
+            cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+            npx cap copy android
           else
             echo "Skipping Play AAB: ANDROID_KEYSTORE_BASE64 secret not set."
           fi

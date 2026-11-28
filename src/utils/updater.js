@@ -1,4 +1,6 @@
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.13'
+// Google Play build: the store owns updates, so the in-app APK self-update path stays off.
+export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
 export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 305
 export const APP_RELEASE_NOTES = "إيه الجديد في رفيق:\n- «مصروفاتك» بقت قسم لوحده في الصفحة الرئيسية، ومعاه ودجت المصاريف.\n- «بطاقة اليوم»: بطاقة جديدة كل يوم تحفظها وتبعتها لأي حد.\n- الصفحة الرئيسية مترتبة بالأولويات، وألوان أوضح في كل الثيمات.\n- ودجت الصلاة بالتاريخ الهجري وأيقونة طور القمر.\n- تجميع الأوراق الحكومية (جواز، رخصة، بطاقة، جواز زواج) وتحديث رسوم ومواقف المواصلات.\n- «بدّل منتجك»: بيانات منتجات وعلامات أكتر بمصادرها، وعلامات كتير بقت «مش مقاطعة» بمصدر، وشعارات أكتر.\n- تقدر ترتّب أقسام الصفحة الرئيسية زي ما تحب ويفضل محفوظ على موبايلك، وترجّع الترتيب الأصلي في أي وقت.\n- المدارس بفلتر المناطق، و«اسأل مجرّب» أنضف وأسهل.\n- إصلاح رسالة الراديو اللي كانت بتفضل ظاهرة."
 
@@ -16,6 +18,7 @@ export async function installedAppVersion() {
 }
 
 export async function checkForAppUpdate(manifestUrl = 'https://rafeeq-eg.vercel.app/api/account?action=android_release') {
+  if (IS_PLAY_BUILD) return null
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 4000)
   try {
@@ -36,6 +39,7 @@ export async function checkForAppUpdate(manifestUrl = 'https://rafeeq-eg.vercel.
 }
 
 export async function applyOtaOrStoreUpdate(updateInfo, fallbackStoreUrl = '') {
+  if (IS_PLAY_BUILD) return { mode: 'none', ok: false }
   if (updateInfo?.bundleUrl && window.Capacitor?.Plugins?.CapacitorUpdater) {
     const updater = window.Capacitor.Plugins.CapacitorUpdater
     const v = await updater.download({ url: updateInfo.bundleUrl, version: updateInfo.version })
@@ -51,6 +55,7 @@ export async function applyOtaOrStoreUpdate(updateInfo, fallbackStoreUrl = '') {
 }
 
 export async function downloadAndInstallApk(update, onProgress) {
+  if (IS_PLAY_BUILD) return false
   if (!update?.apkUrl || !update.apkSha256) return false
   try {
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
