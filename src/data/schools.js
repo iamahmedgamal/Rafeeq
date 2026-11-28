@@ -71,10 +71,20 @@ const SCHOOLS_RAW = [
     "area": "القاهرة · مدينة نصر",
     "address": "69 شارع أحمد الزمر، المنطقة الثامنة، مدينة نصر",
     "phone": "0222874391",
-    "fees": "التقدير التجميعي القديم غير مؤكد؛ اطلب مصروفات السنة والصف من المدرسة",
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 25,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 2025-10-02). غير مؤكدة؛ راجع المدرسة",
     "lat": 30.0491,
     "lng": 31.3564,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-futures-language-schools-nasr-city/",
+    "phones": ["0222874391","01285775847","01285800857"],
+    "stages": ["الإعدادي","الابتدائي","التمهيدي","الثانوي","الحضانة"],
+    "languages": ["الإنجليزية"],
+    "gender": "مختلط",
+    "certificates": ["ثانوية عامة مصرية"],
+    "accreditation": ["وزارة التربية والتعليم"],
+    "siteTypes": ["ناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2025-10-02",
+    "feeInfo": {"from":25000,"currency":"EGP","schoolYear":"2025/2026","byGrade":["KG 1 - 2: 25,000","Grade 1 - 12: 30,000"],"pageLastUpdated":"2025-10-02","status":"last known, confirm with school","notes":["المصروفات المدرسية للعام الدراسي 2025 / 2026 م","تشمل المصروفات الكتب الوزارية","رسوم تقديم 2,500 جنيه مصري","رسوم ابليكشن 1500 جنيه مصري","رسوم الباص 25,000 جنيه مصري","سن القبول لمرحلة التمهيدي 3 سنوات (Pre-KG)","سن القبول للحضانة 3 سنوات و 6 أشهر  (KG)","كثافة الفصل 27 طالب كحد أقصي"]}
   },
   {
     "id": "rfq-school-2a4ee1da250d32ae",
@@ -83,10 +93,20 @@ const SCHOOLS_RAW = [
     "area": "القاهرة · مدينة نصر",
     "address": "مكرم عبيد، خلف السراج مول، مدينة نصر",
     "phone": "0222716974",
-    "fees": "التقدير التجميعي القديم غير مؤكد؛ اطلب مصروفات السنة والصف من المدرسة",
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 49,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 2025-11-16). غير مؤكدة؛ راجع المدرسة",
     "lat": 30.0561,
     "lng": 31.3452,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d9%88%d8%b1%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-horus-language-school/",
+    "phones": ["0222716974","01094908807","0222725768","0222716984"],
+    "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
+    "languages": ["الإنجليزية"],
+    "gender": "مختلط",
+    "certificates": ["ثانوية عامة مصرية"],
+    "accreditation": ["وزارة التربية والتعليم"],
+    "siteTypes": ["ناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2025-11-16",
+    "feeInfo": {"from":49000,"currency":"EGP","schoolYear":null,"byGrade":["KG 1 - 2: 2027","2027: 49,000","Grade 1 - 6: 41,500","Grade 7 - 9: 41,800"],"pageLastUpdated":"2025-11-16","status":"last known, confirm with school","notes":["المصروفات المدرسية للعام الدراسي  2025-2026 م","نشمل المصروفات الكتب والبوكلت والانشطه","رسوم تقديم 3,000 جنيه مصري(2027)","رسوم الابلكيشن 25,000 جنيه مصري(2027)","سن القبول لمرحلة الحضانة 3 سنوات و 8 أشهر في 1 أكتوبر","كثافة الفصل 28 طالب كحد أقصي","يفتح باب التقديم في شهر نوفمبر ويستمر حتي اكتمال الاعداد"]}
   },
   {
     "id": "rfq-school-f5b9dfb96983759a",
@@ -95,10 +115,20 @@ const SCHOOLS_RAW = [
     "area": "القاهرة · مدينة نصر",
     "address": "41 شارع المستشار حافظ بدوي، الحي السابع، مدينة نصر",
     "phone": "0222708479",
-    "fees": "التقدير التجميعي القديم غير مؤكد؛ اطلب مصروفات السنة والصف من المدرسة",
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 25,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 2026-04-29). غير مؤكدة؛ راجع المدرسة",
     "lat": 30.0468,
     "lng": 31.3341,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%84%d8%b3%d9%86-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-alsun-modern-school/",
+    "phones": ["0222708479","01000835819"],
+    "stages": ["الإعدادي","الابتدائي","التمهيدي","الثانوي","الحضانة"],
+    "languages": ["الإنجليزية","العربية"],
+    "gender": "مختلط",
+    "certificates": ["ثانوية عامة مصرية"],
+    "accreditation": ["وزارة التربية والتعليم"],
+    "siteTypes": ["ناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2026-04-29",
+    "feeInfo": {"from":25000,"currency":"EGP","schoolYear":null,"byGrade":["KG 1 - 2: 25,000","Grade 1 - 6: 25,000"],"pageLastUpdated":"2026-04-29","status":"last known, confirm with school","notes":["المصروفات المدرسية  للعام الدراسي 2025-2026 م","المصروفات شاملة الكتب الدراسية","رسوم الابلكيشن 1500 جنيه مصري","رسوم الباص 15,000 جنيه مصري","كثافة الفصول 30 طالب كحد أقصى","يفتح باب التقديم في يناير","سن القبول للتمهيدي 3 سنوات و 6 اشهر في 1 اكتوبر","سن القبول لمرحلة الحضانة 4 سنوات و 6 اشهر في 1 اكتوبر"]}
   },
   {
     "id": "rfq-school-d01a62bf4b5519ac",
@@ -404,12 +434,23 @@ const SCHOOLS_RAW = [
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "القاهرة · القاهرة الجديدة",
     "address": "الكمباوند الأول، طريق مدينة الرحاب الرئيسي، التجمع الأول، القاهرة الجديدة",
-    "phone": "",
+    "phone": "0223442588",
     "lat": 30.0573598,
     "lng": 31.4611801,
-    "url": "https://egyptschools.info/",
+    "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-cmis-cairo-modern-school/",
     "coordinatesNote": "صُححت 2026-11-27: موقع المدرسة يذكر العنوان: المجاورة الأولى، طريق مدينة الرحاب الرئيسي، التجمع الأول. كانت الإحداثيات القديمة أبعد بحوالي 5.3 كم. يوجد على خرائط جوجل فرع آخر بنفس الاسم في قصر الدوبارة، لا علاقة له بالصف. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
-    "sourceUrl": "https://cmsamerican.com/contact/"
+    "sourceUrl": "https://cmsamerican.com/contact/",
+    "phones": ["0223442588","01001781924","01143834000","01118200288"],
+    "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
+    "languages": ["إنجليزي أمريكي"],
+    "gender": "بنات",
+    "certificates": ["الدبلومة الأمريكية"],
+    "accreditation": ["Advancing Excellence In Education Worldwide - ADVANC ED","وزارة التربية والتعليم"],
+    "siteTypes": ["إنترناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2026-03-11",
+    "feeInfo": {"from":91000,"currency":"EGP","schoolYear":null,"byGrade":["KG 1 - 2: 91,000","Grade 1 - 6: 95,000","Grade 7 -9: 104,000"],"pageLastUpdated":"2026-03-11","status":"last known, confirm with school","notes":["المصروفات المدرسية للعام الدراسي 2026-2027 م","تشمل المصروفات رسوم تعليم والكتب","رسوم ابليكشن 2,000 جنيه مصري","رسوم تسجيل 5,000 جنيه مصري","رسوم الباص 30,000 جنيه مصري","سن القبول لمرحلة الحضانة 4 سنوات","يفتح باب التقديم في شهر","نوفمبر"]},
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 91,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 2026-03-11). غير مؤكدة؛ راجع المدرسة"
   },
   {
     "id": "rfq-school-35cd6b47d0401a2b",
@@ -438,12 +479,23 @@ const SCHOOLS_RAW = [
     "type": "لغات / خاص",
     "area": "الجيزة · فيصل والهرم",
     "address": "153 زاوية أبو مسلم، أبو الهول، الهرم، الجيزة",
-    "phone": "",
+    "phone": "01210588867",
     "lat": 29.9508862,
     "lng": 31.1638329,
-    "url": "https://egyptschools.info/",
+    "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d8%ac%d9%84%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%ac%d9%8a%d8%b2%d8%a9-eagles-language-school-giza/",
     "coordinatesNote": "صُححت 2026-11-27: العنوان من دليل IECF: 153 زاوية أبو مسلم، أبو الهول، الهرم، الجيزة (مصدر غير رسمي مؤرخ؛ دبوس خرائط جوجل في زاوية أبو مسلم يتفق معه). كانت الإحداثيات القديمة أبعد بحوالي 6 كم. يوجد فرع آخر باسم Eagles في العبور، منفصل. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
-    "sourceUrl": "https://www.iecf-edu.com/ar/education/schools?page=136"
+    "sourceUrl": "https://www.iecf-edu.com/ar/education/schools?page=136",
+    "phones": ["01210588867","01288803957","0233626633"],
+    "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
+    "languages": ["إنجليزي أمريكي","الإنجليزية","العربية"],
+    "gender": "مختلط",
+    "certificates": ["ثانوية عامة مصرية"],
+    "accreditation": ["American International Accreditation Association-AIAA"],
+    "siteTypes": ["ناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2023-09-19",
+    "feeInfo": {"from":9000,"currency":"EGP","schoolYear":null,"byGrade":["KG1: 9,000"],"pageLastUpdated":"2023-09-19","status":"last known, confirm with school","notes":["مصروفات العام الدراسى 2023-2024 م"]},
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 9,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 2023-09-19). غير مؤكدة؛ راجع المدرسة"
   },
   {
     "id": "rfq-school-e8d395dee962dd0e",
@@ -485,7 +537,18 @@ const SCHOOLS_RAW = [
         "url": "https://mhischool.net/contact/",
         "checkedAt": "2026-11-22"
       }
-    }
+    },
+    "phones": ["+20224713332","0224700407"],
+    "stages": ["الإعدادي","الابتدائي","التمهيدي","الثانوي","الحضانة"],
+    "languages": ["الإنجليزية"],
+    "gender": "مختلط",
+    "certificates": ["الدبلومة الأمريكية","شهادة البكالوريا الدولية - (IB)"],
+    "accreditation": ["Cognia","the IB World Organization"],
+    "siteTypes": ["إنترناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2025-10-19",
+    "feeInfo": {"from":109000,"currency":"EGP","schoolYear":"2025/2026","byGrade":["Pre-KG: 80,000","KG 1 -2: 109,000","Grade1-6: 126,500","9 - Grade 7: 132,000","American: 150,000"],"pageLastUpdated":"2025-10-19","status":"last known, confirm with school","notes":["المصروفات المدرسية للعام الدراسي 2026/2025 م","تشمل المصروفات رسوم تعليم فقط","رسوم تقديم 1,000 جنيه مصري","رسوم تسجيل 8,000 جنيه مصري","للمزيد من المعلومات عن المصروفات اضغط هنا..","مصروفات الباص لأقل مسافة 24,000جنيه مصري","مصروفات الكتب 3,000 - 20,000 جنيه مصري","سن القبول لمرحلة التمهيدي (Pre-KG) سنتين و 6 أشهر في شهر أكتوبر"]},
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 109,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 2025-10-19). غير مؤكدة؛ راجع المدرسة"
   },
   {
     "id": "rfq-school-0056a10bb6e8197b",
@@ -532,7 +595,18 @@ const SCHOOLS_RAW = [
       }
     },
     "coordinatesNote": "صُححت 2026-11-27: موقع المدرسة الرسمي (SABIS) يذكر الحرم في الحي الخامس بالقاهرة الجديدة (Fifth Urban Community). الإحداثيات من دبوس خرائط جوجل (OPERATIONAL) بنفس العنوان، وكانت القديمة أبعد بحوالي 8.4 كم. عنوان الشارع القديم 'اللوتس' غير مؤكد من مصدر رسمي فتُرك كما هو.",
-    "sourceUrl": "https://isccairo.sabis.net/"
+    "sourceUrl": "https://isccairo.sabis.net/",
+    "phones": ["+20225428777","01006069008","01006069004","01006069005"],
+    "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
+    "languages": ["الإنجليزية"],
+    "gender": "مختلط",
+    "certificates": ["SABIS Diploma","الدبلومة الأمريكية","الشهادة البريطانية - (IG)"],
+    "accreditation": ["the SABIS® Educational System™"],
+    "siteTypes": ["إنترناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2025-10-12",
+    "feeInfo": {"from":138000,"currency":"EGP","schoolYear":null,"byGrade":["KG 1 - 2: 138,000","Grade 1: 167,700","Grade 6: 185,000","Grade 7: 187,000"],"pageLastUpdated":"2025-10-12","status":"last known, confirm with school","notes":["المصروفات","المدرسية للعام الدراسي 2025-2026 م","تشمل المصروفات رسوم التعليم","كثافة كل فصل حوالي 29 طالب","رسوم الباص 34,000 جنيه مصري حسب المسافة.","سن القبول لمرحلة الحضانة (KG) 3 سنوات و 6 أشهر في 1 أكتوبر","يفتح باب التقديم في شهر نوفمبر","يتم تدريس اللغة الثانية من الصف السادس (Grade 6)"]},
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 138,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 2025-10-12). غير مؤكدة؛ راجع المدرسة"
   },
   {
     "id": "rfq-school-2edf7bbaf9ec3935",
@@ -596,7 +670,18 @@ const SCHOOLS_RAW = [
         "url": "https://www.stfatima.edu.eg/british/contact/",
         "checkedAt": "2026-11-22"
       }
-    }
+    },
+    "phones": ["+20222600961","0222600963","0222600965"],
+    "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
+    "languages": ["إنجليزي أمريكي","إنجليزي بريطاني","الإنجليزية"],
+    "gender": "مختلط",
+    "certificates": ["الدبلومة الأمريكية","الشهادة البريطانية - (IG)","ثانوية عامة مصرية"],
+    "accreditation": ["Advancing Excellence In Education Worldwide - ADVANC ED","Britsh Council","Cambridge Assessment International Education","Pearson - Edexcel","وزارة التربية والتعليم"],
+    "siteTypes": ["إنترناشونال","ناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2026-02-17",
+    "feeInfo": {"from":35100,"currency":"EGP","schoolYear":"2025/2026","byGrade":["Grade 1 - 12: 35,100","بداية مصروفات قسم الانترناشونال: 110,000"],"pageLastUpdated":"2026-02-17","status":"last known, confirm with school","notes":["المصروفات المدرسية للعام الدراسي 2025 / 2026 م","تشمل المصروفات المدرسية الكتب الدراسية","كثافة الفصل 25 طالب كحد أقصي","رسوم الباص 19,000 جنيه مصري","سن القبول لمرحلة الحضانة 5 سنوات لقسم الناشونال","اجازة المدرسة الأسبوعية يومي الجمعة و الأحد","بداية مصروفات قسم الناشونال"]},
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 35,100 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 2026-02-17). غير مؤكدة؛ راجع المدرسة"
   },
   {
     "id": "rfq-school-4449211eab9d966b",
@@ -604,10 +689,20 @@ const SCHOOLS_RAW = [
     "type": "رسمية لغات (تجريبي)",
     "area": "القاهرة · مصر الجديدة",
     "address": "مصر الجديدة، القاهرة",
-    "phone": "",
+    "phone": "0222914553",
     "lat": 30.0912,
     "lng": 31.3245,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
+    "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
+    "languages": ["الإنجليزية"],
+    "gender": "مختلط",
+    "certificates": ["ثانوية عامة مصرية"],
+    "accreditation": ["وزارة التربية والتعليم"],
+    "siteTypes": ["تجريبية"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2025-10-14",
+    "feeInfo": {"from":2428,"currency":"EGP","schoolYear":"2025/2026","byGrade":["KG 1: 2,428","KG 2: 1,875","الصف الاول الابتدائي حتى السادس الابتدائي: 2,125","الصف الاول والثاني الاعدادي: 2,645","الصف الثالث الاعدادي: 2,445"],"pageLastUpdated":"2025-10-14","status":"last known, confirm with school","notes":["المصروفات المدرسية للعام الدراسي 2026/2025 م","المصروفات من وزارة التربية والتعليم قد تختلف بوجود رسوم اخري بالمدرسة","كثافة الفصول في المدارس الرسمية تصل الي 50 طالب","يفتح التقديم في شهر يونيو","سن القبول من سن 5 سنوات و الأولوية لكبار السن","يشترط في المدارس الرسمية المربع السكني","يتم تدريس اللغة الثانية من الصف الأول الاعدادي"]},
+    "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 2,428 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 2025-10-14). غير مؤكدة؛ راجع المدرسة"
   },
   {
     "id": "rfq-school-0fb40c132cace0c0",
@@ -810,7 +905,16 @@ const SCHOOLS_RAW = [
         "url": "https://ncbis.co.uk/contact/",
         "checkedAt": "2026-11-22"
       }
-    }
+    },
+    "phones": ["+20225657115","0225657120","0225657121"],
+    "stages": ["الإعدادي","الابتدائي","التمهيدي","الثانوي","الحضانة"],
+    "languages": ["إنجليزي بريطاني"],
+    "gender": "مختلط",
+    "certificates": ["الشهادة البريطانية - (IG)","شهادة البكالوريا الدولية - (IB)"],
+    "accreditation": ["British Schools in the Middle East (BSME)","British Schools Overseas - BSO","Cambridge Assessment International Education","Council of British International Schools (COBIS)","Council of International Schools-CIS","Pearson - Edexcel","the IB World Organization"],
+    "siteTypes": ["إنترناشونال"],
+    "source": "egyptschools.info",
+    "sourceUpdatedAt": "2025-12-04"
   },
   {
     "id": "rfq-school-6bd68ae3401b1a2d",

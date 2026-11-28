@@ -17,7 +17,20 @@ export function hasCatalogCoordinates(item) {
 
 export function schoolRegion(school) {
   const explicit = getGovernorate(school.gov)
-  return explicit === 'أخرى' ? getGovernorate(`${school.area || ''} ${school.address || ''} ${school.name || ''}`) : explicit
+  const text = `${school.area || ''} ${school.address || ''} ${school.name || ''}`
+  const region = explicit === 'أخرى' ? getGovernorate(text) : explicit
+  if (region !== 'أخرى') return region
+  // Governorates the shared place helper does not know: Sinai, Red Sea, Matrouh and New Valley schools.
+  if (/(سيناء|العريش|شرم الشيخ|طور سيناء|دهب|البحر الأحمر|الغردقة|سفاجا)/.test(text)) return 'سيناء والبحر الأحمر'
+  if (/(مطروح|العلمين|الضبعة|سيوة|الوادي الجديد|الخارجة|الداخلة)/.test(text)) return 'مطروح والوادي الجديد'
+  return 'أخرى'
+}
+
+// Search text for a school. A road name in the address ("طريق القاهرة الإسكندرية الصحراوي") is not a place the school is in,
+// so it must not make a city search match schools that only sit on that road.
+export function schoolSearchKey(school) {
+  const key = catalogSearchKey([school.name, school.gov, school.area, school.address, school.type].filter(Boolean).join(' '))
+  return key.replace(/طريق(?:\s+[^\s،,\-–/]+){0,2}\s*[/\-–]?\s*(?:ال)?اسكندري[ةه]/g, ' ').replace(/\s+/g, ' ')
 }
 
 const schoolAliases = value => Array.isArray(value) ? value.filter(x => typeof x === 'string' && x.trim()) : []

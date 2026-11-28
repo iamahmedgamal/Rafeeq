@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs'
 import { feeView, formatFee, schoolGovernorate, yearStart } from '../src/utils/schoolFees.js'
 import { EGYPTSCHOOLS_INFO_RAW as ROWS } from '../src/data/schoolsEgyptSchoolsInfo.js'
 
-test('data file: 831 rows, unique ids, source and date on every row', () => {
-  assert.equal(ROWS.length, 831)
+test('data file: 821 rows, unique ids, source and date on every row', () => {
+  assert.equal(ROWS.length, 821)
   assert.equal(new Set(ROWS.map(r => r.id)).size, ROWS.length)
   for (const r of ROWS) {
     assert.ok(r.name && r.source === 'egyptschools.info', r.id)

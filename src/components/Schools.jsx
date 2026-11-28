@@ -11,7 +11,7 @@ import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCi
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE, loadEgyptSchoolsInfo } from '../data/schools'
 import { feeView, schoolStages, UNCONFIRMED_LABEL } from '../utils/schoolFees'
-import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion, schoolFieldEvidence } from '../utils/catalogBrowse'
+import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRegion, schoolSearchKey, schoolFieldEvidence } from '../utils/catalogBrowse'
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
 import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
@@ -170,7 +170,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
     return ['الكل', ...[...set].sort((a, b) => a.localeCompare(b, 'ar'))]
   }, [allSchools, region, areaFilter, stage, filter])
 
-  const regions = ['الكل', 'القاهرة', 'الجيزة و6 أكتوبر', 'الإسكندرية', 'الدلتا والقناة', 'الصعيد', 'أخرى']
+  const regions = ['الكل', 'القاهرة', 'الجيزة و6 أكتوبر', 'الإسكندرية', 'الدلتا والقناة', 'الصعيد', 'سيناء والبحر الأحمر', 'مطروح والوادي الجديد', 'أخرى']
 
   const areas = useMemo(() => {
     const set = new Set()
@@ -184,7 +184,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
   // Search key and region are computed once per data change, not on every keystroke.
-  const indexed = useMemo(() => allSchools.map(s => ({ s, key: catalogSearchKey([s.name, s.gov, s.area, s.address, s.type].filter(Boolean).join(' ')), region: schoolRegion(s) })), [allSchools])
+  const indexed = useMemo(() => allSchools.map(s => ({ s, key: schoolSearchKey(s), region: schoolRegion(s) })), [allSchools])
   const stages = useMemo(() => {
     const set = new Set()
     allSchools.forEach(s => schoolStages(s).forEach(x => set.add(x)))
