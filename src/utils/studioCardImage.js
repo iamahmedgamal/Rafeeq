@@ -1,4 +1,5 @@
 import { toLatinDigits } from './fees.js'
+import { SITE_HOST } from './apiBase.js'
 import { CARD_FORMATS, CARD_KINDS, CARD_PALETTES, studioCardCopy } from './cardsStudio.js'
 
 const font = "Alexandria, system-ui, sans-serif"
@@ -124,7 +125,7 @@ export async function generateStudioCardPng(template, format='square') {
   drawBlock(ctx,body,x,top+(heading?.height||0)+gap,textWidth)
 
   const host=!devotional&&template.source?new URL(template.source).hostname:''
-  const source=template.attribution||(host==='rafeeq-eg.vercel.app'?'':host)
+  const source=template.attribution||(host===SITE_HOST?'':host)
   if(source){
     ctx.fillStyle=ink
     ctx.direction=textDirection(source)
@@ -146,6 +147,6 @@ export async function generateStudioCardPng(template, format='square') {
   ctx.textAlign='left'
   ctx.direction='ltr'
   ctx.font=`500 20px ${font}`
-  ctx.fillText('rafeeq-eg.vercel.app',margin,h-66)
+  ctx.fillText(SITE_HOST,margin,h-66)
   return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
 }

@@ -1,4 +1,5 @@
 import { toLatinDigits } from './fees.js'
+import { SITE_HOST } from './apiBase.js'
 import { generateStudioCardPng } from './studioCardImage.js'
 export { generateStudioCardPng } from './studioCardImage.js'
 import { registerModal } from './modalStack.js'
@@ -111,17 +112,17 @@ function drawBrandedHeader(ctx, w, { badge = 'تطبيق رفيق · Rafeeq', ti
   ctx.textAlign = 'right'
   ctx.fillStyle = '#F4B942'
   ctx.font = `700 16px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(toLatinDigits(badge), w - 120, 40, w - 156)
+  ctx.fillText(toLatinDigits(badge), w - 136, 40, w - 192)
 
   ctx.fillStyle = '#F7F8F4'
   ctx.font = `800 27px ${RAFEEQ_FONT_FAMILY}`
-  const titleLines = wrapRtlLines(ctx, title, w - 156)
+  const titleLines = wrapRtlLines(ctx, title, w - 192)
   const shown = titleLines.length > 2 ? [titleLines[0], titleLines.slice(1).join(' ')] : titleLines
-  shown.forEach((line, i) => ctx.fillText(line, w - 120, 73 + i * 32, w - 156))
+  shown.forEach((line, i) => ctx.fillText(line, w - 136, 73 + i * 32, w - 192))
 
   ctx.fillStyle = '#BDE5D9'
   ctx.font = `600 17px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(toLatinDigits(subtitle), w - 120, 135, w - 156)
+  ctx.fillText(toLatinDigits(subtitle), w - 136, 135, w - 192)
 }
 
 function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في كل خطوة') {
@@ -140,7 +141,7 @@ function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في كل خ
   ctx.textAlign = 'right'
   ctx.fillStyle = '#BDE5D9'
   ctx.font = `600 14px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(RAFEEQ_OFFICIAL_URL, w - 96, y + 58, w - 132)
+  ctx.fillText(SITE_HOST, w - 96, y + 58, w - 132)
 }
 
 function openPngPreviewOverlay(dataUrl, blob, filename, title) {
@@ -273,13 +274,11 @@ export async function generateFamilyHealthCardPng({ meds = [], vaccines = [], in
   const w = 960
   const activeMeds = meds.filter(m=>!m.stopped&&(m.ongoing||Number(m.taken||0)<Number(m.total)))
   const upcomingVacs = includeVaccines ? vaccines : []
-  const vacSectionHeight = includeVaccines ? Math.max(1, Math.min(upcomingVacs.length, 6)) * 38 + 76 : 0
+  const vacSectionHeight = includeVaccines ? Math.max(58, Math.min(upcomingVacs.length, 6) * 34 + 24) : 0
+  const medsSectionHeight = activeMeds.length ? activeMeds.length * 84 : 78
   const h = Math.max(
-    includeVaccines ? 640 : 520,
-    185 +
-      Math.max(1, activeMeds.length) * 86 +
-      vacSectionHeight +
-      115
+    includeVaccines ? 520 : 400,
+    200 + medsSectionHeight + (includeVaccines ? 30 + vacSectionHeight : 0) + 34 + 82
   )
 
   const canvas = document.createElement('canvas')
