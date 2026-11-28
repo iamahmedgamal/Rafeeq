@@ -594,6 +594,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     setRadioErr('')
     haptic(10)
     if (radioOn && forceIdx === null) {
+      // Android: a real pause keeps the notification with Play/Pause; playing again restarts the live stream.
+      if (isAndroidNative && cap.Plugins.MediaNotif.pauseNative) {
+        try { await cap.Plugins.MediaNotif.pauseNative(); setRadioOn(false); return } catch {}
+      }
       if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
       setRadioOn(false)
       syncMediaPlaybackNotif(false)
@@ -1328,7 +1332,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
           <button type="button" onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
-            {radioLoading ? (en?'Starting… may take a moment · tap to cancel':'جاري التشغيل… قد ياخد لحظات · اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
+            {radioLoading ? (en?'Starting… may take a moment · tap to cancel':'جاري التشغيل… قد ياخد لحظات · اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Pause radio':'إيقاف مؤقت'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioErr && !radioOn && !radioLoading && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}

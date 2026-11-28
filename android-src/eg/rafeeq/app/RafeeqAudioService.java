@@ -31,6 +31,7 @@ public class RafeeqAudioService extends Service {
   // Short machine-readable reason for the last radio failure (resolve / mp_error / prepare_timeout / stall), shown in the app so a device failure can be diagnosed.
   static volatile String radioDetail = "";
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
+  public static final String ACT_PAUSE_ONLY = "eg.rafeeq.app.AUDIO_PAUSE_ONLY";
 
   private MediaPlayer player;
   // Experimental live-radio path: Media3 ExoPlayer with a small start buffer. Any failure before audio starts falls back to the MediaPlayer path below.
@@ -139,6 +140,11 @@ public class RafeeqAudioService extends Service {
       shutdownService();
       return START_NOT_STICKY;
     }
+    if (ACT_PAUSE_ONLY.equals(action)) {
+      pausedByFocusLoss = false;
+      if (isPlaying || preparing) pausePlayback();
+      return START_STICKY;
+    }
     if (ACT_PAUSE.equals(action)) {
       pausedByFocusLoss = false;
       if (isPlaying || preparing) pausePlayback();
@@ -204,6 +210,8 @@ public class RafeeqAudioService extends Service {
       shutdownService();
       return;
     }
+    // Media3 follows the https to http redirect itself, so it skips the separate resolve round trip (about 1 s).
+    if (liveStream && !exoDisabled && startExo(url)) return;
     try {
       final String targetUrl = url;
       final int gen = ++startGen;
@@ -238,7 +246,6 @@ public class RafeeqAudioService extends Service {
   }
 
   private void startResolvedUrl(String url) {
-    if (liveStream && !exoDisabled && startExo(url)) return;
     try {
       if (player != null) {
         try { player.release(); } catch (Exception ignored) {}
@@ -298,7 +305,7 @@ public class RafeeqAudioService extends Service {
       }
       releaseExoOnly();
       androidx.media3.exoplayer.DefaultLoadControl lc = new androidx.media3.exoplayer.DefaultLoadControl.Builder()
-        .setBufferDurationsMs(2500, 20000, 1000, 2500).build();
+        .setBufferDurationsMs(2500, 20000, 800, 2500).build();
       androidx.media3.datasource.DefaultHttpDataSource.Factory ds = new androidx.media3.datasource.DefaultHttpDataSource.Factory()
         .setUserAgent("Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8")
         .setAllowCrossProtocolRedirects(true)
@@ -361,7 +368,7 @@ public class RafeeqAudioService extends Service {
     exoDisabled = true;
     handler.removeCallbacks(exoStartTimeout);
     releaseExoOnly();
-    startResolvedUrl(url);
+    startUrl(url);
   }
 
   private void releaseExoOnly() {
