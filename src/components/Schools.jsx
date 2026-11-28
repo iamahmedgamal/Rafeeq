@@ -326,7 +326,7 @@ export default function Schools({ onOpenService, lang='ar' }) {
               </button>
             </div>
             {locationError && <p role="status" className="text-xs text-amber-800 dark:text-amber-300">{locationError}</p>}
-            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700">
+            <div className="rf-field flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700">
               <Search size={15} className="text-slate-400" />
               <input type="search" aria-label="ابحث في دليل المدارس" value={q} onChange={e => { setQ(e.target.value); setVisibleCount(PAGE_SIZE) }} placeholder="ابحث باسم المدرسة أو المنطقة أو العنوان..." className="w-full bg-transparent text-sm outline-none" />
             </div>

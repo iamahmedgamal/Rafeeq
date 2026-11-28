@@ -1065,7 +1065,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 {JUZ_START_PAGES.map((p, idx) => <option key={idx} value={idx + 1}>الجزء {idx + 1} (ص {p})</option>)}
               </select>
             </div>
-            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
+            <div className="rf-field flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
               <Search size={15} className="text-slate-400" />
               <input value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="أو ابحث باسم السورة..." className="w-full bg-transparent text-xs outline-none" />
             </div>
@@ -1202,7 +1202,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       {sub === 'adhkar' && (
         <div className="space-y-3">
           <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-night-2 space-y-2.5">
-            <div className="flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
+            <div className="rf-field flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
               <Search size={15} className="text-slate-400" />
               <input value={dhikrQ} onChange={e => setDhikrQ(e.target.value)} placeholder="ابحث في الأذكار أو الاستخارة أو السفر..." className="w-full bg-transparent text-xs outline-none" />
             </div>

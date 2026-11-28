@@ -1,6 +1,7 @@
 import { prayerCityLabel } from '../utils/prayerCities'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
@@ -77,6 +78,72 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['community','expenses','cards','products','services','transit','worship','family','bills','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
   const userOrderedCards=userOrder?[...userOrder.map(id=>baseItems.find(c=>c.id===id)).filter(Boolean),...baseItems.filter(c=>!userOrder.includes(c.id))]:baseItems
   const moveCard=(id,dir)=>{const ids=userOrderedCards.map(c=>c.id),i=ids.indexOf(id),j=i+dir;if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];saveOrder(ids)}
+  // Long-press drag reordering (pointer events; no dependency). Arrows stay as the keyboard fallback.
+  const cardRefs=useRef({})
+  const pressRef=useRef(null)
+  const pressTimer=useRef(null)
+  const dragState=useRef(null)
+  const [drag,setDrag]=useState(null)
+  const [ghost,setGhost]=useState(null)
+
+  const finishDrag=cancel=>{
+    const st=dragState.current
+    clearTimeout(pressTimer.current)
+    pressRef.current=null
+    if(st&&!cancel){
+      const ids=st.ids.slice(),from=ids.indexOf(st.id)
+      if(from>=0&&st.to!=null&&st.to!==from){ids.splice(from,1);ids.splice(st.to,0,st.id);saveOrder(ids)}
+    }
+    dragState.current=null;setDrag(null);setGhost(null)
+  }
+
+  const onCardPointerDown=(c,items,e)=>{
+    if(!editOrder)return
+    if(e.target.closest&&e.target.closest('[data-rf-arrow]'))return
+    pressRef.current={id:c.id,x:e.clientX,y:e.clientY,lastY:e.clientY,moved:false}
+    clearTimeout(pressTimer.current)
+    pressTimer.current=setTimeout(()=>{
+      const p=pressRef.current
+      if(!p||p.moved)return
+      const ids=items.map(it=>it.id)
+      const el=cardRefs.current[c.id]
+      const r=el?el.getBoundingClientRect():null
+      dragState.current={id:c.id,ids,to:ids.indexOf(c.id)}
+      setGhost(r?{x:r.left,y:r.top,w:r.width,h:r.height,dx:p.x-r.left,dy:p.y-r.top}:null)
+      setDrag({id:c.id,to:ids.indexOf(c.id),card:c})
+      try{if(navigator.vibrate)navigator.vibrate(12)}catch{}
+    },220)
+  }
+
+  useEffect(()=>{
+    if(!editOrder)return
+    const move=e=>{
+      const p=pressRef.current
+      if(!dragState.current){
+        if(!p)return
+        const dy=p.lastY-e.clientY
+        if(Math.abs(e.clientY-p.y)>8||Math.abs(e.clientX-p.x)>8){p.moved=true;clearTimeout(pressTimer.current)}
+        if(p.moved&&dy)window.scrollBy(0,dy)
+        p.lastY=e.clientY
+        return
+      }
+      const st=dragState.current
+      let best=st.to,bd=1e9
+      st.ids.forEach((id,idx)=>{const el=cardRefs.current[id];if(!el)return;const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const d=Math.hypot(e.clientX-cx,e.clientY-cy);if(d<bd){bd=d;best=idx}})
+      if(best!==st.to){st.to=best;setDrag(d=>d&&d.id===st.id?{...d,to:best}:d)}
+      setGhost(g=>g?{...g,x:e.clientX-g.dx,y:e.clientY-g.dy}:g)
+      if(e.clientY<90)window.scrollBy(0,-14)
+      else if(e.clientY>window.innerHeight-110)window.scrollBy(0,14)
+    }
+    const up=()=>finishDrag(false)
+    const cancel=()=>finishDrag(true)
+    window.addEventListener('pointermove',move,{passive:true})
+    window.addEventListener('pointerup',up)
+    window.addEventListener('pointercancel',cancel)
+    return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel)}
+  },[editOrder])
+
+  useEffect(()=>{if(!editOrder)finishDrag(true)},[editOrder])
 
   const famMeds=ls.getJson('rfq_fam_meds',[])
   const famMembers=ls.getJson('rfq_fam_members',[])
@@ -199,6 +266,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-[11px] font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
         </span>
       </div>
+      {editOrder&&<p className="px-0.5 pb-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want. The arrows still work with a keyboard.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه. الأسهم لسه شغالة للكيبورد.'}</p>}
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: '', ids: ['services','worship','transit','family','expenses','community','bills','vault','cards','products','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
@@ -210,10 +278,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             {items.map((c,cardIdx)=>{
               const Icon=c.I,isNew=!visited.includes(c.id)
               const tone='bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint'
-              return <button key={c.id} onClick={()=>{if(!editOrder)openPortal(c.id)}} className={(items.length%2===1&&cardIdx===items.length-1?'col-span-2 sm:col-span-1 ':'')+'rf-service-card rf-tap flex min-h-[96px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align}>
+              const isDragged=drag&&drag.id===c.id
+              const isTarget=drag&&drag.to===cardIdx&&drag.id!==c.id
+              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} className={(items.length%2===1&&cardIdx===items.length-1?'col-span-2 sm:col-span-1 ':'')+'rf-service-card rf-tap flex min-h-[96px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align+(editOrder?' select-none ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
                 <span className="flex w-full items-start justify-between">
                   <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>
-                  {editOrder&&<span className="flex gap-1"><span role="button" tabIndex={0} aria-label="فوق" onClick={e=>{e.stopPropagation();moveCard(c.id,-1)}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowUp size={16}/></span><span role="button" tabIndex={0} aria-label="تحت" onClick={e=>{e.stopPropagation();moveCard(c.id,1)}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowDown size={16}/></span></span>}
+                  {editOrder&&<span className="flex gap-1"><span data-rf-arrow role="button" tabIndex={0} aria-label={lang==='en'?'Move up':'حرّك لفوق'} onClick={e=>{e.stopPropagation();moveCard(c.id,-1)}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();moveCard(c.id,-1)}}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowUp size={16}/></span><span data-rf-arrow role="button" tabIndex={0} aria-label={lang==='en'?'Move down':'حرّك لتحت'} onClick={e=>{e.stopPropagation();moveCard(c.id,1)}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();moveCard(c.id,1)}}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowDown size={16}/></span></span>}
                   {!editOrder&&isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
                 <span className="block min-w-0 break-words">
@@ -227,6 +297,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       })}
     </section>
 
+    {drag&&ghost&&createPortal((()=>{const c=drag.card;const Ic=c.I;return <div aria-hidden="true" style={{position:'fixed',left:ghost.x,top:ghost.y,width:ghost.w,height:ghost.h,zIndex:95,pointerEvents:'none'}} className="rounded-[18px] border border-brand/60 bg-white p-3 shadow-2xl dark:border-brand dark:bg-night-2">
+      <span className="flex w-full items-start justify-between"><span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Ic size={17}/></span></span>
+      <span className="mt-2 block min-w-0 break-words text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+    </div>})(),document.body)}
     <button onClick={openTour} className="mx-auto flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-semibold text-brand"><HelpCircle size={14}/>{t('tourBtn')}</button>
   </div>
 }
