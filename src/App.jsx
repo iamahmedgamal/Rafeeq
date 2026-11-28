@@ -161,6 +161,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
     return <div className="space-y-3">
       <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2></div>
+      {!!rows.length&&(()=>{const gone=rows.some(r=>r.v?.removedVariant),n=Object.keys(missing).length,ready=!gone&&n===0
+        return <section aria-label="قبل ما تنزل" className={cardCls+' space-y-1 text-sm'}>
+          <p className="font-bold">قبل ما تنزل</p>
+          <p className={ready?'text-emerald':'text-slate-600 dark:text-slate-300'}>{gone?'فيه حالة اتحذفت من الخدمة. افتحها وراجع الأوراق الأول.':ready?'أوراقك كلها متعلّم عليها. راجع الرسوم قبل الدفع، لأنها بتتغير.':`لسه ناقصك ${n} ${n>10?'ورقة':'ورق'} من الأوراق المطلوبة. التفاصيل تحت.`}</p>
+        </section>})()}
       {!rows.length&&<p className={cardCls+' text-sm text-slate-500'}>مفيش مشاوير لسه. افتح أي مصلحة، اختار اللي عايز تعمله، واضغط "ضيف لمشاويري".</p>}
       {rows.map(({t,s,v})=>{const ds=docsOf(s,v),done=ds.filter((_,i)=>docHave[dk(s,v,i)]).length,f=feesOf(s,v)[t.fee]||feesOf(s,v)[0]
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>

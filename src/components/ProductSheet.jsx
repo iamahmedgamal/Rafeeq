@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ExternalLink, Share2, X } from 'lucide-react'
 import { currentProductClassification, isValidProductImage, PRODUCT_CATEGORIES } from '../utils/products'
 import { isValidHttpsUrl } from '../utils/dataValidation'
+import { reportBarcodeMiss } from '../utils/barcodeMiss'
+import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode } from '../utils/productRights'
 
 // Bottom sheet shown when a product is tapped or a barcode is scanned.
 // Same record the directory card uses; everything the record holds is on one screen.
@@ -15,6 +17,7 @@ const productLogo = value => /^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe
 export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onShare, sharing }) {
   const en = lang === 'en'
   const tr = (ar, english) => en ? english : ar
+  const [reportState, setReportState] = useState('')
   useEffect(() => {
     const onKey = event => { if (event.key === 'Escape') onClose() }
     document.addEventListener('keydown', onKey)
@@ -23,6 +26,8 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = previous }
   }, [onClose])
   if (!row) return null
+  const reportCode = changeReportCode(row)
+  const sendChangeReport = async () => { if (reportState === 'sending') return; setReportState('sending'); const r = await reportBarcodeMiss(reportCode); setReportState(r === 'failed' ? 'failed' : 'sent') }
   const raw = currentProductClassification(row, criteria)
   const classification = raw === 'reviewed' ? 'unknown' : raw
   const [badgeAr, badgeEn, tone] = BADGE[classification] || BADGE.unknown
@@ -84,6 +89,16 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         {row.verifiedAt && <span>{tr('آخر مراجعة', 'Last reviewed')} <bdi>{row.verifiedAt}</bdi></span>}
         {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج', 'Product source')}</a>}
       </div>
+      {!!reportCode && <div className="mt-3 text-xs">
+        <button type="button" data-testid="product-changed-report" disabled={reportState === 'sending' || reportState === 'sent'} onClick={sendChangeReport} className="rf-tap font-bold text-brand underline disabled:opacity-60 dark:text-mint">{tr('المعلومة دي اتغيّرت؟ بلّغنا', 'Has this changed? Tell us')}</button>
+        {reportState === 'sent' && <p role="status" className="mt-1 text-emerald-700 dark:text-emerald-300">{tr('وصل للمراجعة. شكرًا.', 'Sent for review. Thank you.')}</p>}
+        {reportState === 'failed' && <p role="status" className="mt-1 text-red-700 dark:text-red-300">{tr('ما اتبعتش. جرّب تاني بعد شوية.', 'Not sent. Try again in a moment.')}</p>}
+      </div>}
+      <details data-testid="consumer-rights" className="mt-3 rounded-2xl bg-paper p-3 text-xs dark:bg-night">
+        <summary className="cursor-pointer font-bold text-nile dark:text-white">{tr('حقوقك كمستهلك لو فيه مشكلة', 'Your rights if something is wrong')}</summary>
+        <ol className="mt-2 list-decimal space-y-1 ps-5 leading-6 text-slate-700 dark:text-slate-200">{rightsChecklist(en).map(item => <li key={item}>{item}</li>)}</ol>
+        <a className={link + ' mt-2'} href={CPA_COMPLAINT_URL} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('إزاي تقدّم شكوى (جهاز حماية المستهلك)', 'How to file a complaint (Consumer Protection Agency)')}</a>
+      </details>
       {hasSource && row.verifiedAt && onShare && <button type="button" disabled={Boolean(sharing)} onClick={() => onShare(row, classification)} className="rf-tap mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
         <Share2 size={15}/>{sharing === row.id ? tr('جاري تجهيز البطاقة…', 'Generating card…') : tr('شارك بطاقة المنتج', 'Share product card')}
       </button>}

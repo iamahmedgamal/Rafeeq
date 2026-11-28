@@ -46,7 +46,7 @@ export default function BarcodeMissesPanel() {
     try { await deleteDoc(doc(db, 'barcodeMisses', row.id)); setRows(r => r.filter(x => x.id !== row.id)) } catch { setMsg('ما اتشالش.') }
     setBusy('')
   }
-  return <Card title="باركودات مش موجودة" subtitle="الباركودات اللي المستخدمين مسحوها ومش في الدليل. أضف المنتج في الحزمة، ابعت الشكر للي طلب إشعار، وبعدها اشطب الباركود.">
+  return <Card title="باركودات مش موجودة" subtitle="الباركودات اللي المستخدمين مسحوها ومش في الدليل، وبلاغات «المعلومة اتغيّرت» على منتجات موجودة (راجع سجل المنتج الأول). أضف المنتج في الحزمة، ابعت الشكر للي طلب إشعار، وبعدها اشطب الباركود.">
     <Button variant="primary" onClick={load} disabled={!!busy}>{rows ? 'حدّث القائمة' : 'حمّل آخر 50 باركود'}</Button>
     {msg && <p role="status" className="mt-2 text-sm">{msg}</p>}
     {rows && !rows.length && <p className="mt-3 text-sm">مفيش باركودات مستنية.</p>}
