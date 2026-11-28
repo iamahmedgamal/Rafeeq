@@ -444,6 +444,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domino's",
       "دومينوز"
     ],
+    "logo": "/product-logos/seed_16.webp",
     "id": "seed_16",
     "listed": true
   },
@@ -468,6 +469,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Papa John's",
       "بابا جونز"
     ],
+    "logo": "/product-logos/seed_17.webp",
     "id": "seed_17",
     "listed": true
   },
@@ -840,6 +842,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Reebok",
       "ريبوك"
     ],
+    "logo": "/product-logos/seed_32.webp",
     "id": "seed_32",
     "listed": true
   },
@@ -962,6 +965,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Intel",
       "انتل"
     ],
+    "logo": "/product-logos/seed_37.webp",
     "id": "seed_37",
     "listed": true
   },
@@ -986,6 +990,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Microsoft",
       "مايكروسوفت"
     ],
+    "logo": "/product-logos/seed_38.webp",
     "id": "seed_38",
     "listed": true
   },
@@ -1010,6 +1015,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Siemens",
       "سيمنز"
     ],
+    "logo": "/product-logos/seed_39.webp",
     "id": "seed_39",
     "listed": true
   },
@@ -1305,6 +1311,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Amazon",
       "امازون"
     ],
+    "logo": "/product-logos/seed_51.webp",
     "id": "seed_51",
     "listed": true
   },
