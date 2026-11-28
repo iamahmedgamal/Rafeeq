@@ -473,6 +473,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const productLogoSrc=/^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(row.logo||'').trim())?String(row.logo).trim():''
       const imageSrc=isValidProductImage(row.imageUrl)?row.imageUrl.trim():productLogoSrc
       const brandLevel=Boolean(row.brand)&&(brandDuplicatesName||String(row.name||'').trim()===String(row.brand||'').trim())
+      const barcodeDigits=String(row.gtin||'').replace(/^0(?=\d{13}$)/,'')
+      const nameKey=displayName.toLowerCase()
+      const repeatedName=!exact&&!!barcodeDigits&&visible.some(item=>item.id!==row.id&&((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim().toLowerCase()===nameKey&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||''))
       const variants=brandLevel&&exact?seedProductsList.filter(item=>item.id!==row.id&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||'')).slice(0,6):[]
       const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم (من السجل)','Parent company (from record)'),row.parent],[tr('المنشأ (من السجل)','Origin (from record)'),row.origin],[tr('التصنيع (من السجل، مش متحقق)','Manufacture (from record, unverified)'),row.manufacture],[tr('الملكية (من السجل)','Ownership (from record, unverified)'),row.ownership]].filter(([,value])=>value)
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
@@ -484,6 +487,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
             <h2 dir="auto" className="text-lg font-bold leading-snug">{displayName}</h2>
             {secondaryName&&secondaryName!==displayName&&<p dir="auto" className="text-xs font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
             {brandLevel&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل على مستوى العلامة، مش منتج بعينه.','Brand-level record, not one specific product.')}</p>}
+            {repeatedName&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{barcodeDigits}</bdi></p>}
             {!row.brand&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل منتج: هوية العلامة غير متحققة','Product record: brand identity unverified')}</p>}
             {PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
           </div>
