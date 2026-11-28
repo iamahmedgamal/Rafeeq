@@ -6045,5 +6045,74 @@ export const EGYPT_PRODUCTS_SEED = [
       "Close Up"
     ],
     "alternatives": []
+  },
+  {
+    "name": "كلوروكس (باركود ...1072)",
+    "nameEn": "Clorox (barcode ...1072)",
+    "source": "https://www.buycott.com/upc/6221152091072",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221152091072",
+    "id": "06221152091072",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Clorox",
+    "parent": "The Clorox Company",
+    "origin": "الولايات المتحدة",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "كلوروكس منتج أمريكي ومدرج في دليل البدائل. الباركود مسجل لمصر والمصنّع The Clorox Company.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
+    "logo": "",
+    "category": "cleaning",
+    "aliases": [
+      "كلوروكس",
+      "Clorox"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "كلوروكس (باركود ...1255)",
+    "nameEn": "Clorox (barcode ...1255)",
+    "source": "https://www.buycott.com/upc/6221152001255",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221152001255",
+    "id": "06221152001255",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Clorox",
+    "parent": "The Clorox Company",
+    "origin": "الولايات المتحدة",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "كلوروكس منتج أمريكي ومدرج في دليل البدائل. الباركود مسجل لمصر والمصنّع The Clorox Company.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
+    "logo": "",
+    "category": "cleaning",
+    "aliases": [
+      "كلوروكس",
+      "Clorox"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "كلوروكس مناديل",
+    "nameEn": "Clorox Disintegrating Wipes",
+    "source": "https://www.buycott.com/upc/6221152142217",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221152142217",
+    "id": "06221152142217",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Clorox",
+    "parent": "The Clorox Company",
+    "origin": "الولايات المتحدة",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "كلوروكس منتج أمريكي ومدرج في دليل البدائل. الباركود مسجل لمصر والمصنّع The Clorox Company.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
+    "logo": "",
+    "category": "cleaning",
+    "aliases": [
+      "كلوروكس",
+      "Clorox"
+    ],
+    "alternatives": []
   }
 ]
