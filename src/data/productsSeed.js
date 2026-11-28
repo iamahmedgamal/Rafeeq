@@ -1953,7 +1953,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "نسكافيه علامة مملوكة لنستله ومدرجة في دليل البدائل وقائمة الصحافة المصرية.",
     "campaignSource": "https://albadeel.org/%d9%86%d8%b3%d9%83%d8%a7%d9%81%d9%8a%d9%87-nescafe/",
-    "logo": "/product-logos/06221007022183.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "نسكافيه جولد",
@@ -2098,7 +2098,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "ريد بول مدرج في دليل البدائل. يباع في مصر عبر أمازون مصر.",
     "campaignSource": "https://albadeel.org/%d8%b1%d9%8a%d8%af-%d8%a8%d9%88%d9%84-red-bull/",
-    "logo": "/product-logos/09002490100070.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "ريد بول",
@@ -2146,7 +2146,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة ريجينا مصرية منذ 1986 وفق موقعها الرسمي؛ غير مدرجة في أي من المراجع المعتمدة. الباركود موثق كمنتج مباع في مصر.",
     "campaignSource": "",
-    "logo": "/product-logos/06221022110452.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "ريجينا",
@@ -2244,7 +2244,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "نسكافيه علامة مملوكة لنستله ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%86%d8%b3%d9%83%d8%a7%d9%81%d9%8a%d9%87-nescafe/",
-    "logo": "/product-logos/06221007007050.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "نسكافيه",
@@ -2341,7 +2341,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org) + قائمة الصحافة المصرية",
     "reason": "ليبتون مدرجة في دليل البدائل وفي قائمة الصحافة المصرية. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%84%d9%8a%d8%a8%d8%aa%d9%88%d9%86-lipton/",
-    "logo": "/product-logos/06221048700705.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "ليبتون",
@@ -2666,7 +2666,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org) + BDS",
     "reason": "بيبسي من منتجات بيبسيكو الأمريكية ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
-    "logo": "/product-logos/06223001362074.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "بيبسي",
@@ -2689,7 +2689,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "الباركود مسجل باسم يونيليفر مشرق (مصر) والعلامة مدرجة في دليل البدائل.",
     "campaignSource": "https://albadeel.org/%d8%a2%d9%83%d8%b3-axe/",
-    "logo": "/product-logos/06221048311239.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "اكس بخاخ جسم",
@@ -2712,7 +2712,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "الباركود مسجل باسم يونيليفر مشرق (مصر) والعلامة مدرجة في دليل البدائل.",
     "campaignSource": "https://albadeel.org/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%af%d9%88%d9%81-dove/",
-    "logo": "/product-logos/06221048034756.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "شامبو دوف",
@@ -2758,7 +2758,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "الباركود مسجل باسم يونيليفر مشرق (مصر) والعلامة مدرجة في دليل البدائل.",
     "campaignSource": "https://albadeel.org/%d9%81%d8%a7%d8%b2%d9%84%d9%8a%d9%86-vaseline/",
-    "logo": "/product-logos/06221048504075.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "فازلين",
@@ -2850,7 +2850,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "الباركود مسجل باسم يونيليفر مشرق (مصر) والعلامة مدرجة في دليل البدائل.",
     "campaignSource": "https://albadeel.org/%d9%83%d9%86%d9%88%d8%b1-knorr/",
-    "logo": "/product-logos/06221048800207.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "كنور مكعبات دجاج 24",
@@ -3057,7 +3057,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org) + BDS",
     "reason": "علامة مملوكة لبيبسيكو المدرجة ضمن أهداف المقاطعة المدعومة من حركة BDS. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/",
-    "logo": "/product-logos/06221031491375.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "شيتوس",
@@ -3080,7 +3080,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org) + BDS",
     "reason": "علامة مملوكة لبيبسيكو المدرجة ضمن أهداف المقاطعة المدعومة من حركة BDS. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/",
-    "logo": "/product-logos/06221031497469.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "شيتوس",
@@ -3196,7 +3196,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "نيفيا من منتجات بايرسدورف ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea/",
-    "logo": "/product-logos/06223005991485.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "نيفيا",
@@ -3334,7 +3334,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Mirinda من منتجات PepsiCo ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%85%d9%8a%d8%b1%d9%86%d8%af%d8%a7-mirinda/",
-    "logo": "/product-logos/06223001362524.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "ميريندا تفاح أخضر",
@@ -3357,7 +3357,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Mirinda من منتجات PepsiCo ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%85%d9%8a%d8%b1%d9%86%d8%af%d8%a7-mirinda/",
-    "logo": "/product-logos/06223001363668.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "ميريندا تفاح أخضر",
@@ -3449,7 +3449,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Lux من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b4%d8%a7%d9%85%d8%a8%d9%88-%d9%84%d9%88%d9%83%d8%b3-lux/",
-    "logo": "/product-logos/06221048047381.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "صابون لوكس",
@@ -3518,7 +3518,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Dove من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%af%d9%88%d9%81-dove/",
-    "logo": "/product-logos/06221048034008.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "دوف كريم غسول",
@@ -3541,7 +3541,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Heinz من منتجات Kraft Heinz ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b5%d9%84%d8%b5%d8%a9-%d9%87%d8%a7%d9%8a%d9%86%d8%b2-heinz/",
-    "logo": "/product-logos/06221033101814.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "كاتشب هاينز",
@@ -3564,7 +3564,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Heinz من منتجات Kraft Heinz ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b5%d9%84%d8%b5%d8%a9-%d9%87%d8%a7%d9%8a%d9%86%d8%b2-heinz/",
-    "logo": "/product-logos/06221033101326.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "كاتشب هاينز",
@@ -3587,7 +3587,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Heinz من منتجات Kraft Heinz ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b5%d9%84%d8%b5%d8%a9-%d9%87%d8%a7%d9%8a%d9%86%d8%b2-heinz/",
-    "logo": "/product-logos/06221033101517.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "كاتشب هاينز",
@@ -3610,7 +3610,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Heinz من منتجات Kraft Heinz ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b5%d9%84%d8%b5%d8%a9-%d9%87%d8%a7%d9%8a%d9%86%d8%b2-heinz/",
-    "logo": "/product-logos/06221033111110.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "هاينز",
@@ -3771,7 +3771,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "L'Oréal من منتجات L'Oréal ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/loreal-%d9%84%d9%88%d8%b1%d9%8a%d8%a7%d9%84/",
-    "logo": "/product-logos/06222017042192.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "شامبو لوريال",
@@ -4010,7 +4010,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Lipton من منتجات Lipton Teas and Infusions ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%84%d9%8a%d8%a8%d8%aa%d9%88%d9%86-lipton/",
-    "logo": "/product-logos/06221048704215.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "شاي ليبتون",
@@ -4033,7 +4033,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Lipton من منتجات Lipton Teas and Infusions ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%84%d9%8a%d8%a8%d8%aa%d9%88%d9%86-lipton/",
-    "logo": "/product-logos/06221048702891.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "شاي ليبتون",
@@ -4056,7 +4056,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Lipton من منتجات Lipton Teas and Infusions ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%84%d9%8a%d8%a8%d8%aa%d9%88%d9%86-lipton/",
-    "logo": "/product-logos/06221155079329.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "شاي ليبتون",
@@ -4079,7 +4079,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Lipton من منتجات Lipton Teas and Infusions ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d9%84%d9%8a%d8%a8%d8%aa%d9%88%d9%86-lipton/",
-    "logo": "/product-logos/06221155111920.webp",
+    "logo": "",
     "category": "drinks",
     "aliases": [
       "شاي ليبتون",
@@ -4332,7 +4332,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Rexona من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b1%d9%8a%d9%83%d8%b3%d9%88%d9%86%d8%a7-rexona/",
-    "logo": "/product-logos/06221048322129.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "ريكسونا",
@@ -4355,7 +4355,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Rexona من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%b1%d9%8a%d9%83%d8%b3%d9%88%d9%86%d8%a7-rexona/",
-    "logo": "/product-logos/06221155149206.webp",
+    "logo": "",
     "category": "personal",
     "aliases": [
       "ريكسونا",
@@ -4994,7 +4994,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "دليل البدائل (albadeel.org)",
     "reason": "Cheetos من منتجات PepsiCo (Frito-Lay) ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
     "campaignSource": "https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/",
-    "logo": "/product-logos/06221031494888.webp",
+    "logo": "",
     "category": "food",
     "aliases": [
       "شيتوس",
