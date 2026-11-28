@@ -712,7 +712,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
-        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-[11px] text-slate-400">المصدر: {item.source}</p>}
+        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-[11px] text-slate-400">المصدر: {item.source}</p>}
       </div>)}
     </div>}
 

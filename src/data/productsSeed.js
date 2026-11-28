@@ -369,6 +369,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "ماكدونالدز",
       "ماك"
     ],
+    "logo": "/product-logos/seed_13.webp",
     "id": "seed_13",
     "listed": true
   },
@@ -393,6 +394,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Pizza Hut",
       "بيتزا هت"
     ],
+    "logo": "/product-logos/seed_14.webp",
     "id": "seed_14",
     "listed": true
   },
@@ -417,6 +419,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Burger King",
       "برجر كنج"
     ],
+    "logo": "/product-logos/seed_15.webp",
     "id": "seed_15",
     "listed": true
   },
@@ -787,6 +790,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "HP",
       "اتش بي"
     ],
+    "logo": "/product-logos/seed_30.webp",
     "id": "seed_30",
     "listed": true
   },
@@ -811,6 +815,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dell",
       "ديل"
     ],
+    "logo": "/product-logos/seed_31.webp",
     "id": "seed_31",
     "listed": true
   },
@@ -1031,6 +1036,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "كالتكس",
       "شيفرون"
     ],
+    "logo": "/product-logos/seed_40.webp",
     "id": "seed_40",
     "listed": true
   },

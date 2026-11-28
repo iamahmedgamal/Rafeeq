@@ -62,14 +62,14 @@ export function proExpiryReminders(expiresAt, graceDays, policy={}) {
   const final=policy.proNoticeFinalDays??1
   const follow=policy.proNoticeFollowUpDays??7
   const notices=new Map()
-  if(policy.proNoticeAtExpiry!==0)notices.set(0,(HEALTH_FEATURES?'اشتراك رفيق Pro انتهى. البيانات محفوظة، وراجع حالة التذكيرات في قسم الأسرة.':'اشتراك رفيق Pro انتهى. بياناتك محفوظة، وتقدر تجدد من حسابك.'))
+  if(policy.proNoticeAtExpiry!==0)notices.set(0,(HEALTH_FEATURES?'اشتراك رفيق برو انتهى. البيانات محفوظة، وراجع حالة التذكيرات في قسم الأسرة.':'اشتراك رفيق Pro انتهى. بياناتك محفوظة، وتقدر تجدد من حسابك.'))
   for(const days of [first,final]){
-    if(days>0)notices.set(-days,(HEALTH_FEATURES?`اشتراك Pro هينتهي بعد ${days} يوم. راجع جدول تذكيرات الأدوية والبدائل.`:`اشتراك Pro هينتهي بعد ${days} يوم. راجع خيارات التجديد من حسابك.`))
+    if(days>0)notices.set(-days,(HEALTH_FEATURES?`اشتراك رفيق برو هينتهي بعد ${days} يوم. راجع جدول تذكيرات الأدوية والبدائل.`:`اشتراك Pro هينتهي بعد ${days} يوم. راجع خيارات التجديد من حسابك.`))
   }
   if(follow>0)notices.set(follow,(HEALTH_FEATURES?'راجع بيانات الأسرة وخيارات التجديد من حسابك لو محتاج ترجع تستخدم Pro.':'راجع خيارات التجديد من حسابك لو محتاج ترجع تستخدم Pro.'))
   return [...notices].sort(([a],[b])=>a-b)
-    .map(([offset,body])=>({key:'pro:'+end+':'+offset,at:new Date(end+offset*day),title:'اشتراك رفيق Pro',body,extra:{targetTab:'profile'}}))
-    .concat(HEALTH_FEATURES?[{key:'pro:'+end+':grace',at:new Date(end+graceDays*day-3600000),title:'نهاية فترة تذكيرات Pro',body:'الفترة الانتقالية للتذكيرات الإضافية هتنتهي قريب. راجع الجدول واعمل بديل مناسب.',extra:{targetTab:'family'}}]:[])
+    .map(([offset,body])=>({key:'pro:'+end+':'+offset,at:new Date(end+offset*day),title:'اشتراك رفيق برو',body,extra:{targetTab:'profile'}}))
+    .concat(HEALTH_FEATURES?[{key:'pro:'+end+':grace',at:new Date(end+graceDays*day-3600000),title:'نهاية فترة تذكيرات رفيق برو',body:'الفترة الانتقالية للتذكيرات الإضافية هتنتهي قريب. راجع الجدول واعمل بديل مناسب.',extra:{targetTab:'family'}}]:[])
 }
 
 export const syncProExpiryNotices=(expiresAt,policy)=>syncGroup('pro',getNotifPrefs().general===false?[]:proExpiryReminders(expiresAt,policy.medicationGraceDays,policy))
