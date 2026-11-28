@@ -79,3 +79,14 @@ test('both Play build entry points strip health after the SDK bump and restore i
   assert.ok(sh.indexOf('play-sdk-bump.sh apply') < sh.indexOf('play-strip-health.sh apply'))
   assert.ok(sh.indexOf('play-strip-health.sh apply') < sh.indexOf('bundleRelease'))
 })
+
+test('Play privacy page carries no health wording and matches the in-app Play policy text', async () => {
+  const html = fs.readFileSync('public/privacy-play.html', 'utf8')
+  for (const w of ['الأسرة', 'الأدوية', 'أدوية', 'تطعيم', 'طبية', 'صحية']) assert.ok(!html.includes(w), w)
+  const { privacySectionsPlay, privacyIdentity } = await import('../src/privacyCopy.js')
+  const text = html.replace(/<[^>]+>/g, '')
+  assert.ok(html.includes(privacyIdentity))
+  for (const s of privacySectionsPlay) { assert.ok(html.includes(s.title)); for (const p of s.paragraphs) assert.ok(text.includes(p), p.slice(0, 40)) }
+  const vc = fs.readFileSync('vercel.json', 'utf8')
+  assert.ok(vc.includes('"/privacy-play"') && vc.includes('privacy-play\\\\.html'))
+})

@@ -14,6 +14,7 @@ import { liveSection } from '../src/utils/liveControl.js'
 import { validAvatarImage } from '../src/utils/cosmetics.js'
 import { handleRewards, qualifiedAwardWrites, qualifiedRules, rewardTargetExpiry, awardKey, cairoPeriod } from '../server/_rewards.js'
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
+import { postEditAllowed, POST_EDIT_LOCKED_MESSAGE } from '../src/utils/postEditWindow.js'
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
@@ -580,7 +581,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const postRaw = await postRes.json(), post = fromFsDoc(postRaw)
       const staffOk = await isStaffOrOwner(base, fsHeaders, user)
       if (post.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'غير مسموح بالتعديل' })
-      if (!isPro && !staffOk) return res.status(403).json({ error: 'تعديل المنشورات بعد النشر متاح لمشتركي رفيق برو' })
+      if (!staffOk && !postEditAllowed(post.createdAt, isPro)) return res.status(403).json({ error: POST_EDIT_LOCKED_MESSAGE })
       if (post.status !== 'active') return res.status(409).json({ error: 'تعديل النص متاح للمنشور الظاهر فقط. السجل المحذوف أو المخفي مش هيتغير.' })
       if ((req.body?.expectedBody !== undefined && req.body.expectedBody !== post.body) || (req.body?.expectedTitle !== undefined && req.body.expectedTitle !== (post.title || ''))) return res.status(409).json({ error: 'المنشور اتغير من وقت فتح التعديل. احتفظ بنصك وراجع النسخة الحالية.' })
       const cleanTitle = String(title ?? post.title ?? '').trim(), cleanBody = String(body ?? post.body ?? '').trim()

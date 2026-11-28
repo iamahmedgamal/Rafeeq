@@ -1,4 +1,5 @@
 import { COMMENT_PAGE_SIZE, commentPage, commentThreads } from '../utils/communityComments.js'
+import { postEditAllowed } from '../utils/postEditWindow'
 import { SAVED_PAGE_SIZE, readSavedPostPage, mergeSavedPosts } from '../utils/communitySaved.js'
 import { withRequestDeadline } from '../utils/requestDeadline'
 import { usernameMentions } from '../utils/usernames'
@@ -882,7 +883,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
                       <details className="relative"><summary aria-label="المزيد" className="flex min-h-10 min-w-10 cursor-pointer list-none items-center justify-center rounded-lg text-lg font-extrabold text-slate-500 dark:text-slate-300">⋯</summary><div className="absolute end-0 z-20 mt-1 flex gap-1 rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
-                      {isOwner && isPro && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
+                      {isOwner && postEditAllowed(p.createdAt, isPro) && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
                       {(isOwner || isAdminUser) && <button onClick={() => requestDelete('post', p.id, undefined, p.title || p.body)} aria-label="حذف المنشور" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
                       <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
                       </div></details>

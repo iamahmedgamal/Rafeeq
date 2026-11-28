@@ -4,12 +4,13 @@ import { doc, getDocFromServer, onSnapshot } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db, ensureAuth } from '../firebase'
 import { computeSubscriptionStatus } from './proLogic.js'
+import { HEALTH_FEATURES } from './features.js'
 
 export { computeSubscriptionStatus }
 
 function readFamilyId() {
   try {
-    return localStorage.getItem('rfq_family_id') || ''
+    return HEALTH_FEATURES ? (localStorage.getItem('rfq_family_id') || '') : ''
   } catch {
     return ''
   }
