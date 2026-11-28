@@ -471,7 +471,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         {lrtSolved&&(
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper p-2.5 dark:bg-night">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{lrtSolved.fare===null?'التعريفة: غير معلنة لسه':'التذكرة: '+lrtSolved.fare+' ج.م'}</span>
+              <span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{lrtSolved.fare===null?'التعريفة غير معلنة':'التذكرة: '+lrtSolved.fare+' ج.م'}</span>
               <span className="font-bold">{lrtSolved.count} محطة · ~{lrtSolved.minutes} دقيقة</span>
             </div>
             {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="rounded-lg bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand">+ سجل التكلفة</button>}
