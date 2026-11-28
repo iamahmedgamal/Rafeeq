@@ -553,7 +553,7 @@ function AdminSession({s}){
     ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
     ['appContent','محتوى الخدمات والأسرة والسفر','product',can(s,'settings')],
     ['rewards','متجر المكافآت','revenue',role==='owner'],
-    ['entitlements','حدود Free وPro','revenue',can(s,'settings')],
+    ['entitlements','حدود \u2066Free\u2069 و\u2066Pro\u2069','revenue',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')]
   ].filter(x=>x[3])
   const NAV_GROUPS=[['main','الرئيسية'],['engage','المستخدمون والتفاعل'],['content','المحتوى والبيانات'],['revenue','الإيرادات'],['product','المنتج'],['system','النظام']]
