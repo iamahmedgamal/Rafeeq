@@ -1,0 +1,22 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { LRT_AND_MONORAIL, MICROBUS_HUBS } from '../src/data/transit.js'
+import { nearestAcross } from '../src/utils/nearest.js'
+
+test('LRT has 14 stations and the station without coordinates is skipped by nearest', () => {
+  const lrt = LRT_AND_MONORAIL[0]
+  assert.equal(lrt.stations.length, 14)
+  const s = lrt.stations.find(x => x.name === 'القيادة الاستراتيجية')
+  assert.ok(s && !Number.isFinite(Number(s.lat)) && s.coordsUnconfirmed)
+  const r = nearestAcross([{ kind: 'lrt', label: 'LRT', items: lrt.stations }], 30.0, 31.2)
+  assert.ok(r.every(x => x.name !== 'القيادة الاستراتيجية'))
+})
+
+test('Giza microbus half-pound fares', () => {
+  const g = MICROBUS_HUBS.find(h => h.id === 'mb_giza').fare
+  assert.match(g, /نهاية الهرم 9\.5/)
+  const m = MICROBUS_HUBS.find(h => h.id === 'mb_moneeb').fare
+  assert.match(m, /رمسيس 11\.5/)
+  assert.doesNotMatch(m, /التحرير 11/)
+  assert.match(MICROBUS_HUBS.find(h => h.id === 'mb_ramses').fare, /الوراق→رمسيس 8\.5/)
+})

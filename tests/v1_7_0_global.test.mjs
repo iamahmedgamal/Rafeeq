@@ -49,7 +49,7 @@ test('V1.7.0 Transit enrichment from Eslek: 12 LRT stations, 22 East Monorail, 1
   const lrt = LRT_AND_MONORAIL.find(x => x.id === 'lrt')
   const monoEast = LRT_AND_MONORAIL.find(x => x.id === 'monorail_east')
   const monoWest = LRT_AND_MONORAIL.find(x => x.id === 'monorail_west')
-  assert.equal(lrt.stations.length, 12)
+  assert.equal(lrt.stations.length, 14)
   assert.ok(monoEast.stations.length >= 22)
   assert.equal(monoWest.stations.length, 13)
 
