@@ -8,5 +8,5 @@ test('feedback timing keeps3day default and follows explicit interval without pe
  const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');assert.doesNotMatch(app,/rfq_fb_never/);assert.match(app,/setRateOpen\(false\);setSupportChoiceOpen\(true\)/)
 })
 test('support choices retain exact existing destinations and no reward or payment-success claim',()=>{
- const source=readFileSync(new URL('../src/components/SupportChoiceDialog.jsx',import.meta.url),'utf8');assert.match(source,/href=\{INSTAPAY\}/);assert.match(source,/href=\{PAYPAL\}/);assert.match(source,/useModal\(open&&!externalModalRef,onClose\)/);assert.match(source,/فتح الرابط مش معناه إن الدفع تم/);assert.match(source,/من غير اشتراك Pro أو نقاط أو شارة أو مزايا/)
+ const source=readFileSync(new URL('../src/components/SupportChoiceDialog.jsx',import.meta.url),'utf8');assert.match(source,/href=\{INSTAPAY\}/);assert.match(source,/href=\{PAYPAL\}/);assert.match(source,/useModal\(open&&!externalModalRef,onClose\)/);assert.match(source,/فتح الرابط مش معناه إن الدفع تم/);assert.match(source,/من غير اشتراك رفيق برو أو نقاط أو شارة أو مزايا/)
 })

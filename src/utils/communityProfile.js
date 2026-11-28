@@ -83,7 +83,7 @@ export const AVATARS = [
   { id: 'av_pro_1', label: 'أمير النيل (Pro)', gender: 'male', bg: '#123F46', fg: '#F4B942', accent: '#F59E0B', shape: 'eg_man_1', anim: 'flame', proOnly: true },
   { id: 'av_pro_2', label: 'رائدة النور (Pro)', gender: 'female', bg: '#0B2529', fg: '#F4B942', accent: '#10B981', shape: 'eg_hijab_1', anim: 'pulse', proOnly: true },
   { id: 'av_pro_3', label: 'مبدع رفيق (Pro)', gender: 'male', bg: '#1E293B', fg: '#38BDF8', accent: '#F4B942', shape: 'eg_tech_man', anim: 'float', proOnly: true },
-  { id: 'av_pro_4', label: 'نجمة المجتمع (Pro)', gender: 'female', bg: '#451A03', fg: '#FDE68A', accent: '#F59E0B', shape: 'eg_woman_1', anim: 'pulse', proOnly: true },
+  { id: 'av_pro_4', label: 'نجمة المجتمع (رفيق برو)', gender: 'female', bg: '#451A03', fg: '#FDE68A', accent: '#F59E0B', shape: 'eg_woman_1', anim: 'pulse', proOnly: true },
   { id: 'av_pro_5', label: 'حكيم العائلة (Pro)', gender: 'male', bg: '#064E3B', fg: '#FDE68A', accent: '#34D399', shape: 'eg_elder_man', anim: 'float', proOnly: true },
   { id: 'av_pro_6', label: 'ست الكل (Pro)', gender: 'female', bg: '#1E3A8A', fg: '#F4B942', accent: '#38BDF8', shape: 'eg_elder_woman', anim: 'pulse', proOnly: true },
   { id: 'av_pro_7', label: 'فارس الأناقة (Pro)', gender: 'male', bg: '#3B0764', fg: '#FDE047', accent: '#C084FC', shape: 'eg_man_glasses', anim: 'flame', proOnly: true },
