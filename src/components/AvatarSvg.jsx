@@ -371,7 +371,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
       : (isPro ? 'ring-2 ring-brass' : fr.ring)
   const source=studioAvatar?.image||(validAvatarImage(avatarId)?avatarId:null)
   if(source||studioFrame){
-    return <span className={`${dim} relative inline-block shrink-0 rounded-full shadow-sm ${studioFrame?'':frameCls} ${studioAvatar?.motion||studioFrame?.motion?'rf-pop':''}`} style={{backgroundColor:av.bg}}>
+    return <span className={`${dim} relative inline-block shrink-0 rounded-full ${studioFrame?'':frameCls} ${studioAvatar?.motion||studioFrame?.motion?'rf-pop':''}`} style={{backgroundColor:av.bg}}>
       {source?<img src={source} alt="" className="h-full w-full rounded-full object-cover"/>:
         <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true"><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></svg>}
       {studioFrame&&<img src={studioFrame.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-contain"/>}
@@ -380,7 +380,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
 
   return (
     <div
-      className={`${dim} shrink-0 overflow-hidden rounded-full shadow-sm ${animCls} ${frameCls}`}
+      className={`${dim} shrink-0 overflow-hidden rounded-full ${animCls} ${frameCls}`}
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >
