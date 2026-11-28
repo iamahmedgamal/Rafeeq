@@ -32,6 +32,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "كولا",
       "Coke"
     ],
+    "logo": "/product-logos/05449000000996.webp",
     "id": "05449000000996",
     "listed": true
   },
@@ -67,6 +68,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Sprite",
       "سبرايت ليمون"
     ],
+    "logo": "/product-logos/05449000014535.webp",
     "id": "05449000014535",
     "listed": true
   },
@@ -102,6 +104,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Pepsi",
       "بيبسي"
     ],
+    "logo": "/product-logos/09313820004044.webp",
     "id": "09313820004044",
     "listed": true
   },
@@ -191,6 +194,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Oreo",
       "اوريو"
     ],
+    "logo": "/product-logos/07622300336738.webp",
     "id": "07622300336738",
     "listed": true
   },
@@ -239,6 +243,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Lipton",
       "ليبتون"
     ],
+    "logo": "/product-logos/08718114787138.webp",
     "id": "08718114787138",
     "listed": true
   },
@@ -263,6 +268,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Pampers",
       "بامبرز"
     ],
+    "logo": "/product-logos/08001090950819.webp",
     "id": "08001090950819",
     "listed": true
   },
@@ -287,6 +293,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "لبن جهينة"
     ],
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "id": "06223000350065",
     "fp": "rfq-a7k2",
     "listed": true
@@ -555,6 +562,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "عبور لاند",
       "جبنة عبور لاند"
     ],
+    "logo": "/product-logos/seed_21.webp",
     "id": "seed_21",
     "listed": true
   },
@@ -580,6 +588,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "مولتو",
       "تودو"
     ],
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "id": "seed_22",
     "listed": true
   },
@@ -704,6 +713,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Lays",
       "ليز"
     ],
+    "logo": "/product-logos/08850718802524.webp",
     "id": "08850718802524",
     "listed": true
   },
@@ -728,6 +738,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Persil",
       "برسيل"
     ],
+    "logo": "/product-logos/04015000345019.webp",
     "id": "04015000345019",
     "listed": true
   },
@@ -848,6 +859,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "لبن جهينة"
     ],
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "id": "06223000350072",
     "listed": true
   },
@@ -872,6 +884,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "لبن خالي الدسم"
     ],
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "id": "06223000350089",
     "listed": true
   },
@@ -1042,6 +1055,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "AXA",
       "اكسا"
     ],
+    "logo": "/product-logos/seed_41.webp",
     "id": "seed_41",
     "listed": true
   },
@@ -1066,6 +1080,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Disney",
       "ديزني"
     ],
+    "logo": "/product-logos/seed_42.webp",
     "id": "seed_42",
     "listed": true
   },
@@ -1210,6 +1225,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "زبادو",
       "جهينة زبادو"
     ],
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "id": "seed_48",
     "listed": true
   },
@@ -1258,6 +1274,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "SodaStream",
       "سودا ستريم"
     ],
+    "logo": "/product-logos/seed_50.webp",
     "id": "seed_50",
     "listed": true
   },
@@ -1306,6 +1323,7 @@ export const EGYPT_PRODUCTS_SEED = [
       "Airbnb",
       "اير بي ان بي"
     ],
+    "logo": "/product-logos/seed_52.webp",
     "id": "seed_52",
     "listed": true
   },
@@ -1354,6 +1372,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "Doritos",
     "دوريتوس"
   ],
+  "logo": "/product-logos/06221031492051.webp",
   "id": "06221031492051",
   "listed": true
 },
@@ -1378,6 +1397,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "Cheetos",
     "شيتوس"
   ],
+  "logo": "/product-logos/06221333003016.webp",
   "id": "06221333003016",
   "listed": true
 },
@@ -1402,6 +1422,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "Mirinda",
     "ميرندا"
   ],
+  "logo": "/product-logos/06223001360339.webp",
   "id": "06223001360339",
   "listed": true
 },
@@ -1427,6 +1448,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "سفن اب",
     "سفن أب"
   ],
+  "logo": "/product-logos/06223001367130.webp",
   "id": "06223001367130",
   "listed": true
 },
@@ -1451,6 +1473,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "Snickers",
     "سنيكرز"
   ],
+  "logo": "/product-logos/06221134013016.webp",
   "id": "06221134013016",
   "listed": true
 },
@@ -1475,6 +1498,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "Galaxy",
     "جالاكسي"
   ],
+  "logo": "/product-logos/06221134030525.webp",
   "id": "06221134030525",
   "listed": true
 },
@@ -1500,6 +1524,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "كيت كات",
     "كيتكات"
   ],
+  "logo": "/product-logos/06223003992002.webp",
   "id": "06223003992002",
   "listed": true
 },
@@ -1524,6 +1549,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "Tang",
     "تانج"
   ],
+  "logo": "/product-logos/07622300768874.webp",
   "id": "07622300768874",
   "listed": true
 },
@@ -1630,6 +1656,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "alternatives": [],
     "category": "food",
     "aliases": ["مولتو", "ايديتا", "إيديتا"],
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "id": "06223000493533",
     "listed": true
   },
@@ -1651,6 +1678,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "alternatives": [],
     "category": "food",
     "aliases": ["هوهوز", "هوهو"],
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "id": "06223000555118",
     "listed": true
   },
@@ -2146,7 +2174,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة ريجينا مصرية منذ 1986 وفق موقعها الرسمي؛ غير مدرجة في أي من المراجع المعتمدة. الباركود موثق كمنتج مباع في مصر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-37589a2f49.webp",
     "category": "food",
     "aliases": [
       "ريجينا",
@@ -2171,7 +2199,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية مدرجة بالفعل كمنتجات موثقة في البيانات الحالية.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "عصير جهينة",
@@ -2268,7 +2296,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية وفق المصدر المذكور؛ غير مدرجة في دليل BDS ولا دليل البدائل ولا قوائم الصحافة المعتمدة. الباركود مسجل لمصر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "مولتو",
@@ -2292,7 +2320,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية وفق المصدر المذكور؛ غير مدرجة في دليل BDS ولا دليل البدائل ولا قوائم الصحافة المعتمدة. الباركود مسجل لمصر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "هوهوز",
@@ -2873,7 +2901,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لإيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "تودو كيك"
@@ -2896,7 +2924,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لإيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "بيك رولز"
@@ -2919,7 +2947,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب لجهينة.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "food",
     "aliases": [
       "جهينة",
@@ -2942,7 +2970,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب لجهينة.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",
@@ -2965,7 +2993,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب لجهينة.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",
@@ -2988,7 +3016,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب لجهينة.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "food",
     "aliases": [
       "جهينة",
@@ -3011,7 +3039,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب لجهينة.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",
@@ -3794,7 +3822,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "عصير جهينة",
@@ -3818,7 +3846,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "عصير جهينة",
@@ -3842,7 +3870,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "عصير جهينة",
@@ -3866,7 +3894,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "food",
     "aliases": [
       "جهينة",
@@ -3890,7 +3918,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "food",
     "aliases": [
       "جهينة زبادو",
@@ -3914,7 +3942,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "مولتو",
@@ -3938,7 +3966,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "مولتو",
@@ -3962,7 +3990,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "مولتو",
@@ -3986,7 +4014,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر ومنسوب للشركة في المصدر.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "مولتو",
@@ -5387,7 +5415,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "فريكس ستيكس"
@@ -5410,7 +5438,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "فريسكا"
@@ -5433,7 +5461,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "مولتو"
@@ -5456,7 +5484,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "تودو ميني مافن"
@@ -5479,7 +5507,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "هوهوز"
@@ -5502,7 +5530,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "هوهوز"
@@ -5525,7 +5553,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "هوهوز"
@@ -5548,7 +5576,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "باك رولز"
@@ -5571,7 +5599,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "باك رولز"
@@ -5594,7 +5622,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "باك رولز"
@@ -5617,7 +5645,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "باك رولز"
@@ -5640,7 +5668,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "باك رولز"
@@ -5663,7 +5691,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "باك ستيكس"
@@ -5686,7 +5714,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "باك ستيكس"
@@ -5709,7 +5737,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-3d8be57b4c.webp",
     "category": "food",
     "aliases": [
       "ميني هوهوز"
@@ -5732,7 +5760,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع المصرية للألبان والعصائر (جهينة).",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",
@@ -5756,7 +5784,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع المصرية للألبان والعصائر (جهينة).",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",
@@ -5780,7 +5808,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع المصرية للألبان والعصائر (جهينة).",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",
@@ -5804,7 +5832,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع المصرية للألبان والعصائر (جهينة).",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",
@@ -5828,7 +5856,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع المصرية للألبان والعصائر (جهينة).",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "food",
     "aliases": [
       "جهينة",
@@ -5852,7 +5880,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع المصرية للألبان والعصائر (جهينة).",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "food",
     "aliases": [
       "جهينة",
@@ -5876,7 +5904,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaign": "",
     "reason": "جهينة شركة مصرية؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع المصرية للألبان والعصائر (جهينة).",
     "campaignSource": "",
-    "logo": "",
+    "logo": "/product-logos/brand-2090c38f77.webp",
     "category": "drinks",
     "aliases": [
       "جهينة",

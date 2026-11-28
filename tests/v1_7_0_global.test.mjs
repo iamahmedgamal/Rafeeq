@@ -57,7 +57,7 @@ test('V1.7.0 Transit enrichment from Eslek: 12 LRT stations, 22 East Monorail, 1
   assert.ok(brtRes && brtRes.count === 12 && brtRes.fare === 15)
 
   const lrtRes = solveLrtOrMonorailRoute('lrt', 'عدلي منصور', 'مدينة الفنون والثقافة')
-  assert.ok(lrtRes && lrtRes.count === 10 && lrtRes.fare === 30)
+  assert.ok(lrtRes && lrtRes.count === 10 && lrtRes.fare === 20)
 
   assert.ok(METRO_SUBSCRIPTIONS.length >= 7)
   assert.ok(TRAIN_STATIONS.length >= 20)
@@ -94,4 +94,13 @@ test('V1.7.0 Dashboard Web Data Extraction Studio & Brand Identity v2.0', () => 
   assert.equal(PRAYER_VOICES.Fajr.channelId, 'rafeeq_prayer_voice_fajr_v6')
   assert.equal(APP_TONES[0].channelId, 'rafeeq_family_tone_1_v7')
   assert.ok(LEGACY_NOTIFICATION_CHANNELS.includes('rafeeq_prayer_voice_fajr_v4'))
+})
+
+test('transport R17/R18: LRT/monorail fares and metro pacing', async () => {
+  const { solveLrtOrMonorailRoute, solveMetroRoute } = await import('../src/data/transit.js')
+  const lrtShort = solveLrtOrMonorailRoute('lrt', 'عدلي منصور', 'مدينة الفنون والثقافة')
+  assert.equal(lrtShort.minutes, 45)
+  assert.equal(solveLrtOrMonorailRoute('monorail_west', 'x', 'y'), null)
+  const m = solveMetroRoute('حلوان', 'المرج الجديدة')
+  assert.ok(m && m.interchanges.length === 0 && m.minutes === 79)
 })

@@ -231,7 +231,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub}
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
-      options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة LRT',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
+      options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
       <div className="flex flex-wrap gap-2">
         <button onClick={locateAnyTransit} disabled={nearAllBusy} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60"><Compass size={15}/>{nearAllBusy?'بنحدد موقعك...':'الأقرب ليا من كل المواصلات'}</button>
@@ -471,10 +471,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         {lrtSolved&&(
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper p-2.5 dark:bg-night">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">التذكرة: {lrtSolved.fare} ج.م</span>
+              <span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{lrtSolved.fare===null?'التعريفة: غير معلنة لسه':'التذكرة: '+lrtSolved.fare+' ج.م'}</span>
               <span className="font-bold">{lrtSolved.count} محطة · ~{lrtSolved.minutes} دقيقة</span>
             </div>
-            <button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="rounded-lg bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand">+ سجل التكلفة</button>
+            {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="rounded-lg bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand">+ سجل التكلفة</button>}
           </div>
         )}
       </div>

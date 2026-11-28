@@ -1,5 +1,5 @@
 // بيانات المواصلات الشاملة (V1.7.0): مترو القاهرة (89 محطة عاملة + المرحلة الأولى من الخط الرابع)،
-// الأتوبيس الترددي الدائري BRT (30 محطة)، القطار الكهربائي الخفيف LRT (13 محطة)،
+// الأتوبيس الترددي الدائري BRT (30 محطة)، القطار الكهربائي الخفيف LRT (12 محطة)،
 // مونوريل شرق النيل (22 محطة) وغرب النيل (13 محطة)، وقطارات سكك حديد مصر + المواقف والنقل الجماعي.
 // المصادر: الهيئة القومية للأنفاق (nat.gov.eg)، شركة مترو القاهرة (cairometro.gov.eg)،
 // RATP Dev Mobility Cairo، وسكك حديد مصر (obs.enr.gov.eg).
@@ -82,24 +82,38 @@ export function solveMetroRoute(from,to,includeLine4=false){
   addLine(METRO_LINES.line3.branch,'line3')
   if(includeLine4)addLine(METRO_LINES.line4.stations,'line4')
 
-  const q=[[{station:from,line:null}]],vis=new Set([from])
-  while(q.length){
-    const path=q.shift(),cur=path[path.length-1]
-    if(cur.station===to){
-      const steps=path.map((p,i)=>({station:p.station,line:i===0&&path[1]?path[1].line:p.line}))
-      const interchanges=[]
-      for(let i=1;i<steps.length-1;i++){
-        if(steps[i].line!==steps[i+1].line)interchanges.push({station:steps[i].station,from:steps[i].line,to:steps[i+1].line})
-      }
-      const count=steps.length
-      const fare=count<=9?10:count<=16?12:count<=23?15:20
-      return {from,to,count,minutes:Math.max(4,(count-1)*2+interchanges.length*5),fare,interchanges,steps}
-    }
+  const pace={line1:2.32,line2:2.0,line3:2.15,line4:2.2}
+  const PENALTY=3
+  const best=new Map()
+  const frontier=[{station:from,line:null,cost:0,changes:0,prev:null}]
+  let goal=null
+  while(frontier.length){
+    frontier.sort((a,b)=>a.cost-b.cost||a.changes-b.changes)
+    const cur=frontier.shift()
+    const key=cur.station+'|'+cur.line
+    const seen=best.get(key)
+    if(seen&&seen.cost<=cur.cost)continue
+    best.set(key,cur)
+    if(cur.station===to){goal=cur;break}
     for(const nx of (adj[cur.station]||[])){
-      if(!vis.has(nx.n)){vis.add(nx.n);q.push([...path,{station:nx.n,line:nx.line}])}
+      const change=!!cur.line&&cur.line!==nx.line
+      frontier.push({station:nx.n,line:nx.line,cost:cur.cost+1+(change?PENALTY:0),changes:cur.changes+(change?1:0),prev:cur})
     }
   }
-  return null
+  if(!goal)return null
+  const path=[]
+  for(let n=goal;n;n=n.prev)path.unshift({station:n.station,line:n.line})
+  const steps=path.map((p,i)=>({station:p.station,line:i===0&&path[1]?path[1].line:p.line}))
+  const interchanges=[]
+  for(let i=1;i<steps.length-1;i++){
+    if(steps[i].line!==steps[i+1].line)interchanges.push({station:steps[i].station,from:steps[i].line,to:steps[i+1].line})
+  }
+  const count=steps.length
+  const fare=count<=9?10:count<=16?12:count<=23?15:20
+  let run=0
+  for(let i=1;i<steps.length;i++)run+=pace[steps[i].line]||2.2
+  const minutes=Math.max(4,Math.round(run)+interchanges.length*5)
+  return {from,to,count,minutes,fare,interchanges,steps}
 }
 
 // حاسبة الأتوبيس الترددي الدائري (BRT) — مستخلصة من شرائح تطبيق اسلك ووزارة النقل
@@ -189,13 +203,34 @@ export const LRT_AND_MONORAIL=[
 export function solveLrtOrMonorailRoute(networkId,from,to){
   const net=LRT_AND_MONORAIL.find(n=>n.id===networkId)
   if(!net)return null
-  const list=net.stations.map(s=>s.name)
-  const i1=list.indexOf(from),i2=list.indexOf(to)
-  if(i1===-1||i2===-1||i1===i2)return null
-  const steps=i1<i2?net.stations.slice(i1,i2+1):net.stations.slice(i2,i1+1).reverse()
+  const st=net.stations
+  const adj={}
+  const link=(a,b)=>{if(!adj[a])adj[a]=[];if(!adj[b])adj[b]=[];adj[a].push(b);adj[b].push(a)}
+  const addSeq=(arr)=>{for(let i=0;i<arr.length-1;i++)link(arr[i],arr[i+1])}
+  // trunk = stations without a branch tag; every branch hangs off the last trunk station (بدر on the LRT)
+  const trunk=st.filter(s=>!s.branch).map(s=>s.name)
+  addSeq(trunk)
+  const branches={}
+  st.filter(s=>s.branch).forEach(s=>{(branches[s.branch]=branches[s.branch]||[]).push(s.name)})
+  Object.keys(branches).forEach(k=>addSeq([trunk[trunk.length-1],...branches[k]]))
+  if(!adj[from]||!adj[to])return null
+  // shortest path by station count
+  const seen=new Set([from])
+  const q=[[from]]
+  let path=null
+  while(q.length&&!path){
+    const p=q.shift(),cur=p[p.length-1]
+    if(cur===to){path=p;break}
+    for(const nx of (adj[cur]||[])){if(!seen.has(nx)){seen.add(nx);q.push([...p,nx])}}
+  }
+  if(!path)return null
+  const steps=path.map(n=>st.find(s=>s.name===n))
   const count=steps.length
-  const fare=count<=3?15:count<=7?20:30
-  return {networkName:net.name,from,to,count,fare,minutes:Math.max(5,(count-1)*3),steps}
+  let fare=null
+  if(networkId==='lrt')fare=count<=3?10:count<=7?15:20
+  else if(networkId==='monorail_east')fare=count<=5?20:count<=10?40:count<=15?55:80
+  const perStop=networkId==='lrt'?5:3
+  return {networkName:net.name,from,to,count,fare,fareConfirmed:fare!==null,minutes:Math.max(5,(count-1)*perStop),steps}
 }
 
 export const TRAIN_STATIONS=[
