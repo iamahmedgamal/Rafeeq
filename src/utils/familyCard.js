@@ -488,14 +488,22 @@ export async function generateTransitRouteCardPng({
   ctx.direction = 'rtl'
   ctx.fillStyle = '#123F46'
   ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText('تفاصيل الرحلة',w-36,top,888)
   ctx.fillStyle = '#334155'
   ctx.font = `600 19px ${RAFEEQ_FONT_FAMILY}`
   const lines = wrapRtlLines(ctx,note || 'راجع المشغّل قبل السفر.',888)
   const maxLines = Math.floor((footerStart-top-28)/28)
   const visible = lines.slice(0,maxLines)
   if (lines.length > maxLines && visible.length) visible[visible.length-1] += '…'
-  visible.forEach((line,i)=>ctx.fillText(line,w-36,top+32+i*28,888))
+  // Balance the block inside the space the stat boxes leave, so the card does not
+  // end in a band of empty paper.
+  const usedHeight = 32 + visible.length * 28
+  const shift = Math.max(0, Math.floor((footerStart - top - 16 - usedHeight) / 2))
+  ctx.fillStyle = '#123F46'
+  ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
+  ctx.fillText('تفاصيل الرحلة',w-36,top+shift,888)
+  ctx.fillStyle = '#334155'
+  ctx.font = `600 19px ${RAFEEQ_FONT_FAMILY}`
+  visible.forEach((line,i)=>ctx.fillText(line,w-36,top+shift+32+i*28,888))
   drawBrandedFooter(ctx,w,h,'رفيق | Rafeeq')
   return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
 }
