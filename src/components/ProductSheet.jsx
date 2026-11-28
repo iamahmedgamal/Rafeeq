@@ -31,13 +31,14 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
   const imageSrc = isValidProductImage(row.imageUrl) ? row.imageUrl.trim() : productLogo(row.logo)
   const category = PRODUCT_CATEGORIES[row.category] ? PRODUCT_CATEGORIES[row.category][en ? 1 : 0] : ''
   const brandLevel = Boolean(row.brand) && displayName.toLowerCase() === String(row.brand).trim().toLowerCase()
+  const barcodeText = String(row.gtin || '').replace(/^0(?=\d{13}$)/, '')
   const facts = [
     [tr('العلامة التجارية', 'Brand'), row.brand],
     [tr('الشركة الأم', 'Parent company'), row.parent],
     [tr('بلد المنشأ', 'Country of origin'), row.origin],
     [tr('التصنيع', 'Manufacture'), row.manufacture],
     [tr('الملكية', 'Ownership'), row.ownership],
-    [tr('الباركود', 'Barcode'), row.gtin]
+    [tr('الباركود', 'Barcode'), barcodeText]
   ].filter(([, value]) => String(value || '').trim())
   const hasSource = isValidHttpsUrl(row.source)
   const hasCampaignSource = isValidHttpsUrl(row.campaignSource)
