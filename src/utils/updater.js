@@ -1,3 +1,5 @@
+import { SITE_ORIGIN } from '../site/siteOrigin.js'
+
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.13'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
 export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
@@ -17,7 +19,8 @@ export async function installedAppVersion() {
   return {version:APP_VERSION,build:APP_BUILD}
 }
 
-export async function checkForAppUpdate(manifestUrl = 'https://rafeeq-eg.vercel.app/api/account?action=android_release') {
+// Same origin as PROD_API_ORIGIN in utils/apiBase.js.
+export async function checkForAppUpdate(manifestUrl = `${SITE_ORIGIN}/api/account?action=android_release`) {
   if (IS_PLAY_BUILD) return null
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 4000)

@@ -1,12 +1,8 @@
 import { Capacitor } from '@capacitor/core'
-import { SITE_HOST as PUBLIC_SITE_HOST } from '../site/siteOrigin.js'
+import { SITE_ORIGIN, SITE_HOST as PUBLIC_SITE_HOST } from '../site/siteOrigin.js'
 
-// The API still runs on the Vercel deployment. The Pages Functions build answers every
-// other /api route the same way, but /api/account?action=android_release returns 503
-// there (the unauthenticated GitHub release lookup fails from Cloudflare), so the API
-// origin stays on Vercel until that route answers 200 on Pages; then it becomes
-// SITE_ORIGIN.
-export const PROD_API_ORIGIN = 'https://rafeeq-eg.vercel.app'
+// The app calls the API on the canonical site origin: Pages Functions on pages.dev.
+export const PROD_API_ORIGIN = SITE_ORIGIN
 // Public site host printed on export cards and footers; follows the canonical site.
 export const SITE_HOST = PUBLIC_SITE_HOST
 

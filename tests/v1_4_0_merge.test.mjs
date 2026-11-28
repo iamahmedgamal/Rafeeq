@@ -90,12 +90,12 @@ test('v1.4.2: expanded datasets & priority-ordered EMERGENCY', () => {
   assert.match(tr, /mb_asyut/);
 });
 
-test('v1.4.2: apiBase resolves APK /api/ calls to Vercel, needUname includes Avatar picker & backButton sign-out, and i18nContent translates services/emergency', () => {
+test('v1.4.2: apiBase resolves APK /api/ calls to the canonical site origin, needUname includes Avatar picker & backButton sign-out, and i18nContent translates services/emergency', () => {
   const apiBase = read('src/utils/apiBase.js');
   const app = read('src/App.jsx');
   const i18nC = read('src/utils/i18nContent.js');
   const commApi = read('api/community.js');
-  assert.match(apiBase, /rafeeq-eg\.vercel\.app/);
+  assert.match(apiBase, /PROD_API_ORIGIN = SITE_ORIGIN/);
   assert.match(app, /apiUrl\('\/api\/community'\)/);
   assert.match(app, /unameAvatar/);
   assert.match(app, /dismissNeedUname/);
