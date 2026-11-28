@@ -50,6 +50,7 @@ public class MediaNotifPlugin extends Plugin {
         if (RafeeqAudioService.ACT_RADIO_STATE.equals(a)) {
           JSObject state = new JSObject();
           state.put("state", RafeeqAudioService.radioStatus);
+          state.put("detail", RafeeqAudioService.radioDetail);
           notifyListeners("radioState", state);
         } else if (ACT_STOP.equals(a)) {
           emitAction("stop");
@@ -72,6 +73,7 @@ public class MediaNotifPlugin extends Plugin {
   public void getRadioState(PluginCall call) {
     JSObject state = new JSObject();
     state.put("state", RafeeqAudioService.radioStatus);
+    state.put("detail", RafeeqAudioService.radioDetail);
     call.resolve(state);
   }
 
@@ -93,6 +95,9 @@ public class MediaNotifPlugin extends Plugin {
     svc.setAction(RafeeqAudioService.ACT_PLAY);
     svc.putExtra("url", url);
     svc.putExtra("live", Boolean.TRUE.equals(call.getBoolean("live", false)));
+    // Reset synchronously so the page never reads the previous attempt's "failed" while the service is still starting.
+    RafeeqAudioService.radioDetail = "";
+    if (Boolean.TRUE.equals(call.getBoolean("live", false))) RafeeqAudioService.radioStatus = "loading";
     com.getcapacitor.JSArray urls = call.getArray("alternatives");
     if (urls != null) {
       java.util.ArrayList<String> alternatives = new java.util.ArrayList<>();

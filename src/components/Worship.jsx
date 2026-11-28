@@ -25,7 +25,6 @@ import {
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
-import QiblaCard from './QiblaCard'
 import { markWirdRead, saveAudioResume } from '../utils/wirdResume'
 import { apiUrl } from '../utils/apiBase'
 
@@ -210,6 +209,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const radioRef = useRef(null)
   // Each start gets a token; pressing stop while connecting bumps it so the old start gives up.
   const radioToken = useRef(0)
+  const radioDetailRef = useRef('')
   useEffect(() => {
     const stopRadio = () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) }
     window.addEventListener('rfq_stop_radio', stopRadio)
@@ -415,11 +415,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (active) listeners.push(handle)
       else handle?.remove?.()
     })
-    const reflectRadioState = ({ state } = {}) => {
+    const reflectRadioState = ({ state, detail } = {}) => {
       if (!active) return
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
       if (state === 'failed') {
+        if (detail) radioDetailRef.current = detail
         const a = radioRef.current
         if (a && radioUrlsRef.current?.urls?.length) {
           a.src = radioUrlsRef.current.urls[0]
@@ -613,10 +614,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           let done = false
           const finish = val => { if (!done) { done = true; resolve(val) } }
           const t = setTimeout(() => finish(false), 9000)
+          const startedAt = Date.now()
+          let sawActive = false
           const poll = setInterval(() => {
             cap.Plugins.MediaNotif.getRadioState().then(r => {
+              if (r?.state === 'loading' || r?.state === 'playing') sawActive = true
               if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
-              else if (r?.state === 'failed') { clearTimeout(t); clearInterval(poll); finish(false) }
+              // A "failed" read before the service reported loading is the previous attempt's leftover, not this one.
+              else if (r?.state === 'failed' && (sawActive || Date.now() - startedAt > 3000)) { clearTimeout(t); clearInterval(poll); radioDetailRef.current = r?.detail || ''; finish(false) }
             }).catch(() => {})
           }, 500)
           setTimeout(() => clearInterval(poll), 9200)
@@ -665,7 +670,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     setRadioLoading(false)
     setRadioOn(false)
     syncMediaPlaybackNotif(false)
-    setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت وجرّب بعد شوية.')
+    setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت وجرّب بعد شوية.' + (radioDetailRef.current ? ' (' + radioDetailRef.current + ')' : ''))
   }
 
   const now = new Date()
@@ -1224,7 +1229,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             </div>
           </div>
-          <QiblaCard lang={lang}/>
         </div>
       )}
 

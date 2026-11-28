@@ -28,6 +28,8 @@ public class RafeeqAudioService extends Service {
   public static final String ACT_PAUSE = "eg.rafeeq.app.AUDIO_PAUSE";
   static final String ACT_RADIO_STATE = "eg.rafeeq.app.RADIO_STATE";
   static volatile String radioStatus = "idle";
+  // Short machine-readable reason for the last radio failure (resolve / mp_error / prepare_timeout / stall), shown in the app so a device failure can be diagnosed.
+  static volatile String radioDetail = "";
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
 
   private MediaPlayer player;
@@ -47,9 +49,9 @@ public class RafeeqAudioService extends Service {
   private int retryCount = 0;
   // Bumped on every release/start so a slow redirect lookup from an older start can never create a second player.
   private int startGen = 0;
-  private final Runnable prepareTimeout = this::handleStreamFailure;
+  private final Runnable prepareTimeout = () -> { radioDetail = "prepare_timeout"; handleStreamFailure(); };
   // Live streams: a buffering stall longer than 10 s, or playback position frozen for 3 checks (12 s), restarts the stream.
-  private final Runnable stallTimeout = this::handleStreamFailure;
+  private final Runnable stallTimeout = () -> { radioDetail = "stall"; handleStreamFailure(); };
   private int lastPos = -1, frozenChecks = 0;
   private android.net.wifi.WifiManager.WifiLock wifiLock;
   private final Runnable progressWatchdog = new Runnable() {
@@ -144,6 +146,7 @@ public class RafeeqAudioService extends Service {
       if (t != null && !t.isEmpty()) curTitle = t;
       if (a != null && !a.isEmpty()) curArtist = a;
       retryCount = 0;
+      radioDetail = "";
       pausedByFocusLoss = false;
       liveStream = intent.getBooleanExtra("live", false);
       if (u != null && !u.isEmpty() && (!u.equals(curUrl) || player == null)) {
@@ -218,7 +221,7 @@ public class RafeeqAudioService extends Service {
             }
           }
           resolved = current;
-        } catch (Exception ignored) {}
+        } catch (Exception e) { radioDetail = "resolve:" + e.getClass().getSimpleName(); }
         final String finalUrl = resolved;
         handler.post(() -> { if (gen == startGen) startResolvedUrl(finalUrl); });
       }).start();
@@ -258,7 +261,7 @@ public class RafeeqAudioService extends Service {
         showNotification();
       });
       player.setOnErrorListener((mp, what, extra) -> {
-        if (mp == player) handleStreamFailure();
+        if (mp == player) { radioDetail = "mp_error:" + what + "/" + extra; handleStreamFailure(); }
         return true;
       });
       player.setOnInfoListener((mp, what, extra) -> {
