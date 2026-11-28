@@ -87,7 +87,7 @@ test('V1.7.0 Dashboard Web Data Extraction Studio & Brand Identity v2.0', () => 
   assert.equal(extracted.length, 1)
   assert.equal(extracted[0].isVerifiedSource, true)
 
-  assert.equal(APP_THEMES.length, 12)
+  assert.equal(APP_THEMES.length, 13)
   assert.equal( getAvatarById('av_25').shape, 'nile_felucca')
   assert.equal( getAvatarById('av_26').shape, 'islamic_lantern')
   assert.equal( getAvatarById('av_29').shape, 'doctor_care')
