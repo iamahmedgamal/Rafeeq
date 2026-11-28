@@ -664,9 +664,17 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </div>
         <p className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400">مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً. {advicePolicy.enabled?`النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى ${advicePolicy.maxPerDay} في اليوم.`:'النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.'}</p>
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">ساعات الهدوء للنصائح (من 11 مساءً لـ 6:30 صباحاً)</p>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">ساعات الهدوء للنصائح</p>
           <PfSegment value={nprefs.quietHours?.enabled===false?'off':'on'} onChange={v=>updPref({...nprefs,quietHours:{...(nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours),enabled:v==='on'}})} options={[['on','مفعّلة'],['off','مقفولة']]}/>
+          {nprefs.quietHours?.enabled!==false&&(()=>{const qh=nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours;return <div className="mt-2 flex flex-wrap items-center gap-3 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
+            <label className="flex items-center gap-1.5">من <input dir="ltr" type="time" value={qh.from||'23:00'} onChange={e=>{if(e.target.value)updPref({...nprefs,quietHours:{...qh,enabled:true,from:e.target.value}})}} className="rounded-lg border border-line bg-white px-2 py-1 dark:border-night-line dark:bg-night"/></label>
+            <label className="flex items-center gap-1.5">لحد <input dir="ltr" type="time" value={qh.to||'06:30'} onChange={e=>{if(e.target.value)updPref({...nprefs,quietHours:{...qh,enabled:true,to:e.target.value}})}} className="rounded-lg border border-line bg-white px-2 py-1 dark:border-night-line dark:bg-night"/></label>
+          </div>})()}
         </div>
+        {isNative()&&<div className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400">
+          <p>لو موبايلك على «عدم الإزعاج»، أندرويد بيكتم أذان رفيق زي أي إشعار. افتح إعدادات الإشعارات واختار قناة الصلاة وفعّل «تجاوز عدم الإزعاج» (الاسم بيختلف حسب الموبايل).</p>
+          <button type="button" onClick={()=>openNotificationSettings()} className="rf-press mt-2 rounded-lg bg-brand px-3 py-1.5 text-[11px] font-bold text-white">افتح إعدادات الإشعارات</button>
+        </div>}
         <div>
           <p className="mb-2 text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها':'تذكيرات الوثائق والخدمات اللي ضبطتها')}</p>
           <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on','شغّالة'],['off','متوقفة']]}/>

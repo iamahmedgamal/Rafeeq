@@ -30,3 +30,10 @@ test('Play flavour hides donation links; AI answers have an in-app report; AAB c
   assert.match(read('scripts/build-play-aab.sh'), /verify-aab-contents\.sh/)
   assert.match(read('api/account.js'), /'pointsLedger'/)
 })
+
+test('notification sheet has quiet-hours pickers and a DND settings button', () => {
+  const app = read('src/App.jsx')
+  assert.match(app, /type="time" value=\{qh\.from/)
+  assert.match(app, /type="time" value=\{qh\.to/)
+  assert.match(app, /تجاوز عدم الإزعاج/)
+})
