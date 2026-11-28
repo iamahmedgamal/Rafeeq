@@ -25,6 +25,7 @@ import {
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { haptic } from '../utils/haptics'
+import { markWirdRead, saveAudioResume } from '../utils/wirdResume'
 import { apiUrl } from '../utils/apiBase'
 
 
@@ -280,10 +281,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         .finally(() => { if (!ctrl.signal.aborted) setLoadingPage(false) })
     }
 
+    if (readingOpen) markWirdRead({ page: pNum, surahNum: lastSurah?.num, surahName: lastSurah?.name })
     ensurePageMeta(pNum, ctrl.signal)
       .then(clean => {
         if (!clean || ctrl.signal.aborted) return
         setPageMeta(clean)
+        if (readingOpen && clean.surahNum) markWirdRead({ page: pNum, surahNum: clean.surahNum, surahName: clean.surahName })
         if (clean.surahNum) {
           const sObj = { num: clean.surahNum, name: clean.surahName }
           setLastSurah(sObj)
@@ -343,6 +346,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         await quranAudioRef.current.play()
         playingModeRef.current = mode
         setPlayingAudio(true)
+        saveAudioResume({ page, ayah: ayahObj.n, surah: ayahObj.sura, surahName: ayahObj.surah || curSurahName, mode: 'page', reciter })
         syncMediaPlaybackNotif(true, `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`, RECITERS.find(r => r.id === reciter)?.name || 'رفيق')
         if ('mediaSession' in navigator) {
           try {
@@ -1122,6 +1126,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </select>
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
+            <div data-testid="prayer-travel-note" className="mb-3 rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
+              <p className="font-bold text-nile dark:text-white">الصلاة في السفر</p>
+              <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر، غيّر المدينة من القايمة فوق.</p>
+              <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
+            </div>
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
             <details className="mb-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة الهيئة المصرية العامة للمساحة. قارن المواقيت بأذان مسجدك المحلي.</p></details>

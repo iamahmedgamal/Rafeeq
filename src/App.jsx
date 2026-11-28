@@ -45,6 +45,7 @@ import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from 
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import HomeHub from './components/HomeHub'
+import { buildServiceShareCard, shareTextCard } from './utils/shareCard'
 import GlobalSearch from './components/GlobalSearch'
 import OfflineModeNotice from './components/OfflineModeNotice'
 import NearestOffice from './components/NearestOffice'
@@ -284,7 +285,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <Report s={cur}/>
           {cur.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button type="button" onClick={()=>{const txt=[`*${cur.name}* (عبر تطبيق رفيق — ${withReferral('https://rafeeq-eg.vercel.app/',ownReferral())})`,cur.docs?.length?`الأوراق: ${cur.docs.slice(0,5).join('، ')}`:'',cur.fees?.length?`الرسوم: ${cur.fees.slice(0,4).map(feeShareLine).filter(Boolean).join('، ')}`:'',cur.link?`الرابط الرسمي: ${cur.link}`:''].filter(Boolean).join('\n');window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank','noopener,noreferrer')}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
+            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
             <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"><Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة المصلحة (صورة بهوية رفيق)</button>
           </div>
         </>}

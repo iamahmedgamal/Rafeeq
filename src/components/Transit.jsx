@@ -20,6 +20,7 @@ import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg
 import {enrSampleFor,enrSampleNote,enrRecordFlag} from '../utils/enrSample'
 import {ENR_SAMPLE} from '../data/enrSampleFares'
 import { useEffect, useRef, useState } from 'react'
+import { buildRouteShareCard, shareTextCard } from '../utils/shareCard'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins } from 'lucide-react'
 import {SUPERJET_SAMPLE} from '../data/superjetSample'
 import {SUPERJET_SAMPLE_24} from '../data/superjetSample24'
@@ -367,6 +368,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {route&&<MetroRouteSummary key={`${route.from}:${route.to}`} route={route} tier={tier} stations={metroStationsView}
         onShare={async()=>{const noteTxt=route.interchanges?.length?`تبديل في محطة ${route.interchanges.map(ic=>ic.station).join(' ثم ')}`:'مسار مباشر على نفس الخط بدون تبديل';const blob=await generateTransitRouteCardPng({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,stationsCount:route.count,mins:route.minutes,note:noteTxt});await shareOrDownloadPngBlob(blob,`rafeeq-route-${route.from}-${route.to}.png`,`مسار ${route.from} إلى ${route.to} — رفيق`)}}
         onExpense={()=>logTripExpense(`مترو: ${route.from} ← ${route.to}`,route.fare)} onSave={saveTrip}/>}
+      {route&&<button type="button" data-testid="route-share-card" onClick={()=>shareTextCard(buildRouteShareCard({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,sourceLabel:'الهيئة القومية للأنفاق',sourceUrl:'https://www.nat.gov.eg/',date:TRANSIT_SOURCES?.metro?.verifiedAt}),`مسار ${route.from} إلى ${route.to}`)} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-emerald/15 px-3 text-[11px] font-bold text-brand">شارك المسار على واتساب</button>}
 
       {!!saved.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <p className="text-xs font-bold">مشاويرك المحفوظة:</p>

@@ -14,6 +14,7 @@ import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
+import { readWirdResume, wirdResumeLabel } from '../utils/wirdResume'
 
 const ls={
   getJson:(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}},
@@ -149,6 +150,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const famMeds=HEALTH_FEATURES?ls.getJson('rfq_fam_meds',[]):[]
   const famMembers=HEALTH_FEATURES?ls.getJson('rfq_fam_members',[]):[]
   const nextMed=HEALTH_FEATURES&&sectionActive('family')&&Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
+  const wird=worshipActive?readWirdResume():null
   const savedTrips=ls.getJson('rfq_trips',[])
   const nextTrip=sectionActive('services')&&Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
   const nextVac=!HEALTH_FEATURES?null:(()=>{
@@ -247,6 +249,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         </button>}
       </div>}
     </div>
+
+    {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className="rf-tap flex w-full items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-3 text-right dark:border-night-line dark:bg-night-2">
+      <span className="min-w-0"><span className="block text-sm font-extrabold text-nile dark:text-white">كمّل وردك</span><span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">{wirdResumeLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
+      <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+    </button>}
 
     {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<section className="rounded-2xl border border-line bg-white p-3 text-sm dark:bg-night-2">
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
