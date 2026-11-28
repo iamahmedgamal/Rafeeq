@@ -122,8 +122,8 @@ export default function Expenses({ focusAdd = false }){
     <form onSubmit={submit} className="rounded-[20px] border border-line bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2" aria-label="تسجيل مصروف">
       <label className="block">
         <span className="mb-1 block text-[12px] font-semibold text-slate-600 dark:text-slate-300">صرفت كام؟</span>
-        <div className="flex items-center gap-2 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">
-          <input ref={amountRef} value={amount} onChange={e=>{setAmount(e.target.value);setError('')}} inputMode="decimal" autoComplete="off" placeholder="0" dir="ltr" aria-label="المبلغ بالجنيه" className="min-w-0 flex-1 bg-transparent py-2.5 text-[20px] font-extrabold text-ink outline-none placeholder:text-slate-400 dark:text-white rf-num"/>
+        <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">
+          <input ref={amountRef} value={amount} onChange={e=>{setAmount(e.target.value);setError('')}} inputMode="decimal" autoComplete="off" placeholder="0" dir="ltr" aria-label="المبلغ بالجنيه" className="min-w-0 flex-1 bg-transparent py-2.5 text-right text-[20px] font-extrabold text-ink outline-none placeholder:text-slate-400 dark:text-white rf-num"/>
           <span className="shrink-0 text-[13px] font-bold text-slate-500">ج.م</span>
         </div>
       </label>
@@ -131,7 +131,7 @@ export default function Expenses({ focusAdd = false }){
         {EXPENSE_CATS.map(c=><button type="button" key={c.id} role="radio" aria-checked={category===c.id} onClick={()=>setCategory(c.id)}
           className={'rf-tap flex min-h-[40px] items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold '+(category===c.id?'border-brand bg-brand text-white':'border-line bg-paper text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200')}><CatIcon id={c.id} size={15}/>{c.label}</button>)}
       </div>
-      <input value={note} onChange={e=>setNote(e.target.value)} maxLength={80} placeholder="ملحوظة (اختياري)" aria-label="ملحوظة" className="mt-3 w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-slate-400 dark:border-night-line dark:bg-night dark:text-white"/>
+      <input value={note} onChange={e=>setNote(e.target.value)} maxLength={80} placeholder="ملحوظة (اختياري)" aria-label="ملحوظة" className="rf-field mt-3 w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-slate-400 dark:border-night-line dark:bg-night dark:text-white"/>
       {error&&<p role="alert" className="mt-2 text-[12px] font-semibold text-red-600 dark:text-red-400">{error}</p>}
       <button type="submit" className="rf-tap mt-3 flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-[14px] font-extrabold text-white">
         {saved?<><Check size={16}/> اتسجّل</>:<><Plus size={16}/> سجّل المصروف</>}
