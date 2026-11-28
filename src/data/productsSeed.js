@@ -5302,5 +5302,74 @@ export const EGYPT_PRODUCTS_SEED = [
       "Isis"
     ],
     "alternatives": []
+  },
+  {
+    "name": "ماجي شوربة كريمة الدجاج",
+    "nameEn": "Maggi Cream of Chicken Soup",
+    "source": "https://world.openfoodfacts.org/product/6221007036586",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221007036586",
+    "id": "06221007036586",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Maggi",
+    "parent": "Nestlé",
+    "origin": "سويسرا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "الباركود مصري (622) والعلامة مدرجة في دليل البدائل؛ الاسم مطابق لبيانات Open Food Facts.",
+    "campaignSource": "https://albadeel.org/%d9%85%d8%a7%d8%ac%d9%8a-maggi/",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "ماجي شوربة كريمة الدجاج",
+      "Maggi Cream of Chicken Soup"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "كنور مكعبات مرقة خضار",
+    "nameEn": "Knorr Vegetable Stock",
+    "source": "https://world.openfoodfacts.org/product/6221155112453",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221155112453",
+    "id": "06221155112453",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Knorr",
+    "parent": "Unilever",
+    "origin": "بريطانيا/هولندا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "الباركود مصري (622) والعلامة مدرجة في دليل البدائل؛ الاسم مطابق لبيانات Open Food Facts.",
+    "campaignSource": "https://albadeel.org/%d9%83%d9%86%d9%88%d8%b1-knorr/",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "كنور مكعبات مرقة خضار",
+      "Knorr Vegetable Stock"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "سيجنال وايت سيستم 75 مل",
+    "nameEn": "Signal White System 75ml",
+    "source": "https://world.openfoodfacts.org/product/6221155127129",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06221155127129",
+    "id": "06221155127129",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Signal",
+    "parent": "Unilever",
+    "origin": "بريطانيا/هولندا",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "الباركود مصري (622) والعلامة مدرجة في دليل البدائل؛ الاسم مطابق لبيانات Open Food Facts.",
+    "campaignSource": "https://albadeel.org/%d8%b3%d9%8a%d8%ac%d9%86%d8%a7%d9%84-signal/",
+    "logo": "",
+    "category": "personal",
+    "aliases": [
+      "سيجنال وايت سيستم 75 مل",
+      "Signal White System 75ml"
+    ],
+    "alternatives": []
   }
 ]
