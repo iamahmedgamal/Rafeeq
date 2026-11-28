@@ -38,6 +38,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const [skin,setSkin]=useState('')
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
+  const [skinNote,setSkinNote]=useState('')
   const templates=config?.templates?.filter(row=>row.published)||[]
   const today=cairoDay()
   const todayCard=dailyCardOn(config,today)
@@ -64,8 +65,9 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
       <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang} skin={skin} isPro={isPro}/></div>
       <div role="group" aria-label={en?'Card style':'شكل البطاقة'} className="flex flex-wrap items-center gap-1.5">
         <button type="button" aria-pressed={!skin} onClick={()=>setSkin('')} className={'rounded-full border px-3 py-1 text-xs font-bold '+(!skin?'border-brand bg-brand text-white':'border-line')}>{en?'Classic':'الكلاسيك'}</button>
-        {Object.entries(CARD_SKINS).map(([id,s])=><button key={id} type="button" aria-pressed={skin===id&&isPro} onClick={()=>isPro?setSkin(id):window.dispatchEvent(new Event('rfq_open_pro'))} className={'rounded-full border px-3 py-1 text-xs font-bold '+(skin===id&&isPro?'border-brand bg-brand text-white':'border-line')}>{s.label}{!isPro&&' (برو)'}</button>)}
+        {Object.entries(CARD_SKINS).map(([id,s])=><button key={id} type="button" aria-pressed={skin===id&&isPro} aria-disabled={!isPro} onClick={()=>{if(isPro){setSkinNote('');setSkin(id)}else setSkinNote(en?'This style is for Rafeeq Pro subscribers.':'الشكل ده لمشتركي رفيق برو.')}} className={'rounded-full border px-3 py-1 text-xs font-bold '+(skin===id&&isPro?'border-brand bg-brand text-white':'border-line')+(!isPro?' opacity-60':'')}>{s.label}</button>)}
       </div>
+      {skinNote&&!isPro&&<p role="status" className="text-xs text-slate-500 dark:text-slate-400">{skinNote}</p>}
       <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'احفظها أو ابعتها كصورة'}</button>
 </div>
     </>:status==='loading'?<div role="status" className="space-y-2">

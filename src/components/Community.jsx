@@ -806,6 +806,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           </div>
           <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={en ? "Title (optional)" : "العنوان (اختياري)"} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
           <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder={en ? "Write your post here..." : "اكتب البوست هنا..."} className="w-full resize-none rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
+          {!isPro && <p className="text-[11px] text-slate-500 dark:text-slate-400">{en ? 'You can edit a post for 15 minutes after publishing.' : 'تقدر تعدّل البوست أول 15 دقيقة بعد النشر.'}</p>}
           {isAdminUser && (
             <label className="flex items-center gap-2 text-xs font-bold text-nile dark:text-mint">
               <input type="checkbox" checked={asOfficial} onChange={e => setAsOfficial(e.target.checked)} />
@@ -884,6 +885,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
                       <details className="relative"><summary aria-label="المزيد" className="flex min-h-10 min-w-10 cursor-pointer list-none items-center justify-center rounded-lg text-lg font-extrabold text-slate-500 dark:text-slate-300">⋯</summary><div className="absolute end-0 z-20 mt-1 flex gap-1 rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
+                      {isOwner && !isPro && !postEditAllowed(p.createdAt, isPro) && <span className="self-center px-1 text-[10px] text-slate-500 dark:text-slate-400">{en ? 'Editing is open for 15 minutes' : 'التعديل متاح أول 15 دقيقة'}</span>}
                       {isOwner && postEditAllowed(p.createdAt, isPro) && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
                       {(isOwner || isAdminUser) && <button onClick={() => requestDelete('post', p.id, undefined, p.title || p.body)} aria-label="حذف المنشور" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
                       <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>

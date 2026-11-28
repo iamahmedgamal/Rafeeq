@@ -13,9 +13,9 @@ test('card skins are Pro only and return four valid colours', () => {
   assert.equal(skinColors('unknown', true), null)
   assert.equal(skinColors('', true), null)
 })
-test('gallery keeps the classic look free and sends free users to the Pro screen', () => {
+test('gallery keeps the classic look free and shows free users an inline note instead of jumping to Pro', () => {
   const ui = fs.readFileSync('src/components/CardsGallery.jsx', 'utf8')
-  assert.ok(ui.includes("setSkin('')") && ui.includes("rfq_open_pro") && ui.includes('{skin,isPro}'))
+  assert.ok(ui.includes("setSkin('')") && !ui.includes("rfq_open_pro") && ui.includes('setSkinNote(') && !ui.includes("' (برو)'") && ui.includes('{skin,isPro}'))
   const img = fs.readFileSync('src/utils/studioCardImage.js', 'utf8')
   assert.ok(img.includes('skinColors(skin,isPro)||kindColors[kind]'))
 })
