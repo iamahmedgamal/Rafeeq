@@ -1150,6 +1150,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </select>
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
+            <p data-testid="prayer-method-line" className="mb-2 text-[11px] text-slate-600 dark:text-slate-300">المواقيت حسب طريقة الهيئة المصرية العامة للمساحة</p>
             <div data-testid="prayer-travel-note" className="mb-3 rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
               <p className="font-bold text-nile dark:text-white">الصلاة في السفر</p>
               <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر، غيّر المدينة من القايمة فوق.</p>

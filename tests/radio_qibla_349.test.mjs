@@ -37,3 +37,9 @@ test('notification sheet has quiet-hours pickers and a DND settings button', () 
   assert.match(app, /type="time" value=\{qh\.to/)
   assert.match(app, /تجاوز عدم الإزعاج/)
 })
+
+test('prayer screen shows the visible method line, not a verified claim', () => {
+  const src = fs.readFileSync('src/components/Worship.jsx', 'utf8')
+  assert.match(src, /prayer-method-line[\s\S]{0,200}حسب طريقة الهيئة المصرية العامة للمساحة/)
+  assert.doesNotMatch(src, /تم التحقق من المواقيت/)
+})
