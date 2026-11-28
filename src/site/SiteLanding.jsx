@@ -28,7 +28,7 @@ const SHOTS = {
 function Phone({ src, alt, className = '', eager = false }) {
   return (
     <div className={'rs-phone ' + className}>
-      <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="390" height="844" /></div>
+      <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1080" height="2337" /></div>
     </div>
   )
 }
@@ -340,7 +340,7 @@ export default function SiteLanding() {
               [ShieldCheck, tx('ادخل بجوجل أو من غير حساب', 'Sign in or skip'), tx('التطبيق شغال من غير حساب. الحساب بيحفظ رسايلك ويديلك كود دعوة.', 'Works without an account. Signing in keeps your messages and gives you an invite code.')],
               [Bot, tx('اختار اللي محتاجه', 'Browse sections'), tx('افتح القسم اللي محتاجه من الصفحة الرئيسية أو البحث.','Open a section from the home screen or search.')]].map(([I, t, b], i) => (
               <li key={t} className="rs-step rs-reveal">
-                <span className="rf-num" aria-hidden="true">{i + 1}</span>
+                <span className="rs-step-num" aria-hidden="true">{i + 1}</span>
                 <span className="rs-step-icon"><I size={21} aria-hidden="true" /></span>
                 <h3>{t}</h3>
                 <p>{b}</p>

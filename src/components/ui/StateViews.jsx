@@ -45,7 +45,7 @@ export function SectionSwitch({ label, value, onChange, options, grid = false, s
         className={(scroll ? 'shrink-0 ' : '') + 'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition-colors ' +
           (selected ? 'bg-nile text-white dark:bg-brand-deep' : 'bg-white text-nile hover:bg-mint-wash dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night-line')}>
         {Icon && <Icon aria-hidden="true" size={15} className="shrink-0" />}
-        <span className="whitespace-nowrap">{name}</span>
+        <span className={scroll ? "whitespace-nowrap" : "min-w-0 text-center leading-4 [overflow-wrap:anywhere]"}>{name}</span>
       </button>
     })}
   </div>

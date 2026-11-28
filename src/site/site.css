@@ -240,7 +240,7 @@
   transition: transform .18s ease, border-color .18s ease;
 }
 .rs-step:hover { transform: translateY(-4px); border-color: rgba(217, 168, 78, .4); }
-.rf-num {
+.rs-step-num {
   position: absolute; top: 18px; inset-inline-end: 22px;
   font-size: 52px; font-weight: 900; line-height: 1; color: rgba(217, 168, 78, .16);
 }
@@ -385,7 +385,7 @@
 @keyframes rsFloatBack { 0%, 100% { transform: translateX(118px) scale(.84) rotate(7deg) translateY(0); } 50% { transform: translateX(118px) scale(.84) rotate(7deg) translateY(-9px); } }
 @keyframes rsFloatBackRtl { 0%, 100% { transform: translateX(-118px) scale(.84) rotate(-7deg) translateY(0); } 50% { transform: translateX(-118px) scale(.84) rotate(-7deg) translateY(-9px); } }
 
-html { scroll-behavior: smooth; }
+html:has(.rs-site) { scroll-behavior: smooth; }
 
 /* hero entrance, staggered */
 .rs-hero-copy > * { animation: rsHeroUp .75s cubic-bezier(.22,.61,.36,1) both; }

@@ -1,5 +1,6 @@
 import {Component} from 'react'
 import {AlertTriangle,RotateCcw,Home} from 'lucide-react'
+import {isChunkLoadError,reloadForNewBuild} from '../../utils/chunkReload'
 
 export default class ErrorBoundary extends Component{
   constructor(props){
@@ -8,6 +9,9 @@ export default class ErrorBoundary extends Component{
   }
   static getDerivedStateFromError(error){
     return{hasError:true,error}
+  }
+  componentDidCatch(error){
+    if(isChunkLoadError(error))reloadForNewBuild()
   }
   componentDidUpdate(prevProps){
     if(this.state.hasError&&prevProps.resetKey!==this.props.resetKey){
@@ -23,11 +27,11 @@ export default class ErrorBoundary extends Component{
         </div>
         <div className="space-y-1">
           <h3 className="text-sm font-extrabold text-nile dark:text-white">{isEn?'Something went wrong here':'حصل خطأ غير متوقع في القسم ده'}</h3>
-          <p className="text-xs text-slate-500 dark:text-slate-300">{isEn?'Your data is safe. You can retry or return home.':'بياناتك محفوظة بأمان. تقدر تعيد المحاولة أو ترجع للرئيسية.'}</p>
-          {this.state.error?.message&&<p className="mt-1 rounded-xl bg-rose-50 px-2.5 py-1 text-[10px] font-mono text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" dir="ltr">{String(this.state.error.message).slice(0,180)}</p>}
+          <p className="text-xs text-slate-500 dark:text-slate-300">{isChunkLoadError(this.state.error)?(isEn?'A new version was installed. Reload to continue.':'نزل تحديث جديد. حمّل الصفحة من جديد وكمّل.'):(isEn?'Your data is safe. You can retry or return home.':'بياناتك محفوظة بأمان. تقدر تعيد المحاولة أو ترجع للرئيسية.')}</p>
+          {this.state.error?.message&&!isChunkLoadError(this.state.error)&&<p className="mt-1 rounded-xl bg-rose-50 px-2.5 py-1 text-[10px] font-mono text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" dir="ltr">{String(this.state.error.message).slice(0,180)}</p>}
         </div>
         <div className="flex justify-center gap-2">
-          <button onClick={()=>this.setState({hasError:false,error:null})} className="inline-flex items-center gap-1.5 rounded-2xl bg-brand px-4 py-2 text-xs font-bold text-white"><RotateCcw size={14}/>{isEn?'Retry':'إعادة المحاولة'}</button>
+          <button onClick={()=>isChunkLoadError(this.state.error)?globalThis.location.reload():this.setState({hasError:false,error:null})} className="inline-flex items-center gap-1.5 rounded-2xl bg-brand px-4 py-2 text-xs font-bold text-white"><RotateCcw size={14}/>{isEn?'Retry':'إعادة المحاولة'}</button>
           {this.props.onHome&&<button onClick={()=>{this.setState({hasError:false,error:null});this.props.onHome()}} className="inline-flex items-center gap-1.5 rounded-2xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 dark:bg-night dark:text-slate-200"><Home size={14}/>{isEn?'Home':'الرئيسية'}</button>}
         </div>
       </div>
