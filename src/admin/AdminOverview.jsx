@@ -1,4 +1,5 @@
 import ManualPresence from './ManualPresence'
+import { dmyTime } from '../utils/dateFormat.js'
 import {requireMetricCount,latestApkDownloadCount} from './metricCounts'
 import {overviewFamily} from './overviewFamilies'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -129,7 +130,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{await loadFamily('events');if(mounted.current)setEventsCap(5000)}}>عينة أحداث أكبر (5000)</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(e?.message||'تعذر التنظيف')}}}>تنظيف إشعارات البوستات المحذوفة</Button>
-        {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{new Date(lastRefresh).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time></span>}
+        {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{dmyTime(new Date(lastRefresh))}</time></span>}
       </div>
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         Web build · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
@@ -138,7 +139,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <b>آخر Android منشور ومتحقق</b>
         {androidRelease?<div className="mt-1 flex flex-wrap gap-2">
           <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>
-          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{new Date(androidRelease.publishedAt).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time>}
+          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{dmyTime(new Date(androidRelease.publishedAt))}</time>}
           <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
           {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
         </div>:<p className="mt-1 text-slate-500">بيانات النشر المتحقق مش متاحة حاليًا.</p>}

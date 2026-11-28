@@ -1,4 +1,5 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
+import { dmyTime } from '../utils/dateFormat.js'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
@@ -136,7 +137,7 @@ export function AdminReferrals({ d, openUser360 }) {
               { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{nameOf(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
               { key: 'status', label: 'الحالة', render: r => <Badge tone={r.status === 'registered' ? 'good' : 'neutral'}>{r.status === 'registered' ? 'اتسجّل' : r.status || 'غير مسجلة'}</Badge> },
-              { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{toDate(r.ts)?.toLocaleDateString('ar-EG-u-nu-latn') || '—'}</span> }
+              { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{dmyTime(toDate(r.ts),{time:false}) || '—'}</span> }
             ]} />}
       </Card>
     </div>

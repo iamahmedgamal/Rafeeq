@@ -27,3 +27,11 @@ test('no native date input is left in src (it follows the phone locale)', () => 
   walk(new URL('../src', import.meta.url).pathname)
   assert.deepEqual(hits, [])
 })
+
+test('dmyTime prints dd/mm/yyyy in Cairo time and ignores empty values', async () => {
+  const { dmyTime } = await import('../src/utils/dateFormat.js')
+  assert.equal(dmyTime('2026-11-14T10:00:00Z', { time: false }), '14/11/2026')
+  assert.equal(dmyTime('2026-11-14T22:30:00Z', { time: false }), '15/11/2026')
+  assert.equal(dmyTime(null), '')
+  assert.equal(dmyTime('not a date'), '')
+})

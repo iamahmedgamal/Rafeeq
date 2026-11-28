@@ -32,6 +32,7 @@ export function maskDmy(raw) {
 
 // Display a specific moment as dd/mm/yyyy (Cairo time), optionally followed by the time.
 export function dmyTime(value, { time = true, year = true } = {}) {
+  if (value === null || value === undefined || value === '') return ''
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d).map(p => [p.type, p.value]))

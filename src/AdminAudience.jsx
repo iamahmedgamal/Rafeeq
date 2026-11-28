@@ -1,4 +1,5 @@
 import {CAMPAIGN_HISTORY_PAGE,campaignHistoryPage,mergeCampaignHistory} from './admin/campaignHistory'
+import { dmyTime } from './utils/dateFormat.js'
 import DateTimeInput from './components/ui/DateTimeInput.jsx'
 import { toDate, providerOf, DAY } from './admin/analytics'
 import { useMetricClock } from './admin/useMetricClock'
@@ -117,7 +118,7 @@ export default function AdminAudience({ canReadTickets }){
   const oT=o?tickets.filter(t=>t.uid===o.uid):[]
   return <div className="space-y-3">
     <PageHeader title="الحملات والرسائل" subtitle="اختار الجمهور وراجع نطاق الإرسال قبل التأكيد."/>
-    <ConfirmModal open={!!confirmation} title="مراجعة الحملة" message={confirmation?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{confirmation.title.trim()||'رفيق'}</b><span className="block whitespace-pre-wrap">{confirmation.body.trim()}</span><span className="block">الجمهور: {confirmation.all?'كل مستخدمي التطبيق':`مجموعة من ${confirmation.uids.length} مستخدم`}</span>{!confirmation.all&&<details><summary>هويات المستلمين الملتقطة</summary><span dir="ltr" className="block break-all">{confirmation.uids.join(', ')}</span></details>}<span className="block">النوع: {confirmation.kind} · التصنيف: {confirmation.category} · الوجهة: {confirmation.targetTab}</span><span className="block">{confirmation.scheduledForMs?'موعد صندوق الوارد: '+new Date(confirmation.scheduledForMs).toLocaleString('ar-EG-u-nu-latn')+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone:'إرسال فوري'}</span><span className="block">{confirmation.push&&!confirmation.scheduledForMs?'طلب Push منفصل، مش ضمان وصول.':'بدون إرسال Push. الجدولة تخص صندوق الوارد داخل التطبيق فقط.'}</span><span className="block">هوية العملية: {confirmation.id}</span></span>:''}
+    <ConfirmModal open={!!confirmation} title="مراجعة الحملة" message={confirmation?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{confirmation.title.trim()||'رفيق'}</b><span className="block whitespace-pre-wrap">{confirmation.body.trim()}</span><span className="block">الجمهور: {confirmation.all?'كل مستخدمي التطبيق':`مجموعة من ${confirmation.uids.length} مستخدم`}</span>{!confirmation.all&&<details><summary>هويات المستلمين الملتقطة</summary><span dir="ltr" className="block break-all">{confirmation.uids.join(', ')}</span></details>}<span className="block">النوع: {confirmation.kind} · التصنيف: {confirmation.category} · الوجهة: {confirmation.targetTab}</span><span className="block">{confirmation.scheduledForMs?'موعد صندوق الوارد: '+dmyTime(new Date(confirmation.scheduledForMs))+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone:'إرسال فوري'}</span><span className="block">{confirmation.push&&!confirmation.scheduledForMs?'طلب Push منفصل، مش ضمان وصول.':'بدون إرسال Push. الجدولة تخص صندوق الوارد داخل التطبيق فقط.'}</span><span className="block">هوية العملية: {confirmation.id}</span></span>:''}
       cancelDisabled={sending} confirmDisabled={sending||!!sendError} error={sendError} cancelText="إلغاء المراجعة" confirmText="تأكيد الإرسال" onCancel={()=>{if(!sending){setConfirmation(null);setSendError('')}}} onConfirm={()=>send(confirmation)}/>
     <fieldset disabled={sending||!!confirmation} className="space-y-3">
     <div className={card+' space-y-2'}>
@@ -137,7 +138,7 @@ export default function AdminAudience({ canReadTickets }){
         {sources.users==='ready'&&!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش مستخدمين مطابقين للبحث.</p>}</div>
       {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-night p-3 text-xs">
         <p className="text-sm font-bold">{o.name||'زائر'}</p>
-        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {toDate(o.firstSeen)?.toLocaleDateString('ar-EG-u-nu-latn')||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
+        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {dmyTime(toDate(o.firstSeen),{time:false})||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
         {sources.tickets==='ready'&&<p className="font-bold">تاريخ الدعم في العينة ({oT.length})</p>}
         {oT.map(t=><p key={t.id} className="rounded-lg bg-white p-2">{(t.status||'open')==='open'?'[مفتوحة] ':(t.status==='answered'?'[تم الرد] ':'[مغلقة] ')}{(t.text||'').slice(0,120)}</p>)}
         <button className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand" onClick={()=>{setMode('selected');setPicked(p=>p.includes(o.id)?p:[...p,o.id])}}>ضيفه لمجموعة الإرسال</button></div>}
