@@ -22,3 +22,14 @@ export function changeReportCode(row) {
   const code = String(row?.gtin || '').replace(/\D/g, '')
   return /^\d{8,14}$/.test(code) ? code : ''
 }
+
+// Device-side cap so the review queue cannot be flooded from one phone: 5 change reports a day.
+export const CHANGE_REPORT_DAILY_MAX = 5
+export function takeChangeReportSlot(storage = typeof localStorage === 'undefined' ? null : localStorage, now = Date.now()) {
+  const day = new Date(now).toISOString().slice(0, 10)
+  let state = { day, n: 0 }
+  try { const v = JSON.parse(storage?.getItem('rfq_chg_rep') || 'null'); if (v && v.day === day && Number.isInteger(v.n)) state = v } catch {}
+  if (state.n >= CHANGE_REPORT_DAILY_MAX) return false
+  try { storage?.setItem('rfq_chg_rep', JSON.stringify({ day, n: state.n + 1 })) } catch {}
+  return true
+}

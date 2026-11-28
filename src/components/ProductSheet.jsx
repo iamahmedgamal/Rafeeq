@@ -3,7 +3,7 @@ import { ExternalLink, Share2, X } from 'lucide-react'
 import { currentProductClassification, isValidProductImage, PRODUCT_CATEGORIES } from '../utils/products'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
-import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode } from '../utils/productRights'
+import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode, takeChangeReportSlot } from '../utils/productRights'
 
 // Bottom sheet shown when a product is tapped or a barcode is scanned.
 // Same record the directory card uses; everything the record holds is on one screen.
@@ -27,7 +27,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
   }, [onClose])
   if (!row) return null
   const reportCode = changeReportCode(row)
-  const sendChangeReport = async () => { if (reportState === 'sending') return; setReportState('sending'); const r = await reportBarcodeMiss(reportCode); setReportState(r === 'failed' ? 'failed' : 'sent') }
+  const sendChangeReport = async () => { if (reportState === 'sending') return; if (!takeChangeReportSlot()) { setReportState('limit'); return } setReportState('sending'); const r = await reportBarcodeMiss(reportCode); setReportState(r === 'failed' ? 'failed' : 'sent') }
   const raw = currentProductClassification(row, criteria)
   const classification = raw === 'reviewed' ? 'unknown' : raw
   const [badgeAr, badgeEn, tone] = BADGE[classification] || BADGE.unknown
@@ -92,6 +92,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
       {!!reportCode && <div className="mt-3 text-xs">
         <button type="button" data-testid="product-changed-report" disabled={reportState === 'sending' || reportState === 'sent'} onClick={sendChangeReport} className="rf-tap font-bold text-brand underline disabled:opacity-60 dark:text-mint">{tr('المعلومة دي اتغيّرت؟ بلّغنا', 'Has this changed? Tell us')}</button>
         {reportState === 'sent' && <p role="status" className="mt-1 text-emerald-700 dark:text-emerald-300">{tr('وصل للمراجعة. شكرًا.', 'Sent for review. Thank you.')}</p>}
+        {reportState === 'limit' && <p role="status" className="mt-1 text-slate-600 dark:text-slate-300">{tr('وصلت للحد النهارده. جرّب بكرة.', 'Daily limit reached. Try tomorrow.')}</p>}
         {reportState === 'failed' && <p role="status" className="mt-1 text-red-700 dark:text-red-300">{tr('ما اتبعتش. جرّب تاني بعد شوية.', 'Not sent. Try again in a moment.')}</p>}
       </div>}
       <details data-testid="consumer-rights" className="mt-3 rounded-2xl bg-paper p-3 text-xs dark:bg-night">
