@@ -29,23 +29,30 @@ async function readRelease(release,fetcher,options) {
     ...(typeof record.notes==='string'?{notes:record.notes.slice(0,4000)}:{})}
 }
 
+// Why the last lookup failed, for the 503 body: only the HTTP status and its short
+// status text, never the token and never a response body.
+let lastFailure=''
+const failLookup=(what,response)=>{lastFailure=`${what} ${response.status}${response.statusText?' '+response.statusText:''}`;console.error('release lookup failed',lastFailure);return null}
+
 export async function publishedAndroidRelease(fetcher=fetch) {
+  lastFailure=''
   const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
   const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
   const response=await fetcher(latest,options)
-  if(!response.ok){try{console.error('release lookup failed',response.status,(await response.text()).slice(0,200))}catch{console.error('release lookup failed',response.status)}return null}
+  if(!response.ok)return failLookup('github',response)
   const head=await response.json()
   const newest=await readRelease(head,fetcher,options)
   if(newest)return newest
   // A staged release can take over the APK alias before its verified receipt arrives.
   const history=await fetcher(latest.replace('/latest','?per_page=5'),options)
-  if(!history.ok){try{console.error('release history lookup failed',history.status,(await history.text()).slice(0,200))}catch{console.error('release history lookup failed',history.status)}return null}
+  if(!history.ok)return failLookup('github history',history)
   const releases=await history.json()
-  if(!Array.isArray(releases))return null
+  if(!Array.isArray(releases)){lastFailure=lastFailure||'release list not verifiable';return null}
   for(const release of releases.filter(row=>row.tag_name!==head.tag_name)){
     const verified=await readRelease(release,fetcher,options)
     if(verified)return verified
   }
+  lastFailure=lastFailure||'release not verifiable'
   return null
 }
 
@@ -61,9 +68,10 @@ export async function handleAndroidRelease(res) {
       res.setHeader('Cache-Control','public, s-maxage=60')
       return res.status(200).json(release)
     }
-  }catch{
+  }catch(e){
+    lastFailure='network '+String((e&&e.name)||e).slice(0,40)
     if(lastGood&&Date.now()-lastGood.at<STALE_MS){res.setHeader('Cache-Control','public, s-maxage=60');return res.status(200).json(lastGood.release)}
   }
   res.setHeader('Cache-Control','no-store')
-  return res.status(503).json({error:'Published Android release could not be verified'})
+  return res.status(503).json({error:'Published Android release could not be verified',...(lastFailure?{reason:lastFailure}:{})})
 }
