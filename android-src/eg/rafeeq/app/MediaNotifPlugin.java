@@ -51,6 +51,7 @@ public class MediaNotifPlugin extends Plugin {
           JSObject state = new JSObject();
           state.put("state", RafeeqAudioService.radioStatus);
           state.put("detail", RafeeqAudioService.radioDetail);
+    state.put("trace", RafeeqAudioService.radioTrace);
           notifyListeners("radioState", state);
         } else if (ACT_STOP.equals(a)) {
           emitAction("stop");
@@ -74,6 +75,7 @@ public class MediaNotifPlugin extends Plugin {
     JSObject state = new JSObject();
     state.put("state", RafeeqAudioService.radioStatus);
     state.put("detail", RafeeqAudioService.radioDetail);
+    state.put("trace", RafeeqAudioService.radioTrace);
     call.resolve(state);
   }
 
@@ -142,6 +144,7 @@ public class MediaNotifPlugin extends Plugin {
   public void show(PluginCall call) {
     String title = call.getString("title", "إذاعة القرآن الكريم — القاهرة");
     String artist = call.getString("artist", "بث مباشر · تطبيق رفيق");
+    final boolean paused = Boolean.TRUE.equals(call.getBoolean("paused", false));
     Context ctx = getContext();
     Bitmap art = null;
     try {
@@ -158,7 +161,7 @@ public class MediaNotifPlugin extends Plugin {
       mediaSession.setMetadata(mb.build());
       mediaSession.setPlaybackState(new PlaybackState.Builder()
         .setActions(PlaybackState.ACTION_STOP | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PLAY_PAUSE)
-        .setState(PlaybackState.STATE_PLAYING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1.0f)
+        .setState(paused ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_PLAYING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, paused ? 0.0f : 1.0f)
         .build());
       mediaSession.setActive(true);
     }
@@ -179,11 +182,11 @@ public class MediaNotifPlugin extends Plugin {
       .setContentText(artist)
       .setSubText("رفيق · صوتيات")
       .setContentIntent(openPi)
-      .setOngoing(true)
+      .setOngoing(!paused)
       .setOnlyAlertOnce(true)
       .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
-      .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_pause, "إيقاف مؤقت", togglePi).build())
+      .addAction(new Notification.Action.Builder(paused ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause, paused ? "تشغيل" : "إيقاف مؤقت", togglePi).build())
       .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إغلاق", stopPi).build());
     if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {

@@ -6316,5 +6316,30 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
     "alternatives": []
+  },
+  {
+    "name": "عزوز (إيفا لمستحضرات التجميل)",
+    "nameEn": "Azooz (EVA Cosmetics)",
+    "source": "https://www.buycott.com/upc/6223001386469",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223001386469",
+    "id": "06223001386469",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "EVA Cosmetics",
+    "parent": "EVA Group",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيفا شركة مصرية تأسست عام 1972؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيفا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "personal",
+    "aliases": [
+      "إيفا",
+      "EVA",
+      "Azooz"
+    ],
+    "ownershipSource": "https://eva-cosmetics.com/",
+    "alternatives": []
   }
 ]

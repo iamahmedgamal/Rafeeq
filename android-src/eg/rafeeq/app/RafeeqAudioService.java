@@ -30,6 +30,15 @@ public class RafeeqAudioService extends Service {
   static volatile String radioStatus = "idle";
   // Short machine-readable reason for the last radio failure (resolve / mp_error / prepare_timeout / stall), shown in the app so a device failure can be diagnosed.
   static volatile String radioDetail = "";
+  // Stage timings of the last radio start (ms since the play request), read by the app to show where the time went.
+  static volatile String radioTrace = "";
+  private static volatile long traceT0 = 0;
+  private static synchronized void trace(String ev) {
+    if (traceT0 == 0) traceT0 = System.currentTimeMillis();
+    String t = ev + "@" + (System.currentTimeMillis() - traceT0);
+    radioTrace = radioTrace.isEmpty() ? t : (radioTrace.length() > 300 ? radioTrace : radioTrace + "," + t);
+  }
+  private static synchronized void traceReset() { traceT0 = System.currentTimeMillis(); radioTrace = ""; }
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
   public static final String ACT_PAUSE_ONLY = "eg.rafeeq.app.AUDIO_PAUSE_ONLY";
 
@@ -39,7 +48,7 @@ public class RafeeqAudioService extends Service {
   private boolean exoDisabled = false;
   private boolean exoStarted = false;
   private String exoUrl = "";
-  private final Runnable exoStartTimeout = () -> { if (exo != null && !exoStarted) { radioDetail = "exo_start_timeout"; exoFallback(exoUrl); } };
+  private final Runnable exoStartTimeout = () -> { if (exo != null && !exoStarted) { radioDetail = "exo_start_timeout"; trace("exo_timeout"); exoFallback(exoUrl); } };
   private MediaSession mediaSession;
   private AudioManager audioManager;
   private AudioFocusRequest focusRequest;
@@ -160,6 +169,8 @@ public class RafeeqAudioService extends Service {
       retryCount = 0;
       radioDetail = "";
       pausedByFocusLoss = false;
+      traceReset();
+      trace("play");
       liveStream = intent.getBooleanExtra("live", false);
       if (u != null && !u.isEmpty() && (!u.equals(curUrl) || player == null)) {
         curUrl = u;
@@ -235,6 +246,7 @@ public class RafeeqAudioService extends Service {
             }
           }
           resolved = current;
+          trace("resolved");
         } catch (Exception e) { radioDetail = "resolve:" + e.getClass().getSimpleName(); }
         final String finalUrl = resolved;
         handler.post(() -> { if (gen == startGen) startResolvedUrl(finalUrl); });
@@ -265,6 +277,7 @@ public class RafeeqAudioService extends Service {
       showNotification();
       player.setOnPreparedListener(mp -> {
         if (mp != player) return;
+        trace("mp_prepared");
         handler.removeCallbacks(prepareTimeout);
         preparing = false;
         retryCount = 0; // a stream that played counts as healthy: later drops get a fresh set of retries
@@ -275,7 +288,7 @@ public class RafeeqAudioService extends Service {
         showNotification();
       });
       player.setOnErrorListener((mp, what, extra) -> {
-        if (mp == player) { radioDetail = "mp_error:" + what + "/" + extra; handleStreamFailure(); }
+        if (mp == player) { radioDetail = "mp_error:" + what + "/" + extra; trace("mp_err"); handleStreamFailure(); }
         return true;
       });
       player.setOnInfoListener((mp, what, extra) -> {
@@ -289,6 +302,7 @@ public class RafeeqAudioService extends Service {
         if (liveStream) handleStreamFailure();
         else shutdownService();
       });
+      trace("mp_start");
       player.prepareAsync();
       handler.postDelayed(prepareTimeout, 12000);
     } catch (Exception ignored) {
@@ -296,7 +310,7 @@ public class RafeeqAudioService extends Service {
     }
   }
 
-  @androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
+  @android.annotation.SuppressLint("UnsafeOptInUsageError")
   private boolean startExo(String url) {
     try {
       if (player != null) {
@@ -325,6 +339,7 @@ public class RafeeqAudioService extends Service {
           if (state == androidx.media3.common.Player.STATE_READY) {
             handler.removeCallbacks(stallTimeout);
             if (!exoStarted) {
+              trace("exo_ready");
               exoStarted = true;
               handler.removeCallbacks(exoStartTimeout);
               preparing = false;
@@ -343,6 +358,7 @@ public class RafeeqAudioService extends Service {
         @Override public void onPlayerError(androidx.media3.common.PlaybackException error) {
           if (p != exo) return;
           radioDetail = "exo:" + error.getErrorCodeName();
+          trace("exo_err");
           if (!exoStarted) exoFallback(exoUrl); else handleStreamFailure();
         }
       });
@@ -352,6 +368,7 @@ public class RafeeqAudioService extends Service {
       preparing = true;
       updateSessionState();
       showNotification();
+      trace("exo_start");
       p.setPlayWhenReady(true);
       p.prepare();
       handler.postDelayed(exoStartTimeout, 7000);

@@ -29,7 +29,7 @@ import { markWirdRead, saveAudioResume } from '../utils/wirdResume'
 import { apiUrl } from '../utils/apiBase'
 
 
-async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = [], live = false) {
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = [], live = false, pausedKeep = false) {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
@@ -40,6 +40,10 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     if (!cap?.isNativePlatform?.()) return
     const mn = cap?.Plugins?.MediaNotif
     if (mn) {
+      if (pausedKeep && mn.show) {
+        await mn.show({ title: title || 'إذاعة القرآن الكريم — القاهرة', artist: artist || 'بث مباشر · تطبيق رفيق', paused: true })
+        return
+      }
       if (playing) {
         if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives, live })
         else await mn.show({ title, artist })
@@ -196,6 +200,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
+  const [radioTiming, setRadioTiming] = useState('')
+  const radioWebPaused = useRef(false)
+  const webRadioCtl = useRef({})
   useEffect(() => {
     if (!radioLoading) return
     const radioLoadingTimeout = setTimeout(() => {
@@ -432,7 +439,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }
     listen('mediaAction', ev => {
+      if (ev?.action === 'toggle' && radioRef.current?.getAttribute('src') && !quranAudioRef.current?.getAttribute('src')) {
+        if (!webRadioCtl.current.pause?.()) webRadioCtl.current.resume?.()
+        return
+      }
       if (ev?.action === 'stop' || ev?.action === 'toggle') {
+        radioWebPaused.current = false
         radioRef.current?.pause()
         quranAudioRef.current?.pause()
         setPlayingAudio(false)
@@ -576,6 +588,33 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return urls
   }
 
+  // Web-audio radio: a real pause keeps the notification (it switches to a Play button); only the close button dismisses it.
+  const pauseWebRadio = () => {
+    const a = radioRef.current
+    if (!a || !a.getAttribute('src') || a.paused) return false
+    a.pause()
+    radioWebPaused.current = true
+    setRadioOn(false)
+    syncMediaPlaybackNotif(false, '', '', '', [], false, true)
+    return true
+  }
+  const resumeWebRadio = async () => {
+    const a = radioRef.current
+    if (!radioWebPaused.current || !a || !a.getAttribute('src')) return false
+    try {
+      await a.play()
+      radioWebPaused.current = false
+      setRadioOn(true)
+      syncMediaPlaybackNotif(true)
+      return true
+    } catch {
+      radioWebPaused.current = false
+      try { a.removeAttribute('src'); a.load() } catch {}
+      return false
+    }
+  }
+  webRadioCtl.current = { pause: pauseWebRadio, resume: resumeWebRadio }
+
   const toggleRadio = async (forceIdx = null) => {
     const a = radioRef.current
     if (radioLoading && forceIdx === null) {
@@ -594,6 +633,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     setRadioErr('')
     haptic(10)
     if (radioOn && forceIdx === null) {
+      // Web-audio fallback playing: pause that first (the native service is not running in this case).
+      if (pauseWebRadio()) return
       // Android: a real pause keeps the notification with Play/Pause; playing again restarts the live stream.
       if (isAndroidNative && cap.Plugins.MediaNotif.pauseNative) {
         try { await cap.Plugins.MediaNotif.pauseNative(); setRadioOn(false); return } catch {}
@@ -603,8 +644,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       syncMediaPlaybackNotif(false)
       return
     }
+    if (forceIdx === null && radioWebPaused.current && await resumeWebRadio()) return
+    radioWebPaused.current = false
     if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
     setRadioLoading(true)
+    const radioT0 = Date.now()
+    let nativeTrace = ''
+    let nativeNote = ''
+    setRadioTiming('')
     const rawUrls = await loadRadioUrls()
     if (stale()) return
     const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
@@ -617,21 +664,25 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         const okNative = await new Promise(resolve => {
           let done = false
           const finish = val => { if (!done) { done = true; resolve(val) } }
-          const t = setTimeout(() => finish(false), 9000)
+          const t = setTimeout(() => finish(false), 15000)
           const startedAt = Date.now()
           let sawActive = false
           const poll = setInterval(() => {
             cap.Plugins.MediaNotif.getRadioState().then(r => {
+              if (r?.trace) nativeTrace = r.trace
               if (r?.state === 'loading' || r?.state === 'playing') sawActive = true
               if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
               // A "failed" read before the service reported loading is the previous attempt's leftover, not this one.
               else if (r?.state === 'failed' && (sawActive || Date.now() - startedAt > 3000)) { clearTimeout(t); clearInterval(poll); radioDetailRef.current = r?.detail || ''; finish(false) }
+              // The service reports "loading" while it works, so a slow start keeps waiting up to 15 s; any other state after 9 s means it never started.
+              else if (Date.now() - startedAt > 9000 && r?.state !== 'loading') { clearTimeout(t); clearInterval(poll); finish(false) }
             }).catch(() => {})
           }, 250)
-          setTimeout(() => clearInterval(poll), 9200)
+          setTimeout(() => clearInterval(poll), 15200)
         })
         if (stale()) { syncMediaPlaybackNotif(false); return }
-        if (okNative) { setRadioOn(true); setRadioLoading(false); return }
+        if (okNative) { setRadioOn(true); setRadioLoading(false); setRadioTiming('native · ' + ((Date.now() - radioT0) / 1000).toFixed(1) + ' s · ' + nativeTrace); return }
+        nativeNote = (radioDetailRef.current || 'timeout') + ' · ' + nativeTrace
         syncMediaPlaybackNotif(false)
       } catch {}
     }
@@ -648,6 +699,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         if (stale()) { a.pause(); a.removeAttribute('src'); a.load(); return }
         setRadioOn(true)
         setRadioLoading(false)
+        radioWebPaused.current = false
+        setRadioTiming('web · ' + ((Date.now() - radioT0) / 1000).toFixed(1) + ' s' + (nativeNote ? ' · native: ' + nativeNote : ''))
         syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
         if ('mediaSession' in navigator) {
           try {
@@ -656,8 +709,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               artist: 'بث مباشر · تطبيق رفيق',
               artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
             })
-            navigator.mediaSession.setActionHandler('play', () => radioRef.current?.play().then(() => setRadioOn(true)).catch(() => {}))
-            navigator.mediaSession.setActionHandler('pause', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
+            navigator.mediaSession.setActionHandler('play', () => { webRadioCtl.current.resume?.() })
+            navigator.mediaSession.setActionHandler('pause', () => { webRadioCtl.current.pause?.() })
             navigator.mediaSession.setActionHandler('stop', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
           } catch {}
         }
@@ -1336,6 +1389,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioErr && !radioOn && !radioLoading && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
+          {radioTiming && <p dir="ltr" data-testid="radio-timing" className="break-all text-[10px] text-slate-500 dark:text-slate-400">{radioTiming}</p>}
         </div>
       )}
     </div>}

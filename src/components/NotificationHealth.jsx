@@ -165,7 +165,7 @@ export default function NotificationHealth() {
         </div>
       )}
 
-      <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-slate-400">
+      <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
         تفاصيل للدعم الفني <ChevronDown size={13} className={showDetails ? 'rotate-180' : ''} />
       </button>
       {showDetails && (
