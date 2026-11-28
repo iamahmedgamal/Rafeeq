@@ -7,7 +7,7 @@ const src = readFileSync(new URL('../android-src/eg/rafeeq/app/RafeeqAudioServic
 test('stale redirect lookups cannot start a second player', () => {
   assert.match(src, /private int startGen = 0;/)
   assert.match(src, /final int gen = \+\+startGen;/)
-  assert.match(src, /if \(gen == startGen\) startResolvedUrl\(finalUrl\)/)
+  assert.match(src, /if \(gen != startGen\) return;[\s\S]{0,160}startResolvedUrl\(finalUrl\)/)
   const release = src.slice(src.indexOf('private void releasePlayer()'))
   assert.match(release.slice(0, 120), /startGen\+\+/)
 })

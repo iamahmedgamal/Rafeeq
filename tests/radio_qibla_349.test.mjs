@@ -46,7 +46,9 @@ test('prayer screen shows the visible method line, not a verified claim', () => 
 
 test('experimental Media3 radio path falls back to MediaPlayer before audio starts', () => {
   const svc = read('android-src/eg/rafeeq/app/RafeeqAudioService.java')
-  assert.match(svc, /if \(liveStream && !exoDisabled && startExo\(url\)\) return;/)
+  assert.match(svc, /if \(liveStream && !exoDisabled && startExo\(finalUrl\)\) return;/)
+  assert.match(svc, /"https" \+ current\.substring\(4\)/)
+  assert.match(svc, /trace\("exo_err:"/)
   assert.match(svc, /exoDisabled = true;[\s\S]{0,120}startUrl\(url\)/)
   assert.match(svc, /ACT_PAUSE_ONLY/)
   assert.match(read('android-src/eg/rafeeq/app/MediaNotifPlugin.java'), /pauseNative/)
@@ -66,6 +68,14 @@ test('radio 354: native wait up to 15 s while loading, web pause keeps the notif
   assert.match(w, /data-testid="radio-timing"/)
   assert.match(read('android-src/eg/rafeeq/app/MediaNotifPlugin.java'), /paused \? android\.R\.drawable\.ic_media_play/)
   assert.match(read('android-src/eg/rafeeq/app/RafeeqAudioService.java'), /trace\("mp_prepared"\)[\s\S]*trace\("exo_ready"\)/)
+})
+
+test('radio 355: notification Stop pauses and keeps the notification (plugin and service)', () => {
+  const pl = read('android-src/eg/rafeeq/app/MediaNotifPlugin.java')
+  assert.doesNotMatch(pl, /nm\.cancel\(NOTIF_ID\)[\s\S]{0,10}else if \(ACT_TOGGLE/)
+  assert.match(pl, /onStop\(\) \{ emitAction\("pause"\)/)
+  assert.doesNotMatch(pl + read('android-src/eg/rafeeq/app/RafeeqAudioService.java'), /"إغلاق"/)
+  assert.match(read('src/components/Worship.jsx'), /ev\?\.action === 'pause' && radioRef/)
 })
 
 test('bus list: empty fare shows "السعر غير منشور"; search title has no dangling arrow', () => {

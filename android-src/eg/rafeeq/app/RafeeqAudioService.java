@@ -125,7 +125,7 @@ public class RafeeqAudioService extends Service {
     mediaSession.setCallback(new MediaSession.Callback() {
       @Override public void onPlay() { resumePlayback(); }
       @Override public void onPause() { pausedByFocusLoss = false; pausePlayback(); }
-      @Override public void onStop() { shutdownService(); }
+      @Override public void onStop() { handler.post(() -> { pausedByFocusLoss = false; if (isPlaying || preparing) pausePlayback(); }); }
     });
     mediaSession.setActive(true);
 
@@ -221,8 +221,6 @@ public class RafeeqAudioService extends Service {
       shutdownService();
       return;
     }
-    // Media3 follows the https to http redirect itself, so it skips the separate resolve round trip (about 1 s).
-    if (liveStream && !exoDisabled && startExo(url)) return;
     try {
       final String targetUrl = url;
       final int gen = ++startGen;
@@ -241,15 +239,25 @@ public class RafeeqAudioService extends Service {
             conn.disconnect();
             if (code >= 300 && code < 400 && loc != null && !loc.isEmpty()) {
               current = loc.startsWith("http") ? loc : new URL(new URL(current), loc).toString();
+              // The station redirects to a plain http address that the same host also serves over https. Use https and stop here (a further request would only open the stream and throw the connection away). The web player plays this https address, while the cleartext one failed on the device.
+              URL next = new URL(current);
+              if (next.getHost().toLowerCase().endsWith("radiojar.com")) {
+                if ("http".equals(next.getProtocol())) current = "https" + current.substring(4);
+                break;
+              }
             } else {
               break;
             }
           }
           resolved = current;
-          trace("resolved");
+          trace("resolved:" + (resolved.startsWith("https") ? "https" : "http"));
         } catch (Exception e) { radioDetail = "resolve:" + e.getClass().getSimpleName(); }
         final String finalUrl = resolved;
-        handler.post(() -> { if (gen == startGen) startResolvedUrl(finalUrl); });
+        handler.post(() -> {
+          if (gen != startGen) return;
+          if (liveStream && !exoDisabled && startExo(finalUrl)) return;
+          startResolvedUrl(finalUrl);
+        });
       }).start();
       return;
     } catch (Exception ignored) {
@@ -288,7 +296,7 @@ public class RafeeqAudioService extends Service {
         showNotification();
       });
       player.setOnErrorListener((mp, what, extra) -> {
-        if (mp == player) { radioDetail = "mp_error:" + what + "/" + extra; trace("mp_err"); handleStreamFailure(); }
+        if (mp == player) { radioDetail = "mp_error:" + what + "/" + extra; trace("mp_err:" + what + "/" + extra); handleStreamFailure(); }
         return true;
       });
       player.setOnInfoListener((mp, what, extra) -> {
@@ -358,7 +366,8 @@ public class RafeeqAudioService extends Service {
         @Override public void onPlayerError(androidx.media3.common.PlaybackException error) {
           if (p != exo) return;
           radioDetail = "exo:" + error.getErrorCodeName();
-          trace("exo_err");
+          Throwable cz = error.getCause();
+          trace("exo_err:" + error.getErrorCodeName() + (cz != null ? ":" + cz.getClass().getSimpleName() + ":" + String.valueOf(cz.getMessage()).replaceAll("[^A-Za-z0-9 ._/:-]", "").trim() : ""));
           if (!exoStarted) exoFallback(exoUrl); else handleStreamFailure();
         }
       });
@@ -514,11 +523,10 @@ public class RafeeqAudioService extends Service {
       .setOnlyAlertOnce(true)
       .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
-      .addAction(new Notification.Action.Builder(isPlaying || preparing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying || preparing ? "إيقاف مؤقت" : "تشغيل", pausePi).build())
-      .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إغلاق", stopPi).build());
+      .addAction(new Notification.Action.Builder(isPlaying || preparing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying || preparing ? "إيقاف مؤقت" : "تشغيل", pausePi).build());
     if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {
-      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0, 1));
+      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0));
     }
     Notification n = b.build();
     try {

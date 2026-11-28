@@ -41,7 +41,7 @@ public class MediaNotifPlugin extends Plugin {
     mediaSession.setCallback(new MediaSession.Callback() {
       @Override public void onPlay() { emitAction("toggle"); }
       @Override public void onPause() { emitAction("toggle"); }
-      @Override public void onStop() { emitAction("stop"); }
+      @Override public void onStop() { emitAction("pause"); }
     });
     receiver = new BroadcastReceiver() {
       @Override
@@ -54,10 +54,7 @@ public class MediaNotifPlugin extends Plugin {
     state.put("trace", RafeeqAudioService.radioTrace);
           notifyListeners("radioState", state);
         } else if (ACT_STOP.equals(a)) {
-          emitAction("stop");
-          if (mediaSession != null) mediaSession.setActive(false);
-          NotificationManager nm = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
-          if (nm != null) nm.cancel(NOTIF_ID);
+          emitAction("pause");
         } else if (ACT_TOGGLE.equals(a)) {
           emitAction("toggle");
         }
@@ -186,11 +183,10 @@ public class MediaNotifPlugin extends Plugin {
       .setOnlyAlertOnce(true)
       .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
-      .addAction(new Notification.Action.Builder(paused ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause, paused ? "تشغيل" : "إيقاف مؤقت", togglePi).build())
-      .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إغلاق", stopPi).build());
+      .addAction(new Notification.Action.Builder(paused ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause, paused ? "تشغيل" : "إيقاف مؤقت", togglePi).build());
     if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {
-      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0, 1));
+      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0));
     }
     NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
     if (nm != null) nm.notify(NOTIF_ID, b.build());

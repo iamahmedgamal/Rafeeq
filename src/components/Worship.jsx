@@ -443,7 +443,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         if (!webRadioCtl.current.pause?.()) webRadioCtl.current.resume?.()
         return
       }
-      if (ev?.action === 'stop' || ev?.action === 'toggle') {
+      if (ev?.action === 'pause' && radioRef.current?.getAttribute('src') && !quranAudioRef.current?.getAttribute('src')) {
+        webRadioCtl.current.pause?.()
+        return
+      }
+      if (ev?.action === 'stop' || ev?.action === 'toggle' || ev?.action === 'pause') {
         radioWebPaused.current = false
         radioRef.current?.pause()
         quranAudioRef.current?.pause()
