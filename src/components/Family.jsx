@@ -28,6 +28,7 @@ import ProLimitCard from './ProLimitCard'
 import {familyReportHtml} from '../utils/familyReport'
 import { haptic } from '../utils/haptics'
 import DateInput from './ui/DateInput.jsx'
+import DateTimeInput from './ui/DateTimeInput.jsx'
 import { dmy } from '../utils/dateFormat.js'
 
 const ls={
@@ -501,7 +502,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           <label className="grid min-w-0 gap-1.5 text-xs font-bold">الجرعة<input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة كما في الوصفة، من غير اقتراح من رفيق" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
           <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">الفاصل بين التذكيرات بالساعات<input aria-label="الفاصل بين التذكيرات بالساعات" required type="number" min="1" max="24" step="1" value={medHrs} onChange={e=>setMedHrs(e.target.value)} placeholder="حسب التعليمات المسجلة عندك" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
           {!medOngoing&&<label className="grid gap-1.5 text-xs font-bold sm:col-span-2">مدة التذكير بالأيام<input aria-label="مدة التذكير بالأيام" required type="number" min="1" max="90" step="1" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="المدة اللي حددها الطبيب أو الصيدلي" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>}
-          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">ميعاد أول تذكير<input aria-label="ميعاد أول تذكير" required type="datetime-local" value={medStart} onChange={e=>setMedStart(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">ميعاد أول تذكير<DateTimeInput aria-label="ميعاد أول تذكير" required value={medStart} onChange={e=>setMedStart(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
           <details className="sm:col-span-2 rounded-2xl border border-softgray bg-paper p-2.5 dark:border-night-line dark:bg-night">
             <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">خيارات إضافية (الطبيب، التشخيص، تذكير مستمر)</summary>
             <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">

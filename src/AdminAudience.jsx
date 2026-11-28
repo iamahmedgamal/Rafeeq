@@ -1,4 +1,5 @@
 import {CAMPAIGN_HISTORY_PAGE,campaignHistoryPage,mergeCampaignHistory} from './admin/campaignHistory'
+import DateTimeInput from './components/ui/DateTimeInput.jsx'
 import { toDate, providerOf, DAY } from './admin/analytics'
 import { useMetricClock } from './admin/useMetricClock'
 import { CAMPAIGN_GROUP_LIMIT, campaignPushBatches } from './admin/campaign'
@@ -163,7 +164,7 @@ export default function AdminAudience({ canReadTickets }){
         <Sel v={m.category} set={v=>setM({...m,category:v})} opts={[['general','التصنيف: إشعار عام'],['religious','ديني / أذكار / صيام'],['parenting','تربوي وصحة الأسرة'],['services','خدمات حكومية وفواتير'],['update','تحديث ومميزات التطبيق']]}/>
         <Sel v={m.targetTab} set={v=>setM({...m,targetTab:v})} opts={[['home','عند الضغط يفتح: الرئيسية'],['worship','صلاتك والأذكار'],['family','بيتك وولادك'],['services','ورقك والمصالح'],['transit','المواصلات'],['bills','فواتيرك'],['vault','الخزنة'],['community','المجتمع']]}/>
         <div>
-          <input type="datetime-local" className={inp} dir="ltr" value={m.scheduledFor} onChange={e=>setM({...m,scheduledFor:e.target.value})} title="موعد الجدولة (اتركه فارغاً للإرسال الفوري)"/>
+          <DateTimeInput className={inp} value={m.scheduledFor} onChange={e=>setM({...m,scheduledFor:e.target.value})} title="موعد الجدولة (اتركه فارغاً للإرسال الفوري)"/>
         </div>
       </div>
       <input aria-label="عنوان الرسالة" className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>

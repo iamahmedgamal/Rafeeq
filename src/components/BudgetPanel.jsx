@@ -1,4 +1,5 @@
 import {useState,useEffect} from 'react'
+import MonthInput from './ui/MonthInput.jsx'
 import {ExternalLink,Info, Camera, BookText} from 'lucide-react'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
@@ -95,7 +96,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
       </div>
 
       <div className="grid gap-2 sm:grid-cols-3">
-        <label className="grid gap-1">{en?'Month':'الشهر'}<input type="month" className="min-w-0 w-full rounded-lg border border-line bg-paper p-2 dark:border-night-line dark:bg-night" value={month} onChange={event=>{setMonth(event.target.value||budgetPeriod());setVisibleEntries(8)}}/></label>
+        <label className="grid gap-1">{en?'Month':'الشهر'}<MonthInput className="min-w-0 w-full rounded-lg border border-line bg-paper p-2 dark:border-night-line dark:bg-night" value={month} onChange={event=>{setMonth(event.target.value||budgetPeriod());setVisibleEntries(8)}}/></label>
         <label className="grid gap-1">{en?'Entry type':'نوع الحركة'}<select className="min-w-0 w-full rounded-lg border border-line bg-paper p-2 dark:border-night-line dark:bg-night" value={entryKind} onChange={event=>setEntryKind(event.target.value)}><option value="expense">{en?'Expense':'مصروف'}</option><option value="income">{en?'Income':'دخل'}</option></select></label>
         <label className="grid gap-1">{en?'Category':'التصنيف'}<select className="min-w-0 w-full rounded-lg border border-line bg-paper p-2 dark:border-night-line dark:bg-night" value={category} onChange={event=>setCategory(event.target.value)}><option value="">{en?'Suggested category':'تصنيف مقترح'}</option>{[...EXPENSE_CATEGORIES,...customCategories].map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
       </div>
