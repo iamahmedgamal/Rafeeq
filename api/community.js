@@ -1175,6 +1175,43 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       return res.status(200).json({ ok: true })
     }
 
+    if (action === 'admin_cleanup_orphan_notifications') {
+      // Owner only. Deletes inbox notifications whose post/comment is deleted or gone. Nothing else.
+      const ownerEmail = user && user.emailVerified ? String(user.email || '').toLowerCase() : ''
+      if (!OWNERS.has(ownerEmail)) return res.status(403).json({ error: 'للمالك فقط' })
+      const qRes = await fetch(`${base}:runQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'messages' }], where: { fieldFilter: { field: { fieldPath: 'postId' }, op: 'GREATER_THAN', value: { stringValue: '' } } }, limit: 300 } }) })
+      if (!qRes.ok) return res.status(502).json({ error: 'تعذر قراءة الإشعارات' })
+      const rows = (await qRes.json()).map(row => row?.document).filter(Boolean)
+      const state = new Map()
+      const gone = async path => {
+        if (state.has(path)) return state.get(path)
+        const r = await fetch(`${base}/${path}`, { headers: fsHeaders })
+        let v = false
+        if (r.status === 404) v = true
+        else if (r.ok) v = ['deleted', 'deleted_by_user'].includes(fromFsDoc(await r.json()).status)
+        else v = null
+        state.set(path, v)
+        return v
+      }
+      const orphans = []
+      for (const d of rows) {
+        const m = fromFsDoc(d)
+        if (!String(m.from || '').startsWith('community') || !isSafeId(m.postId)) continue
+        let dead = await gone(`communityPosts/${m.postId}`)
+        if (dead === false && m.commentId && isSafeId(m.commentId)) dead = await gone(`communityPosts/${m.postId}/comments/${m.commentId}`)
+        if (dead === true) orphans.push(d.name)
+      }
+      let removed = 0
+      if (req.body?.dryRun !== true) {
+        for (let i = 0; i < orphans.length; i += 100) {
+          const batch = orphans.slice(i, i + 100)
+          const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: batch.map(name => ({ delete: name })) }) })
+          if (r.ok) removed += batch.length
+        }
+      }
+      return res.status(200).json({ ok: true, scanned: rows.length, orphans: orphans.length, removed, more: rows.length >= 300 })
+    }
+
     if (action === 'admin_ban') {
       const { targetUid, mode = 'ban', reason = '' } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
