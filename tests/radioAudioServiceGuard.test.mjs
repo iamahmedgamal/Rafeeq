@@ -30,3 +30,18 @@ test('redirect lookup timeouts stay short for a quick first start', () => {
 test('frozen-position watchdog needs 3 checks so a slow live stream is not restarted needlessly', () => {
   assert.match(src, /frozenChecks >= 3/)
 })
+
+const worship = readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
+
+test('stop works while the radio is still connecting and a cancelled start gives up', () => {
+  assert.match(worship, /const radioToken = useRef\(0\)/)
+  assert.match(worship, /if \(radioLoading && forceIdx === null\) \{\s*radioToken\.current\+\+/)
+  assert.ok((worship.match(/if \(stale\(\)\)/g) || []).length >= 5)
+  const stopBtn = worship.slice(worship.indexOf('onClick={() => toggleRadio(null)}') - 60, worship.indexOf('onClick={() => toggleRadio(null)}') + 10)
+  assert.doesNotMatch(stopBtn, /disabled=\{radioLoading\}/)
+})
+
+test('hang detection reacts within about 12 seconds', () => {
+  assert.match(src, /handler\.postDelayed\(this, 4000\)/)
+  assert.match(src, /handler\.postDelayed\(stallTimeout, 10000\)/)
+})

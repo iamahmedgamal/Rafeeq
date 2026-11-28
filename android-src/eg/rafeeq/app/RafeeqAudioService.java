@@ -48,7 +48,7 @@ public class RafeeqAudioService extends Service {
   // Bumped on every release/start so a slow redirect lookup from an older start can never create a second player.
   private int startGen = 0;
   private final Runnable prepareTimeout = this::handleStreamFailure;
-  // Live streams: a buffering stall longer than 15 s, or playback position frozen for 3 checks (24 s), restarts the stream.
+  // Live streams: a buffering stall longer than 10 s, or playback position frozen for 3 checks (12 s), restarts the stream.
   private final Runnable stallTimeout = this::handleStreamFailure;
   private int lastPos = -1, frozenChecks = 0;
   private android.net.wifi.WifiManager.WifiLock wifiLock;
@@ -60,7 +60,7 @@ public class RafeeqAudioService extends Service {
         if (pos == lastPos) frozenChecks++; else { frozenChecks = 0; lastPos = pos; }
       } catch (Exception ignored) {}
       if (frozenChecks >= 3) { frozenChecks = 0; lastPos = -1; handleStreamFailure(); return; }
-      handler.postDelayed(this, 8000);
+      handler.postDelayed(this, 4000);
     }
   };
 
@@ -253,7 +253,7 @@ public class RafeeqAudioService extends Service {
         retryCount = 0; // a stream that played counts as healthy: later drops get a fresh set of retries
         try { mp.start(); } catch (IllegalStateException error) { handleStreamFailure(); return; }
         isPlaying = true;
-        if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.removeCallbacks(progressWatchdog); handler.postDelayed(progressWatchdog, 8000); }
+        if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.removeCallbacks(progressWatchdog); handler.postDelayed(progressWatchdog, 4000); }
         updateSessionState();
         showNotification();
       });
@@ -263,7 +263,7 @@ public class RafeeqAudioService extends Service {
       });
       player.setOnInfoListener((mp, what, extra) -> {
         if (mp != player) return false;
-        if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START && liveStream) handler.postDelayed(stallTimeout, 15000);
+        if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START && liveStream) handler.postDelayed(stallTimeout, 10000);
         else if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END) handler.removeCallbacks(stallTimeout);
         return false;
       });
@@ -313,7 +313,7 @@ public class RafeeqAudioService extends Service {
     if (preparing) return;
     if (player != null) {
       if (requestFocus()) {
-        try { player.start(); isPlaying = true; if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.postDelayed(progressWatchdog, 8000); } } catch (Exception ignored) {}
+        try { player.start(); isPlaying = true; if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.postDelayed(progressWatchdog, 4000); } } catch (Exception ignored) {}
       }
     } else if (curUrl != null && !curUrl.isEmpty()) {
       startUrl(curUrl);

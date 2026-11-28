@@ -207,6 +207,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   useEffect(() => { if (radioOn) setRadioErr('') }, [radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
+  // Each start gets a token; pressing stop while connecting bumps it so the old start gives up.
+  const radioToken = useRef(0)
   useEffect(() => {
     const stopRadio = () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) }
     window.addEventListener('rfq_stop_radio', stopRadio)
@@ -573,8 +575,18 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   const toggleRadio = async (forceIdx = null) => {
-    if (radioLoading) return
     const a = radioRef.current
+    if (radioLoading && forceIdx === null) {
+      radioToken.current++
+      setRadioLoading(false)
+      setRadioOn(false)
+      if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+      syncMediaPlaybackNotif(false)
+      return
+    }
+    if (radioLoading) return
+    const token = ++radioToken.current
+    const stale = () => token !== radioToken.current
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
     const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
     setRadioErr('')
@@ -588,11 +600,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
     setRadioLoading(true)
     const rawUrls = await loadRadioUrls()
+    if (stale()) return
     const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
     const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
     if (isAndroidNative && urls[0]) {
       try {
         await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
+        if (stale()) { syncMediaPlaybackNotif(false); return }
         if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); setRadioLoading(false); return }
         const okNative = await new Promise(resolve => {
           let done = false
@@ -606,6 +620,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           }, 500)
           setTimeout(() => clearInterval(poll), 9200)
         })
+        if (stale()) { syncMediaPlaybackNotif(false); return }
         if (okNative) { setRadioOn(true); setRadioLoading(false); return }
         syncMediaPlaybackNotif(false)
       } catch {}
@@ -617,8 +632,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     for (const u of webUrls) {
       let timeout
       try {
+        if (stale()) return
         a.src = u
         await Promise.race([a.play(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 4500) })])
+        if (stale()) { a.pause(); a.removeAttribute('src'); a.load(); return }
         setRadioOn(true)
         setRadioLoading(false)
         syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
@@ -643,6 +660,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         clearTimeout(timeout)
       }
     }
+    if (stale()) return
     setRadioLoading(false)
     setRadioOn(false)
     syncMediaPlaybackNotif(false)
@@ -1302,8 +1320,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <h3 className="text-base font-extrabold">إذاعة القرآن الكريم من القاهرة</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر مع دعم أزرار التحكم من شاشة القفل وإشعارات النظام.</p>
           </div>
-          <button type="button" disabled={radioLoading} onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
-            {radioLoading ? (en?'Connecting…':'جاري الاتصال…') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
+          <button type="button" onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
+            {radioLoading ? (en?'Connecting… tap to cancel':'جاري الاتصال… اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Stop radio':'إيقاف الإذاعة'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioErr && !radioOn && !radioLoading && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
