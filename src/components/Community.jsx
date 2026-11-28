@@ -16,7 +16,7 @@ import ConfirmModal from './ui/ConfirmModal'
 import { communityDeletePrompt } from '../utils/communityDelete'
 import { collection, doc, documentId, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
-import { Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, WifiOff, X } from 'lucide-react'
+import { RefreshCw, Search, Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, WifiOff, X } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { OWNER_EMAIL, OWNER_EMAILS } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
@@ -61,7 +61,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [user, setUser] = useState(auth.currentUser)
   const [isAdminUser, setIsAdminUser] = useState(false)
   const badgeSize = remoteCfg?.badgeSize || 'tiny'
-  const badgeCls = badgeSize === 'normal' ? 'px-2 py-0.5 text-[10px]' : badgeSize === 'small' ? 'px-1.5 py-0.5 text-[9px]' : 'px-1 py-[1px] text-[8px] leading-tight'
+  const badgeCls = badgeSize === 'normal' ? 'px-2 py-0.5 text-[10px]' : badgeSize === 'small' ? 'px-1.5 py-0.5 text-[10px]' : 'px-1.5 py-0.5 text-[10px] leading-tight'
   const [profile, setProfile] = useState(null)
   const [room, setRoom] = useState(initialRoom || 'services')
   const [tagFilter, setTagFilter] = useState('all')
@@ -745,13 +745,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
         {viewMode === 'feed' && (
           <div className="space-y-2">
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap" role="group" aria-label={en ? 'Community areas' : 'أقسام اسأل مجرّب'}>
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap" role="group" aria-label={en ? 'Community areas' : 'أقسام اسأل مجرّب'}>
             <button type="button" aria-pressed={roomFilter === 'all'} onClick={() => setRoomFilter('all')} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-[11px] font-bold ' + (roomFilter === 'all' ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All areas' : 'كل الأقسام'}</button>
             {COMMUNITY_ROOMS.map(r => (
               <button type="button" key={r.id} aria-pressed={roomFilter === r.id} onClick={() => setRoomFilter(r.id)} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-[11px] font-bold ' + (roomFilter === r.id ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{getRoomLabel(r)}</button>
             ))}
           </div>
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap">
             <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All' : 'الكل'}</button>
             {activeTags.map(tg => (
               <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-[11px] font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
@@ -767,12 +767,17 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         )}
         {viewMode === 'feed' && (
           <div className="pt-1">
-            <input
-              value={commSearch}
-              onChange={e => setCommSearch(e.target.value)}
-              placeholder={en ? 'Search community...' : 'ابحث في اسأل مجرّب...'}
-              className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-semibold outline-none focus:border-brand dark:border-night-line dark:bg-night"
-            />
+            <div className="rf-field flex items-center gap-2 rounded-xl border border-softgray bg-paper px-3 dark:border-night-line dark:bg-night">
+              <Search size={15} className="shrink-0 text-slate-400" aria-hidden="true" />
+              <input
+                type="search"
+                aria-label={en ? 'Search community' : 'ابحث في اسأل مجرّب'}
+                value={commSearch}
+                onChange={e => setCommSearch(e.target.value)}
+                placeholder={en ? 'Search community...' : 'ابحث في اسأل مجرّب...'}
+                className="min-h-11 w-full min-w-0 bg-transparent text-xs font-semibold outline-none"
+              />
+            </div>
           </div>
         )}
       </div>
@@ -813,7 +818,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         <RewardsCenter lang={lang}/>
       ) : (
         <div className="w-full min-w-0 space-y-3 pb-16">
-          {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="rounded-xl px-3 py-2 text-xs font-bold text-brand dark:text-mint">{en ? 'Refresh feed from start' : 'تحديث'}</button>}
           {feedError&&<div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 text-sm dark:bg-night">{feedError}<button type="button" disabled={loading} onClick={()=>loadFeed(feedRead.current.retryReset)} className="shrink-0 rounded-lg px-3 py-2 font-bold text-brand dark:text-mint">{en?'Retry':'حاول تاني'}</button></div>}
           {loading && !posts.length && (
             <div className="space-y-3">
@@ -821,10 +825,11 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
-            <span className="text-xs">قواعد اسأل مجرّب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع. تقدر تبلّغ عن أي منشور أو تحظر صاحبه من الزر جنب المنشور، أو تراسلنا على rafeeqapp.eg@gmail.com.</span>
-            <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-full text-[11px] leading-5 text-slate-600 dark:text-slate-300">قواعد اسأل مجرّب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع. تقدر تبلّغ عن أي منشور أو تحظر صاحبه من الزر جنب المنشور، أو تراسلنا على rafeeqapp.eg@gmail.com.</span>
+            <div className="flex w-full flex-wrap items-center gap-1.5">
               <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
               <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>
+              {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="ms-auto inline-flex min-h-8 items-center gap-1 rounded-lg px-2 py-0.5 font-bold text-brand dark:text-mint"><RefreshCw size={12} aria-hidden="true" />{en ? 'Refresh feed from start' : 'تحديث'}</button>}
               {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="rounded-lg bg-rose-50 px-2 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
             </div>
           </div>
