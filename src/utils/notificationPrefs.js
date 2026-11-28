@@ -361,7 +361,8 @@ async function ensureAdhanChannel(ln){
   }catch{}
 }
 
-export async function scheduleTestNotification(){
+export async function scheduleTestNotification(delaySec=5){
+  const delayMs=Math.max(5,Math.min(120,Number(delaySec)||5))*1000
   const ln=getLN()
   const isNative=!!(window.Capacitor?.isNativePlatform?.())
   if(isNative&&ln){
@@ -380,7 +381,7 @@ export async function scheduleTestNotification(){
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:'تجربة تنبيه الصلاة — رفيق',
         body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن وقت أذان الفجر — التنبيهات شغّالة بنجاح!',
-        schedule:canExact?{at:new Date(Date.now()+5000),allowWhileIdle:true}:{at:new Date(Date.now()+5000)},
+        schedule:canExact?{at:new Date(Date.now()+delayMs),allowWhileIdle:true}:{at:new Date(Date.now()+delayMs)},
         sound:prefs.adhanStyle==='silent'?undefined:String(ch.sound||'').replace(/\.mp3$/i,'')
       }
       try{await ln.schedule({notifications:[notifObj]})}catch{await ln.schedule({notifications:[{...notifObj,schedule:{at:new Date(Date.now()+5000)}}]})}
@@ -388,7 +389,7 @@ export async function scheduleTestNotification(){
       try{const pend=await ln.getPending();queued=(pend?.notifications||[]).some(n=>Number(n.id)===9999)}catch{}
       if(!queued)return {ok:false,msg:'أندرويد رفض جدولة التنبيه. افتح إعدادات الإشعارات واتأكد إن قناة «تنبيه صلاة» مش مقفولة.'}
       if(!canExact)return {ok:false,needsExact:true,msg:'التنبيه اتجدول، بس أندرويد ممكن يأخره دقايق لأن «المنبهات والتذكيرات» مقفولة لرفيق. فعّلها عشان الأذان يوصل في وقتهه بالظبط.'}
-      return {ok:true,msg:'تم جدولة تنبيه الصلاة. اقفل الشاشة وهيوصلك خلال 5 ثواني.'}
+      return {ok:true,msg:'تم جدولة تنبيه الصلاة. اقفل الشاشة وهيوصلك خلال '+(delayMs>=60000?'دقيقة':'5 ثواني')+'.'}
     }catch(e){return {ok:false,msg:'تعذر جدولة الاختبار: '+(e?.message||'')}}
   }
   if(!('Notification' in window))return {ok:false,msg:'المتصفح لا يدعم الإشعارات.'}

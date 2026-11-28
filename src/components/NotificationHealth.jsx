@@ -50,6 +50,14 @@ function Row({ ok, warn, icon: I, title, note, action, onAction }) {
   )
 }
 
+function batteryGuide(m) {
+  const b = String(m || '').toLowerCase()
+  if (/xiaomi|redmi|poco/.test(b)) return 'شاومي: من إعدادات رفيق اختار «توفير البطارية» ← «بدون قيود»، وفعّل «التشغيل التلقائي» (Autostart)، وثبّت رفيق في شاشة التطبيقات الأخيرة.'
+  if (/samsung/.test(b)) return 'سامسونج: الإعدادات ← البطارية ← حدود الاستخدام في الخلفية، وشيل رفيق من «التطبيقات النائمة» و«النائمة العميقة»، وخلّي بطارية رفيق «غير مقيّدة».'
+  if (/huawei|honor/.test(b)) return 'هواوي: الإعدادات ← البطارية ← تشغيل التطبيقات، واختار رفيق «إدارة يدوية» وفعّل التشغيل التلقائي والتشغيل في الخلفية.'
+  return `موبايلات ${m} بتقفل التطبيقات في الخلفية. من الإعدادات اختار البطارية ← «بدون قيود» لرفيق.`
+}
+
 export default function NotificationHealth() {
   const [state, setState] = useState('checking')
   const [info, setInfo] = useState(null)
@@ -133,14 +141,14 @@ export default function NotificationHealth() {
           )}
           {native && info && (!batteryOk || isAggressiveOem(info.manufacturer)) && (
             <Row ok={batteryOk && !isAggressiveOem(info.manufacturer)} warn icon={BatteryCharging} title="توفير البطارية"
-              note={`موبايلات ${info.manufacturer} بتقفل التطبيقات في الخلفية. من الإعدادات اختار البطارية ← «بدون قيود» لرفيق.`} action="افتح" onAction={openAppSettings} />
+              note={batteryGuide(info.manufacturer)} action="افتح" onAction={openAppSettings} />
           )}
         </ul>
       )}
 
       {state !== 'unsupported' && (
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {[['prayer', 'تنبيه صلاة', Timer, scheduleTestNotification, 'بعد 5 ثواني'], ...(HEALTH_FEATURES ? [['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني']] : []), ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
+        <div className="mt-2 grid grid-cols-2 gap-2 min-[380px]:grid-cols-4">
+          {[['prayer', 'تنبيه صلاة', Timer, () => scheduleTestNotification(5), 'بعد 5 ثواني'], ['prayer1', 'أذان بعد دقيقة', AlarmClock, () => scheduleTestNotification(60), 'اقفل الشاشة'], ...(HEALTH_FEATURES ? [['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني']] : []), ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
             <button key={k} type="button" disabled={!!busy || !granted} onClick={() => run(k, fn)} className="flex flex-col items-center gap-1.5 rounded-xl border border-line px-2 py-3 text-xs font-semibold text-nile transition-colors hover:border-brand/40 disabled:opacity-45 dark:border-night-line dark:text-slate-100">
               <I size={18} className="text-brand dark:text-brand-light" />{busy === k ? 'جاري…' : l}
               <span className="text-[10px] font-normal text-slate-600 dark:text-slate-400">{when}</span>
