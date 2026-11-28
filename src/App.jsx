@@ -288,6 +288,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 </span>
               </div>
               <CatalogEvidence record={cur} lang={lang}/>
+              <p className="text-[10px] leading-4 text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق مبادرة مستقلة ومش تابعة لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
             </div>
           ) })()}
           <Report s={cur}/>
@@ -531,17 +532,19 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </PfGroup>
 
     <div className="mb-5 rounded-2xl bg-paper p-3 dark:bg-night-2"><SocialLinks lang={lang}/></div>
-    <section id="pf-support" className="mb-5 scroll-mt-20">
-      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{en?'Support Rafeeq':'ادعم رفيق'}</h2>
+    {(!IS_PLAY_BUILD||!!socials.length)&&<section id="pf-support" className="mb-5 scroll-mt-20">
+      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{IS_PLAY_BUILD?(en?'Follow Rafeeq':'تابع رفيق'):(en?'Support Rafeeq':'ادعم رفيق')}</h2>
       <div className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+        {!IS_PLAY_BUILD&&<>
         <p className="mb-3 flex items-start gap-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300"><Heart size={16} className="mt-1 shrink-0 text-rose-500"/>رفيق مجاني ومن غير إعلانات مزعجة. لو فادك، أي دعم بسيط بيفرق، ولو مش قادر فمشاركته مع صحابك كفاية. الدعم هنا تبرع اختياري تمامًا ومبيديش أي مزايا أو شارات أو اشتراك برو.</p>
         <div className="flex gap-2">
           <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>إنستا باي</a>
           <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-paper py-2.5 text-xs font-bold text-nile dark:bg-night dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
         </div>
+        </>}
         {!!socials.length&&<div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3 dark:border-night-line">{socials.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">{l}</a>)}</div>}
       </div>
-    </section>
+    </section>}
 
     {showPush&&au?.email&&<PfGroup title={en?'Account':'الحساب'}>
       <PfRow icon={LogOut} label={en?'Sign out':'تسجيل خروج'} onClick={()=>signOutEverywhere()} end={null}/>
@@ -1393,7 +1396,7 @@ export default function SuperApp({theme,setTheme}){
         <div className="grid grid-cols-1 gap-2">
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);if(remoteCfg?.playStoreUrl)window.open(remoteCfg.playStoreUrl,'_blank','noreferrer');else openPortal('suggest')}} className="rf-press w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{t('fbRate')}</button>
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);openPortal('suggest')}} className="rf-press w-full rounded-2xl border border-softgray bg-cream py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint">{t('fbContact')}</button>
-          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(true)}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>
+          {!IS_PLAY_BUILD&&<button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(true)}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>}
         </div>
         <SocialLinks lang={lang}/>
         <div className="flex items-center justify-between pt-1 text-[11px] font-semibold text-slate-500">
@@ -1402,7 +1405,7 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </div>}
 
-    <SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>
+    {!IS_PLAY_BUILD&&<SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>}
     </div>
     <main id="app-content" tabIndex={-1}>
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>

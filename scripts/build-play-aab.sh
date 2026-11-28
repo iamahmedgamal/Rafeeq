@@ -76,5 +76,6 @@ fi
 if grep -q "REQUEST_INSTALL_PACKAGES" android/app/src/main/AndroidManifest.xml; then
   echo "ERROR: REQUEST_INSTALL_PACKAGES found in the source manifest" >&2; exit 1
 fi
+bash scripts/verify-aab-contents.sh "$AAB"
 echo "Built: $AAB (versionName $PLAY_VERSION_NAME, versionCode $PLAY_VERSION_CODE)"
 sha256sum "$AAB" 2>/dev/null || shasum -a 256 "$AAB"

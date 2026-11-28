@@ -44,7 +44,8 @@ export async function verifyWithServer(purchaseToken, getIdToken, fetchImpl = fe
 }
 export async function buyPlayPlan(productId, { getIdToken, plugin, store = globalThis.localStorage, fetchImpl } = {}) {
   const p = await loadPlugin(plugin)
-  const tx = await p.purchaseProduct({ productIdentifier: productId, productType: 'subs' })
+  // The Android plugin rejects a subscription purchase without planIdentifier and looks the product up by it.
+  const tx = await p.purchaseProduct({ productIdentifier: productId, planIdentifier: productId, productType: 'subs' })
   const token = String(tx?.transactionId || '')
   if (!token) throw new Error('جوجل بلاي ما رجّعش بيانات الشراء')
   store?.setItem(TOKEN_KEY, token)
@@ -62,12 +63,18 @@ export async function recheckPlaySubscription({ getIdToken, store = globalThis.l
   store.setItem(CHECK_KEY, String(nowMs))
   try { return await verifyWithServer(store.getItem(TOKEN_KEY), getIdToken, fetchImpl) } catch { return null }
 }
-// "Restore purchases" for a reinstall or a new phone: asks Play for the user's active subscription token.
+// "Restore purchases" for a reinstall or a new phone. On Android the plugin's restorePurchases() returns no purchase data
+// (it only acknowledges pending purchases), so the token comes from this device when it is known. Pro itself lives on the
+// signed-in account, so signing in to the same account on a new phone already shows it; null means nothing to re-verify here.
 export async function restorePlayPurchase({ getIdToken, plugin, store = globalThis.localStorage, fetchImpl } = {}) {
-  const p = await loadPlugin(plugin)
-  const { customerInfo } = await p.restorePurchases()
-  const txs = customerInfo?.nonSubscriptionTransactions || []
-  const token = String(txs[txs.length - 1]?.transactionId || '')
+  let token = ''
+  try {
+    const p = await loadPlugin(plugin)
+    const res = await p.restorePurchases()
+    const txs = res?.customerInfo?.nonSubscriptionTransactions || []
+    token = String(txs[txs.length - 1]?.transactionId || '')
+  } catch { /* fall back to the token already stored on this device */ }
+  if (!token) token = String(store?.getItem(TOKEN_KEY) || '')
   if (!token) return null
   store?.setItem(TOKEN_KEY, token)
   return verifyWithServer(token, getIdToken, fetchImpl)

@@ -212,6 +212,22 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, count: tips.length })
     }
 
+    // ---- In-app report of an AI answer (signed-in users). Lands in the staff "user reports" list. ----
+    if (action === 'report_answer') {
+      if (!sa || !fsHeaders) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+      const me = await verifyUserToken(req).catch(() => null)
+      if (!me || !isSafeId(me.uid)) return res.status(401).json({ error: 'سجّل الدخول عشان تبلّغ عن إجابة' })
+      const reasons = ['wrong', 'harmful', 'private', 'other']
+      const reason = reasons.includes(String(req.body?.reason)) ? String(req.body.reason) : 'other'
+      const excerpt = maskPrivateQuestion(String(req.body?.answer || '')).slice(0, 600)
+      if (!excerpt) return res.status(400).json({ error: 'مفيش إجابة للإبلاغ عنها' })
+      const repId = `ai_${me.uid}_${crypto.createHash('sha256').update(excerpt).digest('hex').slice(0, 16)}`
+      const r = await fetch(`${base}/userReports?documentId=${encodeURIComponent(repId)}`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: toFsDoc({ reporterUid: me.uid, postId: 'ai_answer', commentId: '', reason: 'ai:' + reason, status: 'open', createdAt: new Date().toISOString(), answerExcerpt: excerpt }) }) }).catch(() => null)
+      // A repeat report of the same answer answers 409; the user still sees it as sent.
+      if (!r || (!r.ok && r.status !== 409)) return res.status(503).json({ error: 'تعذر إرسال الإبلاغ، جرّب بعد شوية' })
+      return res.status(200).json({ ok: true })
+    }
+
     // ---- Conversation history (owner) and review (staff, audited) ----
     if (['list_conversations', 'get_conversation', 'delete_conversations'].includes(action)) {
       if (!sa || !fsHeaders) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })

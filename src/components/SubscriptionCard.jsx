@@ -149,7 +149,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await restorePlayPurchase({ getIdToken })
-      setPlayMsg(r ? `تم استرجاع اشتراكك حتى ${fmtDate(r.expiresAt)}` : 'مفيش اشتراك فعّال على حساب جوجل بلاي ده.')
+      setPlayMsg(r ? `تم استرجاع اشتراكك حتى ${fmtDate(r.expiresAt)}` : 'مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.')
     } catch (e) { setPlayMsg(e?.message || 'تعذر استرجاع الاشتراك') } finally { setPlayBusy(false) }
   }
   useEffect(() => {

@@ -119,6 +119,16 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
       if (tok) await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
     } catch {}
   }
+  const [reportIdx, setReportIdx] = useState(-1)
+  const [reported, setReported] = useState({})
+  const reportAnswer = async (i, text, reason) => {
+    setReported(r => ({ ...r, [i]: 'busy' }))
+    try {
+      const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
+      const r = await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: JSON.stringify({ action: 'report_answer', reason, answer: String(text || '').slice(0, 600) }) })
+      setReported(x => ({ ...x, [i]: r.ok ? 'sent' : 'error' }))
+    } catch { setReported(x => ({ ...x, [i]: 'error' })) }
+  }
   const copy = async (text, i) => { try { await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500) } catch {} }
 
   const chips = isEn ? ['Lost National ID steps?', 'Nearest metro to Ramses', 'Emergency numbers'] : ['بطاقتي ضاعت أعمل إيه؟', 'أقرب مترو لرمسيس', 'أرقام الطوارئ']
@@ -174,7 +184,11 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                         {m.error ? <button onClick={() => ask(m.retryText, { retry: true })} className="inline-flex items-center gap-1 font-semibold text-brand"><RotateCw size={12} />{isEn ? 'Try again' : 'حاول تاني'}</button>
                           : <button onClick={() => copy(m.text, idx)} className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white">{copied === idx ? <Check size={12} /> : <Copy size={12} />}{copied === idx ? (isEn ? 'Copied' : 'اتنسخ') : (isEn ? 'Copy' : 'نسخ')}</button>}
                         {m.mode === 'ai' && <span className="inline-flex items-center gap-1"><Sparkles size={11} />{isEn ? 'Smart answer' : 'إجابة ذكية'}</span>}
-                        {m.mode === 'ai' && <a href={'mailto:rafeeqapp.eg@gmail.com?subject=' + encodeURIComponent(isEn ? 'Report an AI answer' : 'إبلاغ عن إجابة المساعد الذكي') + '&body=' + encodeURIComponent((isEn ? 'Reason: \n\nAnswer: ' : 'السبب: \n\nالإجابة: ') + String(m.text || '').slice(0, 600))} className="inline-flex items-center gap-1 hover:text-rose-600">{isEn ? 'Report this answer' : 'إبلاغ عن الإجابة'}</a>}
+                        {m.mode === 'ai' && (reported[idx] === 'sent'
+                          ? <span className="inline-flex items-center gap-1 text-brand"><Check size={12} />{isEn ? 'Reported, thank you' : 'اتبلّغ، شكرًا'}</span>
+                          : reportIdx === idx
+                            ? <span className="inline-flex flex-wrap items-center gap-1.5">{[['wrong', isEn ? 'Wrong' : 'غلط'], ['harmful', isEn ? 'Harmful' : 'مؤذي'], ['private', isEn ? 'Private data' : 'بيانات خاصة'], ['other', isEn ? 'Other' : 'غير ذلك']].map(([k, label]) => <button key={k} type="button" disabled={reported[idx] === 'busy'} onClick={() => reportAnswer(idx, m.text, k)} className="rounded-full border border-line px-2 py-0.5 font-semibold hover:text-rose-600 dark:border-night-line">{label}</button>)}{reported[idx] === 'error' && <span className="text-rose-600">{isEn ? 'Not sent, try again' : 'ما اتبعتش، جرّب تاني'}</span>}</span>
+                            : <button type="button" onClick={() => setReportIdx(idx)} className="inline-flex items-center gap-1 hover:text-rose-600">{isEn ? 'Report this answer' : 'إبلاغ عن الإجابة'}</button>)}
                       </div>}
                     </div>
                   </div>

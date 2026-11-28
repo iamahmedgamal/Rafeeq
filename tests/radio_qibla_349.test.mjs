@@ -19,3 +19,14 @@ test('radio: native start resets the shared state and the page ignores a stale f
   const svc = read('android-src/eg/rafeeq/app/RafeeqAudioService.java')
   for (const k of ['prepare_timeout', 'mp_error:', 'resolve:', '"stall"']) assert.ok(svc.includes(k), k)
 })
+
+test('Play flavour hides donation links; AI answers have an in-app report; AAB check is wired', () => {
+  const app = read('src/App.jsx')
+  assert.match(app, /\{!IS_PLAY_BUILD&&<SupportChoiceDialog/)
+  assert.match(app, /\{!IS_PLAY_BUILD&&<>\s*\n\s*<p className="mb-3 flex items-start gap-2/)
+  assert.ok(!read('src/components/AiAssistant.jsx').includes('mailto:rafeeqapp'))
+  assert.match(read('src/components/AiAssistant.jsx'), /report_answer/)
+  assert.match(read('api/ai.js'), /action === 'report_answer'/)
+  assert.match(read('scripts/build-play-aab.sh'), /verify-aab-contents\.sh/)
+  assert.match(read('api/account.js'), /'pointsLedger'/)
+})

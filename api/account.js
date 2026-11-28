@@ -156,6 +156,13 @@ return async function handler(req, res) {
     for (const d of await runQuery(base, headers, 'referralCodes', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     // Opt-in barcode notifications (barcodeWatchers/<uid>_<gtin>) belong to the account
     for (const d of await runQuery(base, headers, 'barcodeWatchers', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
+    // Points ledger lines are the account's own history. Records kept for abuse control (Play token link,
+    // promo redemption, transit reports) stay but lose the link to the person.
+    for (const d of await runQuery(base, headers, 'pointsLedger', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
+    for (const d of await runQuery(base, headers, 'userReports', 'reporterUid', 'EQUAL', uid, false, '', fetcher)) writes.push(partialUpdateWrite(d.name, { reporterUid: '', accountDeletedAt: nowIso }))
+    for (const c of ['playPurchases', 'promoRedemptions', 'transitReports']) {
+      for (const d of await runQuery(base, headers, c, 'uid', 'EQUAL', uid, false, '', fetcher)) writes.push(partialUpdateWrite(d.name, { uid: '', email: '', accountDeletedAt: nowIso }))
+    }
     for (const c of ['communityBookmarks', 'communityVotes']) {
       for (const d of await runQuery(base, headers, c, 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     }

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { buyPlayPlan, loadPlayPlans, shouldRecheckPlay, recheckPlaySubscription, playProductIds, isAndroidApp, PLAY_PLAN_IDS } from '../src/utils/playBilling.js'
+import { restorePlayPurchase, buyPlayPlan, loadPlayPlans, shouldRecheckPlay, recheckPlaySubscription, playProductIds, isAndroidApp, PLAY_PLAN_IDS } from '../src/utils/playBilling.js'
 import { entitlementFromSubscriptionV2, mergedExpiry, cleanPlayToken, playTokenId, allowedPlayProducts } from '../server/_playVerify.js'
 
 const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) } }
@@ -21,7 +21,7 @@ test('plans are read from Play products and priced by Play', async () => {
 })
 test('purchase sends the Play token to the server and stores it', async () => {
   const store = mem(); let sent
-  const plugin = { purchaseProduct: async o => { assert.equal(o.productType, 'subs'); return { transactionId: TOKEN } } }
+  const plugin = { purchaseProduct: async o => { assert.equal(o.productType, 'subs'); assert.equal(o.planIdentifier, PLAY_PLAN_IDS.monthly); return { transactionId: TOKEN } } }
   const out = await buyPlayPlan(PLAY_PLAN_IDS.monthly, { plugin, store, getIdToken: async () => 'id', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true, expiresAt: 'x' }) } } })
   assert.equal(sent.action, 'play_verify'); assert.equal(sent.purchaseToken, TOKEN); assert.equal(out.ok, true)
   assert.equal(store.getItem('rfq_play_token'), TOKEN)
@@ -58,4 +58,12 @@ test('promo api exposes play_verify and never trusts a client-sent expiry', () =
   assert.ok(src.includes("action === 'play_verify'") && src.includes('entitlementFromSubscriptionV2'))
   const block = src.slice(src.indexOf("action === 'play_verify'"), src.indexOf("action === 'redeem'"))
   assert.ok(!/req\.body\.(expiresAt|expires|durationDays)/.test(block))
+})
+test('restore: Android plugin returns no data, so the stored device token is re-verified; none means null', async () => {
+  const plugin = { restorePurchases: async () => undefined }
+  assert.equal(await restorePlayPurchase({ plugin, store: mem(), getIdToken: async () => 'i', fetchImpl: okFetch({ ok: true }) }), null)
+  const store = mem(); store.setItem('rfq_play_token', TOKEN)
+  let sent
+  const out = await restorePlayPurchase({ plugin, store, getIdToken: async () => 'i', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true }) } } })
+  assert.equal(sent.purchaseToken, TOKEN); assert.equal(out.ok, true)
 })

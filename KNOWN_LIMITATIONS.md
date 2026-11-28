@@ -1,4 +1,4 @@
-> Current source: 2.10.8/build300, unpublished. Last verified public release: 2.10.7/build299. See [current launch readiness](LAUNCH_READINESS.md) and [local content-editor candidate](docs/LOCAL_CONTENT_EDITOR_CANDIDATE.md). The older release notes below are historical and must not be used as current release status or permission to deploy.
+> Current status: see [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) (build 349, 2.10.23). The 2.10.8/build300 line that used to be here is out of date. See [current launch readiness](LAUNCH_READINESS.md) and [local content-editor candidate](docs/LOCAL_CONTENT_EDITOR_CANDIDATE.md). The older release notes below are historical and must not be used as current release status or permission to deploy.
 
 # نقاط لسه مفتوحة
 
