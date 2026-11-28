@@ -43,3 +43,12 @@ test('prayer screen shows the visible method line, not a verified claim', () => 
   assert.match(src, /prayer-method-line[\s\S]{0,200}حسب طريقة الهيئة المصرية العامة للمساحة/)
   assert.doesNotMatch(src, /تم التحقق من المواقيت/)
 })
+
+test('experimental Media3 radio path falls back to MediaPlayer before audio starts', () => {
+  const svc = read('android-src/eg/rafeeq/app/RafeeqAudioService.java')
+  assert.match(svc, /if \(liveStream && !exoDisabled && startExo\(url\)\) return;/)
+  assert.match(svc, /if \(!exoStarted\) exoFallback\(exoUrl\)/)
+  assert.match(svc, /exo_start_timeout/)
+  assert.match(svc, /catch \(Throwable t\)[\s\S]{0,160}exoDisabled = true;[\s\S]{0,40}return false;/)
+  assert.match(read('.github/workflows/android-apk.yml'), /androidx\.media3:media3-exoplayer:1\.3\.1/)
+})

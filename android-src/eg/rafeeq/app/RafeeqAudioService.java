@@ -33,6 +33,12 @@ public class RafeeqAudioService extends Service {
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
 
   private MediaPlayer player;
+  // Experimental live-radio path: Media3 ExoPlayer with a small start buffer. Any failure before audio starts falls back to the MediaPlayer path below.
+  private androidx.media3.exoplayer.ExoPlayer exo;
+  private boolean exoDisabled = false;
+  private boolean exoStarted = false;
+  private String exoUrl = "";
+  private final Runnable exoStartTimeout = () -> { if (exo != null && !exoStarted) { radioDetail = "exo_start_timeout"; exoFallback(exoUrl); } };
   private MediaSession mediaSession;
   private AudioManager audioManager;
   private AudioFocusRequest focusRequest;
@@ -87,10 +93,10 @@ public class RafeeqAudioService extends Service {
     } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
       pausedByFocusLoss = isPlaying || preparing;
       pausePlayback();
-    } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK && player != null) {
-      try { player.setVolume(0.25f, 0.25f); } catch (Exception ignored) {}
+    } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK && (player != null || exo != null)) {
+      try { if (exo != null) exo.setVolume(0.25f); else player.setVolume(0.25f, 0.25f); } catch (Exception ignored) {}
     } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN) {
-      try { if (player != null) player.setVolume(1.0f, 1.0f); } catch (Exception ignored) {}
+      try { if (exo != null) exo.setVolume(1.0f); else if (player != null) player.setVolume(1.0f, 1.0f); } catch (Exception ignored) {}
       if (pausedByFocusLoss) { pausedByFocusLoss = false; resumePlayback(); }
     }
   };
@@ -232,6 +238,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void startResolvedUrl(String url) {
+    if (liveStream && !exoDisabled && startExo(url)) return;
     try {
       if (player != null) {
         try { player.release(); } catch (Exception ignored) {}
@@ -282,6 +289,88 @@ public class RafeeqAudioService extends Service {
     }
   }
 
+  @androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
+  private boolean startExo(String url) {
+    try {
+      if (player != null) {
+        try { player.release(); } catch (Exception ignored) {}
+        player = null;
+      }
+      releaseExoOnly();
+      androidx.media3.exoplayer.DefaultLoadControl lc = new androidx.media3.exoplayer.DefaultLoadControl.Builder()
+        .setBufferDurationsMs(2500, 20000, 1000, 2500).build();
+      androidx.media3.datasource.DefaultHttpDataSource.Factory ds = new androidx.media3.datasource.DefaultHttpDataSource.Factory()
+        .setUserAgent("Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8")
+        .setAllowCrossProtocolRedirects(true)
+        .setConnectTimeoutMs(5000)
+        .setReadTimeoutMs(8000);
+      final androidx.media3.exoplayer.ExoPlayer p = new androidx.media3.exoplayer.ExoPlayer.Builder(getApplicationContext())
+        .setLoadControl(lc).build();
+      p.setAudioAttributes(new androidx.media3.common.AudioAttributes.Builder()
+        .setContentType(androidx.media3.common.C.AUDIO_CONTENT_TYPE_MUSIC)
+        .setUsage(androidx.media3.common.C.USAGE_MEDIA).build(), false);
+      p.setWakeMode(androidx.media3.common.C.WAKE_MODE_NETWORK);
+      p.setMediaSource(new androidx.media3.exoplayer.source.ProgressiveMediaSource.Factory(ds)
+        .createMediaSource(androidx.media3.common.MediaItem.fromUri(url)));
+      p.addListener(new androidx.media3.common.Player.Listener() {
+        @Override public void onPlaybackStateChanged(int state) {
+          if (p != exo) return;
+          if (state == androidx.media3.common.Player.STATE_READY) {
+            handler.removeCallbacks(stallTimeout);
+            if (!exoStarted) {
+              exoStarted = true;
+              handler.removeCallbacks(exoStartTimeout);
+              preparing = false;
+              retryCount = 0;
+              isPlaying = true;
+              holdWifi();
+              updateSessionState();
+              showNotification();
+            }
+          } else if (state == androidx.media3.common.Player.STATE_BUFFERING && exoStarted) {
+            handler.postDelayed(stallTimeout, 10000);
+          } else if (state == androidx.media3.common.Player.STATE_ENDED) {
+            handleStreamFailure();
+          }
+        }
+        @Override public void onPlayerError(androidx.media3.common.PlaybackException error) {
+          if (p != exo) return;
+          radioDetail = "exo:" + error.getErrorCodeName();
+          if (!exoStarted) exoFallback(exoUrl); else handleStreamFailure();
+        }
+      });
+      exo = p;
+      exoUrl = url;
+      exoStarted = false;
+      preparing = true;
+      updateSessionState();
+      showNotification();
+      p.setPlayWhenReady(true);
+      p.prepare();
+      handler.postDelayed(exoStartTimeout, 7000);
+      return true;
+    } catch (Throwable t) {
+      radioDetail = "exo_init:" + t.getClass().getSimpleName();
+      releaseExoOnly();
+      exoDisabled = true;
+      return false;
+    }
+  }
+
+  private void exoFallback(String url) {
+    exoDisabled = true;
+    handler.removeCallbacks(exoStartTimeout);
+    releaseExoOnly();
+    startResolvedUrl(url);
+  }
+
+  private void releaseExoOnly() {
+    final androidx.media3.exoplayer.ExoPlayer old = exo;
+    exo = null;
+    exoStarted = false;
+    if (old != null) { try { old.release(); } catch (Throwable ignored) {} }
+  }
+
   private void handleStreamFailure() {
     stopPlayer();
     if (!alternatives.isEmpty()) {
@@ -313,7 +402,7 @@ public class RafeeqAudioService extends Service {
   }
 
   private void resumePlayback() {
-    if (preparing) return;
+    if (preparing || exo != null) return;
     if (player != null) {
       if (requestFocus()) {
         try { player.start(); isPlaying = true; if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.postDelayed(progressWatchdog, 4000); } } catch (Exception ignored) {}
@@ -336,6 +425,7 @@ public class RafeeqAudioService extends Service {
     isPlaying = false;
     handler.removeCallbacksAndMessages(null);
     dropWifi();
+    releaseExoOnly();
     if (player != null) {
       try { if (player.isPlaying()) player.stop(); } catch (Exception ignored) {}
       try { player.release(); } catch (Exception ignored) {}
