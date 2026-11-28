@@ -22,3 +22,16 @@ test('services sort oldest-checked first, unchecked leading', () => {
   assert.deepEqual(sortServiceEditorRows(rows, 'oldest', now).map(r => r.id), ['none', 'old', 'fresh'])
   assert.deepEqual(sortServiceEditorRows(rows, 'default', now).map(r => r.id), ['fresh', 'none', 'old'])
 })
+
+import { recheckQueue } from '../scripts/service-recheck-queue.mjs'
+test('recheck queue lists the stalest services first and honours the count', () => {
+  const now = Date.parse('2026-11-28T09:00:00Z')
+  const list = [
+    { id: 'a', name: 'A', checkedAt: '2026-11-20', checkedFields: ['fees'], sourceUrl: 'https://x.gov.eg/a' },
+    { id: 'b', name: 'B' },
+    { id: 'c', name: 'C', checkedAt: '2026-05-01', checkedFields: ['fees'], sourceUrl: 'https://x.gov.eg/c' }
+  ]
+  const q = recheckQueue(list, 2, now)
+  assert.deepEqual(q.map(r => r.id), ['b', 'c'])
+  assert.equal(q[0].daysSinceCheck, null)
+})

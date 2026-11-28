@@ -4,7 +4,8 @@ import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
 import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
-import {getMessaging,getToken,isSupported,onMessage} from 'firebase/messaging'
+// firebase/messaging loads only when push is used, so the landing page and first open skip it.
+const loadMessaging=()=>import('firebase/messaging')
 const app=initializeApp({apiKey:'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8',authDomain:'rafeeq-22196.firebaseapp.com',projectId:'rafeeq-22196',storageBucket:'rafeeq-22196.firebasestorage.app',messagingSenderId:'734830815787',appId:'1:734830815787:web:3f4352b81a7b3a6a40986e',measurementId:'G-J6B6YKFM8P'})
 export const auth=getAuth(app)
 setPersistence(auth,indexedDBLocalPersistence).catch(()=>setPersistence(auth,browserLocalPersistence).catch(()=>{}))
@@ -111,6 +112,7 @@ export const enablePush=async vapidKey=>{
   if(perm!=='granted')return{ok:false,state:perm,msg:HEALTH_FEATURES?'لو معملتش Allow مش هتوصلك تذكيرات الأدوية أو تجديد الورق.':'لو معملتش Allow مش هتوصلك تنبيهات تجديد الورق.'}
   if(!vapidKey)return{ok:true,state:'permission-only',msg:'تم السماح بإشعارات المتصفح، لكن لم يتم إعداد مفتاح Push Server؛ التذكيرات المحلية تعمل فقط أثناء فتح التطبيق.'}
   try{
+    const {getMessaging,getToken,isSupported}=await loadMessaging()
     if(!(await isSupported()))return{ok:true,state:'unsupported-push',msg:'تم السماح بإشعارات المتصفح، لكن الإشعارات الفورية بالخلفية غير مدعومة على هذا المتصفح. التذكيرات المحلية تعمل أثناء فتح التطبيق فقط.'}
     const reg=await navigator.serviceWorker.register('/firebase-messaging-sw.js')
     const token=await getToken(getMessaging(app),{vapidKey,serviceWorkerRegistration:reg})
@@ -126,6 +128,7 @@ export const enablePush=async vapidKey=>{
 }
 export const onForegroundPush=async cb=>{
   try{
+    const {getMessaging,isSupported,onMessage}=await loadMessaging()
     if(!(await isSupported()))return()=>{}
     return onMessage(getMessaging(app),payload=>cb(payload))
   }catch{return()=>{}}
