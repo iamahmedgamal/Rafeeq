@@ -5187,5 +5187,120 @@ export const EGYPT_PRODUCTS_SEED = [
       "Quality Street"
     ],
     "logo": ""
+  },
+  {
+    "name": "إيزيس",
+    "nameEn": "Isis",
+    "source": "https://www.buycott.com/upc/6222003008133 ; https://www.sekem.com/wp-content/uploads/2017/05/ISIS-Organic-Company-Profile-2017.pdf",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06222003008133",
+    "id": "06222003008133",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Isis",
+    "parent": "SEKEM Group",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيزيس أورجانيك جزء من مجموعة سيكم المصرية (القاهرة)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع سيكم.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "إيزيس",
+      "Isis"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "إيزيس مياه معبأة",
+    "nameEn": "Isis Bottled Water",
+    "source": "https://www.buycott.com/upc/6222003009475 ; https://www.sekem.com/wp-content/uploads/2017/05/ISIS-Organic-Company-Profile-2017.pdf",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06222003009475",
+    "id": "06222003009475",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Isis",
+    "parent": "SEKEM Group",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيزيس أورجانيك جزء من مجموعة سيكم المصرية (القاهرة)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع سيكم.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "drinks",
+    "aliases": [
+      "إيزيس",
+      "Isis"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "إيزيس زيت زيتون",
+    "nameEn": "Isis Olive Oil",
+    "source": "https://www.buycott.com/upc/6223000473696 ; https://www.sekem.com/wp-content/uploads/2017/05/ISIS-Organic-Company-Profile-2017.pdf",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000473696",
+    "id": "06223000473696",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Isis",
+    "parent": "SEKEM Group",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيزيس أورجانيك جزء من مجموعة سيكم المصرية (القاهرة)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع سيكم.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "إيزيس",
+      "Isis"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "إيزيس حليب عضوي",
+    "nameEn": "Isis Organic Milk",
+    "source": "https://www.buycott.com/upc/6223000479988 ; https://www.sekem.com/wp-content/uploads/2017/05/ISIS-Organic-Company-Profile-2017.pdf",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000479988",
+    "id": "06223000479988",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Isis",
+    "parent": "SEKEM Group",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيزيس أورجانيك جزء من مجموعة سيكم المصرية (القاهرة)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع سيكم.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "إيزيس",
+      "Isis"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "إيزيس شاي بالقرفة",
+    "nameEn": "Isis Cinnamon Tea",
+    "source": "https://www.buycott.com/upc/6223000470046 ; https://www.sekem.com/wp-content/uploads/2017/05/ISIS-Organic-Company-Profile-2017.pdf",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000470046",
+    "id": "06223000470046",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Isis",
+    "parent": "SEKEM Group",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيزيس أورجانيك جزء من مجموعة سيكم المصرية (القاهرة)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع سيكم.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "drinks",
+    "aliases": [
+      "إيزيس",
+      "Isis"
+    ],
+    "alternatives": []
   }
 ]
