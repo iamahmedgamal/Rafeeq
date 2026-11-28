@@ -11,6 +11,6 @@ test('every generated public page route is allowed by the Pages middleware (no v
   for (const top of ['about', 'help', 'schools', 'services', 'transit']) if (fs.existsSync(`public/${top}/index.html`)) assert.ok(listed.has('/' + top), 'missing /' + top)
   for (const page of ['/privacy', '/privacy-play', '/delete-account']) assert.ok(listed.has(page), page)
 })
-test('version.json is served from the live release API, not the stale static file', () => {
-  assert.ok(src.includes('"/api/account?action=android_release"'))
+test('version.json is never intercepted: the static manifest keeps serving', () => {
+  assert.ok(!src.includes('android_release') && !src.includes('/version.json'))
 })

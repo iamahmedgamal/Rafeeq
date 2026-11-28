@@ -100,11 +100,6 @@ export async function onRequest(context) {
   let path = url.pathname;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
 
-  // Same behaviour as production: the live release manifest, never the stale static copy.
-  if (path === "/version.json") {
-    return Response.redirect(new URL("/api/account?action=android_release", url).toString(), 302);
-  }
-
   if (
     PAGE_ROUTES.has(path) ||
     (path.startsWith("/services/") && SERVICE_PAGES.has(path.slice("/services/".length))) ||
