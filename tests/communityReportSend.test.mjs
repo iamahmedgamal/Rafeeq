@@ -7,5 +7,5 @@ test('rejected report keeps target and reason, locks duplicate sends and scopes 
  assert.match(block,/reportWrite.current/);assert.match(block,/withRequestDeadline/)
  assert.match(block,/!res\?\.ok/);assert.match(block,/current === operation.target \? null : current/)
  assert.match(block,/delivery is unconfirmed/);assert.match(block,/finally/)
- assert.match(source,/disabled=\{reportSending\} value=\{reportReason\}/)
+ assert.match(source,/aria-checked=\{reportReason === k\} disabled=\{reportSending\} onClick=\{\(\) => setReportReason\(k\)\}/)
 })
