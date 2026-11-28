@@ -26,3 +26,7 @@ test('redirect lookup timeouts stay short for a quick first start', () => {
   assert.match(src, /setConnectTimeout\(3000\)/)
   assert.match(src, /setReadTimeout\(3000\)/)
 })
+
+test('frozen-position watchdog needs 3 checks so a slow live stream is not restarted needlessly', () => {
+  assert.match(src, /frozenChecks >= 3/)
+})

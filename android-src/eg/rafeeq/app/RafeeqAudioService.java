@@ -48,7 +48,7 @@ public class RafeeqAudioService extends Service {
   // Bumped on every release/start so a slow redirect lookup from an older start can never create a second player.
   private int startGen = 0;
   private final Runnable prepareTimeout = this::handleStreamFailure;
-  // Live streams: a buffering stall longer than 15 s, or playback position frozen for 2 checks (16 s), restarts the stream.
+  // Live streams: a buffering stall longer than 15 s, or playback position frozen for 3 checks (24 s), restarts the stream.
   private final Runnable stallTimeout = this::handleStreamFailure;
   private int lastPos = -1, frozenChecks = 0;
   private android.net.wifi.WifiManager.WifiLock wifiLock;
@@ -59,7 +59,7 @@ public class RafeeqAudioService extends Service {
         int pos = player.getCurrentPosition();
         if (pos == lastPos) frozenChecks++; else { frozenChecks = 0; lastPos = pos; }
       } catch (Exception ignored) {}
-      if (frozenChecks >= 2) { frozenChecks = 0; lastPos = -1; handleStreamFailure(); return; }
+      if (frozenChecks >= 3) { frozenChecks = 0; lastPos = -1; handleStreamFailure(); return; }
       handler.postDelayed(this, 8000);
     }
   };
