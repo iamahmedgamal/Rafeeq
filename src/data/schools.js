@@ -127,13 +127,19 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201007402675"
+    ],
+    "email": "info.october@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-7d692217c9183f40",
@@ -148,16 +154,26 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
+      },
+      "phone": {
+        "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201026399446"
+    ],
+    "email": "info.zayed@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-c1418700919203c3",
     "name": "مدرسة النيل المصرية الدولية — فرع الشروق",
     "type": "مدارس النيل",
     "area": "القاهرة · الشروق",
-    "address": "الشروق 1، الحي الثامن، الحي الثاني (الموقع غير مؤكد)",
+    "address": "الشروق 1، الحي الثامن، الحي الثاني، مدينة الشروق",
     "phone": "+201115726764",
     "lat": null,
     "lng": null,
@@ -166,9 +182,19 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
+      },
+      "phone": {
+        "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201115726764"
+    ],
+    "email": "info.alshorouk@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-00e22efdb8908517",
@@ -342,13 +368,20 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201007189791",
+      "+201147216988"
+    ],
+    "email": "info.obour@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-fe039f3189aef4f0",
@@ -1040,7 +1073,7 @@ const SCHOOLS_RAW = [
     "name": "مدرسة النيل المصرية الدولية — فرع المنيا",
     "type": "مدارس النيل",
     "area": "المنيا",
-    "address": "أبو فليو، خلف فندق القوات المسلحة",
+    "address": "أبو فليو، شرق النيل، خلف فندق القوات المسلحة",
     "phone": "+201094920777",
     "lat": 28.08904,
     "lng": 30.77592,
@@ -1048,9 +1081,19 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
+      },
+      "address": {
+        "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201094920777"
+    ],
+    "email": "info.mimia@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-c33fc8188e5415a2",
@@ -1077,13 +1120,19 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201275931480"
+    ],
+    "email": "info.sadat@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-6e70e4c7b8f32aa0",
@@ -1098,9 +1147,20 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
+      },
+      "phone": {
+        "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201029533872",
+      "+20882048044"
+    ],
+    "email": "info.assiut@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-860baebe4f1c2bfb",
@@ -1115,13 +1175,19 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201112684869"
+    ],
+    "email": "info.portsaid@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "rfq-school-26c549d3000f2dfa",
@@ -1136,17 +1202,22 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
-    }
+    },
+    "phones": [
+      "+201153533455"
+    ],
+    "email": "info.qena@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "nes-official-20261122-1",
-    
     "name": "مدرسة النيل المصرية الدولية — فرع الياسمين (القاهرة الجديدة)",
     "type": "مدارس النيل",
     "area": "الياسمين (القاهرة الجديدة)",
@@ -1156,19 +1227,25 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
     },
     "fees": "مصروفات الصف والسنة غير مؤكدة؛ راجع المدرسة",
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "phones": [
+      "+201099549682",
+      "+201115726786"
+    ],
+    "email": "info.jasmine@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "nes-official-20261122-2",
-    
     "name": "مدرسة النيل المصرية الدولية — فرع الأندلس (القاهرة الجديدة)",
     "type": "مدارس النيل",
     "area": "الأندلس (القاهرة الجديدة)",
@@ -1178,63 +1255,80 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
     },
     "fees": "مصروفات الصف والسنة غير مؤكدة؛ راجع المدرسة",
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "phones": [
+      "+201144251891",
+      "+201144251898"
+    ],
+    "email": "info.andalus@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "nes-official-20261122-3",
-    
     "name": "مدرسة النيل المصرية الدولية — فرع الأقصر (طيبة الجديدة)",
     "type": "مدارس النيل",
     "area": "الأقصر (طيبة الجديدة)",
-    "address": "620 فدان، الإسكان الاجتماعي، حي الزهور، طيبة الجديدة",
+    "address": "طيبة الجديدة، 620 فدان، الإسكان الاجتماعي، حي الزهور",
     "phone": "+20952210988",
     "url": "https://nes.moe.gov.eg/",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
     },
     "fees": "مصروفات الصف والسنة غير مؤكدة؛ راجع المدرسة",
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "phones": [
+      "+20952210988",
+      "+201149940909"
+    ],
+    "email": "info.luxor@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "nes-official-20261122-4",
-    
     "name": "مدرسة النيل المصرية الدولية — فرع أسوان الجديدة",
     "type": "مدارس النيل",
     "area": "أسوان الجديدة",
-    "address": "الشارع الخامس بجوار كلية الدراسات الإسلامية للبنات، أسوان الجديدة",
+    "address": "أسوان الجديدة، الشارع الخامس بجوار كلية الدراسات الإسلامية للبنات",
     "phone": "+201095910496",
     "url": "https://nes.moe.gov.eg/",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
     },
     "fees": "مصروفات الصف والسنة غير مؤكدة؛ راجع المدرسة",
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "phones": [
+      "+201095910496"
+    ],
+    "email": "info.aswan@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "nes-official-20261122-5",
-    
     "name": "مدرسة النيل المصرية الدولية — فرع دمياط الجديدة",
     "type": "مدارس النيل",
     "area": "دمياط الجديدة",
@@ -1244,15 +1338,21 @@ const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-22"
+        "checkedAt": "2026-11-28"
       }
     },
     "fees": "مصروفات الصف والسنة غير مؤكدة؛ راجع المدرسة",
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "phones": [
+      "+201001946694"
+    ],
+    "email": "info.damietta@nes.moe.edu.eg",
+    "sourceUrl": "https://nes.moe.gov.eg/NIES/Home/Accredited",
+    "checkedAt": "2026-11-28"
   },
   {
     "id": "es-7dd58b6b7857",
