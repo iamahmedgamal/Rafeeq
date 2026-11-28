@@ -27,6 +27,8 @@ import {proLimitMessage} from '../utils/proCopy'
 import ProLimitCard from './ProLimitCard'
 import {familyReportHtml} from '../utils/familyReport'
 import { haptic } from '../utils/haptics'
+import DateInput from './ui/DateInput.jsx'
+import { dmy } from '../utils/dateFormat.js'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
@@ -382,7 +384,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         </select>
         {(mRel==='شخص بالغ'||mRel==='أخرى')&&<input type="text" value={mCustomRel} onChange={e=>setMCustomRel(e.target.value)} placeholder="اكتب الصفة (مثلاً: جدي، أختي)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>}
         <div className="flex flex-wrap gap-2">
-          <input type="date" value={mBirth} onChange={e=>setMBirth(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <DateInput  value={mBirth} onChange={e=>setMBirth(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <button type="submit" className="w-full sm:w-auto shrink-0 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>
         </div>
       </form>}
@@ -458,7 +460,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
                 <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
               </label>
               {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
-                <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
+                <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
                 <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / مكتب الصحة / رقم التشغيلة" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
               </div>}
             </div>
@@ -476,7 +478,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
                 </label>
                 <VaccineEvidence itemId={v.id} hasOverride={!!v.contentSource}/>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
-                  <input type="date" value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
+                  <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
                   <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / فرع فاكسيرا" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
                 </div>}
               </div>
@@ -629,7 +631,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         النطاق الاسترشادي لعمر الطفل (WHO): الوزن <strong>{whoRef.w[0]} - {whoRef.w[1]} كجم</strong> · الطول <strong>{whoRef.h[0]} - {whoRef.h[1]} سم</strong>
       </div>
       <form onSubmit={addGrowth} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <input type="date" value={gDate} onChange={e=>setGDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <DateInput  value={gDate} onChange={e=>setGDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         <input type="number" step="0.1" value={gW} onChange={e=>setGW(e.target.value)} placeholder="الوزن (كجم)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         <input type="number" step="0.5" value={gH} onChange={e=>setGH(e.target.value)} placeholder="الطول (سم)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         <button type="submit" className="rounded-xl bg-brand p-2 text-xs font-bold text-white">تسجيل القياس</button>
@@ -646,7 +648,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <input type="text" value={labName} onChange={e=>setLabName(e.target.value)} placeholder="اسم التحليل (مثال: CBC / Hb / CRP)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <input type="text" value={labVal} onChange={e=>setLabVal(e.target.value)} placeholder="النتيجة كما في التقرير" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
-          <input type="date" value={labDate} onChange={e=>setLabDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <DateInput  value={labDate} onChange={e=>setLabDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <input type="number" step="any" value={labMin} onChange={e=>setLabMin(e.target.value)} placeholder="أقل معدل طبيعي (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
@@ -709,7 +711,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
-        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi>{item.contentEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-[11px] text-slate-400">المصدر: {item.source}</p>}
+        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-[11px] text-slate-400">المصدر: {item.source}</p>}
       </div>)}
     </div>}
 

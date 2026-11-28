@@ -4,6 +4,7 @@ import { currentProductClassification, isValidProductImage, PRODUCT_CATEGORIES }
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode, takeChangeReportSlot } from '../utils/productRights'
+import { dmy } from '../utils/dateFormat.js'
 
 // Bottom sheet shown when a product is tapped or a barcode is scanned.
 // Same record the directory card uses; everything the record holds is on one screen.
@@ -86,7 +87,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         </li>)}</ul>
       </div>}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
-        {row.verifiedAt && <span>{tr('آخر مراجعة', 'Last reviewed')} <bdi>{row.verifiedAt}</bdi></span>}
+        {row.verifiedAt && <span>{tr('آخر مراجعة', 'Last reviewed')} <bdi>{dmy(row.verifiedAt)}</bdi></span>}
         {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج', 'Product source')}</a>}
       </div>
       {!!reportCode && <div className="mt-3 text-xs">

@@ -14,6 +14,7 @@ import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { productReviewBatch, PRODUCT_REVIEW_LEADS } from '../utils/productReviewBatch'
+import { dmy } from '../utils/dateFormat.js'
 
 const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج HTTPS',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو قائمة الحملات المراجعة',campaignSource:'مصدر الحملة HTTPS',reason:'السبب أو نطاق المراجعة'}
 const clean = () => ({classification:'unknown',alternatives:[]})
@@ -239,7 +240,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
       </div>
       {preview&&(normalized?<div className="mt-3 space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
         <p className="break-words font-bold">{normalized.name||normalized.nameEn}</p>
-        <p className="break-words text-sm"><bdi>{normalized.verifiedAt}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">مصدر بيانات المنتج</a></p>
+        <p className="break-words text-sm"><bdi>{dmy(normalized.verifiedAt)}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">مصدر بيانات المنتج</a></p>
         {normalized.campaign&&<p className="break-words text-sm"><a className="underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
         <ProductReview product={normalized} evidence={reviewEvidence||{}}/>
         <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.</label>

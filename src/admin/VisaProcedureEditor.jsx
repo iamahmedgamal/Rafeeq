@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { VISA_GUIDES } from '../data/visaGuides'
 import { upsertContentItem, visaProcedureFor } from '../utils/appContent'
 import { Button, Card, Field, inputCls, textareaCls } from './ui'
+import DateInput from '../components/ui/DateInput.jsx'
 const targets = VISA_GUIDES.flatMap(g => g.types.map(t => ({ id: `${g.id}/${t.id}`, label: `${g.country} / ${t.name}`, countryId: g.id, typeId: t.id, base: t })))
 const lines = value => value.split('\n').map(row => row.trim()).filter(Boolean)
 export default function VisaProcedureEditor({ items, ready, busy, propose, setMessage, abandon, markDirty }) {
@@ -33,7 +34,7 @@ export default function VisaProcedureEditor({ items, ready, busy, propose, setMe
       <Field label="خطوات التأشيرة (سطر لكل خطوة)"><textarea className={textareaCls} rows={4} value={form.steps} onChange={event => set('steps', event.target.value)}/></Field>
       <Field label="جهة تقديم التأشيرة (سطر لكل جهة)"><textarea className={textareaCls} rows={4} value={form.where} onChange={event => set('where', event.target.value)}/></Field>
       <Field label="مصدر إجراء التأشيرة (HTTPS)"><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field>
-      <Field label="تاريخ قراءة إجراء التأشيرة"><input type="date" className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
+      <Field label="تاريخ قراءة إجراء التأشيرة"><DateInput  className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
       <Button variant="primary" disabled={busy || !ready} onClick={review}>مراجعة إجراء التأشيرة قبل النشر</Button>
     </div>}
   </Card>

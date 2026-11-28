@@ -3,6 +3,7 @@ import { VISA_GUIDES } from '../data/visaGuides'
 import { visaPreparation, visaRowId } from '../utils/visaPreparation'
 import { upsertContentItem } from '../utils/appContent'
 import { Button, Card, Field, inputCls, textareaCls } from './ui'
+import DateInput from '../components/ui/DateInput.jsx'
 const targets = VISA_GUIDES.flatMap(g => g.types.flatMap(t => {
   const p = visaPreparation(g.id, t)
   return [['document', p.documents], ['guidance', p.guidance]].flatMap(([classification, rows]) => rows.map(row => ({ countryId: g.id, typeId: t.id, rowId: visaRowId(row), row, classification, id: visaRowId(row), label: `${g.country} / ${t.name} / ${row.text}` })))
@@ -36,7 +37,7 @@ export default function VisaDocumentEditor({ items, ready, busy, propose, setMes
       {form.classification==='document'&&<label className="flex min-h-11 items-center gap-2 text-sm"><input aria-label="تحديد جهة استخراج موثقة" type="checkbox" checked={includeIssuer} disabled={busy} onChange={event=>{markDirty();setIncludeIssuer(event.target.checked)}}/>تحديد جهة استخراج موثقة مع نص الورقة</label>}
       {includeIssuer&&<div className="grid gap-2 rounded-xl border p-3"><Field label="وصف جهة استخراج الورقة"><textarea className={textareaCls} rows={4} maxLength={600} disabled={busy} value={form.issuerText||''} onChange={event=>set('issuerText',event.target.value)}/></Field><Field label="رابط جهة استخراج الورقة (HTTPS)"><input dir="ltr" className={inputCls} disabled={busy} value={form.issuerUrl||''} onChange={event=>set('issuerUrl',event.target.value)}/></Field><Field label="دليل فروع جهة الورقة (HTTPS، اختياري)"><input dir="ltr" className={inputCls} disabled={busy} value={form.issuerDirectoryUrl||''} onChange={event=>set('issuerDirectoryUrl',event.target.value)}/></Field><p className="text-xs leading-6">مش اختيار تلقائي لفرع، ولا عنوان متوقع من اسم الورقة. إزالة الجهة هنا تظهر في مراجعة نفس البند قبل النشر.</p></div>}
       <Field label="مصدر بند التأشيرة"><input dir="ltr" className={inputCls} value={form.sourceUrl || ''} onChange={event => set('sourceUrl', event.target.value)}/></Field>
-      <Field label="تاريخ قراءة بند التأشيرة"><input type="date" className={inputCls} value={form.sourceDate || ''} onChange={event => set('sourceDate', event.target.value)}/></Field>
+      <Field label="تاريخ قراءة بند التأشيرة"><DateInput  className={inputCls} value={form.sourceDate || ''} onChange={event => set('sourceDate', event.target.value)}/></Field>
       <Button variant="primary" disabled={busy || !ready} onClick={review}>مراجعة بند التأشيرة قبل النشر</Button>
     </div>}
   </Card>

@@ -19,6 +19,8 @@ import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { REVIEW_STATES } from './admin/paymentMetrics'
 import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
 import {readPromoSource} from './admin/promoSourceRead'
+import DateInput from './components/ui/DateInput.jsx'
+import { dmy } from './utils/dateFormat.js'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -304,7 +306,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       if(!result.ok)throw Error(result.error||'تعذر تنفيذ العملية.')
       setPromoReview(null)
       if(approved.action==='admin_create'){setCustomCode('');setMsg(`تم إنشاء ${result.created} كود بنجاح.`);await load(true)}
-      else{setExtendUid('');setMsg(`تم تمديد الاشتراك حتى ${result.expiresAt.slice(0,10)}`)}
+      else{setExtendUid('');setMsg(`تم تمديد الاشتراك حتى ${dmy(result.expiresAt.slice(0,10))}`)}
     }catch(err){setPromoError((err.message||'تعذر تأكيد النتيجة.')+' لو الاتصال انقطع، راجع الأكواد أو اشتراك المستخدم قبل إعادة العملية لتجنب التكرار.')}
     finally{promoLock.current=false;setPromoBusy(false)}
   }
@@ -453,7 +455,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {count === 1 && <div><label className={lbl}>كود مخصص (اختياري — مثل WELCOME7)</label><input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" /></div>}
-          <div><label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label><input className={inp} type="date" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
+          <div><label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label><DateInput className={inp}  value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
         </div>
         <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white">مراجعة إنشاء الأكواد</button>
       </fieldset></form>
@@ -486,7 +488,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
               <span className="font-bold" dir="ltr">{c.code}</span>
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
               <p className="mt-1 font-bold">الحالة وقت العرض: {promoAvailability(c).label}</p>
-              <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{c.startsAt||'من غير موعد بداية'}</bdi> · آخر صلاحية: <bdi>{c.expiresAt||'من غير تاريخ انتهاء'}</bdi></p>
+              <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{dmy(c.startsAt||'من غير موعد بداية')}</bdi> · آخر صلاحية: <bdi>{dmy(c.expiresAt||'من غير تاريخ انتهاء')}</bdi></p>
             </div>
             <div className="flex gap-1.5">
               <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>

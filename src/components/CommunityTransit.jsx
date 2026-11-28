@@ -6,6 +6,7 @@ import { db, ensureAuth } from '../firebase'
 import { canSubmitTransitAction, fareReviewed, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
 import { EmptyState, StatusBadge } from './ui/StateViews'
 import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL } from '../data/transit'
+import { dmy } from '../utils/dateFormat'
 
 const TRANSPORT_MODES = [
   { id: 'microbus', labelAr: 'ميكروباص', labelEn: 'Microbus', prefix: 'ميكروباص' },
@@ -444,7 +445,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
             {!!r.stops?.length && <p className="text-[11px] text-slate-600 dark:text-slate-300">المحطات: {r.stops.join(' · ')}</p>}
             {r.description && <p className="text-[11px] text-slate-500 dark:text-slate-400">{r.description}</p>}
             <div className="flex flex-wrap gap-3 text-[11px] text-slate-500">
-              {r.fare && (fareReviewed(r) ? <span>الأجرة: <strong>{r.fare}</strong> · اتراجعت {String(r.fareReview.verifiedAt).slice(0,10)} ({r.fareReview.evidence})</span> : <span>الأجرة: مش معروضة لحد ما تتراجع وتتوثق من مصدر</span>)}
+              {r.fare && (fareReviewed(r) ? <span>الأجرة: <strong>{r.fare}</strong> · اتراجعت {dmy(String(r.fareReview.verifiedAt).slice(0,10))} ({r.fareReview.evidence})</span> : <span>الأجرة: مش معروضة لحد ما تتراجع وتتوثق من مصدر</span>)}
               {r.schedule && <span>المواعيد: <strong>{r.schedule}</strong></span>}
               <span>تأكيدات: <strong>{r.confirmCount || 0}</strong></span>
               <span>إبلاغات: <strong>{r.reportCount || 0}</strong></span>

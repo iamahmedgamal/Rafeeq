@@ -1,8 +1,9 @@
 import {useEffect,useState} from 'react'
-import {VISA_GUIDES}from '../data/visaGuides'
-import {upsertContentItem,visaPracticalFor}from '../utils/appContent'
-import {VISA_COST_STATES,visaCostBaseRows}from '../utils/visaPractical'
-import {Button,Card,Field,inputCls,textareaCls}from './ui'
+import {VISA_GUIDES} from '../data/visaGuides'
+import {upsertContentItem,visaPracticalFor} from '../utils/appContent'
+import {VISA_COST_STATES,visaCostBaseRows} from '../utils/visaPractical'
+import {Button,Card,Field,inputCls,textareaCls} from './ui'
+import DateInput from '../components/ui/DateInput.jsx'
 const blank=()=>({label:'',amount:'غير متاح',kind:'other',state:'unknown'})
 export default function VisaPracticalEditor({items,ready,busy,propose,setMessage,abandon,markDirty}){
  const[country,setCountry]=useState(''),[typeId,setTypeId]=useState(''),[costs,setCosts]=useState([]),[medical,setMedical]=useState(''),[sourceUrl,setSourceUrl]=useState(''),[sourceDate,setSourceDate]=useState(''),[editCosts,setEditCosts]=useState(false),[editMedical,setEditMedical]=useState(false)
@@ -20,7 +21,7 @@ export default function VisaPracticalEditor({items,ready,busy,propose,setMessage
  {editCosts&&<div className="space-y-3">{costs.map((row,i)=><section key={i} className="grid gap-2 rounded-xl border p-3" data-testid="visa-cost-edit-row"><p className="text-xs font-bold">بند{i+1}</p><Field label={'اسم بند التكلفة '+(i+1)}><input className={inputCls} maxLength={600} disabled={busy} value={row.label} onChange={e=>rowChange(i,'label',e.target.value)}/></Field><Field label={'حالة مبلغ التكلفة '+(i+1)}><select className={inputCls} disabled={busy} value={row.state} onChange={e=>rowChange(i,'state',e.target.value)}>{Object.entries(VISA_COST_STATES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></Field><Field label={'مبلغ وعملة التكلفة '+(i+1)}><input className={inputCls} maxLength={600} disabled={busy||row.state==='unknown'} value={row.amount} onChange={e=>rowChange(i,'amount',e.target.value)}/></Field><Field label={'نوع رسم التكلفة '+(i+1)}><select className={inputCls} disabled={busy} value={row.kind} onChange={e=>rowChange(i,'kind',e.target.value)}>{Object.entries({base:'رسم أساسي',appointment:'موعد، مش فحص',extra:'إضافي',total:'إجمالي مذكور بالمصدر، مش محسوب',other:'أخرى'}).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></Field><Field label={'ملاحظة التكلفة '+(i+1)}><textarea className={textareaCls} disabled={busy} maxLength={600} value={row.note||''} onChange={e=>rowChange(i,'note',e.target.value)}/></Field><Button disabled={busy||costs.length===1} onClick={()=>change(setCosts,costs.filter((_,n)=>i!==n))}>إزالة بند التكلفة{i+1} من المسودة</Button></section>)}<Button disabled={busy||costs.length>=20} onClick={()=>change(setCosts,[...costs,blank()])}>إضافة بند تكلفة</Button></div>}
  <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={editMedical} disabled={busy||!!old?.patch.medical} onChange={e=>change(setEditMedical,e.target.checked)}/>تعديل نص الفحص الطبي</label>
  {editMedical&&<Field label="نص الفحص الطبي"><textarea className={textareaCls} rows={4} maxLength={600} disabled={busy} value={medical} onChange={e=>change(setMedical,e.target.value)}/></Field>}
- <Field label="مصدر التكلفة والفحص (HTTPS)"><input dir="ltr" className={inputCls} value={sourceUrl} disabled={busy} onChange={e=>change(setSourceUrl,e.target.value)}/></Field><Field label="تاريخ قراءة التكلفة والفحص"><input type="date" className={inputCls} value={sourceDate} disabled={busy} onChange={e=>change(setSourceDate,e.target.value)}/></Field>
+ <Field label="مصدر التكلفة والفحص (HTTPS)"><input dir="ltr" className={inputCls} value={sourceUrl} disabled={busy} onChange={e=>change(setSourceUrl,e.target.value)}/></Field><Field label="تاريخ قراءة التكلفة والفحص"><DateInput  className={inputCls} value={sourceDate} disabled={busy} onChange={e=>change(setSourceDate,e.target.value)}/></Field>
  <Button variant="primary" disabled={busy||!ready||(!editCosts&&!editMedical)} onClick={review}>مراجعة التكلفة والفحص قبل النشر</Button></div>}
  </Card>
 }

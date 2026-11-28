@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Award, CheckCircle2, Circle, Plus, Target, Trash2, Trophy } from 'lucide-react'
+import DateInput from './ui/DateInput.jsx'
+import { dmy } from '../utils/dateFormat'
 
 const KEY = 'rafeeq_life_goals_v1'
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } }
@@ -54,7 +56,7 @@ export default function Goals() {
       <input value={title} onChange={e => setTitle(e.target.value)} placeholder="مثلاً: أخلص ورق تجديد الرخصة" maxLength={100} className="w-full rounded-xl border border-[#DDE5E0] bg-paper px-3 py-3 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
       <div className="grid grid-cols-2 gap-2">
         <select value={category} onChange={e => setCategory(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-paper px-2 py-2.5 text-xs dark:border-night-line dark:bg-night"><option>شخصي</option><option>الأسرة</option><option>المستندات</option><option>التعليم</option><option>الشغل</option><option>الصحة</option></select>
-        <input type="date" value={due} onChange={e => setDue(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-paper px-2 py-2.5 text-xs dark:border-night-line dark:bg-night" aria-label="الموعد المستهدف"/>
+        <DateInput  value={due} onChange={e => setDue(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-paper px-2 py-2.5 text-xs dark:border-night-line dark:bg-night" aria-label="الموعد المستهدف"/>
       </div>
       <button type="submit" disabled={!title.trim()} className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">إضافة الهدف</button>
     </form>
@@ -63,7 +65,7 @@ export default function Goals() {
       <div className="mb-3 flex items-center justify-between gap-2"><h3 className="text-sm font-bold">قائمة أهدافك</h3><div className="flex rounded-xl bg-paper p-1 text-[11px] dark:bg-night">{[['all','الكل'],['active','لسه'],['done','اتعملت']].map(([k,l])=><button key={k} onClick={() => setFilter(k)} className={'rounded-lg px-2.5 py-1.5 font-semibold '+(filter === k ? 'bg-white text-nile shadow-sm dark:bg-night-2 dark:text-mint' : 'text-slate-500')}>{l}</button>)}</div></div>
       {visible.length ? <div className="space-y-2">{visible.map(x => <div key={x.id} className="flex items-center gap-2 rounded-2xl border border-line p-3 dark:border-night-line">
         <button onClick={() => toggle(x.id)} aria-label={x.done ? 'إلغاء الإنجاز' : 'تحديد كمنجز'} className="shrink-0 text-brand">{x.done ? <CheckCircle2 size={21}/> : <Circle size={21}/>}</button>
-        <div className="min-w-0 flex-1"><p className={'text-xs font-bold '+(x.done ? 'text-slate-400 line-through' : '')}>{x.title}</p><p className="mt-1 text-[10px] text-slate-500">{x.category}{x.due ? ` · الموعد ${x.due}` : ''}</p></div>
+        <div className="min-w-0 flex-1"><p className={'text-xs font-bold '+(x.done ? 'text-slate-400 line-through' : '')}>{x.title}</p><p className="mt-1 text-[10px] text-slate-500">{x.category}{x.due ? ` · الموعد ${dmy(x.due)}` : ''}</p></div>
         <button onClick={() => remove(x.id)} aria-label="حذف الهدف" className="shrink-0 rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"><Trash2 size={15}/></button>
       </div>)}</div> : <div className="rounded-2xl bg-paper px-4 py-8 text-center dark:bg-night"><Target size={25} className="mx-auto text-brand"/><p className="mt-2 text-xs font-bold">{items.length ? 'مفيش أهداف في الفلتر ده' : 'لسه مفيش أهداف'}</p><p className="mt-1 text-[11px] text-slate-500">ابدأ بهدف صغير، وكل خطوة هتفرق.</p>{!items.length&&<button type="button" onClick={()=>document.querySelector('[placeholder^="مثلاً: أخلص ورق"]')?.focus()} className="mt-3 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">اكتب أول هدف</button>}</div>}
     </div>

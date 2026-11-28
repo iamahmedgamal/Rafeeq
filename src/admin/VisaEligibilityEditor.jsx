@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { VISA_GUIDES } from '../data/visaGuides'
 import { upsertContentItem, visaEligibilityFor } from '../utils/appContent'
 import { Button, Card, Field, inputCls, textareaCls } from './ui'
+import DateInput from '../components/ui/DateInput.jsx'
 const targets = VISA_GUIDES.flatMap(g => g.types.map(t => ({ id: `${g.id}/${t.id}`, label: `${g.country} / ${t.name}`, countryId: g.id, typeId: t.id, base: t })))
 const lines = value => value.split('\n').map(row => row.trim()).filter(Boolean)
 export default function VisaEligibilityEditor({ items, ready, busy, propose, setMessage, abandon, markDirty }) {
@@ -31,7 +32,7 @@ export default function VisaEligibilityEditor({ items, ready, busy, propose, set
       <Field label="مين يقدر يقدّم؟"><textarea className={textareaCls} rows={4} maxLength={600} disabled={busy} value={form.eligibility} onChange={event => set('eligibility', event.target.value)}/></Field>
       <Field label="تنبيهات التأشيرة (سطر لكل تنبيه)"><textarea className={textareaCls} rows={4} disabled={busy} value={form.caveats} onChange={event => set('caveats', event.target.value)}/></Field>
       <Field label="مصدر أهلية التأشيرة (HTTPS)"><input dir="ltr" className={inputCls} disabled={busy} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field>
-      <Field label="تاريخ قراءة أهلية التأشيرة"><input type="date" className={inputCls} disabled={busy} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
+      <Field label="تاريخ قراءة أهلية التأشيرة"><DateInput  className={inputCls} disabled={busy} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
       <Button variant="primary" disabled={busy || !ready} onClick={review}>مراجعة أهلية التأشيرة قبل النشر</Button>
     </div>}
   </Card>

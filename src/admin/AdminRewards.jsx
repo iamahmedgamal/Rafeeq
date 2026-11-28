@@ -5,6 +5,7 @@ import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { cosmeticTargets, COSMETIC_KINDS } from '../utils/cosmetics'
 import { adminApi } from './api'
 import { Button, Card, inputCls, PageHeader } from './ui'
+import DateInput from '../components/ui/DateInput.jsx'
 
 const empty={title:'',titleEn:'',kind:'theme',target:'royal_gold',cost:20,days:7,stock:0,perUser:1,minXp:0,enabled:false}
 const fields={cost:'تكلفة النقاط',days:'مدة التفعيل بالأيام',stock:'الكمية الكلية (صفر بدون حد)',perUser:'حد مرات الاستبدال لكل حساب',minXp:'الحد الأدنى للسمعة'}
@@ -58,7 +59,7 @@ export default function AdminRewards(){
         <label className="grid gap-1 text-sm">النوع<select className={inputCls} value={draft.kind} onChange={e=>setDraft(d=>({...d,kind:e.target.value,target:cosmeticTargets(e.target.value)[0].id}))}>{Object.entries(COSMETIC_KINDS).map(([kind,label])=><option key={kind} value={kind}>{label}</option>)}</select></label>
         <label className="grid gap-1 text-sm">التخصيص<select className={inputCls} value={draft.target} onChange={e=>setDraft(d=>({...d,target:e.target.value}))}>{targets.map(row=><option key={row.id} value={row.id}>{row.label}</option>)}</select></label>
         {Object.entries(fields).map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<input type="number" min={['stock','minXp'].includes(key)?0:1} required className={inputCls} value={draft[key]} onChange={e=>setDraft(d=>({...d,[key]:Number(e.target.value)}))}/></label>)}
-        {[['seasonStart','بداية الموسم'],['seasonEnd','نهاية الموسم']].map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<input type="date" className={inputCls} value={draft[key]||''} onChange={event=>setDraft(value=>({...value,[key]:event.target.value}))}/></label>)}
+        {[['seasonStart','بداية الموسم'],['seasonEnd','نهاية الموسم']].map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<DateInput  className={inputCls} value={draft[key]||''} onChange={event=>setDraft(value=>({...value,[key]:event.target.value}))}/></label>)}
         <label><input type="checkbox" checked={draft.enabled} onChange={e=>setDraft(d=>({...d,enabled:e.target.checked}))}/> ظاهرة ومتاحة للاستبدال</label>
         <div className="flex gap-2"><Button type="submit" variant="primary" disabled={busy}>مراجعة المكافأة</Button><Button onClick={()=>choose(null)}>مسودة جديدة</Button></div>
       </fieldset></form>

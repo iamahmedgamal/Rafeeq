@@ -1,0 +1,29 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { dmy, isoToDmy, dmyToIso, maskDmy } from '../src/utils/dateFormat.js'
+
+test('ISO dates display day first', () => {
+  assert.equal(dmy('2026-11-28'), '28/11/2026')
+  assert.equal(dmy('آخر مراجعة 2026-01-05 و2026-12-31'), 'آخر مراجعة 05/01/2026 و31/12/2026')
+  assert.equal(dmy('2026-11-28T10:00:00Z'), '2026-11-28T10:00:00Z')
+  assert.equal(dmy(undefined), undefined)
+  assert.equal(isoToDmy('2026-03-09'), '09/03/2026')
+})
+
+test('typed dd/mm/yyyy parses to ISO and rejects impossible days', () => {
+  assert.equal(dmyToIso('05/03/2026'), '2026-03-05')
+  assert.equal(dmyToIso('5-3-2026'), '2026-03-05')
+  assert.equal(dmyToIso('31/02/2026'), '')
+  assert.equal(dmyToIso('03/25/2026'), '')
+  assert.equal(maskDmy('05032026'), '05/03/2026')
+  assert.equal(maskDmy('0503'), '05/03')
+})
+
+test('no native date input is left in src (it follows the phone locale)', () => {
+  const hits = []
+  const walk = dir => { for (const name of readdirSync(dir)) { const p = join(dir, name); if (statSync(p).isDirectory()) walk(p); else if (/\.jsx$/.test(name) && /type="date"/.test(readFileSync(p, 'utf8'))) hits.push(p) } }
+  walk(new URL('../src', import.meta.url).pathname)
+  assert.deepEqual(hits, [])
+})

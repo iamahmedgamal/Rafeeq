@@ -15,6 +15,7 @@ import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRe
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
 import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
+import { dmy } from '../utils/dateFormat.js'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
@@ -363,12 +364,12 @@ export default function Schools({ onOpenService, lang='ar' }) {
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-[11px] font-bold text-brand dark:text-mint">{s.area}</span>
               </div>
               {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
-              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi dir="ltr" className="whitespace-nowrap">{s.schoolEdit.sourceDate}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الإدخال</a></p>}
+              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">إدخال يدوي غير مؤكد رسميًا · <bdi dir="ltr" className="whitespace-nowrap">{dmy(s.schoolEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الإدخال</a></p>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {(schoolStages(s).length > 0 || s.gender) && <p className="mb-2 flex items-start gap-1.5 text-[11px] text-slate-600 dark:text-slate-300"><Layers size={13} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{[schoolStages(s).join('، '), s.gender].filter(Boolean).join(' · ')}</span></p>}
               {!s.sourceUrl && !s.source && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-[10px] text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.</p>}
               {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-[11px] leading-5 text-brand dark:text-mint" data-testid="school-field-evidence">
-                {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name', 'area'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:'العنوان',phone:'التليفون',name:'الاسم',area:'المنطقة'})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">مصدر الجهة</a> · <bdi>{evidence.checkedAt}</bdi></p>)}
+                {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name', 'area'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:'العنوان',phone:'التليفون',name:'الاسم',area:'المنطقة'})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">مصدر الجهة</a> · <bdi>{dmy(evidence.checkedAt)}</bdi></p>)}
                 <p className="text-amber-700 dark:text-amber-300">المراجعة للحقول المذكورة فقط. باقي البيانات، ومنها الإحداثيات والمصروفات، لسه محتاجة تأكيد.</p>
               </div>}
               {s.source && <SourceLine s={s} />}
@@ -429,13 +430,13 @@ function FeeBlock({ f }) {
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
         <Wallet size={14} className="shrink-0" aria-hidden="true" />
         {f.amountText ? <span>المصروفات من <bdi dir="rtl">{f.amountText}</bdi></span> : <span>المصروفات</span>}
-        {f.unsure && <span data-testid="school-fee-unsure" className="inline-flex items-center gap-1 rounded-lg bg-amber-200/70 px-1.5 py-0.5 text-[10px] text-amber-950 dark:bg-amber-900/60 dark:text-amber-100"><AlertTriangle size={11} aria-hidden="true" />{UNCONFIRMED_LABEL}{f.date ? <> · <bdi dir="ltr">{f.date}</bdi></> : null}</span>}
+        {f.unsure && <span data-testid="school-fee-unsure" className="inline-flex items-center gap-1 rounded-lg bg-amber-200/70 px-1.5 py-0.5 text-[10px] text-amber-950 dark:bg-amber-900/60 dark:text-amber-100"><AlertTriangle size={11} aria-hidden="true" />{UNCONFIRMED_LABEL}{f.date ? <> · <bdi dir="ltr">{dmy(f.date)}</bdi></> : null}</span>}
       </p>
       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] opacity-90">
         <CalendarDays size={12} className="shrink-0" aria-hidden="true" />
         <span>{f.year ? <>العام الدراسي <bdi dir="ltr">{f.year}</bdi></> : 'العام الدراسي غير محدد'}</span>
         {f.stale && <span className="font-bold text-red-700 dark:text-red-300">قديمة</span>}
-        {f.date && <span>· آخر تحديث للصفحة <bdi dir="ltr">{f.date}</bdi></span>}
+        {f.date && <span>· آخر تحديث للصفحة <bdi dir="ltr">{dmy(f.date)}</bdi></span>}
       </p>
       <p className="mt-1 text-[11px]">
         المصدر: {f.sourceUrl ? <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="font-bold underline">{f.source || 'المصدر'}</a> : (f.source || 'غير محدد')} · آخر مصروفات معروفة، <b>راجع المدرسة</b> للتأكيد

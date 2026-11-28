@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { VARIANTS } from '../data/variants'
 import { upsertContentItem, mergeVariantOverrides } from '../utils/appContent'
 import { Button, Card, Field, inputCls, textareaCls } from './ui'
+import DateInput from '../components/ui/DateInput.jsx'
 const baseTargets = Object.entries(VARIANTS).flatMap(([serviceId, rows]) => rows.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
 const feeStates = { unconfirmed: 'غير مؤكدة', undated: 'غير مؤرخة', conflict: 'تعارض', current: 'مبلغ مؤرّخ من مصدر رسمي' }
 const blankFee = () => ({ label: '', price: '', state: 'unconfirmed' })
@@ -38,7 +39,7 @@ export default function VariantLogisticsEditor({ items, ready, busy, propose, se
       <label className="flex gap-2 text-xs"><input type="checkbox" checked={feeEdit} onChange={event => { markDirty(); setFeeEdit(event.target.checked) }}/><span>تعديل رسوم الحالة دي بدل رسومها الأصلية أو رسوم الخدمة الأساسية</span></label>
       {feeEdit && <div className="space-y-3">{form.fees.map((row, index) => <fieldset key={index} className="grid min-w-0 gap-2 rounded-xl border p-3"><legend className="text-xs">رسم{index + 1}</legend><Field label={`وصف الرسم ${index + 1}`}><input className={inputCls} value={row.label} maxLength={600} onChange={event => fee(index, 'label', event.target.value)}/></Field><Field label={`مبلغ أو نص الرسم ${index + 1}`}><input className={inputCls} value={row.price} maxLength={600} onChange={event => fee(index, 'price', event.target.value)}/></Field><label className="grid gap-1 text-xs">حالة الرسم<select aria-label={`حالة الرسم ${index + 1}`} className={inputCls} value={row.state || 'unconfirmed'} onChange={event => fee(index, 'state', event.target.value)}>{Object.entries(feeStates).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label><Button onClick={() => set('fees', form.fees.filter((_, i) => i !== index))}>إزالة صف من المسودة</Button></fieldset>)}<Button disabled={form.fees.length >= 12} onClick={() => set('fees', [...form.fees, blankFee()])}>إضافة صف رسوم</Button>{form.fees.some(row => row.state === 'current') && <label className="flex gap-2 text-xs"><input type="checkbox" checked={official} onChange={event => setOfficial(event.target.checked)}/><span>راجعت المبالغ المؤرخة في المصدر الرسمي المحدد على نطاق gov.eg، والتاريخ هو تاريخ القراءة. ده مش سعر تنفيذ أو ضمان إن كل الخدمات محدثة.</span></label>}</div>}
       <Field label="رابط مصدر الرسوم والتقديم (HTTPS)"><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field>
-      <Field label="تاريخ قراءة مصدر الرسوم"><input type="date" className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
+      <Field label="تاريخ قراءة مصدر الرسوم"><DateInput  className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
       <Button variant="primary" disabled={busy || !ready} onClick={review}>مراجعة الرسوم والتقديم قبل النشر</Button>
     </div>}
   </Card>

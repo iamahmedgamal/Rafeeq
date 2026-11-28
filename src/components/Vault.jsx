@@ -10,6 +10,8 @@ import {useEffect,useRef,useState} from 'react'
 import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
 import {ATTEMPTS_KEY,LEGACY_PIN_KEY,VAULT_META_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
+import DateInput from './ui/DateInput.jsx'
+import { dmy } from '../utils/dateFormat'
 
 const CATS=[
   'بطاقة الرقم القومي (وجه وظهر)',
@@ -310,7 +312,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       daysArr.forEach(off=>{
         const at=new Date(exp.getTime()-Number(off)*86400000)
         if(at.getTime()<=now+2000)return
-        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${d.expiry})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${d.expiry})`
+        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${dmy(d.expiry)})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${dmy(d.expiry)})`
         const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id-card','جواز السفر':'passport','رخصة القيادة':'driving','رخصة السيارة':'car-license-renewal','شهادة الميلاد':'birth-cert'}
         const serviceId=svcMap[d.cat]||''
         items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
@@ -606,7 +608,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     </div>
 
     {!!expiring.length&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 dark:bg-amber-900/30 dark:border-amber-700 dark:text-amber-200 flex items-center gap-2">
-      <AlertTriangle size={16} className="shrink-0"/><span>مستندات قربت تنتهي أو انتهت: {expiring.map(d=>`${d.title} (${d.expiry})`).join(' · ')}</span>
+      <AlertTriangle size={16} className="shrink-0"/><span>مستندات قربت تنتهي أو انتهت: {expiring.map(d=>`${d.title} (${dmy(d.expiry)})`).join(' · ')}</span>
     </div>}
 
     {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
@@ -615,7 +617,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         {CATS.map(c=><option key={c} value={c}>{c}</option>)}
       </select>
       <input type="text" value={title} onChange={e=>setTitle(e.target.value)} placeholder={cat==='أوراق أخرى'?'اسم المستند (إجباري)':'اسم أو وصف للمستند (اختياري)'} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night"/>
-      <div><label className="block mb-1 text-slate-500">تاريخ الانتهاء للتذكير (اختياري):</label><input type="date" value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night"/></div>
+      <div><label className="block mb-1 text-slate-500">تاريخ الانتهاء للتذكير (اختياري):</label><DateInput  value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night"/></div>
       <div className="space-y-2">
         <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-brand bg-emerald/10 px-4 py-2.5 font-bold text-brand">
           <Plus size={15}/>{imgs.length?`إضافة صورة أخرى (تم اختيار ${imgs.length})`:'رفع صور المستند (صورة أو أكثر)'}
@@ -645,7 +647,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const list=d.images||[d.front,d.back].filter(Boolean)
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-start justify-between gap-2">
-          <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${d.expiry}`:''}</p></div>
+          <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${dmy(d.expiry)}`:''}</p></div>
           <button onClick={()=>{if(confirm('حذف المستند من الجهاز؟'))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
         {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}

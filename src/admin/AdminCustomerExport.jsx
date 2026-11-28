@@ -8,6 +8,7 @@ import {createExportSession} from './exportSession'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { createExportWriter } from './customerExportFormat'
 import {EXPORT_AUDIT_PAGE,exportAuditPage,mergeExportAudit,exportAuditDate} from './exportAuditPages'
+import DateInput from '../components/ui/DateInput.jsx'
 
 const SECTIONS = [['all','كل الأقسام'],['accounts','الحسابات والملفات الشخصية'],['payments','الاشتراكات والمدفوعات'],['support','تذاكر الدعم ورسائلها'],['community','المجتمع والبلاغات'],['rewards','الإحالات والنقاط'],['activity','النشاط والمواصلات'],['notifications','الإشعارات والأتمتة']]
 const exclusions = [
@@ -192,8 +193,8 @@ export default function AdminCustomerExport() {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="grid gap-1 text-sm font-bold">القسم<select className={inputCls} disabled={busy} value={scope.section} onChange={e=>setScope(s=>({...s,section:e.target.value}))}>{SECTIONS.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
           <label className="grid gap-1 text-sm font-bold">معرّف مستخدم محدد<input className={inputCls} dir="ltr" maxLength={128} pattern="[A-Za-z0-9_\-]{1,128}" disabled={busy} placeholder="UID" value={scope.uid} onChange={e=>setScope(s=>({...s,uid:e.target.value}))}/></label>
-          <label className="grid gap-1 text-sm font-bold">من تاريخ <input className={inputCls} type="date" disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
-          <label className="grid gap-1 text-sm font-bold">لحد تاريخ <input className={inputCls} type="date" disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">من تاريخ <DateInput className={inputCls}  disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">لحد تاريخ <DateInput className={inputCls}  disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
           <label className="grid gap-1 text-sm font-bold">صيغة الملف<select className={inputCls} disabled={busy} value={format} onChange={e=>setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV</option></select></label>
         </div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">سيب معرّف المستخدم فاضي لتصدير كل الحسابات في القسم المختار. الفترة بتتحسب بتوقيت UTC. احفظ الملف في مكان خاص.</p>

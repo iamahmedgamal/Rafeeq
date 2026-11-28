@@ -4,6 +4,7 @@ import { BUILTIN } from '../src/data/services.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
+import { dmy } from '../src/utils/dateFormat.js'
 
 // Canonical origin for every generated page, the sitemap and robots.txt.
 const ORIGIN = SITE_ORIGIN
@@ -52,7 +53,7 @@ for (const s of list) {
 <h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>
 ${fees ? `<h2>رسوم لها دليل مستقل</h2><ul>${fees}</ul>` : '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'}
 ${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
-<p class="note">المصدر المسجل: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · تاريخ مسجل للمرجع، لا لكل حقل: ${esc(s.checkedAt || s.verifiedAt)}` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`
+<p class="note">المصدر المسجل: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · تاريخ مسجل للمرجع، لا لكل حقل: ${esc(dmy(s.checkedAt || s.verifiedAt))}` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`
   write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
   urls.push(p)
 }

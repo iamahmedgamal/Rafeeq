@@ -34,6 +34,7 @@ import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
 import { brandCardPresentation, brandProminenceRank, findBrandReference, brandReferenceMatches } from '../utils/brandPresentation'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
+import { dmy } from '../utils/dateFormat.js'
 
 const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night'
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
@@ -377,7 +378,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const facts=[label[classification][en?1:0],policyNote,!inherited&&row.campaign&&classification!=='unknown'?[row.campaign,row.reason].filter(Boolean).join('\n'):'',
         row.alternatives?.length?tr('بدائل لها مصادر: ','Sourced alternatives: ')+row.alternatives.map(item=>item.name).join(' · '):''].filter(Boolean)
       const image=await generateStudioCardPng({title:name,kind:'product',source:row.source,
-        body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+row.verifiedAt+' · '+new URL(row.source).hostname},'portrait')
+        body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+dmy(row.verifiedAt)+' · '+new URL(row.source).hostname},'portrait')
       if(!image)throw new Error('empty card')
       await shareOrDownloadPngBlob(image,'rafeeq-product.png',name,{preview:true})
     }catch{setStatus(tr('بطاقة المنتج ما اتجهّزتش.','The product card could not be generated.'))}
@@ -503,9 +504,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         <details className="text-xs" open={Boolean(exact)}>
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>
           <div className="mt-2 space-y-2">
-            <p>{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{row.verifiedAt}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
+            <p>{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{dmy(row.verifiedAt)}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
             {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
-            {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{row.verifiedAt}</bdi></p>{isValidHttpsUrl(row.campaignSource)&&<a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a>}</div>}
+            {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{dmy(row.verifiedAt)}</bdi></p>{isValidHttpsUrl(row.campaignSource)&&<a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a>}</div>}
             {!row.brand&&<p>{tr('هوية العلامة التجارية مش متحققة في السجل ده. تشابه اسم المنتج وحده مش دليل إنه تابع لشركة بنفس الاسم.','This record has no verified brand identity. A matching product name alone does not prove ownership.')}</p>}
             {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
             {inherited&&<BrandSourceDetails row={policyReference} tr={tr}/>}
