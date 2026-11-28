@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { SITE_ORIGIN } from './src/site/siteOrigin.js'
 
 const revision=command=>{try{return execFileSync('git',command,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{return ''}}
 const defaults=JSON.parse(readFileSync(new URL('./public/version.json',import.meta.url),'utf8'))
@@ -24,8 +25,15 @@ const healthFold={
   }
 }
 
+// index.html carries %SITE_ORIGIN%, so the canonical, og:url, og:image, twitter:image and the
+// app JSON-LD all follow the one origin in src/site/siteOrigin.js.
+const siteOrigin={
+  name:'rafeeq-site-origin',
+  transformIndexHtml(html){return html.split('%SITE_ORIGIN%').join(SITE_ORIGIN)}
+}
+
 export default defineConfig({
-  plugins: [healthFold,react(),{
+  plugins: [healthFold,react(),siteOrigin,{
     name:'rafeeq-build-info',
     generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(webBuild)})}
   }],

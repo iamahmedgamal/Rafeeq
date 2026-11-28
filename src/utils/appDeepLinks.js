@@ -1,6 +1,8 @@
 import { LIVE_SECTION_IDS } from './liveControl.js'
+import { SITE_HOST } from '../site/siteOrigin.js'
 
-const WEB_HOSTS = new Set(['eg.rafeeq.app', 'rafeeq.app', 'www.rafeeq.app', 'rafeeq-eg.vercel.app'])
+// Canonical site host plus the old Vercel host, so links shared before the cutover keep working.
+const WEB_HOSTS = new Set(['eg.rafeeq.app', 'rafeeq.app', 'www.rafeeq.app', 'rafeeq-eg.vercel.app', SITE_HOST].filter(Boolean))
 const TABS = new Set(['home', 'support', ...LIVE_SECTION_IDS])
 const WORSHIP = new Set(['prayers', 'quran', 'adhkar', 'tasbih', 'radio'])
 

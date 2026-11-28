@@ -6,7 +6,10 @@
 // The card must stay readable as plain text inside WhatsApp, and the app's own
 // link is the generic site URL, not a personal one.
 
-export const SHARE_SITE = 'https://rafeeq-eg.vercel.app/'
+import { SITE_ORIGIN } from '../site/siteOrigin.js'
+
+// The app's own link on a share card: the canonical site, never a personal URL.
+export const SHARE_SITE = `${SITE_ORIGIN}/`
 
 const SAFE_URL = /^https:\/\/[^\s"'<>]+$/i
 

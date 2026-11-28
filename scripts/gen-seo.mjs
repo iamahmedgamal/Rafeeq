@@ -3,8 +3,10 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
 
-const ORIGIN = 'https://rafeeq-eg.vercel.app'
+// Canonical origin for every generated page, the sitemap and robots.txt.
+const ORIGIN = SITE_ORIGIN
 // Stable link to the newest release APK (GitHub redirects to the latest tag).
 const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -74,4 +76,5 @@ for (const [path, title, desc, body] of simple) { write(path, page({ path, title
 urls.push('/privacy.html', '/delete-account.html')
 
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 console.log('pages:', urls.length)

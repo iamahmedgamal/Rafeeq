@@ -30,7 +30,8 @@ async function readRelease(release,fetcher,options) {
 }
 
 export async function publishedAndroidRelease(fetcher=fetch) {
-  const options={signal:AbortSignal.timeout(3500)}
+  const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
+  const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
   const response=await fetcher(latest,options)
   if(!response.ok)return null
   const head=await response.json()
@@ -48,14 +49,21 @@ export async function publishedAndroidRelease(fetcher=fetch) {
   return null
 }
 
+// Last verified release, kept per instance: a rate-limited GitHub lookup serves it for up to 6 hours.
+let lastGood=null
+const STALE_MS=6*3600*1000
 export async function handleAndroidRelease(res) {
   try {
-    const release=await publishedAndroidRelease()
+    let release=await publishedAndroidRelease()
+    if(release)lastGood={release,at:Date.now()}
+    else if(lastGood&&Date.now()-lastGood.at<STALE_MS)release=lastGood.release
     if(release){
       res.setHeader('Cache-Control','public, s-maxage=60')
       return res.status(200).json(release)
     }
-  }catch{}
+  }catch{
+    if(lastGood&&Date.now()-lastGood.at<STALE_MS){res.setHeader('Cache-Control','public, s-maxage=60');return res.status(200).json(lastGood.release)}
+  }
   res.setHeader('Cache-Control','no-store')
   return res.status(503).json({error:'Published Android release could not be verified'})
 }
