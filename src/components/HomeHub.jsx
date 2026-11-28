@@ -2,7 +2,7 @@ import { prayerCityLabel } from '../utils/prayerCities'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
@@ -274,7 +274,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-[11px] font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
         </span>
       </div>
-      {editOrder&&<p className="px-0.5 pb-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want. The arrows still work with a keyboard.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه. الأسهم لسه شغالة للكيبورد.'}</p>}
+      {editOrder&&<p className="px-0.5 pb-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.'}</p>}
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: '', ids: ['services','worship','transit','family','expenses','community','bills','vault','cards','products','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
@@ -288,10 +288,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               const tone='bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint'
               const isDragged=drag&&drag.id===c.id
               const isTarget=drag&&drag.to===cardIdx&&drag.id!==c.id
-              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} className={(items.length%2===1&&cardIdx===items.length-1?'col-span-2 sm:col-span-1 ':'')+'rf-service-card rf-tap flex min-h-[96px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align+(editOrder?' select-none ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
+              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={(items.length%2===1&&cardIdx===items.length-1?'col-span-2 sm:col-span-1 ':'')+'rf-service-card rf-tap flex min-h-[96px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
                 <span className="flex w-full items-start justify-between">
                   <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>
-                  {editOrder&&<span className="flex gap-1"><span data-rf-arrow role="button" tabIndex={0} aria-label={lang==='en'?'Move up':'حرّك لفوق'} onClick={e=>{e.stopPropagation();moveCard(c.id,-1)}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();moveCard(c.id,-1)}}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowUp size={16}/></span><span data-rf-arrow role="button" tabIndex={0} aria-label={lang==='en'?'Move down':'حرّك لتحت'} onClick={e=>{e.stopPropagation();moveCard(c.id,1)}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();moveCard(c.id,1)}}} className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white"><ArrowDown size={16}/></span></span>}
+                  {editOrder&&<span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white"><Check size={16}/></span>}
                   {!editOrder&&isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
                 <span className="block min-w-0 break-words">

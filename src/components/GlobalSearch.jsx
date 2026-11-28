@@ -76,14 +76,14 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     <form role="search" onSubmit={event => { event.preventDefault(); if (flat.length) choose(flat[Math.min(activeIdx, flat.length - 1)]) }}
       className="rf-search flex items-center gap-2 rounded-2xl border border-line bg-white px-3 shadow-sm dark:border-night-line dark:bg-night-2">
       <Search size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint" />
-      <input ref={input} type="search" dir="auto" autoComplete="off" value={q}
+      <input ref={input} type="search" dir={en ? 'ltr' : 'rtl'} autoComplete="off" value={q}
         role="combobox" aria-expanded={searching && flat.length > 0} aria-controls="rfq-search-list" aria-activedescendant={flat.length ? `rfq-search-opt-${Math.min(activeIdx, flat.length - 1)}` : undefined}
         onChange={e => { setQ(e.target.value); setActiveIdx(0) }}
         onFocus={() => setFocused(true)} onBlur={() => setTimeout(() => setFocused(false), 150)}
         onKeyDown={onKeyDown}
         aria-label={en ? 'Search everything in Rafeeq' : 'دوّر في كل رفيق'}
         placeholder={en ? 'Search: service, product, station, surah…' : 'دوّر: خدمة، منتج، محطة، سورة…'}
-        className="min-h-12 min-w-0 flex-1 bg-transparent py-2 text-sm font-medium leading-6 outline-none" />
+        className="min-h-12 min-w-0 flex-1 bg-transparent py-2 text-sm font-medium leading-6 outline-none placeholder:text-[13px] placeholder:font-normal" />
       {q && <button type="button" onClick={clear} aria-label={t('clearSearch')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={17} aria-hidden="true" /></button>}
     </form>
     {focused && !searching && !!recentQ.length && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
