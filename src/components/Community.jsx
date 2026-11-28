@@ -803,7 +803,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             ))}
           </div>
           <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={en ? "Title (optional)" : "العنوان (اختياري)"} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
-          <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder={en ? "Write your post here..." : "اكتب البوست هنا..."} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
+          <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder={en ? "Write your post here..." : "اكتب البوست هنا..."} className="w-full resize-none rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
           {isAdminUser && (
             <label className="flex items-center gap-2 text-xs font-bold text-nile dark:text-mint">
               <input type="checkbox" checked={asOfficial} onChange={e => setAsOfficial(e.target.checked)} />
@@ -1133,14 +1133,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         <div ref={reportPanelRef} role="dialog" aria-modal="true" aria-label="الإبلاغ عن مشاركة" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
             <h3 className="flex items-center gap-2 text-sm font-bold"><ShieldCheck size={17} className="text-amber-600" />إبلاغ عن مخالفة</h3>
-            <select disabled={reportSending} value={reportReason} onChange={e => setReportReason(e.target.value)} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
-              {REPORT_REASONS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-            </select>
+            <div role="radiogroup" aria-label="سبب البلاغ" className="space-y-1.5">
+              {REPORT_REASONS.map(([k, l]) => <button type="button" key={k} role="radio" aria-checked={reportReason === k} disabled={reportSending} onClick={() => setReportReason(k)} className={"flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-3 text-start text-xs font-semibold " + (reportReason === k ? 'border-brand bg-brand/10 text-nile dark:text-white' : 'border-softgray bg-paper text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200')}><span aria-hidden="true" className={"grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 " + (reportReason === k ? 'border-brand' : 'border-slate-400')}>{reportReason === k && <span className="h-2 w-2 rounded-full bg-brand" />}</span>{l}</button>)}
+            </div>
             {reportError && <p role="alert" className="text-xs leading-6 text-red-700 dark:text-red-300">{reportError}</p>}
-            <div className="flex flex-wrap gap-2">
-              <button disabled={reportSending} onClick={sendReport} className="flex-1 rounded-xl bg-red-600 py-2 text-xs font-bold text-white">إرسال البلاغ</button>
-              {reportTarget?.targetUid && <button type="button" disabled={reportSending} onClick={() => { blockUser(reportTarget.targetUid); setReportTarget(null) }} className="rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white">حظر المستخدم</button>}
-              <button disabled={reportSending} onClick={() => setReportTarget(null)} className="flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold dark:bg-slate-700">إلغاء</button>
+            <button disabled={reportSending} onClick={sendReport} className="min-h-11 w-full rounded-xl bg-red-600 py-2 text-xs font-bold text-white disabled:opacity-60">إرسال البلاغ</button>
+            <div className="flex gap-2">
+              {reportTarget?.targetUid && <button type="button" disabled={reportSending} onClick={() => { blockUser(reportTarget.targetUid); setReportTarget(null) }} className="min-h-11 flex-1 rounded-xl border border-rose-300 py-2 text-xs font-bold text-rose-700 dark:border-rose-800 dark:text-rose-300">حظر المستخدم</button>}
+              <button disabled={reportSending} onClick={() => setReportTarget(null)} className="min-h-11 flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>
