@@ -351,9 +351,11 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         </div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-        <span className="shrink-0 whitespace-nowrap font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة:</span>
-        {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
+      <div className="space-y-1.5 text-[11px]">
+        <span className="block font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة:</span>
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
+        </div>
       </div>
 
       <div className="space-y-1"><div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400"><span>أفراد الأسرة</span><span>{members.length} أفراد</span></div><div className="flex flex-wrap gap-2">

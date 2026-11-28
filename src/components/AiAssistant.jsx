@@ -43,6 +43,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const abortRef = useRef(null)
 
   useEffect(() => { if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight }, [open, messages, busy, view])
+
   const available = remoteCfg.aiEnabled !== false && tab !== 'vault' && tab !== 'worship'
   const visible = open && available
   useEffect(() => { if (autoOpen && available) setOpen(true) }, [autoOpen, available])
