@@ -825,7 +825,11 @@ function Support({tickets,listState='loading',retryTickets}){
     {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
     {listState==='error'&&<div role="status" className={cardCls+' text-sm'}>سجل المحادثات ما اتحمّلش من السيرفر. مفيش تأكيد إن القائمة كاملة.<button onClick={retryTickets} className="ms-2 font-bold text-brand underline">حاول تاني</button></div>}
     {listState==='signed-out'&&<p role="status" className={cardCls+' text-sm'}>سجل المحادثات مش متاح قبل تسجيل الدخول.</p>}
-    {!tickets.length&&!nw&&listState==='ready'&&<p className={cardCls+' text-sm text-slate-500'}>لسه مفيش محادثات. اضغط "رسالة جديدة" وابعتلنا أي حاجة على بالك.</p>}
+    {!tickets.length&&!nw&&listState==='ready'&&<div className={cardCls+' flex flex-col items-center gap-2 py-8 text-center'}>
+      <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><MessageSquare size={20}/></span>
+      <p className="text-sm font-bold text-nile dark:text-white">لسه مفيش محادثات.</p>
+      <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">اضغط "رسالة جديدة" وابعتلنا أي حاجة على بالك.</p>
+    </div>}
   </div>
 }
 
