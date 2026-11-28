@@ -3,18 +3,20 @@ import { collection, deleteDoc, doc, getDocsFromServer, limit, orderBy, query, w
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card } from './ui'
+import { missLabel } from './barcodeMissLabel'
 
 export const THANKS_TITLE = 'شكراً من رفيق'
 export const thanksBody = name => `ضفنا المنتج اللي بلّغت عنه${name ? ' (' + name + ')' : ''} في رفيق. شكراً على مساعدتك.`
 // Reads happen only on the buttons (50 misses, then 200 watchers for one code). Nothing is subscribed.
 export default function BarcodeMissesPanel() {
   const [rows, setRows] = useState(null), [busy, setBusy] = useState(''), [msg, setMsg] = useState('')
-  const [watchers, setWatchers] = useState({}), [names, setNames] = useState({})
+  const [watchers, setWatchers] = useState({}), [names, setNames] = useState({}), [seed, setSeed] = useState([])
   const load = async () => {
     setBusy('load'); setMsg('')
     try {
       const snap = await getDocsFromServer(query(collection(db, 'barcodeMisses'), orderBy('ts', 'desc'), limit(50)))
       setRows(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+      import('../data/productsSeed').then(m => setSeed(m.EGYPT_PRODUCTS_SEED || [])).catch(() => {})
     } catch { setMsg('تعذّر تحميل الباركودات. راجع الصلاحيات والاتصال.') }
     setBusy('')
   }
@@ -53,6 +55,7 @@ export default function BarcodeMissesPanel() {
     <ul className="mt-3 space-y-2">
       {(rows || []).map(row => <li key={row.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-line p-3 text-sm dark:border-night-line">
         <bdi dir="ltr" className="font-mono font-bold">{row.gtin}</bdi>
+        <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed).inBundle ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700')}>{missLabel(row.gtin, seed).text}</span>
         <span className="text-xs text-slate-500">{row.ts?.toDate ? row.ts.toDate().toISOString().slice(0, 10) : ''}</span>
         <Button size="sm" onClick={() => loadWatchers(row.gtin)} disabled={!!busy}>المنتظرين{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
         {!!(watchers[row.gtin] || []).length && <>

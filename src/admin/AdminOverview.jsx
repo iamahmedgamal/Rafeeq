@@ -18,7 +18,9 @@ const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة' },
   { tab: 'promos', collection: 'paymentRequests', statuses: REVIEW_STATES, label: 'طلبات دفع مستنية المراجعة' },
   { tab: 'community', collection: 'communityReports', status: 'open', label: 'بلاغات مجتمع مفتوحة' },
-  { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة' }
+  { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة' },
+  { tab: 'products', collection: 'barcodeMisses', all: true, label: 'باركودات وبلاغات تغيير منتجات' },
+  { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة' }
 ]
 
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
@@ -54,7 +56,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       }else if(id==='queues'){
         if(mounted.current)setQueueCounts({})
         const rows=await Promise.all(QUEUES.filter(row=>allowedTabs.includes(row.tab)).map(async item=>{
-          const records=query(collection(db,item.collection),item.statuses?where('status','in',item.statuses):where('status','==',item.status))
+          const records=item.all?query(collection(db,item.collection)):query(collection(db,item.collection),item.statuses?where('status','in',item.statuses):where('status','==',item.status))
           return [item.tab,await readAdminSource(async()=>requireMetricCount((await getCountFromServer(records)).data().count))]
         }))
         if(mounted.current)setQueueCounts(Object.fromEntries(rows))

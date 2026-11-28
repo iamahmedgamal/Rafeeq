@@ -1,3 +1,4 @@
+import { serviceReviewStatus } from './serviceReviewStatus.js'
 import { isValidHttpsUrl } from '../utils/dataValidation.js'
 export const EMPTY_SERVICE_FORM={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 export const validServiceEditorRow=row=>!row||typeof row==='object'&&!Array.isArray(row)&&['docs','steps','fees'].every(key=>row[key]===undefined||Array.isArray(row[key])&&(key==='fees'?row[key].every(f=>f&&typeof f==='object'&&typeof f.label==='string'&&['string','number'].includes(typeof f.price)):row[key].every(v=>typeof v==='string')))&&(row.documentKeys===undefined||Array.isArray(row.documentKeys)&&row.documentKeys.every(k=>typeof k==='string'))&&['name','online','link','source','note'].every(key=>row[key]===undefined||typeof row[key]==='string')
@@ -48,4 +49,10 @@ export function filterServiceEditorRows(rows,search='',scope='all'){
  const normalize=value=>String(value).normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim()
  const needle=normalize(search)
  return rows.filter(row=>(scope==='all'||(scope==='remote'?row.data!==null:row.data===null))&&normalize(row.id+' '+row.effective.name).includes(needle))
+}
+
+// Oldest-checked first: services never checked (days 9999) lead, so the sweep targets the stale ones.
+export function sortServiceEditorRows(rows,order='default',now=Date.now()){
+ if(order!=='oldest')return rows
+ return [...rows].map((row,i)=>({row,i,days:serviceReviewStatus(row.effective,now).days})).sort((a,b)=>b.days-a.days||a.i-b.i).map(x=>x.row)
 }

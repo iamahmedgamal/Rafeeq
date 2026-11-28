@@ -1,0 +1,13 @@
+// Match a reported barcode to the bundled product directory, ignoring leading zeros (GTIN-13 vs GTIN-14).
+const strip = code => String(code || '').replace(/\D/g, '').replace(/^0+/, '')
+export function bundledProductFor(gtin, seed = []) {
+  const key = strip(gtin)
+  if (!key) return null
+  return (Array.isArray(seed) ? seed : []).find(row => strip(row?.gtin) === key) || null
+}
+export function missLabel(gtin, seed) {
+  const hit = bundledProductFor(gtin, seed)
+  if (!hit) return { inBundle: false, text: 'مش في الحزمة: منتج جديد' }
+  const name = String(hit.name || hit.nameEn || '').trim().slice(0, 80)
+  return { inBundle: true, text: 'في الحزمة (بلاغ تغيير): ' + (name || hit.brand || '') }
+}
