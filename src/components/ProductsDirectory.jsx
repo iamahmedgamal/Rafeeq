@@ -3,7 +3,7 @@ import ProductSheet from './ProductSheet'
 import { prepareProductImage } from '../utils/productImageUpload'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
-import { Camera, CupSoda, ExternalLink, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
+import { Camera, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
@@ -367,8 +367,14 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const name=(en?row.nameEn:row.name)||row.name||row.nameEn
       const policy=findBrandReference(row.brand)
       const inherited=policy?.tier==='rafeeq-verified-family-policy'
-      const policyNote=inherited?tr('مقاطعة حسب سياسة رفيق. استهداف: ','Rafeeq policy boycott. Campaign target: ')+policy.campaignTarget+' · '+policy.source+' · '+tr('الملكية: ','Ownership: ')+policy.relationship.source:''
-      const facts=[label[classification][en?1:0],policyNote,!inherited&&row.campaign&&classification!=='unknown'?row.campaign+' · '+row.reason:'',
+      const cardHost=value=>{try{return new URL(value).hostname.replace(/^www\./,'')}catch{return String(value||'')}}
+      const policyNote=inherited?[
+        tr('مقاطعة حسب سياسة رفيق','Rafeeq policy boycott'),
+        policy.campaignTarget?tr('استهداف: ','Campaign target: ')+policy.campaignTarget:'',
+        policy.source?tr('المصدر: ','Source: ')+cardHost(policy.source):'',
+        policy.relationship?.source?tr('الملكية: ','Ownership: ')+cardHost(policy.relationship.source):''
+      ].filter(Boolean).join('\n'):''
+      const facts=[label[classification][en?1:0],policyNote,!inherited&&row.campaign&&classification!=='unknown'?[row.campaign,row.reason].filter(Boolean).join('\n'):'',
         row.alternatives?.length?tr('بدائل لها مصادر: ','Sourced alternatives: ')+row.alternatives.map(item=>item.name).join(' · '):''].filter(Boolean)
       const image=await generateStudioCardPng({title:name,kind:'product',source:row.source,
         body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+row.verifiedAt+' · '+new URL(row.source).hostname},'portrait')
@@ -394,7 +400,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       <div className="relative h-36 w-full overflow-hidden rounded-xl bg-night sm:h-44"><video ref={video} muted playsInline className="h-full w-full object-cover"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 bg-rose-500/80"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-4 inset-y-5 rounded-lg border-2 border-white/70"/></div>
       <p className="text-sm">وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.</p>
     </div>}
-    {scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}
+    {scanMessage&&<p role="status" className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-100"><Info className="mt-0.5 shrink-0" size={16} aria-hidden="true"/><span className="min-w-0">{scanMessage}</span></p>}
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
       <div className="flex flex-wrap gap-2">
         <button type="button" aria-pressed={!filters.classification&&!filters.alternatives} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-nile aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({})}>{tr('الكل','All')}</button>

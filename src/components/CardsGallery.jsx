@@ -53,7 +53,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     finally { setBusy(false) }
   }
   return <section className="space-y-3">
-    <h1 className="text-2xl font-extrabold">{title||(en?'Card of the day':'بطاقة اليوم')}</h1>
+    <h1 className="sr-only">{title||(en?'Card of the day':'بطاقة اليوم')}</h1>
     <DailyCardHome config={config} lang={lang} openCard={setSelected}/>
     <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{en?'A new card every day: a reminder, a tip or a dua you can save as an image and share.':'كل يوم بطاقة جديدة: تذكرة أو معلومة أو دعاء تقدر تحفظها كصورة وتبعتها لحد.'}</p>
     {current?<>{isToday&&<p className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">{en?'Today':'بطاقة النهارده'}</p>}
