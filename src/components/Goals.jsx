@@ -39,12 +39,14 @@ export default function Goals() {
       <div className="flex items-center gap-2 text-mint"><Target size={19}/><span className="text-xs font-bold">رحلتك خطوة بخطوة</span></div>
       <h2 className="mt-2 text-xl font-bold">أهدافك وإنجازاتك</h2>
       <p className="mt-1 text-xs leading-6 text-white/75">حوّل اللي في بالك لخطوات صغيرة تقدر تتابعها وتحتفل بإنجازها.</p>
-      <div className="mt-5 flex items-end justify-between gap-4">
-        <div><p className="text-3xl font-bold tabular-nums">{done}<span className="text-base text-white/60"> / {items.length}</span></p><p className="mt-1 text-[11px] text-white/70">هدف تم إنجازه</p></div>
-        <div className="text-left"><p className="text-2xl font-bold tabular-nums">{progress}%</p><p className="text-[11px] text-white/70">نسبة التقدم</p></div>
-      </div>
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-mint transition-all" style={{ width: `${progress}%` }}/></div>
-      <p className="mt-2 text-[11px] text-white/65">{active ? `فاضلك ${active} ${active === 1 ? 'هدف' : 'أهداف'} على قائمتك` : items.length ? 'كل أهدافك الحالية خلصت — برافو عليك' : 'ابدأ بإضافة أول هدف ليك'}</p>
+      {items.length ? <>
+        <div className="mt-5 flex items-end justify-between gap-4">
+          <div><p className="text-3xl font-bold tabular-nums">{done}<span className="text-base text-white/60"> / {items.length}</span></p><p className="mt-1 text-[11px] text-white/70">هدف تم إنجازه</p></div>
+          <div className="text-left"><p className="text-2xl font-bold tabular-nums">{progress}%</p><p className="text-[11px] text-white/70">نسبة التقدم</p></div>
+        </div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-mint transition-all" style={{ width: `${progress}%` }}/></div>
+        <p className="mt-2 text-[11px] text-white/65">{active ? `فاضلك ${active} ${active === 1 ? 'هدف' : 'أهداف'} على قائمتك` : 'كل أهدافك الحالية خلصت — برافو عليك'}</p>
+      </> : <p className="mt-4 text-xs leading-6 text-white/80">لسه ما حددتش أهداف. ابدأ بهدف واحد صغير تحت، وكل خطوة هتفرق.</p>}
     </header>
 
     <form onSubmit={add} className="space-y-3 rounded-3xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
