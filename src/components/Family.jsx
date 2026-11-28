@@ -11,7 +11,7 @@ import { syncAllWidgets } from '../utils/widgets'
 import { trEn } from '../utils/i18nContent'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
-import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone } from 'lucide-react'
+import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock } from 'lucide-react'
 import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -578,7 +578,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
         <div className="flex items-center justify-between">
-          <h3 className="font-extrabold text-sm text-nile dark:text-mint">⏱️ الخط الزمني الموحد للحرارة والجرعات ({unifiedTimeline.length})</h3>
+          <h3 className="flex items-center gap-1.5 font-extrabold text-sm text-nile dark:text-mint"><Clock size={15} aria-hidden="true"/> الخط الزمني الموحد للحرارة والجرعات ({unifiedTimeline.length})</h3>
           {mFevers.length>0&&<button type="button" onClick={()=>setFevers(fevers.filter(x=>x.memberId!==active?.id))} className="shrink-0 whitespace-nowrap text-[11px] font-bold text-rose-600">مسح قراءات الحرارة</button>}
         </div>
         {unifiedTimeline.length? (

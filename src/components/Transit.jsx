@@ -250,7 +250,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
         {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>}
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm">💬 اسأل مجرّب (المواصلات)</button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm"><MessageCircle size={14} aria-hidden="true"/> اسأل مجرّب (المواصلات)</button>}
       </div>
     </div>
 
@@ -710,7 +710,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
             <span><Coins size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد غير مؤكد (اتأكد من الشركة)'}: {item.schedule||'راجع الشركة'}</span>
-            {item.duration&&<span>⏱️ {item.duration}</span>}
+            {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.</span>}
           </div>
           {(()=>{const n=SUPERJET_APP_NOTES[item.id];if(!n)return null;const m=SUPERJET_SAMPLE_24.meta

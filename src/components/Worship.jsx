@@ -989,7 +989,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <p className="mt-0.5 text-[11px] text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand dark:text-mint">📖 التفسير الميسر</button>
+                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
                 <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
                 <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>
               </div>
