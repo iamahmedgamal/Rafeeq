@@ -1,6 +1,6 @@
 import { toLatinDigits } from './fees.js'
 import { SITE_HOST } from './apiBase.js'
-import { CARD_FORMATS, CARD_KINDS, CARD_PALETTES, studioCardCopy } from './cardsStudio.js'
+import { CARD_FORMATS, CARD_KINDS, CARD_PALETTES, skinColors, studioCardCopy } from './cardsStudio.js'
 
 const font = "Alexandria, system-ui, sans-serif"
 const kindColors = {
@@ -58,7 +58,7 @@ async function officialLogo() {
   return logo
 }
 
-export async function generateStudioCardPng(template, format='square') {
+export async function generateStudioCardPng(template, format='square', { skin='', isPro=false } = {}) {
   const kind=studioCardKind(template)
   const [w,h]=CARD_FORMATS[format]||CARD_FORMATS.square
   const logo=await officialLogo()
@@ -67,10 +67,10 @@ export async function generateStudioCardPng(template, format='square') {
   canvas.width=w
   canvas.height=h
   const ctx=canvas.getContext('2d')
-  const [start,end,ink,accent]=kindColors[kind]
+  const [start,end,ink,accent]=skinColors(skin,isPro)||kindColors[kind]
   const devotional=kind==='devotional'
   const gradient=ctx.createLinearGradient(0,0,w,h)
-  gradient.addColorStop(0,kind==='information'?(CARD_PALETTES[template.palette]?.background||start):start)
+  gradient.addColorStop(0,kind==='information'&&!skinColors(skin,isPro)?(CARD_PALETTES[template.palette]?.background||start):start)
   gradient.addColorStop(1,end)
   ctx.fillStyle=gradient
   ctx.fillRect(0,0,w,h)

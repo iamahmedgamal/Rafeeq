@@ -6,6 +6,13 @@ export const CARD_PALETTES = Object.freeze({
   sand:{ label:'البردي', background:'#FFF8E8', accent:'#78350F' },
   sea:{ label:'البحر', background:'#EFF7FF', accent:'#0C4A6E' }
 })
+// Pro-only card looks: [start, end, ink, accent] replace the kind colours. The core look stays free.
+export const CARD_SKINS = Object.freeze({
+  gold:{ label:'ذهبي', colors:['#1B1A17','#2E2A1F','#FFF4D6','#D4A93C'] },
+  emerald:{ label:'زمردي', colors:['#0B3B2E','#0F5A44','#E9FFF6','#6EE7B7'] },
+  night:{ label:'ليلي', colors:['#0F172A','#1E293B','#F1F5F9','#93C5FD'] }
+})
+export const skinColors = (id, isPro) => (isPro && Object.hasOwn(CARD_SKINS, id) ? CARD_SKINS[id].colors : null)
 export const CARD_KINDS = Object.freeze({
   devotional:['دعاء وذكر','Supplication'],
   information:['معلومات وخدمات','Information'],

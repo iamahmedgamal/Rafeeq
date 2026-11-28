@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { CARD_FORMATS, publicCardsStudio } from '../utils/cardsStudio'
+import { CARD_FORMATS, CARD_SKINS, publicCardsStudio } from '../utils/cardsStudio'
 import DailyCardHome from './DailyCardHome'
 import { cairoDay, dailyCardHistory, dailyCardOn } from '../utils/dailyCards'
 import { usePublishedConfig } from '../utils/publishedConfig'
+import { useSubscription } from '../utils/pro'
 import { generateStudioCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 
-export function CardPreview({ template, format='square', lang='ar' }) {
+export function CardPreview({ template, format='square', lang='ar', skin='', isPro=false }) {
   const [image,setImage]=useState(null)
   const en=lang==='en'
   const [width,height]=CARD_FORMATS[format]||CARD_FORMATS.square
@@ -13,12 +14,12 @@ export function CardPreview({ template, format='square', lang='ar' }) {
     let active=true
     let url
     setImage(null)
-    generateStudioCardPng(template,format).then(blob=>{
+    generateStudioCardPng(template,format,{skin,isPro}).then(blob=>{
       if(!blob)throw new Error('empty image')
       if(active){url=URL.createObjectURL(blob);setImage(url)}
     }).catch(()=>{if(active)setImage(false)})
     return()=>{active=false;if(url)URL.revokeObjectURL(url)}
-  },[template,format])
+  },[template,format,skin,isPro])
   return <article className="mx-auto max-w-lg space-y-2">
     <h2 dir="auto" className="sr-only">{template.title}</h2>
     {image?<img src={image} alt={template.body} width={width} height={height} className="mx-auto h-auto max-h-[72vh] w-auto max-w-full rounded-2xl shadow-sm"/>:
@@ -33,6 +34,8 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const {value:config,status}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
   const [selected,setSelected]=useState(initialId)
   const [format,setFormat]=useState('portrait')
+  const {isPro}=useSubscription()
+  const [skin,setSkin]=useState('')
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const templates=config?.templates?.filter(row=>row.published)||[]
@@ -46,7 +49,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     if(busy||!current)return
     setBusy(true);setMessage('')
     try {
-      const image=await generateStudioCardPng(current,format)
+      const image=await generateStudioCardPng(current,format,{skin,isPro})
       if(!image)throw new Error('empty image')
       await shareOrDownloadPngBlob(image,'rafeeq-'+current.id+'.png',current.title,{preview:true})
     } catch { setMessage(en?'Could not export the card.':'البطاقة ما اتصدّرتش.') }
@@ -58,7 +61,11 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{en?'A new card every day: a reminder, a tip or a dua you can save as an image and share.':'كل يوم بطاقة جديدة: تذكرة أو معلومة أو دعاء تقدر تحفظها كصورة وتبعتها لحد.'}</p>
     {current?<>{isToday&&<p className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">{en?'Today':'بطاقة النهارده'}</p>}
     <div role="group" aria-label={en?'Image format':'مقاس الصورة'} className="flex flex-wrap gap-1.5">{Object.entries(CARD_FORMATS).map(([id,[,,ratio]])=><button key={id} type="button" aria-pressed={format===id} onClick={()=>setFormat(id)} className={'min-h-9 rounded-full px-3 text-xs font-bold '+(format===id?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>{ratio}</button>)}</div>
-      <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang}/></div>
+      <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang} skin={skin} isPro={isPro}/></div>
+      <div role="group" aria-label={en?'Card style':'شكل البطاقة'} className="flex flex-wrap items-center gap-1.5">
+        <button type="button" aria-pressed={!skin} onClick={()=>setSkin('')} className={'rounded-full border px-3 py-1 text-xs font-bold '+(!skin?'border-brand bg-brand text-white':'border-line')}>{en?'Classic':'الكلاسيك'}</button>
+        {Object.entries(CARD_SKINS).map(([id,s])=><button key={id} type="button" aria-pressed={skin===id&&isPro} onClick={()=>isPro?setSkin(id):window.dispatchEvent(new Event('rfq_open_pro'))} className={'rounded-full border px-3 py-1 text-xs font-bold '+(skin===id&&isPro?'border-brand bg-brand text-white':'border-line')}>{s.label}{!isPro&&' (برو)'}</button>)}
+      </div>
       <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'احفظها أو ابعتها كصورة'}</button>
 </div>
     </>:status==='loading'?<div role="status" className="space-y-2">

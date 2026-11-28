@@ -13,6 +13,7 @@ export function proComparisonRows(policy, lang = 'ar') {
     { id: 'ai', label: en ? 'Daily questions to Rafeeq assistant' : 'أسئلة مساعد رفيق اليومية', free: en ? 'Daily limit' : 'حد يومي', pro: en ? 'Higher daily limit' : 'حد يومي أعلى' },
     { id: 'edit', label: en ? 'Editing your community posts' : 'تعديل منشوراتك في المجتمع', free: en ? 'First 15 minutes' : 'أول 15 دقيقة', pro: en ? 'Any time' : 'في أي وقت' },
     { id: 'report', label: en ? 'Monthly expenses PDF report and CSV export' : 'تقرير مصروفات شهري PDF وتصدير CSV', free: '-', pro: en ? 'Included' : 'متاح' },
+    { id: 'cards', label: en ? 'Extra card styles' : 'أشكال إضافية لبطاقات رفيق', free: en ? 'Classic' : 'الكلاسيك', pro: en ? 'Gold, emerald, night' : 'ذهبي وزمردي وليلي' },
     { id: 'look', label: en ? 'Themes, avatars, frames, PRO badge' : 'سمات وأفاتارات وإطارات وشارة PRO', free: en ? 'Basic' : 'الأساسي', pro: en ? 'All' : 'الكل' }
   ]
 }
@@ -34,6 +35,7 @@ export const PRO_BENEFITS_AR = Object.freeze([
   (HEALTH_FEATURES?'مستندات أكتر في الخزنة (لحد 40) وتذكيرات دواء أكتر، مع فلتر حسب نوع المستند.':'مستندات أكتر في الخزنة (لحد 40) مع فلتر حسب نوع المستند.'),
   'حد يومي أعلى لأسئلة مساعد رفيق.',
   'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق برو».',
+  'أشكال إضافية لبطاقات رفيق (ذهبي، زمردي، ليلي).',
   'تعديل منشوراتك في المجتمع في أي وقت (المجاني: أول 15 دقيقة بعد النشر).',
   (HEALTH_FEATURES?'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، وتقرير PDF للتطعيمات والنمو، ونسخة احتياطية مشفرة للأسرة والمصروفات.':'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للمصروفات.')
 ])
