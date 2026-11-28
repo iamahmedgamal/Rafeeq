@@ -12,6 +12,7 @@ export function proComparisonRows(policy, lang = 'ar') {
     ] : []),
     { id: 'ai', label: en ? 'Daily questions to Rafeeq assistant' : 'أسئلة مساعد رفيق اليومية', free: en ? 'Daily limit' : 'حد يومي', pro: en ? 'Higher daily limit' : 'حد يومي أعلى' },
     { id: 'edit', label: en ? 'Editing your community posts' : 'تعديل منشوراتك في المجتمع', free: en ? 'First 15 minutes' : 'أول 15 دقيقة', pro: en ? 'Any time' : 'في أي وقت' },
+    { id: 'report', label: en ? 'Monthly expenses PDF report and CSV export' : 'تقرير مصروفات شهري PDF وتصدير CSV', free: '-', pro: en ? 'Included' : 'متاح' },
     { id: 'look', label: en ? 'Themes, avatars, frames, PRO badge' : 'سمات وأفاتارات وإطارات وشارة PRO', free: en ? 'Basic' : 'الأساسي', pro: en ? 'All' : 'الكل' }
   ]
 }
@@ -30,11 +31,11 @@ export function proLimitMessage(kind, policy, lang = 'ar', isPro = false) {
 }
 export const PRO_BENEFITS_AR = Object.freeze([
   ...(HEALTH_FEATURES ? ['مشاركة الأسرة مع شريكك، وأفراد أكتر في الملفات.'] : []),
-  (HEALTH_FEATURES?'مستندات أكتر في الخزنة وتذكيرات دواء أكتر.':'مستندات أكتر في الخزنة.'),
+  (HEALTH_FEATURES?'مستندات أكتر في الخزنة (لحد 40) وتذكيرات دواء أكتر، مع فلتر حسب نوع المستند.':'مستندات أكتر في الخزنة (لحد 40) مع فلتر حسب نوع المستند.'),
   'حد يومي أعلى لأسئلة مساعد رفيق.',
   'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق برو».',
   'تعديل منشوراتك في المجتمع في أي وقت (المجاني: أول 15 دقيقة بعد النشر).',
-  (HEALTH_FEATURES?'تصدير مصروفاتك كملف CSV، تقرير PDF للتطعيمات والنمو، ونسخة احتياطية مشفرة للأسرة والمصروفات.':'تصدير مصروفاتك كملف CSV، ونسخة احتياطية مشفرة للمصروفات.')
+  (HEALTH_FEATURES?'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، وتقرير PDF للتطعيمات والنمو، ونسخة احتياطية مشفرة للأسرة والمصروفات.':'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للمصروفات.')
 ])
 // Payment requests, plan picker, pay button, proof form and promo code are for Free users, expired users
 // and people in renewal grace. An active Pro user sees no payment UI until Pro actually ends.

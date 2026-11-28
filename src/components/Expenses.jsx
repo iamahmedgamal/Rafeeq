@@ -5,6 +5,7 @@ import { haptic } from '../utils/haptics'
 import { useSubscription } from '../utils/pro'
 import DataBackupCard from './DataBackupCard'
 import { expensesToCsv } from '../utils/expensesCsv'
+import { expensesReportHtml } from '../utils/expensesReport'
 import { syncAllWidgets } from '../utils/widgets'
 import {
   EXPENSE_CATS, catOf, cairoDateKey, fmtDay, fmtMoney, loadExpenses, loadStartDay, makeExpense,
@@ -59,6 +60,11 @@ export default function Expenses({ focusAdd = false }){
       if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'مصروفاتي'});return}
       const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)
     }catch(er){if(er?.name!=='AbortError')setError('مقدرتش أجهز الملف.')}
+  }
+
+  const printReport=()=>{
+    const w=window.open('','_blank');if(!w){setError('المتصفح منع فتح الصفحة. اسمح بالنوافذ المنبثقة وجرّب تاني.');return}
+    w.document.write(expensesReportHtml(rows,period));w.document.close()
   }
 
   const submit=e=>{
@@ -186,6 +192,7 @@ export default function Expenses({ focusAdd = false }){
 
     <BudgetPanel lang="ar"/>
     {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تصدير المصروفات كملف CSV (برو)</button>}
+    {isPro&&rows.length>0&&<button type="button" onClick={printReport} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تقرير المصروفات الشهري PDF (برو)</button>}
     {isPro&&<DataBackupCard/>}
     <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
   </div>

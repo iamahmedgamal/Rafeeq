@@ -1,6 +1,6 @@
 export const ENTITLEMENT_DEFAULTS = Object.freeze({
-  schemaVersion: 1, freeChildren: 1, proMembers: 12, freeDocuments: 1, proDocuments: 25,
-  documentMiB: 6, vaultMiB: 80, freeMedication: 2, proMedication: 30, medicationGraceDays: 7,
+  schemaVersion: 1, freeChildren: 1, proMembers: 12, freeDocuments: 1, proDocuments: 40,
+  documentMiB: 6, vaultMiB: 150, freeMedication: 2, proMedication: 30, medicationGraceDays: 7,
   renewalGraceHours: 48, proNoticeLeadDays: 7, proNoticeFinalDays: 1, proNoticeAtExpiry:1, proNoticeFollowUpDays: 7
 })
 

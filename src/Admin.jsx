@@ -156,7 +156,7 @@ function AdminSession({s}){
   const [customAvatars,setCustomAvatars]=useState([])
   const [aiOn,setAiOn]=useState(true)
   const [aiFreeLim,setAiFreeLim]=useState('5')
-  const [aiProLim,setAiProLim]=useState('25')
+  const [aiProLim,setAiProLim]=useState('30')
   const [ptsCfg,setPtsCfg]=useState({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,transitApprove:10})
   const [playOn,setPlayOn]=useState(false)
   const [widgetsOn,setWidgetsOn]=useState(true)
@@ -295,7 +295,7 @@ function AdminSession({s}){
     customAvatars,
     aiEnabled:aiOn,
     aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),
-    aiDailyProLimit:Math.max(1,Number(aiProLim)||25),
+    aiDailyProLimit:Math.max(1,Number(aiProLim)||30),
     communityPointsRules:ptsCfg,
     playStoreEnabled:playOn,widgetsEnabled:widgetsOn,
     uiScale,

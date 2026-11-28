@@ -231,6 +231,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const en=lang==='en'
   const [docs,setDocs]=useState([])
   const [adding,setAdding]=useState(false)
+  const [catFilter,setCatFilter]=useState('')
   const [editDoc,setEditDoc]=useState(null)
   const [cat,setCat]=useState(CATS[0]),[title,setTitle]=useState(''),[expiry,setExpiry]=useState('')
   const [imgs,setImgs]=useState([])
@@ -636,7 +637,10 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     </div>}
 
     {!isPro&&docs.length>policy.freeDocuments&&<p className="rounded-xl bg-paper p-3 text-sm dark:bg-night">{en?'Choose the documents to keep active. You can still download or delete all stored files.':'اختار المستندات النشطة مجانًا. تقدر تحمل أو تحذف كل الملفات المحفوظة.'}</p>}
-    {docs.map(d=>{
+    {isPro&&docs.length>1&&<div className="flex flex-wrap gap-2" role="group" aria-label={en?'Filter by category':'فلتر حسب النوع'}>
+      {['',...new Set(docs.map(d=>d.cat))].map(c=><button type="button" key={c||'all'} aria-pressed={catFilter===c} onClick={()=>setCatFilter(c)} className={'rounded-full border px-3 py-1 text-xs font-bold '+(catFilter===c?'border-brand bg-brand text-white':'border-line')}>{c||(en?'All':'الكل')}</button>)}
+    </div>}
+    {docs.filter(d=>!isPro||!catFilter||d.cat===catFilter).map(d=>{
       const locked=!isPro&&!activeFree.includes(d.id)
       const list=d.images||[d.front,d.back].filter(Boolean)
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">

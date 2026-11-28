@@ -290,7 +290,7 @@ export default async function handler(req, res) {
     const cleanQ = sanitizeAiQuestion(question)
     if (!cleanQ) return res.status(400).json({ error: 'اكتب سؤالك أولاً' })
 
-    const dailyLimit = isPro ? (Number(cfg.aiDailyProLimit) || 25) : (Number(cfg.aiDailyFreeLimit) || 10)
+    const dailyLimit = isPro ? (Number(cfg.aiDailyProLimit) || 30) : (Number(cfg.aiDailyFreeLimit) || 10)
     const rlId = `ai_${uid}_${today}`
     let used = Number(MEM_RATE_LIMITS.get(rlId) || 0)
 
