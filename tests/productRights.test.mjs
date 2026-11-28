@@ -29,3 +29,15 @@ test('change reports are capped per device per day', () => {
   assert.equal(takeChangeReportSlot(st, now), false)
   assert.equal(takeChangeReportSlot(st, now + 86400000), true)
 })
+
+test('metro note carries the winter timetable and concession fares', async () => {
+  const { TRANSIT_SOURCES } = await import('../src/data/transit.js')
+  const note = TRANSIT_SOURCES.metro.note
+  assert.match(note, /05:15/)
+  assert.match(note, /23:40/)
+  assert.match(note, /00:05/)
+  assert.match(note, /5\/6\/8\/10/)
+  assert.ok(!/05:00-24:00/.test(note))
+  assert.match(note, /2\.45/)
+  assert.ok(!/6 خارجها/.test(note))
+})
