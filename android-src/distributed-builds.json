@@ -16,9 +16,10 @@
     342,
     343,
     344,
-    345
+    345,
+    346
   ],
   "highestVerifiedSignedBuild": 318,
   "evidenceRun317": "45486068324",
-  "note": "Retained floor includes delivered private and signed internal artifacts; never reset from public latest alone. Play-consumed codes 340, 341, 342, 343, 344 (2.10.18, fallback only) and 345 (2.10.19, Play flavour, built from 1d24d22) added 2026-11-28; next build must be the next unused code."
+  "note": "Retained floor includes delivered private and signed internal artifacts; never reset from public latest alone. Play-consumed codes 340, 341, 342, 343, 344 (2.10.18, fallback only) and 345 (2.10.19, Play flavour, built from 1d24d22) added 2026-11-28 and 346 (2.10.20, Play flavour, built from the source zip of the commit after aa4c689) added 2026-11-28; next build must be the next unused code."
 }
