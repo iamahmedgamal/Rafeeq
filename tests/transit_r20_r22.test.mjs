@@ -20,3 +20,9 @@ test('Giza microbus half-pound fares', () => {
   assert.doesNotMatch(m, /التحرير 11/)
   assert.match(MICROBUS_HUBS.find(h => h.id === 'mb_ramses').fare, /الوراق→رمسيس 8\.5/)
 })
+
+test('mb_hosary carries the 6 October table lines with the unnamed-stop caveat', () => {
+  const f = MICROBUS_HUBS.find(h => h.id === 'mb_hosary').fare
+  assert.match(f, /ميدان لبنان 17/)
+  assert.match(f, /مش مؤكد/)
+})
