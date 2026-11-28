@@ -37,12 +37,12 @@ export function SectionCard({ children, className = '' }) {
   )
 }
 
-export function SectionSwitch({ label, value, onChange, options, grid = false }) {
-  return <div role="group" aria-label={label} className={(grid ? "grid grid-cols-2 gap-1.5 " : "grid grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
+export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false }) {
+  return <div role="group" aria-label={label} className={(scroll ? "flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : grid ? "grid grid-cols-2 gap-1.5 " : "grid grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
     {options.map(([key, name, Icon]) => {
       const selected = key === value
       return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}
-        className={'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition-colors ' +
+        className={(scroll ? 'shrink-0 ' : '') + 'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition-colors ' +
           (selected ? 'bg-nile text-white dark:bg-brand-deep' : 'bg-white text-nile hover:bg-mint-wash dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night-line')}>
         {Icon && <Icon aria-hidden="true" size={15} className="shrink-0" />}
         <span className="whitespace-nowrap">{name}</span>

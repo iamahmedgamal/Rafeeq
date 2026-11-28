@@ -193,20 +193,21 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
         }} className="rounded-xl bg-nile px-3 py-1.5 text-[11px] font-bold text-white dark:bg-brand">+ حفظ إجمالي هذا الشهر في السجل</button>
         <button type="button" onClick={async()=>{
           const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
-          const blob=await generateServiceSummaryCardPng({
-            name:'ملخص فواتير وميزانية البيت الشهرية',
-            badge:'ميزانية البيت · رفيق',
-            subtitle:`إجمالي الشهر التقديري: ${total} ج.م · الحد الشهري: ${monthlyLimit} ج.م`,
-            detailsTitle:'تفاصيل المصروفات',
-            stepsTitle:'المتبقي من الميزانية',
-            docs:[
+          const billRows=total>0?[
               `⚡ فاتورة الكهرباء (${kwh} ك.و.س): ${elecRes.total} ج.م`,
               `💧 فاتورة المياه (${m3} م³): ${waterRes.total} ج.م`,
               `🔥 فاتورة الغاز الطبيعي (${gasM3} م³): ${gasRes.total} ج.م`,
               `🌐 إنترنت وموبايل: ${Number(netBill||0)+Number(mobBill||0)} ج.م`,
               `🚇 مصاريف المشاوير المسجلة: ${transitSpend} ج.م`,
               `🧾 المصاريف اليومية المسجلة: ${smartExpenseTotal} ج.م`
-            ],
+            ]:['لسه مسجلتش فواتير الشهر ده. سجّل قراءة العداد عشان البطاقة تطلع بأرقامك.']
+          const blob=await generateServiceSummaryCardPng({
+            name:'ملخص فواتير وميزانية البيت الشهرية',
+            badge:'ميزانية البيت · رفيق',
+            subtitle:`إجمالي الشهر التقديري: ${total} ج.م · الحد الشهري: ${monthlyLimit} ج.م`,
+            detailsTitle:'تفاصيل المصروفات',
+            stepsTitle:'المتبقي من الميزانية',
+            docs:billRows,
             steps:[`المتبقي من ميزانية الشهر (${monthlyLimit} ج.م): ${Math.max(0,monthlyLimit-total)} ج.م`]
           })
           await shareOrDownloadPngBlob(blob,'rafeeq-monthly-budget.png','ملخص ميزانية وفواتير البيت — رفيق')
