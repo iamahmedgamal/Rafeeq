@@ -32,7 +32,13 @@ async function readRelease(release,fetcher,options) {
 // Why the last lookup failed, for the 503 body: only the HTTP status and its short
 // status text, never the token and never a response body.
 let lastFailure=''
-const failLookup=(what,response)=>{lastFailure=`${what} ${response.status}${response.statusText?' '+response.statusText:''}`;console.error('release lookup failed',lastFailure);return null}
+const failLookup=(what,response)=>{
+  const quota=response.headers&&typeof response.headers.get==='function'
+    ?` limit=${response.headers.get('x-ratelimit-limit')||'?'} remaining=${response.headers.get('x-ratelimit-remaining')||'?'}`:''
+  lastFailure=`${what} ${response.status}${response.statusText?' '+response.statusText:''}${quota}`
+  console.error('release lookup failed',lastFailure)
+  return null
+}
 
 export async function publishedAndroidRelease(fetcher=fetch) {
   lastFailure=''
