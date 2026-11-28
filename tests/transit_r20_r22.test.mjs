@@ -26,3 +26,10 @@ test('mb_hosary carries the 6 October table lines with the unnamed-stop caveat',
   assert.match(f, /ميدان لبنان 17/)
   assert.match(f, /مش مؤكد/)
 })
+
+test('R24 Cairo hubs carry labelled line fares', () => {
+  for (const id of ['mb_maadi', 'mb_ataba']) {
+    const h = MICROBUS_HUBS.find(x => x.id === id)
+    assert.match(h.fare, /جدول محافظة القاهرة 10 مارس 2026/)
+  }
+})
