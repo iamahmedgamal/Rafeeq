@@ -3,7 +3,7 @@ import ProductSheet from './ProductSheet'
 import { prepareProductImage } from '../utils/productImageUpload'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
-import { Camera, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
+import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
@@ -407,7 +407,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900 aria-pressed:bg-rose-600 aria-pressed:text-white dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200" onClick={()=>setFilters({classification:'listed'})}>{tr('مقاطعة','Boycott')}</button>
         <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','With alternatives')}</button>
       </div>
-      <div className="flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={tr('التصنيفات','Categories')}>
+      <div className="flex gap-1.5 overflow-x-auto px-0.5 pb-0.5 [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={tr('التصنيفات','Categories')}>
         {[['',tr('كل الأقسام','All categories')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
           <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1 text-xs font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
       </div>
@@ -532,11 +532,15 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {[...groups.values()].sort((a,b)=>term||exact?0:brandProminenceRank(a.brand)-brandProminenceRank(b.brand)).slice(0,term||exact?undefined:seedLimit).map(group=>{
         const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
         const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
-        return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
-          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3">
+        return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="group min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
+          <summary className="flex cursor-pointer list-none items-center gap-3">
             <BrandMark brand={group.brand}/>
-            <span className="min-w-0 flex-1"><span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span></span>
-            <span className={'rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
+            <span className="min-w-0 flex-1">
+              <span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span>
+              {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{group.rows.length===1?tr('سجل منتج واحد','1 product record'):tr(group.rows.length+' سجلات منتجات',group.rows.length+' product records')}</span>}
+            </span>
+            <span className={'shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
+            <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-180"/>
           </summary>
           <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
         </details>
