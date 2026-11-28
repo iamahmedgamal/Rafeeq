@@ -535,7 +535,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <div key={b.no} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-lg bg-nile px-2 py-0.5 text-[11px] font-extrabold text-brass" dir="ltr">{b.no}</span>
-                <span className="text-[10px] font-bold text-brand">{b.type||'نقل جماعي'} · {b.fareVerifiedAt ? b.fare : 'الأجرة غير موثقة حالياً'}</span>
+                <span className="text-[10px] font-bold text-brand">{b.type||'نقل جماعي'} · {!String(b.fare ?? '').trim() ? 'السعر غير منشور' : b.fareVerifiedAt ? b.fare : 'الأجرة غير موثقة حالياً'}</span>
               </div>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
               {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}

@@ -172,7 +172,7 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   for (const x of PUBLIC_BUSES) {
     records.push({
       id: 'bus:' + (x.id || x.no), group: 'buses', tab: 'transit',
-      title: `${x.no}: ${x.from} ← ${x.to}`,
+      title: x.to ? `${x.no}: ${x.from} ← ${x.to}` : `${x.no}: ${x.from}`,
       keywords: join('اتوبيس أتوبيس نقل عام', x.no, x.from, x.to, x.route),
       intent: { sub: 'buses', query: x.no }
     })

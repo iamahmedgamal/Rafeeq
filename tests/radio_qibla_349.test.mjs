@@ -67,3 +67,8 @@ test('radio 354: native wait up to 15 s while loading, web pause keeps the notif
   assert.match(read('android-src/eg/rafeeq/app/MediaNotifPlugin.java'), /paused \? android\.R\.drawable\.ic_media_play/)
   assert.match(read('android-src/eg/rafeeq/app/RafeeqAudioService.java'), /trace\("mp_prepared"\)[\s\S]*trace\("exo_ready"\)/)
 })
+
+test('bus list: empty fare shows "السعر غير منشور"; search title has no dangling arrow', () => {
+  assert.match(read('src/components/Transit.jsx'), /'السعر غير منشور'/)
+  assert.match(read('src/utils/globalSearch.js'), /x\.to \? `\$\{x\.no\}: \$\{x\.from\} ← \$\{x\.to\}`/)
+})
