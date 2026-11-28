@@ -6,8 +6,8 @@ import { SITE_ORIGIN } from './src/site/siteOrigin.js'
 
 const revision=command=>{try{return execFileSync('git',command,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{return ''}}
 const defaults=JSON.parse(readFileSync(new URL('./public/version.json',import.meta.url),'utf8'))
-const version=process.env.VITE_ANDROID_RELEASE_VERSION||defaults.version
-const build=Number(process.env.VITE_ANDROID_RELEASE_BUILD)||defaults.build
+const version=process.env.VITE_ANDROID_RELEASE_VERSION||process.env.PLAY_VERSION_NAME||defaults.version
+const build=Number(process.env.VITE_ANDROID_RELEASE_BUILD)||Number(process.env.PLAY_VERSION_CODE)||defaults.build
 const sha=process.env.VERCEL_GIT_COMMIT_SHA||revision(['rev-parse','HEAD'])
 const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-current'])
 const webBuild={version,build,sha:/^[a-f0-9]{40}$/.test(sha)?sha:'',branch}

@@ -1,6 +1,6 @@
 import { apiUrl } from './utils/apiBase'
 import { HEALTH_FEATURES } from './utils/features.js'
-import {APP_VERSION,APP_BUILD} from './utils/updater'
+import {installedAppVersion} from './utils/updater'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
 import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
@@ -137,4 +137,5 @@ export const syncUser=async()=>{try{const u=await ensureAuth();const ua=navigato
 let first=localStorage.getItem('rfq_first');if(!first){first=new Date().toISOString();localStorage.setItem('rfq_first',first)}
 let lastIp='';try{const r=await fetch(apiUrl('/api/ip'));if(r.ok)lastIp=(await r.json()).ip||''}catch{}
 const provider=u.isAnonymous?'anonymous':((u.providerData||[])[0]?.providerId||'password')
-await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',provider,device:ua.slice(0,120),platform,appVersion:APP_VERSION,appBuild:APP_BUILD,lastIp,firstSeen:first,lastSeen:serverTimestamp(),native:!!window.Capacitor?.isNativePlatform?.(),push:!window.Capacitor?.isNativePlatform?.()&&('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}
+const installedApp=await installedAppVersion()
+await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',provider,device:ua.slice(0,120),platform,appVersion:installedApp.version,appBuild:installedApp.build,lastIp,firstSeen:first,lastSeen:serverTimestamp(),native:!!window.Capacitor?.isNativePlatform?.(),push:!window.Capacitor?.isNativePlatform?.()&&('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}

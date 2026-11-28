@@ -915,6 +915,8 @@ const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 const searchKey=value=>foldSearchText(value)
 
 export default function SuperApp({theme,setTheme}){
+  const [whatsNewInstalled,setWhatsNewInstalled]=useState({version:APP_VERSION,build:APP_BUILD})
+  useEffect(()=>{installedAppVersion().then(setWhatsNewInstalled)},[])
   const {isPro:appIsPro,ownExpiresAt:proExpiry,loading:entitlementLoading}=useSubscription()
   const policy=usePublishedConfig('entitlements',entitlementPolicy)
   const {value:live,status:liveStatus}=usePublishedConfig('liveControl',liveConfiguration,true)
@@ -1327,7 +1329,7 @@ export default function SuperApp({theme,setTheme}){
     {whatsNew&&<div className="fixed inset-0 z-[65] flex items-end justify-center bg-night/50 sm:items-center" role="dialog" aria-modal="true" onClick={()=>setWhatsNew(false)}>
       <div className="rf-sheet-up w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-2" onClick={e=>e.stopPropagation()}>
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line dark:bg-night-line"/>
-        <p className="text-xs font-semibold text-brand rf-num" dir="ltr" style={{textAlign:'start'}}>v{APP_VERSION} · Build {APP_BUILD}</p>
+        <p className="text-xs font-semibold text-brand rf-num" dir="ltr" style={{textAlign:'start'}}>v{whatsNewInstalled.version} · Build {whatsNewInstalled.build}</p>
         <h2 className="mt-1 text-lg font-bold text-nile dark:text-white">{lang==='en'?"What's new":'الجديد في رفيق'}</h2>
         <ul className="mt-3 space-y-2.5 text-[13px] leading-6 text-ink dark:text-slate-200">{(releaseNotes(remoteCfg,remoteVersion||{},lang).length?releaseNotes(remoteCfg,remoteVersion||{},lang):[lang==='en'?'Performance and stability improvements.':'تحسينات في السرعة والثبات.']).map((n,i)=><li key={i} className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
         <button onClick={()=>setWhatsNew(false)} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{lang==='en'?'Got it':'تمام'}</button>
