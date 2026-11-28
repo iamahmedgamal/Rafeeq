@@ -5371,5 +5371,166 @@ export const EGYPT_PRODUCTS_SEED = [
       "Signal White System 75ml"
     ],
     "alternatives": []
+  },
+  {
+    "name": "فريكس ستيكس",
+    "nameEn": "Freaks Sticks",
+    "source": "https://www.buycott.com/upc/6223000495698",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000495698",
+    "id": "06223000495698",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Edita",
+    "parent": "Edita Food Industries SAE",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "فريكس ستيكس"
+    ],
+    "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "alternatives": []
+  },
+  {
+    "name": "فريسكا",
+    "nameEn": "Freska",
+    "source": "https://www.buycott.com/upc/6223000496282",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000496282",
+    "id": "06223000496282",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Edita",
+    "parent": "Edita Food Industries SAE",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "فريسكا"
+    ],
+    "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "alternatives": []
+  },
+  {
+    "name": "مولتو",
+    "nameEn": "Molto",
+    "source": "https://www.buycott.com/upc/6223000491355",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000491355",
+    "id": "06223000491355",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Edita",
+    "parent": "Edita Food Industries SAE",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "مولتو"
+    ],
+    "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "alternatives": []
+  },
+  {
+    "name": "تودو ميني مافن",
+    "nameEn": "ToDo Mini Muffins",
+    "source": "https://www.buycott.com/upc/6223000493380",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000493380",
+    "id": "06223000493380",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Edita",
+    "parent": "Edita Food Industries SAE",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "تودو ميني مافن"
+    ],
+    "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "alternatives": []
+  },
+  {
+    "name": "هوهوز",
+    "nameEn": "Hohos",
+    "source": "https://www.buycott.com/upc/6223000550199",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000550199",
+    "id": "06223000550199",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Edita",
+    "parent": "Edita Food Industries SAE",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "هوهوز"
+    ],
+    "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "alternatives": []
+  },
+  {
+    "name": "هوهوز",
+    "nameEn": "Hohos",
+    "source": "https://www.buycott.com/upc/6223000550601",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000550601",
+    "id": "06223000550601",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Edita",
+    "parent": "Edita Food Industries SAE",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "هوهوز"
+    ],
+    "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "alternatives": []
+  },
+  {
+    "name": "هوهوز",
+    "nameEn": "Hohos",
+    "source": "https://www.buycott.com/upc/6223000551530",
+    "verifiedAt": "2026-11-28",
+    "gtin": "06223000551530",
+    "id": "06223000551530",
+    "classification": "reviewed",
+    "listed": false,
+    "brand": "Edita",
+    "parent": "Edita Food Industries SAE",
+    "origin": "مصر",
+    "campaign": "",
+    "reason": "إيديتا شركة مصرية (مقيدة في البورصة المصرية)؛ غير مدرجة في المراجع المعتمدة. الباركود مسجل لمصر والمصنّع إيديتا.",
+    "campaignSource": "",
+    "logo": "",
+    "category": "food",
+    "aliases": [
+      "هوهوز"
+    ],
+    "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "alternatives": []
   }
 ]
