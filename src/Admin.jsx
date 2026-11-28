@@ -125,7 +125,7 @@ function AdminSession({s}){
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
-  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{return localStorage.getItem('rfq_admin_dark')==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
+  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adsOn,setAdsOn]=useState(false),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?window.matchMedia?.('(prefers-color-scheme: dark)').matches===true:saved==='1'}catch{return false}}),[latestBuild,setLatestBuild]=useState(''),[bundleUrl,setBundleUrl]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsUpdatedAt,setTariffsUpdatedAt]=useState('')
   const [tariffsSources,setTariffsSources]=useState({})
@@ -511,13 +511,13 @@ function AdminSession({s}){
     window.addEventListener('keydown',onKey)
     return()=>window.removeEventListener('keydown',onKey)
   },[adminVisible,mobileNavOpen,user360])
-  const shell=c=><div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper p-4 text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto max-w-md">{c}</div></div>
+  const shell=c=><div className="rf-admin-shell rf-admin-gate min-h-screen p-4 text-slate-100" dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto w-full max-w-sm">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
-  if(loading)return shell(<p>جاري التحميل...</p>)
+  if(loading)return shell(<p className="py-24 text-center text-sm text-slate-400">جاري التحميل…</p>)
   if(s.error)return shell(<RoleSourceError retry={s.retry}/>)
-  if(!user||!user.email)return shell(<div className="mt-[18vh] rounded-3xl border border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2"><img src="/icon.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl"/><h1 className="mt-4 text-xl font-bold">لوحة تحكم رفيق</h1><p className="mt-1 text-sm text-slate-500">للفريق المصرّح له فقط</p>
-    <button className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-nile text-sm font-semibold text-white dark:bg-brand" onClick={login}>الدخول بحساب Google</button>{import.meta.env.VITE_FIREBASE_EMULATORS==='1'&&<button className="mt-2 h-10 w-full rounded-xl border border-dashed border-line text-xs font-semibold text-slate-500" onClick={()=>window.__rfqDevSignIn?.('iamahmedgamal.ag@gmail.com','local-dev-only-123').catch(e=>setMsg(e.message))}>دخول تجريبي على المحاكي المحلي</button>}{msg&&<p className="mt-3 text-sm text-rose-600">{msg}</p>}</div>)
-  if(!role)return shell(<div className="mt-24 text-center"><p className="mb-4">هذا الحساب ({user.email}) غير مصرّح له بالدخول.</p><button className={btn+' bg-slate-200 dark:bg-night-line dark:text-line'} onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
+  if(!user||!user.email)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><div className="rf-admin-gate-logo mx-auto"><img src="/icon.svg" alt="" className="h-20 w-20 rounded-[22px]"/></div><h1 className="mt-6 text-[22px] font-extrabold tracking-tight text-white">لوحة تحكم رفيق</h1><p className="mt-2 text-[13px] leading-6 text-slate-400">للفريق المصرّح له فقط</p>
+    <button className="rf-admin-gate-btn mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white" onClick={login}>الدخول بحساب Google</button><p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-3 w-3" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>دخول آمن عن طريق حساب Google</p>{import.meta.env.VITE_FIREBASE_EMULATORS==='1'&&<button className="mt-3 h-10 w-full rounded-xl border border-dashed border-night-line text-xs font-semibold text-slate-400" onClick={()=>window.__rfqDevSignIn?.('iamahmedgamal.ag@gmail.com','local-dev-only-123').catch(e=>setMsg(e.message))}>دخول تجريبي على المحاكي المحلي</button>}{msg&&<p className="mt-3 text-sm text-rose-400">{msg}</p>}</div>)
+  if(!role)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><p className="text-sm leading-7 text-slate-300">هذا الحساب <span dir="ltr" className="font-semibold text-brand-light">{user.email}</span> غير مصرّح له بالدخول.</p><button className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-night-line text-sm font-semibold text-slate-300 transition-colors hover:bg-night-line/40" onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 
   const top=role==='owner'||role==='superadmin'
   const openCount=d.tickets.filter(x=>x.status==='open').length
@@ -1336,3 +1336,4 @@ function AdminSession({s}){
     </div>
   </div>
               }
+
