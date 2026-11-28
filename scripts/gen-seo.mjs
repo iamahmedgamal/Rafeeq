@@ -11,7 +11,6 @@ const ORIGIN = SITE_ORIGIN
 const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const slug = s => String(s.id || '').replace(/[^a-zA-Z0-9-_]/g, '-')
-const today = new Date().toISOString().slice(0, 10)
 
 const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9;overflow-wrap:anywhere}
 main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#168B78;font-weight:700}nav a{display:inline-block;padding:6px 0}
@@ -77,6 +76,8 @@ for (const [path, title, desc, body] of simple) { write(path, page({ path, title
 // must list the URL that answers 200.
 urls.push('/privacy', '/delete-account')
 
-writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+// No <lastmod>: every page is regenerated on each build, so a lastmod that always says
+// "today" is an unreliable signal and Google may ignore it.
+writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 console.log('pages:', urls.length)
