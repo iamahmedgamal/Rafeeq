@@ -840,7 +840,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             {savedError && <p>{savedError}</p>}
             {(savedMore || savedError) && <button type="button" disabled={savedLoading} className="font-bold text-brand dark:text-mint" onClick={() => loadSaved(false)}>{savedError ? (en ? 'Retry saved posts' : 'إعادة محاولة المحفوظات') : (en ? 'Load more saved posts' : 'تحميل محفوظات أكتر')}</button>}
           </div>}
-          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="space-y-2 rounded-3xl bg-white p-6 text-center text-sm leading-6 text-slate-600 dark:bg-night-2 dark:text-slate-300">لسه مفيش مشاركات هنا. ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.<br/><button type="button" onClick={()=>tagFilter!=='all'?setTagFilter('all'):setShowNew(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{tagFilter!=='all'?'اعرض كل المشاركات':'اكتب أول مشاركة'}</button></div>}
+          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p><button type="button" onClick={()=>tagFilter!=='all'?setTagFilter('all'):setShowNew(true)} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{tagFilter!=='all'?'اعرض كل المشاركات':'اكتب أول مشاركة'}</button></div>}
           {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]
@@ -1120,7 +1120,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 <p className="text-xs font-bold">آخر المشاركات:</p>
                 {shownModal.posts.map(up => (
                   <div key={up.id} className="rounded-xl bg-paper px-3 py-2 text-[11px] dark:bg-night">
-                    <p className="font-bold truncate">{up.title}</p>
+                    <p className="font-bold truncate">{up.title || String(up.body || '').slice(0, 80) || 'مشاركة'}</p>
                     <p className="text-slate-500">{up.likesCount || 0} إعجاب · {up.commentsCount || 0} تعليق</p>
                   </div>
                 ))}
