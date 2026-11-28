@@ -270,7 +270,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* ───────── Identity v2: app chrome ───────── */
 .text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.5 !important; }
-.rf-appbar { background: rgb(var(--c-paper) / .92); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+.rf-appbar { background: rgb(var(--c-paper) / .97); }
 .dark .rf-appbar { background: rgb(var(--c-night) / .9); }
 .rf-icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: rgb(var(--c-nile)); transition: background-color .15s ease; }
 .rf-icon-btn:hover, .rf-icon-btn:active { background: rgb(var(--c-nile) / .07); }

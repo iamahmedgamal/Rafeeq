@@ -99,6 +99,8 @@ function queueWorshipIntent(intent){
   window.dispatchEvent(new Event('rfq-worship-intent'))
 }
 
+// Pro name colours are picked for white cards. The profile header is dark, so use lighter tints of the same hue there.
+const NAME_ON_DARK={'#D97706':'#FBBF24','#0D9488':'#5EEAD4','#0284C7':'#7DD3FC','#BE123C':'#FDA4AF','#7C3AED':'#C4B5FD'}
 function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
 
 const SVC_PRIORITY=['id-card','birth-cert','passport','driving','car-license-renewal','criminal-record','marriage-doc','military-cert','ration-card','insurance','work-stub','tax-card','notary','case-data-inquiry','smart-electricity-meter','takaful','traffic-fines','poison-centers']
@@ -308,7 +310,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         </div>
         <NearestOffice lang={lang}/>
       </div>
-      <div className="flex gap-1.5 overflow-x-auto px-0.5 pb-0.5 [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} onClick={()=>setCat(c)} className={'min-h-9 shrink-0 whitespace-nowrap rounded-2xl px-3 py-2 text-xs font-bold '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
+      <div role="group" aria-label="تصنيف الخدمات" className="grid grid-cols-3 gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'min-h-10 rounded-2xl px-2 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
       <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</button>
@@ -458,7 +460,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <div className="relative flex items-center gap-3.5">
             <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
             <div className="min-w-0 flex-1">
-              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={profIsPro&&cColor?{color:cColor}:{color:'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||cColor):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" style={{textAlign:'start'}}>@{cUsername}</p>}
               <p className="truncate text-[11px] text-white/60" dir="ltr" style={{textAlign:'start'}}>{au.email}</p>
             </div>
@@ -1429,7 +1431,7 @@ export default function SuperApp({theme,setTheme}){
     </main>
 
     {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
-    <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur dark:border-night-line dark:bg-night-2/95" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
+    <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] dark:border-night-line dark:bg-night-2" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k

@@ -21,7 +21,7 @@ const LEGACY_MANUAL_PAYMENT = false
 const fmtDate = iso => {
   if (!iso) return '—'
   try {
-    return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn', { year: 'numeric', month: 'short', day: 'numeric' })
+    return new Date(iso).toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Africa/Cairo' })
   } catch {
     return iso
   }
@@ -366,8 +366,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             {loading ? (
               <p className="text-xs font-bold text-slate-500">جاري التحقق من الباقة...</p>
             ) : isPro ? (
-              <p className="truncate text-xs font-extrabold text-nile dark:text-white">
-                {packageName || 'رفيق برو'} ✓ <span className="font-normal text-slate-500 dark:text-slate-400">· حتى {fmtDate(expiresAt)}</span>
+              <p className="text-xs font-extrabold leading-5 text-nile dark:text-white">
+                {packageName || 'رفيق برو'} ✓ <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">· حتى <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span>
               </p>
             ) : (
               <p className="text-xs font-extrabold text-nile dark:text-white leading-snug">

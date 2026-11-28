@@ -131,9 +131,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{new Date(lastRefresh).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</time></span>}
       </div>
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
-        Web · v{import.meta.env.VITE_RAFEEQ_WEB_BUILD.version} · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
+        Web build · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
       </p>}
-      <div className="mb-3 rounded-xl border border-line p-3 text-sm">
+      <div className="mb-3 rounded-xl border border-line p-3 text-sm text-slate-700 dark:border-night-line dark:text-slate-200">
         <b>آخر Android منشور ومتحقق</b>
         {androidRelease?<div className="mt-1 flex flex-wrap gap-2">
           <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>

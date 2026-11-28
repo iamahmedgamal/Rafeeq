@@ -952,15 +952,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className={'min-w-0 max-w-[130px] truncate rounded-lg border px-2 py-1 text-[10px] font-bold ' + (night ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-white text-slate-800')}>
                   {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
                 </select>
-                <button onClick={toggleSurahAudio} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand px-3 py-1 font-bold text-white">
-                  {playingAudio ? <Pause size={12} /> : <Play size={12} />}
-                  {playingAudio ? 'إيقاف' : 'استماع'}
-                </button>
               </div>
               <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
                 التالية<ChevronLeft size={13} />
               </button>
             </div>
+            <button type="button" onClick={toggleSurahAudio} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-extrabold text-white shadow-sm">
+              {playingAudio ? <Pause size={18} /> : <Play size={18} />}
+              {playingAudio ? 'إيقاف التلاوة' : 'استماع للتلاوة'}
+            </button>
           </div>
         )}
         {tafsirModal && createPortal(tafsirModal, document.body)}
@@ -981,7 +981,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         }} />
     {readingOpen ? renderReader() : <div className="space-y-4">
       <SectionSwitch label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
-        options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['tasbih','المسبحة'],['radio','الاستماع']] } />
+        options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['radio','الاستماع'],['tasbih','المسبحة']] } />
 
       {sub === 'quran' && (
         <div className="space-y-3">
