@@ -3,12 +3,13 @@ import { SITE_HOST } from './apiBase.js'
 import { generateStudioCardPng } from './studioCardImage.js'
 export { generateStudioCardPng } from './studioCardImage.js'
 import { registerModal } from './modalStack.js'
+import { SITE_ORIGIN } from '../site/siteOrigin.js'
 let closePngPreview = null
 // Unified Rafeeq Branded Image Card Generator (V2.0.0)
 // Renders high-resolution RTL Arabic PNG cards using the official 'Alexandria' font,
-// the official Rafeeq R-emblem logo (matching public/icon.svg), and https://rafeeq-eg.vercel.app/
+// the official Rafeeq R-emblem logo (matching public/icon.svg), and the canonical site address
 
-export const RAFEEQ_OFFICIAL_URL = 'https://rafeeq-eg.vercel.app/'
+export const RAFEEQ_OFFICIAL_URL = SITE_ORIGIN + '/'
 export const RAFEEQ_FONT_FAMILY = "'Alexandria', 'Cairo', system-ui, -apple-system, sans-serif"
 
 export async function ensureFontsReady() {

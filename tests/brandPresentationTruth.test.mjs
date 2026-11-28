@@ -6,6 +6,8 @@ import { brandPresentation, brandCardPresentation, brandReferenceMatches, findBr
 import { BOYCOTT_BRAND_REFERENCE } from '../src/data/boycottBrandReference.js'
 import { BRAND_LOGOS } from '../src/data/brandLogos.js'
 
+// Every old press-only row was reclassified on 2026-11-29, so the press-only rule is checked with a synthetic row.
+const PRESS_ONLY = { brand: 'Press Only Test', tier: 'egypt-press-reported-list', checkedAt: '2026-01-01' }
 test('brand spelling search works from Arabic and Latin identity in both directions', () => {
   for (const [latin, arabic] of [['McDonald’s', 'ماكدونالدز'], ['Coca-Cola','كوكا كولا'], ['Nestlé','نستله'], ['Microsoft','مايكروسوفت'], ['HP','إتش بي']]) {
     assert.equal(canonicalBrandKey(latin), canonicalBrandKey(arabic))
@@ -33,11 +35,11 @@ test('current attributed boycott, grassroots and pressure status preserve distin
   assert.ok(brandPresentation(findBrandReference('ديزني بلس')).reason[0].includes('Disney'))
 })
 test('old press and no source never become a current boycott or no-boycott verdict', () => {
-  assert.equal(brandPresentation(findBrandReference('Nestlé')).tone,'unknown')
+  assert.equal(brandPresentation(PRESS_ONLY).tone,'unknown')
   assert.equal(brandPresentation(null).tone,'unknown')
   assert.match(brandPresentation(null).en,/not confirmed/)
   assert.equal(findBrandReference('unknown testing company'),null)
-  const press = BOYCOTT_BRAND_REFERENCE.find(row => row.tier.startsWith('egypt-press'))
+  const press = PRESS_ONLY
   assert.equal(brandPresentation(press).checkedAt,press.checkedAt)
   assert.equal(brandPresentation(findBrandReference('Intel')).checkedAt,'2026-11-22')
 })
@@ -67,7 +69,7 @@ test('card faces are short, red only for supported boycott, and preserve conditi
     assert.equal(brandCardPresentation(findBrandReference(brand)).tone,'boycott')
   }
   for (const brand of ['Microsoft','Google']) assert.equal(brandCardPresentation(findBrandReference(brand)).ar,'مقاطعة')
-  assert.equal(brandCardPresentation(findBrandReference('Nestlé')).ar,'غير مؤكد')
+  assert.equal(brandCardPresentation(PRESS_ONLY).ar,'غير مؤكد')
   assert.equal(brandCardPresentation(null).ar,'غير مؤكد')
   assert.ok(!BOYCOTT_BRAND_REFERENCE.some(row => brandCardPresentation(row).tone==='nonboycott'))
 })

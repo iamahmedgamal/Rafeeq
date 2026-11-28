@@ -222,9 +222,9 @@ test('V2.0.0 Static Bundle Integrity: every import in src/ and api/ resolves to 
   assert.ok(aiApi.includes('callGeminiWithFallback') && aiApi.includes('gemini-3.6-flash'))
 })
 
-test('V2.0.0 Branded Card Image Engine: uses Alexandria font, draws official Rafeeq logo, and embeds https://rafeeq-eg.vercel.app/', () => {
+test('V2.0.0 Branded Card Image Engine: uses Alexandria font, draws official Rafeeq logo, and embeds the canonical site address', () => {
   const fc = fs.readFileSync('src/utils/familyCard.js', 'utf8')
-  assert.ok(fc.includes("RAFEEQ_OFFICIAL_URL = 'https://rafeeq-eg.vercel.app/'"))
+  assert.ok(fc.includes("RAFEEQ_OFFICIAL_URL = SITE_ORIGIN + '/'") && !fc.includes('rafeeq-eg.vercel.app'))
   assert.ok(fc.includes('Alexandria'))
   assert.ok(fc.includes('drawRafeeqBrandLogo'))
   assert.ok(fs.readFileSync('src/utils/familyHealthCard.js', 'utf8').includes('generateFamilyHealthCardPng'))

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from '../site/siteOrigin.js'
 // Minimal dependency-free .xlsx writer (OOXML in a stored ZIP). Text only, every cell is an inline string.
 const enc = new TextEncoder()
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })()
@@ -64,7 +65,7 @@ export function buildXlsx(sheets) {
 const fmtDate = iso => { const t = Date.parse(iso); return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') : '' }
 
 // Medications of ONE selected person, exactly as entered. No computed advice or interpretation.
-export function medicationsWorkbook(member, meds, { url = 'https://rafeeq-eg.vercel.app' } = {}) {
+export function medicationsWorkbook(member, meds, { url = SITE_ORIGIN } = {}) {
   const head = ['الدواء', 'الجرعة (زي ما اتكتبت)', 'كل كام ساعة', 'عدد الأيام', 'إجمالي الجرعات', 'الجرعات المسجلة', 'الحالة', 'الطبيب', 'التشخيص', 'بداية الدواء (UTC)']
   const status = m => [m.ongoing ? 'مستمر' : '', m.stopped ? 'اتوقف' : ''].filter(Boolean).join(' / ')
   const rows = [
@@ -97,7 +98,7 @@ export function familyHealthWorkbook({ members = [], medications = [], temperatu
       ['أوقات تسجيل الجرعات والحرارة وبداية الدواء مكتوبة بتوقيت UTC. تواريخ اليوم فقط محفوظة كما سُجلت.'],
       ['صور مرفقات التحاليل غير مضمّنة. احتفظ بأصل المرفقات على جهازك. لا يحتوي الملف على مواعيد جرعات مستقبلية محسوبة.'],
       ['التطعيمات هنا سجل اختيارات المستخدم فقط. لا يُعد الملف تأكيدًا طبيًا بتلقي أي تطعيم أو توصية بجرعة.'],
-      ['https://rafeeq-eg.vercel.app/']
+      [SITE_ORIGIN + '/']
     ], widths: [115], styles: { 0: 2 }, heights: { 0: 30, 1: 42, 2: 42, 3: 42, 4: 48, 5: 42, 6: 26 } },
     table('أفراد الأسرة', ['الاسم', 'الصفة في الأسرة', 'تاريخ الميلاد المسجل', 'المعرّف المحلي'], people.map(member => [member.name, member.relation, member.birthDate, member.id]), [28, 22, 24, 28]),
     table('الأدوية', ['الفرد (المعرّف)', 'الدواء', 'الجرعة كما سُجلت', 'كل كام ساعة', 'عدد الأيام', 'إجمالي الجرعات المسجل', 'الجرعات المسجلة', 'الحالة', 'الطبيب', 'التشخيص', 'بداية الدواء (UTC)'], medRows.map(m => [person(m.memberId), m.name, m.dose, m.hrs, m.days, m.total, m.taken, [m.ongoing ? 'مستمر' : '', m.stopped ? 'اتوقف' : ''].filter(Boolean).join(' / '), m.doctor, m.diagnosis, fmtDate(m.startAt)]), [25, 24, 24, 14, 13, 16, 16, 16, 22, 26, 22]),

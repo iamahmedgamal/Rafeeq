@@ -611,14 +611,12 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "rfq-school-0fb40c132cace0c0",
-    "name": "مدرسة نيو جينيريشن الدولية (NGIS) — 6 أكتوبر",
+    "name": "مدرسة نيو جينيريشن الدولية (NGIS)",
     "type": "إنترناشونال (أمريكي/بريطاني)",
-    "area": "الجيزة · 6 أكتوبر",
-    "address": "التوسعات الشمالية، 6 أكتوبر، الجيزة (الموقع غير مؤكد)",
-    "phone": "",
-    "lat": null,
-    "lng": null,
-    "url": "https://egyptschools.info/",
+    "area": "القاهرة · طريق القاهرة الإسماعيلية",
+    "address": "الكيلو 27، طريق القاهرة الإسماعيلية الصحراوي، القاهرة",
+    "phone": "01006069977",
+    "url": "https://ngegypt.net/contact-us/",
     "coordinatesUnavailable": true
   },
   {
@@ -719,20 +717,6 @@ const SCHOOLS_RAW = [
     "lat": 30.0365,
     "lng": 30.9852,
     "url": "https://ejs4students.moe.gov.eg/"
-  },
-  {
-    "id": "stem-october",
-    
-    "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)",
-    "area": "6 أكتوبر - الجيزة (الموقع غير مؤكد)",
-    "gov": "الجيزة",
-    "type": "مدارس المتفوقين STEM",
-    "fees": "1,000 - 5,000 ج/سنة (داخلية)",
-    "lang": "إنجليزي (STEM)",
-    "lat": null,
-    "lng": null,
-    "url": "https://moe.gov.eg/",
-    "coordinatesUnavailable": true
   },
   {
     "id": "stem-maadi",
