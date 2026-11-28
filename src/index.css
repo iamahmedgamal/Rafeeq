@@ -552,7 +552,8 @@ button:disabled { cursor: not-allowed; }
 .rf-search:focus-within { border-color: rgb(var(--c-brand)); box-shadow: 0 0 0 2px rgb(var(--c-brand) / .2); }
 /* Rounded fields: draw the focus ring on the rounded container, never a square outline inside it. */
 .rf-field:focus-within { border-color: rgb(var(--c-brand)); box-shadow: 0 0 0 2px rgb(var(--c-brand) / .2); }
-.rf-field:focus-within, .rf-field:focus-visible, .rf-field input:focus-visible, .rf-field textarea:focus-visible { outline: none; }
+.rf-field:focus-within, .rf-field:focus-visible, .rf-field input:focus-visible, .rf-field textarea:focus-visible, .rf-search input:focus-visible, .rf-search:focus-within { outline: none; }
+input.outline-none:focus-visible, textarea.outline-none:focus-visible, select.outline-none:focus-visible { outline: none; }
 .rf-search input::-webkit-search-cancel-button { display: none; }
 
 /* v2.10: smallest readable text on phones is 11px; 9px labels become 10.5px */

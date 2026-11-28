@@ -24,3 +24,9 @@ test('orphan notification cleanup is owner only and only deletes dead targets', 
   assert.ok(block.includes("['deleted', 'deleted_by_user']"))
   assert.ok(block.includes('dryRun'))
 })
+
+test('inputs marked outline-none never get the global square focus outline', () => {
+  const css = fs.readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  assert.ok(css.includes('input.outline-none:focus-visible'))
+  assert.ok(css.includes('.rf-search input:focus-visible'))
+})
