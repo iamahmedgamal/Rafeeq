@@ -9267,5 +9267,28 @@ export const EGYPT_PRODUCTS_SEED = [
       "Galaxy"
     ],
     "alternatives": []
+  },
+  {
+    "name": "دوريتوس (1)",
+    "nameEn": "Doritos (Egypt barcode 6221031494031)",
+    "source": "https://www.buycott.com/upc/6221031494031",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221031494031",
+    "id": "06221031494031",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Doritos",
+    "parent": "PepsiCo",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Doritos من منتجات PepsiCo ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%af%d9%88%d8%b1%d9%8a%d8%aa%d9%88%d8%b3-dorito/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "دوريتوس",
+      "Doritos"
+    ],
+    "alternatives": []
   }
 ]
