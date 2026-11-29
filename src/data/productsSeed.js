@@ -9290,5 +9290,97 @@ export const EGYPT_PRODUCTS_SEED = [
       "Doritos"
     ],
     "alternatives": []
+  },
+  {
+    "name": "شيبسي salt and vinegar chips",
+    "nameEn": "Chipsy salt and vinegar chips",
+    "source": "https://world.openfoodfacts.org/product/6221031002113",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221031002113",
+    "id": "06221031002113",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Chipsy",
+    "parent": "PepsiCo",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "شيبسي مدرجة في دليل البدائل ومذكورة في تقرير الجزيرة عن شركات بيبسيكو في مصر. المنتج مسجل لمصر في Open Food Facts.",
+    "campaignSource": "https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "شيبسي",
+      "Chipsy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "شيبسي Zesty Ranch And Cheese",
+    "nameEn": "Chipsy Zesty Ranch And Cheese",
+    "source": "https://world.openfoodfacts.org/product/6221031005152",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221031005152",
+    "id": "06221031005152",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Chipsy",
+    "parent": "PepsiCo",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "شيبسي مدرجة في دليل البدائل ومذكورة في تقرير الجزيرة عن شركات بيبسيكو في مصر. المنتج مسجل لمصر في Open Food Facts.",
+    "campaignSource": "https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "شيبسي",
+      "Chipsy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "شيبسي Forno Fusion Mediterranean Greek Mix",
+    "nameEn": "Chipsy Forno Fusion Mediterranean Greek Mix",
+    "source": "https://world.openfoodfacts.org/product/6221333002842",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221333002842",
+    "id": "06221333002842",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Chipsy",
+    "parent": "PepsiCo",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "شيبسي مدرجة في دليل البدائل ومذكورة في تقرير الجزيرة عن شركات بيبسيكو في مصر. المنتج مسجل لمصر في Open Food Facts.",
+    "campaignSource": "https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "شيبسي",
+      "Chipsy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "شيبسي kettle cooked chicken soy glaze",
+    "nameEn": "Chipsy kettle cooked chicken soy glaze",
+    "source": "https://world.openfoodfacts.org/product/6221333003801",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221333003801",
+    "id": "06221333003801",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Chipsy",
+    "parent": "PepsiCo",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "شيبسي مدرجة في دليل البدائل ومذكورة في تقرير الجزيرة عن شركات بيبسيكو في مصر. المنتج مسجل لمصر في Open Food Facts.",
+    "campaignSource": "https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "شيبسي",
+      "Chipsy"
+    ],
+    "alternatives": []
   }
 ]
