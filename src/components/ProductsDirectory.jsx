@@ -534,7 +534,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     }
     for(const reference of independentRefs){const key=brandGroupKey(reference.brand);if(!groups.has(key))groups.set(key,{brand:reference.brand,rows:[]})}
     return <>
-      {[...groups.values()].filter(group=>group.rows.length>0||findBrandReference(group.brand)?.source).sort((a,b)=>term||exact?0:(Number(b.rows.length>0)-Number(a.rows.length>0))||brandProminenceRank(a.brand)-brandProminenceRank(b.brand)).slice(0,term||exact?undefined:seedLimit).map(group=>{
+      {[...groups.values()].sort((a,b)=>term||exact?0:(Number(b.rows.length>0||Boolean(findBrandReference(b.brand)?.source))-Number(a.rows.length>0||Boolean(findBrandReference(a.brand)?.source)))||brandProminenceRank(a.brand)-brandProminenceRank(b.brand)).slice(0,term||exact?undefined:seedLimit).map(group=>{
         const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
         const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
         return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="group min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
