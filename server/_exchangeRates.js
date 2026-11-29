@@ -95,7 +95,7 @@ async function storageDependencies(key) {
       const signal = AbortSignal.timeout(18000)
       for (const code of GENEH_CODES) {
         if (rows.length) await new Promise(resolve => setTimeout(resolve, 1500))
-        const r = await fetch(PROVIDER_URL + code.toLowerCase(), { headers: { Authorization: 'Bearer ' + key, Accept: 'application/json' }, signal })
+        const r = await fetch(PROVIDER_URL + code.toLowerCase(), { headers: { Authorization: 'Bearer ' + key, Accept: 'application/json', 'User-Agent': 'Rafeeq/1.0 (+https://rafeeq-eg.pages.dev)' }, signal })
         if (!r.ok) return { ok: false, status: r.status, retryAfter: r.headers.get('retry-after'), body: null }
         rows.push(await r.json())
       }
