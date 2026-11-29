@@ -50,7 +50,7 @@ function AppPreview({ theme, setTheme }) {
   if (loading) return <LoadingScreen/>
   if (error) return <RoleSourceError retry={retry}/>
   if (role) return <AndroidApp theme={theme} setTheme={setTheme}/>
-  return <Landing theme={theme} setTheme={setTheme}/>
+  return <main dir="rtl" lang="ar" className="p-8 text-center text-sm"><p className="font-bold">معاينة التطبيق للمشرفين فقط.</p><p className="mt-2">سجّل الدخول إلى لوحة الإدارة أولاً ثم افتح المعاينة من داخلها.</p><a className="mt-4 inline-block font-bold underline" href="/">لوحة الإدارة</a></main>
 }
 
 function PublicDirectoryPage({kind, initialId = ''}) {

@@ -1,4 +1,5 @@
 import {requireMetricCount} from './admin/metricCounts'
+import { readAdminApp } from './admin/adminApps'
 import { dmyTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
@@ -255,6 +256,7 @@ function AdminSession({s}){
   const userPanelRef=useModal(adminVisible&&!!user360,closeUserPanel)
   const commandRef=useModal(adminVisible&&cmdOpen,()=>setCmdOpen(false))
   const [previewKey,setPreviewKey]=useState(0)
+  const previewApp=readAdminApp()
   const [customFaqs,setCustomFaqs]=useState([])
   const [customAdhkar,setCustomAdhkar]=useState([])
   const [newDhikrCat,setNewDhikrCat]=useState(ADHKAR_CATS[0]||'أذكار الصباح')
@@ -663,7 +665,7 @@ function AdminSession({s}){
         <div className="min-w-0 flex-1"><p className="text-xs text-slate-500 dark:text-slate-400">{curGroup}</p><p className="break-words text-[15px] font-bold leading-snug">{curNav[1]}</p></div>
         <button type="button" onClick={()=>setCmdOpen(true)} className="hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-paper px-3 text-[13px] text-slate-500 hover:border-brand/40 md:flex dark:border-night-line dark:bg-night"><Search size={15}/><span className="flex-1 text-start">بحث وأوامر</span><kbd className="rounded border border-line bg-white px-1.5 text-[10px] font-semibold dark:border-night-line dark:bg-night-2" dir="ltr">Ctrl K</kbd></button>
         <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night" aria-label="بحث"><Search size={18}/></button>
-        <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} className={'hidden rounded-lg p-2 sm:inline-flex '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق"><ChevronsUpDown size={18} className="rotate-90"/></button>
+        <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق"><ChevronsUpDown size={16} className="rotate-90"/><span>معاينة التطبيق</span></button>
         <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
@@ -850,10 +852,10 @@ function AdminSession({s}){
               <h3 className="text-sm font-extrabold text-nile dark:text-white">📱 معاينة التطبيق الحقيقي (المنشور حالياً)</h3>
               <p className="text-xs text-slate-500">هذا هو التطبيق نفسه كما يراه المستخدمون الآن. بعد أي حفظ اضغط «تحديث».</p>
             </div>
-            <button type="button" onClick={()=>setLivePreviewOpen(false)} className="rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">إغلاق المعاينة</button>
+            <div className="flex gap-2"><a href={previewApp.previewUrl} target="_blank" rel="noopener" className="rounded-xl bg-brand px-3 py-1 text-xs font-bold text-white">فتح في صفحة كاملة</a><button type="button" onClick={()=>setLivePreviewOpen(false)} className="rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">إغلاق المعاينة</button></div>
           </div>
           <div className="flex flex-col items-center gap-2">
-            <iframe key={previewKey} title="معاينة التطبيق" src="/?admin_preview=1" className="h-[640px] w-[360px] max-w-full rounded-[28px] border-4 border-nile bg-white shadow-lg"/>
+            <iframe key={previewApp.id+previewKey} title="معاينة التطبيق" src={previewApp.previewUrl} className="h-[640px] w-[360px] max-w-full rounded-[28px] border-4 border-nile bg-white shadow-lg"/>
             <button type="button" onClick={()=>setPreviewKey(k=>k+1)} className="rounded-xl bg-brand px-4 py-1.5 text-xs font-bold text-white">تحديث المعاينة</button>
           </div>
         </div>}
