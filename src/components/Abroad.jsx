@@ -1,4 +1,5 @@
 import LocalGold from './LocalGold'
+import { fxAgeLabel, orderedRates } from '../utils/fxLabels'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
 import { useEffect, useState } from 'react'
@@ -60,9 +61,9 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           </div>
           <p className="text-[11px] leading-5 text-slate-600 dark:text-slate-300">سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.</p>
           <p className="text-[10px] leading-5 text-slate-500">تحديث السعر: {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="text-brand underline">جنيه</a> · مراجعة كل ساعة</p>
-          {rates.stale && <p role="status" className="text-[11px] text-amber-800 dark:text-amber-200">تعذّر التحديث، المعروض آخر سعر محفوظ بالتاريخ المكتوب.</p>}
+          {rates.stale && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{fxAgeLabel(rates.effectiveAt?.[convCur] || rates.updatedAt) || 'تعذّر التحديث'}. تعذّر التحديث دلوقتي، المعروض آخر سعر محفوظ.</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
-            {Object.entries(rates.rates).map(([k, v]) => (
+            {orderedRates(rates.rates).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">
                 <span className="block text-[10px] text-slate-600 dark:text-slate-400">{CURRENCY_NAMES_AR[k] || k}</span>
                 <span className="font-extrabold text-brand" dir="ltr">1 {k} ≈ {exchangeRateLabel(v)} EGP</span>
