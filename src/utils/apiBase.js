@@ -1,3 +1,4 @@
+import { isPanelHost } from './panelHosts.js'
 import { Capacitor } from '@capacitor/core'
 import { SITE_ORIGIN, SITE_HOST as PUBLIC_SITE_HOST } from '../site/siteOrigin.js'
 
@@ -14,7 +15,7 @@ export function apiUrl(path) {
     if (typeof window !== 'undefined' && window.location) {
       const { protocol, hostname, port } = window.location
       // The dashboard project (no API secrets of its own) calls the main site's API.
-      if (/^rafeeq-panel(-[a-z0-9]+)?\.pages\.dev$/.test(hostname)) return `${PROD_API_ORIGIN}${cleanPath}`
+      if (isPanelHost(hostname)) return `${PROD_API_ORIGIN}${cleanPath}`
       if (protocol === 'capacitor:' || protocol === 'file:' || (hostname === 'localhost' && !port)) {
         return `${PROD_API_ORIGIN}${cleanPath}`
       }

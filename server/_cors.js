@@ -1,10 +1,12 @@
+import { PANEL_ORIGINS } from '../src/utils/panelHosts.js'
+
 const EXACT_ORIGINS = new Set([
+  ...PANEL_ORIGINS,
   'https://eg.rafeeq.app',
   'https://rafeeq.app',
   'https://www.rafeeq.app',
   'https://rafeeq-eg.vercel.app',
   'https://rafeeq-eg.pages.dev',
-  'https://rafeeq-panel.pages.dev',
   'https://rafeeq-iamahmedgamalag-1645.vercel.app',
   'capacitor://localhost',
   'ionic://localhost',

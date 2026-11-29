@@ -5,8 +5,10 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { liveConfiguration, liveSection } from './utils/liveControl'
 import SiteLanding from './site/SiteLanding'
+import { isPanelHost } from './utils/panelHosts'
 
 // Public landing-only build: the app, dashboard and directory chunks (and the data tables they import) are not built at all.
+const PANEL = typeof location !== 'undefined' && isPanelHost(location.hostname)
 const LANDING_ONLY = import.meta.env.VITE_LANDING_ONLY === '1'
 const AndroidApp = LANDING_ONLY ? null : lazy(() => import('./App'))
 const CardsGallery = LANDING_ONLY ? null : lazy(() => import('./components/CardsGallery'))
@@ -70,7 +72,7 @@ export default function RafeeqRoot() {
     addEventListener('hashchange', update)
     return () => removeEventListener('hashchange', update)
   }, [])
-  const admin = hash === '#admin'
+  const admin = PANEL || hash === '#admin'
   const native = window.Capacitor?.isNativePlatform?.()
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
   if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
