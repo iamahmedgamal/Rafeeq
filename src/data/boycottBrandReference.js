@@ -14,8 +14,8 @@ export const BOYCOTT_TIERS = {
     "kind": "boycott"
   },
   "community-boycott-list": {
-    "ar": "مدرجة كمقاطعة في قائمة مجتمعية (boykotmu)، مش هدف أولوية رسمي لـ BDS",
-    "en": "Listed as boycotted on a community list (boykotmu); not an official BDS priority target",
+    "ar": "مدرجة كمقاطعة في قوائم مجتمعية أو تقارير منظمات، مش هدف أولوية رسمي لـ BDS",
+    "en": "Listed as boycotted on community lists or NGO reports; not an official BDS priority target",
     "kind": "boycott"
   },
   "egypt-boycott-americana": {
@@ -776,10 +776,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Volvo",
-    "company": "Volvo",
-    "tier": "egypt-press-reported-list",
-    "source": "https://www.cairo24.com/1896213",
-    "checkedAt": "2026-11-26"
+    "company": "AB Volvo / Volvo Group (Sweden): trucks, buses, construction equipment. Not Volvo Cars",
+    "tier": "community-boycott-list",
+    "source": "https://investigate.afsc.org/company/volvo",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "Comfort",
@@ -839,10 +839,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Philips",
-    "company": "Philips",
-    "tier": "egypt-press-reported-list",
-    "source": "https://www.cairo24.com/1896213",
-    "checkedAt": "2026-11-26"
+    "company": "Koninklijke Philips N.V. (Netherlands)",
+    "tier": "community-boycott-list",
+    "source": "https://openintel.uk/philips/",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "Chiclets",
@@ -1532,10 +1532,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Bisco Misr",
-    "company": "Egyptian Company for Foods - Bisco Misr (owned by Nile Valley Industries / Hayel Saeed Anam Group via Arma Group, Yemen)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr",
-    "checkedAt": "2026-11-27"
+    "company": "Bisco Misr (Egypt). Kellogg's owned it until 2024, now HSA Group; the label follows albadeel",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%D8%A8%D8%B3%D9%83%D9%88-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D8%AC%D9%88%D8%B2-%D9%87%D9%86%D8%AF-%D9%86%D8%A7%D9%8A%D8%B3-biscomisr-nice-coconut-biscuits/",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "Heinz",
@@ -1864,6 +1864,13 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Fine Hygienic Holding (Nuqul Group, Jordan/UAE)",
     "tier": "not-boycotted-verified",
     "source": "https://finehh.com/about/",
+    "checkedAt": "2026-11-29"
+  },
+  {
+    "brand": "Hugo Boss",
+    "company": "Hugo Boss AG (Germany)",
+    "tier": "community-boycott-list",
+    "source": "https://directory.abbottandkeefer.com/parent/hugo-boss-ag",
     "checkedAt": "2026-11-29"
   },
   ...IDENTITY_BRAND_REFERENCE
