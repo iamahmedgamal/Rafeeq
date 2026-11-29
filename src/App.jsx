@@ -218,6 +218,22 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <p className="mt-2 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400 rf-num">الخطوة {activeStep} من 5</p>
       </div>
 
+      {/* Cost, time and where to go: first thing under the stepper */}
+          {(()=>{
+            const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
+            const est=feeEstimate(pf,depFees),feeUnconfirmed=est.unconfirmed,extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
+            const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
+            return <>
+              {!feeUnconfirmed&&ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
+                <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
+                <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
+              </div>}
+              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
+                <div className="px-2"><p className="text-[10px] text-slate-500">{feeUnconfirmed?'الرسوم (المبلغ الحالي)':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكد':formatFeeRange(totalRange)}</p></div>
+                <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
+            <div className="px-2"><p className="text-[10px] text-slate-500">تروح فين؟</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-[11px] font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
+              </div></>
+          })()}
       {!!SVC_GROUPS[cur.id]?.length&&<div className="space-y-2"><p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">حالات تانية قريبة</p><div className="flex flex-wrap gap-2">{SVC_GROUPS[cur.id].map(id=>byId(id)).filter(Boolean).map(m=><button key={m.id} type="button" onClick={()=>goSvc(m.id)} className="min-h-10 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{m.name}</button>)}</div></div>}
       {!!vs.length&&<div className="grid grid-cols-2 gap-2">
         {!BUILTIN_VARIANTS[cur.id]?.length&&<button onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className="rounded-2xl border p-3 text-xs font-bold">الدليل الأساسي للخدمة</button>}
@@ -253,22 +269,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {!!fs.length&&<div className="ps-12"><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex items-start justify-between gap-3 rounded-2xl border px-3 py-2 text-start text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span className="min-w-0 flex-1 break-words">{x.label}{feeTag(x)&&<span className="ms-1.5 inline-block rounded-md bg-gold/20 px-1.5 text-[10px] font-bold text-amber-700 dark:text-gold">{feeTag(x)}</span>}</span><span className="max-w-[45%] shrink-0 break-words text-end">{x.price}</span></button>})}</div></div>}
           {!!st.length&&<div className="ps-12"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
 
-          {/* Smart Fees Total & Dynamic Duration */}
-          {(()=>{
-            const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
-            const est=feeEstimate(pf,depFees),feeUnconfirmed=est.unconfirmed,extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
-            const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
-            return <>
-              {!feeUnconfirmed&&ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
-                <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
-                <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
-              </div>}
-              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-                <div className="px-2"><p className="text-[10px] text-slate-500">{feeUnconfirmed?'الرسوم (المبلغ الحالي)':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكد':formatFeeRange(totalRange)}</p></div>
-                <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
-            <div className="px-2"><p className="text-[10px] text-slate-500">تروح فين؟</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-[11px] font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
-              </div></>
-          })()}
 
           <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
