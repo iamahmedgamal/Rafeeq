@@ -29,6 +29,7 @@ import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonor
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
 import TransferTips from './TransferTips'
+import NileBusCard from './NileBusCard'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
@@ -495,6 +496,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       return <div className="w-full min-w-0 space-y-4">
         <CommunityTransit openSignal={suggestSignal} activeMode={sub} lang={lang}/>
         <TransferTips/>
+        <NileBusCard/>
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>دليل المواقف الكبرى والميكروباصات ({fHubs.length} سجل)</h3>
