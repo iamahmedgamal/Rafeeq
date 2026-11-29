@@ -40,3 +40,17 @@ export function dmyTime(value, { time = true, year = true } = {}) {
   if (!time) return date
   return `${date} ${d.toLocaleTimeString('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' })}`
 }
+
+// Weekday name in Arabic for a moment, Cairo time.
+export function weekdayAr(value = new Date()) {
+  const d = value instanceof Date ? value : new Date(value)
+  if (!Number.isFinite(d.getTime())) return ''
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', weekday: 'long' }).format(d)
+}
+
+// Hijri date in words with Latin digits (Umm al-Qura calendar from the device, may differ by a day from the Egyptian sighting).
+export function hijriWords(value = new Date()) {
+  const d = value instanceof Date ? value : new Date(value)
+  if (!Number.isFinite(d.getTime())) return ''
+  try { return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric' }).format(d) } catch { return '' }
+}

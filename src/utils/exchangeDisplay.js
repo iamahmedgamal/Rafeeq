@@ -1,7 +1,8 @@
+import { dmyTime } from './dateFormat.js'
 export function exchangeUpdatedLabel(value, locale = 'ar-EG-u-nu-latn') {
   const time = Date.parse(value)
   if (!Number.isFinite(time)) return 'وقت المصدر غير متاح'
-  return new Date(time).toLocaleString(locale, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) + ' (القاهرة)'
+  return dmyTime(time,{time:false}) + ' ' + new Date(time).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) + ' (القاهرة)'
 }
 
 export function exchangeRateLabel(rate) {

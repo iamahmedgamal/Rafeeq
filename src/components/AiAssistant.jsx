@@ -1,4 +1,5 @@
 import { createPortal } from 'react-dom'
+import { dmyTime } from '../utils/dateFormat'
 import { HEALTH_FEATURES } from '../utils/features'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
@@ -160,7 +161,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
             {view === 'history' ? (
               <div className="flex-1 overflow-y-auto overscroll-contain">
                 <div className="flex items-center justify-between px-4 pb-1 pt-4"><p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'Your conversations' : 'محادثاتك'}</p>{chats.length > 0 && <button onClick={clearHistory} className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><Trash2 size={13} />{isEn ? 'Delete all' : 'مسح الكل'}</button>}</div>
-                {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : 'محادثة')}</p><p className="mt-0.5 text-xs text-slate-500">{new Date(c.updatedAt).toLocaleString(isEn ? 'en-GB' : 'ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })} · {c.messages.length} {isEn ? 'messages' : 'رسالة'}</p></button></li>)}</ul>
+                {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : 'محادثة')}</p><p className="mt-0.5 text-xs text-slate-500">{dmyTime(c.updatedAt)} · {c.messages.length} {isEn ? 'messages' : 'رسالة'}</p></button></li>)}</ul>
                   : <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
                     <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><History size={20}/></span>
                     <p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'No saved conversations yet.' : 'لسه مفيش محادثات محفوظة.'}</p>

@@ -1,4 +1,5 @@
 import { prayerCityLabel } from '../utils/prayerCities'
+import { dmyTime, weekdayAr } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -178,7 +179,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||'إيه اللي محتاج تخلصه النهارده؟'
   const Chev=lang==='en'?ChevronRight:ChevronLeft
 
-  const todayStr=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})
+  const todayStr=`${weekdayAr()} ${dmyTime(new Date(),{time:false})}`
   const align=lang==='en'?'text-left':'text-right'
 
   return <div className="rf-home space-y-4">

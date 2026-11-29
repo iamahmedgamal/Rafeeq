@@ -1,4 +1,5 @@
 import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
+import { dmyTime } from '../utils/dateFormat'
 import { cleanPaymentReference, isReceiptImage, isReceiptPdf, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
@@ -396,7 +397,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             <tbody>{proComparisonRows(policy,lang).map(row=><tr key={row.id} className="border-t border-slate-200/70 dark:border-night-line"><th scope="row" className="p-2 text-start font-bold">{row.label}</th><td className="p-2">{row.free}</td><td className="p-2 font-bold">{row.pro}</td></tr>)}</tbody>
           </table>
           <p className="text-xs">{proDataNote(policy,lang)}</p>
-          {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{new Date(expiresAt).toLocaleString(lang==='en'?'en-EG':'ar-EG-u-nu-latn',{timeZone:'Africa/Cairo'})}</bdi></p>}
+          {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{dmyTime(expiresAt)}</bdi></p>}
           {showPayment && <>
             <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label="الاشتراك عبر جوجل بلاي">
               <p className="font-bold text-nile dark:text-white">اشترك في رفيق برو عبر جوجل بلاي</p>
