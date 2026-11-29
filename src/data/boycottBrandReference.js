@@ -1532,7 +1532,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Bisco Misr",
-    "company": "Egyptian Company for Foods - Bisco Misr (owned by Nile Valley Industries / Hayel Saeed Anam Group via Arma Group, Yemen). Ownership moved from Kellogg's (US); Ahmed 29/11/2026: not boycott since the ownership change",
+    "company": "Egyptian Company for Foods - Bisco Misr (owned by Nile Valley Industries / Hayel Saeed Anam Group via Arma Group, Yemen). Ownership moved from Kellanova/Kellogg's (US) to HSA Group via Arma Group: sale agreement signed 10/09/2024, completed and operations started 23/06/2025; Ahmed 29/11/2026: not boycott since the ownership change",
     "tier": "not-boycotted-verified",
     "source": "https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr",
     "checkedAt": "2026-11-29"

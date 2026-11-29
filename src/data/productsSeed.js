@@ -635,7 +635,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "manufacture": "مصر",
     "ownership": "مجموعة HSA (هائل سعيد أنعم) منذ يونيو 2025",
     "campaign": "BDS Movement",
-    "reason": "مصانع بسكويت في مصر؛ استحوذت عليها مجموعة HSA من Kellanova (2025). غير مدرجة في دليل BDS.",
+    "reason": "مصانع بسكويت في مصر؛ مجموعة HSA اشترتها من Kellanova: الاتفاق اتوقّع سنة 2024 واتمّ سنة 2025. غير مدرجة في دليل BDS.",
     "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "alternatives": [],
     "category": "food",
